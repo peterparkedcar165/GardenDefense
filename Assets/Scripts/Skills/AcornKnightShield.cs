@@ -45,7 +45,7 @@ public class AcornKnightShield : Minion
     // cooldown and begin the re-equip delay
     public event System.Action OnShieldGone;
 
-    public override string GetName() => "<b><color=green>Shield</color></b>";
+    public override string GetName() => "<b><color=green>Buckler</color></b>";
     public override string GetDescription()
     {
         float remaining = Mathf.Max(0f, lifetime - _lifetimeElapsed);

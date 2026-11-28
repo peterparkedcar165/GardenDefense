@@ -129,7 +129,7 @@ MonoBehaviour:
       unlockId: acorn_cleaving_swings
     - id: node10b_relentlessbash
       nodeName: Relentless Bash
-      description: <color=green><b>Shield Bash</b></color> no longer loses <color=green><b>Damage</b></color> per extra insect hit. Increase <color=green><b>Total Armor</b></color> by <color=green><b>15%</b></color>.
+      description: <color=green><b>Buckler Bash</b></color> no longer loses <color=green><b>Damage</b></color> per extra insect hit. Increase <color=green><b>Total Armor</b></color> by <color=green><b>15%</b></color>.
       maxRank: 1
       costPerRank: 2
       effects:
