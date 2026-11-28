@@ -163,6 +163,9 @@ public class GameManager : MonoBehaviour
     // so Space or the Pause/Resume button (labelled START until then) doubles as the start action
     public bool HasStarted { get; private set; }
 
+    // paused by the start, pause and resume button or space (the level also sits paused before Start)
+    public bool IsPaused => paused;
+
     public void TogglePause()
     {
         // Level1PlantInfo, Level1FirstMulch, Level1SoldierAntAppears and
