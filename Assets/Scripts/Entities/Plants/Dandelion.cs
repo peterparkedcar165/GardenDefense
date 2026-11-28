@@ -323,7 +323,7 @@ public class Dandelion : Shooter
     }
 
     public override string GetPassiveDescription() =>
-        $"Every <color=green><b>{PassiveInterval:F0}</b></color> seconds, reduces the <color=green><b>Skill Cooldown</b></color> of allied plants within her attack radius by <color=green><b>{PassiveTickReduction:F2}</b></color> [<color=#FFB6C1><b>+{PassiveTickReductionMP:F2}</b></color>] seconds. Attacks reduce this timer by an additional <color=green><b>{AttackProcReduction:F2}</b></color> seconds.";
+        $"Every <color=green><b>{PassiveInterval:F0}</b></color> seconds, reduces the <color=green><b>Skill Cooldown</b></color> of allied plants within her attack radius by <color=green><b>{PassiveTickReduction:F2}</b></color> [<color=#FFB6C1><b>+{PassiveTickReductionMP:F2}</b></color>] seconds. Attacks reduce this timer by an additional <color=green><b>{AttackProcReduction:F2}</b></color> seconds <color=#FF80C0><b>On-Hit</b></color>.";
 
     public override string GetPath2Description(bool details = false)
     {
@@ -331,7 +331,7 @@ public class Dandelion : Shooter
         float chancepl    = DData?.path2ProcChancePerLevel ?? 0.05f;
         float reductionpl = DData?.path2TickReductionPerLevel ?? 0.25f;
         string desc = details
-            ? $"Every <color=green><b>[({DData?.basePassiveInterval ?? 16f:F0}) - ({intervalpl:F0}/Lvl.)]</b></color> seconds, reduces the <color=green><b>Skill Cooldown</b></color> of allied plants within her attack radius by <color=green><b>[({DData?.basePassiveTickReduction ?? 1f:F2}) + ({reductionpl:F2}/Lvl.)]</b></color> [<color=#FFB6C1><b>+{PassiveTickReductionMPScaling * 100f:F0}% Magic Power</b></color>] seconds. Attacks reduce this timer by an additional <color=green><b>[({(DData?.basePassiveProcChance ?? 0.5f):F2}) + ({chancepl:F2}/Lvl.)]</b></color> seconds."
+            ? $"Every <color=green><b>[({DData?.basePassiveInterval ?? 16f:F0}) - ({intervalpl:F0}/Lvl.)]</b></color> seconds, reduces the <color=green><b>Skill Cooldown</b></color> of allied plants within her attack radius by <color=green><b>[({DData?.basePassiveTickReduction ?? 1f:F2}) + ({reductionpl:F2}/Lvl.)]</b></color> [<color=#FFB6C1><b>+{PassiveTickReductionMPScaling * 100f:F0}% Magic Power</b></color>] seconds. Attacks reduce this timer by an additional <color=green><b>[({(DData?.basePassiveProcChance ?? 0.5f):F2}) + ({chancepl:F2}/Lvl.)]</b></color> seconds <color=#FF80C0><b>On-Hit</b></color>."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Decrease the timer by <color=green><b>{intervalpl:F0}</b></color> second per level. [<color=green><b>-{intervalpl * effectivePath2Level:F0}</b></color>]\n\n" +

@@ -126,7 +126,7 @@ public abstract class MulchData : ScriptableObject
     protected const string ReactionColor = "white";
     // no colour existed for these yet (proposal)
     protected const string MeleeColor = "#E9967A";
-    protected const string OnHitColor = "#F0E68C";
+    protected const string OnHitColor = "#FF80C0";
     protected const string TrueColor = "#D3D3D3";
 
     // a rarity's name in its colour
