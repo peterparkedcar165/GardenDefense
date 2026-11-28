@@ -50,9 +50,8 @@ public class PlantSlotButton : MonoBehaviour, IPointerEnterHandler, IPointerExit
         FitParts();
         data = plantData;
         plant = plantData.plantPrefab;
+        // the still icon, no idle animation on the plant bar (Tommy, 2026-11-28)
         if (icon != null) icon.sprite = plantData.icon;
-        // its idle animation in the card's window (Tommy, 2026-11-28), when it has one
-        PlantPortraitAnimator.ShowIdle(icon, plantData);
         // Tommy's plant card (2026-11-25, PlantCardLook): the wood (background) in the element's panel
         // colour, the trim (frame) as drawn, the plant over both in the card's window
         if (background != null) background.color = PlantCardLook.Wood(plantData);
@@ -86,7 +85,6 @@ public class PlantSlotButton : MonoBehaviour, IPointerEnterHandler, IPointerExit
         data = null;
         plant = null;
         emptyHint = hint;
-        PlantPortraitAnimator.Stop(icon);
         if (icon != null) icon.enabled = false;
         if (sunCostText != null) sunCostText.gameObject.SetActive(false);
         Color tint = PlantSlotLook.UnaffordableTint;

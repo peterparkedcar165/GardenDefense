@@ -458,7 +458,7 @@ public class EncyclopediaScreen : MonoBehaviour
 
         if (t == "plants" || t == "insects")
         {
-            Portrait(window, t, e.id, 96f, locked);
+            Portrait(window, t, e.id, 96f, locked, selected);
             if (locked) Text(slot, "???", 20f, Hex("#C8C8C8"), Hex("#3A3A3A"));
             else if (e is EncyPlant p)
             {
@@ -518,8 +518,10 @@ public class EncyclopediaScreen : MonoBehaviour
         }
     }
 
-    // a plant's icon (alive when it has an idle animation) or an insect's sprite, standing on the bottom of a window
-    private Image Portrait(RectTransform window, string kind, string id, float size, bool dark)
+    // a plant's icon or an insect's sprite, standing on the bottom of a window. a plant plays its idle animation when it
+    // has one and animate is on: on the page and in its sources, and on the left only on the picked card (Tommy,
+    // 2026-11-28)
+    private Image Portrait(RectTransform window, string kind, string id, float size, bool dark, bool animate = true)
     {
         Sprite sprite = null;
         PlantData plant = null;
@@ -542,7 +544,7 @@ public class EncyclopediaScreen : MonoBehaviour
             if (silhouette != null) image.material = silhouette;
             image.color = Hex("#120D0A");
         }
-        else if (plant != null) PlantPortraitAnimator.ShowIdle(image, plant);
+        else if (plant != null && animate) PlantPortraitAnimator.ShowIdle(image, plant);
         return image;
     }
 
