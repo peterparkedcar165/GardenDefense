@@ -43,8 +43,10 @@ public class EncyclopediaScreen : MonoBehaviour
     private static readonly string[] MulchKinds = { "Heal", "Defense", "Attack", "Affliction", "Sun", "Time", null };
     private const string LeftWood = "#965C3C";
     private const string LockedWood = "#7D4429";
-    private static readonly Color Gold = Hex("#FFD700");
-    private static readonly RectOffset BoxPad = new RectOffset(20, 20, 16, 16);
+    // made when used, not in the class's static fields: unity calls (a RectOffset's setters) aren't allowed while it
+    // rebuilds this component after a script reload in play mode
+    private static Color Gold => Hex("#FFD700");
+    private static RectOffset BoxPad => new RectOffset(20, 20, 16, 16);
     private static readonly Regex Tags = new Regex("<[^>]+>", RegexOptions.Compiled);
 
     // what was opened stays opened (its NEW gone) while the game runs
