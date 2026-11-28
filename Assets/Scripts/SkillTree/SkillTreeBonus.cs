@@ -116,7 +116,7 @@ public static class SkillTreeBonus
     // a stat kept as a share (0.05) reads as a percent (5%)
     private static string Pct(float v) => Num(v * 100f, "%");
 
-    private static string Points(float v, string path) => Num(v) + $" Effective {path} Point" + (Mathf.Approximately(v, 1f) ? "" : "s");
+    private static string Points(float v, string path) => Num(v) + $" Bonus {path} Tree Level" + (Mathf.Approximately(v, 1f) ? "" : "s");
 
     private static string StatLine(StatType t, float v)
     {

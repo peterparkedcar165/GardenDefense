@@ -27,7 +27,7 @@ MonoBehaviour:
   - nodes:
     - id: node2_path1adder
       nodeName: Blight Insight
-      description: <color=green><b>+1 Effective Attack Point.</b></color>
+      description: <color=green><b>+1 Bonus Attack Tree Level</b></color>
       maxRank: 1
       costPerRank: 2
       effects:
@@ -49,7 +49,7 @@ MonoBehaviour:
   - nodes:
     - id: node4_path2adder
       nodeName: Virulent Insight
-      description: <color=green><b>+1 Effective Passive Point.</b></color>
+      description: <color=green><b>+1 Bonus Passive Tree Level</b></color>
       maxRank: 1
       costPerRank: 2
       effects:
@@ -98,7 +98,7 @@ MonoBehaviour:
   - nodes:
     - id: node8_path3adder
       nodeName: Toxic Insight
-      description: <color=green><b>+1 Effective Skill Point.</b></color>
+      description: <color=green><b>+1 Bonus Skill Tree Level</b></color>
       maxRank: 1
       costPerRank: 2
       effects:

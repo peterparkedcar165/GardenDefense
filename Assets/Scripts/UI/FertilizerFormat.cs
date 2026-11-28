@@ -118,9 +118,9 @@ public static class FertilizerFormat
             case StatType.Respiration:                      return "Respiration";
             case StatType.AttackDamageFlat:                 return "Attack Damage";
             case StatType.AttackSpeedFlat:                  return "Attack Speed";
-            case StatType.Path1LevelAdder:                  return "Effective Attack Point";
-            case StatType.Path2LevelAdder:                  return "Effective Passive Point";
-            case StatType.Path3LevelAdder:                  return "Effective Skill Point";
+            case StatType.Path1LevelAdder:                  return "Bonus Attack Tree Level";
+            case StatType.Path2LevelAdder:                  return "Bonus Passive Tree Level";
+            case StatType.Path3LevelAdder:                  return "Bonus Skill Tree Level";
             case StatType.SunCostReduction:                 return "Sun Cost";
             default:                                        return statType.ToString();
         }

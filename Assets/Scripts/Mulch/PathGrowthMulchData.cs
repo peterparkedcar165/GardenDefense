@@ -7,13 +7,17 @@ public class PathGrowthMulchData : MulchData
 {
     public enum GrowthPath { Attack = 1, Passive = 2, Skill = 3 }
 
-    [Tooltip("the path whose effective level goes up")]
+    [Tooltip("the tree whose bonus levels go up (Bonus Attack, Passive or Skill Tree Level)")]
     public GrowthPath path = GrowthPath.Attack;
-    [Tooltip("levels added to that path's effective level")]
+    [Tooltip("Bonus Tree Levels added to that tree")]
     public TierValue levels = new TierValue(1f, 2f, 4f);
 
     public override MulchEffect CreateEffect(MulchItem item) => new PathGrowthMulchEffect(this, item);
 
-    public override string GetDescription(MulchItem item) =>
-        $"Increase the {path} path's effective level by {Green(levels.GetInt(item.rarity).ToString())}.";
+    // Tommy, 2026-11-28: worded like the skill tree's insight nodes, +1 Bonus Attack Tree Level
+    public override string GetDescription(MulchItem item)
+    {
+        int n = levels.GetInt(item.rarity);
+        return $"{Green("+" + n)} Bonus {path} Tree Level{(n == 1 ? "" : "s")}";
+    }
 }
