@@ -22,6 +22,10 @@ public static class PlantCardLook
     private static readonly Vector2 WindowCentre = new Vector2(46f, 48f);
     // the cost at the card's own pixel size, a little under the font's native size so it fits the slot
     public const float CostFontSize = 16f;
+    // a tag on the card's top left corner (the loadout's NEW badge): its top left this many art px from the
+    // card's top left, its left edge on the wood's outline and its top a little over the frame's, so it sits on
+    // the frame's corner, clear of the plant (Tommy, 2026-11-28)
+    private static readonly Vector2 CornerTag = new Vector2(4f, 1f);
 
     // an empty or open card's wood (proposal: the medium button's original wood)
     public static readonly Color NeutralWood = new Color32(0x7D, 0x44, 0x29, 0xFF);
@@ -47,6 +51,13 @@ public static class PlantCardLook
 
     public static void InWindow(RectTransform rect) => Span(rect, IconBox);
     public static void InCostSlot(RectTransform rect) => Span(rect, CostBox);
+
+    // where a corner tag's top left goes, canvas units from the card's top left at a card scale (for a top left
+    // anchor and pivot)
+    public static Vector2 CornerTagAt(float scale) => new Vector2(Mathf.Round(CornerTag.x * scale), -Mathf.Round(CornerTag.y * scale));
+
+    // the plant window's top edge (the top of the box InWindow spans), canvas units under the card's top
+    public static float WindowTopAt(float scale) => IconBox.yMin * scale;
 
     // a padlock (PlantSlotLook.AddPadlock) at its own size, its middle on the window's middle whatever the
     // card's size (the padlock art is cropped to its pixels, so its box's middle is the padlock's)
