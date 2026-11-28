@@ -25,11 +25,11 @@
  },
  {
   "cls": "Rhodiola",
-  "src": "Assets/Sprites/Plants/rhodiolarosea.png",
+  "src": "Assets/Sprites/Plants/rhodiola.png",
   "x": 0,
   "y": 0,
-  "w": 1024,
-  "h": 1024
+  "w": 64,
+  "h": 64
  },
  {
   "cls": "Begonia",
@@ -41,11 +41,11 @@
  },
  {
   "cls": "Calendula",
-  "src": "Assets/Sprites/Plants/calendula.png",
+  "src": "Assets/Sprites/Plants/calendula/calendula_idle.png",
   "x": 0,
   "y": 0,
-  "w": 640,
-  "h": 640
+  "w": 64,
+  "h": 64
  },
  {
   "cls": "BogIris",
