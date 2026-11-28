@@ -78,7 +78,8 @@ public class BubblePrisonEffect : Airborne
         }
         else
         {
-            knockUpHeight = Random.Range(0.3f, 0.5f);
+            // how high a ground insect hangs in the bubble (Tommy, 2026-11-28: 0.5 to 0.6, was 0.3 to 0.5)
+            knockUpHeight = Random.Range(0.5f, 0.6f);
         }
 
         if (_rising && target is Insect ri)
