@@ -35,7 +35,7 @@ public class Waterlily : Shooter
     // bubble prison duration and the extra damage imprisoned insects take, same base/MP split
     private float BubbleDurationMP   => (WLData?.bubbleDurationMP ?? 2f) * magicPower / 100f;
     private float BubbleDuration     => skillDuration + BubbleDurationMP;
-    private float DamageTakenBase    => (WLData?.baseBubbleDamageTaken ?? 0.08f) + (WLData?.path3DamageTakenPerLevel ?? 0.04f) * effectivePath3Level;
+    private float DamageTakenBase    => (WLData?.baseBubbleDamageTaken ?? 0.15f) + (WLData?.path3DamageTakenPerLevel ?? 0.05f) * effectivePath3Level;
     private float DamageTakenMP      => (WLData?.bubbleDamageTakenMP ?? 0.05f) * magicPower / 100f;
     public float BubbleDamageTaken   => DamageTakenBase + DamageTakenMP;
 
@@ -365,12 +365,12 @@ public class Waterlily : Shooter
 
     public override string GetPath3Description(bool details = false)
     {
-        float takenpl  = WLData?.path3DamageTakenPerLevel   ?? 0.04f;
+        float takenpl  = WLData?.path3DamageTakenPerLevel   ?? 0.05f;
         float durpl    = WLData?.path3SkillDurationPerLevel ?? 2f;
         float radiuspl = WLData?.path3RadiusPerLevel        ?? 0.2f;
         string desc = details
             ? $"Blows a large bubble onto a targeted area, trapping insects within the bubble and keeping them airborne for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> [<color=#FFB6C1><b>+{(WLData?.bubbleDurationMP ?? 2f):F1}s per 100 Magic Power</b></color>] seconds within a <color=green><b>[({data.baseSkillRadius:F1}) + ({radiuspl:F2}/Lvl.)]</b></color> radius.\n\n" +
-              $"Imprisoned insects take <color=green><b>[({(WLData?.baseBubbleDamageTaken ?? 0.08f) * 100f:F0}%) + ({takenpl * 100f:F0}%/Lvl.)]</b></color> [<color=#FFB6C1><b>+{(WLData?.bubbleDamageTakenMP ?? 0.05f) * 100f:F0}% per 100 Magic Power</b></color>] increased damage from all sources."
+              $"Imprisoned insects take <color=green><b>[({(WLData?.baseBubbleDamageTaken ?? 0.15f) * 100f:F0}%) + ({takenpl * 100f:F0}%/Lvl.)]</b></color> [<color=#FFB6C1><b>+{(WLData?.bubbleDamageTakenMP ?? 0.05f) * 100f:F0}% per 100 Magic Power</b></color>] increased damage from all sources."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase damage taken by imprisoned insects by <color=green><b>{takenpl * 100f:F0}%</b></color> per level. [<color=green><b>+{takenpl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +

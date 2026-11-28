@@ -37,8 +37,8 @@ public class WaterlilyData : PlantData
 
     [Header("Path 3 Scaling")]
     [Tooltip("extra damage imprisoned insects take from all sources, e.g. 0.08 = +8%")]
-    public float baseBubbleDamageTaken = 0.08f;
-    public float path3DamageTakenPerLevel = 0.04f;
+    public float baseBubbleDamageTaken = 0.15f;
+    public float path3DamageTakenPerLevel = 0.05f;
     [Tooltip("extra damage taken per 100 Magic Power, e.g. 0.05 = +5%")]
     public float bubbleDamageTakenMP = 0.05f;
     [Tooltip("seconds of Bubble Prison duration per 100 Magic Power")]
