@@ -18,9 +18,20 @@ public class EncyclopediaManager : MonoBehaviour
 
     private GameObject currentPanel;
     private bool isOnSubPanel = false;
+    // the mockup's screen (Tommy, 2026-11-28), built over the canvas in place of the old panels when its data is there
+    private EncyclopediaScreen screen;
 
     void Start()
     {
+        Canvas canvas = titleText != null && titleText.canvas != null ? titleText.canvas.rootCanvas : FindAnyObjectByType<Canvas>();
+        screen = EncyclopediaScreen.Create(canvas, GoToMainMenu);
+        if (screen != null)
+        {
+            foreach (Transform child in canvas.transform)
+                if (child != screen.transform) child.gameObject.SetActive(false);
+            return;
+        }
+
         if (plantsPanel)  plantsPanel.SetActive(false);
         if (insectsPanel) insectsPanel.SetActive(false);
         if (miscPanel)    miscPanel.SetActive(false);
@@ -53,6 +64,12 @@ public class EncyclopediaManager : MonoBehaviour
 
     public void OnBack()
     {
+        if (screen != null)
+        {
+            screen.Back();
+            return;
+        }
+
         if (plantsPanelUI != null && plantsPanelUI.TryUnpin())
             return;
 
@@ -81,6 +98,8 @@ public class EncyclopediaManager : MonoBehaviour
 
     private void GoToMainMenu()
     {
+        // a second Back while the fade runs does nothing
+        if (SceneTransition.IsTransitioning) return;
         SceneTransition transition = FindAnyObjectByType<SceneTransition>();
         if (transition != null)
             transition.StartCoroutine(transition.FadeToScene("MainMenu"));
