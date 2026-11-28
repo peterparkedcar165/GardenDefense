@@ -248,7 +248,6 @@
     <Compile Include="Assets\Scripts\StatusEffect\BegoniaFlowersEffect.cs" />
     <Compile Include="Assets\Scripts\Skills\AnemoneVortex.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\SnowFly.cs" />
-    <Compile Include="Assets\Scripts\Environment\Heights.cs" />
     <Compile Include="Assets\Scripts\UI\GameButtons.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\DoTEffect\DoTEffect.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\RootCellarFertilizerEffect.cs" />
@@ -354,6 +353,7 @@
     <Compile Include="Assets\Scripts\SkillTree\SkillTreePlantPanel.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\MireSlowEffect.cs" />
     <Compile Include="Assets\Scripts\Environment\PineForestTile.cs" />
+    <Compile Include="Assets\Scripts\UI\PauseButtonTooltip.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\Firefly.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\HypnotizedEffect.cs" />
     <Compile Include="Assets\Scripts\GridManagers\DesertGridManager.cs" />
@@ -499,6 +499,7 @@
     <Compile Include="Assets\Scripts\InsectDataTypes\BombardierBeetleData.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\SnailData.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\VerdantGuardianEffect.cs" />
+    <Compile Include="Assets\Scripts\UI\SpeedButtonTooltip.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\FireAntData.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\IElementalAffinityEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\FireAnt.cs" />
