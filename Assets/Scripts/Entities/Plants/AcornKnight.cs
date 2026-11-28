@@ -358,7 +358,7 @@ public class AcornKnight : Aura
             case TARGETING.Strongest: target = FindStrongest(Insect.allInsects); break;
             case TARGETING.Fastest:   target = FindFastest(Insect.allInsects);   break;
             case TARGETING.Slowest:   target = FindSlowest(Insect.allInsects);   break;
-            default:                  target = null;                            break;
+            default:                  target = FindBySharedTargeting(Insect.allInsects); break;
         }
         return target != null ? target.GetComponent<Insect>() : null;
     }

@@ -249,6 +249,7 @@ public class NeriumOleander : Shooter
     // chain reachability), so no range re-check happens here
     private Insect PickBestCandidate(List<Insect> candidates)
     {
+        if (IsSharedTargeting(targeting)) return PickBySharedTargeting(candidates);
         switch (targeting)
         {
             case TARGETING.Fastest: return PickBySpeed(candidates, true);

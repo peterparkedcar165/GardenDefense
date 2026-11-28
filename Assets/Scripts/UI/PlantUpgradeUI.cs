@@ -1257,6 +1257,10 @@ public class PlantUpgradeUI : EntityInfoPanel
         TARGETING.Strongest => "the highest max health",
         TARGETING.Fastest   => "the fastest right now (slows count)",
         TARGETING.Slowest   => "the slowest right now (slows count)",
+        TARGETING.MostDamage    => "the one its hits hurt most (armor, resistances, dodging)",
+        TARGETING.LowestHealth  => "the least health left",
+        TARGETING.HighestHealth => "the most health left",
+        TARGETING.Reaction      => "one its hit would set off an elemental reaction on, else the first",
         _ => "",
     };
 
@@ -1269,9 +1273,9 @@ public class PlantUpgradeUI : EntityInfoPanel
         {
             if (modes.Length > 0) modes.Append('\n');
             if (mode == selectedPlant.targeting)
-                modes.Append($"<color=green><b>> {mode}</b></color>: {TargetingMeaning(mode)}");
+                modes.Append($"<color=green><b>> {Plant.TargetingName(mode)}</b></color>: {TargetingMeaning(mode)}");
             else
-                modes.Append($"<b>{mode}</b>: <color=#BBBBBB>{TargetingMeaning(mode)}</color>");
+                modes.Append($"<b>{Plant.TargetingName(mode)}</b>: <color=#BBBBBB>{TargetingMeaning(mode)}</color>");
         }
         ShowSectionedTooltip("Targeting", new[] { modes.ToString() },
             "<color=grey>[Left click to go next]\n[Right click to go back]</color>");
@@ -1290,7 +1294,7 @@ public class PlantUpgradeUI : EntityInfoPanel
     private void ShowTargetingMode(Plant plant)
     {
         if (targetingModeText == null || plant == null) return;
-        targetingModeText.text = plant.targeting.ToString();
+        targetingModeText.text = Plant.TargetingName(plant.targeting);
         PixelLayout.CentreOnPixels(targetingModeText, Px);
     }
 

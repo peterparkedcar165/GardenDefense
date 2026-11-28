@@ -137,7 +137,7 @@ public class BirdOfParadise : Aura
             case TARGETING.Strongest: return FindStrongest(Insect.allInsects);
             case TARGETING.Fastest:   return FindFastest(Insect.allInsects);
             case TARGETING.Slowest:   return FindSlowest(Insect.allInsects);
-            default:                  return null;
+            default:                  return FindBySharedTargeting(Insect.allInsects);
         }
     }
 

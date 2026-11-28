@@ -86,7 +86,7 @@ public class Glowshroom : Shooter
             case TARGETING.Strongest: return FindStrongest(insects);
             case TARGETING.Fastest:   return FindFastest(insects);
             case TARGETING.Slowest:   return FindSlowest(insects);
-            default:                  return null;
+            default:                  return FindBySharedTargeting(insects);
         }
     }
 

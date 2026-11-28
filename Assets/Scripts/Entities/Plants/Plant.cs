@@ -10,7 +10,9 @@ public struct PlantBaseStats
     public int piercing;
 }
 
-public enum TARGETING { Nearest, First, Last, Strongest, Fastest, Slowest }
+// MostDamage, LowestHealth, HighestHealth and Reaction (Tommy, 2026-11-28) come last, so the ones saved before keep
+// their numbers; every plant picks them through Plant.FindBySharedTargeting
+public enum TARGETING { Nearest, First, Last, Strongest, Fastest, Slowest, MostDamage, LowestHealth, HighestHealth, Reaction }
 
 // a plant's job in the garden, replaces the old families. no mechanics read it yet
 public enum PlantRole { Tank, DPS, Support }
@@ -2056,6 +2058,147 @@ public abstract class Plant : Entity, IAttackable
         }
         return last;
     }
+
+    // the targeting modes every plant shares (Tommy, 2026-11-28).
+    // Most Damage: the insect one of its hits would hurt most (HitDamageShare: a physical Acorn Knight goes for a Worker
+    // Ant over an armored Soldier Ant). Low Health and High Health: the least and the most health left. Reaction: one its
+    // hit would set off an elemental reaction on (CanReactOn). each plant's own targeting switch picks the older modes
+    // itself and hands the rest to FindBySharedTargeting; a tie goes to the one furthest along the path, so with every
+    // insect reacting, or none, Reaction picks as First does
+    protected GameObject FindBySharedTargeting(List<Insect> insects)
+    {
+        if (!IsSharedTargeting(targeting)) return FindFirst(insects);
+        if (cannotTargetInsects) return null;
+        GameObject forced = ForcedPriorityTargetOrNull();
+        if (forced != null) return forced;
+
+        List<Insect> admitted = _sharedCandidates;
+        admitted.Clear();
+        foreach (Insect insect in insects)
+        {
+            if (insect == null || !insect.IsAlive || insect.carriedBy != null) continue;
+            float dist = insect.SeenDistance(Vector3.Distance(transform.position, insect.transform.position)); // see FindNearest
+            if (!IsWithinAttackRange(insect, dist) || !IsValidNightTarget(insect, dist) || !IsValidFlightTarget(insect) || !InSight(insect)) continue;
+            admitted.Add(insect);
+        }
+        Insect best = PickBySharedTargeting(admitted);
+        admitted.Clear();
+        return best != null ? best.gameObject : null;
+    }
+
+    private readonly List<Insect> _sharedCandidates = new List<Insect>();
+
+    public static bool IsSharedTargeting(TARGETING mode) =>
+        mode == TARGETING.MostDamage || mode == TARGETING.LowestHealth || mode == TARGETING.HighestHealth || mode == TARGETING.Reaction;
+
+    // the best of insects that already passed every range check (a plant with its own candidates, like Nerium
+    // Oleander's chain, uses it too): the highest score for the mode, a tie to the one furthest along the path
+    protected Insect PickBySharedTargeting(List<Insect> candidates)
+    {
+        Insect best = null;
+        float bestScore = 0f, bestDistToNext = Mathf.Infinity;
+        int bestWaypoint = -1;
+        for (int c = 0; c < candidates.Count; c++)
+        {
+            Insect insect = candidates[c];
+            if (insect == null) continue;
+            float score = SharedScore(insect);
+            Transform waypoint = insect.GetCurrentWaypoint();
+            float distToNext = waypoint != null ? Vector3.Distance(insect.transform.position, waypoint.position) : Mathf.Infinity;
+            bool better;
+            if (best == null) better = true;
+            else if (Mathf.Abs(score - bestScore) > 0.001f * Mathf.Max(1f, Mathf.Abs(bestScore))) better = score > bestScore;
+            else better = insect.currentWaypointIndex > bestWaypoint
+                || (insect.currentWaypointIndex == bestWaypoint && distToNext < bestDistToNext);
+            if (!better) continue;
+            best = insect; bestScore = score; bestWaypoint = insect.currentWaypointIndex; bestDistToNext = distToNext;
+        }
+        return best;
+    }
+
+    private float SharedScore(Insect insect)
+    {
+        switch (targeting)
+        {
+            case TARGETING.MostDamage:    return HitDamageShare(insect);
+            case TARGETING.LowestHealth:  return -insect.health;
+            case TARGETING.HighestHealth: return insect.health;
+            case TARGETING.Reaction:      return CanReactOn(insect) ? 1f : 0f;
+            default:                      return 0f;
+        }
+    }
+
+    // how much of one of its attack hits would reach an insect, as a share of its attack damage: the parts of
+    // Entity.Damage that differ from insect to insect. its armor or magic armor after this plant's penetration (true
+    // damage goes through), its resistance to this plant's element, any extra damage it takes, its chance to dodge this
+    // plant's accuracy, and the crit chance and crit damage it takes more of
+    public float HitDamageShare(Insect insect)
+    {
+        float share = Mathf.Max(0f, 1f + insect.damageTakenBonus);
+        if (damageType == DamageType.Physical)
+        {
+            float a = Mathf.Max(-99f, insect.armor * (1f - armorPenPercent) - armorPenFlat);
+            share *= 1f - a / (ArmorCoefficient + a);
+        }
+        else if (damageType == DamageType.Magic)
+        {
+            float a = Mathf.Max(-99f, insect.magicArmor * (1f - magicPenPercent) - magicPenFlat);
+            share *= 1f - a / (ArmorCoefficient + a);
+        }
+        share *= ElementShare(insect, elementalType);
+        share *= 1f - Mathf.Clamp01(insect.evasion - accuracy);
+        float crit = Mathf.Clamp01(criticalChance + insect.bonusCritChanceReceived);
+        share *= 1f + crit * (criticalDamage * (1f + insect.bonusCritDamageReceived) - 1f);
+        return share;
+    }
+
+    private static float ElementShare(Insect insect, ElementalType element)
+    {
+        switch (element)
+        {
+            case ElementalType.Fire:   return Mathf.Max(0f, 1f - insect.fireResistance);
+            case ElementalType.Water:  return Mathf.Max(0f, 1f - insect.waterResistance);
+            case ElementalType.Ice:    return Mathf.Max(0f, 1f - insect.iceResistance);
+            case ElementalType.Wind:   return Mathf.Max(0f, 1f - insect.windResistance);
+            case ElementalType.Grass:  return Mathf.Max(0f, 1f - insect.grassResistance);
+            case ElementalType.Poison: return Mathf.Max(0f, 1f - insect.poisonResistance);
+            default:                   return 1f;
+        }
+    }
+
+    // would one of its hits set off an elemental reaction on an insect: the insect carries the primer of another element
+    // this plant's element reacts with (fire, water, ice, grass and poison each react with the four others, wind with
+    // any of them: ElementalEffects), and this plant's own primer can land on it now (the insect's cooldown for this
+    // element has run out). a neutral plant never reacts
+    public bool CanReactOn(Insect insect)
+    {
+        switch (elementalType)
+        {
+            case ElementalType.Fire:   return insect.fireInternalCooldown <= 0f && HasOtherPrimer(insect, ElementalType.Fire);
+            case ElementalType.Water:  return insect.waterInternalCooldown <= 0f && HasOtherPrimer(insect, ElementalType.Water);
+            case ElementalType.Ice:    return insect.iceInternalCooldown <= 0f && HasOtherPrimer(insect, ElementalType.Ice);
+            case ElementalType.Grass:  return insect.grassInternalCooldown <= 0f && HasOtherPrimer(insect, ElementalType.Grass);
+            case ElementalType.Poison: return insect.poisonInternalCooldown <= 0f && HasOtherPrimer(insect, ElementalType.Poison);
+            case ElementalType.Wind:   return insect.windInternalCooldown <= 0f && HasOtherPrimer(insect, ElementalType.Wind);
+            default:                   return false;
+        }
+    }
+
+    private static bool HasOtherPrimer(Insect insect, ElementalType own) =>
+        (own != ElementalType.Fire && insect.HasEffect<FirePrimer>())
+        || (own != ElementalType.Water && insect.HasEffect<WaterPrimer>())
+        || (own != ElementalType.Ice && insect.HasEffect<IcePrimer>())
+        || (own != ElementalType.Grass && insect.HasEffect<GrassPrimer>())
+        || (own != ElementalType.Poison && insect.HasEffect<PoisonPrimer>());
+
+    // the mode's name on the targeting button and in its tooltip (Tommy, 2026-11-28: the new ones in two words)
+    public static string TargetingName(TARGETING mode) => mode switch
+    {
+        TARGETING.MostDamage    => "Most Damage",
+        TARGETING.LowestHealth  => "Low Health",
+        TARGETING.HighestHealth => "High Health",
+        _                       => mode.ToString(),
+    };
 
     // can this plant, using its own complete targeting logic, actually reach this insect right
     // now? default: the standard single circle plus this plant's own night-visibility rule.

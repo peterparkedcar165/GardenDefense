@@ -129,7 +129,7 @@ public class PoisonShroom : Shooter
             case TARGETING.Strongest: return FindStrongest(candidates);
             case TARGETING.Fastest:   return FindFastest(candidates);
             case TARGETING.Slowest:   return FindSlowest(candidates);
-            default:                  return FindFirst(candidates);
+            default:                  return FindBySharedTargeting(candidates);
         }
     }
 

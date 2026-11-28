@@ -124,7 +124,7 @@ public class Stargazer : Aura
             case TARGETING.Strongest: go = FindStrongest(Insect.allInsects); break;
             case TARGETING.Fastest:   go = FindFastest(Insect.allInsects);   break;
             case TARGETING.Slowest:   go = FindSlowest(Insect.allInsects);   break;
-            default:                  go = FindFirst(Insect.allInsects);    break;
+            default:                  go = FindBySharedTargeting(Insect.allInsects); break;
         }
         // the component is only looked up again when the pick changes
         if (!ReferenceEquals(go, _facingGo))

@@ -275,7 +275,7 @@ public class Snowdrop : Shooter
         TARGETING.Strongest => FindStrongest(pool),
         TARGETING.Fastest   => FindFastest(pool),
         TARGETING.Slowest   => FindSlowest(pool),
-        _                   => FindFirst(pool)
+        _                   => FindBySharedTargeting(pool)
     };
 
     // called by SnowdropProjectile/IceBeamProjectile right after their own direct-damage hit lands.
