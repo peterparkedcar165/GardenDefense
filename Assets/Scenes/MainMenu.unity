@@ -4773,6 +4773,9 @@ MonoBehaviour:
     waterPotLevel: 0
     seenTutorials: []
     seenInsects: []
+    seenPlants: []
+    seenGrowthPlants: []
+    seenPlantsVersion: 0
     skillPurchases: []
     plantExp: []
   selectedLevel: 0
