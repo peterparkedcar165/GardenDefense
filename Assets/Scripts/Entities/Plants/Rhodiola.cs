@@ -657,9 +657,8 @@ public class Rhodiola : Shooter
     {
         if (healed == null) return null;
         Vector2 from = healed.transform.position;
-        // from the healed one's eye (a plant's) or body to the other plant's body (Heights)
-        float fromZ = healed is Plant healedPlant ? healedPlant.EyeZ : LineOfSight.BodyAt(from);
-        bool fromHigh = healed is Plant highPlant ? highPlant.OnHighground : LineOfSight.GroundAt(from) > 0f;
+        // from the healed one's ground: a plant's own, an insect's where it stands
+        bool fromHigh = healed is Plant healedPlant ? healedPlant.OnHighground : LineOfSight.HighAt(from);
         Plant best = null;
         float bestShare = 1f;
         foreach (Plant plant in Plant.allPlants)
@@ -667,7 +666,7 @@ public class Rhodiola : Shooter
             if (plant == null || plant == this || ReferenceEquals(plant, healed) || !plant.IsAlive || plant.maxHealth <= 0f) continue;
             if (!Hurt(plant) || Vector2.Distance(from, plant.transform.position) > attackRange) continue;
             float share = HealthShare(plant);
-            if (share >= bestShare || !LineOfSight.Sees(from, fromZ, plant.transform.position, LineOfSight.BodyAt(plant.transform.position), fromHigh)) continue;
+            if (share >= bestShare || !LineOfSight.Sees(from, plant.transform.position, fromHigh)) continue;
             bestShare = share;
             best = plant;
         }

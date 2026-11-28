@@ -24,8 +24,9 @@ public class CliffBuilder : MonoBehaviour
     public Tilemap tops;
     public Tilemap faces;
     // off for a decoration tier of high ground (Tommy, 2026-11-28: HighgroundGround2 and up, made by Tools > Garden
-    // Defense > Add Highground Tier): its cliffs are drawn but lay no walls, so nothing in play changes
-    [Tooltip("lay the cliff walls in play (line of sight, insects); off for a decoration tier")]
+    // Defense > Add Highground Tier): its cliffs are drawn but lay no walls for insects; only line of sight reads it,
+    // its cliffs stopping a look from the high ground under them (Tommy, 2026-11-28)
+    [Tooltip("lay the cliff walls in play (line of sight from low ground, insects); off for a decoration tier, whose cliffs only stop a look from the high ground under them")]
     public bool buildEdges = true;
 
     // neighbour bits: 0 N, 1 NE, 2 E, 3 SE, 4 S, 5 SW, 6 W, 7 NW (y goes up)
@@ -234,26 +235,29 @@ public class CliffBuilder : MonoBehaviour
         LightMask.MarkDirty();
     }
 
-    // a raised cell for the line of sight grid (LightMask): its world corner and size, and its cliff top piece (null
-    // when it's raised all round), whose drawn outline is where the raised ground ends (Tommy, 2026-11-28: cliff edges
-    // rugged as drawn)
+    // a raised cell for the line of sight grid (LightMask): its world corner and size, its cliff top piece (null when
+    // it's raised all round), whose drawn outline is where the raised ground ends (Tommy, 2026-11-28: cliff edges
+    // rugged as drawn), and whether it's a decoration tier's (HighgroundGround2 and up), which stops a look from the
+    // high ground under it too (Tommy, 2026-11-28)
     public struct RaisedCell
     {
         public Vector2 corner;
         public float size;
         public Sprite top;
+        public bool upperTier;
     }
 
-    // every raised cell of a tier that lays walls in play (a decoration tier, buildEdges off, adds none)
+    // every raised cell of this tier in play: the level's high ground (once its walls are laid) or a decoration tier's
+    // (no walls; its cells stop a look from the high ground under them, LightMask)
     public void CollectRaised(List<RaisedCell> into)
     {
-        if (!Application.isPlaying || !buildEdges || _edges == null || tops == null || raisedMaps == null) return;
+        if (!Application.isPlaying || tops == null || raisedMaps == null || (buildEdges && _edges == null)) return;
         BoundsInt area = Area();
         float size = tops.layoutGrid != null ? tops.layoutGrid.cellSize.x : 1f;
         foreach (Vector3Int p in area.allPositionsWithin)
         {
             if (!Raised(p)) continue;
-            into.Add(new RaisedCell { corner = tops.CellToWorld(p), size = size, top = tops.GetSprite(p) });
+            into.Add(new RaisedCell { corner = tops.CellToWorld(p), size = size, top = tops.GetSprite(p), upperTier = !buildEdges });
         }
     }
 

@@ -74,8 +74,8 @@ public class SightShade : MonoBehaviour
         _version = -1;
     }
 
-    // a texel is red when it's inside the circle and a body standing there would be hidden from the middle (RayFan,
-    // with heights). false if nothing's hidden
+    // a texel is red when it's inside the circle and further out than its line gets (RayFan). false if nothing's
+    // hidden
     private bool Paint(RayFan fan, float range)
     {
         EnsureTables();

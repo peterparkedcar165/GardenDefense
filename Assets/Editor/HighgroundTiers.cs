@@ -8,8 +8,9 @@ using UnityEngine.Tilemaps;
 
 // decoration tiers of high ground (Tommy, 2026-11-28): each tier is its own raised map (HighgroundGround2, 3 and up)
 // with its own cliff maps (CliffFaces2, CliffTops2 ...) drawn over the tier below, so cliffs can stand on top of or
-// beside each other. a tier changes nothing in play: no grid manager reads its map and its CliffBuilder lays no walls
-// (buildEdges off). a cell on a higher tier counts as raised for every decoration tier under it, so a tier 3 hill on
+// beside each other. in play only line of sight reads a tier (Tommy, 2026-11-28: its cliffs stop a look from the
+// high ground under them): no grid manager reads its map and its CliffBuilder lays no walls (buildEdges off). a
+// cell on a higher tier counts as raised for every decoration tier under it, so a tier 3 hill on
 // a tier 2 plateau sits inside it; the level's own high ground (HighgroundGround) is left as it is.
 // sorting, on the cliffs' layer (Non-Colliders_Ground): the level's cliffs are faces 0 and tops 1, tier 2 is ground 2,
 // faces 3, tops 4, and each tier after sits 3 orders above the one before, all under the trees

@@ -1,53 +1,45 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 // the lines out from one middle across the sight grid (LightMask), one every half pixel (or every pixel) round its
-// reach, from an eye at a height (Tommy, 2026-11-28). a plant casts one and its targeting (CanSee, InSight) and the red
-// part of its range circle (SightShade) both read it, so they can't disagree. along each line it knows where a body
-// standing there (a plant or an insect, Heights.Body over its ground) is seen and where not. cast again when the
-// middle moves, its height changes, it needs to reach further, or the blockers change
+// reach (Tommy, 2026-11-28). a plant casts one and its targeting (CanSee, InSight) and the red part of its range circle
+// (SightShade) both read it, so they can't disagree. flat (Tommy, 2026-11-28: no heights): each line knows how far it
+// gets before something stops it, and everything past that is out of sight. cast again when the middle moves, its
+// ground changes, it needs to reach further, or the blockers change
 public sealed class RayFan
 {
     public Vector2 Origin { get; private set; }
-    // the eye's height over low ground (Heights), and whether it stands on high ground (nothing below stops it)
-    public float EyeZ { get; private set; }
+    // whether it stands on high ground, and the ground its lines start on (LightMask.LevelOf)
     public bool FromHigh { get; private set; }
+    public int Level { get; private set; }
     public float Reach { get; private set; }
     public int Version { get; private set; }
     public int Count { get; private set; }
-    // per line, where a body goes out of sight or comes back into it (seen at the middle), as distances from it; a
-    // line's own run starts at its index in _start
-    private readonly List<float> _flips = new List<float>();
-    private int[] _start = new int[1];
+    private float[] _clear = new float[0];
 
-    // whether this fan still answers for a middle, a height, its ground and a reach
-    public bool Fits(Vector2 origin, float eyeZ, bool fromHigh, float reach) =>
-        Version == LightMask.Version && origin == Origin && Mathf.Abs(eyeZ - EyeZ) < 1e-4f && fromHigh == FromHigh && reach <= Reach;
+    // whether this fan still answers for a middle, its ground and a reach
+    public bool Fits(Vector2 origin, bool fromHigh, float reach) =>
+        Version == LightMask.Version && origin == Origin && fromHigh == FromHigh && reach <= Reach;
 
     // raysPerPixel 2: half a pixel apart at the reach (a plant's own sight); 1 for a quick preview
-    public static RayFan Cast(Vector2 origin, float eyeZ, bool fromHigh, float reach, RayFan reuse = null, float raysPerPixel = 2f)
+    public static RayFan Cast(Vector2 origin, bool fromHigh, float reach, RayFan reuse = null, float raysPerPixel = 2f)
     {
         RayFan fan = reuse ?? new RayFan();
         reach = Mathf.Max(0.25f, reach);
         int count = Mathf.Max(360, Mathf.CeilToInt(2f * Mathf.PI * reach * LightMask.PixelsPerUnit * raysPerPixel));
-        if (fan._start.Length != count + 1) fan._start = new int[count + 1];
-        fan._flips.Clear();
+        if (fan._clear.Length != count) fan._clear = new float[count];
         fan.Count = count;
         fan.Origin = origin;
-        fan.EyeZ = eyeZ;
         fan.FromHigh = fromHigh;
+        fan.Level = LightMask.LevelOf(origin, fromHigh);
         fan.Reach = reach;
         fan.Version = LightMask.Version;
         int skip = LightMask.OwnCell(origin);
-        float eyePx = eyeZ * LightMask.PixelsPerUnit;
         float step = 2f * Mathf.PI / count;
         for (int i = 0; i < count; i++)
         {
-            fan._start[i] = fan._flips.Count;
             float a = i * step;
-            LightMask.MarchFan(origin, new Vector2(Mathf.Cos(a), Mathf.Sin(a)), reach, eyePx, skip, fromHigh, fan._flips);
+            fan._clear[i] = LightMask.March(origin, new Vector2(Mathf.Cos(a), Mathf.Sin(a)), reach, skip, fan.Level);
         }
-        fan._start[count] = fan._flips.Count;
         return fan;
     }
 
@@ -62,33 +54,35 @@ public sealed class RayFan
     // the line nearest a turn (0 to 1 round from the right, counter clockwise)
     public int Index01(float turn) => Mathf.RoundToInt(turn * Count) % Count;
 
-    // is a body a distance along line i seen
-    public bool Seen(int i, float distance)
-    {
-        bool seen = true;
-        for (int k = _start[i]; k < _start[i + 1] && _flips[k] <= distance; k++) seen = !seen;
-        return seen;
-    }
+    // how far line i gets before something stops it (Reach when nothing does)
+    public float FirstHidden(int i) => _clear[i];
 
-    // how far line i goes before a body first goes out of sight (Reach when it never does), for the F8 readout
-    public float FirstHidden(int i) => _start[i] < _start[i + 1] ? _flips[_start[i]] : Reach;
+    // is a point a distance along line i in sight
+    public bool Seen(int i, float distance) => distance <= _clear[i] + 1e-4f;
 
-    // is a body standing at a point seen from the middle (a plant or an insect there, or the spot it'd stand on). past
-    // the reach the line to it is walked there and then
-    public bool Sees(Vector2 point)
+    // how far the line toward a point gets, walked there and then when the point is past the reach
+    public float Clear(Vector2 point)
     {
         Vector2 d = point - Origin;
         float dist = d.magnitude;
-        if (dist < 1e-4f) return true;
-        if (dist <= Reach) return Seen(Index(d), dist);
-        return LineOfSight.Sees(Origin, EyeZ, point, LineOfSight.BodyAt(point), FromHigh);
+        if (dist < 1e-4f) return 0f;
+        if (dist <= Reach) return _clear[Index(d)];
+        return LightMask.March(Origin, d / dist, dist, LightMask.OwnCell(Origin), Level);
     }
 
-    // how many lines hide a body somewhere short of a distance (the F8 readout)
+    // is a point in sight from the middle (a plant or an insect standing there, or the spot it'd stand on)
+    public bool Sees(Vector2 point)
+    {
+        float dist = Vector2.Distance(point, Origin);
+        if (dist < 1e-4f) return true;
+        return Clear(point) >= dist - 1e-4f;
+    }
+
+    // how many lines are stopped short of a distance (the F8 readout)
     public int HiddenWithin(float distance)
     {
         int n = 0;
-        for (int i = 0; i < Count; i++) if (FirstHidden(i) < Mathf.Min(distance, Reach)) n++;
+        for (int i = 0; i < Count; i++) if (_clear[i] < Mathf.Min(distance, Reach) - 1e-3f) n++;
         return n;
     }
 }

@@ -1,20 +1,19 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// the level's blockers at the art's own pixel size, with how high each stands (Tommy, 2026-11-28: "really perfectly
-// the very fine pixel", then heights): what stops a plant's line of sight stops its shots and its skill lines too,
-// from the same middle (RayFan, LineOfSight). it began as the light grid; light goes through everything now (Tommy,
-// 2026-11-28: round lights, no realism needed).
-// on it, per pixel, how high whatever stands there reaches (Heights): raised ground out to its drawn rugged edge
-// (CliffBuilder: a raised cell's top piece outline and rim tufts count, the bit outside the outline doesn't) stands
-// Cliff high; every sight blocking obstacle cell's solid art pixels (PixelMask) stand on their ground as high as the
-// obstacle: a boulder or bush Rock (half a taller picture), a forest cell a pine stands in Tree, while a forest cell
-// that only shows the tops of pines standing below it holds nothing (their branches are up in the air). gaps under
-// SealPixels * 2 across between obstacles are sealed (Tommy: narrow gaps blocked for both).
-// a straight line from an eye to a point is stopped where something reaches above it, except that from high ground
-// nothing standing on low ground stops it (Tommy, 2026-11-28: a plant on high ground sees and targets past the
-// obstacles below, unless those stand on high ground as well). a line from inside an obstacle's own cell (a lamp
-// tile) isn't stopped by that cell. rebuilt when an obstacle or cliff changes (Version)
+// the level's sight blockers at the art's own pixel size (Tommy, 2026-11-28: "really perfectly the very fine pixel"):
+// what stops a plant's line of sight stops its shots and its skill lines too, from the same middle (RayFan,
+// LineOfSight). it began as the light grid; light goes through everything now (Tommy, 2026-11-28: round lights).
+// flat, no heights (Tommy, 2026-11-28: "let's not do that height thing"): a pixel stops a line or it doesn't, by the
+// ground the line starts on.
+// from low ground: raised ground of every tier, out to its drawn rugged edge (CliffBuilder: a raised cell's top piece
+// outline and rim tufts count, the bit outside the outline doesn't), and every sight blocking obstacle standing on low
+// ground, by its drawn pixels (PixelMask; a LowCollider cell never blocks).
+// from high ground: the decoration tiers standing on it (HighgroundGround2 and up, out to their own drawn edges) and
+// every sight blocking obstacle standing on high ground. nothing on low ground stops it and it sees down past its own
+// cliffs. from a decoration tier's own ground only the obstacles on high ground stop it.
+// gaps under SealPixels * 2 across between obstacles are sealed (Tommy: narrow gaps blocked). a line from inside an
+// obstacle's own cell (a lamp tile) isn't stopped by that cell. rebuilt when an obstacle or cliff changes (Version)
 public static class LightMask
 {
     public const int PixelsPerUnit = 64;
@@ -22,16 +21,19 @@ public static class LightMask
     public const int SealPixels = 5;
     private const int MarginCells = 3;
 
+    // the ground a line starts on (LevelOf): low ground, high ground, or a decoration tier on high ground
+    public const int Low = 0, High = 1, UpperTier = 2;
+
     private static bool _dirty = true;
     private static int _version;
-    // goes up whenever the blockers change, so lights and sight know to look again
+    // goes up whenever the blockers change, so sight knows to look again
     public static int Version { get { Ensure(); return _version; } }
 
     private static Vector2 _origin;   // world corner of pixel (0, 0), on a cell corner
     private static int _w, _h;
     private static ushort[] _owner;   // the obstacle a blocking pixel belongs to (a sealed pixel: the nearest one's), 0 none
-    private static ushort[] _top;     // how high the pixel's blocker reaches over low ground, in pixels, 0 open low ground
-    private static bool[] _raised;    // raised ground out to its drawn edge
+    private static bool[] _raised;    // raised ground of any tier out to its drawn edge
+    private static bool[] _upper;     // a decoration tier's raised ground (HighgroundGround2 and up)
     private static readonly Dictionary<ObstacleZone, int> _ids = new Dictionary<ObstacleZone, int>();
     // per obstacle id, whether it stands on high ground (only those stop a look from high ground)
     private static readonly List<bool> _high = new List<bool> { false };
@@ -39,16 +41,13 @@ public static class LightMask
     // the sealing's working space, kept between builds
     private static int[] _sealDist, _sealBack, _sealNear;
 
-    private const float CliffPx = Heights.Cliff * PixelsPerUnit;
-    private const float BodyPx = Heights.Body * PixelsPerUnit;
-
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
     {
         _dirty = true;
         _owner = null;
-        _top = null;
         _raised = null;
+        _upper = null;
         _sealDist = _sealBack = _sealNear = null;
         _ids.Clear();
         _high.Clear();
@@ -81,7 +80,7 @@ public static class LightMask
             if (!any) { min = max = p; any = true; }
             else { min = Vector2.Min(min, p); max = Vector2.Max(max, p); }
         }
-        if (!any) { _w = _h = 0; _owner = null; _top = null; _raised = null; _highOf = new[] { false }; return; }
+        if (!any) { _w = _h = 0; _owner = null; _raised = null; _upper = null; _highOf = new[] { false }; return; }
         // tiles stand on cell middles, so a cell corner is half a cell off
         _origin = min - new Vector2(0.5f + MarginCells, 0.5f + MarginCells);
         int w = Mathf.CeilToInt((max.x - min.x + 1f + 2 * MarginCells) * PixelsPerUnit);
@@ -90,30 +89,26 @@ public static class LightMask
         {
             _w = w; _h = h;
             _owner = new ushort[w * h];
-            _top = new ushort[w * h];
             _raised = new bool[w * h];
+            _upper = new bool[w * h];
         }
         else
         {
             System.Array.Clear(_owner, 0, _owner.Length);
-            System.Array.Clear(_top, 0, _top.Length);
             System.Array.Clear(_raised, 0, _raised.Length);
+            System.Array.Clear(_upper, 0, _upper.Length);
         }
 
         int next = 1;
         foreach (ObstacleZone zone in Object.FindObjectsByType<ObstacleZone>(FindObjectsInactive.Exclude))
         {
             if (!zone.blocksSight || next >= ushort.MaxValue) continue;
-            // only the tops of pines standing below: nothing stands on this cell's ground
-            if (zone.forest && !zone.pineStandsHere) continue;
             int id = next++;
             _ids[zone] = id;
             Tile tile = zone.transform.parent != null ? zone.transform.parent.GetComponent<Tile>() : null;
-            bool high = tile != null && tile.isHighground;
-            _high.Add(high);
-            float ground = high ? Heights.Cliff : 0f;
-            if (zone.art != null) PaintArt(zone, id, ground + Stands(zone));
-            else PaintCollider(zone, id, ground + Heights.Rock);
+            _high.Add(tile != null && tile.isHighground);
+            if (zone.art != null) PaintArt(zone, id);
+            else PaintCollider(zone, id);
         }
         _highOf = _high.ToArray();
         Seal();
@@ -124,31 +119,11 @@ public static class LightMask
         foreach (CliffBuilder.RaisedCell cell in cells) PaintRaised(cell);
     }
 
-    // how high an obstacle with art stands over its ground: a pine Tree, anything else half its tallest drawn column
-    // and at least Rock
-    private static float Stands(ObstacleZone zone)
-    {
-        if (zone.forest) return Heights.Tree;
-        PixelMask.Shape s = zone.art;
-        int tallest = 0;
-        for (int x = 0; x < s.width; x++)
-        {
-            int column = 0;
-            for (int y = 0; y < s.height; y++) if (s.solid[y * s.width + x]) column++;
-            if (column > tallest) tallest = column;
-        }
-        float drawn = tallest / s.pixelsPerUnit * Mathf.Abs(zone.artMatrix.m11);
-        return Mathf.Max(Heights.Rock, drawn * 0.5f);
-    }
-
-    private static ushort Px(float tiles) => (ushort)Mathf.Clamp(Mathf.RoundToInt(tiles * PixelsPerUnit), 1, ushort.MaxValue);
-
     // an obstacle's solid pixels where the tilemap draws them: the cell's middle, through the tile's own matrix (as
     // Tile.ShapeObstacle); a sprite drawn at another pixel size covers each of our pixels whose middle it covers
-    private static void PaintArt(ObstacleZone zone, int id, float top)
+    private static void PaintArt(ObstacleZone zone, int id)
     {
         PixelMask.Shape s = zone.art;
-        ushort topPx = Px(top);
         Matrix4x4 toWorld = Matrix4x4.Translate(zone.transform.position) * zone.artMatrix;
         int sub = Mathf.Max(1, Mathf.CeilToInt(PixelsPerUnit / s.pixelsPerUnit));
         for (int y = 0; y < s.height; y++)
@@ -161,33 +136,26 @@ public static class LightMask
                         Vector2 local = new Vector2((x + (sx + 0.5f) / sub - s.pivot.x) / s.pixelsPerUnit, (y + (sy + 0.5f) / sub - s.pivot.y) / s.pixelsPerUnit);
                         Vector2 world = toWorld.MultiplyPoint3x4(local);
                         int px = PixelX(world.x), py = PixelY(world.y);
-                        if (Inside(px, py)) Mark(py * _w + px, id, topPx);
+                        if (Inside(px, py)) _owner[py * _w + px] = (ushort)id;
                     }
             }
     }
 
     // an obstacle without art (no tile sprite found): the pixels inside its collider
-    private static void PaintCollider(ObstacleZone zone, int id, float top)
+    private static void PaintCollider(ObstacleZone zone, int id)
     {
         if (!zone.TryGetComponent(out Collider2D col) || !col.enabled) return;
-        ushort topPx = Px(top);
         Bounds b = col.bounds;
         int x0 = PixelX(b.min.x), x1 = PixelX(b.max.x), y0 = PixelY(b.min.y), y1 = PixelY(b.max.y);
         for (int y = y0; y <= y1; y++)
             for (int x = x0; x <= x1; x++)
-                if (Inside(x, y) && col.OverlapPoint(PixelCentre(x, y))) Mark(y * _w + x, id, topPx);
-    }
-
-    private static void Mark(int i, int id, ushort top)
-    {
-        _owner[i] = (ushort)id;
-        if (top > _top[i]) _top[i] = top;
+                if (Inside(x, y) && col.OverlapPoint(PixelCentre(x, y))) _owner[y * _w + x] = (ushort)id;
     }
 
     // closes gaps narrower than twice SealPixels between obstacles (a morphological closing: grow every obstacle by
     // SealPixels, then shrink the result back by as much, so outer edges stay where they're drawn and only narrow
-    // gaps and notches fill). distances are 3 4 chamfer, in thirds of a pixel. a filled pixel takes the nearest
-    // obstacle's pixel, whose it is and how high, so a lamp's own cell still knows whose it is
+    // gaps and notches fill). distances are 3 4 chamfer, in thirds of a pixel. a filled pixel belongs to the nearest
+    // obstacle, so it stands on that one's ground and a lamp's own cell still knows whose it is
     private static void Seal()
     {
         int n = _w * _h;
@@ -212,7 +180,6 @@ public static class LightMask
         {
             if (_owner[i] != 0 || back[i] <= limit || dist[i] > limit || near[i] < 0) continue;
             _owner[i] = _owner[near[i]];
-            _top[i] = _top[near[i]];
         }
     }
 
@@ -264,13 +231,13 @@ public static class LightMask
         }
     }
 
-    // a raised cell out to its drawn edge: the whole cell, less the part of its cliff top piece outside the outline
+    // a raised cell out to its drawn edge: the whole cell, less the part of its cliff top piece outside the outline. a
+    // decoration tier's cell is upper ground as well
     private static void PaintRaised(CliffBuilder.RaisedCell cell)
     {
         int x0 = Mathf.RoundToInt((cell.corner.x - _origin.x) * PixelsPerUnit);
         int y0 = Mathf.RoundToInt((cell.corner.y - _origin.y) * PixelsPerUnit);
         int size = Mathf.Max(1, Mathf.RoundToInt(cell.size * PixelsPerUnit));
-        ushort cliff = Px(Heights.Cliff);
         PixelMask.Edge edge = PixelMask.CliffEdge(cell.top);
         for (int y = 0; y < size; y++)
             for (int x = 0; x < size; x++)
@@ -280,7 +247,7 @@ public static class LightMask
                 if (!Inside(px, py)) continue;
                 int i = py * _w + px;
                 _raised[i] = true;
-                if (cliff > _top[i]) _top[i] = cliff;
+                if (cell.upperTier) _upper[i] = true;
             }
     }
 
@@ -289,16 +256,27 @@ public static class LightMask
     private static bool Inside(int x, int y) => x >= 0 && y >= 0 && x < _w && y < _h;
     private static Vector2 PixelCentre(int x, int y) => _origin + new Vector2((x + 0.5f) / PixelsPerUnit, (y + 0.5f) / PixelsPerUnit);
 
-    // the ground's height at a point: Heights.Cliff on raised ground (out to its drawn edge), 0 below
-    public static float LevelAt(Vector2 world)
+    // whether a point is up on raised ground (out to its drawn edge)
+    public static bool HighAt(Vector2 world)
     {
         Ensure();
-        if (_raised == null) return 0f;
+        if (_raised == null) return false;
         int x = PixelX(world.x), y = PixelY(world.y);
-        return Inside(x, y) && _raised[y * _w + x] ? Heights.Cliff : 0f;
+        return Inside(x, y) && _raised[y * _w + x];
     }
 
-    // the obstacle whose cell a light or a look starts in (a lamp tile), which doesn't stop it
+    // the ground a line from a point starts on: Low, or for something standing on high ground High, or UpperTier when
+    // it stands on a decoration tier there
+    public static int LevelOf(Vector2 world, bool high)
+    {
+        if (!high) return Low;
+        Ensure();
+        if (_upper == null) return High;
+        int x = PixelX(world.x), y = PixelY(world.y);
+        return Inside(x, y) && _upper[y * _w + x] ? UpperTier : High;
+    }
+
+    // the obstacle whose cell a look starts in (a lamp tile), which doesn't stop it
     public static int OwnCell(Vector2 world)
     {
         Ensure();
@@ -308,29 +286,27 @@ public static class LightMask
         return zone != null && _ids.TryGetValue(zone, out int id) ? id : 0;
     }
 
-    // how high a pixel's blocker reaches, in pixels: the ground alone for the cell a line started in, and from high ground
-    // for anything standing on low ground; nothing off the grid
-    private static float TopAt(int x, int y, int skip, bool fromHigh)
+    // does a pixel stop a line starting on this ground (level), the obstacle skip aside
+    private static bool Stops(int x, int y, int skip, int level)
     {
-        if ((uint)x >= (uint)_w || (uint)y >= (uint)_h) return 0f;
+        if ((uint)x >= (uint)_w || (uint)y >= (uint)_h) return false;
         int i = y * _w + x;
         int id = _owner[i];
-        if (id != 0 && (id == skip || (fromHigh && !_highOf[id]))) return _raised[i] ? CliffPx : 0f;
-        return _top[i];
+        bool obstacle = id != 0 && id != skip;
+        switch (level)
+        {
+            case Low: return _raised[i] || (obstacle && !_highOf[id]);
+            case High: return _upper[i] || (obstacle && _highOf[id]);
+            default: return obstacle && _highOf[id];
+        }
     }
 
-    // one line of a fan (RayFan): from origin along dir (normalised) out to maxDistance, from an eye eyePx pixels over
-    // low ground (fromHigh: standing on high ground). it notes where a body standing along it (Heights.Body over its
-    // ground) goes out of sight or comes back into it, as distances from origin, starting seen. a body is seen when the
-    // line to it rises more steeply than the line to the top of everything before it (the steepest so far). a line
-    // through a pixel corner is stopped only as high as the lower pixel beside it
-    internal static void MarchFan(Vector2 origin, Vector2 dir, float maxDistance, float eyePx, int skip, bool fromHigh, List<float> body)
+    // how far a straight line from origin along dir (normalised) gets before a pixel stops it, out to maxDistance (all
+    // of it when nothing does). a line through a pixel corner is stopped only when both pixels beside it stop it
+    public static float March(Vector2 origin, Vector2 dir, float maxDistance, int skip, int level)
     {
         Ensure();
-        if (_top == null) return;
-        ushort[] top = _top, owner = _owner;
-        bool[] raised = _raised, highOf = _highOf;
-        int w = _w, h = _h;
+        if (_owner == null || maxDistance <= 0f) return maxDistance;
         float px = (origin.x - _origin.x) * PixelsPerUnit, py = (origin.y - _origin.y) * PixelsPerUnit;
         float max = maxDistance * PixelsPerUnit;
         int x = Mathf.FloorToInt(px), y = Mathf.FloorToInt(py);
@@ -340,89 +316,6 @@ public static class LightMask
         float tDeltaY = ay > 1e-6f ? 1f / ay : float.MaxValue;
         float tMaxX = ax > 1e-6f ? (stepX > 0 ? x + 1 - px : px - x) / ax : float.MaxValue;
         float tMaxY = ay > 1e-6f ? (stepY > 0 ? y + 1 - py : py - y) / ay : float.MaxValue;
-        // the highest a body stands: up on a cliff
-        float highest = CliffPx + BodyPx - eyePx;
-        float steepest = float.NegativeInfinity;
-        bool seen = true;
-        const float Near = 1e-3f;
-        while (true)
-        {
-            float tIn;
-            float gap = tMaxX - tMaxY;
-            if (gap < 1e-4f && gap > -1e-4f)
-            {
-                // through a corner: what stands beside it stops the line only as high as the lower of the two
-                tIn = tMaxX;
-                if (tIn > max) break;
-                float at = Mathf.Max(tIn, Near);
-                float side = Mathf.Min(TopAt(x + stepX, y, skip, fromHigh), TopAt(x, y + stepY, skip, fromHigh));
-                if (side > 0f) steepest = Mathf.Max(steepest, (side - eyePx) / at);
-                x += stepX; y += stepY;
-                tMaxX += tDeltaX; tMaxY += tDeltaY;
-            }
-            else if (gap < 0f)
-            {
-                tIn = tMaxX;
-                if (tIn > max) break;
-                x += stepX;
-                tMaxX += tDeltaX;
-            }
-            else
-            {
-                tIn = tMaxY;
-                if (tIn > max) break;
-                y += stepY;
-                tMaxY += tDeltaY;
-            }
-            if ((uint)x >= (uint)w || (uint)y >= (uint)h) break;
-            int i = y * w + x;
-            float tOut = Mathf.Max(Mathf.Min(tMaxX, tMaxY), Near);
-            float mid = Mathf.Max(0.5f * (tIn + tOut), Near);
-
-            // a body standing here, seen past everything before it
-            float level = raised[i] ? CliffPx : 0f;
-            bool b = (level + BodyPx - eyePx) / mid > steepest;
-            if (b != seen) { seen = b; body.Add(tIn / PixelsPerUnit); }
-
-            // and how high what's here stands, for what lies past it: the slope to its top, at its near side when it
-            // reaches over the eye, at its far side when it stays under
-            int id = owner[i];
-            float stands = id != 0 && (id == skip || (fromHigh && !highOf[id])) ? level : top[i];
-            if (stands > 0f)
-            {
-                float s = (stands - eyePx) / (stands >= eyePx ? Mathf.Max(tIn, Near) : tOut);
-                if (s > steepest) steepest = s;
-            }
-
-            // nothing further on can be seen any more: the rest stays hidden
-            if (steepest >= 0f && steepest * tOut >= highest)
-            {
-                if (seen) body.Add(tOut / PixelsPerUnit);
-                break;
-            }
-        }
-    }
-
-    // how far a straight line gets from a (za tiles over low ground) toward b (zb), before something stands above it:
-    // the whole way when nothing does. fromHigh: the line is a look (or a shot) from high ground, which nothing standing
-    // on low ground stops. a line through a pixel corner is stopped only when both pixels beside it are
-    public static float Clear(Vector2 a, float za, Vector2 b, float zb, int skip, bool fromHigh)
-    {
-        Ensure();
-        Vector2 d = b - a;
-        float dist = d.magnitude;
-        if (_top == null || dist < 1e-5f) return dist;
-        Vector2 dir = d / dist;
-        float px = (a.x - _origin.x) * PixelsPerUnit, py = (a.y - _origin.y) * PixelsPerUnit;
-        float max = dist * PixelsPerUnit;
-        float zFrom = za * PixelsPerUnit, rise = (zb - za) * PixelsPerUnit / max;
-        int x = Mathf.FloorToInt(px), y = Mathf.FloorToInt(py);
-        int stepX = dir.x > 0f ? 1 : -1, stepY = dir.y > 0f ? 1 : -1;
-        float ax = Mathf.Abs(dir.x), ay = Mathf.Abs(dir.y);
-        float tDeltaX = ax > 1e-6f ? 1f / ax : float.MaxValue;
-        float tDeltaY = ay > 1e-6f ? 1f / ay : float.MaxValue;
-        float tMaxX = ax > 1e-6f ? (stepX > 0 ? x + 1 - px : px - x) / ax : float.MaxValue;
-        float tMaxY = ay > 1e-6f ? (stepY > 0 ? y + 1 - py : py - y) / ay : float.MaxValue;
         while (true)
         {
             float tIn;
@@ -431,8 +324,7 @@ public static class LightMask
             {
                 tIn = tMaxX;
                 if (tIn > max) break;
-                float hAt = zFrom + rise * tIn;
-                if (TopAt(x + stepX, y, skip, fromHigh) > hAt && TopAt(x, y + stepY, skip, fromHigh) > hAt) return tIn / PixelsPerUnit;
+                if (Stops(x + stepX, y, skip, level) && Stops(x, y + stepY, skip, level)) return tIn / PixelsPerUnit;
                 x += stepX; y += stepY;
                 tMaxX += tDeltaX; tMaxY += tDeltaY;
             }
@@ -455,22 +347,28 @@ public static class LightMask
                 if (x < -1 || y < -1 || x > _w || y > _h) break;
                 continue;
             }
-            float tOut = Mathf.Min(Mathf.Min(tMaxX, tMaxY), max);
-            // the line's lowest over this pixel
-            float low = Mathf.Min(zFrom + rise * tIn, zFrom + rise * tOut);
-            if (TopAt(x, y, skip, fromHigh) > low) return tIn / PixelsPerUnit;
+            if (Stops(x, y, skip, level)) return tIn / PixelsPerUnit;
         }
-        return dist;
+        return maxDistance;
     }
 
-    // whether a straight line from a (za) to b (zb) runs into something, and where (on the ground under it)
-    public static bool Blocked(Vector2 a, float za, Vector2 b, float zb, bool fromHigh, out Vector2 at)
+    // how far the straight line from a toward b gets before something stops it (the whole way when nothing does)
+    public static float Clear(Vector2 a, Vector2 b, int skip, int level)
+    {
+        Vector2 d = b - a;
+        float dist = d.magnitude;
+        if (dist < 1e-5f) return dist;
+        return March(a, d / dist, dist, skip, level);
+    }
+
+    // whether a straight line from a to b, starting on this ground (level), runs into something, and where
+    public static bool Blocked(Vector2 a, Vector2 b, int level, out Vector2 at)
     {
         at = b;
         Vector2 d = b - a;
         float dist = d.magnitude;
         if (dist < 1e-5f) return false;
-        float clear = Clear(a, za, b, zb, OwnCell(a), fromHigh);
+        float clear = Clear(a, b, OwnCell(a), level);
         if (clear >= dist - 1e-5f) return false;
         at = a + d / dist * clear;
         return true;
@@ -486,7 +384,7 @@ public static class LightMask
         if (!Inside(x, y)) return "outside the sight grid";
         int i = y * _w + x;
         int id = _owner[i];
-        return $"grid {_w}x{_h} px, version {_version}; here: obstacle {id}{(id != 0 && _highOf[id] ? " (on high ground)" : "")}, stands {_top[i] / (float)PixelsPerUnit:F2} high, raised ground {_raised[i]}";
+        return $"grid {_w}x{_h} px, version {_version}; here: obstacle {id}{(id != 0 && _highOf[id] ? " (on high ground)" : "")}, raised ground {_raised[i]}, decoration tier {_upper[i]}";
     }
 #endif
 }

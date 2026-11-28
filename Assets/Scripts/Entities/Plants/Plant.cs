@@ -2072,14 +2072,13 @@ public abstract class Plant : Entity, IAttackable
 
     // ---------- line of sight (Tommy, 2026-11-27) ----------
     // a plant that needs a clear line (straight and homing shooters, Stargazer, Kelp, Rhodiola: NeedsLineOfSight)
-    // can't target an insect or an ally it can't see. since 2026-11-28 with heights (Heights, LineOfSight): its eye sits
-    // Heights.Eye over its ground and it sees a body (Heights.Body over its ground, a flyer as high as it flies) when the
-    // straight line to it clears everything standing between them. so from low ground a boulder, bush or forest hides
-    // what's behind it and the ground up on a cliff stays hidden, while a body near the top of a cliff shows over the
-    // edge; from high ground nothing standing on low ground blocks it (Tommy, 2026-11-28: it sees and targets past the
-    // obstacles below, forests too), only what stands up on the high ground with it. a ground target is read from its own lines (RayFan, on the
-    // sight grid, LightMask). the part of its range it can't see shows red on its range circle (SightShade). its light
-    // is another matter: round, through everything (Tommy, 2026-11-28)
+    // can't target an insect or an ally it can't see. flat, no heights (Tommy, 2026-11-28): from low ground the
+    // obstacles standing on low ground (by their drawn pixels; a LowCollider cell never blocks) and cliffs block the
+    // line; from high ground only the obstacles standing on high ground and the cliffs of the decoration tiers on it
+    // (HighgroundGround2 and up) do, so it sees down past its own cliffs and over everything on low ground. a flying
+    // insect is hidden only when the low part of the line to it is blocked (InSight). what it sees is its own lines
+    // (RayFan, on the sight grid, LightMask); the part of its range it can't see shows red on its range circle
+    // (SightShade). its light is another matter: round, through everything (Tommy, 2026-11-28)
     // melee plants need one too (Tommy, 2026-11-27: Acorn Knight, Bird of Paradise, Cactus)
     public virtual bool NeedsLineOfSight => IsMeleeAttacker;
 
@@ -2091,39 +2090,42 @@ public abstract class Plant : Entity, IAttackable
 
     public bool OnHighground => occupiedTile != null && occupiedTile.isHighground;
 
-    // where its eye sits over low ground: Heights.Eye over its own ground
-    public float EyeZ => Heights.EyeOver(OnHighground);
-
     // out past its range by a cell, in half cell steps so small range changes don't cast again
     private float FanReach => Mathf.Ceil((attackRange + 1f) * 2f) * 0.5f;
 
     private RayFan EnsureFan()
     {
         Vector2 here = transform.position;
-        float eye = EyeZ;
         float reach = FanReach;
         bool high = OnHighground;
-        if (_fan != null && _fan.Fits(here, eye, high, reach)) return _fan;
+        if (_fan != null && _fan.Fits(here, high, reach)) return _fan;
         if (_fan != null) reach = Mathf.Max(reach, _fan.Reach);
-        _fan = LineOfSight.Cast(here, eye, high, reach, _fan);
+        _fan = LineOfSight.Cast(here, high, reach, _fan);
         _sightVersion++;
         return _fan;
     }
 
-    // can this plant see a body standing at a point (an ally, or a ground insect)
+    // can this plant see a point on the ground (an ally, or a ground insect's spot)
     public bool CanSee(Vector3 point)
     {
         if (!NeedsLineOfSight) return true;
         return EnsureFan().Sees(point);
     }
 
-    // an insect: a ground one from its own lines (CanSee), a flying one by the straight line up to its body, the line
-    // its shots fly along (Projectile; Tommy, 2026-11-27: skip a flyer whose shot would crash first)
+    // a flying insect: the line to it rises from the plant to its body, the way a shot climbs to it (Projectile), so
+    // only its part lower than Projectile.FliesOverHeight can be blocked. hidden when the first blocker toward the
+    // spot under it comes before that height (Tommy, 2026-11-27: skip a flyer whose shot would crash first)
     public bool InSight(Insect insect)
     {
         if (!insect.isFlying) return CanSee(insect.transform.position);
         if (!NeedsLineOfSight) return true;
-        return LineOfSight.Sees(transform.position, EyeZ, insect.transform.position, LineOfSight.BodyOf(insect), OnHighground);
+        RayFan fan = EnsureFan();
+        Vector2 toward = (Vector2)insect.transform.position - fan.Origin;
+        float ground = toward.magnitude;
+        if (ground < 0.001f) return true;
+        float height = insect.GetAimPoint().y - insect.transform.position.y;
+        float lowPart = height > Projectile.FliesOverHeight ? ground * Projectile.FliesOverHeight / height : ground;
+        return fan.Clear(fan.Origin + toward / ground * lowPart) >= lowPart - 1e-4f;
     }
 
     // the red part of its range circle, kept up to date while the circle shows
@@ -2134,7 +2136,7 @@ public abstract class Plant : Entity, IAttackable
         // F8 on a selected plant: its line of sight readout in the console (LineOfSight.LogReadout)
         if (_isSelected && UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.f8Key.wasPressedThisFrame)
         {
-            LineOfSight.LogReadout($"{name} (needs line of sight: {NeedsLineOfSight})", transform.position, EyeZ, attackRange, NeedsLineOfSight ? EnsureFan() : null, occupiedTile);
+            LineOfSight.LogReadout($"{name} (needs line of sight: {NeedsLineOfSight})", transform.position, OnHighground, attackRange, NeedsLineOfSight ? EnsureFan() : null, occupiedTile);
             Debug.Log($"[LineOfSight] {name}: sight version {_sightVersion}; " + (_sightShade != null ? _sightShade.Describe() : "no red area made yet") +
                       $"; circleRadius '{(circleRadius != null ? circleRadius.name : "none")}' active {(circleRadius != null && circleRadius.gameObject.activeInHierarchy)}");
         }

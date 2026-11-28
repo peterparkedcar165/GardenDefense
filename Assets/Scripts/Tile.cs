@@ -207,17 +207,6 @@ public class Tile : MonoBehaviour
         LightMask.MarkDirty();
     }
 
-    // a pine forest cell (GridTilemaps.ShapeObstacle): whether a pine stands in it, which decides whether it stops line of
-    // sight (LightMask). its box still stops insects either way
-    public void MarkForest(bool pineStandsHere)
-    {
-        ObstacleZone zone = GetComponentInChildren<ObstacleZone>();
-        if (zone == null) return;
-        zone.forest = true;
-        zone.pineStandsHere = pineStandsHere;
-        LightMask.MarkDirty();
-    }
-
     // the cells whose sight and push shape is their art's outline: boulders (the short LowCollider ones too) and bushes
     private static bool OutlinedObstacle(Sprite sprite)
     {

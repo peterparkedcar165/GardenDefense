@@ -1,75 +1,45 @@
 using UnityEngine;
 
 // what a plant that needs a clear line can see (Tommy, 2026-11-27), and where shots and skill lines stop. it walks a
-// pixel grid of the blockers (LightMask) from the plant's middle (RayFan). since 2026-11-28 everything has a height
-// (Heights): a plant's eye sits Heights.Eye over its ground and looks at bodies (Heights.Body over theirs, a flyer as
-// high as it flies), and a straight line between them is stopped only by what stands above it there: from low ground a
-// boulder, bush or forest hides what's behind it and the ground up on a cliff stays out of sight (a body standing near
-// the top of one shows over the edge); from high ground nothing standing on low ground blocks it (Tommy, 2026-11-28: it
-// sees and targets past the obstacles below, forests too, unless they stand on high ground as well). a LowCollider
-// cell never blocks. shots fly along the same line, skill lines
-// level at the plant's eye height. light doesn't use any of it: lights are round and go through everything (Tommy,
-// 2026-11-28). insects still bump into the physics shapes (Tile.ShapeObstacle, CliffBuilder's edges)
+// pixel grid of the blockers (LightMask) from the plant's middle (RayFan). flat, no heights (Tommy, 2026-11-28: "let's
+// not do that height thing"): from low ground the obstacles standing on low ground (by their drawn pixels; a
+// LowCollider cell never blocks) and cliffs stop a line; from high ground only the obstacles standing on high ground
+// and the cliffs of the decoration tiers on it (HighgroundGround2 and up) do, so it sees down past its own cliffs and
+// over everything on low ground. a flying insect is hidden only when the low part of the line to it is blocked
+// (Plant.InSight; its shots climb over the rest, Projectile.FliesOverHeight). light doesn't use any of it: lights are
+// round and go through everything (Tommy, 2026-11-28). insects still bump into the physics shapes
+// (Tile.ShapeObstacle, CliffBuilder's edges)
 public static class LineOfSight
 {
     public const float MaxDistance = 40f;
 
     // the lines from a middle out to reach (a plant's own fan, or a placing preview's)
-    public static RayFan Cast(Vector2 origin, float eyeZ, bool fromHigh, float reach, RayFan reuse = null, float raysPerPixel = 2f) =>
-        RayFan.Cast(origin, eyeZ, fromHigh, reach, reuse, raysPerPixel);
+    public static RayFan Cast(Vector2 origin, bool fromHigh, float reach, RayFan reuse = null, float raysPerPixel = 2f) =>
+        RayFan.Cast(origin, fromHigh, reach, reuse, raysPerPixel);
 
-    // the ground's height at a point: Heights.Cliff up on a cliff, 0 below
-    public static float GroundAt(Vector2 p) => LightMask.LevelAt(p);
+    // whether a point is up on high ground (where an ember bounces off an insect from, say)
+    public static bool HighAt(Vector2 p) => LightMask.HighAt(p);
 
-    // a body standing at a point: what an eye sees of a plant or a ground insect there
-    public static float BodyAt(Vector2 p) => LightMask.LevelAt(p) + Heights.Body;
-
-    // an insect's body over low ground: a flyer's as high as its picture flies
-    public static float BodyOf(Insect insect)
-    {
-        Vector2 at = insect.transform.position;
-        float body = Heights.Body;
-        if (insect.isFlying) body = Mathf.Max(body, insect.GetAimPoint().y - insect.transform.position.y);
-        return LightMask.LevelAt(at) + body;
-    }
-
-    // is the straight line from a point at one height to a point at another clear. fromHigh: a look from high ground,
-    // which nothing standing on low ground stops
-    public static bool Sees(Vector2 from, float fromZ, Vector2 to, float toZ, bool fromHigh)
+    // is the straight line from one point to another clear. fromHigh: a look from high ground
+    public static bool Sees(Vector2 from, Vector2 to, bool fromHigh)
     {
         float dist = Vector2.Distance(from, to);
         if (dist < 1e-4f) return true;
-        return LightMask.Clear(from, fromZ, to, toZ, LightMask.OwnCell(from), fromHigh) >= dist - 1e-4f;
+        return LightMask.Clear(from, to, LightMask.OwnCell(from), LightMask.LevelOf(from, fromHigh)) >= dist - 1e-4f;
     }
 
-    // the height of the straight line from one point and height to another, over a point along it (a shot's, on its
-    // way along its plant's line of sight)
-    public static float HeightAlong(Vector2 from, float fromZ, Vector2 to, float toZ, Vector2 p)
-    {
-        float dist = Vector2.Distance(from, to);
-        if (dist < 1e-4f) return toZ;
-        return Mathf.LerpUnclamped(fromZ, toZ, Vector2.Distance(from, p) / dist);
-    }
-
-    // whether a level step from a to b at a plant's eye height runs into something, and where (skill lines, a thrown
-    // shield). fromHigh: the plant stands on high ground
-    public static bool Blocked(Vector2 a, Vector2 b, bool fromHigh, out Vector2 at)
-    {
-        float eye = Heights.EyeOver(fromHigh);
-        return LightMask.Blocked(a, eye, b, eye, fromHigh, out at);
-    }
-
-    // whether a step from a (za over low ground) to b (zb) runs into something, and where (a shot along its line).
-    // fromHigh: shot from high ground, which nothing standing on low ground stops
-    public static bool Blocked(Vector2 a, float za, Vector2 b, float zb, bool fromHigh, out Vector2 at) => LightMask.Blocked(a, za, b, zb, fromHigh, out at);
+    // whether a step from a to b runs into something, and where (a shot, a skill line, a thrown shield). fromHigh: it
+    // comes from high ground
+    public static bool Blocked(Vector2 a, Vector2 b, bool fromHigh, out Vector2 at) =>
+        LightMask.Blocked(a, b, LightMask.LevelOf(a, fromHigh), out at);
 
 #if UNITY_EDITOR
     // F8 readout (editor only; Plant for a selected plant, CursorIcon while placing one): what the lines from origin
     // meet, to find out why a plant sees past something it shouldn't (Tommy, 2026-11-27, Level 5)
-    public static void LogReadout(string who, Vector2 origin, float eyeZ, float range, RayFan fan, Tile tile)
+    public static void LogReadout(string who, Vector2 origin, bool fromHigh, float range, RayFan fan, Tile tile)
     {
         var sb = new System.Text.StringBuilder();
-        sb.AppendLine($"[LineOfSight] {who} at ({origin.x:F3}, {origin.y:F3}), range {range:F2}, eye {eyeZ:F2} over low ground");
+        sb.AppendLine($"[LineOfSight] {who} at ({origin.x:F3}, {origin.y:F3}), range {range:F2}, from high ground: {fromHigh}");
         if (tile != null)
             sb.AppendLine($"  tile '{tile.name}' at ({tile.transform.position.x:F3}, {tile.transform.position.y:F3}): type {tile.tileType}, isHighground {tile.isHighground}");
         else sb.AppendLine("  no tile");
@@ -77,16 +47,16 @@ public static class LineOfSight
         if (fan == null) sb.AppendLine("  no lines cast (it sees everything)");
         else
         {
-            sb.AppendLine($"  {fan.Count} lines out to {fan.Reach:F2} from eye {fan.EyeZ:F2}, cast for version {fan.Version}; lines hiding a body inside the range: {fan.HiddenWithin(range)}");
+            sb.AppendLine($"  {fan.Count} lines out to {fan.Reach:F2}, ground level {fan.Level}, cast for version {fan.Version}; lines stopped inside the range: {fan.HiddenWithin(range)}");
             float limit = Mathf.Min(range, fan.Reach);
             for (int k = 0; k < 8; k++)
             {
                 float a = k * Mathf.PI / 4f;
                 Vector2 dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
-                float seen = fan.FirstHidden(fan.Index(dir));
-                Vector2 end = origin + dir * seen;
-                sb.AppendLine($"  line at {k * 45} degrees: bodies seen for {seen:F2}" +
-                              (seen < limit - 1e-3f ? $", first hidden at ({end.x:F2}, {end.y:F2}): {LightMask.Describe(end + dir * 0.01f)}" : ""));
+                float clear = fan.FirstHidden(fan.Index(dir));
+                Vector2 end = origin + dir * clear;
+                sb.AppendLine($"  line at {k * 45} degrees: clear for {clear:F2}" +
+                              (clear < limit - 1e-3f ? $", stopped at ({end.x:F2}, {end.y:F2}): {LightMask.Describe(end + dir * 0.01f)}" : ""));
             }
         }
         Debug.Log(sb.ToString());
