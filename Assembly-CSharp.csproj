@@ -229,6 +229,7 @@
     <Compile Include="Assets\Scripts\Entities\Projectiles\SunflowerProjectile.cs" />
     <Compile Include="Assets\Scripts\TextIndicators\TextIndicator.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\DashHomingProjectile.cs" />
+    <Compile Include="Assets\Scripts\Encyclopedia\EncyclopediaArt.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\DandelionData.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\ShieldThrowProjectile.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\FloralGlowProjectile.cs" />
@@ -282,6 +283,7 @@
     <Compile Include="Assets\Scripts\Mulch\WildMulchData.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\HardCC\Airborne.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Calendula.cs" />
+    <Compile Include="Assets\Scripts\Encyclopedia\EncyclopediaData.cs" />
     <Compile Include="Assets\Scripts\Mulch\WisdomLeafMulchEffect.cs" />
     <Compile Include="Assets\Scripts\ParticleRadiusFit.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\SlowEffect.cs" />
@@ -401,6 +403,7 @@
     <Compile Include="Assets\Scripts\Entities\Insects\JumpingSpider.cs" />
     <Compile Include="Assets\Scripts\Environment\SeaTile.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\WinterMothData.cs" />
+    <Compile Include="Assets\Scripts\Encyclopedia\EncyclopediaPointer.cs" />
     <Compile Include="Assets\Scripts\Mulch\BotanicalAlchemyMulchEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\AblazeEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Anemone.cs" />
@@ -421,7 +424,9 @@
     <Compile Include="Assets\Scripts\StatusEffect\MonsoonSurgeEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\RejuvenatingBurgeonEffect.cs" />
     <Compile Include="Assets\Scripts\Audio\SoundEffect.cs" />
+    <Compile Include="Assets\Scripts\Encyclopedia\EncyclopediaScreen.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\OleandicCurseEffect.cs" />
+    <Compile Include="Assets\Scripts\Encyclopedia\EncyclopediaLinkText.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\IlluminativeHasteEffect.cs" />
     <Compile Include="Assets\Scripts\Mulch\ScavengerMulchEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\CalendulasEmberEffect.cs" />
@@ -537,6 +542,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\HardCC\LevitatingEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\ElementalEffects\PrimerIconSet.cs" />
     <Compile Include="Assets\Scripts\Skills\CarrotFurrow.cs" />
+    <Compile Include="Assets\Scripts\Encyclopedia\EncyclopediaUI.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\BlindEffect.cs" />
     <Compile Include="Assets\Scripts\GameManager.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\RhodiolaReviveBeam.cs" />
