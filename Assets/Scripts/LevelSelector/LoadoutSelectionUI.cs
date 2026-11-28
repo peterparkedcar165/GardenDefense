@@ -1152,11 +1152,8 @@ public class LoadoutSelectionUI : MonoBehaviour
         PlantPreview.Texts texts = PlantPreview.For(data);
         if (tooltipName != null)
             tooltipName.text = !string.IsNullOrEmpty(texts.name) ? texts.name : data.displayName;
-        if (tooltipIcon != null)
-        {
-            tooltipIcon.sprite = data.icon;
-            PlantPortraitAnimator.ShowIdle(tooltipIcon, data);
-        }
+        // the still icon, no idle animation in the loadout (Tommy, 2026-11-28)
+        if (tooltipIcon != null) tooltipIcon.sprite = data.icon;
         if (tooltipDescription != null)
             tooltipDescription.text = texts.description ?? "";
         if (tooltipAttackTitle != null)

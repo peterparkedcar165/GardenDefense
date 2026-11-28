@@ -1,9 +1,9 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// a plant drawn alive on a UI Image that shows its icon (Tommy, 2026-11-28): its idle animation (the plant bar, the
-// loadout cards and tooltip, Plant Growth), or exactly what a placed plant shows right now, its frame and the way it
-// faces (the info panel's portrait). the frames keep the icon's pixel size and stand where the icon stands, lined up
+// a plant drawn alive on a UI Image that shows its icon (Tommy, 2026-11-28): its idle animation (the plant bar, Plant
+// Growth, the Encyclopedia; the loadout screen went back to still icons the same day), or exactly what a placed plant
+// shows right now, its frame and the way it faces (the info panel's portrait). the frames keep the icon's pixel size and stand where the icon stands, lined up
 // by their pivots the way the game draws them, so a plant drawn on a bigger canvas than its icon (the Acorn Knight's
 // 192 px frames round his 64 px icon) shows at the same size. the icon's own Image stays laid out as before but is
 // hidden behind the frames, lending them its colour and material (a darkened or greyed card stays so). a plant whose
@@ -14,7 +14,7 @@ public class PlantPortraitAnimator : MonoBehaviour
     private Image _icon;
     private Image _frame;
     // the idle: an Animator playing the plant's own controller on a switched off SpriteRenderer, on unscaled time so it
-    // moves on paused screens too (the loadout)
+    // moves on paused screens too
     private GameObject _player;
     private SpriteRenderer _playerRenderer;
     private RuntimeAnimatorController _controller;
