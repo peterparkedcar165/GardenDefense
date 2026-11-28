@@ -92,10 +92,18 @@ public class GameManager : MonoBehaviour
     // was open is ignored, and one released after a menu opened only lets the button back up
     private bool spaceHeld;
 
-    // the canvas outlives this manager, so a level left with space still down mustn't leave the
-    // button stuck pressed
+    // numpad plus or minus held down: the speed button shows pressed meanwhile
+    private bool speedKeyHeld;
+
+    // the canvas outlives this manager, so a level left with space (or a speed key) still down mustn't
+    // leave the button stuck pressed
     private void OnDisable()
     {
+        if (speedKeyHeld)
+        {
+            speedKeyHeld = false;
+            GameHUD.instance?.HoldSpeedButton(false);
+        }
         if (!spaceHeld) return;
         spaceHeld = false;
         GameHUD.instance?.HoldPauseButton(false);
@@ -119,6 +127,19 @@ public class GameManager : MonoBehaviour
             spaceHeld = false;
             GameHUD.instance?.HoldPauseButton(false);
             if (SpaceAllowed) TogglePause();
+        }
+
+        // numpad plus and minus make the game faster and slower (Tommy, 2026-11-28), the speed button looking
+        // pressed while either is held. only the numpad's own keys: the main keyboard's minus and equals stay
+        // the save cheats (SaveManager)
+        bool speedKeys = IsGameActive && SpaceAllowed;
+        if (speedKeys && Keyboard.current.numpadPlusKey.wasPressedThisFrame) FasterSpeed();
+        if (speedKeys && Keyboard.current.numpadMinusKey.wasPressedThisFrame) SlowerSpeed();
+        bool speedKeyDown = speedKeys && (Keyboard.current.numpadPlusKey.isPressed || Keyboard.current.numpadMinusKey.isPressed);
+        if (speedKeyDown != speedKeyHeld)
+        {
+            speedKeyHeld = speedKeyDown;
+            GameHUD.instance?.HoldSpeedButton(speedKeyDown);
         }
 
         // cheatcode m grants 99999 sun while in a level
@@ -174,17 +195,22 @@ public class GameManager : MonoBehaviour
         GameHUD.instance?.SetPauseButton(paused, HasStarted);
     }
 
-    public void ToggleSpeed()
-    {
-        speedIndex = (speedIndex + 1) % speeds.Length;
-        gameSpeed = speeds[speedIndex];
-        if (!paused && !gameOver) Time.timeScale = gameSpeed;
-        GameHUD.instance?.SetSpeedButton(gameSpeed);
-    }
+    // the game speeds the speed button and the numpad keys step through, slowest first (its tooltip lists them)
+    public System.Collections.Generic.IReadOnlyList<float> Speeds => speeds;
 
-    public void DecreaseSpeed()
+    // the speed button: a left click goes to the next speed, a right click (SpeedButtonRightClick) back, both
+    // wrapping round
+    public void ToggleSpeed() => SetSpeedIndex((speedIndex + 1) % speeds.Length);
+    public void DecreaseSpeed() => SetSpeedIndex((speedIndex - 1 + speeds.Length) % speeds.Length);
+
+    // numpad plus and minus: one speed faster or slower, stopping at the fastest and the slowest (a key that means
+    // faster never drops to the slowest)
+    public void FasterSpeed() => SetSpeedIndex(Mathf.Min(speedIndex + 1, speeds.Length - 1));
+    public void SlowerSpeed() => SetSpeedIndex(Mathf.Max(speedIndex - 1, 0));
+
+    private void SetSpeedIndex(int index)
     {
-        speedIndex = (speedIndex - 1 + speeds.Length) % speeds.Length;
+        speedIndex = index;
         gameSpeed = speeds[speedIndex];
         if (!paused && !gameOver) Time.timeScale = gameSpeed;
         GameHUD.instance?.SetSpeedButton(gameSpeed);

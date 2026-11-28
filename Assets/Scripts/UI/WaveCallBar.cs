@@ -11,6 +11,8 @@ using TMPro;
 // - while a skip is open the fill turns the start button's green, lighter under the pointer and
 //   darker while pressed; otherwise it keeps its blue and ignores the pointer, like a disabled button
 // - pressing drops the whole bar 2 art pixels and does nothing yet; letting go over it calls the wave
+// under the pointer the info panel's tooltip says which wave comes next and in how long, and what calling it
+// now gives: the sun and the skill cooldown it refunds (Tommy, 2026-11-28)
 // GameHUD attaches it at runtime to the bar holding the countdown fill
 public class WaveCallBar : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler, IPointerClickHandler
 {
@@ -59,13 +61,24 @@ public class WaveCallBar : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 
     private void OnDisable()
     {
+        if (hovered) PlantUpgradeUI.instance?.HideTooltip();
         hovered = pressed = false;
         if (rect != null) rect.anchoredPosition = restPosition;
         if (fill != null) fill.color = fillIdle;
     }
 
-    public void OnPointerEnter(PointerEventData eventData) => hovered = true;
-    public void OnPointerExit(PointerEventData eventData) { hovered = false; pressed = false; }
+    public void OnPointerEnter(PointerEventData eventData)
+    {
+        hovered = true;
+        ShowTip();
+    }
+
+    public void OnPointerExit(PointerEventData eventData)
+    {
+        hovered = false;
+        pressed = false;
+        PlantUpgradeUI.instance?.HideTooltip();
+    }
 
     public void OnPointerDown(PointerEventData eventData)
     {
@@ -87,8 +100,98 @@ public class WaveCallBar : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             GameManager.instance.PlaySound(GameManager.instance.buttonClick);
     }
 
+    // the tooltip
+    // what it shows, made again only when one of its numbers changes (at most once a game second): the
+    // seconds as the bar counts them (rounded up), the cooldown in half seconds (rounded down)
+    private enum TipPhase { None, BeforeStart, NextWave, FinalWave }
+    private (TipPhase phase, int wave, int max, int seconds, int sun, int cutHalves, int opensIn, bool ready) tipShown;
+    private string tipTitle, tipFooter;
+    private string[] tipSections = new string[0];
+
+    private const string SunWord = "<color=yellow><b>Sun</b></color>";
+
+    private static string Good(string s) => $"<color=green><b>{s}</b></color>";
+
+    // what each second skipped is worth (ProceduralLevel.SecondsPerSun and SecondsPerCooldownSecond)
+    private static string RateLine()
+    {
+        float sun = ProceduralLevel.SecondsPerSun, cooldown = ProceduralLevel.SecondsPerCooldownSecond;
+        return Mathf.Approximately(sun, cooldown)
+            ? $"1 Sun and 1s of cooldown for every {sun:0.#}s skipped"
+            : $"1 Sun for every {sun:0.#}s skipped, 1s of cooldown for every {cooldown:0.#}s";
+    }
+
+    private void ShowTip()
+    {
+        PlantUpgradeUI ui = PlantUpgradeUI.instance;
+        ProceduralLevel level = ProceduralLevel.Instance;
+        GameManager gm = GameManager.instance;
+        if (ui == null || level == null || gm == null) return;
+
+        var now = (phase: TipPhase.None, wave: level.CurrentWave, max: level.MaxWaves, seconds: 0, sun: 0, cutHalves: 0, opensIn: 0, ready: false);
+        if (!gm.HasStarted) now.phase = TipPhase.BeforeStart;
+        else if (level.HasNextWave)
+        {
+            now.phase = TipPhase.NextWave;
+            now.wave = level.NextWaveNumber;
+            now.seconds = Mathf.CeilToInt(level.SecondsSkipped);
+            now.sun = level.CallSunReward;
+            now.cutHalves = Mathf.FloorToInt(level.CallCooldownCut * 2f);
+            now.ready = level.CanCallNextWave;
+            now.opensIn = now.ready ? 0 : Mathf.CeilToInt(level.SecondsToHalfTime);
+        }
+        else if (level.CurrentWave >= level.MaxWaves && level.MaxWaves > 0)
+        {
+            now.phase = TipPhase.FinalWave;
+            float lastSpawn = GameHUD.instance != null ? GameHUD.instance.NextWaveCountdown : 0f;
+            now.seconds = float.IsInfinity(lastSpawn) || lastSpawn <= 0f ? 0 : Mathf.CeilToInt(lastSpawn);
+        }
+        if (now.phase == TipPhase.None) { ui.HideTooltip(); return; }
+
+        if (now != tipShown || tipTitle == null)
+        {
+            tipShown = now;
+            BuildTip(now.phase, now.wave, now.max, now.seconds, now.sun, now.cutHalves * 0.5f, now.opensIn, now.ready);
+        }
+        ui.ShowSectionedTooltip(tipTitle, tipSections, tipFooter);
+    }
+
+    private void BuildTip(TipPhase phase, int wave, int max, int seconds, int sun, float cut, int opensIn, bool ready)
+    {
+        switch (phase)
+        {
+            case TipPhase.BeforeStart:
+                tipTitle = "Next Wave";
+                tipSections = new[] { $"Wave <b>1</b> of {max} begins when you press Start." };
+                tipFooter = null;
+                break;
+            case TipPhase.NextWave:
+                tipTitle = "Next Wave";
+                tipSections = new[]
+                {
+                    $"Wave <b>{wave}</b> of {max} comes in <b>{seconds}s</b>.",
+                    $"Calling it now gives {Good(sun.ToString())} {SunWord} and refunds {Good(cut.ToString("0.#") + "s")} " +
+                    $"of every plant's Skill Cooldown.\n<color=#BBBBBB>{RateLine()}</color>"
+                };
+                tipFooter = ready ? "<color=grey>[Left click to call it now]</color>"
+                    : opensIn > 0 ? $"<color=grey>[Can be called in {opensIn}s, at half time, or once the field is clear]</color>"
+                    : null;
+                break;
+            case TipPhase.FinalWave:
+                tipTitle = "Final Wave";
+                tipSections = new[]
+                {
+                    $"Wave <b>{wave}</b> of {max} is the last one." +
+                    (seconds > 0 ? $"\nIts last insect comes in <b>{seconds}s</b>." : "\nEvery insect is out: clear the field to win.")
+                };
+                tipFooter = null;
+                break;
+        }
+    }
+
     private void Update()
     {
+        if (hovered) ShowTip();
         ProceduralLevel level = ProceduralLevel.Instance;
         bool hasNext = level != null && level.HasNextWave;
         bool ready = hasNext && level.CanCallNextWave;

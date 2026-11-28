@@ -43,6 +43,9 @@ public class ProceduralLevel : SpawnManager
     public int CallSunReward => Mathf.FloorToInt(SecondsSkipped / SecondsPerSun);
     public float CallCooldownCut => SecondsSkipped / SecondsPerCooldownSecond;
     public int NextWaveNumber => wave + 1;
+    // the wave running now (0 in the setup phase before Start) and the level's last one, for the timer bar's tooltip
+    public int CurrentWave => wave;
+    public int MaxWaves => config != null ? config.maxWaves : 0;
     public bool PastHalfTime => HasNextWave && Time.time - countdownStartTime >= (nextWaveTime - countdownStartTime) * 0.5f;
     public bool FieldClear => newestWaveSpawned > 0 && Insect.allInsects.Count == 0;
     public float SecondsToHalfTime => HasNextWave ? Mathf.Max(0f, countdownStartTime + (nextWaveTime - countdownStartTime) * 0.5f - Time.time) : 0f;

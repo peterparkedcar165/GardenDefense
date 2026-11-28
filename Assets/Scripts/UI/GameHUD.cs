@@ -88,6 +88,9 @@ public class GameHUD : MonoBehaviour
         // the timer bar is also the button that calls the next wave early (WaveCallBar)
         if (nextWaveFill != null && nextWaveFill.rectTransform.parent is RectTransform bar)
             WaveCallBar.Attach(bar, nextWaveFill, waveCountText);
+        // the speed button's tooltip lists every speed (SpeedButtonTooltip)
+        if (speedButton != null && speedButton.GetComponent<SpeedButtonTooltip>() == null)
+            speedButton.gameObject.AddComponent<SpeedButtonTooltip>();
     }
 
     public void SetSun(int count)            { if (sunText)           sunText.text           = $"{count}"; }
@@ -150,6 +153,12 @@ public class GameHUD : MonoBehaviour
     public void HoldPauseButton(bool held)
     {
         if (pauseButton != null) pauseButton.SetKeyHeld(held);
+    }
+
+    // numpad plus or minus held down shows the speed button pressed (GameManager steps the speed on the press)
+    public void HoldSpeedButton(bool held)
+    {
+        if (speedButton != null) speedButton.SetKeyHeld(held);
     }
 
     public void SetSpeedButton(float speed)
