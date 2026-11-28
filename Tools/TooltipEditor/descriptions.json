@@ -33,7 +33,7 @@
      "title": "Passive",
      "method": "GetPath2Description",
      "overview": "{GetName()} heals himself for <color=green><b>{BaseRegenPercent * 100f:F0}%</b></color> <color=red><b>Health</b></color> per second. After not being damaged for <color=green><b>{RegenBoostDelay:F0}s</b></color>, the healing increases to <color=green><b>{BoostedRegenPercent * 100f:F0}%</b></color> per second.\\n\\nIf {GetName()} is being targeted by a <color=#A0522D><b>Physical</b></color> damaging insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>+{DefensiveArmor:F0} Armor</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\\n\\nWhile in <color=orange><b>Guard Stance</b></color>, his attacks become an omnidirectional <color=green><b>Shield Bash</b></color> dealing <color={PlantData.ElementalColor(elementalType)}><b>{armor * BashDamagePercent:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.\\n\\n{PlantData.RetainAggroLine()}",
-     "details": "{GetName()} heals himself for <color=green><b>{BaseRegenPercent * 100f:F0}%</b></color> <color=red><b>Health</b></color> per second. After not being damaged for <color=green><b>{RegenBoostDelay:F0}s</b></color>, the healing increases to <color=green><b>{BoostedRegenPercent * 100f:F0}%</b></color> per second.\\n\\nIf {GetName()} is being targeted by a <color=#A0522D><b>Physical</b></color> damaging insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>[({AcornData?.baseDefensiveArmor ?? 20f:F0}) + ({armorpl:F0}/Lvl.)] Armor</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\\n\\nWhile in <color=orange><b>Guard Stance</b></color>, his attacks become an omnidirectional <color=green><b>Shield Bash</b></color> dealing <color={PlantData.ElementalColor(elementalType)}><b>[({(AcornData?.baseBashDamagePercent ?? 0.5f) * 100f:F0}%) + ({bashDmgPl * 100f:F0}%/Lvl.)] Armor</b></color> {PlantData.DamageTypeLabel(damageType)}.\\n\\n{PlantData.RetainAggroLine()}",
+     "details": "{GetName()} heals himself for <color=green><b>{BaseRegenPercent * 100f:F0}%</b></color> <color=red><b>Health</b></color> per second. After not being damaged for <color=green><b>{RegenBoostDelay:F0}s</b></color>, the healing increases to <color=green><b>{BoostedRegenPercent * 100f:F0}%</b></color> per second.\\n\\nIf {GetName()} is being targeted by a <color=#A0522D><b>Physical</b></color> damaging insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>[({AcornData?.baseDefensiveArmor ?? 20f:F0}) + ({armorpl:F0}/Lvl.)] Armor</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\\n\\nWhile in <color=orange><b>Guard Stance</b></color>, his attacks become an omnidirectional <color=green><b>Shield Bash</b></color> dealing <color={PlantData.ElementalColor(elementalType)}><b>[({(AcornData?.baseBashDamagePercent ?? 0.5f) * 100f:F0}%) + ({bashDmgPl * 100f:F0}%/Lvl.) Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}.\\n\\n{PlantData.RetainAggroLine()}",
      "upgrades": [
       "Increase guard <color=#00CED1><b>Armor</b></color> by <color=green><b>{armorpl:F0}</b></color> per level. [<color=green><b>+{armorpl * effectivePath2Level:F0}</b></color>]",
       "Increase <color=green><b>Shield Bash</b></color> Armor scaling by <color=green><b>{bashDmgPl * 100f:F0}%</b></color> per level. [<color=green><b>+{bashDmgPl * effectivePath2Level * 100f:F0}%</b></color>]",
@@ -1433,7 +1433,7 @@
       "Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:F1}</b></color> per level. [<color=green><b>+{rangepl * effectivePath1Level:F1}</b></color>]",
       "Increase the healing to {GoldenSapLabel} depletion ratio by <color=#FFD700><b>{effpl * 100f:F0}%</b></color> per level. [<color=#FFD700><b>+{effpl * effectivePath1Level * 100f:F0}%</b></color>]"
      ],
-     "maxBonus": "<color=green><b>Healing</b></color> also benefits from <color=green><b>Grass Damage</b></color>.",
+     "maxBonus": "<color=green><b>Healing</b></color> also benefits from <color=green><b>Grass Damage</b></color>.\\n\\nIncrease <color=green><b>Grass Damage</b></color> by <color=green><b>{MaxLevelGrassDamage * 100f:F0}%</b></color>.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetAttackDescription"
@@ -1854,7 +1854,7 @@
    "group": "Elements",
    "value": "green",
    "name": "Grass",
-   "uses": 1097
+   "uses": 1099
   },
   {
    "group": "Elements",
@@ -2038,6 +2038,12 @@
   },
   {
    "group": "Used elsewhere in the game",
+   "value": "#BBBBBB",
+   "name": "",
+   "uses": 5
+  },
+  {
+   "group": "Used elsewhere in the game",
    "value": "#8B0000",
    "name": "Mosquito Bite",
    "uses": 4
@@ -2082,12 +2088,6 @@
    "group": "Used elsewhere in the game",
    "value": "#FFD27F",
    "name": "\").Append(status).Append(\"",
-   "uses": 3
-  },
-  {
-   "group": "Used elsewhere in the game",
-   "value": "#BBBBBB",
-   "name": "",
    "uses": 3
   },
   {
