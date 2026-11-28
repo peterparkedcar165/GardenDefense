@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CalendulaData
   m_EditorClassIdentifier: Assembly-CSharp::CalendulaData
   plantPrefab: {fileID: 2313208142184574248, guid: d754ad34374555643b41eeb79a822a40, type: 3}
-  icon: {fileID: 21300000, guid: e03661c495ef09249a4c5cef07bf5a92, type: 3}
+  icon: {fileID: 5062846925503547042, guid: 02e4a2507c1449aa874e857a7bae038d, type: 3}
   skillIcon: {fileID: 0}
   plantName: Calendula
   displayName: Calendula
