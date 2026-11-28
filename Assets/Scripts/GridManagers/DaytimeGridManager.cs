@@ -42,7 +42,9 @@ public class DaytimeGridManager : MonoBehaviour
                 // all tilemaps share the same Grid, any one works for cell conversion
                 Vector3Int cell = groundTilemap.WorldToCell(worldPos);
 
-                bool hasCollider         = colliderTilemap         != null && colliderTilemap.HasTile(cell);
+                // only the very top of pines covers it: no obstacle, a plant can stand under it (Tommy, 2026-11-28)
+                bool treeTop             = GridTilemaps.IsTreeTop(colliderTilemap, cell);
+                bool hasCollider         = colliderTilemap         != null && colliderTilemap.HasTile(cell) && !treeTop;
                 bool hasLowCollider      = lowColliderTilemap      != null && lowColliderTilemap.HasTile(cell);
                 bool hasPath             = pathTilemap             != null && pathTilemap.HasTile(cell);
                 bool hasWater            = waterTilemap            != null && waterTilemap.HasTile(cell);
@@ -62,7 +64,8 @@ public class DaytimeGridManager : MonoBehaviour
 
                 // water over highground ground is highground water: the HighgroundWater map is gone (Tommy, 2026-11-28)
                 if (hasHighgroundGround) t.isHighground = true;
-                GridTilemaps.ShapeObstacle(t, cell, colliderTilemap, lowColliderTilemap);
+                t.underTreeTop = treeTop;
+                GridTilemaps.ShapeObstacle(t, cell, treeTop ? null : colliderTilemap, lowColliderTilemap);
                 if (hasLowgroundGround  || hasLowgroundWater)  t.isLowground  = true;
             }
         }

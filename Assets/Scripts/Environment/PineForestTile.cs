@@ -78,6 +78,44 @@ public class PineForestTile : TileBase
         return !ground.HasTile(q);
     }
 
+    // whether only the very top of pines covers this forest cell of a map in a level (Tommy, 2026-11-28: "only the VERY
+    // top row"): the row a pine's crown ends in, with no pine's middle or trunk row in it. such a cell takes no room: a
+    // plant can stand there and is drawn behind the trees (GridTilemaps.IsTreeTop). a lone pine's top row and a forest's
+    // top row are such cells; a forest that goes on past the map's edge has its crowns past it, and a cell no whole pine
+    // fits (drawn as the full piece) isn't one
+    public bool IsTopRow(Tilemap map, Vector3Int cell)
+    {
+        Tilemap ground = Sibling(map, "Ground");
+        if (map == null || ground == null || ground == map) return false;
+        Tilemap other = Other(map);
+        bool crown = false;
+        for (int dy = -2; dy <= 0; dy++)
+            for (int dx = -1; dx <= 0; dx++)
+            {
+                if (!PineFits(cell.x + dx, cell.y + dy, map, other, ground)) continue;
+                // a pine standing a row below (its middle) or here (its trunk) covers more than its crown
+                if (dy > -2) return false;
+                crown = true;
+            }
+        return crown;
+    }
+
+    private bool PineFits(int x, int y, Tilemap map, Tilemap other, Tilemap ground)
+    {
+        for (int i = 0; i < 2; i++)
+            for (int j = 0; j < 3; j++)
+                if (!IsForest(x + i, y + j, map, other, ground)) return false;
+        return true;
+    }
+
+    private bool IsForest(int x, int y, Tilemap map, Tilemap other, Tilemap ground)
+    {
+        Vector3Int q = new Vector3Int(x, y, 0);
+        if (map.GetTile(q) == this) return true;
+        if (other != null && other.GetTile(q) == this) return true;
+        return !ground.HasTile(q);
+    }
+
     private Sprite Pick(int mask) => pieces != null && mask >= 0 && mask < pieces.Length ? pieces[mask] : null;
 
     // the forest's other map: Collider for a cell on Non-Collider_Air and the other way round

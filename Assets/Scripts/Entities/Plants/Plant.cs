@@ -92,6 +92,53 @@ public abstract class Plant : Entity, IAttackable
         OnHighgroundBonusChanged();
     }
 
+    // a plant standing where only the very top of pines covers its tile (Tile.underTreeTop, Tommy 2026-11-28) is drawn
+    // behind the trees: all its renderers sort as one group on the Colliders layer under its maps (the trees, boulders
+    // and bushes are at 0), its parts kept in their own order. its range circles and glitter sort on their own and stay
+    // over the trees (SortOnItsOwn), and its widget is a canvas, not a renderer, so it stays over them too. a plant moved
+    // off such a tile sorts as before. called wherever a plant gets its tile (placing, reviving, transplanting)
+    public const string UnderTreesLayer = "Colliders";
+    public const int UnderTreesOrder = -1;
+    private UnityEngine.Rendering.SortingGroup _underTrees;
+
+    public void SortUnderTrees()
+    {
+        bool under = occupiedTile != null && occupiedTile.underTreeTop;
+        if (_underTrees == null)
+        {
+            // a plant with a sorting group of its own keeps it
+            if (!under || GetComponent<UnityEngine.Rendering.SortingGroup>() != null) return;
+            _underTrees = gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>();
+            _underTrees.sortingLayerName = UnderTreesLayer;
+            _underTrees.sortingOrder = UnderTreesOrder;
+        }
+        _underTrees.enabled = under;
+    }
+
+    // anything else standing under tree tops (a flower or water pot), drawn behind the trees the same way. order: its
+    // place among the things behind the trees (a pot goes under its plant)
+    public static void SortBehindTrees(GameObject thing, int order = UnderTreesOrder)
+    {
+        if (thing == null || thing.GetComponent<UnityEngine.Rendering.SortingGroup>() != null) return;
+        UnityEngine.Rendering.SortingGroup group = thing.AddComponent<UnityEngine.Rendering.SortingGroup>();
+        group.sortingLayerName = UnderTreesLayer;
+        group.sortingOrder = order;
+    }
+
+    // a range visual (the range circles, Begonia's glitter) sorts on its own at its renderer's layer and order, out of
+    // its plant's group, so it stays over the tree tops while the plant is drawn behind them (Tommy, 2026-11-28: the
+    // range indicator above the treetops). on a plant in the open it sorts just as before
+    public static void SortOnItsOwn(Transform visual)
+    {
+        if (visual == null || visual.GetComponent<UnityEngine.Rendering.SortingGroup>() != null) return;
+        Renderer renderer = visual.GetComponentInChildren<Renderer>(true);
+        UnityEngine.Rendering.SortingGroup group = visual.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>();
+        group.sortAtRoot = true;
+        if (renderer == null) return;
+        group.sortingLayerID = renderer.sortingLayerID;
+        group.sortingOrder = renderer.sortingOrder;
+    }
+
     // hook for a plant whose own "grant a buff to everyone currently in range" scan is only
     // ever re-run on specific events (placement, a path upgrade, another plant appearing - see
     // Calendula/Begonia's own ApplyAuraToAllInRange) rather than every frame. without this, such
@@ -380,6 +427,7 @@ public abstract class Plant : Entity, IAttackable
             foreach (KeyValuePair<string, float> entry in record.mulchCarry)
                 plant.mulchCarry[entry.Key] = entry.Value;
         plant.ApplyHighgroundBonus(tile.isHighground);
+        plant.SortUnderTrees();
         if (restoreMulches) MulchManager.RestoreMulches(record, plant);
 
         tile.isOccupied = true;
@@ -1019,6 +1067,8 @@ public abstract class Plant : Entity, IAttackable
 
         if (ShowRangeCircle && circleRadius != null)
         {
+            // its circles stay over the tree tops when it stands behind them (the dark one is a copy of this one)
+            SortOnItsOwn(circleRadius);
             circleRadius.gameObject.SetActive(false);
             if (!ShowDarkCircle) return;
             darkCircleRadius = Instantiate(circleRadius, circleRadius.parent);
@@ -1382,6 +1432,7 @@ public abstract class Plant : Entity, IAttackable
         transform.position = destination.transform.position;
         occupiedTile = destination;
         ApplyHighgroundBonus(destination.isHighground);
+        SortUnderTrees();
 
         transplantCooldownTimer = TransplantFertilizerEffect.CooldownSeconds;
     }

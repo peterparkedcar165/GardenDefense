@@ -327,6 +327,8 @@ public class Begonia : Aura
         renderer.renderMode = ParticleSystemRenderMode.Billboard;
         renderer.sortingLayerName = "Plants";
         renderer.sortingOrder = -1;
+        // sorted on its own, so it stays over the tree tops when she stands behind them
+        SortOnItsOwn(go.transform);
         return true;
     }
 

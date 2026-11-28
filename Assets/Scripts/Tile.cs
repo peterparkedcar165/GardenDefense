@@ -108,6 +108,9 @@ public class Tile : MonoBehaviour
     public bool isHeatSource    = false;
     // true for Underwater levels' air bubble tiles: a plant standing here doesn't lose Air
     public bool isAirBubble     = false;
+    // only the very top of pines covers this cell (GridTilemaps.IsTreeTop, Tommy 2026-11-28): it's open ground, and a
+    // plant or pot standing here is drawn behind the trees (Plant.SortUnderTrees)
+    public bool underTreeTop    = false;
     public FlowerPot flowerPot;
     public WaterPot  waterPot;
 
@@ -260,6 +263,8 @@ public class Tile : MonoBehaviour
                 GameObject potObj = Instantiate(selector.flowerPotPrefab, transform.position, Quaternion.identity);
                 flowerPot = potObj.GetComponent<FlowerPot>();
                 flowerPot.originalTileType = tileType;
+                // under tree tops it's drawn behind the trees, under the plant it will hold
+                if (underTreeTop) Plant.SortBehindTrees(potObj, Plant.UnderTreesOrder - 1);
                 tileType = TileType.Potted;
                 selector.flowerPotMode = false;
             }
@@ -275,6 +280,7 @@ public class Tile : MonoBehaviour
                 GameObject potObj = Instantiate(selector.waterPotPrefab, transform.position, Quaternion.identity);
                 waterPot = potObj.GetComponent<WaterPot>();
                 waterPot.originalTileType = tileType;
+                if (underTreeTop) Plant.SortBehindTrees(potObj, Plant.UnderTreesOrder - 1);
                 tileType = TileType.WaterPotted;
                 selector.waterPotMode = false;
             }
@@ -335,6 +341,7 @@ public class Tile : MonoBehaviour
             plant.occupiedTile = this;
             Plant.ClearGhostsOfSameType(plant);
             plant.ApplyHighgroundBonus(isHighground);
+            plant.SortUnderTrees();
             isOccupied = true;
             GetComponent<Collider2D>().enabled = false;
             selector.ClearSelection();

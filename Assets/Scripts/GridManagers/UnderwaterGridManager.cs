@@ -48,7 +48,9 @@ public class UnderwaterGridManager : MonoBehaviour
                 Vector3Int cell = groundTilemap.WorldToCell(worldPos);
 
                 // LightCollider counts as a collider too, same as every other biome's campfire-style tile
-                bool hasCollider         = (colliderTilemap != null && colliderTilemap.HasTile(cell))
+                // only the very top of pines covers it: no obstacle, a plant can stand under it (Tommy, 2026-11-28)
+                bool treeTop             = GridTilemaps.IsTreeTop(colliderTilemap, cell);
+                bool hasCollider         = (colliderTilemap != null && colliderTilemap.HasTile(cell) && !treeTop)
                                          || (lightColliderTilemap != null && lightColliderTilemap.HasTile(cell));
                 bool hasLowCollider      = lowColliderTilemap      != null && lowColliderTilemap.HasTile(cell);
                 bool hasPath             = pathTilemap             != null && pathTilemap.HasTile(cell);
@@ -63,7 +65,8 @@ public class UnderwaterGridManager : MonoBehaviour
                 else                  t.tileType = TileType.Seafloor;
 
                 if (hasHighgroundGround) t.isHighground = true;
-                GridTilemaps.ShapeObstacle(t, cell, colliderTilemap, lowColliderTilemap, lightColliderTilemap);
+                t.underTreeTop = treeTop;
+                GridTilemaps.ShapeObstacle(t, cell, treeTop ? null : colliderTilemap, lowColliderTilemap, lightColliderTilemap);
                 if (hasAirBubble) t.isAirBubble = true;
             }
         }
