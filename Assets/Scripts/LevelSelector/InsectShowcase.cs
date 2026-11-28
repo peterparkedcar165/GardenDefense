@@ -587,9 +587,10 @@ public class InsectShowcase : MonoBehaviour
         relay.onExit = () => { if (hoveredChip == tip) hoveredChip = null; Refresh(); };
     }
 
-    // a small gold badge (NEW on an insect card, Recommended on a plant square), sized to its word.
+    // a small gold badge (NEW on an insect card, NEW and Recommended on a plant card), sized to its word.
+    // padding: canvas units each side of the word (by default a fifth of the text size, in whole badge px).
     // the caller places it; it never takes the pointer
-    public static RectTransform AddBadge(RectTransform parent, string label, float textSize)
+    public static RectTransform AddBadge(RectTransform parent, string label, float textSize, float padding = -1f)
     {
         InsectShowcaseStyle s = InsectShowcaseStyle.Instance;
         GameObject go = new GameObject("Badge " + label, typeof(RectTransform), typeof(Image));
@@ -617,7 +618,7 @@ public class InsectShowcase : MonoBehaviour
         textRect.anchorMax = Vector2.one;
         textRect.offsetMin = textRect.offsetMax = Vector2.zero;
 
-        float padX = Mathf.Round(textSize * 0.2f) * Px;
+        float padX = padding >= 0f ? padding : Mathf.Round(textSize * 0.2f) * Px;
         float width = Mathf.Ceil((text.GetPreferredValues(label).x + 2f * padX) / Px) * Px;
         float height = Mathf.Ceil((LineHeightUnits(s, textSize) + 2f * Px) / Px) * Px;
         badge.sizeDelta = new Vector2(width, Mathf.Max(height, 8f * Px));

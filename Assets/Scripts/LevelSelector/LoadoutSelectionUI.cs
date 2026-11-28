@@ -707,41 +707,38 @@ public class LoadoutSelectionUI : MonoBehaviour
         showcase.Show(ProceduralLevel.CurrentConfig, spawner != null ? spawner.GetInsectPrefabs() : null);
     }
 
-    // a plant this level recommends (LevelConfig.recommendedPlants, Tommy's picks from Level 6 on)
-    // gets a gold Recommended badge straddling the top of its window; one with the NEW badge in its
-    // corner too has it lowered just enough to clear that one (the two are too wide to sit side by side)
-    private static void AddRecommendedBadge(LoadoutSlot slot, PlantData data, RectTransform newBadge)
+    // the cards' corner tags (Tommy, 2026-11-28): NEW on the top left corner and Recommended on the top
+    // right, over the frame and clear of the plant. at InsectShowcaseStyle.plantBadgeTextSize (12) with the
+    // insect badges' room around the word, so the two fit side by side along the card's top. canvas units:
+    // 2 badge px in from the card's side, 1 down from its top. on the card, so they show with its cost while
+    // a plant glides in
+    private static readonly Vector2 TagInset = new Vector2(4f, 2f);
+    private const float TagPadding = 6f;
+
+    private static void AddCornerTag(LoadoutSlot slot, string label, bool right)
+    {
+        RectTransform card = (RectTransform)slot.transform.parent;
+        RectTransform tag = InsectShowcase.AddBadge(card, label, InsectShowcaseStyle.Instance.plantBadgeTextSize, TagPadding);
+        tag.anchorMin = tag.anchorMax = tag.pivot = new Vector2(right ? 1f : 0f, 1f);
+        tag.anchoredPosition = new Vector2(right ? -TagInset.x : TagInset.x, -TagInset.y);
+    }
+
+    // a plant this level recommends (LevelConfig.recommendedPlants, Tommy's picks from Level 6 on) wears a
+    // gold Recommended tag on its card's top right corner (it straddled the top of the plant's window before)
+    private static void AddRecommendedBadge(LoadoutSlot slot, PlantData data)
     {
         LevelConfig config = ProceduralLevel.CurrentConfig;
         if (config == null || config.recommendedPlants == null || slot == null) return;
         if (System.Array.IndexOf(config.recommendedPlants, data) < 0) return;
-        const float Px = 2f;
-        RectTransform badge = InsectShowcase.AddBadge((RectTransform)slot.transform, "Recommended",
-            InsectShowcaseStyle.Instance.plantBadgeTextSize);
-        badge.anchorMin = badge.anchorMax = new Vector2(0.5f, 1f);
-        badge.pivot = new Vector2(0.5f, 0.5f);
-        float y = 0f;
-        if (newBadge != null)
-        {
-            // the NEW badge's bottom, from the card's top, as seen from the window's top
-            float newBottom = newBadge.anchoredPosition.y - newBadge.sizeDelta.y + PlantCardLook.WindowTopAt(CardScale);
-            y = Mathf.Min(0f, newBottom - Px - badge.sizeDelta.y * 0.5f);
-        }
-        badge.anchoredPosition = new Vector2(0f, y);
+        AddCornerTag(slot, "Recommended", true);
     }
 
-    // a plant unlocked but not seen in a level yet gets a NEW badge on its card's top left corner, over the
-    // frame and clear of the plant (Tommy, 2026-11-28; it sat over the plant's top left before), like the
-    // insects'. on the card, so it shows with the card's cost while the plant glides in. gone once a level
-    // starts (Confirm)
-    private static RectTransform AddNewBadge(LoadoutSlot slot, PlantData data)
+    // a plant unlocked but not seen in a level yet wears NEW on its card's top left corner (it sat over the
+    // plant's top left before), like the insects'. gone once a level starts (Confirm)
+    private static void AddNewBadge(LoadoutSlot slot, PlantData data)
     {
-        if (slot == null || data == null || SaveManager.instance == null || SaveManager.instance.HasSeenPlant(data.plantName)) return null;
-        RectTransform card = (RectTransform)slot.transform.parent;
-        RectTransform badge = InsectShowcase.AddBadge(card, "NEW", InsectShowcaseStyle.Instance.plantBadgeTextSize);
-        badge.anchorMin = badge.anchorMax = badge.pivot = new Vector2(0f, 1f);
-        badge.anchoredPosition = PlantCardLook.CornerTagAt(CardScale);
-        return badge;
+        if (slot == null || data == null || SaveManager.instance == null || SaveManager.instance.HasSeenPlant(data.plantName)) return;
+        AddCornerTag(slot, "NEW", false);
     }
 
     public void RefreshUI()
@@ -770,7 +767,8 @@ public class LoadoutSelectionUI : MonoBehaviour
             slot.Initialize(data, OnSelectedSlotClicked, ShowTooltip, HideTooltip);
             square.ShowPlant(slot, data);
             square.SetCost(SkillTreeManager.GetEffectiveSunCost(data).ToString(), CardCostColor);
-            AddRecommendedBadge(slot, data, AddNewBadge(slot, data));
+            AddNewBadge(slot, data);
+            AddRecommendedBadge(slot, data);
         }
 
         int open = SaveManager.instance.saveData.MaxLoadoutSize;
@@ -910,7 +908,8 @@ public class LoadoutSelectionUI : MonoBehaviour
             LoadoutSlot slot = Instantiate(slotPrefab, square.transform);
             slot.Initialize(data, OnUnlockedSlotClicked, ShowTooltip, HideTooltip);
             square.ShowPlant(slot, data);
-            AddRecommendedBadge(slot, data, AddNewBadge(slot, data));
+            AddNewBadge(slot, data);
+            AddRecommendedBadge(slot, data);
             unlockedSlots.Add(slot);
             // a plant already in the loadout is greyed out here
             if (selectedLoadout.Contains(data.plantName)) card.GetComponent<CanvasGroup>().alpha = 0.35f;

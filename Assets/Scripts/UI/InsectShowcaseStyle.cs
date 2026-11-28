@@ -136,8 +136,9 @@ public class InsectShowcaseStyle : ScriptableObject
     public float textSize = 20f;
     [Tooltip("canvas units: twice the native size")]
     public float titleSize = 40f;
-    [Tooltip("canvas units: the Recommended badge on a plant square, the size of the square's own plant name")]
-    public float plantBadgeTextSize = 14f;
+    [Tooltip("canvas units: the NEW and Recommended tags on a loadout plant card's top corners (Tommy, 2026-11-28: 12, " +
+        "so the two fit side by side along the card's top)")]
+    public float plantBadgeTextSize = 12f;
 
     public Sprite ElementIcon(ElementalType element) => element switch
     {
