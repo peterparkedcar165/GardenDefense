@@ -1153,7 +1153,10 @@ public class LoadoutSelectionUI : MonoBehaviour
         if (tooltipName != null)
             tooltipName.text = !string.IsNullOrEmpty(texts.name) ? texts.name : data.displayName;
         if (tooltipIcon != null)
+        {
             tooltipIcon.sprite = data.icon;
+            PlantPortraitAnimator.ShowIdle(tooltipIcon, data);
+        }
         if (tooltipDescription != null)
             tooltipDescription.text = texts.description ?? "";
         if (tooltipAttackTitle != null)

@@ -804,6 +804,10 @@ public abstract class Plant : Entity, IAttackable
 
     protected override SpriteRenderer GetMainRenderer() => mainRenderer != null ? mainRenderer : base.GetMainRenderer();
 
+    // the renderer the plant is drawn and faces with (its Visual), for portraits that show it as it is
+    // (PlantPortraitAnimator); on a prefab, the one its idle plays on
+    public SpriteRenderer MainRenderer => GetMainRenderer();
+
     public override void SetHighlight(Color color)
     {
         bool targeting = SkillTargetingManager.instance != null && SkillTargetingManager.instance.IsPlantTargeting;

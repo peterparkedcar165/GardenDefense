@@ -339,6 +339,9 @@ public class PlantUpgradeUI : EntityInfoPanel
 
         entityNameText.text = plant.GetName();
         SetPortrait(plant.data != null ? plant.data.icon : null);
+        // the portrait shows the plant exactly as it is in the garden: its frame, still or animated, and its facing
+        // (Tommy, 2026-11-28)
+        PlantPortraitAnimator.ShowLive(entityIcon, plant);
 
         PlantInfoPanelStyle.SkillFrame frame = PlantInfoPanelStyle.Instance.FrameFor(plant.elementalType);
         if (skillIcon != null)
@@ -376,6 +379,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         // the name line holds one line only: the description is in the portrait's tooltip
         entityNameText.text = insect.GetName();
         SetPortrait(cachedInsectRenderer != null ? cachedInsectRenderer.sprite : null);
+        PlantPortraitAnimator.Stop(entityIcon);
 
         statusEffectPanel?.Show(insect);
         RefreshStats();

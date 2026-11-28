@@ -402,6 +402,8 @@ public class SkillTreePlantPanel : MonoBehaviour
         RectTransform plantImage = NewImage("PortraitPlant", window, plantData.icon, Color.white, false);
         Image plantPicture = plantImage.GetComponent<Image>();
         plantPicture.preserveAspect = true;
+        // its idle animation in the window (Tommy, 2026-11-28), when it has one
+        PlantPortraitAnimator.ShowIdle(plantPicture, plantData);
         if (frameLook && plantData.icon != null)
         {
             // as big as fits the opening, bottom centred, like the info panel's portrait (PlantUpgradeUI.SetPortrait)

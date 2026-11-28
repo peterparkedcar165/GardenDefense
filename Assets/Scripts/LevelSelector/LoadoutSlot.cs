@@ -24,6 +24,8 @@ public class LoadoutSlot : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         onHover = onHoverCallback;
         onHoverExit = onHoverExitCallback;
         if (background != null) background.sprite = data.icon;
+        // its idle animation on the card (Tommy, 2026-11-28), when it has one
+        PlantPortraitAnimator.ShowIdle(background, data);
         if (nameText != null) nameText.text = data.displayName;
     }
 
