@@ -36,6 +36,10 @@ public abstract class FertilizerEffect
     // a plant was just bought and placed (see Tile)
     public virtual void OnPlantBought(Plant plant) {}
 
+    // a plant was uprooted with the shovel (Plant.Uproot). fullRefund: the setup phase's whole refund
+    // before wave 1, which undoes its purchase
+    public virtual void OnPlantUprooted(Plant plant, bool fullRefund) {}
+
     // a short live line for the active effects window (GameInfoPanel, G), like how many waves are
     // left. null when the description already says everything
     public virtual string GetStatus() => null;

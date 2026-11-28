@@ -135,6 +135,7 @@ public class FertilizerManager : MonoBehaviour
     public void NotifyWaveEnded(int wave) => activeEffect?.OnWaveEnded(wave);
     public void NotifyInsectLeaked(Insect insect) => activeEffect?.OnInsectLeaked(insect);
     public void NotifyPlantBought(Plant plant) => activeEffect?.OnPlantBought(plant);
+    public void NotifyPlantUprooted(Plant plant, bool fullRefund) => activeEffect?.OnPlantUprooted(plant, fullRefund);
 
     // what placing a fresh plant of this species costs right now: the skill tree's reduction, then
     // market day's multiplier, then flat discounts (bargain seeds). Tile charges this and

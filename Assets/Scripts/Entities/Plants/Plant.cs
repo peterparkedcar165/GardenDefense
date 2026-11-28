@@ -1343,6 +1343,8 @@ public abstract class Plant : Entity, IAttackable
         GameManager.instance.SunCount += (int)(totalSunSpent * refundRate);
         Debug.Log("Uprooted " + GetName() + " and refunded " + (int)(totalSunSpent * refundRate));
         GameManager.instance.UpdateSun();
+        // bargain seeds gives its discount back when the plant that had it is uprooted for all its cost
+        FertilizerManager.instance?.NotifyPlantUprooted(this, refundRate >= 1f);
         BankExp();
         if (data.plantName == "AcornKnight" && occupiedTile.tileType == TileType.Dirt)
             TutorialManager.instance?.NotifyEvent(TutorialEvents.UprootAcornKnightFromDirt);
