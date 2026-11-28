@@ -136,8 +136,7 @@ public class BubblePrisonEffect : Airborne
         if (bubbleVisual != null)
             UnityEngine.Object.Destroy(bubbleVisual);
 
-        // skill tree node 5.2: an extra hit of 10% max health when the bubble pops, on top of
-        // whatever damage the skill's own impact already dealt on cast
+        // skill tree node 5.2: a hit of 10% max health when the bubble pops (the bubble's landing deals none)
         if (_hasPopDamage && target is Insect popInsect && popInsect.IsAlive)
         {
             float popDamage = target.maxHealth * PopDamagePercentMaxHealth;

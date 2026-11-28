@@ -113,7 +113,6 @@ MonoBehaviour:
     clips: []
   baseAoERange: 1.5
   splashDamageRatio: 0.35
-  baseBubblePrisonImpactDamage: 20
   splashMaxExtraTargets: 2
   maxSoakStacks: 4
   projectileRiseHeight: 0.8

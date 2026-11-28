@@ -9,7 +9,6 @@ public class Waterlily : Shooter
 
     public float AoERange, baseAoERange, AoERangeMultiplier, AoERangeAdder;
     public float skillAoERadius;
-    public float bubbleDamage;
     public float splashDamage;
     [SerializeField] private GameObject bubbleTrapPrefab;
 
@@ -203,8 +202,6 @@ public class Waterlily : Shooter
             onHitEffectiveness *= 1f - ExtraTargetOnHitReduction;
         // splash is a fixed fraction of the bubble's own damage, no per level or magic power scaling
         splashDamage = attackDamage * SplashDamageRatio;
-        // impact damage no longer scales, magic power goes into the bubble's duration and damage taken
-        bubbleDamage = WLData?.baseBubblePrisonImpactDamage ?? 0f;
     }
 
     protected override void Shoot(Vector3 target)
@@ -309,7 +306,7 @@ public class Waterlily : Shooter
         GameObject obj = Instantiate(bubbleTrapPrefab, transform.position, Quaternion.identity);
         BubblePrison bubble = obj.GetComponent<BubblePrison>();
         if (bubble != null)
-            bubble.Initialize(position, skillAoERadius, BubbleDuration, bubbleDamage, BubbleDamageTaken, this);
+            bubble.Initialize(position, skillAoERadius, BubbleDuration, BubbleDamageTaken, this);
     }
 
     public override string GetName() => TitleName("#3399FF");
@@ -321,7 +318,7 @@ public class Waterlily : Shooter
         $"Blow little bubbles towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.";
 
     public override string GetSkillDesription() =>
-        $"Blow a large bubble onto a targetted area, trapping insects within the bubble while dealing <color={PlantData.ElementalColor(elementalType)}><b>{bubbleDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} upon impact, and keeping them airborne for <color=green><b>{skillDuration:F1}</b></color> [<color=#FFB6C1><b>+{BubbleDurationMP:F1}</b></color>] seconds within a <color=green><b>{skillAoERadius:F1}</b></color> radius.\n\n" +
+        $"Blow a large bubble onto a targetted area, trapping insects within the bubble and keeping them airborne for <color=green><b>{skillDuration:F1}</b></color> [<color=#FFB6C1><b>+{BubbleDurationMP:F1}</b></color>] seconds within a <color=green><b>{skillAoERadius:F1}</b></color> radius.\n\n" +
         $"Imprisoned insects take <color=green><b>{DamageTakenBase * 100f:F0}%</b></color> [<color=#FFB6C1><b>+{DamageTakenMP * 100f:F0}%</b></color>] increased damage from all sources.";
 
     private string SoakLine() =>
@@ -372,7 +369,7 @@ public class Waterlily : Shooter
         float durpl    = WLData?.path3SkillDurationPerLevel ?? 2f;
         float radiuspl = WLData?.path3RadiusPerLevel        ?? 0.2f;
         string desc = details
-            ? $"Blows a large bubble onto a targeted area, trapping insects within the bubble while dealing <color={PlantData.ElementalColor(elementalType)}><b>{bubbleDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} upon impact, and keeping them airborne for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> [<color=#FFB6C1><b>+{(WLData?.bubbleDurationMP ?? 2f):F1}s per 100 Magic Power</b></color>] seconds within a <color=green><b>[({data.baseSkillRadius:F1}) + ({radiuspl:F2}/Lvl.)]</b></color> radius.\n\n" +
+            ? $"Blows a large bubble onto a targeted area, trapping insects within the bubble and keeping them airborne for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> [<color=#FFB6C1><b>+{(WLData?.bubbleDurationMP ?? 2f):F1}s per 100 Magic Power</b></color>] seconds within a <color=green><b>[({data.baseSkillRadius:F1}) + ({radiuspl:F2}/Lvl.)]</b></color> radius.\n\n" +
               $"Imprisoned insects take <color=green><b>[({(WLData?.baseBubbleDamageTaken ?? 0.08f) * 100f:F0}%) + ({takenpl * 100f:F0}%/Lvl.)]</b></color> [<color=#FFB6C1><b>+{(WLData?.bubbleDamageTakenMP ?? 0.05f) * 100f:F0}% per 100 Magic Power</b></color>] increased damage from all sources."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +

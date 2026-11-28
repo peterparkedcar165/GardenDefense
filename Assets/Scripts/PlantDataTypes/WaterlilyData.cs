@@ -6,7 +6,6 @@ public class WaterlilyData : PlantData
     public float baseAoERange;
     [Tooltip("splash damage as a fraction of the bubble's own attack damage, e.g. 0.35 = 35%")]
     public float splashDamageRatio = 0.35f;
-    public float baseBubblePrisonImpactDamage;
     [Tooltip("base number of nearest insects around the main target that splash hits (the main target is always hit on top)")]
     public int splashMaxExtraTargets = 2;
     [Tooltip("Soaked stack cap, flat, no per level scaling")]

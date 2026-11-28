@@ -6,7 +6,6 @@ public class BubblePrison : MonoBehaviour
 {
     private float trapRadius;
     private float duration;
-    private float damagePerSecond;
     private float damageTakenBonus;
     private Plant source;
     private Vector3 targetPosition;
@@ -17,12 +16,11 @@ public class BubblePrison : MonoBehaviour
     private const float arcRiseEnd = 0.5f;
     private const float spawnScaleDuration = 0.3f;
 
-    public void Initialize(Vector3 target, float trapRadius, float duration, float damagePerSecond, float damageTakenBonus, Plant source)
+    public void Initialize(Vector3 target, float trapRadius, float duration, float damageTakenBonus, Plant source)
     {
         this.targetPosition = target;
         this.trapRadius = trapRadius;
         this.duration = duration;
-        this.damagePerSecond = damagePerSecond;
         this.damageTakenBonus = damageTakenBonus;
         this.source = source;
         visual = transform.Find("Visual");
@@ -79,7 +77,7 @@ public class BubblePrison : MonoBehaviour
         if (visual != null)
             visual.localPosition = new Vector3(visual.localPosition.x, 0f, visual.localPosition.z);
 
-        // impact , one-time check
+        // impact: traps what it lands on, no damage (Tommy, 2026-11-28: the impact damage is gone)
         ImpactInsects();
 
         Destroy(gameObject);
@@ -94,8 +92,6 @@ public class BubblePrison : MonoBehaviour
             if (insect == null || !insect.IsAlive) continue;
             if (Vector3.Distance(center.position, insect.transform.position) <= trapRadius)
             {
-                insect.Damage(damagePerSecond, source.damageType, source.elementalType, source, true,
-                    new DamageTag[] { DamageTag.AoE, DamageTag.SkillDamage });
                 // skill max bonus: insects rise while trapped (fall damage when it ends) and the
                 // pop leaves everything inside at full Soaked stacks
                 bool maxed = source is Waterlily wl && wl.IsPath3Maxed;
