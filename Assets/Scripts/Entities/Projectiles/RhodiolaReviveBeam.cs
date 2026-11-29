@@ -218,7 +218,8 @@ public class DeadPlantGlitter : MonoBehaviour
     private const float PerSecond = 10f;
     // in her projectile's glint like her skill's other glitter (Tommy, 2026-11-27), light green only without one.
     // both materials are unlit, so the night light never dims them
-    private static readonly Color SparkleColor = new Color(0.6f, 1f, 0.5f, 1f);
+    // a lighter green (Tommy, 2026-11-29: the Lighter pick, 35% toward white; was 0.6, 1, 0.5)
+    private static readonly Color SparkleColor = new Color(0.74f, 1f, 0.675f, 1f);
     private ParticleSystem _ps;
     private float _budget;
     private bool _stopping, _paused;
