@@ -117,7 +117,8 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && SpaceAllowed)
+        // Space doesn't even press the pause button while a tutorial holds the pause
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && SpaceAllowed && !TutorialBlocksPause)
         {
             spaceHeld = true;
             GameHUD.instance?.HoldPauseButton(true);
@@ -166,26 +167,16 @@ public class GameManager : MonoBehaviour
     // paused by the start, pause and resume button or space (the level also sits paused before Start)
     public bool IsPaused => paused;
 
+    // the player can't pause or resume while any tutorial is up (Tommy, 2026-11-29): only the tutorial resumes the game,
+    // when it finishes (its onComplete) or, in the skill tutorial, when the skill is cast (AcornKnight.OnTargetConfirmed).
+    // the one exception is Level1StartLevel's last page, which waits for this very action (Start, see
+    // TutorialContent.Level1StartLevel) and is announced on the way
+    public bool TutorialBlocksPause => TutorialManager.instance != null && TutorialManager.instance.IsAnyTutorialActive
+        && !TutorialManager.instance.IsWaitingForEvent(TutorialEvents.ClickStartLevelButton);
+
     public void TogglePause()
     {
-        // Level1PlantInfo, Level1FirstMulch, Level1SoldierAntAppears and
-        // Level2Primers each pause the game the moment they open (see
-        // ProceduralLevel/SoldierAnt/ElementalDebuff) and block Start/Space outright for their
-        // entire run, with no exception page - the player gets control back only once the last
-        // page closes and currentId clears
-        if (TutorialManager.instance != null && (TutorialManager.instance.IsTutorialActive(TutorialIds.Level1PlantInfo)
-            || TutorialManager.instance.IsTutorialActive(TutorialIds.Level1FirstMulch)
-            || TutorialManager.instance.IsTutorialActive(TutorialIds.Level1SoldierAntAppears)
-            || TutorialManager.instance.IsTutorialActive(TutorialIds.Level2Primers)))
-            return;
-
-        // Level1StartLevel blocks Start/Space for every page except its last, which is itself
-        // waiting on this exact action (see TutorialContent.Level1StartLevel) - so only that
-        // page lets the toggle through, and announces the event on the way
-        if (TutorialManager.instance != null && TutorialManager.instance.IsTutorialActive(TutorialIds.Level1StartLevel)
-            && !TutorialManager.instance.IsWaitingForEvent(TutorialEvents.ClickStartLevelButton))
-            return;
-
+        if (TutorialBlocksPause) return;
         TutorialManager.instance?.NotifyEvent(TutorialEvents.ClickStartLevelButton);
         SetPause(!paused);
     }
