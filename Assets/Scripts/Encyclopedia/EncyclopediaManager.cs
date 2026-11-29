@@ -35,7 +35,7 @@ public class EncyclopediaManager : MonoBehaviour
         if (plantsPanel)  plantsPanel.SetActive(false);
         if (insectsPanel) insectsPanel.SetActive(false);
         if (miscPanel)    miscPanel.SetActive(false);
-        ShowPanel(mainPanel, "Encyclopedia");
+        ShowPanel(mainPanel, "Discoveries");
     }
 
     void Update()
@@ -75,7 +75,7 @@ public class EncyclopediaManager : MonoBehaviour
 
         if (isOnSubPanel)
         {
-            ShowPanel(mainPanel, "Encyclopedia");
+            ShowPanel(mainPanel, "Discoveries");
             isOnSubPanel = false;
         }
         else

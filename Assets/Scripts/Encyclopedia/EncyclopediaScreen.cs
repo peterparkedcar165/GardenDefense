@@ -15,7 +15,8 @@ using static EncyclopediaUI;
 // (tags, status effects, mulches, fertilizers) under their group titles, and the wood panel on the right with its name
 // plate and the page of what is picked, an entry or a group title. bold glossary words and the base stat chips show
 // their meaning when hovered; Shift shows a plant's detailed texts; Esc and Back go a tab back, from Plants to the main
-// menu. NEW leaves an entry once it is opened, for as long as the game runs
+// menu. NEW leaves an entry once it is opened, for as long as the game runs. players see it as Discoveries (Tommy,
+// 2026-11-29: Encyclopedia implies a book, and there is no book); the code keeps the Encyclopedia name
 public class EncyclopediaScreen : MonoBehaviour
 {
     private static readonly string[] TabIds = { "plants", "insects", "elements", "tags", "effects", "mulches", "fertilizers", "weather" };
@@ -153,7 +154,7 @@ public class EncyclopediaScreen : MonoBehaviour
         screen.sizeDelta = new Vector2(1920f, 1080f);
         MakeProbe(screen);
 
-        PlankButton title = Plank(screen, "Encyclopedia", Hex("#F0B42A"), Hex("#4A2814"), 0f, 2f, null, true);
+        PlankButton title = Plank(screen, "Discoveries", Hex("#F0B42A"), Hex("#4A2814"), 0f, 2f, null, true);
         Vector2 titleSize = title.Rect.sizeDelta;
         TopLeft(title.Rect, Mathf.Round((1920f - titleSize.x * 2f) / 2f), 14f, titleSize.x, titleSize.y);
         PlankButton back = Plank(screen, "Back", Hex("#C8503C"), Hex("#4A1410"), 166f, 1.5f, Back);
