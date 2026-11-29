@@ -769,8 +769,10 @@ public class Rhodiola : Shooter
         if (revived == null) return;
 
         skillCooldownTimer = skillCooldown;
-        // the light coming down on it (Tommy, 2026-11-27)
+        // the light coming down on it (Tommy, 2026-11-27), and the revive sound once per cast (Tommy, 2026-11-29: Healing_Full;
+        // not again for the plants Verdant Resurgence brings back with it, nine at once would only be louder)
         RhodiolaReviveBeam.Play(tile.transform.position, Glint);
+        if (RData != null) SfxPlayer.Play(RData.reviveSound, tile.transform.position);
         HealRevived(revived);
 
         if (SkillTreeManager.HasUnlock(this, RevivalAoeUnlock))

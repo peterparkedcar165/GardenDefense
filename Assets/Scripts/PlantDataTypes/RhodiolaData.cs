@@ -96,4 +96,8 @@ public class RhodiolaData : PlantData
     public float verdantGuardianShield          = 200f;
     [Tooltip("unused since 2026-11-27 (see above)")]
     public float verdantGuardianRegen           = 20f;
+
+    [Header("Audio: Revive")]
+    [Tooltip("played once when her skill brings a plant back, at its tile, with the light coming down (Tommy, 2026-11-29: Healing_Full). once per cast, also when Verdant Resurgence brings back more around it. her skillSound still plays when the skill is triggered")]
+    public SoundEffect reviveSound;
 }
