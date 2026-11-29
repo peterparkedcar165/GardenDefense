@@ -98,7 +98,7 @@ MonoBehaviour:
   attackSound:
     clips:
     - clip: {fileID: 8300000, guid: 11bade6fc45c4bdb9a763c837e687ca2, type: 3}
-      volume: 0.1
+      volume: 0.2
       minPitch: 1.3
       maxPitch: 1.4
       alwaysPlay: 0
