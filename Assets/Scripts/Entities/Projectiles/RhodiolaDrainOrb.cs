@@ -85,13 +85,16 @@ public class RhodiolaDrainOrb : MonoBehaviour
         orb._renderer = go.AddComponent<SpriteRenderer>();
         orb._renderer.sprite = _frames[0];
         SpriteRenderer body = owner.BodyRenderer;
-        if (body != null)
-        {
-            orb._renderer.sharedMaterial = body.sharedMaterial;
-            orb._renderer.sortingLayerID = body.sortingLayerID;
-            orb._renderer.sortingOrder = body.sortingOrder + 5;
-        }
+        if (body != null) orb._renderer.sharedMaterial = body.sharedMaterial;
+        orb._renderer.sortingLayerName = SortingLayer;
+        orb._renderer.sortingOrder = OrbOrder;
     }
+
+    // in front of every plant and insect (Tommy, 2026-11-29): the orb and its glitter and sparkles on the air layer, over
+    // the Plants layer (plants and insects), the glitter just under the orb
+    private const string SortingLayer = "Non-Colliders_Air";
+    private const int OrbOrder = 60;
+    private const int GlitterOrder = 59;
 
     // copies the trail source and keeps only its top particle systems, moved onto the orb (their own scaling is
     // Local, so the orb's size doesn't change them); the rest of the copy goes
@@ -111,7 +114,15 @@ public class RhodiolaDrainOrb : MonoBehaviour
         }
         Destroy(donor);
         _glitter = taken.ToArray();
-        foreach (ParticleSystem ps in _glitter) ps.Play(true);
+        foreach (ParticleSystem ps in _glitter)
+        {
+            foreach (ParticleSystemRenderer r in ps.GetComponentsInChildren<ParticleSystemRenderer>(true))
+            {
+                r.sortingLayerName = SortingLayer;
+                r.sortingOrder = GlitterOrder;
+            }
+            ps.Play(true);
+        }
     }
 
     // the glitter is let go and stops making more: every sparkle already out stays in the world and lives out
