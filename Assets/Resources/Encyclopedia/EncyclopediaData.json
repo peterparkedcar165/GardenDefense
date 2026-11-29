@@ -61,6 +61,36 @@
    "body": "How fast an insect moves along the path."
   },
   {
+   "key": "Elemental Primers",
+   "title": "Elemental Primers",
+   "color": "#FFD84A",
+   "body": "Attacks apply <b>Elemental Primers</b>, which stay on the target for <color=#00FF00><b>{primer}</b></color> seconds. Receiving another <b>Elemental Primer</b> while one is currently active consumes both primers and generates an <b>Elemental Reaction</b> based on the combination of primers."
+  },
+  {
+   "key": "Elemental Primer",
+   "title": "Elemental Primers",
+   "color": "#FFD84A",
+   "body": "Attacks apply <b>Elemental Primers</b>, which stay on the target for <color=#00FF00><b>{primer}</b></color> seconds. Receiving another <b>Elemental Primer</b> while one is currently active consumes both primers and generates an <b>Elemental Reaction</b> based on the combination of primers."
+  },
+  {
+   "key": "Internal Cooldown",
+   "title": "Internal Cooldown",
+   "color": "#FFD84A",
+   "body": "When an entity is inflicted with an <b>Elemental Primer</b>, there is a base cooldown of <color=#00FF00><b>{icd}</b></color> seconds before the same primer can be reapplied."
+  },
+  {
+   "key": "Elemental Reactions",
+   "title": "Elemental Reactions",
+   "color": "#FFD84A",
+   "body": "When an entity carrying one element's primer is inflicted with another element's, both primers are consumed, and an Elemental Reaction is generated. Numbers and effectiveness are calculated from the applicator of the second primer."
+  },
+  {
+   "key": "Elemental Reaction",
+   "title": "Elemental Reactions",
+   "color": "#FFD84A",
+   "body": "When an entity carrying one element's primer is inflicted with another element's, both primers are consumed, and an Elemental Reaction is generated. Numbers and effectiveness are calculated from the applicator of the second primer."
+  },
+  {
    "key": "Elemental Affinity",
    "title": "Elemental Affinity",
    "color": "#00FF00",
@@ -82,7 +112,7 @@
    "key": "Grass",
    "title": "Grass",
    "color": "#00FF00",
-   "body": "An element. <color=#00FF00><b>Grass</b></color> hits put the <color=#00FF00><b>Grass</b></color> primer on insects, which reacts with a different primer."
+   "body": "<color=#00FF00><b>Grass</b></color> damage dealt applies a <color=#00FF00><b>Grass</b></color> primer."
   },
   {
    "key": "Fire Damage",
@@ -100,7 +130,7 @@
    "key": "Fire",
    "title": "Fire",
    "color": "#FF8000",
-   "body": "An element. <color=#FF8000><b>Fire</b></color> hits put the <color=#FF8000><b>Fire</b></color> primer on insects, which reacts with a different primer."
+   "body": "<color=#FF8000><b>Fire</b></color> damage dealt applies a <color=#FF8000><b>Fire</b></color> primer."
   },
   {
    "key": "Water Damage",
@@ -118,7 +148,7 @@
    "key": "Water",
    "title": "Water",
    "color": "#4FC3F7",
-   "body": "An element. <color=#4FC3F7><b>Water</b></color> hits put the <color=#4FC3F7><b>Water</b></color> primer on insects, which reacts with a different primer."
+   "body": "<color=#4FC3F7><b>Water</b></color> damage dealt applies a <color=#4FC3F7><b>Water</b></color> primer."
   },
   {
    "key": "Ice Damage",
@@ -136,7 +166,7 @@
    "key": "Ice",
    "title": "Ice",
    "color": "#00FFFF",
-   "body": "An element. <color=#00FFFF><b>Ice</b></color> hits put the <color=#00FFFF><b>Ice</b></color> primer on insects, which reacts with a different primer."
+   "body": "<color=#00FFFF><b>Ice</b></color> damage dealt applies a <color=#00FFFF><b>Ice</b></color> primer."
   },
   {
    "key": "Wind Damage",
@@ -154,7 +184,7 @@
    "key": "Wind",
    "title": "Wind",
    "color": "#B2EBF2",
-   "body": "An element. <color=#B2EBF2><b>Wind</b></color> hits put the <color=#B2EBF2><b>Wind</b></color> primer on insects, which reacts with a different primer."
+   "body": "<color=#B2EBF2><b>Wind</b></color> damage dealt applies a <color=#B2EBF2><b>Wind</b></color> primer."
   },
   {
    "key": "Poison Damage",
@@ -172,7 +202,7 @@
    "key": "Poison",
    "title": "Poison",
    "color": "#A020F0",
-   "body": "An element. <color=#A020F0><b>Poison</b></color> hits put the <color=#A020F0><b>Poison</b></color> primer on insects, which reacts with a different primer."
+   "body": "<color=#A020F0><b>Poison</b></color> damage dealt applies a <color=#A020F0><b>Poison</b></color> primer."
   },
   {
    "key": "Magic Power",
@@ -523,18 +553,6 @@
    "body": "Heals every second and raises <color=#00CED1><b>Armor</b></color> and <color=#00CED1><b>Magic Armor</b></color> while near a Queen Ant."
   },
   {
-   "key": "[Weather]: Sunny",
-   "title": "[Weather]: Sunny",
-   "color": "#FF8000",
-   "body": "Raises <color=#FF8000><b>Fire Damage</b></color> and lowers <color=#4488FF><b>Water Damage</b></color> for every plant."
-  },
-  {
-   "key": "[Weather]: Rain",
-   "title": "[Weather]: Rain",
-   "color": "#4FC3F7",
-   "body": "Raises <color=#4488FF><b>Water Damage</b></color> and lowers <color=#FF8000><b>Fire Damage</b></color> for every plant."
-  },
-  {
    "key": "Fertile Start",
    "title": "Fertile Start",
    "color": "#00FF00",
@@ -595,6 +613,9 @@
    "body": "Change the weather to Rain."
   }
  ],
+ "rxInfo": "When an entity carrying one element's primer is inflicted with another element's, both primers are consumed, and an <b><link=\"kw:Elemental Reaction\">Elemental Reaction</link></b> is generated.\n\nNumbers and effectiveness are calculated from the applicator of the second primer.",
+ "primersTxt": "Attacks apply <b><link=\"kw:Elemental Primers\">Elemental Primers</link></b>, which stay on the target for <color=#00FF00><b>{primer}</b></color> seconds. Receiving another <b><link=\"kw:Elemental Primer\">Elemental Primer</link></b> while one is currently active consumes both primers and generates an <b><link=\"kw:Elemental Reaction\">Elemental Reaction</link></b> based on the combination of primers.",
+ "icdTxt": "When an entity is inflicted with an <b><link=\"kw:Elemental Primer\">Elemental Primer</link></b>, there is a base cooldown of <color=#00FF00><b>{icd}</b></color> seconds before the same primer can be reapplied.",
  "allPairs": [
   {
    "a": "Fire",
@@ -659,9 +680,9 @@
    "element": "Grass",
    "locked": false,
    "isNew": false,
+   "unlock": "",
    "damage": "Physical",
    "sun": "70",
-   "unlock": "",
    "skillName": "Buckler Throw",
    "desc": "The <color=#00FF00><b>Acorn Knight</b></color> is a melee tank with a sword and buckler, raising his guard under pressure and able to hurl his buckler to stun a target and block the path.",
    "stats": [
@@ -727,9 +748,9 @@
    "element": "Fire",
    "locked": false,
    "isNew": false,
+   "unlock": "Unlocked by clearing Level 1",
    "damage": "Magic",
    "sun": "100",
-   "unlock": "Unlocked by clearing Level 1",
    "skillName": "Sunray",
    "desc": "The <color=#FF8000><b>Sunflower</b></color> shoots her targets with sun bolts and generate precious <color=#FFFF00>Sun</color> for the garden.",
    "stats": [
@@ -795,9 +816,9 @@
    "element": "Water",
    "locked": false,
    "isNew": false,
+   "unlock": "Unlocked by clearing Level 2",
    "damage": "Magic",
    "sun": "105",
-   "unlock": "Unlocked by clearing Level 2",
    "skillName": "Bubble Prison",
    "desc": "The <color=#4FC3F7><b>Waterlily</b></color> shoots her targets with little bubbles that soak surrounding insects. She can also imprison her foes with her larger bubble, leaving them exposed to her allies.",
    "stats": [
@@ -863,9 +884,9 @@
    "element": "Grass",
    "locked": false,
    "isNew": false,
+   "unlock": "Unlocked by clearing Level 3",
    "damage": "Magic",
    "sun": "85",
-   "unlock": "Unlocked by clearing Level 3",
    "skillName": "Resurrection",
    "desc": "The <color=#00FF00><b>Rhodiola Rosea</b></color> drains life from insects and pours it into her allies.",
    "stats": [
@@ -931,9 +952,9 @@
    "element": "Water",
    "locked": false,
    "isNew": false,
+   "unlock": "Unlocked by clearing Level 4",
    "damage": "Physical",
    "sun": "250",
-   "unlock": "Unlocked by clearing Level 4",
    "skillName": "Blossoming",
    "desc": "The <color=#4FC3F7><b>Begonia</b></color> grows wet flowers that prime nearby insects with water, and sharpens nearby allies' precision and power, blessing them with the strength of water.",
    "stats": [
@@ -999,9 +1020,9 @@
    "element": "Fire",
    "locked": false,
    "isNew": true,
+   "unlock": "Unlocked by clearing Level 5",
    "damage": "Magic",
    "sun": "100",
-   "unlock": "Unlocked by clearing Level 5",
    "skillName": "Floral Glow",
    "desc": "The <color=#FF8000><b>Calendula</b></color> periodically releases waves of flaming petals and can infuse allies with fire energy.",
    "stats": [
@@ -1066,49 +1087,144 @@
    "name": "Bog Iris",
    "element": "Water",
    "locked": true,
-   "isNew": false
-  },
-  {
-   "id": "Snowdrop",
-   "name": "Snowdrop",
-   "element": "Ice",
-   "locked": true,
-   "isNew": false
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 6"
   },
   {
    "id": "Dandelion",
    "name": "Dandelion",
    "element": "Wind",
    "locked": true,
-   "isNew": false
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 7"
   },
   {
-   "id": "Holly",
-   "name": "Holly",
+   "id": "Snowdrop",
+   "name": "Snowdrop",
    "element": "Ice",
    "locked": true,
-   "isNew": false
-  },
-  {
-   "id": "Cactus",
-   "name": "Cactus",
-   "element": "Poison",
-   "locked": true,
-   "isNew": false
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 8"
   },
   {
    "id": "LeafRanger",
    "name": "Leaf Ranger",
    "element": "Grass",
    "locked": true,
-   "isNew": false
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 9"
+  },
+  {
+   "id": "AloeVera",
+   "name": "Aloe Vera",
+   "element": "",
+   "locked": true,
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 10"
+  },
+  {
+   "id": "Cactus",
+   "name": "Cactus",
+   "element": "Poison",
+   "locked": true,
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 11"
+  },
+  {
+   "id": "Holly",
+   "name": "Holly",
+   "element": "Ice",
+   "locked": true,
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 12"
+  },
+  {
+   "id": "Zinnia",
+   "name": "Zinnia",
+   "element": "",
+   "locked": true,
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 13"
   },
   {
    "id": "PoisonShroom",
    "name": "Poison Shroom",
    "element": "Poison",
    "locked": true,
-   "isNew": false
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 14"
+  },
+  {
+   "id": "BirdOfParadise",
+   "name": "Bird of Paradise",
+   "element": "",
+   "locked": true,
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 16"
+  },
+  {
+   "id": "Glowshroom",
+   "name": "Glowshroom",
+   "element": "",
+   "locked": true,
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 17"
+  },
+  {
+   "id": "NeriumOleander",
+   "name": "Nerium Oleander",
+   "element": "",
+   "locked": true,
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 18"
+  },
+  {
+   "id": "Stargazer",
+   "name": "Stargazer",
+   "element": "",
+   "locked": true,
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 19"
+  },
+  {
+   "id": "Carrot",
+   "name": "Carrot",
+   "element": "",
+   "locked": true,
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 20"
+  },
+  {
+   "id": "Gloriosa",
+   "name": "Gloriosa",
+   "element": "",
+   "locked": true,
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 22"
+  },
+  {
+   "id": "Hellebore",
+   "name": "Hellebore",
+   "element": "",
+   "locked": true,
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 23"
+  },
+  {
+   "id": "Anemone",
+   "name": "Anemone",
+   "element": "",
+   "locked": true,
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 24"
+  },
+  {
+   "id": "Kelp",
+   "name": "Kelp",
+   "element": "",
+   "locked": true,
+   "isNew": false,
+   "unlock": "Unlocked by clearing Level 25"
   }
  ],
  "insects": [
@@ -1251,11 +1367,19 @@
  ],
  "elements": [
   {
+   "id": "Grass",
+   "name": "Grass",
+   "color": "green",
+   "isNew": false,
+   "desc": "<color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> damage dealt applies a <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> primer.",
+   "kind": "element"
+  },
+  {
    "id": "Fire",
    "name": "Fire",
    "color": "orange",
    "isNew": false,
-   "desc": "Hits apply the <b><link=\"kw:Fire\">Fire</link></b> primer. Burns through grass, melts ice and boils water.",
+   "desc": "<color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> damage dealt applies a <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> primer.",
    "kind": "element"
   },
   {
@@ -1263,15 +1387,31 @@
    "name": "Water",
    "color": "#4FC3F7",
    "isNew": false,
-   "desc": "Hits apply the <b><link=\"kw:Water\">Water</link></b> primer. Soaks insects and feeds growing plants.",
+   "desc": "<color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> damage dealt applies a <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> primer.",
    "kind": "element"
   },
   {
-   "id": "Grass",
-   "name": "Grass",
-   "color": "green",
+   "id": "Wind",
+   "name": "Wind",
+   "color": "#B2EBF2",
    "isNew": false,
-   "desc": "Hits apply the <b><link=\"kw:Grass\">Grass</link></b> primer. Living growth that blooms with water and burns with fire.",
+   "desc": "<color=#B2EBF2><b><link=\"kw:Wind\">Wind</link></b></color> damage dealt applies a <color=#B2EBF2><b><link=\"kw:Wind\">Wind</link></b></color> primer.",
+   "kind": "element"
+  },
+  {
+   "id": "Ice",
+   "name": "Ice",
+   "color": "#00FFFF",
+   "isNew": false,
+   "desc": "<color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> damage dealt applies a <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> primer.",
+   "kind": "element"
+  },
+  {
+   "id": "Poison",
+   "name": "Poison",
+   "color": "purple",
+   "isNew": false,
+   "desc": "<color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color> damage dealt applies a <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color> primer.",
    "kind": "element"
   }
  ],
@@ -1280,9 +1420,40 @@
    "id": "R_Burn",
    "name": "Burn",
    "isNew": false,
-   "a": "Fire",
-   "b": "Grass",
-   "desc": "Sets the insect ablaze, dealing damage over time.",
+   "a": "Grass",
+   "b": "Fire",
+   "desc": "Deal <color=#FF8000><b>[(2% of its <link=\"kw:Max Health\">Max Health</link> + 4) x (1 + 33% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#FF8000>Fire</color> <color=#FFB6C1>Magic</color> damage per second for <color=#00FF00><b>6</b></color> seconds.",
+   "brief": "Sets the insect ablaze, dealing damage over time.",
+   "kind": "reaction"
+  },
+  {
+   "id": "R_Germinate",
+   "name": "Germinate",
+   "isNew": true,
+   "a": "Grass",
+   "b": "Water",
+   "desc": "Detonates in <color=#00FF00><b>2</b></color> seconds. Deals <color=#00FF00><b>[22 x (1 + 225% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#00FF00>Grass</color> <color=#A0522D>Physical</color> damage to up to <color=#00FF00><b>4</b></color> nearby insects within a <color=#00FF00><b>2.5</b></color> radius.",
+   "brief": "Plants a seed that blooms after a short delay, damaging insects around it.",
+   "kind": "reaction"
+  },
+  {
+   "id": "R_Brittle",
+   "name": "Brittle",
+   "isNew": false,
+   "a": "Grass",
+   "b": "Ice",
+   "desc": "Inflict <color=#00FF00><b>[11 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> additional <color=#00FF00>Grass</color> damage upon being hurt, tripled while the target is shielded. Reduce <color=#00CED1><b><link=\"kw:Shield\">Shield</link> Toughness</b></color> by <color=#FF0000><b>[25% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>. Lasts <color=#00FF00><b>8</b></color> seconds.",
+   "brief": "The next hits deal bonus damage and pierce shields.",
+   "kind": "reaction"
+  },
+  {
+   "id": "R_Poisoned",
+   "name": "Poisoned",
+   "isNew": false,
+   "a": "Grass",
+   "b": "Poison",
+   "desc": "Deal <color=#A020F0><b>[(4% of its missing <link=\"kw:Health\">Health</link> + 4) x (1 + 33% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#A020F0>Poison</color> <color=#FFB6C1>Magic</color> damage per second for <color=#00FF00><b>8</b></color> seconds.",
+   "brief": "Deals damage over time that grows stronger the more wounded the insect is.",
    "kind": "reaction"
   },
   {
@@ -1291,20 +1462,441 @@
    "isNew": false,
    "a": "Fire",
    "b": "Water",
-   "desc": "Strips Fire and <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color> and cuts the insect's healing.",
+   "desc": "Reduce <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color> and <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> by <color=#FF0000><b>[18% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>.\nReduce <color=#FF6B81><b><link=\"kw:Healing Received\">Healing Received</link></b></color> by <color=#FF0000><b>[35% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>. Lasts <color=#00FF00><b>8</b></color> seconds.",
+   "brief": "Strips Fire and <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color> and cuts the insect's healing.",
    "kind": "reaction"
   },
   {
-   "id": "R_Germinate",
-   "name": "Germinate",
-   "isNew": true,
+   "id": "R_Fracture",
+   "name": "Fracture",
+   "isNew": false,
+   "a": "Fire",
+   "b": "Ice",
+   "desc": "Increases <color=#FFD700><b>Critical Damage</b></color> taken by <color=#FF0000><b>[25% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> for <color=#00FF00><b>8</b></color> seconds.",
+   "brief": "The insect takes extra damage from the next critical hits.",
+   "kind": "reaction"
+  },
+  {
+   "id": "R_Corrosion",
+   "name": "Corrosion",
+   "isNew": false,
+   "a": "Fire",
+   "b": "Poison",
+   "desc": "Reduces <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> by <color=#00FF00><b>[1 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> every second for <color=#00FF00><b>12</b></color> seconds. The <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> comes back when it ends.",
+   "brief": "Melts the insect's <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> every second.",
+   "kind": "reaction"
+  },
+  {
+   "id": "R_Freeze",
+   "name": "Freeze",
+   "isNew": false,
    "a": "Water",
-   "b": "Grass",
-   "desc": "Plants a seed that blooms after a short delay, damaging insects around it.",
+   "b": "Ice",
+   "desc": "Target is completely frozen in place for <color=#00FF00><b>[3 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> seconds. <color=#A0522D><b><link=\"kw:Physical\">Physical</link> Resistance</b></color> increased by <color=#00FF00><b>[50% - (20% x <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>, never below 0%. A non-DoT <color=#FF8000>Fire</color> hit thaws it at once and deals bonus damage equal to that hit x <color=#00FF00><b>[150% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>]</b></color>. It can't be frozen again for <color=#00FF00><b>3</b></color> seconds after.",
+   "brief": "Full lockdown, but the frozen insect is tougher against Physical damage.",
+   "kind": "reaction"
+  },
+  {
+   "id": "R_Sludge",
+   "name": "Sludge",
+   "isNew": false,
+   "a": "Water",
+   "b": "Poison",
+   "desc": "Increase duration of <color=#9400D3><b>DoT</b></color> effects by <color=#00FF00><b>[4 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> seconds.",
+   "brief": "Extends every damage-over-time effect on the insect.",
+   "kind": "reaction"
+  },
+  {
+   "id": "R_Frostbite",
+   "name": "Frostbite",
+   "isNew": false,
+   "a": "Ice",
+   "b": "Poison",
+   "desc": "Deal <color=#00BFFF><b>[(1% of its <link=\"kw:Max Health\">Max Health</link> + 6) x (1 + 33% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#00FFFF>Ice</color> <color=#A0522D>Physical</color> damage per second for <color=#00FF00><b>6</b></color> seconds. Reduces <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> by <color=#00FF00><b>[10% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>.",
+   "brief": "Deals damage over time based on the insect's <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>.",
+   "kind": "reaction"
+  },
+  {
+   "id": "R_Windshear",
+   "name": "Windshear",
+   "isNew": false,
+   "a": "Wind",
+   "b": "Any",
+   "desc": "Reacts with an existing primer, dealing <color=#E0E0E0><b>[52 x (1 + 60% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#B2EBF2>Wind</color> <color=#FFB6C1>Magic</color> damage, then the same again as <color=#FFB6C1>Magic</color> damage of the consumed primer's element, to all insects within a <color=#E0E0E0><b>1.5</b></color> radius.",
+   "brief": "Instant. Shreds the insect's Resistance to the element it consumed.",
    "kind": "reaction"
   }
  ],
  "effects": [
+  {
+   "id": "RejuvenatingBurgeon",
+   "name": "Rejuvenating Burgeon",
+   "color": "#00FF00",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Regenerative"
+   ],
+   "desc": "Regenerates health every second and grants <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color>.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Rhodiola",
+     "name": "Rhodiola Rosea",
+     "detail": "<color=#00FF00><b>12</b></color> health per second for <color=#00FF00><b>4s</b></color>, <color=#00CED1><b>+6 <link=\"kw:Armor\">Armor</link></b></color>; she shares it with the plants she heals"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "QueensAura",
+   "name": "Queen's Aura",
+   "color": "#FFD700",
+   "isNew": true,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Regenerative"
+   ],
+   "desc": "Heals every second and raises <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and <color=#00CED1><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> while near a Queen Ant.",
+   "sources": [
+    {
+     "kind": "insects",
+     "id": "QueenAnt",
+     "name": "Queen Ant",
+     "detail": "the ants around her"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "VerdantGuard",
+   "name": "Verdant Guard",
+   "color": "#00FF00",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Shield"
+   ],
+   "desc": "A shield made of the extra healing a revived plant received.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Rhodiola",
+     "name": "Rhodiola Rosea",
+     "detail": "her Resurrection, for <color=#00FF00><b>20s</b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "BegoniasBlessing",
+   "name": "Begonia's Blessing",
+   "color": "#4FC3F7",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Aura"
+   ],
+   "desc": "Raises <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color> and <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color>. <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> goes off sooner.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Begonia",
+     "name": "Begonia",
+     "detail": "plants in her range: <color=#00FF00><b>+14%</b></color> <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color>, <color=#00FF00><b>+7%</b></color> <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color>, <color=#00FF00><b>0.5s</b></color> sooner"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Blossoming",
+   "name": "Blossoming",
+   "color": "#4FC3F7",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Raises <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>. <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> and <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> hits recharge that insect's primer for that element faster.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Begonia",
+     "name": "Begonia",
+     "detail": "her skill: <color=#00FF00><b>+12%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>, <color=#00FF00><b>0.5s</b></color> faster primers, for <color=#00FF00><b>20s</b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "ScoutsEncouragement",
+   "name": "Scout's Encouragement",
+   "color": "#8B4513",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Raises <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> while near a Scout Ant.",
+   "sources": [
+    {
+     "kind": "insects",
+     "id": "ScoutAnt",
+     "name": "Scout Ant",
+     "detail": "insects around it"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "FruitFlySwarm",
+   "name": "Fruit Fly Swarm",
+   "color": "#C9A0DC",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Raises <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> for each fruit fly nearby.",
+   "sources": [
+    {
+     "kind": "insects",
+     "id": "FruitFly",
+     "name": "Fruit Fly",
+     "detail": "<color=#C9A0DC><b>+0.1</b></color> per nearby fruit fly"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Burn",
+   "name": "Burn",
+   "color": "#FF8000",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Elemental Reaction",
+    "Damage Over Time"
+   ],
+   "desc": "Deals <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage every second, based on the insect's <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>.",
+   "sources": [
+    {
+     "kind": "elements",
+     "id": "R_Burn",
+     "name": "Burn reaction",
+     "detail": "<color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> + <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color>"
+    }
+   ],
+   "more": 1
+  },
+  {
+   "id": "Steam",
+   "name": "Steam",
+   "color": "#1E90FF",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Elemental Reaction"
+   ],
+   "desc": "Lowers <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color> and <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color>, and cuts the <color=#FF6B81><b><link=\"kw:Healing\">Healing</link></b></color> the insect receives.",
+   "sources": [
+    {
+     "kind": "elements",
+     "id": "R_Steam",
+     "name": "Steam reaction",
+     "detail": "<color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> + <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Germinate",
+   "name": "Germinate",
+   "color": "#00FF00",
+   "isNew": true,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Elemental Reaction"
+   ],
+   "desc": "Plants a seed in the insect that detonates after a short delay, dealing <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> <color=#A0522D><b><link=\"kw:Physical\">Physical</link></b></color> damage to the insects around it.",
+   "sources": [
+    {
+     "kind": "elements",
+     "id": "R_Germinate",
+     "name": "Germinate reaction",
+     "detail": "<color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> + <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color>"
+    },
+    {
+     "kind": "plants",
+     "id": "Begonia",
+     "name": "Begonia",
+     "detail": "her Blessing makes it detonate 0.5s sooner"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "BubblePrison",
+   "name": "Bubble Prison",
+   "color": "#4FC3F7",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Crowd Control"
+   ],
+   "desc": "Trapped in a floating bubble, unable to act, and taking more damage from all sources.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Waterlily",
+     "name": "Waterlily",
+     "detail": "her skill: <color=#FF0000><b>8%</b></color> more damage taken for <color=#00FF00><b>8s</b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Stun",
+   "name": "Stun",
+   "color": "#FFD700",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Crowd Control"
+   ],
+   "desc": "Can't do anything.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "AcornKnight",
+     "name": "Acorn Knight",
+     "detail": "Buckler Throw: <color=#00FF00><b>1.5s</b></color>; at max level his Buckler Bash: <color=#00FF00><b>0.15s</b></color>"
+    },
+    {
+     "kind": "plants",
+     "id": "Waterlily",
+     "name": "Waterlily",
+     "detail": "at max level, hitting a fully Soaked insect: <color=#00FF00><b>0.5s</b></color>"
+    }
+   ],
+   "more": 3
+  },
+  {
+   "id": "Soaked",
+   "name": "Soaked",
+   "color": "#4FC3F7",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Slow"
+   ],
+   "desc": "Reduces <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color>, more with each stack. Grounds flying insects.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Waterlily",
+     "name": "Waterlily",
+     "detail": "her hits and splashes: <color=#00FF00><b>18%</b></color> + <color=#00FF00><b>10%</b></color> per stack, up to <color=#4FC3F7><b>4</b></color> stacks, for <color=#00FF00><b>4.0s</b></color>"
+    }
+   ],
+   "more": 1
+  },
+  {
+   "id": "Grounded",
+   "name": "Grounded",
+   "color": "#8B4513",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "Prevents flight: a flying insect comes down and can be hit like any other.",
+   "sources": [
+    {
+     "kind": "effects",
+     "id": "Soaked",
+     "name": "Soaked",
+     "detail": "while it lasts"
+    },
+    {
+     "kind": "effects",
+     "id": "BubblePrison",
+     "name": "Bubble Prison",
+     "detail": "when the bubble pops"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Taunt",
+   "name": "Taunted",
+   "color": "#FFF1D6",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "Forced to attack a certain target.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "AcornKnight",
+     "name": "Acorn Knight",
+     "detail": "his thrown buckler"
+    }
+   ],
+   "more": 1
+  },
+  {
+   "id": "Retained",
+   "name": "Retained",
+   "color": "#A9A9A9",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "Can't stop attacking this plant while it stays above <color=#00FF00><b>25%</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "AcornKnight",
+     "name": "Acorn Knight",
+     "detail": "insects that attack him"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "BegoniasFlowers",
+   "name": "Begonia's Flowers",
+   "color": "#4FC3F7",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "An insect in the flowers gets its <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> primer back sooner and has less <color=#00FF00><b><link=\"kw:Grass Resistance\">Grass Resistance</link></b></color>.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Begonia",
+     "name": "Begonia",
+     "detail": "<color=#00FF00><b>2.0s</b></color> shorter Water primer cooldown, <color=#00FF00><b>12%</b></color> less <color=#00FF00><b><link=\"kw:Grass Resistance\">Grass Resistance</link></b></color>"
+    }
+   ],
+   "more": 0
+  },
   {
    "id": "FirePrimer",
    "name": "Fire Primer",
@@ -1376,421 +1968,12 @@
     }
    ],
    "more": 3
-  },
-  {
-   "id": "Burn",
-   "name": "Burn",
-   "color": "#FF8000",
-   "isNew": false,
-   "type": "Debuff",
-   "tags": [
-    "Debuff",
-    "Elemental Reaction",
-    "Damage over Time"
-   ],
-   "desc": "Deals <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage every second, based on the insect's <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>.",
-   "sources": [
-    {
-     "kind": "elements",
-     "id": "R_Burn",
-     "name": "Burn reaction",
-     "detail": "<color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> + <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color>"
-    }
-   ],
-   "more": 1
-  },
-  {
-   "id": "Steam",
-   "name": "Steam",
-   "color": "#1E90FF",
-   "isNew": false,
-   "type": "Debuff",
-   "tags": [
-    "Debuff",
-    "Elemental Reaction"
-   ],
-   "desc": "Lowers <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color> and <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color>, and cuts the <color=#FF6B81><b><link=\"kw:Healing\">Healing</link></b></color> the insect receives.",
-   "sources": [
-    {
-     "kind": "elements",
-     "id": "R_Steam",
-     "name": "Steam reaction",
-     "detail": "<color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> + <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color>"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "Germinate",
-   "name": "Germinate",
-   "color": "#00FF00",
-   "isNew": true,
-   "type": "Debuff",
-   "tags": [
-    "Debuff",
-    "Elemental Reaction"
-   ],
-   "desc": "Plants a seed in the insect that detonates after a short delay, dealing <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> <color=#A0522D><b><link=\"kw:Physical\">Physical</link></b></color> damage to the insects around it.",
-   "sources": [
-    {
-     "kind": "elements",
-     "id": "R_Germinate",
-     "name": "Germinate reaction",
-     "detail": "<color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> + <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color>"
-    },
-    {
-     "kind": "plants",
-     "id": "Begonia",
-     "name": "Begonia",
-     "detail": "her Blessing makes it detonate 0.5s sooner"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "Soaked",
-   "name": "Soaked",
-   "color": "#4FC3F7",
-   "isNew": false,
-   "type": "Debuff",
-   "tags": [
-    "Debuff",
-    "Slow"
-   ],
-   "desc": "Reduces <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color>, more with each stack. Grounds flying insects.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "Waterlily",
-     "name": "Waterlily",
-     "detail": "her hits and splashes: <color=#00FF00><b>18%</b></color> + <color=#00FF00><b>10%</b></color> per stack, up to <color=#4FC3F7><b>4</b></color> stacks, for <color=#00FF00><b>4.0s</b></color>"
-    }
-   ],
-   "more": 1
-  },
-  {
-   "id": "Grounded",
-   "name": "Grounded",
-   "color": "#8B4513",
-   "isNew": false,
-   "type": "Debuff",
-   "tags": [
-    "Debuff"
-   ],
-   "desc": "Prevents flight: a flying insect comes down and can be hit like any other.",
-   "sources": [
-    {
-     "kind": "effects",
-     "id": "Soaked",
-     "name": "Soaked",
-     "detail": "while it lasts"
-    },
-    {
-     "kind": "effects",
-     "id": "BubblePrison",
-     "name": "Bubble Prison",
-     "detail": "when the bubble pops"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "BubblePrison",
-   "name": "Bubble Prison",
-   "color": "#4FC3F7",
-   "isNew": false,
-   "type": "Debuff",
-   "tags": [
-    "Debuff",
-    "Crowd Control"
-   ],
-   "desc": "Trapped in a floating bubble, unable to act, and taking more damage from all sources.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "Waterlily",
-     "name": "Waterlily",
-     "detail": "her skill: <color=#FF0000><b>8%</b></color> more damage taken for <color=#00FF00><b>8s</b></color>"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "Stun",
-   "name": "Stun",
-   "color": "#FFD700",
-   "isNew": false,
-   "type": "Debuff",
-   "tags": [
-    "Debuff",
-    "Crowd Control"
-   ],
-   "desc": "Can't do anything.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "AcornKnight",
-     "name": "Acorn Knight",
-     "detail": "Buckler Throw: <color=#00FF00><b>1.5s</b></color>; at max level his Buckler Bash: <color=#00FF00><b>0.15s</b></color>"
-    },
-    {
-     "kind": "plants",
-     "id": "Waterlily",
-     "name": "Waterlily",
-     "detail": "at max level, hitting a fully Soaked insect: <color=#00FF00><b>0.5s</b></color>"
-    }
-   ],
-   "more": 3
-  },
-  {
-   "id": "Taunt",
-   "name": "Taunted",
-   "color": "#FFF1D6",
-   "isNew": false,
-   "type": "Debuff",
-   "tags": [
-    "Debuff"
-   ],
-   "desc": "Forced to attack a certain target.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "AcornKnight",
-     "name": "Acorn Knight",
-     "detail": "his thrown buckler"
-    }
-   ],
-   "more": 1
-  },
-  {
-   "id": "Retained",
-   "name": "Retained",
-   "color": "#A9A9A9",
-   "isNew": false,
-   "type": "Debuff",
-   "tags": [
-    "Debuff"
-   ],
-   "desc": "Can't stop attacking this plant while it stays above <color=#00FF00><b>25%</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "AcornKnight",
-     "name": "Acorn Knight",
-     "detail": "insects that attack him"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "RejuvenatingBurgeon",
-   "name": "Rejuvenating Burgeon",
-   "color": "#00FF00",
-   "isNew": false,
-   "type": "Buff",
-   "tags": [
-    "Buff",
-    "Regenerative"
-   ],
-   "desc": "Regenerates health every second and grants <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color>.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "Rhodiola",
-     "name": "Rhodiola Rosea",
-     "detail": "<color=#00FF00><b>12</b></color> health per second for <color=#00FF00><b>4s</b></color>, <color=#00CED1><b>+6 <link=\"kw:Armor\">Armor</link></b></color>; she shares it with the plants she heals"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "VerdantGuard",
-   "name": "Verdant Guard",
-   "color": "#00FF00",
-   "isNew": false,
-   "type": "Buff",
-   "tags": [
-    "Buff",
-    "Shield"
-   ],
-   "desc": "A shield made of the extra healing a revived plant received.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "Rhodiola",
-     "name": "Rhodiola Rosea",
-     "detail": "her Resurrection, for <color=#00FF00><b>20s</b></color>"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "BegoniasBlessing",
-   "name": "Begonia's Blessing",
-   "color": "#4FC3F7",
-   "isNew": false,
-   "type": "Buff",
-   "tags": [
-    "Buff",
-    "Aura"
-   ],
-   "desc": "Raises <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color> and <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color>. <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> goes off sooner.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "Begonia",
-     "name": "Begonia",
-     "detail": "plants in her range: <color=#00FF00><b>+14%</b></color> <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color>, <color=#00FF00><b>+7%</b></color> <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color>, <color=#00FF00><b>0.5s</b></color> sooner"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "BegoniasFlowers",
-   "name": "Begonia's Flowers",
-   "color": "#4FC3F7",
-   "isNew": false,
-   "type": "Debuff",
-   "tags": [
-    "Debuff"
-   ],
-   "desc": "An insect in the flowers gets its <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> primer back sooner and has less <color=#00FF00><b><link=\"kw:Grass Resistance\">Grass Resistance</link></b></color>.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "Begonia",
-     "name": "Begonia",
-     "detail": "<color=#00FF00><b>2.0s</b></color> shorter Water primer cooldown, <color=#00FF00><b>12%</b></color> less <color=#00FF00><b><link=\"kw:Grass Resistance\">Grass Resistance</link></b></color>"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "Blossoming",
-   "name": "Blossoming",
-   "color": "#4FC3F7",
-   "isNew": false,
-   "type": "Buff",
-   "tags": [
-    "Buff"
-   ],
-   "desc": "Raises <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>. <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> and <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> hits recharge that insect's primer for that element faster.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "Begonia",
-     "name": "Begonia",
-     "detail": "her skill: <color=#00FF00><b>+12%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>, <color=#00FF00><b>0.5s</b></color> faster primers, for <color=#00FF00><b>20s</b></color>"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "ScoutsEncouragement",
-   "name": "Scout's Encouragement",
-   "color": "#8B4513",
-   "isNew": false,
-   "type": "Buff",
-   "tags": [
-    "Buff"
-   ],
-   "desc": "Raises <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> while near a Scout Ant.",
-   "sources": [
-    {
-     "kind": "insects",
-     "id": "ScoutAnt",
-     "name": "Scout Ant",
-     "detail": "insects around it"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "FruitFlySwarm",
-   "name": "Fruit Fly Swarm",
-   "color": "#C9A0DC",
-   "isNew": false,
-   "type": "Buff",
-   "tags": [
-    "Buff"
-   ],
-   "desc": "Raises <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> for each fruit fly nearby.",
-   "sources": [
-    {
-     "kind": "insects",
-     "id": "FruitFly",
-     "name": "Fruit Fly",
-     "detail": "<color=#C9A0DC><b>+0.1</b></color> per nearby fruit fly"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "QueensAura",
-   "name": "Queen's Aura",
-   "color": "#FFD700",
-   "isNew": true,
-   "type": "Buff",
-   "tags": [
-    "Buff",
-    "Regenerative"
-   ],
-   "desc": "Heals every second and raises <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and <color=#00CED1><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> while near a Queen Ant.",
-   "sources": [
-    {
-     "kind": "insects",
-     "id": "QueenAnt",
-     "name": "Queen Ant",
-     "detail": "the ants around her"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "WeatherSunny",
-   "name": "[Weather]: Sunny",
-   "color": "#FF8000",
-   "isNew": false,
-   "type": "Weather",
-   "tags": [
-    "Weather"
-   ],
-   "desc": "Raises <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color> and lowers <color=#4488FF><b><link=\"kw:Water Damage\">Water Damage</link></b></color> for every plant.",
-   "sources": [
-    {
-     "kind": "weather",
-     "id": "Sunny",
-     "name": "Sunny weather",
-     "detail": "<color=#FF8000><b>+12%</b></color> / <color=#FF0000><b>-12%</b></color>"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "WeatherRain",
-   "name": "[Weather]: Rain",
-   "color": "#4FC3F7",
-   "isNew": false,
-   "type": "Weather",
-   "tags": [
-    "Weather"
-   ],
-   "desc": "Raises <color=#4488FF><b><link=\"kw:Water Damage\">Water Damage</link></b></color> and lowers <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color> for every plant.",
-   "sources": [
-    {
-     "kind": "weather",
-     "id": "Rain",
-     "name": "Rain weather",
-     "detail": "<color=#4FC3F7><b>+12%</b></color> / <color=#FF0000><b>-12%</b></color>"
-    }
-   ],
-   "more": 0
   }
  ],
  "tags": [
   {
    "id": "Attack",
-   "name": "Attack",
+   "name": "Attack Damage",
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
@@ -1855,7 +2038,7 @@
   },
   {
    "id": "Projectile",
-   "name": "Projectile",
+   "name": "Projectile Damage",
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
@@ -1884,7 +2067,7 @@
   },
   {
    "id": "SingleTarget",
-   "name": "Single Target",
+   "name": "Single Target Damage",
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
@@ -1919,7 +2102,7 @@
   },
   {
    "id": "AoE",
-   "name": "Area",
+   "name": "Area Damage",
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
@@ -1960,7 +2143,7 @@
   },
   {
    "id": "Melee",
-   "name": "Melee",
+   "name": "Melee Damage",
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
@@ -1995,7 +2178,7 @@
   },
   {
    "id": "PassiveDamage",
-   "name": "Passive",
+   "name": "Passive Damage",
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
@@ -2030,7 +2213,7 @@
   },
   {
    "id": "SkillDamage",
-   "name": "Skill",
+   "name": "Skill Damage",
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
@@ -2059,7 +2242,7 @@
   },
   {
    "id": "DoT",
-   "name": "Damage over Time",
+   "name": "Damage Over Time",
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
@@ -2082,7 +2265,7 @@
   },
   {
    "id": "ElementalDebuff",
-   "name": "Elemental",
+   "name": "Elemental Damage",
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
@@ -2111,7 +2294,7 @@
   },
   {
    "id": "Counter",
-   "name": "Counter",
+   "name": "Counter Damage",
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
@@ -2361,8 +2544,8 @@
    "more": 0
   },
   {
-   "id": "DamageoverTime",
-   "name": "Damage over Time",
+   "id": "DamageOverTime",
+   "name": "Damage Over Time",
    "color": "#FF8000",
    "isNew": false,
    "group": "Status",
@@ -2483,15 +2666,15 @@
    "desc": "Comes from the level's weather.",
    "sources": [
     {
-     "kind": "effects",
-     "id": "WeatherSunny",
-     "name": "[Weather]: Sunny",
+     "kind": "weather",
+     "id": "Sunny",
+     "name": "Sunny",
      "detail": ""
     },
     {
-     "kind": "effects",
-     "id": "WeatherRain",
-     "name": "[Weather]: Rain",
+     "kind": "weather",
+     "id": "Rain",
+     "name": "Rain",
      "detail": ""
     }
    ],

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using UnityEngine;
 
 // the Encyclopedia's contents (Tommy, 2026-11-28: "put in the game whatever is in the mockup at the moment"): the
@@ -95,6 +96,8 @@ public class EncyElement : EncyEntry
 {
     public string kind;
     public string desc;
+    // a reaction's short wording, shown in its section on an element's page
+    public string brief;
     public string a;
     public string b;
 }
@@ -164,22 +167,32 @@ public class EncyclopediaData
     public List<EncyMulch> mulches = new List<EncyMulch>();
     public List<EncyFertilizer> fertilizers = new List<EncyFertilizer>();
     public List<EncyWeather> weather = new List<EncyWeather>();
+    // the Elements tab's group pages: Elemental Reactions, Elemental Primers and its Internal Cooldown section. {primer} and
+    // {icd} in these and in the glossary are the primer duration and internal cooldown, filled from the game's code
+    public string rxInfo;
+    public string primersTxt;
+    public string icdTxt;
 
     public const string ResourcePath = "Encyclopedia/EncyclopediaData";
 
     private Dictionary<string, EncyGloss> _gloss;
 
-    public static EncyclopediaData Load()
+    // primer and icd are the game's own numbers (Entity.elementalDebuffDuration, Entity.baseInternalCooldown), written
+    // into the texts where they say {primer} and {icd}
+    public static EncyclopediaData Load(float primer, float icd)
     {
         TextAsset json = Resources.Load<TextAsset>(ResourcePath);
         if (json == null) return null;
-        EncyclopediaData data = JsonUtility.FromJson<EncyclopediaData>(json.text);
+        string text = json.text.Replace("{primer}", Num(primer)).Replace("{icd}", Num(icd));
+        EncyclopediaData data = JsonUtility.FromJson<EncyclopediaData>(text);
         if (data == null) return null;
         // the reactions sit with the elements on their tab
         foreach (EncyElement e in data.elements) e.kind = string.IsNullOrEmpty(e.kind) ? "element" : e.kind;
         foreach (EncyElement r in data.reactions) r.kind = string.IsNullOrEmpty(r.kind) ? "reaction" : r.kind;
         return data;
     }
+
+    private static string Num(float v) => v.ToString("0.##", CultureInfo.InvariantCulture);
 
     public EncyGloss Gloss(string key)
     {

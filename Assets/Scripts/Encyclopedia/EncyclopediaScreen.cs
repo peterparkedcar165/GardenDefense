@@ -10,11 +10,12 @@ using static EncyclopediaUI;
 
 // the Encyclopedia screen (Tommy, 2026-11-28: "put in the game whatever is in the mockup at the moment"), built in code
 // from the mockup artifact (claude.ai/artifact/SfsmHv9oEqcPTJoRaVjTs5) with its data from EncyclopediaData.json: the
-// title and Back planks, eight tabs, the tall panel on the left with the cards (plants, insects, elements; five a row,
-// a plant row shown once one of its plants is unlocked) or the rows (tags, status effects, mulches, fertilizers,
-// weather), and the wood panel on the right with its name plate and the page of what is picked. bold glossary words
-// show their meaning when hovered; Shift shows a plant's detailed texts; Esc and Back go a tab back, from Plants to
-// the main menu. NEW leaves an entry once it is opened, for as long as the game runs
+// title and Back planks, eight tabs, the tall panel on the left with the cards (plants, insects, elements, weather;
+// five a row, a plant row shown once one of its plants is unlocked, the elements three a row on big cards) or the rows
+// (tags, status effects, mulches, fertilizers) under their group titles, and the wood panel on the right with its name
+// plate and the page of what is picked, an entry or a group title. bold glossary words and the base stat chips show
+// their meaning when hovered; Shift shows a plant's detailed texts; Esc and Back go a tab back, from Plants to the main
+// menu. NEW leaves an entry once it is opened, for as long as the game runs
 public class EncyclopediaScreen : MonoBehaviour
 {
     private static readonly string[] TabIds = { "plants", "insects", "elements", "tags", "effects", "mulches", "fertilizers", "weather" };
@@ -29,10 +30,12 @@ public class EncyclopediaScreen : MonoBehaviour
     private static readonly Dictionary<string, string> ElementHex = new Dictionary<string, string>
     {
         { "Fire", "#FFA500" }, { "Water", "#4FC3F7" }, { "Ice", "#00FFFF" }, { "Wind", "#B2EBF2" }, { "Grass", "#008000" }, { "Poison", "#800080" },
+        { "Any", "#B2EBF2" },
     };
     private static readonly Dictionary<string, string> TextHex = new Dictionary<string, string>
     {
         { "Fire", "#FF8000" }, { "Water", "#4FC3F7" }, { "Ice", "#00FFFF" }, { "Wind", "#B2EBF2" }, { "Grass", "#00FF00" }, { "Poison", "#A020F0" },
+        { "Any", "#C8C8C8" },
     };
     private static readonly Dictionary<string, string> CategoryHex = new Dictionary<string, string>
     {
@@ -43,11 +46,32 @@ public class EncyclopediaScreen : MonoBehaviour
     private static readonly string[] MulchKinds = { "Heal", "Defense", "Attack", "Affliction", "Sun", "Time", null };
     private const string LeftWood = "#965C3C";
     private const string LockedWood = "#7D4429";
+    private const string TitleGold = "#FFD84A";
     // made when used, not in the class's static fields: unity calls (a RectOffset's setters) aren't allowed while it
     // rebuilds this component after a script reload in play mode
     private static Color Gold => Hex("#FFD700");
-    private static RectOffset BoxPad => new RectOffset(20, 20, 16, 16);
     private static readonly Regex Tags = new Regex("<[^>]+>", RegexOptions.Compiled);
+    // status effects sharing a tag sit together in their group (Tommy): reactions first, then these, untagged last
+    private static readonly string[] TagOrder = { "Elemental Reaction", "Damage Over Time", "Crowd Control", "Slow", "Regenerative", "Shield", "Aura" };
+
+    // the left side's titles open a page about their group (Tommy, 2026-11-29). the wording is Claude's (proposal); the
+    // Elements tab's two titles take Tommy's texts from the data instead
+    private static readonly Dictionary<string, string> GroupTexts = new Dictionary<string, string>
+    {
+        { "Damage tags", "Labels on every hit that say what kind of damage it is. Some mulches, fertilizers and effects only work with damage that carries a certain tag." },
+        { "Heal tags", "Labels on every heal that say where it comes from. Some effects only work with heals that carry a certain tag." },
+        { "Status effect tags", "Labels that sort status effects by what they do." },
+        { "Buffs", "Status effects that help whatever carries them." },
+        { "Debuffs", "Status effects that hinder whatever carries them." },
+        { "Primers", "Left on an insect by an elemental hit. When an insect carrying a primer is hit by a different element, the two react." },
+        { "Heal mulches", "Mulches that heal your plants or make their healing stronger." },
+        { "Defense mulches", "Mulches that help your plants take hits." },
+        { "Attack mulches", "Mulches that change how your plants attack." },
+        { "Affliction mulches", "Mulches that strengthen what your plants do to insects." },
+        { "Sun mulches", "Mulches built around Sun." },
+        { "Time mulches", "Mulches built around time." },
+        { "No symbol yet", "Mulches that don't have a category symbol yet." },
+    };
 
     // what was opened stays opened (its NEW gone) while the game runs
     private static readonly HashSet<string> Opened = new HashSet<string>();
@@ -62,6 +86,9 @@ public class EncyclopediaScreen : MonoBehaviour
     private int rarity;
     private string descMode = "standard";
     private bool shift;
+    // the tab the left side was last drawn for (it keeps its scroll within a tab), and the picked card, row or title on it
+    private string lastLeftTab;
+    private RectTransform picked;
 
     private Canvas canvas;
     private Camera eventCamera;
@@ -76,7 +103,11 @@ public class EncyclopediaScreen : MonoBehaviour
     public static EncyclopediaScreen Create(Canvas canvas, Action exit)
     {
         if (canvas == null) return null;
-        EncyclopediaData data = EncyclopediaData.Load();
+        // the primer duration and the internal cooldown in the texts are the game's own, read off a plant
+        PlantRegistry registry = Resources.Load<PlantRegistry>("PlantRegistry");
+        Entity entity = registry != null && registry.plants != null
+            ? registry.plants.Where(p => p != null && p.plantPrefab != null).Select(p => p.plantPrefab).FirstOrDefault() : null;
+        EncyclopediaData data = EncyclopediaData.Load(entity != null ? entity.elementalDebuffDuration : 6f, entity != null ? entity.baseInternalCooldown : 10f);
         if (data == null) return null;
         RectTransform r = NewRect("Encyclopedia Screen", canvas.transform);
         Stretch(r);
@@ -207,7 +238,7 @@ public class EncyclopediaScreen : MonoBehaviour
         if (tab == "plants")
         {
             HideTip();
-            RenderDetail();
+            RenderDetail(true);
         }
     }
 
@@ -215,7 +246,13 @@ public class EncyclopediaScreen : MonoBehaviour
 
     private static string Key(string t, string id) => t + ":" + id;
     private string Sel(string t) => sel.TryGetValue(t, out string id) ? id : null;
-    private static bool IsList(string t) => t == "tags" || t == "effects" || t == "mulches" || t == "fertilizers" || t == "weather";
+    private static bool IsList(string t) => t == "tags" || t == "effects" || t == "mulches" || t == "fertilizers";
+    // a left title picked: the tab's pick is "@" and its name
+    private static bool IsTitle(string id) => id != null && id.StartsWith("@");
+    // the Elements tab's pages are bigger (Tommy): text 30, boxes padded 30 by 24, chips 60 tall
+    private bool Big => tab == "elements";
+    private float FS => Big ? 30f : 20f;
+    private RectOffset Pad => Big ? new RectOffset(30, 30, 24, 24) : new RectOffset(20, 20, 16, 16);
     private bool IsNew(EncyEntry e, string t) => e.isNew && !Opened.Contains(Key(t, e.id));
     private bool TabHasNew(string t) => Entries(t).Any(e => IsNew(e, t));
 
@@ -242,12 +279,12 @@ public class EncyclopediaScreen : MonoBehaviour
     private void Go(string t, string id = null)
     {
         if (Array.IndexOf(TabIds, t) < 0) return;
-        if (id != null && !Entries(t).Any(e => e.id == id)) return;
+        if (id != null && !IsTitle(id) && !Entries(t).Any(e => e.id == id)) return;
         if (t != tab || id != Sel(t)) rarity = 0;
         tab = t;
         if (id != null) sel[t] = id;
-        string picked = Sel(t);
-        if (picked != null) Opened.Add(Key(t, picked));
+        string pick = Sel(t);
+        if (pick != null && !IsTitle(pick)) Opened.Add(Key(t, pick));
         HideTip();
         RenderLeft();
         RenderDetail();
@@ -316,6 +353,13 @@ public class EncyclopediaScreen : MonoBehaviour
             case "mulches":
                 EncyMulch m = data.Mulch(s.id);
                 return m != null ? m.color : "#FFF1D6";
+            case "tags":
+                EncyTag tag = data.tags.Find(x => x.id == s.id);
+                return tag != null && !string.IsNullOrEmpty(tag.color) ? tag.color : "#FFF1D6";
+            case "elements":
+                EncyElement el = data.elements.Find(x => x.id == s.id);
+                if (el != null) return Txt(el.name);
+                break;
         }
         return "#FFD700";
     }
@@ -343,9 +387,21 @@ public class EncyclopediaScreen : MonoBehaviour
     private void DrawTabs()
     {
         Clear(tabsBox);
-        const float gap = 10f;
+        // the tabs run from the left panel's left edge to the right panel's right edge, 10 apart (Tommy): each as wide
+        // as its word needs plus an equal share of the room left, in steps of 2, the leftover 2s to the first tabs
+        const float gap = 10f, left = 40f, right = 1880f;
         float[] widths = TabLabels.Select(PlankWidth).ToArray();
-        float x = Mathf.Round((1920f - (widths.Sum() + gap * (TabIds.Length - 1))) / 2f);
+        float extra = right - left - gap * (TabIds.Length - 1) - widths.Sum();
+        float per = Mathf.Floor(extra / TabIds.Length / 2f) * 2f;
+        extra -= per * TabIds.Length;
+        for (int i = 0; i < widths.Length; i++)
+        {
+            widths[i] += per;
+            if (extra < 2f) continue;
+            widths[i] += 2f;
+            extra -= 2f;
+        }
+        float x = left;
         for (int i = 0; i < TabIds.Length; i++)
         {
             string id = TabIds[i];
@@ -411,52 +467,107 @@ public class EncyclopediaScreen : MonoBehaviour
 
     private void RenderLeft()
     {
+        // picking another entry keeps the left side scrolled where it was (Tommy); another tab starts at the top
+        float y = tab == lastLeftTab && gridScroll.content != null ? gridScroll.content.anchoredPosition.y : 0f;
+        lastLeftTab = tab;
+        picked = null;
         gridContent = NewContent(gridScroll);
-        if (IsList(tab))
+        if (IsList(tab)) RenderList();
+        else if (tab == "elements") RenderElements();
+        else
         {
-            RenderList();
-            return;
-        }
-        List<EncyEntry> list = Entries(tab);
-        if (tab == "plants")
-        {
-            List<EncyEntry> shown = new List<EncyEntry>();
-            for (int i = 0; i < list.Count; i += 5)
+            List<EncyEntry> list = Entries(tab);
+            if (tab == "plants")
             {
-                List<EncyEntry> row = list.Skip(i).Take(5).ToList();
-                if (row.Any(e => !((EncyPlant)e).locked)) shown.AddRange(row);
+                List<EncyEntry> shown = new List<EncyEntry>();
+                for (int i = 0; i < list.Count; i += 5)
+                {
+                    List<EncyEntry> row = list.Skip(i).Take(5).ToList();
+                    if (row.Any(e => !((EncyPlant)e).locked)) shown.AddRange(row);
+                }
+                list = shown;
             }
-            list = shown;
+            for (int i = 0; i < list.Count; i++) Card(list[i], (i % 5) * 138f, (i / 5) * 176f + 8f, false);
+            int rows = (list.Count + 4) / 5;
+            gridContent.sizeDelta = new Vector2(0f, rows * 176f + 8f);
         }
-        for (int i = 0; i < list.Count; i++) Card(list[i], i);
-        int rows = (list.Count + 4) / 5;
-        gridContent.sizeDelta = new Vector2(0f, rows * 176f + 8f);
+        KeepScroll(gridScroll, y, picked);
     }
 
-    private void Card(EncyEntry e, int i)
+    // the Elements tab (Tommy): the Elemental Primers title, the elements 3 a row on big cards 20 under it (184 by 234,
+    // 20 apart across and 12 down, the block centred), the Elemental Reactions title 20 under them and the reactions
+    // 5 a row 20 under that; no Elemental Reactions title while none is discovered
+    private void RenderElements()
+    {
+        const float bigW = 184f, bigH = 234f, gapX = 20f, gapY = 12f;
+        List<EncyEntry> list = Entries(tab);
+        List<EncyEntry> elements = list.Where(e => ((EncyElement)e).kind == "element").ToList();
+        List<EncyEntry> reactions = list.Where(e => ((EncyElement)e).kind != "element").ToList();
+        float bx = (690f - 3f * bigW - 2f * gapX) / 2f;
+        float elTop = 4f + 58f + 20f;
+        float bottom = elTop + Mathf.Ceil(elements.Count / 3f) * (bigH + gapY) - gapY;
+        TopLeft(LeftTitle(gridContent, "Elemental Primers"), 0f, 4f, 690f, 58f);
+        for (int i = 0; i < elements.Count; i++) Card(elements[i], bx + (i % 3) * (bigW + gapX), elTop + (i / 3) * (bigH + gapY), true);
+        if (reactions.Count > 0)
+        {
+            float barTop = bottom + 20f;
+            TopLeft(LeftTitle(gridContent, "Elemental Reactions"), 0f, barTop, 690f, 58f);
+            float top = barTop + 58f + 20f;
+            for (int j = 0; j < reactions.Count; j++) Card(reactions[j], (j % 5) * 138f, top + (j / 5) * 176f, false);
+            bottom = top + ((reactions.Count + 4) / 5) * 176f;
+        }
+        gridContent.sizeDelta = new Vector2(0f, bottom);
+    }
+
+    // a scroll put back where it was, inside its new content, and when the picked entry is out of view, moved just
+    // enough to show it, 12 above its top
+    private static void KeepScroll(ScrollRect s, float y, RectTransform show = null)
+    {
+        RectTransform c = s.content;
+        LayoutRebuilder.ForceRebuildLayoutImmediate(c);
+        float view = s.viewport.rect.height;
+        float max = Mathf.Max(0f, c.rect.height - view);
+        y = Mathf.Clamp(y, 0f, max);
+        if (show != null)
+        {
+            Vector3[] corners = new Vector3[4];
+            show.GetWorldCorners(corners);
+            float top = -c.InverseTransformPoint(corners[1]).y, bottom = -c.InverseTransformPoint(corners[0]).y;
+            if (top < y || bottom > y + view) y = Mathf.Clamp(top - 12f, 0f, max);
+        }
+        c.anchoredPosition = new Vector2(c.anchoredPosition.x, y);
+        s.velocity = Vector2.zero;
+    }
+
+    // a card at (x, y) on the left: big for the Elements tab's elements (the card sprite at 2x)
+    private void Card(EncyEntry e, float x, float y, bool big)
     {
         PlantInfoPanelStyle ps = PlantInfoPanelStyle.Instance;
         string t = tab;
         bool selected = Sel(t) == e.id;
         bool locked = e is EncyPlant lp && lp.locked;
+        float w = big ? 184f : 138f, h = big ? 234f : 175.5f;
         RectTransform card = NewRect("Card " + e.id, gridContent);
-        TopLeft(card, (i % 5) * 138f, (i / 5) * 176f + 8f - (selected ? 6f : 0f), 138f, 176f);
+        TopLeft(card, x, y - (selected ? 6f : 0f), w, big ? h : 176f);
+        if (selected) picked = card;
         Color wood = TintOf(e, t);
         if (selected)
         {
             wood = Mul(wood, 1.15f);
-            GoldEdge(card, ps.plantCardBase, 138f, 175.5f);
+            GoldEdge(card, ps.plantCardBase, w, h);
         }
         Image woodImage = Img(card, "Wood", ps.plantCardBase, wood);
-        TopLeft(woodImage.rectTransform, 0f, 0f, 138f, 175.5f);
+        TopLeft(woodImage.rectTransform, 0f, 0f, w, h);
         woodImage.raycastTarget = true;
         Image trim = Img(card, "Trim", ps.plantCardTrim, Color.white);
-        TopLeft(trim.rectTransform, 0f, 0f, 138f, 175.5f);
+        TopLeft(trim.rectTransform, 0f, 0f, w, h);
         RectTransform window = NewRect("Window", card);
-        TopLeft(window, 22.5f, 22.5f, 93f, 99f);
+        if (big) TopLeft(window, 30f, 30f, 124f, 132f);
+        else TopLeft(window, 22.5f, 22.5f, 93f, 99f);
         window.gameObject.AddComponent<RectMask2D>();
         RectTransform slot = Row(card, 4f, TextAnchor.MiddleCenter);
-        TopLeft(slot, 24f, 133.5f, 90f, 21f);
+        if (big) TopLeft(slot, 32f, 178f, 120f, 28f);
+        else TopLeft(slot, 24f, 133.5f, 90f, 21f);
 
         if (t == "plants" || t == "insects")
         {
@@ -474,8 +585,9 @@ public class EncyclopediaScreen : MonoBehaviour
             EncyElement el = (EncyElement)e;
             if (el.kind == "element")
             {
-                Image icon = Icon(window, "Element", ElementSprite(el.name), 96f, 96f);
-                BottomCentre(icon.rectTransform, 96f, 96f, 2f);
+                float size = big ? 128f : 96f;
+                Image icon = Icon(window, "Element", ElementSprite(el.name), size, size);
+                BottomCentre(icon.rectTransform, size, size, 2f);
             }
             else
             {
@@ -484,7 +596,15 @@ public class EncyclopediaScreen : MonoBehaviour
                 if (el.b != "Any") Icon(pair, "B", ElementSprite(el.b), 46f, 46f);
                 BottomCentre(pair, el.b != "Any" ? 92f : 46f, 46f, 26f);
             }
-            Text(slot, el.name, 15f, el.kind == "element" ? Hex(Txt(el.name)) : Gold, Hex("#101010"), 1.5f);
+            Text(slot, el.name, big ? 20f : 15f, el.kind == "element" ? Hex(Txt(el.name)) : Gold, Hex("#101010"), big ? 2f : 1.5f);
+        }
+        else if (t == "weather")
+        {
+            // weather as cards (Tommy): its element's icon (Fire for Sunny, Water for Rain), its name in its colour
+            EncyWeather weather = (EncyWeather)e;
+            Image icon = Icon(window, "Weather", ElementSprite(weather.icon == "fire" ? "Fire" : "Water"), 96f, 96f);
+            BottomCentre(icon.rectTransform, 96f, 96f, 2f);
+            Text(slot, e.name, 15f, Hex(e.color), Hex("#101010"), 1.5f);
         }
         if (IsNew(e, t))
         {
@@ -559,39 +679,19 @@ public class EncyclopediaScreen : MonoBehaviour
         ContentSizeFitter fit = gridContent.gameObject.AddComponent<ContentSizeFitter>();
         fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-        List<EncyEntry> list = Entries(tab);
-        List<(string header, List<EncyEntry> items)> groups = new List<(string, List<EncyEntry>)>();
-        if (tab == "tags")
-        {
-            groups.Add(("Damage tags", list.Where(e => ((EncyTag)e).group == "Damage").ToList()));
-            groups.Add(("Heal tags", list.Where(e => ((EncyTag)e).group == "Heal").ToList()));
-            groups.Add(("Status effect tags", list.Where(e => ((EncyTag)e).group == "Status").ToList()));
-        }
-        else if (tab == "effects")
-        {
-            foreach ((string type, string header) in new[] { ("Buff", "Buffs"), ("Debuff", "Debuffs"), ("Primer", "Primers"), ("Weather", "Weather") })
-                groups.Add((header, list.Where(e => ((EncyEffect)e).type == type).ToList()));
-        }
-        else if (tab == "mulches")
-        {
-            foreach (string kind in MulchKinds)
-                groups.Add((kind != null ? kind + " mulches" : "No symbol yet", list.Where(e => (((EncyMulch)e).cat ?? "") == (kind ?? "")).ToList()));
-        }
-        else groups.Add((null, list));
-
         bool big = tab == "mulches" || tab == "fertilizers";
         float rowGap = big ? 8f : 6f;
         bool first = true;
-        foreach ((string header, List<EncyEntry> items) in groups)
+        foreach ((string header, List<EncyEntry> items) in Groups(tab))
         {
             if (items.Count == 0) continue;
             if (header != null)
             {
-                // the mockup's header margins, the row gap above it already counted
-                Spacer(gridContent, 0f, first ? 2f : 14f - rowGap);
-                RectTransform line = Row(gridContent, 0f, TextAnchor.MiddleLeft, new RectOffset(4, 4, 0, 0));
-                Text(line, header, 20f, Hex("#FFD84A"), Hex("#2A1A0E"));
-                Spacer(gridContent, 0f, 8f);
+                // a title on the name plate (Tommy): 4 under the top, otherwise 20 clear of the row above (its row gap
+                // counted), and 20 over its rows
+                Spacer(gridContent, 0f, first ? 4f : 20f - rowGap);
+                Fixed(LeftTitle(gridContent, header), -1f, 58f);
+                Spacer(gridContent, 0f, 20f);
             }
             first = false;
             foreach (EncyEntry e in items)
@@ -602,6 +702,98 @@ public class EncyclopediaScreen : MonoBehaviour
         }
     }
 
+    // a list tab's groups in order, each under its title; fertilizers are one group with no title. status effects
+    // sharing a tag sit together inside their group (Tommy), ties in the data's order
+    private List<(string header, List<EncyEntry> items)> Groups(string t)
+    {
+        List<EncyEntry> list = Entries(t);
+        List<(string header, List<EncyEntry> items)> groups = new List<(string, List<EncyEntry>)>();
+        if (t == "tags")
+        {
+            groups.Add(("Damage tags", list.Where(e => ((EncyTag)e).group == "Damage").ToList()));
+            groups.Add(("Heal tags", list.Where(e => ((EncyTag)e).group == "Heal").ToList()));
+            groups.Add(("Status effect tags", list.Where(e => ((EncyTag)e).group == "Status").ToList()));
+        }
+        else if (t == "effects")
+        {
+            groups.Add(("Buffs", list.Where(e => ((EncyEffect)e).type == "Buff").OrderBy(e => TagRank((EncyEffect)e)).ToList()));
+            groups.Add(("Debuffs", list.Where(e => ((EncyEffect)e).type == "Debuff").OrderBy(e => TagRank((EncyEffect)e)).ToList()));
+            groups.Add(("Primers", list.Where(e => ((EncyEffect)e).type == "Primer").ToList()));
+        }
+        else if (t == "mulches")
+        {
+            foreach (string kind in MulchKinds)
+                groups.Add((kind != null ? kind + " mulches" : "No symbol yet", list.Where(e => (((EncyMulch)e).cat ?? "") == (kind ?? "")).ToList()));
+        }
+        else groups.Add((null, list));
+        return groups;
+    }
+
+    private static int TagRank(EncyEffect e)
+    {
+        int best = TagOrder.Length;
+        foreach (string t in e.tags)
+        {
+            if (t == e.type) continue;
+            int i = Array.IndexOf(TagOrder, t);
+            if (i >= 0 && i < best) best = i;
+        }
+        return best;
+    }
+
+    // a title board: the name plate in a wood colour x 0.4 with its trim, the name centred on it at size 30 in gold
+    // with a 3 unit shadow. it spans the left grid as a separator, or a page's width
+    private static RectTransform TitleBoard(Transform parent, string name, Color wood, out Image plate)
+    {
+        SkillTreeStyle st = SkillTreeStyle.Instance;
+        RectTransform board = NewRect("Title " + name, parent);
+        plate = Img(board, "Wood", st.namePlate, Mul(wood, 0.4f), Image.Type.Sliced);
+        Stretch(plate.rectTransform);
+        if (st.namePlateTrim != null) Stretch(Img(board, "Trim", st.namePlateTrim, Color.white, Image.Type.Sliced).rectTransform);
+        TextMeshProUGUI label = Text(board, name, 30f, Hex(TitleGold), Hex("#160E08"), 3f, false, TextAlignmentOptions.Top);
+        Stretch(Holder(label), 0f, 8f, 0f, 10f);
+        return board;
+    }
+
+    // a title board across the page (Reactions, Source, Applied by, In this group)
+    private static void PageTitle(RectTransform w, string name, Color panel) => Fixed(TitleBoard(w, name, panel, out _), -1f, 58f);
+
+    // a left side title (Tommy): clicking it opens its group's page, kept as the tab's pick "@" and its name. the picked
+    // one is brighter (x 1.18) with a soft gold glow, and the pointer brightens one a little (x 1.12)
+    private RectTransform LeftTitle(Transform parent, string name)
+    {
+        string t = tab, id = "@" + name;
+        bool selected = Sel(t) == id;
+        Color wood = Hex(LeftWood);
+        RectTransform board = TitleBoard(parent, name, wood, out Image plate);
+        Color normal = Mul(wood, 0.4f * (selected ? 1.18f : 1f));
+        plate.color = normal;
+        plate.raycastTarget = true;
+        if (selected)
+        {
+            picked = board;
+            Glow(board, plate);
+        }
+        EncyclopediaPointer pointer = board.gameObject.AddComponent<EncyclopediaPointer>();
+        pointer.onEnter = () => { if (!selected) plate.color = Mul(normal, 1.12f); };
+        pointer.onExit = () => plate.color = normal;
+        pointer.onClick = () => Go(t, id);
+        return board;
+    }
+
+    // a soft gold glow round a plate: its shape in faint gold, 4 and 2 units out, behind it
+    private void Glow(RectTransform board, Image plate)
+    {
+        if (silhouette == null || plate.sprite == null) return;
+        foreach ((float d, float a) in new[] { (2f, 0.45f), (4f, 0.2f) })
+        {
+            Image glow = Img(board, "Glow", plate.sprite, new Color(1f, 0.843f, 0f, a), Image.Type.Sliced);
+            glow.material = silhouette;
+            Stretch(glow.rectTransform, -d, -d, -d, -d);
+            glow.transform.SetAsFirstSibling();
+        }
+    }
+
     private void ListRow(EncyEntry e, bool big)
     {
         string t = tab;
@@ -609,6 +801,7 @@ public class EncyclopediaScreen : MonoBehaviour
         float h = big ? 80f : 50f;
         RectTransform holder = NewRect("Row " + e.id, gridContent);
         Fixed(holder, -1f, h);
+        if (selected) picked = holder;
         if (selected)
         {
             // the gold edge 3 units out, its corners left open like the mockup's four shadows
@@ -630,17 +823,10 @@ public class EncyclopediaScreen : MonoBehaviour
 
         if (t == "fertilizers") Bag(row, MulchIcon.FertilizerLabelColor, null, 2f);
         if (t == "mulches") Bag(row, Hex(TierHex[0]), ((EncyMulch)e).cat, 2f);
-        if (t == "weather") Icon(row, "Weather", ElementSprite(((EncyWeather)e).icon == "fire" ? "Fire" : "Water"), 32f, 32f);
         if (t == "effects" && ((EncyEffect)e).type == "Primer") Icon(row, "Primer", ElementSprite(e.name.Split(' ')[0]), 32f, 32f);
         Text(row, e.name, big ? 30f : 20f, Hex(e.color), Hex("#160E08"), big ? 3f : 2f);
-        if (t == "effects")
-        {
-            EncyEffect effect = (EncyEffect)e;
-            Spacer(row, 0f, 0f, true);
-            Text(row, string.Join(", ", effect.tags.Where(x => x != effect.type)), 15f, Hex("#C9D6C2"), Hex("#160E08"), 1.5f);
-            if (IsNew(e, t)) NewBadge(row, false);
-        }
-        else if (IsNew(e, t))
+        // status effect rows show no tags (Tommy); NEW sits at a row's right end
+        if (IsNew(e, t))
         {
             Spacer(row, 0f, 0f, true);
             NewBadge(row, false);
@@ -666,8 +852,11 @@ public class EncyclopediaScreen : MonoBehaviour
         TopLeft(Holder(label), 0f, 10f, w, 40f);
     }
 
-    private void RenderDetail()
+    // keep: a switch (Short, Standard, Detailed, Shift, a rarity) rebuilds the page where it was scrolled (Tommy); another
+    // pick opens at the top
+    private void RenderDetail(bool keep = false)
     {
+        float y = keep && detailScroll.content != null ? detailScroll.content.anchoredPosition.y : 0f;
         detailContent = NewContent(detailScroll);
         VerticalLayoutGroup column = detailContent.gameObject.AddComponent<VerticalLayoutGroup>();
         column.padding = new RectOffset(6, 6, 6, 40);
@@ -678,8 +867,20 @@ public class EncyclopediaScreen : MonoBehaviour
         ContentSizeFitter fit = detailContent.gameObject.AddComponent<ContentSizeFitter>();
         fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
+        string pick = Sel(tab);
+        if (IsTitle(pick))
+        {
+            // a left title's page: its name in gold on the tall panel's wood
+            string title = pick.Substring(1);
+            Color wood = Hex(LeftWood);
+            rightWood.color = wood;
+            SetPlate(title, wood, Hex(TitleGold));
+            GroupPage(title, detailContent, wood, Mul(wood, 0.3f));
+            ShowPage(y);
+            return;
+        }
         List<EncyEntry> list = Entries(tab);
-        EncyEntry e = list.Find(x => x.id == Sel(tab)) ?? (list.Count > 0 ? list[0] : null);
+        EncyEntry e = list.Find(x => x.id == pick) ?? (list.Count > 0 ? list[0] : null);
         if (e == null)
         {
             scrollHint.SetActive(false);
@@ -713,7 +914,12 @@ public class EncyclopediaScreen : MonoBehaviour
             case "fertilizers": FertilizerPage((EncyFertilizer)e, w, panel, sh); break;
             case "weather": WeatherPage((EncyWeather)e, w, panel, sh); break;
         }
-        LayoutRebuilder.ForceRebuildLayoutImmediate(detailContent);
+        ShowPage(y);
+    }
+
+    private void ShowPage(float y)
+    {
+        KeepScroll(detailScroll, y);
         scrollHint.SetActive(detailContent.rect.height > detailScroll.viewport.rect.height + 4f);
     }
 
@@ -726,14 +932,52 @@ public class EncyclopediaScreen : MonoBehaviour
         if (portrait != null) portrait(PortraitFrame(row, element));
         RectTransform right = Column(row, 14f);
         Fill(right);
+        // no chip row when there are no chips (Tommy: tag and element pages start with the description)
         RectTransform chipRow = Row(right, 10f);
         chips?.Invoke(chipRow);
-        Desc(Box(right, panel, BoxPad), desc, sh);
+        if (chipRow.childCount == 0)
+        {
+            chipRow.gameObject.SetActive(false);
+            Destroy(chipRow.gameObject);
+        }
+        else Wrap(chipRow, 940f - (portrait != null ? 184f : 0f), 10f);
+        Desc(Box(right, panel, Pad), desc, sh, FS);
     }
 
-    private TextMeshProUGUI Desc(Transform parent, string s, Color sh)
+    // chips that don't fit the row's width go on to a next row, gap under it, as the mockup's chip row wraps
+    private static void Wrap(RectTransform row, float width, float gap)
     {
-        TextMeshProUGUI text = Para(parent, s, 20f, Cream, sh);
+        LayoutRebuilder.ForceRebuildLayoutImmediate(row);
+        List<(RectTransform r, float w)> chips = new List<(RectTransform, float)>();
+        float total = -gap;
+        foreach (Transform c in row)
+        {
+            float w = LayoutUtility.GetPreferredWidth((RectTransform)c);
+            chips.Add(((RectTransform)c, w));
+            total += w + gap;
+        }
+        if (total <= width) return;
+        RectTransform column = Column(row.parent, gap);
+        column.SetSiblingIndex(row.GetSiblingIndex());
+        RectTransform line = null;
+        float used = 0f;
+        foreach ((RectTransform r, float w) in chips)
+        {
+            if (line != null && used + gap + w <= width) used += gap + w;
+            else
+            {
+                line = Row(column, gap);
+                used = w;
+            }
+            r.SetParent(line, false);
+        }
+        row.gameObject.SetActive(false);
+        Destroy(row.gameObject);
+    }
+
+    private TextMeshProUGUI Desc(Transform parent, string s, Color sh, float size = 20f)
+    {
+        TextMeshProUGUI text = Para(parent, s, size, Cream, sh);
         if (!string.IsNullOrEmpty(s) && s.Contains("<link"))
         {
             text.raycastTarget = true;
@@ -746,7 +990,9 @@ public class EncyclopediaScreen : MonoBehaviour
 
     private static TextMeshProUGUI Title(Transform parent, string s, Color sh) => Text(parent, s, 30f, Cream, sh, 3f);
 
-    private static TextMeshProUGUI ChipText(Transform row, Color panel, string s, Color col, Color sh) => Text(Chip(row, panel), s, 20f, col, sh);
+    // on the Elements tab's pages a chip's text is 30 with a 3 unit shadow (Tommy)
+    private TextMeshProUGUI ChipText(Transform row, Color panel, string s, Color col, Color sh) =>
+        Text(Chip(row, panel, Big), s, Big ? 30f : 20f, col, sh, Big ? 3f : 2f);
 
     // a chip, row or link that opens another entry; a chip lights up under the pointer
     private static void Clickable(RectTransform r, Action onClick)
@@ -780,7 +1026,59 @@ public class EncyclopediaScreen : MonoBehaviour
             RectTransform c = Chip(g, panel);
             Icon(c, icon, StatSprite(icon), 32f, 32f);
             Text(c, label + ": <color=" + col + ">" + value + "</color>", 20f, Cream, Mul(panel, 0.3f));
+            StatTip(c, label);
         }
+    }
+
+    // a base stat chip shows its stat's glossary tooltip when hovered, as a bold keyword does (Tommy); an insect's Speed
+    // is Movement Speed
+    private void StatTip(RectTransform chip, string label)
+    {
+        EncyGloss g = data.Gloss(label == "Speed" ? "Movement Speed" : label);
+        if (g == null) return;
+        Image strip = chip.GetComponent<Image>();
+        if (strip != null) strip.raycastTarget = true;
+        EncyclopediaPointer pointer = chip.gameObject.AddComponent<EncyclopediaPointer>();
+        pointer.onEnter = () => ShowKeyword(g.title, Hex(g.color), g.body, ScreenRect(chip));
+        pointer.onExit = HideTip;
+    }
+
+    // a section box that opens something: the pointer brightens it a little (x 1.1)
+    private static void ClickableBox(RectTransform content, Action onClick)
+    {
+        RectTransform box = (RectTransform)content.parent;
+        Image back = box.GetComponent<Image>();
+        Transform frameTransform = box.Find("SectionFrame");
+        Image frame = frameTransform != null ? frameTransform.GetComponent<Image>() : null;
+        Color normalBack = back.color, normalFrame = frame != null ? frame.color : Color.white;
+        back.raycastTarget = true;
+        EncyclopediaPointer pointer = box.gameObject.AddComponent<EncyclopediaPointer>();
+        pointer.onEnter = () =>
+        {
+            back.color = Mul(normalBack, 1.1f);
+            if (frame != null) frame.color = Mul(normalFrame, 1.1f);
+        };
+        pointer.onExit = () =>
+        {
+            back.color = normalBack;
+            if (frame != null) frame.color = normalFrame;
+        };
+        pointer.onClick = onClick;
+    }
+
+    // an element's icon in a row, or for Windshear's other side a grey Any in the same room
+    private static void ElementIcon(Transform row, string element, float size)
+    {
+        if (element != "Any")
+        {
+            Icon(row, element, ElementSprite(element), size, size);
+            return;
+        }
+        RectTransform room = NewRect("Any", row);
+        Fixed(room, size, size);
+        bool large = size >= 60f;
+        TextMeshProUGUI any = Text(room, "Any", large ? 30f : 15f, Hex("#C8C8C8"), Hex("#160E08"), large ? 3f : 1.5f, false, TextAlignmentOptions.Center);
+        Stretch(Holder(any));
     }
 
     // plank switches: the Descriptions and the Rarity rows
@@ -791,7 +1089,8 @@ public class EncyclopediaScreen : MonoBehaviour
         Fixed(plank, width, 40f);
     }
 
-    private void SourceList(RectTransform parent, List<EncySource> sources, int more, Color panel, Color sh)
+    // what is not discovered yet is not listed (Tommy): no ??? line
+    private void SourceList(RectTransform parent, List<EncySource> sources, Color panel, Color sh)
     {
         RectTransform list = Column(parent, 8f);
         foreach (EncySource s in sources)
@@ -809,13 +1108,12 @@ public class EncyclopediaScreen : MonoBehaviour
             Clickable(chip, () => Go(kind, id));
             if (!string.IsNullOrEmpty(s.detail)) Desc(line, s.detail, sh);
         }
-        if (more > 0) ChipText(Row(list, 12f), panel, "???", Hex("#C8C8C8"), Hex("#3A3A3A"));
     }
 
     private void EffectLink(RectTransform row, EncyEffect effect, Color panel, Color sh)
     {
-        RectTransform chip = Chip(row, panel);
-        Text(chip, "Status effect: <color=" + effect.color + ">" + effect.name + "</color>", 20f, Cream, sh);
+        RectTransform chip = Chip(row, panel, Big);
+        Text(chip, "Status effect: <color=" + effect.color + ">" + effect.name + "</color>", Big ? 30f : 20f, Cream, sh, Big ? 3f : 2f);
         string id = effect.id;
         Clickable(chip, () => Go("effects", id));
     }
@@ -846,8 +1144,8 @@ public class EncyclopediaScreen : MonoBehaviour
         string mode = shift ? "detailed" : descMode;
         RectTransform switches = Row(w, 10f);
         Text(switches, "Descriptions:", 20f, Cream, sh);
-        foreach ((string id, string label) in new[] { ("brief", "Brief"), ("standard", "Standard"), ("detailed", "Detailed") })
-            Switch(switches, label, mode == id, () => { descMode = id; RenderDetail(); });
+        foreach ((string id, string label) in new[] { ("brief", "Short"), ("standard", "Standard"), ("detailed", "Detailed") })
+            Switch(switches, label, mode == id, () => { descMode = id; RenderDetail(true); });
         Text(switches, "hold <color=#FFD700>Shift</color> for Detailed", 15f, Hex("#C9D6C2"), sh, 1.5f);
 
         AbilityBox(w, "attack", "Attack", e, e.attack, mode, panel, sh, false);
@@ -907,13 +1205,15 @@ public class EncyclopediaScreen : MonoBehaviour
     private void LockedPlantPage(EncyPlant e, RectTransform w, Color panel, Color sh)
     {
         Color grey = Hex("#C8C8C8");
+        // what is not known yet says so, and when it unlocks (Tommy)
         Top(w, Hex("#6B6B6B"), win => Portrait(win, "plants", e.id, 128f, true), row =>
         {
-            ChipText(row, panel, "?", grey, sh);
-            ChipText(row, panel, "?", grey, sh);
+            ChipText(row, panel, "Unknown Element", grey, sh);
+            ChipText(row, panel, "Unknown Damage Type", grey, sh);
             RectTransform sun = Chip(row, panel);
             Icon(sun, "Sun", Sun, 24f, 24f);
-            Text(sun, "?", 20f, grey, sh);
+            Text(sun, "???", 20f, grey, sh);
+            if (!string.IsNullOrEmpty(e.unlock)) ChipText(row, panel, e.unlock, Hex("#C9D6C2"), sh);
         }, "?", panel, sh);
         (string, string)[] stats = { ("heart", "Health"), ("st_ad", "Attack Damage"), ("st_as", "Attack Speed"), ("st_rng", "Attack Range"), ("st_arm", "Armor"), ("st_mr", "Magic Armor") };
         StatGrid(w, stats.Select(s => (s.Item1, s.Item2, "?", "#C8C8C8")), panel);
@@ -937,11 +1237,11 @@ public class EncyclopediaScreen : MonoBehaviour
             ("st_ms", "Speed", S(1)), ("st_mr", "Magic Armor", S(3)), ("st_as", "Attack Speed", S(5)),
         };
         StatGrid(w, stats.Select(s => (s.Item1, s.Item2, s.Item3, "#00FF00")), panel);
-        RectTransform ability = Box(w, panel, BoxPad);
+        RectTransform ability = Box(w, panel, Pad);
         Title(ability, "Ability", sh);
         Desc(ability, e.ability, sh);
         if (e.res.Count == 0) return;
-        RectTransform resist = Box(w, panel, BoxPad);
+        RectTransform resist = Box(w, panel, Pad);
         Title(resist, "Resistances", sh);
         RectTransform list = Column(resist, 6f);
         foreach (EncyResist r in e.res)
@@ -953,64 +1253,65 @@ public class EncyclopediaScreen : MonoBehaviour
         }
     }
 
+    // no Element chip (Tommy): the portrait and the description, then a Reactions board and a section per discovered
+    // reaction (icons 48, its name 40 in gold, its short text 30) that opens it. Windshear, Wind and any other element,
+    // is on every element's page
     private void ElementPage(EncyElement e, RectTransform w, Color panel, Color sh)
     {
-        Top(w, Ecol(e.name), win => ElementIconIn(win, e.name, 128f), row => ChipText(row, panel, "Element", Hex("#C9D6C2"), sh), e.desc, panel, sh);
-        RectTransform box = Box(w, panel, BoxPad);
-        Title(box, "Reactions", sh);
-        RectTransform list = Column(box, 10f);
-        foreach (EncyElement r in data.reactions.Where(r => r.a == e.name || r.b == e.name))
+        Top(w, Ecol(e.name), win => ElementIconIn(win, e.name, 128f), null, e.desc, panel, sh);
+        List<EncyElement> reactions = data.reactions.Where(r => r.a == e.name || r.b == e.name || (r.b == "Any" && r.a != e.name)).ToList();
+        if (reactions.Count == 0) return;
+        PageTitle(w, "Reactions", panel);
+        foreach (EncyElement r in reactions)
         {
-            RectTransform line = Row(list, 10f, TextAnchor.UpperLeft);
-            RectTransform icons = Row(line, 2f);
-            Icon(icons, "A", ElementSprite(r.a), 30f, 30f);
-            if (r.b != "Any") Icon(icons, "B", ElementSprite(r.b), 30f, 30f);
-            Desc(line, "<color=#FFD700>" + r.name + "</color>: " + r.desc, sh);
+            RectTransform box = Box(w, panel, Pad);
+            RectTransform head = Row(box, 12f);
+            RectTransform icons = Row(head, 4f);
+            ElementIcon(icons, r.a, 48f);
+            ElementIcon(icons, r.b, 48f);
+            Text(head, r.name, 40f, Gold, sh, 3f);
+            Desc(box, r.brief, sh, 30f);
             string id = r.id;
-            Clickable(line, () => Go("elements", id));
+            ClickableBox(box, () => Go("elements", id));
         }
-        if (data.allPairs.Any(p => (p.a == e.name || p.b == e.name) && !data.reactions.Any(r => r.name == p.name)))
-            ChipText(Row(list, 10f), panel, "???", Hex("#C8C8C8"), Hex("#3A3A3A"));
     }
 
+    // no How it works box (Tommy): the portrait, the Reaction and A + B chips, the game's own effect text with its
+    // scaling, then the element links and its status effect
     private void ReactionPage(EncyElement e, RectTransform w, Color panel, Color sh)
     {
-        bool pair = e.b != "Any";
-        Color element = pair ? Mix(Ecol(e.a), Ecol(e.b), 0.5f) : Ecol(e.a);
-        Top(w, element, win =>
+        Top(w, Mix(Ecol(e.a), Ecol(e.b), 0.5f), win =>
         {
             RectTransform icons = Row(win, 0f, TextAnchor.LowerCenter);
-            Icon(icons, "A", ElementSprite(e.a), 64f, 64f);
-            if (pair) Icon(icons, "B", ElementSprite(e.b), 64f, 64f);
-            BottomCentre(icons, pair ? 128f : 64f, 64f, 30f);
+            ElementIcon(icons, e.a, 64f);
+            ElementIcon(icons, e.b, 64f);
+            BottomCentre(icons, 128f, 64f, 30f);
         }, row =>
         {
             ChipText(row, panel, "Reaction", Hex("#C9D6C2"), sh);
             ChipText(row, panel, "<color=" + Txt(e.a) + ">" + e.a + "</color> + <color=" + Txt(e.b) + ">" + e.b + "</color>", Cream, sh);
         }, e.desc, panel, sh);
-        RectTransform how = Box(w, panel, BoxPad);
-        Title(how, "How it works", sh);
-        Para(how, "An insect carrying one primer is hit by the other: both primers are used up and <color=#FFD700>" + e.name + "</color> goes off.", 20f, Cream, sh);
         RectTransform links = Row(w, 10f);
         foreach (string x in new[] { e.a, e.b })
         {
             if (x == "Any") continue;
-            RectTransform chip = Chip(links, panel);
-            Icon(chip, x, ElementSprite(x), 30f, 30f);
-            Text(chip, x, 20f, Hex(Txt(x)), sh);
-            Clickable(chip, () => Go("elements", x));
+            RectTransform chip = Chip(links, panel, Big);
+            Icon(chip, x, ElementSprite(x), 48f, 48f);
+            Text(chip, x, 30f, Hex(Txt(x)), sh, 3f);
+            string to = x;
+            Clickable(chip, () => Go("elements", to));
         }
         EncyEffect effect = data.EffectNamed(e.name);
         if (effect != null) EffectLink(links, effect, panel, sh);
     }
 
+    // no group chip (Tommy): the description, then a Source board ("Effects with this tag" for status effect tags) over
+    // the sources
     private void TagPage(EncyTag e, RectTransform w, Color panel, Color sh)
     {
-        string group = e.group == "Damage" ? "Damage tag" : e.group == "Heal" ? "Heal tag" : "Status effect tag";
-        Top(w, Cream, null, row => ChipText(row, panel, group, Hex("#C9D6C2"), sh), e.desc, panel, sh);
-        RectTransform box = Box(w, panel, BoxPad);
-        Title(box, e.group == "Status" ? "Effects with this tag" : "Comes from", sh);
-        SourceList(box, e.sources, e.more, panel, sh);
+        Top(w, Cream, null, null, e.desc, panel, sh);
+        PageTitle(w, e.group == "Status" ? "Effects with this tag" : "Source", panel);
+        SourceList(Box(w, panel, Pad), e.sources, panel, sh);
     }
 
     private void EffectPage(EncyEffect e, RectTransform w, Color panel, Color sh)
@@ -1031,9 +1332,45 @@ public class EncyclopediaScreen : MonoBehaviour
                 Clickable(chip, () => Go("tags", id));
             }
         }, e.desc, panel, sh);
-        RectTransform box = Box(w, panel, BoxPad);
-        Title(box, "Applied by", sh);
-        SourceList(box, e.sources, e.more, panel, sh);
+        PageTitle(w, "Applied by", panel);
+        SourceList(Box(w, panel, Pad), e.sources, panel, sh);
+    }
+
+    // a left title's page (Tommy): its text, its extra sections, then the group's entries under an In this group board,
+    // each a chip in its own colour that opens it. the Elements tab's two titles have no list; Elemental Primers has an
+    // Internal Cooldown section
+    private void GroupPage(string name, RectTransform w, Color panel, Color sh)
+    {
+        string text;
+        bool list = true;
+        (string title, string body)[] extras = null;
+        switch (name)
+        {
+            case "Elemental Primers":
+                text = data.primersTxt;
+                list = false;
+                extras = new[] { ("Internal Cooldown", data.icdTxt) };
+                break;
+            case "Elemental Reactions":
+                text = data.rxInfo;
+                list = false;
+                break;
+            default:
+                GroupTexts.TryGetValue(name, out text);
+                break;
+        }
+        Top(w, Cream, null, null, text, panel, sh);
+        if (extras != null)
+            foreach ((string title, string body) in extras)
+            {
+                PageTitle(w, title, panel);
+                Desc(Box(w, panel, Pad), body, sh, FS);
+            }
+        if (!list) return;
+        List<EncyEntry> items = Groups(tab).Where(g => g.header == name).SelectMany(g => g.items).ToList();
+        if (items.Count == 0) return;
+        PageTitle(w, "In this group", panel);
+        SourceList(Box(w, panel, Pad), items.Select(x => new EncySource { kind = tab, id = x.id, name = x.name }).ToList(), panel, sh);
     }
 
     private void MulchPage(EncyMulch e, RectTransform w, Color panel, Color sh)
@@ -1049,9 +1386,9 @@ public class EncyclopediaScreen : MonoBehaviour
         for (int i = 0; i < TierNames.Length; i++)
         {
             int pick = i;
-            Switch(switches, TierNames[i], tier == i, () => { rarity = pick; RenderDetail(); });
+            Switch(switches, TierNames[i], tier == i, () => { rarity = pick; RenderDetail(true); });
         }
-        RectTransform box = Box(w, panel, BoxPad);
+        RectTransform box = Box(w, panel, Pad);
         Title(box, "Conditions to appear", sh);
         Desc(box, e.drops, sh);
     }
@@ -1066,7 +1403,7 @@ public class EncyclopediaScreen : MonoBehaviour
     {
         string element = e.id == "Sunny" ? "Fire" : "Water";
         Top(w, Ecol(element), win => ElementIconIn(win, element, 128f), row => ChipText(row, panel, "Weather", Hex("#C9D6C2"), sh), e.desc, panel, sh);
-        RectTransform box = Box(w, panel, BoxPad);
+        RectTransform box = Box(w, panel, Pad);
         Title(box, "Seen on", sh);
         RectTransform list = Column(box, 6f);
         foreach (string x in e.where) Text(list, "- " + x, 20f, Cream, sh);
@@ -1165,6 +1502,15 @@ public class EncyclopediaScreen : MonoBehaviour
         }
         if (xMin > xMax) return new Rect(ToScreen(text.transform.position), Vector2.zero);
         return Rect.MinMaxRect(xMin, yMin, xMax, yMax);
+    }
+
+    // a rect's corners in screen units
+    private Rect ScreenRect(RectTransform r)
+    {
+        Vector3[] corners = new Vector3[4];
+        r.GetWorldCorners(corners);
+        Vector2 a = ToScreen(corners[0]), b = ToScreen(corners[2]);
+        return Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
     }
 
     // a world point in screen units: x from the screen's left, y down from its top

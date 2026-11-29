@@ -119,6 +119,18 @@ def keyword_links(s, kwre):
     return walk(s, lambda t, c, b: kwre.sub(lambda m: '<link="kw:' + m.group(1) + '">' + m.group(1) + '</link>', t) if b else t)
 
 
+# the two numbers the game reads from its own code (Entity.elementalDebuffDuration, Entity.baseInternalCooldown): the
+# mockup's texts carry them typed in, the export leaves a placeholder the screen fills
+def numbers_from_code(s):
+    if not isinstance(s, str):
+        return s
+    if 'stay on the target for' in s:
+        s = s.replace('<b>6</b>', '<b>{primer}</b>', 1)
+    if 'base cooldown of' in s:
+        s = s.replace('<b>10</b>', '<b>{icd}</b>', 1)
+    return s
+
+
 def num(v):
     """a number as the mockup's String(v) writes it"""
     if isinstance(v, bool):
@@ -136,13 +148,18 @@ def main():
     kwre = re.compile(r'\b(' + '|'.join(re.escape(k) for k in gloss_keys) + r")(?![\w'])", re.ASCII)
 
     def desc(s):
-        return keyword_links(bold_words(color_stats(to_tmp(s))), kwre)
+        return keyword_links(bold_words(color_stats(to_tmp(numbers_from_code(s)))), kwre)
 
     def plain(s):
         return to_tmp(s)
 
     out = {}
-    out['gloss'] = [{'key': k, 'title': plain(g['t']), 'color': g['c'], 'body': color_stats(to_tmp(g['d']))} for k, g in C['gloss'].items()]
+    out['gloss'] = [{'key': k, 'title': plain(g['t']), 'color': g['c'], 'body': color_stats(to_tmp(numbers_from_code(g['d'])))}
+                    for k, g in C['gloss'].items()]
+    # the Elements tab's two group pages (Elemental Primers with its Internal Cooldown, Elemental Reactions)
+    out['rxInfo'] = desc(C.get('rxInfo'))
+    out['primersTxt'] = desc(C.get('primersTxt'))
+    out['icdTxt'] = desc(C.get('icdTxt'))
     out['allPairs'] = [{'a': a, 'b': b, 'name': n} for a, b, n in C['allPairs']]
 
     def ability(a):
@@ -152,9 +169,9 @@ def main():
     plants = []
     for p in C['plants']:
         e = {'id': p['id'], 'name': plain(p['name']), 'element': p.get('element', ''), 'locked': bool(p.get('locked')),
-             'isNew': bool(p.get('isNew'))}
+             'isNew': bool(p.get('isNew')), 'unlock': plain(p.get('unlock'))}
         if not e['locked']:
-            e.update({'damage': p.get('damage', ''), 'sun': num(p.get('sun', '')), 'unlock': plain(p.get('unlock')),
+            e.update({'damage': p.get('damage', ''), 'sun': num(p.get('sun', '')),
                       'skillName': plain(p.get('skillName')), 'desc': desc(p.get('desc')),
                       'stats': [{'icon': ic, 'label': plain(l), 'value': num(v)} for ic, l, v in p.get('stats', [])],
                       'attack': ability(p.get('attack')), 'passive': ability(p.get('passive')), 'skill': ability(p.get('skill'))})
@@ -169,7 +186,7 @@ def main():
     out['elements'] = [{'id': e['id'], 'name': plain(e['name']), 'color': e.get('color', ''), 'isNew': bool(e.get('isNew')),
                         'desc': desc(e['desc']), 'kind': e['kind']} for e in C['elements']]
     out['reactions'] = [{'id': r['id'], 'name': plain(r['name']), 'isNew': bool(r.get('isNew')), 'a': r['a'], 'b': r['b'],
-                         'desc': desc(r['desc']), 'kind': r['kind']} for r in C['reactions']]
+                         'desc': desc(r['desc']), 'brief': desc(r.get('brief')), 'kind': r['kind']} for r in C['reactions']]
 
     def sources(lst):
         return [{'kind': s['kind'], 'id': s['id'], 'name': plain(s['name']), 'detail': desc(s.get('detail'))} for s in lst]

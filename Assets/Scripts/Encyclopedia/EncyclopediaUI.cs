@@ -234,10 +234,11 @@ public static class EncyclopediaUI
 
     // the kit's pieces
 
-    // a chip: the sunken strip in the panel colour x 0.6, 44 tall, its contents in a row 8 apart
-    public static RectTransform Chip(Transform parent, Color panel)
+    // a chip: the sunken strip in the panel colour x 0.6, 44 tall, its contents in a row 8 apart. big on the Elements
+    // tab's pages (Tommy, 2026-11-29): 60 tall, padded 16, 12 apart
+    public static RectTransform Chip(Transform parent, Color panel, bool big = false)
     {
-        RectTransform chip = Row(parent, 8f, TextAnchor.MiddleLeft, new RectOffset(10, 10, 0, 0));
+        RectTransform chip = Row(parent, big ? 12f : 8f, TextAnchor.MiddleLeft, big ? new RectOffset(16, 16, 0, 0) : new RectOffset(10, 10, 0, 0));
         chip.name = "Chip";
         Image strip = chip.gameObject.AddComponent<Image>();
         strip.sprite = InsectShowcaseStyle.Instance.stripSunken;
@@ -246,7 +247,7 @@ public static class EncyclopediaUI
         strip.color = Mul(panel, 0.6f);
         strip.raycastTarget = false;
         LayoutElement le = chip.gameObject.AddComponent<LayoutElement>();
-        le.minHeight = le.preferredHeight = 44f;
+        le.minHeight = le.preferredHeight = big ? 60f : 44f;
         return chip;
     }
 
