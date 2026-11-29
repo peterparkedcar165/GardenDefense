@@ -99,8 +99,8 @@ MonoBehaviour:
     clips:
     - clip: {fileID: 8300000, guid: 11bade6fc45c4bdb9a763c837e687ca2, type: 3}
       volume: 0.15
-      minPitch: 0.95
-      maxPitch: 1.05
+      minPitch: 1.45
+      maxPitch: 1.55
       alwaysPlay: 0
   hitSound:
     clips:
