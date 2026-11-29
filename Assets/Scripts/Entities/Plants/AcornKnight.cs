@@ -369,7 +369,7 @@ public class AcornKnight : Aura
     // moment its strike frame shows in the attack clip. in Guard Stance the attack is a single
     // Shield Bash instead, landing on the bash clip's smack frame. a clip plays at its own speed
     // and is only sped up when attacks come faster than it lasts. base.Attack() still fires right
-    // away, so the cooldown reset and attack sound happen the moment the attack starts
+    // away, so the cooldown reset happens the moment the attack starts
     protected override void Attack()
     {
         base.Attack();
@@ -400,22 +400,34 @@ public class AcornKnight : Aura
 
     private float ClipLength(int frames) => Mathf.Max(1, frames) / Mathf.Max(0.01f, attackClipFrameRate);
 
+    // the sword's swish (data.attackSound, Tommy's swish-13, 2026-11-29) plays on each strike frame, where the sword trail
+    // shows, not when the attack starts. Buckler Bash plays nothing at its start, as before; its hits play hitSound
+    protected override bool PlaysOwnAttackSound => true;
+
     // waits for each strike frame at the clip's current playback speed, then strikes. each strike
-    // covers the side its target is on at that moment, or the last side if the target died
+    // covers the side its target is on at that moment, or the last side if the target died. the
+    // swish plays on both strikes even then, since the clip and its trails still play
     private IEnumerator SwordSetRoutine(Insect target, float speed)
     {
         float frame = 1f / (Mathf.Max(0.01f, attackClipFrameRate) * speed);
         float facingSign = FacingSignTowards(target);
 
         yield return new WaitForSeconds(Mathf.Max(0, downStrikeFrame) * frame);
+        PlaySwordSwish();
         if (target != null && target.IsAlive) facingSign = FacingSignTowards(target);
         SwordStrike(target, facingSign, DownStrikeDamagePercent);
 
         yield return new WaitForSeconds(Mathf.Max(0, upStrikeFrame - downStrikeFrame) * frame);
+        PlaySwordSwish();
         if (target != null && target.IsAlive) facingSign = FacingSignTowards(target);
         SwordStrike(target, facingSign, UpStrikeDamagePercent);
 
         _swordSetRoutine = null;
+    }
+
+    private void PlaySwordSwish()
+    {
+        if (data != null) SfxPlayer.Play(data.attackSound, transform.position);
     }
 
     // 1 when the target is to the Knight's right, minus 1 when to his left

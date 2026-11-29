@@ -27,8 +27,12 @@ public abstract class Aura : Plant
     protected virtual void Attack()
     {
         attackCooldownTimer = 0; // reset attack timer
-        if (data != null) SfxPlayer.Play(data.attackSound, transform.position);
+        if (data != null && !PlaysOwnAttackSound) SfxPlayer.Play(data.attackSound, transform.position);
     }
+
+    // a plant that plays data.attackSound itself at a later moment of its attack (the Acorn Knight's sword swish on its
+    // strike frames) turns this on, so nothing plays the moment the attack starts (Shooter has the same switch)
+    protected virtual bool PlaysOwnAttackSound => false;
 
     // one list per aura plant, filled again on every call instead of a new list each time. callers
     // loop over it straight away and must not keep it, the next call empties it
