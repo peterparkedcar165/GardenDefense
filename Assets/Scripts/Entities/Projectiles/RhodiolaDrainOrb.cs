@@ -27,9 +27,15 @@ public class RhodiolaDrainOrb : MonoBehaviour
     private const float LandGap = 0.08f;
     private const float MaxLandWait = 0.3f;
     private float _landWait;
-    // its speed, units a second along the straight line: it rises off the insect slowly and speeds up quickly to full
-    // speed (Tommy, 2026-11-29: 0.3 up to 2; RhodiolaData drainMoteStartSpeed, drainMoteSpeed, drainMoteSpeedUp)
-    private float _speed, _topSpeed, _speedUp;
+    // first it rises off the insect (Tommy, 2026-11-29: the mote rises up, then quickly gains speed towards her):
+    // straight up riseHeight over riseTime seconds, slowing to a float at the top. then it flies to her staff, its speed
+    // units a second along the straight line, from startSpeed eased quickly up to topSpeed (RhodiolaData
+    // drainRiseHeight, drainRiseTime, drainMoteStartSpeed, drainMoteSpeed, drainMoteSpeedUp)
+    private Vector3 _hit;
+    private float _riseHeight, _riseTime, _riseAge;
+    private bool _flying;
+    private float _arcPerUnit, _minArc;
+    private float _speed, _startSpeed, _topSpeed, _speedUp;
     // the shortest line it paces its way by, so a very close insect's orb still takes a moment
     private const float MinLength = 0.3f;
 
@@ -40,11 +46,11 @@ public class RhodiolaDrainOrb : MonoBehaviour
     // Tommy's tuned fly and trail particles), riding with the orb and left to fade where it lands
     private ParticleSystem[] _glitter;
 
-    // from: where it rises (the insect's middle). startSpeed, topSpeed: units a second along the straight line to the
-    // tip, rising from the one to the other at speedUp. the arc rises arcPerUnit for every unit of that line, at least
-    // minArc
-    public static void Launch(Rhodiola owner, Vector3 from, float startSpeed, float topSpeed, float speedUp, float arcPerUnit, float minArc,
-        GameObject trailSource, System.Action onArrive)
+    // from: where it rises (the insect's middle). riseHeight, riseTime: its rise straight up first. startSpeed,
+    // topSpeed: then units a second along the straight line to the tip, rising from the one to the other at speedUp.
+    // that flight arcs up arcPerUnit for every unit of its line, at least minArc
+    public static void Launch(Rhodiola owner, Vector3 from, float riseHeight, float riseTime, float startSpeed, float topSpeed, float speedUp,
+        float arcPerUnit, float minArc, GameObject trailSource, System.Action onArrive)
     {
         if (_frames == null)
         {
@@ -66,10 +72,13 @@ public class RhodiolaDrainOrb : MonoBehaviour
         // where the orb rises. world space, so they stay on the insect's spot as the orb flies off
         orb.Burst();
         orb._end = owner.StaffTipPosition;
-        float distance = Vector2.Distance(from, orb._end);
-        orb._arcHeight = Mathf.Max(minArc, distance * arcPerUnit);
+        orb._hit = from;
+        orb._riseHeight = Mathf.Max(0f, riseHeight);
+        orb._riseTime = Mathf.Max(0f, riseTime);
+        orb._arcPerUnit = arcPerUnit;
+        orb._minArc = minArc;
         orb._topSpeed = Mathf.Max(0.01f, topSpeed);
-        orb._speed = Mathf.Clamp(startSpeed, 0.01f, orb._topSpeed);
+        orb._startSpeed = Mathf.Clamp(startSpeed, 0.01f, orb._topSpeed);
         orb._speedUp = Mathf.Max(0f, speedUp);
 
         orb._renderer = go.AddComponent<SpriteRenderer>();
@@ -146,6 +155,22 @@ public class RhodiolaDrainOrb : MonoBehaviour
         float dt = Time.deltaTime;
         Vector3 tip = _owner.StaffTipPosition;
         _end = Vector3.Lerp(_end, tip, 1f - Mathf.Exp(-FollowRate * dt));
+
+        // the rise: up off the insect, fast at first and slowing to a float at the top
+        if (!_flying)
+        {
+            _riseAge += dt;
+            float k = _riseTime > 0f ? Mathf.Clamp01(_riseAge / _riseTime) : 1f;
+            float eased = 1f - (1f - k) * (1f - k);
+            transform.position = _hit + Vector3.up * (_riseHeight * eased);
+            if (k < 1f) return;
+            // the flight starts from the top of the rise, its arc measured from there
+            _flying = true;
+            _start = transform.position;
+            _arcHeight = Mathf.Max(_minArc, Vector2.Distance(_start, _end) * _arcPerUnit);
+            _speed = _startSpeed;
+        }
+
         _speed = Mathf.Lerp(_speed, _topSpeed, 1f - Mathf.Exp(-_speedUp * dt));
         float length = Mathf.Max(MinLength, Vector2.Distance(_start, _end));
         _t = Mathf.Min(1f, _t + _speed * dt / length);

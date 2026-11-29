@@ -103,7 +103,9 @@ MonoBehaviour:
   skillSound:
     clips: []
   drainHealShare: 0.5
-  drainMoteSpeed: 2
+  drainRiseHeight: 0.4
+  drainRiseTime: 0.25
+  drainMoteSpeed: 2.5
   drainMoteStartSpeed: 0.3
   drainMoteSpeedUp: 8
   drainArcPerUnit: 0.3

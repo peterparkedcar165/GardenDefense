@@ -64,7 +64,9 @@ public class Rhodiola : Shooter
     // ---------- attack: drain ----------
     // her drain heals her for this share of the damage the hit really dealt
     public float DrainHealShare => RData?.drainHealShare ?? 0.5f;
-    private float DrainMoteSpeed => RData?.drainMoteSpeed ?? 2f;
+    private float DrainMoteSpeed => RData?.drainMoteSpeed ?? 2.5f;
+    private float DrainRiseHeight => RData?.drainRiseHeight ?? 0.4f;
+    private float DrainRiseTime => RData?.drainRiseTime ?? 0.25f;
     private float DrainMoteStartSpeed => RData?.drainMoteStartSpeed ?? 0.3f;
     private float DrainMoteSpeedUp => RData?.drainMoteSpeedUp ?? 8f;
 
@@ -361,7 +363,8 @@ public class Rhodiola : Shooter
         float spread = RData?.drainArcRandom ?? 0.1f;
         float picked = Mathf.Max(0f, perUnit + Random.Range(-spread, spread));
         float least = (RData?.drainArcMin ?? 0.4f) * (perUnit > 0f ? picked / perUnit : 1f);
-        RhodiolaDrainOrb.Launch(this, from, DrainMoteStartSpeed, DrainMoteSpeed, DrainMoteSpeedUp, picked, least, lifeMotePrefab, () => OnDrainReturned(heal));
+        RhodiolaDrainOrb.Launch(this, from, DrainRiseHeight, DrainRiseTime, DrainMoteStartSpeed, DrainMoteSpeed, DrainMoteSpeedUp,
+            picked, least, lifeMotePrefab, () => OnDrainReturned(heal));
     }
 
     // the orb reaches her staff: all at that moment, and all of it even when she's at full health, she's healed,
