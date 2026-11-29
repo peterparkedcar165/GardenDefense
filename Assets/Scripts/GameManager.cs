@@ -282,6 +282,16 @@ public class GameManager : MonoBehaviour
         FertilizerSelectionUI.instance?.Show();
     }
 
+    // Game Over's Restart: the level played again behind the scene fade, its end screen fading out with the rest
+    // (Tommy, 2026-11-29); time stays stopped until it reloads
+    public void RestartLevelFaded()
+    {
+        paused = false;
+        SceneTransition transition = FindAnyObjectByType<SceneTransition>();
+        if (transition != null) transition.StartCoroutine(transition.FadeToReload(() => Time.timeScale = 1f));
+        else Restart();
+    }
+
     public void Restart()
     {
         Debug.Log($"[Restart] Sun: {SunCount} | Health: {playerHealth}");

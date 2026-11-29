@@ -31,6 +31,16 @@ public class SceneTransition : MonoBehaviour
         canvasGroup.alpha = 0;
         canvasGroup.blocksRaycasts = false;
         fadeSpeed = 2.5f;
+        // the fade covers everything, a level's end screens too (their overlay canvas is at 500; Tommy, 2026-11-29:
+        // the Game Over screen should fade out with the screen): drawn as an overlay above them. it was a camera canvas
+        // at 10, drawn under every overlay canvas
+        Canvas canvas = canvasGroup.GetComponentInParent<Canvas>(true);
+        if (canvas != null)
+        {
+            canvas = canvas.rootCanvas;
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 1000;
+        }
     }
 
     public static bool IsTransitioning { get; private set; }
@@ -47,6 +57,9 @@ public class SceneTransition : MonoBehaviour
     public IEnumerator FadeToScenePath(string path) => FadeAndLoad(() =>
         UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(path, new LoadSceneParameters(LoadSceneMode.Single)));
 #endif
+
+    // the scene being played again behind the fade (Game Over's Restart), with something done just before it reloads
+    public IEnumerator FadeToReload(System.Action beforeLoad) => FadeAndLoad(() => { beforeLoad?.Invoke(); ReloadActiveScene(); });
 
     // reloads the scene being played (restart). a test copy missing from the build settings can't be
     // loaded by name, so in the editor it's loaded by its path

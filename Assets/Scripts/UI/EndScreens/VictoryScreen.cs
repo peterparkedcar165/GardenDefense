@@ -405,9 +405,10 @@ public class VictoryScreen : MonoBehaviour
         bool next = !result.lost && GameManager.HasLevel(level + 1);
         List<(string word, Color face, Color shadow, System.Action click)> list = new List<(string, Color, Color, System.Action)>();
         // lost: Restart and Main Menu, as the old Game Over screen
-        if (result.lost) list.Add(("Restart", GreenFace, Hex("#1D3D12"), () => Leave(() => GameManager.instance?.Restart())));
+        // every way out goes through the scene fade, which covers this screen too (Tommy, 2026-11-29)
+        if (result.lost) list.Add(("Restart", GreenFace, Hex("#1D3D12"), () => Leave(() => GameManager.instance?.RestartLevelFaded())));
         else list.Add(("Plant Growth", GreenFace, Hex("#1D3D12"), () => Leave(() => { SkillTreeUI.AfterWinLevel = level; GameManager.instance?.LeaveLevelTo("SkillTree"); })));
-        list.Add(("Main Menu", YellowFace, Hex("#4A2814"), () => Leave(() => GameManager.instance?.GoToMainMenu())));
+        list.Add(("Main Menu", YellowFace, Hex("#4A2814"), () => Leave(() => GameManager.instance?.LeaveLevelTo("MainMenu"))));
         if (next) list.Add(("Next Level", BlueFace, Hex("#12305A"), () => Leave(() => GameManager.instance?.StartLevel(level + 1))));
 
         float total = list.Count * ButtonWidth + (list.Count - 1) * 30f;
