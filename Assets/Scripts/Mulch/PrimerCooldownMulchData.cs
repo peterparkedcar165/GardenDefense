@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 // Reaction Adept (class and asset names kept from when it was Primer Cooldown Reduction): primers
@@ -10,6 +11,17 @@ public class PrimerCooldownMulchData : MulchData
     public TierValue cooldownReduction = new TierValue(2f, 4f, 8f);
 
     public override MulchEffect CreateEffect(MulchItem item) => new PrimerCooldownMulchEffect(this, item);
+
+    // a reaction needs two elements (Tommy, 2026-11-29): it only drops when the plants brought into the level hold more
+    // than one element (neutral doesn't count, it puts no primer on)
+    public override bool IsUseful(List<PlantData> loadout)
+    {
+        HashSet<ElementalType> elements = new HashSet<ElementalType>();
+        if (loadout != null)
+            foreach (PlantData plant in loadout)
+                if (plant != null && plant.elementalType != ElementalType.Neutral) elements.Add(plant.elementalType);
+        return elements.Count > 1;
+    }
 
     public override string GetDescription(MulchItem item)
     {
