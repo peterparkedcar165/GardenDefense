@@ -12,13 +12,18 @@ using UnityEngine;
 // from high ground: the decoration tiers standing on it (HighgroundGround2 and up, out to their own drawn edges) and
 // every sight blocking obstacle standing on high ground. nothing on low ground stops it and it sees down past its own
 // cliffs. from a decoration tier's own ground only the obstacles on high ground stop it.
-// gaps under SealPixels * 2 across between obstacles are sealed (Tommy: narrow gaps blocked). a line from inside an
-// obstacle's own cell (a lamp tile) isn't stopped by that cell. rebuilt when an obstacle or cliff changes (Version)
+// gaps under SealPixels * 2 across between obstacles are sealed (Tommy: narrow gaps blocked), and gaps under
+// BridgePixels * 2 between obstacles in neighbouring cells, side by side or corner to corner (Tommy, 2026-11-29: no
+// seeing through the cracks between obstacles). a line from inside an obstacle's own cell (a lamp tile) isn't stopped by
+// that cell. rebuilt when an obstacle or cliff changes (Version)
 public static class LightMask
 {
     public const int PixelsPerUnit = 64;
     // gaps narrower than twice this many pixels between obstacles are closed (Tommy, 2026-11-28: "both blocked")
     public const int SealPixels = 5;
+    // and gaps narrower than twice this between obstacles in neighbouring cells (half a cell): the cracks a line slipped
+    // through between two obstacles side by side or corner to corner (Tommy, 2026-11-29)
+    public const int BridgePixels = 16;
     private const int MarginCells = 3;
 
     // the ground a line starts on (LevelOf): low ground, high ground, or a decoration tier on high ground
@@ -39,7 +44,10 @@ public static class LightMask
     private static readonly List<bool> _high = new List<bool> { false };
     private static bool[] _highOf = { false };
     // the sealing's working space, kept between builds
-    private static int[] _sealDist, _sealBack, _sealNear;
+    private static int[] _sealDist, _sealBack, _sealNear, _sealWide;
+    // which cells hold a sight blocking obstacle (the grid's origin is on a cell corner, PixelsPerUnit pixels a cell)
+    private static bool[] _obstacleCell;
+    private static int _cw, _ch;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics()
@@ -48,7 +56,8 @@ public static class LightMask
         _owner = null;
         _raised = null;
         _upper = null;
-        _sealDist = _sealBack = _sealNear = null;
+        _sealDist = _sealBack = _sealNear = _sealWide = null;
+        _obstacleCell = null;
         _ids.Clear();
         _high.Clear();
         _high.Add(false);
@@ -98,6 +107,10 @@ public static class LightMask
             System.Array.Clear(_raised, 0, _raised.Length);
             System.Array.Clear(_upper, 0, _upper.Length);
         }
+        _cw = (w + PixelsPerUnit - 1) / PixelsPerUnit;
+        _ch = (h + PixelsPerUnit - 1) / PixelsPerUnit;
+        if (_obstacleCell == null || _obstacleCell.Length != _cw * _ch) _obstacleCell = new bool[_cw * _ch];
+        else System.Array.Clear(_obstacleCell, 0, _obstacleCell.Length);
 
         int next = 1;
         foreach (ObstacleZone zone in Object.FindObjectsByType<ObstacleZone>(FindObjectsInactive.Exclude))
@@ -107,6 +120,11 @@ public static class LightMask
             _ids[zone] = id;
             Tile tile = zone.transform.parent != null ? zone.transform.parent.GetComponent<Tile>() : null;
             _high.Add(tile != null && tile.isHighground);
+            if (tile != null)
+            {
+                int cx = Mathf.FloorToInt(tile.transform.position.x - _origin.x), cy = Mathf.FloorToInt(tile.transform.position.y - _origin.y);
+                if (cx >= 0 && cy >= 0 && cx < _cw && cy < _ch) _obstacleCell[cy * _cw + cx] = true;
+            }
             if (zone.art != null) PaintArt(zone, id);
             else PaintCollider(zone, id);
         }
@@ -161,7 +179,8 @@ public static class LightMask
         int n = _w * _h;
         const int Inf = int.MaxValue / 4;
         int limit = 3 * SealPixels;
-        if (_sealDist == null || _sealDist.Length != n) { _sealDist = new int[n]; _sealBack = new int[n]; _sealNear = new int[n]; }
+        int bridge = 3 * BridgePixels;
+        if (_sealDist == null || _sealDist.Length != n) { _sealDist = new int[n]; _sealBack = new int[n]; _sealNear = new int[n]; _sealWide = new int[n]; }
         int[] dist = _sealDist;
         int[] near = _sealNear;
         for (int i = 0; i < n; i++)
@@ -176,11 +195,31 @@ public static class LightMask
         int[] back = _sealBack;
         for (int i = 0; i < n; i++) back[i] = dist[i] <= limit ? Inf : 0;
         Chamfer(back, null);
+        // the same closing grown to BridgePixels, used only between two neighbouring obstacle cells
+        int[] wide = _sealWide;
+        for (int i = 0; i < n; i++) wide[i] = dist[i] <= bridge ? Inf : 0;
+        Chamfer(wide, null);
         for (int i = 0; i < n; i++)
         {
-            if (_owner[i] != 0 || back[i] <= limit || dist[i] > limit || near[i] < 0) continue;
-            _owner[i] = _owner[near[i]];
+            if (_owner[i] != 0 || near[i] < 0) continue;
+            bool narrow = dist[i] <= limit && back[i] > limit;
+            bool crack = !narrow && dist[i] <= bridge && wide[i] > bridge && BetweenNeighbours(i % _w, i / _w);
+            if (narrow || crack) _owner[i] = _owner[near[i]];
         }
+    }
+
+    private static bool ObstacleCell(int cx, int cy) => cx >= 0 && cy >= 0 && cx < _cw && cy < _ch && _obstacleCell[cy * _cw + cx];
+
+    // whether a pixel lies between two neighbouring obstacle cells: in an obstacle's cell on the side facing another one
+    // (beside it or across the nearest corner), or in the corner where two obstacles meet corner to corner
+    private static bool BetweenNeighbours(int x, int y)
+    {
+        int cx = x / PixelsPerUnit, cy = y / PixelsPerUnit;
+        int half = PixelsPerUnit / 2;
+        int nx = x - cx * PixelsPerUnit < half ? cx - 1 : cx + 1;
+        int ny = y - cy * PixelsPerUnit < half ? cy - 1 : cy + 1;
+        if (ObstacleCell(cx, cy) && (ObstacleCell(nx, cy) || ObstacleCell(cx, ny) || ObstacleCell(nx, ny))) return true;
+        return ObstacleCell(nx, cy) && ObstacleCell(cx, ny);
     }
 
     // a two pass chamfer distance transform, carrying the nearest source pixel along when near is given
