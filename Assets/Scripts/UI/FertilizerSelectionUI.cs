@@ -162,6 +162,8 @@ public class FertilizerSelectionUI : MonoBehaviour
     {
         panel.SetActive(false);
         ClearCards();
+        // the picks are over: the level's own music takes over from the pick's (Tommy, 2026-11-29)
+        LevelMusic.StartLevelMusic();
         if (ProceduralLevel.CurrentConfig != null && ProceduralLevel.CurrentConfig.levelNumber == 1)
         {
             TutorialManager.instance?.TryShow(TutorialIds.Level1StartLevel, TutorialContent.Level1StartLevel, TutorialSpeaker.AcornKnight);
