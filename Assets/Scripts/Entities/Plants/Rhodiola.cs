@@ -14,8 +14,10 @@ public class Rhodiola : Shooter
 
     private RhodiolaData RData => data as RhodiolaData;
 
-    // her projectile's glint, the life mote's particle material: her skill's glitter wears it too, so the revive
-    // beam's and the fallen plants' sparkles have her drain orb's colours (Tommy, 2026-11-27)
+    // her skill's glitter, the revive beam's and the fallen plants' sparkles: her glint, the drain orb's colours
+    // (Tommy, 2026-11-27), on the unlit material so the skill still shines in the dark. the orb's own glitter wears
+    // the lit copy and darkens at night (Tommy, 2026-11-29)
+    [SerializeField] private Material skillGlint;
     private Material _glint;
     private bool _glintLooked;
     private Material Glint
@@ -25,8 +27,12 @@ public class Rhodiola : Shooter
             if (!_glintLooked)
             {
                 _glintLooked = true;
-                ParticleSystemRenderer r = lifeMotePrefab != null ? lifeMotePrefab.GetComponentInChildren<ParticleSystemRenderer>(true) : null;
-                _glint = r != null ? r.sharedMaterial : null;
+                _glint = skillGlint;
+                if (_glint == null)
+                {
+                    ParticleSystemRenderer r = lifeMotePrefab != null ? lifeMotePrefab.GetComponentInChildren<ParticleSystemRenderer>(true) : null;
+                    _glint = r != null ? r.sharedMaterial : null;
+                }
             }
             return _glint;
         }

@@ -533,6 +533,7 @@ MonoBehaviour:
   piercing: 0
   piercingAdder: 0
   healProjectilePrefab: {fileID: 7388594979766616069, guid: 2351dd7f98f144e418981a91f4da67b5, type: 3}
+  skillGlint: {fileID: 2100000, guid: fedaed1a8e63c12429ea8c41957f3259, type: 2}
 --- !u!1 &5717149755680190109
 GameObject:
   m_ObjectHideFlags: 0
