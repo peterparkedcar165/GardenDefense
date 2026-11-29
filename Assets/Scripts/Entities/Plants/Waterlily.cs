@@ -106,15 +106,13 @@ public class Waterlily : Shooter
 
     // an echo seed repeating her attack: the hit insect is soaked again and the bubble splashes
     // again, around where the insect is now (or where it was hit, if it died), with the hit burst
-    // and its pop sound (her hitSound, Tommy's splash1, 2026-11-29) played again so the second splash shows and is heard.
-    // the repeat's damage isn't tagged Attack, so the sound isn't played by it
+    // played again so the second splash shows. no second pop sound: repeated on hit effects play
+    // no sound of their own (Tommy, 2026-11-29)
     public override void RepeatOnHitEffects(Insect target, Vector3 groundPoint, Vector3 aimPoint)
     {
         bool targetHere = target != null && target.IsAlive;
         Vector3 center = targetHere ? target.transform.position : groundPoint;
-        Vector3 burst = targetHere ? target.GetAimPoint() : aimPoint;
-        PlaySplashBurst(burst);
-        if (data != null) SfxPlayer.Play(data.hitSound, burst);
+        PlaySplashBurst(targetHere ? target.GetAimPoint() : aimPoint);
         if (targetHere) ApplyStackingSoak(target);
         Splash(target, center);
     }
