@@ -61,6 +61,7 @@
     <Compile Include="Assets\Scripts\Mulch\CriticalRotMulchData.cs" />
     <Compile Include="Assets\Scripts\PlantRegistry.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\CaveSpiderData.cs" />
+    <Compile Include="Assets\Scripts\Audio\ScatteredAmbience.cs" />
     <Compile Include="Assets\Scripts\GridManagers\SnowGridManager.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\GhostShroomlet.cs" />
     <Compile Include="Assets\Scripts\Environment\RaisedGroundTile.cs" />
