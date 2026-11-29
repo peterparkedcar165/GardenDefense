@@ -10,7 +10,9 @@ using System.Collections.Generic;
 // though the visual itself is continuous
 public class IceBeam : MonoBehaviour
 {
-    private static readonly DamageTag[] attackTags = { DamageTag.Attack, DamageTag.SingleTarget, DamageTag.SkillDamage };
+    // SilentHit: the beam doesn't play the Snowdrop's hitSound, which is her projectile's (Tommy, 2026-11-29: the cold snap
+    // is "for when a snowdrop lands a projectile hit")
+    private static readonly DamageTag[] attackTags = { DamageTag.Attack, DamageTag.SingleTarget, DamageTag.SkillDamage, DamageTag.SilentHit };
 
     [SerializeField] private SpriteRenderer beamSprite;
     [SerializeField] private float beamWidth = 0.5f;

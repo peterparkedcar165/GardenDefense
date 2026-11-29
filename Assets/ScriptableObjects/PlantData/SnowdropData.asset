@@ -94,7 +94,12 @@ MonoBehaviour:
   attackSound:
     clips: []
   hitSound:
-    clips: []
+    clips:
+    - clip: {fileID: 8300000, guid: 77aca454d7c94615a4b880930724e62f, type: 3}
+      volume: 1
+      minPitch: 0.95
+      maxPitch: 1.05
+      alwaysPlay: 0
   skillSound:
     clips: []
   path1AttackDamagePerLevel: 2
