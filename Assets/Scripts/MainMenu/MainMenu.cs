@@ -42,7 +42,10 @@ public class MainMenu : MonoBehaviour
             Button button = child.GetComponent<Button>();
             if (button == null || !(child is RectTransform rect)) continue;
             GameControlsStyle.ButtonColors colors = child.name == "PlayButton" ? look.start : child.name == "QuitButton" ? look.danger : look.pause;
-            rows.Add((rect, rect.anchoredPosition.y, PlankButton.Adopt(button, colors, font, true)));
+            PlankButton plank = PlankButton.Adopt(button, colors, font, true);
+            // the Encyclopedia is Discoveries to players (Tommy, 2026-11-29: Encyclopedia implies a book)
+            if (child.name == "EncyclopediaButton") plank.SetLabel("Discoveries");
+            rows.Add((rect, rect.anchoredPosition.y, plank));
         }
         if (rows.Count == 0) return;
         rows.Sort((a, b) => b.y.CompareTo(a.y));
