@@ -13,12 +13,12 @@ public class RhodiolaData : PlantData
     public float drainRiseHeight = 0.4f;
     [Tooltip("how long that rise takes, seconds (proposal 0.25)")]
     public float drainRiseTime = 0.25f;
-    [Tooltip("how fast the drained life flies back to her at full speed, units per second along the straight line (Tommy: 2.5)")]
-    public float drainMoteSpeed = 2.5f;
+    [Tooltip("how fast the drained life flies back to her at full speed, units per second along the straight line (Tommy, 2026-11-29: 3)")]
+    public float drainMoteSpeed = 3f;
     [Tooltip("the orb's speed as it starts flying to her after the rise, units per second; it speeds up to drainMoteSpeed (Tommy, 2026-11-29: 0.3)")]
     public float drainMoteStartSpeed = 0.3f;
-    [Tooltip("how quickly the orb speeds up from drainMoteStartSpeed to drainMoteSpeed: each second it closes this much of the gap, eased (proposal 8: most of the way in about a quarter of a second)")]
-    public float drainMoteSpeedUp = 8f;
+    [Tooltip("how long the orb takes to speed up from drainMoteStartSpeed to drainMoteSpeed, seconds, eased in and out (Tommy, 2026-11-29: 0.5)")]
+    public float drainMoteSpeedUpTime = 0.5f;
     [Tooltip("how high the orb's arc rises for every unit between the insect and her staff, on average (proposal; each orb picks around it, see drainArcRandom)")]
     public float drainArcPerUnit = 0.3f;
     [Tooltip("the lowest the orb's arc rises, units, at the average rise (proposal; it scales with each orb's pick)")]

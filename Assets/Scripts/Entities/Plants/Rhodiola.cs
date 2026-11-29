@@ -64,11 +64,11 @@ public class Rhodiola : Shooter
     // ---------- attack: drain ----------
     // her drain heals her for this share of the damage the hit really dealt
     public float DrainHealShare => RData?.drainHealShare ?? 0.5f;
-    private float DrainMoteSpeed => RData?.drainMoteSpeed ?? 2.5f;
+    private float DrainMoteSpeed => RData?.drainMoteSpeed ?? 3f;
     private float DrainRiseHeight => RData?.drainRiseHeight ?? 0.4f;
     private float DrainRiseTime => RData?.drainRiseTime ?? 0.25f;
     private float DrainMoteStartSpeed => RData?.drainMoteStartSpeed ?? 0.3f;
-    private float DrainMoteSpeedUp => RData?.drainMoteSpeedUp ?? 8f;
+    private float DrainMoteSpeedUpTime => RData?.drainMoteSpeedUpTime ?? 0.5f;
 
     // ---------- passive: golden sap and the channel ----------
     public float SapCap        => (RData?.goldenSapCap ?? 200f) + (RData?.path2GoldenSapCapPerLevel ?? 20f) * effectivePath2Level;
@@ -363,7 +363,7 @@ public class Rhodiola : Shooter
         float spread = RData?.drainArcRandom ?? 0.1f;
         float picked = Mathf.Max(0f, perUnit + Random.Range(-spread, spread));
         float least = (RData?.drainArcMin ?? 0.4f) * (perUnit > 0f ? picked / perUnit : 1f);
-        RhodiolaDrainOrb.Launch(this, from, DrainRiseHeight, DrainRiseTime, DrainMoteStartSpeed, DrainMoteSpeed, DrainMoteSpeedUp,
+        RhodiolaDrainOrb.Launch(this, from, DrainRiseHeight, DrainRiseTime, DrainMoteStartSpeed, DrainMoteSpeed, DrainMoteSpeedUpTime,
             picked, least, lifeMotePrefab, () => OnDrainReturned(heal));
     }
 

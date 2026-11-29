@@ -29,13 +29,13 @@ public class RhodiolaDrainOrb : MonoBehaviour
     private float _landWait;
     // first it rises off the insect (Tommy, 2026-11-29: the mote rises up, then quickly gains speed towards her):
     // straight up riseHeight over riseTime seconds, slowing to a float at the top. then it flies to her staff, its speed
-    // units a second along the straight line, from startSpeed eased quickly up to topSpeed (RhodiolaData
-    // drainRiseHeight, drainRiseTime, drainMoteStartSpeed, drainMoteSpeed, drainMoteSpeedUp)
+    // units a second along the straight line, from startSpeed eased up to topSpeed over speedUpTime seconds (RhodiolaData
+    // drainRiseHeight, drainRiseTime, drainMoteStartSpeed, drainMoteSpeed, drainMoteSpeedUpTime)
     private Vector3 _hit;
     private float _riseHeight, _riseTime, _riseAge;
     private bool _flying;
     private float _arcPerUnit, _minArc;
-    private float _speed, _startSpeed, _topSpeed, _speedUp;
+    private float _speed, _startSpeed, _topSpeed, _speedUpTime, _flightAge;
     // the shortest line it paces its way by, so a very close insect's orb still takes a moment
     private const float MinLength = 0.3f;
 
@@ -47,9 +47,10 @@ public class RhodiolaDrainOrb : MonoBehaviour
     private ParticleSystem[] _glitter;
 
     // from: where it rises (the insect's middle). riseHeight, riseTime: its rise straight up first. startSpeed,
-    // topSpeed: then units a second along the straight line to the tip, rising from the one to the other at speedUp.
+    // topSpeed: then units a second along the straight line to the tip, eased from the one to the other over
+    // speedUpTime seconds.
     // that flight arcs up arcPerUnit for every unit of its line, at least minArc
-    public static void Launch(Rhodiola owner, Vector3 from, float riseHeight, float riseTime, float startSpeed, float topSpeed, float speedUp,
+    public static void Launch(Rhodiola owner, Vector3 from, float riseHeight, float riseTime, float startSpeed, float topSpeed, float speedUpTime,
         float arcPerUnit, float minArc, GameObject trailSource, System.Action onArrive)
     {
         if (_frames == null)
@@ -79,7 +80,7 @@ public class RhodiolaDrainOrb : MonoBehaviour
         orb._minArc = minArc;
         orb._topSpeed = Mathf.Max(0.01f, topSpeed);
         orb._startSpeed = Mathf.Clamp(startSpeed, 0.01f, orb._topSpeed);
-        orb._speedUp = Mathf.Max(0f, speedUp);
+        orb._speedUpTime = Mathf.Max(0f, speedUpTime);
 
         orb._renderer = go.AddComponent<SpriteRenderer>();
         orb._renderer.sprite = _frames[0];
@@ -171,7 +172,8 @@ public class RhodiolaDrainOrb : MonoBehaviour
             _speed = _startSpeed;
         }
 
-        _speed = Mathf.Lerp(_speed, _topSpeed, 1f - Mathf.Exp(-_speedUp * dt));
+        _flightAge += dt;
+        _speed = _speedUpTime > 0f ? Mathf.Lerp(_startSpeed, _topSpeed, Mathf.SmoothStep(0f, 1f, _flightAge / _speedUpTime)) : _topSpeed;
         float length = Mathf.Max(MinLength, Vector2.Distance(_start, _end));
         _t = Mathf.Min(1f, _t + _speed * dt / length);
         Vector3 end = _end;
