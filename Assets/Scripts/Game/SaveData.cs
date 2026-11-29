@@ -133,6 +133,17 @@ public class SaveData
         return created;
     }
 
+    // any plant ever earned exp (the main menu shows Plant Growth from then on)
+    public bool HasAnyPlantExp
+    {
+        get
+        {
+            foreach (PlantExpRecord r in plantExp)
+                if (r.totalExp > 0 || r.level > 1) return true;
+            return false;
+        }
+    }
+
     public int GetPlantExp(string plantName)
     {
         foreach (PlantExpRecord r in plantExp)
