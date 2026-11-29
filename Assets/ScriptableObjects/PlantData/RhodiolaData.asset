@@ -145,7 +145,7 @@ MonoBehaviour:
   reviveSound:
     clips:
     - clip: {fileID: 8300000, guid: 118b9673615c42698dc4a85e455c6f6c, type: 3}
-      volume: 1
+      volume: 0.3
       minPitch: 0.95
       maxPitch: 1.05
       alwaysPlay: 0
