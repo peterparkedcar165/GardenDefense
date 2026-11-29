@@ -75,6 +75,7 @@ public class Rhodiola : Shooter
     public float SapConversion => (RData?.sapConversion ?? 1f) + (RData?.path2SapConversionPerLevel ?? 0.1f) * effectivePath2Level;
     public float SapToChannel  => RData?.sapToChannel ?? 0.1f;
     public float LowHealthThreshold => RData?.lowHealthThreshold ?? 0.5f;
+    public float SharedHealShare => RData?.sharedHealShare ?? 0.5f;
     public float ChannelHealMP => (RData?.channelHealMPScaling ?? 0.05f) * magicPower;
     public float ChannelHealPerSecond => (RData?.channelHealPerSecond ?? 40f) + ChannelHealMP;
     // healing to sap depletion ratio (Tommy, 2026-11-27): each Attack path level makes the channel heal more for each point
@@ -534,6 +535,18 @@ public class Rhodiola : Shooter
         return fell;
     }
 
+    // another Rhodiola is already channeling into this ally (Tommy, 2026-11-29): she doesn't start on it, unless it's under
+    // SharedHealShare of its health (50%). only starting is held back: a heal already going on goes on until it stops as
+    // it always does, whoever else joins. picking the lowest plant or insect leaves such an ally out, so she picks the
+    // next one, and a plant falling under 25% mid heal is under 50% anyway
+    private bool HealedByOther(Entity ally)
+    {
+        if (ally == null || HealthShare(ally) < SharedHealShare) return false;
+        foreach (Plant plant in Plant.allPlants)
+            if (plant != this && plant is Rhodiola other && other.IsAlive && ReferenceEquals(other._channelTarget, ally)) return true;
+        return false;
+    }
+
     // the lowest health hurt friendly insect (minions, hypnotized insects) in her range
     private Insect LowestFriendlyInsect()
     {
@@ -541,7 +554,7 @@ public class Rhodiola : Shooter
         float bestShare = 1f;
         foreach (Insect ally in Insect.friendlyInsects)
         {
-            if (!Alive(ally) || !Hurt(ally) || !InRange(ally) || !CanSee(ally.transform.position)) continue;
+            if (!Alive(ally) || !Hurt(ally) || !InRange(ally) || !CanSee(ally.transform.position) || HealedByOther(ally)) continue;
             float share = HealthShare(ally);
             if (share < bestShare) { bestShare = share; best = ally; }
         }
@@ -557,7 +570,7 @@ public class Rhodiola : Shooter
         foreach (Plant plant in Plant.allPlants)
         {
             if (plant == null || plant == this || !plant.IsAlive || plant.maxHealth <= 0f) continue;
-            if (!Hurt(plant) || !InRange(plant) || !CanSee(plant.transform.position)) continue;
+            if (!Hurt(plant) || !InRange(plant) || !CanSee(plant.transform.position) || HealedByOther(plant)) continue;
             float share = HealthShare(plant);
             if (share < bestShare) { bestShare = share; best = plant; }
         }
