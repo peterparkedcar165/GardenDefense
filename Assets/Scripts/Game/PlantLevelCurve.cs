@@ -10,8 +10,8 @@ public static class PlantLevelCurve
     // level 1 starts at 0 skill points (no level-up has happened yet), and each level-up grants
     // exactly 1 point - so reaching 25 total points means leveling up 25 times, i.e. level 26
     public const int MaxLevel = 26;
-    // level 1 to 2 (Tommy, 2026-11-27: 3000, was 3500)
-    private const int BaseExp = 3000;
+    // level 1 to 2 (Tommy, 2026-11-29: 2500, was 3000, and 3500 before 2026-11-27)
+    private const int BaseExp = 2500;
     // each level costs this times the one before (Tommy, 2026-11-27: 1.05, was 1.15)
     private const float GrowthRate = 1.05f;
 
