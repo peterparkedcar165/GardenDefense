@@ -49,6 +49,8 @@ public class WeatherManager : MonoBehaviour
         public float targetVolume;
     }
     private readonly Dictionary<WeatherType, List<AmbienceVoice>> _ambienceVoices = new();
+    // a weather's scattered one shots (AmbienceProfile.scatteredSounds), null for a weather that has none
+    private readonly Dictionary<WeatherType, ScatteredAmbience> _scattered = new();
 
     private TemperatureType _temperature;
 
@@ -262,10 +264,23 @@ public class WeatherManager : MonoBehaviour
         }
     }
 
+    // a weather's scattered one shots start with it and stop with it (one still ringing out isn't cut)
+    private void UpdateScatteredForEntry(WeatherVisualEntry entry, bool shouldBeActive)
+    {
+        if (_scattered.TryGetValue(entry.weather, out ScatteredAmbience scattered))
+        {
+            if (scattered != null) scattered.SetPlaying(shouldBeActive);
+            return;
+        }
+        if (!shouldBeActive || entry.ambience == null) return;
+        _scattered[entry.weather] = ScatteredAmbience.Begin(gameObject, entry.ambience);
+    }
+
     // fades a weather's ambience sources in when it becomes active and out when it stops,
     // re-targeting a still-fading-out set back up if the weather returns mid-fade
     private void UpdateAmbienceForEntry(WeatherVisualEntry entry, bool shouldBeActive)
     {
+        UpdateScatteredForEntry(entry, shouldBeActive);
         if (entry.ambience == null || entry.ambience.sounds == null) return;
 
         bool alreadyPlaying = _ambienceVoices.TryGetValue(entry.weather, out List<AmbienceVoice> voices);

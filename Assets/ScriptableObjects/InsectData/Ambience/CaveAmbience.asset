@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ec4014d445af2fc4dbee0a2abb121202, type: 3}
+  m_Name: CaveAmbience
+  m_EditorClassIdentifier: Assembly-CSharp::AmbienceProfile
+  output: {fileID: 3543315355722970724, guid: 9cddf2d9d90c06345bb9dc06f770e719, type: 2}
+  sounds: []
+  scatteredSounds:
+  - clip: {fileID: 8300000, guid: 0b640bf5a0894f5dbce35c2d0a4c80aa, type: 3}
+    volume: 1
+  - clip: {fileID: 8300000, guid: 713482fc8a034572900af81915418f2b, type: 3}
+    volume: 1
+  - clip: {fileID: 8300000, guid: a4a98bf16f8540799c6ca825948abe52, type: 3}
+    volume: 1
+  - clip: {fileID: 8300000, guid: 115752edf48f45e49b27c1391524dfa7, type: 3}
+    volume: 1
+  scatterMinGap: 1.5
+  scatterMaxGap: 5
+  scatterMinPitch: 0.9
+  scatterMaxPitch: 1.1
+  scatterPan: 0.5

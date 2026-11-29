@@ -73,4 +73,4 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 777fd61cdf034642a3eee9bb0001921f, type: 2}
   - {fileID: 11400000, guid: 79c0db51ca6d4920890174ffb40882ff, type: 2}
   - {fileID: 11400000, guid: 64316b1c030545a28ed9747c63e660c2, type: 2}
-  ambience: {fileID: 0}
+  ambience: {fileID: 11400000, guid: b67763c5189745c69eb0c48ffb86da18, type: 2}

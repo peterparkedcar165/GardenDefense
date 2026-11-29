@@ -119,10 +119,11 @@ public class ProceduralLevel : SpawnManager
         if (Instance == this) Instance = null;
     }
 
-    // spawns one looping audio source per ambience clip, destroyed with the scene
+    // spawns one looping audio source per ambience clip, destroyed with the scene, and the profile's scattered one shots
     private void StartAmbience()
     {
         if (config.ambience == null) return;
+        ScatteredAmbience.Begin(gameObject, config.ambience);
         foreach (var entry in config.ambience.sounds)
         {
             if (entry.clip == null) continue;
