@@ -230,6 +230,38 @@ public static class EndScreenKit
         }
     }
 
+    // the plant info panel's health bar, as Plant Growth's exp bar draws it (Tommy, 2026-11-29: the exp bars use the same bar
+    // as the plant's health): the kit's bar frame sliced at 2x, its fill one art pixel in with the shine over it, the words
+    // in white with a dark shadow
+    public class KitBar
+    {
+        public RectTransform root;
+        private readonly RectTransform fill;
+        private readonly TextMeshProUGUI text;
+        private readonly float inner;
+
+        public KitBar(RectTransform parent, float w, float h, Color fillColour, float textSize)
+        {
+            InsectShowcaseStyle kit = InsectShowcaseStyle.Instance;
+            root = Img(parent, "Bar", kit.barFrame, Color.white, Image.Type.Sliced).rectTransform;
+            root.sizeDelta = new Vector2(w, h);
+            inner = w - 2f * Px;
+            fill = Img(root, "Fill", kit.barFill, fillColour).rectTransform;
+            fill.anchorMin = fill.anchorMax = fill.pivot = new Vector2(0f, 0.5f);
+            fill.anchoredPosition = new Vector2(Px, 0f);
+            fill.sizeDelta = new Vector2(inner, h - 2f * Px);
+            Stretch(Img(fill, "Shine", kit.barFillShine, Color.white).rectTransform);
+            text = Text(root, "", textSize, Color.white, Hex("#141414"), 2f, false, TextAlignmentOptions.Center);
+            Stretch(Holder(text));
+        }
+
+        public void Set(float share, string words = null)
+        {
+            fill.sizeDelta = new Vector2(Mathf.Round(inner * Mathf.Clamp01(share)), fill.sizeDelta.y);
+            if (words != null) SetText(text, words);
+        }
+    }
+
     // ease out cubic over 0 to 1
     public static float EaseOut(float x)
     {

@@ -132,7 +132,7 @@ public class VictoryScreen : MonoBehaviour
         public int levelsGained;
         public TextMeshProUGUI total;
         public TextMeshProUGUI levelText;
-        public Bar bar;
+        public KitBar bar;
         public Popup health;
         public Popup wisdom;
         public RectTransform levelUp;
@@ -258,7 +258,7 @@ public class VictoryScreen : MonoBehaviour
         c.levelUpRest = c.levelUp.anchoredPosition;
 
         c.levelText = LabelAt(column, "Level " + r.oldLevel, 20f, Cream, col / 2f, 184f, col);
-        c.bar = new Bar(column, col, 30f, Hex("#5ED45E"), 3f, 0.35f, 15f);
+        c.bar = new KitBar(column, col, 30f, Hex("#5ED45E"), 15f);
         TopLeft(c.bar.root, 0f, 218f, col, 30f);
         c.total = LabelAt(column, "+0 EXP", 20f, ExpGreen, col / 2f, 256f, col);
 
@@ -304,7 +304,7 @@ public class VictoryScreen : MonoBehaviour
         if (result.newPlant != null)
         {
             RectTransform tile = NewRect("New Plant", content);
-            PlantCard(tile, result.newPlant);
+            TopLeft(PlantCard(tile, result.newPlant), 0f, 0f, 138f, 176f);
             string name = result.newPlant.displayName;
             float textWidth = Mathf.Ceil(Mathf.Max(Width("Discovered New Plant!", 20f), Width(name, 30f)));
             float blockTop = Mathf.Round((176f - (26f + 8f + 39f)) / 2f);
@@ -316,7 +316,7 @@ public class VictoryScreen : MonoBehaviour
         if (result.slotOpened)
         {
             RectTransform tile = NewRect("Plant Slot", content);
-            Card(tile, Hex("#A8861C"), out RectTransform window, out RectTransform slot);
+            TopLeft(Card(tile, Hex("#A8861C"), out RectTransform window, out RectTransform slot), 0f, 0f, 138f, 176f);
             TextMeshProUGUI plus = Label(tile, "+1", 60f, Gold, null, TextAlignmentOptions.Center);
             TopLeft(Holder(plus), 22f, 22f, 94f, 100f);
             TextMeshProUGUI word = Label(slot, "Plant Slot", 15f, Cream, null, TextAlignmentOptions.Center);
