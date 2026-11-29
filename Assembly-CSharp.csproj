@@ -53,6 +53,7 @@
     <Compile Include="Assets\Scripts\Entities\Projectiles\DandelionProjectile.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WindshearFireEffect.cs" />
     <Compile Include="Assets\Scripts\UI\MulchDebugMenu.cs" />
+    <Compile Include="Assets\Scripts\UI\EndScreens\VictoryScreen.cs" />
     <Compile Include="Assets\Scripts\LevelSelector\LevelSelector.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\HeatstrokeEffect.cs" />
     <Compile Include="Assets\Scripts\Mulch\DroughtMulchData.cs" />
@@ -96,6 +97,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\FlammableEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\DoTEffect\FrostbiteEffect.cs" />
     <Compile Include="Assets\Scripts\TextIndicators\SkillCooldownIndicator.cs" />
+    <Compile Include="Assets\Scripts\UI\EndScreens\EndScreenKit.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\DrizzleBarrierEffect.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\MosquitoData.cs" />
     <Compile Include="Assets\Scripts\Tile.cs" />
@@ -310,6 +312,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\WindshearGrassEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\RhodiolaStaffTips.cs" />
     <Compile Include="Assets\Scripts\UI\TooltipFrameLook.cs" />
+    <Compile Include="Assets\Scripts\UI\EndScreens\EndScreenStyle.cs" />
     <Compile Include="Assets\Scripts\Mulch\SolarFlareMulchEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\QueensAuraEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\GhostFungus.cs" />
@@ -380,11 +383,13 @@
     <Compile Include="Assets\Scripts\InsectDataTypes\FruitFlyData.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\TransplantFertilizerEffect.cs" />
     <Compile Include="Assets\Scripts\Mulch\SolarFlareMulchData.cs" />
+    <Compile Include="Assets\Scripts\UI\EndScreens\GameOverScreen.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\Minion.cs" />
     <Compile Include="Assets\Scripts\Mulch\EchoSeedMulchEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\BlossomingEffect.cs" />
     <Compile Include="Assets\Scripts\Skills\Blizzard.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\SandstormExposedEffect.cs" />
+    <Compile Include="Assets\Scripts\UI\EndScreens\EndScreenFit.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\LeafRangerProjectile.cs" />
     <Compile Include="Assets\Scripts\Entities\FlowerPot.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\PlantAuraBuffEffect.cs" />
