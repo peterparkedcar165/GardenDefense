@@ -548,8 +548,12 @@ public class SkillTreeUI : MonoBehaviour
     // Main Menu (yellow) at the top left and Next Level (blue) at the top right, 330 by 60, their tops at 46
     private void BuildAfterWinButtons(int level)
     {
-        Canvas canvas = GetComponentInParent<Canvas>();
-        if (canvas == null) canvas = FindAnyObjectByType<Canvas>();
+        // this screen's own canvas, the one its plant panels are on: any canvas could be one that lives on across scenes
+        // (settings, the loadout, the fade), which would keep the buttons after Plant Growth is left (Tommy, 2026-11-29)
+        Canvas canvas = panelsContainer != null ? panelsContainer.GetComponentInParent<Canvas>() : null;
+        if (canvas == null)
+            foreach (Canvas c in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
+                if (c.isRootCanvas && c.gameObject.scene == gameObject.scene) { canvas = c; break; }
         if (canvas == null) return;
         RectTransform root = (RectTransform)canvas.rootCanvas.transform;
         PlankButton menu = EncyclopediaUI.Plank(root, "Main Menu", EndScreenKit.YellowFace, EncyclopediaUI.Hex("#4A2814"),
