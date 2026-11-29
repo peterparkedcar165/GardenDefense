@@ -87,7 +87,8 @@ public static class HighgroundTiers
         Debug.Log("[LowCollider] added beside Collider (now selected): its cells are obstacles that don't block sight");
     }
 
-    private static Tilemap NewMap(Transform parent, string name, Tilemap like, TilemapRenderer rendererLike, int sortingLayer, int order, int sibling)
+    // an empty map set up like another (its anchor, renderer and so on), with its own sorting; PineForestTrees makes the Trees map with it
+    internal static Tilemap NewMap(Transform parent, string name, Tilemap like, TilemapRenderer rendererLike, int sortingLayer, int order, int sibling)
     {
         GameObject go = new GameObject(name, typeof(Tilemap), typeof(TilemapRenderer));
         Undo.RegisterCreatedObjectUndo(go, Undo_);

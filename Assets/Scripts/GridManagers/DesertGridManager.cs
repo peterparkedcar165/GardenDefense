@@ -27,6 +27,8 @@ public class DesertGridManager : MonoBehaviour
     {
         if (lowColliderTilemap == null)
             lowColliderTilemap = GridTilemaps.Sibling(colliderTilemap != null ? colliderTilemap : groundTilemap, "LowCollider");
+        // the pine forests' own map beside Collider (Tommy, 2026-11-29), found by its name
+        Tilemap treesTilemap = GridTilemaps.Sibling(colliderTilemap != null ? colliderTilemap : groundTilemap, PineForestTile.TreesMap);
         Dictionary<Vector2Int, Tile> tileMap = new Dictionary<Vector2Int, Tile>();
 
         for (int x = 0; x < columns; x++)
@@ -41,9 +43,12 @@ public class DesertGridManager : MonoBehaviour
                 // all tilemaps share the same Grid, any one works for cell conversion
                 Vector3Int cell = groundTilemap.WorldToCell(worldPos);
 
-                // only the very top of pines covers it: no obstacle, a plant can stand under it (Tommy, 2026-11-28)
-                bool treeTop             = GridTilemaps.IsTreeTop(colliderTilemap, cell);
-                bool hasCollider         = colliderTilemap         != null && colliderTilemap.HasTile(cell) && !treeTop;
+                // the pine forest (its Trees map, or Collider on older maps): its very top row is open ground a plant can
+                // stand under (Tommy, 2026-11-28), the rest an obstacle; a bush or stone on Collider is one either way
+                GridTilemaps.Forest forest = GridTilemaps.ForestAt(treesTilemap, colliderTilemap, cell, out Tilemap forestMap);
+                bool colliderIsForest    = forest != GridTilemaps.Forest.None && forestMap == colliderTilemap;
+                bool hasCollider         = (colliderTilemap != null && colliderTilemap.HasTile(cell) && !colliderIsForest)
+                                         || forest == GridTilemaps.Forest.Trunk;
                 bool hasLowCollider      = lowColliderTilemap      != null && lowColliderTilemap.HasTile(cell);
                 bool hasPath             = pathTilemap             != null && pathTilemap.HasTile(cell);
                 bool hasWater            = waterTilemap            != null && waterTilemap.HasTile(cell);
@@ -61,8 +66,9 @@ public class DesertGridManager : MonoBehaviour
 
                 // water over highground ground is highground water: the HighgroundWater map is gone (Tommy, 2026-11-28)
                 if (hasHighgroundGround) t.isHighground = true;
-                t.underTreeTop = treeTop;
-                GridTilemaps.ShapeObstacle(t, cell, treeTop ? null : colliderTilemap, lowColliderTilemap);
+                t.underTreeTop = forest == GridTilemaps.Forest.Top;
+                GridTilemaps.ShapeObstacle(t, cell, colliderIsForest ? null : colliderTilemap, lowColliderTilemap,
+                    forest == GridTilemaps.Forest.Trunk ? forestMap : null);
                 if (hasLowgroundGround  || hasLowgroundWater)  t.isLowground  = true;
 
             }

@@ -25,7 +25,8 @@ public static class ColliderExclusivity
         bool recorded = false;
         foreach (Tilemap.SyncTile change in changes)
         {
-            if (change.tile == null || !other.HasTile(change.position)) continue;
+            // a pine forest painted on Collider moves to its own Trees map right after (PineForestTrees): a stone under it stays
+            if (change.tile == null || change.tile is PineForestTile || !other.HasTile(change.position)) continue;
             if (!recorded)
             {
                 Undo.RecordObject(other, "Paint " + map.name);
