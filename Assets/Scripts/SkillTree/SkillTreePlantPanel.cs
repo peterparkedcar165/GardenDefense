@@ -413,6 +413,9 @@ public class SkillTreePlantPanel : MonoBehaviour
             Place(plantImage, new Rect(-shown.x * 0.5f, -opening.height * 0.5f, shown.x, shown.y));
         }
         else Place(plantImage, new Rect(-portrait.size * 0.45f, portrait.size * 0.9f));
+        // facing right, towards its tree (Tommy, 2026-11-29): the art faces left, so it's mirrored round its centre, the
+        // idle frames with it (they're the picture's child)
+        plantImage.localScale = new Vector3(-1f, 1f, 1f);
         RectTransform frame = NewImage("PortraitFrame", root, look.slotFrame, PlantData.ElementColor(element), false);
         if (frameLook) PortraitFrameLook.MakeFrame(frame.GetComponent<Image>());
         Place(frame, portrait);
