@@ -237,10 +237,12 @@ public abstract class Plant : Entity, IAttackable
     [System.NonSerialized] public float mulchPrimerCooldownReduction;
     [System.NonSerialized] public float mulchRegenerationBonus;
 
-    // drop stats, in percents. mulchDropRate is added to the base drop chance of a kill by this plant
-    // (1 = one more percent, so 2% becomes 3%; Tommy, 2026-11-21: was Item Drop Rate, a multiplier).
-    // rareItemDropRate makes its drops Rare and Epic more often (25 = those weigh 25% more). from
-    // mulches (scavenger, four leaf clover) or skill tree nodes (StatType.MulchDropRate, RareItemDropRate)
+    // drop stats, in percents. mulchDropRate is added to the base drop chance of every kill this plant
+    // takes part in, killing or assisting (1 = one more percent, so 2% becomes 3%; Tommy, 2026-11-21: was
+    // Item Drop Rate, a multiplier; every participant's adds up since 2026-11-29, MulchManager.CreditFor).
+    // rareItemDropRate makes those drops Rare and Epic more often (25 = those weigh 25% more), added up
+    // the same way. from mulches (scavenger, four leaf clover) or skill tree nodes (StatType.MulchDropRate,
+    // RareItemDropRate)
     [System.NonSerialized] public float mulchDropRate;
     [System.NonSerialized] public float rareItemDropRate;
 

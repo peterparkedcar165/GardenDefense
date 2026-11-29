@@ -4,12 +4,13 @@ using System.Collections.Generic;
 // loot mulches for the level: the player's inventory, equipping onto plants, merging, selling, and
 // the drops themselves. session only, reset at every level start (ProceduralLevel.Start).
 //
-// drops: every enemy insect that dies rolls baseDropChance plus the killing plant's Mulch Drop Rate
-// (added, Tommy 2026-11-21: 2% base and +1% make 3%); after pityKills kills in a row without one,
-// the next kill always drops (bad luck protection). on top of that, every wave except the last
-// guarantees one mulch where its last insect died or leaked (its own roll, so a lucky last kill
-// drops two). a drop's rarity uses the killing plant's Rare Item Drop Rate, a plain percent that
-// multiplies the Rare and Epic weights (25 = ×1.25)
+// drops: every enemy insect that dies rolls baseDropChance plus the Mulch Drop Rate of every plant
+// that took part in the kill (added, Tommy 2026-11-21: 2% base and +1% make 3%; every participant's
+// since 2026-11-29, the killer and the plants that hit it or assisted, the ones that share its exp);
+// after pityKills kills in a row without one, the next kill always drops (bad luck protection). on
+// top of that, every wave except the last guarantees one mulch where its last insect died or leaked
+// (its own roll, so a lucky last kill drops two). a drop's rarity uses the participants' Rare Item
+// Drop Rate added up, a plain percent that multiplies the Rare and Epic weights (25 = x1.25)
 public class MulchManager : MonoBehaviour
 {
     public static MulchManager instance;
@@ -27,8 +28,35 @@ public class MulchManager : MonoBehaviour
     private readonly Dictionary<int, int> aliveByWave = new Dictionary<int, int>();
     private readonly HashSet<int> spawningDone = new HashSet<int>();
     private readonly HashSet<int> guaranteedHandled = new HashSet<int>();
-    private readonly Dictionary<int, (Vector3 position, Plant killer, bool leaked)> lastExit =
-        new Dictionary<int, (Vector3, Plant, bool)>();
+    private readonly Dictionary<int, (Vector3 position, DropCredit credit, bool leaked)> lastExit =
+        new Dictionary<int, (Vector3, DropCredit, bool)>();
+
+    // the plants that took part in a kill and the drop rates they bring, added up: each plant once, only rates
+    // above 0 count (Tommy, 2026-11-29). null for an insect nobody killed (a leak)
+    public class DropCredit
+    {
+        public readonly List<Plant> plants = new List<Plant>();
+        public float mulchDropRate, rareItemDropRate;
+
+        public void Add(Plant plant)
+        {
+            if (plant == null || plants.Contains(plant)) return;
+            plants.Add(plant);
+            mulchDropRate += Mathf.Max(0f, plant.mulchDropRate);
+            rareItemDropRate += Mathf.Max(0f, plant.rareItemDropRate);
+        }
+    }
+
+    // the insect's participants: its attackers and assisters (Insect.attackerSet, the plants its exp goes to) and
+    // the killer, in case its hit wasn't registered
+    public static DropCredit CreditFor(Insect insect, Plant killer)
+    {
+        var credit = new DropCredit();
+        if (insect != null)
+            foreach (Plant plant in insect.attackerSet) credit.Add(plant);
+        credit.Add(killer);
+        return credit;
+    }
 
     public IReadOnlyList<MulchItem> Inventory => inventory;
     public int InventorySize => inventory.Length;
@@ -506,9 +534,9 @@ public class MulchManager : MonoBehaviour
     // Rare Item Drop Rate to the bonus it gives on the Rare and Epic weights: a plain percent, 25 is +25%
     public static float DropRateBonus(float percent) => percent > 0f ? percent / 100f : 0f;
 
-    // a kill's drop chance: the base plus the killer's Mulch Drop Rate, in percentage points
-    public float KillDropChance(Plant killer) =>
-        Registry == null ? 0f : Mathf.Clamp01(Registry.baseDropChance + (killer != null ? Mathf.Max(0f, killer.mulchDropRate) / 100f : 0f));
+    // a kill's drop chance: the base plus the participants' Mulch Drop Rate, in percentage points
+    public float KillDropChance(DropCredit credit) =>
+        Registry == null ? 0f : Mathf.Clamp01(Registry.baseDropChance + (credit != null ? credit.mulchDropRate / 100f : 0f));
 
     // every enemy insect counts under the wave it spawned in (SpawnManager.Spawn the moment it's made,
     // otherwise Insect.Start: companions and a queen's babies)
@@ -525,9 +553,9 @@ public class MulchManager : MonoBehaviour
     public void NotifyInsectDied(Insect insect, Entity source)
     {
         if (insect == null || !insect.mulchCounted) return;
-        Plant killer = source as Plant;
-        RollKillDrop(insect, killer);
-        InsectGone(insect, killer, false, true);
+        DropCredit credit = CreditFor(insect, source as Plant);
+        RollKillDrop(insect, credit);
+        InsectGone(insect, credit, false, true);
     }
 
     // an enemy insect reached the end of the path. it never rolls a drop of its own, but if it was
@@ -546,12 +574,12 @@ public class MulchManager : MonoBehaviour
         InsectGone(insect, null, false, false);
     }
 
-    private void InsectGone(Insect insect, Plant killer, bool leaked, bool mayDrop)
+    private void InsectGone(Insect insect, DropCredit credit, bool leaked, bool mayDrop)
     {
         insect.mulchCounted = false;
         int wave = insect.mulchWave;
         aliveByWave[wave] = Mathf.Max(0, (aliveByWave.TryGetValue(wave, out int n) ? n : 0) - 1);
-        lastExit[wave] = (insect.transform.position, killer, leaked);
+        lastExit[wave] = (insect.transform.position, credit, leaked);
         if (mayDrop) TryGuaranteedDrop(wave);
     }
 
@@ -570,51 +598,55 @@ public class MulchManager : MonoBehaviour
         if (!lastExit.TryGetValue(wave, out var exit)) return;
         guaranteedHandled.Add(wave);
 
-        MulchItem item = RollItem(exit.killer, false);
+        MulchItem item = RollItem(exit.credit, false);
         if (item != null) MulchDrop.Spawn(item, exit.position, exit.leaked);
-        NotifyKillDrop(exit.killer, item, false);
+        NotifyKillDrop(exit.credit, item, false);
 
         // clean garden: every Nth wave also drops an Epic mulch, on top of the usual one (Tommy,
         // 2026-11-22; it used to make the usual one Epic instead)
         int epicEvery = FertilizerManager.EpicMulchEveryWaves;
         if (epicEvery > 0 && wave > 0 && wave % epicEvery == 0)
         {
-            MulchItem epic = RollItem(exit.killer, true);
+            MulchItem epic = RollItem(exit.credit, true);
             if (epic != null) MulchDrop.Spawn(epic, exit.position, exit.leaked);
         }
     }
 
-    private void RollKillDrop(Insect insect, Plant killer)
+    private void RollKillDrop(Insect insect, DropCredit credit)
     {
         if (Registry == null) return;
         killsSinceDrop++;
-        float chance = KillDropChance(killer);
+        float chance = KillDropChance(credit);
         bool pity = Registry.pityKills > 0 && killsSinceDrop >= Registry.pityKills;
         if (!pity && Random.value >= chance) return;
         killsSinceDrop = 0;
-        MulchItem item = RollItem(killer, false);
+        MulchItem item = RollItem(credit, false);
         if (item != null) MulchDrop.Spawn(item, insect.transform.position, false);
-        NotifyKillDrop(killer, item, !pity);
+        NotifyKillDrop(credit, item, !pity);
     }
 
-    // four-leaf clover and scavenger count the drops their plant's kills bring
-    private static void NotifyKillDrop(Plant killer, MulchItem item, bool fromChance)
+    // four-leaf clover and scavenger count the drops their plant's kills and assists bring
+    private static void NotifyKillDrop(DropCredit credit, MulchItem item, bool fromChance)
     {
-        if (killer == null || item == null || killer.mulches.Count == 0) return;
-        foreach (MulchEffect effect in new List<MulchEffect>(killer.mulches))
-            effect?.OnKillDrop(item, fromChance);
+        if (credit == null || item == null) return;
+        foreach (Plant plant in credit.plants)
+        {
+            if (plant == null || plant.mulches.Count == 0) continue;
+            foreach (MulchEffect effect in new List<MulchEffect>(plant.mulches))
+                effect?.OnKillDrop(item, fromChance);
+        }
     }
 
     // which mulch and at what rarity. only mulches the loadout can use (MulchData.CanDropFor:
-    // their condition, like hinder needing a plant that slows)
-    public MulchItem RollItem(Plant killer, bool forceEpic)
+    // their condition, like hinder needing a plant that slows). credit: the kill's participants, null for none
+    public MulchItem RollItem(DropCredit credit, bool forceEpic)
     {
         if (Registry == null || Registry.mulches == null) return null;
 
         MulchTier rarity = MulchTier.Epic;
         if (!forceEpic)
         {
-            float rareBoost = 1f + DropRateBonus(killer != null ? killer.rareItemDropRate : 0f);
+            float rareBoost = 1f + DropRateBonus(credit != null ? credit.rareItemDropRate : 0f);
             float common = Mathf.Max(0f, Registry.rarityWeights.common);
             float rare = Mathf.Max(0f, Registry.rarityWeights.rare) * rareBoost;
             float epic = Mathf.Max(0f, Registry.rarityWeights.epic) * rareBoost;

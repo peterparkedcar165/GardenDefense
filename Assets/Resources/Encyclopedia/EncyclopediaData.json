@@ -3539,8 +3539,8 @@
    "who": [
     "Plants"
    ],
-   "desc": "Raises the chance its kills drop a mulch.",
-   "how": "Every insect killed has a <color=#00FF00><b>2%</b></color> chance to drop a mulch, plus the killing plant's Mulch Drop Rate: <color=#00FF00><b>+1%</b></color> makes it <color=#00FF00><b>3%</b></color>. After <color=#00FF00><b>50</b></color> kills in a row without a drop, the next kill always drops one. A kill by damage over time counts for the plant that applied it.",
+   "desc": "Raises the chance its kills and assists drop a mulch.",
+   "how": "Every insect killed has a <color=#00FF00><b>2%</b></color> chance to drop a mulch, plus the Mulch Drop Rate of every plant that took part in the kill, the one that killed it and every one that hit it or assisted: one plant at <color=#00FF00><b>+1%</b></color> makes it <color=#00FF00><b>3%</b></color>, two make it <color=#00FF00><b>4%</b></color>. After <color=#00FF00><b>50</b></color> kills in a row without a drop, the next kill always drops one. A kill by damage over time counts for the plant that applied it.",
    "tag": ""
   },
   {
@@ -3551,8 +3551,8 @@
    "who": [
     "Plants"
    ],
-   "desc": "Makes its mulch drops more likely to be Rare or Epic.",
-   "how": "Raises the odds of Rare and Epic in its drops by that share: <color=#00FF00><b>+25%</b></color> makes them <color=#00FF00><b>1.25</b></color> times as likely, compared with Common.",
+   "desc": "Makes mulch drops from its kills and assists more likely to be Rare or Epic.",
+   "how": "The Rare Item Drop Rate of every plant that took part in the kill is added up, and raises the odds of Rare and Epic in the drop by that share: <color=#00FF00><b>+25%</b></color> makes them <color=#00FF00><b>1.25</b></color> times as likely, compared with Common.",
    "tag": ""
   }
  ],
