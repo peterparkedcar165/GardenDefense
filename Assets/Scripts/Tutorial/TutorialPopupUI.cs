@@ -25,11 +25,16 @@ public class TutorialPopupUI : MonoBehaviour, IPointerClickHandler
     [SerializeField] private Image portraitIconImage;
     [SerializeField] private Image nameplateImage;
     [SerializeField] private TMP_Text nameplateText;
-    // full screen invisible panel, siblings with this popup under TutorialSystem (not a child of
-    // it, so it isn't confined to the popup's own small rect). active only on a non waiting
-    // ("click to continue") page, so nothing else on screen is clickable while that text is up;
-    // a waiting page leaves it off so the player can freely interact with the game underneath
+    // full screen panel, siblings with this popup under TutorialSystem (not a child of it, so it
+    // isn't confined to the popup's own small rect). on a non waiting ("click to continue") page it
+    // dims the game and blocks it, so nothing else on screen is clickable while that text is up; a
+    // waiting page brightens it away so the player can freely interact with the game underneath
+    // (TutorialDim, Tommy 2026-11-29: dim smoothly while reading, undim smoothly for an action)
     [SerializeField] private GameObject screenBlocker;
+    [Tooltip("how dark the game gets behind a page the player reads and clicks through (0 clear, 1 black)")]
+    [Range(0f, 1f)] [SerializeField] private float dimAlpha = 0.5f;
+    [Tooltip("seconds the dim takes to fade in or out (real time, tutorials pause the game)")]
+    [SerializeField] private float dimFadeTime = 0.25f;
 
     [Header("Look (Tommy's vine frames)")]
     [Tooltip("the square vine frame (48 px, 12 px border): the text window, tiled, and the portrait frame, whole, both at 3x")]
@@ -311,6 +316,13 @@ public class TutorialPopupUI : MonoBehaviour, IPointerClickHandler
         shadow.Color = Ink;
     }
 
+    // the game behind the popup: dimmed and blocked while the player reads, clear for an action or once the popup is gone
+    private void Dim(bool on)
+    {
+        TutorialDim dim = TutorialDim.On(screenBlocker);
+        if (dim != null) dim.Set(on, dimAlpha, dimFadeTime);
+    }
+
     private void RefreshPage()
     {
         TutorialPage page = pages[pageIndex];
@@ -324,7 +336,7 @@ public class TutorialPopupUI : MonoBehaviour, IPointerClickHandler
         if (background != null) background.raycastTarget = !waitsForEvent;
         // and when it's NOT waiting on an event, block the rest of the screen too, so the only
         // thing clickable is the popup itself
-        if (screenBlocker != null) screenBlocker.SetActive(!waitsForEvent);
+        Dim(!waitsForEvent);
 
         if (continueHintText != null)
         {
@@ -349,7 +361,7 @@ public class TutorialPopupUI : MonoBehaviour, IPointerClickHandler
         {
             Debug.LogWarning("[Tutorial] Popup clicked with no active page data (likely a stale popup after a script reload) - hiding it");
             gameObject.SetActive(false);
-            if (screenBlocker != null) screenBlocker.SetActive(false);
+            Dim(false);
             return;
         }
         Debug.Log("[Tutorial] Popup clicked");
@@ -376,7 +388,7 @@ public class TutorialPopupUI : MonoBehaviour, IPointerClickHandler
         {
             Debug.Log("[Tutorial] Popup closed - last page reached");
             gameObject.SetActive(false);
-            if (screenBlocker != null) screenBlocker.SetActive(false);
+            Dim(false);
             System.Action callback = onComplete;
             onComplete = null;
             callback?.Invoke();
