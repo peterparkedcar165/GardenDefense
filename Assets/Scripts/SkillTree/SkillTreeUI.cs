@@ -116,20 +116,8 @@ public class SkillTreeUI : MonoBehaviour
 
     public void RefreshAll()
     {
-        // skill points are per-plant now (see SaveData.PlantExpRecord) - this readout is just an
-        // at-a-glance sum across every plant's own balance (net of anything currently staged),
-        // not a spendable global pool. each panel shows its own plant's actual balance for the
-        // number that matters to a purchase
-        if (pointsText != null && SaveManager.instance != null)
-        {
-            int totalDisplay = 0;
-            foreach (PlantExpRecord record in SaveManager.instance.saveData.plantExp)
-                totalDisplay += SkillTreeSession.DisplaySkillPoints(record.plantName);
-            SkillTreeStyle s = SkillTreeStyle.Instance;
-            Color number = totalDisplay > 0 ? s.points : s.mutedText;
-            // the skill tree is Plant Growth to the player, its points Growth Points (Tommy, 2026-11-27)
-            pointsText.text = $"Growth Points: <color=#{ColorUtility.ToHtmlStringRGB(number)}>{totalDisplay}</color>";
-        }
+        // no Growth Points total any more (Tommy, 2026-11-29: useless, points are per plant): each panel shows its own
+        // plant's balance, and a +N tag for what it earned since the last visit
         foreach (SkillTreePlantPanel panel in panels)
             if (panel != null) panel.Refresh();
         RefreshUndo();
@@ -383,7 +371,6 @@ public class SkillTreeUI : MonoBehaviour
     // pixel, the pixels still square): bigger planks and bigger words, the points line too
     private const float DockScale = 1.5f;
     private const float DockMargin = 12f;
-    private const float DockLineGap = 12f;
     private const float DockPlankGap = 8f;
     private const float DockPlankMinWidth = 160f;
 
@@ -396,19 +383,13 @@ public class SkillTreeUI : MonoBehaviour
         RectTransform confirm = parent.Find("ConfirmButton") as RectTransform;
         RectTransform reset = parent.Find("ResetButton") as RectTransform;
 
-        if (kit.font != null) pointsText.font = kit.font;
-        pointsText.fontSize = 20f;
-        pointsText.color = kit.text;
-        pointsText.textWrappingMode = TextWrappingModes.NoWrap;
-        pointsText.overflowMode = TextOverflowModes.Overflow;
-        pointsText.raycastTarget = false;
-        pointsText.alignment = TextAlignmentOptions.Top;
-        pointsText.gameObject.AddComponent<PixelTextEffect>().Color = new Color32(0x30, 0x1E, 0x12, 0xFF);
+        // the old Growth Points total only finds the dock's buttons now; it's hidden (Tommy, 2026-11-29)
+        pointsText.gameObject.SetActive(false);
 
         if (confirm == null || reset == null) return;
 
         // the group, anchored to the screen's bottom right corner on the root canvas, just over the scroll view
-        Canvas canvas = pointsText.canvas;
+        Canvas canvas = parent.GetComponentInParent<Canvas>();
         RectTransform screen = canvas != null ? (RectTransform)canvas.rootCanvas.transform : (RectTransform)parent;
         GameObject groupObject = new GameObject("UnspentPointsDock", typeof(RectTransform));
         groupObject.layer = parent.gameObject.layer;
@@ -443,9 +424,8 @@ public class SkillTreeUI : MonoBehaviour
         plankWidth = Mathf.Ceil(plankWidth / Px) * Px;
 
         float pad = SectionFrameLook.Inset;
-        float lineCaps = 7f * Px;
         float width = 2f * pad + 3f * plankWidth + 2f * DockPlankGap;
-        float height = 2f * pad + PlankHeight + DockLineGap + lineCaps;
+        float height = 2f * pad + PlankHeight;
         group.sizeDelta = new Vector2(width, height);
 
         RectTransform[] row = { undo.Rect, confirm, reset };
@@ -463,14 +443,6 @@ public class SkillTreeUI : MonoBehaviour
             PlankButton p = b.GetComponentInChildren<PlankButton>(true);
             if (p != null) p.Rect.sizeDelta = new Vector2(plankWidth, p.Rect.sizeDelta.y);
         }
-
-        // the points line over the planks, centred, its capitals at the box's inner top
-        RectTransform label = pointsText.rectTransform;
-        label.SetParent(group, false);
-        label.anchorMin = label.anchorMax = Vector2.zero;
-        label.pivot = new Vector2(0.5f, 1f);
-        label.sizeDelta = new Vector2(width - 2f * pad, 14f * Px);
-        label.anchoredPosition = new Vector2(width * 0.5f, height - pad + 3f * Px);
 
         undoGroup = undo.gameObject.AddComponent<CanvasGroup>();
         RefreshUndo();

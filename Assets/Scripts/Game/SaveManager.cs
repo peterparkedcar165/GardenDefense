@@ -62,7 +62,8 @@ public class SaveManager : MonoBehaviour
     public bool HasSeenPlant(string plantName) =>
         plantName != null && saveData?.seenPlants != null && saveData.seenPlants.Contains(plantName);
 
-    // Plant Growth's NEW on a plant: gone once that screen has been left with the plant on it
+    // Plant Growth's NEW on a plant, and its +N tag (points earned since the last visit): gone once that screen has been
+    // left with the plant on it
     public bool HasSeenPlantGrowth(string plantName) =>
         plantName != null && saveData?.seenGrowthPlants != null && saveData.seenGrowthPlants.Contains(plantName);
 
@@ -73,7 +74,14 @@ public class SaveManager : MonoBehaviour
         bool changed = false;
         foreach (string plant in plantNames)
         {
-            if (plant == null || saveData.seenGrowthPlants.Contains(plant)) continue;
+            if (plant == null) continue;
+            foreach (PlantExpRecord record in saveData.plantExp)
+                if (record.plantName == plant && record.newSkillPoints != 0)
+                {
+                    record.newSkillPoints = 0;
+                    changed = true;
+                }
+            if (saveData.seenGrowthPlants.Contains(plant)) continue;
             saveData.seenGrowthPlants.Add(plant);
             changed = true;
         }
@@ -323,7 +331,7 @@ public class SaveManager : MonoBehaviour
             // no single "current plant" to target from here, so this dev shortcut just tops up
             // every unlocked plant at once
             foreach (string plantName in saveData.unlockedPlants)
-                saveData.AddPlantSkillPoints(plantName, 20);
+                saveData.EarnPlantSkillPoints(plantName, 20);
             Save();
             SkillTreeUI.instance?.RefreshAll();
             Debug.Log("Added 20 skill points to every unlocked plant");
@@ -390,7 +398,7 @@ public class SaveManager : MonoBehaviour
             {
                 record.totalExp -= PlantLevelCurve.ExpForNextLevel(record.level);
                 record.level++;
-                saveData.AddPlantSkillPoints(record.plantName, 1);
+                saveData.EarnPlantSkillPoints(record.plantName, 1);
             }
         }
     }

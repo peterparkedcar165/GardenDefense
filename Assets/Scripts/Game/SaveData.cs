@@ -167,6 +167,23 @@ public class SaveData
         record.skillPoints = Mathf.Max(0, record.skillPoints + amount);
     }
 
+    // points a plant earns (a level up): added to its balance and counted for its +N tag on Plant Growth until that
+    // screen has shown it (Tommy, 2026-11-29)
+    public void EarnPlantSkillPoints(string plantName, int amount)
+    {
+        if (amount <= 0) return;
+        PlantExpRecord record = GetOrCreatePlantRecord(plantName);
+        record.skillPoints += amount;
+        record.newSkillPoints += amount;
+    }
+
+    public int GetNewPlantSkillPoints(string plantName)
+    {
+        foreach (PlantExpRecord r in plantExp)
+            if (r.plantName == plantName) return r.newSkillPoints;
+        return 0;
+    }
+
 }
 
 [System.Serializable]
@@ -184,4 +201,6 @@ public class PlantExpRecord
     public int totalExp;
     public int level = 1;
     public int skillPoints = 0;
+    // earned since Plant Growth last showed this plant (its +N tag)
+    public int newSkillPoints = 0;
 }

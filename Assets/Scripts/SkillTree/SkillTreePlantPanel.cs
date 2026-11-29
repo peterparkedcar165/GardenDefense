@@ -479,6 +479,25 @@ public class SkillTreePlantPanel : MonoBehaviour
             badge.anchoredPosition = new Vector2(portrait.xMin + 3f * Px, portrait.yMax - 3f * Px);
         }
 
+        // points this plant earned since Plant Growth last showed it (Tommy, 2026-11-29): a +N tag like NEW, sitting on its
+        // points chip (on the portrait's top right without the chip), until the screen is left
+        int gained = SaveManager.instance != null ? SaveManager.instance.saveData.GetNewPlantSkillPoints(plantData.plantName) : 0;
+        if (gained > 0)
+        {
+            RectTransform tag = InsectShowcase.AddBadge(root, "+" + gained, 20f);
+            tag.anchorMin = tag.anchorMax = new Vector2(0.5f, 0.5f);
+            if (hasChip)
+            {
+                tag.pivot = new Vector2(0.5f, 0f);
+                tag.anchoredPosition = new Vector2(chip.center.x, chip.yMax + 2f * Px);
+            }
+            else
+            {
+                tag.pivot = new Vector2(1f, 1f);
+                tag.anchoredPosition = new Vector2(portrait.xMax - 3f * Px, portrait.yMax - 3f * Px);
+            }
+        }
+
         BuildLinks(root, right);
         CentreGroup(root, left);
     }
