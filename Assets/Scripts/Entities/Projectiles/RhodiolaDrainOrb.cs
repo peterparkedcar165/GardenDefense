@@ -15,10 +15,23 @@ public class RhodiolaDrainOrb : MonoBehaviour
     private System.Action _onArrive;
     private SpriteRenderer _renderer;
     private Vector3 _start;
-    private float _duration;
     private float _arcHeight;
     private float _t;
     private float _age;
+    // the tip it flies to, followed smoothly: when she turns round, her staff's tip jumps to her other side, and the
+    // orb's way there glides over instead of snapping (Tommy, 2026-11-29). FollowRate: how much of the gap closes a
+    // second, eased (proposal). it lands once it's there and this has caught up with the tip (LandGap), or after
+    // MaxLandWait seconds at the end anyway
+    private Vector3 _end;
+    private const float FollowRate = 14f;
+    private const float LandGap = 0.08f;
+    private const float MaxLandWait = 0.3f;
+    private float _landWait;
+    // its speed, units a second along the straight line: it rises off the insect slowly and speeds up quickly to full
+    // speed (Tommy, 2026-11-29: 0.3 up to 2; RhodiolaData drainMoteStartSpeed, drainMoteSpeed, drainMoteSpeedUp)
+    private float _speed, _topSpeed, _speedUp;
+    // the shortest line it paces its way by, so a very close insect's orb still takes a moment
+    private const float MinLength = 0.3f;
 
     // its size along the way: 75% of the orb's art (Tommy), times half at both ends and full in the middle
     private const float SizeScale = 0.75f;
@@ -27,9 +40,11 @@ public class RhodiolaDrainOrb : MonoBehaviour
     // Tommy's tuned fly and trail particles), riding with the orb and left to fade where it lands
     private ParticleSystem[] _glitter;
 
-    // from: where it rises (the insect's middle). speed: units a second along the straight line to the tip.
-    // the arc rises arcPerUnit for every unit of that line, at least minArc
-    public static void Launch(Rhodiola owner, Vector3 from, float speed, float arcPerUnit, float minArc, GameObject trailSource, System.Action onArrive)
+    // from: where it rises (the insect's middle). startSpeed, topSpeed: units a second along the straight line to the
+    // tip, rising from the one to the other at speedUp. the arc rises arcPerUnit for every unit of that line, at least
+    // minArc
+    public static void Launch(Rhodiola owner, Vector3 from, float startSpeed, float topSpeed, float speedUp, float arcPerUnit, float minArc,
+        GameObject trailSource, System.Action onArrive)
     {
         if (_frames == null)
         {
@@ -50,9 +65,12 @@ public class RhodiolaDrainOrb : MonoBehaviour
         // her hit on the insect (Tommy, 2026-11-27): the same ring of sparkles as the landing on her staff bursts out
         // where the orb rises. world space, so they stay on the insect's spot as the orb flies off
         orb.Burst();
-        float distance = Vector2.Distance(from, owner.StaffTipPosition);
-        orb._duration = Mathf.Max(0.15f, distance / Mathf.Max(0.01f, speed));
+        orb._end = owner.StaffTipPosition;
+        float distance = Vector2.Distance(from, orb._end);
         orb._arcHeight = Mathf.Max(minArc, distance * arcPerUnit);
+        orb._topSpeed = Mathf.Max(0.01f, topSpeed);
+        orb._speed = Mathf.Clamp(startSpeed, 0.01f, orb._topSpeed);
+        orb._speedUp = Mathf.Max(0f, speedUp);
 
         orb._renderer = go.AddComponent<SpriteRenderer>();
         orb._renderer.sprite = _frames[0];
@@ -123,17 +141,23 @@ public class RhodiolaDrainOrb : MonoBehaviour
 
         if (_owner == null || !_owner.IsAlive) { ReleaseGlitter(); Destroy(gameObject); return; }
 
-        // a curve from where it rose to the tip as it is this frame, bowed up in the middle: as the tip moves the
-        // curve bends with it, and at the end the orb is exactly on the tip
-        _t = Mathf.Min(1f, _t + Time.deltaTime / _duration);
-        Vector3 end = _owner.StaffTipPosition;
+        // a curve from where it rose to the followed tip, bowed up in the middle: as the tip moves the curve bends
+        // with it, and at the end the orb is on the tip
+        float dt = Time.deltaTime;
+        Vector3 tip = _owner.StaffTipPosition;
+        _end = Vector3.Lerp(_end, tip, 1f - Mathf.Exp(-FollowRate * dt));
+        _speed = Mathf.Lerp(_speed, _topSpeed, 1f - Mathf.Exp(-_speedUp * dt));
+        float length = Mathf.Max(MinLength, Vector2.Distance(_start, _end));
+        _t = Mathf.Min(1f, _t + _speed * dt / length);
+        Vector3 end = _end;
         Vector3 control = (_start + end) * 0.5f + Vector3.up * _arcHeight;
         float u = 1f - _t;
         transform.position = u * u * _start + 2f * u * _t * control + _t * _t * end;
         // half size as it leaves the insect, full size halfway, half size again as it reaches her (Tommy), all at 75%
         transform.localScale = Vector3.one * ((0.5f + 0.5f * Mathf.Sin(Mathf.PI * _t)) * SizeScale);
 
-        if (_t >= 1f)
+        if (_t >= 1f) _landWait += dt;
+        if (_t >= 1f && (((Vector2)(tip - _end)).sqrMagnitude <= LandGap * LandGap || _landWait >= MaxLandWait))
         {
             _onArrive?.Invoke();
             Burst();

@@ -9,8 +9,12 @@ public class RhodiolaData : PlantData
     [Header("Attack: Drain")]
     [Tooltip("share of the damage her hit really dealt (after the insect's armor and resistances) that heals her when the orb reaches her staff, e.g. 0.5 = 50% (Tommy)")]
     public float drainHealShare = 0.5f;
-    [Tooltip("how fast the drained life flies back to her, units per second along the straight line (Tommy: half the first 5)")]
-    public float drainMoteSpeed = 2.5f;
+    [Tooltip("how fast the drained life flies back to her at full speed, units per second along the straight line (Tommy: 2)")]
+    public float drainMoteSpeed = 2f;
+    [Tooltip("the orb's speed as it rises off the insect, units per second; it speeds up to drainMoteSpeed (Tommy, 2026-11-29: 0.3)")]
+    public float drainMoteStartSpeed = 0.3f;
+    [Tooltip("how quickly the orb speeds up from drainMoteStartSpeed to drainMoteSpeed: each second it closes this much of the gap, eased (proposal 8: most of the way in about a quarter of a second)")]
+    public float drainMoteSpeedUp = 8f;
     [Tooltip("how high the orb's arc rises for every unit between the insect and her staff, on average (proposal; each orb picks around it, see drainArcRandom)")]
     public float drainArcPerUnit = 0.3f;
     [Tooltip("the lowest the orb's arc rises, units, at the average rise (proposal; it scales with each orb's pick)")]

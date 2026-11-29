@@ -103,7 +103,9 @@ MonoBehaviour:
   skillSound:
     clips: []
   drainHealShare: 0.5
-  drainMoteSpeed: 2.5
+  drainMoteSpeed: 2
+  drainMoteStartSpeed: 0.3
+  drainMoteSpeedUp: 8
   drainArcPerUnit: 0.3
   drainArcMin: 0.4
   path1AttackDamagePerLevel: 2
