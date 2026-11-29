@@ -504,8 +504,8 @@
     <Compile Include="Assets\Scripts\UI\PixelButton.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\BombardierBeetleData.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\SnailData.cs" />
-    <Compile Include="Assets\Scripts\StatusEffect\VerdantGuardianEffect.cs" />
     <Compile Include="Assets\Scripts\UI\SpeedButtonTooltip.cs" />
+    <Compile Include="Assets\Scripts\StatusEffect\VerdantGuardianEffect.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\FireAntData.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\IElementalAffinityEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\FireAnt.cs" />
