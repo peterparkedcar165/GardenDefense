@@ -32,7 +32,7 @@ public class TutorialPopupUI : MonoBehaviour, IPointerClickHandler
     // (TutorialDim, Tommy 2026-11-29: dim smoothly while reading, undim smoothly for an action)
     [SerializeField] private GameObject screenBlocker;
     [Tooltip("how dark the game gets behind a page the player reads and clicks through (0 clear, 1 black)")]
-    [Range(0f, 1f)] [SerializeField] private float dimAlpha = 0.5f;
+    [Range(0f, 1f)] [SerializeField] private float dimAlpha = 0.75f;
     [Tooltip("seconds the dim takes to fade in or out (real time, tutorials pause the game)")]
     [SerializeField] private float dimFadeTime = 0.25f;
 

@@ -9,7 +9,7 @@ using UnityEngine.UI;
 public class TutorialDim : MonoBehaviour
 {
     private Image _image;
-    private float _maxAlpha = 0.5f;
+    private float _maxAlpha = 0.75f;
     private float _fadeTime = 0.25f;
     // 0 clear to 1 fully dimmed, eased on the way
     private float _amount;
