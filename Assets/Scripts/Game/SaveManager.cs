@@ -336,10 +336,22 @@ public class SaveManager : MonoBehaviour
             SkillTreeUI.instance?.RefreshAll();
             Debug.Log("Added 20 skill points to every unlocked plant");
         }
+        // every plant back to level 1 (Tommy, 2026-11-29: Plant Growth's Reset button already refunds the trees): no exp, no
+        // growth points, no +N tags, empty trees, staged picks dropped
         if (UnityEngine.InputSystem.Keyboard.current.quoteKey.wasPressedThisFrame)
         {
-            ResetAllSkillTrees();
-            Debug.Log("Reset all skill trees and refunded skill points");
+            foreach (PlantExpRecord record in saveData.plantExp)
+            {
+                record.level = 1;
+                record.totalExp = 0;
+                record.skillPoints = 0;
+                record.newSkillPoints = 0;
+            }
+            saveData.skillPurchases.Clear();
+            SkillTreeSession.ClearPending();
+            Save();
+            SkillTreeUI.instance?.RefreshAll();
+            Debug.Log("Reset every plant to level 1: no exp, growth points or growth picks");
         }
         if (UnityEngine.InputSystem.Keyboard.current.tKey.wasPressedThisFrame)
         {
