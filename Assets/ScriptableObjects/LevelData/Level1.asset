@@ -66,10 +66,10 @@ MonoBehaviour:
         timeBetweenSpawns: 1.2
         startDelay: 0
       delayBeforeNext: 12
-    - subWaveDuration: 16.92
+    - subWaveDuration: 15.96
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
-        count: 3
+        count: 2
         timeBetweenSpawns: 0.96
         startDelay: 0
       delayBeforeNext: 15
