@@ -9,7 +9,10 @@ using static EndScreenKit;
 // its sparkles, the Garden Health chip, the panel with every loadout plant's card, level, exp bar and exp (its base, then
 // the Garden Health bonus, the bar filling, then the Wisdom Leaf bonus, all plants at once), what the win unlocked, and
 // the Plant Growth, Main Menu and Next Level buttons. a click before the buttons are in jumps to the end (proposal); the
-// buttons work once all three are shown. times are in ms after it opens, on real time
+// buttons work once all three are shown. times are in ms after it opens, on real time.
+// lost (Tommy, 2026-11-29): the Game Over screen is this screen with a red title, the Defeat cut (-75%) where the Garden
+// Health bonus goes, how far the level got (a line and one bar across the panel) where the unlocks go, and Restart and
+// Main Menu
 public class VictoryScreen : MonoBehaviour
 {
     public class PlantResult
@@ -33,8 +36,11 @@ public class VictoryScreen : MonoBehaviour
         public readonly List<PlantResult> plants = new List<PlantResult>();
         public PlantData newPlant;
         public bool slotOpened;
+        // a lost level, and how far it got, 0 to 1 (ProceduralLevel.Progress)
+        public bool lost;
+        public float progress;
 
-        public bool HasUnlocks => newPlant != null || slotOpened;
+        public bool HasUnlocks => !lost && (newPlant != null || slotOpened);
 
         public void Unlocked(SaveManager.LevelCompletion done)
         {
@@ -56,14 +62,14 @@ public class VictoryScreen : MonoBehaviour
     }
 
     // every loadout plant (and any other that earned exp), with its exp parts and its level and exp before them. called
-    // once the exp is saved and before CompleteLevel turns it into level ups
-    public static Result Collect(int level, List<Plant.ExpGain> gains)
+    // once the exp is saved (saved false: worked out without saving, a test level) and before its level ups are made
+    public static Result Collect(int level, List<Plant.ExpGain> gains, bool saved = true)
     {
         Result r = new Result { level = level };
         GameManager gm = GameManager.instance;
         if (gm != null)
         {
-            r.health = gm.playerHealth;
+            r.health = Mathf.Max(0, gm.playerHealth);
             r.maxHealth = gm.playerMaxHealth;
             r.healthShare = gm.GardenHealthExpShare;
         }
@@ -91,7 +97,7 @@ public class VictoryScreen : MonoBehaviour
             if (save != null)
             {
                 p.oldLevel = save.GetPlantLevel(n);
-                p.oldExp = Mathf.Max(0, save.GetPlantExp(n) - total);
+                p.oldExp = Mathf.Max(0, save.GetPlantExp(n) - (saved ? total : 0));
             }
             r.plants.Add(p);
         }
@@ -115,6 +121,9 @@ public class VictoryScreen : MonoBehaviour
     private const float WisdomAfterFill = 1250f;
     private const float CountIn = 770f, CountLength = 300f;
     private const float GrowthAfter = 1150f, UnlocksAfter = 1580f, ButtonsAfterUnlocks = 900f;
+    // lost: the progress line pops where the unlocks would, its bar 200 later, filling from 400 later over 1 s; the
+    // buttons 300 after it's full (proposals)
+    private const float ProgressBarAfter = 200f, ProgressFillAfter = 400f, ProgressFill = 1000f, ButtonsAfterProgress = 1700f;
 
     private class Popup
     {
@@ -162,6 +171,7 @@ public class VictoryScreen : MonoBehaviour
     private float skip;
     private float fillAt, wisdomAt, growthAt, unlocksAt, buttonsAt, end;
     private bool leaving;
+    private KitBar progressBar;
 
     // ms since the screen opened, on real time
     private float Real => (Time.unscaledTime - start) * 1000f;
@@ -186,8 +196,9 @@ public class VictoryScreen : MonoBehaviour
     {
         start = Time.unscaledTime;
 
-        // the level behind, darkened green; a click on it before the end jumps there
-        Image overlay = Img(root, "Overlay", null, new Color(8f / 255f, 16f / 255f, 10f / 255f, 0.66f));
+        // the level behind, darkened green (red when lost); a click on it before the end jumps there
+        Color dim = result.lost ? new Color(34f / 255f, 6f / 255f, 6f / 255f, 0.74f) : new Color(8f / 255f, 16f / 255f, 10f / 255f, 0.66f);
+        Image overlay = Img(root, "Overlay", null, dim);
         Stretch(overlay.rectTransform);
         overlay.raycastTarget = true;
         overlay.transform.SetAsFirstSibling();
@@ -200,7 +211,8 @@ public class VictoryScreen : MonoBehaviour
         float rowWidth = n * col + Mathf.Max(0, n - 1) * gap;
         float panelWidth = 120f + Mathf.Max(1096f, rowWidth);
         float contentWidth = panelWidth - 120f;
-        float panelHeight = 82f + 334f + (result.HasUnlocks ? 20f + 4f + 20f + 176f : 0f) + 40f;
+        float bottom = result.lost ? 20f + 4f + 20f + ProgressHeight : result.HasUnlocks ? 20f + 4f + 20f + 176f : 0f;
+        float panelHeight = 82f + 334f + bottom + 40f;
 
         // the column: title, chip, the panel with room for its plate, the buttons, 8 apart, centred on the screen
         const float titleHeight = 124f;
@@ -211,16 +223,20 @@ public class VictoryScreen : MonoBehaviour
         float buttonsY = panelY + panelHeight + 8f;
         float panelX = 960f - panelWidth / 2f;
 
-        Title(screen, "Victory!", Hex("#F0B32A"), Hex("#4A2814"), 4f, 560f, top, 50f);
-        // four sparkles round the title, from the plank's top left
         EndScreenStyle style = EndScreenStyle.Instance;
-        (Vector2 at, float delay)[] spots = { (new Vector2(-40f, 14f), 0f), (new Vector2(582f, 2f), 500f), (new Vector2(606f, 98f), 900f), (new Vector2(-62f, 106f), 1200f) };
-        foreach ((Vector2 at, float delay) in spots)
+        if (result.lost) Title(screen, "Game Over", Hex("#C8503C"), Hex("#4A1410"), 4f, 560f, top, 50f);
+        else
         {
-            Image sparkle = Img(screen, "Sparkle", style.sparkle, Color.white);
-            TopLeft(sparkle.rectTransform, 680f + at.x, top + at.y, 20f, 20f);
-            if (style.sparkle == null) sparkle.enabled = false;
-            sparkles.Add((sparkle, delay));
+            Title(screen, "Victory!", Hex("#F0B32A"), Hex("#4A2814"), 4f, 560f, top, 50f);
+            // four sparkles round the title, from the plank's top left
+            (Vector2 at, float delay)[] spots = { (new Vector2(-40f, 14f), 0f), (new Vector2(582f, 2f), 500f), (new Vector2(606f, 98f), 900f), (new Vector2(-62f, 106f), 1200f) };
+            foreach ((Vector2 at, float delay) in spots)
+            {
+                Image sparkle = Img(screen, "Sparkle", style.sparkle, Color.white);
+                TopLeft(sparkle.rectTransform, 680f + at.x, top + at.y, 20f, 20f);
+                if (style.sparkle == null) sparkle.enabled = false;
+                sparkles.Add((sparkle, delay));
+            }
         }
 
         // the garden's health at the end
@@ -249,13 +265,41 @@ public class VictoryScreen : MonoBehaviour
         wisdomAt = HealthAt + WisdomAfterFill + longestFill;
         growthAt = wisdomAt + GrowthAfter;
         unlocksAt = wisdomAt + UnlocksAfter;
-        buttonsAt = result.HasUnlocks ? unlocksAt + ButtonsAfterUnlocks : wisdomAt + UnlocksAfter;
+        buttonsAt = result.lost ? unlocksAt + ButtonsAfterProgress
+            : result.HasUnlocks ? unlocksAt + ButtonsAfterUnlocks : wisdomAt + UnlocksAfter;
         end = buttonsAt + 850f;
         foreach (Column c in columns) LevelUpTimes(c);
 
-        if (result.HasUnlocks) BuildUnlocks(content, contentWidth);
+        if (result.lost) BuildProgress(content, contentWidth);
+        else if (result.HasUnlocks) BuildUnlocks(content, contentWidth);
         BuildButtons(buttonsY);
         Update();
+    }
+
+    // lost: the line, then the words over one bar across the panel (Tommy, 2026-11-29), its fill the level's progress
+    private const float ProgressHeight = 39f + 16f + 40f;
+
+    private void BuildProgress(RectTransform content, float width)
+    {
+        Image line = Img(content, "Divider", null, new Color(Ink.r, Ink.g, Ink.b, 0.7f));
+        TopLeft(line.rectTransform, 0f, 334f + 20f, width, 4f);
+        float y = 334f + 20f + 4f + 20f;
+
+        int percent = Mathf.Clamp(Mathf.RoundToInt(result.progress * 100f), 0, 100);
+        string words = "You were <color=#FFD84A>" + percent + "%</color> through the level before you died lol";
+        // 30 when it fits the panel, 20 otherwise
+        float size = Width(words, 30f) <= width ? 30f : 20f;
+        TextMeshProUGUI text = LabelAt(content, words, size, Cream, width / 2f, y + (size >= 30f ? 0f : 6f), width);
+        RectTransform holder = Holder(text);
+        CanvasGroup textGroup = holder.gameObject.AddComponent<CanvasGroup>();
+        pops.Add(new Popped { rect = holder, group = textGroup, rest = holder.anchoredPosition, at = unlocksAt });
+
+        // the plants' exp bar, the kit's bar, kept yellow, no words
+        progressBar = new KitBar(content, width, 40f, Hex("#F0B42A"), 0f);
+        TopLeft(progressBar.root, 0f, y + 39f + 16f, width, 40f);
+        progressBar.Set(0f);
+        CanvasGroup barGroup = progressBar.root.gameObject.AddComponent<CanvasGroup>();
+        pops.Add(new Popped { rect = progressBar.root, group = barGroup, rest = progressBar.root.anchoredPosition, at = unlocksAt + ProgressBarAfter });
     }
 
     private Column BuildColumn(RectTransform column, PlantResult r, float col, bool tight)
@@ -280,7 +324,7 @@ public class VictoryScreen : MonoBehaviour
         c.total = LabelAt(column, "+0 EXP", 20f, ExpGreen, col / 2f, 256f, col);
 
         string share = (r.healthBonus >= 0 && result.healthShare >= 0f ? "+" : "") + Mathf.RoundToInt(result.healthShare * 100f) + "%";
-        c.health = BuildPopup(column, col, r.healthBonus, "(" + share + " Garden Health)", tight);
+        c.health = BuildPopup(column, col, r.healthBonus, "(" + share + (result.lost ? " Defeat)" : " Garden Health)"), tight);
         if (r.wisdomShare > 0f)
             c.wisdom = BuildPopup(column, col, r.wisdomBonus, "(+" + Mathf.RoundToInt(r.wisdomShare * 100f) + "% Wisdom Leaf)", tight);
 
@@ -358,12 +402,12 @@ public class VictoryScreen : MonoBehaviour
     private void BuildButtons(float y)
     {
         int level = result.level;
-        bool next = GameManager.HasLevel(level + 1);
-        List<(string word, Color face, Color shadow, System.Action click)> list = new List<(string, Color, Color, System.Action)>
-        {
-            ("Plant Growth", GreenFace, Hex("#1D3D12"), () => Leave(() => { SkillTreeUI.AfterWinLevel = level; GameManager.instance?.LeaveLevelTo("SkillTree"); })),
-            ("Main Menu", YellowFace, Hex("#4A2814"), () => Leave(() => GameManager.instance?.GoToMainMenu())),
-        };
+        bool next = !result.lost && GameManager.HasLevel(level + 1);
+        List<(string word, Color face, Color shadow, System.Action click)> list = new List<(string, Color, Color, System.Action)>();
+        // lost: Restart and Main Menu, as the old Game Over screen
+        if (result.lost) list.Add(("Restart", GreenFace, Hex("#1D3D12"), () => Leave(() => GameManager.instance?.Restart())));
+        else list.Add(("Plant Growth", GreenFace, Hex("#1D3D12"), () => Leave(() => { SkillTreeUI.AfterWinLevel = level; GameManager.instance?.LeaveLevelTo("SkillTree"); })));
+        list.Add(("Main Menu", YellowFace, Hex("#4A2814"), () => Leave(() => GameManager.instance?.GoToMainMenu())));
         if (next) list.Add(("Next Level", BlueFace, Hex("#12305A"), () => Leave(() => GameManager.instance?.StartLevel(level + 1))));
 
         float total = list.Count * ButtonWidth + (list.Count - 1) * 30f;
@@ -384,6 +428,7 @@ public class VictoryScreen : MonoBehaviour
         // top right corner
         bool grew = false;
         foreach (Column c in columns) grew |= c.levelsGained > 0;
+        if (result.lost) grew = false;
         if (grew && first != null)
         {
             RectTransform badge = NewBadge(screen, true);
@@ -446,6 +491,8 @@ public class VictoryScreen : MonoBehaviour
         float t = Now;
         foreach (Column c in columns) UpdateColumn(c, t);
         foreach (Popped p in pops) Pop(p.rect, p.group, p.rest, t - p.at);
+        if (progressBar != null)
+            progressBar.Set(result.progress * EaseOut((t - unlocksAt - ProgressFillAfter) / ProgressFill));
         bool ready = t >= end;
         foreach (CanvasGroup b in buttons)
         {

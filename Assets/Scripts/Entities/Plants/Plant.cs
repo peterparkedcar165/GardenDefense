@@ -1459,8 +1459,8 @@ public abstract class Plant : Entity, IAttackable
     }
 
     // exp banked mid-level (via Uproot, or a level ending) but not yet committed to the
-    // persistent save - only CommitPendingExpToSave() (called on an actual level win) writes this
-    // into saveData, so a game over losing mid-level simply discards whatever's sitting here
+    // persistent save - only CommitPendingExpToSave() (a won level) and CommitLostLevelExp() (a lost
+    // one, which keeps 25% of it) write this into saveData
     private static readonly Dictionary<string, int> pendingLevelExp = new Dictionary<string, int>();
 
     // clears any exp left over from a previous attempt at this level (e.g. after a game over and
@@ -1499,13 +1499,24 @@ public abstract class Plant : Entity, IAttackable
         public int Total => Mathf.Max(0, baseExp + healthBonus + wisdomBonus);
     }
 
-    // exp only ever becomes real (persistent) here, and this is only ever called on a completed
-    // level (see ProceduralLevel.RunWaves), never on a game over, so exp earned in a lost level
-    // (including any banked mid level via Uproot) never reaches the save file. the bonuses are worked out once here,
-    // at level end, since exp is a whole number and a small percent per kill would round away
-    public static List<ExpGain> CommitPendingExpToSave(float gardenHealthShare)
+    // exp only ever becomes real (persistent) here, at a level's end (see ProceduralLevel.RunWaves and LoseLevel). the
+    // bonuses are worked out once here, at level end, since exp is a whole number and a small percent per kill would
+    // round away
+    public static List<ExpGain> CommitPendingExpToSave(float gardenHealthShare) =>
+        CommitPending(baseExp => Mathf.RoundToInt(baseExp * gardenHealthShare), true, "Level complete", "garden health");
+
+    // a lost level's plants keep this share of the exp they earned (Tommy, 2026-11-29)
+    public const float LossExpKept = 0.25f;
+
+    // a lost level (Tommy, 2026-11-29): its plants keep 25% of the exp they earned (the cut, 75% of it, goes where a
+    // win's Garden Health bonus goes), and the Wisdom Leaf bonus still counts on all they earned. save false (a test
+    // level) works it out without saving
+    public static List<ExpGain> CommitLostLevelExp(bool save) =>
+        CommitPending(baseExp => Mathf.RoundToInt(baseExp * LossExpKept) - baseExp, save, "Level lost", "defeat");
+
+    private static List<ExpGain> CommitPending(System.Func<int, int> firstBonus, bool save, string what, string bonusName)
     {
-        Debug.Log($"[Exp] Level complete - total exp gained per plant this level ({pendingLevelExp.Count} plant type(s)):");
+        Debug.Log($"[Exp] {what} - total exp gained per plant this level ({pendingLevelExp.Count} plant type(s)):");
         List<ExpGain> gains = new List<ExpGain>();
         foreach (var kvp in pendingLevelExp)
         {
@@ -1514,22 +1525,22 @@ public abstract class Plant : Entity, IAttackable
             {
                 plantName = kvp.Key,
                 baseExp = kvp.Value,
-                healthBonus = Mathf.RoundToInt(kvp.Value * gardenHealthShare),
+                healthBonus = firstBonus(kvp.Value),
                 wisdomBonus = Mathf.RoundToInt(kvp.Value * wisdom),
                 wisdomShare = wisdom,
             };
             gains.Add(gain);
-            Debug.Log($"[Exp]   {kvp.Key}: {gain.baseExp} exp, garden health {gain.healthBonus:+0;-0;0}, wisdom leaf {gain.wisdomBonus:+0;-0;0} = {gain.Total}");
+            Debug.Log($"[Exp]   {kvp.Key}: {gain.baseExp} exp, {bonusName} {gain.healthBonus:+0;-0;0}, wisdom leaf {gain.wisdomBonus:+0;-0;0} = {gain.Total}");
         }
 
-        if (SaveManager.instance != null)
+        if (save && SaveManager.instance != null)
             foreach (ExpGain gain in gains)
                 SaveManager.instance.saveData.AddPlantExp(gain.plantName, gain.Total);
         pendingLevelExp.Clear();
         return gains;
     }
 
-    // called once from ProceduralLevel when a level completes, so plants that survive to the
+    // called once from ProceduralLevel when a level ends, won or lost, so plants that survive to the
     // end still bank their exp (Uproot banks it individually, see Uproot() above). also sweeps
     // dead-but-not-yet-revived ghosts' stored exp, since Kill() deliberately leaves it on the
     // DeadPlantRecord (in case of revival) rather than banking it immediately

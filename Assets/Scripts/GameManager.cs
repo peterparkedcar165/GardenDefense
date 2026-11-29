@@ -81,8 +81,9 @@ public class GameManager : MonoBehaviour
         Debug.Log("Game Over");
         gameOver = true;
         Time.timeScale = 0; // pauses game
-        // the Game Over screen (Tommy, 2026-11-29, GD - End Screens Prompt)
-        GameOverScreen.Show();
+        // the plants keep 25% of their exp, saved now, and the Game Over screen shows it (Tommy, 2026-11-29, GD - End
+        // Screens Prompt)
+        GameOverScreen.Show(ProceduralLevel.LoseLevel());
     }
 
     // a level over, won or lost: time stays stopped behind its end screen

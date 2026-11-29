@@ -189,6 +189,26 @@ public class ProceduralLevel : SpawnManager
         VictoryScreen.Show(result);
     }
 
+    // a lost level (GameManager's game over, Tommy, 2026-11-29): its plants keep 25% of the exp they earned, with the
+    // Wisdom Leaf bonus on all they earned, saved with its level ups now (nothing saved on a test level), and the Game
+    // Over screen shows it with how far the level got
+    public static VictoryScreen.Result LoseLevel()
+    {
+        ProceduralLevel level = Instance;
+        bool save = level == null || !level.testLevel;
+        int number = CurrentConfig != null ? CurrentConfig.levelNumber : 0;
+        Plant.BankAllExpForLevelEnd();
+        List<Plant.ExpGain> gains = Plant.CommitLostLevelExp(save);
+        VictoryScreen.Result result = VictoryScreen.Collect(number, gains, save);
+        result.lost = true;
+        // the Defeat cut in the Garden Health bonus's place: -75%
+        result.healthShare = Plant.LossExpKept - 1f;
+        result.progress = level != null ? level.Progress : 0f;
+        if (save) SaveManager.instance?.SaveLostLevelExp();
+        else Debug.Log("test level " + number + " lost, nothing saved");
+        return result;
+    }
+
     // ── wave runner ───────────────────────────────────────────────────────────
 
     // one wave from its first spawn to its end, and what follows its end. several can run at once

@@ -415,6 +415,14 @@ public class SaveManager : MonoBehaviour
         }
     }
 
+    // a lost level's exp (Plant.CommitLostLevelExp, 25% of what was earned) is in: its level ups, then the save
+    // (Tommy, 2026-11-29)
+    public void SaveLostLevelExp()
+    {
+        ProcessPlantLevelUps();
+        Save();
+    }
+
     // what a won level unlocked, for the Victory screen: a plant new to the player, a plant slot opened by this win
     public class LevelCompletion
     {
@@ -439,10 +447,10 @@ public class SaveManager : MonoBehaviour
         }
         saveData.currency += 200 + level * 40;
         // plant exp was already banked and committed to saveData by Plant.BankAllExpForLevelEnd()
-        // and Plant.CommitPendingExpToSave() just before this call (see ProceduralLevel) - a game
-        // over never reaches this method, so exp only ever becomes persistent on an actual win.
+        // and Plant.CommitPendingExpToSave() just before this call (see ProceduralLevel). a game
+        // over never reaches this method; a lost level's 25% goes through SaveLostLevelExp instead.
         // level-ups (and the skill points they grant) are processed here since leveling only ever
-        // happens on a completed level, never mid-level
+        // happens at a level's end, never mid-level
         ProcessPlantLevelUps();
         Save();
         Debug.Log($"Level {level} completed. Unlocked: {plant ?? "none"}. highestLevelUnlocked={saveData.highestLevelUnlocked}. firstClear={firstClear}");

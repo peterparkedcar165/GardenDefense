@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// nothing to do during the level: at level end Plant.CommitPendingExpToSave asks
+// nothing to do during the level: at level end, won or lost, Plant.CommitPendingExpToSave (or CommitLostLevelExp) asks
 // MulchManager.WisdomBonusFor each plant type, which adds up Bonus over its living plants
 public class WisdomLeafMulchEffect : MulchEffect
 {
