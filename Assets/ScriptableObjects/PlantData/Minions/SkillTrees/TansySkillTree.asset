@@ -17,7 +17,7 @@ MonoBehaviour:
     - id: node1_attackdamage
       nodeName: Blazing Petals
       description: Increase <color=green><b>Attack Damage</b></color> by <color=green><b>2</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 60
@@ -39,7 +39,7 @@ MonoBehaviour:
     - id: node3_attackrange
       nodeName: Wider Bloom
       description: Increase <color=orange><b>Illumination Range</b></color> by <color=green><b>0.5</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 25

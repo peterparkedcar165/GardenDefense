@@ -17,7 +17,7 @@ MonoBehaviour:
     - id: node1_attackspeed
       nodeName: Pollen Barrage
       description: Increase <color=green><b>Attack Speed</b></color> by <color=green><b>0.05</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 61
@@ -39,7 +39,7 @@ MonoBehaviour:
     - id: node3_attackrange
       nodeName: Far Reach
       description: Increase <color=green><b>Attack Range</b></color> by <color=green><b>0.2</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 68

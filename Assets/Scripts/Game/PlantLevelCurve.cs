@@ -7,9 +7,10 @@ using UnityEngine;
 // needs to change
 public static class PlantLevelCurve
 {
-    // level 1 starts at 0 skill points (no level-up has happened yet), and each level-up grants
-    // exactly 1 point - so reaching 25 total points means leveling up 25 times, i.e. level 26
-    public const int MaxLevel = 26;
+    // level 1 starts at 0 skill points (no level up has happened yet), and each level up grants exactly 1 point, so
+    // the max level is one more than a full tree's points: 29 since every rank 3 node went to 5 (Tommy, 2026-11-29; it was
+    // 25 points, level 26)
+    public const int MaxLevel = 30;
     // level 1 to 2 (Tommy, 2026-11-29: 750, after 500 and 2500 earlier that day, 3000 before, and 3500 before 2026-11-27)
     private const int BaseExp = 750;
     // each level costs this times the one before (Tommy, 2026-11-27: 1.05, was 1.15)

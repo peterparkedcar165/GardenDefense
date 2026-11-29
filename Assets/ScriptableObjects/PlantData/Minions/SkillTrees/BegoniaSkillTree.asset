@@ -17,7 +17,7 @@ MonoBehaviour:
     - id: node1_attackdamage
       nodeName: Reaching Vines
       description: Increase <color=#FFB6C1><b>Magic Power</b></color> by <color=green><b>10</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 32
@@ -39,7 +39,7 @@ MonoBehaviour:
     - id: node3_attackrange
       nodeName: Flowing Roots
       description: Increase <color=green><b>Attack Range</b></color> by <color=green><b>0.1</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 68

@@ -17,7 +17,7 @@ MonoBehaviour:
     - id: node1_attackdamage
       nodeName: Spark Shower
       description: Increase <color=green><b>Attack Damage</b></color> by <color=green><b>4</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 60
@@ -39,7 +39,7 @@ MonoBehaviour:
     - id: node3_magicpower
       nodeName: Radiant Aura
       description: Increase <color=#FFB6C1><b>Magic Power</b></color> by <color=green><b>5</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 32

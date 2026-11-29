@@ -17,7 +17,7 @@ MonoBehaviour:
     - id: node1_attackrange
       nodeName: Frost Reach
       description: Increase <color=green><b>Attack Range</b></color> by <color=green><b>0.15</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 68
@@ -39,7 +39,7 @@ MonoBehaviour:
     - id: node3_snowmarkpercent
       nodeName: Chilling Shot
       description: Increase <color=#00FFFF><b>Snow Mark</b></color>'s <color=red><b>Max Health</b></color> damage by <color=green><b>0.15%</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 75

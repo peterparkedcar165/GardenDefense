@@ -17,7 +17,7 @@ MonoBehaviour:
     - id: node1_attackdamage
       nodeName: Keen Shot
       description: Increase <color=green><b>Attack Damage</b></color> by <color=green><b>4</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 60
@@ -39,7 +39,7 @@ MonoBehaviour:
     - id: node3_critchance
       nodeName: Swift Draw
       description: Increase <color=green><b>Critical Chance</b></color> by <color=green><b>3%</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 9

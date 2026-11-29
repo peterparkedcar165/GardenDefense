@@ -17,7 +17,7 @@ MonoBehaviour:
     - id: node1_attackrange
       nodeName: Reaching Roots
       description: Increase <color=green><b>Attack Range</b></color> by <color=green><b>0.3</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 68
@@ -39,7 +39,7 @@ MonoBehaviour:
     - id: node3_slowcap
       nodeName: Deepening Chill
       description: Increase <color=#4FC3F7><b>Soaked</b></color> stack cap by <color=green><b>1</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 69

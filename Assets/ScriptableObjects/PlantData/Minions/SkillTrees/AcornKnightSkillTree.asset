@@ -17,7 +17,7 @@ MonoBehaviour:
     - id: node1_attackdamage
       nodeName: Sharpened Acorn
       description: Increase <color=green><b>Attack Damage</b></color> by <color=green><b>3</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 60
@@ -39,7 +39,7 @@ MonoBehaviour:
     - id: node3_armor
       nodeName: Hardened Shell
       description: Increase <color=#00CED1><b>Armor</b></color> by <color=green><b>4</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 39

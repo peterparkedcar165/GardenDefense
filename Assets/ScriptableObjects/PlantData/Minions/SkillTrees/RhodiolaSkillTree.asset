@@ -17,7 +17,7 @@ MonoBehaviour:
     - id: node1_attackrange
       nodeName: Deep Roots
       description: Increase <color=green><b>Grass Damage</b></color> by <color=green><b>5%</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 6
@@ -39,7 +39,7 @@ MonoBehaviour:
     - id: node3_attackdamage
       nodeName: Restorative Touch
       description: Increase <color=green><b>Attack Damage</b></color> by <color=green><b>2</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 60

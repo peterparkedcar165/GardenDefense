@@ -17,7 +17,7 @@ MonoBehaviour:
     - id: node1_attackdamage
       nodeName: Toxic Bite
       description: Increase <color=green><b>Attack Damage</b></color> by <color=green><b>2</b></color> per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 60
@@ -39,7 +39,7 @@ MonoBehaviour:
     - id: node3_toxicsporeduration
       nodeName: Festering Spores
       description: Increase <color=purple><b>Toxic Spore</b></color> duration by <color=green><b>1</b></color> second per level.
-      maxRank: 3
+      maxRank: 5
       costPerRank: 1
       effects:
       - statType: 70
