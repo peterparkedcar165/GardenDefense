@@ -603,6 +603,7 @@
     <Compile Include="Assets\Scripts\Entities\Insects\DesertLocust.cs" />
     <Compile Include="Assets\Scripts\Skills\OldCarrotFurrow.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\VenomEffect.cs" />
+    <Compile Include="Assets\Scripts\Tutorial\TutorialDim.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\SoilBondEffect.cs" />
     <Compile Include="Assets\Scripts\UI\WaterPotButton.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\Mosquito.cs" />
