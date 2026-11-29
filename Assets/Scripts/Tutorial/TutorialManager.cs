@@ -81,16 +81,10 @@ public class TutorialManager : MonoBehaviour
         if (data == null)
             Debug.LogWarning($"[Tutorial] TryShow('{id}') - no PlantData wired for speaker {speaker} (portrait/name will be blank)");
 
-        // reuses the same named/hex color strings every elemental rich-text tag in the game
-        // already draws from (PlantData.ElementalColor), just parsed into an actual Color here
-        // instead of wrapped in a <color> tag
-        Color borderColor = Color.white;
-        if (data != null)
-            ColorUtility.TryParseHtmlString(PlantData.ElementalColor(data.elementalType), out borderColor);
-
+        // the popup takes the plant's icon, idle, name and element colour from its data (the frames are no longer tinted)
         Debug.Log($"[Tutorial] TryShow('{id}') showing {pages.Length} page(s)");
         currentId = id;
-        popup.Show(pages, data != null ? data.icon : null, data != null ? data.displayName : "", borderColor, () => { MarkSeen(id); onComplete?.Invoke(); });
+        popup.Show(pages, data, () => { MarkSeen(id); onComplete?.Invoke(); });
         return true;
     }
 

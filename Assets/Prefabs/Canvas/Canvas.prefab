@@ -4345,6 +4345,8 @@ MonoBehaviour:
   nameplateImage: {fileID: 3419541267180344597}
   nameplateText: {fileID: 7068177687346644060}
   screenBlocker: {fileID: 5241490047901997954}
+  vineFrame: {fileID: 21300000, guid: 0ce0a1e4def44a4483ca9926b379bdf1, type: 3}
+  nameBar: {fileID: 21300000, guid: 8ebd442f9967417892bafa55a7d0c641, type: 3}
 --- !u!1 &8003301223400327551
 GameObject:
   m_ObjectHideFlags: 0
