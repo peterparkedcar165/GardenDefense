@@ -67,14 +67,15 @@ public class GameOverScreen : MonoBehaviour
         TextMeshProUGUI share = Label(screen, percent + "%", 60f, Gold, Hex("#4A2814"), TextAlignmentOptions.TopRight);
         TopLeft(Holder(share), 1380f - 300f, 430f, 300f, 78f);
 
-        Bar bar = new Bar(screen, 840f, 40f, Hex("#F0B42A"), 4f, 0.3f, 0f);
+        // the plants' exp bar, the kit's bar, kept yellow, no words (Tommy, round 2)
+        KitBar bar = new KitBar(screen, 840f, 40f, Hex("#F0B42A"), 0f);
         TopLeft(bar.root, 540f, 508f, 840f, 40f);
         bar.Set(progress);
-        // a tick between every two waves
+        // a tick between every two waves, inside the frame (proposal): 2 to 38 down, on the inner 836
         for (int i = 1; i < waves; i++)
         {
             Image tick = Img(bar.root, "Tick", null, new Color(Ink.r, Ink.g, Ink.b, 0.75f));
-            TopLeft(tick.rectTransform, 3f + Mathf.Round((840f - 6f) * i / waves) - 1.5f, 3f, 3f, 34f);
+            TopLeft(tick.rectTransform, 2f + Mathf.Round(836f * i / waves) - 1.5f, 2f, 3f, 36f);
         }
         Color note = Hex("#D9C7A8");
         TopLeft(Holder(Label(screen, "Wave 1", 20f, note, null, TextAlignmentOptions.TopLeft)), 540f, 556f, 200f, 26f);

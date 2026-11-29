@@ -188,48 +188,6 @@ public static class EndScreenKit
         return card;
     }
 
-    // a bar: a 3 unit dark border, a dark back, a fill with a light top line, and a text in the middle
-    public class Bar
-    {
-        public RectTransform root;
-        public RectTransform fill;
-        public TextMeshProUGUI text;
-        private float inner;
-
-        public Bar(RectTransform parent, float w, float h, Color fillColour, float lineHeight, float lineAlpha, float textSize)
-        {
-            root = NewRect("Bar", parent);
-            root.sizeDelta = new Vector2(w, h);
-            Stretch(Img(root, "Border", null, Ink).rectTransform);
-            Image back = Img(root, "Back", null, Hex("#2A1A0E"));
-            Stretch(back.rectTransform, 3f, 3f, 3f, 3f);
-            inner = w - 6f;
-            fill = Img(root, "Fill", null, fillColour).rectTransform;
-            fill.anchorMin = new Vector2(0f, 0f);
-            fill.anchorMax = new Vector2(0f, 1f);
-            fill.pivot = new Vector2(0f, 0.5f);
-            fill.offsetMin = new Vector2(3f, 3f);
-            fill.offsetMax = new Vector2(3f, -3f);
-            RectTransform line = Img(fill, "Shine", null, new Color(1f, 1f, 1f, lineAlpha)).rectTransform;
-            line.anchorMin = new Vector2(0f, 1f);
-            line.anchorMax = new Vector2(1f, 1f);
-            line.pivot = new Vector2(0.5f, 1f);
-            line.offsetMin = new Vector2(0f, -lineHeight);
-            line.offsetMax = Vector2.zero;
-            if (textSize > 0f)
-            {
-                text = Label(root, "", textSize, Cream, null, TextAlignmentOptions.Center);
-                Stretch(Holder(text));
-            }
-        }
-
-        public void Set(float share, string words = null)
-        {
-            fill.sizeDelta = new Vector2(Mathf.Round(inner * Mathf.Clamp01(share)), fill.sizeDelta.y);
-            if (words != null && text != null) SetText(text, words);
-        }
-    }
-
     // the plant info panel's health bar, as Plant Growth's exp bar draws it (Tommy, 2026-11-29: the exp bars use the same bar
     // as the plant's health): the kit's bar frame sliced at 2x, its fill one art pixel in with the shine over it, the words
     // in white with a dark shadow
@@ -251,6 +209,7 @@ public static class EndScreenKit
             fill.anchoredPosition = new Vector2(Px, 0f);
             fill.sizeDelta = new Vector2(inner, h - 2f * Px);
             Stretch(Img(fill, "Shine", kit.barFillShine, Color.white).rectTransform);
+            if (textSize <= 0f) return;
             text = Text(root, "", textSize, Color.white, Hex("#141414"), 2f, false, TextAlignmentOptions.Center);
             Stretch(Holder(text));
         }
@@ -258,7 +217,7 @@ public static class EndScreenKit
         public void Set(float share, string words = null)
         {
             fill.sizeDelta = new Vector2(Mathf.Round(inner * Mathf.Clamp01(share)), fill.sizeDelta.y);
-            if (words != null) SetText(text, words);
+            if (words != null && text != null) SetText(text, words);
         }
     }
 

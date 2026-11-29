@@ -163,7 +163,24 @@ public class VictoryScreen : MonoBehaviour
     private float fillAt, wisdomAt, growthAt, unlocksAt, buttonsAt, end;
     private bool leaving;
 
-    private float Now => (Time.unscaledTime - start) * 1000f + skip;
+    // ms since the screen opened, on real time
+    private float Real => (Time.unscaledTime - start) * 1000f;
+
+    // where on the round 1 timeline (the times above) the screen is: round 2 runs it faster (Tommy, 2026-11-29), 40%
+    // faster (x 0.6) except the exp part, from the base count's start until the Wisdom Leaf bonus has landed, which takes
+    // 85% of its time (x 0.85). one clock mapped piecewise, so every time and length in each part scales with it
+    private const float FastShare = 0.6f, ExpShare = 0.85f;
+    private float Now => Timeline(Real) + skip;
+
+    private float Timeline(float real)
+    {
+        float expEnd = wisdomAt + CountIn + CountLength;
+        float expStartReal = BaseStart * FastShare;
+        if (real < expStartReal) return real / FastShare;
+        float expEndReal = expStartReal + (expEnd - BaseStart) * ExpShare;
+        if (real < expEndReal) return BaseStart + (real - expStartReal) / ExpShare;
+        return expEnd + (real - expEndReal) / FastShare;
+    }
 
     private void Build(RectTransform root)
     {
@@ -435,11 +452,12 @@ public class VictoryScreen : MonoBehaviour
             b.interactable = ready;
             b.blocksRaycasts = ready;
         }
-        // the sparkles twinkle: a 1.6 s loop in 4 steps between full and 20%
+        // the sparkles twinkle on real time: a 1.6 s loop in 4 steps between full and 20%
+        float real = Real;
         foreach ((Image image, float delay) in sparkles)
         {
-            if (t < delay) continue;
-            float phase = ((t - delay) % 1600f) / 1600f;
+            if (real < delay) continue;
+            float phase = ((real - delay) % 1600f) / 1600f;
             int step = Mathf.Min(3, Mathf.FloorToInt(phase * 4f));
             float[] alphas = { 1f, 0.6f, 0.2f, 0.6f };
             Color colour = image.color;
