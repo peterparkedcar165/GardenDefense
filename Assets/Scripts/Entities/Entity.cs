@@ -1543,8 +1543,13 @@ public abstract class Entity : MonoBehaviour
         healthBarInstance.SetActive(health < maxHealth);
     }
     
+    // the pointer itself is over this entity's collider right now (a plant can also show as hovered under a carried
+    // mulch, Plant.SetCarryHover)
+    protected bool IsMouseOver { get; private set; }
+
     void OnMouseEnter()
     {
+        IsMouseOver = true;
         if (healthBarInstance != null)
             healthBarInstance.SetActive(true);
         OnHover();
@@ -1552,6 +1557,7 @@ public abstract class Entity : MonoBehaviour
 
     void OnMouseExit()
     {
+        IsMouseOver = false;
         OnHoverExit();
     }
 

@@ -113,6 +113,7 @@ public class MulchInventoryUI : MonoBehaviour
     {
         if (!built) return;
         UpdateSellPopup();
+        UpdateCarryHover();
         UpdateMergeHighlights();
         Plant selected = PlantUpgradeUI.instance != null ? PlantUpgradeUI.instance.GetSelectedPlant() : null;
         if (selected != null && !selected.IsAlive) selected = null;
@@ -555,6 +556,22 @@ public class MulchInventoryUI : MonoBehaviour
     {
         if (hovering) hoveredSlot = slot;
         else if (hoveredSlot == slot) hoveredSlot = -1;
+    }
+
+    // while a mulch is carried (a bag slot or a ground drop being dragged), the plant under the pointer shows as hovered,
+    // as it would under the bare pointer (Tommy, 2026-11-29); not while the pointer is over the bag or other UI
+    private Plant carryHovered;
+
+    private void UpdateCarryHover()
+    {
+        Plant under = null;
+        bool carrying = draggingSlot >= 0 || groundDragging;
+        if (carrying && Mouse.current != null && (EventSystem.current == null || !EventSystem.current.IsPointerOverGameObject()))
+            under = PlantAt(Mouse.current.position.ReadValue());
+        if (under == carryHovered) return;
+        if (carryHovered != null) carryHovered.SetCarryHover(false);
+        carryHovered = under;
+        if (carryHovered != null) carryHovered.SetCarryHover(true);
     }
 
     // every frame, since other highlights (a plant's own hover ending) clear it. a ground drop being

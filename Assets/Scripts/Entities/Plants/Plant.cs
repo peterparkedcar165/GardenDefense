@@ -1125,8 +1125,21 @@ public abstract class Plant : Entity, IAttackable
         SetHighlight(Color.white);
     }
 
+    // a mulch carried over the plant (a bag slot or a ground drop being dragged, MulchInventoryUI) shows it hovered, exactly
+    // as the bare pointer does: outline, range circle, widget (Tommy, 2026-11-29). it stays hovered while either holds
+    private bool _carryHovered;
+
+    public void SetCarryHover(bool on)
+    {
+        if (_carryHovered == on) return;
+        _carryHovered = on;
+        if (on) OnHover();
+        else if (!IsMouseOver) OnHoverExit();
+    }
+
     protected override void OnHoverExit()
     {
+        if (_carryHovered) return;
         _hoverHighlighted = false;
         ClearHighlight();
         if (_isSelected) return;
