@@ -34,7 +34,7 @@ STATC = {'Attack Damage': '#00FF00', 'Attack Speed': '#00FF00', 'Attack Range': 
 # the mockup's patterns use javascript's ascii \b and \w
 STATRE = re.compile(r'\b(' + '|'.join(re.escape(k) for k in sorted(STATC, key=len, reverse=True)) + r')\b', re.ASCII)
 BOLDRE = re.compile(r'\b(Stun|Stuns|Stunned|Stunning)\b', re.ASCII)
-CHARS = {'×': 'x', '−': '-'}
+CHARS = {'×': 'x', '−': '-', '÷': '/'}
 TAG = re.compile(r'(<[^>]+>)')
 
 
@@ -204,6 +204,12 @@ def main():
     out['weather'] = [{'id': w['id'], 'name': plain(w['name']), 'color': w['color'], 'isNew': bool(w.get('isNew')), 'icon': w['icon'],
                        'desc': desc(w['desc']), 'where': [plain(x) for x in w['where']], 'effect': w.get('effect') or ''}
                       for w in C['weather']]
+    # the Stats tab (round 2): every stat with who has it, its short line and its How it works text, and a damage tag's
+    # id for the damage bonuses; its groups in order as {name, text} (JsonUtility reads no nested arrays)
+    out['stats'] = [{'id': x['id'], 'name': plain(x['name']), 'color': x.get('color') or '', 'group': x.get('group') or '',
+                     'who': [plain(w) for w in x.get('who') or []], 'desc': desc(x.get('desc')), 'how': desc(x.get('how')),
+                     'tag': x.get('tag') or ''} for x in C.get('stats', [])]
+    out['statGroups'] = [{'name': plain(g[0]), 'text': desc(g[1])} for g in C.get('statGroups', [])]
 
     os.makedirs(OUT_DIR, exist_ok=True)
     path = os.path.join(OUT_DIR, 'EncyclopediaData.json')

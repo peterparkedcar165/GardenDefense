@@ -153,6 +153,26 @@ public class EncyWeather : EncyEntry
     public string effect;
 }
 
+// a stat on the Stats tab (round 2, Tommy 2026-11-29): who has it (Plants, Insects), its short line and how it works; the
+// damage bonuses also name their damage tag's id
+[Serializable]
+public class EncyStatInfo : EncyEntry
+{
+    public string group;
+    public List<string> who = new List<string>();
+    public string desc;
+    public string how;
+    public string tag;
+}
+
+// a Stats tab group, in order, with its group page's text
+[Serializable]
+public class EncyStatGroup
+{
+    public string name;
+    public string text;
+}
+
 [Serializable]
 public class EncyclopediaData
 {
@@ -167,6 +187,8 @@ public class EncyclopediaData
     public List<EncyMulch> mulches = new List<EncyMulch>();
     public List<EncyFertilizer> fertilizers = new List<EncyFertilizer>();
     public List<EncyWeather> weather = new List<EncyWeather>();
+    public List<EncyStatInfo> stats = new List<EncyStatInfo>();
+    public List<EncyStatGroup> statGroups = new List<EncyStatGroup>();
     // the Elements tab's group pages: Elemental Reactions, Elemental Primers and its Internal Cooldown section. {primer} and
     // {icd} in these and in the glossary are the primer duration and internal cooldown, filled from the game's code
     public string rxInfo;
@@ -209,4 +231,5 @@ public class EncyclopediaData
     public EncyEffect EffectNamed(string name) => effects.Find(e => e.name == name);
     public EncyTag TagNamed(string name) => tags.Find(t => t.name == name);
     public EncyMulch Mulch(string id) => mulches.Find(m => m.id == id);
+    public EncyStatInfo StatInfo(string id) => stats.Find(s => s.id == id);
 }

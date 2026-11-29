@@ -10,17 +10,18 @@ using static EncyclopediaUI;
 
 // the Encyclopedia screen (Tommy, 2026-11-28: "put in the game whatever is in the mockup at the moment"), built in code
 // from the mockup artifact (claude.ai/artifact/SfsmHv9oEqcPTJoRaVjTs5) with its data from EncyclopediaData.json: the
-// title and Back planks, eight tabs, the tall panel on the left with the cards (plants, insects, elements, weather;
+// title and Back planks, nine tabs, the tall panel on the left with the cards (plants, insects, elements, weather;
 // five a row, a plant row shown once one of its plants is unlocked, the elements three a row on big cards) or the rows
-// (tags, status effects, mulches, fertilizers) under their group titles, and the wood panel on the right with its name
+// (tags, status effects, mulches, fertilizers, stats) under their group titles, and the wood panel on the right with its name
 // plate and the page of what is picked, an entry or a group title. bold glossary words and the base stat chips show
 // their meaning when hovered; Shift shows a plant's detailed texts; Esc and Back go a tab back, from Plants to the main
 // menu. NEW leaves an entry once it is opened, for as long as the game runs. players see it as Discoveries (Tommy,
 // 2026-11-29: Encyclopedia implies a book, and there is no book); the code keeps the Encyclopedia name
 public class EncyclopediaScreen : MonoBehaviour
 {
-    private static readonly string[] TabIds = { "plants", "insects", "elements", "tags", "effects", "mulches", "fertilizers", "weather" };
-    private static readonly string[] TabLabels = { "Plants", "Insects", "Elements", "Tags", "Status Effects", "Mulches", "Fertilizers", "Weather" };
+    // Stats after Weather (round 2, Claude's placement, proposal)
+    private static readonly string[] TabIds = { "plants", "insects", "elements", "tags", "effects", "mulches", "fertilizers", "weather", "stats" };
+    private static readonly string[] TabLabels = { "Plants", "Insects", "Elements", "Tags", "Status Effects", "Mulches", "Fertilizers", "Weather", "Stats" };
 
     // the mockup's colours: a panel's wood per element, the element's own colour, its text colour, a mulch kind's wood
     private static readonly Dictionary<string, string> PanelHex = new Dictionary<string, string>
@@ -41,6 +42,19 @@ public class EncyclopediaScreen : MonoBehaviour
     private static readonly Dictionary<string, string> CategoryHex = new Dictionary<string, string>
     {
         { "Heal", "#3A8A2E" }, { "Defense", "#5B6B7A" }, { "Attack", "#B86E00" }, { "Affliction", "#7A3592" }, { "Sun", "#A8861C" }, { "Time", "#2A6DB0" },
+    };
+    // a Stats group's wood (round 2, Tommy); an element's Damage and Resistance rows take that element's panel colour
+    private static readonly Dictionary<string, string> StatGroupHex = new Dictionary<string, string>
+    {
+        { "Core", "#7A4A2A" }, { "Attacks", "#8A3A30" }, { "Defense", "#2E6A6A" }, { "Penetration", "#6A4A2A" },
+        { "Elemental Damage", "#3A7A2E" }, { "Healing", "#8A3A50" }, { "Damage Bonuses", "#4A5A7A" }, { "Mulch Drops", "#8A6A2A" },
+    };
+    private static readonly string[] StatElements = { "Grass", "Fire", "Water", "Wind", "Ice", "Poison" };
+    // the base stat chips' Stats pages (round 2, proposal): an insect's Speed is Movement Speed
+    private static readonly Dictionary<string, string> StatOfChip = new Dictionary<string, string>
+    {
+        { "Health", "MaxHealth" }, { "Attack Damage", "AttackDamage" }, { "Attack Speed", "AttackSpeed" }, { "Attack Range", "AttackRange" },
+        { "Armor", "Armor" }, { "Magic Armor", "MagicArmor" }, { "Speed", "MovementSpeed" },
     };
     private static readonly string[] TierNames = { "Common", "Rare", "Epic" };
     private static readonly string[] TierHex = { "#4DFF33", "#3380FF", "#FF4DCC" };
@@ -247,7 +261,7 @@ public class EncyclopediaScreen : MonoBehaviour
 
     private static string Key(string t, string id) => t + ":" + id;
     private string Sel(string t) => sel.TryGetValue(t, out string id) ? id : null;
-    private static bool IsList(string t) => t == "tags" || t == "effects" || t == "mulches" || t == "fertilizers";
+    private static bool IsList(string t) => t == "tags" || t == "effects" || t == "mulches" || t == "fertilizers" || t == "stats";
     // a left title picked: the tab's pick is "@" and its name
     private static bool IsTitle(string id) => id != null && id.StartsWith("@");
     // the Elements tab's pages are bigger (Tommy): text 30, boxes padded 30 by 24, chips 60 tall
@@ -270,6 +284,7 @@ public class EncyclopediaScreen : MonoBehaviour
             "mulches" => data.mulches,
             "fertilizers" => data.fertilizers,
             "weather" => data.weather,
+            "stats" => data.stats,
             _ => Enumerable.Empty<EncyEntry>(),
         };
         List<EncyEntry> made = list.ToList();
@@ -335,6 +350,11 @@ public class EncyclopediaScreen : MonoBehaviour
                     case "Status": return Hex("#4A5A7A");
                 }
                 return Hex("#6B6B6B");
+            case "stats":
+                foreach (string element in StatElements)
+                    if (e.name != null && e.name.StartsWith(element + " ")) return PanelOf(element);
+                string group = ((EncyStatInfo)e).group;
+                return Hex(group != null && StatGroupHex.TryGetValue(group, out string gh) ? gh : "#6B6B6B");
         }
         return Hex("#6B6B6B");
     }
@@ -361,6 +381,9 @@ public class EncyclopediaScreen : MonoBehaviour
                 EncyElement el = data.elements.Find(x => x.id == s.id);
                 if (el != null) return Txt(el.name);
                 break;
+            case "stats":
+                EncyStatInfo stat = data.StatInfo(s.id);
+                return stat != null && !string.IsNullOrEmpty(stat.color) ? stat.color : "#FFF1D6";
         }
         return "#FFD700";
     }
@@ -726,6 +749,12 @@ public class EncyclopediaScreen : MonoBehaviour
             foreach (string kind in MulchKinds)
                 groups.Add((kind != null ? kind + " mulches" : "No symbol yet", list.Where(e => (((EncyMulch)e).cat ?? "") == (kind ?? "")).ToList()));
         }
+        else if (t == "stats")
+        {
+            // the data's groups, in its order (round 2)
+            foreach (EncyStatGroup g in data.statGroups)
+                groups.Add((g.name, list.Where(e => ((EncyStatInfo)e).group == g.name).ToList()));
+        }
         else groups.Add((null, list));
         return groups;
     }
@@ -914,6 +943,7 @@ public class EncyclopediaScreen : MonoBehaviour
             case "mulches": MulchPage((EncyMulch)e, w, panel, sh); break;
             case "fertilizers": FertilizerPage((EncyFertilizer)e, w, panel, sh); break;
             case "weather": WeatherPage((EncyWeather)e, w, panel, sh); break;
+            case "stats": StatPage((EncyStatInfo)e, w, panel, sh); break;
         }
         ShowPage(y);
     }
@@ -1031,17 +1061,29 @@ public class EncyclopediaScreen : MonoBehaviour
         }
     }
 
-    // a base stat chip shows its stat's glossary tooltip when hovered, as a bold keyword does (Tommy); an insect's Speed
-    // is Movement Speed
+    // a base stat chip shows its stat's glossary tooltip when hovered, as a bold keyword does (Tommy), and opens its Stats
+    // page when clicked (round 2, proposal), lighting up under the pointer like the other chips that open something; an
+    // insect's Speed is Movement Speed
     private void StatTip(RectTransform chip, string label)
     {
         EncyGloss g = data.Gloss(label == "Speed" ? "Movement Speed" : label);
-        if (g == null) return;
+        string statId = StatOfChip.TryGetValue(label, out string id) && data.StatInfo(id) != null ? id : null;
+        if (g == null && statId == null) return;
         Image strip = chip.GetComponent<Image>();
         if (strip != null) strip.raycastTarget = true;
+        Color normal = strip != null ? strip.color : Color.white;
         EncyclopediaPointer pointer = chip.gameObject.AddComponent<EncyclopediaPointer>();
-        pointer.onEnter = () => ShowKeyword(g.title, Hex(g.color), g.body, ScreenRect(chip));
-        pointer.onExit = HideTip;
+        pointer.onEnter = () =>
+        {
+            if (statId != null && strip != null) strip.color = Mul(normal, 1.25f);
+            if (g != null) ShowKeyword(g.title, Hex(g.color), g.body, ScreenRect(chip));
+        };
+        pointer.onExit = () =>
+        {
+            if (strip != null) strip.color = normal;
+            HideTip();
+        };
+        if (statId != null) pointer.onClick = () => { HideTip(); Go("stats", statId); };
     }
 
     // a section box that opens something: the pointer brightens it a little (x 1.1)
@@ -1357,7 +1399,9 @@ public class EncyclopediaScreen : MonoBehaviour
                 list = false;
                 break;
             default:
-                GroupTexts.TryGetValue(name, out text);
+                EncyStatGroup statGroup = tab == "stats" ? data.statGroups.Find(g => g.name == name) : null;
+                if (statGroup != null) text = statGroup.text;
+                else GroupTexts.TryGetValue(name, out text);
                 break;
         }
         Top(w, Cream, null, null, text, panel, sh);
@@ -1372,6 +1416,25 @@ public class EncyclopediaScreen : MonoBehaviour
         if (items.Count == 0) return;
         PageTitle(w, "In this group", panel);
         SourceList(Box(w, panel, Pad), items.Select(x => new EncySource { kind = tab, id = x.id, name = x.name }).ToList(), panel, sh);
+    }
+
+    // a stat (round 2, Tommy): who has it, the damage tag a damage bonus works with (a chip that opens it), its short line,
+    // then a How it works board over its full text
+    private void StatPage(EncyStatInfo e, RectTransform w, Color panel, Color sh)
+    {
+        Top(w, Cream, null, row =>
+        {
+            foreach (string who in e.who) ChipText(row, panel, who, Hex("#C9D6C2"), sh);
+            EncyTag tag = string.IsNullOrEmpty(e.tag) ? null : data.tags.Find(x => x.id == e.tag);
+            if (tag == null) return;
+            RectTransform chip = Chip(row, panel, Big);
+            string tagColor = string.IsNullOrEmpty(tag.color) ? "#FFF1D6" : tag.color;
+            Text(chip, "Damage tag: <color=" + tagColor + ">" + tag.name + "</color>", 20f, Cream, sh);
+            string tagId = tag.id;
+            Clickable(chip, () => Go("tags", tagId));
+        }, e.desc, panel, sh);
+        PageTitle(w, "How it works", panel);
+        Desc(Box(w, panel, Pad), e.how, sh);
     }
 
     private void MulchPage(EncyMulch e, RectTransform w, Color panel, Color sh)

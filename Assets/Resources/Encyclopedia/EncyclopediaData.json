@@ -214,13 +214,13 @@
    "key": "Coordinated Damage",
    "title": "Coordinated Damage",
    "color": "#6495ED",
-   "body": "Extra hits one plant adds to another plant's attacks."
+   "body": "Extra hits added on top of an attack, like the Fire hit Floral Glow adds or the Snowdrop's Snow Mark."
   },
   {
    "key": "Coordinated",
    "title": "Coordinated Damage",
    "color": "#6495ED",
-   "body": "Extra hits one plant adds to another plant's attacks."
+   "body": "Extra hits added on top of an attack, like the Fire hit Floral Glow adds or the Snowdrop's Snow Mark."
   },
   {
    "key": "Healing",
@@ -2293,6 +2293,23 @@
    "more": 4
   },
   {
+   "id": "Coordinated",
+   "name": "Coordinated Damage",
+   "color": "#FFF1D6",
+   "isNew": true,
+   "group": "Damage",
+   "desc": "Extra hits added on top of an attack, like the Fire hit Floral Glow adds or the Snowdrop's Snow Mark.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Calendula",
+     "name": "Calendula",
+     "detail": "Floral Glow's extra Fire hit"
+    }
+   ],
+   "more": 4
+  },
+  {
    "id": "Counter",
    "name": "Counter Damage",
    "color": "#FFF1D6",
@@ -2975,6 +2992,606 @@
     "<color=#4FC3F7><b>Rainy Day</b></color> fertilizer"
    ],
    "effect": "WeatherRain"
+  }
+ ],
+ "stats": [
+  {
+   "id": "MaxHealth",
+   "name": "Max Health",
+   "color": "#FF6B81",
+   "group": "Core",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "The most <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> it can have. <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> is the damage it can take before it dies.",
+   "how": "Damage takes <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> away, and at <color=#00FF00><b>0</b></color> it dies. Heals and regeneration give it back, but never past <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>. A <b><link=\"kw:Shield\">Shield</link></b> takes damage before <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> does.",
+   "tag": ""
+  },
+  {
+   "id": "AttackDamage",
+   "name": "Attack Damage",
+   "color": "#00FF00",
+   "group": "Core",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "Damage dealt by attacks.",
+   "how": "Each attack hits for its <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> before the target's <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> or <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color>, resistances and any bonuses are worked out. Many skills and passives also scale with it, and their texts say by how much.",
+   "tag": ""
+  },
+  {
+   "id": "AttackSpeed",
+   "name": "Attack Speed",
+   "color": "#00FF00",
+   "group": "Core",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "Number of attacks executed per second.",
+   "how": "The time between attacks is <color=#00FF00><b>1 / <link=\"kw:Attack Speed\">Attack Speed</link></b></color> seconds: at <color=#00FF00><b>0.5</b></color> it attacks every <color=#00FF00><b>2</b></color> seconds, at <color=#00FF00><b>2</b></color> every half second.",
+   "tag": ""
+  },
+  {
+   "id": "AttackRange",
+   "name": "Attack Range",
+   "color": "#00FF00",
+   "group": "Core",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "How far attacks reach, in tiles.",
+   "how": "It picks its targets within this many tiles. A target's Visibility can make it seem farther away. Plants that attack up close can't reach past their base range: bonuses never take it higher, but penalties can still lower it.",
+   "tag": ""
+  },
+  {
+   "id": "MovementSpeed",
+   "name": "Movement Speed",
+   "color": "#00FF00",
+   "group": "Core",
+   "who": [
+    "Insects"
+   ],
+   "desc": "How fast an insect moves along the path.",
+   "how": "In tiles per second. Slows lower it and haste effects raise it. It never drops below <color=#00FF00><b>0</b></color>.",
+   "tag": ""
+  },
+  {
+   "id": "MagicPower",
+   "name": "Magic Power",
+   "color": "#FFB6C1",
+   "group": "Core",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "Makes skills and effects that scale with it stronger.",
+   "how": "<color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color> does nothing on its own. Abilities that scale with it say how in their texts: <b><link=\"kw:Sunray\">Sunray</link></b> adds <color=#00FF00><b>25%</b></color> of the Sunflower's <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color> to its damage per second, and <b><link=\"kw:Bubble Prison\">Bubble Prison</link></b> lasts <color=#00FF00><b>2</b></color> seconds longer per <color=#00FF00><b>100</b></color> <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color>.",
+   "tag": ""
+  },
+  {
+   "id": "CritChance",
+   "name": "Crit Chance",
+   "color": "#FFD700",
+   "group": "Attacks",
+   "who": [
+    "Plants"
+   ],
+   "desc": "The chance for a hit to critically strike.",
+   "how": "Each hit that can crit rolls once: the attacker's Crit Chance plus any extra crit chance the target takes. Attacks can crit, and so can abilities that say so. Plants start at <color=#00FF00><b>5%</b></color>. Heals that can crit add the healer's Healing <color=#FFD700><b>Critical Chance</b></color> on top.",
+   "tag": ""
+  },
+  {
+   "id": "CritDamage",
+   "name": "Crit Damage",
+   "color": "#FFD700",
+   "group": "Attacks",
+   "who": [
+    "Plants"
+   ],
+   "desc": "How hard a critical strike hits.",
+   "how": "A critical hit deals its damage <color=#00FF00><b>x Crit Damage</b></color>: the <color=#00FF00><b>150%</b></color> plants start with makes a crit hit <color=#00FF00><b>1.5</b></color> times as hard. <b>Fracture</b> makes an insect take even more crit damage. Critical heals always heal <color=#00FF00><b>1.5</b></color> times as much.",
+   "tag": ""
+  },
+  {
+   "id": "MinimumDamage",
+   "name": "Minimum Damage",
+   "color": "#FFB6C1",
+   "group": "Attacks",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "The lowest a hit can roll.",
+   "how": "Every hit that isn't damage over time is multiplied by a random amount between Minimum Damage and Maximum Damage, <color=#00FF00><b>80%</b></color> to <color=#00FF00><b>120%</b></color> to start with. If Minimum Damage goes above Maximum Damage, every hit rolls the minimum.",
+   "tag": ""
+  },
+  {
+   "id": "MaximumDamage",
+   "name": "Maximum Damage",
+   "color": "#FFB6C1",
+   "group": "Attacks",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "The highest a hit can roll.",
+   "how": "Every hit that isn't damage over time is multiplied by a random amount between Minimum Damage and Maximum Damage, <color=#00FF00><b>80%</b></color> to <color=#00FF00><b>120%</b></color> to start with. Raising Maximum Damage stretches the roll upward. Damage over time never rolls.",
+   "tag": ""
+  },
+  {
+   "id": "Accuracy",
+   "name": "Accuracy",
+   "color": "#00FF00",
+   "group": "Attacks",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "Cancels out the target's Evasion.",
+   "how": "An attack misses with a chance of the target's Evasion minus the attacker's Accuracy, never below <color=#00FF00><b>0%</b></color>. Accuracy only cancels Evasion: against a target with no Evasion it does nothing.",
+   "tag": ""
+  },
+  {
+   "id": "Piercing",
+   "name": "Piercing",
+   "color": "#00FF00",
+   "group": "Attacks",
+   "who": [
+    "Plants"
+   ],
+   "desc": "How many extra insects a projectile can pass through.",
+   "how": "At <color=#00FF00><b>0</b></color> a projectile stops at the first insect it hits. Each point lets it carry on through one more: at <color=#00FF00><b>1</b></color> it hits two. Only plants that shoot projectiles have it.",
+   "tag": ""
+  },
+  {
+   "id": "Armor",
+   "name": "Armor",
+   "color": "#00CED1",
+   "group": "Defense",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "Reduces <color=#A0522D><b><link=\"kw:Physical\">Physical</link></b></color> damage taken.",
+   "how": "<color=#A0522D><b><link=\"kw:Physical\">Physical</link></b></color> damage is reduced by <color=#00FF00><b><link=\"kw:Armor\">Armor</link> / (150 + <link=\"kw:Armor\">Armor</link>)</b></color>: <color=#00FF00><b>50</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> blocks <color=#00FF00><b>25%</b></color>, <color=#00FF00><b>150</b></color> blocks <color=#00FF00><b>50%</b></color> and <color=#00FF00><b>450</b></color> blocks <color=#00FF00><b>75%</b></color>. Each point is worth a little less than the one before, but never stops helping. The attacker's <color=#A0522D><b><link=\"kw:Armor\">Armor</link> Penetration</b></color> and <color=#A0522D><b><link=\"kw:Armor\">Armor</link> Shred</b></color> lower the <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> its hits meet, and below <color=#00FF00><b>0</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> the target takes extra damage.",
+   "tag": ""
+  },
+  {
+   "id": "MagicArmor",
+   "name": "Magic Armor",
+   "color": "#FF69B4",
+   "group": "Defense",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "Reduces <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage taken.",
+   "how": "<color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage is reduced by <color=#00FF00><b><link=\"kw:Magic Armor\">Magic Armor</link> / (150 + <link=\"kw:Magic Armor\">Magic Armor</link>)</b></color>, the same curve as <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color>: <color=#00FF00><b>150</b></color> <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> blocks <color=#00FF00><b>50%</b></color>. The attacker's <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link> Penetration</b></color> and <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> Shred lower it, and below <color=#00FF00><b>0</b></color> the target takes extra damage. <b><link=\"kw:True Neutral Damage\">True Neutral Damage</link></b> ignores both <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color>.",
+   "tag": ""
+  },
+  {
+   "id": "Evasion",
+   "name": "Evasion",
+   "color": "#FFF1D6",
+   "group": "Defense",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "The chance to dodge attacks.",
+   "how": "Attacks against it miss with a chance of its Evasion minus the attacker's Accuracy. Only attacks can miss: hits from skills and damage over time always land.",
+   "tag": ""
+  },
+  {
+   "id": "Tenacity",
+   "name": "Tenacity",
+   "color": "#A9A9A9",
+   "group": "Defense",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "Shortens crowd control.",
+   "how": "Effects that stop it acting, like <b><link=\"kw:Stun\">Stun</link></b>, <b>Freeze</b>, webs and knock-ups, last <color=#00FF00><b>x (1 - Tenacity)</b></color>: with <color=#00FF00><b>30%</b></color> Tenacity a <color=#00FF00><b>3</b></color>-second <b><link=\"kw:Stun\">Stun</link></b> lasts <color=#00FF00><b>2.1</b></color> seconds. Knock-ups also lift it less high.",
+   "tag": ""
+  },
+  {
+   "id": "Visibility",
+   "name": "Visibility",
+   "color": "#FFF1D6",
+   "group": "Defense",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "How far away it can be seen. Lower is better.",
+   "how": "When a plant or insect picks a target, this one only counts as in range within Visibility x that range: at <color=#00FF00><b>75%</b></color>, an insect with <color=#00FF00><b>4</b></color> <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> has to come within <color=#00FF00><b>3</b></color> tiles to pick it. Everything starts at <color=#00FF00><b>100%</b></color>. Only picking targets uses it: area effects, and attacks on a target already picked, reach as normal.",
+   "tag": ""
+  },
+  {
+   "id": "ArmorPenetration",
+   "name": "Armor Penetration",
+   "color": "#A0522D",
+   "group": "Penetration",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "Ignores a flat amount of the target's <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color>.",
+   "how": "Its hits treat the target's <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> as that much lower, after <color=#A0522D><b><link=\"kw:Armor\">Armor</link> Shred</b></color>: <color=#00FF00><b><link=\"kw:Armor\">Armor</link> x (1 - <link=\"kw:Armor\">Armor</link> Shred) - <link=\"kw:Armor\">Armor</link> Penetration</b></color>. Taken below <color=#00FF00><b>0</b></color>, the target takes extra <color=#A0522D><b><link=\"kw:Physical\">Physical</link></b></color> damage.",
+   "tag": ""
+  },
+  {
+   "id": "ArmorShred",
+   "name": "Armor Shred",
+   "color": "#A0522D",
+   "group": "Penetration",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "Ignores a share of the target's <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color>.",
+   "how": "Its hits ignore that share of the target's <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> first, then <color=#A0522D><b><link=\"kw:Armor\">Armor</link> Penetration</b></color> comes off: <color=#00FF00><b>100</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> with <color=#00FF00><b>20%</b></color> <color=#A0522D><b><link=\"kw:Armor\">Armor</link> Shred</b></color> and <color=#00FF00><b>10</b></color> <color=#A0522D><b><link=\"kw:Armor\">Armor</link> Penetration</b></color> counts as <color=#00FF00><b>70</b></color>.",
+   "tag": ""
+  },
+  {
+   "id": "MagicPenetration",
+   "name": "Magic Penetration",
+   "color": "#FFB6C1",
+   "group": "Penetration",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "Ignores a flat amount of the target's <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color>.",
+   "how": "Its hits treat the target's <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> as that much lower, after <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> Shred: <color=#00FF00><b><link=\"kw:Magic Armor\">Magic Armor</link> x (1 - <link=\"kw:Magic Armor\">Magic Armor</link> Shred) - <link=\"kw:Magic\">Magic</link> Penetration</b></color>. Taken below <color=#00FF00><b>0</b></color>, the target takes extra <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage.",
+   "tag": ""
+  },
+  {
+   "id": "MagicArmorShred",
+   "name": "Magic Armor Shred",
+   "color": "#FFB6C1",
+   "group": "Penetration",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "Ignores a share of the target's <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color>.",
+   "how": "Its hits ignore that share of the target's <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> first, then <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link> Penetration</b></color> comes off: <color=#00FF00><b>100</b></color> <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> with <color=#00FF00><b>20%</b></color> <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> Shred and <color=#00FF00><b>10</b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link> Penetration</b></color> counts as <color=#00FF00><b>70</b></color>.",
+   "tag": ""
+  },
+  {
+   "id": "ElementalAffinity",
+   "name": "Elemental Affinity",
+   "color": "#00FF00",
+   "group": "Elemental Damage",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Makes the elemental reactions it sets off stronger.",
+   "how": "A reaction's numbers grow with the <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color> of the plant that lands the second primer, each reaction by its own share: <b><link=\"kw:Burn\">Burn</link></b> deals <color=#00FF00><b>x (1 + 33% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)</b></color>, <b><link=\"kw:Germinate\">Germinate</link></b> <color=#00FF00><b>x (1 + 225% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)</b></color>. Each reaction's page shows its share.",
+   "tag": ""
+  },
+  {
+   "id": "GrassDamage",
+   "name": "Grass Damage",
+   "color": "#00FF00",
+   "group": "Elemental Damage",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Increases <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> damage dealt.",
+   "how": "Its <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> hits deal <color=#00FF00><b>x (1 + <link=\"kw:Grass Damage\">Grass Damage</link>)</b></color>: <color=#00FF00><b>20%</b></color> makes every Grass hit <color=#00FF00><b>20%</b></color> stronger. Only Grass hits get it. The target's <color=#00FF00><b><link=\"kw:Grass Resistance\">Grass Resistance</link></b></color> is taken off after.",
+   "tag": ""
+  },
+  {
+   "id": "FireDamage",
+   "name": "Fire Damage",
+   "color": "#FF8000",
+   "group": "Elemental Damage",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Increases <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> damage dealt.",
+   "how": "Its <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> hits deal <color=#00FF00><b>x (1 + <link=\"kw:Fire Damage\">Fire Damage</link>)</b></color>: <color=#00FF00><b>20%</b></color> makes every Fire hit <color=#00FF00><b>20%</b></color> stronger. Only Fire hits get it. The target's <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> is taken off after.",
+   "tag": ""
+  },
+  {
+   "id": "WaterDamage",
+   "name": "Water Damage",
+   "color": "#4FC3F7",
+   "group": "Elemental Damage",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Increases <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> damage dealt.",
+   "how": "Its <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> hits deal <color=#00FF00><b>x (1 + <link=\"kw:Water Damage\">Water Damage</link>)</b></color>: <color=#00FF00><b>20%</b></color> makes every Water hit <color=#00FF00><b>20%</b></color> stronger. Only Water hits get it. The target's <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color> is taken off after.",
+   "tag": ""
+  },
+  {
+   "id": "WindDamage",
+   "name": "Wind Damage",
+   "color": "#B2EBF2",
+   "group": "Elemental Damage",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Increases <color=#B2EBF2><b><link=\"kw:Wind\">Wind</link></b></color> damage dealt.",
+   "how": "Its <color=#B2EBF2><b><link=\"kw:Wind\">Wind</link></b></color> hits deal <color=#00FF00><b>x (1 + <link=\"kw:Wind Damage\">Wind Damage</link>)</b></color>: <color=#00FF00><b>20%</b></color> makes every Wind hit <color=#00FF00><b>20%</b></color> stronger. Only Wind hits get it. The target's <color=#B2EBF2><b><link=\"kw:Wind Resistance\">Wind Resistance</link></b></color> is taken off after.",
+   "tag": ""
+  },
+  {
+   "id": "IceDamage",
+   "name": "Ice Damage",
+   "color": "#00FFFF",
+   "group": "Elemental Damage",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Increases <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> damage dealt.",
+   "how": "Its <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> hits deal <color=#00FF00><b>x (1 + <link=\"kw:Ice Damage\">Ice Damage</link>)</b></color>: <color=#00FF00><b>20%</b></color> makes every Ice hit <color=#00FF00><b>20%</b></color> stronger. Only Ice hits get it. The target's <color=#00FFFF><b><link=\"kw:Ice Resistance\">Ice Resistance</link></b></color> is taken off after.",
+   "tag": ""
+  },
+  {
+   "id": "PoisonDamage",
+   "name": "Poison Damage",
+   "color": "#A020F0",
+   "group": "Elemental Damage",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Increases <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color> damage dealt.",
+   "how": "Its <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color> hits deal <color=#00FF00><b>x (1 + <link=\"kw:Poison Damage\">Poison Damage</link>)</b></color>: <color=#00FF00><b>20%</b></color> makes every Poison hit <color=#00FF00><b>20%</b></color> stronger. Only Poison hits get it. The target's <color=#A020F0><b><link=\"kw:Poison Resistance\">Poison Resistance</link></b></color> is taken off after.",
+   "tag": ""
+  },
+  {
+   "id": "GrassResistance",
+   "name": "Grass Resistance",
+   "color": "#00FF00",
+   "group": "Resistances",
+   "who": [
+    "Insects"
+   ],
+   "desc": "Reduces <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> damage taken.",
+   "how": "<color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> hits on it deal <color=#00FF00><b>x (1 - <link=\"kw:Grass Resistance\">Grass Resistance</link>)</b></color>: <color=#00FF00><b>25%</b></color> takes a quarter off. At <color=#00FF00><b>100%</b></color> or more it takes no Grass damage, and below <color=#00FF00><b>0%</b></color> it takes extra.",
+   "tag": ""
+  },
+  {
+   "id": "FireResistance",
+   "name": "Fire Resistance",
+   "color": "#FF8000",
+   "group": "Resistances",
+   "who": [
+    "Insects"
+   ],
+   "desc": "Reduces <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> damage taken.",
+   "how": "<color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> hits on it deal <color=#00FF00><b>x (1 - <link=\"kw:Fire Resistance\">Fire Resistance</link>)</b></color>: <color=#00FF00><b>25%</b></color> takes a quarter off. At <color=#00FF00><b>100%</b></color> or more it takes no Fire damage, and below <color=#00FF00><b>0%</b></color> it takes extra.",
+   "tag": ""
+  },
+  {
+   "id": "WaterResistance",
+   "name": "Water Resistance",
+   "color": "#4FC3F7",
+   "group": "Resistances",
+   "who": [
+    "Insects"
+   ],
+   "desc": "Reduces <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> damage taken.",
+   "how": "<color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> hits on it deal <color=#00FF00><b>x (1 - <link=\"kw:Water Resistance\">Water Resistance</link>)</b></color>: <color=#00FF00><b>25%</b></color> takes a quarter off. At <color=#00FF00><b>100%</b></color> or more it takes no Water damage, and below <color=#00FF00><b>0%</b></color> it takes extra.",
+   "tag": ""
+  },
+  {
+   "id": "WindResistance",
+   "name": "Wind Resistance",
+   "color": "#B2EBF2",
+   "group": "Resistances",
+   "who": [
+    "Insects"
+   ],
+   "desc": "Reduces <color=#B2EBF2><b><link=\"kw:Wind\">Wind</link></b></color> damage taken.",
+   "how": "<color=#B2EBF2><b><link=\"kw:Wind\">Wind</link></b></color> hits on it deal <color=#00FF00><b>x (1 - <link=\"kw:Wind Resistance\">Wind Resistance</link>)</b></color>: <color=#00FF00><b>25%</b></color> takes a quarter off. At <color=#00FF00><b>100%</b></color> or more it takes no Wind damage, and below <color=#00FF00><b>0%</b></color> it takes extra.",
+   "tag": ""
+  },
+  {
+   "id": "IceResistance",
+   "name": "Ice Resistance",
+   "color": "#00FFFF",
+   "group": "Resistances",
+   "who": [
+    "Insects"
+   ],
+   "desc": "Reduces <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> damage taken.",
+   "how": "<color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> hits on it deal <color=#00FF00><b>x (1 - <link=\"kw:Ice Resistance\">Ice Resistance</link>)</b></color>: <color=#00FF00><b>25%</b></color> takes a quarter off. At <color=#00FF00><b>100%</b></color> or more it takes no Ice damage, and below <color=#00FF00><b>0%</b></color> it takes extra.",
+   "tag": ""
+  },
+  {
+   "id": "PoisonResistance",
+   "name": "Poison Resistance",
+   "color": "#A020F0",
+   "group": "Resistances",
+   "who": [
+    "Insects"
+   ],
+   "desc": "Reduces <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color> damage taken.",
+   "how": "<color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color> hits on it deal <color=#00FF00><b>x (1 - <link=\"kw:Poison Resistance\">Poison Resistance</link>)</b></color>: <color=#00FF00><b>25%</b></color> takes a quarter off. At <color=#00FF00><b>100%</b></color> or more it takes no Poison damage, and below <color=#00FF00><b>0%</b></color> it takes extra.",
+   "tag": ""
+  },
+  {
+   "id": "HealsShieldBonus",
+   "name": "Heals & Shield Bonus",
+   "color": "#FF6B81",
+   "group": "Healing",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "Makes the heals and shields it gives stronger.",
+   "how": "Its heals and shields are <color=#00FF00><b>x (1 + Heals & <link=\"kw:Shield\">Shield</link> Bonus)</b></color>, and then <color=#00FF00><b>x (1 + <link=\"kw:Healing Received\">Healing Received</link>)</b></color> of whatever gets them: with <color=#00FF00><b>20%</b></color>, a <color=#00FF00><b>100</b></color> heal gives <color=#00FF00><b>120</b></color>. Heals never go past <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>.",
+   "tag": ""
+  },
+  {
+   "id": "HealingReceived",
+   "name": "Healing Received",
+   "color": "#FF6B81",
+   "group": "Healing",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "Makes the heals and shields it gets stronger.",
+   "how": "Every heal and shield it gets is <color=#00FF00><b>x (1 + <link=\"kw:Healing Received\">Healing Received</link>)</b></color>, whoever gives it. <b><link=\"kw:Steam\">Steam</link></b> lowers an insect's.",
+   "tag": ""
+  },
+  {
+   "id": "Lifesteal",
+   "name": "Lifesteal",
+   "color": "#FF6B81",
+   "group": "Healing",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "Heals the attacker for part of the damage its attacks deal.",
+   "how": "After an attack lands, it heals for that share of the damage dealt, after <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and everything else: <color=#00FF00><b>10%</b></color> Lifesteal on a <color=#00FF00><b>50</b></color>-damage hit heals <color=#00FF00><b>5</b></color>. Only attacks count: damage over time and skills don't heal.",
+   "tag": ""
+  },
+  {
+   "id": "HealCritChance",
+   "name": "Healing Critical Chance",
+   "color": "#FFD700",
+   "group": "Healing",
+   "who": [
+    "Plants"
+   ],
+   "desc": "The chance for a heal to critically strike.",
+   "how": "Heals from plants whose heals can crit roll Crit Chance plus Healing <color=#FFD700><b>Critical Chance</b></color>. A critical heal gives <color=#00FF00><b>1.5</b></color> times as much, up to <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>.",
+   "tag": ""
+  },
+  {
+   "id": "PassiveDamage",
+   "name": "Passive Damage",
+   "color": "#FFF1D6",
+   "group": "Damage Bonuses",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Increases damage dealt by passives.",
+   "how": "Hits tagged <b>Passive Damage</b> deal <color=#00FF00><b>x (1 + Passive Damage)</b></color>: with <color=#00FF00><b>20%</b></color>, a passive hit of <color=#00FF00><b>100</b></color> deals <color=#00FF00><b>120</b></color>.",
+   "tag": "PassiveDamage"
+  },
+  {
+   "id": "SkillDamage",
+   "name": "Skill Damage",
+   "color": "#FFF1D6",
+   "group": "Damage Bonuses",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Increases damage dealt by skills.",
+   "how": "Hits tagged <b>Skill Damage</b> deal <color=#00FF00><b>x (1 + Skill Damage)</b></color>: with <color=#00FF00><b>20%</b></color>, a skill hit of <color=#00FF00><b>100</b></color> deals <color=#00FF00><b>120</b></color>.",
+   "tag": "SkillDamage"
+  },
+  {
+   "id": "DoTDamage",
+   "name": "Damage Over Time",
+   "color": "#FFF1D6",
+   "group": "Damage Bonuses",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Increases damage dealt over time.",
+   "how": "Every tick of damage over time it causes deals <color=#00FF00><b>x (1 + Damage Over Time)</b></color>, and the target's resistance to damage over time is taken off after. Damage over time never rolls Minimum and Maximum Damage.",
+   "tag": "DoT"
+  },
+  {
+   "id": "CoordinatedDamage",
+   "name": "Coordinated Damage",
+   "color": "#6495ED",
+   "group": "Damage Bonuses",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Increases the extra hits added on top of attacks.",
+   "how": "Hits tagged <b><color=#6495ED><b><link=\"kw:Coordinated Damage\">Coordinated Damage</link></b></color></b>, like the extra <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> hit <b><link=\"kw:Floral Glow\">Floral Glow</link></b> adds to a plant's attacks or the Snowdrop's Snow Mark, deal <color=#00FF00><b>x (1 + <link=\"kw:Coordinated Damage\">Coordinated Damage</link>)</b></color>: with <color=#00FF00><b>20%</b></color>, a coordinated hit of <color=#00FF00><b>100</b></color> deals <color=#00FF00><b>120</b></color>.",
+   "tag": "Coordinated"
+  },
+  {
+   "id": "CounterDamage",
+   "name": "Counter Damage",
+   "color": "#FFF1D6",
+   "group": "Damage Bonuses",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Increases damage dealt back to attackers.",
+   "how": "Hits tagged <b>Counter Damage</b>, the damage a plant deals back to whatever attacks it, deal <color=#00FF00><b>x (1 + Counter Damage)</b></color>.",
+   "tag": "Counter"
+  },
+  {
+   "id": "MulchDropRate",
+   "name": "Mulch Drop Rate",
+   "color": "#C9A227",
+   "group": "Mulch Drops",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Raises the chance its kills drop a mulch.",
+   "how": "Every insect killed has a <color=#00FF00><b>2%</b></color> chance to drop a mulch, plus the killing plant's Mulch Drop Rate: <color=#00FF00><b>+1%</b></color> makes it <color=#00FF00><b>3%</b></color>. After <color=#00FF00><b>50</b></color> kills in a row without a drop, the next kill always drops one. A kill by damage over time counts for the plant that applied it.",
+   "tag": ""
+  },
+  {
+   "id": "RareItemDropRate",
+   "name": "Rare Item Drop Rate",
+   "color": "#C9A227",
+   "group": "Mulch Drops",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Makes its mulch drops more likely to be Rare or Epic.",
+   "how": "Raises the odds of Rare and Epic in its drops by that share: <color=#00FF00><b>+25%</b></color> makes them <color=#00FF00><b>1.25</b></color> times as likely, compared with Common.",
+   "tag": ""
+  }
+ ],
+ "statGroups": [
+  {
+   "name": "Core",
+   "text": "The stats every plant and insect is built on. Most stats add up the same way: the base value, plus flat bonuses, plus percentage bonuses of the base, and then anything that multiplies the total."
+  },
+  {
+   "name": "Attacks",
+   "text": "Stats that change how hard and how reliably hits land."
+  },
+  {
+   "name": "Defense",
+   "text": "Stats that help a plant or insect take hits, shake off crowd control and stay out of sight."
+  },
+  {
+   "name": "Penetration",
+   "text": "Stats that let hits get through <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color>."
+  },
+  {
+   "name": "Elemental Damage",
+   "text": "<color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color> makes reactions stronger, and each element's Damage stat makes that element's hits stronger."
+  },
+  {
+   "name": "Resistances",
+   "text": "Each element's Resistance reduces the damage taken from that element."
+  },
+  {
+   "name": "Healing",
+   "text": "Stats for heals, shields and Lifesteal."
+  },
+  {
+   "name": "Damage Bonuses",
+   "text": "Extra damage for hits of one kind: passives, skills, damage over time, coordinated hits and counters."
+  },
+  {
+   "name": "Mulch Drops",
+   "text": "Stats that change the mulches a plant's kills drop."
   }
  ]
 }
