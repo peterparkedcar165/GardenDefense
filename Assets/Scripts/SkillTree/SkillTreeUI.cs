@@ -28,10 +28,17 @@ public class SkillTreeUI : MonoBehaviour
     private RectTransform tooltipRect;
     private Canvas tooltipCanvas;
 
+    // the won level's number when Plant Growth is opened from its Victory screen (Tommy, 2026-11-29), 0 otherwise: then it
+    // gets Main Menu and Next Level in its top corners. used once and cleared, so a visit from the main menu is the usual one.
+    // Escape still goes to the main menu (there is no back button to hide)
+    public static int AfterWinLevel;
+
     void Awake()
     {
         instance = this;
         SkinScreen();
+        if (AfterWinLevel > 0) BuildAfterWinButtons(AfterWinLevel);
+        AfterWinLevel = 0;
         SpawnPanels();
     }
 
@@ -536,6 +543,41 @@ public class SkillTreeUI : MonoBehaviour
     public void HideTooltip()
     {
         if (tooltipPanel != null) tooltipPanel.SetActive(false);
+    }
+
+    // Main Menu (yellow) at the top left and Next Level (blue) at the top right, 330 by 60, their tops at 46
+    private void BuildAfterWinButtons(int level)
+    {
+        Canvas canvas = GetComponentInParent<Canvas>();
+        if (canvas == null) canvas = FindAnyObjectByType<Canvas>();
+        if (canvas == null) return;
+        RectTransform root = (RectTransform)canvas.rootCanvas.transform;
+        PlankButton menu = EncyclopediaUI.Plank(root, "Main Menu", EndScreenKit.YellowFace, EncyclopediaUI.Hex("#4A2814"),
+            EndScreenKit.ButtonWidth / 1.5f, 1.5f, OnBack);
+        Corner(menu.Rect, 0f, 40f);
+        int next = level + 1;
+        if (!GameManager.HasLevel(next)) return;
+        PlankButton go = EncyclopediaUI.Plank(root, "Next Level", EndScreenKit.BlueFace, EncyclopediaUI.Hex("#12305A"),
+            EndScreenKit.ButtonWidth / 1.5f, 1.5f, () => StartLevel(next));
+        Corner(go.Rect, 1f, -40f);
+    }
+
+    private static void Corner(RectTransform r, float side, float x)
+    {
+        r.anchorMin = r.anchorMax = r.pivot = new Vector2(side, 1f);
+        r.anchoredPosition = new Vector2(x, -46f);
+        r.sizeDelta = new Vector2(EndScreenKit.ButtonWidth / 1.5f, EndScreenKit.ButtonHeight / 1.5f);
+    }
+
+    // the same as Victory's Next Level: the level after the won one, from its loadout
+    private void StartLevel(int level)
+    {
+        if (SceneTransition.IsTransitioning) return;
+        if (SaveManager.instance != null) SaveManager.instance.selectedLevel = level;
+        LoadoutSelectionUI.instance?.ResetUnlockedScroll();
+        SceneTransition t = FindAnyObjectByType<SceneTransition>();
+        if (t != null) t.StartCoroutine(t.FadeToScene("Level" + level));
+        else UnityEngine.SceneManagement.SceneManager.LoadScene("Level" + level);
     }
 
     public void OnBack()

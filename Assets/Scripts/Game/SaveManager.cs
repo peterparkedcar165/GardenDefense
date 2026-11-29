@@ -403,14 +403,28 @@ public class SaveManager : MonoBehaviour
         }
     }
 
-    public void CompleteLevel(int level)
+    // what a won level unlocked, for the Victory screen: a plant new to the player, a plant slot opened by this win
+    public class LevelCompletion
+    {
+        public string newPlant;
+        public bool slotOpened;
+    }
+
+    public LevelCompletion CompleteLevel(int level)
     {
         bool firstClear = level > saveData.highestLevelUnlocked;
+        LevelCompletion done = new LevelCompletion();
+        // a slot opens the first time its level is beaten (SaveData.LevelToBeatForSlot: 5, 10, 15, 20)
+        for (int slot = 4; slot < 8; slot++)
+            if (firstClear && SaveData.LevelToBeatForSlot(slot) == level) done.slotOpened = true;
         saveData.highestLevelUnlocked = Mathf.Max(saveData.highestLevelUnlocked, level);
         RepairFlowerPotFromLevel();
         string plant = GetPlantUnlockedByLevel(level);
         if (plant != null && !saveData.unlockedPlants.Contains(plant))
+        {
             saveData.unlockedPlants.Add(plant);
+            done.newPlant = plant;
+        }
         saveData.currency += 200 + level * 40;
         // plant exp was already banked and committed to saveData by Plant.BankAllExpForLevelEnd()
         // and Plant.CommitPendingExpToSave() just before this call (see ProceduralLevel) - a game
@@ -420,6 +434,7 @@ public class SaveManager : MonoBehaviour
         ProcessPlantLevelUps();
         Save();
         Debug.Log($"Level {level} completed. Unlocked: {plant ?? "none"}. highestLevelUnlocked={saveData.highestLevelUnlocked}. firstClear={firstClear}");
+        return done;
     }
 
     private string GetPlantUnlockedByLevel(int level)

@@ -1,0 +1,529 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+using static EncyclopediaUI;
+using static EndScreenKit;
+
+// the Victory screen (Tommy, 2026-11-29, GD - End Screens Prompt), over the won level with time stopped: the title with
+// its sparkles, the Garden Health chip, the panel with every loadout plant's card, level, exp bar and exp (its base, then
+// the Garden Health bonus, the bar filling, then the Wisdom Leaf bonus, all plants at once), what the win unlocked, and
+// the Plant Growth, Main Menu and Next Level buttons. a click before the buttons are in jumps to the end (proposal); the
+// buttons work once all three are shown. times are in ms after it opens, on real time
+public class VictoryScreen : MonoBehaviour
+{
+    public class PlantResult
+    {
+        public PlantData data;
+        public string plantName;
+        public int baseExp;
+        public int healthBonus;
+        public int wisdomBonus;
+        public float wisdomShare;
+        public int oldLevel = 1;
+        public int oldExp;
+    }
+
+    public class Result
+    {
+        public int level;
+        public int health;
+        public int maxHealth;
+        public float healthShare;
+        public readonly List<PlantResult> plants = new List<PlantResult>();
+        public PlantData newPlant;
+        public bool slotOpened;
+
+        public bool HasUnlocks => newPlant != null || slotOpened;
+
+        public void Unlocked(SaveManager.LevelCompletion done)
+        {
+            if (done == null) return;
+            slotOpened = done.slotOpened;
+            newPlant = done.newPlant != null ? FindPlant(done.newPlant) : null;
+        }
+    }
+
+    private static PlantRegistry _registry;
+
+    private static PlantData FindPlant(string plantName)
+    {
+        if (_registry == null) _registry = Resources.Load<PlantRegistry>("PlantRegistry");
+        if (_registry == null || _registry.plants == null) return null;
+        foreach (PlantData p in _registry.plants)
+            if (p != null && p.plantName == plantName) return p;
+        return null;
+    }
+
+    // every loadout plant (and any other that earned exp), with its exp parts and its level and exp before them. called
+    // once the exp is saved and before CompleteLevel turns it into level ups
+    public static Result Collect(int level, List<Plant.ExpGain> gains)
+    {
+        Result r = new Result { level = level };
+        GameManager gm = GameManager.instance;
+        if (gm != null)
+        {
+            r.health = gm.playerHealth;
+            r.maxHealth = gm.playerMaxHealth;
+            r.healthShare = gm.GardenHealthExpShare;
+        }
+        List<string> names = new List<string>();
+        if (SaveManager.instance != null)
+            foreach (string n in SaveManager.instance.selectedLoadout)
+                if (!string.IsNullOrEmpty(n) && !names.Contains(n)) names.Add(n);
+        if (gains != null)
+            foreach (Plant.ExpGain g in gains)
+                if (!names.Contains(g.plantName)) names.Add(g.plantName);
+        SaveData save = SaveManager.instance != null ? SaveManager.instance.saveData : null;
+        foreach (string n in names)
+        {
+            Plant.ExpGain g = gains != null ? gains.Find(x => x.plantName == n) : null;
+            PlantResult p = new PlantResult { plantName = n, data = FindPlant(n) };
+            int total = 0;
+            if (g != null)
+            {
+                p.baseExp = g.baseExp;
+                p.healthBonus = g.healthBonus;
+                p.wisdomBonus = g.wisdomBonus;
+                p.wisdomShare = g.wisdomShare;
+                total = g.Total;
+            }
+            if (save != null)
+            {
+                p.oldLevel = save.GetPlantLevel(n);
+                p.oldExp = Mathf.Max(0, save.GetPlantExp(n) - total);
+            }
+            r.plants.Add(p);
+        }
+        return r;
+    }
+
+    public static VictoryScreen Show(Result result)
+    {
+        RectTransform root = NewCanvas("Victory Screen", 500, out RectTransform screen);
+        VictoryScreen self = root.gameObject.AddComponent<VictoryScreen>();
+        self.result = result;
+        self.screen = screen;
+        self.Build(root);
+        return self;
+    }
+
+    // the timeline (Tommy's order)
+    private const float BaseStart = 600f, BaseLength = 1400f;
+    private const float HealthAt = 2200f;
+    private const float FillAfter = 1150f;
+    private const float WisdomAfterFill = 1250f;
+    private const float CountIn = 770f, CountLength = 300f;
+    private const float GrowthAfter = 1150f, UnlocksAfter = 1580f, ButtonsAfterUnlocks = 900f;
+
+    private class Popup
+    {
+        public RectTransform rect;
+        public CanvasGroup group;
+        public Vector2 rest;
+    }
+
+    private class Column
+    {
+        public PlantResult r;
+        public int firstGain;
+        public float fillTime;
+        public readonly List<float> levelUps = new List<float>();
+        public int levelsGained;
+        public TextMeshProUGUI total;
+        public TextMeshProUGUI levelText;
+        public Bar bar;
+        public Popup health;
+        public Popup wisdom;
+        public RectTransform levelUp;
+        public CanvasGroup levelUpGroup;
+        public TextMeshProUGUI levelUpText;
+        public Vector2 levelUpRest;
+        public RectTransform growth;
+        public CanvasGroup growthGroup;
+        public Vector2 growthRest;
+    }
+
+    private class Popped
+    {
+        public RectTransform rect;
+        public CanvasGroup group;
+        public Vector2 rest;
+        public float at;
+    }
+
+    private Result result;
+    private RectTransform screen;
+    private readonly List<Column> columns = new List<Column>();
+    private readonly List<Popped> pops = new List<Popped>();
+    private readonly List<(Image image, float delay)> sparkles = new List<(Image, float)>();
+    private readonly List<CanvasGroup> buttons = new List<CanvasGroup>();
+    private float start;
+    private float skip;
+    private float fillAt, wisdomAt, growthAt, unlocksAt, buttonsAt, end;
+    private bool leaving;
+
+    private float Now => (Time.unscaledTime - start) * 1000f + skip;
+
+    private void Build(RectTransform root)
+    {
+        start = Time.unscaledTime;
+
+        // the level behind, darkened green; a click on it before the end jumps there
+        Image overlay = Img(root, "Overlay", null, new Color(8f / 255f, 16f / 255f, 10f / 255f, 0.66f));
+        Stretch(overlay.rectTransform);
+        overlay.raycastTarget = true;
+        overlay.transform.SetAsFirstSibling();
+        EncyclopediaPointer skipper = overlay.gameObject.AddComponent<EncyclopediaPointer>();
+        skipper.onClick = SkipToEnd;
+
+        int n = result.plants.Count;
+        float col = n <= 6 ? 256f : n == 7 ? 212f : 200f;
+        float gap = n <= 6 ? 24f : 12f;
+        float rowWidth = n * col + Mathf.Max(0, n - 1) * gap;
+        float panelWidth = 120f + Mathf.Max(1096f, rowWidth);
+        float contentWidth = panelWidth - 120f;
+        float panelHeight = 82f + 334f + (result.HasUnlocks ? 20f + 4f + 20f + 176f : 0f) + 40f;
+
+        // the column: title, chip, the panel with room for its plate, the buttons, 8 apart, centred on the screen
+        const float titleHeight = 124f;
+        float stack = titleHeight + 8f + 44f + 8f + 24f + panelHeight + 8f + ButtonHeight;
+        float top = Mathf.Round((1080f - stack) / 2f);
+        float chipY = top + titleHeight + 8f;
+        float panelY = chipY + 44f + 8f + 24f;
+        float buttonsY = panelY + panelHeight + 8f;
+        float panelX = 960f - panelWidth / 2f;
+
+        Title(screen, "Victory!", Hex("#F0B32A"), Hex("#4A2814"), 4f, 560f, top, 50f);
+        // four sparkles round the title, from the plank's top left
+        EndScreenStyle style = EndScreenStyle.Instance;
+        (Vector2 at, float delay)[] spots = { (new Vector2(-40f, 14f), 0f), (new Vector2(582f, 2f), 500f), (new Vector2(606f, 98f), 900f), (new Vector2(-62f, 106f), 1200f) };
+        foreach ((Vector2 at, float delay) in spots)
+        {
+            Image sparkle = Img(screen, "Sparkle", style.sparkle, Color.white);
+            TopLeft(sparkle.rectTransform, 680f + at.x, top + at.y, 20f, 20f);
+            if (style.sparkle == null) sparkle.enabled = false;
+            sparkles.Add((sparkle, delay));
+        }
+
+        // the garden's health at the end
+        RectTransform chip = Chip(screen, 960f, chipY, 44f);
+        Icon(chip, "Heart", style.heart, 36f, 36f);
+        Label(chip, "Garden Health", 20f, Cream);
+        Label(chip, result.health + " / " + result.maxHealth, 20f, Hex("#FF6B81"));
+
+        Panel(screen, panelX, panelY, panelWidth, panelHeight);
+        Plate(screen, "Level " + result.level, 960f - 160f, panelY - 23f, 320f);
+        RectTransform content = NewRect("Content", screen);
+        TopLeft(content, panelX + 60f, panelY + 82f, contentWidth, panelHeight - 122f);
+
+        float x0 = Mathf.Round((contentWidth - rowWidth) / 2f);
+        for (int i = 0; i < n; i++)
+        {
+            RectTransform column = NewRect("Plant " + result.plants[i].plantName, content);
+            TopLeft(column, x0 + i * (col + gap), 0f, col, 334f);
+            columns.Add(BuildColumn(column, result.plants[i], col, n >= 7));
+        }
+
+        // the timeline from the columns: the bonuses and the fill, then growth points, unlocks and buttons
+        float longestFill = 1400f;
+        foreach (Column c in columns) longestFill = Mathf.Max(longestFill, c.fillTime);
+        fillAt = HealthAt + FillAfter;
+        wisdomAt = HealthAt + WisdomAfterFill + longestFill;
+        growthAt = wisdomAt + GrowthAfter;
+        unlocksAt = wisdomAt + UnlocksAfter;
+        buttonsAt = result.HasUnlocks ? unlocksAt + ButtonsAfterUnlocks : wisdomAt + UnlocksAfter;
+        end = buttonsAt + 850f;
+        foreach (Column c in columns) LevelUpTimes(c);
+
+        if (result.HasUnlocks) BuildUnlocks(content, contentWidth);
+        BuildButtons(buttonsY);
+        Update();
+    }
+
+    private Column BuildColumn(RectTransform column, PlantResult r, float col, bool tight)
+    {
+        Column c = new Column { r = r };
+        c.firstGain = Mathf.Max(0, r.baseExp + r.healthBonus);
+        // the fill lasts at least 1.4 s, longer for more exp (1500 a second past 2100), 4 s at most (Tommy; rate and cap
+        // are proposals)
+        c.fillTime = Mathf.Clamp(Mathf.Max(1400f, c.firstGain / 1.5f), 1400f, 4000f);
+
+        RectTransform card = PlantCard(column, r.data);
+        TopLeft(card, Mathf.Round((col - 138f) / 2f), 0f, 138f, 176f);
+
+        c.levelUpText = LabelAt(column, "LEVEL UP!", 30f, Gold, col / 2f, -40f, col + 60f, Hex("#4A2814"));
+        c.levelUp = Holder(c.levelUpText);
+        c.levelUpGroup = c.levelUp.gameObject.AddComponent<CanvasGroup>();
+        c.levelUpRest = c.levelUp.anchoredPosition;
+
+        c.levelText = LabelAt(column, "Level " + r.oldLevel, 20f, Cream, col / 2f, 184f, col);
+        c.bar = new Bar(column, col, 30f, Hex("#5ED45E"), 3f, 0.35f, 15f);
+        TopLeft(c.bar.root, 0f, 218f, col, 30f);
+        c.total = LabelAt(column, "+0 EXP", 20f, ExpGreen, col / 2f, 256f, col);
+
+        string share = (r.healthBonus >= 0 && result.healthShare >= 0f ? "+" : "") + Mathf.RoundToInt(result.healthShare * 100f) + "%";
+        c.health = BuildPopup(column, col, r.healthBonus, "(" + share + " Garden Health)", tight);
+        if (r.wisdomShare > 0f)
+            c.wisdom = BuildPopup(column, col, r.wisdomBonus, "(+" + Mathf.RoundToInt(r.wisdomShare * 100f) + "% Wisdom Leaf)", tight);
+
+        Advance(r.oldLevel, r.oldExp, c.firstGain + r.wisdomBonus, out int finalLevel, out _);
+        c.levelsGained = finalLevel - r.oldLevel;
+        if (c.levelsGained > 0)
+        {
+            c.growth = Chip(column, col / 2f, 256f + 32f, 36f);
+            Label(c.growth, "+" + c.levelsGained + (c.levelsGained > 1 ? " Growth Points" : " Growth Point"), 20f, Gold);
+            c.growthGroup = c.growth.gameObject.AddComponent<CanvasGroup>();
+            c.growthRest = c.growth.anchoredPosition;
+        }
+        return c;
+    }
+
+    // a bonus popup: its amount (green, red for the penalty) over its bracket, under the total
+    private static Popup BuildPopup(RectTransform column, float col, int amount, string bracket, bool tight)
+    {
+        RectTransform box = NewRect("Popup", column);
+        Centred(box, col / 2f, 256f + 26f, col + 40f, 52f);
+        string words = (amount < 0 ? "-" + (-amount) : "+" + amount) + " EXP";
+        LabelAt(box, words, 20f, amount < 0 ? Penalty : ExpGreen, (col + 40f) / 2f, 0f, col + 40f);
+        TextMeshProUGUI b = LabelAt(box, bracket, 20f, Cream, (col + 40f) / 2f, 26f, col + 40f);
+        if (tight) Spacing(b, -1f);
+        CanvasGroup group = box.gameObject.AddComponent<CanvasGroup>();
+        group.alpha = 0f;
+        return new Popup { rect = box, group = group, rest = box.anchoredPosition };
+    }
+
+    // what the win unlocked, under a line: a new plant, a plant slot
+    private void BuildUnlocks(RectTransform content, float width)
+    {
+        Image line = Img(content, "Divider", null, new Color(Ink.r, Ink.g, Ink.b, 0.7f));
+        TopLeft(line.rectTransform, 0f, 334f + 20f, width, 4f);
+        float y = 334f + 20f + 4f + 20f;
+
+        List<(RectTransform tile, float w)> tiles = new List<(RectTransform, float)>();
+        if (result.newPlant != null)
+        {
+            RectTransform tile = NewRect("New Plant", content);
+            PlantCard(tile, result.newPlant);
+            string name = result.newPlant.displayName;
+            float textWidth = Mathf.Ceil(Mathf.Max(Width("Discovered New Plant!", 20f), Width(name, 30f)));
+            float blockTop = Mathf.Round((176f - (26f + 8f + 39f)) / 2f);
+            TopLeft(Holder(Label(tile, "Discovered New Plant!", 20f, Gold, null, TextAlignmentOptions.TopLeft)), 158f, blockTop, textWidth + 8f, 26f);
+            TopLeft(Holder(Label(tile, name, 30f, ElementText(result.newPlant.elementalType), null, TextAlignmentOptions.TopLeft)),
+                158f, blockTop + 34f, textWidth + 8f, 39f);
+            tiles.Add((tile, 158f + textWidth));
+        }
+        if (result.slotOpened)
+        {
+            RectTransform tile = NewRect("Plant Slot", content);
+            Card(tile, Hex("#A8861C"), out RectTransform window, out RectTransform slot);
+            TextMeshProUGUI plus = Label(tile, "+1", 60f, Gold, null, TextAlignmentOptions.Center);
+            TopLeft(Holder(plus), 22f, 22f, 94f, 100f);
+            TextMeshProUGUI word = Label(slot, "Plant Slot", 15f, Cream, null, TextAlignmentOptions.Center);
+            Stretch(Holder(word));
+            float textWidth = Mathf.Ceil(Width("+1 Plant Slot", 30f));
+            TopLeft(Holder(Label(tile, "+1 Plant Slot", 30f, Gold, null, TextAlignmentOptions.TopLeft)), 158f, Mathf.Round((176f - 39f) / 2f), textWidth + 8f, 39f);
+            tiles.Add((tile, 158f + textWidth));
+        }
+
+        float total = -80f;
+        foreach ((RectTransform _, float w) in tiles) total += w + 80f;
+        float x = Mathf.Round((width - total) / 2f);
+        for (int i = 0; i < tiles.Count; i++)
+        {
+            TopLeft(tiles[i].tile, x, y, tiles[i].w, 176f);
+            x += tiles[i].w + 80f;
+            CanvasGroup group = tiles[i].tile.gameObject.AddComponent<CanvasGroup>();
+            pops.Add(new Popped { rect = tiles[i].tile, group = group, rest = tiles[i].tile.anchoredPosition, at = unlocksAt + i * 300f });
+        }
+    }
+
+    private void BuildButtons(float y)
+    {
+        int level = result.level;
+        bool next = GameManager.HasLevel(level + 1);
+        List<(string word, Color face, Color shadow, System.Action click)> list = new List<(string, Color, Color, System.Action)>
+        {
+            ("Plant Growth", GreenFace, Hex("#1D3D12"), () => Leave(() => { SkillTreeUI.AfterWinLevel = level; GameManager.instance?.LeaveLevelTo("SkillTree"); })),
+            ("Main Menu", YellowFace, Hex("#4A2814"), () => Leave(() => GameManager.instance?.GoToMainMenu())),
+        };
+        if (next) list.Add(("Next Level", BlueFace, Hex("#12305A"), () => Leave(() => GameManager.instance?.StartLevel(level + 1))));
+
+        float total = list.Count * ButtonWidth + (list.Count - 1) * 30f;
+        float x = 960f - total / 2f + ButtonWidth / 2f;
+        RectTransform first = null;
+        for (int i = 0; i < list.Count; i++)
+        {
+            RectTransform holder = NewRect(list[i].word, screen);
+            Centred(holder, x + i * (ButtonWidth + 30f), y, ButtonWidth, ButtonHeight);
+            Button(holder, list[i].word, list[i].face, list[i].shadow, ButtonWidth / 2f, 0f, list[i].click);
+            CanvasGroup group = holder.gameObject.AddComponent<CanvasGroup>();
+            buttons.Add(group);
+            pops.Add(new Popped { rect = holder, group = group, rest = holder.anchoredPosition, at = buttonsAt + i * 200f });
+            if (i == 0) first = holder;
+        }
+
+        // Plant Growth's NEW when a plant earned a growth point: the Discoveries tabs' badge, 14 out and 18 up from its
+        // top right corner
+        bool grew = false;
+        foreach (Column c in columns) grew |= c.levelsGained > 0;
+        if (grew && first != null)
+        {
+            RectTransform badge = NewBadge(screen, true);
+            badge.anchorMin = badge.anchorMax = new Vector2(0f, 1f);
+            badge.pivot = new Vector2(1f, 1f);
+            badge.anchoredPosition = new Vector2(first.anchoredPosition.x + ButtonWidth / 2f + 14f, -(y - 18f));
+            CanvasGroup group = badge.gameObject.AddComponent<CanvasGroup>();
+            pops.Add(new Popped { rect = badge, group = group, rest = badge.anchoredPosition, at = buttonsAt + 650f });
+        }
+    }
+
+    private void Leave(System.Action go)
+    {
+        if (leaving || Now < end) return;
+        leaving = true;
+        go();
+    }
+
+    private void SkipToEnd()
+    {
+        float now = Now;
+        if (now < end) skip += end - now;
+    }
+
+    // a plant's level and exp into it after amount more exp (the save's own rule, PlantLevelCurve)
+    private static void Advance(int level, int exp, int amount, out int newLevel, out int newExp)
+    {
+        newLevel = level;
+        newExp = exp + Mathf.Max(0, amount);
+        while (newLevel < PlantLevelCurve.MaxLevel && newExp >= PlantLevelCurve.ExpForNextLevel(newLevel))
+        {
+            newExp -= PlantLevelCurve.ExpForNextLevel(newLevel);
+            newLevel++;
+        }
+    }
+
+    // ease out cubic turned round: the share of its time an eased count needs to reach a share of its amount
+    private static float InverseEase(float y) => 1f - Mathf.Pow(1f - Mathf.Clamp01(y), 1f / 3f);
+
+    // when the bar crosses each level: in the fill, or as the Wisdom Leaf bonus counts in
+    private void LevelUpTimes(Column c)
+    {
+        PlantResult r = c.r;
+        int gain = c.firstGain + Mathf.Max(0, r.wisdomBonus);
+        int level = r.oldLevel;
+        float need = PlantLevelCurve.ExpForNextLevel(level) - r.oldExp;
+        while (level < PlantLevelCurve.MaxLevel && need <= gain)
+        {
+            float at = need <= c.firstGain && c.firstGain > 0
+                ? fillAt + InverseEase(need / c.firstGain) * c.fillTime
+                : wisdomAt + CountIn + InverseEase((need - c.firstGain) / Mathf.Max(1f, r.wisdomBonus)) * CountLength;
+            c.levelUps.Add(at);
+            level++;
+            need += PlantLevelCurve.ExpForNextLevel(level);
+        }
+    }
+
+    private void Update()
+    {
+        float t = Now;
+        foreach (Column c in columns) UpdateColumn(c, t);
+        foreach (Popped p in pops) Pop(p.rect, p.group, p.rest, t - p.at);
+        bool ready = t >= end;
+        foreach (CanvasGroup b in buttons)
+        {
+            b.interactable = ready;
+            b.blocksRaycasts = ready;
+        }
+        // the sparkles twinkle: a 1.6 s loop in 4 steps between full and 20%
+        foreach ((Image image, float delay) in sparkles)
+        {
+            if (t < delay) continue;
+            float phase = ((t - delay) % 1600f) / 1600f;
+            int step = Mathf.Min(3, Mathf.FloorToInt(phase * 4f));
+            float[] alphas = { 1f, 0.6f, 0.2f, 0.6f };
+            Color colour = image.color;
+            colour.a = alphas[step];
+            image.color = colour;
+        }
+    }
+
+    private void UpdateColumn(Column c, float t)
+    {
+        PlantResult r = c.r;
+        float healthIn = HealthAt + CountIn, wisdomIn = wisdomAt + CountIn;
+
+        // the total: the base counting up, then each bonus counting in as its popup lands
+        float total = r.baseExp * EaseOut((t - BaseStart) / BaseLength)
+            + r.healthBonus * EaseOut((t - healthIn) / CountLength)
+            + (c.wisdom != null ? r.wisdomBonus * EaseOut((t - wisdomIn) / CountLength) : 0f);
+        SetText(c.total, "+" + Mathf.Max(0, Mathf.RoundToInt(total)) + " EXP");
+        bool penalty = r.healthBonus < 0 && t >= healthIn && t < healthIn + 500f;
+        c.total.color = penalty ? Penalty : ExpGreen;
+        float swell = Mathf.Max(Swell(t - healthIn), c.wisdom != null ? Swell(t - wisdomIn) : 0f);
+        Holder(c.total).localScale = Vector3.one * (1f + 0.15f * swell);
+
+        PopupAt(c.health, t - HealthAt);
+        if (c.wisdom != null) PopupAt(c.wisdom, t - wisdomAt);
+
+        // the bar: base and Garden Health together from the fill, the Wisdom Leaf bonus as it counts in
+        float amount = c.firstGain * EaseOut((t - fillAt) / c.fillTime)
+            + (c.wisdom != null ? Mathf.Max(0, r.wisdomBonus) * EaseOut((t - wisdomIn) / CountLength) : 0f);
+        if (t < fillAt) amount = 0f;
+        Advance(r.oldLevel, r.oldExp, Mathf.RoundToInt(amount), out int level, out int exp);
+        if (level >= PlantLevelCurve.MaxLevel) c.bar.Set(1f, "MAX");
+        else
+        {
+            int need = PlantLevelCurve.ExpForNextLevel(level);
+            c.bar.Set(exp / (float)need, exp + " / " + need);
+        }
+        SetText(c.levelText, "Level " + level);
+        c.levelText.color = level > r.oldLevel ? Gold : Cream;
+
+        // LEVEL UP!, popping again at each level crossed, x2 from the second
+        int crossed = 0;
+        foreach (float at in c.levelUps) if (t >= at) crossed++;
+        if (crossed == 0) Pop(c.levelUp, c.levelUpGroup, c.levelUpRest, -1f);
+        else
+        {
+            SetText(c.levelUpText, crossed == 1 ? "LEVEL UP!" : "LEVEL UP! x" + crossed);
+            Pop(c.levelUp, c.levelUpGroup, c.levelUpRest, t - c.levelUps[crossed - 1]);
+        }
+
+        if (c.growth != null) Pop(c.growth, c.growthGroup, c.growthRest, t - growthAt);
+    }
+
+    // the total swelling to 115% and back over 250 ms as a bonus counts in
+    private static float Swell(float u) => u < 0f || u > 250f ? 0f : Mathf.Sin(Mathf.PI * u / 250f);
+
+    // a bonus popup: fading in over 200 while rising 8, full until 650, then over 180 (ease in) rising 26 into the
+    // total, shrinking to 65% and fading out
+    private static void PopupAt(Popup p, float u)
+    {
+        if (u < 0f || u >= 830f)
+        {
+            p.group.alpha = 0f;
+            return;
+        }
+        if (u < 200f)
+        {
+            float k = u / 200f;
+            p.group.alpha = k;
+            p.rect.anchoredPosition = p.rest + new Vector2(0f, -8f * (1f - k));
+            p.rect.localScale = Vector3.one;
+        }
+        else if (u < 650f)
+        {
+            p.group.alpha = 1f;
+            p.rect.anchoredPosition = p.rest;
+            p.rect.localScale = Vector3.one;
+        }
+        else
+        {
+            float k = EaseIn((u - 650f) / 180f);
+            p.group.alpha = 1f - k;
+            p.rect.anchoredPosition = p.rest + new Vector2(0f, 26f * k);
+            p.rect.localScale = Vector3.one * Mathf.Lerp(1f, 0.65f, k);
+        }
+    }
+}

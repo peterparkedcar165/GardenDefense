@@ -76,7 +76,9 @@ public class SettingsManager : MonoBehaviour
         bool inLevelSelector = sceneName == "LevelSelector";
         bool inShop = sceneName == "Shop";
         bool inSkillTree = sceneName == "SkillTree";
-        if (!skillCancelled && !loadoutOpen && !fertilizerOpen && !mulchOpen && !inEncyclopedia && !inLevelSelector && !inShop && !inSkillTree && !SceneTransition.IsTransitioning && !TutorialManager.BlocksEscape)
+        // a level's end screen has its own buttons (Tommy, 2026-11-29): no settings over it
+        bool levelOver = GameManager.instance != null && GameManager.instance.IsLevelOver;
+        if (!skillCancelled && !loadoutOpen && !fertilizerOpen && !mulchOpen && !inEncyclopedia && !inLevelSelector && !inShop && !inSkillTree && !levelOver && !SceneTransition.IsTransitioning && !TutorialManager.BlocksEscape)
         {
             bool isOpen = !settingsPanel.activeSelf;
             settingsPanel.SetActive(isOpen);

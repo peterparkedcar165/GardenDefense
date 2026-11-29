@@ -1484,31 +1484,47 @@ public abstract class Plant : Entity, IAttackable
         exp = 0;
     }
 
+    // one plant type's exp for a won level (Tommy, 2026-11-29, GD - End Screens Prompt): what it earned (base), the Garden
+    // Health bonus (base x the garden's share: +100% at full health, none from 100, -50% under 100) and the Wisdom Leaf
+    // bonus (base x every wisdom leaf on its living plants, added together). the Victory screen shows each part
+    public class ExpGain
+    {
+        public string plantName;
+        public int baseExp;
+        public int healthBonus;
+        public int wisdomBonus;
+        public float wisdomShare;
+        public int Total => Mathf.Max(0, baseExp + healthBonus + wisdomBonus);
+    }
+
     // exp only ever becomes real (persistent) here, and this is only ever called on a completed
-    // level (see ProceduralLevel.RunWaves) - never on a game over, so exp earned in a lost level
-    // (including any banked mid-level via Uproot) never reaches the save file
-    public static void CommitPendingExpToSave()
+    // level (see ProceduralLevel.RunWaves), never on a game over, so exp earned in a lost level
+    // (including any banked mid level via Uproot) never reaches the save file. the bonuses are worked out once here,
+    // at level end, since exp is a whole number and a small percent per kill would round away
+    public static List<ExpGain> CommitPendingExpToSave(float gardenHealthShare)
     {
         Debug.Log($"[Exp] Level complete - total exp gained per plant this level ({pendingLevelExp.Count} plant type(s)):");
+        List<ExpGain> gains = new List<ExpGain>();
         foreach (var kvp in pendingLevelExp)
-            Debug.Log($"[Exp]   {kvp.Key}: {kvp.Value} exp");
-
-        // wisdom leaf: a plant type's whole exp for the level grows by every wisdom leaf equipped on a
-        // living plant of that type, added together. applied once here, at level end, since exp is
-        // a whole number and a small percent per kill would round away
-        foreach (string plantName in new List<string>(pendingLevelExp.Keys))
         {
-            float wisdom = MulchManager.WisdomBonusFor(plantName);
-            if (wisdom <= 0f) continue;
-            int boosted = Mathf.RoundToInt(pendingLevelExp[plantName] * (1f + wisdom));
-            Debug.Log($"[Exp]   {plantName}: wisdom leaf +{wisdom * 100f:F0}% ({pendingLevelExp[plantName]} to {boosted})");
-            pendingLevelExp[plantName] = boosted;
+            float wisdom = MulchManager.WisdomBonusFor(kvp.Key);
+            ExpGain gain = new ExpGain
+            {
+                plantName = kvp.Key,
+                baseExp = kvp.Value,
+                healthBonus = Mathf.RoundToInt(kvp.Value * gardenHealthShare),
+                wisdomBonus = Mathf.RoundToInt(kvp.Value * wisdom),
+                wisdomShare = wisdom,
+            };
+            gains.Add(gain);
+            Debug.Log($"[Exp]   {kvp.Key}: {gain.baseExp} exp, garden health {gain.healthBonus:+0;-0;0}, wisdom leaf {gain.wisdomBonus:+0;-0;0} = {gain.Total}");
         }
 
         if (SaveManager.instance != null)
-            foreach (var kvp in pendingLevelExp)
-                SaveManager.instance.saveData.AddPlantExp(kvp.Key, kvp.Value);
+            foreach (ExpGain gain in gains)
+                SaveManager.instance.saveData.AddPlantExp(gain.plantName, gain.Total);
         pendingLevelExp.Clear();
+        return gains;
     }
 
     // called once from ProceduralLevel when a level completes, so plants that survive to the

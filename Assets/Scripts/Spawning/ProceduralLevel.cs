@@ -176,9 +176,17 @@ public class ProceduralLevel : SpawnManager
             yield break;
         }
         Plant.BankAllExpForLevelEnd();
-        Plant.CommitPendingExpToSave(); // level actually won - exp becomes persistent here
-        SaveManager.instance.CompleteLevel(config.levelNumber);
+        // level actually won: exp becomes persistent here, with its Garden Health and Wisdom Leaf bonuses, and the Victory
+        // screen shows it (Tommy, 2026-11-29, GD - End Screens Prompt). each plant's level before is read once the exp is
+        // in and before CompleteLevel turns it into level ups
+        GameManager gm = GameManager.instance;
+        List<Plant.ExpGain> gains = Plant.CommitPendingExpToSave(gm.GardenHealthExpShare);
+        VictoryScreen.Result result = VictoryScreen.Collect(config.levelNumber, gains);
+        SaveManager.LevelCompletion done = SaveManager.instance.CompleteLevel(config.levelNumber);
+        result.Unlocked(done);
         Debug.Log("level " + config.levelNumber + " completed");
+        gm.StopForVictory();
+        VictoryScreen.Show(result);
     }
 
     // ── wave runner ───────────────────────────────────────────────────────────
@@ -195,8 +203,33 @@ public class ProceduralLevel : SpawnManager
         wavesRunning--;
     }
 
+    // insects spawned per wave, for the Game Over screen's progress
+    private readonly Dictionary<int, int> spawnedPerWave = new Dictionary<int, int>();
+
+    // how far the level got, 0 to 1 (Game Over, proposal): the waves before the one reached, and that wave's share of its
+    // insects already gone. its insects still to spawn aren't known, so a wave mid spawning counts the ones out so far
+    public float Progress
+    {
+        get
+        {
+            if (config.maxWaves <= 0) return 0f;
+            int reached = Mathf.Max(1, wave);
+            spawnedPerWave.TryGetValue(reached, out int spawned);
+            int alive = 0;
+            foreach (Insect insect in Insect.allInsects)
+                if (insect != null && insect.spawnWave == reached) alive++;
+            float share = spawned > 0 ? Mathf.Clamp01((spawned - alive) / (float)spawned) : 0f;
+            return Mathf.Clamp01((reached - 1 + share) / config.maxWaves);
+        }
+    }
+
     protected override void OnInsectSpawned(Insect insect)
     {
+        if (insect != null)
+        {
+            spawnedPerWave.TryGetValue(insect.spawnWave, out int count);
+            spawnedPerWave[insect.spawnWave] = count + 1;
+        }
         if (insect != null && insect.spawnWave == wave) newestWaveSpawned++;
     }
 

@@ -76,10 +76,54 @@ public class GameManager : MonoBehaviour
 
     private void GameOver()
     {
+        // once: a later leak (or a loss after the level was won) opens no second screen
+        if (gameOver) return;
         Debug.Log("Game Over");
         gameOver = true;
         Time.timeScale = 0; // pauses game
-        // show game over screen later
+        // the Game Over screen (Tommy, 2026-11-29, GD - End Screens Prompt)
+        GameOverScreen.Show();
+    }
+
+    // a level over, won or lost: time stays stopped behind its end screen
+    public bool IsLevelOver => gameOver;
+
+    // a won level: time stops behind the Victory screen, as on a game over
+    public void StopForVictory()
+    {
+        gameOver = true;
+        Time.timeScale = 0f;
+    }
+
+    // the Garden Health bonus on a won level's exp (Tommy, 2026-11-29): +100% with the garden whole (its maximum, 200),
+    // none from 100, -50% under 100
+    public float GardenHealthExpShare => playerHealth >= playerMaxHealth ? 1f : playerHealth >= 100 ? 0f : -0.5f;
+
+    // leaving a level from its end screens: its menus closed, the fade on real time, time running again as the next
+    // scene loads
+    public void LeaveLevelTo(string scene)
+    {
+        paused = false;
+        LoadoutSelectionUI.instance?.Hide();
+        FertilizerSelectionUI.instance?.CloseForSceneExit();
+        MulchDebugMenu.instance?.CloseForSceneExit();
+        SceneTransition transition = FindAnyObjectByType<SceneTransition>();
+        if (transition != null) transition.StartCoroutine(transition.FadeToScene(scene, () => Time.timeScale = 1f));
+        else
+        {
+            Time.timeScale = 1f;
+            SceneManager.LoadScene(scene);
+        }
+    }
+
+    // the level after this one (Victory and Plant Growth's Next Level), when there is one in the build
+    public static bool HasLevel(int level) => level > 0 && Application.CanStreamedLevelBeLoaded("Level" + level);
+
+    public void StartLevel(int level)
+    {
+        if (SaveManager.instance != null) SaveManager.instance.selectedLevel = level;
+        LoadoutSelectionUI.instance?.ResetUnlockedScroll();
+        LeaveLevelTo("Level" + level);
     }
 
     public void PlaySound(AudioClip clip)
