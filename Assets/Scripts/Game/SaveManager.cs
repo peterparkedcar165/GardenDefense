@@ -445,9 +445,9 @@ public class SaveManager : MonoBehaviour
             Debug.Log("Cleared all seen tutorials");
         }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        // numpad * starts the game over from nothing (Tommy, 2026-11-30: "a new hotkey that resets EVERYTHING"). only in the
-        // editor and development builds, so a stray key can't wipe a player's save
-        if (UnityEngine.InputSystem.Keyboard.current.numpadMultiplyKey.wasPressedThisFrame)
+        // F12 starts the game over from nothing (Tommy, 2026-11-30: "a new hotkey that resets EVERYTHING", F12 rather than
+        // numpad *). only in the editor and development builds, so a stray key can't wipe a player's save
+        if (UnityEngine.InputSystem.Keyboard.current.f12Key.wasPressedThisFrame)
             ResetEverything();
 #endif
     }
