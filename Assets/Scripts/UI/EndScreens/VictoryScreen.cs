@@ -8,8 +8,8 @@ using static EndScreenKit;
 // the Victory screen (Tommy, 2026-11-29, GD - End Screens Prompt), over the won level with time stopped: the title with
 // its sparkles, the Garden Health chip, the panel with every loadout plant's card, level, exp bar and exp (its base, then
 // the Garden Health bonus, the bar filling, then the Wisdom Leaf bonus, all plants at once), what the win unlocked, and
-// the Plant Growth, Main Menu and Next Level buttons. a click before the buttons are in jumps to the end (proposal); the
-// buttons work once all three are shown. times are in ms after it opens, on real time.
+// the Plant Growth, Main Menu and Next Level buttons. it always plays in full, a click skips nothing (Tommy, 2026-11-29);
+// the buttons work once all three are shown. times are in ms after it opens, on real time.
 // lost (Tommy, 2026-11-29): the Game Over screen is this screen with a red title, the Defeat cut (-75%) where the Garden
 // Health bonus goes, how far the level got (a line and one bar across the panel) where the unlocks go, and Restart and
 // Main Menu
@@ -168,7 +168,6 @@ public class VictoryScreen : MonoBehaviour
     private readonly List<(Image image, float delay)> sparkles = new List<(Image, float)>();
     private readonly List<CanvasGroup> buttons = new List<CanvasGroup>();
     private float start;
-    private float skip;
     private float fillAt, wisdomAt, growthAt, unlocksAt, buttonsAt, end;
     private bool leaving;
     private KitBar progressBar;
@@ -180,7 +179,7 @@ public class VictoryScreen : MonoBehaviour
     // faster (x 0.6) except the exp part, from the base count's start until the Wisdom Leaf bonus has landed, which takes
     // 85% of its time (x 0.85). one clock mapped piecewise, so every time and length in each part scales with it
     private const float FastShare = 0.6f, ExpShare = 0.85f;
-    private float Now => Timeline(Real) + skip;
+    private float Now => Timeline(Real);
 
     private float Timeline(float real)
     {
@@ -196,14 +195,12 @@ public class VictoryScreen : MonoBehaviour
     {
         start = Time.unscaledTime;
 
-        // the level behind, darkened green (red when lost); a click on it before the end jumps there
+        // the level behind, darkened green (red when lost); it catches clicks, so none reach the level
         Color dim = result.lost ? new Color(34f / 255f, 6f / 255f, 6f / 255f, 0.74f) : new Color(8f / 255f, 16f / 255f, 10f / 255f, 0.66f);
         Image overlay = Img(root, "Overlay", null, dim);
         Stretch(overlay.rectTransform);
         overlay.raycastTarget = true;
         overlay.transform.SetAsFirstSibling();
-        EncyclopediaPointer skipper = overlay.gameObject.AddComponent<EncyclopediaPointer>();
-        skipper.onClick = SkipToEnd;
 
         int n = result.plants.Count;
         float col = n <= 6 ? 256f : n == 7 ? 212f : 200f;
@@ -446,12 +443,6 @@ public class VictoryScreen : MonoBehaviour
         if (leaving || Now < end) return;
         leaving = true;
         go();
-    }
-
-    private void SkipToEnd()
-    {
-        float now = Now;
-        if (now < end) skip += end - now;
     }
 
     // a plant's level and exp into it after amount more exp (the save's own rule, PlantLevelCurve)
