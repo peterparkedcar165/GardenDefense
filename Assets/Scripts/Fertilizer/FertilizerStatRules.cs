@@ -69,13 +69,9 @@ public static class FertilizerStatRules
 
     // AttackRange is only ever useful on a ranged attacker - melee plants clamp attackRange to
     // baseAttackRange regardless (see Entity.IsMeleeAttacker), so fertilizer range bonuses do
-    // nothing for them. kept as a name set here too, same as FallDamagePlantNames above, since
-    // FertilizerStatRules only ever sees PlantData, never the live Plant/Entity instance that
-    // actually carries the IsMeleeAttacker override
-    private static readonly HashSet<string> MeleePlantNames = new HashSet<string> { "AcornKnight", "BirdOfParadise", "Cactus" };
-
-    // a plant whose range bonuses do nothing (Entity.IsMeleeAttacker on its class)
-    public static bool IsMeleePlant(PlantData plant) => plant != null && MeleePlantNames.Contains(plant.plantName);
+    // nothing for them. a plant is melee when its category says so (PlantData.attackStyle, Tommy
+    // 2026-11-30), the same field the live plant's IsMeleeAttacker reads
+    public static bool IsMeleePlant(PlantData plant) => plant != null && plant.attackStyle == AttackStyle.Melee;
 
     // reads only the hand-authored wave slots (not the procedural roster/elite arrays) - what's
     // actually placed in a wave's sub-wave spawns is what the player will really fight, so that's
@@ -226,7 +222,7 @@ public static class FertilizerStatRules
                     MergeInto(result, stat, new StatScope { requiredPlantNames = new HashSet<string> { plant.plantName } });
 
             if (FallDamagePlantNames.Contains(plant.plantName)) hasFallDamagePlant = true;
-            if (!MeleePlantNames.Contains(plant.plantName)) hasRangedPlant = true;
+            if (!IsMeleePlant(plant)) hasRangedPlant = true;
         }
 
         if (elementsSeen.Count >= 2) result[StatType.elementalAffinity] = StatScope.All;

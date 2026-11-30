@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ZinniaData
   plantPrefab: {fileID: 7210113740151168232, guid: 6af2dafe659ac6143a243825c38f7496, type: 3}
   icon: {fileID: 21300000, guid: f8d750a871b948f44836441c5497f8a1, type: 3}
+  attackStyle: 3
   plantName: Zinnia
   displayName: Zinnia
   cultivar: 2

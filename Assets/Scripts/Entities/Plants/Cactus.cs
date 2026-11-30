@@ -35,8 +35,7 @@ public class Cactus : Aura
     private float CooldownRefundOnHit => (CactData?.baseCooldownRefundOnHit ?? 0.3f) + (CactData?.path2CooldownRefundPerLevel ?? 0.05f) * effectivePath2Level;
 
     // melee now - fertilizers/skill nodes/auras can't push his AoE radius past his own base
-    // range, same as Acorn Knight/Bird of Paradise
-    public override bool IsMeleeAttacker => true;
+    // range, same as Acorn Knight/Bird of Paradise: a Melee plant in his data (PlantData.attackStyle)
 
     // no targeting needed: the skill just shields Cactus himself
     private bool autoCastEnabled = false;

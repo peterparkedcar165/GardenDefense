@@ -4,8 +4,7 @@ using System.Collections.Generic;
 
 public class Kelp : Aura
 {
-    // its hit needs a clear line (Tommy, 2026-11-27: Plant's line of sight)
-    public override bool NeedsLineOfSight => true;
+    // its hit needs a clear line (Tommy, 2026-11-27: Plant's line of sight): a Shooter (PlantData.attackStyle)
 
     private KelpData KData => data as KelpData;
 

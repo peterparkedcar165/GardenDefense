@@ -15,6 +15,7 @@ MonoBehaviour:
   plantPrefab: {fileID: 6786905282681172855, guid: 08d298b084132b74c84b6b7c61005f06, type: 3}
   icon: {fileID: 21300000, guid: 3b781c891ce3af945a263882517b3b80, type: 3}
   potLift: 0.0625
+  attackStyle: 2
   plantName: Cactus
   displayName: Cactus
   role: 0

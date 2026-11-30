@@ -172,6 +172,34 @@ public static class EncyclopediaFill
 
     private static string At(string[] list, int i) => list != null && i < list.Length ? list[i] ?? "" : "";
 
+    // plant tags
+
+    // a plant's tag is how it attacks (PlantData.attackStyle, Tommy 2026-11-30: "a plant tag called Shooter, Melee, Lobber");
+    // its page on the Tags tab, in the Plant tags group, says what that means and lists the plants found with it. the
+    // wording and colours are Claude's (proposal)
+    private static readonly (AttackStyle style, string color, string desc)[] PlantTags =
+    {
+        (AttackStyle.Shooter, "#F4C26B", "Fires at its target in a straight line. An obstacle between them blocks the shot, so a Shooter only targets insects it can see."),
+        (AttackStyle.Lobber, "#9CD3F2", "Lobs its attack in an arc, or brings it down from above or up from below, so obstacles in the way never block it."),
+        (AttackStyle.Melee, "#F28B82", "Hits insects up close. An obstacle in the way blocks it, it can't reach flying insects, and bonuses to its range do nothing."),
+        (AttackStyle.Aura, "#C7A6F5", "Hits every insect around it at once, obstacles or not."),
+    };
+
+    public static string PlantTagId(AttackStyle style) => "PT_" + style;
+
+    public static void AddPlantTags(EncyclopediaData data, IDictionary<string, PlantData> plantData)
+    {
+        foreach ((AttackStyle style, string color, string desc) in PlantTags)
+        {
+            if (data.tags.Exists(t => t.id == PlantTagId(style))) continue;
+            EncyTag tag = new EncyTag { id = PlantTagId(style), name = style.ToString(), color = color, group = "Plant", desc = desc };
+            foreach (EncyPlant plant in data.plants)
+                if (!plant.locked && plantData.TryGetValue(plant.id, out PlantData pd) && pd.attackStyle == style)
+                    tag.sources.Add(new EncySource { kind = "plants", id = plant.id, name = plant.name });
+            data.tags.Add(tag);
+        }
+    }
+
     // insects
 
     // every insect the game has and the mockup doesn't, after the mockup's, by the first level it's in (none last)

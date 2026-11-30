@@ -1,6 +1,12 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 
+// how a plant attacks (Tommy, 2026-11-30: "let's just categorize them"), shown as its plant tag: a Shooter's shots and a
+// Melee plant's blows need a clear line, so obstacles in the way block them; a Lobber's arc goes over them and an Aura hits
+// everything around it (Plant.NeedsLineOfSight). Melee plants are also the ones whose range bonuses do nothing
+// (Entity.IsMeleeAttacker). Aura is Claude's (proposal): Begonia, Holly and Zinnia hit all around themselves
+public enum AttackStyle { Shooter, Lobber, Melee, Aura }
+
 public class PlantData : ScriptableObject
 {
     [Header("Display")]
@@ -12,6 +18,9 @@ public class PlantData : ScriptableObject
     [Tooltip("units the plant is drawn higher while it stands in a Flower Pot or Water Pot, so its feet land in the pot's soil " +
         "(Plant.SitInPot). 0 for most plants; a whole number of 64ths keeps the pixels even")]
     public float potLift;
+    [Tooltip("how it attacks, its plant tag: Shooter and Melee need a clear line (obstacles block them), Lobber and Aura don't " +
+        "(Tommy, 2026-11-30). Melee plants' range bonuses do nothing")]
+    public AttackStyle attackStyle;
 
     // keeps icon following whatever sprite is currently on the prefab's "Visual" child (the
     // convention every plant prefab uses for its actual rendered sprite), so updating a plant's

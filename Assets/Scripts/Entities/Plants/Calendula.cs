@@ -4,8 +4,8 @@ using System.Collections.Generic;
 
 public class Calendula : Aura
 {
-    // her burst and her targeting see walls (Tommy, 2026-11-28; her light is round and goes through everything)
-    public override bool NeedsLineOfSight => true;
+    // her burst and her targeting see walls (Tommy, 2026-11-28; her light is round and goes through everything): a Shooter
+    // (PlantData.attackStyle)
 
     protected override float LightIntensity => 1f;
 

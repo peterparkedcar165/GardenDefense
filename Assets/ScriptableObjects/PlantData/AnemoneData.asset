@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AnemoneData
   plantPrefab: {fileID: 8075726610809195255, guid: cdeaaaa7d09999e43a2abad5cc88d118, type: 3}
   icon: {fileID: 21300000, guid: cd0062463e89d8246a15054ff003db89, type: 3}
+  attackStyle: 0
   plantName: Anemone
   displayName: Anemone
   role: 2

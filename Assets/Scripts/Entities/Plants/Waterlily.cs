@@ -4,8 +4,7 @@ using System.Collections.Generic;
 
 public class Waterlily : Shooter
 {
-    // its shot rises and falls onto the target, no clear line needed (Tommy, 2026-11-27)
-    public override bool NeedsLineOfSight => false;
+    // its shot rises and falls onto the target, no clear line needed (Tommy, 2026-11-27): a Lobber (PlantData.attackStyle)
 
     public float AoERange, baseAoERange, AoERangeMultiplier, AoERangeAdder;
     public float skillAoERadius;

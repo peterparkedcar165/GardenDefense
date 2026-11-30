@@ -4,9 +4,8 @@ using System.Collections.Generic;
 public abstract class Shooter : Plant
 {
     public override bool UsesTargeting => true;
-    // straight and homing shots need a clear line (Plant: line of sight); a shooter whose attack isn't a shot
-    // (Carrot's eruption, Waterlily's falling shot) says otherwise
-    public override bool NeedsLineOfSight => true;
+    // whether its shots need a clear line comes from its category (PlantData.attackStyle: Shooter yes, Lobber no, Tommy
+    // 2026-11-30); Carrot and Waterlily are shooters in code but Lobbers in data, their attacks come from above or below
     public GameObject projectilePrefab;
     // base and final (projectileSpeed lives on Entity now)
     public float baseMaxRange, maxRange;

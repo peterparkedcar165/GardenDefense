@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GloriosaData
   plantPrefab: {fileID: 6278958262271276288, guid: 11cf7ef834d6b864a947b92e740a62ef, type: 3}
   icon: {fileID: 21300000, guid: 089fb8b7674dbd447a058bbbabcf4dd6, type: 3}
+  attackStyle: 0
   plantName: Gloriosa
   displayName: Gloriosa
   role: 2

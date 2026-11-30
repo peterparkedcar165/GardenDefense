@@ -76,6 +76,7 @@ public class EncyclopediaScreen : MonoBehaviour
         { "Damage tags", "Labels on every hit that say what kind of damage it is. Some mulches, fertilizers and effects only work with damage that carries a certain tag." },
         { "Heal tags", "Labels on every heal that say where it comes from. Some effects only work with heals that carry a certain tag." },
         { "Status effect tags", "Labels that sort status effects by what they do." },
+        { "Plant tags", "How a plant attacks, and so whether obstacles in the way block it." },
         { "Buffs", "Status effects that help whatever carries them." },
         { "Debuffs", "Status effects that hinder whatever carries them." },
         { "Primers", "Left on an insect by an elemental hit. When an insect carrying a primer is hit by a different element, the two react." },
@@ -262,6 +263,8 @@ public class EncyclopediaScreen : MonoBehaviour
         // when its page opens, PlantPage)
         foreach (EncyPlant p in data.plants)
             if (!p.locked && plantData.TryGetValue(p.id, out PlantData pd)) EncyclopediaFill.PlantBasics(p, pd);
+        // the plant tags (Shooter, Lobber, Melee, Aura), each listing the plants found with it
+        EncyclopediaFill.AddPlantTags(data, plantData);
         if (save == null) return;
 
         HashSet<string> met = new HashSet<string>();
@@ -441,6 +444,7 @@ public class EncyclopediaScreen : MonoBehaviour
                     case "Damage": return Hex("#7A4A2A");
                     case "Heal": return Hex("#3A7A2E");
                     case "Status": return Hex("#4A5A7A");
+                    case "Plant": return Hex("#6A5530");
                 }
                 return Hex("#6B6B6B");
             case "stats":
@@ -831,6 +835,7 @@ public class EncyclopediaScreen : MonoBehaviour
             groups.Add(("Damage tags", list.Where(e => ((EncyTag)e).group == "Damage").ToList()));
             groups.Add(("Heal tags", list.Where(e => ((EncyTag)e).group == "Heal").ToList()));
             groups.Add(("Status effect tags", list.Where(e => ((EncyTag)e).group == "Status").ToList()));
+            groups.Add(("Plant tags", list.Where(e => ((EncyTag)e).group == "Plant").ToList()));
         }
         else if (t == "effects")
         {
@@ -1278,6 +1283,16 @@ public class EncyclopediaScreen : MonoBehaviour
             Icon(element, "Element", ElementSprite(e.element), 30f, 30f);
             Text(element, e.element, 20f, Hex(Txt(e.element)), sh);
             ChipText(row, panel, e.damage == "Physical" ? "<color=#A0522D>Physical</color>" : "<color=#FFB6C1>Magic</color>", Cream, sh);
+            // its plant tag (Shooter, Lobber, Melee, Aura), which opens the tag's page
+            EncyTag plantTag = plantData.TryGetValue(e.id, out PlantData tagged)
+                ? data.tags.Find(x => x.id == EncyclopediaFill.PlantTagId(tagged.attackStyle)) : null;
+            if (plantTag != null)
+            {
+                RectTransform tagChip = Chip(row, panel);
+                Text(tagChip, plantTag.name, 20f, Hex(plantTag.color), sh);
+                string tagId = plantTag.id;
+                Clickable(tagChip, () => Go("tags", tagId));
+            }
             RectTransform sun = Chip(row, panel);
             Icon(sun, "Sun", Sun, 24f, 24f);
             Text(sun, e.sun, 20f, Hex("#FFD700"), Hex("#3A2A00"));
@@ -1456,7 +1471,7 @@ public class EncyclopediaScreen : MonoBehaviour
     private void TagPage(EncyTag e, RectTransform w, Color panel, Color sh)
     {
         Top(w, Cream, null, null, e.desc, panel, sh);
-        PageTitle(w, e.group == "Status" ? "Effects with this tag" : "Source", panel);
+        PageTitle(w, e.group == "Status" ? "Effects with this tag" : e.group == "Plant" ? "Plants with this tag" : "Source", panel);
         SourceList(Box(w, panel, Pad), e.sources, panel, sh);
     }
 

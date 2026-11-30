@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BirdOfParadiseData
   plantPrefab: {fileID: 5762182274418764317, guid: 27b755c3e6e887f42914d19d7aac4cb8, type: 3}
   icon: {fileID: 21300000, guid: 8442b71e8fb63d0409c553fcf4c28db5, type: 3}
+  attackStyle: 2
   plantName: BirdOfParadise
   displayName: Bird of Paradise
   role: 1

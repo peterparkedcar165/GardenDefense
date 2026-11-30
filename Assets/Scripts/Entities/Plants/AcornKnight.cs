@@ -145,7 +145,6 @@ public class AcornKnight : Aura
 
     // toggle target like any Shooter (Nearest/First/Last/Strongest), same UI affordance
     public override bool UsesTargeting => true;
-    public override bool IsMeleeAttacker => true;
 
     // no attack cooldown bar under his health (tommy, 2026-11-15), unlike other aura plants
     protected override bool GetAttackBarVisible() => false;
