@@ -117,13 +117,19 @@ public class VictoryScreen : MonoBehaviour
     // the timeline (Tommy's order)
     private const float BaseStart = 600f, BaseLength = 1400f;
     private const float HealthAt = 2200f;
-    private const float FillAfter = 1150f;
-    private const float WisdomAfterFill = 1250f;
-    private const float CountIn = 770f, CountLength = 300f;
-    // the exp bars fill at half the speed they did (Tommy, 2026-11-30): the fill lasts this many times as long. the Wisdom
-    // Leaf bonus's short count in keeps its pace
+    // the Garden Health and Wisdom Leaf popups last twice as long (Tommy, 2026-11-30: "i want them to be longer"): each
+    // popup's fade in, hold and flight into the total (PopupAt), its bonus counting in and the total's swell take
+    // PopupPace times as long, and the steps after them wait for them, the gaps between staying as they were
+    private const float PopupPace = 2f;
+    private const float CountIn = 770f * PopupPace, CountLength = 300f * PopupPace;
+    private const float CountedIn = CountIn + CountLength;
+    // the bar starts filling 80 after the Garden Health bonus has counted in, the Wisdom Leaf popup comes 100 after the
+    // longest fill, growth points 80 and unlocks 510 after its bonus has counted in
+    private const float FillAfter = CountedIn + 80f;
+    private const float WisdomAfterFill = FillAfter + 100f;
+    // the exp bars fill at half the speed they did (Tommy, 2026-11-30): the fill lasts this many times as long
     private const float FillPace = 2f;
-    private const float GrowthAfter = 1150f, UnlocksAfter = 1580f, ButtonsAfterUnlocks = 900f;
+    private const float GrowthAfter = CountedIn + 80f, UnlocksAfter = CountedIn + 510f, ButtonsAfterUnlocks = 900f;
     // lost: the progress line pops where the unlocks would, its bar 200 later, filling from 400 later over 1 s; the
     // buttons 300 after it's full (proposals)
     private const float ProgressBarAfter = 200f, ProgressFillAfter = 400f, ProgressFill = 1000f, ButtonsAfterProgress = 1700f;
@@ -554,13 +560,18 @@ public class VictoryScreen : MonoBehaviour
         if (c.growth != null) Pop(c.growth, c.growthGroup, c.growthRest, t - growthAt);
     }
 
-    // the total swelling to 115% and back over 250 ms as a bonus counts in
-    private static float Swell(float u) => u < 0f || u > 250f ? 0f : Mathf.Sin(Mathf.PI * u / 250f);
+    // the total swelling to 115% and back over 250 ms (times PopupPace) as a bonus counts in
+    private static float Swell(float u)
+    {
+        u /= PopupPace;
+        return u < 0f || u > 250f ? 0f : Mathf.Sin(Mathf.PI * u / 250f);
+    }
 
     // a bonus popup: fading in over 200 while rising 8, full until 650, then over 180 (ease in) rising 26 into the
-    // total, shrinking to 65% and fading out
+    // total, shrinking to 65% and fading out; every time here times PopupPace
     private static void PopupAt(Popup p, float u)
     {
+        u /= PopupPace;
         if (u < 0f || u >= 830f)
         {
             p.group.alpha = 0f;
