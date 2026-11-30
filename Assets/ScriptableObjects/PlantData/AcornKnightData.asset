@@ -15,6 +15,7 @@ MonoBehaviour:
   plantPrefab: {fileID: 5277549953005779376, guid: 5b9d0894a6ad0cc458e0f317dbf13a44, type: 3}
   icon: {fileID: 3015211819276721340, guid: 361f336491221e742a6a0da0c409a39c, type: 3}
   skillIcon: {fileID: 21300000, guid: 942ae933eef0478aa064a321e93a31b9, type: 3}
+  potLift: 0
   plantName: AcornKnight
   displayName: Acorn Knight
   role: 0
@@ -30,7 +31,7 @@ MonoBehaviour:
   skillTree: {fileID: 11400000, guid: 5b35df63d07143619c7e5ab5202c1e5d, type: 2}
   fertilizerPossibleStats: 120000002600000027000000
   baseMaxHealth: 250
-  baseAttackDamage: 28
+  baseAttackDamage: 30
   baseMagicPower: 0
   baseAttackSpeed: 1
   baseAttackRange: 1.5
@@ -59,6 +60,7 @@ MonoBehaviour:
   baseMagicPenFlat: 0
   baseMagicPenPercent: 0
   baseLifesteal: 0
+  baseVisibility: 1
   baseCriticalChance: 0.05
   baseCriticalDamage: 1.5
   baseDotDamage: 0
@@ -133,7 +135,7 @@ MonoBehaviour:
   shieldStunDuration: 1.5
   baseSkillAttackSpeedBonus: 0.2
   shieldReequipDelay: 1
-  path1AttackDamagePerLevel: 2
+  path1AttackDamagePerLevel: 3
   path1AttackSpeedPerLevel: 0.05
   path1ArmorPerLevel: 4
   path3SkillDurationPerLevel: 2
