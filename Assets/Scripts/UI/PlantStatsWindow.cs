@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.EventSystems;
 using TMPro;
 using static EncyclopediaUI;
 using static EndScreenKit;
@@ -9,8 +10,9 @@ using static EndScreenKit;
 // a plant's numbers for this level (Tommy, 2026-11-30, GD - Wave Preview and Plant Stats Prompt; which numbers is
 // Claude's proposal): opened by the info panel's Stats button, over the field left of the right panel, kept up to date
 // while it's open. it follows the plant the info panel shows; a plant that died or was uprooted keeps its numbers
-// (PlantStats). Close or escape closes it
-public class PlantStatsWindow : MonoBehaviour
+// (PlantStats). the player drags it anywhere by its panel, it stays on the screen and keeps its place until the level
+// ends; the X at its top right or escape closes it (Tommy, 2026-11-30: movable, an X instead of the Close button)
+public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
 {
     private static PlantStatsWindow instance;
     private static int closedFrame = -1;
@@ -21,11 +23,17 @@ public class PlantStatsWindow : MonoBehaviour
     private const float W = 760f, H = 520f;
     // the middle of the field: the screen left of the 464 wide right panel
     private const float CentreX = (1920f - 464f) / 2f;
+    private const float Left = CentreX - W / 2f, Top = (1080f - H) / 2f;
+    // the X: the kit's small button at 2x, inside the frame's corner (its contents keep TallPanelLook.Inset art px)
+    private const float CloseSize = 36f, CloseInset = 20f;
 
     private PlantStats stats;
     private TextMeshProUGUI title, note;
     private readonly List<(TextMeshProUGUI text, System.Func<PlantStats, string> value)> lines = new List<(TextMeshProUGUI, System.Func<PlantStats, string>)>();
     private float nextRefresh;
+    // everything of the window in one rect over the screen, moved together; the screen it's laid out on
+    private RectTransform window, screen;
+    private Vector2 dragFrom;
 
     public static void Toggle(PlantStats stats)
     {
@@ -66,16 +74,23 @@ public class PlantStatsWindow : MonoBehaviour
     {
         RectTransform root = NewCanvas("Plant Stats", 40, out RectTransform screen);
         instance = root.gameObject.AddComponent<PlantStatsWindow>();
-        float left = Mathf.Round(CentreX - W / 2f), top = Mathf.Round((1080f - H - 8f - ButtonHeight) / 2f);
-        Image panel = Panel(screen, left, top, W, H);
+        instance.screen = screen;
+        RectTransform win = NewRect("Window", screen);
+        Stretch(win);
+        instance.window = win;
+
+        float left = Mathf.Round(Left), top = Mathf.Round(Top);
+        Image panel = Panel(win, left, top, W, H);
+        // the panel takes the pointer: a drag on it moves the window (OnDrag, reached through the canvas), and no click
+        // falls through to the level
         panel.raycastTarget = true;
 
-        instance.title = Label(screen, "", 30f, Gold, null, TextAlignmentOptions.Top);
-        Centred(Holder(instance.title), CentreX, top + 34f, W - 80f, 40f);
-        instance.note = Label(screen, "", 15f, MenuPanel.Muted, null, TextAlignmentOptions.Top);
+        instance.title = Label(win, "", 30f, Gold, null, TextAlignmentOptions.Top);
+        Centred(Holder(instance.title), CentreX, top + 34f, W - 2f * (CloseInset + CloseSize + 8f), 40f);
+        instance.note = Label(win, "", 15f, MenuPanel.Muted, null, TextAlignmentOptions.Top);
         Centred(Holder(instance.note), CentreX, top + 76f, W - 80f, 20f);
 
-        RectTransform body = EncyclopediaUI.Row(screen, 40f, TextAnchor.UpperLeft);
+        RectTransform body = EncyclopediaUI.Row(win, 40f, TextAnchor.UpperLeft);
         TopLeft(body, left + 60f, top + 110f, W - 120f, H - 150f);
         HorizontalLayoutGroup row = body.GetComponent<HorizontalLayoutGroup>();
         row.childForceExpandWidth = true;
@@ -110,7 +125,29 @@ public class PlantStatsWindow : MonoBehaviour
         instance.Line(b, "Primers applied", s => Whole(s.primersApplied));
         instance.Line(b, "Reactions started", s => Whole(s.reactionsStarted));
 
-        Button(screen, "Close", YellowFace, MenuPanel.BrownShadow, CentreX, top + H + 8f, instance.Close);
+        CloseX(win, left + W - CloseInset - CloseSize, top + CloseInset, instance.Close);
+    }
+
+    // the X at the top right (Tommy, 2026-11-30): the kit's small square button (the mulch Sell popup's) at 2x in the info
+    // panel's button colours, lighter under the pointer, an X on it
+    private static void CloseX(RectTransform parent, float x, float y, System.Action onClick)
+    {
+        PlantInfoPanelStyle ps = PlantInfoPanelStyle.Instance;
+        Image face = Img(parent, "Close", ps.button, ps.normal.face);
+        TopLeft(face.rectTransform, x, y, CloseSize, CloseSize);
+        face.raycastTarget = true;
+        TextMeshProUGUI mark = Label(face.rectTransform, "X", 20f, ps.normal.text, ps.normal.shadow, TextAlignmentOptions.Center);
+        Stretch(Holder(mark));
+        Button button = face.gameObject.AddComponent<Button>();
+        button.targetGraphic = face;
+        button.transition = Selectable.Transition.ColorTint;
+        ColorBlock colours = button.colors;
+        colours.highlightedColor = new Color(1.12f, 1.12f, 1.12f, 1f);
+        colours.pressedColor = new Color(0.85f, 0.85f, 0.85f, 1f);
+        colours.selectedColor = Color.white;
+        colours.fadeDuration = 0f;
+        button.colors = colours;
+        button.onClick.AddListener(() => onClick());
     }
 
     private void Group(RectTransform column, string name)
@@ -126,6 +163,24 @@ public class PlantStatsWindow : MonoBehaviour
         Fill(Holder(words));
         TextMeshProUGUI number = Label(row, "0", 20f, Cream, null, TextAlignmentOptions.TopRight);
         lines.Add((number, value));
+    }
+
+    // dragging: the window follows the pointer in the screen's own units, its panel kept inside the screen
+    public void OnBeginDrag(PointerEventData eventData)
+    {
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(screen, eventData.position, eventData.pressEventCamera, out dragFrom);
+    }
+
+    public void OnDrag(PointerEventData eventData)
+    {
+        if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(screen, eventData.position, eventData.pressEventCamera, out Vector2 now)) return;
+        Vector2 moved = now - dragFrom;
+        dragFrom = now;
+        Vector2 p = window.anchoredPosition + moved;
+        float left = Mathf.Round(Left), top = Mathf.Round(Top);
+        p.x = Mathf.Clamp(p.x, -left, 1920f - left - W);
+        p.y = Mathf.Clamp(p.y, -(1080f - top - H), top);
+        window.anchoredPosition = p;
     }
 
     private void Update()
