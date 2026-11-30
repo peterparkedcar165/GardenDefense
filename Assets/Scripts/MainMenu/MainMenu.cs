@@ -119,9 +119,12 @@ public class MainMenu : MonoBehaviour
         TryStartTransition("LevelSelector");
     }
 
+    // the Nursery opens over the main menu (Tommy, 2026-11-30, GD - Nursery Prompt); the old Shop scene is no longer
+    // opened from here
     public void OnShop()
     {
-        TryStartTransition("Shop");
+        if (SceneTransition.IsTransitioning) return;
+        NurseryMenu.Open(transform);
     }
 
     public void OnEncyclopedia()
