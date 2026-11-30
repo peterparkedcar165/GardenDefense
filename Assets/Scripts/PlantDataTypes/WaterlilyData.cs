@@ -24,6 +24,8 @@ public class WaterlilyData : PlantData
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 5f;
     public float path1AttackRangePerLevel = 0.5f;
+    [Tooltip("base attack speed added per attack path level (Tommy, 2026-11-30)")]
+    public float path1AttackSpeedPerLevel = 0.03f;
     public int path1SplashTargetsPerLevel = 1;
     [Tooltip("attack path max bonus: damaging an insect already at max Soaked stacks stuns it for this long")]
     public float maxSoakStunDuration = 0.5f;

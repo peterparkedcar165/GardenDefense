@@ -280,8 +280,8 @@ public class Waterlily : Shooter
     {
         baseAttackDamage = data.baseAttackDamage + level * (WLData?.path1AttackDamagePerLevel ?? 5f);
         baseAttackRange = data.baseAttackRange + level * (WLData?.path1AttackRangePerLevel ?? 0.5f);
-        // attack speed no longer scales per level, the attack path adds splash targets instead (SplashTargets)
-        baseAttackSpeed = data.baseAttackSpeed;
+        // the attack path adds splash targets (SplashTargets) and, again since 2026-11-30 (Tommy), attack speed
+        baseAttackSpeed = data.baseAttackSpeed + level * (WLData?.path1AttackSpeedPerLevel ?? 0.03f);
     }
 
     public override void OnPath2Upgrade(int level)
@@ -335,12 +335,14 @@ public class Waterlily : Shooter
     {
         float dmgpl     = WLData?.path1AttackDamagePerLevel ?? 5f;
         float rangepl   = WLData?.path1AttackRangePerLevel ?? 0.5f;
+        float aspl      = WLData?.path1AttackSpeedPerLevel ?? 0.03f;
         int   targetspl = WLData?.path1SplashTargetsPerLevel ?? 1;
         string desc = details
             ? $"Blows little bubbles towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}, and splashing to the <color=green><b>[({WLData?.splashMaxExtraTargets ?? 2}) + ({targetspl}/Lvl.)]</b></color> nearest insects around the target <color=#FF80C0><b>On-Hit</b></color>."
             : $"Blows little bubbles towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}, and splashing to the <color=green><b>{SplashTargets}</b></color> nearest insects around the target <color=#FF80C0><b>On-Hit</b></color>.";
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath1Level:F0}</b></color>]\n\n" +
+               $"Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]\n\n" +
                $"Increase splash targets by <color=green><b>{targetspl}</b></color> per level. [<color=green><b>+{targetspl * effectivePath1Level}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:F1}</b></color> per level. [<color=green><b>+{rangepl * effectivePath1Level:F1}</b></color>]\n\n" +
                $"{Level5Section(path1Level, $"Dealing damage to an insect at max <color=#4FC3F7><b>Soaked</b></color> stacks <color=#FFD700><b>Stuns</b></color> it for <color=green><b>{MaxSoakStunDuration:F1}s</b></color>.")}\n\n" +

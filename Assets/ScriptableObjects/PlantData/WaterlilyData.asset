@@ -121,6 +121,7 @@ MonoBehaviour:
   projectileGroundAimHeight: 0.4
   path1AttackDamagePerLevel: 5
   path1AttackRangePerLevel: 0.2
+  path1AttackSpeedPerLevel: 0.03
   path1SplashTargetsPerLevel: 1
   maxSoakStunDuration: 0.5
   path2AoERangePerLevel: 0.1
