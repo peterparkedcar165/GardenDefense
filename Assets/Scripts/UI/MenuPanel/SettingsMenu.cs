@@ -176,7 +176,7 @@ public class SettingsMenu : MonoBehaviour
         KeyCell(grid, "Slower", KeyAction.Slower);
         KeyCell(grid, "Water Pot", KeyAction.WaterPot);
         KeyCell(grid, "Call Next Wave", KeyAction.CallNextWave);
-        NewRect("Empty", grid);
+        KeyCell(grid, "Discoveries Previous Page", KeyAction.DiscoveriesBack);
         for (int i = 0; i < 8; i++)
         {
             KeyCell(grid, "Select Plant " + (i + 1), KeyBindings.Select(i));

@@ -14,9 +14,11 @@ using static EncyclopediaUI;
 // five a row, a plant row shown once one of its plants is unlocked, the elements three a row on big cards) or the rows
 // (tags, status effects, mulches, fertilizers, stats) under their group titles, and the wood panel on the right with its name
 // plate and the page of what is picked, an entry or a group title. bold glossary words and the base stat chips show
-// their meaning when hovered; Shift shows a plant's detailed texts; Esc and Back go a tab back, from Plants to the main
-// menu. NEW leaves an entry once it is opened, for as long as the game runs. players see it as Discoveries (Tommy,
-// 2026-11-29: Encyclopedia implies a book, and there is no book); the code keeps the Encyclopedia name
+// their meaning when hovered; a bold word that names a page opens it when clicked, and the Back to button by the name
+// plate goes back to where it was opened from (Tommy, 2026-11-30); Shift shows a plant's detailed texts; Esc and Back go
+// a tab back, from Plants to the main menu. NEW leaves an entry once it is opened, for as long as the game runs. players
+// see it as Discoveries (Tommy, 2026-11-29: Encyclopedia implies a book, and there is no book); the code keeps the
+// Encyclopedia name
 public class EncyclopediaScreen : MonoBehaviour
 {
     // Stats after Weather (round 2, Claude's placement, proposal)
@@ -120,6 +122,25 @@ public class EncyclopediaScreen : MonoBehaviour
     private GameObject scrollHint;
     private Material silhouette;
     private EncyclopediaLinkText tipOwner;
+
+    // the way back (Tommy, 2026-11-30): a page opened from another page (a word, a chip, a box) leaves where the screen
+    // was on the trail, and the Back to button goes to the last place on it, scrolled as it was
+    private struct Place
+    {
+        public string tab, pick;
+        public int rarity;
+        public float left, right;
+    }
+    private readonly List<Place> trail = new List<Place>();
+    private const int TrailMax = 50;
+    private RectTransform returnBox;
+    // the name plate's left edge (the panel's middle with no plate), so the Back to button stays clear of it
+    private const float PlateMiddle = 844f + 518f;
+    private float plateLeft = PlateMiddle;
+    // set while a place on the trail is drawn again: where its left side and its page were scrolled
+    private float? leftAt, rightAt;
+    // the page each name opens (Pages)
+    private Dictionary<string, (string tab, string id)> pages;
 
     // the screen on a canvas, or null when there is no data to show
     public static EncyclopediaScreen Create(Canvas canvas, Action exit)
@@ -342,6 +363,7 @@ public class EncyclopediaScreen : MonoBehaviour
 
     private void Update()
     {
+        if (KeyBindings.Pressed(KeyAction.DiscoveriesBack) && !SceneTransition.IsTransitioning) Return();
         Keyboard kb = Keyboard.current;
         bool held = kb != null && (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed);
         if (held == shift) return;
@@ -589,7 +611,7 @@ public class EncyclopediaScreen : MonoBehaviour
     private void RenderLeft()
     {
         // picking another entry keeps the left side scrolled where it was (Tommy); another tab starts at the top
-        float y = tab == lastLeftTab && gridScroll.content != null ? gridScroll.content.anchoredPosition.y : 0f;
+        float y = leftAt ?? (tab == lastLeftTab && gridScroll.content != null ? gridScroll.content.anchoredPosition.y : 0f);
         lastLeftTab = tab;
         picked = null;
         gridContent = NewContent(gridScroll);
@@ -974,7 +996,8 @@ public class EncyclopediaScreen : MonoBehaviour
         Clear(plateBox);
         SkillTreeStyle st = SkillTreeStyle.Instance;
         float w = Mathf.Max(152f, Mathf.Ceil((Width(name, 30f) + 104f) / 2f) * 2f);
-        TopLeft(plateBox, 844f + 518f - w / 2f, 224f, w, 58f);
+        plateLeft = PlateMiddle - w / 2f;
+        TopLeft(plateBox, plateLeft, 224f, w, 58f);
         Stretch(Img(plateBox, "Wood", st.namePlate, Mul(wood, st.namePlateShade), Image.Type.Sliced).rectTransform);
         if (st.namePlateTrim != null) Stretch(Img(plateBox, "Trim", st.namePlateTrim, Color.white, Image.Type.Sliced).rectTransform);
         TextMeshProUGUI label = Text(plateBox, name, 30f, col, Hex("#160E08"), 3f, false, TextAlignmentOptions.Top);
@@ -985,7 +1008,7 @@ public class EncyclopediaScreen : MonoBehaviour
     // pick opens at the top
     private void RenderDetail(bool keep = false)
     {
-        float y = keep && detailScroll.content != null ? detailScroll.content.anchoredPosition.y : 0f;
+        float y = rightAt ?? (keep && detailScroll.content != null ? detailScroll.content.anchoredPosition.y : 0f);
         detailContent = NewContent(detailScroll);
         VerticalLayoutGroup column = detailContent.gameObject.AddComponent<VerticalLayoutGroup>();
         column.padding = new RectOffset(6, 6, 6, 40);
@@ -1014,6 +1037,7 @@ public class EncyclopediaScreen : MonoBehaviour
         {
             // nothing found on this tab yet: no name plate, a line saying how things get here
             Clear(plateBox);
+            plateLeft = PlateMiddle;
             Color wood = Hex(LeftWood);
             rightWood.color = wood;
             Desc(detailContent, EmptyText(tab), Mul(wood, 0.3f));
@@ -1056,6 +1080,7 @@ public class EncyclopediaScreen : MonoBehaviour
     {
         KeepScroll(detailScroll, y);
         scrollHint.SetActive(detailContent.rect.height > detailScroll.viewport.rect.height + 4f);
+        DrawReturn();
     }
 
     // page parts
@@ -1112,6 +1137,7 @@ public class EncyclopediaScreen : MonoBehaviour
 
     private TextMeshProUGUI Desc(Transform parent, string s, Color sh, float size = 20f)
     {
+        s = Linkify(s);
         TextMeshProUGUI text = Para(parent, s, size, Cream, sh);
         if (!string.IsNullOrEmpty(s) && s.Contains("<link"))
         {
@@ -1119,6 +1145,7 @@ public class EncyclopediaScreen : MonoBehaviour
             EncyclopediaLinkText links = text.gameObject.AddComponent<EncyclopediaLinkText>();
             links.eventCamera = eventCamera;
             links.onLink = OnLink;
+            links.onClick = OnLinkClick;
         }
         return text;
     }
@@ -1187,7 +1214,7 @@ public class EncyclopediaScreen : MonoBehaviour
             if (strip != null) strip.color = normal;
             HideTip();
         };
-        if (statId != null) pointer.onClick = () => { HideTip(); Go("stats", statId); };
+        if (statId != null) pointer.onClick = () => { HideTip(); Jump("stats", statId); };
     }
 
     // a section box that opens something: the pointer brightens it a little (x 1.1)
@@ -1252,7 +1279,7 @@ public class EncyclopediaScreen : MonoBehaviour
             }
             Text(chip, s.name, 20f, Hex(SourceColor(s)), Hex("#160E08"));
             string kind = s.kind, id = s.id;
-            Clickable(chip, () => Go(kind, id));
+            Clickable(chip, () => Jump(kind, id));
             if (!string.IsNullOrEmpty(s.detail)) Desc(line, s.detail, sh);
         }
     }
@@ -1262,7 +1289,7 @@ public class EncyclopediaScreen : MonoBehaviour
         RectTransform chip = Chip(row, panel, Big);
         Text(chip, "Status effect: <color=" + effect.color + ">" + effect.name + "</color>", Big ? 30f : 20f, Cream, sh, Big ? 3f : 2f);
         string id = effect.id;
-        Clickable(chip, () => Go("effects", id));
+        Clickable(chip, () => Jump("effects", id));
     }
 
     private void ElementIconIn(RectTransform window, string element, float size)
@@ -1291,7 +1318,7 @@ public class EncyclopediaScreen : MonoBehaviour
                 RectTransform tagChip = Chip(row, panel);
                 Text(tagChip, plantTag.name, 20f, Hex(plantTag.color), sh);
                 string tagId = plantTag.id;
-                Clickable(tagChip, () => Go("tags", tagId));
+                Clickable(tagChip, () => Jump("tags", tagId));
             }
             RectTransform sun = Chip(row, panel);
             Icon(sun, "Sun", Sun, 24f, 24f);
@@ -1433,7 +1460,7 @@ public class EncyclopediaScreen : MonoBehaviour
             Text(head, r.name, 40f, Gold, sh, 3f);
             Desc(box, r.brief, sh, 30f);
             string id = r.id;
-            ClickableBox(box, () => Go("elements", id));
+            ClickableBox(box, () => Jump("elements", id));
         }
     }
 
@@ -1460,7 +1487,7 @@ public class EncyclopediaScreen : MonoBehaviour
             Icon(chip, x, ElementSprite(x), 48f, 48f);
             Text(chip, x, 30f, Hex(Txt(x)), sh, 3f);
             string to = x;
-            Clickable(chip, () => Go("elements", to));
+            Clickable(chip, () => Jump("elements", to));
         }
         EncyEffect effect = data.EffectNamed(e.name);
         if (effect != null) EffectLink(links, effect, panel, sh);
@@ -1490,7 +1517,7 @@ public class EncyclopediaScreen : MonoBehaviour
                 Text(chip, t, 20f, tag != null ? Hex(tag.color) : Cream, sh);
                 if (tag == null) continue;
                 string id = tag.id;
-                Clickable(chip, () => Go("tags", id));
+                Clickable(chip, () => Jump("tags", id));
             }
         }, e.desc, panel, sh);
         PageTitle(w, "Applied by", panel);
@@ -1549,7 +1576,7 @@ public class EncyclopediaScreen : MonoBehaviour
             string tagColor = string.IsNullOrEmpty(tag.color) ? "#FFF1D6" : tag.color;
             Text(chip, "Damage tag: <color=" + tagColor + ">" + tag.name + "</color>", 20f, Cream, sh);
             string tagId = tag.id;
-            Clickable(chip, () => Go("tags", tagId));
+            Clickable(chip, () => Jump("tags", tagId));
         }, e.desc, panel, sh);
         PageTitle(w, "How it works", panel);
         Desc(Box(w, panel, Pad), e.how, sh);
@@ -1593,6 +1620,200 @@ public class EncyclopediaScreen : MonoBehaviour
         if (effect != null) EffectLink(Row(w, 10f), effect, panel, sh);
     }
 
+    // links and the way back
+
+    // words whose page has another name (Claude's, proposal): the stat a word is part of, the plant a stance, skill or
+    // resource belongs to, the weather a day is, and the Elements tab's group pages, which explain primers, the internal
+    // cooldown and reactions
+    private static readonly Dictionary<string, string> LinkAliases = new Dictionary<string, string>
+    {
+        { "Health", "Max Health" }, { "Total Attack Damage", "Attack Damage" }, { "Base Armor", "Armor" },
+        { "critically strike", "Crit Chance" }, { "Critical Strike", "Crit Chance" }, { "Slowing", "Slow" },
+        { "Elemental Primer", "@Elemental Primers" }, { "Elemental Primers", "@Elemental Primers" }, { "Internal Cooldown", "@Elemental Primers" },
+        { "Elemental Reaction", "@Elemental Reactions" }, { "Elemental Reactions", "@Elemental Reactions" },
+        { "Attack Stance", "Acorn Knight" }, { "Guard Stance", "Acorn Knight" }, { "Buckler", "Acorn Knight" }, { "Buckler Bash", "Acorn Knight" },
+        { "Golden Sap", "Rhodiola Rosea" }, { "Sunray", "Sunflower" }, { "Floral Glow", "Calendula" }, { "Calendula's Ember", "Calendula" },
+        { "Sunny Day", "Sunny" }, { "Rainy Day", "Rain" },
+    };
+    // a name on more than one tab opens the first of these that has it: a status effect before its reaction, a stat
+    // before its damage tag
+    private static readonly string[] LinkOrder = { "effects", "elements", "stats", "tags", "weather", "plants", "insects", "mulches", "fertilizers" };
+    // the wording is Claude's (proposal)
+    private const string OpenHint = "Click to open its page";
+    private static readonly Regex BoldRun = new Regex("<b>(.*?)</b>", RegexOptions.Singleline | RegexOptions.Compiled);
+    private static readonly Regex LinkTag = new Regex("</?link[^>]*>", RegexOptions.Compiled);
+
+    // every page a word can open, by its name: what this save has found (a locked plant has no page to show yet), and
+    // the Elements tab's group pages
+    private Dictionary<string, (string tab, string id)> Pages
+    {
+        get
+        {
+            if (pages != null) return pages;
+            pages = new Dictionary<string, (string tab, string id)>();
+            foreach (string t in LinkOrder)
+                foreach (EncyEntry e in Entries(t))
+                {
+                    if (e is EncyPlant p && p.locked) continue;
+                    string name = Tags.Replace(e.name ?? "", "");
+                    if (name.Length > 0 && !pages.ContainsKey(name)) pages[name] = (t, e.id);
+                }
+            pages["@Elemental Primers"] = ("elements", "@Elemental Primers");
+            if (data.reactions.Count > 0) pages["@Elemental Reactions"] = ("elements", "@Elemental Reactions");
+            return pages;
+        }
+    }
+
+    // the page a word opens: by its alias, its own name or its glossary title; null for a word with no page (a number, a
+    // damage type, Sun)
+    private (string tab, string id)? PageOf(string word)
+    {
+        if (string.IsNullOrEmpty(word)) return null;
+        EncyGloss g = data.Gloss(word);
+        foreach (string w in g != null && g.title != word ? new[] { word, g.title } : new[] { word })
+        {
+            if (LinkAliases.TryGetValue(w, out string named) && Pages.TryGetValue(named, out var aliased)) return aliased;
+            if (Pages.TryGetValue(w, out var found)) return found;
+        }
+        return null;
+    }
+
+    private bool IsHere((string tab, string id) page) => page.tab == tab && page.id == Sel(tab);
+
+    // a bold word that names a page becomes a link to it (Tommy, 2026-11-30: "all bolded text or keywords link to their
+    // page"); glossary words are links already, and numbers, damage types, words with no page and the page's own name
+    // (drawn while its page is) stay as they are
+    private string Linkify(string s)
+    {
+        if (string.IsNullOrEmpty(s) || s.IndexOf("<b>", StringComparison.Ordinal) < 0) return s;
+        return BoldRun.Replace(s, m =>
+        {
+            string inner = m.Groups[1].Value;
+            if (inner.Contains("<link") || InsideLink(s, m.Index)) return m.Value;
+            string word = Tags.Replace(inner, "").Trim();
+            (string tab, string id)? page = PageOf(word);
+            return page != null && !IsHere(page.Value) ? "<b><link=\"kw:" + word + "\">" + inner + "</link></b>" : m.Value;
+        });
+    }
+
+    private static bool InsideLink(string s, int at) =>
+        s.LastIndexOf("<link", at, StringComparison.Ordinal) > s.LastIndexOf("</link>", at, StringComparison.Ordinal);
+
+    // a word with no glossary entry shows its page's name in its colour over the first lines of its text
+    private (string title, Color col, string body) PageTip((string tab, string id) page)
+    {
+        if (IsTitle(page.id)) return (page.id.Substring(1), Hex(TitleGold), "");
+        EncyEntry e = Entries(page.tab).Find(x => x.id == page.id);
+        if (e == null) return ("", Cream, "");
+        string name = Tags.Replace(e.name ?? "", "");
+        string body = e switch
+        {
+            EncyPlant p => p.desc,
+            EncyInsect i => i.desc,
+            EncyElement el => el.kind == "element" || string.IsNullOrEmpty(el.brief) ? el.desc : el.brief,
+            EncyEffect fx => fx.desc,
+            EncyTag tg => tg.desc,
+            EncyStatInfo st => st.desc,
+            EncyMulch m => m.descs.Count > 0 ? m.descs[0] : null,
+            EncyFertilizer f => f.desc,
+            EncyWeather w => w.desc,
+            _ => null,
+        };
+        string col = e is EncyPlant plant ? Txt(plant.element)
+            : e is EncyElement element && element.kind == "element" ? Txt(name)
+            : string.IsNullOrEmpty(e.color) ? "#FFF1D6" : e.color;
+        if (!string.IsNullOrEmpty(body))
+        {
+            // its first paragraph, without links (a tooltip's words can't be clicked)
+            int cut = body.IndexOf('\n');
+            body = LinkTag.Replace(cut > 0 ? body.Substring(0, cut) : body, "");
+        }
+        return (name, Hex(col), body);
+    }
+
+    // a word that names a page opens it; true when it did
+    private bool OnLinkClick(EncyclopediaLinkText source, int index)
+    {
+        TMP_Text text = source.Text;
+        if (index < 0 || index >= text.textInfo.linkCount) return false;
+        string id = text.textInfo.linkInfo[index].GetLinkID();
+        if (!id.StartsWith("kw:")) return false;
+        (string tab, string id)? page = PageOf(id.Substring(3));
+        if (page == null || IsHere(page.Value)) return false;
+        HideTip();
+        Jump(page.Value.tab, page.Value.id);
+        return true;
+    }
+
+    // a page opened from another page (a word, a chip, a box): where the screen was goes on the trail first
+    private void Jump(string t, string id)
+    {
+        if (Array.IndexOf(TabIds, t) < 0 || id == null) return;
+        if (!IsTitle(id) && !Entries(t).Any(e => e.id == id)) return;
+        if (t == tab && id == Sel(t)) return;
+        trail.Add(new Place
+        {
+            tab = tab,
+            pick = Sel(tab),
+            rarity = rarity,
+            left = gridScroll.content != null ? gridScroll.content.anchoredPosition.y : 0f,
+            right = detailScroll.content != null ? detailScroll.content.anchoredPosition.y : 0f,
+        });
+        if (trail.Count > TrailMax) trail.RemoveAt(0);
+        Go(t, id);
+    }
+
+    // the Back to button and its key: the last place on the trail, its tab, pick, rarity and both scrolls as they were
+    private void Return()
+    {
+        if (trail.Count == 0) return;
+        Place p = trail[trail.Count - 1];
+        trail.RemoveAt(trail.Count - 1);
+        tab = p.tab;
+        if (p.pick != null) sel[p.tab] = p.pick;
+        rarity = p.rarity;
+        HideTip();
+        leftAt = p.left;
+        rightAt = p.right;
+        try
+        {
+            RenderLeft();
+            RenderDetail();
+            DrawTabs();
+        }
+        finally
+        {
+            leftAt = rightAt = null;
+        }
+    }
+
+    private string PlaceName(Place p)
+    {
+        if (IsTitle(p.pick)) return p.pick.Substring(1);
+        EncyEntry e = p.pick != null ? Entries(p.tab).Find(x => x.id == p.pick) : null;
+        if (e == null) return TabLabels[Array.IndexOf(TabIds, p.tab)];
+        return e is EncyPlant plant && plant.locked ? "???" : Tags.Replace(e.name ?? "", "");
+    }
+
+    // the Back to button: a tab plank left of the name plate, at its height, while the trail has a place, saying "Back
+    // to" and that page's name, or just Back when the name would reach the plate (Claude's look, proposal)
+    private void DrawReturn()
+    {
+        if (returnBox != null)
+        {
+            returnBox.gameObject.SetActive(false);
+            Destroy(returnBox.gameObject);
+            returnBox = null;
+        }
+        if (trail.Count == 0) return;
+        const float x = 860f;
+        string label = "Back to " + PlaceName(trail[trail.Count - 1]);
+        if (x + PlankWidth(label) > plateLeft - 16f) label = "Back";
+        float w = PlankWidth(label);
+        returnBox = Plank(screen, label, Hex("#F0B42A"), Hex("#4A2814"), w, 1f, Return).Rect;
+        TopLeft(returnBox, x, 233f, w, 40f);
+    }
+
     // tooltips
 
     private void ClearTip()
@@ -1621,15 +1842,15 @@ public class EncyclopediaScreen : MonoBehaviour
     }
 
     // a glossary word's tooltip: its name in its colour over its meaning, 440 units wide at most, under the word
-    // (over it when there's no room below)
-    private void ShowKeyword(string title, Color col, string body, Rect anchor)
+    // (over it when there's no room below); a word that opens a page adds a line saying so in grey green
+    private void ShowKeyword(string title, Color col, string body, Rect anchor, string hint = null)
     {
         ClearTip();
         Color sh = Hex("#160E08");
         Text(tip, title, 20f, col, sh);
-        TextMeshProUGUI text = Text(tip, body, 20f, Cream, sh, 2f, true);
-        float width = Mathf.Ceil(Mathf.Min(440f, Mathf.Max(Width(title, 20f), Width(body, 20f))));
-        Fixed(Holder(text), width, -1f);
+        float width = Mathf.Ceil(Mathf.Min(440f, Mathf.Max(Width(title, 20f), Mathf.Max(Width(body, 20f), Width(hint, 20f)))));
+        if (!string.IsNullOrEmpty(body)) Fixed(Holder(Text(tip, body, 20f, Cream, sh, 2f, true)), width, -1f);
+        if (!string.IsNullOrEmpty(hint)) Fixed(Holder(Text(tip, hint, 20f, Hex("#C9D6C2"), sh, 2f, true)), width, -1f);
         LayoutRebuilder.ForceRebuildLayoutImmediate(tip);
         Vector2 size = tip.rect.size;
         float x = anchor.xMin, y = anchor.yMax + 10f;
@@ -1651,9 +1872,18 @@ public class EncyclopediaScreen : MonoBehaviour
         string id = info.GetLinkID();
         if (id.StartsWith("kw:"))
         {
-            EncyGloss g = data.Gloss(id.Substring(3));
-            if (g == null) return;
-            ShowKeyword(g.title, Hex(g.color), g.body, LinkRect(text, info));
+            // its glossary meaning, or for a word with none the start of its page; a word that opens a page says so
+            string word = id.Substring(3);
+            EncyGloss g = data.Gloss(word);
+            (string tab, string id)? page = PageOf(word);
+            string hint = page != null && !IsHere(page.Value) ? OpenHint : null;
+            if (g != null) ShowKeyword(g.title, Hex(g.color), g.body, LinkRect(text, info), hint);
+            else if (page != null)
+            {
+                (string title, Color col, string body) = PageTip(page.Value);
+                ShowKeyword(title, col, body, LinkRect(text, info), hint);
+            }
+            else return;
         }
         else if (id.StartsWith("mlb:"))
         {
