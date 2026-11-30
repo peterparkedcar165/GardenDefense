@@ -1494,7 +1494,7 @@ public abstract class Plant : Entity, IAttackable
     }
 
     // one plant type's exp for a won level (Tommy, 2026-11-29, GD - End Screens Prompt): what it earned (base), the Garden
-    // Health bonus (base x the garden's share: +100% at full health, none from 100, -50% under 100) and the Wisdom Leaf
+    // Health bonus (base x the garden's share: +100% at 200 or more, none from 100, -50% under 100) and the Wisdom Leaf
     // bonus (base x every wisdom leaf on its living plants, added together). the Victory screen shows each part
     public class ExpGain
     {
