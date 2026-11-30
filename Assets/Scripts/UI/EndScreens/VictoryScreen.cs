@@ -120,6 +120,9 @@ public class VictoryScreen : MonoBehaviour
     private const float FillAfter = 1150f;
     private const float WisdomAfterFill = 1250f;
     private const float CountIn = 770f, CountLength = 300f;
+    // the exp bars fill at half the speed they did (Tommy, 2026-11-30): the fill lasts this many times as long. the Wisdom
+    // Leaf bonus's short count in keeps its pace
+    private const float FillPace = 2f;
     private const float GrowthAfter = 1150f, UnlocksAfter = 1580f, ButtonsAfterUnlocks = 900f;
     // lost: the progress line pops where the unlocks would, its bar 200 later, filling from 400 later over 1 s; the
     // buttons 300 after it's full (proposals)
@@ -256,7 +259,7 @@ public class VictoryScreen : MonoBehaviour
         }
 
         // the timeline from the columns: the bonuses and the fill, then growth points, unlocks and buttons
-        float longestFill = 1400f;
+        float longestFill = FillPace * 1400f;
         foreach (Column c in columns) longestFill = Mathf.Max(longestFill, c.fillTime);
         fillAt = HealthAt + FillAfter;
         wisdomAt = HealthAt + WisdomAfterFill + longestFill;
@@ -304,8 +307,8 @@ public class VictoryScreen : MonoBehaviour
         Column c = new Column { r = r };
         c.firstGain = Mathf.Max(0, r.baseExp + r.healthBonus);
         // the fill lasts at least 1.4 s, longer for more exp (1500 a second past 2100), 4 s at most (Tommy; rate and cap
-        // are proposals)
-        c.fillTime = Mathf.Clamp(Mathf.Max(1400f, c.firstGain / 1.5f), 1400f, 4000f);
+        // are proposals), and all of it twice as long since 2026-11-30 (FillPace)
+        c.fillTime = FillPace * Mathf.Clamp(Mathf.Max(1400f, c.firstGain / 1.5f), 1400f, 4000f);
 
         RectTransform card = PlantCard(column, r.data);
         TopLeft(card, Mathf.Round((col - 138f) / 2f), 0f, 138f, 176f);
