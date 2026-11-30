@@ -47,9 +47,6 @@ public static class PlantCardLook
 
     public static void InWindow(RectTransform rect) => Span(rect, IconBox);
 
-    // the element icon (ElementBadge, Tommy 2026-11-30): 12 art px in the window's top left corner
-    private static readonly Rect ElementBox = new Rect(17f, 18f, 12f, 12f);
-    public static void InElementCorner(RectTransform rect) => Span(rect, ElementBox);
     public static void InCostSlot(RectTransform rect) => Span(rect, CostBox);
 
     // a padlock (PlantSlotLook.AddPadlock) at its own size, its middle on the window's middle whatever the

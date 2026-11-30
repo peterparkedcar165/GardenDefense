@@ -181,8 +181,6 @@ public static class EndScreenKit
         Stretch(picture.rectTransform);
         if (icon == null) picture.enabled = false;
         else PlantPortraitAnimator.ShowIdle(picture, plant);
-        // the element's icon over the window's corner, not only its colour (ElementBadge)
-        ElementBadge.OnCard(card, plant);
         string name = plant != null ? plant.displayName : "";
         TextMeshProUGUI label = Label(slot, name, 15f, ElementText(element), null, TextAlignmentOptions.Center);
         Stretch(Holder(label));

@@ -57,8 +57,6 @@ public class PlantSlotButton : MonoBehaviour, IPointerEnterHandler, IPointerExit
         if (background != null) background.color = PlantCardLook.Wood(plantData);
         if (frame != null) frame.color = Color.white;
         if (sunCostText != null) sunCostText.text = FertilizerManager.GetPlacementCost(data).ToString();
-        // the element's icon over the window's corner, not only its colour (ElementBadge)
-        ElementBadge.OnCard((RectTransform)transform, plantData);
         shownCost = ShownNothing;
         if (icon != null) iconColor = icon.color;
         if (background != null) backgroundColor = background.color;
