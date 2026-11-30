@@ -58,6 +58,10 @@ public class SceneTransition : MonoBehaviour
         UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(path, new LoadSceneParameters(LoadSceneMode.Single)));
 #endif
 
+    // a fade to black and back with something done while the screen is dark and no scene loaded: a screen opened over
+    // the scene as if it were a scene of its own (the Nursery, Tommy 2026-11-30: "nursery is a whole different scene")
+    public IEnumerator FadeThrough(System.Action whileDark) => FadeAndLoad(whileDark);
+
     // the scene being played again behind the fade (Game Over's Restart), with something done just before it reloads
     public IEnumerator FadeToReload(System.Action beforeLoad) => FadeAndLoad(() => { beforeLoad?.Invoke(); ReloadActiveScene(); });
 

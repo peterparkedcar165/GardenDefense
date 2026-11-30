@@ -38,6 +38,7 @@ public class MenuPanel : MonoBehaviour
     private readonly List<RectTransform> pages = new List<RectTransform>();
     private readonly List<RectTransform> buttons = new List<RectTransform>();
     private TextMeshProUGUI header;
+    private Image veil;
 
     public static GameControlsStyle.ButtonColors Look(Color face, Color shadow) =>
         new GameControlsStyle.ButtonColors(face, Mul(face, 1.12f), Mul(face, 0.88f), Cream, shadow);
@@ -59,7 +60,7 @@ public class MenuPanel : MonoBehaviour
 
     private void Build(RectTransform root, string title, IList<string> tabs)
     {
-        Image veil = Img(root, "Veil", null, Veil);
+        veil = Img(root, "Veil", null, Veil);
         Stretch(veil.rectTransform);
         veil.raycastTarget = true;
         veil.transform.SetAsFirstSibling();
@@ -111,6 +112,19 @@ public class MenuPanel : MonoBehaviour
     }
 
     public RectTransform Page(int tab) => pages[tab];
+
+    // a screen of its own rather than a popup (the Nursery, Tommy 2026-11-30: "nursery is a whole different scene"):
+    // the veil gives way to the Discoveries screen's backdrop (the kit's panel in #26302B), opaque, so nothing of the
+    // menu behind shows
+    public void UseSceneBackdrop()
+    {
+        if (veil == null || !veil.enabled) return;
+        Image backdrop = Img(veil.transform.parent, "Backdrop", InsectShowcaseStyle.Instance.panelBase, Hex("#26302B"), Image.Type.Sliced);
+        Stretch(backdrop.rectTransform);
+        backdrop.raycastTarget = true;
+        backdrop.transform.SetSiblingIndex(veil.transform.GetSiblingIndex());
+        veil.enabled = false;
+    }
 
     public void ShowTab(int tab)
     {

@@ -119,12 +119,13 @@ public class MainMenu : MonoBehaviour
         TryStartTransition("LevelSelector");
     }
 
-    // the Nursery opens over the main menu (Tommy, 2026-11-30, GD - Nursery Prompt); the old Shop scene is no longer
-    // opened from here
+    // the Nursery (Tommy, 2026-11-30, GD - Nursery Prompt) is a scene of its own to the player: the screen fades out
+    // and back in on it, as for the other scenes (Tommy, 2026-11-30), though it's built over the main menu with an
+    // opaque backdrop. the old Shop scene is no longer opened from here
     public void OnShop()
     {
         if (SceneTransition.IsTransitioning) return;
-        NurseryMenu.Open(transform);
+        NurseryMenu.OpenFaded(transform);
     }
 
     public void OnEncyclopedia()

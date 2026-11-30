@@ -48,12 +48,31 @@ public partial class NurseryMenu : MonoBehaviour
         closedFrame = Time.frameCount;
     }
 
+    // the nursery is a scene of its own to the player (Tommy, 2026-11-30): it opens and closes behind the scene fade,
+    // the screen going dark and coming back as when the main menu loads another scene
+    public static void OpenFaded(Transform owner)
+    {
+        if (Save == null || SceneTransition.IsTransitioning) return;
+        SceneTransition fade = FindAnyObjectByType<SceneTransition>();
+        if (fade == null) { Open(owner); return; }
+        fade.StartCoroutine(fade.FadeThrough(() => Open(owner)));
+    }
+
+    private void Leave()
+    {
+        if (SceneTransition.IsTransitioning) return;
+        SceneTransition fade = FindAnyObjectByType<SceneTransition>();
+        if (fade == null) { Close(); return; }
+        fade.StartCoroutine(fade.FadeThrough(Close));
+    }
+
     private static void Build(Transform owner)
     {
         MenuPanel panel = MenuPanel.Create(owner, "Nursery", 100, "Nursery", new[] { "Pots", "Garden", "Tools" });
         instance = panel.gameObject.AddComponent<NurseryMenu>();
         instance.panel = panel;
-        panel.AddButton("Back", YellowFace, MenuPanel.BrownShadow, instance.Close);
+        panel.AddButton("Back", YellowFace, MenuPanel.BrownShadow, instance.Leave);
+        panel.UseSceneBackdrop();
         panel.LayoutButtons();
         instance.BuildWallet();
         instance.BuildPots(panel.Page(0));
@@ -64,7 +83,7 @@ public partial class NurseryMenu : MonoBehaviour
     private void Update()
     {
         UnityEngine.InputSystem.Keyboard kb = UnityEngine.InputSystem.Keyboard.current;
-        if (kb != null && kb.escapeKey.wasPressedThisFrame && !TutorialManager.BlocksEscape) { Close(); return; }
+        if (kb != null && kb.escapeKey.wasPressedThisFrame && !TutorialManager.BlocksEscape) { Leave(); return; }
         // a debug key changing the money or the levels shows at once
         SaveData save = Save;
         if (save != null && (save.currency != shownCurrency || save.highestLevelUnlocked != shownLevel)) Refresh();
