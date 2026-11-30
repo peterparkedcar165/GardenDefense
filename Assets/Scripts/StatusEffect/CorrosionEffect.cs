@@ -11,28 +11,45 @@ using UnityEngine;
 // reset - the old instance's OnExpire reverts its own share, then the new instance's OnApply
 // immediately re-applies the inherited total before continuing to tick from there. tracked as a
 // double (not the armorAdder float directly) so many small fractional ticks over a long duration
-// don't drift/round away, and the exact accumulated amount can always be restored precisely
+// don't drift/round away, and the exact accumulated amount can always be restored precisely.
+//
+// the Wood Ant's spray puts it on plants too (Tommy, 2026-11-30, GD - Wood Ant Prompt): with an initial cut, taken on the
+// first application only (one on top inherits the total and takes no second cut), and its own rate a second. that one is
+// no reaction (no Botanical Alchemy, no Discoveries find); the reaction's keeps its numbers (no initial cut, 1 x (1 +
+// elemental affinity) a second)
 public class CorrosionEffect : StatusEffect
 {
     private const float TickInterval = 1f;
     private float tickTimer;
     private double totalArmorReduction;
     private float cachedelementalAffinity;
+    private readonly float initialReduction;
+    private readonly float fixedRate;
+    private readonly bool reaction;
+    // it took over from one already there (OnReapply): no initial cut again
+    private bool inherited;
 
-    public override bool IsReaction => true;
+    public override bool IsReaction => reaction;
 
-    public CorrosionEffect(Entity target, float duration, int level, Entity source) : base(target, duration, level, source)
+    // ratePerSecond 0 or less: the reaction's rate. reaction false: the Wood Ant's spray
+    public CorrosionEffect(Entity target, float duration, int level, Entity source, float initialReduction = 0f,
+        float ratePerSecond = 0f, bool reaction = true) : base(target, duration, level, source)
     {
         cachedelementalAffinity = source?.elementalAffinity ?? 0f;
         effectType = Type.negative;
-        elementalType = ElementalType.Fire;
+        elementalType = reaction ? ElementalType.Fire : ElementalType.Poison;
+        this.initialReduction = initialReduction;
+        fixedRate = ratePerSecond;
+        this.reaction = reaction;
     }
 
-    private float RatePerSecond => 1f * (1f + cachedelementalAffinity);
+    private float RatePerSecond => fixedRate > 0f ? fixedRate : 1f * (1f + cachedelementalAffinity);
 
     public override string GetName() => "<color=#B22222>Corrosion</color>";
+    // with the armor it has taken so far (Tommy: plants show the current reduction)
     public override string GetDescription() =>
-        $"Reduces Armor by <color=green><b>{RatePerSecond:F1}</b></color> every second.";
+        $"Reduces Armor by <color=green><b>{RatePerSecond:0.#}</b></color> every second." +
+        (totalArmorReduction > 0d ? $" Armor reduced by <color=red><b>{totalArmorReduction:0.#}</b></color> so far." : "");
 
     public override void OnReapply(StatusEffect previous)
     {
@@ -40,6 +57,7 @@ public class CorrosionEffect : StatusEffect
         {
             totalArmorReduction = prev.totalArmorReduction;
             tickTimer = prev.tickTimer;
+            inherited = true;
         }
     }
 
@@ -51,6 +69,10 @@ public class CorrosionEffect : StatusEffect
         // instance's own OnExpire already reverted its share right before this ran
         if (totalArmorReduction != 0d)
             target.armorAdder -= (float)totalArmorReduction;
+
+        if (inherited || initialReduction <= 0f) return;
+        totalArmorReduction += initialReduction;
+        target.armorAdder -= initialReduction;
     }
 
     public override void OnTick(float deltaTime)
@@ -62,8 +84,8 @@ public class CorrosionEffect : StatusEffect
         double increment = RatePerSecond;
         totalArmorReduction += increment;
         target.armorAdder -= (float)increment;
-        // Botanical Alchemy: every armor drop pays the plant that applied it
-        MulchManager.ReactionEvent(this, source, target.transform.position);
+        // Botanical Alchemy: every armor drop pays the plant that applied it (the reaction's only)
+        if (reaction) MulchManager.ReactionEvent(this, source, target.transform.position);
     }
 
     public override void OnExpire()

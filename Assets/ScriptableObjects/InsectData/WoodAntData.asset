@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 47704015bbba4290b9d88fd535dba842, type: 3}
+  m_Name: WoodAntData
+  m_EditorClassIdentifier: Assembly-CSharp::WoodAntData
+  displayName: Wood Ant
+  nameColor: {r: 0.6, g: 0.35, b: 0.75, a: 1}
+  description: "A slow ant that sprays acid from afar, with increased <color=#FF69B4><b>Magic Armor</b></color>,
+    weak to <color=orange><b>Fire</b></color> and <color=#00FFFF><b>Ice</b></color>."
+  sprite: {fileID: 21300000, guid: 629cbf3af8c4498f82f6825134d0f6eb, type: 3}
+  insectPrefab: {fileID: 2279086888993795066, guid: 5f57359772fd400e803f7b306ac85cde, type: 3}
+  widgetHeightOffset: 0
+  baseMaxHealth: 220
+  baseAttackDamage: 30
+  baseMagicPower: 0
+  baseAttackSpeed: 0.4
+  baseAttackRange: 2.5
+  baseMovementSpeed: 0.5
+  baseTargetingRange: 2.5
+  baseArmor: 8
+  baseMagicArmor: 40
+  attackDamageType: 1
+  attackElementalType: 3
+  baseLifesteal: 0
+  basePhysicalDamage: 0
+  baseMagicDamage: 0
+  baseArmorPenFlat: 0
+  baseArmorPenPercent: 0
+  baseMagicPenFlat: 0
+  baseMagicPenPercent: 0
+  startingShield: 0
+  baseTenacity: -0.5
+  baseFireResistance: -0.25
+  baseWaterResistance: 0
+  basePoisonResistance: 0
+  baseIceResistance: -0.25
+  baseGrassResistance: 0
+  baseWindResistance: 0
+  baseDotResistance: 0
+  flatPhysicalDamageReduction: 0
+  threatValue: 1.2
+  threatType: 0
+  carryPriority: 1
+  baseEvasion: 0
+  baseAccuracy: 0
+  baseFlightHeight: 1.5
+  sunDrop: 7
+  sunDropAdder: 0
+  sunDropMultiplier: 0
+  currencyDrop: 4
+  currencyDropAdder: 0
+  currencyDropMultiplier: 0
+  expDrop: 9
+  aggressivity: 1
+  baseLightEmissionRange: 0
+  baseHealingBonus: 0
+  baseHealingReceived: 0
+  hitSound:
+    clips: []
+  projectilePrefab: {fileID: 7388594979766616069, guid: cef43464a6724b9f8cbfe2aaa5a3c496, type: 3}
+  projectileSpeed: 6
+  channelTime: 2.5
+  postFireDelay: 0.35
+  corrosionDuration: 8
+  corrosionInitialArmor: 15
+  corrosionArmorPerSecond: 1
