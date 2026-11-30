@@ -497,53 +497,82 @@ public class VictoryScreen : MonoBehaviour
         return level + Mathf.Clamp01(exp / (float)Mathf.Max(1, PlantLevelCurve.ExpForNextLevel(level)));
     }
 
-    // the bar's fill moves like a spinning wheel (Tommy, 2026-11-30: "only slow down when it's about to finish", "i want the
-    // slow down to be smoother", then "even smoother, and the last 5% should be even slower"): one steady speed for the first
-    // CruiseShare of its time, the same on every level it goes round (it runs on Progress, not on exp), then its speed falls
-    // as (1 minus u) cubed times (1 plus 3u) over the braking's share u: no jolt when the braking starts, and a long slow creep at the end,
-    // the last 5% of the way taking about a third of the fill's time. the share of the way done at a share of the time
-    private const float CruiseShare = 0.4f;
-    // the braking covers this share of the distance a steady speed would over the same time
-    private const float BrakeDistance = 0.4f;
+    // the bar's fill follows Tommy's own speed curve (2026-11-30, drawn and saved on his EXP Bar Curve page,
+    // claude.ai/artifact/AhBwULSm6A2uEwPEAkZFcF): CurveX is a share of the fill's time and CurveY the bar's speed there,
+    // joined by a smooth curve that never overshoots its points (a monotone cubic, as the page draws it). it runs on
+    // Progress, not on exp, so every level it goes round moves the same way, and the Wisdom Leaf top up uses it too. his
+    // curve: fast at the start, slowing all the way to a stop at 94% of the time, then still to the end. to change it, he
+    // edits the page and these points are copied from what it saved
+    private static readonly float[] CurveX = { 0f, 0.94f, 0.95f, 0.96f, 0.97f, 0.98f, 0.99f, 1f };
+    private static readonly float[] CurveY = { 2.6174f, 0f, 0f, 0f, 0f, 0f, 0f, 0f };
+    private const int CurveSteps = 1024;
+    private static float[] fillCurve;
 
-    private static float CruiseSpeed => 1f / (CruiseShare + BrakeDistance * (1f - CruiseShare));
+    // the share of the way done at each step of the time (the speed added up, so the bar always ends full), built once
+    private static float[] FillCurve => fillCurve ??= BuildFillCurve();
 
+    private static float[] BuildFillCurve()
+    {
+        int n = CurveX.Length;
+        double[] slope = new double[n - 1], tangent = new double[n];
+        for (int i = 0; i < n - 1; i++) slope[i] = (CurveY[i + 1] - CurveY[i]) / (double)(CurveX[i + 1] - CurveX[i]);
+        for (int i = 0; i < n; i++)
+            tangent[i] = i == 0 ? slope[0] : i == n - 1 ? slope[n - 2] : slope[i - 1] * slope[i] <= 0 ? 0 : (slope[i - 1] + slope[i]) / 2;
+        // keeps the curve between its points (Fritsch and Carlson)
+        for (int i = 0; i < n - 1; i++)
+        {
+            if (slope[i] == 0) { tangent[i] = 0; tangent[i + 1] = 0; continue; }
+            double a = tangent[i] / slope[i], b = tangent[i + 1] / slope[i], s = a * a + b * b;
+            if (s > 9) { double k = 3 / System.Math.Sqrt(s); tangent[i] = k * a * slope[i]; tangent[i + 1] = k * b * slope[i]; }
+        }
+
+        double Speed(double x)
+        {
+            if (x <= 0) return CurveY[0];
+            if (x >= 1) return CurveY[n - 1];
+            int i = 0;
+            while (i < n - 2 && x > CurveX[i + 1]) i++;
+            double h = CurveX[i + 1] - CurveX[i], t = (x - CurveX[i]) / h, t2 = t * t, t3 = t2 * t;
+            return System.Math.Max(0, (2 * t3 - 3 * t2 + 1) * CurveY[i] + (t3 - 2 * t2 + t) * h * tangent[i]
+                + (3 * t2 - 2 * t3) * CurveY[i + 1] + (t3 - t2) * h * tangent[i + 1]);
+        }
+
+        double[] sums = new double[CurveSteps + 1];
+        double previous = Speed(0), total = 0;
+        for (int k = 1; k <= CurveSteps; k++)
+        {
+            double speed = Speed(k / (double)CurveSteps);
+            total += (previous + speed) / 2 / CurveSteps;
+            sums[k] = total;
+            previous = speed;
+        }
+        float[] table = new float[CurveSteps + 1];
+        for (int k = 0; k <= CurveSteps; k++) table[k] = total > 0 ? (float)(sums[k] / total) : k / (float)CurveSteps;
+        return table;
+    }
+
+    // the share of the way done at a share x of the fill's time
     private static float Cruise(float x)
     {
-        x = Mathf.Clamp01(x);
-        float speed = CruiseSpeed;
-        if (x <= CruiseShare) return speed * x;
-        float braking = 1f - CruiseShare;
-        float u = (x - CruiseShare) / braking;
-        return speed * CruiseShare + speed * braking * Braked(u);
+        float[] table = FillCurve;
+        float k = Mathf.Clamp01(x) * CurveSteps;
+        int i = Mathf.Min(CurveSteps - 1, Mathf.FloorToInt(k));
+        return Mathf.Lerp(table[i], table[i + 1], k - i);
     }
 
-    // the distance covered by a share u of the braking's time, at a steady speed of 1: the integral of (1 minus u) cubed
-    // times (1 plus 3u), BrakeDistance at the end
-    private static float Braked(float u)
-    {
-        float u2 = u * u, u3 = u2 * u;
-        return u - 2f * u3 + 2f * u3 * u - 0.6f * u3 * u2;
-    }
-
-    // Cruise turned round: the share of the time the fill needs to reach a share of the way (the braking part found by
-    // halving, Braked only ever rises)
+    // Cruise turned round: the share of the time the fill needs to reach a share of the way (found by halving, the way
+    // done only ever rises)
     private static float InverseCruise(float y)
     {
         y = Mathf.Clamp01(y);
-        float speed = CruiseSpeed;
-        float cruised = speed * CruiseShare;
-        if (y <= cruised) return y / speed;
-        float braking = 1f - CruiseShare;
-        float target = (y - cruised) / (speed * braking);
         float low = 0f, high = 1f;
         for (int i = 0; i < 30; i++)
         {
             float mid = (low + high) * 0.5f;
-            if (Braked(mid) < target) low = mid;
+            if (Cruise(mid) < y) low = mid;
             else high = mid;
         }
-        return CruiseShare + braking * (low + high) * 0.5f;
+        return high;
     }
 
     // the bar spinning from one place to another (Cruise on Progress): the level and exp it shows at a share x of the time.
