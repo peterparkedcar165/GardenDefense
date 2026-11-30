@@ -1508,6 +1508,19 @@ public class PlantUpgradeUI : EntityInfoPanel
     // the hover tooltip's panel, for a panel shown beside it (the wave preview)
     public RectTransform TooltipRect => tooltipPanel != null ? (RectTransform)tooltipPanel.transform : null;
 
+    // the right panel's frame the info panel sits in (the canvas's UIScreen), for a window placed against it (the Stats
+    // window); the info panel itself when it isn't found
+    public RectTransform RightPanelRect
+    {
+        get
+        {
+            if (panelRect == null) return null;
+            Canvas canvas = panelRect.GetComponentInParent<Canvas>();
+            Transform frame = canvas != null ? canvas.rootCanvas.transform.Find("UIScreen") : null;
+            return frame != null ? (RectTransform)frame : panelRect;
+        }
+    }
+
     public void HideTooltip()
     {
         if (tooltipPanel != null)

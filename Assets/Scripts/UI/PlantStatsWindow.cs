@@ -10,8 +10,9 @@ using static EndScreenKit;
 // a plant's numbers for this level (Tommy, 2026-11-30, GD - Wave Preview and Plant Stats Prompt; which numbers is
 // Claude's proposal): opened by the info panel's Stats button, over the field left of the right panel, kept up to date
 // while it's open. it follows the plant the info panel shows; a plant that died or was uprooted keeps its numbers
-// (PlantStats). the player drags it anywhere by its panel, it stays on the screen and keeps its place until the level
-// ends; the X at its top right or escape closes it (Tommy, 2026-11-30: movable, an X instead of the Close button)
+// (PlantStats). it first opens against the right panel, its bottom on the screen's bottom, just under the Stats button
+// (Tommy, 2026-11-30); the player drags it anywhere by its panel, it stays on the screen and keeps its place until the
+// level ends; the X at its top right or escape closes it (Tommy, 2026-11-30: movable, an X instead of the Close button)
 public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
 {
     private static PlantStatsWindow instance;
@@ -126,6 +127,50 @@ public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
         instance.Line(b, "Reactions started", s => Whole(s.reactionsStarted));
 
         CloseX(win, left + W - CloseInset - CloseSize, top + CloseInset, instance.Close);
+        instance.PlaceAgainstPanel();
+    }
+
+    // the first place (Tommy, 2026-11-30): the window's right edge against the right panel's frame, its bottom on the
+    // screen's bottom, which leaves it just under the info panel's Stats button
+    private void PlaceAgainstPanel()
+    {
+        Canvas.ForceUpdateCanvases();
+        Rect area = ScreenArea();
+        float right = area.xMax - 464f;
+        RectTransform frame = PlantUpgradeUI.instance != null ? PlantUpgradeUI.instance.RightPanelRect : null;
+        if (frame != null)
+        {
+            Vector3[] corners = new Vector3[4];
+            frame.GetWorldCorners(corners);
+            Canvas canvas = frame.GetComponentInParent<Canvas>();
+            Camera cam = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+            right = ToLayout(RectTransformUtility.WorldToScreenPoint(cam, corners[0])).x;
+        }
+        window.anchoredPosition = Clamp(new Vector2(right - (Mathf.Round(Left) + W), Mathf.Round(Top) + H - area.yMax));
+    }
+
+    // a screen point in the window's layout: units from the 1920 by 1080 screen's top left, y down
+    private Vector2 ToLayout(Vector2 screenPoint)
+    {
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(screen, screenPoint, null, out Vector2 local);
+        return new Vector2(local.x + 960f, 540f - local.y);
+    }
+
+    // the whole screen in the layout's units (wider or taller than 1920 by 1080 on other screen shapes)
+    private Rect ScreenArea()
+    {
+        Vector2 a = ToLayout(Vector2.zero), b = ToLayout(new Vector2(Screen.width, Screen.height));
+        return Rect.MinMaxRect(Mathf.Min(a.x, b.x), Mathf.Min(a.y, b.y), Mathf.Max(a.x, b.x), Mathf.Max(a.y, b.y));
+    }
+
+    // an offset that keeps the panel inside the screen
+    private Vector2 Clamp(Vector2 offset)
+    {
+        Rect area = ScreenArea();
+        float left = Mathf.Round(Left), top = Mathf.Round(Top);
+        offset.x = Mathf.Clamp(offset.x, area.xMin - left, area.xMax - left - W);
+        offset.y = Mathf.Clamp(offset.y, top + H - area.yMax, top - area.yMin);
+        return new Vector2(Mathf.Round(offset.x), Mathf.Round(offset.y));
     }
 
     // the X at the top right (Tommy, 2026-11-30): the kit's small square button (the mulch Sell popup's) at 2x in the info
@@ -176,11 +221,7 @@ public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(screen, eventData.position, eventData.pressEventCamera, out Vector2 now)) return;
         Vector2 moved = now - dragFrom;
         dragFrom = now;
-        Vector2 p = window.anchoredPosition + moved;
-        float left = Mathf.Round(Left), top = Mathf.Round(Top);
-        p.x = Mathf.Clamp(p.x, -left, 1920f - left - W);
-        p.y = Mathf.Clamp(p.y, -(1080f - top - H), top);
-        window.anchoredPosition = p;
+        window.anchoredPosition = Clamp(window.anchoredPosition + moved);
     }
 
     private void Update()
