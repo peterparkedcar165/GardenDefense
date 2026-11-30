@@ -249,8 +249,8 @@
     <Compile Include="Library\PackageCache\com.unity.visualscripting@eb6004dcc707\Editor\VisualScripting.Core\Meta\ProjectSettingMetadata.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@eb6004dcc707\Editor\VisualScripting.Core\Descriptors\Description.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@eb6004dcc707\Editor\VisualScripting.Core\Inspection\Primitives\DiscreteNumberInspector.cs" />
-    <Compile Include="Library\PackageCache\com.unity.visualscripting@eb6004dcc707\Editor\VisualScripting.Core\Plugins\PluginUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@eb6004dcc707\Editor\VisualScripting.Core\Context\GraphContext.cs" />
+    <Compile Include="Library\PackageCache\com.unity.visualscripting@eb6004dcc707\Editor\VisualScripting.Core\Plugins\PluginUtility.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@eb6004dcc707\Editor\VisualScripting.Core\Interface\Fonts\FontWeight.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@eb6004dcc707\Editor\VisualScripting.Core\Inspection\Primitives\DecimalInspector.cs" />
     <Compile Include="Library\PackageCache\com.unity.visualscripting@eb6004dcc707\Editor\VisualScripting.Core\Meta\ProxyMetadata.cs" />

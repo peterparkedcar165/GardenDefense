@@ -60,15 +60,17 @@
     <Compile Include="Assets\Scripts\Encyclopedia\PlantsPanelUI.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\TalonFocusEffect.cs" />
     <Compile Include="Assets\Scripts\Mulch\CriticalRotMulchData.cs" />
+    <Compile Include="Assets\Scripts\Audio\ScatteredAmbience.cs" />
     <Compile Include="Assets\Scripts\PlantRegistry.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\CaveSpiderData.cs" />
-    <Compile Include="Assets\Scripts\Audio\ScatteredAmbience.cs" />
     <Compile Include="Assets\Scripts\GridManagers\SnowGridManager.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\GhostShroomlet.cs" />
     <Compile Include="Assets\Scripts\Environment\RaisedGroundTile.cs" />
     <Compile Include="Assets\Scripts\UI\FertilizerFormat.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\TansyGlowEffect.cs" />
     <Compile Include="Assets\Scripts\Skills\PoisonField.cs" />
+    <Compile Include="Assets\Scripts\UI\MenuPanel\ConfirmPopup.cs" />
+    <Compile Include="Assets\Scripts\UI\MenuPanel\LargeTextScaler.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Shooter.cs" />
     <Compile Include="Assets\Scripts\Environment\CliffBuilder.cs" />
     <Compile Include="Assets\Scripts\LoadoutCondition.cs" />
@@ -93,12 +95,16 @@
     <Compile Include="Assets\Scripts\StatusEffect\EngagedEffect.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\DarklingBeetleData.cs" />
     <Compile Include="Assets\Scripts\SkillTree\SkillNodeButton.cs" />
+    <Compile Include="Assets\Scripts\Shop\Pickaxes.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\SnowFlyData.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\FlammableEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\DoTEffect\FrostbiteEffect.cs" />
     <Compile Include="Assets\Scripts\TextIndicators\SkillCooldownIndicator.cs" />
+    <Compile Include="Assets\Scripts\UI\MenuPanel\MenuPanelStyle.cs" />
+    <Compile Include="Assets\Scripts\UI\MenuPanel\GameSettings.cs" />
     <Compile Include="Assets\Scripts\UI\EndScreens\EndScreenKit.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\DrizzleBarrierEffect.cs" />
+    <Compile Include="Assets\Scripts\Entities\Plants\PlantStats.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\MosquitoData.cs" />
     <Compile Include="Assets\Scripts\Tile.cs" />
     <Compile Include="Assets\Scripts\Environment\WaterZone.cs" />
@@ -130,6 +136,7 @@
     <Compile Include="Assets\Scripts\Fertilizer\SeedLoanFertilizerData.cs" />
     <Compile Include="Assets\Scripts\Mulch\FourLeafCloverMulchData.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\SoldierAnt.cs" />
+    <Compile Include="Assets\Scripts\Shop\PotLooks.cs" />
     <Compile Include="Assets\Scripts\Environment\WaterTile.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\HardCC\KnockUpEffect.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\BirdOfParadiseData.cs" />
@@ -143,7 +150,9 @@
     <Compile Include="Assets\Scripts\UI\SpeedButtonRightClick.cs" />
     <Compile Include="Assets\Scripts\Mulch\DroughtMulchEffect.cs" />
     <Compile Include="Assets\Scripts\Mulch\MulchIcon.cs" />
+    <Compile Include="Assets\Scripts\UI\WavePreviewPanel.cs" />
     <Compile Include="Assets\Scripts\Mulch\CriticalRejuvenationMulchData.cs" />
+    <Compile Include="Assets\Scripts\UI\DustPuff.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\PoisonShroomData.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\DuskdarterData.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\BegoniaBlessingEffect.cs" />
@@ -214,6 +223,7 @@
     <Compile Include="Assets\Scripts\UI\ToolButtonTooltip.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\MarketDayFertilizerEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\WorkerAnt.cs" />
+    <Compile Include="Assets\Scripts\UI\MenuPanel\KeyBindings.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\RegenerativeGlowEffect.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\RootCellarFertilizerData.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\GhostBoltProjectile.cs" />
@@ -238,6 +248,7 @@
     <Compile Include="Assets\Scripts\Entities\Projectiles\FloralGlowProjectile.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\PollenHasteEffect.cs" />
     <Compile Include="Assets\Scripts\Mulch\InflammableMulchEffect.cs" />
+    <Compile Include="Assets\Scripts\UI\MenuPanel\MenuWidgets.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\FungalHypnosisEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\ElementalEffects\IcePrimer.cs" />
     <Compile Include="Assets\Scripts\UI\PixelTextEffect.cs" />
@@ -311,8 +322,8 @@
     <Compile Include="Assets\Scripts\Fertilizer\WeatherFertilizerEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WindshearGrassEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\RhodiolaStaffTips.cs" />
-    <Compile Include="Assets\Scripts\UI\TooltipFrameLook.cs" />
     <Compile Include="Assets\Scripts\UI\EndScreens\EndScreenStyle.cs" />
+    <Compile Include="Assets\Scripts\UI\TooltipFrameLook.cs" />
     <Compile Include="Assets\Scripts\Mulch\SolarFlareMulchEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\QueensAuraEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\GhostFungus.cs" />
@@ -355,6 +366,8 @@
     <Compile Include="Assets\Scripts\Mulch\SlowBonusMulchEffect.cs" />
     <Compile Include="Assets\Scripts\PathManager\PathManager.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\ICarrierInsect.cs" />
+    <Compile Include="Assets\Scripts\UI\MenuPanel\MenuPanel.cs" />
+    <Compile Include="Assets\Scripts\UI\MenuPanel\ScreenBrightness.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\BargainSeedsFertilizerEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\BoonOfTheWispEffect.cs" />
     <Compile Include="Assets\Scripts\SkillTree\SkillTreePlantPanel.cs" />
@@ -387,9 +400,9 @@
     <Compile Include="Assets\Scripts\Entities\Insects\Minion.cs" />
     <Compile Include="Assets\Scripts\Mulch\EchoSeedMulchEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\BlossomingEffect.cs" />
+    <Compile Include="Assets\Scripts\UI\EndScreens\EndScreenFit.cs" />
     <Compile Include="Assets\Scripts\Skills\Blizzard.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\SandstormExposedEffect.cs" />
-    <Compile Include="Assets\Scripts\UI\EndScreens\EndScreenFit.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\LeafRangerProjectile.cs" />
     <Compile Include="Assets\Scripts\Entities\FlowerPot.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\PlantAuraBuffEffect.cs" />
@@ -403,6 +416,7 @@
     <Compile Include="Assets\Scripts\Mulch\PlagueBearerMulchEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\AnemoneProjectile.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\Wasp.cs" />
+    <Compile Include="Assets\Scripts\Shop\NurseryMenu.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\BlessingOfTheSunEffect.cs" />
     <Compile Include="Assets\Scripts\Tutorial\TutorialPage.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\HelleboreProjectile.cs" />
@@ -421,6 +435,7 @@
     <Compile Include="Assets\Scripts\Mulch\PathGrowthMulchData.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\AeoniumBloomEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\NeriumOleanderProjectile.cs" />
+    <Compile Include="Assets\Scripts\Shop\NurseryMenu.Tools.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\StartingShieldEffect.cs" />
     <Compile Include="Assets\Scripts\Skills\SoothingRain.cs" />
     <Compile Include="Assets\Scripts\Game\SaveData.cs" />
@@ -429,6 +444,7 @@
     <Compile Include="Assets\Scripts\Tutorial\TutorialContent.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\MonsoonSurgeEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\RejuvenatingBurgeonEffect.cs" />
+    <Compile Include="Assets\Scripts\UI\PickaxeTool.cs" />
     <Compile Include="Assets\Scripts\Audio\SoundEffect.cs" />
     <Compile Include="Assets\Scripts\Encyclopedia\EncyclopediaScreen.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\OleandicCurseEffect.cs" />
@@ -438,6 +454,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\CalendulasEmberEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\TansyProjectile.cs" />
     <Compile Include="Assets\Scripts\Mulch\HealSplashMulchData.cs" />
+    <Compile Include="Assets\Scripts\UI\MenuPanel\SettingsMenu.cs" />
     <Compile Include="Assets\Scripts\Skills\LightFader.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Sunflower.cs" />
     <Compile Include="Assets\Scripts\TextIndicators\DamageIndicator.cs" />
@@ -469,6 +486,7 @@
     <Compile Include="Assets\Scripts\Spawning\Biome.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\SnowBondHasteEffect.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\GlowshroomData.cs" />
+    <Compile Include="Assets\Scripts\UI\MenuPanel\ElementBadge.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\RhodiolaData.cs" />
     <Compile Include="Assets\Scripts\UI\PointerHover.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\GreedyGrowthFertilizerEffect.cs" />
@@ -491,6 +509,7 @@
     <Compile Include="Assets\Scripts\Entities\Plants\PoisonShroom.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\BombardierBeetleProjectile.cs" />
     <Compile Include="Assets\Scripts\UI\PortraitFrameLook.cs" />
+    <Compile Include="Assets\Scripts\Shop\PotBonus.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\JumpingSpiderData.cs" />
     <Compile Include="Assets\Scripts\Mulch\CriticalRotMulchEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\MorningGlory.cs" />
@@ -616,6 +635,7 @@
     <Compile Include="Assets\Scripts\Entities\Plants\Holly.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\WaterlilyData.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Glowshroom.cs" />
+    <Compile Include="Assets\Scripts\UI\PlantStatsWindow.cs" />
     <Compile Include="Assets\Scripts\TextIndicators\StatusIndicator.cs" />
     <Compile Include="Assets\Scripts\DoTAggregator.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\RestrictedStatTypeAttribute.cs" />
@@ -630,6 +650,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />
     <None Include="Assets\Shaders\SpriteSilhouette.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
+    <None Include="Assets\Shaders\ScreenBrightness.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\SDFFunctions.hlsl" />
