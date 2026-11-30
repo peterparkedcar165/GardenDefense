@@ -489,7 +489,7 @@ public class VictoryScreen : MonoBehaviour
     // the bar's fill moves like a spinning wheel (Tommy, 2026-11-30: "only slow down when it's about to finish", "i want the
     // slow down to be smoother", then "even smoother, and the last 5% should be even slower"): one steady speed for the first
     // CruiseShare of its time, the same on every level it goes round (it runs on Progress, not on exp), then its speed falls
-    // as (1 - u)^3 (1 + 3u) over the braking's share u: no jolt when the braking starts, and a long slow creep at the end,
+    // as (1 minus u) cubed times (1 plus 3u) over the braking's share u: no jolt when the braking starts, and a long slow creep at the end,
     // the last 5% of the way taking about a third of the fill's time. the share of the way done at a share of the time
     private const float CruiseShare = 0.4f;
     // the braking covers this share of the distance a steady speed would over the same time
@@ -507,8 +507,8 @@ public class VictoryScreen : MonoBehaviour
         return speed * CruiseShare + speed * braking * Braked(u);
     }
 
-    // the distance covered by a share u of the braking's time, at a steady speed of 1: the integral of (1 - u)^3 (1 + 3u),
-    // BrakeDistance at the end
+    // the distance covered by a share u of the braking's time, at a steady speed of 1: the integral of (1 minus u) cubed
+    // times (1 plus 3u), BrakeDistance at the end
     private static float Braked(float u)
     {
         float u2 = u * u, u3 = u2 * u;
