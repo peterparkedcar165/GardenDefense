@@ -496,6 +496,41 @@ public abstract class Insect : Entity, IAttackable
         return int.MaxValue;
     }
 
+    // an insect on the ground where only the very top of pines covers it (Tile.underTreeTop) is drawn behind the trees,
+    // like a plant standing there (Tommy, 2026-11-30); one flying or carried stays over them. its health bar sorts on its
+    // own and stays over the trees, as a plant's widget does. the tile is looked up again only when it walks onto another
+    private UnityEngine.Rendering.SortingGroup _underTrees;
+    private Vector2Int _coverKey = new Vector2Int(int.MinValue, int.MinValue);
+    private bool _coverUnder;
+
+    private void UpdateTreeCover()
+    {
+        Vector3 at = transform.position;
+        Vector2Int key = new Vector2Int(Mathf.FloorToInt(at.x * 2f), Mathf.FloorToInt(at.y * 2f));
+        if (key != _coverKey)
+        {
+            _coverKey = key;
+            Tile tile = Tile.At(at);
+            _coverUnder = tile != null && tile.underTreeTop;
+        }
+        SortUnderTrees(_coverUnder && !isFlying);
+    }
+
+    private void SortUnderTrees(bool under)
+    {
+        if (_underTrees == null)
+        {
+            if (!under) return;
+            _underTrees = gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>();
+            _underTrees.sortingLayerName = Plant.UnderTreesLayer;
+            _underTrees.sortingOrder = Plant.UnderTreesOrder;
+            _underTrees.enabled = false;
+        }
+        if (_underTrees.enabled == under) return;
+        if (under && healthBarInstance != null) Plant.SortOnItsOwn(healthBarInstance.transform);
+        _underTrees.enabled = under;
+    }
+
     protected override void Update()
     {
         base.Update();
@@ -510,11 +545,13 @@ public abstract class Insect : Entity, IAttackable
             // passenger's own shadow too would just double it up directly underneath
             if (_shadow != null && _shadow.gameObject.activeSelf) _shadow.gameObject.SetActive(false);
             FollowCarrier();
+            SortUnderTrees(false);
         }
         else
         {
             if (_shadow != null && !_shadow.gameObject.activeSelf) _shadow.gameObject.SetActive(true);
             Move();
+            UpdateTreeCover();
             // burrowed: still travels its (tunnel) path, but can't fight or be off-path slowed
             // while underground and undetectable
             if (!isBurrowed)
