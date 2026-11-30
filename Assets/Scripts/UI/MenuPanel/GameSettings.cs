@@ -1,0 +1,81 @@
+using System;
+using UnityEngine;
+
+// the settings menu's own settings beyond the volumes and the indicator numbers (Tommy, 2026-11-30, GD - Settings Menu
+// Prompt), kept in PlayerPrefs. read anywhere; Changed fires after any of them changes. window mode and resolution are
+// not here: Unity keeps those itself between runs
+public static class GameSettings
+{
+    public static event Action Changed;
+
+    // audio
+    public static bool MuteInBackground { get; private set; } = true;
+
+    // display
+    public static bool VSync { get; private set; } = true;
+    public static readonly int[] FrameRates = { 30, 60, 120, 144, -1 };
+    public static readonly string[] FrameRateNames = { "30", "60", "120", "144", "No limit" };
+    public static int FrameRateIndex { get; private set; } = 1;
+    // 0 to 1, 0.5 leaves the screen as it is
+    public static float Brightness { get; private set; } = 0.5f;
+
+    // gameplay
+    public static readonly string[] SpeedNames = { "0.5x", "1x", "2x", "4x" };
+    // into GameManager's speeds (0.5, 1, 2, 4)
+    public static int StartSpeedIndex { get; private set; } = 1;
+    public static bool ConfirmUproot { get; private set; }
+
+    // accessibility
+    public static bool ColourBlind { get; private set; }
+    public static bool HealthMarks { get; private set; } = true;
+    public static bool LargeText { get; private set; }
+    public static bool ReduceFlashing { get; private set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void Load()
+    {
+        MuteInBackground = PlayerPrefs.GetInt("MuteInBackground", 1) == 1;
+        VSync = PlayerPrefs.GetInt("VSync", 1) == 1;
+        FrameRateIndex = Mathf.Clamp(PlayerPrefs.GetInt("FrameRateLimit", 1), 0, FrameRates.Length - 1);
+        Brightness = Mathf.Clamp01(PlayerPrefs.GetFloat("Brightness", 0.5f));
+        StartSpeedIndex = Mathf.Clamp(PlayerPrefs.GetInt("StartingGameSpeed", 1), 0, SpeedNames.Length - 1);
+        ConfirmUproot = PlayerPrefs.GetInt("ConfirmUproot", 0) == 1;
+        ColourBlind = PlayerPrefs.GetInt("ColourBlindColours", 0) == 1;
+        HealthMarks = PlayerPrefs.GetInt("HealthBarMarks", 1) == 1;
+        LargeText = PlayerPrefs.GetInt("LargeText", 0) == 1;
+        ReduceFlashing = PlayerPrefs.GetInt("ReduceFlashing", 0) == 1;
+        ApplyFrameRate();
+        ScreenBrightness.Apply();
+    }
+
+    private static void Save(string key, bool value) { PlayerPrefs.SetInt(key, value ? 1 : 0); PlayerPrefs.Save(); Changed?.Invoke(); }
+    private static void Save(string key, int value) { PlayerPrefs.SetInt(key, value); PlayerPrefs.Save(); Changed?.Invoke(); }
+
+    public static void SetMuteInBackground(bool on) { MuteInBackground = on; Save("MuteInBackground", on); }
+
+    public static void SetVSync(bool on) { VSync = on; ApplyFrameRate(); Save("VSync", on); }
+    public static void SetFrameRate(int index) { FrameRateIndex = index; ApplyFrameRate(); Save("FrameRateLimit", index); }
+
+    public static void SetBrightness(float value)
+    {
+        Brightness = Mathf.Clamp01(value);
+        PlayerPrefs.SetFloat("Brightness", Brightness);
+        ScreenBrightness.Apply();
+        Changed?.Invoke();
+    }
+
+    public static void SetStartSpeed(int index) { StartSpeedIndex = index; Save("StartingGameSpeed", index); }
+    public static void SetConfirmUproot(bool on) { ConfirmUproot = on; Save("ConfirmUproot", on); }
+
+    public static void SetColourBlind(bool on) { ColourBlind = on; Save("ColourBlindColours", on); }
+    public static void SetHealthMarks(bool on) { HealthMarks = on; Save("HealthBarMarks", on); }
+    public static void SetLargeText(bool on) { LargeText = on; Save("LargeText", on); }
+    public static void SetReduceFlashing(bool on) { ReduceFlashing = on; Save("ReduceFlashing", on); }
+
+    // vsync on: one frame a screen refresh and no limit of its own; off: the frame rate limit
+    private static void ApplyFrameRate()
+    {
+        QualitySettings.vSyncCount = VSync ? 1 : 0;
+        Application.targetFrameRate = VSync ? -1 : FrameRates[FrameRateIndex];
+    }
+}

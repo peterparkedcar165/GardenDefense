@@ -1699,7 +1699,13 @@ public abstract class Plant : Entity, IAttackable
         if (SkillTargetingManager.instance.IsTargeting) return;
         if (PlantSelector.instance.uprootMode)
         {
-            Uproot();
+            // the settings' Confirm before uprooting (Tommy, 2026-11-30): asks first when on
+            if (GameSettings.ConfirmUproot)
+            {
+                string name = data != null ? data.displayName : "this plant";
+                ConfirmPopup.Show("Uproot " + name + "?", "Uproot", () => { if (this != null) Uproot(); });
+            }
+            else Uproot();
             return;
         }
         if (data.plantName == "AcornKnight")

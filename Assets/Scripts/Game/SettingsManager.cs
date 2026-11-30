@@ -60,13 +60,20 @@ public class SettingsManager : MonoBehaviour
         bool inSkillTree = sceneName == "SkillTree";
         // a level's end screen has its own buttons (Tommy, 2026-11-29): no settings over it
         bool levelOver = GameManager.instance != null && GameManager.instance.IsLevelOver;
-        if (!skillCancelled && !loadoutOpen && !fertilizerOpen && !mulchOpen && !inEncyclopedia && !inLevelSelector && !inShop && !inSkillTree && !levelOver && !SceneTransition.IsTransitioning && !TutorialManager.BlocksEscape)
+        if (!skillCancelled && !ConfirmPopup.BlocksEscape && !loadoutOpen && !fertilizerOpen && !mulchOpen && !inEncyclopedia && !inLevelSelector && !inShop && !inSkillTree && !levelOver && !SceneTransition.IsTransitioning && !TutorialManager.BlocksEscape)
         {
             bool isOpen = !IsOpen;
             menu.gameObject.SetActive(isOpen);
             if (GameManager.instance != null)
                 GameManager.instance.SetPause(isOpen);
         }
+    }
+
+    // Mute in the background (Tommy, 2026-11-30, on unless turned off): every sound silent while the game's window
+    // doesn't have focus, back with it
+    private void OnApplicationFocus(bool focus)
+    {
+        AudioListener.volume = !focus && GameSettings.MuteInBackground ? 0f : 1f;
     }
 
     public void Open()

@@ -269,7 +269,8 @@ public class GameManager : MonoBehaviour
         playerHealth = playerMaxHealth;
         UpdateSun();
         UpdateHealth();
-        GameHUD.instance?.SetSpeedButton(gameSpeed);
+        // the settings' starting game speed (Tommy, 2026-11-30, GD - Settings Menu Prompt), 1x unless changed
+        SetSpeedIndex(Mathf.Clamp(GameSettings.StartSpeedIndex, 0, speeds.Length - 1));
         PersistentCanvas.instance?.Show();
         PlantBar.instance?.Clear();
         SetPause(true);

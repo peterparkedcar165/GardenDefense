@@ -19,3 +19,4 @@ MonoBehaviour:
   arrowButtonPressed: {fileID: 21300000, guid: 97d40ad7ab784f0281959f43470c0dd3, type: 3}
   glyphLeft: {fileID: 21300000, guid: c435db247b7e42ed932687a121931795, type: 3}
   glyphRight: {fileID: 21300000, guid: b41d99032af1496fb42fdf3ebd3e4e1d, type: 3}
+  brightnessShader: {fileID: 4800000, guid: 04af55c12ac9482cb9a4fb400a7237d8, type: 3}

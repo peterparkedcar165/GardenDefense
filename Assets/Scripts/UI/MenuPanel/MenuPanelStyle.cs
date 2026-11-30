@@ -17,6 +17,8 @@ public class MenuPanelStyle : ScriptableObject
     public Sprite arrowButtonPressed;
     public Sprite glyphLeft;
     public Sprite glyphRight;
+    [Tooltip("Shaders/ScreenBrightness: the Brightness setting's overlay (held here so builds keep it)")]
+    public Shader brightnessShader;
 
     private static MenuPanelStyle _instance;
 
