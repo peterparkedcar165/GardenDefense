@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 01f7466c092f4cc0a962399729c2b700, type: 3}
+  m_Name: Pickaxes
+  m_EditorClassIdentifier: Assembly-CSharp::Pickaxes
+  tiers:
+  - name: Stone Pickaxe
+    usesPerLevel: 1
+    sunPerUse: 100
+    price: 1000
+    sprite: {fileID: 21300000, guid: 3fb7752f4cf84da4bd5551330ee69506, type: 3}
+  - name: Iron Pickaxe
+    usesPerLevel: 2
+    sunPerUse: 75
+    price: 3000
+    sprite: {fileID: 21300000, guid: ab70d929e6894f00ac920c6bcc203c6d, type: 3}
+  - name: Gold Pickaxe
+    usesPerLevel: 3
+    sunPerUse: 50
+    price: 6000
+    sprite: {fileID: 21300000, guid: 596113b8074f4b87808dcf7327c4e157, type: 3}
+  breakable:
+  - boulder_*
+  - Decorations-Sheet_0
+  - caveTileset_56
+  - underwater_2
+  - underwater_3
+  shovel: {fileID: 21300000, guid: becffc39cc9dbe640814952b1ac4830f, type: 3}

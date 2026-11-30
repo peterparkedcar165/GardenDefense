@@ -27,6 +27,10 @@ public class SaveData
     public string waterPotLook = "";
     public int gardenHealthSteps = 0;
 
+    // the pickaxe bought (Tommy, 2026-11-30, GD - Nursery Round 2 Prompt): 0 none, else the Pickaxes tier counted from 1
+    // (1 Stone, 2 Iron, 3 Gold)
+    public int pickaxeTier = 0;
+
     // the Garden Health steps (Tommy, 2026-11-30: 250 is the cap; the step and prices are Claude's placeholders)
     public const int GardenHealthStep = 25;
     public static readonly int[] GardenHealthPrices = { 5000, 10000 };

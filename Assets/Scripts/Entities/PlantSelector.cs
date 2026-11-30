@@ -8,6 +8,8 @@ public class PlantSelector : MonoBehaviour
     public bool flowerPotMode;
     public bool waterPotMode;
     public bool transplantMode;
+    // the pickaxe picked (PickaxeTool, Tommy 2026-11-30): the next click on a rock breaks it
+    public bool pickaxeMode;
     public Plant transplantingPlant;
     public static PlantSelector instance;
 
@@ -30,6 +32,7 @@ public class PlantSelector : MonoBehaviour
         waterPotMode  = false;
         transplantMode = false;
         transplantingPlant = null;
+        pickaxeMode = false;
         uprootMode = newMode;
         CursorManager.instance?.SetMode(newMode ? CursorState.Uproot : CursorState.Default);
     }
@@ -42,6 +45,7 @@ public class PlantSelector : MonoBehaviour
         waterPotMode = false;
         transplantMode = false;
         transplantingPlant = null;
+        pickaxeMode = false;
         flowerPotMode = newMode;
     }
 
@@ -53,7 +57,23 @@ public class PlantSelector : MonoBehaviour
         flowerPotMode = false;
         transplantMode = false;
         transplantingPlant = null;
+        pickaxeMode = false;
         waterPotMode  = newMode;
+    }
+
+    // the pickaxe (Tommy, 2026-11-30, GD - Nursery Round 2 Prompt): picked from its tool box, the next click on a rock
+    // breaks it (PickaxeTool); like the pots' modes, every other mode goes off
+    public void SetPickaxeMode(bool newMode)
+    {
+        if (newMode) SkillTargetingManager.instance?.CancelAll();
+        ClearSelection();
+        uprootMode    = false;
+        flowerPotMode = false;
+        waterPotMode  = false;
+        transplantMode = false;
+        transplantingPlant = null;
+        pickaxeMode = newMode;
+        CursorManager.instance?.SetMode(CursorState.Default);
     }
 
     // Transplant fertilizer: click the button on the selected plant's info panel, then click a valid
@@ -67,6 +87,7 @@ public class PlantSelector : MonoBehaviour
         uprootMode    = false;
         flowerPotMode = false;
         waterPotMode  = false;
+        pickaxeMode = false;
         transplantMode = true;
         transplantingPlant = plant;
         CursorManager.instance?.SetMode(CursorState.Uproot);
@@ -90,6 +111,7 @@ public class PlantSelector : MonoBehaviour
         waterPotMode  = false;
         transplantMode = false;
         transplantingPlant = null;
+        pickaxeMode = false;
         SelectedPlant = plant;
         CursorIcon.instance?.OnSelectionChanged();
         GameManager.instance?.PlaySound(GameManager.instance.plantSelect);
@@ -109,6 +131,7 @@ public class PlantSelector : MonoBehaviour
         waterPotMode  = false;
         transplantMode = false;
         transplantingPlant = null;
+        pickaxeMode = false;
         CursorIcon.instance?.OnSelectionChanged();
     }
 
@@ -134,6 +157,7 @@ public class PlantSelector : MonoBehaviour
             waterPotMode  = false;
             transplantMode = false;
             transplantingPlant = null;
+            pickaxeMode = false;
             CursorManager.instance?.SetMode(CursorState.Default);
         }
 

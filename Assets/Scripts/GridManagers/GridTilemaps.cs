@@ -40,4 +40,71 @@ public static class GridTilemaps
             return;
         }
     }
+
+    public static bool Has(Tilemap map, Vector3Int cell) => map != null && map.HasTile(cell);
+
+    // the level's maps the pickaxe works on (Tommy, 2026-11-30, GD - Nursery Round 2 Prompt), set by the level's grid
+    // manager once its tiles are built: its ground map (cells are found through it, as the manager finds them), the two
+    // obstacle maps a rock sits on, and what a cell is without them (the manager's own order with the rocks left out:
+    // Obstacle while something else still blocks it, a tree or a lamp)
+    private static Tilemap levelGround, levelCollider, levelLowCollider;
+    private static System.Func<Vector3Int, TileType> groundUnder;
+
+    public static void SetLevel(Tilemap groundMap, Tilemap collider, Tilemap lowCollider, System.Func<Vector3Int, TileType> ground)
+    {
+        levelGround = groundMap;
+        levelCollider = collider;
+        levelLowCollider = lowCollider;
+        groundUnder = ground;
+    }
+
+    private static bool CellOf(Tile tile, out Vector3Int cell)
+    {
+        cell = default;
+        Tilemap any = levelGround != null ? levelGround : levelCollider != null ? levelCollider : levelLowCollider;
+        if (tile == null || any == null || groundUnder == null || (levelCollider == null && levelLowCollider == null)) return false;
+        cell = any.WorldToCell(tile.transform.position);
+        return true;
+    }
+
+    // a rock the pickaxe can break: the tile is an obstacle only because of rock or boulder art on Collider or LowCollider
+    // (Pickaxes.breakable), with nothing else there that keeps it one. trees, bushes and the rest stay (Tommy)
+    public static bool IsRock(Tile tile)
+    {
+        if (tile == null || tile.tileType != TileType.Obstacle || !CellOf(tile, out Vector3Int cell)) return false;
+        bool onCollider = Has(levelCollider, cell), onLow = Has(levelLowCollider, cell);
+        if (!onCollider && !onLow) return false;
+        if (onCollider && !Pickaxes.Instance.Breaks(levelCollider.GetSprite(cell))) return false;
+        if (onLow && !Pickaxes.Instance.Breaks(levelLowCollider.GetSprite(cell))) return false;
+        return groundUnder(cell) != TileType.Obstacle;
+    }
+
+    // breaks the rock on a tile (PickaxeTool): its tile comes off its map, its obstacle box goes at once (sight is worked
+    // out again without it and it pushes no insect) and the cell becomes the ground under it, buildable like any other
+    public static bool BreakRock(Tile tile)
+    {
+        if (!IsRock(tile) || !CellOf(tile, out Vector3Int cell)) return false;
+        if (Has(levelCollider, cell)) levelCollider.SetTile(cell, null);
+        if (Has(levelLowCollider, cell)) levelLowCollider.SetTile(cell, null);
+        ObstacleZone zone = tile.GetComponentInChildren<ObstacleZone>();
+        if (zone != null)
+        {
+            zone.gameObject.SetActive(false);
+            Object.Destroy(zone.gameObject);
+        }
+        tile.obstacleBlocksSight = true;
+        TileType ground = groundUnder(cell);
+        tile.tileType = ground;
+        // a rock that sat in a puddle: the tiles round it are next to water now, as the grid managers mark them
+        if (ground == TileType.Water)
+            for (int dx = -1; dx <= 1; dx++)
+                for (int dy = -1; dy <= 1; dy++)
+                {
+                    if (dx == 0 && dy == 0) continue;
+                    Vector3 p = tile.transform.position + new Vector3(dx * Tile.CellSize, dy * Tile.CellSize, 0f);
+                    if (Tile.allTiles.TryGetValue(Tile.TileKey(p), out Tile next) && next != null) next.isWaterAdjacent = true;
+                }
+        LightMask.MarkDirty();
+        return true;
+    }
 }

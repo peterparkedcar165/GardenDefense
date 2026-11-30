@@ -76,6 +76,14 @@ public class UnderwaterGridManager : MonoBehaviour
                 if (hasAirBubble) t.isAirBubble = true;
             }
         }
+
+        // what a cell is once the pickaxe breaks its rock (Tommy, 2026-11-30): the order above without the rocks (a lamp
+        // on LightCollider still blocks it)
+        GridTilemaps.SetLevel(groundTilemap, colliderTilemap, lowColliderTilemap, cell =>
+            GridTilemaps.ForestAt(treesTilemap, colliderTilemap, cell, out _) == GridTilemaps.Forest.Trunk
+                || GridTilemaps.Has(lightColliderTilemap, cell) ? TileType.Obstacle
+            : GridTilemaps.Has(pathTilemap, cell) ? TileType.Path
+            : TileType.Seafloor);
     }
 
     private void SpawnLightTilemapLights()

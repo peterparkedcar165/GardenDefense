@@ -201,6 +201,23 @@ public class CursorIcon : MonoBehaviour
             }
             HideRangePreview();
         }
+        else if (PlantSelector.instance.pickaxeMode)
+        {
+            // the pickaxe (Tommy, 2026-11-30) over a rock it can break, at its own size like the shovel
+            PickaxeTier owned = Pickaxes.Instance.Owned;
+            Sprite pick = owned != null ? owned.sprite : null;
+            Tile tile = Tile.At(worldPosition);
+            if (pick != null && tile != null && GridTilemaps.IsRock(tile))
+            {
+                Show(pick, cam.WorldToScreenPoint(tile.transform.position));
+                MatchSizeToSprite(pick);
+            }
+            else
+            {
+                icon.enabled = false;
+            }
+            HideRangePreview();
+        }
         else
         {
             icon.enabled = false;

@@ -11,6 +11,9 @@ public class PotButtonVisibility : MonoBehaviour
         WaterPotButton  wb = FindAnyObjectByType<WaterPotButton>(FindObjectsInactive.Include);
         if (fb != null) _flowerPotButton = fb.gameObject;
         if (wb != null) _waterPotButton  = wb.gameObject;
+        // the pickaxe's box after the shovel's, when the nursery sold one (Tommy, 2026-11-30, GD - Nursery Round 2 Prompt)
+        Transform row = fb != null ? fb.transform.parent : wb != null ? wb.transform.parent : null;
+        PickaxeTool.AddTo(row != null ? row.Find("UprootButton") : null);
     }
 
     private void Update()

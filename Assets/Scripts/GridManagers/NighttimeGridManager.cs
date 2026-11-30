@@ -77,6 +77,14 @@ public class NighttimeGridManager : MonoBehaviour
             }
         }
 
+        // what a cell is once the pickaxe breaks its rock (Tommy, 2026-11-30): the order above without the rocks
+        GridTilemaps.SetLevel(groundTilemap, colliderTilemap, lowColliderTilemap, cell =>
+            GridTilemaps.ForestAt(treesTilemap, colliderTilemap, cell, out _) == GridTilemaps.Forest.Trunk ? TileType.Obstacle
+            : GridTilemaps.Has(pathTilemap, cell) ? TileType.Path
+            : GridTilemaps.Has(waterTilemap, cell) || GridTilemaps.Has(lowgroundWaterTilemap, cell) ? TileType.Water
+            : GridTilemaps.Has(dirtTilemap, cell) ? TileType.Dirt
+            : TileType.Grass);
+
         // mark tiles adjacent to water
         Vector2Int[] directions = {
             Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right,

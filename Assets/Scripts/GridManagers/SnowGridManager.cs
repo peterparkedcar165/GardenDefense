@@ -90,6 +90,15 @@ public class SnowGridManager : MonoBehaviour
             }
         }
 
+        // what a cell is once the pickaxe breaks its rock (Tommy, 2026-11-30): the order above without the rocks (a lamp
+        // on LightCollider still blocks it)
+        GridTilemaps.SetLevel(groundTilemap, colliderTilemap, lowColliderTilemap, cell =>
+            GridTilemaps.ForestAt(treesTilemap, colliderTilemap, cell, out _) == GridTilemaps.Forest.Trunk
+                || GridTilemaps.Has(lightColliderTilemap, cell) ? TileType.Obstacle
+            : GridTilemaps.Has(pathTilemap, cell) ? TileType.Path
+            : GridTilemaps.Has(waterTilemap, cell) || GridTilemaps.Has(lowgroundWaterTilemap, cell) ? TileType.Water
+            : TileType.Snow);
+
         Vector2Int[] directions = {
             Vector2Int.up, Vector2Int.down, Vector2Int.left, Vector2Int.right,
             new Vector2Int( 1,  1), new Vector2Int(-1,  1),

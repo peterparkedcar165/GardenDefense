@@ -8,10 +8,11 @@ using static EncyclopediaUI;
 using static EndScreenKit;
 
 // the Nursery (Tommy, 2026-11-30, GD - Nursery Prompt), opened over the main menu on the settings menu's panel
-// (MenuPanel): the wallet on the top border right of the title, tabs Pots and Garden, Back under the panel. Pots: each
-// pot's upgrade (today's upgrades and prices) and its 4 looks; Garden: the Garden Health steps. prices and bonuses are
-// Claude's placeholders (PotLooks, SaveData.GardenHealthPrices); Greenhouse, Tools and skins are not built (not decided)
-public class NurseryMenu : MonoBehaviour
+// (MenuPanel): the wallet on the top border right of the title, tabs Pots, Garden and Tools, Back under the panel. Pots:
+// each pot's upgrade (today's upgrades and prices) and its 4 looks; Garden: the Garden Health steps; Tools: the pickaxe
+// tiers (NurseryMenu.Tools.cs, GD - Nursery Round 2 Prompt). prices and bonuses are Claude's placeholders (PotLooks,
+// SaveData.GardenHealthPrices, Pickaxes); the Greenhouse waits (Tommy, 2026-11-30: not yet) and skins aren't built
+public partial class NurseryMenu : MonoBehaviour
 {
     private static NurseryMenu instance;
     private static int closedFrame = -1;
@@ -49,7 +50,7 @@ public class NurseryMenu : MonoBehaviour
 
     private static void Build(Transform owner)
     {
-        MenuPanel panel = MenuPanel.Create(owner, "Nursery", 100, "Nursery", new[] { "Pots", "Garden" });
+        MenuPanel panel = MenuPanel.Create(owner, "Nursery", 100, "Nursery", new[] { "Pots", "Garden", "Tools" });
         instance = panel.gameObject.AddComponent<NurseryMenu>();
         instance.panel = panel;
         panel.AddButton("Back", YellowFace, MenuPanel.BrownShadow, instance.Close);
@@ -57,6 +58,7 @@ public class NurseryMenu : MonoBehaviour
         instance.BuildWallet();
         instance.BuildPots(panel.Page(0));
         instance.BuildGarden(panel.Page(1));
+        instance.BuildTools(panel.Page(ToolsTab));
     }
 
     private void Update()
