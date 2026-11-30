@@ -74,6 +74,8 @@ public class LoadoutSelectionUI : MonoBehaviour
     {
         if (!IsOpen || SceneTransition.IsTransitioning || TutorialManager.BlocksEscape) return;
         if (!UnityEngine.InputSystem.Keyboard.current.escapeKey.wasPressedThisFrame) return;
+        // escape that stops the settings menu waiting for a key (or closes a question) closes nothing else
+        if (KeyBindings.BlocksEscape || ConfirmPopup.BlocksEscape) return;
 
         if (SettingsManager.instance != null && SettingsManager.instance.IsOpen)
             SettingsManager.instance.Close();

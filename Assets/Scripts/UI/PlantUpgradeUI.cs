@@ -282,12 +282,12 @@ public class PlantUpgradeUI : EntityInfoPanel
             RefreshTransplantButton();
             RefreshAutoCastButton();
             RefreshPaths();
-            if (Keyboard.current.qKey.wasPressedThisFrame && selectedPlant.SkillReady)
+            if (KeyBindings.Pressed(KeyAction.CastSkill) && selectedPlant.SkillReady)
             {
                 qHeldFor = selectedPlant;
                 if (skillFeel != null) skillFeel.SetKeyHeld(true);
             }
-            if (qHeldFor != null && !Keyboard.current.qKey.isPressed)
+            if (qHeldFor != null && !KeyBindings.Held(KeyAction.CastSkill))
             {
                 Plant plant = qHeldFor;
                 ReleaseQ();

@@ -60,7 +60,7 @@ public class SettingsManager : MonoBehaviour
         bool inSkillTree = sceneName == "SkillTree";
         // a level's end screen has its own buttons (Tommy, 2026-11-29): no settings over it
         bool levelOver = GameManager.instance != null && GameManager.instance.IsLevelOver;
-        if (!skillCancelled && !ConfirmPopup.BlocksEscape && !loadoutOpen && !fertilizerOpen && !mulchOpen && !inEncyclopedia && !inLevelSelector && !inShop && !inSkillTree && !levelOver && !SceneTransition.IsTransitioning && !TutorialManager.BlocksEscape)
+        if (!skillCancelled && !ConfirmPopup.BlocksEscape && !KeyBindings.BlocksEscape && !loadoutOpen && !fertilizerOpen && !mulchOpen && !inEncyclopedia && !inLevelSelector && !inShop && !inSkillTree && !levelOver && !SceneTransition.IsTransitioning && !TutorialManager.BlocksEscape)
         {
             bool isOpen = !IsOpen;
             menu.gameObject.SetActive(isOpen);

@@ -90,6 +90,17 @@ public class WaveCallBar : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         if (eventData.button == PointerEventData.InputButton.Left) pressed = false;
     }
 
+    // the key does nothing while a menu is over the level
+    private void CallFromKey()
+    {
+        if (SettingsManager.instance != null && SettingsManager.instance.IsOpen) return;
+        if (GameManager.instance == null || GameManager.instance.IsLevelOver) return;
+        ProceduralLevel level = ProceduralLevel.Instance;
+        if (level == null || !level.CallNextWave()) return;
+        if (GameManager.instance.buttonClick != null)
+            GameManager.instance.PlaySound(GameManager.instance.buttonClick);
+    }
+
     // Unity sends the click on release, only when the pointer is still over the bar it pressed
     public void OnPointerClick(PointerEventData eventData)
     {
@@ -192,6 +203,8 @@ public class WaveCallBar : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     private void Update()
     {
         if (hovered) ShowTip();
+        // the Call Next Wave key, not set unless the player sets one (Tommy, 2026-11-30): as a click on the bar
+        if (KeyBindings.Pressed(KeyAction.CallNextWave)) CallFromKey();
         ProceduralLevel level = ProceduralLevel.Instance;
         bool hasNext = level != null && level.HasNextWave;
         bool ready = hasNext && level.CanCallNextWave;

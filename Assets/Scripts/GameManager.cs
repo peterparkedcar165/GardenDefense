@@ -163,12 +163,13 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
         // Space doesn't even press the pause button while a tutorial holds the pause
-        if (Keyboard.current.spaceKey.wasPressedThisFrame && SpaceAllowed && !TutorialBlocksPause)
+        // the start and pause key, Space unless rebound (KeyBindings)
+        if (KeyBindings.Pressed(KeyAction.StartPause) && SpaceAllowed && !TutorialBlocksPause)
         {
             spaceHeld = true;
             GameHUD.instance?.HoldPauseButton(true);
         }
-        if (spaceHeld && Keyboard.current.spaceKey.wasReleasedThisFrame)
+        if (spaceHeld && (KeyBindings.Released(KeyAction.StartPause) || !KeyBindings.Held(KeyAction.StartPause)))
         {
             spaceHeld = false;
             GameHUD.instance?.HoldPauseButton(false);
@@ -179,9 +180,9 @@ public class GameManager : MonoBehaviour
         // pressed while either is held. only the numpad's own keys: the main keyboard's minus and equals stay
         // the save cheats (SaveManager)
         bool speedKeys = IsGameActive && SpaceAllowed;
-        if (speedKeys && Keyboard.current.numpadPlusKey.wasPressedThisFrame) FasterSpeed();
-        if (speedKeys && Keyboard.current.numpadMinusKey.wasPressedThisFrame) SlowerSpeed();
-        bool speedKeyDown = speedKeys && (Keyboard.current.numpadPlusKey.isPressed || Keyboard.current.numpadMinusKey.isPressed);
+        if (speedKeys && KeyBindings.Pressed(KeyAction.Faster)) FasterSpeed();
+        if (speedKeys && KeyBindings.Pressed(KeyAction.Slower)) SlowerSpeed();
+        bool speedKeyDown = speedKeys && (KeyBindings.Held(KeyAction.Faster) || KeyBindings.Held(KeyAction.Slower));
         if (speedKeyDown != speedKeyHeld)
         {
             speedKeyHeld = speedKeyDown;

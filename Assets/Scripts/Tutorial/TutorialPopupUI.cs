@@ -328,7 +328,8 @@ public class TutorialPopupUI : MonoBehaviour, IPointerClickHandler
         TutorialPage page = pages[pageIndex];
         bool waitsForEvent = !string.IsNullOrEmpty(page.waitForEventId);
 
-        if (bodyText != null) bodyText.text = page.text;
+        // a rebound key shows as the player's own (KeyBindings)
+        if (bodyText != null) bodyText.text = KeyBindings.InText(page.text);
 
         // a page waiting on a specific game event doesn't consume clicks: they pass through
         // to whatever's underneath (a plant slot, the confirm button, etc) instead of this popup

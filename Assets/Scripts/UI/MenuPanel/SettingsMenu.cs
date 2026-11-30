@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Controls;
 using TMPro;
 using static EncyclopediaUI;
 using static EndScreenKit;
@@ -46,6 +48,7 @@ public class SettingsMenu : MonoBehaviour
         MenuToggle.Create(c, GameSettings.MuteInBackground, GameSettings.SetMuteInBackground);
 
         BuildDisplay(panel.Page(DisplayTab));
+        BuildControls(panel.Page(ControlsTab));
 
         RectTransform gameplay = panel.Page(GameplayTab);
         MenuPanel.Row(gameplay, "Damage numbers", null, out c);
@@ -144,6 +147,111 @@ public class SettingsMenu : MonoBehaviour
         return Mathf.Max(0, i);
     }
 
+    // controls (Tommy: every binding its own, Title Case): a 2 column grid of 40 tall rows, 5 apart and 12 between the
+    // columns, the general keys in pairs on top, then each plant's Select and Cycle side by side. a key cap clicked reads
+    // Press a key; the next key pressed is the action's (one already used swaps with it), Esc leaves it as it was
+    private static readonly Color NotSetGrey = Hex("#9C9C9C"), Refused = Hex("#FF8A7A");
+    private readonly Dictionary<KeyAction, TextMeshProUGUI> keyCaps = new Dictionary<KeyAction, TextMeshProUGUI>();
+    private KeyAction? listeningFor;
+
+    private void BuildControls(RectTransform page)
+    {
+        RectTransform grid = NewRect("Keys", page);
+        GridLayoutGroup g = grid.gameObject.AddComponent<GridLayoutGroup>();
+        g.cellSize = new Vector2((MenuPanel.PageW - 12f) / 2f, 40f);
+        g.spacing = new Vector2(12f, 5f);
+        g.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
+        g.constraintCount = 2;
+        g.startAxis = GridLayoutGroup.Axis.Horizontal;
+        g.childAlignment = TextAnchor.UpperLeft;
+
+        KeyCell(grid, "Start / Pause", KeyAction.StartPause);
+        KeyCell(grid, "Cast Skill", KeyAction.CastSkill);
+        KeyCell(grid, "Faster", KeyAction.Faster);
+        KeyCell(grid, "Flower Pot", KeyAction.FlowerPot);
+        KeyCell(grid, "Slower", KeyAction.Slower);
+        KeyCell(grid, "Water Pot", KeyAction.WaterPot);
+        KeyCell(grid, "Call Next Wave", KeyAction.CallNextWave);
+        NewRect("Empty", grid);
+        for (int i = 0; i < 8; i++)
+        {
+            KeyCell(grid, "Select Plant " + (i + 1), KeyBindings.Select(i));
+            KeyCell(grid, "Cycle Copies of Plant " + (i + 1), KeyBindings.Cycle(i));
+        }
+
+        Para(page, "Rebinding: click a key, then press the new one. A key that's already used swaps with it. Esc and the mouse buttons can't be changed.",
+            15f, Cream, Ink, 2f);
+        KeyBindings.Changed += RefreshKeyCaps;
+        RefreshKeyCaps();
+    }
+
+    private void KeyCell(RectTransform grid, string label, KeyAction action)
+    {
+        RectTransform cell = EncyclopediaUI.Row(grid, 10f, TextAnchor.MiddleLeft, new RectOffset(12, 12, 0, 0));
+        cell.name = label;
+        MenuPanel.Strip(cell, MenuPanel.RowWood);
+        TextMeshProUGUI words = Label(cell, label, 20f, Cream, null, TextAlignmentOptions.TopLeft);
+        Fill(Holder(words));
+        keyCaps[action] = MenuPanel.Chip(cell, "", Cream, 30f, 8, () => Listen(action));
+    }
+
+    private void Listen(KeyAction action)
+    {
+        listeningFor = action;
+        KeyBindings.StartListening();
+        RefreshKeyCaps();
+    }
+
+    private void StopListening()
+    {
+        if (listeningFor == null) return;
+        listeningFor = null;
+        KeyBindings.StopListening();
+        RefreshKeyCaps();
+    }
+
+    private void RefreshKeyCaps()
+    {
+        foreach (KeyValuePair<KeyAction, TextMeshProUGUI> cap in keyCaps)
+        {
+            if (cap.Value == null) continue;
+            bool waiting = listeningFor == cap.Key;
+            Key key = KeyBindings.Get(cap.Key);
+            SetText(cap.Value, waiting ? "Press a key" : KeyBindings.Name(key));
+            cap.Value.color = waiting ? Gold : key == Key.None ? NotSetGrey : Cream;
+        }
+    }
+
+    // while a key cap waits: the first key pressed is its new one; Esc stops waiting. a key no action may take (the
+    // debug keys, in the editor) says so and keeps it waiting
+    private void UpdateListening()
+    {
+        if (listeningFor == null) return;
+        Keyboard kb = Keyboard.current;
+        if (kb == null) return;
+        foreach (KeyControl k in kb.allKeys)
+        {
+            if (k == null || !k.wasPressedThisFrame) continue;
+            if (k.keyCode == Key.Escape) { StopListening(); return; }
+            if (!KeyBindings.CanBind(k.keyCode))
+            {
+                TextMeshProUGUI cap = keyCaps[listeningFor.Value];
+                SetText(cap, "Debug key");
+                cap.color = Refused;
+                return;
+            }
+            KeyAction action = listeningFor.Value;
+            listeningFor = null;
+            KeyBindings.StopListening();
+            KeyBindings.Set(action, k.keyCode);
+            return;
+        }
+    }
+
+    private void OnDisable() => StopListening();
+
+    private void OnDestroy() => KeyBindings.Changed -= RefreshKeyCaps;
+
     private void SliderRow(RectTransform page, string label, string key, float fallback)
     {
         MenuPanel.Row(page, label, null, out RectTransform c);
@@ -158,7 +266,13 @@ public class SettingsMenu : MonoBehaviour
         if (resolution != null) resolution.Choices(ResolutionNames(), CurrentResolution());
     }
 
-    private void Update() => UpdateButtons();
+    private void Update()
+    {
+        UpdateButtons();
+        UpdateListening();
+        // waiting for a key belongs to the Controls tab
+        if (listeningFor != null && panel.Tab != ControlsTab) StopListening();
+    }
 
     // in a level Resume, with Restart and Main Menu once it has started; elsewhere (the main menu) Back
     private void UpdateButtons()

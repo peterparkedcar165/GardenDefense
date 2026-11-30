@@ -8,8 +8,9 @@ using UnityEngine.EventSystems;
 public class SpeedButtonTooltip : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     private const string Title = "Game Speed";
-    private const string Footer = "<color=grey>[Left click for the next speed]\n[Right click for the one before]\n" +
-        "[Numpad + and Numpad - to speed up and slow down]</color>";
+    // the keys are the player's own (KeyBindings), Num + and Num - unless rebound
+    private static string Footer => "<color=grey>[Left click for the next speed]\n[Right click for the one before]\n" +
+        $"[{KeyBindings.Name(KeyAction.Faster)} and {KeyBindings.Name(KeyAction.Slower)} to speed up and slow down]</color>";
 
     private bool hovered;
     // the list as last made, and the speed it marks

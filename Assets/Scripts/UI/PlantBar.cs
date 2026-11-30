@@ -12,19 +12,9 @@ public class PlantBar : MonoBehaviour
 
     private readonly List<PlantSlotButton> slots = new List<PlantSlotButton>();
 
-    private static readonly Key[] digitKeys = new Key[]
-    {
-        Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4,
-        Key.Digit5, Key.Digit6, Key.Digit7, Key.Digit8,
-    };
-
-    // F1-F8 mirror the toolbar slots, but cycle through already-placed instances of that
-    // slot's plant type instead of picking a seed to place
-    private static readonly Key[] fKeys = new Key[]
-    {
-        Key.F1, Key.F2, Key.F3, Key.F4,
-        Key.F5, Key.F6, Key.F7, Key.F8,
-    };
+    // each slot's Select key (1 to 8 unless rebound) picks its seed; its Cycle key (F1 to F8) goes through the
+    // placed plants of that slot's kind instead (KeyBindings)
+    private const int SlotKeys = 8;
 
     void Awake()
     {
@@ -54,15 +44,15 @@ public class PlantBar : MonoBehaviour
             && !TutorialManager.instance.IsWaitingForEvent(TutorialEvents.PlaceAcornKnightOnDirt)
             && !TutorialManager.instance.IsWaitingForEvent(TutorialEvents.PlaceAcornKnightOnGrass);
 
-        for (int i = 0; i < slots.Count && i < digitKeys.Length && !tutorialActive; i++)
+        for (int i = 0; i < slots.Count && i < SlotKeys && !tutorialActive; i++)
         {
-            if (Keyboard.current[digitKeys[i]].wasPressedThisFrame)
+            if (KeyBindings.Pressed(KeyBindings.Select(i)))
                 slots[i].OnClicked();
         }
 
-        for (int i = 0; i < slots.Count && i < fKeys.Length; i++)
+        for (int i = 0; i < slots.Count && i < SlotKeys; i++)
         {
-            if (Keyboard.current[fKeys[i]].wasPressedThisFrame)
+            if (KeyBindings.Pressed(KeyBindings.Cycle(i)))
                 CyclePlacedPlant(slots[i].Data);
         }
     }

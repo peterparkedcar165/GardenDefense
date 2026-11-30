@@ -49,19 +49,19 @@ public class PauseButtonTooltip : MonoBehaviour, IPointerEnterHandler, IPointerE
             {
                 title = "Start";
                 sections[0] = "Starts the level: wave 1 comes at once.";
-                footer = "<color=grey>[Left click or Space to start]</color>";
+                footer = $"<color=grey>[Left click or {KeyBindings.Name(KeyAction.StartPause)} to start]</color>";
             }
             else if (now.paused)
             {
                 title = "Resume";
                 sections[0] = $"Lets the game run again, at <color=green><b>{now.speed}x</b></color> speed.";
-                footer = "<color=grey>[Left click or Space to resume]</color>";
+                footer = $"<color=grey>[Left click or {KeyBindings.Name(KeyAction.StartPause)} to resume]</color>";
             }
             else
             {
                 title = "Pause";
                 sections[0] = "Stops the game until you resume it.";
-                footer = "<color=grey>[Left click or Space to pause]</color>";
+                footer = $"<color=grey>[Left click or {KeyBindings.Name(KeyAction.StartPause)} to pause]</color>";
             }
         }
         PlantUpgradeUI.instance.ShowSectionedTooltip(title, sections, footer);
