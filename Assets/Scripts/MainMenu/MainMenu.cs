@@ -14,13 +14,18 @@ public class MainMenu : MonoBehaviour
         SkinButtons();
         foreach (Button b in buttons)
             b.interactable = true;
+        // Settings opens the settings menu (Tommy, 2026-11-30, GD - Settings Menu Prompt); its saved click had lost its
+        // target, so it's wired here
+        Transform canvas = MenuCanvas;
+        Transform settings = canvas != null ? canvas.Find("SettingsButton") : null;
+        Button settingsButton = settings != null ? settings.GetComponent<Button>() : null;
+        if (settingsButton != null) settingsButton.onClick.AddListener(() => SettingsManager.instance?.Open());
     }
 
     // the menu's buttons big (Tommy, 2026-11-25): each button becomes a plank button in place
     // (PlankButton.Adopt, so its own onClick wiring stays), Tommy's large leafy button, at 1.5 times its
     // size (1 art px = 3 canvas units), all as wide as the widest (every word fits the art's own 119 px, so
-    // it's drawn exactly as made), Play green, Exit red, the rest yellow; the NOT IMPLEMENTED note sits
-    // beside its button. running it again changes nothing, so the editor's bake and the scene starting agree.
+    // it's drawn exactly as made), Play green, Exit red, the rest yellow. running it again changes nothing, so the editor's bake and the scene starting agree.
     // Tommy, 2026-11-29: Plant Growth only shows once a plant has earned exp, Exit moving up into its place;
     // the shown buttons are one evenly spaced column from Play's place down, every plank's edges on whole art
     // pixels (the planks are an odd number of art px wide and tall, so centred on a whole unit their edges
@@ -88,22 +93,10 @@ public class MainMenu : MonoBehaviour
             r.anchoredPosition = new Vector2(x, firstY - i * pitch);
         }
 
-        // a NOT IMPLEMENTED note goes right of the button it stood beside (Settings). the one beside Discoveries
-        // is hidden: Discoveries works (Tommy, 2026-11-29)
+        // the NOT IMPLEMENTED notes are all hidden: Discoveries works (Tommy, 2026-11-29), and Settings since
+        // 2026-11-30
         foreach (Transform child in canvas)
-        {
-            if (!child.name.StartsWith("NotImplementedText") || !(child is RectTransform note)) continue;
-            var nearest = rows[0];
-            foreach (var row in rows)
-                if (Mathf.Abs(row.y - note.anchoredPosition.y) < Mathf.Abs(nearest.y - note.anchoredPosition.y)) nearest = row;
-            bool beside = nearest.rect.name != "EncyclopediaButton";
-            note.gameObject.SetActive(beside);
-            if (!beside) continue;
-            note.pivot = new Vector2(0f, 0.5f);
-            note.anchoredPosition = new Vector2(x + halfWidth + 24f, nearest.rect.anchoredPosition.y);
-            TMPro.TMP_Text label = note.GetComponent<TMPro.TMP_Text>();
-            if (label != null) label.horizontalAlignment = TMPro.HorizontalAlignmentOptions.Left;
-        }
+            if (child.name.StartsWith("NotImplementedText")) child.gameObject.SetActive(false);
     }
 
     private void DisableAllButtons()

@@ -196,6 +196,13 @@ public class PlankButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         Apply();
     }
 
+    // a new colour set (a menu tab's plank turning green while its tab is open)
+    public void SetColors(GameControlsStyle.ButtonColors buttonColors)
+    {
+        colors = buttonColors;
+        Apply();
+    }
+
     public void SetLabel(string text)
     {
         if (label.text == text) return;

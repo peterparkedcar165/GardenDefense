@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dfedce3cebd9496b87c5dda7dc39207a, type: 3}
+  m_Name: MenuPanelStyle
+  m_EditorClassIdentifier: Assembly-CSharp::MenuPanelStyle
+  border: {fileID: 21300000, guid: 553f28d1c6e94d759c643b25764d96a0, type: 3}
+  fillTile: {fileID: 21300000, guid: 1d735b862cb342aaaf8fdd0bd7a9950f, type: 3}
+  slot: {fileID: 21300000, guid: c36a6312fabf43e6ae74304f7a842d13, type: 3}
+  arrowButton: {fileID: 21300000, guid: 142baa84810747248c2f526de24c8272, type: 3}
+  arrowButtonPressed: {fileID: 21300000, guid: 97d40ad7ab784f0281959f43470c0dd3, type: 3}
+  glyphLeft: {fileID: 21300000, guid: c435db247b7e42ed932687a121931795, type: 3}
+  glyphRight: {fileID: 21300000, guid: b41d99032af1496fb42fdf3ebd3e4e1d, type: 3}

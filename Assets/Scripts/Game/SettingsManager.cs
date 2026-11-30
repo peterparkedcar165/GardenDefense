@@ -1,8 +1,6 @@
 using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
-using TMPro;
 using UnityEngine.InputSystem;
 
 
@@ -11,14 +9,16 @@ public class SettingsManager : MonoBehaviour
     public static SettingsManager instance;
 
     [SerializeField] private AudioMixer audioMixer;
-    [SerializeField] private Slider masterSlider, musicSlider, gameSlider, ambientSlider;
-    [SerializeField] private TMP_Text masterText, musicText, gameText, ambientText;
+    // the old menu (sliders, toggles, Restart and Main Menu) is still in the prefab but stays hidden: the menu is
+    // SettingsMenu since 2026-11-30, built in code on Tommy's menu panel
     [SerializeField] private GameObject settingsPanel;
-    [SerializeField] private GameObject restartButton;
-    [SerializeField] private GameObject mainMenuButton;
-    [SerializeField] private Toggle damageIndicatorsToggle, healingIndicatorsToggle, statusEffectIndicatorsToggle;
 
-    public bool IsOpen => settingsPanel.activeSelf;
+    private SettingsMenu menu;
+
+    public bool IsOpen => menu != null && menu.gameObject.activeSelf;
+
+    // the volumes' PlayerPrefs keys, also the mixer's parameter names
+    public const string MasterKey = "MasterVolume", MusicKey = "MusicVolume", GameKey = "GameVolume", AmbientKey = "AmbientVolume";
 
     // read statically by DamageIndicator/HealIndicator/StatusIndicator.Spawn, so they don't need
     // a SettingsManager reference of their own - default true (indicators on) if no save exists
@@ -32,31 +32,13 @@ public class SettingsManager : MonoBehaviour
         if (instance != null) { Destroy(gameObject); return; }
         instance = this;
         DontDestroyOnLoad(gameObject);
-        Canvas rootCanvas = settingsPanel.GetComponentInParent<Canvas>(true);
-        if (rootCanvas != null) rootCanvas.sortingOrder = 100;
-        // Tommy's pixel kit on the menu's bars, toggles and buttons (SettingsSkin), while it's all still
-        // active so the planks can measure their words
-        foreach (Slider slider in new[] { masterSlider, musicSlider, gameSlider, ambientSlider })
-            SettingsSkin.Slider(slider);
-        foreach (Toggle toggle in new[] { damageIndicatorsToggle, healingIndicatorsToggle, statusEffectIndicatorsToggle })
-            SettingsSkin.Toggle(toggle);
-        SettingsSkin.Plank(restartButton, GameControlsStyle.Instance.speed);
-        SettingsSkin.Plank(mainMenuButton, GameControlsStyle.Instance.speed);
-        // bigger and the same size (Tommy, 2026-11-25): 1.5 times (60 tall, 1 art px = 3 units), as wide
-        // as Main Menu needs; they stand 100 apart, so 40 between them
-        SettingsSkin.SameSize(1.5f, restartButton, mainMenuButton);
-        settingsPanel.SetActive(false);
-        if (restartButton != null) restartButton.SetActive(false);
-        if (mainMenuButton != null) mainMenuButton.SetActive(false);
+        if (settingsPanel != null) settingsPanel.SetActive(false);
+        menu = SettingsMenu.Build(this);
     }
 
     private void Update()
     {
-        if (restartButton != null)
-            restartButton.SetActive(GameManager.instance != null && GameManager.instance.IsGameActive);
-        if (mainMenuButton != null)
-            mainMenuButton.SetActive(GameManager.instance != null && GameManager.instance.IsGameActive);
-
+        if (menu == null) return;
         // everything below only matters on an escape press, so the checks (the scene name ones
         // make a new string each) only run on that frame
         if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
@@ -80,8 +62,8 @@ public class SettingsManager : MonoBehaviour
         bool levelOver = GameManager.instance != null && GameManager.instance.IsLevelOver;
         if (!skillCancelled && !loadoutOpen && !fertilizerOpen && !mulchOpen && !inEncyclopedia && !inLevelSelector && !inShop && !inSkillTree && !levelOver && !SceneTransition.IsTransitioning && !TutorialManager.BlocksEscape)
         {
-            bool isOpen = !settingsPanel.activeSelf;
-            settingsPanel.SetActive(isOpen);
+            bool isOpen = !IsOpen;
+            menu.gameObject.SetActive(isOpen);
             if (GameManager.instance != null)
                 GameManager.instance.SetPause(isOpen);
         }
@@ -89,21 +71,35 @@ public class SettingsManager : MonoBehaviour
 
     public void Open()
     {
-        settingsPanel.SetActive(true);
+        if (menu == null) return;
+        menu.gameObject.SetActive(true);
         if (GameManager.instance != null)
             GameManager.instance.SetPause(true);
     }
 
     public void Close()
     {
-        settingsPanel.SetActive(false);
+        if (menu == null) return;
+        menu.gameObject.SetActive(false);
         // Don't touch pause state here , caller is responsible
         // (e.g. loadout/fertilizer screens manage pause themselves)
     }
+
+    // the menu's Resume: closes it as escape would. over the loadout screen the game stays paused, as the loadout
+    // screen keeps it so itself
+    public void Resume()
+    {
+        Close();
+        bool loadoutOpen = LoadoutSelectionUI.instance != null && LoadoutSelectionUI.instance.IsOpen;
+        bool fertilizerOpen = FertilizerSelectionUI.instance != null && FertilizerSelectionUI.instance.IsOpen;
+        if (!loadoutOpen && !fertilizerOpen && GameManager.instance != null)
+            GameManager.instance.SetPause(false);
+    }
+
     public void Restart()
     {
         Time.timeScale = 1f;
-        settingsPanel.SetActive(false);
+        Close();
         if (GameManager.instance != null)
             GameManager.instance.Restart();
         else
@@ -113,7 +109,7 @@ public class SettingsManager : MonoBehaviour
     public void GoToMainMenu()
     {
         Time.timeScale = 1f;
-        settingsPanel.SetActive(false);
+        Close();
         LoadoutSelectionUI.instance?.Hide();
         FertilizerSelectionUI.instance?.CloseForSceneExit();
         MulchDebugMenu.instance?.CloseForSceneExit();
@@ -126,44 +122,19 @@ public class SettingsManager : MonoBehaviour
 
     private void Start()
     {
-        float master = PlayerPrefs.GetFloat("MasterVolume", 1f);
-        float music = PlayerPrefs.GetFloat("MusicVolume", 0.1f);
-        float game = PlayerPrefs.GetFloat("GameVolume", 1f);
-        float ambient = PlayerPrefs.GetFloat("AmbientVolume", 1f);
+        SetVolume(MasterKey, PlayerPrefs.GetFloat(MasterKey, 1f), false);
+        SetVolume(MusicKey, PlayerPrefs.GetFloat(MusicKey, 0.1f), false);
+        SetVolume(GameKey, PlayerPrefs.GetFloat(GameKey, 1f), false);
+        SetVolume(AmbientKey, PlayerPrefs.GetFloat(AmbientKey, 1f), false);
+    }
 
-        masterSlider.value = master;
-        musicSlider.value = music;
-        gameSlider.value = game;
-        if (ambientSlider != null) ambientSlider.value = ambient;
-
-        ApplyVolume("MasterVolume", master);
-        ApplyVolume("MusicVolume", music);
-        ApplyVolume("GameVolume", game);
-        ApplyVolume("AmbientVolume", ambient);
-
-        masterText.text = $"Master: {Mathf.RoundToInt(master * 100)}%";
-        musicText.text  = $"Music: {Mathf.RoundToInt(music * 100)}%";
-        gameText.text   = $"Game: {Mathf.RoundToInt(game * 100)}%";
-        if (ambientText != null) ambientText.text = $"Ambient: {Mathf.RoundToInt(ambient * 100)}%";
-
-        ShowDamageIndicators      = PlayerPrefs.GetInt("ShowDamageIndicators", 1) == 1;
-        ShowHealingIndicators     = PlayerPrefs.GetInt("ShowHealingIndicators", 1) == 1;
+    // the indicator settings, read before any Start so the menu's toggles show them
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    private static void LoadIndicators()
+    {
+        ShowDamageIndicators       = PlayerPrefs.GetInt("ShowDamageIndicators", 1) == 1;
+        ShowHealingIndicators      = PlayerPrefs.GetInt("ShowHealingIndicators", 1) == 1;
         ShowStatusEffectIndicators = PlayerPrefs.GetInt("ShowStatusEffectIndicators", 1) == 1;
-        if (damageIndicatorsToggle != null)
-        {
-            damageIndicatorsToggle.isOn = ShowDamageIndicators;
-            damageIndicatorsToggle.onValueChanged.AddListener(OnDamageIndicatorsChanged);
-        }
-        if (healingIndicatorsToggle != null)
-        {
-            healingIndicatorsToggle.isOn = ShowHealingIndicators;
-            healingIndicatorsToggle.onValueChanged.AddListener(OnHealingIndicatorsChanged);
-        }
-        if (statusEffectIndicatorsToggle != null)
-        {
-            statusEffectIndicatorsToggle.isOn = ShowStatusEffectIndicators;
-            statusEffectIndicatorsToggle.onValueChanged.AddListener(OnStatusEffectIndicatorsChanged);
-        }
     }
 
     public void OnDamageIndicatorsChanged(bool value)
@@ -184,36 +155,13 @@ public class SettingsManager : MonoBehaviour
         PlayerPrefs.SetInt("ShowStatusEffectIndicators", value ? 1 : 0);
     }
 
-    public void OnMasterChanged(float value)
-    {
-        ApplyVolume("MasterVolume", value);
-        PlayerPrefs.SetFloat("MasterVolume", value);
-        masterText.text = $"Master: {Mathf.RoundToInt(value * 100)}%";
-    }
+    // a volume slider's value (0 to 1) to the mixer and PlayerPrefs; key is both the PlayerPrefs key and the mixer's
+    // parameter
+    public void SetVolume(string key, float value) => SetVolume(key, value, true);
 
-    public void OnMusicChanged(float value)
+    private void SetVolume(string key, float value, bool save)
     {
-        ApplyVolume("MusicVolume", value);
-        PlayerPrefs.SetFloat("MusicVolume", value);
-        musicText.text = $"Music: {Mathf.RoundToInt(value * 100)}%";
-    }
-
-    public void OnGameChanged(float value)
-    {
-        ApplyVolume("GameVolume", value);
-        PlayerPrefs.SetFloat("GameVolume", value);
-        gameText.text = $"Game: {Mathf.RoundToInt(value * 100)}%";
-    }
-
-    public void OnAmbientChanged(float value)
-    {
-        ApplyVolume("AmbientVolume", value);
-        PlayerPrefs.SetFloat("AmbientVolume", value);
-        if (ambientText != null) ambientText.text = $"Ambient: {Mathf.RoundToInt(value * 100)}%";
-    }
-
-    private void ApplyVolume(string parameter, float value)
-    {
-        audioMixer.SetFloat(parameter, Mathf.Log10(Mathf.Max(value, 0.0001f)) * 20f);
+        if (audioMixer != null) audioMixer.SetFloat(key, Mathf.Log10(Mathf.Max(value, 0.0001f)) * 20f);
+        if (save) PlayerPrefs.SetFloat(key, value);
     }
 }
