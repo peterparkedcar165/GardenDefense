@@ -6,9 +6,10 @@ using UnityEngine;
 // the Encyclopedia's contents (Tommy, 2026-11-28: "put in the game whatever is in the mockup at the moment"): the
 // mockup artifact's data, written to Resources/Encyclopedia/EncyclopediaData.json by
 // Tools/EncyclopediaExport/export_mockup.py, every text already TMP rich text with the mockup's stat colours, bold
-// words and glossary links (<link="kw:word">) in it. what is discovered and what is NEW is the mockup's own save
-// (Level 5 just cleared), except plants and insects, which follow the player's save (EncyclopediaScreen.ApplySave,
-// Tommy 2026-11-30)
+// words and glossary links (<link="kw:word">) in it. what is discovered and what is NEW follows the player's save for
+// plants, insects, mulches, fertilizers, elements and reactions (EncyclopediaScreen.ApplySave, Tommy 2026-11-30), with
+// what the mockup lacks made from the game's own data (EncyclopediaFill); the rest is the mockup's own save (Level 5
+// just cleared)
 [Serializable]
 public class EncyEntry
 {
@@ -68,6 +69,8 @@ public class EncyPlant : EncyEntry
     public EncyAbility attack;
     public EncyAbility passive;
     public EncyAbility skill;
+    // its texts were made from the game's (EncyclopediaFill.PlantTexts), once, when its page first opened
+    [NonSerialized] public bool textsMade;
 }
 
 [Serializable]

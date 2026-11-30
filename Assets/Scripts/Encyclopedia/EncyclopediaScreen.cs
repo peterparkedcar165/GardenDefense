@@ -94,6 +94,8 @@ public class EncyclopediaScreen : MonoBehaviour
 
     private EncyclopediaData data;
     private EncyclopediaArt art;
+    // the glossary's words, for the texts made from the game's (EncyclopediaFill.Pass)
+    private Regex keywords;
     private Action exit;
     private readonly Dictionary<string, PlantData> plantData = new Dictionary<string, PlantData>();
     private readonly Dictionary<string, List<EncyEntry>> entries = new Dictionary<string, List<EncyEntry>>();
@@ -148,10 +150,14 @@ public class EncyclopediaScreen : MonoBehaviour
     {
         eventCamera = canvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : canvas.worldCamera;
         art = Resources.Load<EncyclopediaArt>(EncyclopediaArt.ResourcePath);
+        keywords = EncyclopediaFill.Keywords(data);
         PlantRegistry registry = Resources.Load<PlantRegistry>("PlantRegistry");
         if (registry != null && registry.plants != null)
+        {
             foreach (PlantData p in registry.plants)
-                if (p != null) plantData[p.name.EndsWith("Data") ? p.name.Substring(0, p.name.Length - 4) : p.name] = p;
+                if (p != null) plantData[PlantId(p)] = p;
+            EncyclopediaFill.AddPlants(data, registry.plants, PlantId);
+        }
         ApplySave();
         // a white silhouette material the image colour fills: the locked plants and the picked card's gold edge
         Material silhouetteBase = Resources.Load<Material>("UISilhouette");
@@ -228,37 +234,87 @@ public class EncyclopediaScreen : MonoBehaviour
         Go("plants");
     }
 
-    // the player's own save (Tommy, 2026-11-30: "connect it to my real save"): a plant is discovered the moment it's
-    // playable (unlocked by clearing the level before it), an insect once it was met in a level (only the ones the
-    // mockup's data has texts for); each NEW until it's looked at here. the other tabs still show the mockup's own save.
-    // without a save (the scene opened on its own in the editor) the mockup's save shows everywhere
+    private static string PlantId(PlantData p) => p.name.EndsWith("Data") ? p.name.Substring(0, p.name.Length - 4) : p.name;
+
+    // the player's own save (Tommy, 2026-11-30: "connect it to my real save", then "let's make the discoveries fully
+    // functional"): a plant is discovered the moment it's playable (unlocked by clearing the level before it), an insect
+    // once it was met in a level, a mulch or a fertilizer the first time one is got, an element the first time its hit
+    // lands on an insect and a reaction the first time it happens (EncyclopediaFinds); each NEW until it's looked at
+    // here. what the mockup has no entry or text for is made from the game's own data (EncyclopediaFill). the status
+    // effects of reactions and primers not found yet stay hidden with them; the other status effects, tags, weather and
+    // stats still show the mockup's own save. without a save (the scene opened on its own in the editor) the mockup's
+    // save shows everywhere
     private void ApplySave()
     {
         SaveManager manager = SaveManager.instance;
         SaveData save = manager != null ? manager.saveData : null;
-        if (save == null) return;
+        if (save != null)
+            foreach (EncyPlant p in data.plants)
+            {
+                string name = plantData.TryGetValue(p.id, out PlantData pd) ? pd.plantName : p.id;
+                p.locked = save.unlockedPlants == null || !save.unlockedPlants.Contains(name);
+                p.isNew = !p.locked && !manager.HasSeenDiscovery(Key("plants", p.id));
+            }
+        // a playable plant the mockup has nothing for: its card's sun cost and its page's top from its data (its texts
+        // when its page opens, PlantPage)
         foreach (EncyPlant p in data.plants)
-        {
-            string name = plantData.TryGetValue(p.id, out PlantData pd) ? pd.plantName : p.id;
-            p.locked = save.unlockedPlants == null || !save.unlockedPlants.Contains(name);
-            p.isNew = !p.locked && !manager.HasSeenDiscovery(Key("plants", p.id));
-        }
+            if (!p.locked && plantData.TryGetValue(p.id, out PlantData pd)) EncyclopediaFill.PlantBasics(p, pd);
+        if (save == null) return;
+
         HashSet<string> met = new HashSet<string>();
         if (save.seenInsects != null)
             foreach (string insect in save.seenInsects) met.Add(SaveManager.DiscoveryInsectId(insect));
+        EncyclopediaFill.AddInsects(data, art, keywords);
         data.insects.RemoveAll(i => !met.Contains(i.id));
-        foreach (EncyInsect i in data.insects) i.isNew = !manager.HasSeenDiscovery(Key("insects", i.id));
+        foreach (EncyInsect i in data.insects)
+        {
+            i.isNew = !manager.HasSeenDiscovery(Key("insects", i.id));
+            // the level the save met it in, else the first level it's in (an insect met before the save noted it)
+            int level = manager.InsectFirstLevel(i.id + "Data");
+            if (level <= 0 && art != null) level = art.FirstLevel(i.id);
+            if (level > 0) i.seen = "Level " + level;
+        }
+
+        MulchRegistry registry = Resources.Load<MulchRegistry>("MulchRegistry");
+        EncyclopediaFill.AddMulches(data, registry, keywords);
+        EncyclopediaFill.AddFertilizers(data, registry, keywords);
+        bool Found(string t, string id) => manager.HasDiscovered(Key(t, id));
+        data.mulches.RemoveAll(m => !Found("mulches", m.id));
+        data.fertilizers.RemoveAll(f => !Found("fertilizers", f.id));
+        HashSet<string> reactionNames = new HashSet<string>(data.reactions.Select(r => r.name));
+        data.reactions.RemoveAll(r => !Found("elements", r.id));
+        // a reaction that happened finds its elements too
+        data.elements.RemoveAll(e => !Found("elements", e.id) && !data.reactions.Any(r => r.a == e.name || r.b == e.name));
+        data.effects.RemoveAll(fx => fx.type == "Primer"
+            ? !data.elements.Any(e => fx.name.StartsWith(e.name + " ", StringComparison.Ordinal))
+            : reactionNames.Contains(fx.name) && !data.reactions.Any(r => r.name == fx.name));
+        foreach (EncyEntry e in data.mulches) e.isNew = !manager.HasSeenDiscovery(Key("mulches", e.id));
+        foreach (EncyEntry e in data.fertilizers) e.isNew = !manager.HasSeenDiscovery(Key("fertilizers", e.id));
+        foreach (EncyEntry e in data.elements.Concat(data.reactions)) e.isNew = !manager.HasSeenDiscovery(Key("elements", e.id));
     }
 
-    // an entry looked at: its NEW goes; a discovered plant's or a met insect's for good (a locked plant's page doesn't
-    // count, so it's still NEW once unlocked)
+    // the tabs whose NEW is kept in the save once looked at (the others' NEW is the mockup's)
+    private static readonly HashSet<string> SavedTabs = new HashSet<string> { "insects", "mulches", "fertilizers", "elements" };
+
+    // an entry looked at: its NEW goes; a discovered plant's, a met insect's and a found mulch's, fertilizer's, element's
+    // or reaction's for good (a locked plant's page doesn't count, so it's still NEW once unlocked)
     private static void MarkOpened(string t, EncyEntry e)
     {
         if (e == null) return;
         Opened.Add(Key(t, e.id));
-        bool saved = t == "insects" || (t == "plants" && e is EncyPlant plant && !plant.locked);
+        bool saved = SavedTabs.Contains(t) || (t == "plants" && e is EncyPlant plant && !plant.locked);
         if (saved) SaveManager.instance?.MarkDiscoverySeen(Key(t, e.id));
     }
+
+    // the right page of a tab with nothing found yet (the wording is Claude's, proposal)
+    private static string EmptyText(string t) => t switch
+    {
+        "insects" => "Insects show up here once you meet them in a level.",
+        "elements" => "Elements show up here the first time their hit lands on an insect, and reactions the first time they happen.",
+        "mulches" => "Mulches show up here the first time you pick one up.",
+        "fertilizers" => "Fertilizers show up here the first time you pick one before a level.",
+        _ => "Nothing found yet.",
+    };
 
     // a screen shorter or narrower than 1920 by 1080 canvas units shows it all, smaller
     private void Fit()
@@ -636,7 +692,8 @@ public class EncyclopediaScreen : MonoBehaviour
                 Icon(slot, "Sun", Sun, 21f, 21f);
                 Text(slot, p.sun, 20f, Hex("#FFD700"), Hex("#3A2A00"));
             }
-            else if (e is EncyInsect insect) Text(slot, "Lv. " + (insect.seen ?? "").Replace("Level ", ""), 20f, Cream, Hex("#2A1A0E"));
+            else if (e is EncyInsect insect && !string.IsNullOrEmpty(insect.seen))
+                Text(slot, "Lv. " + insect.seen.Replace("Level ", ""), 20f, Cream, Hex("#2A1A0E"));
         }
         else if (t == "elements")
         {
@@ -947,7 +1004,12 @@ public class EncyclopediaScreen : MonoBehaviour
         EncyEntry e = list.Find(x => x.id == pick) ?? (list.Count > 0 ? list[0] : null);
         if (e == null)
         {
-            scrollHint.SetActive(false);
+            // nothing found on this tab yet: no name plate, a line saying how things get here
+            Clear(plateBox);
+            Color wood = Hex(LeftWood);
+            rightWood.color = wood;
+            Desc(detailContent, EmptyText(tab), Mul(wood, 0.3f));
+            ShowPage(y);
             return;
         }
         MarkOpened(tab, e);
@@ -1205,6 +1267,8 @@ public class EncyclopediaScreen : MonoBehaviour
 
     private void PlantPage(EncyPlant e, RectTransform w, Color panel, Color sh)
     {
+        // a plant the mockup has no texts for gets the game's, made the first time its page opens
+        if (plantData.TryGetValue(e.id, out PlantData source)) EncyclopediaFill.PlantTexts(e, source, keywords);
         Top(w, Ecol(e.element), win => Portrait(win, "plants", e.id, 128f, false), row =>
         {
             RectTransform element = Chip(row, panel);
@@ -1241,7 +1305,9 @@ public class EncyclopediaScreen : MonoBehaviour
         RectTransform box = Box(w, panel, new RectOffset(22, 22, 16, 18));
         RectTransform head = Row(box, 14f);
         if (k == "skill") SkillFrame(head, e, panel, locked);
-        string heading = lab + (k == "skill" ? (locked ? ": ?" : ": <color=" + Txt(e.element) + ">" + e.skillName + "</color>") : "");
+        // a skill with no name of its own is just Skill
+        string heading = lab + (k != "skill" ? "" : locked ? ": ?"
+            : string.IsNullOrEmpty(e.skillName) ? "" : ": <color=" + Txt(e.element) + ">" + e.skillName + "</color>");
         Title(head, heading, sh);
         Spacer(box, 0f, 10f);
         Desc(box, body, sh);
@@ -1305,7 +1371,7 @@ public class EncyclopediaScreen : MonoBehaviour
         {
             if (e.flying) ChipText(row, panel, "Flying", Hex("#B2EBF2"), sh);
             ChipText(row, panel, e.aggro, Hex(e.aggro == "Passive" ? "#C9D6C2" : "#FF9C6B"), sh);
-            ChipText(row, panel, "First seen: " + e.seen, Hex("#C9D6C2"), sh);
+            if (!string.IsNullOrEmpty(e.seen)) ChipText(row, panel, "First seen: " + e.seen, Hex("#C9D6C2"), sh);
         }, e.desc, panel, sh);
         string S(int i) => i < e.stats.Count ? e.stats[i] : "?";
         (string, string, string)[] stats =

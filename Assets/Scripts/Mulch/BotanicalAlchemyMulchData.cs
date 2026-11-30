@@ -41,4 +41,6 @@ public class BotanicalAlchemyMulchData : MulchData
                 if (plant != null && plant.elementalType != ElementalType.Neutral) elements.Add(plant.elementalType);
         return elements.Count >= 2;
     }
+
+    public override string UsefulFor => "Plants of two different elements";
 }

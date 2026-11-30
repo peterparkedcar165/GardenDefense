@@ -23,6 +23,8 @@ public class PrimerCooldownMulchData : MulchData
         return elements.Count > 1;
     }
 
+    public override string UsefulFor => "Plants of two different elements";
+
     public override string GetDescription(MulchItem item)
     {
         MulchTier r = item.rarity;

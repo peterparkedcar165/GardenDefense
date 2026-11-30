@@ -14,6 +14,7 @@ public class DroughtMulchData : MulchData
 
     // only drops when something makes sun: a sun producer in the loadout, or sun sap
     public override bool IsUseful(List<PlantData> loadout) => HasSunMaker(loadout);
+    public override string UsefulFor => "A sun producer";
 
     public override MulchEffect CreateEffect(MulchItem item) => new DroughtMulchEffect(this, item);
 

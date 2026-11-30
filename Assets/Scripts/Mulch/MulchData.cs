@@ -61,6 +61,9 @@ public abstract class MulchData : ScriptableObject
     // the condition can't say (a sun producer, a ranged plant)
     public virtual bool IsUseful(List<PlantData> loadout) => true;
 
+    // IsUseful's rule in words, for Discoveries' Conditions to appear (Tommy, 2026-11-30). null when it has none
+    public virtual string UsefulFor => null;
+
     // the full drop check: waves left, the condition and IsUseful
     public bool CanDropFor(int wavesLeft, List<PlantData> loadout) =>
         CanDrop(wavesLeft) && (condition == null || condition.IsEligible(loadout, 0)) && IsUseful(loadout);

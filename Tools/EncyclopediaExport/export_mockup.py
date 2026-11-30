@@ -10,7 +10,11 @@ they are done here, the same way, so the game shows the same text:
   glossary words inside bold text become <link="kw:word"> links, which show the glossary tooltip
 the font has no multiplication sign or minus sign: they become the letter x and a hyphen
 
-usage: python -I export_mockup.py <mockup index.html>"""
+the art asset also holds the first level each insect is in (the LevelData assets' waves and elites), Discoveries' First
+seen for an insect a save met before it noted the level. after levels change, run it with --art to write only that asset
+
+usage: python -I export_mockup.py <mockup index.html>
+       python -I export_mockup.py --art"""
 import html as htmllib
 import json, os, re, sys, glob
 
@@ -143,6 +147,9 @@ def num(v):
 def main():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
+    if sys.argv[1] == '--art':
+        write_art()
+        return
     C = read_mockup_data(sys.argv[1])
     gloss_keys = sorted(C['gloss'], key=len, reverse=True)
     kwre = re.compile(r'\b(' + '|'.join(re.escape(k) for k in gloss_keys) + r")(?![\w'])", re.ASCII)
@@ -225,6 +232,20 @@ def guid_of(path):
     return m.group(1)
 
 
+def first_levels():
+    """the lowest levelNumber whose waves or elites hold each InsectData, by the asset's guid"""
+    first = {}
+    for path in glob.glob(os.path.join(ASSETS, 'ScriptableObjects', 'LevelData', '*.asset')):
+        text = open(path, encoding='utf-8').read()
+        number = re.search(r'^  levelNumber: (\d+)', text, re.M)
+        if not number:
+            continue
+        level = int(number.group(1))
+        for guid in set(re.findall(r'(?:insectData|- data): \{fileID: 11400000, guid: (\w+)', text)):
+            first[guid] = min(first.get(guid, level), level)
+    return first
+
+
 def write_art():
     """the asset that hands the screen the InsectData assets (they are outside Resources) and the sun sprite"""
     script = guid_of(os.path.join(ASSETS, 'Scripts', 'Encyclopedia', 'EncyclopediaArt.cs'))
@@ -235,8 +256,11 @@ def write_art():
              '  m_PrefabAsset: {fileID: 0}', '  m_GameObject: {fileID: 0}', '  m_Enabled: 1', '  m_EditorHideFlags: 0',
              '  m_Script: {fileID: 11500000, guid: ' + script + ', type: 3}', '  m_Name: EncyclopediaArt',
              '  m_EditorClassIdentifier: Assembly-CSharp::EncyclopediaArt', '  insects:']
+    first = first_levels()
     for p in insects:
         lines.append('  - {fileID: 11400000, guid: ' + guid_of(p) + ', type: 2}')
+    lines.append('  firstLevels: ' + (''.join('%08x' % int.from_bytes(first.get(guid_of(p), 0).to_bytes(4, 'little'), 'big')
+                                              for p in insects) if insects else '[]'))
     lines.append('  sun: {fileID: 21300000, guid: ' + sun + ', type: 3}')
     path = os.path.join(OUT_DIR, 'EncyclopediaArt.asset')
     with open(path, 'w', encoding='utf-8', newline='\n') as f:

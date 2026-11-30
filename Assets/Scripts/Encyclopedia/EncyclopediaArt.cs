@@ -9,6 +9,9 @@ using UnityEngine;
 public class EncyclopediaArt : ScriptableObject
 {
     public InsectData[] insects;
+    // the first level each of those insects is in, in the same order, 0 for none (from the LevelData assets' waves and
+    // elites when the exporter last ran): Discoveries' First seen for an insect the save met before it noted the level
+    public int[] firstLevels;
     public Sprite sun;
 
     public const string ResourcePath = "Encyclopedia/EncyclopediaArt";
@@ -20,5 +23,13 @@ public class EncyclopediaArt : ScriptableObject
         foreach (InsectData data in insects)
             if (data != null && data.name == id + "Data") return data;
         return null;
+    }
+
+    public int FirstLevel(string id)
+    {
+        if (insects == null || firstLevels == null || string.IsNullOrEmpty(id)) return 0;
+        for (int i = 0; i < insects.Length && i < firstLevels.Length; i++)
+            if (insects[i] != null && insects[i].name == id + "Data") return firstLevels[i];
+        return 0;
     }
 }

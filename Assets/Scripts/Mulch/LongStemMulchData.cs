@@ -16,6 +16,8 @@ public class LongStemMulchData : MulchData
         return false;
     }
 
+    public override string UsefulFor => "A ranged plant";
+
     public override MulchEffect CreateEffect(MulchItem item) => new LongStemMulchEffect(this, item);
 
     public override string GetDescription(MulchItem item) =>
