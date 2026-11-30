@@ -243,17 +243,17 @@ public partial class NurseryMenu : MonoBehaviour
             ShowPips(pips, level);
             if (locked)
             {
-                SetText(cost, $"Unlocks at Level {SaveData.FlowerPotRequiredHighestLevelUnlocked + 1}");
+                SetText(cost, $"Unlocks At Level {SaveData.FlowerPotRequiredHighestLevelUnlocked + 1}");
                 price.SetWord($"Level {SaveData.FlowerPotRequiredHighestLevelUnlocked + 1}", Muted, false);
             }
             else if (level >= costs.Length)
             {
-                SetText(cost, $"Sun cost per pot: {sun[sun.Length - 1]} (max)");
+                SetText(cost, $"Sun Cost Per Pot: {sun[sun.Length - 1]} (Max)");
                 price.SetWord("MAX", Done, false);
             }
             else
             {
-                SetText(cost, level == 0 ? $"Sun cost per pot: not owned yet → {sun[0]}" : $"Sun cost per pot: {sun[level - 1]} → {sun[level]}");
+                SetText(cost, level == 0 ? $"Sun Cost Per Pot: Not Owned Yet → {sun[0]}" : $"Sun Cost Per Pot: {sun[level - 1]} → {sun[level]}");
                 price.SetPrice(costs[level]);
             }
         });

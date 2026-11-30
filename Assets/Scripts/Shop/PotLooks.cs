@@ -22,19 +22,20 @@ public class PotLook
     [Tooltip("a share: 0.1 = 10%")]
     public float value;
 
-    // the bonus in words, from its own numbers (so the balancing chat can change them)
+    // the bonus in words, from its own numbers (so the balancing chat can change them), every word capitalized (Tommy,
+    // 2026-11-30)
     public string Describe()
     {
         int percent = Mathf.RoundToInt(value * 100f);
         return stat switch
         {
-            PotBonusKind.AttackSpeed => $"+{percent}% attack speed",
-            PotBonusKind.DamageTaken => $"takes {percent}% less damage",
+            PotBonusKind.AttackSpeed => $"+{percent}% Attack Speed",
+            PotBonusKind.DamageTaken => $"Takes {percent}% Less Damage",
             PotBonusKind.Exp => $"+{percent}% EXP",
-            PotBonusKind.SkillCooldown => $"skill cooldowns {percent}% faster",
-            PotBonusKind.HealPerSecond => $"heals {percent}% of its max health every second",
-            PotBonusKind.AttackRange => $"+{percent}% range",
-            _ => "no bonus",
+            PotBonusKind.SkillCooldown => $"Skill Cooldowns {percent}% Faster",
+            PotBonusKind.HealPerSecond => $"Heals {percent}% Of Its Max Health Every Second",
+            PotBonusKind.AttackRange => $"+{percent}% Range",
+            _ => "No Bonus",
         };
     }
 }
