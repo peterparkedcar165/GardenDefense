@@ -97,7 +97,8 @@ public class ProceduralLevel : SpawnManager
         MulchManager.instance?.ResetForLevel();
         Plant.pathLevelCap = config.maxUpgradeLevel;
         StartAmbience();
-        GameManager.instance?.InitiateLevel(config.startSunCount, config.startHealth);
+        // the nursery's Garden Health steps add to the level's own (Tommy, 2026-11-30: +25 a step, 250 the cap)
+        GameManager.instance?.InitiateLevel(config.startSunCount, config.startHealth + SaveData.GardenHealthBonus);
         GameHUD.instance?.SetWaveCount(wave, config.maxWaves);
 
         Debug.Log($"[Tutorial] ProceduralLevel.Start - levelNumber={config.levelNumber}, TutorialManager.instance={(TutorialManager.instance != null ? "OK" : "NULL")}");

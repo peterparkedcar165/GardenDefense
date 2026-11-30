@@ -20,6 +20,19 @@ public class SaveData
     public int flowerPotLevel = 0;
     public int waterPotLevel  = 0;
 
+    // the nursery (Tommy, 2026-11-30, GD - Nursery Prompt): the pot looks bought (PotLooks ids; the free Terracotta isn't
+    // listed), the one worn by each kind of pot (empty = Terracotta), and the Garden Health steps bought (+25 each)
+    public List<string> ownedPotLooks = new List<string>();
+    public string flowerPotLook = "";
+    public string waterPotLook = "";
+    public int gardenHealthSteps = 0;
+
+    // the Garden Health steps (Tommy, 2026-11-30: 250 is the cap; the step and prices are Claude's placeholders)
+    public const int GardenHealthStep = 25;
+    public static readonly int[] GardenHealthPrices = { 5000, 10000 };
+    public static int GardenHealthBonus =>
+        SaveManager.instance != null ? Mathf.Clamp(SaveManager.instance.saveData.gardenHealthSteps, 0, GardenHealthPrices.Length) * GardenHealthStep : 0;
+
     // Level 11 unlocked == highestLevelUnlocked >= 10 (same off-by-one convention as
     // LevelSelector/MaxLoadoutSize above)
     public const int FlowerPotRequiredHighestLevelUnlocked = 10;

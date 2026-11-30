@@ -263,6 +263,8 @@ public class Tile : MonoBehaviour
                 GameObject potObj = Instantiate(selector.flowerPotPrefab, transform.position, Quaternion.identity);
                 flowerPot = potObj.GetComponent<FlowerPot>();
                 flowerPot.originalTileType = tileType;
+                // the pot look bought in the nursery: its sprite, and its bonus for the plant in it (Tommy, 2026-11-30)
+                PotBonus.Dress(potObj, this, PotKind.FlowerPot);
                 // under tree tops it's drawn behind the trees, under the plant it will hold
                 if (underTreeTop) Plant.SortBehindTrees(potObj, Plant.UnderTreesOrder - 1);
                 tileType = TileType.Potted;
@@ -280,6 +282,7 @@ public class Tile : MonoBehaviour
                 GameObject potObj = Instantiate(selector.waterPotPrefab, transform.position, Quaternion.identity);
                 waterPot = potObj.GetComponent<WaterPot>();
                 waterPot.originalTileType = tileType;
+                PotBonus.Dress(potObj, this, PotKind.WaterPot);
                 if (underTreeTop) Plant.SortBehindTrees(potObj, Plant.UnderTreesOrder - 1);
                 tileType = TileType.WaterPotted;
                 selector.waterPotMode = false;

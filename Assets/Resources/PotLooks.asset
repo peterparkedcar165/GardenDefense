@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61c1e1fcb88d4d3cb53020ae6c7e3fe0, type: 3}
+  m_Name: PotLooks
+  m_EditorClassIdentifier: Assembly-CSharp::PotLooks
+  looks:
+  - id: flower_terracotta
+    pot: 0
+    name: Terracotta
+    sprite: {fileID: 21300000, guid: 334737845a35def4fb4929a6b49a4d53, type: 3}
+    price: 0
+    stat: 0
+    value: 0
+  - id: flower_glazed
+    pot: 0
+    name: Glazed
+    sprite: {fileID: 21300000, guid: 314c01306459497b89b05df934c2c3f1, type: 3}
+    price: 2000
+    stat: 1
+    value: 0.1
+  - id: flower_stone
+    pot: 0
+    name: Stone
+    sprite: {fileID: 21300000, guid: a2c4ac75bddb4d57a3c0a57c41488b92, type: 3}
+    price: 2000
+    stat: 2
+    value: 0.15
+  - id: flower_gilded
+    pot: 0
+    name: Gilded
+    sprite: {fileID: 21300000, guid: c9237b30c75442d2ac2e9ccbb4815a51, type: 3}
+    price: 4000
+    stat: 3
+    value: 0.15
+  - id: water_terracotta
+    pot: 1
+    name: Terracotta
+    sprite: {fileID: 21300000, guid: 7cb93a1c4eb5b2343a683bb461cdf321, type: 3}
+    price: 0
+    stat: 0
+    value: 0
+  - id: water_reed
+    pot: 1
+    name: Reed
+    sprite: {fileID: 21300000, guid: fcd0dad003ec43f9940d0664a55aae26, type: 3}
+    price: 2000
+    stat: 4
+    value: 0.1
+  - id: water_coral
+    pot: 1
+    name: Coral
+    sprite: {fileID: 21300000, guid: 49fb156d5371445c8a931eaa55bc16e8, type: 3}
+    price: 2000
+    stat: 5
+    value: 0.01
+  - id: water_moon
+    pot: 1
+    name: Moon
+    sprite: {fileID: 21300000, guid: 2a7c76704b8b43b2a0a94aac29abf4dd, type: 3}
+    price: 4000
+    stat: 6
+    value: 0.1
