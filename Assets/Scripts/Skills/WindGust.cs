@@ -95,7 +95,7 @@ public class WindGust : MonoBehaviour
             hitPlants.Add(plant);
             plant.ApplyEffect(new PollenHasteEffect(plant, hasteDuration, source, hasteBonus));
             if (cooldownRefundPercent > 0f)
-                plant.ReduceSkillCooldown(plant.skillCooldown * cooldownRefundPercent);
+                plant.ReduceSkillCooldown(plant.skillCooldown * cooldownRefundPercent, source);
         }
 
         if (blocked || distanceTraveled >= maxDistance)

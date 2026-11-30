@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // kill participation: the same list exp is shared by (Insect.attackerSet: every plant that hit it,
-// plus plants buffing or recently healing them)
+// plus plants buffing them, or healing them or cutting their skill cooldown in the last few seconds)
 public class CompostTeaMulchEffect : MulchEffect
 {
     private readonly CompostTeaMulchData typedData;

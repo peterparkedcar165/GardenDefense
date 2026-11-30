@@ -554,8 +554,6 @@ public abstract class Entity : MonoBehaviour
         if (health <= 0 && !_deathStarted)
         {
             _deathStarted = true;
-            // no plant landed it: every plant that took part gets an assist (PlantStats)
-            PlantStats.InsectKilled(this, null);
             OnEntityKilled?.Invoke(evtData);
             Kill();
         }
@@ -881,7 +879,6 @@ public abstract class Entity : MonoBehaviour
         // the Stats window (PlantStats): only the health actually removed counts, overkill counts nothing
         float removed = healthBefore - health;
         if (source is Plant dealer && dealer.Stats != null) dealer.Stats.Dealt(removed, damageTag, isCrit);
-        if (removed > 0f) PlantStats.Contributed(this, source);
         if (this is Plant hurt && hurt.Stats != null) hurt.Stats.Took(removed, damageType);
         RefreshCombatState();
         source.RefreshCombatState();
@@ -920,8 +917,6 @@ public abstract class Entity : MonoBehaviour
         if (health <= 0 && !_deathStarted)
         {
             _deathStarted = true;
-            // the kill to the plant that landed it, an assist to every other plant that took part (PlantStats)
-            PlantStats.InsectKilled(this, source);
             OnEntityKilled?.Invoke(evtData);
             Kill(source);
         }
@@ -1808,14 +1803,12 @@ public abstract class Entity : MonoBehaviour
         if (this is Insect) EncyclopediaFinds.EffectApplied(effect);
         // Botanical Alchemy: an elemental reaction landing pays the plant that set it off
         if (effect.IsReaction) MulchManager.ReactionEvent(effect, effect.source, transform.position);
-        // the Stats window (PlantStats): reactions set off, primers put on insects, a plant's effect on an insect taking
-        // part in its kill
+        // the Stats window (PlantStats): reactions set off, primers put on insects
         if (effect.source is Plant giver && giver.Stats != null)
         {
             if (effect.IsReaction) giver.Stats.reactionsStarted++;
             if (effect is ElementalDebuff && this is Insect) giver.Stats.primersApplied++;
         }
-        PlantStats.Contributed(this, effect.source);
         if (effect is ShieldEffect) UpdateHealthBar();
         OnEffectApplied?.Invoke(effect);
         if (effect is ShieldEffect acquiredShield)

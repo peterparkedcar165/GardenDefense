@@ -175,7 +175,6 @@ public abstract class Insect : Entity, IAttackable
     // spawned by its wave's elite group (ProceduralLevel)
     [System.NonSerialized] public bool isElite;
     // the plants that hurt it or put an effect on it, each an assist when it dies to another (PlantStats)
-    [System.NonSerialized] public System.Collections.Generic.HashSet<PlantStats> contributors;
     public int Wave => spawnWave > 0 ? spawnWave : (GameManager.instance != null ? GameManager.instance.currentWave : 0);
     public bool movingBackward = false;                 // friendlies that retreat to find a fight
     protected virtual bool ChasesTarget => true;        // false = hold position, let the target come
@@ -1180,7 +1179,7 @@ public abstract class Insect : Entity, IAttackable
     {
         if (team == Team.Friendly) return;
         if (source is Plant p) RegisterAttacker(p);
-        DistributeExp();
+        GrantKillParticipation(source);
         RaiseEntityDied(new EntityEventData { target = this, source = source, position = transform.position });
         MulchManager.instance?.NotifyInsectDied(this, source);
         GameManager.instance?.AddSun(SunReward(source));
@@ -1412,7 +1411,7 @@ public abstract class Insect : Entity, IAttackable
         RaiseEntityDied(new EntityEventData { target = this, source = source, position = transform.position });
         MulchManager.instance?.NotifyInsectDied(this, source);
         if (PlantUpgradeUI.instance?.GetSelectedInsect() == this) PlantUpgradeUI.instance.HidePanel();
-        DistributeExp();
+        GrantKillParticipation(source);
         gameManager.AddSun(SunReward(source));
         if (SaveManager.instance != null) SaveManager.instance.saveData.currency += CurrencyReward(source);
         allInsects.Remove(this);
@@ -1430,7 +1429,7 @@ public abstract class Insect : Entity, IAttackable
         RaiseEntityDied(new EntityEventData { target = this, position = transform.position });
         MulchManager.instance?.NotifyInsectDied(this, null);
         if (PlantUpgradeUI.instance?.GetSelectedInsect() == this) PlantUpgradeUI.instance.HidePanel();
-        DistributeExp();
+        GrantKillParticipation(null);
         gameManager.AddSun(SunReward(null));
         if (SaveManager.instance != null) SaveManager.instance.saveData.currency += CurrencyReward(null);
         allInsects.Remove(this);
@@ -1492,8 +1491,11 @@ public abstract class Insect : Entity, IAttackable
     }
 
 
-    // EXP MANAGING
-    
+    // KILL PARTICIPATION
+
+    // every plant that takes part in this insect's kill: each one that hit it or put a debuff on it, and the
+    // plants supporting them at that moment. its death shares the exp among them, Compost Tea heals a plant on
+    // it, and the Stats window counts the kill and the assists from it (GrantKillParticipation)
     public HashSet<Plant> attackerSet = new HashSet<Plant>();
 
     public void RegisterAttacker(Plant source)
@@ -1501,15 +1503,19 @@ public abstract class Insect : Entity, IAttackable
         if (source == null) return;
         attackerSet.Add(source); // if source already exists, the hashset automatically ignores it
 
-        // a plant currently buffing/shielding the attacker, or one that healed it within the last
-        // few seconds (Plant.HealAssistWindow), is credited as an assist too - see
-        // Plant.BuffSupporters/RecentHealers. unlike the attacker itself, this credit is
-        // conditional: it only fires while the buff is still up / the heal window hasn't closed
+        // a plant currently buffing/shielding the attacker, or one that healed it or cut its skill
+        // cooldown within the last few seconds (Plant.SupportAssistWindow), is credited as an assist
+        // too - see Plant.AddAssistersTo. unlike the attacker itself, this credit is conditional:
+        // it only fires while the buff is still up / the window hasn't closed
         source.AddAssistersTo(attackerSet);
     }
 
-    private void DistributeExp()
+    // the insect died or was turned: every plant on its kill participation list shares its exp, and the Stats window
+    // gives the kill to the plant that landed it (killer) and an assist to every other one on the list (Tommy,
+    // 2026-11-30: the Stats window's kill participation is this list, support included)
+    private void GrantKillParticipation(Entity killer)
     {
+        PlantStats.InsectKilled(attackerSet, killer as Plant);
         int attackerCount = attackerSet.Count;
         if (attackerCount == 0) return;
 

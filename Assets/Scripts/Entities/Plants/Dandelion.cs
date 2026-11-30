@@ -154,7 +154,8 @@ public class Dandelion : Shooter
             if (plant == null || !plant.IsAlive || plant == this) continue;
             if (Vector2.Distance(transform.position, plant.transform.position) > attackRange) continue;
             bool willReduce = plant.skillCooldownTimer > 0f;
-            plant.ReduceSkillCooldown(PassiveTickReduction);
+            // her cut makes her take part in that plant's kills for a while (Plant.AddAssistersTo)
+            plant.ReduceSkillCooldown(PassiveTickReduction, this);
             if (willReduce && windfall)
                 plant.ApplyEffect(new PollenHasteEffect(plant, WindfallHasteDuration, this, HasteBonus));
         }

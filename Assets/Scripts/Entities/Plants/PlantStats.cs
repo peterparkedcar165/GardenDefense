@@ -67,23 +67,18 @@ public class PlantStats
         else otherTaken += removed;
     }
 
-    // a plant hurt an insect or put an effect on it: it takes part in its kill (an assist, unless it lands the kill)
-    public static void Contributed(Entity target, Entity source)
+    // an insect died or was turned (Insect.GrantKillParticipation): the plant that landed it gets the kill, every other
+    // plant on its kill participation list (Insect.attackerSet, the same list its exp is shared by and Compost Tea reads:
+    // the plants that hit it or debuffed it and the plants supporting them, Plant.AddAssistersTo) an assist. no plant
+    // landed it: every one on the list gets an assist
+    public static void InsectKilled(HashSet<Plant> participants, Plant killer)
     {
-        if (!(target is Insect insect) || !(source is Plant plant) || plant.Stats == null) return;
-        if (insect.contributors == null) insect.contributors = new HashSet<PlantStats>();
-        insect.contributors.Add(plant.Stats);
-    }
-
-    // an insect died: its killer (when a plant) gets the kill, every other plant that took part an assist
-    public static void InsectKilled(Entity killed, Entity killer)
-    {
-        if (!(killed is Insect insect)) return;
-        PlantStats byKiller = killer is Plant plant ? plant.Stats : null;
+        PlantStats byKiller = !ReferenceEquals(killer, null) ? killer.Stats : null;
         if (byKiller != null) byKiller.kills++;
-        if (insect.contributors == null) return;
-        foreach (PlantStats helper in insect.contributors)
-            if (helper != byKiller) helper.assists++;
-        insect.contributors.Clear();
+        foreach (Plant plant in participants)
+        {
+            if (ReferenceEquals(plant, null) || plant.Stats == null || plant.Stats == byKiller) continue;
+            plant.Stats.assists++;
+        }
     }
 }

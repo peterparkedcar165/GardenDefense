@@ -627,11 +627,18 @@ public abstract class Plant : Entity, IAttackable
     // its normal per-frame tick (Dandelion's passive pulse and skill, the Symbiosis/Wither family
     // passive, Hellebore/Cattail/Sunflower/BogIris's Tidal Surge, etc.) - centralizes the floor-at-
     // zero clamp and shows the shared wind-colored "-N" indicator so every source reads the same
-    public void ReduceSkillCooldown(float amount)
+    // by: the other plant cutting it (Dandelion's pulse and her skill's refund), which then takes part in this one's
+    // kills for a while, like a heal (Tommy, 2026-11-30; AddAssistersTo)
+    public void ReduceSkillCooldown(float amount, Plant by = null)
     {
         if (amount <= 0f || skillCooldownTimer <= 0f) return;
         skillCooldownTimer = Mathf.Max(0f, skillCooldownTimer - amount);
         SkillCooldownIndicator.Spawn(transform.position + Vector3.up * 0.25f, amount);
+        if (by != null && by != this)
+        {
+            recentCooldownHelp.RemoveAll(h => Time.time - h.time > SupportAssistWindow);
+            recentCooldownHelp.Add(new HealRecord { healer = by, time = Time.time });
+        }
     }
 
 
@@ -1914,14 +1921,18 @@ public abstract class Plant : Entity, IAttackable
     public bool IsAlive => health > 0;
     public Vector3 Position => transform.position;
 
-    // skill-tree assist credit for buffs/shields/heals, pulled in by Insect.RegisterAttacker
-    // whenever this plant lands an attack or debuff. buffs/shields are NOT stored here at all -
-    // they only count if still active at the moment of attack, so they're checked live against
-    // activeEffects (see BuffSupporters below). heals are different: the heal itself is instant,
-    // so instead we remember who healed us and for how long the assist window stays open
-    private const float HealAssistWindow = 8f;
+    // kill participation for the plants supporting this one (Insect.attackerSet: its exp share, Compost Tea, the Stats
+    // window's kills and assists), pulled in by Insect.RegisterAttacker whenever this plant lands an attack or debuff.
+    // buffs/shields are NOT stored here at all - they only count if still active at the moment of attack, so they're
+    // checked live against activeEffects (see BuffSupporters below). heals and skill cooldown cuts are different: they
+    // are instant, so instead we remember who gave them and for how long the window stays open
+    private const float SupportAssistWindow = 8f;
     private readonly List<HealRecord> recentHeals = new List<HealRecord>();
+    // plants that cut this one's skill cooldown (ReduceSkillCooldown's by: Dandelion's pulse and her skill's refund,
+    // Tommy, 2026-11-30: "when she reduces a plant's cooldown, it works as an assist")
+    private readonly List<HealRecord> recentCooldownHelp = new List<HealRecord>();
 
+    // who gave the support and when (a heal or a cooldown cut)
     private struct HealRecord
     {
         public Plant healer;
@@ -1931,20 +1942,23 @@ public abstract class Plant : Entity, IAttackable
     public void RegisterHeal(Plant healer)
     {
         if (healer == null || healer == this) return;
-        recentHeals.RemoveAll(h => Time.time - h.time > HealAssistWindow);
+        recentHeals.RemoveAll(h => Time.time - h.time > SupportAssistWindow);
         recentHeals.Add(new HealRecord { healer = healer, time = Time.time });
     }
 
     // every plant that counts as an assist on this plant's hit (buffing or shielding it right now, or
-    // healed it within HealAssistWindow), added straight into the set: Insect.RegisterAttacker runs on
-    // every hit, and walking the two properties below made two new enumerators each time
+    // healed it or cut its skill cooldown within SupportAssistWindow), added straight into the set:
+    // Insect.RegisterAttacker runs on every hit, and walking the properties below made new enumerators each time
     public void AddAssistersTo(HashSet<Plant> set)
     {
         foreach (StatusEffect e in activeEffects)
             if (e.effectType == StatusEffect.Type.positive && e.source is Plant p && p != this)
                 set.Add(p);
         foreach (HealRecord h in recentHeals)
-            if (Time.time - h.time <= HealAssistWindow)
+            if (Time.time - h.time <= SupportAssistWindow)
+                set.Add(h.healer);
+        foreach (HealRecord h in recentCooldownHelp)
+            if (Time.time - h.time <= SupportAssistWindow)
                 set.Add(h.healer);
     }
 
@@ -1953,7 +1967,7 @@ public abstract class Plant : Entity, IAttackable
         get
         {
             foreach (HealRecord h in recentHeals)
-                if (Time.time - h.time <= HealAssistWindow)
+                if (Time.time - h.time <= SupportAssistWindow)
                     yield return h.healer;
         }
     }
