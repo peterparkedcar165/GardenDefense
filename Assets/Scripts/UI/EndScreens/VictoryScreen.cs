@@ -124,13 +124,13 @@ public class VictoryScreen : MonoBehaviour
     private const float CountIn = 770f * PopupPace, CountLength = 300f * PopupPace;
     private const float CountedIn = CountIn + CountLength;
     // the bar starts filling 80 after the Garden Health bonus has counted in, the Wisdom Leaf popup comes 100 after the
-    // longest fill, growth points 80 and unlocks 510 after its bonus has counted in
+    // longest fill, growth points 80 and unlocks 510 after the longest Wisdom Leaf top up has ended
     private const float FillAfter = CountedIn + 80f;
     private const float WisdomAfterFill = FillAfter + 100f;
     // how many times as long the exp bars' fill lasts (Tommy, 2026-11-30: half speed, 2; then back to 1; then "lets use
     // the twice as long version")
     private const float FillPace = 2f;
-    private const float GrowthAfter = CountedIn + 80f, UnlocksAfter = CountedIn + 510f, ButtonsAfterUnlocks = 900f;
+    private const float GrowthAfter = 80f, UnlocksAfter = 510f, ButtonsAfterUnlocks = 900f;
     // lost: the progress line pops where the unlocks would, its bar 200 later, filling from 400 later over 1 s; the
     // buttons 300 after it's full (proposals)
     private const float ProgressBarAfter = 200f, ProgressFillAfter = 400f, ProgressFill = 1000f, ButtonsAfterProgress = 1700f;
@@ -146,7 +146,8 @@ public class VictoryScreen : MonoBehaviour
     {
         public PlantResult r;
         public int firstGain;
-        public float fillTime;
+        // how long the fill and the Wisdom Leaf top up last (FillTime)
+        public float fillTime, wisdomTime;
         // the fill on the bar as one number, the level plus how full that level's bar is (Progress): from where the plant
         // was to where base and Garden Health take it, which is fillLevel and fillExp
         public float fillFrom, fillTo;
@@ -185,7 +186,7 @@ public class VictoryScreen : MonoBehaviour
     private readonly List<(Image image, float delay)> sparkles = new List<(Image, float)>();
     private readonly List<CanvasGroup> buttons = new List<CanvasGroup>();
     private float start;
-    private float fillAt, wisdomAt, growthAt, unlocksAt, buttonsAt, end;
+    private float fillAt, wisdomAt, wisdomDone, growthAt, unlocksAt, buttonsAt, end;
     private bool leaving;
     private KitBar progressBar;
 
@@ -193,14 +194,14 @@ public class VictoryScreen : MonoBehaviour
     private float Real => (Time.unscaledTime - start) * 1000f;
 
     // where on the round 1 timeline (the times above) the screen is: round 2 runs it faster (Tommy, 2026-11-29), 40%
-    // faster (x 0.6) except the exp part, from the base count's start until the Wisdom Leaf bonus has landed, which takes
-    // 85% of its time (x 0.85). one clock mapped piecewise, so every time and length in each part scales with it
+    // faster (x 0.6) except the exp part, from the base count's start until the last Wisdom Leaf top up has ended, which
+    // takes 85% of its time (x 0.85). one clock mapped piecewise, so every time and length in each part scales with it
     private const float FastShare = 0.6f, ExpShare = 0.85f;
     private float Now => Timeline(Real);
 
     private float Timeline(float real)
     {
-        float expEnd = wisdomAt + CountIn + CountLength;
+        float expEnd = wisdomDone;
         float expStartReal = BaseStart * FastShare;
         if (real < expStartReal) return real / FastShare;
         float expEndReal = expStartReal + (expEnd - BaseStart) * ExpShare;
@@ -277,10 +278,16 @@ public class VictoryScreen : MonoBehaviour
         foreach (Column c in columns) longestFill = Mathf.Max(longestFill, c.fillTime);
         fillAt = HealthAt + FillAfter;
         wisdomAt = HealthAt + WisdomAfterFill + longestFill;
-        growthAt = wisdomAt + GrowthAfter;
-        unlocksAt = wisdomAt + UnlocksAfter;
+        // the Wisdom Leaf top ups start as its bonus lands in the total, and the steps after wait for the longest; with
+        // none moving, for the bonus's count in
+        float longestWisdom = CountLength;
+        foreach (Column c in columns)
+            if (c.wisdom != null && c.wisdomTo > c.fillTo) longestWisdom = Mathf.Max(longestWisdom, c.wisdomTime);
+        wisdomDone = wisdomAt + CountIn + longestWisdom;
+        growthAt = wisdomDone + GrowthAfter;
+        unlocksAt = wisdomDone + UnlocksAfter;
         buttonsAt = result.lost ? unlocksAt + ButtonsAfterProgress
-            : result.HasUnlocks ? unlocksAt + ButtonsAfterUnlocks : wisdomAt + UnlocksAfter;
+            : result.HasUnlocks ? unlocksAt + ButtonsAfterUnlocks : wisdomDone + UnlocksAfter;
         end = buttonsAt + 850f;
         foreach (Column c in columns) LevelUpTimes(c);
 
@@ -316,16 +323,20 @@ public class VictoryScreen : MonoBehaviour
         pops.Add(new Popped { rect = progressBar.root, group = barGroup, rest = progressBar.root.anchoredPosition, at = unlocksAt + ProgressBarAfter });
     }
 
+    // how long a fill lasts: at least 1.4 s, longer for more exp (1500 a second past 2100), 4 s at most (Tommy; rate and
+    // cap are proposals), times FillPace. the Wisdom Leaf bonus's top up goes by the same rule on its own exp (Tommy,
+    // 2026-11-30: "it should be slowing down just like the regular bar"; it used to last its count in, 600)
+    private static float FillTime(int gain) => FillPace * Mathf.Clamp(gain / 1.5f, 1400f, 4000f);
+
     private Column BuildColumn(RectTransform column, PlantResult r, float col, bool tight)
     {
         Column c = new Column { r = r };
         c.firstGain = Mathf.Max(0, r.baseExp + r.healthBonus);
-        // the fill lasts at least 1.4 s, longer for more exp (1500 a second past 2100), 4 s at most (Tommy; rate and cap
-        // are proposals), times FillPace
-        c.fillTime = FillPace * Mathf.Clamp(Mathf.Max(1400f, c.firstGain / 1.5f), 1400f, 4000f);
+        c.fillTime = FillTime(c.firstGain);
         Advance(r.oldLevel, r.oldExp, c.firstGain, out c.fillLevel, out c.fillExp);
         c.fillFrom = Progress(r.oldLevel, r.oldExp);
         c.fillTo = Progress(c.fillLevel, c.fillExp);
+        c.wisdomTime = FillTime(Mathf.Max(0, r.wisdomBonus));
         Advance(c.fillLevel, c.fillExp, Mathf.Max(0, r.wisdomBonus), out c.wisdomLevel, out c.wisdomExp);
         c.wisdomTo = Progress(c.wisdomLevel, c.wisdomExp);
 
@@ -558,12 +569,11 @@ public class VictoryScreen : MonoBehaviour
             into.Add(start + InverseCruise((k - from) / (to - from)) * length);
     }
 
-    // when the bar crosses each level: in the fill, or as the Wisdom Leaf bonus counts in
+    // when the bar crosses each level: in the fill, then in the Wisdom Leaf top up
     private void LevelUpTimes(Column c)
     {
-        // when the bar reaches each whole level: in the fill, then as the Wisdom Leaf bonus counts in
         SpinLevelUps(c.levelUps, c.fillFrom, c.fillTo, fillAt, c.fillTime);
-        if (c.wisdom != null) SpinLevelUps(c.levelUps, c.fillTo, c.wisdomTo, wisdomAt + CountIn, CountLength);
+        if (c.wisdom != null) SpinLevelUps(c.levelUps, c.fillTo, c.wisdomTo, wisdomAt + CountIn, c.wisdomTime);
     }
 
     private void Update()
@@ -612,13 +622,13 @@ public class VictoryScreen : MonoBehaviour
         PopupAt(c.health, t - HealthAt);
         if (c.wisdom != null) PopupAt(c.wisdom, t - wisdomAt);
 
-        // the bar: base and Garden Health together from the fill, then the Wisdom Leaf bonus as it counts in, each spinning
-        // like a wheel: a steady speed on every level, braking only at its end (Spin)
+        // the bar: base and Garden Health together from the fill, then the Wisdom Leaf bonus from when it lands, each
+        // spinning like a wheel over its own FillTime: a steady speed on every level, braking only at its end (Spin)
         int level = r.oldLevel, exp = r.oldExp;
         if (t >= fillAt)
             Spin(c.fillFrom, c.fillTo, r.oldLevel, r.oldExp, c.fillLevel, c.fillExp, (t - fillAt) / c.fillTime, out level, out exp);
         if (c.wisdom != null && t >= wisdomIn)
-            Spin(c.fillTo, c.wisdomTo, c.fillLevel, c.fillExp, c.wisdomLevel, c.wisdomExp, (t - wisdomIn) / CountLength, out level, out exp);
+            Spin(c.fillTo, c.wisdomTo, c.fillLevel, c.fillExp, c.wisdomLevel, c.wisdomExp, (t - wisdomIn) / c.wisdomTime, out level, out exp);
         if (level >= PlantLevelCurve.MaxLevel) c.bar.Set(1f, "MAX");
         else
         {
