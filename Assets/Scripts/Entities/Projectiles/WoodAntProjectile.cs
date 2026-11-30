@@ -3,8 +3,8 @@ using UnityEngine;
 // the Wood Ant's acid spray (Tommy, 2026-11-30, GD - Wood Ant Prompt; the Poison Shroom's projectile sprite, Tommy): a
 // freestanding projectile like the Bombardier Beetle's (the Projectile base class is plant only), but straight, no lob. its
 // root slides along the ground from the ant to the plant, the blob going from the abdomen's height to the plant's middle
-// above its shadow. on arrival, if the plant is still alive: the ant's damage (Poison Magic) and Corrosion (an initial cut
-// on the first spray only, then a cut every second; CorrosionEffect)
+// above its shadow. on arrival, if the plant is still alive: the ant's damage (Poison Magic) and Corrosion (a share of its
+// armor cut at once on the first spray only, then a flat cut every second; CorrosionEffect)
 public class WoodAntProjectile : MonoBehaviour
 {
     private static readonly DamageTag[] Tags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget };
@@ -16,7 +16,7 @@ public class WoodAntProjectile : MonoBehaviour
     private Vector3 start, end;
     private float launchHeight, travelTime, elapsed;
     private Plant target;
-    private float damage, corrosionDuration, corrosionInitial, corrosionPerSecond;
+    private float damage, corrosionDuration, corrosionInitialShare, corrosionPerSecond;
     private DamageType damageType;
     private ElementalType elementalType;
     private Entity source;
@@ -31,7 +31,7 @@ public class WoodAntProjectile : MonoBehaviour
     }
 
     public void Initialize(Vector3 from, float fromHeight, Plant at, float damage, DamageType damageType, ElementalType elementalType,
-        Entity source, float speed, float corrosionDuration, float corrosionInitial, float corrosionPerSecond)
+        Entity source, float speed, float corrosionDuration, float corrosionInitialShare, float corrosionPerSecond)
     {
         start = new Vector3(from.x, from.y, 0f);
         end = new Vector3(at.transform.position.x, at.transform.position.y, 0f);
@@ -42,7 +42,7 @@ public class WoodAntProjectile : MonoBehaviour
         this.elementalType = elementalType;
         this.source = source;
         this.corrosionDuration = corrosionDuration;
-        this.corrosionInitial = corrosionInitial;
+        this.corrosionInitialShare = corrosionInitialShare;
         this.corrosionPerSecond = corrosionPerSecond;
         travelTime = Mathf.Max(0.05f, Vector3.Distance(start, end) / Mathf.Max(0.01f, speed));
         elapsed = 0f;
@@ -77,6 +77,6 @@ public class WoodAntProjectile : MonoBehaviour
         if (target == null || !target.IsAlive) return;
         target.Damage(damage, damageType, elementalType, source, false, Tags);
         if (target != null && target.IsAlive && corrosionDuration > 0f)
-            target.ApplyEffect(new CorrosionEffect(target, corrosionDuration, 1, source, corrosionInitial, corrosionPerSecond, false));
+            target.ApplyEffect(new CorrosionEffect(target, corrosionDuration, 1, source, corrosionInitialShare, corrosionPerSecond, false));
     }
 }

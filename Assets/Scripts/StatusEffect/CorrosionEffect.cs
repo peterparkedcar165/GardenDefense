@@ -13,17 +13,17 @@ using UnityEngine;
 // double (not the armorAdder float directly) so many small fractional ticks over a long duration
 // don't drift/round away, and the exact accumulated amount can always be restored precisely.
 //
-// the Wood Ant's spray puts it on plants too (Tommy, 2026-11-30, GD - Wood Ant Prompt): with an initial cut, taken on the
-// first application only (one on top inherits the total and takes no second cut), and its own rate a second. that one is
-// no reaction (no Botanical Alchemy, no Discoveries find); the reaction's keeps its numbers (no initial cut, 1 x (1 +
-// elemental affinity) a second)
+// the Wood Ant's spray puts it on plants too (Tommy, 2026-11-30, GD - Wood Ant Prompt): with an initial cut, a share of the
+// target's armor at that moment (Tommy: 25%), taken on the first application only (one on top inherits the total and takes
+// no second cut), and its own flat rate a second (Tommy: 1). that one is no reaction (no Botanical Alchemy, no Discoveries
+// find); the reaction's keeps its numbers (no initial cut, 1 x (1 + elemental affinity) a second)
 public class CorrosionEffect : StatusEffect
 {
     private const float TickInterval = 1f;
     private float tickTimer;
     private double totalArmorReduction;
     private float cachedelementalAffinity;
-    private readonly float initialReduction;
+    private readonly float initialArmorShare;
     private readonly float fixedRate;
     private readonly bool reaction;
     // it took over from one already there (OnReapply): no initial cut again
@@ -31,14 +31,15 @@ public class CorrosionEffect : StatusEffect
 
     public override bool IsReaction => reaction;
 
-    // ratePerSecond 0 or less: the reaction's rate. reaction false: the Wood Ant's spray
-    public CorrosionEffect(Entity target, float duration, int level, Entity source, float initialReduction = 0f,
+    // initialArmorShare: the share of the target's armor cut at once (0.25 = 25%). ratePerSecond 0 or less: the reaction's
+    // rate. reaction false: the Wood Ant's spray
+    public CorrosionEffect(Entity target, float duration, int level, Entity source, float initialArmorShare = 0f,
         float ratePerSecond = 0f, bool reaction = true) : base(target, duration, level, source)
     {
         cachedelementalAffinity = source?.elementalAffinity ?? 0f;
         effectType = Type.negative;
         elementalType = reaction ? ElementalType.Fire : ElementalType.Poison;
-        this.initialReduction = initialReduction;
+        this.initialArmorShare = initialArmorShare;
         fixedRate = ratePerSecond;
         this.reaction = reaction;
     }
@@ -70,9 +71,12 @@ public class CorrosionEffect : StatusEffect
         if (totalArmorReduction != 0d)
             target.armorAdder -= (float)totalArmorReduction;
 
-        if (inherited || initialReduction <= 0f) return;
-        totalArmorReduction += initialReduction;
-        target.armorAdder -= initialReduction;
+        // the first one cuts its share of the armor the target has now (none off armor already at or below 0)
+        if (inherited || initialArmorShare <= 0f) return;
+        float cut = Mathf.Max(0f, target.armor) * initialArmorShare;
+        if (cut <= 0f) return;
+        totalArmorReduction += cut;
+        target.armorAdder -= cut;
     }
 
     public override void OnTick(float deltaTime)

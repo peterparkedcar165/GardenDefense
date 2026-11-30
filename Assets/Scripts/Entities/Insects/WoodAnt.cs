@@ -136,7 +136,7 @@ public class WoodAnt : Ant, IShooterInsect
         spray.Initialize(launch, launchHeight, target, attackDamage, attackDamageType, attackElementalType, this,
             d != null ? d.projectileSpeed : 6f,
             d != null ? d.corrosionDuration : 8f,
-            d != null ? d.corrosionInitialArmor : 15f,
+            d != null ? d.corrosionInitialArmorShare : 0.25f,
             d != null ? d.corrosionArmorPerSecond : 1f);
     }
 
@@ -182,11 +182,11 @@ public class WoodAnt : Ant, IShooterInsect
         WoodAntData d = WData;
         float channel = d != null ? d.channelTime : 2.5f;
         float duration = d != null ? d.corrosionDuration : 8f;
-        float initial = d != null ? d.corrosionInitialArmor : 15f;
+        float initialShare = d != null ? d.corrosionInitialArmorShare : 0.25f;
         float perSecond = d != null ? d.corrosionArmorPerSecond : 1f;
         return $"Stops and channels for <color=green><b>{channel:0.#}</b></color> seconds, then sprays acid at a plant in range, dealing " +
             $"<color=#A020F0><b>Poison</b></color> <color=#FFB6C1>Magic</color> Damage and applying <color=#B22222><b>Corrosion</b></color> " +
-            $"for <color=green><b>{duration:0.#}</b></color> seconds: <color=#00CED1><b>-{initial:0.#} Armor</b></color> at once, then " +
+            $"for <color=green><b>{duration:0.#}</b></color> seconds: <color=#00CED1><b>-{initialShare * 100f:0.#}% Armor</b></color> at once, then " +
             $"<color=#00CED1><b>-{perSecond:0.#} Armor</b></color> every second. Another spray refreshes it and keeps the Armor lost so far.\n\n" +
             $"A stun, a freeze or a knock up while it channels cancels the spray.";
     }

@@ -71,5 +71,5 @@ MonoBehaviour:
   channelTime: 2.5
   postFireDelay: 0.35
   corrosionDuration: 8
-  corrosionInitialArmor: 15
+  corrosionInitialArmorShare: 0.25
   corrosionArmorPerSecond: 1
