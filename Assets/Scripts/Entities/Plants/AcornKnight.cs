@@ -85,6 +85,8 @@ public class AcornKnight : Aura
     // skill damage is a flat percent of Armor, no level scaling at all
     private const float SkillDamageArmorPercent = 1.5f;
     private AcornKnightShield _activeShield;
+    // the last throw's damage, which a Crashing Buckler's landing deals again
+    private float _throwDamage;
 
     // passive regen, no level scaling at all: a slow trickle normally, picking up to a faster
     // rate once nothing has damaged the Knight for a while. reset on every hit regardless of
@@ -93,12 +95,13 @@ public class AcornKnight : Aura
     private float _regenTickTimer;
     private const float RegenTickInterval = 1f;
 
-    // skill tree node unlock ids
+    // skill tree node unlock ids. 5b, 10a and 10b were Evasive Guard, Cleaving Strikes and Relentless
+    // Bash until Tommy's 2026-11-30 rework (their node ids stay, so a save's points carry over)
     public const string InstantSkillUnlock    = "acorn_instant_skill";
     public const string CounterStanceUnlock   = "acorn_counter_stance";
-    public const string EvasiveGuardUnlock    = "acorn_evasive_guard";
-    public const string CleavingSwingsUnlock  = "acorn_cleaving_swings";
-    public const string RelentlessBashUnlock  = "acorn_relentless_bash";
+    public const string MagicalBucklerUnlock  = "acorn_magical_buckler";
+    public const string CrashingBucklerUnlock = "acorn_crashing_buckler";
+    public const string RicochetBucklerUnlock = "acorn_ricochet_buckler";
 
     public float ConeFalloffPerTarget   => AcornData?.coneFalloffPerTarget   ?? 0.10f;
     public float DownStrikeDamagePercent => AcornData?.downStrikeDamagePercent ?? 0.6f;
@@ -140,8 +143,13 @@ public class AcornKnight : Aura
     // skill tree node 5a (Vengeful Guard): taking Physical damage while in Guard Stance refunds
     // a slice of Attack Cooldown, rewarding tanking hits instead of just sitting on the bonus armor
     public float CounterStanceCooldownReduction => AcornData?.counterStanceCooldownReduction ?? 0.2f;
-    // skill tree node 5b (Evasive Guard): flat Evasion while in Guard Stance
-    public float DefensiveEvasionBonus => AcornData?.defensiveEvasionBonus ?? 0.15f;
+    // skill tree node 10a (Crashing Buckler): how far from where the Buckler meets the ground its
+    // landing strikes
+    public float BucklerImpactRadius => AcornData?.bucklerImpactRadius ?? 1.5f;
+    // skill tree node 10b (Ricochet Buckler): how many more insects the Buckler bounces on to after
+    // its first, and how far each bounce can reach
+    public int BucklerBounces => AcornData?.bucklerBounces ?? 5;
+    public float BucklerBounceRange => AcornData?.bucklerBounceRange ?? 3f;
 
     // toggle target like any Shooter (Nearest/First/Last/Strongest), same UI affordance
     public override bool UsesTargeting => true;
@@ -264,9 +272,10 @@ public class AcornKnight : Aura
         // the guard stays up as long as at least one insect is currently targeting the Knight in
         // melee, and only starts counting down the exit delay once none are
         bool anyTargeting = false;
+        bool magical = SkillTreeManager.HasUnlock(this, MagicalBucklerUnlock);
         foreach (Insect insect in Insect.allInsects)
         {
-            if (!IsTargetingMe(insect)) continue;
+            if (!IsTargetingMe(insect, magical)) continue;
             anyTargeting = true;
             break;
         }
@@ -299,10 +308,11 @@ public class AcornKnight : Aura
 
     // an insect "engages in targeting" the Knight when its own live target resolves to this
     // plant (Insect.target already accounts for taunts, aggressivity and range) and it would
-    // deal physical damage - ranged/magic attackers never trigger the guard, regardless of range
-    private bool IsTargetingMe(Insect insect) =>
-        insect != null && insect.IsAlive && insect.attackDamageType == DamageType.Physical
-        && insect.target == (IAttackable)this;
+    // deal Physical damage, or Magic damage once he has Magical Buckler (skill tree 5b, Tommy
+    // 2026-11-30). other attackers never trigger the guard, regardless of range
+    private bool IsTargetingMe(Insect insect, bool magical) =>
+        insect != null && insect.IsAlive && insect.target == (IAttackable)this
+        && (insect.attackDamageType == DamageType.Physical || (magical && insect.attackDamageType == DamageType.Magic));
 
     private void SetFacing(Vector2 towards)
     {
@@ -439,19 +449,17 @@ public class AcornKnight : Aura
 
     // one sword strike, dealing damageShare of Attack Damage (the down and up strikes split it):
     // every insect in reach on that side, the target first, then the rest closest to it first,
-    // with falloff per extra insect bottoming out at SwingMinDamageMultiplier. the Cleaving
-    // Swings node removes the falloff
+    // with falloff per extra insect bottoming out at SwingMinDamageMultiplier
     private void SwordStrike(Insect target, float facingSign, float damageShare)
     {
         _swordSwingTimer = SwingDuration;
         List<Insect> hits = InsectsInReach(target, facingSign);
-        bool noFalloff = SkillTreeManager.HasUnlock(this, CleavingSwingsUnlock);
 
         for (int i = 0; i < hits.Count; i++)
         {
             Insect insect = hits[i];
             if (insect == null || !insect.IsAlive) continue;
-            float falloff = noFalloff ? 1f : Mathf.Max(SwingMinDamageMultiplier, 1f - ConeFalloffPerTarget * i);
+            float falloff = Mathf.Max(SwingMinDamageMultiplier, 1f - ConeFalloffPerTarget * i);
             insect.Damage(attackDamage * damageShare * falloff, damageType, elementalType, this, false, SwordHitTags);
         }
     }
@@ -463,13 +471,12 @@ public class AcornKnight : Aura
     private void Bash(Insect target)
     {
         List<Insect> hits = InsectsInReach(target, 0f);
-        bool noFalloff = SkillTreeManager.HasUnlock(this, RelentlessBashUnlock);
 
         for (int i = 0; i < hits.Count; i++)
         {
             Insect insect = hits[i];
             if (insect == null || !insect.IsAlive) continue;
-            float falloff = noFalloff ? 1f : Mathf.Max(BashMinDamageMultiplier, 1f - ConeFalloffPerTarget * i);
+            float falloff = Mathf.Max(BashMinDamageMultiplier, 1f - ConeFalloffPerTarget * i);
             insect.Damage(armor * BashDamagePercent * falloff, damageType, elementalType, this, false, BashHitTags);
 
             if (insect.IsAlive && IsPath2Maxed)
@@ -525,20 +532,22 @@ public class AcornKnight : Aura
         // armor directly, so it composes correctly with armor from other sources instead of
         // clobbering them
         float armorAdderDelta = _shieldOut ? -AttackPathArmorBonus : 0f;
-        float evasionAdderDelta = (defensive && SkillTreeManager.HasUnlock(this, EvasiveGuardUnlock)) ? DefensiveEvasionBonus : 0f;
 
         attackSpeedTotalMultiplier += speedBonus;
         attackRangeTotalMultiplier += rangeMultiplierDelta;
         armorAdder += armorAdderDelta;
-        evasionAdder += evasionAdderDelta;
         base.UpdateStats();
         attackSpeedTotalMultiplier -= speedBonus;
         attackRangeTotalMultiplier -= rangeMultiplierDelta;
         armorAdder -= armorAdderDelta;
-        evasionAdder -= evasionAdderDelta;
 
         if (defensive)
+        {
             armor += Mathf.RoundToInt(DefensiveArmor);
+            // Magical Buckler (skill tree 5b, Tommy 2026-11-30): Guard Stance's Armor again as Magic Armor
+            if (SkillTreeManager.HasUnlock(this, MagicalBucklerUnlock))
+                magicArmor += Mathf.RoundToInt(DefensiveArmor);
+        }
 
         skillDuration += SkillDurationMP;
 
@@ -601,6 +610,7 @@ public class AcornKnight : Aura
         // the instant the shield is out, so reading it after that point would silently undercut
         // the throw's own damage
         float damage = armor * SkillDamageArmorPercent;
+        _throwDamage = damage;
 
         SetFacing(landPos);
         _shieldOut = true;
@@ -633,22 +643,29 @@ public class AcornKnight : Aura
 
         GameObject obj = Instantiate(shieldProjectilePrefab, transform.position, Quaternion.identity);
         ShieldThrowProjectile proj = obj.GetComponent<ShieldThrowProjectile>();
-        if (proj != null) proj.Initialize(landPos, damage, damageType, elementalType, ShieldThrowSpeed, this, OnShieldLanded);
+        // Ricochet Buckler (skill tree 10b): it bounces on to more insects before it comes down
+        int bounces = SkillTreeManager.HasUnlock(this, RicochetBucklerUnlock) ? BucklerBounces : 0;
+        if (proj != null) proj.Initialize(landPos, damage, damageType, elementalType, ShieldThrowSpeed, this, OnShieldHit, OnShieldLanded, bounces, BucklerBounceRange);
         else _shieldOut = false;
     }
 
-    // called by the flying shield once it hits an insect or reaches its clamped landing point.
-    // stun does not benefit from piercing (there is none here) and is applied once, routed
-    // through the ordinary StunEffect like any other hard CC in the game
+    // every insect the flying shield strikes (it deals the damage itself): Stunned, routed through
+    // the ordinary StunEffect like any other hard CC in the game
+    private void OnShieldHit(Insect insect)
+    {
+        if (insect != null && insect.IsAlive)
+            insect.ApplyEffect(new StunEffect(insect, ShieldStunDuration, 1, this));
+    }
+
+    // called by the flying shield once it comes down: at the insect it struck (with Ricochet
+    // Buckler, the struck one farthest along the path), or at its clamped landing point or an
+    // obstacle when it struck none
     private void OnShieldLanded(Vector3 position, Insect hitInsect)
     {
         // the skill tutorial moves on once the shield is down: a moment later, so its landing shows,
         // then the game pauses for the next page
         if (TutorialManager.instance != null && TutorialManager.instance.IsWaitingForEvent(TutorialEvents.AcornShieldLanded))
             TutorialManager.instance.NotifyEventAfter(TutorialEvents.AcornShieldLanded, 0.4f, true);
-
-        if (hitInsect != null && hitInsect.IsAlive)
-            hitInsect.ApplyEffect(new StunEffect(hitInsect, ShieldStunDuration, 1, this));
 
         if (shieldPrefab == null) { _shieldOut = false; return; }
 
@@ -663,7 +680,24 @@ public class AcornKnight : Aura
         _activeShield = shield;
         shield.OnShieldGone += HandleShieldGone;
         shield.Initialize(shieldRadius, shieldHealth, skillDuration, this);
-        shield.PlayLanding(hitInsect != null, position.x > transform.position.x, position, shieldBounceHeight);
+        bool crashing = SkillTreeManager.HasUnlock(this, CrashingBucklerUnlock);
+        shield.PlayLanding(hitInsect != null, position.x > transform.position.x, position, shieldBounceHeight, crashing ? Impact : null);
+    }
+
+    // Crashing Buckler (skill tree 10a, Tommy 2026-11-30): the moment the Buckler meets the ground it
+    // strikes again, the throw's damage and Stun to every insect within BucklerImpactRadius of it
+    // (the one it struck too, when that one is near), tagged as area skill damage
+    private static readonly DamageTag[] ImpactTags = { DamageTag.SkillDamage, DamageTag.AoE };
+
+    private void Impact(Vector3 at)
+    {
+        foreach (Insect insect in new List<Insect>(Insect.allInsects))
+        {
+            if (insect == null || !insect.IsAlive || insect.team == Team.Friendly) continue;
+            if (Vector2.Distance(at, insect.transform.position) > BucklerImpactRadius) continue;
+            insect.Damage(_throwDamage, damageType, elementalType, this, false, ImpactTags);
+            if (insect.IsAlive) insect.ApplyEffect(new StunEffect(insect, ShieldStunDuration, 1, this));
+        }
     }
 
     // where a shield that struck an insect comes to rest: shieldLandAhead in front of the insect

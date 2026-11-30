@@ -67,12 +67,12 @@ MonoBehaviour:
       unlockId: acorn_counter_stance
       bonusIn: 2
     - id: node5b_evasiveguard
-      nodeName: Evasive Guard
-      description: While in <color=orange><b>Guard Stance</b></color>, increase <color=green><b>Evasion</b></color> by <color=green><b>15%</b></color>.
+      nodeName: Magical Buckler
+      description: The <b><color=green>Acorn Knight</color></b> now also enters <color=orange><b>Guard Stance</b></color> when targeted by <color=#FFB6C1><b>Magic</b></color> attackers, and gains the same amount of <color=#00CED1><b>Armor</b></color> as <color=#FF69B4><b>Magic Armor</b></color> when he is in <color=orange><b>Guard Stance</b></color>.
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: acorn_evasive_guard
+      unlockId: acorn_magical_buckler
       bonusIn: 2
     ranksToUnlockNext: 1
   - nodes:
@@ -119,21 +119,21 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node10a_cleavingswings
-      nodeName: Cleaving Strikes
-      description: Sword swings no longer lose <color=green><b>Damage</b></color> per extra insect hit. Increase <color=green><b>Total Attack Damage</b></color> by <color=green><b>10%</b></color>.
+      nodeName: Crashing Buckler
+      description: When the <color=green><b>Buckler</b></color> falls onto the ground, it also damages and <b>Stuns</b> nearby insects around the impact.
       maxRank: 1
       costPerRank: 2
-      effects:
-      - statType: 72
-        valuePerRank: 0.1
-      unlockId: acorn_cleaving_swings
+      effects: []
+      unlockId: acorn_crashing_buckler
+      modifiesSkill: 1
+      bonusIn: 3
     - id: node10b_relentlessbash
-      nodeName: Relentless Bash
-      description: <color=green><b>Buckler Bash</b></color> no longer loses <color=green><b>Damage</b></color> per extra insect hit. Increase <color=green><b>Total Armor</b></color> by <color=green><b>15%</b></color>.
+      nodeName: Ricochet Buckler
+      description: The <color=green><b>Buckler</b></color> can bounce onto <color=green><b>5</b></color> additional targets, and always falls at the position of the insect that is farthest along the path.
       maxRank: 1
       costPerRank: 2
-      effects:
-      - statType: 73
-        valuePerRank: 0.15
-      unlockId: acorn_relentless_bash
+      effects: []
+      unlockId: acorn_ricochet_buckler
+      modifiesSkill: 1
+      bonusIn: 3
     ranksToUnlockNext: 1

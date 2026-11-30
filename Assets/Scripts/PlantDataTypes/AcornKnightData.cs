@@ -33,8 +33,15 @@ public class AcornKnightData : PlantData
     // skill tree node 5a (Vengeful Guard): Attack Cooldown refunded per Physical hit taken while
     // in Guard Stance
     public float counterStanceCooldownReduction = 0.2f;
-    // skill tree node 5b (Evasive Guard): flat Evasion while in Guard Stance
-    public float defensiveEvasionBonus = 0.15f;
+    // skill tree node 10a (Crashing Buckler, Tommy 2026-11-30): when the Buckler meets the ground it
+    // strikes again, its throw's damage and Stun, to every insect this far from it (the radius is
+    // Claude's, proposal)
+    public float bucklerImpactRadius = 1.5f;
+    // skill tree node 10b (Ricochet Buckler, Tommy 2026-11-30): after its first insect the Buckler
+    // bounces on to this many more, each the nearest one not yet struck within bucklerBounceRange of
+    // it (the range is Claude's, proposal)
+    public int bucklerBounces = 5;
+    public float bucklerBounceRange = 3f;
 
     [Header("Passive Regen - percent of max health, ticks once per second, no level scaling")]
     public float baseRegenPercentPerSecond = 0.005f;

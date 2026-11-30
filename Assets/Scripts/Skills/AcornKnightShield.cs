@@ -61,12 +61,16 @@ public class AcornKnightShield : Minion
     // starts the moment the arc comes back down
     [SerializeField] private int impactClipFrames = 6;
     [SerializeField] private float landingClipFrameRate = 12f;
+    // the frame of Fall where the shield meets the ground, its dust puffing out (frames counted from 0)
+    [SerializeField] private int touchdownFrame = 4;
 
     // struckAt is where the shield hit the insect. it already sits where it comes to rest (in front
     // of the insect, see AcornKnight.LandingInFront), so its Visual starts back at struckAt and
-    // hops here in an arc bounceHeight high under gravity
-    public void PlayLanding(bool struckInsect, bool thrownRight, Vector3 struckAt, float bounceHeight)
+    // hops here in an arc bounceHeight high under gravity. onTouchdown, when given, is called with
+    // where it rests on the frame it meets the ground (Crashing Buckler, AcornKnight.Impact)
+    public void PlayLanding(bool struckInsect, bool thrownRight, Vector3 struckAt, float bounceHeight, System.Action<Vector3> onTouchdown = null)
     {
+        if (onTouchdown != null) StartCoroutine(TouchdownRoutine(struckInsect, onTouchdown));
         Transform v = visual != null ? visual : transform.Find("Visual");
         if (v == null) return;
         SpriteRenderer sr = v.GetComponent<SpriteRenderer>();
@@ -102,6 +106,16 @@ public class AcornKnightShield : Minion
 
         v.localPosition = visualRest;
         if (shadow != null) shadow.localPosition = shadowRest;
+    }
+
+    // after the Impact clip when it struck an insect (Fall follows it), then Fall's frames up to the
+    // touchdown one
+    private IEnumerator TouchdownRoutine(bool struckInsect, System.Action<Vector3> onTouchdown)
+    {
+        float frame = 1f / Mathf.Max(0.01f, landingClipFrameRate);
+        float impact = struckInsect ? Mathf.Max(1, impactClipFrames) * frame : 0f;
+        yield return new WaitForSeconds(impact + Mathf.Max(0, touchdownFrame) * frame);
+        onTouchdown(transform.position);
     }
 
     // called by AcornKnight immediately after Instantiate, once the throw has landed
