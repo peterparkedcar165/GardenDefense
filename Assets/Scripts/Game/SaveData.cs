@@ -27,6 +27,13 @@ public class SaveData
     public string waterPotLook = "";
     public int gardenHealthSteps = 0;
 
+    // the greenhouse daycare (Tommy, 2026-11-30, GD - Nursery Round 2 Prompt): the beds bought, each with its bedding (an
+    // index into Greenhouse.beddings), the plant in it and the exp it got from the last level cleared. every save has at
+    // least one bed (Greenhouse.Beds adds it)
+    public List<GreenhouseBed> greenhouseBeds = new List<GreenhouseBed>();
+    // the pickaxe bought (Tommy, 2026-11-30): 0 none, else the Pickaxes tier counted from 1 (1 Stone, 2 Iron, 3 Gold)
+    public int pickaxeTier = 0;
+
     // the Garden Health steps (Tommy, 2026-11-30: 250 is the cap; the step and prices are Claude's placeholders)
     public const int GardenHealthStep = 25;
     public static readonly int[] GardenHealthPrices = { 5000, 10000 };
@@ -170,6 +177,33 @@ public class SaveData
         GetOrCreatePlantRecord(plantName).totalExp += amount;
     }
 
+    // exp for a plant in a greenhouse bed (Greenhouse.GiveLevelExp, Tommy 2026-11-30): it levels up as a level's end
+    // levels a plant (a growth point a level), but only up to levelCap, and what goes past the cap is lost. a plant
+    // already at or over the cap gets nothing. returns the exp it kept
+    public int AddPlantExpCapped(string plantName, int amount, int levelCap)
+    {
+        if (amount <= 0 || string.IsNullOrEmpty(plantName)) return 0;
+        PlantExpRecord record = GetOrCreatePlantRecord(plantName);
+        int cap = Mathf.Min(levelCap, PlantLevelCurve.MaxLevel);
+        int kept = 0;
+        while (amount > 0 && record.level < cap)
+        {
+            int need = Mathf.Max(0, PlantLevelCurve.ExpForNextLevel(record.level) - record.totalExp);
+            if (amount < need)
+            {
+                record.totalExp += amount;
+                kept += amount;
+                break;
+            }
+            amount -= need;
+            kept += need;
+            record.totalExp = 0;
+            record.level++;
+            EarnPlantSkillPoints(plantName, 1);
+        }
+        return kept;
+    }
+
     public int GetPlantLevel(string plantName)
     {
         foreach (PlantExpRecord r in plantExp)
@@ -216,6 +250,20 @@ public class SkillNodePurchase
     public string plantName;
     public string nodeId;
     public int rank;
+}
+
+// one greenhouse bed (Tommy, 2026-11-30, GD - Nursery Round 2 Prompt)
+[System.Serializable]
+public class GreenhouseBed
+{
+    // the plant in it by plantName, empty when the bed is empty
+    public string plant = "";
+    // its bedding, an index into Greenhouse.beddings (0 = Straw, the one every bed starts with)
+    public int bedding;
+    // the exp its plant kept from the last level cleared (shown on its card), 0 since it moved in
+    public int lastGain;
+
+    public bool IsEmpty => string.IsNullOrEmpty(plant);
 }
 
 [System.Serializable]

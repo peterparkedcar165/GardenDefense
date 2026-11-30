@@ -38,6 +38,8 @@ public class MenuPanel : MonoBehaviour
     private readonly List<RectTransform> pages = new List<RectTransform>();
     private readonly List<RectTransform> buttons = new List<RectTransform>();
     private TextMeshProUGUI header;
+    private RectTransform plate;
+    private TextMeshProUGUI headerNote;
 
     public static GameControlsStyle.ButtonColors Look(Color face, Color shadow) =>
         new GameControlsStyle.ButtonColors(face, Mul(face, 1.12f), Mul(face, 0.88f), Cream, shadow);
@@ -96,7 +98,7 @@ public class MenuPanel : MonoBehaviour
 
         // the name plate over the page, the open tab's name in gold
         SkillTreeStyle st = SkillTreeStyle.Instance;
-        RectTransform plate = NewRect("Plate", Screen);
+        plate = NewRect("Plate", Screen);
         TopLeft(plate, PageX, ContentY, PageW, 58f);
         Stretch(Img(plate, "Wood", st.namePlate, PlateWood, Image.Type.Sliced).rectTransform);
         if (st.namePlateTrim != null) Stretch(Img(plate, "Trim", st.namePlateTrim, Color.white, Image.Type.Sliced).rectTransform);
@@ -122,7 +124,26 @@ public class MenuPanel : MonoBehaviour
             tabPlanks[i].SetColors(i == tab ? OpenTab : ClosedTab);
         }
         SetText(header, tabNames[tab]);
+        SetHeaderNote(null);
         TabChanged?.Invoke(tab);
+    }
+
+    // a few words on the name plate right of the open tab's name, 20 in the muted colour (the greenhouse's "Beds 3 / 10",
+    // Tommy's Nursery canvas, 2026-11-30); null or empty hides them. a tab change hides them again
+    public void SetHeaderNote(string words)
+    {
+        if (string.IsNullOrEmpty(words))
+        {
+            if (headerNote != null) Holder(headerNote).gameObject.SetActive(false);
+            return;
+        }
+        if (headerNote == null) headerNote = Label(plate, "", 20f, Muted, null, TextAlignmentOptions.TopLeft);
+        RectTransform holder = Holder(headerNote);
+        holder.gameObject.SetActive(true);
+        SetText(headerNote, words);
+        // 16 right of the centred name, level with it
+        float x = Mathf.Round(PageW / 2f + Width(tabNames[Tab], 30f) / 2f + 16f);
+        TopLeft(holder, x, 17f, Mathf.Max(10f, PageW - x - 12f), 26f);
     }
 
     // a plank button under the panel (330 by 60, its word 30); LayoutButtons centres the shown ones, 30 apart

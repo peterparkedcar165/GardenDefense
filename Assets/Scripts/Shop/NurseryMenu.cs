@@ -8,10 +8,12 @@ using static EncyclopediaUI;
 using static EndScreenKit;
 
 // the Nursery (Tommy, 2026-11-30, GD - Nursery Prompt), opened over the main menu on the settings menu's panel
-// (MenuPanel): the wallet on the top border right of the title, tabs Pots and Garden, Back under the panel. Pots: each
-// pot's upgrade (today's upgrades and prices) and its 4 looks; Garden: the Garden Health steps. prices and bonuses are
-// Claude's placeholders (PotLooks, SaveData.GardenHealthPrices); Greenhouse, Tools and skins are not built (not decided)
-public class NurseryMenu : MonoBehaviour
+// (MenuPanel): the wallet on the top border right of the title, tabs Pots, Garden, Greenhouse and Tools, Back under the
+// panel. Pots: each pot's upgrade (today's upgrades and prices) and its 4 looks; Garden: the Garden Health steps;
+// Greenhouse: the daycare's beds (NurseryMenu.Greenhouse.cs); Tools: the pickaxe tiers (NurseryMenu.Tools.cs, both GD -
+// Nursery Round 2 Prompt). prices and bonuses are Claude's placeholders (PotLooks, SaveData.GardenHealthPrices,
+// Greenhouse, Pickaxes); skins are not built yet
+public partial class NurseryMenu : MonoBehaviour
 {
     private static NurseryMenu instance;
     private static int closedFrame = -1;
@@ -43,26 +45,37 @@ public class NurseryMenu : MonoBehaviour
 
     public void Close()
     {
+        ClosePicker();
         gameObject.SetActive(false);
         closedFrame = Time.frameCount;
     }
 
+    private const int PotsTab = 0, GardenTab = 1, GreenhouseTab = 2;
+
     private static void Build(Transform owner)
     {
-        MenuPanel panel = MenuPanel.Create(owner, "Nursery", 100, "Nursery", new[] { "Pots", "Garden" });
+        MenuPanel panel = MenuPanel.Create(owner, "Nursery", 100, "Nursery", new[] { "Pots", "Garden", "Greenhouse" });
         instance = panel.gameObject.AddComponent<NurseryMenu>();
         instance.panel = panel;
         panel.AddButton("Back", YellowFace, MenuPanel.BrownShadow, instance.Close);
         panel.LayoutButtons();
         instance.BuildWallet();
-        instance.BuildPots(panel.Page(0));
-        instance.BuildGarden(panel.Page(1));
+        instance.BuildPots(panel.Page(PotsTab));
+        instance.BuildGarden(panel.Page(GardenTab));
+        instance.BuildGreenhouse(panel.Page(GreenhouseTab));
+        panel.TabChanged += _ => instance.Refresh();
     }
 
     private void Update()
     {
         UnityEngine.InputSystem.Keyboard kb = UnityEngine.InputSystem.Keyboard.current;
-        if (kb != null && kb.escapeKey.wasPressedThisFrame && !TutorialManager.BlocksEscape) { Close(); return; }
+        // escape closes the greenhouse's plant picker first, then the nursery
+        if (kb != null && kb.escapeKey.wasPressedThisFrame && !TutorialManager.BlocksEscape)
+        {
+            if (ClosePicker()) return;
+            Close();
+            return;
+        }
         // a debug key changing the money or the levels shows at once
         SaveData save = Save;
         if (save != null && (save.currency != shownCurrency || save.highestLevelUnlocked != shownLevel)) Refresh();
@@ -76,6 +89,8 @@ public class NurseryMenu : MonoBehaviour
         shownLevel = save.highestLevelUnlocked;
         SetText(wallet, Commas(save.currency));
         foreach (Action r in refreshers) r();
+        // the greenhouse's bed count on the name plate while its tab is open
+        panel.SetHeaderNote(panel.Tab == GreenhouseTab ? $"Beds {Greenhouse.Beds.Count} / {Greenhouse.Instance.maxBeds}" : null);
     }
 
     private static string Commas(int n) => n.ToString("#,0", CultureInfo.InvariantCulture);
@@ -132,18 +147,20 @@ public class NurseryMenu : MonoBehaviour
         }
     }
 
-    private PriceButton NewPriceButton(Transform parent)
+    // the price chip as the pot rows have it (40 tall, the word 20, the icon 24) unless smaller sizes are given (the
+    // greenhouse's bed cards)
+    private PriceButton NewPriceButton(Transform parent, float height = 40f, float textSize = 20f, float iconSize = 24f, int pad = 10)
     {
-        RectTransform chip = EncyclopediaUI.Row(parent, 6f, TextAnchor.MiddleCenter, new RectOffset(10, 10, 0, 0));
+        RectTransform chip = EncyclopediaUI.Row(parent, textSize < 20f ? 4f : 6f, TextAnchor.MiddleCenter, new RectOffset(pad, pad, 0, 0));
         chip.name = "Price";
         Inset(chip);
         chip.GetComponent<Image>().raycastTarget = true;
         LayoutElement le = chip.gameObject.AddComponent<LayoutElement>();
-        le.minHeight = le.preferredHeight = 40f;
+        le.minHeight = le.preferredHeight = height;
         PriceButton price = new PriceButton
         {
-            icon = Icon(chip, "Pollen", MenuPanelStyle.Instance.pollen, 24f, 24f),
-            text = Label(chip, "", 20f, Cream, null, TextAlignmentOptions.TopLeft),
+            icon = Icon(chip, "Pollen", MenuPanelStyle.Instance.pollen, iconSize, iconSize),
+            text = Label(chip, "", textSize, Cream, null, TextAlignmentOptions.TopLeft),
         };
         price.button = chip.gameObject.AddComponent<Button>();
         price.button.transition = Selectable.Transition.None;

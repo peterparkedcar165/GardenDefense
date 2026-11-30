@@ -39,6 +39,8 @@ public class VictoryScreen : MonoBehaviour
         // a lost level, and how far it got, 0 to 1 (ProceduralLevel.Progress)
         public bool lost;
         public float progress;
+        // a plant in a greenhouse bed levelled up from this win (Greenhouse.GiveLevelExp): Plant Growth gets its NEW too
+        public bool greenhouseGrew;
 
         public bool HasUnlocks => !lost && (newPlant != null || slotOpened);
 
@@ -424,7 +426,7 @@ public class VictoryScreen : MonoBehaviour
 
         // Plant Growth's NEW when a plant earned a growth point: the Discoveries tabs' badge, 14 out and 18 up from its
         // top right corner
-        bool grew = false;
+        bool grew = result.greenhouseGrew;
         foreach (Column c in columns) grew |= c.levelsGained > 0;
         if (result.lost) grew = false;
         if (grew && first != null)

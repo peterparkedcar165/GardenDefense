@@ -79,6 +79,43 @@ public class LoadoutSlotSquare : MonoBehaviour, IPointerEnterHandler, IPointerEx
         SetCost(null, Color.white);
     }
 
+    // a plant sitting in a greenhouse bed (Tommy, 2026-11-30, GD - Nursery Round 2 Prompt): darkened like a locked card,
+    // the plant still in its window, the greenhouse badge at 2x where the padlock goes. it has no LoadoutSlot, so a click
+    // picks nothing and plays no sound; its hover gives hint (the locked slots' hint box)
+    public void ShowInGreenhouse(PlantData data, string hint, Sprite badge)
+    {
+        lockedHint = hint;
+        Color tint = PlantSlotLook.LockedTint;
+        backdrop.color = PlantCardLook.Wood(data) * tint;
+        frame.color = tint;
+        ElementBadge.Hide((RectTransform)transform);
+
+        GameObject plant = new GameObject("Plant", typeof(RectTransform), typeof(Image));
+        plant.layer = gameObject.layer;
+        RectTransform rect = (RectTransform)plant.transform;
+        rect.SetParent(transform, false);
+        PlantCardLook.InWindow(rect);
+        rect.SetSiblingIndex(frame.transform.GetSiblingIndex() + 1);
+        Image image = plant.GetComponent<Image>();
+        image.sprite = data != null ? data.icon : null;
+        image.enabled = image.sprite != null;
+        image.preserveAspect = true;
+        image.color = tint;
+        image.raycastTarget = false;
+
+        if (badge == null) return;
+        GameObject go = new GameObject("Greenhouse", typeof(RectTransform), typeof(Image));
+        go.layer = gameObject.layer;
+        RectTransform b = (RectTransform)go.transform;
+        b.SetParent(transform, false);
+        b.sizeDelta = badge.rect.size * 2f;
+        Image icon = go.GetComponent<Image>();
+        icon.sprite = badge;
+        icon.raycastTarget = false;
+        PlantCardLook.PlacePadlock(icon);
+        b.SetAsLastSibling();
+    }
+
     // the plant's LoadoutSlot (its icon and click) goes in the card's window, over the trim; the card has
     // no room for the slot's own name (the tooltip has it)
     public void ShowPlant(LoadoutSlot slot, PlantData data)

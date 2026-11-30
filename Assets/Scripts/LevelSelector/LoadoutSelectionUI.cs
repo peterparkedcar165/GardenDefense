@@ -99,6 +99,8 @@ public class LoadoutSelectionUI : MonoBehaviour
     public void ShowWithCurrentSelection()
     {
         selectedLoadout = new List<string>(SaveManager.instance.selectedLoadout);
+        // a plant moved into a greenhouse bed since can't come back into a level (Tommy, 2026-11-30)
+        selectedLoadout.RemoveAll(Greenhouse.InBed);
 
         List<string> unlocked = SaveManager.instance.saveData.unlockedPlants;
         if (unlocked.Count < 1)
@@ -902,8 +904,18 @@ public class LoadoutSelectionUI : MonoBehaviour
         card.transform.SetParent(grid, false);
         RectTransform cardRect = (RectTransform)card.transform;
 
-        LoadoutSlotSquare square = LoadoutSlotSquare.Create(cardRect, CardScale, null, null);
+        LoadoutSlotSquare square = LoadoutSlotSquare.Create(cardRect, CardScale, ShowSlotHint, HideSlotHint);
         PlantCardLook.Fill(square.Rect);
+
+        if (unlocked && Greenhouse.InBed(data.plantName))
+        {
+            // in a greenhouse bed (Tommy, 2026-11-30, GD - Nursery Round 2 Prompt): darkened with the greenhouse badge,
+            // can't be picked until it moves out, its hover says so
+            square.ShowInGreenhouse(data, $"<color=#FFD84A>{data.displayName}</color>\nIn the Greenhouse\n" +
+                "<size=16><color=#D9C7A8>Move it out in the Nursery to use it in a level.</color></size>", Greenhouse.Instance.badge);
+            square.SetCost(SkillTreeManager.GetEffectiveSunCost(data).ToString(), CardCostColor * PlantSlotLook.LockedTint);
+            return;
+        }
 
         if (unlocked)
         {
@@ -962,6 +974,7 @@ public class LoadoutSelectionUI : MonoBehaviour
     private void OnUnlockedSlotClicked(string plantName)
     {
         if (selectedLoadout.Contains(plantName) || selectedLoadout.Count >= SaveManager.instance.saveData.MaxLoadoutSize) return;
+        if (Greenhouse.InBed(plantName)) return;
         CompleteFlights();
         Rect? from = SlotRect(AvailableSlotOf(plantName));
         selectedLoadout.Add(plantName);

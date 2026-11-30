@@ -183,7 +183,10 @@ public class ProceduralLevel : SpawnManager
         // in and before CompleteLevel turns it into level ups
         GameManager gm = GameManager.instance;
         List<Plant.ExpGain> gains = Plant.CommitPendingExpToSave(gm.GardenHealthExpShare);
+        // the plants in the greenhouse's beds get their share too (Tommy, 2026-11-30, GD - Nursery Round 2 Prompt)
+        bool greenhouseGrew = Greenhouse.GiveLevelExp(gains);
         VictoryScreen.Result result = VictoryScreen.Collect(config.levelNumber, gains);
+        result.greenhouseGrew = greenhouseGrew;
         SaveManager.LevelCompletion done = SaveManager.instance.CompleteLevel(config.levelNumber);
         result.Unlocked(done);
         Debug.Log("level " + config.levelNumber + " completed");
