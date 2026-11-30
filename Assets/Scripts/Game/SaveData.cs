@@ -54,6 +54,10 @@ public class SaveData
     // unlocked (the loadout's Confirm, SaveManager.MarkUnlockedPlantsSeen). the loadout screen marks unlocked plants not
     // in here NEW, like the insects, and Plant Growth only shows the ones in here
     public List<string> seenPlants = new List<string>();
+    // what Discoveries shows as looked at (Tommy, 2026-11-30): "plants:<plantName>" and "insects:<InsectData name without
+    // Data>", its NEW gone for good. 0 until what the save already had counts as looked at (SaveManager.MigrateDiscoveries)
+    public List<string> discoveriesSeen = new List<string>();
+    public int discoveriesVersion;
     // plants whose NEW on Plant Growth is gone: every plant shown there is added when that screen is left
     public List<string> seenGrowthPlants = new List<string>();
     // 0 until the save's plants have been counted as seen (SaveManager.MigrateSeenPlants): a save from before these

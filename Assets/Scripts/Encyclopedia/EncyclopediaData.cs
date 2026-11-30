@@ -7,7 +7,8 @@ using UnityEngine;
 // mockup artifact's data, written to Resources/Encyclopedia/EncyclopediaData.json by
 // Tools/EncyclopediaExport/export_mockup.py, every text already TMP rich text with the mockup's stat colours, bold
 // words and glossary links (<link="kw:word">) in it. what is discovered and what is NEW is the mockup's own save
-// (Level 5 just cleared), not the player's yet
+// (Level 5 just cleared), except plants and insects, which follow the player's save (EncyclopediaScreen.ApplySave,
+// Tommy 2026-11-30)
 [Serializable]
 public class EncyEntry
 {

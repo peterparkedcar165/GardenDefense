@@ -88,7 +88,8 @@ public class EncyclopediaScreen : MonoBehaviour
         { "No symbol yet", "Mulches that don't have a category symbol yet." },
     };
 
-    // what was opened stays opened (its NEW gone) while the game runs
+    // what was opened stays opened (its NEW gone) while the game runs; a plant's or an insect's for good, in the save
+    // (MarkOpened)
     private static readonly HashSet<string> Opened = new HashSet<string>();
 
     private EncyclopediaData data;
@@ -151,6 +152,7 @@ public class EncyclopediaScreen : MonoBehaviour
         if (registry != null && registry.plants != null)
             foreach (PlantData p in registry.plants)
                 if (p != null) plantData[p.name.EndsWith("Data") ? p.name.Substring(0, p.name.Length - 4) : p.name] = p;
+        ApplySave();
         // a white silhouette material the image colour fills: the locked plants and the picked card's gold edge
         Material silhouetteBase = Resources.Load<Material>("UISilhouette");
         if (silhouetteBase != null)
@@ -224,6 +226,38 @@ public class EncyclopediaScreen : MonoBehaviour
         if (data.Plant("AcornKnight") != null) sel["plants"] = "AcornKnight";
         Fit();
         Go("plants");
+    }
+
+    // the player's own save (Tommy, 2026-11-30: "connect it to my real save"): a plant is discovered the moment it's
+    // playable (unlocked by clearing the level before it), an insect once it was met in a level (only the ones the
+    // mockup's data has texts for); each NEW until it's looked at here. the other tabs still show the mockup's own save.
+    // without a save (the scene opened on its own in the editor) the mockup's save shows everywhere
+    private void ApplySave()
+    {
+        SaveManager manager = SaveManager.instance;
+        SaveData save = manager != null ? manager.saveData : null;
+        if (save == null) return;
+        foreach (EncyPlant p in data.plants)
+        {
+            string name = plantData.TryGetValue(p.id, out PlantData pd) ? pd.plantName : p.id;
+            p.locked = save.unlockedPlants == null || !save.unlockedPlants.Contains(name);
+            p.isNew = !p.locked && !manager.HasSeenDiscovery(Key("plants", p.id));
+        }
+        HashSet<string> met = new HashSet<string>();
+        if (save.seenInsects != null)
+            foreach (string insect in save.seenInsects) met.Add(SaveManager.DiscoveryInsectId(insect));
+        data.insects.RemoveAll(i => !met.Contains(i.id));
+        foreach (EncyInsect i in data.insects) i.isNew = !manager.HasSeenDiscovery(Key("insects", i.id));
+    }
+
+    // an entry looked at: its NEW goes; a discovered plant's or a met insect's for good (a locked plant's page doesn't
+    // count, so it's still NEW once unlocked)
+    private static void MarkOpened(string t, EncyEntry e)
+    {
+        if (e == null) return;
+        Opened.Add(Key(t, e.id));
+        bool saved = t == "insects" || (t == "plants" && e is EncyPlant plant && !plant.locked);
+        if (saved) SaveManager.instance?.MarkDiscoverySeen(Key(t, e.id));
     }
 
     // a screen shorter or narrower than 1920 by 1080 canvas units shows it all, smaller
@@ -300,7 +334,7 @@ public class EncyclopediaScreen : MonoBehaviour
         tab = t;
         if (id != null) sel[t] = id;
         string pick = Sel(t);
-        if (pick != null && !IsTitle(pick)) Opened.Add(Key(t, pick));
+        if (pick != null && !IsTitle(pick)) MarkOpened(t, Entries(t).Find(x => x.id == pick));
         HideTip();
         RenderLeft();
         RenderDetail();
@@ -916,7 +950,7 @@ public class EncyclopediaScreen : MonoBehaviour
             scrollHint.SetActive(false);
             return;
         }
-        Opened.Add(Key(tab, e.id));
+        MarkOpened(tab, e);
         Color panel = TintOf(e, tab);
         rightWood.color = panel;
         Color sh = Mul(panel, 0.3f);

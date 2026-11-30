@@ -90,6 +90,42 @@ public class SaveManager : MonoBehaviour
 
     // a save from before the seen plant lists (2026-11-27) counts every plant it already has as seen, in Plant Growth
     // too, so nothing the player owns turns NEW or leaves Plant Growth. a new game starts with none seen
+    // Discoveries follows the save (Tommy, 2026-11-30): the plants and insects a save already had then count as looked
+    // at there, so only what's found from now on shows NEW
+    private void MigrateDiscoveries(bool fromFile)
+    {
+        if (saveData.discoveriesVersion >= 1) return;
+        if (saveData.discoveriesSeen == null) saveData.discoveriesSeen = new List<string>();
+        if (fromFile)
+        {
+            foreach (string plant in saveData.unlockedPlants) AddDiscoverySeen("plants:" + plant);
+            if (saveData.seenInsects != null)
+                foreach (string insect in saveData.seenInsects) AddDiscoverySeen("insects:" + DiscoveryInsectId(insect));
+        }
+        saveData.discoveriesVersion = 1;
+        Save();
+    }
+
+    // an insect's Discoveries id: its InsectData asset's name without Data (WorkerAntData is WorkerAnt)
+    public static string DiscoveryInsectId(string insectDataName) =>
+        insectDataName != null && insectDataName.EndsWith("Data") ? insectDataName.Substring(0, insectDataName.Length - 4) : insectDataName;
+
+    public bool HasSeenDiscovery(string key) => saveData?.discoveriesSeen != null && saveData.discoveriesSeen.Contains(key);
+
+    // looked at in Discoveries: its NEW is gone for good (saved only when it's new to the list)
+    public void MarkDiscoverySeen(string key)
+    {
+        if (saveData == null || HasSeenDiscovery(key)) return;
+        AddDiscoverySeen(key);
+        Save();
+    }
+
+    private void AddDiscoverySeen(string key)
+    {
+        if (saveData.discoveriesSeen == null) saveData.discoveriesSeen = new List<string>();
+        if (!saveData.discoveriesSeen.Contains(key)) saveData.discoveriesSeen.Add(key);
+    }
+
     private void MigrateSeenPlants(bool fromFile)
     {
         if (saveData.seenPlantsVersion >= 1) return;
@@ -187,6 +223,7 @@ public class SaveManager : MonoBehaviour
         RepairPlantsFromLevels();
         RepairFlowerPotFromLevel();
         MigrateSeenPlants(fromFile);
+        MigrateDiscoveries(fromFile);
     }
 
     // legacy curve constants, kept only for MigrateExpCurve below - the live curve is now
