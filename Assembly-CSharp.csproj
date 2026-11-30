@@ -141,6 +141,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\HardCC\KnockUpEffect.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\BirdOfParadiseData.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\AloeVera.cs" />
+    <Compile Include="Assets\Scripts\InsectDataTypes\WoodAntData.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\GhostFlicker.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\BegoniaData.cs" />
     <Compile Include="Assets\Scripts\UI\PlantIconTooltip.cs" />
@@ -246,6 +247,7 @@
     <Compile Include="Assets\Scripts\PlantDataTypes\DandelionData.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\ShieldThrowProjectile.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\FloralGlowProjectile.cs" />
+    <Compile Include="Assets\Scripts\Entities\Insects\WoodAnt.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\PollenHasteEffect.cs" />
     <Compile Include="Assets\Scripts\Mulch\InflammableMulchEffect.cs" />
     <Compile Include="Assets\Scripts\UI\MenuPanel\MenuWidgets.cs" />
@@ -611,6 +613,7 @@
     <Compile Include="Assets\Scripts\PlantDataTypes\SunflowerData.cs" />
     <Compile Include="Assets\Scripts\Skills\AcornKnightShield.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\ElementalEffects\WaterPrimer.cs" />
+    <Compile Include="Assets\Scripts\Entities\Projectiles\WoodAntProjectile.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Rhodiola.cs" />
     <Compile Include="Assets\Scripts\Environment\PixelMask.cs" />
     <Compile Include="Assets\Scripts\UI\EntityInfoPanel.cs" />
