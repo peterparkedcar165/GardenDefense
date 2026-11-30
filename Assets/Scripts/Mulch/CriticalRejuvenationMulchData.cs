@@ -4,7 +4,7 @@ using UnityEngine;
 public class CriticalRejuvenationMulchData : MulchData
 {
     [Tooltip("heal crit chance added to this plant, e.g. 0.25 = +25%")]
-    public TierValue healCritChance = TierValue.Scaled(0.25f);
+    public TierValue healCritChance = TierValue.Scaled(0.1f);
 
     public override MulchEffect CreateEffect(MulchItem item) => new CriticalRejuvenationMulchEffect(this, item);
 

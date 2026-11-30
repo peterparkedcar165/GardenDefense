@@ -44,6 +44,6 @@ MonoBehaviour:
       minWave: 0
       maxWave: 0
   dotCritChance:
-    common: 0.25
-    rare: 0.5
-    epic: 1
+    common: 0.1
+    rare: 0.2
+    epic: 0.4

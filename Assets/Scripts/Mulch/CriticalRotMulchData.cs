@@ -4,7 +4,7 @@ using UnityEngine;
 public class CriticalRotMulchData : MulchData
 {
     [Tooltip("damage over time crit chance added to this plant, e.g. 0.25 = +25%")]
-    public TierValue dotCritChance = TierValue.Scaled(0.25f);
+    public TierValue dotCritChance = TierValue.Scaled(0.1f);
 
     public override MulchEffect CreateEffect(MulchItem item) => new CriticalRotMulchEffect(this, item);
 
