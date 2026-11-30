@@ -658,6 +658,8 @@ public abstract class Plant : Entity, IAttackable
         baseCriticalChance = 0.05f;
         baseCriticalDamage = 1.5f;
         allPlants.Add(this);
+        // its numbers for the Stats window from the moment it's placed; a loadout preview copy counts nowhere
+        Stats = PlantStats.Begin(this, !BuildingPreview);
     }
 
     protected void LoadData()
@@ -1365,8 +1367,12 @@ public abstract class Plant : Entity, IAttackable
     // every caller (UI button/hotkey, auto-cast plants) should call this instead of ActivateSkill()
     // directly, so the skill sound plays uniformly regardless of which plant/path triggers it -
     // ActivateSkill() itself stays the per-plant override point for the actual skill behaviour
+    // this plant's numbers this level (the info panel's Stats window)
+    public PlantStats Stats { get; private set; }
+
     public void TriggerSkill()
     {
+        if (Stats != null) Stats.skillUses++;
         if (data != null) SfxPlayer.Play(data.skillSound, transform.position);
         ActivateSkill();
     }
@@ -1410,6 +1416,7 @@ public abstract class Plant : Entity, IAttackable
 
     public void Uproot()
     {
+        Stats?.MarkRemoved();
         float refundRate = GameManager.instance.currentWave == 0 ? 1f : 0.5f;
         GameManager.instance.SunCount += (int)(totalSunSpent * refundRate);
         Debug.Log("Uprooted " + GetName() + " and refunded " + (int)(totalSunSpent * refundRate));
@@ -1847,6 +1854,7 @@ public abstract class Plant : Entity, IAttackable
 
     public override void Kill()
     {
+        Stats?.MarkRemoved();
         // exp is NOT banked here - StoreDeadRecord keeps it on the DeadPlantRecord in case this
         // plant is revived, and a revived plant needs its exp intact rather than zeroed out
         StoreDeadRecord();
@@ -1858,6 +1866,7 @@ public abstract class Plant : Entity, IAttackable
 
     public override void Kill(Entity source)
     {
+        Stats?.MarkRemoved();
         StoreDeadRecord();
         MulchManager.instance?.OnPlantDied(this, occupiedTile != null ? occupiedTile.deadPlant : null);
         FreeTile();
@@ -1977,6 +1986,7 @@ public abstract class Plant : Entity, IAttackable
         int total = Mathf.CeilToInt(amount * (1f + sunYieldMultiplier) * Mathf.Max(0f, 1f + mulchSunProductionBonus));
         if (total <= 0) return 0;
         GameManager.instance?.AddSun(total);
+        if (Stats != null) Stats.sunMade += total;
         SunIndicator.Spawn((indicatorPosition ?? transform.position) + new Vector3(0.25f, 0.5f, 0f), total);
         MulchManager.NotifySunGenerated(this, total, fromKill);
         return total;

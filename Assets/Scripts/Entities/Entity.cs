@@ -528,8 +528,16 @@ public abstract class Entity : MonoBehaviour
         
         finalDamage = Mathf.Round(modifiedDamage * elementalMultiplier * dotMultiplier * Mathf.Max(0f, 1f + damageTakenBonus));
         bool bypassShield = System.Array.Exists(damageTag, t => t == DamageTag.BypassShield);
-        health -= (!bypassShield && HasShield()) ? DrainShields(finalDamage, 0f, null, damageType) : finalDamage;
+        float healthBefore = health;
+        float passed = (!bypassShield && HasShield()) ? DrainShields(finalDamage, 0f, null, damageType) : finalDamage;
+        health -= passed;
         health = Mathf.Max(0f, health);
+        // the plant's Stats window: only the health it lost, and what its shields took (PlantStats)
+        if (this is Plant hurtPlant && hurtPlant.Stats != null)
+        {
+            hurtPlant.Stats.damageTaken += healthBefore - health;
+            hurtPlant.Stats.damageBlocked += Mathf.Max(0f, finalDamage - passed);
+        }
         RefreshCombatState();
         TriggerHitFlash();
         if (this is Insect soundInsect && soundInsect.data != null && !System.Array.Exists(damageTag, t => t == DamageTag.DoT))
@@ -866,8 +874,18 @@ public abstract class Entity : MonoBehaviour
 
         finalDamage = Mathf.Round(finalDamage);
         bool bypassShield = System.Array.Exists(damageTag, t => t == DamageTag.BypassShield) || source.bypassShields;
-        health -= (!bypassShield && HasShield()) ? DrainShields(finalDamage, source.shieldBonusDamage, source, damageType) : finalDamage;
+        float healthBefore = health;
+        float passed = (!bypassShield && HasShield()) ? DrainShields(finalDamage, source.shieldBonusDamage, source, damageType) : finalDamage;
+        health -= passed;
         health = Mathf.Max(0f, health);
+        // the Stats window (PlantStats): only the health actually removed counts, overkill counts nothing
+        float removed = healthBefore - health;
+        if (source is Plant dealer && dealer.Stats != null) dealer.Stats.Dealt(removed, damageTag, isCrit);
+        if (this is Plant hurt && hurt.Stats != null)
+        {
+            hurt.Stats.damageTaken += removed;
+            hurt.Stats.damageBlocked += Mathf.Max(0f, finalDamage - passed);
+        }
         RefreshCombatState();
         source.RefreshCombatState();
         TriggerHitFlash();
@@ -905,6 +923,11 @@ public abstract class Entity : MonoBehaviour
         if (health <= 0 && !_deathStarted)
         {
             _deathStarted = true;
+            if (source is Plant killer && killer.Stats != null && this is Insect killed)
+            {
+                killer.Stats.kills++;
+                if (killed.isElite) killer.Stats.eliteKills++;
+            }
             OnEntityKilled?.Invoke(evtData);
             Kill(source);
         }
@@ -953,6 +976,9 @@ public abstract class Entity : MonoBehaviour
             isCrit = true;
         }
         health += actual;
+        // the Stats window (PlantStats): healing done and received, never past full health
+        if (source is Plant healer && healer.Stats != null) healer.Stats.healingDone += actual;
+        if (this is Plant healedForStats && healedForStats.Stats != null) healedForStats.Stats.healingReceived += actual;
         // skill-tree assist credit: a real (non-zero) heal opens an 8-second assist window on the
         // healed plant for the healer - see Plant.RegisterHeal/RecentHealers
         if (this is Plant healedPlant && source is Plant healSource)
@@ -1758,6 +1784,7 @@ public abstract class Entity : MonoBehaviour
                         // set the reaction off is paid for applying it
                         activeEffects[i].alchemyPayouts = 0;
                         if (effect.IsReaction) MulchManager.ReactionEvent(activeEffects[i], effect.source, transform.position);
+                        if (effect.IsReaction && effect.source is Plant refresher && refresher.Stats != null) refresher.Stats.reactionsStarted++;
                         return;
                     }
                 }
@@ -1783,6 +1810,14 @@ public abstract class Entity : MonoBehaviour
         effect.OnApply();
         // Botanical Alchemy: an elemental reaction landing pays the plant that set it off
         if (effect.IsReaction) MulchManager.ReactionEvent(effect, effect.source, transform.position);
+        // the Stats window (PlantStats): reactions set off, primers put on insects, shields given and received
+        if (effect.source is Plant giver && giver.Stats != null)
+        {
+            if (effect.IsReaction) giver.Stats.reactionsStarted++;
+            if (effect is ElementalDebuff && this is Insect) giver.Stats.primersApplied++;
+            if (effect is ShieldEffect given) giver.Stats.shieldingDone += given.amount;
+        }
+        if (effect is ShieldEffect received && this is Plant shielded && shielded.Stats != null) shielded.Stats.shieldingReceived += received.amount;
         if (effect is ShieldEffect) UpdateHealthBar();
         OnEffectApplied?.Invoke(effect);
         if (effect is ShieldEffect acquiredShield)

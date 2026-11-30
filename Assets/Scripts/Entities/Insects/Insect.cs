@@ -172,6 +172,8 @@ public abstract class Insect : Entity, IAttackable
     // the wave that spawned it (ProceduralLevel through SpawnManager.Spawn), for its health scaling and
     // its mulch count while two waves run at once. 0: spawned some other way, so the current wave
     [System.NonSerialized] public int spawnWave;
+    // spawned by its wave's elite group (ProceduralLevel), for a plant's Elite kills in its Stats window
+    [System.NonSerialized] public bool isElite;
     public int Wave => spawnWave > 0 ? spawnWave : (GameManager.instance != null ? GameManager.instance.currentWave : 0);
     public bool movingBackward = false;                 // friendlies that retreat to find a fight
     protected virtual bool ChasesTarget => true;        // false = hold position, let the target come

@@ -225,6 +225,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         }
         UseSmallUpgradeButtons();
         UsePortraitFrame();
+        BuildStatsButton();
         // the settings' Text size Large on the panel's texts; the tooltip sizes its own (TooltipFontSize)
         if (panel != null)
             LargeTextScaler.Attach(panel, t => tooltipPanel != null && t.transform.IsChildOf(tooltipPanel.transform));
@@ -619,11 +620,37 @@ public class PlantUpgradeUI : EntityInfoPanel
             radiusToggleButton.gameObject.SetActive(plant.UsesRadiusToggle);
         if (transplantButton != null)
             transplantButton.gameObject.SetActive(TransplantFertilizerEffect.IsActive);
+        if (statsButton != null) statsButton.gameObject.SetActive(true);
+        // an open Stats window follows the plant shown
+        PlantStatsWindow.Follow(plant.Stats);
         StackSideButtons();
+    }
+
+    // the Stats button (Tommy, 2026-11-30, GD - Wave Preview and Plant Stats Prompt): a copy of the side buttons (their
+    // plank and its look, PixelButton), the last of them, on every plant; it opens the plant's Stats window
+    private Button statsButton;
+
+    private void BuildStatsButton()
+    {
+        Button template = relocateMinionsButton != null ? relocateMinionsButton
+            : radiusToggleButton != null ? radiusToggleButton
+            : flyingToggleButton != null ? flyingToggleButton : transplantButton;
+        if (template == null || sideButtons == null) return;
+        GameObject go = Instantiate(template.gameObject, sideButtons, false);
+        go.name = "StatsButton";
+        go.transform.SetAsLastSibling();
+        statsButton = go.GetComponent<Button>();
+        // the copy keeps none of its template's clicks
+        statsButton.onClick = new Button.ButtonClickedEvent();
+        statsButton.onClick.AddListener(() => { if (selectedPlant != null) PlantStatsWindow.Toggle(selectedPlant.Stats); });
+        statsButton.interactable = true;
+        foreach (TMP_Text label in go.GetComponentsInChildren<TMP_Text>(true)) label.text = "Stats";
+        go.SetActive(false);
     }
 
     private void HideActionButtons()
     {
+        if (statsButton != null) statsButton.gameObject.SetActive(false);
         if (targetingControl != null) targetingControl.SetActive(false);
         foreach (Button b in new[] { autoCastButton, relocateMinionsButton, flyingToggleButton, radiusToggleButton, transplantButton })
             if (b != null) b.gameObject.SetActive(false);

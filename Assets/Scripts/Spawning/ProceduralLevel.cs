@@ -83,6 +83,7 @@ public class ProceduralLevel : SpawnManager
         // the right panel's wood in the level's biome colour
         GameHUD.instance?.TintRightPanel(config);
         Plant.ResetPendingExpForNewLevel(); // discard any exp left over from a game-over'd attempt
+        PlantStats.ResetForLevel();
 
         if (WeatherManager.instance)
         {
@@ -623,9 +624,10 @@ public class ProceduralLevel : SpawnManager
         if (entry.startDelay > 0f)
             yield return new WaitForSeconds(entry.startDelay);
 
+        // an elite group's insects are marked, for a plant's Elite kills (PlantStats)
         if (count <= 1)
         {
-            Spawn(entry.data.insectPrefab, waveNumber);
+            MarkElite(Spawn(entry.data.insectPrefab, waveNumber));
         }
         else
         {
@@ -634,12 +636,17 @@ public class ProceduralLevel : SpawnManager
             float gap = remaining / count;
             for (int i = 0; i < count; i++)
             {
-                Spawn(entry.data.insectPrefab, waveNumber);
+                MarkElite(Spawn(entry.data.insectPrefab, waveNumber));
                 if (i < count - 1)
                     yield return new WaitForSeconds(gap);
             }
         }
         ReleaseSpawnStream(waveNumber);
+    }
+
+    private static void MarkElite(Insect insect)
+    {
+        if (insect != null) insect.isElite = true;
     }
 
     // ── SpawnManager overrides ─────────────────────────────────────────────────

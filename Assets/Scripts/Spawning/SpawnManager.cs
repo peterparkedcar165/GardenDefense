@@ -17,22 +17,23 @@ public abstract class SpawnManager : MonoBehaviour
 
     // wave: the wave this insect belongs to (Insect.spawnWave), so two waves running at once (an early
     // call) keep their own health scaling and mulch counts. 0 leaves it to GameManager.currentWave
-    protected void Spawn(GameObject insectPrefab, int wave = 0)
+    // the insect spawned, or null (the elite group marks its own, ProceduralLevel)
+    protected Insect Spawn(GameObject insectPrefab, int wave = 0)
     {
         if (spawnEntries == null || spawnEntries.Length == 0)
         {
             Debug.LogWarning("SpawnManager: no spawnEntries configured on " + gameObject.name);
-            return;
+            return null;
         }
-        SpawnFromEntry(insectPrefab, spawnEntries[Random.Range(0, spawnEntries.Length)], wave);
+        return SpawnFromEntry(insectPrefab, spawnEntries[Random.Range(0, spawnEntries.Length)], wave);
     }
 
-    private void SpawnFromEntry(GameObject insectPrefab, SpawnEntry entry, int wave)
+    private Insect SpawnFromEntry(GameObject insectPrefab, SpawnEntry entry, int wave)
     {
         if (entry.spawnPoint == null)
         {
             Debug.LogWarning("SpawnManager: spawnEntry has no spawnPoint assigned.");
-            return;
+            return null;
         }
 
         Vector3 pos = entry.spawnPoint.position + (Vector3)new Vector2(Random.Range(-0.2f, 0.2f), Random.Range(-0.2f, 0.2f));
@@ -57,6 +58,7 @@ public abstract class SpawnManager : MonoBehaviour
             insect.SetPath(fullPath);
             OnInsectSpawned(insect);
         }
+        return insect;
     }
 
     protected virtual void OnInsectSpawned(Insect insect) { }
