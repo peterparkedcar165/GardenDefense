@@ -1372,7 +1372,6 @@ public abstract class Plant : Entity, IAttackable
 
     public void TriggerSkill()
     {
-        if (Stats != null) Stats.skillUses++;
         if (data != null) SfxPlayer.Play(data.skillSound, transform.position);
         ActivateSkill();
     }
@@ -1416,7 +1415,6 @@ public abstract class Plant : Entity, IAttackable
 
     public void Uproot()
     {
-        Stats?.MarkRemoved();
         float refundRate = GameManager.instance.currentWave == 0 ? 1f : 0.5f;
         GameManager.instance.SunCount += (int)(totalSunSpent * refundRate);
         Debug.Log("Uprooted " + GetName() + " and refunded " + (int)(totalSunSpent * refundRate));
@@ -1854,7 +1852,6 @@ public abstract class Plant : Entity, IAttackable
 
     public override void Kill()
     {
-        Stats?.MarkRemoved();
         // exp is NOT banked here - StoreDeadRecord keeps it on the DeadPlantRecord in case this
         // plant is revived, and a revived plant needs its exp intact rather than zeroed out
         StoreDeadRecord();
@@ -1866,7 +1863,6 @@ public abstract class Plant : Entity, IAttackable
 
     public override void Kill(Entity source)
     {
-        Stats?.MarkRemoved();
         StoreDeadRecord();
         MulchManager.instance?.OnPlantDied(this, occupiedTile != null ? occupiedTile.deadPlant : null);
         FreeTile();
@@ -1986,7 +1982,8 @@ public abstract class Plant : Entity, IAttackable
         int total = Mathf.CeilToInt(amount * (1f + sunYieldMultiplier) * Mathf.Max(0f, 1f + mulchSunProductionBonus));
         if (total <= 0) return 0;
         GameManager.instance?.AddSun(total);
-        if (Stats != null) Stats.sunMade += total;
+        // the Stats window's Sun Generated: passives, mulches, sun makers, never sun from kills (Tommy, 2026-11-30)
+        if (Stats != null && !fromKill) Stats.sunMade += total;
         SunIndicator.Spawn((indicatorPosition ?? transform.position) + new Vector3(0.25f, 0.5f, 0f), total);
         MulchManager.NotifySunGenerated(this, total, fromKill);
         return total;

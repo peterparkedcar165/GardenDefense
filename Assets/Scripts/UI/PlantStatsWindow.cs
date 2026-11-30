@@ -7,10 +7,11 @@ using TMPro;
 using static EncyclopediaUI;
 using static EndScreenKit;
 
-// a plant's numbers for this level (Tommy, 2026-11-30, GD - Wave Preview and Plant Stats Prompt; which numbers is
-// Claude's proposal): opened by the info panel's Stats button, over the field left of the right panel, kept up to date
-// while it's open. it follows the plant the info panel shows; a plant that died or was uprooted keeps its numbers
-// (PlantStats). it first opens against the right panel, its bottom on the screen's bottom, just under the Stats button
+// a plant's numbers for this level (Tommy, 2026-11-30, GD - Wave Preview and Plant Stats Prompt): opened by the info
+// panel's Stats button, kept up to date while it's open. it follows the plant the info panel shows; a plant that died or
+// was uprooted keeps its numbers (PlantStats). Tommy's layout (2026-11-30): the plant's name over a line, then its
+// numbers in three parts, Offensive on the left, Defensive and Supportive on the right, each group under a bold gold
+// title (the parts' colours are Claude's). it first opens against the right panel, its bottom on the screen's bottom, just under the Stats button
 // (Tommy, 2026-11-30); the player drags it anywhere by its panel, it stays on the screen and keeps its place until the
 // level ends; the X at its top right or escape closes it (Tommy, 2026-11-30: movable, an X instead of the Close button)
 public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
@@ -21,15 +22,19 @@ public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
     public static bool IsOpen => instance != null && instance.gameObject.activeSelf;
     public static bool BlocksEscape => IsOpen || closedFrame == Time.frameCount;
 
-    private const float W = 760f, H = 520f;
-    // the middle of the field: the screen left of the 464 wide right panel
+    private const float W = 900f, H = 490f;
+    // the middle of the field: the screen left of the 464 wide right panel (where it's laid out before it's placed)
     private const float CentreX = (1920f - 464f) / 2f;
     private const float Left = CentreX - W / 2f, Top = (1080f - H) / 2f;
+    // the body: 50 in from the sides, its columns 340 and 400 wide, 60 apart, under the title's line
+    private const float Pad = 50f, LeftColumn = 340f, RightColumn = 400f, ColumnGap = 60f, LineY = 72f, BodyY = 88f;
+    private static readonly Color Offensive = Hex("#FF8A7A"), Defensive = Hex("#8FD0FF"), Supportive = Hex("#9BE58A");
+    private static readonly Color LineColour = new Color(1f, 241f / 255f, 214f / 255f, 0.35f);
     // the X: the kit's small button at 2x, inside the frame's corner (its contents keep TallPanelLook.Inset art px)
     private const float CloseSize = 36f, CloseInset = 20f;
 
     private PlantStats stats;
-    private TextMeshProUGUI title, note;
+    private TextMeshProUGUI title;
     private readonly List<(TextMeshProUGUI text, System.Func<PlantStats, string> value)> lines = new List<(TextMeshProUGUI, System.Func<PlantStats, string>)>();
     private float nextRefresh;
     // everything of the window in one rect over the screen, moved together; the screen it's laid out on
@@ -87,44 +92,45 @@ public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
         panel.raycastTarget = true;
 
         instance.title = Label(win, "", 30f, Gold, null, TextAlignmentOptions.Top);
-        Centred(Holder(instance.title), CentreX, top + 34f, W - 2f * (CloseInset + CloseSize + 8f), 40f);
-        instance.note = Label(win, "", 15f, MenuPanel.Muted, null, TextAlignmentOptions.Top);
-        Centred(Holder(instance.note), CentreX, top + 76f, W - 80f, 20f);
+        Centred(Holder(instance.title), CentreX, top + 26f, W - 2f * (CloseInset + CloseSize + 8f), 40f);
+        // a line under the name (Tommy, 2026-11-30: instead of "This level so far")
+        Image line = Img(win, "Line", null, LineColour);
+        TopLeft(line.rectTransform, left + Pad, top + LineY, W - 2f * Pad, 2f);
 
-        RectTransform body = EncyclopediaUI.Row(win, 40f, TextAnchor.UpperLeft);
-        TopLeft(body, left + 60f, top + 110f, W - 120f, H - 150f);
-        HorizontalLayoutGroup row = body.GetComponent<HorizontalLayoutGroup>();
-        row.childForceExpandWidth = true;
-        RectTransform a = Column(body, 2f);
-        RectTransform b = Column(body, 2f);
+        RectTransform body = EncyclopediaUI.Row(win, ColumnGap, TextAnchor.UpperLeft);
+        TopLeft(body, left + Pad, top + BodyY, W - 2f * Pad, H - BodyY - 30f);
+        RectTransform a = Column(body, 0f);
+        Fixed(a, LeftColumn, -1f);
+        RectTransform b = Column(body, 0f);
+        Fixed(b, RightColumn, -1f);
 
-        instance.Group(a, "Damage dealt");
-        instance.Line(a, "Total", s => Whole(s.DamageTotal));
-        instance.Line(a, "Attacks", s => Whole(s.damageAttack));
-        instance.Line(a, "Skill", s => Whole(s.damageSkill));
-        instance.Line(a, "Damage over time", s => Whole(s.damageDoT));
-        instance.Line(a, "Reactions", s => Whole(s.damageReaction));
-        instance.Line(a, "Other", s => Whole(s.damageOther));
-        instance.Line(a, "Highest hit", s => Whole(s.highestHit));
-        instance.Line(a, "Crits", s => Whole(s.crits));
-        instance.Group(a, "Kills");
+        instance.Part(a, "Offensive", Offensive);
+        instance.Group(a, "Damage Dealt");
+        instance.Line(a, "Attack Damage", s => Whole(s.damageAttack));
+        instance.Line(a, "Passive Damage", s => Whole(s.damagePassive));
+        instance.Line(a, "Skill Damage", s => Whole(s.damageSkill));
+        instance.Line(a, "Damage Over Time", s => Whole(s.damageDoT));
+        instance.Line(a, "Elemental Reactions", s => Whole(s.damageReaction));
+        instance.Line(a, "Critical Hits", s => Whole(s.crits));
+        instance.Line(a, "Total Damage Dealt", s => Whole(s.DamageTotal));
+        instance.Group(a, "Kill Participations");
         instance.Line(a, "Kills", s => Whole(s.kills));
-        instance.Line(a, "Elite kills", s => Whole(s.eliteKills));
+        instance.Line(a, "Assists", s => Whole(s.assists));
 
-        instance.Group(b, "Support");
-        instance.Line(b, "Healing done", s => Whole(s.healingDone));
-        instance.Line(b, "Shielding done", s => Whole(s.shieldingDone));
-        instance.Line(b, "Sun made", s => Whole(s.sunMade));
-        instance.Group(b, "Taken");
-        instance.Line(b, "Damage taken", s => Whole(s.damageTaken));
-        instance.Line(b, "Blocked by shields", s => Whole(s.damageBlocked));
-        instance.Line(b, "Healing received", s => Whole(s.healingReceived));
-        instance.Line(b, "Shielding received", s => Whole(s.shieldingReceived));
-        instance.Group(b, "Other");
-        instance.Line(b, "Time alive", s => Clock(s.TimeAlive));
-        instance.Line(b, "Skill uses", s => Whole(s.skillUses));
-        instance.Line(b, "Primers applied", s => Whole(s.primersApplied));
-        instance.Line(b, "Reactions started", s => Whole(s.reactionsStarted));
+        instance.Part(b, "Defensive", Defensive);
+        instance.Group(b, "Damage Taken");
+        instance.Line(b, "Physical Damage Taken", s => Whole(s.physicalTaken));
+        instance.Line(b, "Magic Damage Taken", s => Whole(s.magicTaken));
+        instance.Line(b, "Total Damage Taken", s => Whole(s.DamageTakenTotal));
+        instance.Part(b, "Supportive", Supportive);
+        instance.Group(b, "Healing and Shielding");
+        instance.Line(b, "Healing Done", s => Whole(s.healingDone));
+        instance.Line(b, "Healing Received", s => Whole(s.healingReceived));
+        instance.Line(b, "Damage Blocked", s => Whole(s.damageBlocked));
+        instance.Group(b, "Miscellaneous");
+        instance.Line(b, "Sun Generated", s => Whole(s.sunMade));
+        instance.Line(b, "Primers Applied", s => Whole(s.primersApplied));
+        instance.Line(b, "Elemental Reactions Initiated", s => Whole(s.reactionsStarted));
 
         CloseX(win, left + W - CloseInset - CloseSize, top + CloseInset, instance.Close);
         instance.PlaceAgainstPanel();
@@ -195,10 +201,30 @@ public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
         button.onClick.AddListener(() => onClick());
     }
 
+    // a part of the window (Offensive, Defensive, Supportive), bold in its own colour, a little space over it after
+    // the column's first
+    private void Part(RectTransform column, string name, Color colour)
+    {
+        if (column.childCount > 0) Spacer(column, 10f, 12f);
+        Bold(Label(column, name, 24f, colour, null, TextAlignmentOptions.TopLeft));
+        partJustOpened = true;
+    }
+
+    // a group's title: bold gold (Tommy, 2026-11-30), space over it unless it opens its part
+    private bool partJustOpened;
+
     private void Group(RectTransform column, string name)
     {
-        if (column.childCount > 0) Spacer(column, 10f, 8f);
-        Label(column, name, 20f, Gold, null, TextAlignmentOptions.TopLeft);
+        if (column.childCount > 0 && !partJustOpened) Spacer(column, 10f, 8f);
+        partJustOpened = false;
+        Bold(Label(column, name, 20f, Gold, null, TextAlignmentOptions.TopLeft));
+    }
+
+    private static void Bold(TextMeshProUGUI face)
+    {
+        face.fontStyle = FontStyles.Bold;
+        TextMeshProUGUI back = Holder(face).GetComponent<TextMeshProUGUI>();
+        if (back != null) back.fontStyle = FontStyles.Bold;
     }
 
     private void Line(RectTransform column, string label, System.Func<PlantStats, string> value)
@@ -237,7 +263,6 @@ public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
         nextRefresh = Time.unscaledTime + 0.2f;
         if (stats == null) return;
         SetText(title, stats.displayName);
-        SetText(note, stats.Removed ? "This level, until it was removed" : "This level so far");
         foreach ((TextMeshProUGUI text, System.Func<PlantStats, string> value) in lines)
         {
             string v = value(stats);

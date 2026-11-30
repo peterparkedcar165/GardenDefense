@@ -532,12 +532,8 @@ public abstract class Entity : MonoBehaviour
         float passed = (!bypassShield && HasShield()) ? DrainShields(finalDamage, 0f, null, damageType) : finalDamage;
         health -= passed;
         health = Mathf.Max(0f, health);
-        // the plant's Stats window: only the health it lost, and what its shields took (PlantStats)
-        if (this is Plant hurtPlant && hurtPlant.Stats != null)
-        {
-            hurtPlant.Stats.damageTaken += healthBefore - health;
-            hurtPlant.Stats.damageBlocked += Mathf.Max(0f, finalDamage - passed);
-        }
+        // the plant's Stats window: only the health it lost, by damage type (PlantStats)
+        if (this is Plant hurtPlant && hurtPlant.Stats != null) hurtPlant.Stats.Took(healthBefore - health, damageType);
         RefreshCombatState();
         TriggerHitFlash();
         if (this is Insect soundInsect && soundInsect.data != null && !System.Array.Exists(damageTag, t => t == DamageTag.DoT))
@@ -558,6 +554,8 @@ public abstract class Entity : MonoBehaviour
         if (health <= 0 && !_deathStarted)
         {
             _deathStarted = true;
+            // no plant landed it: every plant that took part gets an assist (PlantStats)
+            PlantStats.InsectKilled(this, null);
             OnEntityKilled?.Invoke(evtData);
             Kill();
         }
@@ -881,11 +879,8 @@ public abstract class Entity : MonoBehaviour
         // the Stats window (PlantStats): only the health actually removed counts, overkill counts nothing
         float removed = healthBefore - health;
         if (source is Plant dealer && dealer.Stats != null) dealer.Stats.Dealt(removed, damageTag, isCrit);
-        if (this is Plant hurt && hurt.Stats != null)
-        {
-            hurt.Stats.damageTaken += removed;
-            hurt.Stats.damageBlocked += Mathf.Max(0f, finalDamage - passed);
-        }
+        if (removed > 0f) PlantStats.Contributed(this, source);
+        if (this is Plant hurt && hurt.Stats != null) hurt.Stats.Took(removed, damageType);
         RefreshCombatState();
         source.RefreshCombatState();
         TriggerHitFlash();
@@ -923,11 +918,8 @@ public abstract class Entity : MonoBehaviour
         if (health <= 0 && !_deathStarted)
         {
             _deathStarted = true;
-            if (source is Plant killer && killer.Stats != null && this is Insect killed)
-            {
-                killer.Stats.kills++;
-                if (killed.isElite) killer.Stats.eliteKills++;
-            }
+            // the kill to the plant that landed it, an assist to every other plant that took part (PlantStats)
+            PlantStats.InsectKilled(this, source);
             OnEntityKilled?.Invoke(evtData);
             Kill(source);
         }
@@ -1652,6 +1644,8 @@ public abstract class Entity : MonoBehaviour
     private float DrainSingleShield(ShieldEffect shield, int index, float remaining, float multiplier, Entity source, DamageType damageType)
     {
         float origToDeplete = multiplier > 0f ? shield.amount / multiplier : float.MaxValue;
+        // the Stats window's Damage Blocked (Tommy, 2026-11-30): what a shield takes counts for the plant that gave it
+        if (shield.source is Plant shieldGiver && shieldGiver.Stats != null) shieldGiver.Stats.damageBlocked += Mathf.Min(remaining, origToDeplete);
         if (remaining >= origToDeplete)
         {
             shield.OnAbsorbHit(source, damageType);
@@ -1810,14 +1804,14 @@ public abstract class Entity : MonoBehaviour
         effect.OnApply();
         // Botanical Alchemy: an elemental reaction landing pays the plant that set it off
         if (effect.IsReaction) MulchManager.ReactionEvent(effect, effect.source, transform.position);
-        // the Stats window (PlantStats): reactions set off, primers put on insects, shields given and received
+        // the Stats window (PlantStats): reactions set off, primers put on insects, a plant's effect on an insect taking
+        // part in its kill
         if (effect.source is Plant giver && giver.Stats != null)
         {
             if (effect.IsReaction) giver.Stats.reactionsStarted++;
             if (effect is ElementalDebuff && this is Insect) giver.Stats.primersApplied++;
-            if (effect is ShieldEffect given) giver.Stats.shieldingDone += given.amount;
         }
-        if (effect is ShieldEffect received && this is Plant shielded && shielded.Stats != null) shielded.Stats.shieldingReceived += received.amount;
+        PlantStats.Contributed(this, effect.source);
         if (effect is ShieldEffect) UpdateHealthBar();
         OnEffectApplied?.Invoke(effect);
         if (effect is ShieldEffect acquiredShield)
