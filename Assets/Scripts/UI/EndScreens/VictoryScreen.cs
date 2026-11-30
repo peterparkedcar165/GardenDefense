@@ -127,8 +127,9 @@ public class VictoryScreen : MonoBehaviour
     // longest fill, growth points 80 and unlocks 510 after its bonus has counted in
     private const float FillAfter = CountedIn + 80f;
     private const float WisdomAfterFill = FillAfter + 100f;
-    // the exp bars fill at half the speed they did (Tommy, 2026-11-30): the fill lasts this many times as long
-    private const float FillPace = 2f;
+    // how many times as long the exp bars' fill lasts: 1, its first speed again (Tommy, 2026-11-30: half speed, 2, then "for
+    // the bar's speed, revert it back to what it was", keeping the smooth slowdown, Cruise)
+    private const float FillPace = 1f;
     private const float GrowthAfter = CountedIn + 80f, UnlocksAfter = CountedIn + 510f, ButtonsAfterUnlocks = 900f;
     // lost: the progress line pops where the unlocks would, its bar 200 later, filling from 400 later over 1 s; the
     // buttons 300 after it's full (proposals)
@@ -320,7 +321,7 @@ public class VictoryScreen : MonoBehaviour
         Column c = new Column { r = r };
         c.firstGain = Mathf.Max(0, r.baseExp + r.healthBonus);
         // the fill lasts at least 1.4 s, longer for more exp (1500 a second past 2100), 4 s at most (Tommy; rate and cap
-        // are proposals), and all of it twice as long since 2026-11-30 (FillPace)
+        // are proposals), times FillPace
         c.fillTime = FillPace * Mathf.Clamp(Mathf.Max(1400f, c.firstGain / 1.5f), 1400f, 4000f);
         Advance(r.oldLevel, r.oldExp, c.firstGain, out c.fillLevel, out c.fillExp);
         c.fillFrom = Progress(r.oldLevel, r.oldExp);
