@@ -428,8 +428,8 @@ public class PlantUpgradeUI : EntityInfoPanel
             foreach (TMP_Text text in panelTexts)
                 if (text != null) text.color = style.text;
         if (portraitFrame != null) portraitFrame.color = PlantData.ElementColor(element);
-        // the element's icon on the portrait and the skill frame, not only their colour (ElementBadge)
-        if (portraitFrame != null) ElementBadge.TopLeft(portraitFrame.rectTransform, element, 24f, 8f);
+        // the element's icon on the skill frame, not only its colour (ElementBadge); none on the portrait (Tommy,
+        // 2026-11-30: removed from plants' portraits)
         if (SkillFrameBase != null) ElementBadge.TopLeft(SkillFrameBase.rectTransform, element, 18f, 6f);
         if (portraitBackdrop != null) portraitBackdrop.color = PlantData.ElementBackdropColor(element);
         // the skill frame (Tommy, 2026-11-25): its wood takes the element's panel colour; its gold trim

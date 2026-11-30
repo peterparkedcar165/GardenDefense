@@ -1240,8 +1240,7 @@ public class LoadoutSelectionUI : MonoBehaviour
         if (namePlate != null) namePlate.color = panelColor;
         if (portraitBackdrop != null) portraitBackdrop.color = PlantData.ElementBackdropColor(data.elementalType);
         if (portraitBand != null) portraitBand.color = PlantData.ElementColor(data.elementalType);
-        // the element's icon on the portrait, not only its colour (ElementBadge)
-        if (portraitBand != null) ElementBadge.TopLeft(portraitBand.rectTransform, data.elementalType, 24f, 8f);
+        // no element icon on the portrait (Tommy, 2026-11-30: removed from plants' portraits); the cards keep theirs
         foreach (Image box in tooltipBoxes)
             if (box != null)
             {

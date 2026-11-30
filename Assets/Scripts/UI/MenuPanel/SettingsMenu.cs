@@ -341,7 +341,7 @@ public class SettingsMenu : MonoBehaviour
             if (icon.sprite == null) icon.enabled = false;
         }
 
-        Para(strip, "Always on, no setting needed: every element colour comes with its icon, since Fire and Grass, and Water and Poison, look alike to many colour-blind players.",
+        Para(strip, "Always on, no setting needed: plant cards, skill squares and element fertilizers show the element's icon beside its colour, since Fire and Grass, and Water and Poison, look alike to many colour-blind players.",
             15f, MenuPanel.Muted, Ink, 2f);
         GameSettings.Changed += RefreshPreview;
         RefreshPreview();
