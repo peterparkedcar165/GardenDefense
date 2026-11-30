@@ -108,6 +108,6 @@ public class PlantWidgetStyle : ScriptableObject
         return cb ? ColourBlindLow : healthLow;
     }
 
-    // the settings' Health bar marks: dark notches where the colour changes
+    // the near black of the settings preview's bar and chip borders
     public static readonly Color MarkColour = new Color32(0x14, 0x14, 0x14, 0xFF);
 }

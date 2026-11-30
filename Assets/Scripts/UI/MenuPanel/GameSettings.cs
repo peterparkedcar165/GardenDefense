@@ -27,7 +27,6 @@ public static class GameSettings
 
     // accessibility
     public static bool ColourBlind { get; private set; }
-    public static bool HealthMarks { get; private set; } = true;
     public static bool LargeText { get; private set; }
     public static bool ReduceFlashing { get; private set; }
 
@@ -41,7 +40,6 @@ public static class GameSettings
         StartSpeedIndex = Mathf.Clamp(PlayerPrefs.GetInt("StartingGameSpeed", 1), 0, SpeedNames.Length - 1);
         ConfirmUproot = PlayerPrefs.GetInt("ConfirmUproot", 0) == 1;
         ColourBlind = PlayerPrefs.GetInt("ColourBlindColours", 0) == 1;
-        HealthMarks = PlayerPrefs.GetInt("HealthBarMarks", 1) == 1;
         LargeText = PlayerPrefs.GetInt("LargeText", 0) == 1;
         ReduceFlashing = PlayerPrefs.GetInt("ReduceFlashing", 0) == 1;
         ApplyFrameRate();
@@ -68,7 +66,6 @@ public static class GameSettings
     public static void SetConfirmUproot(bool on) { ConfirmUproot = on; Save("ConfirmUproot", on); }
 
     public static void SetColourBlind(bool on) { ColourBlind = on; Save("ColourBlindColours", on); }
-    public static void SetHealthMarks(bool on) { HealthMarks = on; Save("HealthBarMarks", on); }
     public static void SetLargeText(bool on) { LargeText = on; Save("LargeText", on); }
     public static void SetReduceFlashing(bool on) { ReduceFlashing = on; Save("ReduceFlashing", on); }
 

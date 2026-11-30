@@ -285,20 +285,17 @@ public class SettingsMenu : MonoBehaviour
         GameSettings.Changed -= RefreshPreview;
     }
 
-    // accessibility (Tommy left it to Claude, 2026-11-29): colour-blind friendly health bars, the health bar marks, the
-    // text size and calmer flashing, then a preview of the bars and the element colours with their icons that follows
-    // the toggles as they change
+    // accessibility (Tommy left it to Claude, 2026-11-29): colour-blind friendly health bars, the text size and calmer
+    // flashing, then a preview of the bars and the element colours with their icons that follows the toggles as they
+    // change. the health bar marks at 50% and 25% are gone (Tommy, 2026-11-30: remove them)
     private static readonly string[] TextSizes = { "Normal", "Large" };
     private readonly List<(Image fill, float share)> previewBars = new List<(Image, float)>();
-    private readonly List<Image> previewMarks = new List<Image>();
 
     private void BuildAccessibility(RectTransform page)
     {
         MenuPanel.Row(page, "Colour-blind friendly colours",
             "Health bars go blue, yellow and orange instead of green, yellow and red. Clear for all three kinds of colour blindness.", out RectTransform c);
         MenuToggle.Create(c, GameSettings.ColourBlind, GameSettings.SetColourBlind);
-        MenuPanel.Row(page, "Health bar marks", "Notches at 50% and 25%, where the bar changes colour.", out c);
-        MenuToggle.Create(c, GameSettings.HealthMarks, GameSettings.SetHealthMarks);
         MenuPanel.Row(page, "Text size", "Large draws the game font 3 times its size instead of 2, so it stays sharp.", out c);
         MenuSelector.Create(c, TextSizes, GameSettings.LargeText ? 1 : 0, i => GameSettings.SetLargeText(i == 1));
         MenuPanel.Row(page, "Reduce flashing", "Calms pulsing pips, glitter and level up pops.", out c);
@@ -322,12 +319,6 @@ public class SettingsMenu : MonoBehaviour
             Image fill = Img(bar, "Fill", null, Color.white);
             TopLeft(fill.rectTransform, 2f, 2f, Mathf.Round(146f * share), 10f);
             previewBars.Add((fill, share));
-            foreach (float at in new[] { 0.5f, 0.25f })
-            {
-                Image mark = Img(bar, "Mark", null, PlantWidgetStyle.MarkColour);
-                TopLeft(mark.rectTransform, 2f + Mathf.Round(146f * at) - 1f, 2f, 2f, 10f);
-                previewMarks.Add(mark);
-            }
         }
 
         RectTransform elements = Column(row, 8f);
@@ -361,8 +352,6 @@ public class SettingsMenu : MonoBehaviour
         PlantWidgetStyle style = PlantWidget.Style;
         foreach ((Image fill, float share) in previewBars)
             if (fill != null) fill.color = style != null ? style.HealthColor(share) : Color.green;
-        foreach (Image mark in previewMarks)
-            if (mark != null) mark.enabled = GameSettings.HealthMarks;
     }
 
     private void SliderRow(RectTransform page, string label, string key, float fallback)

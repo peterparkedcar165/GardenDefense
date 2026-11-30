@@ -46,7 +46,6 @@ public class PlantWidget : MonoBehaviour
     private Canvas canvas;
     private RectTransform framesRoot, fillsRoot;
     private Image healthFrame, healthFill, shieldFill, chunkFill;
-    private Image markHigh, markMid;
     private Image circleInside, circleCharge, circleOutline, circleGlow;
     private readonly List<Bar> extraBars = new List<Bar>();
     private bool layoutDirty = true;
@@ -262,9 +261,6 @@ public class PlantWidget : MonoBehaviour
         chunkFill = NewImage("DamageChunk", fillsRoot, Style.fillHealth, Image.Type.Sliced, Style.damageChunk);
         shieldFill = NewImage("Shield", fillsRoot, Style.fillHealth, Image.Type.Sliced, Style.shield);
         healthFill = NewImage("Health", fillsRoot, Style.fillHealth, Image.Type.Sliced, Style.healthHigh);
-        // the settings' Health bar marks (Tommy, 2026-11-30): a 1 pixel dark notch where the colour changes, over the fills
-        markHigh = NewImage("MarkHigh", fillsRoot, null, Image.Type.Simple, PlantWidgetStyle.MarkColour);
-        markMid = NewImage("MarkMid", fillsRoot, null, Image.Type.Simple, PlantWidgetStyle.MarkColour);
 
         if (showCircle)
         {
@@ -335,8 +331,6 @@ public class PlantWidget : MonoBehaviour
         int top = showCircle ? circleTop - Mathf.FloorToInt((CircleSize - stackHeight) / 2f) : HealthBarHeight / 2;
 
         Place(healthFrame, left, top, width, HealthBarHeight);
-        Place(markHigh, left + 1 + Mathf.RoundToInt((width - 2) * Style.highAbove), top - 1, 1, HealthBarHeight - 2);
-        Place(markMid, left + 1 + Mathf.RoundToInt((width - 2) * Style.midAbove), top - 1, 1, HealthBarHeight - 2);
         int barTop = top + 1 - HealthBarHeight;
         for (int i = 0; i < extraBars.Count; i++)
         {
@@ -435,8 +429,6 @@ public class PlantWidget : MonoBehaviour
             chunkFill.color = enemy ? Style.enemyDamageChunk : Style.damageChunk;
             PlaceFill(chunkFill, healthFrame, chunk ? chunkProtection / totalDisplay : 0f);
         }
-        bool marks = GameSettings.HealthMarks;
-        if (markHigh.enabled != marks) { markHigh.enabled = marks; markMid.enabled = marks; }
 
         for (int i = 0; i < extraBars.Count; i++)
         {

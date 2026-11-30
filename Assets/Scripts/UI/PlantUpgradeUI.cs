@@ -729,51 +729,6 @@ public class PlantUpgradeUI : EntityInfoPanel
         image.enabled = width > 0f;
     }
 
-    // the settings' Health bar marks on the panel's bar too (Tommy, 2026-11-30, GD - Settings Menu Prompt): a 1 art pixel
-    // dark notch where the colour changes, over the fill and its shine, under the numbers
-    private Image[] healthMarks;
-    private float healthMarksInner = -1f;
-
-    private void RefreshHealthMarks()
-    {
-        Image fillImage = healthBar != null ? healthBar.fill : null;
-        if (fillImage == null) return;
-        RectTransform fill = fillImage.rectTransform;
-        if (healthMarks == null)
-        {
-            healthMarks = new Image[2];
-            Transform after = healthBar.shine != null ? healthBar.shine.transform : fill;
-            for (int i = 0; i < 2; i++)
-            {
-                GameObject go = new GameObject(i == 0 ? "MarkHigh" : "MarkMid", typeof(RectTransform));
-                go.layer = fill.gameObject.layer;
-                go.transform.SetParent(fill.parent, false);
-                go.transform.SetSiblingIndex(after.GetSiblingIndex() + 1);
-                after = go.transform;
-                Image mark = go.AddComponent<Image>();
-                mark.raycastTarget = false;
-                mark.color = PlantWidgetStyle.MarkColour;
-                healthMarks[i] = mark;
-            }
-        }
-        bool on = GameSettings.HealthMarks;
-        if (healthMarks[0].enabled != on) { healthMarks[0].enabled = on; healthMarks[1].enabled = on; }
-        float inner = InnerWidth(fill);
-        if (!on || Mathf.Approximately(inner, healthMarksInner)) return;
-        healthMarksInner = inner;
-        PlantWidgetStyle style = PlantWidget.Style;
-        float high = style != null ? style.highAbove : 0.5f, mid = style != null ? style.midAbove : 0.25f;
-        for (int i = 0; i < 2; i++)
-        {
-            RectTransform r = healthMarks[i].rectTransform;
-            r.anchorMin = fill.anchorMin;
-            r.anchorMax = fill.anchorMax;
-            r.pivot = fill.pivot;
-            r.anchoredPosition = fill.anchoredPosition + new Vector2(Mathf.Round(inner * (i == 0 ? high : mid)) * Px, 0f);
-            r.sizeDelta = new Vector2(Px, fill.sizeDelta.y);
-        }
-    }
-
     private void RefreshHealthBar()
     {
         float health, maxHealth, shield = 0f;
@@ -811,7 +766,6 @@ public class PlantUpgradeUI : EntityInfoPanel
 
         if (healthBar == null) return;
         SetFill(healthBar.fill, healthBar.shine, _displayedHealthPct);
-        RefreshHealthMarks();
         if (healthBar.fill != null)
         {
             // the same green, yellow and red as the bar over the plant (PlantWidget)
