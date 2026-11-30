@@ -150,6 +150,9 @@ public class VictoryScreen : MonoBehaviour
         // was to where base and Garden Health take it, which is fillLevel and fillExp
         public float fillFrom, fillTo;
         public int fillLevel, fillExp;
+        // the Wisdom Leaf bonus on the bar the same way, from where the fill left it
+        public float wisdomTo;
+        public int wisdomLevel, wisdomExp;
         public readonly List<float> levelUps = new List<float>();
         public int levelsGained;
         public TextMeshProUGUI total;
@@ -322,6 +325,8 @@ public class VictoryScreen : MonoBehaviour
         Advance(r.oldLevel, r.oldExp, c.firstGain, out c.fillLevel, out c.fillExp);
         c.fillFrom = Progress(r.oldLevel, r.oldExp);
         c.fillTo = Progress(c.fillLevel, c.fillExp);
+        Advance(c.fillLevel, c.fillExp, Mathf.Max(0, r.wisdomBonus), out c.wisdomLevel, out c.wisdomExp);
+        c.wisdomTo = Progress(c.wisdomLevel, c.wisdomExp);
 
         RectTransform card = PlantCard(column, r.data);
         TopLeft(card, Mathf.Round((col - 138f) / 2f), 0f, 138f, 176f);
@@ -473,9 +478,6 @@ public class VictoryScreen : MonoBehaviour
         }
     }
 
-    // ease out cubic turned round: the share of its time an eased count needs to reach a share of its amount
-    private static float InverseEase(float y) => 1f - Mathf.Pow(1f - Mathf.Clamp01(y), 1f / 3f);
-
     // where the bar stands as one number: the level plus how full its bar is (a plant at the top level: that level)
     private static float Progress(int level, int exp)
     {
@@ -509,38 +511,35 @@ public class VictoryScreen : MonoBehaviour
         return CruiseShare + braking * (1f - Mathf.Sqrt(left));
     }
 
-    // the bar during the fill: the level and exp it shows at a share of the fill's time
-    private static void FillAt(Column c, float x, out int level, out int exp)
+    // the bar spinning from one place to another (Cruise on Progress): the level and exp it shows at a share x of the time.
+    // the fill (base and Garden Health) and the Wisdom Leaf bonus both move this way (Tommy, 2026-11-30)
+    private static void Spin(float from, float to, int startLevel, int startExp, int endLevel, int endExp, float x, out int level, out int exp)
     {
-        if (x >= 1f || c.fillTo <= c.fillFrom)
+        if (x >= 1f || to <= from)
         {
-            level = x >= 1f ? c.fillLevel : c.r.oldLevel;
-            exp = x >= 1f ? c.fillExp : c.r.oldExp;
+            level = x >= 1f ? endLevel : startLevel;
+            exp = x >= 1f ? endExp : startExp;
             return;
         }
-        float p = Mathf.Lerp(c.fillFrom, c.fillTo, Cruise(x));
-        level = Mathf.Min(Mathf.FloorToInt(p), c.fillLevel);
+        float p = Mathf.Lerp(from, to, Cruise(x));
+        level = Mathf.Min(Mathf.FloorToInt(p), endLevel);
         exp = level >= PlantLevelCurve.MaxLevel ? 0 : Mathf.RoundToInt((p - level) * PlantLevelCurve.ExpForNextLevel(level));
+    }
+
+    // the bar's level ups between two places, at their times on a spin starting at start and lasting length
+    private static void SpinLevelUps(List<float> into, float from, float to, float start, float length)
+    {
+        if (to <= from) return;
+        for (int k = Mathf.FloorToInt(from) + 1; k <= Mathf.FloorToInt(to) && k <= PlantLevelCurve.MaxLevel; k++)
+            into.Add(start + InverseCruise((k - from) / (to - from)) * length);
     }
 
     // when the bar crosses each level: in the fill, or as the Wisdom Leaf bonus counts in
     private void LevelUpTimes(Column c)
     {
-        PlantResult r = c.r;
-        // in the fill: when the bar's progress reaches each whole level
-        if (c.fillTo > c.fillFrom)
-            for (int k = Mathf.FloorToInt(c.fillFrom) + 1; k <= Mathf.FloorToInt(c.fillTo) && k <= PlantLevelCurve.MaxLevel; k++)
-                c.levelUps.Add(fillAt + InverseCruise((k - c.fillFrom) / (c.fillTo - c.fillFrom)) * c.fillTime);
-        // as the Wisdom Leaf bonus counts in, from where the fill left the bar
-        int bonus = Mathf.Max(0, r.wisdomBonus);
-        int level = c.fillLevel;
-        float need = level < PlantLevelCurve.MaxLevel ? PlantLevelCurve.ExpForNextLevel(level) - c.fillExp : float.MaxValue;
-        while (level < PlantLevelCurve.MaxLevel && need <= bonus)
-        {
-            c.levelUps.Add(wisdomAt + CountIn + InverseEase(need / Mathf.Max(1f, bonus)) * CountLength);
-            level++;
-            need += PlantLevelCurve.ExpForNextLevel(level);
-        }
+        // when the bar reaches each whole level: in the fill, then as the Wisdom Leaf bonus counts in
+        SpinLevelUps(c.levelUps, c.fillFrom, c.fillTo, fillAt, c.fillTime);
+        if (c.wisdom != null) SpinLevelUps(c.levelUps, c.fillTo, c.wisdomTo, wisdomAt + CountIn, CountLength);
     }
 
     private void Update()
@@ -589,12 +588,13 @@ public class VictoryScreen : MonoBehaviour
         PopupAt(c.health, t - HealthAt);
         if (c.wisdom != null) PopupAt(c.wisdom, t - wisdomAt);
 
-        // the bar: base and Garden Health together from the fill (a steady speed on every level, braking at the end, FillAt),
-        // then the Wisdom Leaf bonus on top as it counts in
+        // the bar: base and Garden Health together from the fill, then the Wisdom Leaf bonus as it counts in, each spinning
+        // like a wheel: a steady speed on every level, braking only at its end (Spin)
         int level = r.oldLevel, exp = r.oldExp;
-        if (t >= fillAt) FillAt(c, (t - fillAt) / c.fillTime, out level, out exp);
+        if (t >= fillAt)
+            Spin(c.fillFrom, c.fillTo, r.oldLevel, r.oldExp, c.fillLevel, c.fillExp, (t - fillAt) / c.fillTime, out level, out exp);
         if (c.wisdom != null && t >= wisdomIn)
-            Advance(level, exp, Mathf.RoundToInt(Mathf.Max(0, r.wisdomBonus) * EaseOut((t - wisdomIn) / CountLength)), out level, out exp);
+            Spin(c.fillTo, c.wisdomTo, c.fillLevel, c.fillExp, c.wisdomLevel, c.wisdomExp, (t - wisdomIn) / CountLength, out level, out exp);
         if (level >= PlantLevelCurve.MaxLevel) c.bar.Set(1f, "MAX");
         else
         {
