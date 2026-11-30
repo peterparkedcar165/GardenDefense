@@ -92,6 +92,9 @@ public class EncyclopediaScreen : MonoBehaviour
     // (MarkOpened)
     private static readonly HashSet<string> Opened = new HashSet<string>();
 
+    // a new game (SaveManager.ResetEverything): nothing counts as opened any more
+    public static void ForgetOpened() => Opened.Clear();
+
     private EncyclopediaData data;
     private EncyclopediaArt art;
     // the glossary's words, for the texts made from the game's (EncyclopediaFill.Pass)

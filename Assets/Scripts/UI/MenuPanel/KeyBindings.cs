@@ -37,12 +37,12 @@ public static class KeyBindings
 
     private static readonly Dictionary<KeyAction, Key> keys = new Dictionary<KeyAction, Key>();
 
-    // the debug keys (SaveManager's save cheats, M's sun, N's test menu): in the editor and development builds no action
-    // can take one, so a press never does both (GD - Safety Net Prompt keeps them to those builds)
+    // the debug keys (SaveManager's save cheats, numpad * resetting everything, M's sun, N's test menu): in the editor and
+    // development builds no action can take one, so a press never does both (GD - Safety Net Prompt keeps them to those builds)
     private static readonly Key[] debugKeys =
     {
         Key.U, Key.I, Key.O, Key.T, Key.M, Key.N, Key.Minus, Key.Equals,
-        Key.LeftBracket, Key.RightBracket, Key.Semicolon, Key.Quote,
+        Key.LeftBracket, Key.RightBracket, Key.Semicolon, Key.Quote, Key.NumpadMultiply,
     };
 
     public static KeyAction Select(int slot) => KeyAction.Select1 + slot;

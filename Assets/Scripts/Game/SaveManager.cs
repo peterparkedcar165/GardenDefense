@@ -444,6 +444,55 @@ public class SaveManager : MonoBehaviour
             Save();
             Debug.Log("Cleared all seen tutorials");
         }
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        // numpad * starts the game over from nothing (Tommy, 2026-11-30: "a new hotkey that resets EVERYTHING"). only in the
+        // editor and development builds, so a stray key can't wipe a player's save
+        if (UnityEngine.InputSystem.Keyboard.current.numpadMultiplyKey.wasPressedThisFrame)
+            ResetEverything();
+#endif
+    }
+
+    // a brand new game: every bit of progress goes (levels and plants, currency, the nursery's pots, looks, Garden Health and
+    // pickaxe, Plant Growth, Discoveries, tutorials, the insects and plants seen), the save is made the way a first launch
+    // makes it, and the game goes back to the main menu. settings and key bindings stay (PlayerPrefs, not progress). the save
+    // as it was is copied to save.json.before_reset first, the one way back from a press made by mistake
+    public void ResetEverything()
+    {
+        try
+        {
+            if (File.Exists(savePath)) File.Copy(savePath, savePath + ".before_reset", true);
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogWarning("Reset everything: the old save couldn't be copied aside (" + e.Message + ")");
+        }
+
+        // what Awake and Load do for a first launch, with no save file
+        saveData = new SaveData { highestLevelUnlocked = 0 };
+        MigrateExpCurve();
+        RepairPlantsFromLevels();
+        RepairFlowerPotFromLevel();
+        MigrateSeenPlants(false);
+        MigrateDiscoveries(false);
+        Save();
+
+        // what the running game remembers beside the save
+        selectedLoadout.Clear();
+        selectedLevel = 0;
+        SkillTreeSession.ClearPending();
+        PlantPreview.ClearCache();
+        EncyclopediaScreen.ForgetOpened();
+        Debug.Log("Reset everything: a new game (the old save is save.json.before_reset)");
+
+        // back to the main menu, out of a level the way Settings' Main Menu leaves one
+        Time.timeScale = 1f;
+        LoadoutSelectionUI.instance?.Hide();
+        FertilizerSelectionUI.instance?.CloseForSceneExit();
+        MulchDebugMenu.instance?.CloseForSceneExit();
+        if (SceneTransition.IsTransitioning) return;
+        SceneTransition transition = FindAnyObjectByType<SceneTransition>();
+        if (transition != null) transition.StartCoroutine(transition.FadeToScene("MainMenu"));
+        else UnityEngine.SceneManagement.SceneManager.LoadScene("MainMenu");
     }
 
     // refunds one plant's spent skill points (computed from its tree's own costPerRank * rank
