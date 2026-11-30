@@ -127,9 +127,9 @@ public class VictoryScreen : MonoBehaviour
     // longest fill, growth points 80 and unlocks 510 after its bonus has counted in
     private const float FillAfter = CountedIn + 80f;
     private const float WisdomAfterFill = FillAfter + 100f;
-    // how many times as long the exp bars' fill lasts: 1, its first speed again (Tommy, 2026-11-30: half speed, 2, then "for
-    // the bar's speed, revert it back to what it was", keeping the smooth slowdown, Cruise)
-    private const float FillPace = 1f;
+    // how many times as long the exp bars' fill lasts (Tommy, 2026-11-30: half speed, 2; then back to 1; then "lets use
+    // the twice as long version")
+    private const float FillPace = 2f;
     private const float GrowthAfter = CountedIn + 80f, UnlocksAfter = CountedIn + 510f, ButtonsAfterUnlocks = 900f;
     // lost: the progress line pops where the unlocks would, its bar 200 later, filling from 400 later over 1 s; the
     // buttons 300 after it's full (proposals)
@@ -486,32 +486,41 @@ public class VictoryScreen : MonoBehaviour
         return level + Mathf.Clamp01(exp / (float)Mathf.Max(1, PlantLevelCurve.ExpForNextLevel(level)));
     }
 
-    // the bar's fill moves like a spinning wheel (Tommy, 2026-11-30: "only slow down when it's about to finish", then "i want
-    // the slow down to be smoother"): one steady speed for the first CruiseShare of its time, the same on every level it goes
-    // round (it runs on Progress, not on exp), then slowing to a stop with its speed falling along a smoothstep, so the
-    // braking eases in with no jolt and the bar glides to its stop. the share of the way done at a share of the time
-    private const float CruiseShare = 0.6f;
+    // the bar's fill moves like a spinning wheel (Tommy, 2026-11-30: "only slow down when it's about to finish", "i want the
+    // slow down to be smoother", then "even smoother, and the last 5% should be even slower"): one steady speed for the first
+    // CruiseShare of its time, the same on every level it goes round (it runs on Progress, not on exp), then its speed falls
+    // as (1 - u)^3 (1 + 3u) over the braking's share u: no jolt when the braking starts, and a long slow creep at the end,
+    // the last 5% of the way taking about a third of the fill's time. the share of the way done at a share of the time
+    private const float CruiseShare = 0.4f;
+    // the braking covers this share of the distance a steady speed would over the same time
+    private const float BrakeDistance = 0.4f;
+
+    private static float CruiseSpeed => 1f / (CruiseShare + BrakeDistance * (1f - CruiseShare));
 
     private static float Cruise(float x)
     {
         x = Mathf.Clamp01(x);
-        float speed = 2f / (1f + CruiseShare);
+        float speed = CruiseSpeed;
         if (x <= CruiseShare) return speed * x;
         float braking = 1f - CruiseShare;
         float u = (x - CruiseShare) / braking;
         return speed * CruiseShare + speed * braking * Braked(u);
     }
 
-    // the share of the braking's full distance covered by a share u of its time (the speed falls as 1 - (3u^2 - 2u^3);
-    // half the distance a steady speed would cover)
-    private static float Braked(float u) => u - u * u * u + 0.5f * u * u * u * u;
+    // the distance covered by a share u of the braking's time, at a steady speed of 1: the integral of (1 - u)^3 (1 + 3u),
+    // BrakeDistance at the end
+    private static float Braked(float u)
+    {
+        float u2 = u * u, u3 = u2 * u;
+        return u - 2f * u3 + 2f * u3 * u - 0.6f * u3 * u2;
+    }
 
     // Cruise turned round: the share of the time the fill needs to reach a share of the way (the braking part found by
     // halving, Braked only ever rises)
     private static float InverseCruise(float y)
     {
         y = Mathf.Clamp01(y);
-        float speed = 2f / (1f + CruiseShare);
+        float speed = CruiseSpeed;
         float cruised = speed * CruiseShare;
         if (y <= cruised) return y / speed;
         float braking = 1f - CruiseShare;
