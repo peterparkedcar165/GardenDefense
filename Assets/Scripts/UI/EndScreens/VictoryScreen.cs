@@ -485,21 +485,28 @@ public class VictoryScreen : MonoBehaviour
         return level + Mathf.Clamp01(exp / (float)Mathf.Max(1, PlantLevelCurve.ExpForNextLevel(level)));
     }
 
-    // the bar's fill moves like a spinning wheel (Tommy, 2026-11-30: "only slow down when it's about to finish"): one steady
-    // speed for the first CruiseShare of its time, the same on every level it goes round (it runs on Progress, not on exp),
-    // then braking evenly to a stop. the share of the way done at a share of the time
-    private const float CruiseShare = 0.75f;
+    // the bar's fill moves like a spinning wheel (Tommy, 2026-11-30: "only slow down when it's about to finish", then "i want
+    // the slow down to be smoother"): one steady speed for the first CruiseShare of its time, the same on every level it goes
+    // round (it runs on Progress, not on exp), then slowing to a stop with its speed falling along a smoothstep, so the
+    // braking eases in with no jolt and the bar glides to its stop. the share of the way done at a share of the time
+    private const float CruiseShare = 0.6f;
 
     private static float Cruise(float x)
     {
         x = Mathf.Clamp01(x);
         float speed = 2f / (1f + CruiseShare);
         if (x <= CruiseShare) return speed * x;
-        float d = x - CruiseShare;
-        return speed * CruiseShare + speed * d - speed * d * d / (2f * (1f - CruiseShare));
+        float braking = 1f - CruiseShare;
+        float u = (x - CruiseShare) / braking;
+        return speed * CruiseShare + speed * braking * Braked(u);
     }
 
-    // Cruise turned round: the share of the time the fill needs to reach a share of the way
+    // the share of the braking's full distance covered by a share u of its time (the speed falls as 1 - (3u^2 - 2u^3);
+    // half the distance a steady speed would cover)
+    private static float Braked(float u) => u - u * u * u + 0.5f * u * u * u * u;
+
+    // Cruise turned round: the share of the time the fill needs to reach a share of the way (the braking part found by
+    // halving, Braked only ever rises)
     private static float InverseCruise(float y)
     {
         y = Mathf.Clamp01(y);
@@ -507,8 +514,15 @@ public class VictoryScreen : MonoBehaviour
         float cruised = speed * CruiseShare;
         if (y <= cruised) return y / speed;
         float braking = 1f - CruiseShare;
-        float left = Mathf.Max(0f, 1f - 2f * (y - cruised) / (speed * braking));
-        return CruiseShare + braking * (1f - Mathf.Sqrt(left));
+        float target = (y - cruised) / (speed * braking);
+        float low = 0f, high = 1f;
+        for (int i = 0; i < 30; i++)
+        {
+            float mid = (low + high) * 0.5f;
+            if (Braked(mid) < target) low = mid;
+            else high = mid;
+        }
+        return CruiseShare + braking * (low + high) * 0.5f;
     }
 
     // the bar spinning from one place to another (Cruise on Progress): the level and exp it shows at a share x of the time.
