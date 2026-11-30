@@ -19,6 +19,10 @@ public class MenuPanelStyle : ScriptableObject
     public Sprite glyphRight;
     [Tooltip("Shaders/ScreenBrightness: the Brightness setting's overlay (held here so builds keep it)")]
     public Shader brightnessShader;
+    [Tooltip("the money's icon, Pollen (Tommy, 2026-11-30, GD - Nursery Prompt): 16 px, drawn 32 in the wallet, 24 on buttons")]
+    public Sprite pollen;
+    [Tooltip("the premium money's icon, Shining Petals: imported for later, nothing uses it yet")]
+    public Sprite shiningPetal;
 
     private static MenuPanelStyle _instance;
 

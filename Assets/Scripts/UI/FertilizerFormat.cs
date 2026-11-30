@@ -112,7 +112,8 @@ public static class FertilizerFormat
             case StatType.SunGenerationCooldownMultiplier:  return "Sun Generation Cooldown";
             case StatType.MaxHealth:                        return "Max Health";
             case StatType.SunYield:                         return "Sun Yield";
-            case StatType.CurrencyYield:                    return "Currency Yield";
+            // the money is Pollen to players (Tommy, 2026-11-30); the stat keeps its code name
+            case StatType.CurrencyYield:                    return "Pollen Yield";
             case StatType.HeatResistance:                   return "Heat Resistance";
             case StatType.ColdResistance:                   return "Cold Resistance";
             case StatType.Respiration:                      return "Respiration";

@@ -20,3 +20,5 @@ MonoBehaviour:
   glyphLeft: {fileID: 21300000, guid: c435db247b7e42ed932687a121931795, type: 3}
   glyphRight: {fileID: 21300000, guid: b41d99032af1496fb42fdf3ebd3e4e1d, type: 3}
   brightnessShader: {fileID: 4800000, guid: 04af55c12ac9482cb9a4fb400a7237d8, type: 3}
+  pollen: {fileID: 21300000, guid: b749dca1c9ef441693cada7702e8d8eb, type: 3}
+  shiningPetal: {fileID: 21300000, guid: 38075b8c984c435ba0aef876026ec700, type: 3}

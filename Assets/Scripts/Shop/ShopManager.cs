@@ -8,12 +8,13 @@ public class ShopManager : MonoBehaviour
     // upgrades (sun cost drops 25 → 20 → 15 → 10). costs[0]/sunCosts[0] (unlock, 750/25) are dead
     // once Level 11 passes - flowerPotLevel jumps straight to 1 for free, never sitting at 0 long
     // enough to be purchased - kept only so the two arrays stay index-aligned with Water Pot's
-    private static readonly int[] FlowerPotCosts    = { 750, 1500, 3000, 6000 };
-    private static readonly int[] FlowerPotSunCosts = { 25, 20, 15, 10 };
+    // public for the nursery (NurseryMenu), which sells the same upgrades (Tommy, 2026-11-30: unchanged)
+    public static readonly int[] FlowerPotCosts    = { 750, 1500, 3000, 6000 };
+    public static readonly int[] FlowerPotSunCosts = { 25, 20, 15, 10 };
 
     // water pot: same curve
-    private static readonly int[] WaterPotCosts     = { 750, 1500, 3000, 6000 };
-    private static readonly int[] WaterPotSunCosts  = { 25, 20, 15, 10 };
+    public static readonly int[] WaterPotCosts     = { 750, 1500, 3000, 6000 };
+    public static readonly int[] WaterPotSunCosts  = { 25, 20, 15, 10 };
 
     [Header("Currency")]
     [SerializeField] private TMP_Text currencyText;
@@ -113,7 +114,7 @@ public class ShopManager : MonoBehaviour
         shownHighestLevel = Data.highestLevelUnlocked;
 
         if (currencyText != null)
-            currencyText.text = $"${Data.currency}";
+            currencyText.text = $"{Data.currency:N0} Pollen";
 
         RefreshPlantSlotItem();
 
@@ -155,7 +156,7 @@ public class ShopManager : MonoBehaviour
             : (level == 0 ? "Unlock" : (maxed ? "MAX" : $"→ {sunCosts[level]} Sun"));
 
         if (statusText != null) statusText.text = status;
-        if (costText   != null) costText.text   = levelLocked ? upgrade : (maxed ? "MAX" : $"${costs[level]}  ({upgrade})");
+        if (costText   != null) costText.text   = levelLocked ? upgrade : (maxed ? "MAX" : $"{costs[level]:N0} Pollen  ({upgrade})");
         if (buyButton  != null) buyButton.interactable = !levelLocked && !maxed && Data.currency >= costs[level];
     }
 }
