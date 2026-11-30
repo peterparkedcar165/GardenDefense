@@ -62,6 +62,7 @@ public class WaveCallBar : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     private void OnDisable()
     {
         if (hovered) PlantUpgradeUI.instance?.HideTooltip();
+        WavePreviewPanel.Hide();
         hovered = pressed = false;
         if (rect != null) rect.anchoredPosition = restPosition;
         if (fill != null) fill.color = fillIdle;
@@ -78,6 +79,7 @@ public class WaveCallBar : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         hovered = false;
         pressed = false;
         PlantUpgradeUI.instance?.HideTooltip();
+        WavePreviewPanel.Hide();
     }
 
     public void OnPointerDown(PointerEventData eventData)
@@ -157,7 +159,7 @@ public class WaveCallBar : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             float lastSpawn = GameHUD.instance != null ? GameHUD.instance.NextWaveCountdown : 0f;
             now.seconds = float.IsInfinity(lastSpawn) || lastSpawn <= 0f ? 0 : Mathf.CeilToInt(lastSpawn);
         }
-        if (now.phase == TipPhase.None) { ui.HideTooltip(); return; }
+        if (now.phase == TipPhase.None) { ui.HideTooltip(); WavePreviewPanel.Hide(); return; }
 
         if (now != tipShown || tipTitle == null)
         {
@@ -165,6 +167,8 @@ public class WaveCallBar : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             BuildTip(now.phase, now.wave, now.max, now.seconds, now.sun, now.cutHalves * 0.5f, now.opensIn, now.ready);
         }
         ui.ShowSectionedTooltip(tipTitle, tipSections, tipFooter);
+        // the next wave's insects beside it (Tommy, 2026-11-30): wave 1 before the start, Final wave during the last
+        WavePreviewPanel.Show(now.phase == TipPhase.BeforeStart ? 1 : now.wave, now.phase == TipPhase.FinalWave);
     }
 
     private void BuildTip(TipPhase phase, int wave, int max, int seconds, int sun, float cut, int opensIn, bool ready)

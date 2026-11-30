@@ -328,7 +328,7 @@ public class ProceduralLevel : SpawnManager
                         && waveNumber % config.eliteWaveInterval == 0;
         if (isEliteWave && config.eliteInsects != null)
         {
-            LevelEliteEntry chosenElite = PickWeightedElite(waveNumber);
+            LevelEliteEntry chosenElite = EliteFor(waveNumber);
             if (chosenElite != null)
             {
                 spawnStreamsLeft[waveNumber]++;
@@ -367,6 +367,96 @@ public class ProceduralLevel : SpawnManager
     }
 
     // ── elite selection ───────────────────────────────────────────────────────
+
+    // each elite wave's pick, rolled the first time it's asked for (the wave preview asks before the wave comes), so the
+    // preview shows the elite that will come; the odds are the same weighted roll
+    private readonly Dictionary<int, LevelEliteEntry> eliteRolls = new Dictionary<int, LevelEliteEntry>();
+
+    private LevelEliteEntry EliteFor(int waveNumber)
+    {
+        if (eliteRolls.TryGetValue(waveNumber, out LevelEliteEntry rolled)) return rolled;
+        rolled = PickWeightedElite(waveNumber);
+        eliteRolls[waveNumber] = rolled;
+        return rolled;
+    }
+
+    // ── the next wave's preview ───────────────────────────────────────────────
+
+    public class WavePreviewEntry
+    {
+        public InsectData data;
+        public int count;
+        public bool elite;
+        // seconds into the wave it first spawns, for the order
+        public float first;
+    }
+
+    // what a wave will spawn, read from its definition the same way RunWave spawns it (Tommy, 2026-11-30, GD - Wave
+    // Preview and Plant Stats Prompt): every sub-wave entry's count, each trickle's ticks over the wave's length, the
+    // elite group on its interval, with a Fruit Fly's or Termite's companions counted in. nothing is spawned. one entry
+    // per insect (elites apart), in the order they first appear
+    public List<WavePreviewEntry> PreviewWave(int waveNumber)
+    {
+        var list = new List<WavePreviewEntry>();
+        if (config == null || waveNumber < 1 || waveNumber > config.maxWaves) return list;
+        float t = config.maxWaves > 1 ? (float)(waveNumber - 1) / (config.maxWaves - 1) : 1f;
+        float curve = Mathf.Lerp(config.minWaveDuration, config.maxWaveDuration, config.waveDurationCurve.Evaluate(t));
+
+        WaveDefinition scripted = FindWaveDefinition(waveNumber);
+        bool useScripted = scripted != null &&
+            ((scripted.subWaves != null && scripted.subWaves.Length > 0) ||
+             (scripted.trickleSpawns != null && scripted.trickleSpawns.Length > 0));
+        float waveDuration = curve;
+        if (useScripted)
+        {
+            waveDuration = ComputeScriptedDuration(scripted);
+            if (waveDuration <= 0f) waveDuration = curve;
+            float start = 0f;
+            if (scripted.subWaves != null)
+                foreach (SubWaveDefinition sub in scripted.subWaves)
+                {
+                    if (sub.spawns != null)
+                        foreach (WaveSpawnEntry entry in sub.spawns)
+                            if (Spawns(entry)) AddPreview(list, entry.insectData, entry.count, false, start + entry.startDelay);
+                    start += sub.subWaveDuration;
+                }
+            if (scripted.trickleSpawns != null)
+                foreach (TrickleEntry trickle in scripted.trickleSpawns)
+                {
+                    if (!Spawns(trickle) || trickle.interval <= 0f) continue;
+                    // as RunTrickle: one at its start, then every interval while the wave runs
+                    int ticks = 0;
+                    for (float elapsed = trickle.startDelay; elapsed < waveDuration && ticks < 10000; elapsed += trickle.interval) ticks++;
+                    if (ticks > 0) AddPreview(list, trickle.insectData, ticks, false, trickle.startDelay);
+                }
+        }
+
+        bool isEliteWave = config.eliteWaveInterval > 0 && waveNumber % config.eliteWaveInterval == 0;
+        if (isEliteWave && config.eliteInsects != null)
+        {
+            LevelEliteEntry elite = EliteFor(waveNumber);
+            if (elite != null && elite.data != null)
+                AddPreview(list, elite.data, Mathf.Max(1, Mathf.RoundToInt(Mathf.Lerp(elite.minSpawnCount, elite.maxSpawnCount, t))), true, elite.startDelay);
+        }
+        list.Sort((a, b) => a.first.CompareTo(b.first));
+        return list;
+    }
+
+    private static void AddPreview(List<WavePreviewEntry> list, InsectData data, int count, bool elite, float first)
+    {
+        if (data == null || count <= 0) return;
+        // each Fruit Fly and Termite brings its companions
+        int companions = data is FruitFlyData fly ? fly.companionCount : data is TermiteData termite ? termite.companionCount : 0;
+        count *= 1 + Mathf.Max(0, companions);
+        foreach (WavePreviewEntry e in list)
+            if (e.data == data && e.elite == elite)
+            {
+                e.count += count;
+                e.first = Mathf.Min(e.first, first);
+                return;
+            }
+        list.Add(new WavePreviewEntry { data = data, count = count, elite = elite, first = first });
+    }
 
     // picks one elite entry by weighted random from those unlocked by this wave
     // higher budgetWeight = more likely to be chosen

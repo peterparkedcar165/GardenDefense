@@ -1524,6 +1524,9 @@ public class PlantUpgradeUI : EntityInfoPanel
         tipRect.anchoredPosition += new Vector2(0f, move.y);
     }
 
+    // the hover tooltip's panel, for a panel shown beside it (the wave preview)
+    public RectTransform TooltipRect => tooltipPanel != null ? (RectTransform)tooltipPanel.transform : null;
+
     public void HideTooltip()
     {
         if (tooltipPanel != null)
