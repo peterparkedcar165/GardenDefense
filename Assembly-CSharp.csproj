@@ -299,6 +299,7 @@
     <Compile Include="Assets\Scripts\Entities\Plants\Calendula.cs" />
     <Compile Include="Assets\Scripts\Encyclopedia\EncyclopediaData.cs" />
     <Compile Include="Assets\Scripts\Mulch\WisdomLeafMulchEffect.cs" />
+    <Compile Include="Assets\Scripts\Encyclopedia\EncyclopediaFinds.cs" />
     <Compile Include="Assets\Scripts\ParticleRadiusFit.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\SlowEffect.cs" />
     <Compile Include="Assets\Scripts\Mulch\MulchTier.cs" />
@@ -445,6 +446,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\MonsoonSurgeEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\RejuvenatingBurgeonEffect.cs" />
     <Compile Include="Assets\Scripts\UI\PickaxeTool.cs" />
+    <Compile Include="Assets\Scripts\Encyclopedia\EncyclopediaFill.cs" />
     <Compile Include="Assets\Scripts\Audio\SoundEffect.cs" />
     <Compile Include="Assets\Scripts\Encyclopedia\EncyclopediaScreen.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\OleandicCurseEffect.cs" />
