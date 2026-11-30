@@ -225,6 +225,9 @@ public class PlantUpgradeUI : EntityInfoPanel
         }
         UseSmallUpgradeButtons();
         UsePortraitFrame();
+        // the settings' Text size Large on the panel's texts; the tooltip sizes its own (TooltipFontSize)
+        if (panel != null)
+            LargeTextScaler.Attach(panel, t => tooltipPanel != null && t.transform.IsChildOf(tooltipPanel.transform));
         UseTargetingClicker();
         // the skill square feels like a button once unlocked (Tommy, 2026-11-26): lit under the pointer,
         // pressed when clicked or cast with Q
@@ -424,6 +427,9 @@ public class PlantUpgradeUI : EntityInfoPanel
             foreach (TMP_Text text in panelTexts)
                 if (text != null) text.color = style.text;
         if (portraitFrame != null) portraitFrame.color = PlantData.ElementColor(element);
+        // the element's icon on the portrait and the skill frame, not only their colour (ElementBadge)
+        if (portraitFrame != null) ElementBadge.TopLeft(portraitFrame.rectTransform, element, 24f, 8f);
+        if (SkillFrameBase != null) ElementBadge.TopLeft(SkillFrameBase.rectTransform, element, 18f, 6f);
         if (portraitBackdrop != null) portraitBackdrop.color = PlantData.ElementBackdropColor(element);
         // the skill frame (Tommy, 2026-11-25): its wood takes the element's panel colour; its gold trim
         // and window stay as drawn. without the wood layer the old per element vine frame shows instead
@@ -696,6 +702,51 @@ public class PlantUpgradeUI : EntityInfoPanel
         image.enabled = width > 0f;
     }
 
+    // the settings' Health bar marks on the panel's bar too (Tommy, 2026-11-30, GD - Settings Menu Prompt): a 1 art pixel
+    // dark notch where the colour changes, over the fill and its shine, under the numbers
+    private Image[] healthMarks;
+    private float healthMarksInner = -1f;
+
+    private void RefreshHealthMarks()
+    {
+        Image fillImage = healthBar != null ? healthBar.fill : null;
+        if (fillImage == null) return;
+        RectTransform fill = fillImage.rectTransform;
+        if (healthMarks == null)
+        {
+            healthMarks = new Image[2];
+            Transform after = healthBar.shine != null ? healthBar.shine.transform : fill;
+            for (int i = 0; i < 2; i++)
+            {
+                GameObject go = new GameObject(i == 0 ? "MarkHigh" : "MarkMid", typeof(RectTransform));
+                go.layer = fill.gameObject.layer;
+                go.transform.SetParent(fill.parent, false);
+                go.transform.SetSiblingIndex(after.GetSiblingIndex() + 1);
+                after = go.transform;
+                Image mark = go.AddComponent<Image>();
+                mark.raycastTarget = false;
+                mark.color = PlantWidgetStyle.MarkColour;
+                healthMarks[i] = mark;
+            }
+        }
+        bool on = GameSettings.HealthMarks;
+        if (healthMarks[0].enabled != on) { healthMarks[0].enabled = on; healthMarks[1].enabled = on; }
+        float inner = InnerWidth(fill);
+        if (!on || Mathf.Approximately(inner, healthMarksInner)) return;
+        healthMarksInner = inner;
+        PlantWidgetStyle style = PlantWidget.Style;
+        float high = style != null ? style.highAbove : 0.5f, mid = style != null ? style.midAbove : 0.25f;
+        for (int i = 0; i < 2; i++)
+        {
+            RectTransform r = healthMarks[i].rectTransform;
+            r.anchorMin = fill.anchorMin;
+            r.anchorMax = fill.anchorMax;
+            r.pivot = fill.pivot;
+            r.anchoredPosition = fill.anchoredPosition + new Vector2(Mathf.Round(inner * (i == 0 ? high : mid)) * Px, 0f);
+            r.sizeDelta = new Vector2(Px, fill.sizeDelta.y);
+        }
+    }
+
     private void RefreshHealthBar()
     {
         float health, maxHealth, shield = 0f;
@@ -733,6 +784,7 @@ public class PlantUpgradeUI : EntityInfoPanel
 
         if (healthBar == null) return;
         SetFill(healthBar.fill, healthBar.shine, _displayedHealthPct);
+        RefreshHealthMarks();
         if (healthBar.fill != null)
         {
             // the same green, yellow and red as the bar over the plant (PlantWidget)
@@ -969,15 +1021,18 @@ public class PlantUpgradeUI : EntityInfoPanel
         if (row.pips == null) return;
         int count = row.pips.Length;
         if (row.flashUntil == null || row.flashUntil.Length != count) row.flashUntil = new float[count];
-        if (row.shownLevel >= 0 && level > row.shownLevel)
+        // the settings' Reduce flashing (Tommy, 2026-11-30): no max pip flash on a buy, the next pip and the max pips
+        // held still instead of pulsing
+        if (row.shownLevel >= 0 && level > row.shownLevel && !GameSettings.ReduceFlashing)
             for (int i = row.shownLevel; i < level && i < count; i++)
                 row.flashUntil[i] = Time.unscaledTime + style.buyFlashSeconds;
         row.shownLevel = level;
 
         Color pathColor = style.PathColor(pathIndex);
         bool bonus = !trueMax && effectiveLevel > level;
-        float nextAlpha = Wave(style.nextPulseSeconds, style.nextPulseMin, style.nextPulseMax);
-        float breath = Wave(style.maxBreathSeconds, style.maxBreathMin, 1f);
+        bool calm = GameSettings.ReduceFlashing;
+        float nextAlpha = calm ? style.nextPulseMax : Wave(style.nextPulseSeconds, style.nextPulseMin, style.nextPulseMax);
+        float breath = calm ? 1f : Wave(style.maxBreathSeconds, style.maxBreathMin, 1f);
 
         for (int i = 0; i < count; i++)
         {
@@ -1342,6 +1397,10 @@ public class PlantUpgradeUI : EntityInfoPanel
     // the text sits 20 above and 20 below inside the panel (its rect's height is the panel's minus 40)
     private const float TooltipPadding = 40f;
     private const float TooltipMinFontSize = 6f;
+
+    // the settings' Text size Large (Tommy, 2026-11-30): the tooltips' own size 1.5 times (the game font at 3x instead of
+    // 2x), still shrunk to fit a screen it would be taller than
+    private float TooltipFontSize => tooltipBaseFontSize * (GameSettings.LargeText ? LargeTextScaler.Factor : 1f);
     private static readonly Vector3[] tooltipCorners = new Vector3[4];
 
     // path tooltips call this every frame while hovered: it lays the panel out again only when the
@@ -1395,7 +1454,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         bool wasShown = tooltipPanel.activeSelf;
         tooltipPanel.SetActive(true);
         sections ??= System.Array.Empty<string>();
-        string key = (title ?? "") + "\u0001" + string.Join("\u0001", sections) + "\u0001" + (footer ?? "");
+        string key = (title ?? "") + "\u0001" + string.Join("\u0001", sections) + "\u0001" + (footer ?? "") + (GameSettings.LargeText ? "\u0002" : "");
         Vector2Int screen = new Vector2Int(Screen.width, Screen.height);
         if (wasShown && key == shownTooltip && screen == tooltipLaidOutScreen && tipBarPlant == null) return;
         tipBarPlant = null;
@@ -1428,12 +1487,12 @@ public class PlantUpgradeUI : EntityInfoPanel
         float maxHeight = root != null ? root.rect.height : Screen.height;
         float maxTextHeight = maxHeight - TooltipPadding;
 
-        tooltipText.fontSize = tooltipBaseFontSize;
+        tooltipText.fontSize = TooltipFontSize;
         float textHeight = tooltipText.preferredHeight;
         if (textHeight > maxTextHeight)
         {
             // halving the range between the smallest size and the normal one
-            float fits = TooltipMinFontSize, tooBig = tooltipBaseFontSize;
+            float fits = TooltipMinFontSize, tooBig = TooltipFontSize;
             for (int i = 0; i < 8; i++)
             {
                 float size = (fits + tooBig) * 0.5f;
@@ -1546,10 +1605,10 @@ public class PlantUpgradeUI : EntityInfoPanel
         float panelWidth = tipRect.rect.width;
 
         // too tall for the screen: every text at the biggest font size that fits, as the one text tooltip
-        float height = PlaceSections(tooltipBaseFontSize, panelWidth);
+        float height = PlaceSections(TooltipFontSize, panelWidth);
         if (height > maxHeight)
         {
-            float fits = TooltipMinFontSize, tooBig = tooltipBaseFontSize;
+            float fits = TooltipMinFontSize, tooBig = TooltipFontSize;
             for (int i = 0; i < 8; i++)
             {
                 float size = (fits + tooBig) * 0.5f;

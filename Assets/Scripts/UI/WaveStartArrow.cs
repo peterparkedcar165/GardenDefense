@@ -57,7 +57,8 @@ public class WaveStartArrow : MonoBehaviour
         }
 
         // Wave 0: pulse between minAlpha and maxAlpha using a sine wave.
-        float pulse = (Mathf.Sin(Time.time * pulseSpeed * Mathf.PI * 2f) + 1f) * 0.5f; // 0 → 1
+        // the settings' Reduce flashing (Tommy, 2026-11-30): held at full instead of pulsing
+        float pulse = GameSettings.ReduceFlashing ? 1f : (Mathf.Sin(Time.time * pulseSpeed * Mathf.PI * 2f) + 1f) * 0.5f; // 0 → 1
         SetAlpha(Mathf.Lerp(minAlpha, maxAlpha, pulse));
     }
 

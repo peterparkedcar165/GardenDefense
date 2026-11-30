@@ -29,6 +29,9 @@ public class SettingsMenu : MonoBehaviour
         menu.manager = manager;
         menu.panel = panel;
         menu.BuildPages();
+        // the settings' Text size Large on the menu's own texts, the plank buttons' words left as drawn
+        LargeTextScaler.Attach(panel.gameObject, t => t.GetComponentInParent<PlankButton>(true) != null);
+        GameSettings.Changed += menu.CheckPagesFit;
         menu.resume = panel.AddButton("Resume", GreenFace, MenuPanel.GreenShadow, manager.Resume);
         menu.restart = panel.AddButton("Restart", YellowFace, MenuPanel.BrownShadow, manager.Restart);
         menu.mainMenu = panel.AddButton("Main Menu", YellowFace, MenuPanel.BrownShadow, manager.GoToMainMenu);
@@ -49,6 +52,7 @@ public class SettingsMenu : MonoBehaviour
 
         BuildDisplay(panel.Page(DisplayTab));
         BuildControls(panel.Page(ControlsTab));
+        BuildAccessibility(panel.Page(AccessibilityTab));
 
         RectTransform gameplay = panel.Page(GameplayTab);
         MenuPanel.Row(gameplay, "Damage numbers", null, out c);
@@ -250,7 +254,116 @@ public class SettingsMenu : MonoBehaviour
 
     private void OnDisable() => StopListening();
 
-    private void OnDestroy() => KeyBindings.Changed -= RefreshKeyCaps;
+    // at Large: a tab whose rows are taller than the panel's room is written to the console (the screens that don't fit
+    // are listed before Large goes further)
+    private void CheckPagesFit()
+    {
+        if (!GameSettings.LargeText || !isActiveAndEnabled) return;
+        StartCoroutine(CheckPagesNextFrame());
+    }
+
+    private System.Collections.IEnumerator CheckPagesNextFrame()
+    {
+        yield return null;
+        for (int i = 0; i < Tabs.Length; i++)
+        {
+            RectTransform page = panel.Page(i);
+            bool shown = page.gameObject.activeSelf;
+            if (!shown) page.gameObject.SetActive(true);
+            LayoutRebuilder.ForceRebuildLayoutImmediate(page);
+            float need = LayoutUtility.GetPreferredHeight(page);
+            if (!shown) page.gameObject.SetActive(false);
+            if (need > MenuPanel.PageH + 1f)
+                Debug.Log($"[Large text] doesn't fit: the settings menu's {Tabs[i]} tab needs {need:0} of {MenuPanel.PageH:0} tall");
+        }
+    }
+
+    private void OnDestroy()
+    {
+        GameSettings.Changed -= CheckPagesFit;
+        KeyBindings.Changed -= RefreshKeyCaps;
+        GameSettings.Changed -= RefreshPreview;
+    }
+
+    // accessibility (Tommy left it to Claude, 2026-11-29): colour-blind friendly health bars, the health bar marks, the
+    // text size and calmer flashing, then a preview of the bars and the element colours with their icons that follows
+    // the toggles as they change
+    private static readonly string[] TextSizes = { "Normal", "Large" };
+    private readonly List<(Image fill, float share)> previewBars = new List<(Image, float)>();
+    private readonly List<Image> previewMarks = new List<Image>();
+
+    private void BuildAccessibility(RectTransform page)
+    {
+        MenuPanel.Row(page, "Colour-blind friendly colours",
+            "Health bars go blue, yellow and orange instead of green, yellow and red. Clear for all three kinds of colour blindness.", out RectTransform c);
+        MenuToggle.Create(c, GameSettings.ColourBlind, GameSettings.SetColourBlind);
+        MenuPanel.Row(page, "Health bar marks", "Notches at 50% and 25%, where the bar changes colour.", out c);
+        MenuToggle.Create(c, GameSettings.HealthMarks, GameSettings.SetHealthMarks);
+        MenuPanel.Row(page, "Text size", "Large draws the game font 3 times its size instead of 2, so it stays sharp.", out c);
+        MenuSelector.Create(c, TextSizes, GameSettings.LargeText ? 1 : 0, i => GameSettings.SetLargeText(i == 1));
+        MenuPanel.Row(page, "Reduce flashing", "Calms pulsing pips, glitter and level up pops.", out c);
+        MenuToggle.Create(c, GameSettings.ReduceFlashing, GameSettings.SetReduceFlashing);
+
+        // the preview strip
+        RectTransform strip = Column(page, 10f, new RectOffset(14, 14, 10, 10));
+        strip.name = "Preview";
+        MenuPanel.Strip(strip, MenuPanel.RowWood);
+        Label(strip, "Preview", 20f, Gold, null, TextAlignmentOptions.TopLeft);
+        RectTransform row = EncyclopediaUI.Row(strip, 30f, TextAnchor.UpperLeft);
+
+        RectTransform bars = Column(row, 8f);
+        Label(bars, "Health", 15f, MenuPanel.Muted, null, TextAlignmentOptions.TopLeft);
+        foreach (float share in new[] { 1f, 0.45f, 0.2f })
+        {
+            RectTransform bar = NewRect("Bar", bars);
+            Fixed(bar, 150f, 14f);
+            Stretch(Img(bar, "Border", null, PlantWidgetStyle.MarkColour).rectTransform);
+            Stretch(Img(bar, "Back", null, Hex("#2E2E2E")).rectTransform, 2f, 2f, 2f, 2f);
+            Image fill = Img(bar, "Fill", null, Color.white);
+            TopLeft(fill.rectTransform, 2f, 2f, Mathf.Round(146f * share), 10f);
+            previewBars.Add((fill, share));
+            foreach (float at in new[] { 0.5f, 0.25f })
+            {
+                Image mark = Img(bar, "Mark", null, PlantWidgetStyle.MarkColour);
+                TopLeft(mark.rectTransform, 2f + Mathf.Round(146f * at) - 1f, 2f, 2f, 10f);
+                previewMarks.Add(mark);
+            }
+        }
+
+        RectTransform elements = Column(row, 8f);
+        Label(elements, "Elements", 15f, MenuPanel.Muted, null, TextAlignmentOptions.TopLeft);
+        RectTransform chips = EncyclopediaUI.Row(elements, 6f, TextAnchor.MiddleLeft);
+        (ElementalType type, string colour)[] list =
+        {
+            (ElementalType.Fire, "#B86E00"), (ElementalType.Water, "#2A6DB0"), (ElementalType.Ice, "#1F9FBF"),
+            (ElementalType.Wind, "#4F9484"), (ElementalType.Grass, "#3A8A2E"), (ElementalType.Poison, "#7A3592"),
+        };
+        foreach ((ElementalType type, string colour) in list)
+        {
+            RectTransform chip = NewRect(type.ToString(), chips);
+            Fixed(chip, 40f, 40f);
+            Stretch(Img(chip, "Border", null, PlantWidgetStyle.MarkColour).rectTransform);
+            Stretch(Img(chip, "Colour", null, Hex(colour)).rectTransform, 3f, 3f, 3f, 3f);
+            Image icon = Img(chip, "Icon", InsectShowcaseStyle.Instance.ElementIcon(type), Color.white);
+            icon.preserveAspect = true;
+            TopLeft(icon.rectTransform, 6f, 6f, 28f, 28f);
+            if (icon.sprite == null) icon.enabled = false;
+        }
+
+        Para(strip, "Always on, no setting needed: every element colour comes with its icon, since Fire and Grass, and Water and Poison, look alike to many colour-blind players.",
+            15f, MenuPanel.Muted, Ink, 2f);
+        GameSettings.Changed += RefreshPreview;
+        RefreshPreview();
+    }
+
+    private void RefreshPreview()
+    {
+        PlantWidgetStyle style = PlantWidget.Style;
+        foreach ((Image fill, float share) in previewBars)
+            if (fill != null) fill.color = style != null ? style.HealthColor(share) : Color.green;
+        foreach (Image mark in previewMarks)
+            if (mark != null) mark.enabled = GameSettings.HealthMarks;
+    }
 
     private void SliderRow(RectTransform page, string label, string key, float fallback)
     {
@@ -261,6 +374,7 @@ public class SettingsMenu : MonoBehaviour
     private void OnEnable()
     {
         UpdateButtons();
+        CheckPagesFit();
         if (tutorialsChip != null) SetText(tutorialsChip, "Show again");
         if (windowMode != null) windowMode.Set(WindowModeIndex(), false);
         if (resolution != null) resolution.Choices(ResolutionNames(), CurrentResolution());

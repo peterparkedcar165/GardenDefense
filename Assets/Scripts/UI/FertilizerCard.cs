@@ -132,6 +132,8 @@ public class FertilizerCard : MonoBehaviour
         skinned = true;
         InsectShowcaseStyle s = InsectShowcaseStyle.Instance;
         Color color = data.elementalType == ElementalType.Neutral ? NeutralCardColor : PlantData.ElementPanelColor(data.elementalType);
+        // an element's card shows its icon too, not only its colour (ElementBadge, Tommy 2026-11-30)
+        if (body is RectTransform bodyRect) ElementBadge.TopLeft(bodyRect, data.elementalType, 24f, 10f);
         if (s.seedPacketBase != null) { SkinAsPacket(body, bodyImage, color, s); return; }
 
         SetKit(bodyImage, s.panelBase, color, true);

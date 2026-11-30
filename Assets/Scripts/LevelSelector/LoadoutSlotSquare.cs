@@ -55,6 +55,7 @@ public class LoadoutSlotSquare : MonoBehaviour, IPointerEnterHandler, IPointerEx
     {
         lockedHint = null;
         backdrop.color = PlantCardLook.NeutralWood;
+        ElementBadge.Hide((RectTransform)transform);
         frame.color = Color.white;
         SetCost(null, Color.white);
     }
@@ -64,6 +65,7 @@ public class LoadoutSlotSquare : MonoBehaviour, IPointerEnterHandler, IPointerEx
     {
         ShowOpen();
         backdrop.color = PlantCardLook.EmptyWood;
+        ElementBadge.Hide((RectTransform)transform);
     }
 
     public void ShowLocked(string hint)
@@ -71,6 +73,7 @@ public class LoadoutSlotSquare : MonoBehaviour, IPointerEnterHandler, IPointerEx
         lockedHint = hint;
         Color tint = PlantSlotLook.LockedTint;
         backdrop.color = PlantCardLook.NeutralWood * tint;
+        ElementBadge.Hide((RectTransform)transform);
         frame.color = tint;
         PlantCardLook.PlacePadlock(PlantSlotLook.AddPadlock(transform));
         SetCost(null, Color.white);
@@ -88,6 +91,8 @@ public class LoadoutSlotSquare : MonoBehaviour, IPointerEnterHandler, IPointerEx
         PlantCardLook.InWindow(rect);
         rect.SetSiblingIndex(frame.transform.GetSiblingIndex() + 1);
         foreach (TMP_Text own in slot.GetComponentsInChildren<TMP_Text>(true)) own.gameObject.SetActive(false);
+        // the element's icon over the window's corner, not only its colour (ElementBadge)
+        ElementBadge.OnCard((RectTransform)transform, data);
     }
 
     // the cost in the card's slot; null hides it

@@ -500,7 +500,8 @@ public class VictoryScreen : MonoBehaviour
             int step = Mathf.Min(3, Mathf.FloorToInt(phase * 4f));
             float[] alphas = { 1f, 0.6f, 0.2f, 0.6f };
             Color colour = image.color;
-            colour.a = alphas[step];
+            // the settings' Reduce flashing (Tommy, 2026-11-30): the sparkles shown still instead of twinkling
+            colour.a = GameSettings.ReduceFlashing ? 1f : alphas[step];
             image.color = colour;
         }
     }

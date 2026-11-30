@@ -102,7 +102,8 @@ public class TutorialPopupUI : MonoBehaviour, IPointerClickHandler
         while (true)
         {
             yield return new WaitForSecondsRealtime(ContinueHintBlinkInterval);
-            if (continueHintText != null) continueHintText.enabled = !continueHintText.enabled;
+            // the settings' Reduce flashing (Tommy, 2026-11-30): the hint stays shown instead of blinking
+            if (continueHintText != null) continueHintText.enabled = GameSettings.ReduceFlashing || !continueHintText.enabled;
         }
     }
 

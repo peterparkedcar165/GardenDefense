@@ -419,6 +419,8 @@ public class SkillTreePlantPanel : MonoBehaviour
         RectTransform frame = NewImage("PortraitFrame", root, look.slotFrame, PlantData.ElementColor(element), false);
         if (frameLook) PortraitFrameLook.MakeFrame(frame.GetComponent<Image>());
         Place(frame, portrait);
+        // the element's icon on the portrait, not only its colour (ElementBadge)
+        ElementBadge.TopLeft(frame, element, 24f, 8f);
         frame.SetSiblingIndex(next++);
 
         // the points in the mulch slots' vine frame (as drawn, the sunken box without it), the number in its opening

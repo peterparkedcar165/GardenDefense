@@ -93,11 +93,21 @@ public class PlantWidgetStyle : ScriptableObject
         return extraBarColors[Mathf.Clamp(index, 0, extraBarColors.Length - 1)];
     }
 
+    // the settings' Colour-blind friendly colours (Tommy, 2026-11-30, GD - Settings Menu Prompt): blue, yellow and orange
+    // instead of green, yellow and red, at the same points, clear for all three kinds of colour blindness
+    public static readonly Color ColourBlindHigh = new Color32(0x56, 0xB4, 0xE9, 0xFF);
+    public static readonly Color ColourBlindMid = new Color32(0xF0, 0xE4, 0x42, 0xFF);
+    public static readonly Color ColourBlindLow = new Color32(0xD5, 0x5E, 0x00, 0xFF);
+
     public Color HealthColor(float fraction)
     {
-        if (!colorHealthByAmount) return healthFixed;
-        if (fraction > highAbove) return healthHigh;
-        if (fraction > midAbove) return healthMid;
-        return healthLow;
+        bool cb = GameSettings.ColourBlind;
+        if (!colorHealthByAmount) return cb ? ColourBlindHigh : healthFixed;
+        if (fraction > highAbove) return cb ? ColourBlindHigh : healthHigh;
+        if (fraction > midAbove) return cb ? ColourBlindMid : healthMid;
+        return cb ? ColourBlindLow : healthLow;
     }
+
+    // the settings' Health bar marks: dark notches where the colour changes
+    public static readonly Color MarkColour = new Color32(0x14, 0x14, 0x14, 0xFF);
 }

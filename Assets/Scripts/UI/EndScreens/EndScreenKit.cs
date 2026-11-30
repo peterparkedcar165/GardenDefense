@@ -181,6 +181,8 @@ public static class EndScreenKit
         Stretch(picture.rectTransform);
         if (icon == null) picture.enabled = false;
         else PlantPortraitAnimator.ShowIdle(picture, plant);
+        // the element's icon over the window's corner, not only its colour (ElementBadge)
+        ElementBadge.OnCard(card, plant);
         string name = plant != null ? plant.displayName : "";
         TextMeshProUGUI label = Label(slot, name, 15f, ElementText(element), null, TextAlignmentOptions.Center);
         Stretch(Holder(label));
@@ -248,6 +250,8 @@ public static class EndScreenKit
         }
         float u = Mathf.Clamp01(t / 450f);
         float scale = u < 0.6f ? Mathf.Lerp(0.6f, 1.1f, EaseOut(u / 0.6f)) : Mathf.Lerp(1.1f, 1f, (u - 0.6f) / 0.4f);
+        // the settings' Reduce flashing (Tommy, 2026-11-30): LEVEL UP! and the other pops only fade in and rise, at full size
+        if (GameSettings.ReduceFlashing) scale = 1f;
         r.localScale = Vector3.one * scale;
         r.anchoredPosition = rest + new Vector2(0f, -8f * (1f - EaseOut(u)));
         group.alpha = Mathf.Clamp01(u / 0.3f);

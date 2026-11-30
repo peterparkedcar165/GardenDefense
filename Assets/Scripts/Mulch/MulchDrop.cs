@@ -292,7 +292,8 @@ public class MulchDrop : MonoBehaviour
         if (!landed && hop >= 1f)
         {
             landed = true;
-            if (glitter != null) glitter.Play();
+            // the settings' Reduce flashing (Tommy, 2026-11-30): no glitter round a landed drop
+            if (glitter != null && !GameSettings.ReduceFlashing) glitter.Play();
         }
 
         float left = registry.groundSeconds - age;
