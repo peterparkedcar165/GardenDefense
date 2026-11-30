@@ -146,6 +146,10 @@ public class VictoryScreen : MonoBehaviour
         public PlantResult r;
         public int firstGain;
         public float fillTime;
+        // the fill on the bar as one number, the level plus how full that level's bar is (Progress): from where the plant
+        // was to where base and Garden Health take it, which is fillLevel and fillExp
+        public float fillFrom, fillTo;
+        public int fillLevel, fillExp;
         public readonly List<float> levelUps = new List<float>();
         public int levelsGained;
         public TextMeshProUGUI total;
@@ -315,6 +319,9 @@ public class VictoryScreen : MonoBehaviour
         // the fill lasts at least 1.4 s, longer for more exp (1500 a second past 2100), 4 s at most (Tommy; rate and cap
         // are proposals), and all of it twice as long since 2026-11-30 (FillPace)
         c.fillTime = FillPace * Mathf.Clamp(Mathf.Max(1400f, c.firstGain / 1.5f), 1400f, 4000f);
+        Advance(r.oldLevel, r.oldExp, c.firstGain, out c.fillLevel, out c.fillExp);
+        c.fillFrom = Progress(r.oldLevel, r.oldExp);
+        c.fillTo = Progress(c.fillLevel, c.fillExp);
 
         RectTransform card = PlantCard(column, r.data);
         TopLeft(card, Mathf.Round((col - 138f) / 2f), 0f, 138f, 176f);
@@ -469,19 +476,68 @@ public class VictoryScreen : MonoBehaviour
     // ease out cubic turned round: the share of its time an eased count needs to reach a share of its amount
     private static float InverseEase(float y) => 1f - Mathf.Pow(1f - Mathf.Clamp01(y), 1f / 3f);
 
+    // where the bar stands as one number: the level plus how full its bar is (a plant at the top level: that level)
+    private static float Progress(int level, int exp)
+    {
+        if (level >= PlantLevelCurve.MaxLevel) return PlantLevelCurve.MaxLevel;
+        return level + Mathf.Clamp01(exp / (float)Mathf.Max(1, PlantLevelCurve.ExpForNextLevel(level)));
+    }
+
+    // the bar's fill moves like a spinning wheel (Tommy, 2026-11-30: "only slow down when it's about to finish"): one steady
+    // speed for the first CruiseShare of its time, the same on every level it goes round (it runs on Progress, not on exp),
+    // then braking evenly to a stop. the share of the way done at a share of the time
+    private const float CruiseShare = 0.75f;
+
+    private static float Cruise(float x)
+    {
+        x = Mathf.Clamp01(x);
+        float speed = 2f / (1f + CruiseShare);
+        if (x <= CruiseShare) return speed * x;
+        float d = x - CruiseShare;
+        return speed * CruiseShare + speed * d - speed * d * d / (2f * (1f - CruiseShare));
+    }
+
+    // Cruise turned round: the share of the time the fill needs to reach a share of the way
+    private static float InverseCruise(float y)
+    {
+        y = Mathf.Clamp01(y);
+        float speed = 2f / (1f + CruiseShare);
+        float cruised = speed * CruiseShare;
+        if (y <= cruised) return y / speed;
+        float braking = 1f - CruiseShare;
+        float left = Mathf.Max(0f, 1f - 2f * (y - cruised) / (speed * braking));
+        return CruiseShare + braking * (1f - Mathf.Sqrt(left));
+    }
+
+    // the bar during the fill: the level and exp it shows at a share of the fill's time
+    private static void FillAt(Column c, float x, out int level, out int exp)
+    {
+        if (x >= 1f || c.fillTo <= c.fillFrom)
+        {
+            level = x >= 1f ? c.fillLevel : c.r.oldLevel;
+            exp = x >= 1f ? c.fillExp : c.r.oldExp;
+            return;
+        }
+        float p = Mathf.Lerp(c.fillFrom, c.fillTo, Cruise(x));
+        level = Mathf.Min(Mathf.FloorToInt(p), c.fillLevel);
+        exp = level >= PlantLevelCurve.MaxLevel ? 0 : Mathf.RoundToInt((p - level) * PlantLevelCurve.ExpForNextLevel(level));
+    }
+
     // when the bar crosses each level: in the fill, or as the Wisdom Leaf bonus counts in
     private void LevelUpTimes(Column c)
     {
         PlantResult r = c.r;
-        int gain = c.firstGain + Mathf.Max(0, r.wisdomBonus);
-        int level = r.oldLevel;
-        float need = PlantLevelCurve.ExpForNextLevel(level) - r.oldExp;
-        while (level < PlantLevelCurve.MaxLevel && need <= gain)
+        // in the fill: when the bar's progress reaches each whole level
+        if (c.fillTo > c.fillFrom)
+            for (int k = Mathf.FloorToInt(c.fillFrom) + 1; k <= Mathf.FloorToInt(c.fillTo) && k <= PlantLevelCurve.MaxLevel; k++)
+                c.levelUps.Add(fillAt + InverseCruise((k - c.fillFrom) / (c.fillTo - c.fillFrom)) * c.fillTime);
+        // as the Wisdom Leaf bonus counts in, from where the fill left the bar
+        int bonus = Mathf.Max(0, r.wisdomBonus);
+        int level = c.fillLevel;
+        float need = level < PlantLevelCurve.MaxLevel ? PlantLevelCurve.ExpForNextLevel(level) - c.fillExp : float.MaxValue;
+        while (level < PlantLevelCurve.MaxLevel && need <= bonus)
         {
-            float at = need <= c.firstGain && c.firstGain > 0
-                ? fillAt + InverseEase(need / c.firstGain) * c.fillTime
-                : wisdomAt + CountIn + InverseEase((need - c.firstGain) / Mathf.Max(1f, r.wisdomBonus)) * CountLength;
-            c.levelUps.Add(at);
+            c.levelUps.Add(wisdomAt + CountIn + InverseEase(need / Mathf.Max(1f, bonus)) * CountLength);
             level++;
             need += PlantLevelCurve.ExpForNextLevel(level);
         }
@@ -533,11 +589,12 @@ public class VictoryScreen : MonoBehaviour
         PopupAt(c.health, t - HealthAt);
         if (c.wisdom != null) PopupAt(c.wisdom, t - wisdomAt);
 
-        // the bar: base and Garden Health together from the fill, the Wisdom Leaf bonus as it counts in
-        float amount = c.firstGain * EaseOut((t - fillAt) / c.fillTime)
-            + (c.wisdom != null ? Mathf.Max(0, r.wisdomBonus) * EaseOut((t - wisdomIn) / CountLength) : 0f);
-        if (t < fillAt) amount = 0f;
-        Advance(r.oldLevel, r.oldExp, Mathf.RoundToInt(amount), out int level, out int exp);
+        // the bar: base and Garden Health together from the fill (a steady speed on every level, braking at the end, FillAt),
+        // then the Wisdom Leaf bonus on top as it counts in
+        int level = r.oldLevel, exp = r.oldExp;
+        if (t >= fillAt) FillAt(c, (t - fillAt) / c.fillTime, out level, out exp);
+        if (c.wisdom != null && t >= wisdomIn)
+            Advance(level, exp, Mathf.RoundToInt(Mathf.Max(0, r.wisdomBonus) * EaseOut((t - wisdomIn) / CountLength)), out level, out exp);
         if (level >= PlantLevelCurve.MaxLevel) c.bar.Set(1f, "MAX");
         else
         {
