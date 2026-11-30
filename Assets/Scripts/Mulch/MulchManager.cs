@@ -109,6 +109,8 @@ public class MulchManager : MonoBehaviour
         {
             if (inventory[i] != null) continue;
             inventory[i] = item;
+            // Discoveries: a mulch is found the first time one is got (Tommy, 2026-11-30)
+            EncyclopediaFinds.Mulch(item.data);
             RaiseChanged();
             return i;
         }

@@ -600,6 +600,8 @@ public abstract class Entity : MonoBehaviour
 
         if (this is Insect insect && source is Plant plant)
             insect.RegisterAttacker(plant);
+        // Discoveries: an element is found the first time its hit lands on an insect (Tommy, 2026-11-30)
+        if (this is Insect) EncyclopediaFinds.ElementHit(elementalType);
 
         float modifiedDamage, elementalMultiplier, finalDamage, dotMultiplier, passiveDamageMult, skillDamageMult, coordinatedDamageMult, counterDamageMult, onHitMult;
         bool isCrit = false;
@@ -1802,6 +1804,8 @@ public abstract class Entity : MonoBehaviour
 
         activeEffects.Add(effect);
         effect.OnApply();
+        // Discoveries: a reaction is found the first time it happens on an insect (Tommy, 2026-11-30)
+        if (this is Insect) EncyclopediaFinds.EffectApplied(effect);
         // Botanical Alchemy: an elemental reaction landing pays the plant that set it off
         if (effect.IsReaction) MulchManager.ReactionEvent(effect, effect.source, transform.position);
         // the Stats window (PlantStats): reactions set off, primers put on insects, a plant's effect on an insect taking

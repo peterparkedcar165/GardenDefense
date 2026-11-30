@@ -37,11 +37,59 @@ public class SaveManager : MonoBehaviour
         if (saveData.seenInsects == null) saveData.seenInsects = new List<string>();
         if (saveData.seenInsects.Contains(data.name)) return;
         saveData.seenInsects.Add(data.name);
+        // the level it was met in, Discoveries' First seen (Tommy, 2026-11-30)
+        int level = ProceduralLevel.CurrentConfig != null ? ProceduralLevel.CurrentConfig.levelNumber : 0;
+        if (level > 0)
+        {
+            if (saveData.insectFirstLevels == null) saveData.insectFirstLevels = new List<InsectSighting>();
+            saveData.insectFirstLevels.Add(new InsectSighting { insect = data.name, level = level });
+        }
         Save();
     }
 
     public bool HasSeenInsect(InsectData data) =>
         data != null && saveData?.seenInsects != null && saveData.seenInsects.Contains(data.name);
+
+    // the level an insect (by its InsectData asset's name) was first met in, 0 when the save didn't note it
+    public int InsectFirstLevel(string insectDataName)
+    {
+        if (saveData?.insectFirstLevels != null)
+            foreach (InsectSighting sighting in saveData.insectFirstLevels)
+                if (sighting != null && sighting.insect == insectDataName) return sighting.level;
+        return 0;
+    }
+
+    // what Discoveries has found besides plants and insects (SaveData.discovered), also kept in a set while the game runs:
+    // every hit on an insect asks whether its element is found yet, so asking costs one lookup. the set is made again
+    // when the save is another one or its list changed size
+    private HashSet<string> discoveredSet;
+    private SaveData discoveredSetOf;
+
+    private HashSet<string> DiscoveredSet
+    {
+        get
+        {
+            if (saveData.discovered == null) saveData.discovered = new List<string>();
+            if (discoveredSet == null || discoveredSetOf != saveData || discoveredSet.Count != saveData.discovered.Count)
+            {
+                discoveredSet = new HashSet<string>(saveData.discovered);
+                // a list holding a key twice (a save edited by hand) is made distinct, so the sizes match from then on
+                if (discoveredSet.Count != saveData.discovered.Count) saveData.discovered = new List<string>(discoveredSet);
+                discoveredSetOf = saveData;
+            }
+            return discoveredSet;
+        }
+    }
+
+    public bool HasDiscovered(string key) => saveData != null && key != null && DiscoveredSet.Contains(key);
+
+    // found for the first time: kept in the save at once (saves only then, so once per thing found)
+    public void MarkDiscovered(string key)
+    {
+        if (saveData == null || string.IsNullOrEmpty(key) || !DiscoveredSet.Add(key)) return;
+        saveData.discovered.Add(key);
+        Save();
+    }
 
     // a level starting (the loadout's Confirm): every unlocked plant counts as seen from now on, so its loadout NEW goes
     // and Plant Growth shows it (Tommy, 2026-11-27). saves only when a plant is new to the list

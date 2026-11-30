@@ -67,6 +67,8 @@ public class FertilizerManager : MonoBehaviour
         activeEffect = null;
         active = fertilizer;
         if (fertilizer == null) return;
+        // Discoveries: a fertilizer is found the first time one is picked (Tommy, 2026-11-30)
+        EncyclopediaFinds.Fertilizer(fertilizer);
 
         activeEffect = fertilizer.CreateEffect();
         activeEffect?.Activate();

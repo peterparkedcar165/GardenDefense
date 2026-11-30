@@ -58,6 +58,14 @@ public class SaveData
     // Data>", its NEW gone for good. 0 until what the save already had counts as looked at (SaveManager.MigrateDiscoveries)
     public List<string> discoveriesSeen = new List<string>();
     public int discoveriesVersion;
+    // what Discoveries shows besides plants and insects (Tommy, 2026-11-30: "unlock as they first happen"), by tab and id:
+    // "mulches:<id>" and "fertilizers:<id>" the first time one is got, "elements:<element>" the first time that element's
+    // hit lands on an insect, "elements:<reaction id>" the first time the reaction happens. added by
+    // SaveManager.MarkDiscovered (EncyclopediaFinds)
+    public List<string> discovered = new List<string>();
+    // the level each insect was first met in, Discoveries' First seen (insects met before 2026-11-30 have none; the level
+    // data's first level stands in, EncyclopediaArt.FirstLevel)
+    public List<InsectSighting> insectFirstLevels = new List<InsectSighting>();
     // plants whose NEW on Plant Growth is gone: every plant shown there is added when that screen is left
     public List<string> seenGrowthPlants = new List<string>();
     // 0 until the save's plants have been counted as seen (SaveManager.MigrateSeenPlants): a save from before these
@@ -224,6 +232,14 @@ public class SkillNodePurchase
     public string plantName;
     public string nodeId;
     public int rank;
+}
+
+[System.Serializable]
+public class InsectSighting
+{
+    // the InsectData asset's name
+    public string insect;
+    public int level;
 }
 
 [System.Serializable]
