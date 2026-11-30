@@ -345,6 +345,7 @@ public class Tile : MonoBehaviour
             Plant.ClearGhostsOfSameType(plant);
             plant.ApplyHighgroundBonus(isHighground);
             plant.SortUnderTrees();
+            plant.SitInPot();
             isOccupied = true;
             GetComponent<Collider2D>().enabled = false;
             selector.ClearSelection();

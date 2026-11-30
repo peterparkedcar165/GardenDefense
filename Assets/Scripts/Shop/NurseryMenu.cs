@@ -217,6 +217,8 @@ public partial class NurseryMenu : MonoBehaviour
             15f, Cream, Ink, 2f);
     }
 
+    private const float PotIcon = 64f;
+
     private void PotSection(RectTransform page, PotKind kind, string label)
     {
         RectTransform section = Column(page, 10f);
@@ -225,7 +227,8 @@ public partial class NurseryMenu : MonoBehaviour
         // the upgrade row: today's pot, its name and sun cost, the 4 level pips, the price
         RectTransform row = StripRow(section, 76f);
         PotLook basic = PotLooks.Instance.Default(kind);
-        Icon(row, "Pot", basic != null ? basic.sprite : null, 56f, 56f);
+        // the pot at 64, its art's own size, so its pixels stay even (GD - Pots and Water Prompt, proposal)
+        Icon(row, "Pot", basic != null ? basic.sprite : null, PotIcon, PotIcon);
         RectTransform words = Column(row, 2f, null, TextAnchor.MiddleLeft);
         Fill(words);
         Label(words, label, 20f, Cream, null, TextAlignmentOptions.TopLeft);
@@ -261,7 +264,8 @@ public partial class NurseryMenu : MonoBehaviour
         // the looks, 4 a row
         RectTransform grid = NewRect("Looks", section);
         GridLayoutGroup g = grid.gameObject.AddComponent<GridLayoutGroup>();
-        g.cellSize = new Vector2((MenuPanel.PageW - 30f) / 4f, 190f);
+        // 8 taller than before (190) for the pot shown at 64 instead of 56
+        g.cellSize = new Vector2((MenuPanel.PageW - 30f) / 4f, 198f);
         g.spacing = new Vector2(10f, 10f);
         g.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
         g.constraintCount = 4;
@@ -274,7 +278,7 @@ public partial class NurseryMenu : MonoBehaviour
         card.name = look.name;
         card.GetComponent<VerticalLayoutGroup>().childForceExpandWidth = false;
         MenuPanel.Strip(card, MenuPanel.RowWood);
-        Icon(card, "Pot", look.sprite, 56f, 56f);
+        Icon(card, "Pot", look.sprite, PotIcon, PotIcon);
         Label(card, look.name, 20f, Cream, null, TextAlignmentOptions.Top);
         TextMeshProUGUI bonus = Text(card, look.Describe(), 15f, Muted, Ink, 2f, true, TextAlignmentOptions.Top);
         LayoutElement le = Holder(bonus).gameObject.AddComponent<LayoutElement>();

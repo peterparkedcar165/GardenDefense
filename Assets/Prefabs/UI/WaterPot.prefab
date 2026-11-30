@@ -80,7 +80,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1018753133
   m_SortingLayer: 5
-  m_SortingOrder: -1
+  m_SortingOrder: -2
   m_MaskInteraction: 0
   m_Sprite: {fileID: 21300000, guid: 7cb93a1c4eb5b2343a683bb461cdf321, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -184,7 +184,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1018753133
   m_SortingLayer: 5
-  m_SortingOrder: -2
+  m_SortingOrder: -3
   m_MaskInteraction: 0
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
   m_Color: {r: 0, g: 0, b: 0, a: 0.13333334}
@@ -243,3 +243,21 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WaterPot
   originalTileType: 0
+  waterFrames:
+  - {fileID: -2044936438637632514, guid: 75e74cfd7f1b4def9b04a1c8cb37f1bf, type: 3}
+  - {fileID: 1518062457373494773, guid: 75e74cfd7f1b4def9b04a1c8cb37f1bf, type: 3}
+  - {fileID: 1830408979634091844, guid: 75e74cfd7f1b4def9b04a1c8cb37f1bf, type: 3}
+  - {fileID: 912024575694357209, guid: 75e74cfd7f1b4def9b04a1c8cb37f1bf, type: 3}
+  - {fileID: 1144693726679838125, guid: 75e74cfd7f1b4def9b04a1c8cb37f1bf, type: 3}
+  - {fileID: -4583764646986520803, guid: 75e74cfd7f1b4def9b04a1c8cb37f1bf, type: 3}
+  - {fileID: -808953999274704616, guid: 75e74cfd7f1b4def9b04a1c8cb37f1bf, type: 3}
+  - {fileID: -280973320873461043, guid: 75e74cfd7f1b4def9b04a1c8cb37f1bf, type: 3}
+  - {fileID: 2353308801592740834, guid: 75e74cfd7f1b4def9b04a1c8cb37f1bf, type: 3}
+  - {fileID: -3247037326662911471, guid: 75e74cfd7f1b4def9b04a1c8cb37f1bf, type: 3}
+  - {fileID: -4139906212133287678, guid: 75e74cfd7f1b4def9b04a1c8cb37f1bf, type: 3}
+  - {fileID: -902558111036838452, guid: 75e74cfd7f1b4def9b04a1c8cb37f1bf, type: 3}
+  - {fileID: -884358289104041355, guid: 75e74cfd7f1b4def9b04a1c8cb37f1bf, type: 3}
+  - {fileID: -3401202596814840148, guid: 75e74cfd7f1b4def9b04a1c8cb37f1bf, type: 3}
+  - {fileID: -920650531309813697, guid: 75e74cfd7f1b4def9b04a1c8cb37f1bf, type: 3}
+  - {fileID: 154195901919366184, guid: 75e74cfd7f1b4def9b04a1c8cb37f1bf, type: 3}
+  waterFps: 8

@@ -115,6 +115,23 @@ public abstract class Plant : Entity, IAttackable
         _underTrees.enabled = under;
     }
 
+    // a plant standing in a Flower Pot or Water Pot is drawn PlantData.potLift higher, so its feet land in the new pot's soil
+    // (Tommy, 2026-11-30, GD - Pots and Water Prompt; only the plants whose art reaches lower than the rest have one). only its
+    // look moves (its main renderer's transform, never the root, so its range and targeting stay where they were), back down
+    // off a pot. called wherever a plant gets its tile (placing, reviving, transplanting), next to SortUnderTrees
+    private float appliedPotLift;
+
+    public void SitInPot()
+    {
+        bool potted = occupiedTile != null && (occupiedTile.tileType == TileType.Potted || occupiedTile.tileType == TileType.WaterPotted);
+        float lift = potted && data != null ? data.potLift : 0f;
+        if (Mathf.Approximately(lift, appliedPotLift)) return;
+        SpriteRenderer main = MainRenderer;
+        if (main == null || main.transform == transform) return;
+        main.transform.localPosition += Vector3.up * (lift - appliedPotLift);
+        appliedPotLift = lift;
+    }
+
     // anything else standing under tree tops (a flower or water pot), drawn behind the trees the same way. order: its
     // place among the things behind the trees (a pot goes under its plant)
     public static void SortBehindTrees(GameObject thing, int order = UnderTreesOrder)
@@ -430,6 +447,7 @@ public abstract class Plant : Entity, IAttackable
                 plant.mulchCarry[entry.Key] = entry.Value;
         plant.ApplyHighgroundBonus(tile.isHighground);
         plant.SortUnderTrees();
+        plant.SitInPot();
         if (restoreMulches) MulchManager.RestoreMulches(record, plant);
 
         tile.isOccupied = true;
@@ -1460,6 +1478,7 @@ public abstract class Plant : Entity, IAttackable
         occupiedTile = destination;
         ApplyHighgroundBonus(destination.isHighground);
         SortUnderTrees();
+        SitInPot();
 
         transplantCooldownTimer = TransplantFertilizerEffect.CooldownSeconds;
     }

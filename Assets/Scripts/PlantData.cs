@@ -9,6 +9,9 @@ public class PlantData : ScriptableObject
     [Tooltip("the skill's icon in the plant info panel's skill frame, stretched to fill its 66 unit window " +
         "(33 art px; Acorn Knight's is 54 px). empty: the element's icon")]
     public Sprite skillIcon;
+    [Tooltip("units the plant is drawn higher while it stands in a Flower Pot or Water Pot, so its feet land in the pot's soil " +
+        "(Plant.SitInPot). 0 for most plants; a whole number of 64ths keeps the pixels even")]
+    public float potLift;
 
     // keeps icon following whatever sprite is currently on the prefab's "Visual" child (the
     // convention every plant prefab uses for its actual rendered sprite), so updating a plant's

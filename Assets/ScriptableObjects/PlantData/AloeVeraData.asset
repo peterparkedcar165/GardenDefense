@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AloeVeraData
   plantPrefab: {fileID: 6400457055945215967, guid: 25a089a02ba2ad942ad40b59a95b10a0, type: 3}
   icon: {fileID: 21300000, guid: be010596fb33f744097b2282949165ad, type: 3}
+  potLift: 0.109375
   plantName: AloeVera
   displayName: Aloe Vera
   role: 2
