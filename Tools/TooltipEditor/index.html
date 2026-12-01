@@ -395,6 +395,7 @@ function chipContent(expr, plant) {
   if (expr === "GetName()") return nameItems(plant);
   if (expr === "PlantData.DamageTypeLabel(damageType)")
     return parseTemplate(DAMAGE_LABEL[plant.damageType] || "<b>" + plant.damageType + " Damage</b>");
+  if (plant.props && Object.prototype.hasOwnProperty.call(plant.props, expr)) return parseTemplate(plant.props[expr]);
   if (expr === "PlantData.RetainAggroLine()")
     return parseTemplate("While over <color=green><b>25%</b></color> Health, insects that initiate an Attack on this plant will retain aggro.");
   return null;

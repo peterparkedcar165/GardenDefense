@@ -500,18 +500,19 @@
    "role": "Support",
    "deprecated": false,
    "nameTemplate": "{TitleName(\"orange\")}",
-   "overview": "The {GetName()} periodically releases waves of flaming petals and can infuse allies with fire energy.",
+   "overview": "A wanderer of the gloomy forest, the {GetName()}'s lantern illuminates the area around her, allowing her friends to see in the dark. She blows the magical golden flames from her lantern and commands her <color=#FFD700><b>Golden Wisp</b></color> to aid a friendly plant.",
    "blockGetters": [],
    "sections": [
     {
      "key": "attack",
      "title": "Attack",
      "method": "GetPath1Description",
-     "overview": "Releases flaming petals dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} to all insects within range. Each insect beyond the first hit reduces damage by <color=green><b>10%</b></color>, down to a minimum of <color=green><b>60%</b></color>.",
-     "details": "Releases flaming petals dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} to all insects within range. Each insect beyond the first hit reduces damage by <color=green><b>10%</b></color>, down to a minimum of <color=green><b>60%</b></color>.",
+     "overview": "Gathers flame in her hand and blows it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {FireMagic} to every insect caught in the <color=green><b>{ConeAngle:F0}</b></color> degree cone.",
+     "details": "Gathers flame in her hand and blows it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {FireMagic} to every insect caught in the <color=green><b>[({CData?.baseConeAngle ?? 30f:F0}) + ({conepl:F0}/Lvl.)]</b></color> degree cone.",
      "upgrades": [
       "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]",
-      "Increase <color=orange><b>Fire Damage</b></color> by <color=green><b>{firepl * 100f:F0}%</b></color> per level. [<color=green><b>+{firepl * effectivePath1Level * 100f:F0}%</b></color>]"
+      "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:0.##}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:0.##}</b></color>]",
+      "Widen the cone by <color=green><b>{conepl:F0}</b></color> degrees per level. [<color=green><b>+{conepl * effectivePath1Level:F0}</b></color>]"
      ],
      "maxBonus": "Increase <color=#6495ED><b>Coordinated Damage</b></color> by <color=green><b>15%</b></color>.",
      "maxBonusDetails": null,
@@ -522,10 +523,13 @@
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "Illuminate the surrounding area allowing plants to see insects.\\n\\n<color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>Attack Range</b></color>.",
-     "details": null,
+     "overview": "Illuminates the surrounding area allowing plants to gain vision on insects. Her <color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>{LightShare * 100f:F0}%</b></color> of her <color=green><b>Attack Range</b></color>.\\n\\nThe {GetName()} is watched over by one of her <color=#FFD700><b>Golden Wisps</b></color>, which grants her <color=green><b>+{WispMagicArmor}</b></color> <color=#FF69B4><b>Magic Armor</b></color>. Whenever the {GetName()} receives direct <color=#FFB6C1><b>Magic Damage</b></color>, the wisp retaliates, dealing <color=green><b>{BoltDamage:F0}</b></color> {FireMagic}.",
+     "details": "Illuminates the surrounding area allowing plants to gain vision on insects. Her <color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>[({(CData?.baseLightShare ?? 1f) * 100f:F0}%) + ({lightpl * 100f:F0}%/Lvl.)]</b></color> of her <color=green><b>Attack Range</b></color>.\\n\\nThe {GetName()} is watched over by one of her <color=#FFD700><b>Golden Wisps</b></color>, which grants her <color=green><b>+[({CData?.baseWispMagicArmor ?? 12f:F0}) + ({mrpl:F0}/Lvl.)]</b></color> <color=#FF69B4><b>Magic Armor</b></color>. Whenever the {GetName()} receives direct <color=#FFB6C1><b>Magic Damage</b></color>, the wisp retaliates, dealing <color=green><b>[({CData?.baseBoltDamage ?? 36f:F0}) + ({boltpl:F0}/Lvl.)]</b></color> {FireMagic}.",
      "upgrades": [
-      "Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:F1}</b></color> per level. [<color=green><b>+{rangepl * effectivePath2Level:F1}</b></color>]"
+      "Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:0.##}</b></color> per level. [<color=green><b>+{rangepl * effectivePath2Level:0.##}</b></color>]",
+      "Increase <color=green><b>Base Illumination Range</b></color> by <color=green><b>{lightpl * 100f:F0}%</b></color> of <color=green><b>Attack Range</b></color> per level. [<color=green><b>+{lightpl * effectivePath2Level * 100f:F0}%</b></color>]",
+      "Increase the wisp's <color=#FF69B4><b>Magic Armor</b></color> by <color=green><b>{mrpl:F0}</b></color> per level. [<color=green><b>+{mrpl * effectivePath2Level:F0}</b></color>]",
+      "Increase the bolt's damage by <color=green><b>{boltpl:F0}</b></color> per level. [<color=green><b>+{boltpl * effectivePath2Level:F0}</b></color>]"
      ],
      "maxBonus": "Plants within illumination range gain <color=orange><b>Calendula's Ember</b></color>, increasing <color=orange><b>Fire Damage</b></color> by <color=green><b>{fireDamageBonus * 100f:F0}%</b></color>.",
      "maxBonusDetails": null,
@@ -536,18 +540,22 @@
      "key": "skill",
      "title": "Skill",
      "method": "GetPath3Description",
-     "overview": "Target a plant anywhere on the field, sending a petal to it that grants <color=orange>Floral Glow</color> for <color=green><b>{skillDuration:F0}s</b></color> on arrival. The plant's single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * FloralGlowDamageScaling:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} on hit. Emits light equal to <b><color=orange>Calendula</color></b>'s <color=green><b>Base Illumination Range</b></color>.",
-     "details": "Target a plant anywhere on the field, sending a petal to it that grants <color=orange>Floral Glow</color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds on arrival. The plant's single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>[({dmgScalingBase * 100f:F0}%) + ({dmgScalingPerLevel * 100f:F0}%/Lvl.) Attack Damage + <color=#FFB6C1>{skillDamageMultiplier * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} on hit. Emits light equal to <b><color=orange>Calendula</color></b>'s <color=green><b>Base Illumination Range</b></color>.",
+     "overview": "Command a <color=#FFD700><b>Golden Wisp</b></color> to come to the aid of a plant, granting <color=orange><b>Floral Glow</b></color> for <color=green><b>{skillDuration:F0}s</b></color>. While benefitting from <color=orange><b>Floral Glow</b></color>, the plant gains <color=green><b>{GuardAttackSpeedBonus * 100f:F0}%</b></color> <color=green><b>Attack Speed</b></color>, the same amount of <color=#FF69B4><b>Magic Armor</b></color> as the {GetName()}'s passive, and its single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * FloralGlowDamageScaling:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} <color=#FF80C0><b>On-Hit</b></color>.\\n\\nPlants watched over by a <color=#FFD700><b>Golden Wisp</b></color> emit the same light as the {GetName()}.",
+     "details": "Command a <color=#FFD700><b>Golden Wisp</b></color> to come to the aid of a plant, granting <color=orange><b>Floral Glow</b></color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds. While benefitting from <color=orange><b>Floral Glow</b></color>, the plant gains <color=green><b>[({(CData?.guardBaseAttackSpeedBonus ?? 0.1f) * 100f:F0}%) + ({aspl * 100f:F0}%/Lvl.)]</b></color> <color=green><b>Attack Speed</b></color>, the same amount of <color=#FF69B4><b>Magic Armor</b></color> as the {GetName()}'s passive, and its single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>[({dmgScalingBase * 100f:F0}%) + ({dmgScalingPerLevel * 100f:F0}%/Lvl.) Attack Damage + </b></color><color=#FFB6C1><b>{skillDamageMultiplier * 100f:F0}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageTypeLabel(damageType)} <color=#FF80C0><b>On-Hit</b></color>.\\n\\nPlants watched over by a <color=#FFD700><b>Golden Wisp</b></color> emit the same light as the {GetName()}, and benefit from its retaliation as well.",
      "upgrades": [
       "Increase duration by <color=green><b>{durpl:F0}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]",
-      "Increase <color=green><b>Attack Damage</b></color> scaling by <color=green><b>{dmgScalingPerLevel * 100f:F0}%</b></color> per level. [<color=green><b>+{dmgScalingPerLevel * effectivePath3Level * 100f:F0}%</b></color>]"
+      "Increase <color=green><b>Attack Damage</b></color> scaling by <color=green><b>{dmgScalingPerLevel * 100f:F0}%</b></color> per level. [<color=green><b>+{dmgScalingPerLevel * effectivePath3Level * 100f:F0}%</b></color>]",
+      "Increase the guarded plant's <color=green><b>Attack Speed</b></color> by <color=green><b>{aspl * 100f:F0}%</b></color> per level. [<color=green><b>+{aspl * effectivePath3Level * 100f:F0}%</b></color>]"
      ],
      "maxBonus": "<color=orange><b>Floral Glow</b></color> now also increases <color=green><b>Attack Speed</b></color> by <color=green><b>{maxLevelASBonus * 100f:F0}%</b></color>.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetSkillDesription"
     }
-   ]
+   ],
+   "props": {
+    "FireMagic": "<color=orange><b>Fire</b></color> {PlantData.DamageTypeLabel(damageType)}"
+   }
   },
   {
    "id": "Carrot",
@@ -1043,7 +1051,11 @@
      "extra": [],
      "overviewFrom": "GetSkillDesription"
     }
-   ]
+   ],
+   "props": {
+    "CannotStackNote": "\\n\\n<color=#888888><b>Cannot stack with other Hollies.</b></color>",
+    "SnowWardLingerText": "{SnowWardLingerDuration:F0} second{(SnowWardLingerDuration == 1f ? \"\" : \"s\")}"
+   }
   },
   {
    "id": "Kelp",
@@ -1470,7 +1482,11 @@
      "extra": [],
      "overviewFrom": "GetSkillDesription"
     }
-   ]
+   ],
+   "props": {
+    "GoldenSapLabel": "<color=#FFD700><b>Golden Sap</b></color>",
+    "BurgeonLabel": "<color=green><b>Rejuvenating Burgeon</b></color>"
+   }
   },
   {
    "id": "Snowdrop",
@@ -1735,6 +1751,7 @@
      "details": "Blows little bubbles towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}, and splashing to the <color=green><b>[({WLData?.splashMaxExtraTargets ?? 2}) + ({targetspl}/Lvl.)]</b></color> nearest insects around the target <color=#FF80C0><b>On-Hit</b></color>.",
      "upgrades": [
       "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath1Level:F0}</b></color>]",
+      "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]",
       "Increase splash targets by <color=green><b>{targetspl}</b></color> per level. [<color=green><b>+{targetspl * effectivePath1Level}</b></color>]",
       "Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:F1}</b></color> per level. [<color=green><b>+{rangepl * effectivePath1Level:F1}</b></color>]"
      ],
@@ -1842,7 +1859,7 @@
    "group": "Elements",
    "value": "orange",
    "name": "Fire",
-   "uses": 90
+   "uses": 89
   },
   {
    "group": "Elements",
@@ -1854,7 +1871,7 @@
    "group": "Elements",
    "value": "green",
    "name": "Grass",
-   "uses": 1099
+   "uses": 1124
   },
   {
    "group": "Elements",
@@ -1884,7 +1901,7 @@
    "group": "Damage types",
    "value": "#FFB6C1",
    "name": "Magic",
-   "uses": 80
+   "uses": 82
   },
   {
    "group": "Damage types",
@@ -1900,15 +1917,15 @@
   },
   {
    "group": "Used in plant tooltips",
-   "value": "red",
-   "name": "Max Health",
-   "uses": 32
+   "value": "#FFD700",
+   "name": "Critical Chance",
+   "uses": 38
   },
   {
    "group": "Used in plant tooltips",
-   "value": "#FFD700",
-   "name": "Critical Chance",
-   "uses": 31
+   "value": "red",
+   "name": "Max Health",
+   "uses": 32
   },
   {
    "group": "Used in plant tooltips",
@@ -1924,14 +1941,20 @@
   },
   {
    "group": "Used in plant tooltips",
+   "value": "#FF80C0",
+   "name": "On-Hit",
+   "uses": 12
+  },
+  {
+   "group": "Used in plant tooltips",
    "value": "#E0E0E0",
    "name": "Wind Erosion",
    "uses": 10
   },
   {
    "group": "Used in plant tooltips",
-   "value": "#FF80C0",
-   "name": "On-Hit",
+   "value": "#FF69B4",
+   "name": "Magic Armor",
    "uses": 10
   },
   {
@@ -1944,12 +1967,6 @@
    "group": "Used in plant tooltips",
    "value": "#9B30D0",
    "name": "Thorned Guard",
-   "uses": 5
-  },
-  {
-   "group": "Used in plant tooltips",
-   "value": "#FF69B4",
-   "name": "Magic Resistance",
    "uses": 5
   },
   {
@@ -2068,6 +2085,12 @@
   },
   {
    "group": "Used elsewhere in the game",
+   "value": "#FFD84A",
+   "name": "\" + percent + \"",
+   "uses": 3
+  },
+  {
+   "group": "Used elsewhere in the game",
    "value": "#1B6CA8",
    "name": "Submerged",
    "uses": 3
@@ -2095,6 +2118,18 @@
    "value": "#FFD27F",
    "name": "\").Append(status).Append(\"",
    "uses": 3
+  },
+  {
+   "group": "Used elsewhere in the game",
+   "value": " + col + ",
+   "name": "\" + value + \"",
+   "uses": 2
+  },
+  {
+   "group": "Used elsewhere in the game",
+   "value": "#B22222",
+   "name": "Corrosion",
+   "uses": 2
   },
   {
    "group": "Used elsewhere in the game",
@@ -2158,6 +2193,54 @@
   },
   {
    "group": "Used elsewhere in the game",
+   "value": " + StatHex[m.Groups[1].Value] + ",
+   "name": "\" + m.Groups[1].Value + \"",
+   "uses": 1
+  },
+  {
+   "group": "Used elsewhere in the game",
+   "value": " + effect.color + ",
+   "name": "\" + effect.name + \"",
+   "uses": 1
+  },
+  {
+   "group": "Used elsewhere in the game",
+   "value": " + Txt(e.element) + ",
+   "name": "\" + e.skillName + \"",
+   "uses": 1
+  },
+  {
+   "group": "Used elsewhere in the game",
+   "value": " + Txt(r.element) + ",
+   "name": "",
+   "uses": 1
+  },
+  {
+   "group": "Used elsewhere in the game",
+   "value": " + (r.value",
+   "name": "",
+   "uses": 1
+  },
+  {
+   "group": "Used elsewhere in the game",
+   "value": " + Txt(e.a) + ",
+   "name": "",
+   "uses": 1
+  },
+  {
+   "group": "Used elsewhere in the game",
+   "value": " + Txt(e.b) + ",
+   "name": "",
+   "uses": 1
+  },
+  {
+   "group": "Used elsewhere in the game",
+   "value": " + tagColor + ",
+   "name": "\" + tag.name + \"",
+   "uses": 1
+  },
+  {
+   "group": "Used elsewhere in the game",
    "value": "#FF8C00",
    "name": "Taunt",
    "uses": 1
@@ -2166,6 +2249,12 @@
    "group": "Used elsewhere in the game",
    "value": "#99FF1A",
    "name": "Regenerative Glow",
+   "uses": 1
+  },
+  {
+   "group": "Used elsewhere in the game",
+   "value": "#A020F0",
+   "name": "Poison",
    "uses": 1
   },
   {
@@ -2182,25 +2271,7 @@
   },
   {
    "group": "Used elsewhere in the game",
-   "value": "#FFD84A",
-   "name": "",
-   "uses": 1
-  },
-  {
-   "group": "Used elsewhere in the game",
    "value": "#B4B4B4",
-   "name": "",
-   "uses": 1
-  },
-  {
-   "group": "Used elsewhere in the game",
-   "value": "#5ED45E",
-   "name": "",
-   "uses": 1
-  },
-  {
-   "group": "Used elsewhere in the game",
-   "value": "#FF7A66",
    "name": "",
    "uses": 1
   },
@@ -2214,12 +2285,6 @@
    "group": "Used elsewhere in the game",
    "value": "#C8A2C8",
    "name": "Channeling",
-   "uses": 1
-  },
-  {
-   "group": "Used elsewhere in the game",
-   "value": "#B22222",
-   "name": "Corrosion",
    "uses": 1
   },
   {
