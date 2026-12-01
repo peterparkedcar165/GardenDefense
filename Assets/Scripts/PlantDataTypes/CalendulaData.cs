@@ -9,16 +9,18 @@ public class CalendulaData : PlantData
     [Tooltip("the cone her flame fills, in degrees, aimed at her target and as long as her attack range")]
     public float baseConeAngle = 30f;
     [Tooltip("seconds her blown flame takes to reach the end of the cone (its particles and its damage), slower than a shot: it is blown")]
-    public float blowFlameTime = 0.5f;
+    public float blowFlameTime = 0.7f;
     [Tooltip("sparks a second that fly from her lantern to her hand while she gathers the flame")]
     public float chargeSparksPerSecond = 28f;
     [Tooltip("seconds a spark takes from the lantern to her hand")]
     public float chargeSparkTime = 0.35f;
+    [Tooltip("a charge spark's size in art pixels; about a third of them are one pixel bigger")]
+    public float chargeSparkPixels = 2f;
 
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 4f;
     public float path1AttackSpeedPerLevel = 0.02f;
-    public float path1ConeAnglePerLevel = 5f;
+    public float path1ConeAnglePerLevel = 3f;
 
     [Header("Passive: light and the golden wisp")]
     [Tooltip("her light's radius as a share of her attack range, before the path 2 levels")]
@@ -30,6 +32,16 @@ public class CalendulaData : PlantData
     [Tooltip("seconds between the hit and the bolt")]
     public float backfireDelay = 0.5f;
     public float boltSpeed = 9f;
+
+    [Header("Golden wisps: the embers they shed")]
+    [Tooltip("embers a second a wisp sheds while it circles a plant")]
+    public float wispEmbersPerSecond = 10f;
+    [Tooltip("embers a second a wisp sheds while it flies to the plant it will guard")]
+    public float wispEmbersFlyingPerSecond = 30f;
+    [Tooltip("seconds an ember lasts")]
+    public float wispEmberTime = 0.6f;
+    [Tooltip("an ember's size in art pixels; about a third of them are one pixel bigger")]
+    public float wispEmberPixels = 2f;
 
     [Header("Path 2 Scaling")]
     public float path2AttackRangePerLevel = 0.2f;

@@ -41,7 +41,7 @@ public class Calendula : Aura
         (CData?.floralGlowBaseDamageScaling ?? 0.25f) + (CData?.floralGlowDamageScalingPerLevel ?? 0.05f) * effectivePath3Level;
 
     // the blow's cone in degrees
-    public float ConeAngle => (CData?.baseConeAngle ?? 30f) + (CData?.path1ConeAnglePerLevel ?? 5f) * effectivePath1Level;
+    public float ConeAngle => (CData?.baseConeAngle ?? 30f) + (CData?.path1ConeAnglePerLevel ?? 3f) * effectivePath1Level;
     // her light's radius as a share of her attack range
     private float LightShare => (CData?.baseLightShare ?? 1f) + (CData?.path2LightSharePerLevel ?? 0.05f) * effectivePath2Level;
     // the Magic Armor her wisp gives her, and the plant her sent wisp guards
@@ -394,8 +394,8 @@ public class Calendula : Aura
     protected override bool PlaysOwnAttackSound => true;
 
     // how long the blown flame takes to reach the end of the cone: its particles and its damage sweep (Tommy, 2026-12-01:
-    // slower than before, 0.3 s, as it is blown and not propelled)
-    private float FlameTime => Mathf.Max(0.05f, CData?.blowFlameTime ?? 0.5f);
+    // 0.7 s, slower than the 0.3 s it was, as it is blown and not propelled)
+    private float FlameTime => Mathf.Max(0.05f, CData?.blowFlameTime ?? 0.7f);
 
     // where her lantern's flame and her free hand are on each frame of the blow clip up to the blow, in art pixels of its
     // 64 px cells from the top left (read off Tommy's art, 2026-12-01). her lantern hangs at her side, then behind her
@@ -473,9 +473,10 @@ public class Calendula : Aura
     // ---------- the charge: sparks from the lantern to her hand ----------
 
     // Tommy, 2026-12-01: "while she is charging her attacks, i want to see fire particles starting from the lantern,
-    // moving towards her hand". each spark leaves where the lantern is on the clip's current frame and flies to where her
-    // hand is now, following it as it moves, in a small arc; it shrinks and goes as it reaches the hand. 1 and 2 art pixel
-    // squares in her golden flame's colours (Claude's look, proposal)
+    // moving towards her hand". each spark leaves the lantern's edge on the clip's current frame and flies to where her
+    // hand is now, following it as it moves, in a small arc; it shrinks and goes as it reaches the hand. chargeSparkPixels
+    // art pixel squares, a third of them a pixel bigger (Tommy, 2026-12-01: a tiny bit larger than the 1 and 2 they were),
+    // in golds and oranges, the palest left out as it was lost in the lantern's own gold (Claude's look, proposal)
     private struct Spark
     {
         public SpriteRenderer sprite;
@@ -489,10 +490,14 @@ public class Calendula : Aura
     private static Sprite _sparkSprite;
     private static readonly Color[] SparkColours =
     {
-        new Color32(0xFF, 0xF2, 0xA8, 0xFF), new Color32(0xFF, 0xD2, 0x4A, 0xFF), new Color32(0xFF, 0xB1, 0x3B, 0xFF), new Color32(0xFF, 0x8A, 0x1F, 0xFF),
+        new Color32(0xFF, 0xD2, 0x4A, 0xFF), new Color32(0xFF, 0xB1, 0x3B, 0xFF), new Color32(0xFF, 0x8A, 0x1F, 0xFF), new Color32(0xFF, 0x6E, 0x1A, 0xFF),
     };
 
-    private static Sprite SparkSprite()
+    // art pixels a spark starts out from the lantern's middle, towards her hand
+    private const float LanternEdge = 2.5f;
+
+    // a 1 by 1 white sprite at 64 per unit, one art pixel, tinted and scaled by what uses it (her sparks, her wisps' embers)
+    internal static Sprite PixelSprite()
     {
         if (_sparkSprite != null) return _sparkSprite;
         Texture2D white = new Texture2D(1, 1) { filterMode = FilterMode.Point };
@@ -553,14 +558,23 @@ public class Calendula : Aura
         {
             GameObject go = new GameObject("Charge Spark");
             sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = SparkSprite();
+            sr.sprite = PixelSprite();
         }
         sr.gameObject.SetActive(true);
-        if (body != null) sr.sortingLayerID = body.sortingLayerID;
-        float pixels = Random.value < 0.35f ? 2f : 1f;
+        if (body != null)
+        {
+            sr.sortingLayerID = body.sortingLayerID;
+            sr.sortingOrder = body.sortingOrder + 1;
+        }
+        float pixels = Mathf.Max(1f, CData?.chargeSparkPixels ?? 2f) + (Random.value < 0.35f ? 1f : 0f);
         sr.transform.localScale = Vector3.one * pixels;
         sr.color = SparkColours[Random.Range(0, SparkColours.Length)];
-        Vector3 lantern = ArtPoint(FrameAnchor(LanternPixels, ChargeFrame) + new Vector2(Random.Range(-1.5f, 1.5f), Random.Range(-1.5f, 1.5f)));
+        // from the lantern's edge on her hand's side rather than its middle, where it was lost in the lantern's gold
+        int frame = Mathf.Min(ChargeFrame, blowFrame);
+        Vector2 lanternPixel = FrameAnchor(LanternPixels, frame);
+        Vector2 outward = FrameAnchor(HandPixels, frame) - lanternPixel;
+        outward = outward.sqrMagnitude > 0.01f ? outward.normalized * LanternEdge : Vector2.zero;
+        Vector3 lantern = ArtPoint(lanternPixel + outward + new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)));
         sr.transform.position = lantern;
         _sparks.Add(new Spark
         {
@@ -836,7 +850,7 @@ public class Calendula : Aura
     {
         float adpl   = CData?.path1AttackDamagePerLevel ?? 4f;
         float aspl   = CData?.path1AttackSpeedPerLevel  ?? 0.02f;
-        float conepl = CData?.path1ConeAnglePerLevel    ?? 5f;
+        float conepl = CData?.path1ConeAnglePerLevel    ?? 3f;
         string desc = details
             ? $"Gathers flame in her hand and blows it forward, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {FireMagic} to every insect in a cone <color=green><b>[({CData?.baseConeAngle ?? 75f:F0}) + ({conepl:F0}/Lvl.)]</b></color> degrees wide in front of her, as far as her <color=green><b>Attack Range</b></color>."
             : GetAttackDescription();
