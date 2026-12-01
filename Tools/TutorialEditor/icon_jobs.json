@@ -25,7 +25,7 @@
  },
  {
   "cls": "Rhodiola",
-  "src": "Assets/Sprites/Plants/rhodiola.png",
+  "src": "Assets/Sprites/Plants/rhodiola/rhodiola_idle.png",
   "x": 0,
   "y": 0,
   "w": 64,
@@ -33,11 +33,11 @@
  },
  {
   "cls": "Begonia",
-  "src": "Assets/Sprites/Plants/begonia.png",
+  "src": "Assets/Sprites/Plants/begonia/begonia_single.png",
   "x": 0,
   "y": 0,
-  "w": 1024,
-  "h": 1024
+  "w": 64,
+  "h": 64
  },
  {
   "cls": "Calendula",

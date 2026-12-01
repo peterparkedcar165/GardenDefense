@@ -246,7 +246,7 @@
   },
   {
    "id": "Begonia",
-   "name": "Begonia",
+   "name": "Lady Begonia",
    "file": "Assets/Scripts/Entities/Plants/Begonia.cs",
    "element": "Water",
    "damageType": "Physical",
