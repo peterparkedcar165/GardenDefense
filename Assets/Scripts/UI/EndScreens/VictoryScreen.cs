@@ -11,8 +11,8 @@ using static EndScreenKit;
 // the Plant Growth, Main Menu and Next Level buttons. it always plays in full, a click skips nothing (Tommy, 2026-11-29);
 // the buttons work once all three are shown. times are in ms after it opens, on real time.
 // lost (Tommy, 2026-11-29): the Game Over screen is this screen with a red title, the Defeat cut (-75%) where the Garden
-// Health bonus goes, how far the level got (a line and one bar across the panel) where the unlocks go, and Restart and
-// Main Menu
+// Health bonus goes, how far the level got (a line and one bar across the panel) where the unlocks go, and Plant Growth,
+// Main Menu and Restart (Plant Growth since 2026-12-01, Tommy: upon defeat too)
 public class VictoryScreen : MonoBehaviour
 {
     public class PlantResult
@@ -443,12 +443,14 @@ public class VictoryScreen : MonoBehaviour
         int level = result.level;
         bool next = !result.lost && GameManager.HasLevel(level + 1);
         List<(string word, Color face, Color shadow, System.Action click)> list = new List<(string, Color, Color, System.Action)>();
-        // lost: Restart and Main Menu, as the old Game Over screen
+        // Plant Growth first, won or lost (Tommy, 2026-12-01: upon defeat too), then Main Menu, then the way on: Next Level
+        // after a win, Restart after a loss (the old Game Over screen had Restart first; Claude's order, proposal)
         // every way out goes through the scene fade, which covers this screen too (Tommy, 2026-11-29)
-        if (result.lost) list.Add(("Restart", GreenFace, Hex("#1D3D12"), () => Leave(() => GameManager.instance?.RestartLevelFaded())));
-        else list.Add(("Plant Growth", GreenFace, Hex("#1D3D12"), () => Leave(() => { SkillTreeUI.AfterWinLevel = level; GameManager.instance?.LeaveLevelTo("SkillTree"); })));
+        bool lost = result.lost;
+        list.Add(("Plant Growth", GreenFace, Hex("#1D3D12"), () => Leave(() => { SkillTreeUI.AfterLevel = level; SkillTreeUI.AfterLevelLost = lost; GameManager.instance?.LeaveLevelTo("SkillTree"); })));
         list.Add(("Main Menu", YellowFace, Hex("#4A2814"), () => Leave(() => GameManager.instance?.LeaveLevelTo("MainMenu"))));
-        if (next) list.Add(("Next Level", BlueFace, Hex("#12305A"), () => Leave(() => GameManager.instance?.StartLevel(level + 1))));
+        if (lost) list.Add(("Restart", GreenFace, Hex("#1D3D12"), () => Leave(() => GameManager.instance?.RestartLevelFaded())));
+        else if (next) list.Add(("Next Level", BlueFace, Hex("#12305A"), () => Leave(() => GameManager.instance?.StartLevel(level + 1))));
 
         float total = list.Count * ButtonWidth + (list.Count - 1) * 30f;
         float x = 960f - total / 2f + ButtonWidth / 2f;
@@ -468,7 +470,6 @@ public class VictoryScreen : MonoBehaviour
         // top right corner
         bool grew = false;
         foreach (Column c in columns) grew |= c.levelsGained > 0;
-        if (result.lost) grew = false;
         if (grew && first != null)
         {
             RectTransform badge = NewBadge(screen, true);

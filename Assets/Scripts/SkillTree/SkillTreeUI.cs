@@ -28,17 +28,20 @@ public class SkillTreeUI : MonoBehaviour
     private RectTransform tooltipRect;
     private Canvas tooltipCanvas;
 
-    // the won level's number when Plant Growth is opened from its Victory screen (Tommy, 2026-11-29), 0 otherwise: then it
-    // gets Main Menu and Next Level in its top corners. used once and cleared, so a visit from the main menu is the usual one.
-    // Escape still goes to the main menu (there is no back button to hide)
-    public static int AfterWinLevel;
+    // the level's number when Plant Growth is opened from its end screen (Tommy, 2026-11-29 for a win, 2026-12-01 for a
+    // loss), 0 otherwise: then it gets Main Menu and Next Level (Restart after a loss) in its top corners. used once and
+    // cleared, so a visit from the main menu is the usual one. Escape still goes to the main menu (there is no back
+    // button to hide)
+    public static int AfterLevel;
+    public static bool AfterLevelLost;
 
     void Awake()
     {
         instance = this;
         SkinScreen();
-        if (AfterWinLevel > 0) BuildAfterWinButtons(AfterWinLevel);
-        AfterWinLevel = 0;
+        if (AfterLevel > 0) BuildAfterLevelButtons(AfterLevel, AfterLevelLost);
+        AfterLevel = 0;
+        AfterLevelLost = false;
         SpawnPanels();
     }
 
@@ -546,7 +549,7 @@ public class SkillTreeUI : MonoBehaviour
     }
 
     // Main Menu (yellow) at the top left and Next Level (blue) at the top right, 330 by 60, their tops at 46
-    private void BuildAfterWinButtons(int level)
+    private void BuildAfterLevelButtons(int level, bool lost)
     {
         // this screen's own canvas, the one its plant panels are on: any canvas could be one that lives on across scenes
         // (settings, the loadout, the fade), which would keep the buttons after Plant Growth is left (Tommy, 2026-11-29)
@@ -559,6 +562,14 @@ public class SkillTreeUI : MonoBehaviour
         PlankButton menu = EncyclopediaUI.Plank(root, "Main Menu", EndScreenKit.YellowFace, EncyclopediaUI.Hex("#4A2814"),
             EndScreenKit.ButtonWidth / 1.5f, 1.5f, OnBack);
         Corner(menu.Rect, 0f, 40f);
+        // after a loss: Restart, the lost level again from its loadout, as Victory's Restart
+        if (lost)
+        {
+            PlankButton again = EncyclopediaUI.Plank(root, "Restart", EndScreenKit.GreenFace, EncyclopediaUI.Hex("#1D3D12"),
+                EndScreenKit.ButtonWidth / 1.5f, 1.5f, () => StartLevel(level));
+            Corner(again.Rect, 1f, -40f);
+            return;
+        }
         int next = level + 1;
         if (!GameManager.HasLevel(next)) return;
         PlankButton go = EncyclopediaUI.Plank(root, "Next Level", EndScreenKit.BlueFace, EncyclopediaUI.Hex("#12305A"),
@@ -573,7 +584,7 @@ public class SkillTreeUI : MonoBehaviour
         r.sizeDelta = new Vector2(EndScreenKit.ButtonWidth / 1.5f, EndScreenKit.ButtonHeight / 1.5f);
     }
 
-    // the same as Victory's Next Level: the level after the won one, from its loadout
+    // the same as Victory's Next Level: the level after the won one (or the lost one again), from its loadout
     private void StartLevel(int level)
     {
         if (SceneTransition.IsTransitioning) return;

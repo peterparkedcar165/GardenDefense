@@ -335,7 +335,8 @@ public class Tile : MonoBehaviour
 
         if (gm.SpendSun(cost))
         {
-            deadPlant = null;
+            // the ghost here can't be revived any more, its exp is kept for the level
+            Plant.DiscardDeadRecord(this);
             GameObject placedPlant = Instantiate(selector.SelectedPlant, transform.position, Quaternion.identity);
             GameManager.instance.PlaySound(GameManager.instance.plantPlace);
             Plant plant = placedPlant.GetComponent<Plant>();

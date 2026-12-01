@@ -50,6 +50,8 @@ public class DeadPlantRecord
     // the mulches it had equipped, stopped. a rhodiola skill revive brings them back
     // (MulchManager.RestoreMulches); any other revive leaves them lost
     public List<MulchEffect> mulches;
+    // its Stats window numbers, which a revived plant carries on with (Tommy, 2026-12-01)
+    public PlantStats stats;
 }
 
 public abstract class Plant : Entity, IAttackable
@@ -192,6 +194,9 @@ public abstract class Plant : Entity, IAttackable
     protected virtual Color? PassiveBarColor => null;
     // true puts the passive bar right under the health bar, above the attack bar (rhodiola's sap)
     protected virtual bool PassiveBarFirst => false;
+    // a passive bar that shows whenever the plant is alive, not only while it's hovered or selected, its widget with it
+    // (Rhodiola's golden sap, Tommy 2026-12-01)
+    protected virtual bool PassiveBarAlwaysShown => false;
 
     // a bar a path's tooltip shows between its description and its upgrades (PlantUpgradeUI), drawn and moving
     // like the info panel's health bar: path is 1 to 3, false for none (Tommy, 2026-11-27: Rhodiola's Passive
@@ -334,7 +339,8 @@ public abstract class Plant : Entity, IAttackable
 
     private void StoreDeadRecord()
     {
-        if (occupiedTile == null || selfPrefab == null) return;
+        // a plant that can't be left as a ghost banks its exp now instead (Tommy, 2026-12-01: a plant that dies keeps its exp)
+        if (occupiedTile == null || selfPrefab == null) { BankExp(); return; }
         SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
         occupiedTile.deadPlant = new DeadPlantRecord
         {
@@ -360,6 +366,7 @@ public abstract class Plant : Entity, IAttackable
             autoCastState = CaptureAutoCastState(),
             orbitRadius  = orbitRadius,
             mulchCarry   = new Dictionary<string, float>(mulchCarry),
+            stats        = Stats,
         };
     }
 
@@ -397,8 +404,28 @@ public abstract class Plant : Entity, IAttackable
             Tile other = kvp.Value;
             if (other == placed.occupiedTile) continue;
             if (other.deadPlant != null && other.deadPlant.prefab == placed.selfPrefab)
-                other.deadPlant = null;
+                DiscardDeadRecord(other);
         }
+    }
+
+    // a ghost that can no longer be revived (a plant placed or transplanted onto its tile, a new Elder of its kind): its exp
+    // is banked for the level like any plant that died and stayed dead, then the record goes (Tommy, 2026-12-01: a plant
+    // that dies and isn't revived doesn't lose its exp; it used to be dropped with the record)
+    public static void DiscardDeadRecord(Tile tile)
+    {
+        if (tile == null || tile.deadPlant == null) return;
+        BankRecordExp(tile.deadPlant);
+        tile.deadPlant = null;
+    }
+
+    private static void BankRecordExp(DeadPlantRecord record)
+    {
+        if (record == null || record.exp <= 0 || record.prefab == null) return;
+        Plant kind = record.prefab.GetComponent<Plant>();
+        if (kind == null || kind.data == null) return;
+        pendingLevelExp.TryGetValue(kind.data.plantName, out int current);
+        pendingLevelExp[kind.data.plantName] = current + record.exp;
+        record.exp = 0;
     }
 
     public static void HideDeadPlantGhosts()
@@ -428,6 +455,12 @@ public abstract class Plant : Entity, IAttackable
         plant.path3Unlocked = record.path3Unlocked;
         plant.totalSunSpent = record.totalSunSpent;
         plant.exp           = record.exp;
+        // its Stats window numbers carry on from before it died (Tommy, 2026-12-01): the fresh ones it got on waking go
+        if (record.stats != null)
+        {
+            PlantStats.All.Remove(plant.Stats);
+            plant.Stats = record.stats;
+        }
         plant.effectivePath1Level = record.path1Level;
         plant.effectivePath2Level = record.path2Level;
         plant.effectivePath3Level = record.path3Level;
@@ -838,7 +871,7 @@ public abstract class Plant : Entity, IAttackable
         // a plant with mulches always shows its widget, so its rarity squares stay visible like
         // items in teamfight tactics (proposal: the vault only says they sit above the plant)
         bool mulched = mulches.Count > 0;
-        _widget.SetVisible(IsAlive && (focused || hurt || skill || always || mulched));
+        _widget.SetVisible(IsAlive && (focused || hurt || skill || always || mulched || PassiveBarAlwaysShown));
         UpdateMulchMarkers();
     }
 
@@ -867,7 +900,7 @@ public abstract class Plant : Entity, IAttackable
 
     private void UpdatePassiveBar(bool focused)
     {
-        if (focused && GetPassiveBarVisible()) _widget.SetExtraBar("passive", GetPassiveBarFill(), PassiveBarColor);
+        if ((focused || PassiveBarAlwaysShown) && GetPassiveBarVisible()) _widget.SetExtraBar("passive", GetPassiveBarFill(), PassiveBarColor);
         else _widget.RemoveExtraBar("passive");
     }
 
@@ -1469,8 +1502,8 @@ public abstract class Plant : Entity, IAttackable
         occupiedTile.isOccupied = false;
         occupiedTile.GetComponent<Collider2D>().enabled = true;
 
-        // same as a fresh placement onto a tile that held a ghost - it can no longer be revived
-        destination.deadPlant = null;
+        // same as a fresh placement onto a tile that held a ghost - it can no longer be revived (its exp is kept)
+        DiscardDeadRecord(destination);
         destination.isOccupied = true;
         destination.GetComponent<Collider2D>().enabled = false;
 
@@ -1487,6 +1520,7 @@ public abstract class Plant : Entity, IAttackable
     {
         int gained = (int)(amount * (1 + expBoost));
         exp += gained;
+        if (Stats != null) Stats.expGained += gained;
     }
 
     // exp banked mid-level (via Uproot, or a level ending) but not yet committed to the
@@ -1505,6 +1539,14 @@ public abstract class Plant : Entity, IAttackable
         pendingLevelExp.TryGetValue(plantName, out int total);
         foreach (Plant plant in allPlants)
             if (plant != null && plant.data != null && plant.data.plantName == plantName) total += plant.exp;
+        // and on its ghosts, waiting to be revived
+        foreach (var kvp in Tile.allTiles)
+        {
+            DeadPlantRecord record = kvp.Value.deadPlant;
+            if (record == null || record.exp <= 0 || record.prefab == null) continue;
+            Plant kind = record.prefab.GetComponent<Plant>();
+            if (kind != null && kind.data != null && kind.data.plantName == plantName) total += record.exp;
+        }
         return total;
     }
 
@@ -1581,15 +1623,7 @@ public abstract class Plant : Entity, IAttackable
             plant?.BankExp();
 
         foreach (var kvp in Tile.allTiles)
-        {
-            DeadPlantRecord record = kvp.Value.deadPlant;
-            if (record == null || record.exp <= 0 || record.prefab == null) continue;
-            PlantData recordData = record.prefab.GetComponent<Plant>()?.data;
-            if (recordData == null) continue;
-            pendingLevelExp.TryGetValue(recordData.plantName, out int current);
-            pendingLevelExp[recordData.plantName] = current + record.exp;
-            record.exp = 0;
-        }
+            BankRecordExp(kvp.Value.deadPlant);
     }
 
     public virtual void OnPath1Upgrade(int level) {}

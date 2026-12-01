@@ -123,7 +123,6 @@ MonoBehaviour:
   sapToChannel: 0.1
   lowHealthThreshold: 0.5
   sharedHealShare: 0.5
-  sapGlowMaxAlpha: 0.6
   channelHealPerSecond: 40
   channelHealMPScaling: 0.05
   channelTickInterval: 0.25

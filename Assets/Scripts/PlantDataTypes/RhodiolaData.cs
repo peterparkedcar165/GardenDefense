@@ -54,8 +54,6 @@ public class RhodiolaData : PlantData
     [Range(0f, 1f)] public float lowHealthThreshold = 0.5f;
     [Tooltip("she doesn't start healing an ally another Rhodiola is already healing, unless it's under this share of its health (Tommy, 2026-11-29: 50%); a heal already going on is never stopped by it")]
     [Range(0f, 1f)] public float sharedHealShare = 0.5f;
-    [Tooltip("how strong the glow at her root gets when the sap is full")]
-    [Range(0f, 1f)] public float sapGlowMaxAlpha = 0.6f;
 
     [Header("Channel")]
     [Tooltip("health per second the channel heals, spending as much sap at Attack path level 0 (Tommy)")]

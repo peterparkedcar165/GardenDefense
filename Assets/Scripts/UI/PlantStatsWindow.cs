@@ -9,9 +9,9 @@ using static EndScreenKit;
 
 // a plant's numbers for this level (Tommy, 2026-11-30, GD - Wave Preview and Plant Stats Prompt): opened by the info
 // panel's Stats button, kept up to date while it's open. it follows the plant the info panel shows; a plant that died or
-// was uprooted keeps its numbers (PlantStats). Tommy's layout (2026-11-30): the plant's name over a line, then its
-// numbers in three parts, Offensive on the left, Defensive and Supportive on the right, each group under a bold gold
-// title (the parts' colours are Claude's). it first opens against the right panel, its bottom on the screen's bottom, just under the Stats button
+// was uprooted keeps its numbers (PlantStats), and so does one Rhodiola revives. Tommy's layout (2026-11-30): the plant's
+// name over a line, then its numbers in two columns, each group under a bold gold title (the Offensive, Defensive and
+// Supportive titles over them went, Tommy 2026-12-01). it first opens against the right panel, its bottom on the screen's bottom, just under the Stats button
 // (Tommy, 2026-11-30); the player drags it anywhere by its panel, it stays on the screen and keeps its place until the
 // level ends; the X at its top right or escape closes it (Tommy, 2026-11-30: movable, an X instead of the Close button)
 public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
@@ -28,7 +28,6 @@ public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
     private const float Left = CentreX - W / 2f, Top = (1080f - H) / 2f;
     // the body: 50 in from the sides, its columns 340 and 400 wide, 60 apart, under the title's line
     private const float Pad = 50f, LeftColumn = 340f, RightColumn = 400f, ColumnGap = 60f, LineY = 72f, BodyY = 88f;
-    private static readonly Color Offensive = Hex("#FF8A7A"), Defensive = Hex("#8FD0FF"), Supportive = Hex("#9BE58A");
     private static readonly Color LineColour = new Color(1f, 241f / 255f, 214f / 255f, 0.35f);
     // the X: the kit's small button at 2x, inside the frame's corner (its contents keep TallPanelLook.Inset art px)
     private const float CloseSize = 36f, CloseInset = 20f;
@@ -104,7 +103,6 @@ public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
         RectTransform b = Column(body, 0f);
         Fixed(b, RightColumn, -1f);
 
-        instance.Part(a, "Offensive", Offensive);
         instance.Group(a, "Damage Dealt");
         instance.Line(a, "Attack Damage", s => Whole(s.damageAttack));
         instance.Line(a, "Passive Damage", s => Whole(s.damagePassive));
@@ -116,13 +114,14 @@ public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
         instance.Group(a, "Kill Participations");
         instance.Line(a, "Kills", s => Whole(s.kills));
         instance.Line(a, "Assists", s => Whole(s.assists));
+        // this plant's exp, then its kind's: every one of it placed this level, dead and uprooted ones too (Tommy, 2026-12-01)
+        instance.Line(a, "EXP Gained", s => Whole(s.expGained));
+        instance.Line(a, "Cumulative EXP Gained", s => Whole(PlantStats.KindExp(s.plantName)));
 
-        instance.Part(b, "Defensive", Defensive);
         instance.Group(b, "Damage Taken");
         instance.Line(b, "Physical Damage Taken", s => Whole(s.physicalTaken));
         instance.Line(b, "Magic Damage Taken", s => Whole(s.magicTaken));
         instance.Line(b, "Total Damage Taken", s => Whole(s.DamageTakenTotal));
-        instance.Part(b, "Supportive", Supportive);
         instance.Group(b, "Healing and Shielding");
         instance.Line(b, "Healing Done", s => Whole(s.healingDone));
         instance.Line(b, "Healing Received", s => Whole(s.healingReceived));
@@ -201,22 +200,10 @@ public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
         button.onClick.AddListener(() => onClick());
     }
 
-    // a part of the window (Offensive, Defensive, Supportive), bold in its own colour, a little space over it after
-    // the column's first
-    private void Part(RectTransform column, string name, Color colour)
-    {
-        if (column.childCount > 0) Spacer(column, 10f, 12f);
-        Bold(Label(column, name, 24f, colour, null, TextAlignmentOptions.TopLeft));
-        partJustOpened = true;
-    }
-
-    // a group's title: bold gold (Tommy, 2026-11-30), space over it unless it opens its part
-    private bool partJustOpened;
-
+    // a group's title: bold gold (Tommy, 2026-11-30), space over it unless it opens its column
     private void Group(RectTransform column, string name)
     {
-        if (column.childCount > 0 && !partJustOpened) Spacer(column, 10f, 8f);
-        partJustOpened = false;
+        if (column.childCount > 0) Spacer(column, 10f, 8f);
         Bold(Label(column, name, 20f, Gold, null, TextAlignmentOptions.TopLeft));
     }
 

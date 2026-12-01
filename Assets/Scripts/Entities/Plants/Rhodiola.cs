@@ -43,6 +43,8 @@ public class Rhodiola : Shooter
     protected override float GetPassiveBarFill() => SapCap > 0f ? Mathf.Clamp01(_storedSap / SapCap) : 0f;
     protected override Color? PassiveBarColor => PlantWidget.Style != null ? PlantWidget.Style.sapBarColor : SapColor;
     protected override bool PassiveBarFirst => true;
+    // her golden sap always shows (Tommy, 2026-12-01), not only while she's hovered or selected
+    protected override bool PassiveBarAlwaysShown => true;
 
     // her Passive's tooltip shows her Golden Sap in a bar like the health bar, in the sap's gold (Tommy, 2026-11-27)
     public override bool TryGetPathBar(int path, out float value, out float max, out Color color)
@@ -96,7 +98,6 @@ public class Rhodiola : Shooter
 
     private float _storedSap;
     public float StoredSap => _storedSap;
-    private SpriteRenderer _sapGlow;
     private static readonly Color SapColor = new Color32(0xFF, 0xD7, 0x00, 0xFF);
 
     // Symbiosis max level bonus (Tommy, 2026-11-27): her Rejuvenating Burgeon on any plant, herself included, fills her
@@ -141,8 +142,6 @@ public class Rhodiola : Shooter
         // the channel is decided before the attack, so a plant dropping low stops her next flick
         if (IsAlive) UpdateChannel();
         base.Update();
-        if (!IsAlive) return;
-        UpdateSapGlow();
     }
 
     private void OnDisable()
@@ -212,34 +211,6 @@ public class Rhodiola : Shooter
         _deadGlitter.Clear();
         _glitterKeeper = null;
         _deadGlitterCheck = 0f;
-    }
-
-    // a soft gold glow over her root (Resources/RhodiolaSapGlow), drawn just above her own sprite
-    // with the same sorting and material, fading in as the sap fills and pulsing gently when full
-    private void UpdateSapGlow()
-    {
-        if (_sapGlow == null)
-        {
-            Sprite glowSprite = Resources.Load<Sprite>("RhodiolaSapGlow");
-            SpriteRenderer body = GetMainRenderer();
-            if (glowSprite == null || body == null) return;
-            GameObject glow = new GameObject("SapGlow");
-            glow.transform.SetParent(transform, false);
-            glow.transform.localPosition = new Vector3(0f, -0.27f, 0f);
-            _sapGlow = glow.AddComponent<SpriteRenderer>();
-            _sapGlow.sprite = glowSprite;
-            _sapGlow.sharedMaterial = body.sharedMaterial;
-            _sapGlow.sortingLayerID = body.sortingLayerID;
-            _sapGlow.sortingOrder = body.sortingOrder + 1;
-        }
-
-        float fill = SapCap > 0f ? Mathf.Clamp01(_storedSap / SapCap) : 0f;
-        float alpha = fill * (RData?.sapGlowMaxAlpha ?? 0.6f);
-        if (fill >= 1f) alpha *= 0.85f + 0.15f * Mathf.Sin(Time.time * 4f);
-        _sapGlow.enabled = alpha > 0.01f;
-        Color c = SapColor;
-        c.a = alpha;
-        _sapGlow.color = c;
     }
 
     // healing she gets from her attack fills the sap by the conversion (Tommy, 2026-11-27: only her attacks, her own

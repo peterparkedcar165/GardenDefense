@@ -5,7 +5,8 @@ using UnityEngine;
 // since 2026-11-30), shown by the info panel's Stats window. counted where the game already does the thing
 // (Entity.Damage, Heal, ApplyEffect, the shields' drain, Plant.GenerateSun): damage is only the health actually removed
 // (overkill counts nothing), healing only what was missing (overhealing counts nothing). a plant that dies or is
-// uprooted keeps its numbers in All until the level ends (ProceduralLevel clears them when a level starts). builds on
+// uprooted keeps its numbers in All until the level ends (ProceduralLevel clears them when a level starts), and a plant
+// Rhodiola revives carries on with its own (Plant.RevivePlant, Tommy 2026-12-01). builds on
 // Entity.totalDamageDealt, the old debug counter, which still counts as before
 public class PlantStats
 {
@@ -28,6 +29,20 @@ public class PlantStats
     public float damageBlocked;
     public int sunMade;
     public int primersApplied, reactionsStarted;
+
+    // the exp this plant earned this level (Tommy, 2026-12-01), as Plant.GainExp gives it. a revived plant keeps counting on
+    // the same numbers (Plant.RevivePlant), so nothing here goes back to zero when it dies
+    public int expGained;
+
+    // every plant of this kind placed this level, the dead and uprooted ones too: their exp together (the Stats window's
+    // Cumulative EXP Gained, Tommy 2026-12-01)
+    public static int KindExp(string plantName)
+    {
+        int total = 0;
+        foreach (PlantStats stats in All)
+            if (stats.plantName == plantName) total += stats.expGained;
+        return total;
+    }
 
     public static readonly List<PlantStats> All = new List<PlantStats>();
 
