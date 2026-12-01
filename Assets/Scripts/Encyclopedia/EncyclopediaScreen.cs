@@ -1217,6 +1217,24 @@ public class EncyclopediaScreen : MonoBehaviour
         if (statId != null) pointer.onClick = () => { HideTip(); Jump("stats", statId); };
     }
 
+    // a chip that shows a glossary word's tooltip while hovered, and opens nothing (Tommy, 2026-12-01: a plant's Physical or
+    // Magic chip shows Physical Damage's or Magic Damage's tooltip)
+    private void GlossTip(RectTransform chip, string key)
+    {
+        EncyGloss g = data.Gloss(key);
+        if (g == null) return;
+        Image strip = chip.GetComponent<Image>();
+        if (strip == null)
+        {
+            strip = chip.gameObject.AddComponent<Image>();
+            strip.color = new Color(0f, 0f, 0f, 0f);
+        }
+        strip.raycastTarget = true;
+        EncyclopediaPointer pointer = chip.gameObject.AddComponent<EncyclopediaPointer>();
+        pointer.onEnter = () => ShowKeyword(g.title, Hex(g.color), g.body, ScreenRect(chip));
+        pointer.onExit = HideTip;
+    }
+
     // a plant tag chip (Tommy, 2026-12-01: "add tooltips to Melee, Shooter, Lobber and Aura"): hovered, it lights up and
     // shows the tag's name in its colour over what it means, as a stat chip does, with the line saying it opens its page;
     // clicked, it opens the tag's page
@@ -1337,7 +1355,11 @@ public class EncyclopediaScreen : MonoBehaviour
             RectTransform element = Chip(row, panel);
             Icon(element, "Element", ElementSprite(e.element), 30f, 30f);
             Text(element, e.element, 20f, Hex(Txt(e.element)), sh);
-            ChipText(row, panel, e.damage == "Physical" ? "<color=#A0522D>Physical</color>" : "<color=#FFB6C1>Magic</color>", Cream, sh);
+            // its damage type, which shows Physical Damage's or Magic Damage's tooltip when hovered (GlossTip)
+            RectTransform damageChip = Chip(row, panel);
+            bool physical = e.damage == "Physical";
+            Text(damageChip, physical ? "<color=#A0522D>Physical</color>" : "<color=#FFB6C1>Magic</color>", 20f, Cream, sh);
+            GlossTip(damageChip, physical ? "Physical Damage" : "Magic Damage");
             // its plant tag (Shooter, Lobber, Melee, Aura): its meaning when hovered, its page when clicked (TagTip)
             EncyTag plantTag = plantData.TryGetValue(e.id, out PlantData tagged)
                 ? data.tags.Find(x => x.id == EncyclopediaFill.PlantTagId(tagged.attackStyle)) : null;
