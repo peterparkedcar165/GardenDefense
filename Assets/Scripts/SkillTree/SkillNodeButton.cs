@@ -349,29 +349,27 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
         }
         // what it takes (Tommy, 2026-12-01): [REQUIRED], then what the node costs, then what the step before it needs, in
         // points, by that node's name (a choice step's two names joined with or; Claude's reading, proposal); the first
-        // step has only its cost. a number is green when it's there and red when it isn't, as the cost was
+        // step has only its cost. the points bold, green when they're there and red when they aren't, and the node's name
+        // bold in the node titles' gold (Tommy: "bold and color the number of points, and the name of the previous node")
         bool canAfford = SkillTreeSession.DisplaySkillPoints(plantName) >= node.costPerRank;
         sb.AppendLine("[REQUIRED]:");
-        sb.Append('-').Append(PointsText(node.costPerRank, canAfford));
+        sb.Append(PointsText(node.costPerRank, canAfford));
         if (stepIndex > 0)
         {
             SkillTreeStep previous = tree.steps[stepIndex - 1];
             int pointsBefore = previous.ranksToUnlockNext * (previous.nodes.Count > 0 ? previous.nodes[0].costPerRank : 1);
             bool open = SkillTreeSession.IsStepUnlockedDisplay(tree, plantName, stepIndex);
             List<string> names = new List<string>();
-            foreach (SkillTreeNode before in previous.nodes) names.Add(StripRichText(before.nodeName));
-            sb.Append("\n-").Append(PointsText(pointsBefore, open)).Append(" in ").Append(string.Join(" or ", names));
+            foreach (SkillTreeNode before in previous.nodes) names.Add($"<b><color=#FFD84A>{StripRichText(before.nodeName)}</color></b>");
+            sb.Append('\n').Append(PointsText(pointsBefore, open)).Append(" in ").Append(string.Join(" or ", names));
         }
 
         ui?.ShowTooltip(title, sb.ToString().TrimEnd(), plant.elementalType);
     }
 
-    // a count of points, its number green and bold when it's there, red when it isn't
-    private static string PointsText(int points, bool there)
-    {
-        string number = there ? $"<color=#5ED45E><b>{points}</b></color>" : $"<color=#FF7A66>{points}</color>";
-        return $"{number} point{(points == 1 ? "" : "s")}";
-    }
+    // a count of points, bold, green when it's there and red when it isn't
+    private static string PointsText(int points, bool there) =>
+        $"<b><color={(there ? "#5ED45E" : "#FF7A66")}>{points} point{(points == 1 ? "" : "s")}</color></b>";
 
     public void OnPointerEnter(PointerEventData eventData)
     {
