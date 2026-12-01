@@ -117,16 +117,16 @@ public static class EncyclopediaFill
         }
     }
 
-    // a plant's element, sun cost, damage type and stats when the mockup has none: what its card and the top of its page
-    // show. its texts wait for its page (PlantTexts)
+    // a plant's element, sun cost, damage type and stats: what its card and the top of its page show, always from its
+    // PlantData (Tommy, 2026-12-01: the Calendula's changed numbers didn't show; the mockup's copies of these went stale
+    // for the six plants it had them for, so the game's data now wins over them). its texts wait for its page (PlantTexts)
     public static void PlantBasics(EncyPlant plant, PlantData data)
     {
         if (data == null) return;
-        if (string.IsNullOrEmpty(plant.element)) plant.element = data.elementalType.ToString();
-        if (string.IsNullOrEmpty(plant.name)) plant.name = data.displayName;
-        if (string.IsNullOrEmpty(plant.sun)) plant.sun = data.sunCost.ToString(CultureInfo.InvariantCulture);
-        if (string.IsNullOrEmpty(plant.damage)) plant.damage = data.damageType.ToString();
-        if (plant.stats != null && plant.stats.Count > 0) return;
+        plant.element = data.elementalType.ToString();
+        if (!string.IsNullOrEmpty(data.displayName)) plant.name = data.displayName;
+        plant.sun = data.sunCost.ToString(CultureInfo.InvariantCulture);
+        plant.damage = data.damageType.ToString();
         PlantBaseStats stats = data.plantPrefab != null ? data.plantPrefab.GetBaseStats() : default;
         plant.stats = new List<EncyStat>
         {

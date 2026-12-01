@@ -280,7 +280,7 @@ public class EncyclopediaScreen : MonoBehaviour
                 p.locked = save.unlockedPlants == null || !save.unlockedPlants.Contains(name);
                 p.isNew = !p.locked && !manager.HasSeenDiscovery(Key("plants", p.id));
             }
-        // a playable plant the mockup has nothing for: its card's sun cost and its page's top from its data (its texts
+        // every playable plant: its card's sun cost and its page's top from its data, over what the mockup has (its texts
         // when its page opens, PlantPage)
         foreach (EncyPlant p in data.plants)
             if (!p.locked && plantData.TryGetValue(p.id, out PlantData pd)) EncyclopediaFill.PlantBasics(p, pd);
