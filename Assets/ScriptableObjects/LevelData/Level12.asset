@@ -161,6 +161,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 8.3884
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 16.7768
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 6.3548
       startDelay: 0
@@ -232,6 +235,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 7.2775
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 14.555
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 6.8494
       startDelay: 0
@@ -303,6 +309,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 5.7068
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 11.4136
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 6.359
       startDelay: 0
@@ -383,6 +392,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 5.4758
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 10.9516
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 6.0842
       startDelay: 0
@@ -463,6 +475,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 5.1771
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 10.3542
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 5.722
       startDelay: 0
@@ -543,6 +558,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 4.9417
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 9.8834
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 5.4359
       startDelay: 0
@@ -623,6 +641,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 4.7269
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 9.4538
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 5.4359
       startDelay: 0
@@ -687,6 +708,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 6.455
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 12.91
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 7.4113
       startDelay: 0
@@ -767,6 +791,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 6.8227
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 13.6454
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 7.7324
       startDelay: 0
@@ -847,6 +874,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 6.1046
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 12.2092
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 6.8227
       startDelay: 0
@@ -927,6 +957,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 5.2721
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 10.5442
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 6.1046
       startDelay: 0
@@ -1007,6 +1040,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 5.0429
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 10.0858
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 5.5232
       startDelay: 0
@@ -1071,6 +1107,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 15.6686
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 31.3372
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 13.7101
       startDelay: 0
@@ -1151,6 +1190,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 12.6067
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 25.2134
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 9.0048
       startDelay: 0
@@ -1231,6 +1273,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 11.9315
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 23.863
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 6.2498
       startDelay: 0
@@ -1311,6 +1356,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 9.9664
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 19.9328
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 5.7945
       startDelay: 0
@@ -1391,6 +1439,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 9.6455
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 19.291
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 5.541
       startDelay: 0
@@ -1455,6 +1506,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 9.7443
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 19.4886
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 5.7579
       startDelay: 0
@@ -1535,6 +1589,9 @@ MonoBehaviour:
     - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
       interval: 8.6989
       startDelay: 0
+    - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
+      interval: 17.3978
+      startDelay: 1.2
     - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
       interval: 5.2875
       startDelay: 0
