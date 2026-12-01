@@ -896,7 +896,7 @@ public class EncyclopediaScreen : MonoBehaviour
 
     // a title board: the name plate in a wood colour x 0.4 with its trim, the name centred on it at size 30 in gold
     // with a 3 unit shadow. it spans the left grid as a separator, or a page's width
-    private static RectTransform TitleBoard(Transform parent, string name, Color wood, out Image plate)
+    private static RectTransform TitleBoard(Transform parent, string name, Color wood, out Image plate, bool centred = false)
     {
         SkillTreeStyle st = SkillTreeStyle.Instance;
         RectTransform board = NewRect("Title " + name, parent);
@@ -905,11 +905,26 @@ public class EncyclopediaScreen : MonoBehaviour
         if (st.namePlateTrim != null) Stretch(Img(board, "Trim", st.namePlateTrim, Color.white, Image.Type.Sliced).rectTransform);
         TextMeshProUGUI label = Text(board, name, 30f, Hex(TitleGold), Hex("#160E08"), 3f, false, TextAlignmentOptions.Top);
         Stretch(Holder(label), 0f, 8f, 0f, 10f);
+        if (centred) CentreOnPlate(label);
         return board;
     }
 
-    // a title board across the page (Reactions, Source, Applied by, In this group)
-    private static void PageTitle(RectTransform w, string name, Color panel) => Fixed(TitleBoard(w, name, panel, out _), -1f, 58f);
+    // the wood between a name plate's trims runs from 14 to 50 of its 58 (rows 7 to 24 of the 29 pixel art), its middle 32
+    // down. the right panel's titles are centred on it (Tommy, 2026-12-01; top aligned they sat 5 high): Capline puts the
+    // middle of the capitals on the middle of the text's rect whatever the letters, and the gold face sits 3 above its
+    // shadow, so the rect's middle goes 33.5 down (14 from the top, 5 from the bottom) and the letters with their shadow
+    // share the wood's middle
+    private static void CentreOnPlate(TextMeshProUGUI label)
+    {
+        RectTransform holder = Holder(label);
+        label.alignment = TextAlignmentOptions.Capline;
+        TextMeshProUGUI back = holder.GetComponent<TextMeshProUGUI>();
+        if (back != null) back.alignment = TextAlignmentOptions.Capline;
+        Stretch(holder, 0f, 5f, 0f, 14f);
+    }
+
+    // a title board across the page (Reactions, Source, Applied by, In this group), its name centred on the wood
+    private static void PageTitle(RectTransform w, string name, Color panel) => Fixed(TitleBoard(w, name, panel, out _, true), -1f, 58f);
 
     // a left side title (Tommy): clicking it opens its group's page, kept as the tab's pick "@" and its name. the picked
     // one is brighter (x 1.18) with a soft gold glow, and the pointer brightens one a little (x 1.12)
@@ -1003,7 +1018,7 @@ public class EncyclopediaScreen : MonoBehaviour
         Stretch(Img(plateBox, "Wood", st.namePlate, Mul(wood, st.namePlateShade), Image.Type.Sliced).rectTransform);
         if (st.namePlateTrim != null) Stretch(Img(plateBox, "Trim", st.namePlateTrim, Color.white, Image.Type.Sliced).rectTransform);
         TextMeshProUGUI label = Text(plateBox, name, 30f, col, Hex("#160E08"), 3f, false, TextAlignmentOptions.Top);
-        TopLeft(Holder(label), 0f, 10f, w, 40f);
+        CentreOnPlate(label);
     }
 
     // keep: a switch (Short, Standard, Detailed, Shift, a rarity) rebuilds the page where it was scrolled (Tommy); another
