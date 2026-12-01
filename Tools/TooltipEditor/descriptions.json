@@ -507,8 +507,8 @@
      "key": "attack",
      "title": "Attack",
      "method": "GetPath1Description",
-     "overview": "Gathers flame in her hand and blows it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {FireMagic} to every insect caught in the <color=green><b>{ConeAngle:F0}</b></color> degree cone.",
-     "details": "Gathers flame in her hand and blows it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {FireMagic} to every insect caught in the <color=green><b>[({CData?.baseConeAngle ?? 30f:F0}) + ({conepl:F0}/Lvl.)]</b></color> degree cone.",
+     "overview": "Gathers flame in her hand and blows it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {FireMagic} to every insect caught within the <color=green><b>{ConeAngle:F0}</b></color> degree cone.",
+     "details": "Gathers flame in her hand and blows it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {FireMagic} to every insect caught within the <color=green><b>[({CData?.baseConeAngle ?? 30f:F0}) + ({conepl:F0}/Lvl.)]</b></color> degree cone.",
      "upgrades": [
       "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]",
       "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:0.##}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:0.##}</b></color>]",
