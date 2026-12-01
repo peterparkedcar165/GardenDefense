@@ -38,10 +38,8 @@ public class CalendulaWisp : MonoBehaviour
     private readonly List<Ember> embers = new List<Ember>();
     private readonly Stack<SpriteRenderer> emberPool = new Stack<SpriteRenderer>();
     private float emberDebt;
-    private static readonly Color[] EmberColours =
-    {
-        new Color32(0xFF, 0xE0, 0x6A, 0xFF), new Color32(0xFF, 0xD2, 0x4A, 0xFF), new Color32(0xFF, 0xB1, 0x3B, 0xFF), new Color32(0xFF, 0x8A, 0x1F, 0xFF),
-    };
+    // her lantern flame's golds, as her breath's embers (Tommy, 2026-12-01: golden fire)
+    private static Color[] EmberColours => CalendulaBreath.EmberColours;
     // world units: how far from its middle an ember starts, and how fast it drifts up
     private const float EmberSpread = 0.06f;
     private const float EmberRise = 0.25f;

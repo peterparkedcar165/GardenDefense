@@ -17,6 +17,16 @@ public class CalendulaData : PlantData
     [Tooltip("a charge spark's size in art pixels; about a third of them are one pixel bigger")]
     public float chargeSparkPixels = 2f;
 
+    [Header("Attack: the breath of fire")]
+    [Tooltip("flames a second that leave her hand while she blows")]
+    public float breathFlamesPerSecond = 160f;
+    [Tooltip("a flame's biggest size in art pixels, give or take one")]
+    public float breathFlamePixels = 4f;
+    [Tooltip("embers a second each flame sheds behind it")]
+    public float breathEmbersPerSecond = 14f;
+    [Tooltip("seconds an ember hangs before it is gone")]
+    public float breathEmberTime = 0.4f;
+
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 4f;
     public float path1AttackSpeedPerLevel = 0.02f;
