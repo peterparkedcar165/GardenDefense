@@ -280,10 +280,10 @@ public class EncyclopediaScreen : MonoBehaviour
                 p.locked = save.unlockedPlants == null || !save.unlockedPlants.Contains(name);
                 p.isNew = !p.locked && !manager.HasSeenDiscovery(Key("plants", p.id));
             }
-        // every playable plant: its card's sun cost and its page's top from its data, over what the mockup has (its texts
-        // when its page opens, PlantPage)
+        // every plant in the game, locked or not: its card's sun cost and its page's top from its data, over what the
+        // mockup has (its texts when its page opens, PlantPage)
         foreach (EncyPlant p in data.plants)
-            if (!p.locked && plantData.TryGetValue(p.id, out PlantData pd)) EncyclopediaFill.PlantBasics(p, pd);
+            if (plantData.TryGetValue(p.id, out PlantData pd)) EncyclopediaFill.PlantBasics(p, pd);
         // the plant tags (Shooter, Lobber, Melee, Aura), each listing the plants found with it
         EncyclopediaFill.AddPlantTags(data, plantData);
         if (save == null) return;
@@ -292,6 +292,8 @@ public class EncyclopediaScreen : MonoBehaviour
         if (save.seenInsects != null)
             foreach (string insect in save.seenInsects) met.Add(SaveManager.DiscoveryInsectId(insect));
         EncyclopediaFill.AddInsects(data, art, keywords);
+        // the mockup's insects too: their numbers from their InsectData
+        EncyclopediaFill.InsectNumbers(data, art);
         data.insects.RemoveAll(i => !met.Contains(i.id));
         foreach (EncyInsect i in data.insects)
         {

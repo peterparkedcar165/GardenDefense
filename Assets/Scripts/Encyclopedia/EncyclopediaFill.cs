@@ -118,8 +118,9 @@ public static class EncyclopediaFill
     }
 
     // a plant's element, sun cost, damage type and stats: what its card and the top of its page show, always from its
-    // PlantData (Tommy, 2026-12-01: the Calendula's changed numbers didn't show; the mockup's copies of these went stale
-    // for the six plants it had them for, so the game's data now wins over them). its texts wait for its page (PlantTexts)
+    // PlantData, locked or not (Tommy, 2026-12-01: the Calendula's changed numbers didn't show; the mockup's copies of
+    // these went stale for the six plants it had them for, so the game's data now wins over them; "all plants and all
+    // insects should use stats from their insectdata and plantdata"). its texts wait for its page (PlantTexts)
     public static void PlantBasics(EncyPlant plant, PlantData data)
     {
         if (data == null) return;
@@ -244,19 +245,41 @@ public static class EncyclopediaFill
         EncyInsect made = new EncyInsect
         {
             id = id,
-            name = string.IsNullOrEmpty(data.displayName) ? id : data.displayName,
+            name = id,
             seen = "",
-            flying = prefab is FlyingInsect,
-            aggro = Insect.AggressivityName(data.aggressivity),
             desc = Pass(data.description, keywords),
             ability = Pass(abilityText, keywords),
-            // health, speed, armor, magic armor, attack damage, attack speed
-            stats = new List<string>
-            {
-                Num(data.baseMaxHealth), Num(data.baseMovementSpeed), Num(data.baseArmor),
-                Num(data.baseMagicArmor), Num(data.baseAttackDamage), Num(data.baseAttackSpeed),
-            },
         };
+        InsectNumbers(made, data);
+        return made;
+    }
+
+    // every insect's name, flying, aggressivity, stats and resistances from its InsectData, the mockup's own insects too
+    // (Tommy, 2026-12-01: "all plants and all insects should use stats from their insectdata and plantdata"); the mockup's
+    // texts for them stay
+    public static void InsectNumbers(EncyclopediaData data, EncyclopediaArt art)
+    {
+        if (art == null) return;
+        foreach (EncyInsect insect in data.insects)
+        {
+            InsectData insectData = art.Insect(insect.id);
+            if (insectData != null) InsectNumbers(insect, insectData);
+        }
+    }
+
+    private static void InsectNumbers(EncyInsect insect, InsectData data)
+    {
+        Insect prefab = data.insectPrefab != null ? data.insectPrefab.GetComponent<Insect>() : null;
+        if (!string.IsNullOrEmpty(data.displayName)) insect.name = data.displayName;
+        if (prefab != null) insect.flying = prefab is FlyingInsect;
+        insect.aggro = Insect.AggressivityName(data.aggressivity);
+        // health, speed, armor, magic armor, attack damage, attack speed
+        insect.stats = new List<string>
+        {
+            Num(data.baseMaxHealth), Num(data.baseMovementSpeed), Num(data.baseArmor),
+            Num(data.baseMagicArmor), Num(data.baseAttackDamage), Num(data.baseAttackSpeed),
+        };
+        insect.res = new List<EncyResist>();
         (string element, float value)[] resistances =
         {
             ("Grass", data.baseGrassResistance), ("Fire", data.baseFireResistance), ("Water", data.baseWaterResistance),
@@ -266,9 +289,8 @@ public static class EncyclopediaFill
         {
             float percent = Mathf.Round(value * 1000f) / 10f;
             if (Mathf.Approximately(percent, 0f)) continue;
-            made.res.Add(new EncyResist { element = element, value = percent, text = (percent > 0f ? "+" : "") + Num(percent) });
+            insect.res.Add(new EncyResist { element = element, value = percent, text = (percent > 0f ? "+" : "") + Num(percent) });
         }
-        return made;
     }
 
     // mulches and fertilizers
