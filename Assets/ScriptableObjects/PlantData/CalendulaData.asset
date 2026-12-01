@@ -14,8 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CalendulaData
   plantPrefab: {fileID: 2313208142184574248, guid: d754ad34374555643b41eeb79a822a40, type: 3}
   icon: {fileID: 5062846925503547042, guid: 02e4a2507c1449aa874e857a7bae038d, type: 3}
-  attackStyle: 0
   skillIcon: {fileID: 0}
+  potLift: 0
+  attackStyle: 0
   plantName: Calendula
   displayName: Calendula
   role: 2
@@ -31,7 +32,7 @@ MonoBehaviour:
   skillTree: {fileID: 11400000, guid: 61c63633f98d4c5bacb804a5f7faa4de, type: 2}
   fertilizerPossibleStats: 1a00000017000000
   baseMaxHealth: 200
-  baseAttackDamage: 42
+  baseAttackDamage: 32
   baseMagicPower: 0
   baseAttackSpeed: 0.3
   baseAttackRange: 2
@@ -60,6 +61,7 @@ MonoBehaviour:
   baseMagicPenFlat: 0
   baseMagicPenPercent: 0
   baseLifesteal: 0
+  baseVisibility: 1
   baseCriticalChance: 0.05
   baseCriticalDamage: 1.5
   baseDotDamage: 0
@@ -112,12 +114,36 @@ MonoBehaviour:
       alwaysPlay: 0
   skillSound:
     clips: []
-  path1AttackDamagePerLevel: 4
-  path1FireDamagePerLevel: 0.02
+  baseConeAngle: 30
+  blowFlameTime: 0.7
+  chargeSparksPerSecond: 28
+  chargeSparkTime: 0.35
+  chargeSparkPixels: 2
+  breathFlamesPerSecond: 160
+  breathFlamePixels: 4
+  breathEmbersPerSecond: 14
+  breathEmberTime: 0.4
+  path1AttackDamagePerLevel: 2
+  path1AttackSpeedPerLevel: 0.02
+  path1ConeAnglePerLevel: 3
+  baseLightShare: 1
+  baseWispMagicArmor: 12
+  baseBoltDamage: 36
+  backfireDelay: 0.5
+  boltSpeed: 9
+  wispEmbersPerSecond: 10
+  wispEmbersFlyingPerSecond: 30
+  wispEmberTime: 0.6
+  wispEmberPixels: 2
   path2AttackRangePerLevel: 0.2
+  path2LightSharePerLevel: 0.05
+  path2WispMagicArmorPerLevel: 6
+  path2BoltDamagePerLevel: 9
   maxLevelFireDamageBonus: 0.12
   path3SkillDurationPerLevel: 2
   floralGlowBaseDamageScaling: 0.15
   floralGlowDamageScalingPerLevel: 0.03
+  guardBaseAttackSpeedBonus: 0.1
+  path3GuardAttackSpeedPerLevel: 0.05
   floralGlowMaxLevelAttackSpeedBonus: 0.15
   floralGlowProjectileSpeed: 6
