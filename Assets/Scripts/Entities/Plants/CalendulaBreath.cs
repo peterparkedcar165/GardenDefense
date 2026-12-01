@@ -50,7 +50,9 @@ public class CalendulaBreath : MonoBehaviour
     private Vector3 origin;
     private Vector2 aim;
     private float cone, range, flameTime, breathTime;
-    private float flamesPerSecond, flameSize, embersPerSecond, emberTime, emberSize;
+    private float flamesPerSecond, flameSize, embersPerSecond, emberTime, emberSize, fadeTime;
+    // world units a second a flame that has reached its end rises while it fades out
+    private const float FadeRise = 0.12f;
     // the flame sprite and its height in world units at scale 1: sizes below are heights in world units
     private Sprite look;
     private float lookHeight = 1f;
@@ -77,6 +79,7 @@ public class CalendulaBreath : MonoBehaviour
         breath.embersPerSecond = Mathf.Max(0f, numbers?.breathEmbersPerSecond ?? 14f);
         breath.emberTime = Mathf.Max(0.05f, numbers?.breathEmberTime ?? 0.4f);
         breath.emberSize = Mathf.Max(0.01f, numbers?.breathEmberSize ?? 0.08f);
+        breath.fadeTime = Mathf.Max(0.05f, numbers?.breathFadeTime ?? 0.6f);
         // without the flame sprite, golden pixel squares
         breath.look = flame != null ? flame : Calendula.PixelSprite();
         breath.lookHeight = Mathf.Max(0.001f, breath.look.bounds.size.y);
@@ -155,22 +158,33 @@ public class CalendulaBreath : MonoBehaviour
         {
             Flame flame = flames[i];
             flame.age += dt;
-            if (flame.age >= flame.life || flame.sprite == null)
+            // it fades out slowly (Tommy, 2026-12-01: "a lot slower"; it was the last quarter of its way, about 0.18 s): from
+            // three quarters of its way over fadeTime, hanging where it stopped and rising a little once it has
+            float fadeStart = flame.life * 0.75f;
+            if (flame.age >= fadeStart + fadeTime || flame.sprite == null)
             {
                 Give(flame.sprite);
                 flames.RemoveAt(i);
                 continue;
             }
-            float t = flame.age / flame.life;
+            float t = Mathf.Min(1f, flame.age / flame.life);
+            float stopped = Mathf.Max(0f, flame.age - flame.life);
             // a flicker across its way, growing as it goes
             Vector2 side = new Vector2(-flame.dir.y, flame.dir.x);
-            Vector3 at = origin + (Vector3)(flame.dir * (flame.reach * Reach(t)) + side * (Mathf.Sin(flame.phase + flame.age * 18f) * flame.wobble * t));
+            Vector3 at = origin + (Vector3)(flame.dir * (flame.reach * Reach(t)) + side * (Mathf.Sin(flame.phase + flame.age * 18f) * flame.wobble * t))
+                + Vector3.up * (stopped * FadeRise);
             flame.sprite.transform.position = at;
             // half its size out of her hand (so it shows from the start), biggest a third of the way, small again at the end
             float size = t < 0.35f ? Mathf.Lerp(flameSize * 0.5f, flame.peak, t / 0.35f) : Mathf.Lerp(flame.peak, flameSize * 0.35f, (t - 0.35f) / 0.65f);
             flame.sprite.transform.localScale = Vector3.one * (size / lookHeight);
-            flame.sprite.color = new Color(1f, 1f, 1f, t < 0.75f ? 1f : 1f - (t - 0.75f) / 0.25f);
+            flame.sprite.color = new Color(1f, 1f, 1f, flame.age < fadeStart ? 1f : 1f - (flame.age - fadeStart) / fadeTime);
 
+            // its trail only while it travels
+            if (stopped > 0f)
+            {
+                flames[i] = flame;
+                continue;
+            }
             flame.emberDebt += embersPerSecond * dt;
             while (flame.emberDebt >= 1f)
             {

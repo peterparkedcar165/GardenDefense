@@ -34,6 +34,8 @@ public class CalendulaData : PlantData
     public float breathEmberTime = 0.4f;
     [Tooltip("an ember's height in world units, give or take a quarter")]
     public float breathEmberSize = 0.08f;
+    [Tooltip("seconds a flame takes to fade out, from three quarters of its way; once it has stopped it hangs there, rising a little, until it has")]
+    public float breathFadeTime = 0.6f;
 
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 4f;
