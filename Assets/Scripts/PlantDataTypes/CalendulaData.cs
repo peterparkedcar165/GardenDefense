@@ -7,7 +7,13 @@ public class CalendulaData : PlantData
 {
     [Header("Attack: the blow")]
     [Tooltip("the cone her flame fills, in degrees, aimed at her target and as long as her attack range")]
-    public float baseConeAngle = 75f;
+    public float baseConeAngle = 30f;
+    [Tooltip("seconds her blown flame takes to reach the end of the cone (its particles and its damage), slower than a shot: it is blown")]
+    public float blowFlameTime = 0.5f;
+    [Tooltip("sparks a second that fly from her lantern to her hand while she gathers the flame")]
+    public float chargeSparksPerSecond = 28f;
+    [Tooltip("seconds a spark takes from the lantern to her hand")]
+    public float chargeSparkTime = 0.35f;
 
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 4f;

@@ -33,7 +33,7 @@ MonoBehaviour:
   baseMaxHealth: 200
   baseAttackDamage: 42
   baseMagicPower: 0
-  baseAttackSpeed: 0.2
+  baseAttackSpeed: 0.3
   baseAttackRange: 2
   baseAttackChargeTime: 0
   baseArmor: 0

@@ -41,7 +41,7 @@ public class Calendula : Aura
         (CData?.floralGlowBaseDamageScaling ?? 0.25f) + (CData?.floralGlowDamageScalingPerLevel ?? 0.05f) * effectivePath3Level;
 
     // the blow's cone in degrees
-    public float ConeAngle => (CData?.baseConeAngle ?? 75f) + (CData?.path1ConeAnglePerLevel ?? 5f) * effectivePath1Level;
+    public float ConeAngle => (CData?.baseConeAngle ?? 30f) + (CData?.path1ConeAnglePerLevel ?? 5f) * effectivePath1Level;
     // her light's radius as a share of her attack range
     private float LightShare => (CData?.baseLightShare ?? 1f) + (CData?.path2LightSharePerLevel ?? 0.05f) * effectivePath2Level;
     // the Magic Armor her wisp gives her, and the plant her sent wisp guards
@@ -83,6 +83,7 @@ public class Calendula : Aura
     private const float RadiantAuraHealPercent = 0.025f;
 
     // her own wisp, and the one she has sent and the plant it guards (one at a time)
+    private int _wispArmorGiven;
     private CalendulaWisp _ownWisp;
     private CalendulaWisp _sentWisp;
     private Plant _guarded;
@@ -183,6 +184,14 @@ public class Calendula : Aura
         // her light reaches her attack range, +5% a path 2 level (Tommy)
         baseLightEmissionRange = (baseAttackRange + attackRangeAdder + (baseAttackRange * attackRangeMultiplier)) * LightShare;
         coordinatedDamageAdder = IsPath1Maxed ? 0.15f : 0f;
+        // her wisp's Magic Armor is a bonus, not base (Tommy, 2026-12-01): kept in the adder, moved by the difference
+        // whenever her path 2 level changes it
+        int wispArmor = WispMagicArmor;
+        if (wispArmor != _wispArmorGiven)
+        {
+            magicArmorAdder += wispArmor - _wispArmorGiven;
+            _wispArmorGiven = wispArmor;
+        }
 
         base.UpdateStats();
     }
@@ -301,6 +310,7 @@ public class Calendula : Aura
         }
 
         UpdateAutoCastHighlight();
+        UpdateCharge();
     }
 
     // while this Calendula is selected and auto casting, highlight its locked target in yellow
@@ -333,6 +343,7 @@ public class Calendula : Aura
         if (_autoCastHighlighted != null) _autoCastHighlighted.ClearHighlight();
         if (_ownWisp != null) _ownWisp.Vanish();
         if (_sentWisp != null) _sentWisp.Vanish();
+        ClearSparks();
     }
 
     // click Auto Cast to pick a target, click again to turn it off
@@ -382,12 +393,41 @@ public class Calendula : Aura
     // the flame goes out on the blow frame, so the attack sound plays there too
     protected override bool PlaysOwnAttackSound => true;
 
-    // drives both the visual burst's travel time (SpawnFireBurst) and how long the live damage
-    // sweep takes to reach the end of the cone
-    private const float FireBurstLifetime = 0.3f;
+    // how long the blown flame takes to reach the end of the cone: its particles and its damage sweep (Tommy, 2026-12-01:
+    // slower than before, 0.3 s, as it is blown and not propelled)
+    private float FlameTime => Mathf.Max(0.05f, CData?.blowFlameTime ?? 0.5f);
+
+    // where her lantern's flame and her free hand are on each frame of the blow clip up to the blow, in art pixels of its
+    // 64 px cells from the top left (read off Tommy's art, 2026-12-01). her lantern hangs at her side, then behind her
+    // skirt from frame 6; her free hand swings out, then comes across to blow over it
+    private static readonly Vector2[] LanternPixels =
+    {
+        new Vector2(12.5f, 53.5f), new Vector2(13f, 52.5f), new Vector2(13f, 52f), new Vector2(13.5f, 52.5f), new Vector2(14.5f, 52.5f),
+        new Vector2(17f, 51.5f), new Vector2(19f, 52.5f), new Vector2(20f, 50f), new Vector2(19.5f, 49f), new Vector2(19.5f, 50f), new Vector2(19.5f, 50f),
+    };
+    private static readonly Vector2[] HandPixels =
+    {
+        new Vector2(48f, 39f), new Vector2(53f, 40f), new Vector2(53f, 41f), new Vector2(49f, 38f), new Vector2(44f, 41f),
+        new Vector2(30f, 38f), new Vector2(16f, 41f), new Vector2(16f, 37f), new Vector2(13f, 41f), new Vector2(12f, 43f), new Vector2(12f, 44f),
+    };
+
+    // an art pixel of the clip's cells in the world, as her body sprite shows it now (mirrored when she faces right)
+    private Vector3 ArtPoint(Vector2 pixel)
+    {
+        SpriteRenderer body = MainRenderer;
+        if (body == null) return transform.position;
+        float ppu = body.sprite != null ? body.sprite.pixelsPerUnit : 64f;
+        Vector2 local = new Vector2(pixel.x - 32f, 32f - pixel.y) / ppu;
+        if (body.flipX) local.x = -local.x;
+        Vector3 world = body.transform.TransformPoint(local);
+        world.z = transform.position.z;
+        return world;
+    }
+
+    private static Vector2 FrameAnchor(Vector2[] table, int frame) => table[Mathf.Clamp(frame, 0, table.Length - 1)];
 
     // the clip plays, and on its blow frame the flame goes out at the target (where it is then, or the way it was when
-    // the attack began if it died)
+    // the attack began if it died). while she gathers it, sparks fly from her lantern to her hand
     private void Attack(Insect target)
     {
         Attack();
@@ -397,25 +437,153 @@ public class Calendula : Aura
         float speed = Mathf.Max(1f, clipLength / Mathf.Max(0.01f, attackCooldown));
         PlayBodyAnimation(BodyAttackTrigger, clipLength, clipLength / speed);
         float blowDelay = Mathf.Max(0, blowFrame) / (Mathf.Max(0.01f, attackClipFrameRate) * speed);
+        _chargeStart = Time.time;
+        _chargeFrameRate = Mathf.Max(0.01f, attackClipFrameRate) * speed;
+        _chargeUntil = Time.time + blowDelay;
         BeginAttackWindup(blowDelay, () =>
         {
+            _chargeUntil = -1f;
             if (!IsAlive) return;
             if (target != null && target.IsAlive)
             {
+                FaceAttackTarget(target.gameObject);
                 Vector2 to = (Vector2)target.transform.position - (Vector2)transform.position;
                 if (to.sqrMagnitude > 0.0001f) aim = to.normalized;
-                FaceAttackTarget(target.gameObject);
             }
-            Blow(aim);
+            Blow(aim, target);
         });
     }
 
-    private void Blow(Vector2 aim)
+    // the flame leaves her hand (Tommy), aimed from there at the target; the damage cone is hers, from where she stands
+    private void Blow(Vector2 aim, Insect target)
     {
         if (data != null) SfxPlayer.Play(data.attackSound, transform.position);
         float cone = ConeAngle;
-        SpawnFireBurst(transform.position, attackRange, aim, cone);
+        Vector3 hand = ArtPoint(FrameAnchor(HandPixels, blowFrame));
+        Vector2 handAim = aim;
+        if (target != null && target.IsAlive)
+        {
+            Vector2 fromHand = (Vector2)target.transform.position - (Vector2)hand;
+            if (fromHand.sqrMagnitude > 0.0001f) handAim = fromHand.normalized;
+        }
+        SpawnFireBurst(hand, attackRange, handAim, cone);
         StartCoroutine(SweepAttackDamage(attackDamage, damageType, elementalType, aim, cone));
+    }
+
+    // ---------- the charge: sparks from the lantern to her hand ----------
+
+    // Tommy, 2026-12-01: "while she is charging her attacks, i want to see fire particles starting from the lantern,
+    // moving towards her hand". each spark leaves where the lantern is on the clip's current frame and flies to where her
+    // hand is now, following it as it moves, in a small arc; it shrinks and goes as it reaches the hand. 1 and 2 art pixel
+    // squares in her golden flame's colours (Claude's look, proposal)
+    private struct Spark
+    {
+        public SpriteRenderer sprite;
+        public Vector3 from;
+        public float age, life, arc, pixels;
+        public Vector2 jitter;
+    }
+    private readonly List<Spark> _sparks = new List<Spark>();
+    private readonly Stack<SpriteRenderer> _sparkPool = new Stack<SpriteRenderer>();
+    private float _chargeStart, _chargeFrameRate = 1f, _chargeUntil = -1f, _sparkDebt;
+    private static Sprite _sparkSprite;
+    private static readonly Color[] SparkColours =
+    {
+        new Color32(0xFF, 0xF2, 0xA8, 0xFF), new Color32(0xFF, 0xD2, 0x4A, 0xFF), new Color32(0xFF, 0xB1, 0x3B, 0xFF), new Color32(0xFF, 0x8A, 0x1F, 0xFF),
+    };
+
+    private static Sprite SparkSprite()
+    {
+        if (_sparkSprite != null) return _sparkSprite;
+        Texture2D white = new Texture2D(1, 1) { filterMode = FilterMode.Point };
+        white.SetPixel(0, 0, Color.white);
+        white.Apply();
+        _sparkSprite = Sprite.Create(white, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 64f);
+        return _sparkSprite;
+    }
+
+    private int ChargeFrame => Mathf.FloorToInt((Time.time - _chargeStart) * _chargeFrameRate);
+
+    private void UpdateCharge()
+    {
+        if (_chargeUntil > 0f && Time.time < _chargeUntil && IsAlive)
+        {
+            _sparkDebt += (CData?.chargeSparksPerSecond ?? 28f) * Time.deltaTime;
+            while (_sparkDebt >= 1f)
+            {
+                _sparkDebt -= 1f;
+                EmitSpark();
+            }
+        }
+        else _sparkDebt = 0f;
+
+        if (_sparks.Count == 0) return;
+        Vector3 hand = ArtPoint(FrameAnchor(HandPixels, Mathf.Min(ChargeFrame, blowFrame)));
+        SpriteRenderer body = MainRenderer;
+        for (int i = _sparks.Count - 1; i >= 0; i--)
+        {
+            Spark spark = _sparks[i];
+            spark.age += Time.deltaTime;
+            if (spark.age >= spark.life || spark.sprite == null)
+            {
+                if (spark.sprite != null)
+                {
+                    spark.sprite.gameObject.SetActive(false);
+                    _sparkPool.Push(spark.sprite);
+                }
+                _sparks.RemoveAt(i);
+                continue;
+            }
+            float t = spark.age / spark.life;
+            float eased = t * t * (3f - 2f * t);
+            Vector3 goal = hand + (Vector3)(spark.jitter * (1f - t));
+            spark.sprite.transform.position = Vector3.Lerp(spark.from, goal, eased) + Vector3.up * Mathf.Sin(t * Mathf.PI) * spark.arc;
+            float size = t < 0.75f ? 1f : Mathf.Lerp(1f, 0.4f, (t - 0.75f) / 0.25f);
+            spark.sprite.transform.localScale = Vector3.one * (spark.pixels * size);
+            if (body != null) spark.sprite.sortingOrder = body.sortingOrder + 1;
+            _sparks[i] = spark;
+        }
+    }
+
+    private void EmitSpark()
+    {
+        SpriteRenderer body = MainRenderer;
+        SpriteRenderer sr = _sparkPool.Count > 0 ? _sparkPool.Pop() : null;
+        if (sr == null)
+        {
+            GameObject go = new GameObject("Charge Spark");
+            sr = go.AddComponent<SpriteRenderer>();
+            sr.sprite = SparkSprite();
+        }
+        sr.gameObject.SetActive(true);
+        if (body != null) sr.sortingLayerID = body.sortingLayerID;
+        float pixels = Random.value < 0.35f ? 2f : 1f;
+        sr.transform.localScale = Vector3.one * pixels;
+        sr.color = SparkColours[Random.Range(0, SparkColours.Length)];
+        Vector3 lantern = ArtPoint(FrameAnchor(LanternPixels, ChargeFrame) + new Vector2(Random.Range(-1.5f, 1.5f), Random.Range(-1.5f, 1.5f)));
+        sr.transform.position = lantern;
+        _sparks.Add(new Spark
+        {
+            sprite = sr,
+            from = lantern,
+            age = 0f,
+            life = (CData?.chargeSparkTime ?? 0.35f) * Random.Range(0.85f, 1.15f),
+            arc = Random.Range(0.04f, 0.14f),
+            pixels = pixels,
+            jitter = new Vector2(Random.Range(-1.5f, 1.5f), Random.Range(-1.5f, 1.5f)) / 64f,
+        });
+    }
+
+    private void ClearSparks()
+    {
+        foreach (Spark spark in _sparks)
+            if (spark.sprite != null) Destroy(spark.sprite.gameObject);
+        _sparks.Clear();
+        while (_sparkPool.Count > 0)
+        {
+            SpriteRenderer sr = _sparkPool.Pop();
+            if (sr != null) Destroy(sr.gameObject);
+        }
     }
 
     // one blow can hit many insects at once - past this many, further hits still land normally
@@ -424,7 +592,7 @@ public class Calendula : Aura
     private static readonly DamageTag[] SweepTags       = { DamageTag.AoE, DamageTag.Attack };
     private static readonly DamageTag[] SweepTagsSilent = { DamageTag.AoE, DamageTag.Attack, DamageTag.SilentHit };
 
-    // the flame spreads out along the cone over FireBurstLifetime: every frame, any insect inside the cone and the growing
+    // the flame spreads out along the cone over FlameTime: every frame, any insect inside the cone and the growing
     // radius takes the blow's full damage (no falloff, Tommy), once. the damage values are taken when she blows
     private IEnumerator SweepAttackDamage(float damage, DamageType dmgType, ElementalType elemType, Vector2 aim, float cone)
     {
@@ -452,9 +620,10 @@ public class Calendula : Aura
         // one reused list. overlapping sweeps share it safely: each fills and finishes its loop
         // before it yields
         List<Insect> insects = _sweepInsects;
-        while (elapsed < FireBurstLifetime)
+        float flameTime = FlameTime;
+        while (elapsed < flameTime)
         {
-            float radius = (elapsed / FireBurstLifetime) * attackRange;
+            float radius = (elapsed / flameTime) * attackRange;
             Vector3 center = transform.position;
             insects.Clear();
             insects.AddRange(Insect.allInsects);
@@ -503,7 +672,7 @@ public class Calendula : Aura
         main.startColor = GoldenFlame;
 
         // particles travel out to exactly radius, same fit Waterlily's bubble hit uses
-        ParticleRadiusFit.FitBurstToRadius(ps, radius, FireBurstLifetime);
+        ParticleRadiusFit.FitBurstToRadius(ps, radius, FlameTime);
     }
 
     // ---------- passive: the backfire ----------
@@ -628,7 +797,7 @@ public class Calendula : Aura
     public override void OnPath2Upgrade(int level)
     {
         baseAttackRange = data.baseAttackRange + (CData?.path2AttackRangePerLevel ?? 0.2f) * level;
-        baseMagicArmor  = data.baseMagicArmor + WispMagicArmor;
+        baseMagicArmor  = data.baseMagicArmor;
         ApplyAuraToAllInRange();
     }
 
@@ -658,7 +827,7 @@ public class Calendula : Aura
 
     public override string GetPassiveDescription() =>
         $"Illuminates the surrounding area allowing plants to see insects. Her <color=green><b>Base Illumination Range</b></color> is <color=green><b>{LightShare * 100f:F0}%</b></color> of her <color=green><b>Attack Range</b></color>.\n\n" +
-        $"A {Wisp} circles her, giving her <color=green><b>{WispMagicArmor}</b></color> <color=#FF69B4><b>Magic Armor</b></color>. When an insect hits her with direct <color=#FFB6C1><b>Magic</b></color> damage, the wisp shoots a bolt back at it <color=green><b>{BackfireDelay:0.#}s</b></color> later, dealing <color=green><b>{BoltDamage:F0}</b></color> {FireMagic} <color=#6495ED><b>Counter Damage</b></color>.";
+        $"A {Wisp} circles her, giving her <color=green><b>+{WispMagicArmor}</b></color> bonus <color=#FF69B4><b>Magic Armor</b></color>. When an insect hits her with direct <color=#FFB6C1><b>Magic</b></color> damage, the wisp shoots a bolt back at it <color=green><b>{BackfireDelay:0.#}s</b></color> later, dealing <color=green><b>{BoltDamage:F0}</b></color> {FireMagic} <color=#6495ED><b>Counter Damage</b></color>.";
 
     public override string GetSkillDesription() =>
         $"Sends a {Wisp} to a plant anywhere on the field, which grants <color=orange>Floral Glow</color> for <color=green><b>{skillDuration:F0}s</b></color> on arrival. The plant's single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * FloralGlowDamageScaling:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} on hit, and its <color=green><b>Attack Speed</b></color> increases by <color=green><b>{GuardAttackSpeedBonus * 100f:F0}%</b></color>. The wisp gives it her <color=#FF69B4><b>Magic Armor</b></color>, her backfire and her light, keeping up with her <color=green><b>Passive</b></color> level.";
@@ -690,7 +859,7 @@ public class Calendula : Aura
         string p2Bonus = $"Plants within illumination range gain <color=orange><b>Calendula's Ember</b></color>, increasing <color=orange><b>Fire Damage</b></color> by <color=green><b>{fireDamageBonus * 100f:F0}%</b></color>.";
         string desc = details
             ? $"Illuminates the surrounding area allowing plants to see insects. Her <color=green><b>Base Illumination Range</b></color> is <color=green><b>[({(CData?.baseLightShare ?? 1f) * 100f:F0}%) + ({lightpl * 100f:F0}%/Lvl.)]</b></color> of her <color=green><b>Attack Range</b></color>.\n\n" +
-              $"A {Wisp} circles her, giving her <color=green><b>[({CData?.baseWispMagicArmor ?? 12f:F0}) + ({mrpl:F0}/Lvl.)]</b></color> <color=#FF69B4><b>Magic Armor</b></color>. When an insect hits her with direct <color=#FFB6C1><b>Magic</b></color> damage, the wisp shoots a bolt back at it <color=green><b>{BackfireDelay:0.#}s</b></color> later, dealing <color=green><b>[({CData?.baseBoltDamage ?? 36f:F0}) + ({boltpl:F0}/Lvl.)]</b></color> {FireMagic} <color=#6495ED><b>Counter Damage</b></color>."
+              $"A {Wisp} circles her, giving her <color=green><b>+[({CData?.baseWispMagicArmor ?? 12f:F0}) + ({mrpl:F0}/Lvl.)]</b></color> bonus <color=#FF69B4><b>Magic Armor</b></color>. When an insect hits her with direct <color=#FFB6C1><b>Magic</b></color> damage, the wisp shoots a bolt back at it <color=green><b>{BackfireDelay:0.#}s</b></color> later, dealing <color=green><b>[({CData?.baseBoltDamage ?? 36f:F0}) + ({boltpl:F0}/Lvl.)]</b></color> {FireMagic} <color=#6495ED><b>Counter Damage</b></color>."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:0.##}</b></color> per level. [<color=green><b>+{rangepl * effectivePath2Level:0.##}</b></color>]\n\n" +

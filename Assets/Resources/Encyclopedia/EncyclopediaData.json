@@ -1038,7 +1038,7 @@
     {
      "icon": "st_as",
      "label": "Attack Speed",
-     "value": "0.2"
+     "value": "0.3"
     },
     {
      "icon": "st_rng",
@@ -1053,7 +1053,7 @@
     {
      "icon": "st_mr",
      "label": "Magic Armor",
-     "value": "12"
+     "value": "0"
     }
    ],
    "desc": ""
