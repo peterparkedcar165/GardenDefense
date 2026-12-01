@@ -107,12 +107,13 @@ public class FloralGlowEffect : StatusEffect
     public override string GetName() => "<color=orange>Floral Glow</color>";
     public override string GetDescription()
     {
-        string desc = $"Attacks inflict a <color=orange><b>Coordinated</b></color> <color=green><b>{CoordinatedDamage:F0}</b></color> <color=orange><b>Fire</b></color> <color=#FFB6C1><b>Magic</b></color> damage hit from the <color=orange><b>Calendula</b></color>.";
+        // no Coordinated Damage named here (Tommy, 2026-12-01); the hit is still tagged and scaled as one
+        string desc = $"Attacks inflict an extra <color=green><b>{CoordinatedDamage:F0}</b></color> <color=orange><b>Fire</b></color> <color=#FFB6C1><b>Magic</b></color> damage hit from the <color=orange><b>Calendula</b></color>.";
         if (calendula != null && calendula.IgnitingGlowActive)
             desc += $"\n\nApplies a <color=orange><b>Fire</b></color> Primer.";
         if (calendula != null)
         {
-            desc += $"\n\nHer golden wisp gives <color=green><b>{calendula.WispMagicArmor:F0}</b></color> <color=#FF69B4><b>Magic Armor</b></color> and her light, and backfires at insects that hit with <color=#FFB6C1><b>Magic</b></color> damage.";
+            desc += $"\n\nHer golden wisp gives <color=green><b>+{calendula.WispMagicArmor:F0}</b></color> bonus <color=#FF69B4><b>Magic Armor</b></color> and her light, and backfires at insects that hit with <color=#FFB6C1><b>Magic</b></color> damage.";
             desc += $"\n\nIncreases <color=green><b>Attack Speed</b></color> by <color=green><b>{_attackSpeedGiven * 100f:F0}%</b></color>.";
         }
         return desc;
