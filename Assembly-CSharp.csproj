@@ -182,6 +182,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\GerminateEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\RainExposedEffect.cs" />
     <Compile Include="Assets\Scripts\Game\PlantLevelCurve.cs" />
+    <Compile Include="Assets\Scripts\UI\MenuPanel\PauseMenu.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\TailwindEffect.cs" />
     <Compile Include="Assets\Scripts\Environment\PineWallTile.cs" />
     <Compile Include="Assets\Scripts\UI\PlantCardLook.cs" />
