@@ -965,23 +965,23 @@ public class Calendula : Aura
     // ---------- texts ----------
 
     private string FireMagic => $"<color=orange><b>Fire</b></color> {PlantData.DamageTypeLabel(damageType)}";
-    private string Wisp => "<color=#FFD700><b>golden wisp</b></color>";
 
     public override string GetName() => TitleName("orange");
-    public override string GetDescription() => $"The {GetName()} blows golden flames at the insects in front of her, lights up the dark, and sends a {Wisp} to guard another plant.";
+    public override string GetDescription() => $"A wanderer of the gloomy forest, the {GetName()}'s lantern illuminates the area around her, allowing her friends to see in the dark. She blows the magical golden flames from her lantern and commands her <color=#FFD700><b>Golden Wisp</b></color> to aid a friendly plant.";
     public override string GetPath1Name() => "Petals";
     public override string GetPath2Name() => "Illuminate";
     public override string GetPath3Name() => "Floral Glow";
 
     public override string GetAttackDescription()
-        => $"Gathers flame in her hand and blows it forward, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {FireMagic} to every insect in a cone <color=green><b>{ConeAngle:F0}</b></color> degrees wide in front of her, as far as her <color=green><b>Attack Range</b></color>.";
+        => $"Gathers flame in her hand and blows it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {FireMagic} to every insect caught in the <color=green><b>{ConeAngle:F0}</b></color> degree cone.";
 
     public override string GetPassiveDescription() =>
-        $"Illuminates the surrounding area allowing plants to see insects. Her <color=green><b>Base Illumination Range</b></color> is <color=green><b>{LightShare * 100f:F0}%</b></color> of her <color=green><b>Attack Range</b></color>.\n\n" +
-        $"A {Wisp} circles her, giving her <color=green><b>+{WispMagicArmor}</b></color> bonus <color=#FF69B4><b>Magic Armor</b></color>. When an insect hits her with direct <color=#FFB6C1><b>Magic</b></color> damage, the wisp shoots a bolt back at it <color=green><b>{BackfireDelay:0.#}s</b></color> later, dealing <color=green><b>{BoltDamage:F0}</b></color> {FireMagic} <color=#6495ED><b>Counter Damage</b></color>.";
+        $"Illuminates the surrounding area allowing plants to gain vision on insects. Her <color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>{LightShare * 100f:F0}%</b></color> of her <color=green><b>Attack Range</b></color>.\n\n" +
+        $"The {GetName()} is watched over by one of her <color=#FFD700><b>Golden Wisps</b></color>, which grants her <color=green><b>+{WispMagicArmor}</b></color> <color=#FF69B4><b>Magic Armor</b></color>. Whenever the {GetName()} receives direct <color=#FFB6C1><b>Magic Damage</b></color>, the wisp retaliates, dealing <color=green><b>{BoltDamage:F0}</b></color> {FireMagic}.";
 
     public override string GetSkillDesription() =>
-        $"Sends a {Wisp} to a plant anywhere on the field, which grants <color=orange>Floral Glow</color> for <color=green><b>{skillDuration:F0}s</b></color> on arrival. The plant's single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * FloralGlowDamageScaling:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} on hit, and its <color=green><b>Attack Speed</b></color> increases by <color=green><b>{GuardAttackSpeedBonus * 100f:F0}%</b></color>. The wisp gives it her <color=#FF69B4><b>Magic Armor</b></color>, her backfire and her light, keeping up with her <color=green><b>Passive</b></color> level.";
+        $"Command a <color=#FFD700><b>Golden Wisp</b></color> to come to the aid of a plant, granting <color=orange><b>Floral Glow</b></color> for <color=green><b>{skillDuration:F0}s</b></color>. While benefitting from <color=orange><b>Floral Glow</b></color>, the plant gains <color=green><b>{GuardAttackSpeedBonus * 100f:F0}%</b></color> <color=green><b>Attack Speed</b></color>, the same amount of <color=#FF69B4><b>Magic Armor</b></color> as the {GetName()}'s passive, and its single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * FloralGlowDamageScaling:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} <color=#FF80C0><b>On-Hit</b></color>.\n\n" +
+        $"Plants watched over by a <color=#FFD700><b>Golden Wisp</b></color> emit the same light as the {GetName()}.";
 
     public override string GetPath1Description(bool details = false)
     {
@@ -989,7 +989,7 @@ public class Calendula : Aura
         float aspl   = CData?.path1AttackSpeedPerLevel  ?? 0.02f;
         float conepl = CData?.path1ConeAnglePerLevel    ?? 3f;
         string desc = details
-            ? $"Gathers flame in her hand and blows it forward, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {FireMagic} to every insect in a cone <color=green><b>[({CData?.baseConeAngle ?? 75f:F0}) + ({conepl:F0}/Lvl.)]</b></color> degrees wide in front of her, as far as her <color=green><b>Attack Range</b></color>."
+            ? $"Gathers flame in her hand and blows it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {FireMagic} to every insect caught in the <color=green><b>[({CData?.baseConeAngle ?? 30f:F0}) + ({conepl:F0}/Lvl.)]</b></color> degree cone."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
@@ -1009,8 +1009,8 @@ public class Calendula : Aura
         float fireDamageBonus = CData?.maxLevelFireDamageBonus ?? 0.06f;
         string p2Bonus = $"Plants within illumination range gain <color=orange><b>Calendula's Ember</b></color>, increasing <color=orange><b>Fire Damage</b></color> by <color=green><b>{fireDamageBonus * 100f:F0}%</b></color>.";
         string desc = details
-            ? $"Illuminates the surrounding area allowing plants to see insects. Her <color=green><b>Base Illumination Range</b></color> is <color=green><b>[({(CData?.baseLightShare ?? 1f) * 100f:F0}%) + ({lightpl * 100f:F0}%/Lvl.)]</b></color> of her <color=green><b>Attack Range</b></color>.\n\n" +
-              $"A {Wisp} circles her, giving her <color=green><b>+[({CData?.baseWispMagicArmor ?? 12f:F0}) + ({mrpl:F0}/Lvl.)]</b></color> bonus <color=#FF69B4><b>Magic Armor</b></color>. When an insect hits her with direct <color=#FFB6C1><b>Magic</b></color> damage, the wisp shoots a bolt back at it <color=green><b>{BackfireDelay:0.#}s</b></color> later, dealing <color=green><b>[({CData?.baseBoltDamage ?? 36f:F0}) + ({boltpl:F0}/Lvl.)]</b></color> {FireMagic} <color=#6495ED><b>Counter Damage</b></color>."
+            ? $"Illuminates the surrounding area allowing plants to gain vision on insects. Her <color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>[({(CData?.baseLightShare ?? 1f) * 100f:F0}%) + ({lightpl * 100f:F0}%/Lvl.)]</b></color> of her <color=green><b>Attack Range</b></color>.\n\n" +
+              $"The {GetName()} is watched over by one of her <color=#FFD700><b>Golden Wisps</b></color>, which grants her <color=green><b>+[({CData?.baseWispMagicArmor ?? 12f:F0}) + ({mrpl:F0}/Lvl.)]</b></color> <color=#FF69B4><b>Magic Armor</b></color>. Whenever the {GetName()} receives direct <color=#FFB6C1><b>Magic Damage</b></color>, the wisp retaliates, dealing <color=green><b>[({CData?.baseBoltDamage ?? 36f:F0}) + ({boltpl:F0}/Lvl.)]</b></color> {FireMagic}."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:0.##}</b></color> per level. [<color=green><b>+{rangepl * effectivePath2Level:0.##}</b></color>]\n\n" +
@@ -1030,7 +1030,8 @@ public class Calendula : Aura
         float aspl = CData?.path3GuardAttackSpeedPerLevel ?? 0.05f;
         float maxLevelASBonus = CData?.floralGlowMaxLevelAttackSpeedBonus ?? 0.15f;
         string desc = details
-            ? $"Sends a {Wisp} to a plant anywhere on the field, which grants <color=orange>Floral Glow</color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds on arrival. The plant's single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>[({dmgScalingBase * 100f:F0}%) + ({dmgScalingPerLevel * 100f:F0}%/Lvl.) Attack Damage + <color=#FFB6C1>{skillDamageMultiplier * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} on hit, and its <color=green><b>Attack Speed</b></color> increases by <color=green><b>[({(CData?.guardBaseAttackSpeedBonus ?? 0.1f) * 100f:F0}%) + ({aspl * 100f:F0}%/Lvl.)]</b></color>. The wisp gives it her <color=#FF69B4><b>Magic Armor</b></color>, her backfire and her light, keeping up with her <color=green><b>Passive</b></color> level."
+            ? $"Command a <color=#FFD700><b>Golden Wisp</b></color> to come to the aid of a plant, granting <color=orange><b>Floral Glow</b></color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds. While benefitting from <color=orange><b>Floral Glow</b></color>, the plant gains <color=green><b>[({(CData?.guardBaseAttackSpeedBonus ?? 0.1f) * 100f:F0}%) + ({aspl * 100f:F0}%/Lvl.)]</b></color> <color=green><b>Attack Speed</b></color>, the same amount of <color=#FF69B4><b>Magic Armor</b></color> as the {GetName()}'s passive, and its single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>[({dmgScalingBase * 100f:F0}%) + ({dmgScalingPerLevel * 100f:F0}%/Lvl.) Attack Damage + </b></color><color=#FFB6C1><b>{skillDamageMultiplier * 100f:F0}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageTypeLabel(damageType)} <color=#FF80C0><b>On-Hit</b></color>.\n\n" +
+              $"Plants watched over by a <color=#FFD700><b>Golden Wisp</b></color> emit the same light as the {GetName()}, and benefit from its retaliation as well."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase duration by <color=green><b>{durpl:F0}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]\n\n" +
