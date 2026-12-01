@@ -8,8 +8,9 @@ using static EncyclopediaUI;
 using static EndScreenKit;
 
 // the settings menu on Tommy's menu panel (2026-11-30, GD - Settings Menu Prompt): tabs Audio, Display, Controls,
-// Gameplay and Accessibility. in a level Resume, Restart and Main Menu under the panel (Restart and Main Menu only once
-// the level has started, as before), from the main menu just Back. SettingsManager opens and closes it
+// Gameplay and Accessibility. in a level it opens from the Esc screen (PauseMenu) and has just Close under the panel, back
+// to it (Tommy, 2026-11-30; Resume, Restart and Main Menu are on the Esc screen now); from the main menu just Back.
+// SettingsManager opens and closes it
 public class SettingsMenu : MonoBehaviour
 {
     public const int AudioTab = 0, DisplayTab = 1, ControlsTab = 2, GameplayTab = 3, AccessibilityTab = 4;
@@ -17,7 +18,7 @@ public class SettingsMenu : MonoBehaviour
 
     private SettingsManager manager;
     private MenuPanel panel;
-    private GameObject resume, restart, mainMenu, back;
+    private GameObject close, back;
     private int shownButtons = -1;
 
     public MenuPanel Panel => panel;
@@ -32,9 +33,7 @@ public class SettingsMenu : MonoBehaviour
         // the settings' Text size Large on the menu's own texts, the plank buttons' words left as drawn
         LargeTextScaler.Attach(panel.gameObject, t => t.GetComponentInParent<PlankButton>(true) != null);
         GameSettings.Changed += menu.CheckPagesFit;
-        menu.resume = panel.AddButton("Resume", GreenFace, MenuPanel.GreenShadow, manager.Resume);
-        menu.restart = panel.AddButton("Restart", YellowFace, MenuPanel.BrownShadow, manager.Restart);
-        menu.mainMenu = panel.AddButton("Main Menu", YellowFace, MenuPanel.BrownShadow, manager.GoToMainMenu);
+        menu.close = panel.AddButton("Close", YellowFace, MenuPanel.BrownShadow, manager.CloseSettings);
         menu.back = panel.AddButton("Back", YellowFace, MenuPanel.BrownShadow, manager.Close);
         menu.UpdateButtons();
         return menu;
@@ -377,18 +376,16 @@ public class SettingsMenu : MonoBehaviour
         if (listeningFor != null && panel.Tab != ControlsTab) StopListening();
     }
 
-    // in a level Resume, with Restart and Main Menu once it has started; elsewhere (the main menu) Back
+    // in a level Close, back to the Esc screen (Tommy, 2026-11-30: "when in the Settings window, the only button visible
+    // should be Close"); elsewhere (the main menu) Back
     private void UpdateButtons()
     {
-        if (panel == null || resume == null) return;
+        if (panel == null || close == null) return;
         bool inLevel = GameManager.instance != null;
-        bool started = inLevel && GameManager.instance.IsGameActive;
-        int shown = (inLevel ? 1 : 0) | (started ? 2 : 0);
+        int shown = inLevel ? 1 : 0;
         if (shown == shownButtons) return;
         shownButtons = shown;
-        resume.SetActive(inLevel);
-        restart.SetActive(started);
-        mainMenu.SetActive(started);
+        close.SetActive(inLevel);
         back.SetActive(!inLevel);
         panel.LayoutButtons();
     }

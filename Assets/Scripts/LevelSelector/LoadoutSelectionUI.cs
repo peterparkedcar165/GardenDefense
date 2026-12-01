@@ -77,10 +77,8 @@ public class LoadoutSelectionUI : MonoBehaviour
         // escape that stops the settings menu waiting for a key (or closes a question) closes nothing else
         if (KeyBindings.BlocksEscape || ConfirmPopup.BlocksEscape) return;
 
-        if (SettingsManager.instance != null && SettingsManager.instance.IsOpen)
-            SettingsManager.instance.Close();
-        else
-            SettingsManager.instance?.Open();
+        // the Esc screen over the loadout, and a step back from it or from what it opened (SettingsManager.Escape)
+        SettingsManager.instance?.Escape();
     }
 
     public void Hide()
