@@ -41,18 +41,6 @@ TextureImporter:
   - first:
       213: -1171070683465801456
     second: calendula_idle_12
-  - first:
-      213: -4317025972517076169
-    second: calendula_idle_13
-  - first:
-      213: 1887110135389988209
-    second: calendula_idle_14
-  - first:
-      213: -7704123625551098716
-    second: calendula_idle_15
-  - first:
-      213: 3279609163928257926
-    second: calendula_idle_16
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -152,7 +140,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 256
+        y: 192
         width: 64
         height: 64
       alignment: 0
@@ -174,7 +162,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 64
-        y: 256
+        y: 192
         width: 64
         height: 64
       alignment: 0
@@ -196,7 +184,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 128
-        y: 256
+        y: 192
         width: 64
         height: 64
       alignment: 0
@@ -218,7 +206,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 192
-        y: 256
+        y: 192
         width: 64
         height: 64
       alignment: 0
@@ -239,8 +227,8 @@ TextureImporter:
       name: calendula_idle_4
       rect:
         serializedVersion: 2
-        x: 256
-        y: 256
+        x: 0
+        y: 128
         width: 64
         height: 64
       alignment: 0
@@ -261,8 +249,8 @@ TextureImporter:
       name: calendula_idle_5
       rect:
         serializedVersion: 2
-        x: 0
-        y: 192
+        x: 64
+        y: 128
         width: 64
         height: 64
       alignment: 0
@@ -283,8 +271,8 @@ TextureImporter:
       name: calendula_idle_6
       rect:
         serializedVersion: 2
-        x: 64
-        y: 192
+        x: 128
+        y: 128
         width: 64
         height: 64
       alignment: 0
@@ -305,8 +293,8 @@ TextureImporter:
       name: calendula_idle_7
       rect:
         serializedVersion: 2
-        x: 128
-        y: 192
+        x: 192
+        y: 128
         width: 64
         height: 64
       alignment: 0
@@ -327,8 +315,8 @@ TextureImporter:
       name: calendula_idle_8
       rect:
         serializedVersion: 2
-        x: 192
-        y: 192
+        x: 0
+        y: 64
         width: 64
         height: 64
       alignment: 0
@@ -349,8 +337,8 @@ TextureImporter:
       name: calendula_idle_9
       rect:
         serializedVersion: 2
-        x: 256
-        y: 192
+        x: 64
+        y: 64
         width: 64
         height: 64
       alignment: 0
@@ -371,8 +359,8 @@ TextureImporter:
       name: calendula_idle_10
       rect:
         serializedVersion: 2
-        x: 0
-        y: 128
+        x: 128
+        y: 64
         width: 64
         height: 64
       alignment: 0
@@ -393,8 +381,8 @@ TextureImporter:
       name: calendula_idle_11
       rect:
         serializedVersion: 2
-        x: 64
-        y: 128
+        x: 192
+        y: 64
         width: 64
         height: 64
       alignment: 0
@@ -415,8 +403,8 @@ TextureImporter:
       name: calendula_idle_12
       rect:
         serializedVersion: 2
-        x: 128
-        y: 128
+        x: 0
+        y: 0
         width: 64
         height: 64
       alignment: 0
@@ -429,94 +417,6 @@ TextureImporter:
       bones: []
       spriteID: 3a032a43128d46f88a5d229392ad3895
       internalID: -1171070683465801456
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: calendula_idle_13
-      rect:
-        serializedVersion: 2
-        x: 192
-        y: 128
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: dd993d79be3c46d08632ac30f3767819
-      internalID: -4317025972517076169
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: calendula_idle_14
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 128
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a74d639cec02471d8bbabc065b2d4f47
-      internalID: 1887110135389988209
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: calendula_idle_15
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 64
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e865633ebca14d1abad5939184dd50a2
-      internalID: -7704123625551098716
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: calendula_idle_16
-      rect:
-        serializedVersion: 2
-        x: 64
-        y: 64
-        width: 64
-        height: 64
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4d5bf187e7bd48c68eb831cd70e5c90c
-      internalID: 3279609163928257926
       vertices: []
       indices: 
       edges: []
@@ -550,10 +450,6 @@ TextureImporter:
       calendula_idle_10: -6063979120201457082
       calendula_idle_11: 9100304819802512309
       calendula_idle_12: -1171070683465801456
-      calendula_idle_13: -4317025972517076169
-      calendula_idle_14: 1887110135389988209
-      calendula_idle_15: -7704123625551098716
-      calendula_idle_16: 3279609163928257926
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
