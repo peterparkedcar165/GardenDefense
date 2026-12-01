@@ -1217,6 +1217,34 @@ public class EncyclopediaScreen : MonoBehaviour
         if (statId != null) pointer.onClick = () => { HideTip(); Jump("stats", statId); };
     }
 
+    // a plant tag chip (Tommy, 2026-12-01: "add tooltips to Melee, Shooter, Lobber and Aura"): hovered, it lights up and
+    // shows the tag's name in its colour over what it means, as a stat chip does, with the line saying it opens its page;
+    // clicked, it opens the tag's page
+    private void TagTip(RectTransform chip, EncyTag tag)
+    {
+        Image strip = chip.GetComponent<Image>();
+        if (strip == null)
+        {
+            strip = chip.gameObject.AddComponent<Image>();
+            strip.color = new Color(0f, 0f, 0f, 0f);
+        }
+        strip.raycastTarget = true;
+        Color normal = strip.color;
+        string tagId = tag.id;
+        EncyclopediaPointer pointer = chip.gameObject.AddComponent<EncyclopediaPointer>();
+        pointer.onEnter = () =>
+        {
+            strip.color = Mul(normal, 1.25f);
+            ShowKeyword(tag.name, Hex(tag.color), tag.desc, ScreenRect(chip), OpenHint);
+        };
+        pointer.onExit = () =>
+        {
+            strip.color = normal;
+            HideTip();
+        };
+        pointer.onClick = () => { HideTip(); Jump("tags", tagId); };
+    }
+
     // a section box that opens something: the pointer brightens it a little (x 1.1)
     private static void ClickableBox(RectTransform content, Action onClick)
     {
@@ -1310,15 +1338,14 @@ public class EncyclopediaScreen : MonoBehaviour
             Icon(element, "Element", ElementSprite(e.element), 30f, 30f);
             Text(element, e.element, 20f, Hex(Txt(e.element)), sh);
             ChipText(row, panel, e.damage == "Physical" ? "<color=#A0522D>Physical</color>" : "<color=#FFB6C1>Magic</color>", Cream, sh);
-            // its plant tag (Shooter, Lobber, Melee, Aura), which opens the tag's page
+            // its plant tag (Shooter, Lobber, Melee, Aura): its meaning when hovered, its page when clicked (TagTip)
             EncyTag plantTag = plantData.TryGetValue(e.id, out PlantData tagged)
                 ? data.tags.Find(x => x.id == EncyclopediaFill.PlantTagId(tagged.attackStyle)) : null;
             if (plantTag != null)
             {
                 RectTransform tagChip = Chip(row, panel);
                 Text(tagChip, plantTag.name, 20f, Hex(plantTag.color), sh);
-                string tagId = plantTag.id;
-                Clickable(tagChip, () => Jump("tags", tagId));
+                TagTip(tagChip, plantTag);
             }
             RectTransform sun = Chip(row, panel);
             Icon(sun, "Sun", Sun, 24f, 24f);
