@@ -540,7 +540,9 @@ public class Calendula : Aura
     // its share of its full size once the first spark lands, how fast it catches up with what has landed, and how long an
     // attack that never blew takes to let it go
     private const float HandFlameFirst = 0.35f;
-    private const float HandFlameCatchUp = 12f;
+    private const float HandFlameCatchUp = 30f;
+    // where on the noise this Calendula's flicker reads, so two of them don't flicker as one
+    private float _flickerSeed;
     private const float HandFlameFade = 0.25f;
 
     private float HandFlameFull => Mathf.Max(0.02f, CData?.handFlameSize ?? 0.25f);
@@ -573,8 +575,14 @@ public class Calendula : Aura
                 _sparksLanded = 0;
             }
         }
+        else if (_sparksLanded > 0 && _sparks.Count == 0 && !(_chargeUntil > 0f && Time.time < _chargeUntil))
+        {
+            // the last spark has landed: it's full, and it stops growing (Tommy, 2026-12-01)
+            size = HandFlameFull;
+        }
         else
         {
+            // each spark that lands grows it a step, in a blink
             float landed = _sparksExpected > 1 ? Mathf.Clamp01((_sparksLanded - 1f) / (_sparksExpected - 1f)) : 1f;
             float target = _sparksLanded == 0 ? 0f : HandFlameFull * Mathf.Lerp(HandFlameFirst, 1f, landed);
             size = Mathf.Lerp(_handFlameSize, target, Mathf.Min(1f, Time.deltaTime * HandFlameCatchUp));
@@ -591,11 +599,24 @@ public class Calendula : Aura
             GameObject go = new GameObject("Hand Flame");
             _handFlame = go.AddComponent<SpriteRenderer>();
             _handFlame.sprite = goldenFlameSprite != null ? goldenFlameSprite : PixelSprite();
+            _flickerSeed = Random.Range(0f, 100f);
         }
         _handFlame.enabled = true;
         float lookHeight = Mathf.Max(0.001f, _handFlame.sprite.bounds.size.y);
-        _handFlame.transform.localScale = Vector3.one * (size / lookHeight);
-        _handFlame.transform.position = _breathStart >= 0f ? _breathOrigin : HandFlamePoint(HandFrame);
+        // at full size on her hand it flickers up and down (Tommy, 2026-12-01: "to give it life"): taller and shorter, a
+        // little narrower and wider, on smooth noise, its bottom staying on her hand. not while she blows
+        float stretch = 1f;
+        if (_breathStart < 0f)
+        {
+            float full = Mathf.Clamp01((size / HandFlameFull - 0.9f) / 0.1f);
+            float speed = CData?.handFlameFlickerSpeed ?? 8f;
+            float noise = 0.7f * (Mathf.PerlinNoise(Time.time * speed, _flickerSeed) * 2f - 1f)
+                        + 0.3f * (Mathf.PerlinNoise(Time.time * speed * 2.7f, _flickerSeed + 31f) * 2f - 1f);
+            stretch = 1f + full * (CData?.handFlameFlicker ?? 0.2f) * noise;
+        }
+        float scale = size / lookHeight;
+        _handFlame.transform.localScale = new Vector3(scale * (1f - (stretch - 1f) * 0.4f), scale * stretch, 1f);
+        _handFlame.transform.position = _breathStart >= 0f ? _breathOrigin : HandFlamePoint(HandFrame) + Vector3.up * (size * (stretch - 1f) * 0.5f);
         SpriteRenderer body = MainRenderer;
         if (body != null)
         {
