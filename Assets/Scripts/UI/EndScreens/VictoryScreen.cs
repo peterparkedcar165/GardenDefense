@@ -124,7 +124,8 @@ public class VictoryScreen : MonoBehaviour
     private const float CountIn = 770f * PopupPace, CountLength = 300f * PopupPace;
     private const float CountedIn = CountIn + CountLength;
     // the bar starts filling 80 after the Garden Health bonus has counted in, the Wisdom Leaf popup comes 100 after the
-    // longest fill, growth points 80 and unlocks 510 after the longest Wisdom Leaf top up has ended
+    // longest fill, growth points 80 and unlocks 510 after the longest Wisdom Leaf top up has ended (after the longest
+    // fill when no plant has a Wisdom Leaf)
     private const float FillAfter = CountedIn + 80f;
     private const float WisdomAfterFill = FillAfter + 100f;
     // how many times as long the exp bars' fill lasts (Tommy, 2026-11-30: half speed, 2; then back to 1; then "lets use
@@ -194,8 +195,9 @@ public class VictoryScreen : MonoBehaviour
     private float Real => (Time.unscaledTime - start) * 1000f;
 
     // where on the round 1 timeline (the times above) the screen is: round 2 runs it faster (Tommy, 2026-11-29), 40%
-    // faster (x 0.6) except the exp part, from the base count's start until the last Wisdom Leaf top up has ended, which
-    // takes 85% of its time (x 0.85). one clock mapped piecewise, so every time and length in each part scales with it
+    // faster (x 0.6) except the exp part, from the base count's start until the last Wisdom Leaf top up has ended (the
+    // longest fill, with no Wisdom Leaf), which takes 85% of its time (x 0.85). one clock mapped piecewise, so every time
+    // and length in each part scales with it
     private const float FastShare = 0.6f, ExpShare = 0.85f;
     private float Now => Timeline(Real);
 
@@ -279,11 +281,18 @@ public class VictoryScreen : MonoBehaviour
         fillAt = HealthAt + FillAfter;
         wisdomAt = HealthAt + WisdomAfterFill + longestFill;
         // the Wisdom Leaf top ups start as its bonus lands in the total, and the steps after wait for the longest; with
-        // none moving, for the bonus's count in
+        // none moving, for the bonus's count in. with no Wisdom Leaf on any plant there is nothing to wait for, and the
+        // steps after go from the end of the longest fill (Tommy, 2026-11-30: "if there is no wisdom leaf, don't pause";
+        // they waited out its popup, flight and count in all the same, 2240 screen ms, about 1.9 s)
+        bool anyWisdom = false;
         float longestWisdom = CountLength;
         foreach (Column c in columns)
-            if (c.wisdom != null && c.wisdomTo > c.fillTo) longestWisdom = Mathf.Max(longestWisdom, c.wisdomTime);
-        wisdomDone = wisdomAt + CountIn + longestWisdom;
+        {
+            if (c.wisdom == null) continue;
+            anyWisdom = true;
+            if (c.wisdomTo > c.fillTo) longestWisdom = Mathf.Max(longestWisdom, c.wisdomTime);
+        }
+        wisdomDone = anyWisdom ? wisdomAt + CountIn + longestWisdom : fillAt + longestFill;
         growthAt = wisdomDone + GrowthAfter;
         unlocksAt = wisdomDone + UnlocksAfter;
         buttonsAt = result.lost ? unlocksAt + ButtonsAfterProgress
