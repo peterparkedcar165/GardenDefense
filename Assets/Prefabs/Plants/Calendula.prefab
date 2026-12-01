@@ -540,10 +540,12 @@ MonoBehaviour:
   effectivePath3Level: 0
   path3Unlocked: 0
   mainRenderer: {fileID: 7028219029107938175}
+  bodyAnimator: {fileID: -14956279096161314}
   fireBurstPrefab: {fileID: 6584693673283434052, guid: fb0ccfed77477a746a1e147f8910a8c8, type: 3}
   floralGlowProjectilePrefab: {fileID: 7388594979766616069, guid: 0cbf4ae5f35798444a06e5f339aa9843, type: 3}
   floralGlowFlyParticlePrefab: {fileID: 4511358385442513055, guid: 4e585ec476fb0d74e82875f46665bd3a, type: 3}
   floralGlowHitParticlePrefab: {fileID: 4511358385442513055, guid: bcd34b388d815e04eb01f93e677c6bbe, type: 3}
+  goldenWispSprite: {fileID: 21300000, guid: edb3e92af634448e9ac826530cf76b14, type: 3}
 --- !u!1 &6784474226973136681
 GameObject:
   m_ObjectHideFlags: 0

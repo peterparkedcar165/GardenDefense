@@ -1024,7 +1024,6 @@
    "damage": "Magic",
    "sun": "100",
    "skillName": "Floral Glow",
-   "desc": "The <color=#FF8000><b>Calendula</b></color> periodically releases waves of flaming petals and can infuse allies with fire energy.",
    "stats": [
     {
      "icon": "heart",
@@ -1039,12 +1038,12 @@
     {
      "icon": "st_as",
      "label": "Attack Speed",
-     "value": "0.15"
+     "value": "0.2"
     },
     {
      "icon": "st_rng",
      "label": "Attack Range",
-     "value": "2.5"
+     "value": "2"
     },
     {
      "icon": "st_arm",
@@ -1054,33 +1053,10 @@
     {
      "icon": "st_mr",
      "label": "Magic Armor",
-     "value": "0"
+     "value": "12"
     }
    ],
-   "attack": {
-    "text": "Releases flaming petals dealing <color=#FF8000><b>42</b></color> <color=#FFB6C1><b><link=\"kw:Magic Damage\">Magic Damage</link></b></color> to all insects within range. Each insect beyond the first hit reduces damage by <color=#00FF00><b>10%</b></color>, down to a minimum of <color=#00FF00><b>60%</b></color>.",
-    "max": "Increase <color=#6495ED><b><link=\"kw:Coordinated Damage\">Coordinated Damage</link></b></color> by <color=#00FF00><b>15%</b></color>.",
-    "detail": "Releases flaming petals dealing <color=#FF8000><b>[100% <link=\"kw:Attack Damage\">Attack Damage</link>]</b></color> <color=#FFB6C1><b><link=\"kw:Magic Damage\">Magic Damage</link></b></color> to all insects within range. Each insect beyond the first hit reduces damage by <color=#00FF00><b>10%</b></color>, down to a minimum of <color=#00FF00><b>60%</b></color>.",
-    "detailMax": "Increase <color=#6495ED><b><link=\"kw:Coordinated Damage\">Coordinated Damage</link></b></color> by <color=#00FF00><b>15%</b></color>.",
-    "brief": "Releases flaming petals that hit every insect in range, a little weaker for each extra insect.",
-    "briefMax": "More <color=#6495ED><b><link=\"kw:Coordinated Damage\">Coordinated Damage</link></b></color>."
-   },
-   "passive": {
-    "text": "Illuminate the surrounding area allowing plants to see insects.\n\n<color=#00FF00><b><link=\"kw:Base Illumination Range\">Base Illumination Range</link></b></color> is equal to <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>.",
-    "max": "Plants within illumination range gain <color=#FF8000><b><link=\"kw:Calendula's Ember\">Calendula's Ember</link></b></color>, increasing <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color> by <color=#00FF00><b>12%</b></color>.",
-    "detail": "Illuminate the surrounding area allowing plants to see insects.\n\n<color=#00FF00><b><link=\"kw:Base Illumination Range\">Base Illumination Range</link></b></color> is equal to <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>.",
-    "detailMax": "Plants within illumination range gain <color=#FF8000><b><link=\"kw:Calendula's Ember\">Calendula's Ember</link></b></color>, increasing <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color> by <color=#00FF00><b>12%</b></color>.",
-    "brief": "Lights up the area around her so plants can see insects in the dark.",
-    "briefMax": "Plants in her light gain <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color>."
-   },
-   "skill": {
-    "text": "Target a plant anywhere on the field, sending a petal to it that grants <color=#FF8000>Floral Glow</color> for <color=#00FF00><b>15s</b></color> on arrival. The plant's single target attacks deal an additional <color=#FF8000><b>6</b></color> <color=#FFB6C1><b><link=\"kw:Magic Damage\">Magic Damage</link></b></color> on hit. Emits light equal to <b><color=#FF8000>Calendula</color></b>'s <color=#00FF00><b><link=\"kw:Base Illumination Range\">Base Illumination Range</link></b></color>.",
-    "max": "<color=#FF8000><b><link=\"kw:Floral Glow\">Floral Glow</link></b></color> now also increases <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> by <color=#00FF00><b>15%</b></color>.",
-    "detail": "Target a plant anywhere on the field, sending a petal to it that grants <color=#FF8000>Floral Glow</color> for <color=#00FF00><b>[(15) + (2/Lvl.)]</b></color> seconds on arrival. The plant's single target attacks deal an additional <color=#FF8000><b>[(15%) + (3%/Lvl.) <link=\"kw:Attack Damage\">Attack Damage</link> + <color=#FFB6C1>25% <link=\"kw:Magic Power\">Magic Power</link></color>]</b></color> <color=#FFB6C1><b><link=\"kw:Magic Damage\">Magic Damage</link></b></color> on hit. Emits light equal to <b><color=#FF8000>Calendula</color></b>'s <color=#00FF00><b><link=\"kw:Base Illumination Range\">Base Illumination Range</link></b></color>.",
-    "detailMax": "<color=#FF8000><b><link=\"kw:Floral Glow\">Floral Glow</link></b></color> now also increases <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> by <color=#00FF00><b>15%</b></color>.",
-    "brief": "Sends a petal to any plant, giving it <color=#FF8000><b><link=\"kw:Floral Glow\">Floral Glow</link></b></color>: extra Fire hits on its single-target attacks, and light around it.",
-    "briefMax": "<color=#FF8000><b><link=\"kw:Floral Glow\">Floral Glow</link></b></color> also raises <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>."
-   }
+   "desc": ""
   },
   {
    "id": "BogIris",

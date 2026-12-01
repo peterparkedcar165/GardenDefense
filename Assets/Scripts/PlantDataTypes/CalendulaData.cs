@@ -1,14 +1,35 @@
 using UnityEngine;
 
+// the Calendula's numbers (her kit reworked by Tommy, 2026-12-01, GD - Calendula Rework Prompt): the blow, her light and
+// golden wisp, and the wisp she sends with Floral Glow
 [CreateAssetMenu(fileName = "CalendulaData", menuName = "Scriptable Objects/PlantData/Calendula")]
 public class CalendulaData : PlantData
 {
+    [Header("Attack: the blow")]
+    [Tooltip("the cone her flame fills, in degrees, aimed at her target and as long as her attack range")]
+    public float baseConeAngle = 75f;
+
     [Header("Path 1 Scaling")]
-    public float path1AttackDamagePerLevel = 5f;
-    public float path1FireDamagePerLevel = 0.05f;
+    public float path1AttackDamagePerLevel = 4f;
+    public float path1AttackSpeedPerLevel = 0.02f;
+    public float path1ConeAnglePerLevel = 5f;
+
+    [Header("Passive: light and the golden wisp")]
+    [Tooltip("her light's radius as a share of her attack range, before the path 2 levels")]
+    public float baseLightShare = 1f;
+    [Tooltip("the Magic Armor her wisp gives her (and the plant her sent wisp guards)")]
+    public float baseWispMagicArmor = 12f;
+    [Tooltip("the backfire bolt's damage, Fire Magic counter damage at the insect that hit with direct Magic damage")]
+    public float baseBoltDamage = 36f;
+    [Tooltip("seconds between the hit and the bolt")]
+    public float backfireDelay = 0.5f;
+    public float boltSpeed = 9f;
 
     [Header("Path 2 Scaling")]
-    public float path2AttackRangePerLevel = 0.175f;
+    public float path2AttackRangePerLevel = 0.2f;
+    public float path2LightSharePerLevel = 0.05f;
+    public float path2WispMagicArmorPerLevel = 6f;
+    public float path2BoltDamagePerLevel = 9f;
     [Tooltip("Illuminate's max-level bonus: Fire Damage granted to every plant within illumination range")]
     public float maxLevelFireDamageBonus = 0.06f;
 
@@ -16,8 +37,11 @@ public class CalendulaData : PlantData
     public float path3SkillDurationPerLevel = 2f;
     public float floralGlowBaseDamageScaling = 0.25f;
     public float floralGlowDamageScalingPerLevel = 0.05f;
+    [Tooltip("Attack Speed the guarded plant gains while her sent wisp guards it")]
+    public float guardBaseAttackSpeedBonus = 0.1f;
+    public float path3GuardAttackSpeedPerLevel = 0.05f;
     [Tooltip("Floral Glow's max-level bonus: Attack Speed granted to the carrier for as long as Floral Glow is active")]
     public float floralGlowMaxLevelAttackSpeedBonus = 0.15f;
-    [Tooltip("how fast the Floral Glow delivery projectile (see Calendula.floralGlowProjectilePrefab) travels toward its target")]
+    [Tooltip("how fast her sent wisp flies to the plant it will guard")]
     public float floralGlowProjectileSpeed = 8f;
 }

@@ -1,16 +1,17 @@
 using UnityEngine;
 
+// Floral Glow on the plant the Calendula's sent wisp guards (Tommy, 2026-12-01, GD - Calendula Rework Prompt): her light
+// and her wisp's Magic Armor, both kept in step with her live path 2 level, her backfire (Calendula listens for the hits),
+// Attack Speed (her guard bonus, plus the path 3 max level bonus), and the fire on its attacks, as Floral Glow always had
 public class FloralGlowEffect : StatusEffect
 {
     private readonly Calendula calendula;
-    private float cachedLightRange;
 
-    // max-level (Path3) bonus: the carrier gains Attack Speed for as long as Floral Glow is
-    // active, instead of the old on-hit AoE explosion - tracked so OnExpire only removes it if
-    // OnApply actually granted it (calendula.IsPath3Maxed could theoretically change in between)
-    private bool _maxLevelAttackSpeedApplied;
-    // the exact amount OnApply added, so OnExpire takes back just that
-    private float _maxLevelAttackSpeedAmount;
+    // what this guard has given the plant so far, so a change of hers moves it by the difference and the end takes back
+    // exactly that
+    private float _lightGiven;
+    private float _magicArmorGiven;
+    private float _attackSpeedGiven;
     private float MaxLevelAttackSpeedBonus => (calendula?.data as CalendulaData)?.floralGlowMaxLevelAttackSpeedBonus ?? 0.15f;
 
     public FloralGlowEffect(Entity target, float duration, int level, Entity source, Calendula calendula)
@@ -32,36 +33,36 @@ public class FloralGlowEffect : StatusEffect
     public GameObject FlyParticlePrefab => calendula?.FloralGlowFlyParticlePrefab;
     public GameObject HitParticlePrefab => calendula?.FloralGlowHitParticlePrefab;
 
-    private float BestRangeExcluding(FloralGlowEffect exclude)
-    {
-        float best = 0f;
-        foreach (var e in target.activeEffects)
-            if (e is FloralGlowEffect fg && fg != exclude && fg.cachedLightRange > best)
-                best = fg.cachedLightRange;
-        return best;
-    }
-
     public override void OnApply()
     {
         Plant plant = target as Plant;
         if (plant == null) return;
         StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Floral Glow", new Color(1f, 0.6f, 0f));
 
-        float prevBest = BestRangeExcluding(this);
-        cachedLightRange = calendula?.baseLightEmissionRange ?? 0f;
-        float delta = Mathf.Max(prevBest, cachedLightRange) - prevBest;
-        if (delta > 0f)
-        {
-            plant.lightEmissionRangeAdder += delta;
-            plant.UpdateStats();
-        }
+        _attackSpeedGiven = (calendula != null ? calendula.GuardAttackSpeedBonus : 0f)
+            + (calendula != null && calendula.IsPath3Maxed ? MaxLevelAttackSpeedBonus : 0f);
+        plant.attackSpeedMultiplier += _attackSpeedGiven;
+        KeepInStep(plant);
+        plant.UpdateStats();
+    }
 
-        if (calendula != null && calendula.IsPath3Maxed)
+    public override void OnTick(float deltaTime) => KeepInStep(target as Plant);
+
+    // her light and her wisp's Magic Armor as they are now
+    private void KeepInStep(Plant plant)
+    {
+        if (plant == null || calendula == null) return;
+        float light = calendula.baseLightEmissionRange;
+        if (!Mathf.Approximately(light, _lightGiven))
         {
-            _maxLevelAttackSpeedAmount = MaxLevelAttackSpeedBonus;
-            plant.attackSpeedMultiplier += _maxLevelAttackSpeedAmount;
-            _maxLevelAttackSpeedApplied = true;
-            plant.UpdateStats();
+            plant.lightEmissionRangeAdder += light - _lightGiven;
+            _lightGiven = light;
+        }
+        float magicArmor = calendula.WispMagicArmor;
+        if (!Mathf.Approximately(magicArmor, _magicArmorGiven))
+        {
+            plant.magicArmorAdder += magicArmor - _magicArmorGiven;
+            _magicArmorGiven = magicArmor;
         }
     }
 
@@ -69,22 +70,12 @@ public class FloralGlowEffect : StatusEffect
     {
         Plant plant = target as Plant;
         if (plant == null) return;
-
-        float currentBest = Mathf.Max(BestRangeExcluding(this), cachedLightRange);
-        float nextBest = BestRangeExcluding(this);
-        float delta = currentBest - nextBest;
-        if (delta > 0f)
-        {
-            plant.lightEmissionRangeAdder -= delta;
-            plant.UpdateStats();
-        }
-
-        if (_maxLevelAttackSpeedApplied)
-        {
-            plant.attackSpeedMultiplier -= _maxLevelAttackSpeedAmount;
-            _maxLevelAttackSpeedApplied = false;
-            plant.UpdateStats();
-        }
+        plant.lightEmissionRangeAdder -= _lightGiven;
+        plant.magicArmorAdder -= _magicArmorGiven;
+        plant.attackSpeedMultiplier -= _attackSpeedGiven;
+        _lightGiven = _magicArmorGiven = _attackSpeedGiven = 0f;
+        plant.UpdateStats();
+        if (calendula != null) calendula.OnGuardEnded(plant);
     }
 
     public void Trigger(Insect insect, float effectiveness)
@@ -119,8 +110,11 @@ public class FloralGlowEffect : StatusEffect
         string desc = $"Attacks inflict a <color=orange><b>Coordinated</b></color> <color=green><b>{CoordinatedDamage:F0}</b></color> <color=orange><b>Fire</b></color> <color=#FFB6C1><b>Magic</b></color> damage hit from the <color=orange><b>Calendula</b></color>.";
         if (calendula != null && calendula.IgnitingGlowActive)
             desc += $"\n\nApplies a <color=orange><b>Fire</b></color> Primer.";
-        if (calendula != null && calendula.IsPath3Maxed)
-            desc += $"\n\nIncreases <color=green><b>Attack Speed</b></color> by <color=green><b>{MaxLevelAttackSpeedBonus * 100f:F0}%</b></color>.";
+        if (calendula != null)
+        {
+            desc += $"\n\nHer golden wisp gives <color=green><b>{calendula.WispMagicArmor:F0}</b></color> <color=#FF69B4><b>Magic Armor</b></color> and her light, and backfires at insects that hit with <color=#FFB6C1><b>Magic</b></color> damage.";
+            desc += $"\n\nIncreases <color=green><b>Attack Speed</b></color> by <color=green><b>{_attackSpeedGiven * 100f:F0}%</b></color>.";
+        }
         return desc;
     }
 }

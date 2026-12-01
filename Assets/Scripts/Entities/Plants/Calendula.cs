@@ -2,20 +2,30 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
+// the Calendula, her kit reworked by Tommy (2026-12-01, GD - Calendula Rework Prompt). attack: she gathers flame in her hand
+// and blows it forward, every insect in a cone aimed at her target (75 degrees, +5 a path 1 level, as long as her attack
+// range) taking full damage. passive: her light reaches her attack range (+5% a path 2 level) and a golden wisp circles her,
+// giving her Magic Armor and shooting a bolt back at any insect that hits her with direct Magic damage. skill (Floral
+// Glow): she sends a second wisp to guard a plant, which gets her light, her wisp's Magic Armor, her backfire, the fire on
+// its attacks and Attack Speed. her burst and her targeting see walls: a Shooter (PlantData.attackStyle)
 public class Calendula : Aura
 {
-    // her burst and her targeting see walls (Tommy, 2026-11-28; her light is round and goes through everything): a Shooter
-    // (PlantData.attackStyle)
-
     protected override float LightIntensity => 1f;
 
     private CalendulaData CData => data as CalendulaData;
     [SerializeField] private GameObject fireBurstPrefab;
 
-    [Header("Floral Glow Delivery")]
-    // casting the skill no longer applies Floral Glow instantly - this is fired from Calendula at
-    // the targeted plant, and the buff is only granted once it actually arrives (see CastFloralGlow)
-    [SerializeField] private GameObject floralGlowProjectilePrefab;
+    [Header("Golden Wisps")]
+    // her wisps' look: Gloriosa's fiery wisp recoloured golden (Tommy's placeholder, goldenWisp.png)
+    [SerializeField] private Sprite goldenWispSprite;
+
+    [Header("The Blow")]
+    // her attack clip (calendula_attack_blow, Tommy's 17 frames at 130 ms) and the frame she blows on (frame 11, counted
+    // from 0 here as 10): the flame goes out then. the clip is only sped up when attacks come faster than it lasts
+    [SerializeField] private float attackClipFrameRate = 1f / 0.13f;
+    [SerializeField] private int attackClipFrames = 17;
+    [SerializeField] private int blowFrame = 10;
+    private const string BodyAttackTrigger = "Attack";
 
     [Header("Floral Glow Particles")]
     // whichever plant currently carries Floral Glow has these attached to its own projectiles
@@ -26,9 +36,21 @@ public class Calendula : Aura
     public GameObject FloralGlowFlyParticlePrefab => floralGlowFlyParticlePrefab;
     public GameObject FloralGlowHitParticlePrefab => floralGlowHitParticlePrefab;
 
-    // floral glow's on hit damage scaling, 25% base, +5% per level, 50% at max level
+    // floral glow's on hit damage scaling, from CalendulaData
     public float FloralGlowDamageScaling =>
         (CData?.floralGlowBaseDamageScaling ?? 0.25f) + (CData?.floralGlowDamageScalingPerLevel ?? 0.05f) * effectivePath3Level;
+
+    // the blow's cone in degrees
+    public float ConeAngle => (CData?.baseConeAngle ?? 75f) + (CData?.path1ConeAnglePerLevel ?? 5f) * effectivePath1Level;
+    // her light's radius as a share of her attack range
+    private float LightShare => (CData?.baseLightShare ?? 1f) + (CData?.path2LightSharePerLevel ?? 0.05f) * effectivePath2Level;
+    // the Magic Armor her wisp gives her, and the plant her sent wisp guards
+    public int WispMagicArmor => Mathf.RoundToInt((CData?.baseWispMagicArmor ?? 12f) + (CData?.path2WispMagicArmorPerLevel ?? 6f) * effectivePath2Level);
+    // the backfire bolt's damage
+    public float BoltDamage => (CData?.baseBoltDamage ?? 36f) + (CData?.path2BoltDamagePerLevel ?? 9f) * effectivePath2Level;
+    private float BackfireDelay => CData?.backfireDelay ?? 0.5f;
+    // the Attack Speed her sent wisp gives the plant it guards
+    public float GuardAttackSpeedBonus => (CData?.guardBaseAttackSpeedBonus ?? 0.1f) + (CData?.path3GuardAttackSpeedPerLevel ?? 0.05f) * effectivePath3Level;
 
     // Igniting Glow: Floral Glow's coordinated hit applies a Fire Primer like any other Fire
     // damage would - without it, that hit is tagged NoPrimer so it never does (see FloralGlowEffect)
@@ -39,6 +61,9 @@ public class Calendula : Aura
     private Plant _autoCastHighlighted;
     public override bool UsesAutoCast => true;
     public override bool IsAutoCasting => autoCastEnabled;
+
+    // she aims her blow, so she has a target (and the targeting choice)
+    public override bool UsesTargeting => true;
 
     // skill tree node unlock ids
     public const string GuidingLightUnlock  = "calendula_guiding_light";
@@ -57,6 +82,11 @@ public class Calendula : Aura
     // ticking more often (smoother health bar movement) doesn't change the actual heal rate
     private const float RadiantAuraHealPercent = 0.025f;
 
+    // her own wisp, and the one she has sent and the plant it guards (one at a time)
+    private CalendulaWisp _ownWisp;
+    private CalendulaWisp _sentWisp;
+    private Plant _guarded;
+
     protected override void Awake()
     {
         base.Awake();
@@ -71,6 +101,7 @@ public class Calendula : Aura
         OnPath3Upgrade(effectivePath3Level);
 
         Plant.OnPlantPlaced += HandlePlantPlaced;
+        Entity.OnEntityHit += HandleEntityHit;
         ApplyAuraToAllInRange();
 
         // free skill readiness on placement - deliberately bypasses UnlockPath3() (which spends
@@ -80,6 +111,14 @@ public class Calendula : Aura
             path3Unlocked = true;
             OnPath3Unlock();
         }
+    }
+
+    // her own wisp comes with her (in Start, so a tooltip's preview copy, thrown away at once, never makes one)
+    private void Start()
+    {
+        if (BuildingPreview || goldenWispSprite == null) return;
+        _ownWisp = CalendulaWisp.Create(this, goldenWispSprite, transform.position);
+        _ownWisp.Orbit(this);
     }
 
     private void HandlePlantPlaced(Plant plant)
@@ -141,7 +180,8 @@ public class Calendula : Aura
 
     public override void UpdateStats()
     {
-        baseLightEmissionRange = baseAttackRange + attackRangeAdder + (baseAttackRange * attackRangeMultiplier);
+        // her light reaches her attack range, +5% a path 2 level (Tommy)
+        baseLightEmissionRange = (baseAttackRange + attackRangeAdder + (baseAttackRange * attackRangeMultiplier)) * LightShare;
         coordinatedDamageAdder = IsPath1Maxed ? 0.15f : 0f;
 
         base.UpdateStats();
@@ -154,7 +194,10 @@ public class Calendula : Aura
         if (attackCooldownTimer < attackCooldown)
             attackCooldownTimer += Time.deltaTime;
         else if (!IsStunned && !IsChanneling && HasInsectsInRange())
-            Attack();
+        {
+            Insect target = FindTarget();
+            if (target != null) Attack(target);
+        }
 
         bool borrowedLight = SkillTreeManager.HasUnlock(this, BorrowedLightUnlock);
 
@@ -285,8 +328,11 @@ public class Calendula : Aura
     {
         base.OnDestroy();
         Plant.OnPlantPlaced -= HandlePlantPlaced;
+        Entity.OnEntityHit -= HandleEntityHit;
         // unity null check, the plant may already be destroyed at scene teardown
         if (_autoCastHighlighted != null) _autoCastHighlighted.ClearHighlight();
+        if (_ownWisp != null) _ownWisp.Vanish();
+        if (_sentWisp != null) _sentWisp.Vanish();
     }
 
     // click Auto Cast to pick a target, click again to turn it off
@@ -308,54 +354,98 @@ public class Calendula : Aura
         autoCastTargetTile = targetPlant.occupiedTile;
     }
 
-    // drives both the visual burst's travel time (SpawnFireBurst) and how long the live damage
-    // sweep takes to expand from 0 to attackRange
-    private const float FireBurstLifetime = 0.3f;
+    // ---------- attack: the blow ----------
 
-    protected override void Attack()
+    // her target by her targeting choice, as the Acorn Knight picks his
+    private Insect FindTarget()
     {
-        base.Attack();
-        SpawnFireBurst(transform.position, attackRange);
-
-        // snapshot only the damage values (so a mid-burst attackDamage change can't retroactively
-        // affect it), not the target list — who gets hit is decided live, frame by frame, below
-        float snapshotDamage = attackDamage;
-        DamageType snapshotDamageType = damageType;
-        ElementalType snapshotElementalType = elementalType;
-        StartCoroutine(SweepAttackDamage(snapshotDamage, snapshotDamageType, snapshotElementalType));
+        GameObject target;
+        switch (targeting)
+        {
+            case TARGETING.First:     target = FindFirst(Insect.allInsects);     break;
+            case TARGETING.Nearest:   target = FindNearest(Insect.allInsects);   break;
+            case TARGETING.Last:      target = FindLast(Insect.allInsects);      break;
+            case TARGETING.Strongest: target = FindStrongest(Insect.allInsects); break;
+            case TARGETING.Fastest:   target = FindFastest(Insect.allInsects);   break;
+            case TARGETING.Slowest:   target = FindSlowest(Insect.allInsects);   break;
+            default:                  target = FindBySharedTargeting(Insect.allInsects); break;
+        }
+        return target != null ? target.GetComponent<Insect>() : null;
     }
 
-    // each insect beyond the first hit by one sweep costs 25% damage, down to a floor of 25% -
-    // e.g. 1st insect = 100%, 2nd = 75%, 3rd = 50%, 4th+ = 25%. hit.Count at the moment an
-    // insect is reached is exactly how many were already hit before it this sweep, so it doubles
-    // as the falloff index with no separate counter needed. the burst expands outward from
-    // Calendula, so the closest insect is always reached first and takes the most damage
-    private const float MultiTargetDamageReductionPerInsect = 0.1f;
-    private const float MinMultiTargetDamageMultiplier = 0.6f;
+    protected override GameObject GetHighlightTarget()
+    {
+        Insect target = FindTarget();
+        return target != null ? target.gameObject : null;
+    }
 
-    // the fire spreads outward from Calendula over FireBurstLifetime. every frame, ANY insect
-    // currently within the growing radius is damaged — including one that wasn't even in range
-    // when the attack fired but wanders into the expanding burst zone partway through. each
-    // insect can only be hit once per attack
-    // one sweep can hit many insects at once - past this many, further hits still land normally
+    // the flame goes out on the blow frame, so the attack sound plays there too
+    protected override bool PlaysOwnAttackSound => true;
+
+    // drives both the visual burst's travel time (SpawnFireBurst) and how long the live damage
+    // sweep takes to reach the end of the cone
+    private const float FireBurstLifetime = 0.3f;
+
+    // the clip plays, and on its blow frame the flame goes out at the target (where it is then, or the way it was when
+    // the attack began if it died)
+    private void Attack(Insect target)
+    {
+        Attack();
+        FaceAttackTarget(target.gameObject);
+        Vector2 aim = ((Vector2)target.transform.position - (Vector2)transform.position).normalized;
+        float clipLength = Mathf.Max(1, attackClipFrames) / Mathf.Max(0.01f, attackClipFrameRate);
+        float speed = Mathf.Max(1f, clipLength / Mathf.Max(0.01f, attackCooldown));
+        PlayBodyAnimation(BodyAttackTrigger, clipLength, clipLength / speed);
+        float blowDelay = Mathf.Max(0, blowFrame) / (Mathf.Max(0.01f, attackClipFrameRate) * speed);
+        BeginAttackWindup(blowDelay, () =>
+        {
+            if (!IsAlive) return;
+            if (target != null && target.IsAlive)
+            {
+                Vector2 to = (Vector2)target.transform.position - (Vector2)transform.position;
+                if (to.sqrMagnitude > 0.0001f) aim = to.normalized;
+                FaceAttackTarget(target.gameObject);
+            }
+            Blow(aim);
+        });
+    }
+
+    private void Blow(Vector2 aim)
+    {
+        if (data != null) SfxPlayer.Play(data.attackSound, transform.position);
+        float cone = ConeAngle;
+        SpawnFireBurst(transform.position, attackRange, aim, cone);
+        StartCoroutine(SweepAttackDamage(attackDamage, damageType, elementalType, aim, cone));
+    }
+
+    // one blow can hit many insects at once - past this many, further hits still land normally
     // but stop adding another overlapping copy of the hit sound on top of the rest
     private const int MaxHitSoundsPerSweep = 3;
     private static readonly DamageTag[] SweepTags       = { DamageTag.AoE, DamageTag.Attack };
     private static readonly DamageTag[] SweepTagsSilent = { DamageTag.AoE, DamageTag.Attack, DamageTag.SilentHit };
 
-    private IEnumerator SweepAttackDamage(float damage, DamageType dmgType, ElementalType elemType)
+    // the flame spreads out along the cone over FireBurstLifetime: every frame, any insect inside the cone and the growing
+    // radius takes the blow's full damage (no falloff, Tommy), once. the damage values are taken when she blows
+    private IEnumerator SweepAttackDamage(float damage, DamageType dmgType, ElementalType elemType, Vector2 aim, float cone)
     {
         HashSet<Insect> hit = new HashSet<Insect>();
         int soundsPlayed = 0;
         float elapsed = 0f;
+        float halfCone = cone * 0.5f;
 
         void DamageInsect(Insect insect)
         {
-            float multiplier = Mathf.Max(MinMultiTargetDamageMultiplier, 1f - hit.Count * MultiTargetDamageReductionPerInsect);
             hit.Add(insect);
             bool playSound = soundsPlayed < MaxHitSoundsPerSweep;
             if (playSound) soundsPlayed++;
-            insect.Damage(damage * multiplier, dmgType, elemType, this, true, playSound ? SweepTags : SweepTagsSilent);
+            insect.Damage(damage, dmgType, elemType, this, true, playSound ? SweepTags : SweepTagsSilent);
+        }
+
+        bool InCone(Insect insect, Vector3 center, float radius)
+        {
+            Vector2 to = insect.transform.position - center;
+            if (to.sqrMagnitude > radius * radius) return false;
+            return to.sqrMagnitude < 0.0001f || Vector2.Angle(aim, to) <= halfCone;
         }
 
         // still a snapshot each frame (a hit can kill and remove an insect mid loop), copied into
@@ -364,8 +454,7 @@ public class Calendula : Aura
         List<Insect> insects = _sweepInsects;
         while (elapsed < FireBurstLifetime)
         {
-            float currentRadius = (elapsed / FireBurstLifetime) * attackRange;
-            float radiusSqr = currentRadius * currentRadius;
+            float radius = (elapsed / FireBurstLifetime) * attackRange;
             Vector3 center = transform.position;
             insects.Clear();
             insects.AddRange(Insect.allInsects);
@@ -373,7 +462,7 @@ public class Calendula : Aura
             {
                 Insect insect = insects[i];
                 if (insect == null || !insect.IsAlive || hit.Contains(insect)) continue;
-                if ((insect.transform.position - center).sqrMagnitude > radiusSqr || !InSight(insect)) continue;
+                if (!InCone(insect, center, radius) || !InSight(insect)) continue;
                 DamageInsect(insect);
             }
             insects.Clear();
@@ -381,8 +470,7 @@ public class Calendula : Aura
             elapsed += Time.deltaTime;
         }
 
-        // catch anyone the wavefront should have reached by now but a frame gap missed
-        float rangeSqr = attackRange * attackRange;
+        // catch anyone the flame should have reached by now but a frame gap missed
         Vector3 origin = transform.position;
         insects.Clear();
         insects.AddRange(Insect.allInsects);
@@ -390,41 +478,59 @@ public class Calendula : Aura
         {
             Insect insect = insects[i];
             if (insect == null || !insect.IsAlive || hit.Contains(insect)) continue;
-            if ((insect.transform.position - origin).sqrMagnitude > rangeSqr || !InSight(insect)) continue;
+            if (!InCone(insect, origin, attackRange) || !InSight(insect)) continue;
             DamageInsect(insect);
         }
         insects.Clear();
     }
 
-    // same fire burst visual used by the attack
-    private void SpawnFireBurst(Vector3 position, float radius, float particleScale = 1f)
+    // the blown flame: her fire burst narrowed to the cone, turned to the aim and tinted golden (Claude's placeholder until
+    // the flame has art of its own)
+    private static readonly Color GoldenFlame = new Color(1f, 0.85f, 0.35f, 1f);
+
+    private void SpawnFireBurst(Vector3 position, float radius, Vector2 aim, float cone)
     {
         if (fireBurstPrefab == null) return;
         GameObject burst = Instantiate(fireBurstPrefab, position, Quaternion.identity);
         ParticleSystem ps = burst.GetComponent<ParticleSystem>();
         if (ps == null) return;
 
-        if (particleScale != 1f)
-        {
-            var emission = ps.emission;
-            int burstCount = emission.burstCount;
-            if (burstCount > 0)
-            {
-                ParticleSystem.Burst[] bursts = new ParticleSystem.Burst[burstCount];
-                emission.GetBursts(bursts);
-                for (int i = 0; i < bursts.Length; i++)
-                {
-                    ParticleSystem.Burst b = bursts[i];
-                    b.count = new ParticleSystem.MinMaxCurve(b.count.constant * particleScale);
-                    bursts[i] = b;
-                }
-                emission.SetBursts(bursts);
-            }
-        }
+        var shape = ps.shape;
+        shape.arc = Mathf.Clamp(cone, 1f, 360f);
+        float aimAngle = Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg;
+        shape.rotation = new Vector3(0f, 0f, aimAngle - cone * 0.5f);
+        var main = ps.main;
+        main.startColor = GoldenFlame;
 
         // particles travel out to exactly radius, same fit Waterlily's bubble hit uses
         ParticleRadiusFit.FitBurstToRadius(ps, radius, FireBurstLifetime);
     }
+
+    // ---------- passive: the backfire ----------
+
+    // an insect's direct Magic hit (not damage over time) on her, or on the plant her sent wisp guards: that wisp shoots a
+    // bolt back at the insect after BackfireDelay, no cooldown, one bolt a hit
+    private void HandleEntityHit(EntityEventData e)
+    {
+        if (!IsAlive || e.damageType != DamageType.Magic || !(e.source is Insect attacker) || !attacker.IsAlive) return;
+        if (e.tags != null && System.Array.IndexOf(e.tags, DamageTag.DoT) >= 0) return;
+        if (!(e.target is Plant hitPlant)) return;
+        CalendulaWisp wisp = hitPlant == this ? _ownWisp : (hitPlant == _guarded ? _sentWisp : null);
+        if (wisp == null) return;
+        StartCoroutine(Backfire(wisp, hitPlant, attacker));
+    }
+
+    // the bolt fizzles if the insect dies first, and never comes if she, the hit plant, or that wisp (its guard over) is gone
+    private IEnumerator Backfire(CalendulaWisp wisp, Plant hitPlant, Insect attacker)
+    {
+        yield return new WaitForSeconds(BackfireDelay);
+        if (!IsAlive || wisp == null || wisp.Gone || hitPlant == null || !hitPlant.IsAlive) yield break;
+        if (attacker == null || !attacker.IsAlive) yield break;
+        if (hitPlant != this && hitPlant != _guarded) yield break;
+        wisp.FireBolt(attacker, BoltDamage, CData?.boltSpeed ?? 9f);
+    }
+
+    // ---------- skill: Floral Glow, the sent wisp ----------
 
     public override void ActivateSkill()
     {
@@ -454,35 +560,75 @@ public class Calendula : Aura
         return existing != null && existing.source != this;
     }
 
-    // shared by the manual skill cast and auto cast, does not reopen targeting on its own. the
-    // buff is no longer granted here directly - a projectile is fired at the target instead, and
-    // FloralGlowProjectile.Arrive() is what actually applies it once it physically gets there
+    // shared by the manual skill cast and auto cast, does not reopen targeting on its own. she sends a wisp to the plant;
+    // Floral Glow lands when it arrives (WispArrived). one sent wisp at a time (Tommy): a new cast ends the guard she had
     private void CastFloralGlow(Plant targetPlant, int level)
     {
         skillCooldownTimer = skillCooldown;
+        if (_guarded != null) _guarded.RemoveEffect<FloralGlowEffect>(this);
+        if (_sentWisp != null) _sentWisp.Vanish();
+        _guarded = null;
 
-        if (floralGlowProjectilePrefab == null)
+        if (goldenWispSprite == null)
         {
-            // safety fallback so the skill still does something if the delivery prefab hasn't
-            // been assigned yet, rather than silently consuming the cooldown for nothing
-            targetPlant.ApplyEffect(new FloralGlowEffect(targetPlant, skillDuration, level, this, this));
+            // safety fallback so the skill still does something without the wisp's look, rather than
+            // silently consuming the cooldown for nothing
+            Guard(targetPlant, level, null);
             return;
         }
 
-        GameObject obj = Instantiate(floralGlowProjectilePrefab, transform.position, Quaternion.identity);
-        FloralGlowProjectile proj = obj.GetComponent<FloralGlowProjectile>();
-        proj?.Initialize(this, targetPlant, skillDuration, level, CData?.floralGlowProjectileSpeed ?? 8f);
+        Vector3 from = _ownWisp != null ? _ownWisp.transform.position : transform.position;
+        _sentWisp = CalendulaWisp.Create(this, goldenWispSprite, from);
+        _sentWisp.SendTo(targetPlant, CData?.floralGlowProjectileSpeed ?? 8f, (wisp, plant) => WispArrived(wisp, plant, level));
     }
+
+    // two Calendulas can both send to the same plant before either wisp lands: the first one to arrive wins, and the
+    // other refunds its cooldown and fades, as the petal did
+    private void WispArrived(CalendulaWisp wisp, Plant plant, int level)
+    {
+        if (wisp != _sentWisp || plant == null || !plant.IsAlive)
+        {
+            wisp.Vanish();
+            return;
+        }
+        if (HasForeignFloralGlow(plant))
+        {
+            skillCooldownTimer = 0f;
+            wisp.Vanish();
+            _sentWisp = null;
+            return;
+        }
+        Guard(plant, level, wisp);
+    }
+
+    private void Guard(Plant plant, int level, CalendulaWisp wisp)
+    {
+        _guarded = plant;
+        if (wisp != null) wisp.Orbit(plant);
+        plant.ApplyEffect(new FloralGlowEffect(plant, skillDuration, level, this, this));
+    }
+
+    // FloralGlowEffect's end: her sent wisp fades
+    public void OnGuardEnded(Plant plant)
+    {
+        if (plant != _guarded) return;
+        _guarded = null;
+        if (_sentWisp != null) _sentWisp.Vanish();
+        _sentWisp = null;
+    }
+
+    // ---------- paths ----------
 
     public override void OnPath1Upgrade(int level)
     {
-        baseAttackDamage = data.baseAttackDamage + (CData?.path1AttackDamagePerLevel ?? 5f)  * level;
-        baseFireDamage   = (CData?.path1FireDamagePerLevel ?? 0.05f) * level;
+        baseAttackDamage = data.baseAttackDamage + (CData?.path1AttackDamagePerLevel ?? 4f) * level;
+        baseAttackSpeed  = data.baseAttackSpeed  + (CData?.path1AttackSpeedPerLevel  ?? 0.02f) * level;
     }
 
     public override void OnPath2Upgrade(int level)
     {
-        baseAttackRange = data.baseAttackRange + (CData?.path2AttackRangePerLevel ?? 0.175f) * level;
+        baseAttackRange = data.baseAttackRange + (CData?.path2AttackRangePerLevel ?? 0.2f) * level;
+        baseMagicArmor  = data.baseMagicArmor + WispMagicArmor;
         ApplyAuraToAllInRange();
     }
 
@@ -496,32 +642,39 @@ public class Calendula : Aura
         baseSkillDuration = data.baseSkillDuration + (CData?.path3SkillDurationPerLevel ?? 2f) * level;
     }
 
+    // ---------- texts ----------
+
+    private string FireMagic => $"<color=orange><b>Fire</b></color> {PlantData.DamageTypeLabel(damageType)}";
+    private string Wisp => "<color=#FFD700><b>golden wisp</b></color>";
+
     public override string GetName() => TitleName("orange");
-    public override string GetDescription() => $"The {GetName()} periodically releases waves of flaming petals and can infuse allies with fire energy.";
+    public override string GetDescription() => $"The {GetName()} blows golden flames at the insects in front of her, lights up the dark, and sends a {Wisp} to guard another plant.";
     public override string GetPath1Name() => "Petals";
     public override string GetPath2Name() => "Illuminate";
     public override string GetPath3Name() => "Floral Glow";
 
     public override string GetAttackDescription()
-        => $"Releases flaming petals dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} to all insects within range. Each insect beyond the first hit reduces damage by <color=green><b>10%</b></color>, down to a minimum of <color=green><b>60%</b></color>.";
+        => $"Gathers flame in her hand and blows it forward, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {FireMagic} to every insect in a cone <color=green><b>{ConeAngle:F0}</b></color> degrees wide in front of her, as far as her <color=green><b>Attack Range</b></color>.";
 
     public override string GetPassiveDescription() =>
-        $"Illuminate the surrounding area allowing plants to see insects.\n\n" +
-        $"<color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>Attack Range</b></color>.";
+        $"Illuminates the surrounding area allowing plants to see insects. Her <color=green><b>Base Illumination Range</b></color> is <color=green><b>{LightShare * 100f:F0}%</b></color> of her <color=green><b>Attack Range</b></color>.\n\n" +
+        $"A {Wisp} circles her, giving her <color=green><b>{WispMagicArmor}</b></color> <color=#FF69B4><b>Magic Armor</b></color>. When an insect hits her with direct <color=#FFB6C1><b>Magic</b></color> damage, the wisp shoots a bolt back at it <color=green><b>{BackfireDelay:0.#}s</b></color> later, dealing <color=green><b>{BoltDamage:F0}</b></color> {FireMagic} <color=#6495ED><b>Counter Damage</b></color>.";
 
     public override string GetSkillDesription() =>
-        $"Target a plant anywhere on the field, sending a petal to it that grants <color=orange>Floral Glow</color> for <color=green><b>{skillDuration:F0}s</b></color> on arrival. The plant's single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * FloralGlowDamageScaling:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} on hit. Emits light equal to <b><color=orange>Calendula</color></b>'s <color=green><b>Base Illumination Range</b></color>.";
+        $"Sends a {Wisp} to a plant anywhere on the field, which grants <color=orange>Floral Glow</color> for <color=green><b>{skillDuration:F0}s</b></color> on arrival. The plant's single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * FloralGlowDamageScaling:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} on hit, and its <color=green><b>Attack Speed</b></color> increases by <color=green><b>{GuardAttackSpeedBonus * 100f:F0}%</b></color>. The wisp gives it her <color=#FF69B4><b>Magic Armor</b></color>, her backfire and her light, keeping up with her <color=green><b>Passive</b></color> level.";
 
     public override string GetPath1Description(bool details = false)
     {
-        float adpl   = CData?.path1AttackDamagePerLevel ?? 5f;
-        float firepl = CData?.path1FireDamagePerLevel    ?? 0.05f;
+        float adpl   = CData?.path1AttackDamagePerLevel ?? 4f;
+        float aspl   = CData?.path1AttackSpeedPerLevel  ?? 0.02f;
+        float conepl = CData?.path1ConeAnglePerLevel    ?? 5f;
         string desc = details
-            ? $"Releases flaming petals dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} to all insects within range. Each insect beyond the first hit reduces damage by <color=green><b>10%</b></color>, down to a minimum of <color=green><b>60%</b></color>."
+            ? $"Gathers flame in her hand and blows it forward, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {FireMagic} to every insect in a cone <color=green><b>[({CData?.baseConeAngle ?? 75f:F0}) + ({conepl:F0}/Lvl.)]</b></color> degrees wide in front of her, as far as her <color=green><b>Attack Range</b></color>."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
-               $"Increase <color=orange><b>Fire Damage</b></color> by <color=green><b>{firepl * 100f:F0}%</b></color> per level. [<color=green><b>+{firepl * effectivePath1Level * 100f:F0}%</b></color>]\n\n" +
+               $"Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:0.##}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:0.##}</b></color>]\n\n" +
+               $"Widen the cone by <color=green><b>{conepl:F0}</b></color> degrees per level. [<color=green><b>+{conepl * effectivePath1Level:F0}</b></color>]\n\n" +
                $"{Level5Section(path1Level, "Increase <color=#6495ED><b>Coordinated Damage</b></color> by <color=green><b>15%</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
@@ -529,11 +682,21 @@ public class Calendula : Aura
 
     public override string GetPath2Description(bool details = false)
     {
-        float rangepl = CData?.path2AttackRangePerLevel ?? 0.175f;
+        float rangepl = CData?.path2AttackRangePerLevel    ?? 0.2f;
+        float lightpl = CData?.path2LightSharePerLevel     ?? 0.05f;
+        float mrpl    = CData?.path2WispMagicArmorPerLevel ?? 6f;
+        float boltpl  = CData?.path2BoltDamagePerLevel     ?? 9f;
         float fireDamageBonus = CData?.maxLevelFireDamageBonus ?? 0.06f;
         string p2Bonus = $"Plants within illumination range gain <color=orange><b>Calendula's Ember</b></color>, increasing <color=orange><b>Fire Damage</b></color> by <color=green><b>{fireDamageBonus * 100f:F0}%</b></color>.";
-        return $"Passive:\n\n{GetPassiveDescription()}\n\n{UpgradesBreak}" +
-               $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:F1}</b></color> per level. [<color=green><b>+{rangepl * effectivePath2Level:F1}</b></color>]\n\n" +
+        string desc = details
+            ? $"Illuminates the surrounding area allowing plants to see insects. Her <color=green><b>Base Illumination Range</b></color> is <color=green><b>[({(CData?.baseLightShare ?? 1f) * 100f:F0}%) + ({lightpl * 100f:F0}%/Lvl.)]</b></color> of her <color=green><b>Attack Range</b></color>.\n\n" +
+              $"A {Wisp} circles her, giving her <color=green><b>[({CData?.baseWispMagicArmor ?? 12f:F0}) + ({mrpl:F0}/Lvl.)]</b></color> <color=#FF69B4><b>Magic Armor</b></color>. When an insect hits her with direct <color=#FFB6C1><b>Magic</b></color> damage, the wisp shoots a bolt back at it <color=green><b>{BackfireDelay:0.#}s</b></color> later, dealing <color=green><b>[({CData?.baseBoltDamage ?? 36f:F0}) + ({boltpl:F0}/Lvl.)]</b></color> {FireMagic} <color=#6495ED><b>Counter Damage</b></color>."
+            : GetPassiveDescription();
+        return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
+               $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:0.##}</b></color> per level. [<color=green><b>+{rangepl * effectivePath2Level:0.##}</b></color>]\n\n" +
+               $"Increase <color=green><b>Base Illumination Range</b></color> by <color=green><b>{lightpl * 100f:F0}%</b></color> of <color=green><b>Attack Range</b></color> per level. [<color=green><b>+{lightpl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
+               $"Increase the wisp's <color=#FF69B4><b>Magic Armor</b></color> by <color=green><b>{mrpl:F0}</b></color> per level. [<color=green><b>+{mrpl * effectivePath2Level:F0}</b></color>]\n\n" +
+               $"Increase the bolt's damage by <color=green><b>{boltpl:F0}</b></color> per level. [<color=green><b>+{boltpl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"{Level5Section(path2Level, p2Bonus)}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
@@ -544,13 +707,15 @@ public class Calendula : Aura
         float durpl  = CData?.path3SkillDurationPerLevel ?? 2f;
         float dmgScalingBase = CData?.floralGlowBaseDamageScaling ?? 0.25f;
         float dmgScalingPerLevel = CData?.floralGlowDamageScalingPerLevel ?? 0.05f;
+        float aspl = CData?.path3GuardAttackSpeedPerLevel ?? 0.05f;
         float maxLevelASBonus = CData?.floralGlowMaxLevelAttackSpeedBonus ?? 0.15f;
         string desc = details
-            ? $"Target a plant anywhere on the field, sending a petal to it that grants <color=orange>Floral Glow</color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds on arrival. The plant's single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>[({dmgScalingBase * 100f:F0}%) + ({dmgScalingPerLevel * 100f:F0}%/Lvl.) Attack Damage + <color=#FFB6C1>{skillDamageMultiplier * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} on hit. Emits light equal to <b><color=orange>Calendula</color></b>'s <color=green><b>Base Illumination Range</b></color>."
+            ? $"Sends a {Wisp} to a plant anywhere on the field, which grants <color=orange>Floral Glow</color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds on arrival. The plant's single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>[({dmgScalingBase * 100f:F0}%) + ({dmgScalingPerLevel * 100f:F0}%/Lvl.) Attack Damage + <color=#FFB6C1>{skillDamageMultiplier * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} on hit, and its <color=green><b>Attack Speed</b></color> increases by <color=green><b>[({(CData?.guardBaseAttackSpeedBonus ?? 0.1f) * 100f:F0}%) + ({aspl * 100f:F0}%/Lvl.)]</b></color>. The wisp gives it her <color=#FF69B4><b>Magic Armor</b></color>, her backfire and her light, keeping up with her <color=green><b>Passive</b></color> level."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase duration by <color=green><b>{durpl:F0}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]\n\n" +
                $"Increase <color=green><b>Attack Damage</b></color> scaling by <color=green><b>{dmgScalingPerLevel * 100f:F0}%</b></color> per level. [<color=green><b>+{dmgScalingPerLevel * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
+               $"Increase the guarded plant's <color=green><b>Attack Speed</b></color> by <color=green><b>{aspl * 100f:F0}%</b></color> per level. [<color=green><b>+{aspl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
                $"{Level5Section(path3Level, $"<color=orange><b>Floral Glow</b></color> now also increases <color=green><b>Attack Speed</b></color> by <color=green><b>{maxLevelASBonus * 100f:F0}%</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
