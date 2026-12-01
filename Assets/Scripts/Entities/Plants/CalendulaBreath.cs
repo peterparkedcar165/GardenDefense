@@ -4,10 +4,12 @@ using UnityEngine;
 // the Calendula's blown fire (Tommy, 2026-12-01: "golden fire", "trailing particles too, as if she's really breathing fire,
 // rather than exploding the fire"). for as long as she blows (the clip's blowing frames) flames leave her hand in a
 // stream; each flies out along her cone, fast out of her hand and slowing as it goes (Reach, the curve her damage sweep
-// follows too) to the end of her range in FlameTime, grows then shrinks, goes through her lantern flame's golds from its
-// white gold core to amber, and sheds embers that hang where they fell, drift up a little and fade. art pixel squares like
-// her charge sparks (the look and the numbers, CalendulaData's breath fields, are Claude's, proposal). one per blow, on
-// its own object, so a blow finishes even if she dies mid breath (she only stops breathing out)
+// follows too) to the end of her range in FlameTime, grows then shrinks and fades, and sheds smaller flames behind it that
+// hang where they fell, drift up a little and fade. every flame is the particle her old fire burst used, recoloured to her
+// lantern's golds (Tommy, 2026-12-01: "use the particles that we used to have for the calendula, but then just recolor it
+// to golden"; goldenFireParticle.png from brightFireParticle2.png), as big as those were. the stream, the trail and the
+// numbers (CalendulaData's breath fields) are Claude's, proposal. one per blow, on its own object, so a blow finishes even
+// if she dies mid breath (she only stops breathing out)
 public class CalendulaBreath : MonoBehaviour
 {
     // how far along the cone a flame is at t, 0 to 1 of its life: fast out of her hand, slowing towards the end, as blown
@@ -18,14 +20,7 @@ public class CalendulaBreath : MonoBehaviour
         return 1f - (1f - t) * (1f - t);
     }
 
-    // her lantern flame's colours, read off her art (Tommy's golden fire): a flame goes through them as it ages
-    private static readonly Color[] FlameSteps =
-    {
-        new Color32(0xFF, 0xF8, 0xD2, 0xFF), new Color32(0xFF, 0xE9, 0x8A, 0xFF), new Color32(0xFF, 0xD5, 0x4F, 0xFF),
-        new Color32(0xF5, 0xBD, 0x3C, 0xFF), new Color32(0xEE, 0xAA, 0x30, 0xFF),
-    };
-    private static readonly float[] FlameStepEnds = { 0.12f, 0.3f, 0.55f, 0.8f, 1f };
-    // the golds her embers, her charge sparks and her wisps' embers come in
+    // her lantern flame's golds, read off her art: her charge sparks and her wisps' embers come in them
     public static readonly Color[] EmberColours =
     {
         new Color32(0xFF, 0xD5, 0x4F, 0xFF), new Color32(0xF5, 0xBD, 0x3C, 0xFF), new Color32(0xFA, 0xB3, 0x1A, 0xFF), new Color32(0xEE, 0xAA, 0x30, 0xFF),
@@ -45,7 +40,7 @@ public class CalendulaBreath : MonoBehaviour
     {
         public SpriteRenderer sprite;
         public Vector3 drift;
-        public float age, life, pixels;
+        public float age, life, size;
     }
 
     // shared by every breath: the squares go back here when they're done
@@ -55,13 +50,16 @@ public class CalendulaBreath : MonoBehaviour
     private Vector3 origin;
     private Vector2 aim;
     private float cone, range, flameTime, breathTime;
-    private float flamesPerSecond, flamePixels, embersPerSecond, emberTime;
+    private float flamesPerSecond, flameSize, embersPerSecond, emberTime, emberSize;
+    // the flame sprite and its height in world units at scale 1: sizes below are heights in world units
+    private Sprite look;
+    private float lookHeight = 1f;
     private int layer, order;
     private float age, flameDebt = 1f;
     private readonly List<Flame> flames = new List<Flame>();
     private readonly List<Ember> embers = new List<Ember>();
 
-    public static void Blow(Calendula owner, Vector3 origin, Vector2 aim, float cone, float range, float flameTime, float breathTime,
+    public static void Blow(Calendula owner, Sprite flame, Vector3 origin, Vector2 aim, float cone, float range, float flameTime, float breathTime,
         CalendulaData numbers, SpriteRenderer body)
     {
         GameObject go = new GameObject("Calendula Breath");
@@ -75,9 +73,13 @@ public class CalendulaBreath : MonoBehaviour
         breath.flameTime = Mathf.Max(0.05f, flameTime);
         breath.breathTime = Mathf.Max(0.02f, breathTime);
         breath.flamesPerSecond = Mathf.Max(1f, numbers?.breathFlamesPerSecond ?? 160f);
-        breath.flamePixels = Mathf.Max(1f, numbers?.breathFlamePixels ?? 4f);
+        breath.flameSize = Mathf.Max(0.02f, numbers?.breathFlameSize ?? 0.25f);
         breath.embersPerSecond = Mathf.Max(0f, numbers?.breathEmbersPerSecond ?? 14f);
         breath.emberTime = Mathf.Max(0.05f, numbers?.breathEmberTime ?? 0.4f);
+        breath.emberSize = Mathf.Max(0.01f, numbers?.breathEmberSize ?? 0.08f);
+        // without the flame sprite, golden pixel squares
+        breath.look = flame != null ? flame : Calendula.PixelSprite();
+        breath.lookHeight = Mathf.Max(0.001f, breath.look.bounds.size.y);
         breath.layer = body != null ? body.sortingLayerID : 0;
         breath.order = (body != null ? body.sortingOrder : 0) + OrderAboveHer;
     }
@@ -109,8 +111,8 @@ public class CalendulaBreath : MonoBehaviour
         {
             GameObject go = new GameObject("Breath Flame");
             sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = Calendula.PixelSprite();
         }
+        sr.sprite = look;
         sr.gameObject.SetActive(true);
         sr.sortingLayerID = layer;
         sr.sortingOrder = sortingOrder;
@@ -131,8 +133,8 @@ public class CalendulaBreath : MonoBehaviour
         float angle = (Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg + spread) * Mathf.Deg2Rad;
         SpriteRenderer sr = Take(order);
         sr.transform.position = origin;
-        sr.transform.localScale = Vector3.one;
-        sr.color = FlameSteps[0];
+        sr.transform.localScale = Vector3.one * (flameSize * 0.5f / lookHeight);
+        sr.color = Color.white;
         flames.Add(new Flame
         {
             sprite = sr,
@@ -140,18 +142,11 @@ public class CalendulaBreath : MonoBehaviour
             reach = range * Random.Range(0.85f, 1f),
             age = 0f,
             life = flameTime * Random.Range(0.9f, 1f),
-            peak = flamePixels + Random.Range(-1, 2),
+            peak = flameSize * Random.Range(0.8f, 1.2f),
             wobble = Random.Range(0.5f, 1.5f) / 64f,
             phase = Random.Range(0f, Mathf.PI * 2f),
             emberDebt = Random.value,
         });
-    }
-
-    private static Color FlameColour(float t)
-    {
-        for (int i = 0; i < FlameStepEnds.Length; i++)
-            if (t < FlameStepEnds[i]) return FlameSteps[i];
-        return FlameSteps[FlameSteps.Length - 1];
     }
 
     private void UpdateFlames(float dt)
@@ -171,12 +166,10 @@ public class CalendulaBreath : MonoBehaviour
             Vector2 side = new Vector2(-flame.dir.y, flame.dir.x);
             Vector3 at = origin + (Vector3)(flame.dir * (flame.reach * Reach(t)) + side * (Mathf.Sin(flame.phase + flame.age * 18f) * flame.wobble * t));
             flame.sprite.transform.position = at;
-            // already a few pixels out of her hand (so it shows from the start), biggest a third of the way, small again at the end
-            float size = t < 0.35f ? Mathf.Lerp(2.5f, flame.peak, t / 0.35f) : Mathf.Lerp(flame.peak, 1f, (t - 0.35f) / 0.65f);
-            flame.sprite.transform.localScale = Vector3.one * Mathf.Max(1f, Mathf.Round(size));
-            Color c = FlameColour(t);
-            c.a = t < 0.75f ? 1f : 1f - (t - 0.75f) / 0.25f;
-            flame.sprite.color = c;
+            // half its size out of her hand (so it shows from the start), biggest a third of the way, small again at the end
+            float size = t < 0.35f ? Mathf.Lerp(flameSize * 0.5f, flame.peak, t / 0.35f) : Mathf.Lerp(flame.peak, flameSize * 0.35f, (t - 0.35f) / 0.65f);
+            flame.sprite.transform.localScale = Vector3.one * (size / lookHeight);
+            flame.sprite.color = new Color(1f, 1f, 1f, t < 0.75f ? 1f : 1f - (t - 0.75f) / 0.25f);
 
             flame.emberDebt += embersPerSecond * dt;
             while (flame.emberDebt >= 1f)
@@ -191,9 +184,9 @@ public class CalendulaBreath : MonoBehaviour
     private void EmitEmber(Vector3 at, Vector2 dir)
     {
         SpriteRenderer sr = Take(order - 1);
-        float pixels = Random.value < 0.3f ? 1f : 2f;
-        sr.transform.localScale = Vector3.one * pixels;
-        sr.color = EmberColours[Random.Range(0, EmberColours.Length)];
+        float size = emberSize * Random.Range(0.75f, 1.25f);
+        sr.transform.localScale = Vector3.one * (size / lookHeight);
+        sr.color = Color.white;
         sr.transform.position = at + (Vector3)(Random.insideUnitCircle * (1.5f / 64f));
         embers.Add(new Ember
         {
@@ -201,7 +194,7 @@ public class CalendulaBreath : MonoBehaviour
             drift = (Vector3)(dir * Random.Range(0.05f, 0.2f)) + Vector3.up * Random.Range(0.1f, 0.3f),
             age = 0f,
             life = emberTime * Random.Range(0.75f, 1.25f),
-            pixels = pixels,
+            size = size,
         });
     }
 
@@ -220,10 +213,8 @@ public class CalendulaBreath : MonoBehaviour
             }
             float late = Mathf.Clamp01((ember.age / ember.life - 0.4f) / 0.6f);
             ember.sprite.transform.position += ember.drift * dt;
-            ember.sprite.transform.localScale = Vector3.one * Mathf.Max(1f, Mathf.Round(ember.pixels * Mathf.Lerp(1f, 0.5f, late)));
-            Color c = ember.sprite.color;
-            c.a = 1f - late;
-            ember.sprite.color = c;
+            ember.sprite.transform.localScale = Vector3.one * (ember.size * Mathf.Lerp(1f, 0.5f, late) / lookHeight);
+            ember.sprite.color = new Color(1f, 1f, 1f, 1f - late);
             embers[i] = ember;
         }
     }

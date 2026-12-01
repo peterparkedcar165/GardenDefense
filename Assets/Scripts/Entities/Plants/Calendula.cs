@@ -17,6 +17,8 @@ public class Calendula : Aura
     [Header("Golden Wisps")]
     // her wisps' look: Gloriosa's fiery wisp recoloured golden (Tommy's placeholder, goldenWisp.png)
     [SerializeField] private Sprite goldenWispSprite;
+    // her breath's flames: her old fire particle recoloured to her lantern's golds (goldenFireParticle.png, Tommy 2026-12-01)
+    [SerializeField] private Sprite goldenFlameSprite;
 
     [Header("The Blow")]
     // her attack clip (calendula_attack_blow, Tommy's 17 frames at 130 ms) and the frame she blows on (frame 11, counted
@@ -477,7 +479,7 @@ public class Calendula : Aura
             Vector2 fromHand = (Vector2)target.transform.position - (Vector2)hand;
             if (fromHand.sqrMagnitude > 0.0001f) handAim = fromHand.normalized;
         }
-        CalendulaBreath.Blow(this, hand, handAim, cone, attackRange, FlameTime, breathTime, CData, MainRenderer);
+        CalendulaBreath.Blow(this, goldenFlameSprite, hand, handAim, cone, attackRange, FlameTime, breathTime, CData, MainRenderer);
         StartCoroutine(SweepAttackDamage(attackDamage, damageType, elementalType, aim, cone));
     }
 
