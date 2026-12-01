@@ -13,11 +13,11 @@ MonoBehaviour:
   m_Name: BegoniaData
   m_EditorClassIdentifier: Assembly-CSharp::BegoniaData
   plantPrefab: {fileID: -3248773622810050089, guid: 63eb5dc8f809acf4a84718b08a9a7eea, type: 3}
-  icon: {fileID: 21300000, guid: adc730a06fd32d1449e86eb5219c00bf, type: 3}
+  icon: {fileID: 21300000, guid: 5bb5be50a9d347c7a97166c28d9d70f3, type: 3}
   attackStyle: 3
   skillIcon: {fileID: 0}
   plantName: Begonia
-  displayName: Begonia
+  displayName: Lady Begonia
   role: 2
   elementalType: 1
   damageType: 0
