@@ -4771,9 +4771,18 @@ MonoBehaviour:
     expCurveVersion: 0
     flowerPotLevel: 0
     waterPotLevel: 0
+    ownedPotLooks: []
+    flowerPotLook: 
+    waterPotLook: 
+    gardenHealthSteps: 0
+    pickaxeTier: 0
     seenTutorials: []
     seenInsects: []
     seenPlants: []
+    discoveriesSeen: []
+    discoveriesVersion: 0
+    discovered: []
+    insectFirstLevels: []
     seenGrowthPlants: []
     seenPlantsVersion: 0
     skillPurchases: []
