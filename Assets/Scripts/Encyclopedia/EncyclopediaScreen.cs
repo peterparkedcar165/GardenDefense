@@ -1372,11 +1372,16 @@ public class EncyclopediaScreen : MonoBehaviour
             RectTransform element = Chip(row, panel);
             Icon(element, "Element", ElementSprite(e.element), 30f, 30f);
             Text(element, e.element, 20f, Hex(Txt(e.element)), sh);
-            // its damage type, which shows Physical Damage's or Magic Damage's tooltip when hovered (GlossTip)
+            // its damage type, which shows Physical Damage's or Magic Damage's tooltip when hovered (GlossTip); a harmless
+            // plant's (Begonia's) shows Harmless in grey, with no tooltip (Tommy, 2026-12-01)
             RectTransform damageChip = Chip(row, panel);
-            bool physical = e.damage == "Physical";
-            Text(damageChip, physical ? "<color=#A0522D>Physical</color>" : "<color=#FFB6C1>Magic</color>", 20f, Cream, sh);
-            GlossTip(damageChip, physical ? "Physical Damage" : "Magic Damage");
+            if (e.damage == "Harmless") Text(damageChip, "<color=" + PlantData.HarmlessColor + ">Harmless</color>", 20f, Cream, sh);
+            else
+            {
+                bool physical = e.damage == "Physical";
+                Text(damageChip, physical ? "<color=#A0522D>Physical</color>" : "<color=#FFB6C1>Magic</color>", 20f, Cream, sh);
+                GlossTip(damageChip, physical ? "Physical Damage" : "Magic Damage");
+            }
             // its plant tag (Shooter, Lobber, Melee, Aura): its meaning when hovered, its page when clicked (TagTip)
             EncyTag plantTag = plantData.TryGetValue(e.id, out PlantData tagged)
                 ? data.tags.Find(x => x.id == EncyclopediaFill.PlantTagId(tagged.attackStyle)) : null;

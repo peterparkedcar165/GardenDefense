@@ -127,7 +127,7 @@ public static class EncyclopediaFill
         plant.element = data.elementalType.ToString();
         if (!string.IsNullOrEmpty(data.displayName)) plant.name = data.displayName;
         plant.sun = data.sunCost.ToString(CultureInfo.InvariantCulture);
-        plant.damage = data.damageType.ToString();
+        plant.damage = data.ShownDamageType;
         PlantBaseStats stats = data.plantPrefab != null ? data.plantPrefab.GetBaseStats() : default;
         plant.stats = new List<EncyStat>
         {

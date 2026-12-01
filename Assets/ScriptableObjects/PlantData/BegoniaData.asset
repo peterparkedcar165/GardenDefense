@@ -21,6 +21,7 @@ MonoBehaviour:
   role: 2
   elementalType: 1
   damageType: 0
+  harmless: 1
   sunCost: 250
   placementLimit: 1
   tauntValue: 3
@@ -31,7 +32,7 @@ MonoBehaviour:
   skillTree: {fileID: 11400000, guid: 8a63d697ba7244889dd75e2cf5974b0b, type: 2}
   fertilizerPossibleStats: 22000000
   baseMaxHealth: 300
-  baseAttackDamage: 24
+  baseAttackDamage: 0
   baseMagicPower: 0
   baseAttackSpeed: 0.3
   baseAttackRange: 3

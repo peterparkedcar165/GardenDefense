@@ -1173,7 +1173,7 @@ public class LoadoutSelectionUI : MonoBehaviour
         if (tooltipElementalBonus != null)
             tooltipElementalBonus.text = prefab != null ? prefab.GetElementDescription() : "";
         if (tooltipDamageType != null)
-            tooltipDamageType.text = ColoredDamage(data.damageType);
+            tooltipDamageType.text = data.harmless ? $"<color={PlantData.HarmlessColor}>Harmless</color>" : ColoredDamage(data.damageType);
         if (tooltipStats != null && data.plantPrefab != null)
         {
             PlantBaseStats s = data.plantPrefab.GetBaseStats();

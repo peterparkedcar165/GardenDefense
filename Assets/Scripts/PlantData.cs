@@ -39,6 +39,10 @@ public class PlantData : ScriptableObject
     public PlantRole role;
     public ElementalType elementalType;
     public DamageType damageType;
+    // players see a harmless plant's damage type as Harmless, in grey (Tommy, 2026-12-01: Begonia, who deals no attack
+    // damage); its damageType above still decides everything in play
+    [Tooltip("players see this plant's damage type as Harmless, in grey; its damage type above still decides everything in play")]
+    public bool harmless;
     public int sunCost;
     // max number of this plant that can be alive on the field at once. 0 = unlimited
     public int placementLimit = 0;
@@ -236,6 +240,12 @@ public class PlantData : ScriptableObject
         Color32 c = ElementPanelColor(t);
         return new Color32((byte)(c.r * 38 / 100), (byte)(c.g * 38 / 100), (byte)(c.b * 38 / 100), 0xFF);
     }
+
+    // the grey a harmless plant's damage type shows in (the shade is Claude's, proposal)
+    public const string HarmlessColor = "#A9A9A9";
+
+    // the damage type players see on this plant's cards and pages: Harmless, or its own (Physical, Magic)
+    public string ShownDamageType => harmless ? "Harmless" : damageType.ToString();
 
     public static string DamageTypeLabel(DamageType t) => t switch
     {

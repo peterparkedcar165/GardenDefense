@@ -86,7 +86,7 @@ public class PlantsPanelUI : MonoBehaviour
         Plant prefab = data.plantPrefab;
         if (detailName)                    detailName.text                    = $"<color={ElementalColor(data.elementalType)}>{data.displayName}</color>";
         if (detailSunCost)                 detailSunCost.text                 = $"<color=yellow>{data.sunCost} Sun</color>";
-        if (detailDamageType)              detailDamageType.text              = ColoredDamage(data.damageType);
+        if (detailDamageType)              detailDamageType.text              = data.harmless ? $"<color={PlantData.HarmlessColor}>Harmless</color>" : ColoredDamage(data.damageType);
         if (detailElementalType)           detailElementalType.text           = $"Elemental Type: {ColoredElemental(data.elementalType)}";
         if (detailElementalTypeDescription) detailElementalTypeDescription.text = prefab != null ? prefab.GetElementDescription() : "";
         // the in-game texts with a just placed plant's numbers, every path at level 0 (Tommy, 2026-11-24)
