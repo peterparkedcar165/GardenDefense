@@ -31,10 +31,11 @@ public abstract class ElementalDebuff : StatusEffect
         SpawnIcon();
         OnPrimerApply();
 
-        // once the level 2 tutorial has been seen, TryShow would only turn it down a second later
+        // level 2's tutorial on primers and reactions, about the icon this primer leaves, so only while it stays (one
+        // that reacted at once is already gone, icon and all)
         if (ProceduralLevel.CurrentConfig != null && ProceduralLevel.CurrentConfig.levelNumber == 2 && target != null
-            && !(TutorialManager.instance != null && TutorialManager.instance.HasSeen(TutorialIds.Level2Primers)))
-            target.StartCoroutine(DelayedPrimerTutorial());
+            && target.activeEffects.Contains(this))
+            ShowPrimerTutorial();
 
         // Waterlily's first Water primer: her own primer tutorial (Tommy, Level3WaterPrimer)
         if (this is WaterPrimer && source is Plant plant && plant.data != null && plant.data.plantName == "Waterlily"
@@ -42,8 +43,8 @@ public abstract class ElementalDebuff : StatusEffect
             target.StartCoroutine(DelayedWaterPrimerTutorial());
     }
 
-    // 1 second after the primer lands, like the level 2 one, and only when no other tutorial is up
-    // (a later primer tries again)
+    // 1 second after the primer lands, and only when no other tutorial is up (a later primer tries
+    // again)
     private System.Collections.IEnumerator DelayedWaterPrimerTutorial()
     {
         yield return new UnityEngine.WaitForSeconds(1f);
@@ -53,17 +54,16 @@ public abstract class ElementalDebuff : StatusEffect
             GameManager.instance.SetPause(true);
     }
 
-    // fires 1 second after the primer actually lands rather than instantly, so the player sees
-    // the primer icon appear on the insect first before the tutorial popup covers the screen
-    private System.Collections.IEnumerator DelayedPrimerTutorial()
+    // the moment the primer lands, its icon already up (Tommy, 2026-11-30: "begin the very moment an insect obtains a
+    // primer, rather than waiting a delay"; it came 1 second later), game paused. not over another tutorial: a later
+    // primer tries again
+    private static void ShowPrimerTutorial()
     {
-        yield return new UnityEngine.WaitForSeconds(1f);
-        if (TutorialManager.instance != null
-            && TutorialManager.instance.TryShow(TutorialIds.Level2Primers, TutorialContent.Level2Primers,
-                TutorialSpeaker.AcornKnight, () => GameManager.instance.SetPause(false)))
-        {
-            GameManager.instance.SetPause(true);
-        }
+        TutorialManager tutorials = TutorialManager.instance;
+        if (tutorials == null || tutorials.HasSeen(TutorialIds.Level2Primers) || tutorials.IsAnyTutorialActive) return;
+        if (tutorials.TryShow(TutorialIds.Level2Primers, TutorialContent.Level2Primers, TutorialSpeaker.AcornKnight,
+                () => GameManager.instance?.SetPause(false)))
+            GameManager.instance?.SetPause(true);
     }
 
     public sealed override void OnExpire()
