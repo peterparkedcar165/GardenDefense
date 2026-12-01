@@ -625,6 +625,7 @@
     <Compile Include="Assets\Scripts\Fertilizer\CleanGardenFertilizerData.cs" />
     <Compile Include="Assets\Scripts\Environment\ScallopSandTile.cs" />
     <Compile Include="Assets\Scripts\Environment\CloudShadows.cs" />
+    <Compile Include="Assets\Scripts\Entities\Plants\CalendulaBreath.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\FruitFly.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\ElementalEffects\ElementalDebuff.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\InCombatEffect.cs" />
