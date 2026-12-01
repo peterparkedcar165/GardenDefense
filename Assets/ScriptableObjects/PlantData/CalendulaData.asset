@@ -117,7 +117,7 @@ MonoBehaviour:
   baseConeAngle: 30
   blowFlameTime: 0.7
   chargeSparksPerSecond: 28
-  chargeSparkTime: 0.35
+  chargeSparkTime: 0.2
   chargeSparkPixels: 2
   breathFlamesPerSecond: 160
   breathFlamePixels: 4

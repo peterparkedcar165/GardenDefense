@@ -13,9 +13,11 @@ public class CalendulaData : PlantData
     [Tooltip("sparks a second that fly from her lantern to her hand while she gathers the flame")]
     public float chargeSparksPerSecond = 28f;
     [Tooltip("seconds a spark takes from the lantern to her hand")]
-    public float chargeSparkTime = 0.35f;
+    public float chargeSparkTime = 0.2f;
     [Tooltip("a charge spark's size in art pixels; about a third of them are one pixel bigger")]
     public float chargeSparkPixels = 2f;
+    [Tooltip("the height in world units the flame on her hand grows to once every spark has landed in it")]
+    public float handFlameSize = 0.25f;
 
     [Header("Attack: the breath of fire")]
     [Tooltip("flames a second that leave her hand while she blows")]
