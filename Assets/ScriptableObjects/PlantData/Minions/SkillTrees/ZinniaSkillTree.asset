@@ -23,7 +23,7 @@ MonoBehaviour:
       - statType: 60
         valuePerRank: 4
       unlockId:
-    ranksToUnlockNext: 1
+    ranksToUnlockNext: 5
   - nodes:
     - id: node2_path1adder
       nodeName: Ember Insight
@@ -45,7 +45,7 @@ MonoBehaviour:
       - statType: 32
         valuePerRank: 5
       unlockId:
-    ranksToUnlockNext: 1
+    ranksToUnlockNext: 5
   - nodes:
     - id: node4_path2adder
       nodeName: Warmth Insight
@@ -77,17 +77,6 @@ MonoBehaviour:
       unlockId:
     ranksToUnlockNext: 1
   - nodes:
-    - id: node6_skillcooldown
-      nodeName: Rising Heat
-      description: Reduce <color=green><b>Skill Cooldown</b></color> by <color=green><b>2</b></color> seconds per level.
-      maxRank: 5
-      costPerRank: 1
-      effects:
-      - statType: 66
-        valuePerRank: 2
-      unlockId:
-    ranksToUnlockNext: 1
-  - nodes:
     - id: node7_instantskill
       nodeName: Spontaneous Combustion
       description: Automatically unlocks Skill.
@@ -96,6 +85,17 @@ MonoBehaviour:
       effects: []
       unlockId: zinnia_instant_skill
     ranksToUnlockNext: 1
+  - nodes:
+    - id: node6_skillcooldown
+      nodeName: Rising Heat
+      description: Reduce <color=green><b>Skill Cooldown</b></color> by <color=green><b>5</b></color> seconds per level.
+      maxRank: 5
+      costPerRank: 1
+      effects:
+      - statType: 66
+        valuePerRank: 5
+      unlockId:
+    ranksToUnlockNext: 5
   - nodes:
     - id: node8_path3adder
       nodeName: Solar Insight

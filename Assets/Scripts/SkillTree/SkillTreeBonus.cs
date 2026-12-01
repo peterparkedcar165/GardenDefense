@@ -67,7 +67,11 @@ public static class SkillTreeBonus
             case StatType.ProjectileSpeedFlat:
             case StatType.HealAmountFlat:
             case StatType.Path1LevelAdder:
+            case StatType.DrainHealShareFlat:
+            case StatType.GrassResistanceShredFlat:
                 return 1;
+            case StatType.SoakDurationFlat:
+            case StatType.GoldenSapCapFlat:
             case StatType.Path2LevelAdder:
             case StatType.PassiveCooldownFlat:
             case StatType.PassiveDurationMultiplier:
@@ -150,6 +154,10 @@ public static class SkillTreeBonus
             case StatType.SkillChargeRate: return Pct(v) + " Skill Charge Rate";
             case StatType.MagicPower: return Num(v) + " Magic Power";
             case StatType.HealingBonus: return Pct(v) + " Heals & Shields Bonus";
+            case StatType.SoakDurationFlat: return Num(v, "s") + " Soaked Duration";
+            case StatType.DrainHealShareFlat: return Pct(v) + " Attack to Healing Ratio";
+            case StatType.GoldenSapCapFlat: return Num(v) + " Base Golden Sap";
+            case StatType.GrassResistanceShredFlat: return Pct(v) + " Mist Grass Resistance Reduction";
             default: return null;
         }
     }

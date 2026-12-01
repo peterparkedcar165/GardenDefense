@@ -272,6 +272,24 @@ public class SaveManager : MonoBehaviour
         RepairFlowerPotFromLevel();
         MigrateSeenPlants(fromFile);
         MigrateDiscoveries(fromFile);
+        RefundBrokenSkillTrees();
+    }
+
+    // a plant whose bought Plant Growth nodes no longer follow its tree's order gets its whole tree back, as Reset does
+    // (Claude's suggestion, proposal, for Tommy's 2026-12-01 changes: steps 6 and 7 swapped, the insights only after a
+    // maxed node), and the save is written
+    private void RefundBrokenSkillTrees()
+    {
+        if (plantRegistry == null || plantRegistry.plants == null) return;
+        bool refunded = false;
+        foreach (PlantData data in plantRegistry.plants)
+        {
+            if (data == null || data.skillTree == null || SkillTreeManager.FollowsOrder(data.plantName, data.skillTree)) continue;
+            ResetSkillTree(data.plantName, data.skillTree);
+            Debug.Log($"[Plant Growth] {data.plantName}'s nodes no longer followed its tree's order, its points were refunded");
+            refunded = true;
+        }
+        if (refunded) Save();
     }
 
     // legacy curve constants, kept only for MigrateExpCurve below - the live curve is now

@@ -26,8 +26,10 @@ public class Waterlily : Shooter
 
     private float SplashDamageRatio => WLData?.splashDamageRatio ?? 0.35f;
 
-    // soaked duration, split into base and magic power parts for the description brackets
-    private float SoakDurationBase => (WLData?.baseSoakDuration ?? 4f) + (WLData?.path2SoakDurationPerLevel ?? 0.5f) * effectivePath2Level;
+    // soaked duration, split into base and magic power parts for the description brackets. soakDurationAdder is Plant
+    // Growth's Deepening Chill, seconds on top (Tommy, 2026-12-01; PlantStatApplier.SoakDurationFlat)
+    public float soakDurationAdder;
+    private float SoakDurationBase => (WLData?.baseSoakDuration ?? 4f) + (WLData?.path2SoakDurationPerLevel ?? 0.5f) * effectivePath2Level + soakDurationAdder;
     private float SoakDurationMP   => (WLData?.soakDurationMP ?? 1f) * magicPower / 100f;
     public float SoakDuration      => SoakDurationBase + SoakDurationMP;
 

@@ -16,14 +16,14 @@ MonoBehaviour:
   - nodes:
     - id: node1_attackrange
       nodeName: Reaching Roots
-      description: Increase <color=green><b>Attack Range</b></color> by <color=green><b>0.3</b></color> per level.
+      description: Increase <color=green><b>Attack Range</b></color> by <color=green><b>0.2</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
       - statType: 68
-        valuePerRank: 0.3
+        valuePerRank: 0.2
       unlockId:
-    ranksToUnlockNext: 1
+    ranksToUnlockNext: 5
   - nodes:
     - id: node2_path1adder
       nodeName: Attack Insight
@@ -38,14 +38,14 @@ MonoBehaviour:
   - nodes:
     - id: node3_slowcap
       nodeName: Deepening Chill
-      description: Increase <color=#4FC3F7><b>Soaked</b></color> stack cap by <color=green><b>1</b></color> per level.
+      description: Increase <color=#4FC3F7><b>Soaked</b></color> duration by <color=green><b>1</b></color> second per level.
       maxRank: 5
       costPerRank: 1
       effects:
-      - statType: 69
+      - statType: 80
         valuePerRank: 1
       unlockId:
-    ranksToUnlockNext: 1
+    ranksToUnlockNext: 5
   - nodes:
     - id: node4_path2adder
       nodeName: Passive Insight
@@ -76,17 +76,6 @@ MonoBehaviour:
       modifiesSkill: 1
     ranksToUnlockNext: 1
   - nodes:
-    - id: node6_skillcooldown
-      nodeName: Quick Bloom
-      description: Reduce <color=green><b>Skill Cooldown</b></color> by <color=green><b>2</b></color> seconds per level.
-      maxRank: 5
-      costPerRank: 1
-      effects:
-      - statType: 66
-        valuePerRank: 2
-      unlockId:
-    ranksToUnlockNext: 1
-  - nodes:
     - id: node7_instantskill
       nodeName: Ready to Bloom
       description: Automatically unlocks Skill.
@@ -95,6 +84,17 @@ MonoBehaviour:
       effects: []
       unlockId: waterlily_instant_skill
     ranksToUnlockNext: 1
+  - nodes:
+    - id: node6_skillcooldown
+      nodeName: Quick Bloom
+      description: Reduce <color=green><b>Skill Cooldown</b></color> by <color=green><b>5</b></color> seconds per level.
+      maxRank: 5
+      costPerRank: 1
+      effects:
+      - statType: 66
+        valuePerRank: 5
+      unlockId:
+    ranksToUnlockNext: 5
   - nodes:
     - id: node8_path3adder
       nodeName: Skill Insight

@@ -92,17 +92,47 @@ public static class SkillTreeSession
     }
 
     // only ever un-does a staged (not yet confirmed) pick - a confirmed purchase is permanent
-    // short of a full tree reset, by design
-    public static bool TryUnstage(string plantName, string nodeId)
+    // short of a full tree reset, by design. picks staged after it that needed it go too (DropBrokenPicks)
+    public static bool TryUnstage(string plantName, string nodeId, SkillTreeData tree = null)
     {
         for (int i = 0; i < pending.Count; i++)
         {
             if (pending[i].plantName != plantName || pending[i].nodeId != nodeId) continue;
             pending.RemoveAt(i);
+            DropBrokenPicks(plantName, tree);
             SkillTreeUI.instance?.RefreshAll();
             return true;
         }
         return false;
+    }
+
+    // a pick whose step is no longer open (an insight needs the node before it maxed, Tommy 2026-12-01, so taking a level
+    // back can close it) is dropped, again and again until every staged pick left stands, so Confirm never saves a tree
+    // out of order
+    private static void DropBrokenPicks(string plantName, SkillTreeData tree)
+    {
+        if (tree == null) return;
+        bool dropped = true;
+        while (dropped)
+        {
+            dropped = false;
+            for (int i = pending.Count - 1; i >= 0; i--)
+            {
+                if (pending[i].plantName != plantName) continue;
+                int step = StepOf(tree, pending[i].nodeId);
+                if (step < 0 || IsStepUnlockedDisplay(tree, plantName, step)) continue;
+                pending.RemoveAt(i);
+                dropped = true;
+            }
+        }
+    }
+
+    private static int StepOf(SkillTreeData tree, string nodeId)
+    {
+        for (int s = 0; s < tree.steps.Count; s++)
+            foreach (SkillTreeNode node in tree.steps[s].nodes)
+                if (node.id == nodeId) return s;
+        return -1;
     }
 
     // the Undo button (Tommy, 2026-11-24): drops the newest staged pick, one per press. nothing picked

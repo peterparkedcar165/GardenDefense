@@ -15,15 +15,15 @@ MonoBehaviour:
   steps:
   - nodes:
     - id: node1_attackdamage
-      nodeName: Reaching Vines
-      description: Increase <color=#FFB6C1><b>Magic Power</b></color> by <color=green><b>10</b></color> per level.
+      nodeName: Softening Mist
+      description: Increase <color=#4FC3F7><b>Mist</b></color>'s <color=green><b>Grass Resistance</b></color> reduction by <color=green><b>2%</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
-      - statType: 32
-        valuePerRank: 10
+      - statType: 83
+        valuePerRank: 0.02
       unlockId:
-    ranksToUnlockNext: 1
+    ranksToUnlockNext: 5
   - nodes:
     - id: node2_path1adder
       nodeName: Growth Insight
@@ -37,7 +37,7 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node3_attackrange
-      nodeName: Flowing Roots
+      nodeName: Reaching Mist
       description: Increase <color=green><b>Attack Range</b></color> by <color=green><b>0.1</b></color> per level.
       maxRank: 5
       costPerRank: 1
@@ -45,7 +45,7 @@ MonoBehaviour:
       - statType: 68
         valuePerRank: 0.1
       unlockId:
-    ranksToUnlockNext: 1
+    ranksToUnlockNext: 5
   - nodes:
     - id: node4_path2adder
       nodeName: Bloom Insight
@@ -76,6 +76,15 @@ MonoBehaviour:
       modifiesSkill: 1
     ranksToUnlockNext: 1
   - nodes:
+    - id: node7_instantskill
+      nodeName: Ready to Bloom
+      description: Automatically unlocks Skill.
+      maxRank: 1
+      costPerRank: 2
+      effects: []
+      unlockId: begonia_instant_skill
+    ranksToUnlockNext: 1
+  - nodes:
     - id: node6_skillcooldown
       nodeName: Quick Bloom
       description: Reduce <color=green><b>Skill Cooldown</b></color> by <color=green><b>5</b></color> seconds per level.
@@ -85,16 +94,7 @@ MonoBehaviour:
       - statType: 66
         valuePerRank: 5
       unlockId:
-    ranksToUnlockNext: 1
-  - nodes:
-    - id: node7_instantskill
-      nodeName: Ready to Bloom
-      description: Automatically unlocks Skill.
-      maxRank: 1
-      costPerRank: 2
-      effects: []
-      unlockId: begonia_instant_skill
-    ranksToUnlockNext: 1
+    ranksToUnlockNext: 5
   - nodes:
     - id: node8_path3adder
       nodeName: Blossom Insight

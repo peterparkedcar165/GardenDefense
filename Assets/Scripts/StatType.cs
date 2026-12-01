@@ -129,5 +129,13 @@ public enum StatType
     RareItemDropRate,
     // Entity.visibilityAdder: the share of an insect's range a plant can be seen in (Tommy,
     // 2026-11-23), e.g. -0.25 = seen 25% less far. appended to keep every ordinal above stable
-    Visibility
+    Visibility,
+    // plant specific Plant Growth stats (Tommy, 2026-12-01, round 1), each feeding one adder on its
+    // plant: Waterlily's Soaked duration in seconds, Rhodiola's attack to healing ratio (her drain's
+    // share of the damage, 0.1 = 10 points) and her base Golden Sap, and Begonia's Grass Resistance
+    // reduction (0.02 = 2 points). appended to keep every ordinal above stable
+    SoakDurationFlat,
+    DrainHealShareFlat,
+    GoldenSapCapFlat,
+    GrassResistanceShredFlat
 }

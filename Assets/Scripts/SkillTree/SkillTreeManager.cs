@@ -19,6 +19,22 @@ public static class SkillTreeManager
         return total >= previous.ranksToUnlockNext;
     }
 
+    // true when every step with a bought node is open by the tree's rules. a save from before a tree changed can break
+    // them (Tommy, 2026-12-01: steps 6 and 7 swapped, the insights only after the node before them is maxed); such a
+    // plant gets its tree refunded on load (SaveManager.RefundBrokenSkillTrees)
+    public static bool FollowsOrder(string plantName, SkillTreeData tree)
+    {
+        if (tree == null) return true;
+        for (int i = 0; i < tree.steps.Count; i++)
+        {
+            bool bought = false;
+            foreach (SkillTreeNode node in tree.steps[i].nodes)
+                if (GetRank(plantName, node.id) > 0) bought = true;
+            if (bought && !IsStepUnlocked(tree, plantName, i)) return false;
+        }
+        return true;
+    }
+
     // a fork node is locked forever once its rival has any ranks
     public static bool IsExclusiveLocked(SkillTreeStep step, string plantName, SkillTreeNode node)
     {

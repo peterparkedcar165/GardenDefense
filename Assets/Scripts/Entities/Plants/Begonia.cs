@@ -23,8 +23,11 @@ public class Begonia : Aura
     private const float FlowerEffectRefreshDuration = 0.35f;
 
     private float WaterCooldownReduction => (BData?.baseWaterCooldownReduction ?? 2f) + (BData?.path1CooldownReductionPerLevel ?? 0.6f) * effectivePath1Level;
-    // base kit: insects in her flowers lose grass resistance, growing with her attack path
-    private float GrassResistanceShredAmount => (BData?.baseGrassResistanceShred ?? 0.12f) + (BData?.path1GrassResistanceShredPerLevel ?? 0.04f) * effectivePath1Level;
+    // base kit: insects in her flowers lose grass resistance, growing with her attack path. grassResistanceShredAdder is
+    // Plant Growth's Softening Mist, 0.02 a level (Tommy, 2026-12-01, who calls her flowers her mist;
+    // PlantStatApplier.GrassResistanceShredFlat)
+    public float grassResistanceShredAdder;
+    private float GrassResistanceShredAmount => (BData?.baseGrassResistanceShred ?? 0.12f) + (BData?.path1GrassResistanceShredPerLevel ?? 0.04f) * effectivePath1Level + grassResistanceShredAdder;
     // her Water primer lasts the insect's usual primer duration plus this, growing with her attack path
     private float WaterPrimerDurationBonus => (BData?.path1WaterPrimerDurationPerLevel ?? 1f) * effectivePath1Level;
 

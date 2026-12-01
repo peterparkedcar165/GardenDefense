@@ -94,6 +94,10 @@ public static class PlantStatApplier
             case StatType.MulchDropRate:                      plant.mulchDropRate                += value; break;
             case StatType.RareItemDropRate:                   plant.rareItemDropRate             += value; break;
             case StatType.Visibility:                         plant.visibilityAdder              += value; break;
+            case StatType.SoakDurationFlat:                   if (plant is Waterlily soaker) soaker.soakDurationAdder += value; break;
+            case StatType.DrainHealShareFlat:                 if (plant is Rhodiola drainer) drainer.drainHealShareAdder += value; break;
+            case StatType.GoldenSapCapFlat:                   if (plant is Rhodiola keeper) keeper.goldenSapCapAdder += value; break;
+            case StatType.GrassResistanceShredFlat:           if (plant is Begonia shredder) shredder.grassResistanceShredAdder += value; break;
         }
     }
 }

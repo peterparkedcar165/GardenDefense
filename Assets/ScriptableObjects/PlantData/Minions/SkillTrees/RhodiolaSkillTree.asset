@@ -15,15 +15,15 @@ MonoBehaviour:
   steps:
   - nodes:
     - id: node1_attackrange
-      nodeName: Deep Roots
-      description: Increase <color=green><b>Grass Damage</b></color> by <color=green><b>5%</b></color> per level.
+      nodeName: Enhanced Absorption
+      description: Increase <color=green><b>Attack to Healing ratio</b></color> by <color=green><b>10%</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
-      - statType: 6
-        valuePerRank: 0.05
+      - statType: 81
+        valuePerRank: 0.1
       unlockId:
-    ranksToUnlockNext: 1
+    ranksToUnlockNext: 5
   - nodes:
     - id: node2_path1adder
       nodeName: Verdant Insight
@@ -37,15 +37,15 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node3_attackdamage
-      nodeName: Restorative Touch
-      description: Increase <color=green><b>Attack Damage</b></color> by <color=green><b>2</b></color> per level.
+      nodeName: Golden Storage
+      description: Increase <color=#FFD700><b>Base Golden Sap</b></color> by <color=green><b>20</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
-      - statType: 60
-        valuePerRank: 2
+      - statType: 82
+        valuePerRank: 20
       unlockId:
-    ranksToUnlockNext: 1
+    ranksToUnlockNext: 5
   - nodes:
     - id: node4_path2adder
       nodeName: Symbiotic Insight
@@ -76,17 +76,6 @@ MonoBehaviour:
       bonusIn: 1
     ranksToUnlockNext: 1
   - nodes:
-    - id: node6_skillcooldown
-      nodeName: Quick Bloom
-      description: Reduce <color=green><b>Skill Cooldown</b></color> by <color=green><b>4</b></color> seconds per level.
-      maxRank: 5
-      costPerRank: 1
-      effects:
-      - statType: 66
-        valuePerRank: 4
-      unlockId:
-    ranksToUnlockNext: 1
-  - nodes:
     - id: node7_instantskill
       nodeName: Ready to Bloom
       description: Automatically unlocks Skill.
@@ -95,6 +84,17 @@ MonoBehaviour:
       effects: []
       unlockId: rhodiola_instant_skill
     ranksToUnlockNext: 1
+  - nodes:
+    - id: node6_skillcooldown
+      nodeName: Quick Bloom
+      description: Reduce <color=green><b>Skill Cooldown</b></color> by <color=green><b>5</b></color> seconds per level.
+      maxRank: 5
+      costPerRank: 1
+      effects:
+      - statType: 66
+        valuePerRank: 5
+      unlockId:
+    ranksToUnlockNext: 5
   - nodes:
     - id: node8_path3adder
       nodeName: Renewal Insight

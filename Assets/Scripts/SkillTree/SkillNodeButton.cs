@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
+using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
 
@@ -81,7 +82,7 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
         }
         else if (eventData.button == PointerEventData.InputButton.Right)
         {
-            if (!SkillTreeSession.TryUnstage(plantName, node.id)) return;
+            if (!SkillTreeSession.TryUnstage(plantName, node.id, tree)) return;
         }
         else return;
 
@@ -282,6 +283,7 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
             case StatType.MaxHealth:
             case StatType.HealingBonus:
             case StatType.HealAmountFlat:
+            case StatType.DrainHealShareFlat:
                 return kit.health;
             case StatType.SunCostReduction:
                 tint = look.normal.sun;
@@ -345,11 +347,30 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
             sb.AppendLine(locked ? $"<color=#B4B4B4>{StripRichText(node.description)}</color>" : node.description);
             sb.AppendLine();
         }
+        // what it takes (Tommy, 2026-12-01): [REQUIRED], then what the node costs, then what the step before it needs, in
+        // points, by that node's name (a choice step's two names joined with or; Claude's reading, proposal); the first
+        // step has only its cost. a number is green when it's there and red when it isn't, as the cost was
         bool canAfford = SkillTreeSession.DisplaySkillPoints(plantName) >= node.costPerRank;
-        string cost = canAfford ? $"<color=#5ED45E><b>{node.costPerRank}</b></color>" : $"<color=#FF7A66>{node.costPerRank}</color>";
-        sb.AppendLine($"[COST]: {cost} point{(node.costPerRank == 1 ? "" : "s")}.");
+        sb.AppendLine("[REQUIRED]:");
+        sb.Append('-').Append(PointsText(node.costPerRank, canAfford));
+        if (stepIndex > 0)
+        {
+            SkillTreeStep previous = tree.steps[stepIndex - 1];
+            int pointsBefore = previous.ranksToUnlockNext * (previous.nodes.Count > 0 ? previous.nodes[0].costPerRank : 1);
+            bool open = SkillTreeSession.IsStepUnlockedDisplay(tree, plantName, stepIndex);
+            List<string> names = new List<string>();
+            foreach (SkillTreeNode before in previous.nodes) names.Add(StripRichText(before.nodeName));
+            sb.Append("\n-").Append(PointsText(pointsBefore, open)).Append(" in ").Append(string.Join(" or ", names));
+        }
 
         ui?.ShowTooltip(title, sb.ToString().TrimEnd(), plant.elementalType);
+    }
+
+    // a count of points, its number green and bold when it's there, red when it isn't
+    private static string PointsText(int points, bool there)
+    {
+        string number = there ? $"<color=#5ED45E><b>{points}</b></color>" : $"<color=#FF7A66>{points}</color>";
+        return $"{number} point{(points == 1 ? "" : "s")}";
     }
 
     public void OnPointerEnter(PointerEventData eventData)

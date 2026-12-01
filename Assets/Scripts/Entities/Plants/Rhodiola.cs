@@ -68,8 +68,10 @@ public class Rhodiola : Shooter
     public float MaxLevelGrassDamage => RData?.maxLevelGrassDamage ?? 0.35f;
 
     // ---------- attack: drain ----------
-    // her drain heals her for this share of the damage the hit really dealt
-    public float DrainHealShare => RData?.drainHealShare ?? 0.5f;
+    // her drain heals her for this share of the damage the hit really dealt; drainHealShareAdder is Plant Growth's
+    // Enhanced Absorption, 0.1 a level (Tommy, 2026-12-01; PlantStatApplier.DrainHealShareFlat)
+    public float drainHealShareAdder;
+    public float DrainHealShare => (RData?.drainHealShare ?? 0.5f) + drainHealShareAdder;
     private float DrainMoteSpeed => RData?.drainMoteSpeed ?? 3f;
     private float DrainRiseHeight => RData?.drainRiseHeight ?? 0.4f;
     private float DrainRiseTime => RData?.drainRiseTime ?? 0.25f;
@@ -77,7 +79,10 @@ public class Rhodiola : Shooter
     private float DrainMoteSpeedUpTime => RData?.drainMoteSpeedUpTime ?? 0.5f;
 
     // ---------- passive: golden sap and the channel ----------
-    public float SapCap        => (RData?.goldenSapCap ?? 200f) + (RData?.path2GoldenSapCapPerLevel ?? 20f) * effectivePath2Level;
+    // goldenSapCapAdder is Plant Growth's Golden Storage, added to her base Golden Sap (Tommy, 2026-12-01;
+    // PlantStatApplier.GoldenSapCapFlat)
+    public float goldenSapCapAdder;
+    public float SapCap        => (RData?.goldenSapCap ?? 200f) + goldenSapCapAdder + (RData?.path2GoldenSapCapPerLevel ?? 20f) * effectivePath2Level;
     public float SapConversion => (RData?.sapConversion ?? 1f) + (RData?.path2SapConversionPerLevel ?? 0.1f) * effectivePath2Level;
     public float SapToChannel  => RData?.sapToChannel ?? 0.1f;
     public float LowHealthThreshold => RData?.lowHealthThreshold ?? 0.5f;
