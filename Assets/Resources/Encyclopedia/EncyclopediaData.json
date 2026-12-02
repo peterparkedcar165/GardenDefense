@@ -1325,11 +1325,11 @@
    "desc": "A slow, tough ant that gives birth to more ants.",
    "ability": "Gives birth to <color=#8B4513><b>Worker Ants</b></color> and heals and armors the ants around her.",
    "stats": [
-    "900",
+    "2000",
     "0.3",
-    "18",
-    "18",
-    "30",
+    "32",
+    "32",
+    "40",
     "1"
    ],
    "res": []

@@ -414,7 +414,7 @@ MonoBehaviour:
       interval: 13.629
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 25
+      interval: 33.3333
       startDelay: 0
   - waveNumber: 6
     subWaves:
@@ -491,7 +491,7 @@ MonoBehaviour:
       interval: 13.0522
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 23.8667
+      interval: 31.8223
       startDelay: 0
   - waveNumber: 7
     subWaves:
@@ -584,7 +584,7 @@ MonoBehaviour:
       interval: 12.7998
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 22.7333
+      interval: 30.3111
       startDelay: 0
     - insectData: {fileID: 11400000, guid: 8738e9d508ddabb4db908fd57d379c56, type: 2}
       interval: 40
@@ -664,7 +664,7 @@ MonoBehaviour:
       interval: 13.5321
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 21.6
+      interval: 28.8
       startDelay: 0
     - insectData: {fileID: 11400000, guid: 8738e9d508ddabb4db908fd57d379c56, type: 2}
       interval: 38.53
@@ -760,7 +760,7 @@ MonoBehaviour:
       interval: 13.2552
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 20.4667
+      interval: 27.2889
       startDelay: 0
     - insectData: {fileID: 11400000, guid: 8738e9d508ddabb4db908fd57d379c56, type: 2}
       interval: 37.07
@@ -824,7 +824,7 @@ MonoBehaviour:
       interval: 13.4792
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 34.8
+      interval: 46.4
       startDelay: 0
     - insectData: {fileID: 11400000, guid: 8738e9d508ddabb4db908fd57d379c56, type: 2}
       interval: 35.6
@@ -920,7 +920,7 @@ MonoBehaviour:
       interval: 13.7865
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 18.2
+      interval: 24.2667
       startDelay: 0
     - insectData: {fileID: 11400000, guid: 8738e9d508ddabb4db908fd57d379c56, type: 2}
       interval: 34.13
@@ -1000,7 +1000,7 @@ MonoBehaviour:
       interval: 14.5493
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 17.0667
+      interval: 22.7556
       startDelay: 0
     - insectData: {fileID: 11400000, guid: 8738e9d508ddabb4db908fd57d379c56, type: 2}
       interval: 32.67
@@ -1096,7 +1096,7 @@ MonoBehaviour:
       interval: 15.8865
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 15.9333
+      interval: 21.2444
       startDelay: 0
     - insectData: {fileID: 11400000, guid: 8738e9d508ddabb4db908fd57d379c56, type: 2}
       interval: 31.2
@@ -1176,7 +1176,7 @@ MonoBehaviour:
       interval: 18.8996
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 14.8
+      interval: 19.7333
       startDelay: 0
     - insectData: {fileID: 11400000, guid: 8738e9d508ddabb4db908fd57d379c56, type: 2}
       interval: 29.73
@@ -1256,7 +1256,7 @@ MonoBehaviour:
       interval: 18.6466
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 24.6
+      interval: 32.8
       startDelay: 0
     - insectData: {fileID: 11400000, guid: 8738e9d508ddabb4db908fd57d379c56, type: 2}
       interval: 28.27
@@ -1336,7 +1336,7 @@ MonoBehaviour:
       interval: 12.657
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 12.5333
+      interval: 16.7111
       startDelay: 0
     - insectData: {fileID: 11400000, guid: 8738e9d508ddabb4db908fd57d379c56, type: 2}
       interval: 26.8
@@ -1432,7 +1432,7 @@ MonoBehaviour:
       interval: 8.2252
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 11.4
+      interval: 15.2
       startDelay: 0
     - insectData: {fileID: 11400000, guid: 8738e9d508ddabb4db908fd57d379c56, type: 2}
       interval: 25.33
@@ -1512,7 +1512,7 @@ MonoBehaviour:
       interval: 7.9031
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 10.2667
+      interval: 13.6889
       startDelay: 0
     - insectData: {fileID: 11400000, guid: 8738e9d508ddabb4db908fd57d379c56, type: 2}
       interval: 23.87
@@ -1686,7 +1686,7 @@ MonoBehaviour:
       interval: 7.4657
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 9.1333
+      interval: 12.1777
       startDelay: 0
     - insectData: {fileID: 11400000, guid: 8738e9d508ddabb4db908fd57d379c56, type: 2}
       interval: 22.4
@@ -1701,7 +1701,7 @@ MonoBehaviour:
       interval: 7.3
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 8
+      interval: 10.6667
       startDelay: 0
     - insectData: {fileID: 11400000, guid: 8738e9d508ddabb4db908fd57d379c56, type: 2}
       interval: 19.47
@@ -1827,7 +1827,7 @@ MonoBehaviour:
       interval: 7.5201
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 14.4
+      interval: 19.2
       startDelay: 0
     - insectData: {fileID: 11400000, guid: 8738e9d508ddabb4db908fd57d379c56, type: 2}
       interval: 20.93
@@ -1842,7 +1842,7 @@ MonoBehaviour:
       interval: 7.1
       startDelay: 0
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 6.9
+      interval: 9.2
       startDelay: 0
     - insectData: {fileID: 11400000, guid: 8738e9d508ddabb4db908fd57d379c56, type: 2}
       interval: 18

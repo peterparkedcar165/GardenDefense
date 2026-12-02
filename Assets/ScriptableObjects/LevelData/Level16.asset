@@ -61,8 +61,8 @@ MonoBehaviour:
     unlockWave: 3
     budgetWeight: 0.2
     startDelay: 2
-    minSpawnCount: 4
-    maxSpawnCount: 8
+    minSpawnCount: 3
+    maxSpawnCount: 6
   fertilizers:
   - {fileID: 11400000, guid: 777fd61cdf034642a3eee9bb0001921f, type: 2}
   - {fileID: 11400000, guid: e6799d422a414ef6ab0f8d8226658b3a, type: 2}

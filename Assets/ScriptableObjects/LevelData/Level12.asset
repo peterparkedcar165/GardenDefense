@@ -322,7 +322,7 @@ MonoBehaviour:
       interval: 32.4
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 20.25
+      interval: 27
       startDelay: 0
   - waveNumber: 5
     subWaves:
@@ -405,7 +405,7 @@ MonoBehaviour:
       interval: 31.1644
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 19.4778
+      interval: 25.9704
       startDelay: 0
   - waveNumber: 6
     subWaves:
@@ -488,7 +488,7 @@ MonoBehaviour:
       interval: 29.9288
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 18.7055
+      interval: 24.9407
       startDelay: 0
   - waveNumber: 7
     subWaves:
@@ -571,7 +571,7 @@ MonoBehaviour:
       interval: 28.6933
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 17.9332
+      interval: 23.9109
       startDelay: 0
   - waveNumber: 8
     subWaves:
@@ -654,7 +654,7 @@ MonoBehaviour:
       interval: 27.4577
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 17.161
+      interval: 22.8813
       startDelay: 0
   - waveNumber: 9
     subWaves:
@@ -721,7 +721,7 @@ MonoBehaviour:
       interval: 45.1008
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 28.188
+      interval: 37.584
       startDelay: 0
   - waveNumber: 10
     subWaves:
@@ -804,7 +804,7 @@ MonoBehaviour:
       interval: 23.5872
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 14.742
+      interval: 19.656
       startDelay: 0
   - waveNumber: 11
     subWaves:
@@ -887,7 +887,7 @@ MonoBehaviour:
       interval: 21.5488
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 13.468
+      interval: 17.9573
       startDelay: 0
   - waveNumber: 12
     subWaves:
@@ -970,7 +970,7 @@ MonoBehaviour:
       interval: 19.5104
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 12.194
+      interval: 16.2587
       startDelay: 0
   - waveNumber: 13
     subWaves:
@@ -1053,7 +1053,7 @@ MonoBehaviour:
       interval: 17.472
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 10.92
+      interval: 14.56
       startDelay: 0
   - waveNumber: 14
     subWaves:
@@ -1120,7 +1120,7 @@ MonoBehaviour:
       interval: 31.8816
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 19.926
+      interval: 26.568
       startDelay: 0
   - waveNumber: 15
     subWaves:
@@ -1203,7 +1203,7 @@ MonoBehaviour:
       interval: 16.2432
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 10.152
+      interval: 13.536
       startDelay: 0
   - waveNumber: 16
     subWaves:
@@ -1286,7 +1286,7 @@ MonoBehaviour:
       interval: 14.7744
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 9.234
+      interval: 12.312
       startDelay: 0
   - waveNumber: 17
     subWaves:
@@ -1369,7 +1369,7 @@ MonoBehaviour:
       interval: 13.3056
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 8.316
+      interval: 11.088
       startDelay: 0
   - waveNumber: 18
     subWaves:
@@ -1452,7 +1452,7 @@ MonoBehaviour:
       interval: 11.8368
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 7.398
+      interval: 9.864
       startDelay: 0
   - waveNumber: 19
     subWaves:
@@ -1519,7 +1519,7 @@ MonoBehaviour:
       interval: 18.6624
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 11.664
+      interval: 15.552
       startDelay: 0
   - waveNumber: 20
     subWaves:
@@ -1602,7 +1602,7 @@ MonoBehaviour:
       interval: 10.5302
       startDelay: 2
     - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
-      interval: 6.5813
+      interval: 8.7751
       startDelay: 0
   eliteWaveInterval: 0
   eliteInsects: []

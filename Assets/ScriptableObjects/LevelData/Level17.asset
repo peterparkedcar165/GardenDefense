@@ -61,8 +61,8 @@ MonoBehaviour:
     unlockWave: 3
     budgetWeight: 0.2
     startDelay: 2
-    minSpawnCount: 4
-    maxSpawnCount: 8
+    minSpawnCount: 3
+    maxSpawnCount: 6
   - data: {fileID: 11400000, guid: dcc2e67738ed22141b2d77881202ac4a, type: 2}
     unlockWave: 3
     budgetWeight: 0.38
