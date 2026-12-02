@@ -33,7 +33,7 @@
  },
  {
   "cls": "Begonia",
-  "src": "Assets/Sprites/Plants/begonia/begonia_single.png",
+  "src": "Assets/Sprites/Plants/begonia/begonia_idle.png",
   "x": 0,
   "y": 0,
   "w": 64,
