@@ -2,11 +2,9 @@ public class GroundedEffect : StatusEffect
 {
     private FlyingInsect flyingInsect;
 
-    // a ground that lands on one still running takes over without starting the fall again (Tommy, 2026-12-02: a
-    // waterlily hit on a falling flyer reset its fall). the replaced one gives no flight back as it goes, and the new
-    // one keeps the fall's speed and drift instead of zeroing them
+    // a ground that lands on one still running takes over quietly (Tommy, 2026-12-02: a waterlily hit on a falling
+    // flyer reset its fall): the replaced one gives no flight back as it goes, so the fall keeps its speed and drift
     private bool replaced;
-    private bool inherited;
 
     public GroundedEffect(Entity target, float duration, int level, Entity source) : base(target, duration, level, source)
     {
@@ -18,21 +16,16 @@ public class GroundedEffect : StatusEffect
 
     public override void OnReapply(StatusEffect previous)
     {
-        if (previous is GroundedEffect prev)
-        {
-            prev.replaced = true;
-            inherited = true;
-        }
+        if (previous is GroundedEffect prev) prev.replaced = true;
     }
 
     public override void OnApply()
     {
-        if (target is Insect i)
-        {
-            if (!inherited) i.verticalVelocity = 0f;
-            i.fallDamageSource = source;
-        }
         flyingInsect = target as FlyingInsect;
+        // the fall speed is set once, when a ground takes a flyer out of the air; a ground on an insect already
+        // falling or walking (one replacing another, a stun mid fall) leaves its fall alone (Tommy, 2026-12-02)
+        if (flyingInsect != null && flyingInsect.isFlying) flyingInsect.verticalVelocity = 0f;
+        if (target is Insect i) i.fallDamageSource = source;
         flyingInsect?.SetFlight(false);
     }
 
