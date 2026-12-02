@@ -392,6 +392,7 @@
     <Compile Include="Assets\Scripts\IAttackable.cs" />
     <Compile Include="Assets\Scripts\Environment\RandomVariantTile.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Plant.cs" />
+    <Compile Include="Assets\Scripts\Mulch\CasterMulchEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\OverTimeTicker.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\LeafRanger.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\NeriumOleander.cs" />
@@ -501,6 +502,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\HealTag.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WindshearIceEffect.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\GreedyGrowthFertilizerData.cs" />
+    <Compile Include="Assets\Scripts\Mulch\CasterMulchData.cs" />
     <Compile Include="Assets\Scripts\Mulch\HealSplashMulchEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Team.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WindshearPoisonEffect.cs" />
