@@ -580,7 +580,7 @@ public abstract class Entity : MonoBehaviour
         if (this is Insect && source is Plant dormantPlant && dormantPlant.cannotTargetInsects)
             return;
 
-        if (source.HasEffect<TauntEffect>() && System.Array.Exists(damageTag, t => t == DamageTag.Attack))
+        if (HasHalvingTaunt(source) && System.Array.Exists(damageTag, t => t == DamageTag.Attack))
             damageDealt *= 0.5f;
 
         // melee attacks roll their miss check upstream in ReceiveAttack (so the counter
@@ -1813,6 +1813,15 @@ public abstract class Entity : MonoBehaviour
         OnEffectApplied?.Invoke(effect);
         if (effect is ShieldEffect acquiredShield)
             OnShieldAcquire?.Invoke(new EntityEventData { target = this, source = acquiredShield.source, position = transform.position, amount = acquiredShield.amount });
+    }
+
+    // a taunted attacker's attacks deal half damage. Retained (IronbarkAggroEffect) is a taunt underneath, so it keeps the
+    // insect on its plant, but it doesn't weaken the attacks (Tommy, 2026-12-02)
+    private static bool HasHalvingTaunt(Entity entity)
+    {
+        foreach (StatusEffect effect in entity.activeEffects)
+            if (effect is TauntEffect && !(effect is IronbarkAggroEffect)) return true;
+        return false;
     }
 
     public bool HasEffect<T>() where T : StatusEffect
