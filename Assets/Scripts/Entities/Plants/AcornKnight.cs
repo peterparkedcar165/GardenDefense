@@ -461,19 +461,27 @@ public class AcornKnight : Aura
 
     // one sword strike, dealing damageShare of Attack Damage (the down and up strikes split it):
     // every insect in reach on that side, the target first, then the rest closest to it first,
-    // with falloff per extra insect bottoming out at SwingMinDamageMultiplier
+    // with falloff per extra insect bottoming out at SwingMinDamageMultiplier. each strike is its own attack
+    // (Echo Seed counts it), and its on hit effects are as strong as its share of Attack Damage (Tommy, 2026-12-02: the
+    // down swing's 60%, the up swing's 40%): his on hit effectiveness is scaled only while its hits land, then put back
     private void SwordStrike(Insect target, float facingSign, float damageShare)
     {
         _swordSwingTimer = SwingDuration;
         List<Insect> hits = InsectsInReach(target, facingSign);
 
-        for (int i = 0; i < hits.Count; i++)
+        float fullOnHit = onHitEffectiveness;
+        onHitEffectiveness = fullOnHit * Mathf.Max(0f, damageShare);
+        try
         {
-            Insect insect = hits[i];
-            if (insect == null || !insect.IsAlive) continue;
-            float falloff = Mathf.Max(SwingMinDamageMultiplier, 1f - ConeFalloffPerTarget * i);
-            insect.Damage(attackDamage * damageShare * falloff, damageType, elementalType, this, false, SwordHitTags);
+            for (int i = 0; i < hits.Count; i++)
+            {
+                Insect insect = hits[i];
+                if (insect == null || !insect.IsAlive) continue;
+                float falloff = Mathf.Max(SwingMinDamageMultiplier, 1f - ConeFalloffPerTarget * i);
+                insect.Damage(attackDamage * damageShare * falloff, damageType, elementalType, this, false, SwordHitTags);
+            }
         }
+        finally { onHitEffectiveness = fullOnHit; }
     }
 
     // omnidirectional: every insect in reach all around the Knight, the target first, then the
