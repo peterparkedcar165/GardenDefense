@@ -10,8 +10,9 @@ public class SunGrantFertilizerEffect : FertilizerEffect
 
     public override void Activate()
     {
-        if (typedData.sunAmount > 0)
-            GameManager.instance?.AddSun(typedData.sunAmount);
+        int sun = typedData.SunToGive;
+        if (sun > 0)
+            GameManager.instance?.AddSun(sun);
     }
 
     public override void Deactivate() {}
