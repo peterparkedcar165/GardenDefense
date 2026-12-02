@@ -1174,6 +1174,13 @@ public class LoadoutSelectionUI : MonoBehaviour
             tooltipElementalBonus.text = prefab != null ? prefab.GetElementDescription() : "";
         if (tooltipDamageType != null)
             tooltipDamageType.text = data.harmless ? $"<color={PlantData.HarmlessColor}>Harmless</color>" : ColoredDamage(data.damageType);
+        if (tooltipElementWord != null)
+            tooltipElementWord.text = ColoredElemental(data.elementalType);
+        if (tooltipElementIcon != null)
+        {
+            tooltipElementIcon.sprite = InsectShowcaseStyle.Instance.ElementIcon(data.elementalType);
+            tooltipElementIcon.gameObject.SetActive(tooltipElementIcon.sprite != null);
+        }
         if (tooltipStats != null && data.plantPrefab != null)
         {
             PlantBaseStats s = data.plantPrefab.GetBaseStats();
@@ -1230,6 +1237,7 @@ public class LoadoutSelectionUI : MonoBehaviour
                 if (column != null) column.padding = new RectOffset(edge, edge, edge, edge);
             }
             BuildNamePlate();
+            BuildTypeChips();
         }
         // the panel and its section boxes in the plant's element colour, like the level's plant info panel
         // (Tommy, 2026-11-26)
@@ -1245,6 +1253,89 @@ public class LoadoutSelectionUI : MonoBehaviour
                 box.color = panelColor;
                 SectionFrameLook.Recolor(box);
             }
+        foreach (Image chip in typeChips)
+            if (chip != null) chip.color = panelColor;
+    }
+
+    // the element and the damage type under the name (Tommy, 2026-12-02: the damage type with the element as well, on a
+    // good background): two chips side by side, each the kit's dark inset box (the section boxes' look, without their
+    // frame) tinted with the plant's element colour, the element's with its icon. the damage type's own text moves into
+    // the second chip; the element's is a copy of it, so both read alike
+    private readonly List<Image> typeChips = new List<Image>();
+    private TMP_Text tooltipElementWord;
+    private Image tooltipElementIcon;
+    private const float TypeChipIconSize = 28f;
+
+    private void BuildTypeChips()
+    {
+        if (tooltipDamageType == null || typeChips.Count > 0) return;
+        Transform column = tooltipDamageType.transform.parent;
+        if (column == null) return;
+
+        GameObject rowGO = new GameObject("TypeChips", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
+        rowGO.layer = tooltipDamageType.gameObject.layer;
+        RectTransform row = (RectTransform)rowGO.transform;
+        row.SetParent(column, false);
+        row.SetSiblingIndex(tooltipDamageType.transform.GetSiblingIndex());
+        HorizontalLayoutGroup chips = rowGO.GetComponent<HorizontalLayoutGroup>();
+        chips.spacing = 8f;
+        chips.childAlignment = TextAnchor.MiddleLeft;
+        chips.childControlWidth = chips.childControlHeight = true;
+        chips.childForceExpandWidth = chips.childForceExpandHeight = false;
+
+        RectTransform elementChip = TypeChip(row);
+        GameObject iconGO = new GameObject("ElementIcon", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+        iconGO.layer = rowGO.layer;
+        iconGO.transform.SetParent(elementChip, false);
+        tooltipElementIcon = iconGO.GetComponent<Image>();
+        tooltipElementIcon.preserveAspect = true;
+        tooltipElementIcon.raycastTarget = false;
+        LayoutElement iconSize = iconGO.GetComponent<LayoutElement>();
+        iconSize.minWidth = iconSize.preferredWidth = TypeChipIconSize;
+        iconSize.minHeight = iconSize.preferredHeight = TypeChipIconSize;
+        tooltipElementWord = Instantiate(tooltipDamageType, elementChip);
+        tooltipElementWord.name = "ElementalType";
+        ChipText(tooltipElementWord);
+
+        RectTransform damageChip = TypeChip(row);
+        tooltipDamageType.transform.SetParent(damageChip, false);
+        ChipText(tooltipDamageType);
+    }
+
+    private RectTransform TypeChip(RectTransform row)
+    {
+        InsectShowcaseStyle s = InsectShowcaseStyle.Instance;
+        GameObject go = new GameObject("Chip", typeof(RectTransform), typeof(Image), typeof(HorizontalLayoutGroup));
+        go.layer = row.gameObject.layer;
+        RectTransform chip = (RectTransform)go.transform;
+        chip.SetParent(row, false);
+        Image box = go.GetComponent<Image>();
+        box.sprite = s.insetBox;
+        box.type = box.sprite != null ? Image.Type.Sliced : Image.Type.Simple;
+        box.pixelsPerUnitMultiplier = 1f;
+        box.raycastTarget = false;
+        typeChips.Add(box);
+        HorizontalLayoutGroup inside = go.GetComponent<HorizontalLayoutGroup>();
+        inside.padding = new RectOffset(14, 14, 6, 8);
+        inside.spacing = 6f;
+        inside.childAlignment = TextAnchor.MiddleCenter;
+        inside.childControlWidth = inside.childControlHeight = true;
+        inside.childForceExpandWidth = inside.childForceExpandHeight = false;
+        return chip;
+    }
+
+    // a chip's word: on one line, as wide as it needs
+    private static void ChipText(TMP_Text text)
+    {
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+        text.alignment = TextAlignmentOptions.Center;
+        LayoutElement size = text.GetComponent<LayoutElement>();
+        if (size != null)
+        {
+            size.flexibleWidth = 0f;
+            size.preferredWidth = -1f;
+            size.minWidth = -1f;
+        }
     }
 
     // the plant's name on a plate (Tommy, 2026-11-26): the in game upgrade buttons' small button
@@ -1453,6 +1544,12 @@ public class LoadoutSelectionUI : MonoBehaviour
             if (title != tooltipElementalType) title.color = s.label;
             section.SetAsLastSibling();
         }
+
+        // the element's box right after the plant's description (Tommy, 2026-12-02), not at the bottom
+        Transform elementSection = tooltipElementalType != null ? ChildOf(tooltipPanel.transform, tooltipElementalType.transform) : null;
+        Transform described = tooltipDescription != null ? ChildOf(tooltipPanel.transform, tooltipDescription.transform) : null;
+        if (elementSection != null && described != null && elementSection != described && elementSection != header)
+            elementSection.SetSiblingIndex(described.GetSiblingIndex() + 1);
     }
 
     // the child of parent that holds t
