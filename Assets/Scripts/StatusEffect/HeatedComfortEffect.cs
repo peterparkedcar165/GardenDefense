@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // applied to a plant after a Gloriosa ember heals it (path 2 max level)
-// regenerates health and warms temperature over 2 seconds in 0.5s ticks for half the amount restored
+// regenerates the ember's heal again and warms temperature over 4 seconds in 0.5s ticks
 public class HeatedComfortEffect : StatusEffect
 {
     private const float Duration     = 4f;

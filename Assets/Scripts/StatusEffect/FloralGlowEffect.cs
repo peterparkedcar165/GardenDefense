@@ -25,7 +25,7 @@ public class FloralGlowEffect : StatusEffect
         sourceStackable = false;
     }
 
-    // 25% base, +5% per level, 50% at max level, defined on CalendulaData
+    // a share of her Attack Damage set on CalendulaData (floralGlowBaseDamageScaling, +floralGlowDamageScalingPerLevel a level)
     private float DamageScaling => calendula?.FloralGlowDamageScaling ?? 0.25f;
 
     // read generically by Projectile (fly particle attached on spawn, hit particle played

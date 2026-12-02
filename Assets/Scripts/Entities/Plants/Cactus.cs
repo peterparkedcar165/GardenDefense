@@ -28,8 +28,8 @@ public class Cactus : Aura
     // Skill: Countering Stance - counter damage dealt as a % of the attacker's own base Attack
     // Damage (not a % of the damage Cactus actually received), grows per Path3 level, plus a flat
     // % of his own Armor on top (same idea as his Attack's own Armor scaling)
-    private float CounterReflectPercent => (CactData?.baseCounterReflectPercent ?? 0.5f) + (CactData?.path3CounterReflectPerLevel ?? 0.1f) * effectivePath3Level;
-    private float CounterArmorScalingPercent => CactData?.counterArmorScalingPercent ?? 0.5f;
+    public float CounterReflectPercent => (CactData?.baseCounterReflectPercent ?? 0.5f) + (CactData?.path3CounterReflectPerLevel ?? 0.1f) * effectivePath3Level;
+    public float CounterArmorScalingPercent => CactData?.counterArmorScalingPercent ?? 0.5f;
 
     // Passive: taking Melee Physical Damage refunds part of his own attack cooldown
     private float CooldownRefundOnHit => (CactData?.baseCooldownRefundOnHit ?? 0.3f) + (CactData?.path2CooldownRefundPerLevel ?? 0.05f) * effectivePath2Level;

@@ -120,7 +120,7 @@ MonoBehaviour:
   - nodes:
     - id: node10a_tidalsurge
       nodeName: Tidal Surge
-      description: <color=green><b>Geyser</b></color> critical hits knock insects <color=green><b>35%</b></color> higher. Scoring an assist on an insect reduces <color=green><b>Geyser</b></color> cooldown by <color=green><b>1</b></color> second.
+      description: <color=green><b>Geyser</b></color> critical hits knock insects up with <color=green><b>35%</b></color> more force. Scoring an assist on an insect reduces <color=green><b>Geyser</b></color> cooldown by <color=green><b>1</b></color> second.
       maxRank: 1
       costPerRank: 2
       effects: []
