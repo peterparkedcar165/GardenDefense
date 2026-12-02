@@ -45,7 +45,19 @@ public class WaterZone : MonoBehaviour
         }
         if (insect == null || insect.isFlying || insect.HasEffect<Airborne>()) return;
         if (insect.visual != null && insect.visual.localPosition.y > 0.4f) return;
+        // only water on the ground the insect stands on drowns it (Tommy, 2026-12-02): one on low ground whose hitbox
+        // reaches the water of a highground beside it lives
+        if (Level(WaterTile) != Level(Tile.At(insect.transform.position))) return;
+        // an insect bigger than 64 x 64 (the Queen Ant) wades through it (Tommy, 2026-12-02); the Snail still drowns
+        if (insect.TooBigToDrown) return;
 
         insect.Kill(insect.lastSource);
     }
+
+    // the water tile this zone covers
+    private Tile waterTile;
+    private Tile WaterTile => waterTile != null ? waterTile : (waterTile = GetComponentInParent<Tile>());
+
+    // a tile's ground level: lowground 0, the ground 1, highground 2 (off the grid counts as the ground)
+    private static int Level(Tile tile) => tile == null ? 1 : tile.isHighground ? 2 : tile.isLowground ? 0 : 1;
 }

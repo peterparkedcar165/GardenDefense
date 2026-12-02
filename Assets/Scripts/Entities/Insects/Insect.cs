@@ -356,6 +356,27 @@ public abstract class Insect : Entity, IAttackable
     [SerializeField] private float visualHitboxRadius = 0.3f;
     public float BaseHitboxRadius => baseHitboxRadius;
     public float VisualHitboxRadius => visualHitboxRadius;
+
+    // an insect drawn bigger than 64 x 64 at the map's pixel size (the Queen Ant's 128 frame) wades through water instead
+    // of drowning (Tommy, 2026-12-02); 64 or less (the Snail) still drowns. painted art isn't drawn at the map's pixel
+    // size, so those insects drown as before
+    private bool _tooBigToDrownKnown, _tooBigToDrown;
+    public bool TooBigToDrown
+    {
+        get
+        {
+            if (_tooBigToDrownKnown) return _tooBigToDrown;
+            _tooBigToDrownKnown = true;
+            SpriteRenderer drawn = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
+            Sprite sprite = spriteLeft != null ? spriteLeft : drawn != null ? drawn.sprite : null;
+            if (sprite == null || visual == null || sprite.pixelsPerUnit <= 0f) return _tooBigToDrown = false;
+            // world units an art pixel covers; the map draws 64 game pixels a unit
+            float artPixel = Mathf.Abs(visual.lossyScale.x) / sprite.pixelsPerUnit;
+            bool mapPixelSize = Mathf.Abs(artPixel * 64f - 1f) < 0.05f;
+            float frame = Mathf.Max(sprite.rect.width, sprite.rect.height);
+            return _tooBigToDrown = mapPixelSize && frame > 64.5f;
+        }
+    }
     // how far above the Visual's position the middle of the drawn body is, in world units. 0 for an insect whose sprite
     // is centred on its Visual; more for one drawn up from a pivot near its feet (the Queen Ant, Tommy, 2026-12-02: her
     // 128 px frame). shots aim there and the numbers and effects show there. the Visual itself stays at 0.4 on the
