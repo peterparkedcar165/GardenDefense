@@ -22,6 +22,7 @@ MonoBehaviour:
   role: 2
   elementalType: 0
   damageType: 1
+  harmless: 0
   sunCost: 100
   placementLimit: 0
   tauntValue: 3
@@ -119,10 +120,15 @@ MonoBehaviour:
   chargeSparksPerSecond: 28
   chargeSparkTime: 0.2
   chargeSparkPixels: 2
+  handFlameSize: 0.25
+  handFlameFlicker: 0.2
+  handFlameFlickerSpeed: 8
   breathFlamesPerSecond: 160
-  breathFlamePixels: 4
+  breathFlameSize: 0.25
   breathEmbersPerSecond: 14
   breathEmberTime: 0.4
+  breathEmberSize: 0.08
+  breathFadeTime: 0.6
   path1AttackDamagePerLevel: 2
   path1AttackSpeedPerLevel: 0.02
   path1ConeAnglePerLevel: 3
@@ -135,7 +141,7 @@ MonoBehaviour:
   wispEmbersFlyingPerSecond: 30
   wispEmberTime: 0.6
   wispEmberPixels: 2
-  path2AttackRangePerLevel: 0.2
+  path2AttackRangePerLevel: 0.1
   path2LightSharePerLevel: 0.05
   path2WispMagicArmorPerLevel: 6
   path2BoltDamagePerLevel: 9
