@@ -748,7 +748,7 @@ public class AcornKnight : Aura
     public override string GetName() => TitleName("green");
 
     public override string GetDescription() =>
-        $"The {GetName()} is a melee tank with a sword and buckler, raising his guard under pressure and able to hurl his buckler to stun a target and block the path.";
+        $"A young gritty and determined acornling, the {GetName()} uses his sword to slash his foes, his shield to take cover when he detects danger and to hinder insects within the path.";
 
     public override string GetAttackDescription() =>
         $"Whenever {GetName()} is not being targeted by a <color=#A0522D><b>Physical</b></color> damaging insect, he holds an <color=orange><b>Attack Stance</b></color>.\n\n" +

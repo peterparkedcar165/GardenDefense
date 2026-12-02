@@ -556,7 +556,7 @@ public class Sunflower : Shooter
     public override string GetName() => TitleName("orange");
 
     public override string GetDescription() =>
-        $"The {GetName()} shoots her targets with sun bolts and generate precious <color=yellow>Sun</color> for the garden.";
+        $"A fragile but striking flower, the {GetName()} burns down her foes by shooting fire bolts, and helps the garden by generating precious <color=yellow>Sun</color>. She summons a powerful beam of firelight that crashes down and disintegrates insects.";
 
     public override string GetAttackDescription() =>
         $"The <color=orange><b>{DisplayName}</b></color> charges up a solar-powered energy orb then shoots it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.";

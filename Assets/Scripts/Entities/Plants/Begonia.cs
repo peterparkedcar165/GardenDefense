@@ -375,7 +375,7 @@ public class Begonia : Aura
 
     public override string GetName() => TitleName("#4FC3F7");
     public override string GetDescription() =>
-        $"The {GetName()} grows wet flowers that prime nearby insects with water, and sharpens nearby allies' precision and power, blessing them with the strength of water.";
+        $"Exiled from [insert evil land], {GetName()}'s censer covers the area in magical water vapor, allowing for various ailments on her foes. She may also come in aid to her allies through numerous buffs.";
 
     public override string GetPath1Description(bool details = false)
     {

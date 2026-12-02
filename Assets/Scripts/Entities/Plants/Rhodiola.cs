@@ -810,7 +810,7 @@ public class Rhodiola : Shooter
     public override string GetName() => TitleName("green");
 
     public override string GetDescription() =>
-        $"The {GetName()} drains life from insects and pours it into her allies.";
+        $"A wandering caretaker of the forest, the {GetName()} seeks to inhibit the extinction of nature life by draining the lifeforce of her foes, and passing it on to her friends, healing and resurrecting them.";
 
     private string GoldenSapLabel => "<color=#FFD700><b>Golden Sap</b></color>";
     private string BurgeonLabel => "<color=green><b>Rejuvenating Burgeon</b></color>";
