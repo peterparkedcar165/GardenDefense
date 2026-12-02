@@ -914,7 +914,7 @@
      "key": "skill",
      "title": "Skill",
      "method": "GetPath3Description",
-     "overview": "Unleashes a blinding flash, tripling the illumination radius to <color=green><b>{lightEmissionRange * LightMult:F1}</b></color> for <color=green><b>{skillDuration:F0}s</b></color>. All insects caught in the expanded radius are <color=#DDDDDD><b>Blinded</b></color> for <color=green><b>{BlindDurationBase:F1}s</b></color> [<color=#FFB6C1><b>+{BlindDurationMP:F1}s</b></color>], causing their attacks to miss.",
+     "overview": "Unleashes a blinding flash, multiplying the illumination radius by <color=green><b>{LightMult:0.##}</b></color> to <color=green><b>{lightEmissionRange * LightMult:F1}</b></color> for <color=green><b>{skillDuration:F0}s</b></color>. All insects caught in the expanded radius are <color=#DDDDDD><b>Blinded</b></color> for <color=green><b>{BlindDurationBase:F1}s</b></color> [<color=#FFB6C1><b>+{BlindDurationMP:F1}s</b></color>], causing their attacks to miss.",
      "details": "Unleashes a blinding flash, tripling the illumination radius for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds. All insects caught in the expanded radius are <color=#DDDDDD><b>Blinded</b></color> for <color=green><b>[({GMData?.blindDuration ?? 3f:F1}) + ({blindpl:F1}/Lvl.) + <color=#FFB6C1>{blindMP * 100f:F0}% Magic Power</color>]</b></color> seconds, causing their attacks to miss.",
      "upgrades": [
       "Increase <color=#DDDDDD>Blind</color> duration by <color=green><b>{blindpl:F1}</b></color> seconds per level. [<color=green><b>+{blindpl * effectivePath3Level:F1}</b></color>]",
@@ -1385,7 +1385,7 @@
       "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]",
       "Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:F1}</b></color> per level. [<color=green><b>+{rangepl * effectivePath1Level:F1}</b></color>]"
      ],
-     "maxBonus": "Attacks splash onto the <color=green><b>{(PSData?.path1MaxSplashTargets ?? 2)}</b></color> nearest insects within a <color=green><b>1</b></color> radius, applying <color=purple><b>Toxic Spores</b></color>. Affects up to <color=green><b>3</b></color> insects total, including the main target.",
+     "maxBonus": "Attacks splash onto the <color=green><b>{(PSData?.path1MaxSplashTargets ?? 2)}</b></color> nearest insects within a <color=green><b>1</b></color> radius, applying <color=purple><b>Toxic Spores</b></color>. Affects up to <color=green><b>{(PSData?.path1MaxSplashTargets ?? 2) + 1}</b></color> insects total, including the main target.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetAttackDescription"
