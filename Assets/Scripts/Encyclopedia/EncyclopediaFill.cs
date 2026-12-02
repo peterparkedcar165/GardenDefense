@@ -6,12 +6,13 @@ using System.Text;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
-// what the mockup's data has no entry or text for, made from the game's own data (Tommy, 2026-11-30: "let's make the
-// discoveries fully functional"): a plant's element, sun cost, damage type and stats from its PlantData, its description,
-// ability texts and skill name from a copy of its prefab (PlantPreview, made only when its page is opened), every insect
-// from its InsectData and prefab, every mulch and fertilizer from MulchRegistry. what the mockup has stays as it is (it's
-// the design source). the made texts go through the mockup's own passes (Pass), so they look like its: stat names in their
-// colours, Stun words bold, glossary words links to their tooltips
+// the game's own data in Discoveries (Tommy, 2026-11-30: "let's make the discoveries fully functional"; 2026-12-02: "every
+// information in the Discoveries page should match the actual element/object's"): a plant's element, sun cost, damage type,
+// stats and unlock from its PlantData and the registry, its description, ability texts and skill name from a copy of its
+// prefab (PlantPreview, made only when its page is opened), every insect's numbers and texts from its InsectData and
+// prefab, every mulch and fertilizer from MulchRegistry. these win over the mockup's copies, which went stale. the made
+// texts go through the mockup's own passes (Pass), so they look like its: stat names in their colours, Stun words bold,
+// glossary words links to their tooltips
 public static class EncyclopediaFill
 {
     // the mockup's stat colours (its STATC, the exporter's too)
@@ -121,9 +122,12 @@ public static class EncyclopediaFill
     // PlantData, locked or not (Tommy, 2026-12-01: the Calendula's changed numbers didn't show; the mockup's copies of
     // these went stale for the six plants it had them for, so the game's data now wins over them; "all plants and all
     // insects should use stats from their insectdata and plantdata"). its texts wait for its page (PlantTexts)
-    public static void PlantBasics(EncyPlant plant, PlantData data)
+    public static void PlantBasics(EncyPlant plant, PlantData data, int unlockLevel = -1)
     {
         if (data == null) return;
+        // the plant at the registry's slot n is unlocked by clearing level n (SaveManager.GetPlantUnlockedByLevel); slot 0
+        // is the plant every garden starts with
+        if (unlockLevel >= 0) plant.unlock = unlockLevel > 0 ? "Unlocked by clearing Level " + unlockLevel : "";
         plant.element = data.elementalType.ToString();
         if (!string.IsNullOrEmpty(data.displayName)) plant.name = data.displayName;
         plant.sun = data.sunCost.ToString(CultureInfo.InvariantCulture);
@@ -141,15 +145,15 @@ public static class EncyclopediaFill
     }
 
     // a plant's description, its attack, passive and skill texts (overview, detailed and their max level bonuses) and its
-    // skill's name, as the game writes them for a plant just placed. the Short texts are the overview ones (the game
-    // has no short wording)
+    // skill's name, as the game writes them for a plant just placed, over the mockup's. the Short texts are the overview
+    // ones (the game has no short wording)
     public static void PlantTexts(EncyPlant plant, PlantData data, Regex keywords)
     {
-        if (data == null || plant.textsMade || !string.IsNullOrEmpty(plant.desc)) return;
+        if (data == null || plant.textsMade) return;
         plant.textsMade = true;
         PlantPreview.Texts texts = PlantPreview.For(data);
         plant.desc = Pass(texts.description, keywords);
-        if (string.IsNullOrEmpty(plant.skillName)) plant.skillName = texts.skillName ?? "";
+        if (!string.IsNullOrEmpty(texts.skillName)) plant.skillName = texts.skillName;
         plant.attack = Ability(texts.attack, texts, 0, keywords);
         plant.passive = Ability(texts.passive, texts, 1, keywords);
         plant.skill = Ability(texts.skill, texts, 2, keywords);
@@ -225,6 +229,16 @@ public static class EncyclopediaFill
 
     private static EncyInsect MakeInsect(InsectData data, string id, Regex keywords)
     {
+        EncyInsect made = new EncyInsect { id = id, name = id, seen = "" };
+        InsectTexts(made, data, keywords);
+        InsectNumbers(made, data);
+        return made;
+    }
+
+    // its description from its InsectData, its ability and traits as the loadout screen's insect tooltip reads them off
+    // its prefab
+    private static void InsectTexts(EncyInsect insect, InsectData data, Regex keywords)
+    {
         Insect prefab = data.insectPrefab != null ? data.insectPrefab.GetComponent<Insect>() : null;
         string ability = null, traits = null;
         if (prefab != null)
@@ -242,28 +256,22 @@ public static class EncyclopediaFill
         }
         string abilityText = string.IsNullOrEmpty(ability) ? "None" : ability;
         if (!string.IsNullOrEmpty(traits)) abilityText += "\n\n" + traits;
-        EncyInsect made = new EncyInsect
-        {
-            id = id,
-            name = id,
-            seen = "",
-            desc = Pass(data.description, keywords),
-            ability = Pass(abilityText, keywords),
-        };
-        InsectNumbers(made, data);
-        return made;
+        insect.desc = Pass(data.description, keywords);
+        insect.ability = Pass(abilityText, keywords);
     }
 
-    // every insect's name, flying, aggressivity, stats and resistances from its InsectData, the mockup's own insects too
-    // (Tommy, 2026-12-01: "all plants and all insects should use stats from their insectdata and plantdata"); the mockup's
-    // texts for them stay
-    public static void InsectNumbers(EncyclopediaData data, EncyclopediaArt art)
+    // every insect's name, flying, aggressivity, stats, resistances and texts from its InsectData and prefab, the
+    // mockup's own insects too (Tommy, 2026-12-01: "all plants and all insects should use stats from their insectdata
+    // and plantdata"; 2026-12-02: their texts as well)
+    public static void InsectNumbers(EncyclopediaData data, EncyclopediaArt art, Regex keywords)
     {
         if (art == null) return;
         foreach (EncyInsect insect in data.insects)
         {
             InsectData insectData = art.Insect(insect.id);
-            if (insectData != null) InsectNumbers(insect, insectData);
+            if (insectData == null) continue;
+            InsectNumbers(insect, insectData);
+            InsectTexts(insect, insectData, keywords);
         }
     }
 
@@ -295,11 +303,13 @@ public static class EncyclopediaFill
 
     // mulches and fertilizers
 
-    // every mulch the game has and the mockup doesn't: its three rarities' texts and what it needs to drop
-    public static void AddMulches(EncyclopediaData data, MulchRegistry registry, Regex keywords)
+    // every mulch the game has, in the registry's order, made from its data in place of the mockup's list: its name, its
+    // colour and symbol, its three rarities' texts and what it needs to drop
+    public static void SetMulches(EncyclopediaData data, MulchRegistry registry, Regex keywords)
     {
         if (registry == null || registry.mulches == null) return;
-        HashSet<string> have = new HashSet<string>(data.mulches.Select(m => m.id));
+        data.mulches.Clear();
+        HashSet<string> have = new HashSet<string>();
         foreach (MulchData mulch in registry.mulches)
         {
             if (mulch == null) continue;
@@ -332,11 +342,12 @@ public static class EncyclopediaFill
         }
     }
 
-    // every fertilizer the game has and the mockup doesn't
-    public static void AddFertilizers(EncyclopediaData data, MulchRegistry registry, Regex keywords)
+    // every fertilizer the game has, in the registry's order, made from its data in place of the mockup's list
+    public static void SetFertilizers(EncyclopediaData data, MulchRegistry registry, Regex keywords)
     {
         if (registry == null || registry.fertilizers == null) return;
-        HashSet<string> have = new HashSet<string>(data.fertilizers.Select(f => f.id));
+        data.fertilizers.Clear();
+        HashSet<string> have = new HashSet<string>();
         foreach (FertilizerData fertilizer in registry.fertilizers)
         {
             if (fertilizer == null || !have.Add(fertilizer.name)) continue;

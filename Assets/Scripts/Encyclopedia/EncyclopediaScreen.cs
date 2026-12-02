@@ -179,8 +179,13 @@ public class EncyclopediaScreen : MonoBehaviour
         PlantRegistry registry = Resources.Load<PlantRegistry>("PlantRegistry");
         if (registry != null && registry.plants != null)
         {
-            foreach (PlantData p in registry.plants)
-                if (p != null) plantData[PlantId(p)] = p;
+            for (int i = 0; i < registry.plants.Length; i++)
+            {
+                PlantData p = registry.plants[i];
+                if (p == null) continue;
+                plantData[PlantId(p)] = p;
+                plantUnlockLevel[PlantId(p)] = i;
+            }
             EncyclopediaFill.AddPlants(data, registry.plants, PlantId);
         }
         ApplySave();
@@ -259,6 +264,9 @@ public class EncyclopediaScreen : MonoBehaviour
         Go("plants");
     }
 
+    // the level whose clearing unlocks each plant: its slot in the registry
+    private readonly Dictionary<string, int> plantUnlockLevel = new Dictionary<string, int>();
+
     private static string PlantId(PlantData p) => p.name.EndsWith("Data") ? p.name.Substring(0, p.name.Length - 4) : p.name;
 
     // the player's own save (Tommy, 2026-11-30: "connect it to my real save", then "let's make the discoveries fully
@@ -283,17 +291,22 @@ public class EncyclopediaScreen : MonoBehaviour
         // every plant in the game, locked or not: its card's sun cost and its page's top from its data, over what the
         // mockup has (its texts when its page opens, PlantPage)
         foreach (EncyPlant p in data.plants)
-            if (plantData.TryGetValue(p.id, out PlantData pd)) EncyclopediaFill.PlantBasics(p, pd);
+            if (plantData.TryGetValue(p.id, out PlantData pd))
+                EncyclopediaFill.PlantBasics(p, pd, plantUnlockLevel.TryGetValue(p.id, out int unlockLevel) ? unlockLevel : -1);
         // the plant tags (Shooter, Lobber, Melee, Aura), each listing the plants found with it
         EncyclopediaFill.AddPlantTags(data, plantData);
+        // the mockup's insects' numbers and texts, and every mulch and fertilizer, from the game's data (Tommy, 2026-12-02:
+        // everything here matches the game), with a save or without
+        EncyclopediaFill.InsectNumbers(data, art, keywords);
+        MulchRegistry registry = Resources.Load<MulchRegistry>("MulchRegistry");
+        EncyclopediaFill.SetMulches(data, registry, keywords);
+        EncyclopediaFill.SetFertilizers(data, registry, keywords);
         if (save == null) return;
 
         HashSet<string> met = new HashSet<string>();
         if (save.seenInsects != null)
             foreach (string insect in save.seenInsects) met.Add(SaveManager.DiscoveryInsectId(insect));
         EncyclopediaFill.AddInsects(data, art, keywords);
-        // the mockup's insects too: their numbers from their InsectData
-        EncyclopediaFill.InsectNumbers(data, art);
         data.insects.RemoveAll(i => !met.Contains(i.id));
         foreach (EncyInsect i in data.insects)
         {
@@ -304,9 +317,6 @@ public class EncyclopediaScreen : MonoBehaviour
             if (level > 0) i.seen = "Level " + level;
         }
 
-        MulchRegistry registry = Resources.Load<MulchRegistry>("MulchRegistry");
-        EncyclopediaFill.AddMulches(data, registry, keywords);
-        EncyclopediaFill.AddFertilizers(data, registry, keywords);
         bool Found(string t, string id) => manager.HasDiscovered(Key(t, id));
         data.mulches.RemoveAll(m => !Found("mulches", m.id));
         data.fertilizers.RemoveAll(f => !Found("fertilizers", f.id));
