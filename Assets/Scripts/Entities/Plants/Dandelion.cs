@@ -147,6 +147,7 @@ public class Dandelion : Shooter
         passiveTickTimer += Time.deltaTime;
         if (passiveTickTimer < PassiveInterval) return;
         passiveTickTimer -= PassiveInterval;
+        PlayPulseGlitter();
 
         bool windfall = SkillTreeManager.HasUnlock(this, WindfallUnlock);
         foreach (Plant plant in new List<Plant>(Plant.allPlants))
@@ -159,6 +160,106 @@ public class Dandelion : Shooter
             if (willReduce && windfall)
                 plant.ApplyEffect(new PollenHasteEffect(plant, WindfallHasteDuration, this, HasteBonus));
         }
+    }
+
+    // wind coloured glints swirling all over her range each time the passive pulses, in the area it reaches, not on the
+    // plants (Tommy, 2026-12-02: like the glitter, coloured wind like, just for visuals). made in code like Begonia's
+    // range glitter, numbers on DandelionData
+    private ParticleSystem _pulseGlitter;
+    private bool _pulseGlitterTried;
+
+    private void PlayPulseGlitter()
+    {
+        if (_pulseGlitter == null && !BuildPulseGlitter()) return;
+        DandelionData d = DData;
+        // the disc is exactly her range, around the point it is measured from, and as thick at any size
+        float radius = Mathf.Max(0.01f, attackRange);
+        ParticleSystem.ShapeModule shape = _pulseGlitter.shape;
+        shape.radius = radius;
+        int count = Mathf.Clamp(Mathf.RoundToInt(Mathf.Max(0f, d.pulseGlitterDensity) * Mathf.PI * radius * radius), 1, 300);
+        ParticleSystem.MainModule main = _pulseGlitter.main;
+        if (main.maxParticles < count * 2) main.maxParticles = count * 2;
+        // swirls at the same pace whatever the range: turns a second as radians a second
+        ParticleSystem.VelocityOverLifetimeModule velocity = _pulseGlitter.velocityOverLifetime;
+        velocity.orbitalZ = new ParticleSystem.MinMaxCurve(d.pulseGlitterSwirl * 2f * Mathf.PI);
+        if (!_pulseGlitter.isPlaying) _pulseGlitter.Play();
+        _pulseGlitter.Emit(count);
+    }
+
+    private bool BuildPulseGlitter()
+    {
+        if (_pulseGlitterTried) return false;
+        _pulseGlitterTried = true;
+        DandelionData d = DData;
+        if (d == null) return false;
+
+        Material material = d.pulseGlitterMaterial;
+        if (material == null)
+        {
+            MulchRegistry registry = MulchIcon.Registry;
+            if (registry != null) material = registry.glitterMaterial;
+        }
+        if (material == null) return false;
+
+        GameObject go = new GameObject("PulseGlitter");
+        go.transform.SetParent(transform, false);
+        _pulseGlitter = go.AddComponent<ParticleSystem>();
+        _pulseGlitter.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+        // only the pulses make glints (Emit), the system's own emission is off
+        ParticleSystem.MainModule main = _pulseGlitter.main;
+        main.loop = true;
+        main.playOnAwake = false;
+        main.duration = 1f;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(d.pulseGlitterLifetime.x, Mathf.Max(d.pulseGlitterLifetime.x, d.pulseGlitterLifetime.y));
+        main.startSpeed = 0f;
+        main.startSize = new ParticleSystem.MinMaxCurve(d.pulseGlitterSize.x, Mathf.Max(d.pulseGlitterSize.x, d.pulseGlitterSize.y));
+        main.startColor = new ParticleSystem.MinMaxGradient(d.pulseGlitterColorA, d.pulseGlitterColorB);
+        main.startRotation = 0f;
+        main.gravityModifier = 0f;
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        // her own scale never shrinks the disc, it stays exactly her range
+        main.scalingMode = ParticleSystemScalingMode.Local;
+        main.maxParticles = 64;
+        ParticleSystem.EmissionModule emission = _pulseGlitter.emission;
+        emission.enabled = false;
+
+        ParticleSystem.ShapeModule shape = _pulseGlitter.shape;
+        shape.enabled = true;
+        shape.shapeType = ParticleSystemShapeType.Circle;
+        shape.radiusThickness = 1f;
+        shape.arc = 360f;
+
+        // a breeze round her: they swirl about her middle as they rise
+        ParticleSystem.VelocityOverLifetimeModule velocity = _pulseGlitter.velocityOverLifetime;
+        velocity.enabled = true;
+        velocity.space = ParticleSystemSimulationSpace.World;
+        velocity.x = new ParticleSystem.MinMaxCurve(-0.05f, 0.05f);
+        velocity.y = new ParticleSystem.MinMaxCurve(d.pulseGlitterRiseSpeed.x, Mathf.Max(d.pulseGlitterRiseSpeed.x, d.pulseGlitterRiseSpeed.y));
+        velocity.z = new ParticleSystem.MinMaxCurve(0f, 0f);
+        velocity.orbitalX = new ParticleSystem.MinMaxCurve(0f);
+        velocity.orbitalY = new ParticleSystem.MinMaxCurve(0f);
+        velocity.orbitalZ = new ParticleSystem.MinMaxCurve(d.pulseGlitterSwirl * 2f * Mathf.PI);
+        velocity.radial = new ParticleSystem.MinMaxCurve(0f);
+
+        // each glint appears quickly, swirls, then fades to nothing
+        ParticleSystem.ColorOverLifetimeModule color = _pulseGlitter.colorOverLifetime;
+        color.enabled = true;
+        Gradient fade = new Gradient();
+        fade.SetKeys(
+            new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+            new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.15f), new GradientAlphaKey(1f, 0.45f), new GradientAlphaKey(0f, 1f) });
+        color.color = fade;
+
+        // drawn as Begonia's range glints are (Plants layer, just under the plants)
+        ParticleSystemRenderer renderer = go.GetComponent<ParticleSystemRenderer>();
+        renderer.sharedMaterial = material;
+        renderer.renderMode = ParticleSystemRenderMode.Billboard;
+        renderer.sortingLayerName = "Plants";
+        renderer.sortingOrder = -1;
+        // sorted on its own, so it stays over the tree tops when she stands behind them
+        SortOnItsOwn(go.transform);
+        return true;
     }
 
     protected override void Shoot(Vector3 target)
