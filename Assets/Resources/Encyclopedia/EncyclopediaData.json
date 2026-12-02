@@ -1643,6 +1643,765 @@
    "more": 0
   },
   {
+   "id": "VerdantEmpowerment",
+   "name": "Verdant Empowerment",
+   "color": "#00FF00",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "A freshly revived plant gains <color=#00FF00><b><link=\"kw:Total Attack Damage\">Total Attack Damage</link></b></color> and <color=#00FF00><b>Total <link=\"kw:Attack Speed\">Attack Speed</link></b></color>.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Rhodiola",
+     "name": "Rhodiola Rosea",
+     "detail": "<b>Verdant Empowerment</b> (skill tree): the plant her <b>Resurrection</b> brings back, <color=#00FF00><b>+15%</b></color> <color=#00FF00><b><link=\"kw:Total Attack Damage\">Total Attack Damage</link></b></color> and <color=#00FF00><b>+15%</b></color> <color=#00FF00><b>Total <link=\"kw:Attack Speed\">Attack Speed</link></b></color> for <color=#00FF00><b>8s</b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "FloralGlow",
+   "name": "Floral Glow",
+   "color": "#FF8000",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Brought by the Calendula's golden wisp: raises <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>, adds her wisps' <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> and her light, and the plant's single target attacks add a <color=#6495ED><b><link=\"kw:Coordinated\">Coordinated</link></b></color> <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> hit. The wisp strikes back at insects that hit the plant with <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Calendula",
+     "name": "Calendula",
+     "detail": "her skill, on the plant her golden wisp guards, for <color=#00FF00><b>15s</b></color>: <color=#00FF00><b>+10%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>, <color=#FF69B4><b>+12 <link=\"kw:Magic Armor\">Magic Armor</link></b></color>, her light, and its single target attacks add a <color=#6495ED><b><link=\"kw:Coordinated\">Coordinated</link></b></color> <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> hit of <color=#00FF00><b>15%</b></color> of her <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> <color=#FF80C0><b><link=\"kw:On-Hit\">On-Hit</link></b></color>; an insect that hits it with <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage takes a <color=#00FF00><b>36</b></color> <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> bolt from the wisp. Each Floral Glow level: <color=#00FF00><b>+2s</b></color>, <color=#00FF00><b>+3%</b></color> of her <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color>, <color=#00FF00><b>+5%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>; at max level a second wisp doubles the <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> and the bolts. <b>Igniting Glow</b> (skill tree): the hit applies a <color=#FF8000><b><link=\"kw:Fire Primer\">Fire Primer</link></b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "BoggedBarrier",
+   "name": "Bogged Barrier",
+   "color": "#4FC3F7",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Shield"
+   ],
+   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> made of the <color=#00FF00><b><link=\"kw:Healing\">Healing</link></b></color> that would overheal the Bog Iris while she is closed. Raises <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color> while it holds.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "BogIris",
+     "name": "Bog Iris",
+     "detail": "<b>Bogged Barrier</b> (skill tree): her regeneration's overheal while closed fills it, up to <color=#00FF00><b>10%</b></color> of her <color=#FF0000><b><link=\"kw:Max Health\">Max Health</link></b></color> (<color=#00FF00><b>20</b></color>); <color=#00FF00><b>+35%</b></color> <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and <color=#00FF00><b>+35%</b></color> <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color>; it lasts <color=#00FF00><b>1.5s</b></color> after each top up"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "PollenBoon",
+   "name": "Pollen Boon",
+   "color": "#B2EBF2",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Aura"
+   ],
+   "desc": "Raises <color=#FFF1D6><b><link=\"kw:Skill Damage\">Skill Damage</link></b></color> while near a Dandelion.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Dandelion",
+     "name": "Dandelion",
+     "detail": "at max Passive level, other plants within her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> (<color=#00FF00><b>3</b></color>): <color=#00FF00><b>+33%</b></color> <color=#FFF1D6><b><link=\"kw:Skill Damage\">Skill Damage</link></b></color>; several Dandelions' Boons add up"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "PollenHaste",
+   "name": "Pollen Haste",
+   "color": "#B2EBF2",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Raises <color=#00FF00><b>Skill Charge Rate</b></color>: the plant's skill comes back faster.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Dandelion",
+     "name": "Dandelion",
+     "detail": "her <b>Wind Gust</b>, the plants it passes (never herself): <color=#00FF00><b>+25%</b></color> <color=#00FF00><b>Skill Charge Rate</b></color> for <color=#00FF00><b>8s</b></color> (<color=#00FF00><b>+5%</b></color> and <color=#00FF00><b>+2s</b></color> per Skill level); <b>Windfall</b> (skill tree): <color=#00FF00><b>3s</b></color> whenever her <b>Pollinator's Pulse</b> cuts a plant's Skill Cooldown"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "IceBeam",
+   "name": "Ice Beam",
+   "color": "#00FFFF",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Attacks become a piercing beam of ice, at a fixed <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> that nothing can raise or lower.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Snowdrop",
+     "name": "Snowdrop",
+     "detail": "the Snowdrop's skill, on the Snowdrop, for <color=#00FF00><b>12s</b></color>: <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> fixed at <color=#00FF00><b>2.5</b></color> (<color=#00FF00><b>+2s</b></color> and <color=#00FF00><b>+0.3</b></color> per Ice Beam level)"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "SnowBond",
+   "name": "Snow Bond",
+   "color": "#00FFFF",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Bonded to a Snowdrop: attacks the insect carrying its <b>Snow Mark</b> first, and its hits detonate the mark.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Snowdrop",
+     "name": "Snowdrop",
+     "detail": "the plant the Snowdrop bonds with, for as long as the bond lasts; at max Ice Beam level, <color=#00FF00><b>+35%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> while the <b>Ice Beam</b> is on"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "VerdantFervor",
+   "name": "Verdant Fervor",
+   "color": "#00FF00",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Each shot raises <color=#00FF00><b>Total <link=\"kw:Attack Speed\">Attack Speed</link></b></color> a little more, stacking.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "LeafRanger",
+     "name": "Leaf Ranger",
+     "detail": "at max Passive level, every shot he fires: <color=#00FF00><b>+3%</b></color> <color=#00FF00><b>Total <link=\"kw:Attack Speed\">Attack Speed</link></b></color> a stack, up to <color=#00FF00><b>10</b></color> stacks (<color=#00FF00><b>+30%</b></color>), for <color=#00FF00><b>8s</b></color>, refreshed by every shot"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "RapidFocus",
+   "name": "Rapid Focus",
+   "color": "#00FF00",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Greatly raises <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "LeafRanger",
+     "name": "Leaf Ranger",
+     "detail": "his skill, for <color=#00FF00><b>8s</b></color>: <color=#00FF00><b>+200%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> (<color=#00FF00><b>+20%</b></color> and <color=#00FF00><b>+1s</b></color> per Skill level); at max level every shot is a volley of <color=#00FF00><b>5</b></color> arrows in a <color=#00FF00><b>30°</b></color> cone. Skill tree: <b>Focused Strikes</b> adds <color=#00FF00><b>+15%</b></color> <color=#FFD700><b><link=\"kw:Crit Chance\">Crit Chance</link></b></color> and <color=#00FF00><b>+20%</b></color> <color=#FFD700><b><link=\"kw:Crit Damage\">Crit Damage</link></b></color>, or <b>Verdant Focus</b> <color=#00FF00><b>+20%</b></color> <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color> and <color=#00FF00><b>+20%</b></color> <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "CoolingTouch",
+   "name": "Cooling Touch",
+   "color": "#4FC3F7",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Raises <b>Heat Resistance</b>, so hot weather warms the plant up more slowly.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "AloeVera",
+     "name": "Aloe Vera",
+     "detail": "with Cooling Touch (Plant Growth), every plant her water droplets splash: <color=#00FF00><b>+25%</b></color> <b>Heat Resistance</b> for <color=#00FF00><b>4s</b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "DrizzleBarrier",
+   "name": "Drizzle Barrier",
+   "color": "#4FC3F7",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Shield"
+   ],
+   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> made of the extra healing a plant gets from Soothing Rain. In Hot weather it keeps the plant from heating up.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "AloeVera",
+     "name": "Aloe Vera",
+     "detail": "at max Skill level, her Soothing Rain's overhealing on each plant, up to <color=#00FF00><b>120</b></color>, for <color=#00FF00><b>16s</b></color>, renewed by every rain tick while the plant stays in it"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Monsoon",
+   "name": "Monsoon",
+   "color": "#4FC3F7",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Raises <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color> while the plant stands in Soothing Rain.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "AloeVera",
+     "name": "Aloe Vera",
+     "detail": "with Monsoon (Plant Growth), plants in her Soothing Rain: <color=#00FF00><b>+12%</b></color> <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color>, until <color=#00FF00><b>1s</b></color> after they leave it"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "CactusArmor",
+   "name": "Cactus Armor",
+   "color": "#A020F0",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Shield"
+   ],
+   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> the Cactus gives himself with his skill. While he has any <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color>, insects in his attack range are <b><link=\"kw:Taunted\">Taunted</link></b>.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Cactus",
+     "name": "Cactus",
+     "detail": "his skill, cast with <b>Countering Stance</b>: <color=#00FF00><b>100</b></color> <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> (+40 per Skill level, +50% of his <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color>) for <color=#00FF00><b>15s</b></color> (+2s per Skill level)"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "CounteringStance",
+   "name": "Countering Stance",
+   "color": "#A020F0",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Raises <color=#A0522D><b>Physical Resistance</b></color> and strikes back at every insect that hits the Cactus in melee.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Cactus",
+     "name": "Cactus",
+     "detail": "his skill, for <color=#00FF00><b>15s</b></color> (+2s per Skill level): <color=#00FF00><b>+15%</b></color> <color=#A0522D><b>Physical Resistance</b></color>; each melee hit on him deals <color=#00FF00><b>50%</b></color> of the attacker's base <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> (+10% per Skill level) plus <color=#00FF00><b>50%</b></color> of his <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> (<color=#00FF00><b>21</b></color> at base) back as <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color> <color=#A0522D><b><link=\"kw:Physical\">Physical</link></b></color> damage; at max Skill level, <color=#00FF00><b>+25%</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> while it lasts"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "SnowWard",
+   "name": "Snow Ward",
+   "color": "#00FFFF",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Shield"
+   ],
+   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> that builds up while the plant stays in a Holly's cold wind, up to a cap. It cools the plant in hot weather and makes it immune to <b>Sandstorm</b>. It is always the last shield to break.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Holly",
+     "name": "Holly",
+     "detail": "plants in her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>, herself too: grows <color=#00FF00><b>4</b></color> per second up to <color=#00FF00><b>20</b></color> + her <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> (<color=#00FF00><b>52</b></color> at base), cools <color=#00FF00><b>0.9</b></color> per second, and lingers <color=#00FF00><b>1s</b></color> after they leave (+2 per second, +10 cap and +0.1 cooling per Passive level; at max Passive level also <color=#00FF00><b>+15%</b></color> <color=#FF69B4><b>Magic Resistance</b></color>); her Blizzard gives the same ward, growing and cooling <color=#00FF00><b>1.5x</b></color> as fast (+0.2x per Skill level); a plant keeps only the ward with the highest cap; Resilient Frost (Plant Growth) doubles the linger"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "ZinniasWarmth",
+   "name": "Zinnia's Warmth",
+   "color": "#FF8000",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Aura"
+   ],
+   "desc": "Raises <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color> and <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color> while near a Zinnia.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Zinnia",
+     "name": "Zinnia",
+     "detail": "plants in her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>, herself too: <color=#00FF00><b>+6%</b></color> <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color> and <color=#00FF00><b>+16</b></color> <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color> (+3% and +6 per Passive level); at max Passive level also <color=#00FF00><b>+25%</b></color> <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color>; the Warmth of several Zinnias stacks"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Ablaze",
+   "name": "Ablaze",
+   "color": "#FF8000",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "The plant's next melee or single-target projectile attack hit adds a <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> hit that grows with the insect's <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Zinnia",
+     "name": "Zinnia",
+     "detail": "other plants in her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>, each time she attacks, for <color=#00FF00><b>8s</b></color>: <color=#00FF00><b>25</b></color> (+45% of her <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color>) + <color=#00FF00><b>2%</b></color> of the insect's <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color> (+0.4% per Attack level), <color=#00FF00><b>0.1s</b></color> after the hit, as <color=#6495ED><b><link=\"kw:Coordinated Damage\">Coordinated Damage</link></b></color>; one Ablaze is used per hit"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "ArtificialSun",
+   "name": "Artificial Sun",
+   "color": "#FF8000",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "The Zinnia lights a sun around herself: plants in it get the same <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color> boost as <b>Sunny</b> weather and are warmed in Hot or Cold weather. In dark levels it lights the area.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Zinnia",
+     "name": "Zinnia",
+     "detail": "her skill, on herself, for <color=#00FF00><b>30s</b></color> (+6s per Skill level): plants within <color=#00FF00><b>2.5</b></color> (twice her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>) get <color=#00FF00><b>+12%</b></color> <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color> and <color=#FF4040><b>-12%</b></color> <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color> (+8% each per Skill level), and are warmed <color=#00FF00><b>1</b></color> per second in Hot or Cold weather, in Cold only up to comfort (+0.1 per Skill level); at max Skill level, <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> plants in it get <color=#00FF00><b>+1</b></color> Passive level; with Solar Flare (Plant Growth) she gets <color=#00FF00><b>+30%</b></color> <color=#00FF00><b>Total Attack Speed</b></color> while it shines"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "TalonFocus",
+   "name": "Talon Focus",
+   "color": "#B2EBF2",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "A stacking boost to <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>. Each stack also makes the Bird of Paradise's hits deal bonus damage. All stacks fall off after <color=#00FF00><b>2s</b></color> without a hit.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "BirdOfParadise",
+     "name": "Bird of Paradise",
+     "detail": "on itself, <color=#00FF00><b>1</b></color> stack per hit that lands, extra targets too, up to <color=#00FF00><b>10</b></color>: <color=#00FF00><b>+4%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> per stack (+2% per Attack level), and each hit deals <color=#00FF00><b>3</b></color> bonus damage per stack it already has (+1 per Passive level); at max Attack level, at <color=#00FF00><b>10</b></color> stacks: <color=#00FF00><b>+15%</b></color> <color=#00FF00><b>Total Attack Speed</b></color> and hits deal <color=#00FF00><b>4%</b></color> of the insect's missing <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>; at max Passive level, <color=#00FF00><b>+2%</b></color> <color=#A0522D><b><link=\"kw:Armor Shred\">Armor Shred</link></b></color> per stack"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "ThreeTalonStrike",
+   "name": "Three Talon Strike",
+   "color": "#B2EBF2",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Raises <color=#00FF00><b>Total Attack Speed</b></color>, and each attack also hits the <color=#00FF00><b>2</b></color> nearest other insects in range, with its full effect.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "BirdOfParadise",
+     "name": "Bird of Paradise",
+     "detail": "its skill, on itself, for <color=#00FF00><b>10s</b></color> (+2s per Skill level): <color=#00FF00><b>+8%</b></color> <color=#00FF00><b>Total Attack Speed</b></color> (+4% per Skill level)"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "OleandicWard",
+   "name": "Oleandic Ward",
+   "color": "#2ECC71",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Regenerative"
+   ],
+   "desc": "Cleanses one random debuff when it lands, then blocks every debuff that tries to land and locks that debuff out. Regenerates <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> for each debuff locked.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "NeriumOleander",
+     "name": "Oleander",
+     "detail": "plants in her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> (<color=#00FF00><b>3</b></color>), herself included: <color=#00FF00><b>5</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> when it lands, then <color=#00FF00><b>3</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> per second for each locked debuff; it lasts <color=#00FF00><b>6s</b></color> after a plant leaves her range, <color=#00FF00><b>+1s</b></color> per passive level; at max level also <color=#00FF00><b>5%</b></color> less <color=#FFB6C1><b><link=\"kw:Magic Damage\">Magic Damage</link></b></color> taken per locked debuff"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "SoilBond",
+   "name": "Soil Bond",
+   "color": "#B87333",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Raises <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> by a share of the bonded Carrot's own.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Carrot",
+     "name": "Carrot",
+     "detail": "the shooter plant it bonds with: <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> equal to <color=#00FF00><b>25%</b></color> of the Carrot's own (<color=#00FF00><b>+1</b></color> at its base range of <color=#00FF00><b>4</b></color>, which grows <color=#00FF00><b>0.3</b></color> per passive level); at max level also <color=#00FF00><b>+25%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>. In return, each attack hit of the bonded plant brings the Carrot's next attack <color=#00FF00><b>0.1s</b></color> closer"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "HeatedComfort",
+   "name": "Heated Comfort",
+   "color": "#FF8000",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Regenerative"
+   ],
+   "desc": "Regenerates <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> over time, and warms the plant when the level is Cold.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Gloriosa",
+     "name": "Gloriosa",
+     "detail": "at max passive level, each plant its ember heals: the ember's heal again over <color=#00FF00><b>4s</b></color>, in <color=#00FF00><b>0.5s</b></color> ticks (<color=#00FF00><b>32</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> at that level), and when it's Cold its warmth again (<color=#00FF00><b>4.3</b></color>°)"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "BoonOfTheWisp",
+   "name": "Boon of The Wisp",
+   "color": "#FF8000",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Regenerative"
+   ],
+   "desc": "Regenerates <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> and raises <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color>.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Gloriosa",
+     "name": "Gloriosa",
+     "detail": "its skill's Cinderwisps, on the plant they latch onto: <color=#00FF00><b>5</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> every <color=#00FF00><b>0.25s</b></color> and <color=#00FF00><b>+4%</b></color> <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color>, lingering <color=#00FF00><b>5s</b></color> after the wisp leaves; each skill level <color=#00FF00><b>+2</b></color> heal, <color=#00FF00><b>+1%</b></color> and <color=#00FF00><b>+1s</b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "HelleboresProtection",
+   "name": "Hellebore's Protection",
+   "color": "#A020F0",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Aura"
+   ],
+   "desc": "Raises <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> by a share of the Hellebore's own.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Hellebore",
+     "name": "Hellebore",
+     "detail": "other plants in her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> (<color=#00FF00><b>2.3</b></color>): <color=#00FF00><b>50%</b></color> of her <color=#00CED1><b><link=\"kw:Base Armor\">Base Armor</link></b></color>, so <color=#00FF00><b>+6</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> at base (hers is <color=#00FF00><b>12</b></color>); each passive level <color=#00FF00><b>+4</b></color> <color=#00CED1><b><link=\"kw:Base Armor\">Base Armor</link></b></color> for her and <color=#00FF00><b>+5%</b></color> share; at max level also <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> equal to half of it"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "ThornedGuard",
+   "name": "Thorned Guard",
+   "color": "#A020F0",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Shield"
+   ],
+   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color>. While it holds, insects that hit the plant take <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage, and debuffs are blocked, an insect's sent back to it.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Hellebore",
+     "name": "Hellebore",
+     "detail": "her skill, on a plant she picks anywhere: a <color=#00FF00><b>40</b></color> <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> for <color=#00FF00><b>12s</b></color>, attackers take <color=#00FF00><b>16</b></color> damage per hit; each skill level <color=#00FF00><b>+20</b></color> shield, <color=#00FF00><b>+4s</b></color> and <color=#00FF00><b>+8</b></color> damage; at max level the shield regrows <color=#00FF00><b>6%</b></color> per second, and she gives it on her own to a plant under <color=#00FF00><b>25%</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "AirBubble",
+   "name": "Air Bubble",
+   "color": "#4FC3F7",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Restores <b>Air</b> at once, then keeps regenerating it while the plant is underwater.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Kelp",
+     "name": "Kelp",
+     "detail": "her skill's bubble, on every plant it passes, herself included: <color=#00FF00><b>20</b></color> <b>Air</b> (of <color=#00FF00><b>100</b></color>) at once, then <color=#00FF00><b>2</b></color> per second, for <color=#00FF00><b>12s</b></color>; each skill level <color=#00FF00><b>+4</b></color>, <color=#00FF00><b>+0.5</b></color> and <color=#00FF00><b>+2s</b></color>; at max level also <color=#00FF00><b>+100%</b></color> <b>Sun Yield</b>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "WeatherSunny",
+   "name": "[Weather]: Sunny",
+   "color": "#FF8000",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Weather"
+   ],
+   "desc": "Raises <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color> and lowers <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color>. <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> plants' passives are 1 level higher.",
+   "sources": [
+    {
+     "kind": "weather",
+     "id": "Sunny",
+     "name": "Sunny",
+     "detail": "every plant, all level: <color=#00FF00><b>+12%</b></color> <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color>, <color=#FF4040><b>-12%</b></color> <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color>"
+    },
+    {
+     "kind": "fertilizers",
+     "id": "SunnyDay",
+     "name": "Sunny Day",
+     "detail": "makes the level's weather Sunny"
+    },
+    {
+     "kind": "plants",
+     "id": "Zinnia",
+     "name": "Zinnia",
+     "detail": "her skill, Artificial Sun: plants in its light, for <color=#00FF00><b>30s</b></color>: the same <color=#00FF00><b>+12%</b></color> and <color=#FF4040><b>-12%</b></color>, <color=#00FF00><b>8%</b></color> more each per skill level"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "WeatherRain",
+   "name": "[Weather]: Rain",
+   "color": "#4FC3F7",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Weather"
+   ],
+   "desc": "Raises <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color> and lowers <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color>. <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plants' passives are 1 level higher, unless water nearby already gives it.",
+   "sources": [
+    {
+     "kind": "weather",
+     "id": "Rain",
+     "name": "Rain",
+     "detail": "every plant, all level: <color=#00FF00><b>+12%</b></color> <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color>, <color=#FF4040><b>-12%</b></color> <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color>"
+    },
+    {
+     "kind": "fertilizers",
+     "id": "RainyDay",
+     "name": "Rainy Day",
+     "detail": "makes the level's weather Rain"
+    },
+    {
+     "kind": "plants",
+     "id": "AloeVera",
+     "name": "Aloe Vera",
+     "detail": "her skill, Soothing Rain: plants in the rain, for <color=#00FF00><b>15s</b></color>: the same <color=#00FF00><b>+12%</b></color> and <color=#FF4040><b>-12%</b></color>, <color=#00FF00><b>8%</b></color> more each per skill level"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "WeatherSnow",
+   "name": "[Weather]: Snow",
+   "color": "#00FFFF",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Weather"
+   ],
+   "desc": "Raises <color=#00FFFF><b><link=\"kw:Ice Damage\">Ice Damage</link></b></color>. <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> plants' passives are 1 level higher.",
+   "sources": [
+    {
+     "kind": "weather",
+     "id": "Snow",
+     "name": "Snow",
+     "detail": "every plant, all level: <color=#00FF00><b>+12%</b></color> <color=#00FFFF><b><link=\"kw:Ice Damage\">Ice Damage</link></b></color>"
+    },
+    {
+     "kind": "fertilizers",
+     "id": "SnowyDay",
+     "name": "Snowy Day",
+     "detail": "makes the level's weather Snow"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Bloodsucker",
+   "name": "Bloodsucker",
+   "color": "#8B0000",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Regenerative"
+   ],
+   "desc": "Heals every second: a flat amount plus a share of the insect's <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>.",
+   "sources": [
+    {
+     "kind": "insects",
+     "id": "Mosquito",
+     "name": "Mosquito",
+     "detail": "itself, each time its bite lands: <color=#00FF00><b>16</b></color> + <color=#00FF00><b>1%</b></color> <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color> per second for <color=#00FF00><b>4s</b></color>; each bite starts it again"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "IlluminativeHaste",
+   "name": "Illuminative Haste",
+   "color": "#00FF00",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Raises <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> while the insect is inside a light.",
+   "sources": [
+    {
+     "kind": "insects",
+     "id": "Moth",
+     "name": "Moth",
+     "detail": "itself, while inside the light of a plant or another insect that gives off light: <color=#00FF00><b>+40%</b></color> <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color>"
+    },
+    {
+     "kind": "insects",
+     "id": "WinterMoth",
+     "name": "Winter Moth",
+     "detail": "itself, while inside the light of a plant or another insect that gives off light: <color=#00FF00><b>+40%</b></color> <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "RegenerativeGlow",
+   "name": "Regenerative Glow",
+   "color": "#00FF00",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Regenerative"
+   ],
+   "desc": "Heals every second: a flat amount plus a share of the insect's <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>. The insect glows in the dark while it lasts.",
+   "sources": [
+    {
+     "kind": "insects",
+     "id": "Glowworm",
+     "name": "Glowworm",
+     "detail": "the most hurt insect within <color=#00FF00><b>4</b></color> of it (itself included), after each <color=#00FF00><b>8s</b></color> wait and a <color=#00FF00><b>1s</b></color> cast: <color=#00FF00><b>8</b></color> + <color=#00FF00><b>3%</b></color> <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color> per second for <color=#00FF00><b>12s</b></color>, with a <color=#00FF00><b>1.5</b></color> radius glow; glows from different Glowworms stack"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "TermiteSwarm",
+   "name": "Termite Swarm",
+   "color": "#DB5B00",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Raises <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> for each other Termite nearby.",
+   "sources": [
+    {
+     "kind": "insects",
+     "id": "Termite",
+     "name": "Termite",
+     "detail": "each Termite: <color=#00FF00><b>+3</b></color> <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> for every other Termite within <color=#00FF00><b>2</b></color> of it"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Shielded",
+   "name": "Shielded",
+   "color": "#888888",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Shield"
+   ],
+   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> the insect spawns with. It never runs out on its own; only damage breaks it.",
+   "sources": [
+    {
+     "kind": "insects",
+     "id": "Snail",
+     "name": "Snail",
+     "detail": "spawns with <color=#00FF00><b>400</b></color>, growing with the wave like its <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>"
+    },
+    {
+     "kind": "insects",
+     "id": "DarklingBeetle",
+     "name": "Darkling Beetle",
+     "detail": "spawns with <color=#00FF00><b>200</b></color>, growing with the wave like its <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
    "id": "Burn",
    "name": "Burn",
    "color": "#FF8000",
@@ -1899,6 +2658,667 @@
      "id": "Begonia",
      "name": "Begonia",
      "detail": "<color=#00FF00><b>2.0s</b></color> shorter Water primer cooldown, <color=#00FF00><b>12%</b></color> less <color=#00FF00><b><link=\"kw:Grass Resistance\">Grass Resistance</link></b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "SunMark",
+   "name": "Sun Mark",
+   "color": "#FF8000",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "When the marked insect dies, it drops <color=#00FF00><b>+27%</b></color> bonus <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color>.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Sunflower",
+     "name": "Sunflower",
+     "detail": "at max Passive level, every hit she deals: <color=#00FF00><b>+27%</b></color> of the insect's <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> drop (rounded up), for <color=#00FF00><b>6s</b></color>; each Sunflower's mark pays out its own"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Heatstroke",
+   "name": "Heatstroke",
+   "color": "#FF8000",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Slow"
+   ],
+   "desc": "Reduces <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> while the insect stands inside the <color=#FF8000><b><link=\"kw:Sunray\">Sunray</link></b></color>. Doesn't stack.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Sunflower",
+     "name": "Sunflower",
+     "detail": "<b>Heatstroke</b> (skill tree): insects inside her <color=#FF8000><b><link=\"kw:Sunray\">Sunray</link></b></color> are <color=#00FF00><b>25%</b></color> slower, until <color=#00FF00><b>0.35s</b></color> after they leave it"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Channeling",
+   "name": "Channeling",
+   "color": "#C8A2C8",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "Casting a skill: can't attack until it ends.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Sunflower",
+     "name": "Sunflower",
+     "detail": "on herself as she casts her <color=#FF8000><b><link=\"kw:Sunray\">Sunray</link></b></color>: <color=#00FF00><b>1s</b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "GuidingLight",
+   "name": "Guiding Light",
+   "color": "#FF8000",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "Lowers <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> while the insect stands in the Calendula's light.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Calendula",
+     "name": "Calendula",
+     "detail": "<b>Guiding Light</b> (skill tree): insects in her light (<color=#00FF00><b>2</b></color>, as far as her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>): <color=#00CED1><b>-20 <link=\"kw:Armor\">Armor</link></b></color> and <color=#FF69B4><b>-20 <link=\"kw:Magic Armor\">Magic Armor</link></b></color>; with <b>Borrowed Light</b>, also in that light around the plant under her <color=#FF8000><b><link=\"kw:Floral Glow\">Floral Glow</link></b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Waterweight",
+   "name": "Waterweight",
+   "color": "#4FC3F7",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "Lowers <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and <color=#A0522D><b>Fall Damage Resistance</b></color>, so the insect takes more damage when it lands hard.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "BogIris",
+     "name": "Bog Iris",
+     "detail": "at max Skill level, her <b>Geyser</b>: insects caught in it, <color=#00CED1><b>-20 <link=\"kw:Armor\">Armor</link></b></color> and <color=#00FF00><b>-15%</b></color> <color=#A0522D><b>Fall Damage Resistance</b></color> for <color=#00FF00><b>8s</b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "KnockedUp",
+   "name": "Knocked Up",
+   "color": "#4FC3F7",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Crowd Control"
+   ],
+   "desc": "Launched into the air: can't move or attack until it lands. Landing hard deals fall damage and leaves it <color=#FFD700><b><link=\"kw:Stunned\">Stunned</link></b></color> for <color=#00FF00><b>2s</b></color>; a flying insect is <color=#8B4513><b><link=\"kw:Grounded\">Grounded</link></b></color> for <color=#00FF00><b>5s</b></color>.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "BogIris",
+     "name": "Bog Iris",
+     "detail": "her <b>Geyser</b>: every insect within <color=#00FF00><b>2</b></color> of it, launched <color=#00FF00><b>3.5</b></color> high (<color=#00FF00><b>+1</b></color> per Skill level); <b>Tidal Surge</b> (skill tree): its critical hits launch them with <color=#00FF00><b>35%</b></color> more force"
+    },
+    {
+     "kind": "plants",
+     "id": "Carrot",
+     "name": "Carrot",
+     "detail": "its eruption: burrowed insects it hits, launched <color=#00FF00><b>0.46</b></color> high; at max Upheaval level, a critical strike launches every insect it hits. Its <b>Fault Line</b> carrots: every insect they hit, launched <color=#00FF00><b>1.84</b></color> high and pushed aside"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Mire",
+   "name": "Mire",
+   "color": "#6B8E23",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Slow"
+   ],
+   "desc": "Reduces <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> while the insect stands in the mire.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "BogIris",
+     "name": "Bog Iris",
+     "detail": "<b>Lingering Mire</b> (skill tree): her <b>Geyser</b> stays for <color=#00FF00><b>6s</b></color>; ground insects in it are <color=#00FF00><b>50%</b></color> slower (flyers are not)"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Displaced",
+   "name": "Displaced",
+   "color": "#B2EBF2",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Crowd Control"
+   ],
+   "desc": "Swept away against its will: can't move or attack. Once it ends, the insect walks back to where it was.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Dandelion",
+     "name": "Dandelion",
+     "detail": "her <b>Wind Gust</b>: the insects it hits are swept along with it for <color=#00FF00><b>1s</b></color> (<color=#00FF00><b>3s</b></color> at max level)"
+    },
+    {
+     "kind": "plants",
+     "id": "Anemone",
+     "name": "Anemone",
+     "detail": "at max level, her Vortex's detonation: the insects it blows away, <color=#00FF00><b>0.5s</b></color>, and <color=#FFD700><b><link=\"kw:Stunned\">Stunned</link></b></color> for <color=#00FF00><b>1s</b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "SnowMark",
+   "name": "Snow Mark",
+   "color": "#00FFFF",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "Marked by a Snowdrop: its bonded plant attacks this insect first, and the bonded plant's next hit detonates the mark for bonus <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage based on the insect's <color=#FF0000><b><link=\"kw:Max Health\">Max Health</link></b></color>.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Snowdrop",
+     "name": "Snowdrop",
+     "detail": "the Snowdrop's attacks on an unmarked insect: <color=#00FF00><b>6</b></color> + <color=#00FF00><b>0.5%</b></color> of its <color=#FF0000><b><link=\"kw:Max Health\">Max Health</link></b></color> as <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage, marked for <color=#00FF00><b>8s</b></color> (<color=#00FF00><b>+3</b></color> and <color=#00FF00><b>+0.2%</b></color> per Snow Mark level); a hit from the bonded plant detonates it for the same (<color=#00FF00><b>6</b></color> + <color=#00FF00><b>2%</b></color> when it is an attack) and uses it up. <b>Chilling Grasp</b> (skill tree): marked insects are <color=#00FF00><b>25%</b></color> slower"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Punctured",
+   "name": "Punctured",
+   "color": "#A020F0",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "Lowers <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> by <color=#00FF00><b>1</b></color> per stack, up to <color=#00FF00><b>10</b></color> stacks. An insect left with no <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> stops seeking out plants.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Cactus",
+     "name": "Cactus",
+     "detail": "each of his slams: <color=#00FF00><b>1</b></color> stack (<color=#00FF00><b>2</b></color> at max Passive level) for <color=#00FF00><b>8s</b></color>, and every new stack renews the time; with Barbed Retort (Plant Growth), <color=#00FF00><b>1</b></color> stack on any insect that hits him with a melee <color=#A0522D><b><link=\"kw:Physical\">Physical</link></b></color> attack; with Retaliatory Spikes (Plant Growth), <color=#00FF00><b>1</b></color> stack with each hit back from his <b>Countering Stance</b>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "ToxicSpore",
+   "name": "Toxic Spore",
+   "color": "#A020F0",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Damage Over Time"
+   ],
+   "desc": "Deals <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage every second, plus a share of the insect's current <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>. Each Poison Shroom keeps her own on an insect.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "PoisonShroom",
+     "name": "Poison Shroom",
+     "detail": "her spore hits: <color=#00FF00><b>14</b></color> (her <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color>) when it lands and every second after, plus <color=#00FF00><b>0.5%</b></color> of the insect's current <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> per second, for <color=#00FF00><b>3s</b></color> (+0.6s and +0.2% per Passive level); at max Attack level her hits also spread it to the <color=#00FF00><b>3</b></color> nearest insects within <color=#00FF00><b>1</b></color>; at max Passive level its ticks can <color=#FFD700><b><link=\"kw:critically strike\">critically strike</link></b></color>; at max Skill level her Poison Field gives it to insects inside; with Executioner's Bloom (Plant Growth), <color=#00FF00><b>+66%</b></color> damage to insects under <color=#00FF00><b>33%</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "TalonMark",
+   "name": "Talon Mark",
+   "color": "#B2EBF2",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "A hidden count of the Bird of Paradise's hits on this insect. It resets after <color=#00FF00><b>5s</b></color> without a hit.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "BirdOfParadise",
+     "name": "Bird of Paradise",
+     "detail": "every hit it lands; at max Passive level, every <color=#00FF00><b>3rd</b></color> hit on the same insect repeats that hit's <b>Talon Focus</b> bonus <color=#00FF00><b>0.15s</b></color> later"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Blinded",
+   "name": "Blinded",
+   "color": "#DDDDDD",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "Lowers <color=#00FF00><b><link=\"kw:Accuracy\">Accuracy</link></b></color>, so the insect's attacks miss.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Glowshroom",
+     "name": "Glowshroom",
+     "detail": "her flash: insects within twice her light radius (<color=#00FF00><b>7.5</b></color> at base) for <color=#00FF00><b>4s</b></color> (+2s per Skill level, +0.04s per <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color>): <color=#00FF00><b>-100%</b></color> <color=#00FF00><b><link=\"kw:Accuracy\">Accuracy</link></b></color>; at max Skill level it keeps blinding insects there while the flash lasts; at max Passive level a <b>Fungal Glow</b> insect's death blinds insects within <color=#00FF00><b>2</b></color> for <color=#00FF00><b>4s</b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "FungalGlow",
+   "name": "Fungal Glow",
+   "color": "#00FF00",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "The insect glows. <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> damage renews it, and if the insect dies glowing, the Glowshroom makes <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color>. In dark levels the glow lights it up.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Glowshroom",
+     "name": "Glowshroom",
+     "detail": "her bolt's target, for <color=#00FF00><b>4s</b></color> (+3s per Passive level); its death gives her <color=#00FF00><b>2</b></color> <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> (+1 per Passive level); at max Attack level her splash applies it too; at max Passive level its death also leaves insects within <color=#00FF00><b>2</b></color> <b>Blinded</b>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "OleandicCurse",
+   "name": "Oleandic Curse",
+   "color": "#9B59B6",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "Lowers <color=#A020F0><b><link=\"kw:Poison Resistance\">Poison Resistance</link></b></color>. Curses from different Oleanders add up.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "NeriumOleander",
+     "name": "Oleander",
+     "detail": "her skill, Oleander Sprout: insects within her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> (<color=#00FF00><b>3</b></color>) of the sprout while it stands (<color=#00FF00><b>15s</b></color>): <color=#00FF00><b>4%</b></color> less <color=#A020F0><b><link=\"kw:Poison Resistance\">Poison Resistance</link></b></color>; each skill level <color=#00FF00><b>+1%</b></color> and <color=#00FF00><b>+3s</b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Flammable",
+   "name": "Flammable",
+   "color": "#FF8000",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "Each stack makes the <color=#FF8000><b><link=\"kw:Burn\">Burn</link></b></color> on the insect deal more damage.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Stargazer",
+     "name": "Stargazer",
+     "detail": "every <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> hit it deals, its own <color=#FF8000><b><link=\"kw:Burn\">Burn</link></b></color> ticks included: <color=#00FF00><b>1</b></color> stack, each <color=#00FF00><b>+1%</b></color> <color=#FF8000><b><link=\"kw:Burn\">Burn</link></b></color> damage taken, up to <color=#00FF00><b>500</b></color> stacks, for <color=#00FF00><b>8s</b></color> (refreshed by every hit); its Fire Wave adds <color=#00FF00><b>5</b></color> stacks more. Each passive level <color=#00FF00><b>+1</b></color> stack per hit and <color=#00FF00><b>+5%</b></color> duration; each skill level <color=#00FF00><b>+1</b></color> Fire Wave stack"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "WindErosion",
+   "name": "Wind Erosion",
+   "color": "#B2EBF2",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "Lowers <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> for each stack.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Anemone",
+     "name": "Anemone",
+     "detail": "every <color=#B2EBF2><b><link=\"kw:Wind\">Wind</link></b></color> hit she deals: <color=#00FF00><b>5</b></color> stacks at first, then <color=#00FF00><b>+1</b></color> per hit, each <color=#00FF00><b>-1</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and <color=#00FF00><b>-1</b></color> <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color>, for <color=#00FF00><b>3s</b></color> (refreshed by every hit); each passive level <color=#00FF00><b>+1</b></color> first stack and a longer duration; at max level <color=#00FF00><b>+2</b></color> per hit"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Airborne",
+   "name": "Airborne",
+   "color": "#B2EBF2",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Crowd Control"
+   ],
+   "desc": "Lifted into the air: can't move or attack.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Anemone",
+     "name": "Anemone",
+     "detail": "at max level, insects on the ground inside her Vortex (<color=#00FF00><b>16s</b></color>): while inside, and <color=#00FF00><b>1s</b></color> after"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "WeatherSandstorm",
+   "name": "[Weather]: Sandstorm",
+   "color": "#E8D9A8",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Weather",
+    "Damage Over Time"
+   ],
+   "desc": "Lowers <b>Accuracy</b> and deals <color=#D3D3D3><b><link=\"kw:True Neutral Damage\">True Neutral Damage</link></b></color> every second. <b>Aloe Vera</b>, <b>Cactus</b> and plants under <b>Snow Ward</b> are immune.",
+   "sources": [
+    {
+     "kind": "weather",
+     "id": "Sandstorm",
+     "name": "Sandstorm",
+     "detail": "every plant, all level: <color=#FF4040><b>-10%</b></color> <b>Accuracy</b> and <color=#FF4040><b>8</b></color> damage every <color=#00FF00><b>1s</b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "WeatherUnderwater",
+   "name": "Submerged",
+   "color": "#1B6CA8",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Weather"
+   ],
+   "desc": "Lowers <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color>, raises <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color> and slows the projectiles of non-<color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plants. <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plants' passives are 1 level higher. The plant runs out of <b>Air</b>, then takes rising damage.",
+   "sources": [
+    {
+     "kind": "weather",
+     "id": "Underwater",
+     "name": "Underwater",
+     "detail": "every plant, all level: <color=#FF4040><b>-50%</b></color> <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color>, <color=#00FF00><b>+20%</b></color> <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color>, <color=#FF4040><b>-50%</b></color> <b>Projectile Speed</b> for non-<color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plants. <b>Air</b> drains <color=#FF4040><b>10</b></color> per second out of <color=#00FF00><b>100</b></color> (less with <b>Respiration</b>), but not on an air bubble; at <color=#FF4040><b>0</b></color>, it takes <color=#FF4040><b>6%</b></color> of its <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color> as true <color=#B2EBF2><b><link=\"kw:Wind\">Wind</link></b></color> damage every <color=#00FF00><b>2s</b></color>, <color=#FF4040><b>+2%</b></color> more each time. The Kelp's own Air never drains"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "MosquitoBite",
+   "name": "Mosquito Bite",
+   "color": "#8B0000",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Damage Over Time"
+   ],
+   "desc": "Deals <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> <b>True</b> damage every second, which ignores <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color>, and cuts the plant's <color=#FF6B81><b><link=\"kw:Healing Received\">Healing Received</link></b></color>.",
+   "sources": [
+    {
+     "kind": "insects",
+     "id": "Mosquito",
+     "name": "Mosquito",
+     "detail": "the plant it bites: <color=#00FF00><b>12</b></color> per second and <color=#FF0000><b>-50%</b></color> <color=#FF6B81><b><link=\"kw:Healing Received\">Healing Received</link></b></color> for <color=#00FF00><b>4s</b></color>; each bite starts it again"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "GlowingSwarm",
+   "name": "Glowing Swarm",
+   "color": "#D9BB48",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "The plant gives off light, revealing its position. Light draws a <b>Moth</b> to the plant and speeds it up.",
+   "sources": [
+    {
+     "kind": "insects",
+     "id": "Firefly",
+     "name": "Firefly",
+     "detail": "the plant it hits: a <color=#00FF00><b>0.75</b></color> radius light for <color=#00FF00><b>6s</b></color>, renewed by every hit; no extra light on a plant that already gives off its own"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Venom",
+   "name": "Venom",
+   "color": "#A020F0",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Damage Over Time"
+   ],
+   "desc": "Deals <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage every second.",
+   "sources": [
+    {
+     "kind": "insects",
+     "id": "Scorpion",
+     "name": "Scorpion",
+     "detail": "the plant it hits: <color=#00FF00><b>16</b></color> per second for <color=#00FF00><b>12s</b></color>; venom from different Scorpions stacks"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Scorch",
+   "name": "Scorch",
+   "color": "#FF4500",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Damage Over Time"
+   ],
+   "desc": "Deals <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage every second, plus a share of the plant's <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>. Underwater it lasts a quarter as long.",
+   "sources": [
+    {
+     "kind": "insects",
+     "id": "BombardierBeetle",
+     "name": "Bombardier Beetle",
+     "detail": "each plant its bomb hits (the target and every plant within <color=#00FF00><b>1</b></color> of the blast), <color=#00FF00><b>75%</b></color> chance: <color=#00FF00><b>16</b></color> + <color=#00FF00><b>3%</b></color> <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color> per second for <color=#00FF00><b>8s</b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Brittle",
+   "name": "Brittle",
+   "color": "#00FFFF",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Elemental Reaction"
+   ],
+   "desc": "Every hit the insect takes deals bonus <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> damage, three times as much while it is shielded, and its <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> breaks faster.",
+   "sources": [
+    {
+     "kind": "elements",
+     "id": "R_Brittle",
+     "name": "Brittle reaction",
+     "detail": "<color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> + <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color>: <color=#00FF00><b>[11 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> bonus <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> damage per hit, tripled while shielded; <color=#00CED1><b><link=\"kw:Shield\">Shield</link> Toughness</b></color> <color=#FF0000><b>-[25% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>; for <color=#00FF00><b>8s</b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Poisoned",
+   "name": "Poisoned",
+   "color": "#A020F0",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Elemental Reaction",
+    "Damage Over Time"
+   ],
+   "desc": "Deals <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage every second, more the more <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> the insect is missing.",
+   "sources": [
+    {
+     "kind": "elements",
+     "id": "R_Poisoned",
+     "name": "Poisoned reaction",
+     "detail": "<color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> + <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color>: <color=#A020F0><b>[(4% of its missing <link=\"kw:Health\">Health</link> + 4) x (1 + 33% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> per second for <color=#00FF00><b>8s</b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Fracture",
+   "name": "Fracture",
+   "color": "#00FFFF",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Elemental Reaction"
+   ],
+   "desc": "Raises the <color=#FFD700><b><link=\"kw:Crit Damage\">Crit Damage</link></b></color> the insect takes.",
+   "sources": [
+    {
+     "kind": "elements",
+     "id": "R_Fracture",
+     "name": "Fracture reaction",
+     "detail": "<color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> + <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color>: <color=#FF0000><b>+[25% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#FFD700><b><link=\"kw:Crit Damage\">Crit Damage</link></b></color> taken for <color=#00FF00><b>8s</b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Corrosion",
+   "name": "Corrosion",
+   "color": "#A020F0",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Elemental Reaction"
+   ],
+   "desc": "Lowers <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> every second; the <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> comes back when it ends. A new Corrosion takes over and keeps the <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> lost so far.",
+   "sources": [
+    {
+     "kind": "elements",
+     "id": "R_Corrosion",
+     "name": "Corrosion reaction",
+     "detail": "<color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> + <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color>: <color=#FF0000><b>-[1 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> every second for <color=#00FF00><b>12s</b></color>"
+    },
+    {
+     "kind": "insects",
+     "id": "WoodAnt",
+     "name": "Wood Ant",
+     "detail": "the plant its acid spray hits: <color=#FF0000><b>-25%</b></color> of its <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> at once (only if it has no Corrosion yet), then <color=#FF0000><b>-1</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> every second, for <color=#00FF00><b>8s</b></color>; another spray starts it again and keeps the <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> lost so far"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Freeze",
+   "name": "Freeze",
+   "color": "#00FFFF",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Elemental Reaction",
+    "Crowd Control"
+   ],
+   "desc": "Frozen solid: can't move or act, but its <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> rises. A <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> hit that isn't damage over time thaws it at once for bonus damage.",
+   "sources": [
+    {
+     "kind": "elements",
+     "id": "R_Freeze",
+     "name": "Freeze reaction",
+     "detail": "<color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> + <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color>: <color=#00FF00><b>[3 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> seconds, shortened by the insect's <color=#A9A9A9><b><link=\"kw:Tenacity\">Tenacity</link></b></color>; <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> <color=#00FF00><b>+[100 x r / (1 - r)]</b></color> with r = <color=#00FF00><b>[50% - 20% x <link=\"kw:Elemental Affinity\">Elemental Affinity</link>]</b></color>, never below 0 (<color=#00FF00><b>+100</b></color> with no <link=\"kw:Elemental Affinity\">Elemental Affinity</link>); the thawing hit deals <color=#00FF00><b>[150% of the attacker's <link=\"kw:Elemental Affinity\">Elemental Affinity</link>]</b></color> of itself as bonus damage; <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> + <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> can't freeze it again for <color=#00FF00><b>5s</b></color> after a Freeze starts"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Sludge",
+   "name": "Sludge",
+   "color": "#A020F0",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Elemental Reaction"
+   ],
+   "desc": "Makes the <color=#9400D3><b>DoT</b></color> effects on the insect last longer: the ones on it now, or else the next one that lands.",
+   "sources": [
+    {
+     "kind": "elements",
+     "id": "R_Sludge",
+     "name": "Sludge reaction",
+     "detail": "<color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> + <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color>: <color=#00FF00><b>+[4 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> seconds to every <color=#9400D3><b>DoT</b></color> on it, then it's used up; with none on it, it waits <color=#00FF00><b>4s</b></color> and extends the next one that lands"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Frostbite",
+   "name": "Frostbite",
+   "color": "#00FFFF",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Elemental Reaction",
+    "Damage Over Time",
+    "Slow"
+   ],
+   "desc": "Deals <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> <color=#A0522D><b><link=\"kw:Physical\">Physical</link></b></color> damage every second, based on the insect's <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>, and lowers its <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color>.",
+   "sources": [
+    {
+     "kind": "elements",
+     "id": "R_Frostbite",
+     "name": "Frostbite reaction",
+     "detail": "<color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> + <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color>: <color=#00BFFF><b>[(1% of its <link=\"kw:Max Health\">Max Health</link> + 6) x (1 + 33% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> per second for <color=#00FF00><b>6s</b></color>; <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> <color=#FF0000><b>-[10% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>"
     }
    ],
    "more": 0
@@ -3342,6 +4762,12 @@
     },
     {
      "kind": "effects",
+     "id": "QueensAura",
+     "name": "Queen's Aura",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
      "id": "VerdantGuard",
      "name": "Verdant Guard",
      "detail": ""
@@ -3372,8 +4798,212 @@
     },
     {
      "kind": "effects",
-     "id": "QueensAura",
-     "name": "Queen's Aura",
+     "id": "VerdantEmpowerment",
+     "name": "Verdant Empowerment",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "FloralGlow",
+     "name": "Floral Glow",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "BoggedBarrier",
+     "name": "Bogged Barrier",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "PollenBoon",
+     "name": "Pollen Boon",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "PollenHaste",
+     "name": "Pollen Haste",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "IceBeam",
+     "name": "Ice Beam",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "SnowBond",
+     "name": "Snow Bond",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "VerdantFervor",
+     "name": "Verdant Fervor",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "RapidFocus",
+     "name": "Rapid Focus",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "CoolingTouch",
+     "name": "Cooling Touch",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "DrizzleBarrier",
+     "name": "Drizzle Barrier",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Monsoon",
+     "name": "Monsoon",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "CactusArmor",
+     "name": "Cactus Armor",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "CounteringStance",
+     "name": "Countering Stance",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "SnowWard",
+     "name": "Snow Ward",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "ZinniasWarmth",
+     "name": "Zinnia's Warmth",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Ablaze",
+     "name": "Ablaze",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "ArtificialSun",
+     "name": "Artificial Sun",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "TalonFocus",
+     "name": "Talon Focus",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "ThreeTalonStrike",
+     "name": "Three Talon Strike",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "OleandicWard",
+     "name": "Oleandic Ward",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "SoilBond",
+     "name": "Soil Bond",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "HeatedComfort",
+     "name": "Heated Comfort",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "BoonOfTheWisp",
+     "name": "Boon of The Wisp",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "HelleboresProtection",
+     "name": "Hellebore's Protection",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "ThornedGuard",
+     "name": "Thorned Guard",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "AirBubble",
+     "name": "Air Bubble",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "WeatherSunny",
+     "name": "[Weather]: Sunny",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "WeatherRain",
+     "name": "[Weather]: Rain",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "WeatherSnow",
+     "name": "[Weather]: Snow",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Bloodsucker",
+     "name": "Bloodsucker",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "IlluminativeHaste",
+     "name": "Illuminative Haste",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "RegenerativeGlow",
+     "name": "Regenerative Glow",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "TermiteSwarm",
+     "name": "Termite Swarm",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Shielded",
+     "name": "Shielded",
      "detail": ""
     }
    ],
@@ -3407,18 +5037,6 @@
     },
     {
      "kind": "effects",
-     "id": "Soaked",
-     "name": "Soaked",
-     "detail": ""
-    },
-    {
-     "kind": "effects",
-     "id": "Grounded",
-     "name": "Grounded",
-     "detail": ""
-    },
-    {
-     "kind": "effects",
      "id": "BubblePrison",
      "name": "Bubble Prison",
      "detail": ""
@@ -3427,6 +5045,18 @@
      "kind": "effects",
      "id": "Stun",
      "name": "Stun",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Soaked",
+     "name": "Soaked",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Grounded",
+     "name": "Grounded",
      "detail": ""
     },
     {
@@ -3445,6 +5075,192 @@
      "kind": "effects",
      "id": "BegoniasFlowers",
      "name": "Begonia's Flowers",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "SunMark",
+     "name": "Sun Mark",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Heatstroke",
+     "name": "Heatstroke",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Channeling",
+     "name": "Channeling",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "GuidingLight",
+     "name": "Guiding Light",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Waterweight",
+     "name": "Waterweight",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "KnockedUp",
+     "name": "Knocked Up",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Mire",
+     "name": "Mire",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Displaced",
+     "name": "Displaced",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "SnowMark",
+     "name": "Snow Mark",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Punctured",
+     "name": "Punctured",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "ToxicSpore",
+     "name": "Toxic Spore",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "TalonMark",
+     "name": "Talon Mark",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Blinded",
+     "name": "Blinded",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "FungalGlow",
+     "name": "Fungal Glow",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "OleandicCurse",
+     "name": "Oleandic Curse",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Flammable",
+     "name": "Flammable",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "WindErosion",
+     "name": "Wind Erosion",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Airborne",
+     "name": "Airborne",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "WeatherSandstorm",
+     "name": "[Weather]: Sandstorm",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "WeatherUnderwater",
+     "name": "Submerged",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "MosquitoBite",
+     "name": "Mosquito Bite",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "GlowingSwarm",
+     "name": "Glowing Swarm",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Venom",
+     "name": "Venom",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Scorch",
+     "name": "Scorch",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Brittle",
+     "name": "Brittle",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Poisoned",
+     "name": "Poisoned",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Fracture",
+     "name": "Fracture",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Corrosion",
+     "name": "Corrosion",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Freeze",
+     "name": "Freeze",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Sludge",
+     "name": "Sludge",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Frostbite",
+     "name": "Frostbite",
      "detail": ""
     }
    ],
@@ -3522,6 +5338,48 @@
      "id": "Germinate",
      "name": "Germinate",
      "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Brittle",
+     "name": "Brittle",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Poisoned",
+     "name": "Poisoned",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Fracture",
+     "name": "Fracture",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Corrosion",
+     "name": "Corrosion",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Freeze",
+     "name": "Freeze",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Sludge",
+     "name": "Sludge",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Frostbite",
+     "name": "Frostbite",
+     "detail": ""
     }
    ],
    "more": 0
@@ -3545,6 +5403,30 @@
      "id": "Stun",
      "name": "Stun",
      "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "KnockedUp",
+     "name": "Knocked Up",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Displaced",
+     "name": "Displaced",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Airborne",
+     "name": "Airborne",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Freeze",
+     "name": "Freeze",
+     "detail": ""
     }
    ],
    "more": 0
@@ -3561,6 +5443,24 @@
      "kind": "effects",
      "id": "Soaked",
      "name": "Soaked",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Heatstroke",
+     "name": "Heatstroke",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Mire",
+     "name": "Mire",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Frostbite",
+     "name": "Frostbite",
      "detail": ""
     }
    ],
@@ -3585,6 +5485,36 @@
      "id": "QueensAura",
      "name": "Queen's Aura",
      "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "OleandicWard",
+     "name": "Oleandic Ward",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "HeatedComfort",
+     "name": "Heated Comfort",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "BoonOfTheWisp",
+     "name": "Boon of The Wisp",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Bloodsucker",
+     "name": "Bloodsucker",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "RegenerativeGlow",
+     "name": "Regenerative Glow",
+     "detail": ""
     }
    ],
    "more": 0
@@ -3602,6 +5532,42 @@
      "id": "VerdantGuard",
      "name": "Verdant Guard",
      "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "BoggedBarrier",
+     "name": "Bogged Barrier",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "DrizzleBarrier",
+     "name": "Drizzle Barrier",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "CactusArmor",
+     "name": "Cactus Armor",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "SnowWard",
+     "name": "Snow Ward",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "ThornedGuard",
+     "name": "Thorned Guard",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Shielded",
+     "name": "Shielded",
+     "detail": ""
     }
    ],
    "more": 0
@@ -3618,6 +5584,24 @@
      "kind": "effects",
      "id": "BegoniasBlessing",
      "name": "Begonia's Blessing",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "PollenBoon",
+     "name": "Pollen Boon",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "ZinniasWarmth",
+     "name": "Zinnia's Warmth",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "HelleboresProtection",
+     "name": "Hellebore's Protection",
      "detail": ""
     }
    ],
@@ -3978,7 +5962,7 @@
     "Level 25",
     "<color=#00FFFF><b>Snowy Day</b></color> fertilizer"
    ],
-   "effect": ""
+   "effect": "WeatherSnow"
   },
   {
    "id": "Sandstorm",
@@ -3993,7 +5977,7 @@
     "Level 14",
     "Level 15"
    ],
-   "effect": ""
+   "effect": "WeatherSandstorm"
   },
   {
    "id": "Underwater",
@@ -4006,7 +5990,7 @@
     "Level 26",
     "Level 27"
    ],
-   "effect": ""
+   "effect": "WeatherUnderwater"
   }
  ],
  "stats": [
