@@ -514,8 +514,8 @@
       "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:0.##}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:0.##}</b></color>]",
       "Widen the cone by <color=green><b>{conepl:F0}</b></color> degrees per level. [<color=green><b>+{conepl * effectivePath1Level:F0}</b></color>]"
      ],
-     "maxBonus": "Increase <color=#6495ED><b>Coordinated Damage</b></color> by <color=green><b>15%</b></color>.",
-     "maxBonusDetails": null,
+     "maxBonus": "<color=#FFD700><b>Golden Wisps</b></color> now also unleash normal attacks, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * WispDamageShare:F0}</b></color> {FireMagic} every <color=green><b>{WispAttackInterval:0.##}s</b></color>.",
+     "maxBonusDetails": "<color=#FFD700><b>Golden Wisps</b></color> now also unleash normal attacks, dealing <color={PlantData.ElementalColor(elementalType)}><b>[{WispDamageShare * 100f:F0}% Attack Damage]</b></color> {FireMagic} every <color=green><b>[{WispSpeedShare * 100f:F0}% Attack Speed]</b></color>.",
      "extra": [],
      "overviewFrom": "GetAttackDescription"
     },
@@ -531,7 +531,7 @@
       "Increase the wisp's <color=#FF69B4><b>Magic Armor</b></color> by <color=green><b>{mrpl:F0}</b></color> per level. [<color=green><b>+{mrpl * effectivePath2Level:F0}</b></color>]",
       "Increase the bolt's damage by <color=green><b>{boltpl:F0}</b></color> per level. [<color=green><b>+{boltpl * effectivePath2Level:F0}</b></color>]"
      ],
-     "maxBonus": "Plants within illumination range gain <color=orange><b>Calendula's Ember</b></color>, increasing <color=orange><b>Fire Damage</b></color> by <color=green><b>{fireDamageBonus * 100f:F0}%</b></color>.",
+     "maxBonus": "Gain an additional <color=#FFD700><b>Golden Wisp</b></color>.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetPassiveDescription"
@@ -547,7 +547,7 @@
       "Increase <color=green><b>Attack Damage</b></color> scaling by <color=green><b>{dmgScalingPerLevel * 100f:F0}%</b></color> per level. [<color=green><b>+{dmgScalingPerLevel * effectivePath3Level * 100f:F0}%</b></color>]",
       "Increase the guarded plant's <color=green><b>Attack Speed</b></color> by <color=green><b>{aspl * 100f:F0}%</b></color> per level. [<color=green><b>+{aspl * effectivePath3Level * 100f:F0}%</b></color>]"
      ],
-     "maxBonus": "<color=orange><b>Floral Glow</b></color> now also increases <color=green><b>Attack Speed</b></color> by <color=green><b>{maxLevelASBonus * 100f:F0}%</b></color>.",
+     "maxBonus": "Sends an additional <color=#FFD700><b>Golden Wisp</b></color>.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetSkillDesription"
