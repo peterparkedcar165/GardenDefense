@@ -55,11 +55,11 @@ public class PlantData : ScriptableObject
     // tags plants that produce sun, wasps prefer these as targets
     public bool generatesSun;
 
-    // dev-only label, never surfaced to players anywhere - just a way to tag which plants are
-    // "elder" tier (currently Begonia and Carrot) versus the normal roster, for our own reference
+    // which plants are elder tier: an elder is capped at one live copy (Plant.AtPlacementLimit) and players see an Elder tag
+    // on its Discoveries page (Tommy, 2026-12-02). Begonia, Bird of Paradise, Carrot, Leaf Ranger and Poison Shroom so far
     public enum PlantCategory { Normal, Elder }
 
-    [Header("Dev Only")]
+    [Header("Category")]
     public PlantCategory category = PlantCategory.Normal;
 
     // the bar widget sits just above this plant's own sprite on its own (see PlantWidget's

@@ -78,7 +78,7 @@ public class EncyclopediaScreen : MonoBehaviour
         { "Damage tags", "Labels on every hit that say what kind of damage it is. Some mulches, fertilizers and effects only work with damage that carries a certain tag." },
         { "Heal tags", "Labels on every heal that say where it comes from. Some effects only work with heals that carry a certain tag." },
         { "Status effect tags", "Labels that sort status effects by what they do." },
-        { "Plant tags", "How a plant attacks, and so whether obstacles in the way block it." },
+        { "Plant tags", "How a plant attacks, and so whether obstacles in the way block it, and whether it is an Elder." },
         { "Buffs", "Status effects that help whatever carries them." },
         { "Debuffs", "Status effects that hinder whatever carries them." },
         { "Primers", "Left on an insect by an elemental hit. When an insect carrying a primer is hit by a different element, the two react." },
@@ -1418,6 +1418,15 @@ public class EncyclopediaScreen : MonoBehaviour
                 RectTransform tagChip = Chip(row, panel);
                 Text(tagChip, plantTag.name, 20f, Hex(plantTag.color), sh);
                 TagTip(tagChip, plantTag);
+            }
+            // the Elder tag on elder plants (Tommy, 2026-12-02), hovered and clicked like the tag above
+            EncyTag elderTag = tagged != null && tagged.category == PlantData.PlantCategory.Elder
+                ? data.tags.Find(x => x.id == EncyclopediaFill.ElderTagId) : null;
+            if (elderTag != null)
+            {
+                RectTransform elderChip = Chip(row, panel);
+                Text(elderChip, elderTag.name, 20f, Hex(elderTag.color), sh);
+                TagTip(elderChip, elderTag);
             }
             RectTransform sun = Chip(row, panel);
             Icon(sun, "Sun", Sun, 24f, 24f);
