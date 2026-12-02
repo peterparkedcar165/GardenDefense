@@ -64,6 +64,8 @@ public class SettingsMenu : MonoBehaviour
         MenuSelector.Create(c, GameSettings.SpeedNames, GameSettings.StartSpeedIndex, GameSettings.SetStartSpeed);
         MenuPanel.Row(gameplay, "Confirm before uprooting", "Asks before the shovel removes a plant.", out c);
         MenuToggle.Create(c, GameSettings.ConfirmUproot, GameSettings.SetConfirmUproot);
+        MenuPanel.Row(gameplay, "Pause on lost focus", "Stops the game while another window is in front.", out c);
+        MenuToggle.Create(c, GameSettings.PauseOnLostFocus, GameSettings.SetPauseOnLostFocus);
         MenuPanel.Row(gameplay, "Tutorials", "Plays every tutorial again the next time it comes up.", out c);
         TextMeshProUGUI showAgain = null;
         showAgain = MenuPanel.Chip(c, "Show again", Gold, 40f, 10, () =>

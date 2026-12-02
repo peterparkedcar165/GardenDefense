@@ -62,8 +62,10 @@ public class MulchManager : MonoBehaviour
     public int InventorySize => inventory.Length;
     public int PlantSlots => Registry != null ? Mathf.Max(1, Registry.plantSlots) : 6;
 
-    // a ground drop's clock: real time, frozen while the game is paused, never sped up
-    public static float DropDeltaTime => Time.timeScale > 0f ? Time.unscaledDeltaTime : 0f;
+    // a ground drop's clock: real time, frozen while the game is paused, never sped up. a step is at most 0.1 s, as the
+    // clouds' is, so a long frame (the first one after the game stood still with no focus, or a hitch) takes no drop's
+    // time away
+    public static float DropDeltaTime => Time.timeScale > 0f ? Mathf.Min(Time.unscaledDeltaTime, 0.1f) : 0f;
 
     void Awake()
     {

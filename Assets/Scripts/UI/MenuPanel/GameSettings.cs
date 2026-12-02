@@ -24,6 +24,7 @@ public static class GameSettings
     // into GameManager's speeds (0.5, 1, 2, 4)
     public static int StartSpeedIndex { get; private set; } = 1;
     public static bool ConfirmUproot { get; private set; }
+    public static bool PauseOnLostFocus { get; private set; } = true;
 
     // accessibility
     public static bool ColourBlind { get; private set; }
@@ -39,10 +40,12 @@ public static class GameSettings
         Brightness = Mathf.Clamp01(PlayerPrefs.GetFloat("Brightness", 0.5f));
         StartSpeedIndex = Mathf.Clamp(PlayerPrefs.GetInt("StartingGameSpeed", 1), 0, SpeedNames.Length - 1);
         ConfirmUproot = PlayerPrefs.GetInt("ConfirmUproot", 0) == 1;
+        PauseOnLostFocus = PlayerPrefs.GetInt("PauseOnLostFocus", 1) == 1;
         ColourBlind = PlayerPrefs.GetInt("ColourBlindColours", 0) == 1;
         LargeText = PlayerPrefs.GetInt("LargeText", 0) == 1;
         ReduceFlashing = PlayerPrefs.GetInt("ReduceFlashing", 0) == 1;
         ApplyFrameRate();
+        ApplyRunInBackground();
         ScreenBrightness.Apply();
     }
 
@@ -64,6 +67,7 @@ public static class GameSettings
 
     public static void SetStartSpeed(int index) { StartSpeedIndex = index; Save("StartingGameSpeed", index); }
     public static void SetConfirmUproot(bool on) { ConfirmUproot = on; Save("ConfirmUproot", on); }
+    public static void SetPauseOnLostFocus(bool on) { PauseOnLostFocus = on; ApplyRunInBackground(); Save("PauseOnLostFocus", on); }
 
     public static void SetColourBlind(bool on) { ColourBlind = on; Save("ColourBlindColours", on); }
     public static void SetLargeText(bool on) { LargeText = on; Save("LargeText", on); }
@@ -75,4 +79,39 @@ public static class GameSettings
         QualitySettings.vSyncCount = VSync ? 1 : 0;
         Application.targetFrameRate = VSync ? -1 : FrameRates[FrameRateIndex];
     }
+
+    // Pause on lost focus (Tommy, 2026-12-02, on unless turned off): the whole game stands still while its window has no
+    // focus (insects, timers, the mulch drops' clocks, clouds, weather, every animation) and goes on where it was once the
+    // window has focus again. a build does it by not running in the background
+    private static void ApplyRunInBackground() => Application.runInBackground = !PauseOnLostFocus;
+
+#if UNITY_EDITOR
+    // the editor keeps play mode running in the background whatever runInBackground says, so there play mode is paused
+    // while Unity itself has no focus and unpaused when it has it again. clicking the Inspector or another of Unity's
+    // windows pauses nothing, and a pause made by hand before is left as it is
+    private static bool editorPausedByFocus;
+
+    [UnityEditor.InitializeOnLoadMethod]
+    private static void HookEditorFocus()
+    {
+        UnityEditor.EditorApplication.focusChanged -= OnEditorFocus;
+        UnityEditor.EditorApplication.focusChanged += OnEditorFocus;
+    }
+
+    private static void OnEditorFocus(bool focused)
+    {
+        if (!UnityEditor.EditorApplication.isPlaying) { editorPausedByFocus = false; return; }
+        if (!focused)
+        {
+            if (!PauseOnLostFocus || UnityEditor.EditorApplication.isPaused) return;
+            UnityEditor.EditorApplication.isPaused = true;
+            editorPausedByFocus = true;
+        }
+        else if (editorPausedByFocus)
+        {
+            editorPausedByFocus = false;
+            UnityEditor.EditorApplication.isPaused = false;
+        }
+    }
+#endif
 }
