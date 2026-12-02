@@ -27,7 +27,7 @@ MonoBehaviour:
   generatesSun: 1
   category: 0
   skillTree: {fileID: 0}
-  fertilizerPossibleStats: 30000000
+  fertilizerPossibleStats: 
   baseMaxHealth: 200
   baseAttackDamage: 20
   baseMagicPower: 0

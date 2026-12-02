@@ -261,9 +261,9 @@ public class BogIris : Shooter
 
     public override void UpdateStats()
     {
-        // hidden, undocumented, skill charges faster per level of rain exposure
-        int rainLevel = GetEffect<RainExposedEffect>()?.level ?? 0;
-        skillChargeRateAdder = 0.2f * rainLevel;
+        // hidden, undocumented, skill charges faster per level of rain exposure (Plant.RainSkillChargeBonus)
+        float rainChargeBonus = RainSkillChargeBonus;
+        skillChargeRateAdder += rainChargeBonus;
 
         // sunYieldMultiplier is never reset by base.UpdateStats() (unlike armor, which is
         // recomputed fresh from scratch every frame) - adding to it directly here would
@@ -276,6 +276,7 @@ public class BogIris : Shooter
         base.UpdateStats();
 
         sunYieldMultiplier -= sunYieldBonus;
+        skillChargeRateAdder -= rainChargeBonus;
         maxHealth += PassiveMaxHealthBonus;
         if (IsPath2Maxed && !_isOpen)
         {

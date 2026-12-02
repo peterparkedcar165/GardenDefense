@@ -74,9 +74,9 @@ public class AloeVera : Lobber
     {
         float path1RadiusBonus = IsPath1Maxed ? baseAoERadius : 0f;
         aoERadiusAdder += path1RadiusBonus;
-        // hidden, undocumented, skill charges faster per level of rain exposure
-        int rainLevel = GetEffect<RainExposedEffect>()?.level ?? 0;
-        skillChargeRateAdder = 0.2f * rainLevel;
+        // hidden, undocumented, skill charges faster per level of rain exposure (Plant.RainSkillChargeBonus)
+        float rainChargeBonus = RainSkillChargeBonus;
+        skillChargeRateAdder += rainChargeBonus;
 
         // attackDamage is computed inside base.UpdateStats() itself, so the Max Health bonus has
         // to go in via the adder before that call rather than added on afterward like the two heal values below -
@@ -85,6 +85,7 @@ public class AloeVera : Lobber
         attackDamageAdder += attackMaxHealthBonus;
         base.UpdateStats();
         attackDamageAdder -= attackMaxHealthBonus;
+        skillChargeRateAdder -= rainChargeBonus;
 
         aoERadiusAdder -= path1RadiusBonus;
         temperatureMax = comfortMax;

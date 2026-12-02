@@ -669,6 +669,11 @@ public abstract class Plant : Entity, IAttackable
     public float skillCooldownTimer;
     // multiplier on how fast the skill charges, base 1 is normal speed, 2 charges twice as fast
     public float baseSkillChargeRate = 1f, skillChargeRate = 1f, skillChargeRateAdder;
+    // the hidden rain bonus of aloe vera and bog iris: the skill charges 20% faster per level of rain
+    // exposure. they add it to skillChargeRateAdder only around base.UpdateStats and take it off after,
+    // so it adds up with pollen haste, plant growth nodes and any other bonus instead of overwriting them
+    // (Tommy, 2026-12-02)
+    protected float RainSkillChargeBonus => 0.2f * (GetEffect<RainExposedEffect>()?.level ?? 0);
     public float baseSkillRadius, skillRadius, skillRadiusAdder, skillRadiusMultiplier;
     public float baseSkillDamageMultiplier, skillDamageMultiplier, skillDamageMultiplierAdder;
     public float baseSkillHealth, skillHealth;
