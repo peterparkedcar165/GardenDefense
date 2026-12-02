@@ -356,6 +356,11 @@ public abstract class Insect : Entity, IAttackable
     [SerializeField] private float visualHitboxRadius = 0.3f;
     public float BaseHitboxRadius => baseHitboxRadius;
     public float VisualHitboxRadius => visualHitboxRadius;
+    // how far above the Visual's position the middle of the drawn body is, in world units. 0 for an insect whose sprite
+    // is centred on its Visual; more for one drawn up from a pivot near its feet (the Queen Ant, Tommy, 2026-12-02: her
+    // 128 px frame). shots aim there and the numbers and effects show there. the Visual itself stays at 0.4 on the
+    // ground, as every insect's does (gravity, flight and burrowing all work from it)
+    [SerializeField] private float bodyCentreLift = 0f;
 
     protected override void Awake()
     {
@@ -1009,19 +1014,19 @@ public abstract class Insect : Entity, IAttackable
 
     protected override Vector3 GetIndicatorPosition()
     {
-        return visual != null ? visual.position + Vector3.up * 0.25f : base.GetIndicatorPosition();
+        return visual != null ? visual.position + Vector3.up * (0.25f + bodyCentreLift) : base.GetIndicatorPosition();
     }
 
     protected override Vector3 GetVisualCenter()
     {
-        return visual != null ? visual.position : base.GetVisualCenter();
+        return visual != null ? visual.position + Vector3.up * bodyCentreLift : base.GetVisualCenter();
     }
 
     public Vector3 GetAimPoint()
     {
-        // aim at the visual's world position, which follows vertical displacement (e.g. levitation);
+        // aim at the middle of the drawn body, which follows the visual's vertical displacement (e.g. levitation);
         // falls back to the AimPoint child or the root if there's no visual
-        if (visual != null) return visual.position;
+        if (visual != null) return visual.position + Vector3.up * bodyCentreLift;
         return aimPoint != null ? aimPoint.position : transform.position;
     }
 
