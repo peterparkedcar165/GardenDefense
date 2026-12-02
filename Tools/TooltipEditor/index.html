@@ -68,6 +68,10 @@ main { overflow-y: auto; min-width: 0; }
 .sw { width: 22px; height: 22px; border-radius: 4px; border: 1px solid rgba(0,0,0,.35); padding: 0; display: inline-block; }
 .sw.element { background: conic-gradient(#FF8000 0 16%, #4FC3F7 0 33%, #00FF00 0 50%, #B2EBF2 0 66%, #A020F0 0 83%, #00FFFF 0); }
 .tb select { border: 0; background: none; }
+.tb.name-btn { background: var(--tip-bg); border-color: var(--tip-line); color: var(--tip-ink); max-width: 220px; overflow: hidden;
+  text-overflow: ellipsis; white-space: nowrap; }
+.tb.name-btn:hover { background: #2a3038; }
+.tb.name-btn .plus { color: var(--tip-ink); opacity: .7; margin-right: 4px; font-weight: 400; }
 .color-panel { position: absolute; top: 100%; left: max(16px, env(safe-area-inset-left, 0px)); right: max(16px, env(safe-area-inset-right, 0px));
   max-width: 760px; max-height: min(60vh, 520px); overflow-y: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px;
   box-shadow: 0 10px 28px rgba(0,0,0,.22); padding: 12px 14px 14px; z-index: 6; }
@@ -177,6 +181,7 @@ textarea.src { width: 100%; box-sizing: border-box; min-height: 96px; font-famil
         <button class="tb" id="moreColors" type="button" aria-expanded="false" aria-controls="colorPanel">More colors</button>
         <button class="tb" data-cmd="nocolor" title="Remove color" type="button">No color</button>
         <span class="sep"></span>
+        <button class="tb name-btn" id="nameBtn" type="button" title="Insert the plant's name where the cursor is, bold and in its color, as the game writes it">Plant name</button>
         <span class="tb" title="Insert a live value"><select id="tokenSel" aria-label="Insert a live value"><option value="">Insert value…</option></select></span>
         <button class="tb" data-cmd="clear" title="Clear all formatting from the selection" type="button">Clear</button>
         <button class="tb" data-cmd="undo" title="Undo (Ctrl+Z)" type="button">Undo</button>
@@ -383,7 +388,10 @@ function nameItems(plant) {
   const items = parseTemplate(plant.nameTemplate || plant.name);
   const out = [];
   for (const it of items) {
-    if (it.t === "h") for (const ch of plant.name) out.push({ t: "c", ch, st: it.st });
+    // Plant.TitleName(color) is the name bold in that color, as most plants' GetName() writes it
+    const title = it.t === "h" && /^TitleName\("([^"]+)"\)$/.exec(it.expr);
+    const st = title ? { ...it.st, b: true, c: title[1] } : it.st;
+    if (it.t === "h") for (const ch of plant.name) out.push({ t: "c", ch, st });
     else out.push(it);
   }
   return out;
@@ -587,13 +595,36 @@ function bindEditor(f) {
     clearTimeout(f.typeTimer); f.typeTimer = setTimeout(() => f.typing = false, 700);
     scheduleSave(f);
   });
+  el.addEventListener("copy", ev => copyItems(f, ev, false));
+  el.addEventListener("cut", ev => copyItems(f, ev, true));
   el.addEventListener("paste", ev => {
     ev.preventDefault();
-    const text = (ev.clipboardData || window.clipboardData).getData("text/plain");
-    const items = [...text.replace(/\r\n?/g, "\n")].map(ch => ch === "\n" ? { t: "n" } : { t: "c", ch });
+    const dt = ev.clipboardData || window.clipboardData;
+    const text = dt.getData("text/plain");
+    let items = null;
+    try { const raw = dt.getData(CLIP_TYPE); if (raw) items = JSON.parse(raw); } catch (e) {}
+    if (!items && clip && clip.text === text) items = clip.items;
+    items = items ? items.map(it => ({ ...it }))
+      : [...text.replace(/\r\n?/g, "\n")].map(ch => ch === "\n" ? { t: "n" } : { t: "c", ch });
     insertItems(f, items);
   });
   el.addEventListener("drop", ev => ev.preventDefault());
+}
+// copying inside the editor keeps live values (the plant name too) and styles: the items go on the clipboard as data,
+// and the last copy is kept here as well for browsers that drop custom clipboard data. outside the page it pastes as text
+const CLIP_TYPE = "application/x-tooltip-items";
+let clip = null;
+function copyItems(f, ev, cut) {
+  const off = selectionOffsets(f.el);
+  if (!off || off[0] === off[1] || !ev.clipboardData) return;
+  const items = domToItems(f.el).slice(off[0], off[1]);
+  const text = items.map(it => it.t === "c" ? it.ch : it.t === "n" ? "\n" : it.t === "h"
+    ? (it.expr === "GetName()" ? f.plant.name : "{" + it.expr + "}") : it.raw || "").join("");
+  ev.preventDefault();
+  ev.clipboardData.setData("text/plain", text);
+  try { ev.clipboardData.setData(CLIP_TYPE, JSON.stringify(items)); } catch (e) {}
+  clip = { text, items };
+  if (cut) insertItems(f, []);
 }
 function insertItems(f, newItems) {
   const off = selectionOffsets(f.el) || f.lastSel || [f.items.length, f.items.length];
@@ -856,6 +887,12 @@ function buildTokenMenu(plant) {
   add("magicPower:F0", "Magic Power"); add("armor:F0", "Armor"); add("skillDuration:F1", "Skill Duration");
   for (const f of fields.values()) for (const it of f.items) if (it.t === "h") add(it.expr);
   for (const [expr, label] of seen) { const o = document.createElement("option"); o.value = expr; o.textContent = label; sel.append(o); }
+  // the name button shows this plant's name as the game draws it
+  const btn = $("nameBtn"); btn.textContent = "";
+  const plus = document.createElement("span"); plus.className = "plus"; plus.textContent = "+";
+  const name = document.createElement("span"); renderInto(name, nameItems(plant), plant, true);
+  btn.append(plus, name);
+  btn.setAttribute("aria-label", "Insert the plant name, " + plant.name);
 }
 function bindToolbar() {
   const tb = $("toolbar");
@@ -863,6 +900,11 @@ function bindToolbar() {
   tb.addEventListener("click", ev => {
     const b = ev.target.closest("button"); if (!b) return;
     if (b.id === "moreColors") return setColorPanel($("colorPanel").hidden);
+    if (b.id === "nameBtn") {
+      if (!activeField || !document.body.contains(activeField.el)) return toast("Click into a tooltip first");
+      activeField.el.focus();
+      return insertItems(activeField, [{ t: "h", expr: "GetName()", st: NO_STYLE }]);
+    }
     if (b.dataset.color) { setColorPanel(false); return restyle(st => ({ ...st, c: b.dataset.color })); }
     const cmd = b.dataset.cmd;
     if (["b", "i", "u", "s"].includes(cmd)) { if (activeField) toggleFlag(activeField, cmd); else toast("Click into a tooltip first"); }
