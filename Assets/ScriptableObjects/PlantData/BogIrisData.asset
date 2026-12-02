@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BogIrisData
   m_EditorClassIdentifier: Assembly-CSharp::BogIrisData
   plantPrefab: {fileID: -2484804716350021914, guid: b28a384ec7715f24a801e47675e72dc9, type: 3}
-  icon: {fileID: 21300000, guid: 845c7e1cec88713438bf40dd26cd8d53, type: 3}
+  icon: {fileID: 21300000, guid: 1e9915d3b5f0462ea4f7564e2684c831, type: 3}
   attackStyle: 0
   skillIcon: {fileID: 0}
   plantName: BogIris
