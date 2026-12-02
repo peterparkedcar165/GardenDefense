@@ -26,7 +26,7 @@ public class FreezeEffect : HardCrowdControl, IElementalAffinityEffect
     public override string GetName() => "<color=#00FFFF>Freeze</color>";
     public override string GetDescription() =>
         $"Target is completely frozen in place for <color=green><b>{duration:F1}s</b></color>. " +
-        $"Physical Resistance increased by <color=green><b>{physicalResistBonus * 100f:F0}%</b></color>.";
+        $"Armor increased by <color=green><b>{physicalArmorBonus:F0}</b></color>.";
 
     public override void OnApply()
     {
