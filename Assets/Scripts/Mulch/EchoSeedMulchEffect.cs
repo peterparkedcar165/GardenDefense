@@ -4,7 +4,9 @@ using UnityEngine;
 
 // every Nth attack of its plant: each debuff that attack puts on an insect is applied a second time.
 // an attack is counted from the plant's Attack tagged hits (Entity.OnHit), several hits in the same
-// frame (a splash, a multi target attack) being one attack. debuffs the hit put on before or after
+// frame (a splash, a multi target attack) being one attack. an attack whose hits land over several frames
+// (Calendula's breath, Plant.RaiseGroupedAttack) is counted once when it is made, and on the echo every
+// insect it hits is echoed (Tommy, 2026-12-02: every time she breathes is one attack). debuffs the hit put on before or after
 // its damage in that frame both count. primers aren't doubled, so reactions don't cascade
 // (proposal: Tommy's rule is "applies its on hit effects twice"). the plant's other on hit effects
 // (waterlily's splash, Plant.RepeatOnHitEffects) happen again repeatDelay seconds later
@@ -26,6 +28,12 @@ public class EchoSeedMulchEffect : MulchEffect
     private int recordFrame = -1;
     private readonly List<StatusEffect> recorded = new List<StatusEffect>();
     private readonly HashSet<Entity> echoTargets = new HashSet<Entity>();
+    // the grouped attack (a breath) that is the echo, and the insects it has echoed so far
+    private int echoGroup;
+    private readonly HashSet<Entity> groupTargets = new HashSet<Entity>();
+    // the insects echoed in this very frame, so debuffs their hit puts on after its damage are echoed too
+    private int echoNowFrame = -1;
+    private readonly HashSet<Entity> echoNow = new HashSet<Entity>();
 
     public EchoSeedMulchEffect(EchoSeedMulchData data, MulchItem item) : base(item)
     {
@@ -38,6 +46,7 @@ public class EchoSeedMulchEffect : MulchEffect
         listening = true;
         Entity.OnHit += HandleHit;
         Entity.OnEffectApplied += HandleEffect;
+        Plant.OnGroupedAttack += HandleGroupedAttack;
     }
 
     public override void Deactivate()
@@ -46,6 +55,7 @@ public class EchoSeedMulchEffect : MulchEffect
         listening = false;
         Entity.OnHit -= HandleHit;
         Entity.OnEffectApplied -= HandleEffect;
+        Plant.OnGroupedAttack -= HandleGroupedAttack;
     }
 
     public override string GetStatus()
@@ -56,23 +66,56 @@ public class EchoSeedMulchEffect : MulchEffect
         return $"{next}\nEchoed attacks: {echoes}";
     }
 
+    // a grouped attack of its plant (a breath) counts the moment it is made, whatever it goes on to hit
+    private void HandleGroupedAttack(Plant plant, int id)
+    {
+        if (!OwnerAlive || plant != Owner) return;
+        if (CountAttack())
+        {
+            echoGroup = id;
+            groupTargets.Clear();
+        }
+    }
+
+    // one more attack; true when it is the echo
+    private bool CountAttack()
+    {
+        attacks++;
+        int every = Mathf.Max(1, VI(typedData.everyAttacks));
+        if (attacks % every != 0) return false;
+        echoes++;
+        return true;
+    }
+
     private void HandleHit(EntityEventData hit)
     {
         if (!OwnerAlive || hit.source != Owner || hit.target is not Insect) return;
         int frame = Time.frameCount;
-        if (frame != lastAttackFrame)
+        int group = Owner.GroupedHitId;
+        if (group > 0)
         {
-            lastAttackFrame = frame;
-            attacks++;
-            int every = Mathf.Max(1, VI(typedData.everyAttacks));
-            if (attacks % every == 0)
-            {
-                echoes++;
-                echoFrame = frame;
-                echoTargets.Clear();
-            }
+            // a hit of a grouped attack, counted when it was made: echoed when that attack is the echo
+            if (group != echoGroup || !groupTargets.Add(hit.target)) return;
         }
-        if (echoFrame != frame || !echoTargets.Add(hit.target)) return;
+        else
+        {
+            if (frame != lastAttackFrame)
+            {
+                lastAttackFrame = frame;
+                if (CountAttack())
+                {
+                    echoFrame = frame;
+                    echoTargets.Clear();
+                }
+            }
+            if (echoFrame != frame || !echoTargets.Add(hit.target)) return;
+        }
+        if (echoNowFrame != frame)
+        {
+            echoNowFrame = frame;
+            echoNow.Clear();
+        }
+        echoNow.Add(hit.target);
 
         // debuffs this hit already put on before its damage. no copy of the list: echoing is set
         // while a copy lands, so HandleEffect adds nothing to it, and only the debuffs that were
@@ -124,7 +167,7 @@ public class EchoSeedMulchEffect : MulchEffect
         }
         recorded.Add(effect);
         // debuffs the echo hit puts on after its damage
-        if (echoFrame == frame && echoTargets.Contains(effect.target)) Echo(effect);
+        if (echoNowFrame == frame && echoNow.Contains(effect.target)) Echo(effect);
     }
 
     // a copy of the debuff applied again, so it stacks or refreshes like a second hit would

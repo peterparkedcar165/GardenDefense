@@ -2514,6 +2514,24 @@ public abstract class Plant : Entity, IAttackable
     // that isn't gated by target selection at all
     public virtual bool DetectsBurrowed => false;
 
+    // an attack whose hits land over several frames but counts as one (Calendula's breath; Tommy, 2026-12-02: every time
+    // she breathes is one attack). RaiseGroupedAttack when it is made, then deal each of its hits inside BeginGroupedHit
+    // and EndGroupedHit, so a hit can tell which attack it belongs to (Echo Seed counts the attack and echoes all its hits)
+    public static event System.Action<Plant, int> OnGroupedAttack;
+    // the grouped attack the hit being dealt right now belongs to, 0 for any other hit
+    public int GroupedHitId { get; private set; }
+    private int _groupedAttackSerial;
+
+    protected int RaiseGroupedAttack()
+    {
+        int id = ++_groupedAttackSerial;
+        OnGroupedAttack?.Invoke(this, id);
+        return id;
+    }
+
+    protected void BeginGroupedHit(int id) => GroupedHitId = id;
+    protected void EndGroupedHit() => GroupedHitId = 0;
+
     // generic windup/resolve split for attacks. call this from Attack()/Shoot() instead of
     // dealing damage or spawning a projectile immediately, so a plant can have a charge-up before
     // the actual hit lands. today, with no animations wired up on any plant yet, windupSeconds is

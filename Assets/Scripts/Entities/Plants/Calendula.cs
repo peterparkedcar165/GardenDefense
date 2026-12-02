@@ -529,7 +529,9 @@ public class Calendula : Aura
         _handFlameHeld = _handFlameSize;
         _breathOrigin = flame;
         CalendulaBreath.Blow(this, goldenFlameSprite, flame, flameAim, cone, attackRange, FlameTime, breathTime, CData, MainRenderer);
-        StartCoroutine(SweepAttackDamage(attackDamage, damageType, elementalType, aim, cone));
+        // the breath is one attack the moment she blows, whatever it hits and whenever (Echo Seed, Tommy, 2026-12-02)
+        int breath = RaiseGroupedAttack();
+        StartCoroutine(SweepAttackDamage(attackDamage, damageType, elementalType, aim, cone, breath));
     }
 
     // ---------- the flame on her hand ----------
@@ -777,7 +779,7 @@ public class Calendula : Aura
     // the flame spreads out along the cone over FlameTime, fast at first and slowing as her breath fire does
     // (CalendulaBreath.Reach): every frame, any insect inside the cone and the growing
     // radius takes the blow's full damage (no falloff, Tommy), once. the damage values are taken when she blows
-    private IEnumerator SweepAttackDamage(float damage, DamageType dmgType, ElementalType elemType, Vector2 aim, float cone)
+    private IEnumerator SweepAttackDamage(float damage, DamageType dmgType, ElementalType elemType, Vector2 aim, float cone, int breath)
     {
         HashSet<Insect> hit = new HashSet<Insect>();
         int soundsPlayed = 0;
@@ -789,7 +791,10 @@ public class Calendula : Aura
             hit.Add(insect);
             bool playSound = soundsPlayed < MaxHitSoundsPerSweep;
             if (playSound) soundsPlayed++;
-            insect.Damage(damage, dmgType, elemType, this, true, playSound ? SweepTags : SweepTagsSilent);
+            // each hit marked as this breath's, so it belongs to the one attack
+            BeginGroupedHit(breath);
+            try { insect.Damage(damage, dmgType, elemType, this, true, playSound ? SweepTags : SweepTagsSilent); }
+            finally { EndGroupedHit(); }
         }
 
         bool InCone(Insect insect, Vector3 center, float radius)

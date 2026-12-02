@@ -40,7 +40,7 @@ MonoBehaviour:
   baseAttackChargeTime: 0
   baseArmor: 0
   baseMagicArmor: 0
-  baseOnHitEffectiveness: 0.5
+  baseOnHitEffectiveness: 0.35
   baseHealingBonus: 0
   baseHealingReceived: 0
   startingShield: 0
