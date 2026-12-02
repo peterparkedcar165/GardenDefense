@@ -22,6 +22,8 @@ public class WildMulchData : MulchData
     {
         item.stats.Clear();
         List<StatType> pool = new List<StatType>(FertilizerStatRules.GetAvailableStatsWithScope(FertilizerManager.GetCurrentLoadout()).Keys);
+        // never skill cooldown reduction (Tommy, 2026-12-02; the Caster mulch gives it)
+        pool.Remove(StatType.SkillCooldown);
         for (int i = pool.Count - 1; i > 0; i--)
         {
             int j = Random.Range(0, i + 1);
