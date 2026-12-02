@@ -384,7 +384,7 @@ public class Begonia : Aura
         float shredpl = BData?.path1GrassResistanceShredPerLevel ?? 0.04f;
         float durpl   = BData?.path1WaterPrimerDurationPerLevel ?? 1f;
         string desc = details
-            ? $"Grows wet flowers around her, applying <color=#4FC3F7><b>Water</b></color> primer to insects in contact with them and reducing its internal cooldown by <color=green><b>[({(BData?.baseWaterCooldownReduction ?? 2f):F1}s) + ({cdrpl:F1}s/Lvl.)]</b></color>. Insects in contact with her flowers have <color=green><b>[({(BData?.baseGrassResistanceShred ?? 0.12f) * 100f:F0}%) + ({shredpl * 100f:F0}%/Lvl.)]</b></color> reduced <color=green><b>Grass Resistance</b></color>."
+            ? $"{GetName()} releases a mystical vapor with her censer, applying <color=#4FC3F7><b>Water</b></color> primer to insects that come in contact with the mist with <color=green><b>[({(BData?.baseWaterCooldownReduction ?? 2f):F1}s) + ({cdrpl:F1}s/Lvl.)]</b></color> reduced internal cooldown. Insects caught in the mist have <color=green><b>[({(BData?.baseGrassResistanceShred ?? 0.12f) * 100f:F0}%) + ({shredpl * 100f:F0}%/Lvl.)]</b></color> reduced <color=green><b>Grass Resistance</b></color>."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:F2}</b></color> per level. [<color=green><b>+{rangepl * effectivePath1Level:F2}</b></color>]\n\n" +
@@ -404,15 +404,15 @@ public class Begonia : Aura
         float sharepl = BData?.path2BlessingSharePerLevel ?? 0.05f;
         float mpMult = BData?.basePassiveMultiplier ?? 0f;
         string desc = details
-            ? $"The {GetName()} gains <color=green><b>[({(BData?.baseElementalAffinityBonus ?? 0.24f) * 100f:F0}%) + ({eapl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{mpMult * 100f:F0}% Magic Power</color>]</b></color> base <color=green><b>Elemental Affinity</b></color> and <color=green><b>[({(BData?.baseGrassDamageBonus ?? 0.2f) * 100f:F0}%) + ({gdpl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{mpMult * 100f:F0}% Magic Power</color>]</b></color> base <color=green><b>Grass Damage</b></color>.\n\n" +
-              $"Other plants within her attack radius are granted <color=#4FC3F7><b>Begonia's Blessing</b></color>, increasing their <color=green><b>Elemental Affinity</b></color> and <color=green><b>Grass Damage</b></color> by <color=green><b>[({(BData?.baseBlessingShare ?? 0.85f) * 100f:F0}%) + ({sharepl * 100f:F0}%/Lvl.)]</b></color> of her own, and making their <color=green><b>Germinate</b></color> triggers detonate <color=green><b>[({(BData?.baseGerminateSpeedup ?? 0.5f):F1}s) + ({gspl:F1}s/Lvl.)]</b></color> earlier."
+            ? $"{GetName()} gains <color=green><b>[({(BData?.baseElementalAffinityBonus ?? 0.24f) * 100f:F0}%) + ({eapl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{mpMult * 100f:F0}% Magic Power</color>]</b></color> base <color=green><b>Elemental Affinity</b></color> and <color=green><b>[({(BData?.baseGrassDamageBonus ?? 0.2f) * 100f:F0}%) + ({gdpl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{mpMult * 100f:F0}% Magic Power</color>]</b></color> base <color=green><b>Grass Damage</b></color>.\n\n" +
+              $"Plants within her mist are granted <color=#4FC3F7><b>Blooming Vapor</b></color>, increasing their <color=green><b>Elemental Affinity</b></color> and <color=green><b>Grass Damage</b></color> by <color=green><b>[({(BData?.baseBlessingShare ?? 0.85f) * 100f:F0}%) + ({sharepl * 100f:F0}%/Lvl.)]</b></color> of her own, and making their <color=green><b>Germinate</b></color> triggers detonate <color=green><b>[({(BData?.baseGerminateSpeedup ?? 0.5f):F1}s) + ({gspl:F1}s/Lvl.)]</b></color> earlier."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase her base <color=green><b>Elemental Affinity</b></color> by <color=green><b>{eapl * 100f:F0}%</b></color> per level. [<color=green><b>+{eapl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
                $"Increase her base <color=green><b>Grass Damage</b></color> by <color=green><b>{gdpl * 100f:F0}%</b></color> per level. [<color=green><b>+{gdpl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
-               $"Increase the <color=#4FC3F7><b>Begonia's Blessing</b></color> share by <color=green><b>{sharepl * 100f:F0}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
+               $"Increase the <color=#4FC3F7><b>Blooming Vapor</b></color> share by <color=green><b>{sharepl * 100f:F0}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
                $"Increase <color=green><b>Germinate</b></color> speedup by <color=green><b>{gspl:F1}s</b></color> per level. [<color=green><b>+{gspl * effectivePath2Level:F1}s</b></color>]\n\n" +
-               $"{Level5Section(path2Level, "<color=#4FC3F7><b>Begonia's Blessing</b></color> allows <color=green><b>Germinate</b></color> triggers to critically strike.")}\n\n" +
+               $"{Level5Section(path2Level, "<color=#4FC3F7><b>Blooming Vapor</b></color> allows <color=green><b>Germinate</b></color> triggers to critically strike.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }
@@ -424,7 +424,7 @@ public class Begonia : Aura
         float pcrpl    = BData?.path3PrimerCooldownReductionPerLevel ?? 0.1f;
         float mpMult   = BData?.baseSkillMultiplier ?? 0f;
         string desc = details
-            ? $"Plants within her attack range are granted <color=green><b>Blossoming</b></color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds, " +
+            ? $"Plants within her attack range are granted <color=green><b>Blessing Mist</b></color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds, " +
               $"increasing <color=green><b>Attack Speed</b></color> by <color=green><b>[({(BData?.baseAttackSpeedBonus ?? 0f) * 100f:F0}%) + ({aspl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{mpMult * 100f:F0}% Magic Power</color>]</b></color>. " +
               $"While active, dealing <color=#4FC3F7><b>Water</b></color> or <color=green><b>Grass</b></color> damage reduces that insect's own primer cooldown for that element by <color=green><b>[({(BData?.basePrimerCooldownReduction ?? 0.5f):F1}s) + ({pcrpl:F1}s/Lvl.)]</b></color>."
             : GetSkillDesription();
@@ -433,23 +433,23 @@ public class Begonia : Aura
                $"Increase duration by <color=green><b>{durpl:F0}</b></color> second per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]\n\n" +
                $"Increase primer cooldown reduction by <color=green><b>{pcrpl:F1}s</b></color> per level. [<color=green><b>+{pcrpl * effectivePath3Level:F1}s</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, "Blossoming plants' <color=green><b>Germinate</b></color> effect has its radius increased by <color=green><b>50%</b></color>.")}\n\n" +
+               $"{Level5Section(path3Level, $"Plants under <color=green><b>Blessing Mist</b></color> have their <color=green><b>Germinate</b></color> radius increased by <color=green><b>{(BlossomingEffect.GerminateRadiusMultiplier - 1f) * 100f:F0}%</b></color> and its max targets raised to <color=green><b>{BlossomingEffect.GerminateMaxTargetsBonus}</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }
 
     public override string GetAttackDescription() =>
-        $"Grows wet flowers around her, applying <color=#4FC3F7><b>Water</b></color> primer to insects in contact with them and reducing its internal cooldown by <color=green><b>{WaterCooldownReduction:F1}s</b></color>. Insects in contact with her flowers have <color=green><b>{GrassResistanceShredAmount * 100f:F0}%</b></color> reduced <color=green><b>Grass Resistance</b></color>.";
+        $"{GetName()} releases a mystical vapor with her censer, applying <color=#4FC3F7><b>Water</b></color> primer to insects that come in contact with the mist with <color=green><b>{WaterCooldownReduction:F1}s</b></color> reduced internal cooldown. Insects caught in the mist have <color=green><b>{GrassResistanceShredAmount * 100f:F0}%</b></color> reduced <color=green><b>Grass Resistance</b></color>.";
 
     public override string GetPassiveDescription() =>
-        $"The {GetName()} gains <color=green><b>{ElementalAffinityBonusBase * 100f:F0}%</b></color> [<color=#FFB6C1><b>+{ElementalAffinityBonusMP * 100f:F0}%</b></color>] base <color=green><b>Elemental Affinity</b></color> " +
+        $"{GetName()} gains <color=green><b>{ElementalAffinityBonusBase * 100f:F0}%</b></color> [<color=#FFB6C1><b>+{ElementalAffinityBonusMP * 100f:F0}%</b></color>] base <color=green><b>Elemental Affinity</b></color> " +
         $"and <color=green><b>{GrassDamageBonusBase * 100f:F0}%</b></color> [<color=#FFB6C1><b>+{GrassDamageBonusMP * 100f:F0}%</b></color>] base <color=green><b>Grass Damage</b></color>.\n\n" +
-        $"Other plants within her attack radius are granted <color=#4FC3F7><b>Begonia's Blessing</b></color>, increasing their <color=green><b>Elemental Affinity</b></color> by <color=green><b>{BlessingAffinity * 100f:F0}%</b></color> " +
+        $"Plants within her mist are granted <color=#4FC3F7><b>Blooming Vapor</b></color>, increasing their <color=green><b>Elemental Affinity</b></color> by <color=green><b>{BlessingAffinity * 100f:F0}%</b></color> " +
         $"and <color=green><b>Grass Damage</b></color> by <color=green><b>{BlessingGrassDamage * 100f:F0}%</b></color> ({BlessingShare * 100f:F0}% of her own). " +
         $"Their <color=green><b>Germinate</b></color> triggers detonate <color=green><b>{GerminateSpeedupBonus:F1}s</b></color> earlier.";
 
     public override string GetSkillDesription() =>
-        $"Plants within her attack range are granted <color=green><b>Blossoming</b></color> for <color=green><b>{skillDuration:F0}s</b></color>, " +
+        $"Plants within her attack range are granted <color=green><b>Blessing Mist</b></color> for <color=green><b>{skillDuration:F0}s</b></color>, " +
         $"increasing <color=green><b>Attack Speed</b></color> by <color=green><b>{AttackSpeedBonusBase * 100f:F0}%</b></color> [<color=#FFB6C1><b>+{AttackSpeedBonusMP * 100f:F0}%</b></color>]. " +
         $"While active, dealing <color=#4FC3F7><b>Water</b></color> or <color=green><b>Grass</b></color> damage reduces that insect's own primer cooldown for that element by <color=green><b>{PrimerCooldownReduction:F1}s</b></color>.";
 }

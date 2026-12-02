@@ -32,7 +32,7 @@ public class BegoniaBlessingEffect : PlantAuraBuffEffect
         if (grantsGerminateCrit) target.RemoveElementalReactionCanCrit();
     }
 
-    public override string GetName() => "<color=#4FC3F7><b>Begonia's Blessing</b></color>";
+    public override string GetName() => "<color=#4FC3F7><b>Blooming Vapor</b></color>";
     public override string GetDescription()
     {
         // Begonia's own copy carries no stat part (her passive gives her those directly)

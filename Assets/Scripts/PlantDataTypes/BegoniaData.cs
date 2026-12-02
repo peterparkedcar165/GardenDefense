@@ -10,7 +10,7 @@ public class BegoniaData : PlantData
     public float baseSkillMultiplier;
     public float basePrimerCooldownReduction = 0.5f;
     public float baseGerminateSpeedup = 0.5f;
-    [Tooltip("share of her own total elemental affinity and grass damage that Begonia's Blessing gives other plants, 0.85 = 85%")]
+    [Tooltip("share of her own total elemental affinity and grass damage that Blooming Vapor gives other plants, 0.85 = 85%")]
     public float baseBlessingShare = 0.85f;
 
     [Header("Path 1 Scaling")]

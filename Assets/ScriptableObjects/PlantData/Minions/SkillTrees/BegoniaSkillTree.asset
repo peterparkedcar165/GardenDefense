@@ -60,7 +60,7 @@ MonoBehaviour:
   - nodes:
     - id: node5a_bloomingaffinity
       nodeName: Blooming Affinity
-      description: <color=green><b>Blossoming</b></color> targets also benefit from <color=green><b>Elemental Affinity</b></color> equal to the current <b><color=#4FC3F7>Begonia's Blessing</color></b>.
+      description: <color=green><b>Blessing Mist</b></color> targets also benefit from <color=green><b>Elemental Affinity</b></color> equal to the current <b><color=#4FC3F7>Blooming Vapor</color></b>.
       maxRank: 1
       costPerRank: 2
       effects: []
@@ -68,7 +68,7 @@ MonoBehaviour:
       modifiesSkill: 1
     - id: node5b_bloomingvigor
       nodeName: Blooming Vigor
-      description: <color=green><b>Blossoming</b></color> targets also benefit from <color=green><b>Grass Damage</b></color> equal to the current <b><color=#4FC3F7>Begonia's Blessing</color></b>.
+      description: <color=green><b>Blessing Mist</b></color> targets also benefit from <color=green><b>Grass Damage</b></color> equal to the current <b><color=#4FC3F7>Blooming Vapor</color></b>.
       maxRank: 1
       costPerRank: 2
       effects: []
@@ -120,7 +120,7 @@ MonoBehaviour:
   - nodes:
     - id: node10a_fertilewaters
       nodeName: Fertile Waters
-      description: Increase <color=orange><b>Blossoming</b></color>'s primer cooldown reduction by <color=green><b>0.5</b></color> seconds.
+      description: Increase <color=orange><b>Blessing Mist</b></color>'s primer cooldown reduction by <color=green><b>0.5</b></color> seconds.
       maxRank: 1
       costPerRank: 2
       effects: []
@@ -128,7 +128,7 @@ MonoBehaviour:
       modifiesSkill: 1
     - id: node10b_rebloom
       nodeName: Rebloom
-      description: If the target is still within <b><color=#4FC3F7>Begonia</color></b>'s Attack Range when <color=orange><b>Blossoming</b></color> expires, it blooms again at half duration.
+      description: If the target is still within <b><color=#4FC3F7>Begonia</color></b>'s Attack Range when <color=orange><b>Blessing Mist</b></color> expires, it blooms again at half duration.
       maxRank: 1
       costPerRank: 2
       effects: []

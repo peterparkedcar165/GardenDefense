@@ -47,7 +47,7 @@ public class BlossomingEffect : StatusEffect
 
     public override void OnApply()
     {
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Blossoming", new Color(0.31f, 0.76f, 0.97f));
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Blessing Mist", new Color(0.31f, 0.76f, 0.97f));
         target.attackSpeedMultiplier += attackSpeedBonus;
         target.elementalAffinityAdder += elementalAffinityBonus;
         target.grassDamageAdder += grassDamageBonus;
@@ -86,7 +86,7 @@ public class BlossomingEffect : StatusEffect
 
     public override void OnTick(float deltaTime) { }
 
-    public override string GetName() => "<color=#4FC3F7>Blossoming</color>";
+    public override string GetName() => "<color=#4FC3F7>Blessing Mist</color>";
     public override string GetDescription()
     {
         string desc = $"Increase <color=green><b>Attack Speed</b></color> by <color=green><b>{attackSpeedBonus * 100f:F0}%</b></color>. " +
