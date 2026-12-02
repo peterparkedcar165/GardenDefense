@@ -190,6 +190,13 @@ public abstract class Insect : Entity, IAttackable
 
     // insect art faces left, like plants, and flipX mirrors it to face right (Tommy, 2026-11-27): one sprite is enough
     [SerializeField] protected Sprite spriteLeft;
+    // a pose held for a moment each time it lands an attack, facing left like spriteLeft (Tommy, 2026-12-02: the wasp's
+    // curled stinger); with none it keeps its usual sprite
+    [SerializeField] protected Sprite spriteAttackLeft;
+    [Tooltip("seconds the attack pose stays up after each attack")]
+    [SerializeField] private float attackPoseTime = 0.3f;
+    private float _attackPoseTimer;
+    protected bool ShowingAttackPose => spriteAttackLeft != null && _attackPoseTimer > 0f;
     [System.NonSerialized] protected SpriteRenderer _spriteRenderer;
     protected bool _facingRight = false;
 
@@ -589,6 +596,7 @@ public abstract class Insect : Entity, IAttackable
         }
         SyncAimPoint();
         TrackFacing();
+        if (_attackPoseTimer > 0f) _attackPoseTimer -= Time.deltaTime;
         UpdateFacingSprite();
         UpdateDarknessVisibility();
     }
@@ -651,7 +659,7 @@ public abstract class Insect : Entity, IAttackable
         _prevPosition = transform.position;
     }
 
-    protected virtual void UpdateFacingSprite() => ShowFacing(spriteLeft);
+    protected virtual void UpdateFacingSprite() => ShowFacing(ShowingAttackPose ? spriteAttackLeft : spriteLeft);
 
     // shows the insect's left facing sprite, mirrored while it faces right. an insect with no sprite of its own (the
     // acorn knight's shield) keeps its own look and flip
@@ -1115,6 +1123,7 @@ public abstract class Insect : Entity, IAttackable
         {
             attackTimer = 0f;
             Attack();
+            _attackPoseTimer = attackPoseTime;
             if (aggressivity == Aggressivity.Low && currentTarget is Plant)
                 _plantAttackCooldown = PlantBiteCooldown;
         }

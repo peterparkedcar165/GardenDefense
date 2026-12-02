@@ -85,7 +85,9 @@ public abstract class FlyingInsect : Insect
         transform.position = obstacleCenter + (Vector3)(pushDir * pushDistance);
     }
 
-    protected override void UpdateFacingSprite() => ShowFacing(isFlying && spriteFlyLeft != null ? spriteFlyLeft : spriteLeft);
+    // its attack pose shows only in the air (the wasp's is a flying sting); grounded it keeps its ground sprite
+    protected override void UpdateFacingSprite() =>
+        ShowFacing(!isFlying ? spriteLeft : ShowingAttackPose ? spriteAttackLeft : spriteFlyLeft != null ? spriteFlyLeft : spriteLeft);
 
     public override void ApplyEffect(StatusEffect effect)
     {
