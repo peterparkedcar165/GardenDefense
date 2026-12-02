@@ -10,8 +10,10 @@ using UnityEngine;
 // the whole camera view, on real time like the weather (on while paused, no faster at a higher game
 // speed), drawn above everything in the world and under the mulch drops, indicators and ui. they cover the
 // camera's fully zoomed out view (CameraFit.ZoomedOutView), set once: zooming or panning never moves or
-// re-scatters them. like the rain, a shadow is born along a line just upwind of that view and lives until
-// it's just past it, so none appears or goes in sight; each system is prewarmed, so the view starts full.
+// re-scatters them. a shadow is born just outside the view's upwind edges (its left and bottom, half a
+// shadow out) and lives until it's half a shadow past its right or top edge, so none appears or goes in
+// sight and none drifts by off screen (Tommy, 2026-12-02: they were born along a line upwind of the view,
+// far wider than it, so most never crossed the screen). the view starts full.
 // where two overlap the pixel is darkened once (Custom/CloudShadow, a stencil mark per pixel; Tommy). they
 // show on day, desert and snow levels, and on night and desert night levels only while Sunny weather has
 // the sun out; never in the cave or underwater (the interiors). they fade out while it rains, snows or a
@@ -30,6 +32,12 @@ public class CloudShadows : MonoBehaviour
         public Material material;
         public float speed = -1f, angle = -1f, count = -1f;
         public int cellPixels = -1;
+        // where its shadows live: the view grown by half a shadow on every side (the drawn squares are never
+        // turned), so one in the edge of it is out of sight
+        public Rect area;
+        public Vector2 dir;
+        // shadows born a real second, and the part of one still owed
+        public float rate, owed;
     }
 
     private CloudShadowStyle style;
@@ -103,7 +111,8 @@ public class CloudShadows : MonoBehaviour
         foreach (ParticleSystem other in made.GetComponentsInChildren<ParticleSystem>(true))
             if (other != particles) other.gameObject.SetActive(false);
         particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-        particles.transform.rotation = Quaternion.identity;
+        // at the world's origin, unturned and unscaled: the shadows are placed in world space (Emit)
+        particles.transform.SetPositionAndRotation(Vector3.zero, Quaternion.identity);
         particles.transform.localScale = Vector3.one;
         Layer layer = new Layer { size = size, particles = particles, renderer = particles.GetComponent<ParticleSystemRenderer>() };
 
@@ -124,7 +133,9 @@ public class CloudShadows : MonoBehaviour
 
         var main = particles.main;
         main.loop = true;
-        main.prewarm = true;
+        // born by Emit with their own lives (Configure, Update), the system's own emission off
+        main.prewarm = false;
+        main.startLifetime = 1000f;
         main.playOnAwake = false;
         main.useUnscaledTime = true;
         main.simulationSpace = ParticleSystemSimulationSpace.World;
@@ -138,9 +149,9 @@ public class CloudShadows : MonoBehaviour
         main.cullingMode = ParticleSystemCullingMode.AlwaysSimulate;
 
         var shape = particles.shape;
-        shape.enabled = true;
-        shape.shapeType = ParticleSystemShapeType.Box;
-        shape.randomDirectionAmount = 0f;
+        shape.enabled = false;
+        var emission = particles.emission;
+        emission.enabled = false;
 
         var velocity = particles.velocityOverLifetime;
         velocity.enabled = true;
@@ -198,53 +209,63 @@ public class CloudShadows : MonoBehaviour
 
         // exactly its own pixels: a cell of n pixels is n / 64 tiles across
         float tiles = size.cellPixels / PixelsPerUnit;
-        Vector2 centre = view.center;
         float a = style.angle * Mathf.Deg2Rad;
-        Vector2 dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
-        Vector2 across = new Vector2(-dir.y, dir.x);
-        // like the rain, born along a line just upwind of the view and living until just past it: the view's
-        // corners measured along the drift and across it, a whole shadow clear of them, so every shadow is
-        // born and dies out of sight
-        float margin = tiles * 0.75f;
-        float tMin = float.MaxValue, tMax = float.MinValue, sMin = float.MaxValue, sMax = float.MinValue;
-        foreach (Vector2 corner in new[] { view.min, view.max, new Vector2(view.xMin, view.yMax), new Vector2(view.xMax, view.yMin) })
-        {
-            Vector2 d = corner - centre;
-            float along = Vector2.Dot(d, dir), side = Vector2.Dot(d, across);
-            tMin = Mathf.Min(tMin, along); tMax = Mathf.Max(tMax, along);
-            sMin = Mathf.Min(sMin, side); sMax = Mathf.Max(sMax, side);
-        }
-        tMin -= margin; tMax += margin; sMin -= margin; sMax += margin;
-        float length = sMax - sMin;
-        float life = (tMax - tMin) / Mathf.Max(0.01f, style.speed);
-        Vector2 lineCentre = centre + dir * tMin + across * ((sMin + sMax) * 0.5f);
-        // so about count are over the view at once: shadows born along the line at this rate cover length *
-        // speed of ground a second between them
-        float rate = size.count * length * style.speed / Mathf.Max(0.01f, view.width * view.height);
+        layer.dir = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+        // half a shadow and a pixel more round the view: a shadow whose middle is on the area's edge is out of sight
+        float margin = tiles * 0.5f + 1f / PixelsPerUnit;
+        Rect area = new Rect(view.xMin - margin, view.yMin - margin, view.width + 2f * margin, view.height + 2f * margin);
+        layer.area = area;
+        // about count over the view at once: that many a view's worth of ground, all over the area
+        float density = size.count / Mathf.Max(0.01f, view.width * view.height);
+        // the drift is up and right, so they come in through the area's left and bottom edges, each as much as the
+        // drift crosses it
+        layer.rate = density * style.speed * (area.height * layer.dir.x + area.width * layer.dir.y);
+        layer.owed = 0f;
 
-        // a playing system can't change its duration: stopped and cleared, set, and played again (it's
-        // prewarmed, so the view refills at once)
-        bool playing = particles.isPlaying;
-        if (playing) particles.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-        particles.transform.position = new Vector3(lineCentre.x, lineCentre.y, 0f);
         var main = particles.main;
-        main.duration = life;
-        main.startLifetime = life;
         main.startSize = tiles;
-        main.maxParticles = Mathf.Max(8, Mathf.CeilToInt(rate * life * 1.3f) + 4);
-        // the line: a box only as long as the line, turned so it lies across the drift
-        var shape = particles.shape;
-        shape.position = Vector3.zero;
-        shape.rotation = new Vector3(0f, 0f, style.angle + 90f);
-        shape.scale = new Vector3(length, 0f, 0f);
-        var emission = particles.emission;
-        emission.enabled = rate > 0f;
-        emission.rateOverTime = rate;
+        main.maxParticles = Mathf.Max(8, Mathf.CeilToInt(density * area.width * area.height * 1.5f) + 8);
         var velocity = particles.velocityOverLifetime;
-        velocity.x = dir.x * style.speed;
-        velocity.y = dir.y * style.speed;
+        velocity.x = layer.dir.x * style.speed;
+        velocity.y = layer.dir.y * style.speed;
         velocity.z = 0f;
-        if (playing) particles.Play();
+
+        // a fresh start, already full: the area scattered with as many as it holds, each living until it's past the view
+        if (!particles.isPlaying) particles.Play();
+        particles.Clear();
+        float fill = density * area.width * area.height;
+        int fillCount = Mathf.FloorToInt(fill) + (Random.value < fill - Mathf.Floor(fill) ? 1 : 0);
+        for (int i = 0; i < fillCount; i++)
+            Emit(layer, new Vector2(Random.Range(area.xMin, area.xMax), Random.Range(area.yMin, area.yMax)));
+    }
+
+    // a new shadow on the area's left or bottom edge, each picked as often as the drift crosses it
+    private void EmitAtEdge(Layer layer)
+    {
+        Rect r = layer.area;
+        float left = r.height * layer.dir.x, bottom = r.width * layer.dir.y;
+        Vector2 at = Random.value * (left + bottom) < left
+            ? new Vector2(r.xMin, Random.Range(r.yMin, r.yMax))
+            : new Vector2(Random.Range(r.xMin, r.xMax), r.yMin);
+        Emit(layer, at);
+    }
+
+    // one shadow at a point of the area, living until its middle leaves the area's right or top edge
+    private void Emit(Layer layer, Vector2 at)
+    {
+        Rect r = layer.area;
+        float way = float.MaxValue;
+        if (layer.dir.x > 0.0001f) way = Mathf.Min(way, (r.xMax - at.x) / layer.dir.x);
+        if (layer.dir.y > 0.0001f) way = Mathf.Min(way, (r.yMax - at.y) / layer.dir.y);
+        float life = way / Mathf.Max(0.01f, style.speed);
+        if (life <= 0f || float.IsInfinity(life)) return;
+        var shadow = new ParticleSystem.EmitParams
+        {
+            position = new Vector3(at.x, at.y, 0f),
+            startLifetime = life,
+            applyShapeToPosition = false,
+        };
+        layer.particles.Emit(shadow, 1);
     }
 
     // the sun is out and the sky isn't overcast
@@ -272,7 +293,16 @@ public class CloudShadows : MonoBehaviour
             Build();
             if (layers.Count == 0) { Destroy(gameObject); return; }
         }
-        foreach (Layer layer in layers) Configure(layer);
+        foreach (Layer layer in layers)
+        {
+            Configure(layer);
+            layer.owed += layer.rate * dt;
+            while (layer.owed >= 1f)
+            {
+                layer.owed -= 1f;
+                EmitAtEdge(layer);
+            }
+        }
         float target = Wanted() ? 1f : 0f;
         if (shown != target || appliedOpacity != style.opacity)
         {
