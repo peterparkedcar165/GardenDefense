@@ -46,7 +46,8 @@ public class CorrosionEffect : StatusEffect
 
     private float RatePerSecond => fixedRate > 0f ? fixedRate : 1f * (1f + cachedelementalAffinity);
 
-    public override string GetName() => "<color=#B22222>Corrosion</color>";
+    // in Poison's colours, as Poisoned is (Tommy, 2026-12-02)
+    public override string GetName() => "<color=purple>Corrosion</color>";
     // with the armor it has taken so far (Tommy: plants show the current reduction)
     public override string GetDescription() =>
         $"Reduces Armor by <color=green><b>{RatePerSecond:0.#}</b></color> every second." +
@@ -64,7 +65,7 @@ public class CorrosionEffect : StatusEffect
 
     public override void OnApply()
     {
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Corrosion", new Color(0.7f, 0.3f, 0.1f));
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Corrosion", new Color(0.6f, 0.1f, 0.8f));
 
         // restores whatever total was inherited from a previous instance (see OnReapply) - the old
         // instance's own OnExpire already reverted its share right before this ran

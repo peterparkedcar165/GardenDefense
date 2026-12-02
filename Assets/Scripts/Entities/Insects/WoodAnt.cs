@@ -185,7 +185,7 @@ public class WoodAnt : Ant, IShooterInsect
         float initialShare = d != null ? d.corrosionInitialArmorShare : 0.25f;
         float perSecond = d != null ? d.corrosionArmorPerSecond : 1f;
         return $"Stops and channels for <color=green><b>{channel:0.#}</b></color> seconds, then sprays acid at a plant in range, dealing " +
-            $"<color=#A020F0><b>Poison</b></color> <color=#FFB6C1>Magic</color> Damage and applying <color=#B22222><b>Corrosion</b></color> " +
+            $"<color=#A020F0><b>Poison</b></color> <color=#FFB6C1>Magic</color> Damage and applying <color=#A020F0><b>Corrosion</b></color> " +
             $"for <color=green><b>{duration:0.#}</b></color> seconds: <color=#00CED1><b>-{initialShare * 100f:0.#}% Armor</b></color> at once, then " +
             $"<color=#00CED1><b>-{perSecond:0.#} Armor</b></color> every second. Another spray refreshes it and keeps the Armor lost so far.\n\n" +
             $"A stun, a freeze or a knock up while it channels cancels the spray.";

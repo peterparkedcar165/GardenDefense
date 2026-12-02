@@ -112,6 +112,10 @@ public class EmberProjectile : MonoBehaviour
         if (_source != null && heightFrom <= Projectile.FliesOverHeight &&
             LineOfSight.Blocked((Vector2)stepFrom - Vector2.up * heightFrom, (Vector2)transform.position - Vector2.up * _height, _source.OnHighground, out _))
         {
+            // an ember on its way to an insect makes its hit sound as it breaks there (Tommy, 2026-12-02); it has no break
+            // particles of its own
+            if (_target is Insect aimedAt && aimedAt.team != Team.Friendly && _source.data != null)
+                SfxPlayer.Play(_source.data.hitSound, transform.position);
             Destroy(gameObject);
             return;
         }

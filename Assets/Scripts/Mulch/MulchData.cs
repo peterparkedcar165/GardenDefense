@@ -123,7 +123,8 @@ public abstract class MulchData : ScriptableObject
     protected const string FireColor = "orange";
     protected const string GrassColor = "green";
     protected const string WindColor = "#B2EBF2";
-    protected const string CorrosionColor = "#B22222";
+    // Poison's colour (Tommy, 2026-12-02: corrosion should be poison coloured)
+    protected const string CorrosionColor = PoisonColor;
     protected const string SteamColor = "#1E90FF";
     // no colour existed for "Elemental Reaction" (proposal)
     protected const string ReactionColor = "white";

@@ -217,11 +217,23 @@ public abstract class Projectile : MonoBehaviour
     public const float FliesOverHeight = 1f;
     protected virtual bool StopsAtBlockers => source != null && source.NeedsLineOfSight && _visualHeightOffset <= FliesOverHeight;
 
-    // stopped by a blocker: no hit, gone, its particles left to fade
+    // stopped by a blocker: no hit, but it breaks as it would on an insect (Tommy, 2026-12-02: its break particles and its
+    // hit sounds), then is gone, its particles left to fade
     protected virtual void OnBlocked()
     {
+        PlaceVisualAndShadow();
+        PlayHitParticles();
+        PlayBlockedSounds();
         OnBeforeDestroy();
         Destroy(gameObject);
+    }
+
+    // the sounds its hit on an insect makes: the plant's attack hit sound (Entity.Damage plays it on every attack hit)
+    // and this shot's own hit clip, for the ones that have one (the Leaf Ranger's)
+    protected virtual void PlayBlockedSounds()
+    {
+        if (source != null && source.data != null) SfxPlayer.Play(source.data.hitSound, transform.position);
+        if (hit != null) PlaySound(hit);
     }
     protected virtual void Move()
     {
