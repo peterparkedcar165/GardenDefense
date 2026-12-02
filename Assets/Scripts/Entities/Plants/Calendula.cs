@@ -7,7 +7,8 @@ using System.Collections.Generic;
 // range) taking full damage. passive: her light reaches her attack range (+5% a path 2 level) and a golden wisp circles her,
 // giving her Magic Armor and shooting a bolt back at any insect that hits her with direct Magic damage. skill (Floral
 // Glow): she sends a second wisp to guard a plant, which gets her light, her wisp's Magic Armor, her backfire, the fire on
-// its attacks and Attack Speed. her burst and her targeting see walls: a Shooter (PlantData.attackStyle)
+// its attacks and Attack Speed. her burst and her targeting see walls: a Shooter (PlantData.attackStyle). max levels (Tommy,
+// 2026-12-02): Petals, every golden wisp also attacks; Illuminate, a second wisp of her own
 public class Calendula : Aura
 {
     protected override float LightIntensity => 1f;
@@ -81,19 +82,22 @@ public class Calendula : Aura
 
     private float _guidingLightTimer;
     private float _radiantAuraTimer;
-    private float _borrowedLightTimer;
     private const float GuidingLightInterval   = 0.25f;
     private const float RadiantAuraInterval    = 0.5f;
-    private const float BorrowedLightInterval  = 0.25f;
     // percent of max health healed per second - scaled by RadiantAuraInterval at each tick so
     // ticking more often (smoother health bar movement) doesn't change the actual heal rate
     private const float RadiantAuraHealPercent = 0.025f;
 
-    // her own wisp, and the one she has sent and the plant it guards (one at a time)
+    // her own wisps (one, two at Illuminate's max level), and the one she has sent and the plant it guards (one at a time)
     private int _wispArmorGiven;
-    private CalendulaWisp _ownWisp;
+    private readonly List<CalendulaWisp> _ownWisps = new List<CalendulaWisp>();
+    private bool _wispsMade;
     private CalendulaWisp _sentWisp;
     private Plant _guarded;
+
+    // how many wisps of her own she has: Illuminate's max level gives her a second (Tommy, 2026-12-02), which doubles what
+    // her wisps give her (their Magic Armor, and a retaliation bolt from each)
+    private int OwnWispCount => IsPath2Maxed ? 2 : 1;
 
     protected override void Awake()
     {
@@ -108,9 +112,7 @@ public class Calendula : Aura
         OnPath2Upgrade(effectivePath2Level);
         OnPath3Upgrade(effectivePath3Level);
 
-        Plant.OnPlantPlaced += HandlePlantPlaced;
         Entity.OnEntityHit += HandleEntityHit;
-        ApplyAuraToAllInRange();
 
         // free skill readiness on placement - deliberately bypasses UnlockPath3() (which spends
         // sun and adds to totalSunSpent) so this can't be abused for an inflated uproot refund
@@ -121,44 +123,43 @@ public class Calendula : Aura
         }
     }
 
-    // her own wisp comes with her (in Start, so a tooltip's preview copy, thrown away at once, never makes one). an
+    // her own wisps come with her (in Start, so a tooltip's preview copy, thrown away at once, never makes one). an
     // override: a Start of her own hid Plant.Start from Unity, so her widget, weather and range circles never set up
     protected override void Start()
     {
         base.Start();
         if (BuildingPreview || goldenWispSprite == null) return;
-        _ownWisp = CalendulaWisp.Create(this, goldenWispSprite, transform.position);
-        _ownWisp.Orbit(this);
+        _wispsMade = true;
+        MakeOwnWisps();
     }
 
-    private void HandlePlantPlaced(Plant plant)
+    // as many wisps of her own as she should have; a second one circles opposite the first
+    private void MakeOwnWisps()
     {
-        if (!IsAlive) return;
-        ApplyAuraToAllInRange();
-    }
-
-    // highground changes her effective lightEmissionRange (it's derived from attackRange - see
-    // UpdateStats below), but that's just a number recomputed every frame; the actual buff grant
-    // to everyone in range is the once-per-event scan below, so it needs its own rescan here too
-    protected override void OnHighgroundBonusChanged() => ApplyAuraToAllInRange();
-
-    // applied once on placement, on reaching Path2 max, or whenever any new plant appears on
-    // the field (via Plant.OnPlantPlaced) — not re-scanned every tick. removal is handled
-    // entirely by CalendulasEmberEffect itself (PlantAuraBuffEffect base)
-    private void ApplyAuraToAllInRange()
-    {
-        if (!IsPath2Maxed) return;
-        float fireDamageBonus = CData?.maxLevelFireDamageBonus ?? 0.06f;
-        foreach (Plant plant in Plant.allPlants)
+        if (!_wispsMade || goldenWispSprite == null || !IsAlive) return;
+        _ownWisps.RemoveAll(w => w == null || w.Gone);
+        while (_ownWisps.Count < OwnWispCount)
         {
-            if (plant == null || !plant.IsAlive) continue;
-            if (Vector2.Distance(transform.position, plant.transform.position) > lightEmissionRange) continue;
-            plant.ApplyEffect(new CalendulasEmberEffect(plant, 1, this, lightEmissionRange, fireDamageBonus));
+            CalendulaWisp wisp = CalendulaWisp.Create(this, goldenWispSprite, transform.position);
+            if (_ownWisps.Count > 0) wisp.SetAngle(_ownWisps[0].Angle + Mathf.PI * 2f * _ownWisps.Count / OwnWispCount);
+            wisp.Orbit(this);
+            _ownWisps.Add(wisp);
+        }
+    }
+
+    // where she sends a wisp from: her first own wisp, or herself
+    private Vector3 OwnWispPosition
+    {
+        get
+        {
+            foreach (CalendulaWisp wisp in _ownWisps)
+                if (wisp != null && !wisp.Gone) return wisp.transform.position;
+            return transform.position;
         }
     }
 
     // Borrowed Light: every plant currently carrying a Floral Glow cast by this Calendula acts as
-    // a second illumination source, sharing its passive's max level bonus and Guiding Light/
+    // a second illumination source, sharing her Guiding Light/
     // Radiant Aura fork with anything standing in range of the target instead of Calendula herself
     // filled once a frame into one reused list (up to three ticks ask for it in the same frame),
     // and only read inside this Calendula's own Update
@@ -192,10 +193,9 @@ public class Calendula : Aura
     {
         // her light reaches her attack range, +5% a path 2 level (Tommy)
         baseLightEmissionRange = (baseAttackRange + attackRangeAdder + (baseAttackRange * attackRangeMultiplier)) * LightShare;
-        coordinatedDamageAdder = IsPath1Maxed ? 0.15f : 0f;
-        // her wisp's Magic Armor is a bonus, not base (Tommy, 2026-12-01): kept in the adder, moved by the difference
-        // whenever her path 2 level changes it
-        int wispArmor = WispMagicArmor;
+        // her wisps' Magic Armor is a bonus, not base (Tommy, 2026-12-01): kept in the adder, moved by the difference
+        // whenever her path 2 level changes it. each of her own wisps gives it (two at Illuminate's max level)
+        int wispArmor = WispMagicArmor * OwnWispCount;
         if (wispArmor != _wispArmorGiven)
         {
             magicArmorAdder += wispArmor - _wispArmorGiven;
@@ -287,25 +287,6 @@ public class Calendula : Aura
             }
         }
 
-        // Borrowed Light: independent of the Guiding Light/Radiant Aura fork, Calendula's Ember
-        // (the Path2-max Fire Damage aura) also radiates from every current Floral Glow target
-        if (borrowedLight && IsPath2Maxed)
-        {
-            _borrowedLightTimer += Time.deltaTime;
-            if (_borrowedLightTimer >= BorrowedLightInterval)
-            {
-                _borrowedLightTimer = 0f;
-                float fireDamageBonus = CData?.maxLevelFireDamageBonus ?? 0.06f;
-                foreach (Plant glowTarget in GetFloralGlowTargets())
-                foreach (Plant plant in Plant.allPlants)
-                {
-                    if (plant == null || !plant.IsAlive) continue;
-                    if (Vector2.Distance(glowTarget.transform.position, plant.transform.position) > lightEmissionRange) continue;
-                    plant.ApplyEffect(new CalendulasEmberEffect(plant, 1, this, lightEmissionRange, fireDamageBonus, glowTarget.transform));
-                }
-            }
-        }
-
         // never auto casts while the game is paused (any pause: the pause button, a menu, a
         // tutorial). unlocking the skill mid pause would otherwise fire it on the spot, before the
         // player finishes buying the upgrades that make it stronger. it casts once time runs again
@@ -319,6 +300,7 @@ public class Calendula : Aura
         }
 
         UpdateAutoCastHighlight();
+        UpdateWispAttacks();
         TrackAttackTarget();
         UpdateCharge();
         UpdateHandFlame();
@@ -348,11 +330,11 @@ public class Calendula : Aura
     protected override void OnDestroy()
     {
         base.OnDestroy();
-        Plant.OnPlantPlaced -= HandlePlantPlaced;
         Entity.OnEntityHit -= HandleEntityHit;
         // unity null check, the plant may already be destroyed at scene teardown
         if (_autoCastHighlighted != null) _autoCastHighlighted.ClearHighlight();
-        if (_ownWisp != null) _ownWisp.Vanish();
+        foreach (CalendulaWisp wisp in _ownWisps)
+            if (wisp != null) wisp.Vanish();
         if (_sentWisp != null) _sentWisp.Vanish();
         ClearSparks();
         if (_handFlame != null) Destroy(_handFlame.gameObject);
@@ -850,9 +832,14 @@ public class Calendula : Aura
         if (!IsAlive || e.damageType != DamageType.Magic || !(e.source is Insect attacker) || !attacker.IsAlive) return;
         if (e.tags != null && System.Array.IndexOf(e.tags, DamageTag.DoT) >= 0) return;
         if (!(e.target is Plant hitPlant)) return;
-        CalendulaWisp wisp = hitPlant == this ? _ownWisp : (hitPlant == _guarded ? _sentWisp : null);
-        if (wisp == null) return;
-        StartCoroutine(Backfire(wisp, hitPlant, attacker));
+        // every wisp watching over the hit plant retaliates: her own ones (two at Illuminate's max level), or the one she sent
+        if (hitPlant == this)
+        {
+            foreach (CalendulaWisp own in _ownWisps)
+                if (own != null && !own.Gone) StartCoroutine(Backfire(own, hitPlant, attacker));
+            return;
+        }
+        if (hitPlant == _guarded && _sentWisp != null) StartCoroutine(Backfire(_sentWisp, hitPlant, attacker));
     }
 
     // the bolt fizzles if the insect dies first, and never comes if she, the hit plant, or that wisp (its guard over) is gone
@@ -912,7 +899,7 @@ public class Calendula : Aura
             return;
         }
 
-        Vector3 from = _ownWisp != null ? _ownWisp.transform.position : transform.position;
+        Vector3 from = OwnWispPosition;
         _sentWisp = CalendulaWisp.Create(this, goldenWispSprite, from);
         _sentWisp.SendTo(targetPlant, CData?.floralGlowProjectileSpeed ?? 8f, (wisp, plant) => WispArrived(wisp, plant, level));
     }
@@ -952,6 +939,49 @@ public class Calendula : Aura
         _sentWisp = null;
     }
 
+    // ---------- Petals' max level: the wisps attack ----------
+
+    // every golden wisp also unleashes normal attacks (Tommy, 2026-12-02): her own ones and the one she sent, each as often
+    // as she attacks (wispAttackSpeedShare of her Attack Speed), a bolt of wispAttackDamageShare of her Attack Damage, Fire
+    // Magic, an attack and coordinated damage. her own wisps shoot at her target; the sent one at the insect nearest the
+    // plant it guards, within her attack range of that plant (Claude's pick, proposal)
+    private void UpdateWispAttacks()
+    {
+        if (!IsPath1Maxed || !IsAlive) return;
+        float interval = 1f / Mathf.Max(0.01f, attackSpeed * (CData?.wispAttackSpeedShare ?? 1f));
+        foreach (CalendulaWisp wisp in _ownWisps) WispAttack(wisp, this, interval);
+        if (_sentWisp != null && _guarded != null) WispAttack(_sentWisp, _guarded, interval);
+    }
+
+    private void WispAttack(CalendulaWisp wisp, Plant anchor, float interval)
+    {
+        if (wisp == null || wisp.Gone || wisp.Travelling || anchor == null || !anchor.IsAlive) return;
+        if (wisp.attackTimer < interval) wisp.attackTimer += Time.deltaTime;
+        if (wisp.attackTimer < interval) return;
+        Insect target = anchor == this ? FindTarget() : NearestInsectTo(anchor);
+        if (target == null) return;
+        wisp.attackTimer = 0f;
+        wisp.FireBolt(target, attackDamage * (CData?.wispAttackDamageShare ?? 0.5f), CData?.boltSpeed ?? 9f, CalendulaBolt.AttackTags);
+    }
+
+    // the insect nearest the plant, within her attack range of it, that she could target (the dark, burrowed)
+    private Insect NearestInsectTo(Plant anchor)
+    {
+        Insect best = null;
+        float bestDistance = float.MaxValue;
+        Vector2 from = anchor.transform.position;
+        foreach (Insect insect in Insect.allInsects)
+        {
+            if (insect == null || !insect.IsAlive || insect.team == Team.Friendly) continue;
+            float distance = Vector2.Distance(from, insect.transform.position);
+            if (distance > attackRange || distance >= bestDistance) continue;
+            if (!IsValidNightTarget(insect, insect.SeenDistance(distance))) continue;
+            best = insect;
+            bestDistance = distance;
+        }
+        return best;
+    }
+
     // ---------- paths ----------
 
     public override void OnPath1Upgrade(int level)
@@ -964,7 +994,8 @@ public class Calendula : Aura
     {
         baseAttackRange = data.baseAttackRange + (CData?.path2AttackRangePerLevel ?? 0.2f) * level;
         baseMagicArmor  = data.baseMagicArmor;
-        ApplyAuraToAllInRange();
+        // Illuminate's max level: her second wisp joins her
+        MakeOwnWisps();
     }
 
     public override void OnPath3Unlock()
@@ -992,11 +1023,28 @@ public class Calendula : Aura
 
     public override string GetPassiveDescription() =>
         $"Illuminates the surrounding area allowing plants to gain vision on insects. Her <color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>{LightShare * 100f:F0}%</b></color> of her <color=green><b>Attack Range</b></color>.\n\n" +
-        $"The {GetName()} is watched over by one of her <color=#FFD700><b>Golden Wisps</b></color>, which grants her <color=green><b>+{WispMagicArmor}</b></color> <color=#FF69B4><b>Magic Armor</b></color>. Whenever the {GetName()} receives direct <color=#FFB6C1><b>Magic Damage</b></color>, the wisp retaliates, dealing <color=green><b>{BoltDamage:F0}</b></color> {FireMagic}.";
+        (OwnWispCount > 1
+            ? $"The {GetName()} is watched over by two of her <color=#FFD700><b>Golden Wisps</b></color>, each granting her <color=green><b>+{WispMagicArmor}</b></color> <color=#FF69B4><b>Magic Armor</b></color>. Whenever the {GetName()} receives direct <color=#FFB6C1><b>Magic Damage</b></color>, each wisp retaliates, dealing <color=green><b>{BoltDamage:F0}</b></color> {FireMagic}."
+            : $"The {GetName()} is watched over by one of her <color=#FFD700><b>Golden Wisps</b></color>, which grants her <color=green><b>+{WispMagicArmor}</b></color> <color=#FF69B4><b>Magic Armor</b></color>. Whenever the {GetName()} receives direct <color=#FFB6C1><b>Magic Damage</b></color>, the wisp retaliates, dealing <color=green><b>{BoltDamage:F0}</b></color> {FireMagic}.");
 
     public override string GetSkillDesription() =>
         $"Command a <color=#FFD700><b>Golden Wisp</b></color> to come to the aid of a plant, granting <color=orange><b>Floral Glow</b></color> for <color=green><b>{skillDuration:F0}s</b></color>. While benefitting from <color=orange><b>Floral Glow</b></color>, the plant gains <color=green><b>{GuardAttackSpeedBonus * 100f:F0}%</b></color> <color=green><b>Attack Speed</b></color>, the same amount of <color=#FF69B4><b>Magic Armor</b></color> as the {GetName()}'s passive, and its single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * FloralGlowDamageScaling:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} <color=#FF80C0><b>On-Hit</b></color>.\n\n" +
         $"Plants watched over by a <color=#FFD700><b>Golden Wisp</b></color> emit the same light as the {GetName()}.";
+
+    // Petals' max level (Tommy, 2026-12-02): "Golden Wisp now also unleashes normal attacks. Dealing [50% Attack Damage]
+    // Magic Damage every [100% Attack Speed]"; their damage counts as coordinated damage
+    private string WispAttackText(bool details)
+    {
+        float damageShare = CData?.wispAttackDamageShare ?? 0.5f;
+        float speedShare = CData?.wispAttackSpeedShare ?? 1f;
+        string damage = details
+            ? $"<color={PlantData.ElementalColor(elementalType)}><b>[{damageShare * 100f:F0}% Attack Damage]</b></color>"
+            : $"<color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * damageShare:F0}</b></color>";
+        string every = details
+            ? $"<color=green><b>[{speedShare * 100f:F0}% Attack Speed]</b></color>"
+            : $"<color=green><b>{1f / Mathf.Max(0.01f, attackSpeed * speedShare):0.##}s</b></color>";
+        return $"<color=#FFD700><b>Golden Wisps</b></color> now also unleash normal attacks, dealing {damage} {FireMagic} every {every}.";
+    }
 
     public override string GetPath1Description(bool details = false)
     {
@@ -1010,7 +1058,7 @@ public class Calendula : Aura
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:0.##}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:0.##}</b></color>]\n\n" +
                $"Widen the cone by <color=green><b>{conepl:F0}</b></color> degrees per level. [<color=green><b>+{conepl * effectivePath1Level:F0}</b></color>]\n\n" +
-               $"{Level5Section(path1Level, "Increase <color=#6495ED><b>Coordinated Damage</b></color> by <color=green><b>15%</b></color>.")}\n\n" +
+               $"{Level5Section(path1Level, WispAttackText(details))}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }
@@ -1021,8 +1069,7 @@ public class Calendula : Aura
         float lightpl = CData?.path2LightSharePerLevel     ?? 0.05f;
         float mrpl    = CData?.path2WispMagicArmorPerLevel ?? 6f;
         float boltpl  = CData?.path2BoltDamagePerLevel     ?? 9f;
-        float fireDamageBonus = CData?.maxLevelFireDamageBonus ?? 0.06f;
-        string p2Bonus = $"Plants within illumination range gain <color=orange><b>Calendula's Ember</b></color>, increasing <color=orange><b>Fire Damage</b></color> by <color=green><b>{fireDamageBonus * 100f:F0}%</b></color>.";
+        string p2Bonus = "Gain an additional <color=#FFD700><b>Golden Wisp</b></color>.";
         string desc = details
             ? $"Illuminates the surrounding area allowing plants to gain vision on insects. Her <color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>[({(CData?.baseLightShare ?? 1f) * 100f:F0}%) + ({lightpl * 100f:F0}%/Lvl.)]</b></color> of her <color=green><b>Attack Range</b></color>.\n\n" +
               $"The {GetName()} is watched over by one of her <color=#FFD700><b>Golden Wisps</b></color>, which grants her <color=green><b>+[({CData?.baseWispMagicArmor ?? 12f:F0}) + ({mrpl:F0}/Lvl.)]</b></color> <color=#FF69B4><b>Magic Armor</b></color>. Whenever the {GetName()} receives direct <color=#FFB6C1><b>Magic Damage</b></color>, the wisp retaliates, dealing <color=green><b>[({CData?.baseBoltDamage ?? 36f:F0}) + ({boltpl:F0}/Lvl.)]</b></color> {FireMagic}."

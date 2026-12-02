@@ -45,6 +45,13 @@ public class CalendulaWisp : MonoBehaviour
     private const float EmberRise = 0.25f;
 
     public Plant Anchor => anchor;
+    public bool Travelling => travelling;
+    public float Angle => angle;
+    // seconds since its last normal attack (Petals' max level), kept up by its Calendula
+    [System.NonSerialized] public float attackTimer;
+
+    // where on its circle it is, in radians (a second wisp circles opposite the first)
+    public void SetAngle(float radians) => angle = radians;
 
     public static CalendulaWisp Create(Calendula owner, Sprite look, Vector3 at)
     {
@@ -91,11 +98,11 @@ public class CalendulaWisp : MonoBehaviour
 
     public bool Gone => fade >= 0f;
 
-    // a backfire bolt from here at the insect
-    public void FireBolt(Insect insect, float damage, float speed)
+    // a bolt from here at the insect: a backfire bolt, or with CalendulaBolt.AttackTags a normal attack
+    public void FireBolt(Insect insect, float damage, float speed, DamageTag[] tags = null)
     {
         if (Gone || owner == null || insect == null) return;
-        CalendulaBolt.Create(owner, sprite.sprite, transform.position, insect, damage, speed, sprite.sortingLayerID, sprite.sortingOrder);
+        CalendulaBolt.Create(owner, sprite.sprite, transform.position, insect, damage, speed, sprite.sortingLayerID, sprite.sortingOrder, tags);
     }
 
     private Vector3 OrbitPoint(Plant plant)

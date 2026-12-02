@@ -68,8 +68,14 @@ public class CalendulaData : PlantData
     public float path2LightSharePerLevel = 0.05f;
     public float path2WispMagicArmorPerLevel = 6f;
     public float path2BoltDamagePerLevel = 9f;
-    [Tooltip("Illuminate's max-level bonus: Fire Damage granted to every plant within illumination range")]
+    [Tooltip("unused since 2026-12-02 (Illuminate's max level is a second golden wisp now, Tommy): it was the Fire Damage Calendula's Ember gave plants in her light")]
     public float maxLevelFireDamageBonus = 0.06f;
+
+    [Header("Petals max level: the wisps' attacks")]
+    [Tooltip("every golden wisp also unleashes normal attacks (Tommy, 2026-12-02): each attack this share of her Attack Damage, Fire Magic, coordinated damage")]
+    public float wispAttackDamageShare = 0.5f;
+    [Tooltip("how often a wisp attacks, as a share of her Attack Speed (Tommy: 100%, as often as she does)")]
+    public float wispAttackSpeedShare = 1f;
 
     [Header("Path 3 Scaling")]
     public float path3SkillDurationPerLevel = 2f;
