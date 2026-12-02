@@ -4647,6 +4647,93 @@
    "more": 0
   },
   {
+   "id": "OnHit",
+   "name": "On-Hit Damage",
+   "color": "#FFF1D6",
+   "isNew": false,
+   "group": "Damage",
+   "desc": "Bonus damage an attack adds to its hit, like the Fire hit <b><link=\"kw:Floral Glow\">Floral Glow</link></b> adds. It deals x <color=#FF80C0><b>On-Hit Effectiveness</b></color>. It isn't an attack itself, so it can't miss and never sets off <b><link=\"kw:On-Hit Effects\">On-Hit Effects</link></b> or <b><link=\"kw:Lifesteal\">Lifesteal</link></b>.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "BirdOfParadise",
+     "name": "Bird of Paradise",
+     "detail": "Talon Focus's bonus hit, and its missing Health finisher at max Attack level"
+    },
+    {
+     "kind": "plants",
+     "id": "Calendula",
+     "name": "Calendula",
+     "detail": "Floral Glow's Fire hit"
+    },
+    {
+     "kind": "plants",
+     "id": "Zinnia",
+     "name": "Zinnia",
+     "detail": "Ablaze's Fire hit, dealt by the plant carrying it"
+    },
+    {
+     "kind": "plants",
+     "id": "Snowdrop",
+     "name": "Snowdrop",
+     "detail": "Snow Mark"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "CanHitBurrowed",
+   "name": "Can Hit Burrowed",
+   "color": "#FFF1D6",
+   "isNew": false,
+   "group": "Damage",
+   "desc": "Hits that reach insects underground. A burrowed insect can't be picked as a target, and nothing else hurts it except damage over time. The Carrot can still pick one, and its eruption knocks it up.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "BogIris",
+     "name": "Bog Iris",
+     "detail": "Geyser"
+    },
+    {
+     "kind": "plants",
+     "id": "Carrot",
+     "name": "Carrot",
+     "detail": "its eruption, Fault Line"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "WeatherDamage",
+   "name": "Weather Damage",
+   "color": "#FFF1D6",
+   "isNew": false,
+   "group": "Damage",
+   "desc": "Damage the level deals to plants: <b><link=\"kw:Sandstorm\">Sandstorm</link></b>, heat or cold past a plant's comfort, and running out of Air <b><link=\"kw:Underwater\">Underwater</link></b>. No insect or plant deals it, so it never crits or rolls <b>Minimum Damage</b> and <b>Maximum Damage</b>. It ignores <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color>, but a <b><link=\"kw:Shield\">Shield</link></b> still takes it first.\n\nOn Hot levels (<color=#00FF00><b>11</b></color> to <color=#00FF00><b>15</b></color>) plants warm up <color=#00FF00><b>1</b></color> degree a second, and on Cold levels (<color=#00FF00><b>21</b></color> to <color=#00FF00><b>25</b></color>) they cool down as fast; <b><link=\"kw:Fire\">Fire</link></b> plants warm and <b><link=\"kw:Ice\">Ice</link></b> plants cool half as fast. A plant starts at <color=#00FF00><b>10</b></color> and is comfortable from <color=#00FF00><b>0</b></color> to <color=#00FF00><b>20</b></color>. Past that it takes <color=#00FF00><b>6%</b></color> of its <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color> every <color=#00FF00><b>2</b></color> seconds, <color=#00FF00><b>2%</b></color> more each time, until it is back. Standing on or next to water keeps a plant cool on a Hot level. Running out of Air hurts the same way.",
+   "sources": [
+    {
+     "kind": "weather",
+     "id": "Sandstorm",
+     "name": "Sandstorm",
+     "detail": "<color=#00FF00><b>8</b></color> damage every second, as damage over time; Levels 12 to 15 are Hot too"
+    },
+    {
+     "kind": "weather",
+     "id": "Underwater",
+     "name": "Underwater",
+     "detail": "running out of Air"
+    },
+    {
+     "kind": "weather",
+     "id": "Snow",
+     "name": "Snow",
+     "detail": "Levels 22 to 25 are Cold"
+    }
+   ],
+   "more": 0
+  },
+  {
    "id": "Regeneration",
    "name": "Regeneration",
    "color": "#88FF88",
@@ -6072,6 +6159,139 @@
    "tag": ""
   },
   {
+   "id": "SkillCooldown",
+   "name": "Skill Cooldown",
+   "color": "#00FF00",
+   "group": "Core",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Seconds between two uses of its skill.",
+   "how": "Once it uses its skill, the skill comes back after <color=#00FF00><b>Skill Cooldown</b></color> seconds. Flat reductions, like the <color=#00FF00><b>5</b></color> seconds per level of the Sunflower's Quick Bloom in Plant Growth, and percent reductions of the base, like the <b>Caster</b> mulch's, all come off the base, never below <color=#00FF00><b>20%</b></color> of it: her <color=#00FF00><b>100</b></color> seconds with <color=#00FF00><b>5</b></color> levels of Quick Bloom and an <color=#00FF00><b>8%</b></color> Caster make <color=#00FF00><b>100 - 25 - 8 = 67</b></color> seconds, and no mix of them takes it under <color=#00FF00><b>20</b></color>. <color=#00FF00><b>Skill Charge Rate</b></color> changes how fast the time left runs out, and some effects take seconds off the time left directly, like the Dandelion's pulse.",
+   "tag": ""
+  },
+  {
+   "id": "SkillChargeRate",
+   "name": "Skill Charge Rate",
+   "color": "#00FF00",
+   "group": "Core",
+   "who": [
+    "Plants"
+   ],
+   "desc": "How fast the time left on its skill runs out.",
+   "how": "Plants start at <color=#00FF00><b>100%</b></color>: the time left on the skill goes down by Skill Charge Rate seconds every second. At <color=#00FF00><b>125%</b></color>, a <color=#00FF00><b>100</b></color> second <color=#00FF00><b>Skill Cooldown</b></color> is over in <color=#00FF00><b>80</b></color> seconds. It doesn't change <color=#00FF00><b>Skill Cooldown</b></color> itself, and seconds taken off the time left directly come off as they are. The Dandelion's <b>Pollen Haste</b> gives <color=#00FF00><b>+25%</b></color>, <color=#00FF00><b>5%</b></color> more per Skill level, for as long as her skill lasts (her <color=#00FF00><b>Skill Duration</b></color>).",
+   "tag": ""
+  },
+  {
+   "id": "SkillDuration",
+   "name": "Skill Duration",
+   "color": "#00FF00",
+   "group": "Core",
+   "who": [
+    "Plants"
+   ],
+   "desc": "How long its skill lasts.",
+   "how": "Each skill's text says what lasts that long: a buff, a field, a beam. Most skills add it up like other stats: the base, plus flat seconds, plus a percent of the base. Plant Growth nodes like the Zinnia's Lingering Rays add <color=#00FF00><b>1</b></color> second, and a <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll a percent: with <color=#00FF00><b>+10%</b></color>, a <color=#00FF00><b>20</b></color> second skill lasts <color=#00FF00><b>22</b></color> seconds. Buffs and debuffs the skill gives are then lengthened by <color=#00FF00><b>Buff Given Duration</b></color> or <color=#FF4040><b>Debuff Given Duration</b></color> as well.",
+   "tag": ""
+  },
+  {
+   "id": "PassiveCooldown",
+   "name": "Passive Cooldown",
+   "color": "#00FF00",
+   "group": "Core",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Seconds between two uses of a passive that runs on a timer.",
+   "how": "Only the Sunflower's passive runs on one for now: she makes her <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> every <color=#00FF00><b>25</b></color> seconds. Flat and percent reductions come off the base, never below <color=#00FF00><b>20%</b></color> of it: her Radiant Efficiency node in Plant Growth takes <color=#00FF00><b>1</b></color> second off per level, so <color=#00FF00><b>5</b></color> levels make it <color=#00FF00><b>20</b></color> seconds. Her <color=#FFD700><b>Sun Generation Cooldown</b></color> then changes that time by a share.",
+   "tag": ""
+  },
+  {
+   "id": "SunYield",
+   "name": "Sun Yield",
+   "color": "#FFD700",
+   "group": "Core",
+   "who": [
+    "Plants"
+   ],
+   "desc": "More <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> from its kills and from the <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> it makes.",
+   "how": "An insect it kills drops its <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> <color=#00FF00><b>x (1 + Sun Yield)</b></color>, rounded up: a Soldier Ant's <color=#00FF00><b>6</b></color> with <color=#00FF00><b>+25%</b></color> gives <color=#00FF00><b>8</b></color>. <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> the plant makes is raised the same way: a Sunflower's <color=#00FF00><b>10</b></color> becomes <color=#00FF00><b>13</b></color>. <b><link=\"kw:Greedy Growth\">Greedy Growth</link></b> gives every plant <color=#00FF00><b>+25%</b></color>, the Kelp's Air Bubble at max Skill level gives <color=#00FF00><b>+100%</b></color> while it lasts, and the Bog Iris's Fruitful Bloom in Plant Growth gives her <color=#00FF00><b>+15%</b></color> while she is open.",
+   "tag": ""
+  },
+  {
+   "id": "SunGenerationCooldown",
+   "name": "Sun Generation Cooldown",
+   "color": "#FFD700",
+   "group": "Core",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Changes the time between two batches of the <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> it makes. Lower is better.",
+   "how": "The time between two batches of <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> is <color=#00FF00><b>x (1 + Sun Generation Cooldown)</b></color>: at <color=#00FF00><b>-10%</b></color>, the Sunflower's <color=#00FF00><b>25</b></color> seconds (her <color=#00FF00><b>Passive Cooldown</b></color>) become <color=#00FF00><b>22.5</b></color>, and the Bog Iris's <color=#00FF00><b>6</b></color> become <color=#00FF00><b>5.4</b></color>. It never goes below <color=#00FF00><b>-80%</b></color>. A <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll it.",
+   "tag": ""
+  },
+  {
+   "id": "IlluminationRange",
+   "name": "Illumination Range",
+   "color": "#FF8000",
+   "group": "Core",
+   "who": [
+    "Plants",
+    "Insects"
+   ],
+   "desc": "How far its light reaches, in tiles.",
+   "how": "On a dark level, a plant that attacks from range only picks an insect that stands in light or is within half its <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>. Every plant's and insect's Illumination Range lights the ground around it, and so do some skills; melee plants fight in the dark as usual, and on cave levels insects outside the light are hidden. The Calendula's light is <color=#00FF00><b>100%</b></color> of her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>, <color=#00FF00><b>5%</b></color> more per Passive level, and <b><link=\"kw:Floral Glow\">Floral Glow</link></b> gives it to the plant it's on; the Glowshroom's is <color=#00FF00><b>125%</b></color> of its own, and a Firefly glows <color=#00FF00><b>2</b></color> tiles around itself. Flat bonuses add to it, like the Calendula's Wider Bloom in Plant Growth (<color=#00FF00><b>+0.5</b></color> per level); percent bonuses only grow a light it already has.",
+   "tag": ""
+  },
+  {
+   "id": "TargetingRange",
+   "name": "Targeting Range",
+   "color": "#00FF00",
+   "group": "Core",
+   "who": [
+    "Insects"
+   ],
+   "desc": "How far an insect looks for a plant to attack, in tiles.",
+   "how": "An insect that goes after plants picks one whose nearest edge is within its Targeting Range, walks to it and attacks once it's within its <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>. A plant's <color=#FFF1D6><b><link=\"kw:Visibility\">Visibility</link></b></color> makes it seem farther away. Among the plants in range it draws one by <color=#FFF1D6><b>Taunt Value</b></color> and keeps it until it dies, leaves the range or can't be reached; a Mildly aggressive insect bites once, then waits <color=#00FF00><b>4</b></color> seconds before it picks again. Most insects look <color=#00FF00><b>1</b></color> tile away, the Darkling Beetle and the Scorpion <color=#00FF00><b>2</b></color>. Passive insects never go after plants unless <b><link=\"kw:Taunted\">Taunted</link></b>, and a few choose their own way: the Moth only goes after plants that give off light.",
+   "tag": ""
+  },
+  {
+   "id": "ImmobilizeDuration",
+   "name": "Immobilize Duration",
+   "color": "#FFF1D6",
+   "group": "Core",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Lengthens the crowd control it causes.",
+   "how": "The <b><link=\"kw:Stun\">Stun</link></b>, <b><link=\"kw:Freeze\">Freeze</link></b>, <b><link=\"kw:Bubble Prison\">Bubble Prison</link></b> and other crowd control it causes last <color=#00FF00><b>x (1 + Immobilize Duration)</b></color>, before the target's <color=#A9A9A9><b><link=\"kw:Tenacity\">Tenacity</link></b></color> shortens them: with <color=#00FF00><b>+20%</b></color>, a <color=#00FF00><b>1.5</b></color> second <b><link=\"kw:Stun\">Stun</link></b> lasts <color=#00FF00><b>1.8</b></color> seconds, or <color=#00FF00><b>1.26</b></color> against <color=#00FF00><b>30%</b></color> <color=#A9A9A9><b><link=\"kw:Tenacity\">Tenacity</link></b></color>. <color=#FF4040><b>Debuff Given Duration</b></color> then counts too. Knock-ups end when the insect lands, so it doesn't lengthen them. A <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll it.",
+   "tag": ""
+  },
+  {
+   "id": "BuffGivenDuration",
+   "name": "Buff Given Duration",
+   "color": "#00FF00",
+   "group": "Core",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Lengthens the buffs it gives.",
+   "how": "Every buff it gives, to itself or to another plant, lasts <color=#00FF00><b>x (1 + Buff Given Duration)</b></color>: with <color=#00FF00><b>+10%</b></color>, a <color=#00FF00><b>20</b></color> second buff lasts <color=#00FF00><b>22</b></color> seconds. A <b><link=\"kw:Shield\">Shield</link></b> and regeneration are buffs too, so it counts on top of their own <color=#FF6B81><b>Shield Duration</b></color> and <color=#FF6B81><b>Regeneration Duration</b></color>. An aura is given again and again while a plant stays in range, so it matters little there. A <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll it.",
+   "tag": ""
+  },
+  {
+   "id": "DebuffGivenDuration",
+   "name": "Debuff Given Duration",
+   "color": "#FF4040",
+   "group": "Core",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Lengthens the debuffs it puts on insects.",
+   "how": "Every debuff it causes lasts <color=#00FF00><b>x (1 + Debuff Given Duration)</b></color>, damage over time and crowd control included, on top of <color=#FFF1D6><b>DoT Duration</b></color> and <color=#FFF1D6><b>Immobilize Duration</b></color>: with <color=#00FF00><b>+10%</b></color>, an <color=#00FF00><b>8</b></color> second <b><link=\"kw:Fracture\">Fracture</link></b> it sets off lasts <color=#00FF00><b>8.8</b></color> seconds. Primers and <b><link=\"kw:Germinate\">Germinate</link></b> keep their time. A <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll it.",
+   "tag": ""
+  },
+  {
    "id": "CritChance",
    "name": "Crit Chance",
    "color": "#FFD700",
@@ -6147,6 +6367,30 @@
    "tag": ""
   },
   {
+   "id": "ProjectileSpeed",
+   "name": "Projectile Speed",
+   "color": "#00FF00",
+   "group": "Attacks",
+   "who": [
+    "Plants"
+   ],
+   "desc": "How fast its projectiles fly, in tiles per second.",
+   "how": "A faster projectile reaches its target sooner, and plants that shoot aim ahead of a moving insect by how long the shot will take. The Leaf Ranger's fly at <color=#00FF00><b>10</b></color>, the Sunflower's at <color=#00FF00><b>3</b></color>, and the Aloe Vera's Flash Drop in Plant Growth adds <color=#00FF00><b>2</b></color> to hers. <b><link=\"kw:Underwater\">Underwater</link></b>, every plant that isn't a <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plant loses <color=#00FF00><b>50%</b></color> of its base.",
+   "tag": "Projectile"
+  },
+  {
+   "id": "DoTCriticalChance",
+   "name": "DoT Critical Chance",
+   "color": "#FFD700",
+   "group": "Attacks",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Extra crit chance for its damage over time.",
+   "how": "A tick of damage over time that can crit rolls <color=#FFD700><b><link=\"kw:Crit Chance\">Crit Chance</link></b></color> plus DoT Critical Chance: with the usual <color=#00FF00><b>5%</b></color> and <color=#00FF00><b>+10%</b></color>, each tick crits <color=#00FF00><b>15%</b></color> of the time, dealing <color=#FFD700><b><link=\"kw:Crit Damage\">Crit Damage</link></b></color>. The Sunflower's <b><link=\"kw:Sunray\">Sunray</link></b> can always crit. <b><link=\"kw:Burn\">Burn</link></b>, <b><link=\"kw:Poisoned\">Poisoned</link></b>, <b><link=\"kw:Frostbite\">Frostbite</link></b> and Toxic Spore only can once something lets that plant's damage over time crit, like the <b>Critical Rot</b> mulch, which also gives <color=#00FF00><b>+10%</b></color> to <color=#00FF00><b>+40%</b></color> DoT Critical Chance, or the Poison Shroom's maxed Passive.",
+   "tag": "DoT"
+  },
+  {
    "id": "Armor",
    "name": "Armor",
    "color": "#00CED1",
@@ -6210,6 +6454,54 @@
    "desc": "How far away it can be seen. Lower is better.",
    "how": "When a plant picks an insect within its <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>, or an insect picks a plant within its Targeting Range, this one only counts as in range within Visibility x that range: at <color=#00FF00><b>75%</b></color>, an insect with a Targeting Range of <color=#00FF00><b>4</b></color> has to come within <color=#00FF00><b>3</b></color> tiles to pick it. Everything starts at <color=#00FF00><b>100%</b></color>. Only picking targets uses it: area effects, and attacks on a target already picked, reach as normal.",
    "tag": ""
+  },
+  {
+   "id": "TauntValue",
+   "name": "Taunt Value",
+   "color": "#FFF1D6",
+   "group": "Defense",
+   "who": [
+    "Plants"
+   ],
+   "desc": "How likely insects are to pick it as their target.",
+   "how": "When an insect looks for a plant, each plant within its <color=#00FF00><b>Targeting Range</b></color> gets as many tickets as its Taunt Value, and one ticket is drawn: an Acorn Knight (<color=#00FF00><b>6</b></color>) next to a Sunflower (<color=#00FF00><b>3</b></color>) is picked <color=#00FF00><b>2</b></color> times out of <color=#00FF00><b>3</b></color>. Most plants have <color=#00FF00><b>3</b></color>; the Acorn Knight, Cactus, Holly and Hellebore <color=#00FF00><b>6</b></color>; the Aloe Vera, Gloriosa, Oleander and Rhodiola Rosea <color=#00FF00><b>1</b></color>. A plant at <color=#00FF00><b>0</b></color> is never picked. A <b><link=\"kw:Taunted\">Taunted</link></b> insect skips the draw, and the Wasp goes for a plant that makes <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> whenever one is in range.",
+   "tag": ""
+  },
+  {
+   "id": "FallDamageResistance",
+   "name": "Fall Damage Resistance",
+   "color": "#A0522D",
+   "group": "Defense",
+   "who": [
+    "Insects"
+   ],
+   "desc": "Reduces the damage it takes from landing hard.",
+   "how": "Fall damage on it is <color=#00FF00><b>x (1 - Fall Damage Resistance)</b></color>, after the <color=#A0522D><b>Fall Damage</b></color> of the plant that made it fall. Insects start at <color=#00FF00><b>0%</b></color>, and below <color=#00FF00><b>0%</b></color> they take extra. <b>Waterweight</b>, from the Bog Iris's Geyser at max Skill level, lowers it by <color=#00FF00><b>15%</b></color> for <color=#00FF00><b>8</b></color> seconds, so the insect's falls hit <color=#00FF00><b>15%</b></color> harder, and takes <color=#00FF00><b>20</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> away.",
+   "tag": ""
+  },
+  {
+   "id": "CriticalDamageTaken",
+   "name": "Critical Damage Taken",
+   "color": "#FFD700",
+   "group": "Defense",
+   "who": [
+    "Insects"
+   ],
+   "desc": "Makes critical hits on it hit harder.",
+   "how": "A critical hit on it deals its damage <color=#00FF00><b>x</b></color> the attacker's <color=#FFD700><b><link=\"kw:Crit Damage\">Crit Damage</link></b></color> <color=#00FF00><b>x (1 + Critical Damage Taken)</b></color>. Insects start at <color=#00FF00><b>0%</b></color>. <b><link=\"kw:Fracture\">Fracture</link></b> raises it by <color=#00FF00><b>25% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)</b></color> of the plant that set it off, for <color=#00FF00><b>8</b></color> seconds: then a <color=#00FF00><b>150%</b></color> crit deals <color=#00FF00><b>187.5%</b></color>, more with <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color>.",
+   "tag": ""
+  },
+  {
+   "id": "DoTResistance",
+   "name": "DoT Resistance",
+   "color": "#FFF1D6",
+   "group": "Defense",
+   "who": [
+    "Insects"
+   ],
+   "desc": "Reduces the damage over time it takes.",
+   "how": "Every tick of damage over time on it deals <color=#00FF00><b>x (1 - DoT Resistance)</b></color>, after the attacker's <color=#FFF1D6><b><link=\"kw:Damage Over Time\">Damage Over Time</link></b></color> bonus: the Glowworm's <color=#00FF00><b>6%</b></color> turns a <color=#00FF00><b>50</b></color> damage <b><link=\"kw:Burn\">Burn</link></b> tick into <color=#00FF00><b>47</b></color>. Most insects have none.",
+   "tag": "DoT"
   },
   {
    "id": "ArmorPenetration",
@@ -6471,6 +6763,30 @@
    "tag": ""
   },
   {
+   "id": "RegenerationDuration",
+   "name": "Regeneration Duration",
+   "color": "#FF6B81",
+   "group": "Healing",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Lengthens the regeneration it gives.",
+   "how": "<b><link=\"kw:Regeneration\">Regeneration</link></b> it gives lasts <color=#00FF00><b>x (1 + Regeneration Duration)</b></color> and heals for all that time: with <color=#00FF00><b>+10%</b></color>, a <color=#00FF00><b>10</b></color> second regeneration heals for <color=#00FF00><b>11</b></color> seconds. It's a buff, so <color=#00FF00><b>Buff Given Duration</b></color> lengthens it too. A <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll it.",
+   "tag": ""
+  },
+  {
+   "id": "ShieldDuration",
+   "name": "Shield Duration",
+   "color": "#FF6B81",
+   "group": "Healing",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Lengthens the shields it gives.",
+   "how": "A <b><link=\"kw:Shield\">Shield</link></b> it gives lasts <color=#00FF00><b>x (1 + Shield Duration)</b></color>: with <color=#00FF00><b>+10%</b></color>, a <color=#00FF00><b>12</b></color> second <b><link=\"kw:Shield\">Shield</link></b> lasts <color=#00FF00><b>13.2</b></color> seconds. It doesn't make the <b><link=\"kw:Shield\">Shield</link></b> stronger, it only stays longer if nothing breaks it. A <b><link=\"kw:Shield\">Shield</link></b> is a buff, so <color=#00FF00><b>Buff Given Duration</b></color> lengthens it too. A <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll it.",
+   "tag": ""
+  },
+  {
    "id": "PassiveDamage",
    "name": "Passive Damage",
    "color": "#FFF1D6",
@@ -6529,6 +6845,42 @@
    "desc": "Increases damage dealt back to attackers.",
    "how": "Hits tagged <b>Counter Damage</b> deal <color=#00FF00><b>x (1 + Counter Damage)</b></color>: the damage a plant deals back to whatever attacks it, and the attacks of plants built to take hits, like the Cactus's slam and the Acorn Knight's <b><link=\"kw:Buckler Bash\">Buckler Bash</link></b>.",
    "tag": "Counter"
+  },
+  {
+   "id": "DoTDuration",
+   "name": "DoT Duration",
+   "color": "#FFF1D6",
+   "group": "Damage Bonuses",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Lengthens the damage over time it causes.",
+   "how": "Its damage over time effects, like <b><link=\"kw:Burn\">Burn</link></b> and <b><link=\"kw:Poisoned\">Poisoned</link></b>, last <color=#00FF00><b>x (1 + DoT Duration)</b></color> and keep ticking all that time: with <color=#00FF00><b>+10%</b></color>, a <color=#00FF00><b>6</b></color> second <b><link=\"kw:Burn\">Burn</link></b> it sets off lasts <color=#00FF00><b>6.6</b></color> seconds, and the last part of a second still deals its share of a tick. Skills that burn an area, like <b><link=\"kw:Sunray\">Sunray</link></b>, go by <color=#00FF00><b>Skill Duration</b></color> instead. A <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll it.",
+   "tag": "DoT"
+  },
+  {
+   "id": "FallDamage",
+   "name": "Fall Damage",
+   "color": "#A0522D",
+   "group": "Damage Bonuses",
+   "who": [
+    "Plants"
+   ],
+   "desc": "Makes the insects it knocks up or brings down take more damage when they land.",
+   "how": "An insect that lands at a speed of <color=#00FF00><b>3</b></color> or more takes <color=#A0522D><b><link=\"kw:Physical\">Physical</link></b></color> damage: <color=#00FF00><b>8</b></color> per point of speed, plus <color=#00FF00><b>8%</b></color> to <color=#00FF00><b>16%</b></color> of its <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>, more the faster it lands, and is <b><link=\"kw:Stunned\">Stunned</link></b> for <color=#00FF00><b>2</b></color> seconds. That damage is <color=#00FF00><b>x (1 + Fall Damage)</b></color> of the plant that made it fall, or else of the last plant that hit it, then <color=#00FF00><b>x (1 - Fall Damage Resistance)</b></color>: with <color=#00FF00><b>+20%</b></color>, a fall of <color=#00FF00><b>100</b></color> deals <color=#00FF00><b>120</b></color> before <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color>. Knock-ups, <b><link=\"kw:Bubble Prison\">Bubble Prison</link></b> and <b><link=\"kw:Grounded\">Grounded</link></b> flyers make insects fall. A <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll it.",
+   "tag": ""
+  },
+  {
+   "id": "OnHitEffectiveness",
+   "name": "On-Hit Effectiveness",
+   "color": "#FF80C0",
+   "group": "Damage Bonuses",
+   "who": [
+    "Plants"
+   ],
+   "desc": "How strong the On-Hit damage its attacks add is.",
+   "how": "Hits tagged <b>On-Hit Damage</b> deal <color=#00FF00><b>x On-Hit Effectiveness</b></color>, so a plant that attacks fast or hits many insects gets less from each hit. Most plants have <color=#00FF00><b>100%</b></color>; the Calendula <color=#00FF00><b>35%</b></color>, the Anemone <color=#00FF00><b>33%</b></color> and the Stargazer <color=#00FF00><b>10%</b></color>. The Acorn Knight's swings use their share of his <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color>: <color=#00FF00><b>60%</b></color> on the down swing, <color=#00FF00><b>40%</b></color> on the up swing, and the Waterlily's Twin Bloom in Plant Growth takes <color=#00FF00><b>35%</b></color> off hers. <b><link=\"kw:Floral Glow\">Floral Glow</link></b>'s Fire hit counts as the Calendula's but uses the On-Hit Effectiveness of the plant that attacked: on the Anemone it deals about a third. The Bird of Paradise's Talon Focus and the Snowdrop's Snow Mark use their own.",
+   "tag": "OnHit"
   },
   {
    "id": "MulchDropRate",

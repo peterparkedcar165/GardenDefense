@@ -38,7 +38,7 @@ MonoBehaviour:
   - nodes:
     - id: node3_sungencooldown
       nodeName: Radiant Efficiency
-      description: Reduce <color=green><b>Sun Generation Cooldown</b></color> by <color=green><b>1</b></color> second per level.
+      description: Reduce <color=green><b>Passive Cooldown</b></color> by <color=green><b>1</b></color> second per level.
       maxRank: 5
       costPerRank: 1
       effects:
