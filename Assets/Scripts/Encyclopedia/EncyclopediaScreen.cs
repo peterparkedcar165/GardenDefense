@@ -1337,6 +1337,24 @@ public class EncyclopediaScreen : MonoBehaviour
     }
 
     // what is not discovered yet is not listed (Tommy): no ??? line
+    // a source's name as the game has it now, not the mockup's copy (Tommy, 2026-12-02: Lady Begonia, not Begonia); the
+    // copy only when the entry is nowhere in the game's lists
+    private string LiveName(EncySource s)
+    {
+        string name = null;
+        switch (s.kind)
+        {
+            case "plants": name = data.Plant(s.id)?.name; break;
+            case "insects":
+                name = data.insects.Find(x => x.id == s.id)?.name;
+                if (string.IsNullOrEmpty(name) && art != null) name = art.Insect(s.id)?.displayName;
+                break;
+            case "mulches": name = data.mulches.Find(x => x.id == s.id)?.name; break;
+            case "fertilizers": name = data.fertilizers.Find(x => x.id == s.id)?.name; break;
+        }
+        return string.IsNullOrEmpty(name) ? s.name : name;
+    }
+
     private void SourceList(RectTransform parent, List<EncySource> sources, Color panel, Color sh)
     {
         RectTransform list = Column(parent, 8f);
@@ -1350,7 +1368,7 @@ public class EncyclopediaScreen : MonoBehaviour
                 Fixed(face, 40f, 40f);
                 Portrait(face, s.kind, s.id, 40f, false);
             }
-            Text(chip, s.name, 20f, Hex(SourceColor(s)), Hex("#160E08"));
+            Text(chip, LiveName(s), 20f, Hex(SourceColor(s)), Hex("#160E08"));
             string kind = s.kind, id = s.id;
             Clickable(chip, () => Jump(kind, id));
             if (!string.IsNullOrEmpty(s.detail)) Desc(line, s.detail, sh);
