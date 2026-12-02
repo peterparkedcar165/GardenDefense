@@ -34,7 +34,7 @@
    "key": "Base Armor",
    "title": "Base Armor",
    "color": "#00CED1",
-   "body": "<color=#00CED1><b>Armor</b></color> before any bonus from upgrades, mulches or effects."
+   "body": "<color=#00CED1><b>Armor</b></color> from the plant itself and its upgrades, before any bonus from mulches, Plant Growth or effects."
   },
   {
    "key": "Magic Armor",
@@ -64,31 +64,31 @@
    "key": "Elemental Primers",
    "title": "Elemental Primers",
    "color": "#FFD84A",
-   "body": "Attacks apply <b>Elemental Primers</b>, which stay on the target for <color=#00FF00><b>{primer}</b></color> seconds. Receiving another <b>Elemental Primer</b> while one is currently active consumes both primers and generates an <b>Elemental Reaction</b> based on the combination of primers."
+   "body": "Elemental damage on an insect applies <b>Elemental Primers</b>, which stay on it for <color=#00FF00><b>{primer}</b></color> seconds. Receiving another <b>Elemental Primer</b> while one is currently active consumes both primers and generates an <b>Elemental Reaction</b> based on the combination of primers. <color=#B2EBF2>Wind</color> leaves no primer: it only reacts with one already there. Damage from reactions applies none."
   },
   {
    "key": "Elemental Primer",
    "title": "Elemental Primers",
    "color": "#FFD84A",
-   "body": "Attacks apply <b>Elemental Primers</b>, which stay on the target for <color=#00FF00><b>{primer}</b></color> seconds. Receiving another <b>Elemental Primer</b> while one is currently active consumes both primers and generates an <b>Elemental Reaction</b> based on the combination of primers."
+   "body": "Elemental damage on an insect applies <b>Elemental Primers</b>, which stay on it for <color=#00FF00><b>{primer}</b></color> seconds. Receiving another <b>Elemental Primer</b> while one is currently active consumes both primers and generates an <b>Elemental Reaction</b> based on the combination of primers. <color=#B2EBF2>Wind</color> leaves no primer: it only reacts with one already there. Damage from reactions applies none."
   },
   {
    "key": "Internal Cooldown",
    "title": "Internal Cooldown",
    "color": "#FFD84A",
-   "body": "When an entity is inflicted with an <b>Elemental Primer</b>, there is a base cooldown of <color=#00FF00><b>{icd}</b></color> seconds before the same primer can be reapplied."
+   "body": "When an insect is inflicted with an <b>Elemental Primer</b>, there is a base cooldown of <color=#00FF00><b>{icd}</b></color> seconds before that element can apply its primer to it again, even if the primer reacted at once."
   },
   {
    "key": "Elemental Reactions",
    "title": "Elemental Reactions",
    "color": "#FFD84A",
-   "body": "When an entity carrying one element's primer is inflicted with another element's, both primers are consumed, and an Elemental Reaction is generated. Numbers and effectiveness are calculated from the applicator of the second primer."
+   "body": "When an insect carrying one element's primer is inflicted with another element's, both primers are consumed, and an Elemental Reaction is generated, except Water and Ice for 5 seconds after a Freeze and Grass and Water for 2 seconds after a Germinate. Numbers and effectiveness are calculated from the applicator of the second primer."
   },
   {
    "key": "Elemental Reaction",
    "title": "Elemental Reactions",
    "color": "#FFD84A",
-   "body": "When an entity carrying one element's primer is inflicted with another element's, both primers are consumed, and an Elemental Reaction is generated. Numbers and effectiveness are calculated from the applicator of the second primer."
+   "body": "When an insect carrying one element's primer is inflicted with another element's, both primers are consumed, and an Elemental Reaction is generated, except Water and Ice for 5 seconds after a Freeze and Grass and Water for 2 seconds after a Germinate. Numbers and effectiveness are calculated from the applicator of the second primer."
   },
   {
    "key": "Elemental Affinity",
@@ -184,7 +184,7 @@
    "key": "Wind",
    "title": "Wind",
    "color": "#B2EBF2",
-   "body": "<color=#B2EBF2><b>Wind</b></color> damage dealt applies a <color=#B2EBF2><b>Wind</b></color> primer."
+   "body": "<color=#B2EBF2><b>Wind</b></color> damage leaves no primer of its own: when it hits an insect already carrying another primer, the two react at once into <b>Windshear</b>."
   },
   {
    "key": "Poison Damage",
@@ -230,9 +230,9 @@
   },
   {
    "key": "Healing Received",
-   "title": "Healing",
+   "title": "Healing Received",
    "color": "#FF6B81",
-   "body": "<color=#FF0000><b>Health</b></color> given back by heals and regeneration."
+   "body": "Makes the heals and shields it gets stronger."
   },
   {
    "key": "Healing Critical Chance",
@@ -256,7 +256,7 @@
    "key": "EXP",
    "title": "EXP",
    "color": "#00FF00",
-   "body": "Experience a plant type earns at the end of a level, to grow its skill tree."
+   "body": "Experience a plant type earns at the end of a level, raising its level and giving Growth Points for its Plant Growth."
   },
   {
    "key": "Base Illumination Range",
@@ -358,13 +358,7 @@
    "key": "Floral Glow",
    "title": "Floral Glow",
    "color": "#FF8000",
-   "body": "Calendula's skill buff: the plant's single-target attacks add a Coordinated Fire hit, and it gives off light."
-  },
-  {
-   "key": "Calendula's Ember",
-   "title": "Calendula's Ember",
-   "color": "#FF8000",
-   "body": "Raises <color=#FF8000><b>Fire Damage</b></color> for the plants in Calendula's light."
+   "body": "Calendula's skill buff, brought by her golden wisp: the plant gains <color=#00FF00><b>Attack Speed</b></color>, her wisps' <color=#FF69B4><b>Magic Armor</b></color> and her light, and its single-target attacks add a Coordinated <color=#FF8000><b>Fire</b></color> hit."
   },
   {
    "key": "On-Hit",
@@ -400,19 +394,19 @@
    "key": "Water Primer",
    "title": "Water Primer",
    "color": "#4FC3F7",
-   "body": "Marks an insect hit by <color=#4FC3F7><b>Water</b></color>. When a different primer lands on it, the two react and are both used up."
+   "body": "Marks an insect hit by <color=#4FC3F7><b>Water</b></color>. When a different primer lands on it, the two react and are both used up, except Ice within 5 seconds of a Freeze or Grass within 2 seconds of a Germinate."
   },
   {
    "key": "Grass Primer",
    "title": "Grass Primer",
    "color": "#00FF00",
-   "body": "Marks an insect hit by <color=#00FF00><b>Grass</b></color>. When a different primer lands on it, the two react and are both used up."
+   "body": "Marks an insect hit by <color=#00FF00><b>Grass</b></color>. When a different primer lands on it, the two react and are both used up, except Water within 2 seconds of a Germinate."
   },
   {
    "key": "Burn",
    "title": "Burn",
    "color": "#FF8000",
-   "body": "Deals <color=#FF8000><b>Fire</b></color> <color=#FFB6C1><b>Magic</b></color> damage every second, based on the insect's <color=#FF6B81><b>Max Health</b></color>."
+   "body": "Deals <color=#FF8000><b>Fire</b></color> <color=#FFB6C1><b>Magic</b></color> damage every second: <color=#00FF00><b>2%</b></color> of the insect's <color=#FF6B81><b>Max Health</b></color> plus <color=#00FF00><b>4</b></color>."
   },
   {
    "key": "Steam",
@@ -478,19 +472,19 @@
    "key": "Taunted",
    "title": "Taunted",
    "color": "#FFF1D6",
-   "body": "Forced to attack a certain target."
+   "body": "Forced to attack a certain target, and its attacks deal <color=#00FF00><b>50%</b></color> damage."
   },
   {
    "key": "Taunting",
    "title": "Taunted",
    "color": "#FFF1D6",
-   "body": "Forced to attack a certain target."
+   "body": "Forced to attack a certain target, and its attacks deal <color=#00FF00><b>50%</b></color> damage."
   },
   {
    "key": "Taunts",
    "title": "Taunted",
    "color": "#FFF1D6",
-   "body": "Forced to attack a certain target."
+   "body": "Forced to attack a certain target, and its attacks deal <color=#00FF00><b>50%</b></color> damage."
   },
   {
    "key": "Retained",
@@ -613,9 +607,9 @@
    "body": "Change the weather to Rain."
   }
  ],
- "rxInfo": "When an entity carrying one element's primer is inflicted with another element's, both primers are consumed, and an <b><link=\"kw:Elemental Reaction\">Elemental Reaction</link></b> is generated.\n\nNumbers and effectiveness are calculated from the applicator of the second primer.",
- "primersTxt": "Attacks apply <b><link=\"kw:Elemental Primers\">Elemental Primers</link></b>, which stay on the target for <color=#00FF00><b>{primer}</b></color> seconds. Receiving another <b><link=\"kw:Elemental Primer\">Elemental Primer</link></b> while one is currently active consumes both primers and generates an <b><link=\"kw:Elemental Reaction\">Elemental Reaction</link></b> based on the combination of primers.",
- "icdTxt": "When an entity is inflicted with an <b><link=\"kw:Elemental Primer\">Elemental Primer</link></b>, there is a base cooldown of <color=#00FF00><b>{icd}</b></color> seconds before the same primer can be reapplied.",
+ "rxInfo": "When an insect carrying one element's primer is inflicted with another element's, both primers are consumed, and an <b><link=\"kw:Elemental Reaction\">Elemental Reaction</link></b> is generated. For <color=#00FF00><b>5</b></color> seconds after a Freeze, <color=#4FC3F7>Water</color> and <color=#00FFFF>Ice</color> don't react on that insect, nor <color=#00FF00>Grass</color> and <color=#4FC3F7>Water</color> for <color=#00FF00><b>2</b></color> seconds after a Germinate: both primers stay instead.\n\nNumbers and effectiveness are calculated from the applicator of the second primer. Damage dealt by a reaction never applies primers.",
+ "primersTxt": "Elemental damage on an insect applies <b><link=\"kw:Elemental Primers\">Elemental Primers</link></b>, which stay on it for <color=#00FF00><b>{primer}</b></color> seconds. Receiving another <b><link=\"kw:Elemental Primer\">Elemental Primer</link></b> while one is currently active consumes both primers and generates an <b><link=\"kw:Elemental Reaction\">Elemental Reaction</link></b> based on the combination of primers. <color=#B2EBF2>Wind</color> leaves no primer: it only reacts with one already there. Damage from reactions applies none.",
+ "icdTxt": "When an insect is inflicted with an <b><link=\"kw:Elemental Primer\">Elemental Primer</link></b>, there is a base cooldown of <color=#00FF00><b>{icd}</b></color> seconds before that element can apply its primer to it again, even if the primer reacted at once.",
  "allPairs": [
   {
    "a": "Fire",
@@ -1371,7 +1365,7 @@
    "name": "Wind",
    "color": "#B2EBF2",
    "isNew": false,
-   "desc": "<color=#B2EBF2><b><link=\"kw:Wind\">Wind</link></b></color> damage dealt applies a <color=#B2EBF2><b><link=\"kw:Wind\">Wind</link></b></color> primer.",
+   "desc": "<color=#B2EBF2><b><link=\"kw:Wind\">Wind</link></b></color> damage leaves no primer of its own: when it hits an insect already carrying another primer, the two react at once into <color=#B2EBF2><b>Windshear</b></color>.",
    "kind": "element"
   },
   {
@@ -1408,7 +1402,7 @@
    "isNew": true,
    "a": "Grass",
    "b": "Water",
-   "desc": "Detonates in <color=#00FF00><b>2</b></color> seconds. Deals <color=#00FF00><b>[22 x (1 + 225% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#00FF00>Grass</color> <color=#A0522D>Physical</color> damage to up to <color=#00FF00><b>4</b></color> nearby insects within a <color=#00FF00><b>2.5</b></color> radius.",
+   "desc": "Detonates in <color=#00FF00><b>2</b></color> seconds. Deals <color=#00FF00><b>[22 x (1 + 225% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#00FF00>Grass</color> <color=#A0522D>Physical</color> damage to the insect and up to <color=#00FF00><b>4</b></color> other insects within a <color=#00FF00><b>2.5</b></color> radius, nearest first. A <color=#FF8000>Fire</color> hit burns the seed away before it blooms. <color=#00FF00>Grass</color> and <color=#4FC3F7>Water</color> primers on that insect don't react again for <color=#00FF00><b>2</b></color> seconds.",
    "brief": "Plants a seed that blooms after a short delay, damaging insects around it.",
    "kind": "reaction"
   },
@@ -1419,7 +1413,7 @@
    "a": "Grass",
    "b": "Ice",
    "desc": "Inflict <color=#00FF00><b>[11 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> additional <color=#00FF00>Grass</color> damage upon being hurt, tripled while the target is shielded. Reduce <color=#00CED1><b><link=\"kw:Shield\">Shield</link> Toughness</b></color> by <color=#FF0000><b>[25% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>. Lasts <color=#00FF00><b>8</b></color> seconds.",
-   "brief": "The next hits deal bonus damage and pierce shields.",
+   "brief": "Every hit deals bonus damage, and the insect's shields break faster.",
    "kind": "reaction"
   },
   {
@@ -1449,7 +1443,7 @@
    "a": "Fire",
    "b": "Ice",
    "desc": "Increases <color=#FFD700><b>Critical Damage</b></color> taken by <color=#FF0000><b>[25% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> for <color=#00FF00><b>8</b></color> seconds.",
-   "brief": "The insect takes extra damage from the next critical hits.",
+   "brief": "The insect takes extra damage from critical hits.",
    "kind": "reaction"
   },
   {
@@ -1468,7 +1462,7 @@
    "isNew": false,
    "a": "Water",
    "b": "Ice",
-   "desc": "Target is completely frozen in place for <color=#00FF00><b>[3 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> seconds. <color=#A0522D><b><link=\"kw:Physical\">Physical</link> Resistance</b></color> increased by <color=#00FF00><b>[50% - (20% x <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>, never below 0%. A non-DoT <color=#FF8000>Fire</color> hit thaws it at once and deals bonus damage equal to that hit x <color=#00FF00><b>[150% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>]</b></color>. It can't be frozen again for <color=#00FF00><b>3</b></color> seconds after.",
+   "desc": "Target is completely frozen in place for <color=#00FF00><b>[3 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> seconds. <color=#A0522D><b><link=\"kw:Physical\">Physical</link> Resistance</b></color> increased by <color=#00FF00><b>[50% - (20% x <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>, never below 0%. A non-DoT <color=#FF8000>Fire</color> hit thaws it at once and deals bonus damage equal to that hit x <color=#00FF00><b>[150% of the attacker's <link=\"kw:Elemental Affinity\">Elemental Affinity</link>]</b></color>. For <color=#00FF00><b>5</b></color> seconds after a Freeze starts, <color=#4FC3F7>Water</color> and <color=#00FFFF>Ice</color> primers on that insect don't react; both stay on it instead.",
    "brief": "Full lockdown, but the frozen insect is tougher against Physical damage.",
    "kind": "reaction"
   },
@@ -1478,7 +1472,7 @@
    "isNew": false,
    "a": "Water",
    "b": "Poison",
-   "desc": "Increase duration of <color=#9400D3><b>DoT</b></color> effects by <color=#00FF00><b>[4 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> seconds.",
+   "desc": "Increase the duration of <color=#9400D3><b>DoT</b></color> effects on the insect by <color=#00FF00><b>[4 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> seconds, then it's used up. With no DoT on the insect, it waits <color=#00FF00><b>4</b></color> seconds and extends the next one that lands.",
    "brief": "Extends every damage-over-time effect on the insect.",
    "kind": "reaction"
   },
@@ -1499,7 +1493,7 @@
    "a": "Wind",
    "b": "Any",
    "desc": "Reacts with an existing primer, dealing <color=#E0E0E0><b>[52 x (1 + 60% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#B2EBF2>Wind</color> <color=#FFB6C1>Magic</color> damage, then the same again as <color=#FFB6C1>Magic</color> damage of the consumed primer's element, to all insects within a <color=#E0E0E0><b>1.5</b></color> radius.",
-   "brief": "Instant. Shreds the insect's Resistance to the element it consumed.",
+   "brief": "Two quick bursts, one of Wind and one of the consumed primer's element, hit every insect nearby.",
    "kind": "reaction"
   }
  ],
@@ -1514,7 +1508,7 @@
     "Buff",
     "Regenerative"
    ],
-   "desc": "Regenerates health every second and grants <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color>.",
+   "desc": "Regenerates health over time and grants <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color>.",
    "sources": [
     {
      "kind": "plants",
@@ -1541,7 +1535,7 @@
      "kind": "insects",
      "id": "QueenAnt",
      "name": "Queen Ant",
-     "detail": "the ants around her"
+     "detail": "other ants within <color=#00FF00><b>3</b></color> of her: <color=#00FF00><b>3%</b></color> <color=#FF0000><b><link=\"kw:Max Health\">Max Health</link></b></color> per second, <color=#00CED1><b>+15 <link=\"kw:Armor\">Armor</link></b></color> and <color=#FF69B4><b>+15 <link=\"kw:Magic Armor\">Magic Armor</link></b></color>"
     }
    ],
    "more": 0
@@ -1583,7 +1577,7 @@
      "kind": "plants",
      "id": "Begonia",
      "name": "Begonia",
-     "detail": "plants in her range: <color=#00FF00><b>+14%</b></color> <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color>, <color=#00FF00><b>+7%</b></color> <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color>, <color=#00FF00><b>0.5s</b></color> sooner"
+     "detail": "other plants in her range: <color=#00FF00><b>+14%</b></color> <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color>, <color=#00FF00><b>+7%</b></color> <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color>, <color=#00FF00><b>0.5s</b></color> sooner"
     }
    ],
    "more": 0
@@ -1623,7 +1617,7 @@
      "kind": "insects",
      "id": "ScoutAnt",
      "name": "Scout Ant",
-     "detail": "insects around it"
+     "detail": "other insects within <color=#00FF00><b>3</b></color> of it: <color=#00FF00><b>+0.4</b></color> <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color>"
     }
    ],
    "more": 0
@@ -1734,7 +1728,7 @@
      "kind": "plants",
      "id": "Waterlily",
      "name": "Waterlily",
-     "detail": "her skill: <color=#FF0000><b>8%</b></color> more damage taken for <color=#00FF00><b>8s</b></color>"
+     "detail": "her skill: <color=#FF0000><b>15%</b></color> more damage taken for <color=#00FF00><b>8s</b></color>"
     }
    ],
    "more": 0
@@ -1762,9 +1756,21 @@
      "id": "Waterlily",
      "name": "Waterlily",
      "detail": "at max level, hitting a fully Soaked insect: <color=#00FF00><b>0.5s</b></color>"
+    },
+    {
+     "kind": "plants",
+     "id": "Anemone",
+     "name": "Anemone",
+     "detail": "at max level, her Vortex's detonation: <color=#00FF00><b>1s</b></color>"
+    },
+    {
+     "kind": "effects",
+     "id": "Grounded",
+     "name": "Grounded",
+     "detail": "a flyer brought down, or any insect landing hard after a knock up, takes fall damage and is <b><link=\"kw:Stun\">Stunned</link></b> for <color=#00FF00><b>2s</b></color>"
     }
    ],
-   "more": 3
+   "more": 0
   },
   {
    "id": "Soaked",
@@ -1782,10 +1788,10 @@
      "kind": "plants",
      "id": "Waterlily",
      "name": "Waterlily",
-     "detail": "her hits and splashes: <color=#00FF00><b>18%</b></color> + <color=#00FF00><b>10%</b></color> per stack, up to <color=#4FC3F7><b>4</b></color> stacks, for <color=#00FF00><b>4.0s</b></color>"
+     "detail": "her hits and splashes: <color=#00FF00><b>18%</b></color>, <color=#00FF00><b>+10%</b></color> per stack after the first, up to <color=#4FC3F7><b>4</b></color> stacks, for <color=#00FF00><b>4.0s</b></color>"
     }
    ],
-   "more": 1
+   "more": 0
   },
   {
    "id": "Grounded",
@@ -1796,7 +1802,7 @@
    "tags": [
     "Debuff"
    ],
-   "desc": "Prevents flight: a flying insect comes down and can be hit like any other.",
+   "desc": "Prevents flight: a flying insect falls, taking fall damage, and can be hit like any other.",
    "sources": [
     {
      "kind": "effects",
@@ -1808,7 +1814,13 @@
      "kind": "effects",
      "id": "BubblePrison",
      "name": "Bubble Prison",
-     "detail": "when the bubble pops"
+     "detail": "when the bubble pops, for <color=#00FF00><b>5s</b></color>"
+    },
+    {
+     "kind": "effects",
+     "id": "Stun",
+     "name": "Stun",
+     "detail": "and any other crowd control on a flyer: its duration + <color=#00FF00><b>4s</b></color>"
     }
    ],
    "more": 0
@@ -1822,16 +1834,22 @@
    "tags": [
     "Debuff"
    ],
-   "desc": "Forced to attack a certain target.",
+   "desc": "Forced to attack a certain target, and its attacks deal <color=#00FF00><b>50%</b></color> damage.",
    "sources": [
     {
      "kind": "plants",
      "id": "AcornKnight",
      "name": "Acorn Knight",
-     "detail": "his thrown buckler"
+     "detail": "his thrown buckler, insects on the ground near it"
+    },
+    {
+     "kind": "plants",
+     "id": "Cactus",
+     "name": "Cactus",
+     "detail": "while he has a <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color>, insects in his attack range"
     }
    ],
-   "more": 1
+   "more": 0
   },
   {
    "id": "Retained",
@@ -1849,6 +1867,18 @@
      "id": "AcornKnight",
      "name": "Acorn Knight",
      "detail": "insects that attack him"
+    },
+    {
+     "kind": "plants",
+     "id": "Cactus",
+     "name": "Cactus",
+     "detail": "insects that attack him"
+    },
+    {
+     "kind": "plants",
+     "id": "BogIris",
+     "name": "Bog Iris",
+     "detail": "insects that attack her"
     }
    ],
    "more": 0
@@ -1902,7 +1932,7 @@
    "tags": [
     "Primer"
    ],
-   "desc": "Marks an insect hit by <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color>. When a different primer lands on it, the two react and are both used up.",
+   "desc": "Marks an insect hit by <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color>. When a different primer lands on it, the two react and are both used up, except <color=#00FFFF>Ice</color> within 5 seconds of a Freeze or <color=#00FF00>Grass</color> within 2 seconds of a Germinate.",
    "sources": [
     {
      "kind": "plants",
@@ -1928,7 +1958,7 @@
    "tags": [
     "Primer"
    ],
-   "desc": "Marks an insect hit by <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color>. When a different primer lands on it, the two react and are both used up.",
+   "desc": "Marks an insect hit by <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color>. When a different primer lands on it, the two react and are both used up, except <color=#4FC3F7>Water</color> within 2 seconds of a Germinate.",
    "sources": [
     {
      "kind": "plants",
@@ -1944,6 +1974,108 @@
     }
    ],
    "more": 3
+  },
+  {
+   "id": "IcePrimer",
+   "name": "Ice Primer",
+   "color": "#00FFFF",
+   "isNew": false,
+   "type": "Primer",
+   "tags": [
+    "Primer"
+   ],
+   "desc": "Marks an insect hit by <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color>. When a different primer lands on it, the two react and are both used up, except <color=#4FC3F7>Water</color> within 5 seconds of a Freeze.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Snowdrop",
+     "name": "Snowdrop",
+     "detail": "Ice hits"
+    },
+    {
+     "kind": "plants",
+     "id": "Holly",
+     "name": "Holly",
+     "detail": "Ice hits"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "PoisonPrimer",
+   "name": "Poison Primer",
+   "color": "#A020F0",
+   "isNew": false,
+   "type": "Primer",
+   "tags": [
+    "Primer"
+   ],
+   "desc": "Marks an insect hit by <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color>. When a different primer lands on it, the two react and are both used up.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Cactus",
+     "name": "Cactus",
+     "detail": "Poison hits"
+    },
+    {
+     "kind": "plants",
+     "id": "PoisonShroom",
+     "name": "Poison Shroom",
+     "detail": "Poison hits"
+    },
+    {
+     "kind": "plants",
+     "id": "NeriumOleander",
+     "name": "Oleander",
+     "detail": "Poison hits"
+    },
+    {
+     "kind": "plants",
+     "id": "Hellebore",
+     "name": "Hellebore",
+     "detail": "Poison hits"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "WindPrimer",
+   "name": "Wind Primer",
+   "color": "#B2EBF2",
+   "isNew": false,
+   "type": "Primer",
+   "tags": [
+    "Primer"
+   ],
+   "desc": "Never waits on an insect: when <color=#B2EBF2><b><link=\"kw:Wind\">Wind</link></b></color> damage hits one already carrying another primer, a Wind primer lands for an instant and the two react into <color=#B2EBF2><b>Windshear</b></color>.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Dandelion",
+     "name": "Dandelion",
+     "detail": "Wind hits"
+    },
+    {
+     "kind": "plants",
+     "id": "BirdOfParadise",
+     "name": "Bird of Paradise",
+     "detail": "Wind hits"
+    },
+    {
+     "kind": "plants",
+     "id": "Anemone",
+     "name": "Anemone",
+     "detail": "Wind hits"
+    },
+    {
+     "kind": "plants",
+     "id": "Kelp",
+     "name": "Kelp",
+     "detail": "Wind hits"
+    }
+   ],
+   "more": 0
   }
  ],
  "tags": [
@@ -3020,7 +3152,7 @@
     "Insects"
    ],
    "desc": "How far attacks reach, in tiles.",
-   "how": "It picks its targets within this many tiles. A target's Visibility can make it seem farther away. Plants that attack up close can't reach past their base range: bonuses never take it higher, but penalties can still lower it.",
+   "how": "A plant picks its targets within this many tiles. An insect picks a plant within its Targeting Range, then attacks once the plant is within its Attack Range. A target's Visibility can make it seem farther away. Plants that attack up close can't reach past their base range: bonuses never take it higher, but penalties can still lower it.",
    "tag": ""
   },
   {
@@ -3108,7 +3240,7 @@
     "Insects"
    ],
    "desc": "Cancels out the target's Evasion.",
-   "how": "An attack misses with a chance of the target's Evasion minus the attacker's Accuracy, never below <color=#00FF00><b>0%</b></color>. Accuracy only cancels Evasion: against a target with no Evasion it does nothing.",
+   "how": "An attack misses with a chance of the target's Evasion minus the attacker's Accuracy, never below <color=#00FF00><b>0%</b></color>. Above <color=#00FF00><b>0</b></color> it only cancels Evasion: against a target with no Evasion it does nothing. Below <color=#00FF00><b>0</b></color> its attacks miss even targets with no Evasion: <b>Blinding Pollen</b>'s <color=#00FF00><b>-75%</b></color> Accuracy makes an insect miss <color=#00FF00><b>75%</b></color> of its attacks.",
    "tag": ""
   },
   {
@@ -3120,7 +3252,7 @@
     "Plants"
    ],
    "desc": "How many extra insects a projectile can pass through.",
-   "how": "At <color=#00FF00><b>0</b></color> a projectile stops at the first insect it hits. Each point lets it carry on through one more: at <color=#00FF00><b>1</b></color> it hits two. Only plants that shoot projectiles have it.",
+   "how": "At <color=#00FF00><b>0</b></color> a projectile stops at the first insect it hits. Each point lets it carry on through one more: at <color=#00FF00><b>1</b></color> it hits two. Only plants that shoot projectiles have it. From the second insect on, the projectile deals <color=#00FF00><b>50%</b></color> damage, unless a Plant Growth bonus removes that.",
    "tag": ""
   },
   {
@@ -3159,7 +3291,7 @@
     "Insects"
    ],
    "desc": "The chance to dodge attacks.",
-   "how": "Attacks against it miss with a chance of its Evasion minus the attacker's Accuracy. Only attacks can miss: hits from skills and damage over time always land.",
+   "how": "Attacks against it miss with a chance of its Evasion minus the attacker's Accuracy. Only attacks can miss: hits from skills and damage over time always land, and so do plants' melee attacks, like the Acorn Knight's, the Bird of Paradise's and the Cactus's.",
    "tag": ""
   },
   {
@@ -3185,7 +3317,7 @@
     "Insects"
    ],
    "desc": "How far away it can be seen. Lower is better.",
-   "how": "When a plant or insect picks a target, this one only counts as in range within Visibility x that range: at <color=#00FF00><b>75%</b></color>, an insect with <color=#00FF00><b>4</b></color> <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> has to come within <color=#00FF00><b>3</b></color> tiles to pick it. Everything starts at <color=#00FF00><b>100%</b></color>. Only picking targets uses it: area effects, and attacks on a target already picked, reach as normal.",
+   "how": "When a plant picks an insect within its <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>, or an insect picks a plant within its Targeting Range, this one only counts as in range within Visibility x that range: at <color=#00FF00><b>75%</b></color>, an insect with a Targeting Range of <color=#00FF00><b>4</b></color> has to come within <color=#00FF00><b>3</b></color> tiles to pick it. Everything starts at <color=#00FF00><b>100%</b></color>. Only picking targets uses it: area effects, and attacks on a target already picked, reach as normal.",
    "tag": ""
   },
   {
@@ -3419,7 +3551,7 @@
     "Insects"
    ],
    "desc": "Makes the heals and shields it gets stronger.",
-   "how": "Every heal and shield it gets is <color=#00FF00><b>x (1 + <link=\"kw:Healing Received\">Healing Received</link>)</b></color>, whoever gives it. <b><link=\"kw:Steam\">Steam</link></b> lowers an insect's.",
+   "how": "Every heal and shield it gets is <color=#00FF00><b>x (1 + <link=\"kw:Healing Received\">Healing Received</link>)</b></color>, whoever gives it. <b><link=\"kw:Steam\">Steam</link></b> lowers an insect's, and a Mosquito's bite lowers a plant's.",
    "tag": ""
   },
   {
@@ -3432,7 +3564,7 @@
     "Insects"
    ],
    "desc": "Heals the attacker for part of the damage its attacks deal.",
-   "how": "After an attack lands, it heals for that share of the damage dealt, after <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and everything else: <color=#00FF00><b>10%</b></color> Lifesteal on a <color=#00FF00><b>50</b></color>-damage hit heals <color=#00FF00><b>5</b></color>. Only attacks count: damage over time and skills don't heal.",
+   "how": "After an attack lands, it heals for that share of the damage dealt, after <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and everything else: <color=#00FF00><b>10%</b></color> Lifesteal on a <color=#00FF00><b>50</b></color>-damage hit heals <color=#00FF00><b>5</b></color>. Only attacks count: damage over time and skills don't heal. The heal is raised by its own <link=\"kw:Healing Received\">Healing Received</link>, not by Heals & Shield Bonus.",
    "tag": ""
   },
   {
@@ -3492,7 +3624,7 @@
     "Plants"
    ],
    "desc": "Increases the extra hits added on top of attacks.",
-   "how": "Hits tagged <b><color=#6495ED><b><link=\"kw:Coordinated Damage\">Coordinated Damage</link></b></color></b>, like the extra <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> hit <b><link=\"kw:Floral Glow\">Floral Glow</link></b> adds to a plant's attacks or the Snowdrop's Snow Mark, deal <color=#00FF00><b>x (1 + <link=\"kw:Coordinated Damage\">Coordinated Damage</link>)</b></color>: with <color=#00FF00><b>20%</b></color>, a coordinated hit of <color=#00FF00><b>100</b></color> deals <color=#00FF00><b>120</b></color>.",
+   "how": "Hits tagged <b><color=#6495ED><b><link=\"kw:Coordinated Damage\">Coordinated Damage</link></b></color></b>, like the extra <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> hit <b><link=\"kw:Floral Glow\">Floral Glow</link></b> adds to a plant's attacks or the Snowdrop's Snow Mark, deal <color=#00FF00><b>x (1 + <link=\"kw:Coordinated Damage\">Coordinated Damage</link>)</b></color>: with <color=#00FF00><b>20%</b></color>, a coordinated hit of <color=#00FF00><b>100</b></color> deals <color=#00FF00><b>120</b></color>. <b><link=\"kw:Floral Glow\">Floral Glow</link></b>'s hit counts as the Calendula's, so her <color=#6495ED><b><link=\"kw:Coordinated Damage\">Coordinated Damage</link></b></color> raises it, not the attacking plant's.",
    "tag": "Coordinated"
   },
   {
@@ -3504,7 +3636,7 @@
     "Plants"
    ],
    "desc": "Increases damage dealt back to attackers.",
-   "how": "Hits tagged <b>Counter Damage</b>, the damage a plant deals back to whatever attacks it, deal <color=#00FF00><b>x (1 + Counter Damage)</b></color>.",
+   "how": "Hits tagged <b>Counter Damage</b> deal <color=#00FF00><b>x (1 + Counter Damage)</b></color>: the damage a plant deals back to whatever attacks it, and the attacks of plants built to take hits, like the Cactus's slam and the Acorn Knight's <b><link=\"kw:Buckler Bash\">Buckler Bash</link></b>.",
    "tag": "Counter"
   },
   {
@@ -3516,7 +3648,7 @@
     "Plants"
    ],
    "desc": "Raises the chance its kills and assists drop a mulch.",
-   "how": "Every insect killed has a <color=#00FF00><b>2%</b></color> chance to drop a mulch, plus the Mulch Drop Rate of every plant that took part in the kill, the one that killed it and every one that hit it or assisted: one plant at <color=#00FF00><b>+1%</b></color> makes it <color=#00FF00><b>3%</b></color>, two make it <color=#00FF00><b>4%</b></color>. After <color=#00FF00><b>50</b></color> kills in a row without a drop, the next kill always drops one. A kill by damage over time counts for the plant that applied it.",
+   "how": "Every insect killed has a <color=#00FF00><b>2%</b></color> chance to drop a mulch, plus the Mulch Drop Rate of every plant that took part in the kill, the one that killed it and every one that hit it or assisted: one plant at <color=#00FF00><b>+1%</b></color> makes it <color=#00FF00><b>3%</b></color>, two make it <color=#00FF00><b>4%</b></color>. After <color=#00FF00><b>49</b></color> kills in a row without a drop, the <color=#00FF00><b>50th</b></color> always drops one. A kill by damage over time counts for the plant that applied it.",
    "tag": ""
   },
   {
