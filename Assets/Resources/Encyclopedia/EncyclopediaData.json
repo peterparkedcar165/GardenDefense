@@ -2085,7 +2085,7 @@
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
-   "desc": "Damage from regular attacks. Only these set off on-hit effects.",
+   "desc": "Damage from attacks. Only these set off <b><link=\"kw:On-Hit Effects\">On-Hit Effects</link></b> and <b><link=\"kw:Lifesteal\">Lifesteal</link></b>, and only these can miss. A <b><link=\"kw:Taunted\">Taunted</link></b> insect's attacks deal half damage.",
    "sources": [
     {
      "kind": "plants",
@@ -2112,15 +2112,189 @@
      "detail": ""
     },
     {
-     "kind": "insects",
-     "id": "WorkerAnt",
-     "name": "Worker Ant",
+     "kind": "plants",
+     "id": "Begonia",
+     "name": "Lady Begonia",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Calendula",
+     "name": "Calendula",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "BogIris",
+     "name": "Bog Iris",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Dandelion",
+     "name": "Dandelion",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Snowdrop",
+     "name": "Snowdrop",
+     "detail": "also Ice Beam"
+    },
+    {
+     "kind": "plants",
+     "id": "LeafRanger",
+     "name": "Leaf Ranger",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "AloeVera",
+     "name": "Aloe Vera",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Cactus",
+     "name": "Cactus",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Holly",
+     "name": "Holly",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Zinnia",
+     "name": "Zinnia",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "PoisonShroom",
+     "name": "Poison Shroom",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "BirdOfParadise",
+     "name": "Bird of Paradise",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Glowshroom",
+     "name": "Glowshroom",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "NeriumOleander",
+     "name": "Oleander",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Stargazer",
+     "name": "Stargazer",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Carrot",
+     "name": "Carrot",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Gloriosa",
+     "name": "Gloriosa",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Hellebore",
+     "name": "Hellebore",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Anemone",
+     "name": "Anemone",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Kelp",
+     "name": "Kelp",
      "detail": ""
     },
     {
      "kind": "insects",
-     "id": "SoldierAnt",
-     "name": "Soldier Ant",
+     "id": "BombardierBeetle",
+     "name": "Bombardier Beetle",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "DarklingBeetle",
+     "name": "Darkling Beetle",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "Duskdarter",
+     "name": "Duskdarter",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "FireAnt",
+     "name": "Fire Ant",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "Firefly",
+     "name": "Firefly",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "FruitFly",
+     "name": "Fruit Fly",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "Harvestman",
+     "name": "Harvestman",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "Mosquito",
+     "name": "Mosquito",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "Moth",
+     "name": "Moth",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "QueenAnt",
+     "name": "Queen Ant",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "Scorpion",
+     "name": "Scorpion",
      "detail": ""
     },
     {
@@ -2131,18 +2305,42 @@
     },
     {
      "kind": "insects",
+     "id": "Snail",
+     "name": "Snail",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "SoldierAnt",
+     "name": "Soldier Ant",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "Termite",
+     "name": "Termite",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
      "id": "Wasp",
      "name": "Wasp",
      "detail": ""
     },
     {
      "kind": "insects",
-     "id": "QueenAnt",
-     "name": "Queen Ant",
+     "id": "WoodAnt",
+     "name": "Wood Ant",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "WorkerAnt",
+     "name": "Worker Ant",
      "detail": ""
     }
    ],
-   "more": 20
+   "more": 0
   },
   {
    "id": "Projectile",
@@ -2169,9 +2367,99 @@
      "id": "AcornKnight",
      "name": "Acorn Knight",
      "detail": "Buckler Throw"
+    },
+    {
+     "kind": "plants",
+     "id": "Begonia",
+     "name": "Lady Begonia",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Calendula",
+     "name": "Calendula",
+     "detail": "her wisps' bolts"
+    },
+    {
+     "kind": "plants",
+     "id": "BogIris",
+     "name": "Bog Iris",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Dandelion",
+     "name": "Dandelion",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Snowdrop",
+     "name": "Snowdrop",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "LeafRanger",
+     "name": "Leaf Ranger",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "AloeVera",
+     "name": "Aloe Vera",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Glowshroom",
+     "name": "Glowshroom",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "NeriumOleander",
+     "name": "Oleander",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Gloriosa",
+     "name": "Gloriosa",
+     "detail": "embers"
+    },
+    {
+     "kind": "plants",
+     "id": "Hellebore",
+     "name": "Hellebore",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Anemone",
+     "name": "Anemone",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "PoisonShroom",
+     "name": "Poison Shroom",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "WoodAnt",
+     "name": "Wood Ant",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "BombardierBeetle",
+     "name": "Bombardier Beetle",
+     "detail": ""
     }
    ],
-   "more": 12
+   "more": 0
   },
   {
    "id": "SingleTarget",
@@ -2185,7 +2473,7 @@
      "kind": "plants",
      "id": "AcornKnight",
      "name": "Acorn Knight",
-     "detail": ""
+     "detail": "Buckler Throw"
     },
     {
      "kind": "plants",
@@ -2204,9 +2492,99 @@
      "id": "Rhodiola",
      "name": "Rhodiola Rosea",
      "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Begonia",
+     "name": "Lady Begonia",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Calendula",
+     "name": "Calendula",
+     "detail": "her wisps' bolts"
+    },
+    {
+     "kind": "plants",
+     "id": "BogIris",
+     "name": "Bog Iris",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Dandelion",
+     "name": "Dandelion",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Snowdrop",
+     "name": "Snowdrop",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "LeafRanger",
+     "name": "Leaf Ranger",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "PoisonShroom",
+     "name": "Poison Shroom",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "BirdOfParadise",
+     "name": "Bird of Paradise",
+     "detail": "main target"
+    },
+    {
+     "kind": "plants",
+     "id": "Glowshroom",
+     "name": "Glowshroom",
+     "detail": "main target"
+    },
+    {
+     "kind": "plants",
+     "id": "NeriumOleander",
+     "name": "Oleander",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Hellebore",
+     "name": "Hellebore",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Anemone",
+     "name": "Anemone",
+     "detail": "main target"
+    },
+    {
+     "kind": "plants",
+     "id": "Kelp",
+     "name": "Kelp",
+     "detail": "main target"
+    },
+    {
+     "kind": "insects",
+     "id": "WoodAnt",
+     "name": "Wood Ant",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "BombardierBeetle",
+     "name": "Bombardier Beetle",
+     "detail": ""
     }
    ],
-   "more": 10
+   "more": 0
   },
   {
    "id": "AoE",
@@ -2214,13 +2592,13 @@
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
-   "desc": "Hits every insect in an area.",
+   "desc": "Hits the insects in an area.",
    "sources": [
     {
      "kind": "plants",
      "id": "AcornKnight",
      "name": "Acorn Knight",
-     "detail": "sword swings, Buckler Bash"
+     "detail": "Crashing Buckler"
     },
     {
      "kind": "plants",
@@ -2232,7 +2610,91 @@
      "kind": "plants",
      "id": "Waterlily",
      "name": "Waterlily",
-     "detail": "splash, Bubble Prison"
+     "detail": "splash"
+    },
+    {
+     "kind": "plants",
+     "id": "Calendula",
+     "name": "Calendula",
+     "detail": "her breath"
+    },
+    {
+     "kind": "plants",
+     "id": "BogIris",
+     "name": "Bog Iris",
+     "detail": "Geyser"
+    },
+    {
+     "kind": "plants",
+     "id": "Dandelion",
+     "name": "Dandelion",
+     "detail": "Wind Gust"
+    },
+    {
+     "kind": "plants",
+     "id": "AloeVera",
+     "name": "Aloe Vera",
+     "detail": "burst"
+    },
+    {
+     "kind": "plants",
+     "id": "Cactus",
+     "name": "Cactus",
+     "detail": "slam"
+    },
+    {
+     "kind": "plants",
+     "id": "Holly",
+     "name": "Holly",
+     "detail": "attack, Blizzard"
+    },
+    {
+     "kind": "plants",
+     "id": "Zinnia",
+     "name": "Zinnia",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "PoisonShroom",
+     "name": "Poison Shroom",
+     "detail": "Poison Field"
+    },
+    {
+     "kind": "plants",
+     "id": "BirdOfParadise",
+     "name": "Bird of Paradise",
+     "detail": "cleave"
+    },
+    {
+     "kind": "plants",
+     "id": "Glowshroom",
+     "name": "Glowshroom",
+     "detail": "splash"
+    },
+    {
+     "kind": "plants",
+     "id": "Stargazer",
+     "name": "Stargazer",
+     "detail": "attack, Fire Wave"
+    },
+    {
+     "kind": "plants",
+     "id": "Carrot",
+     "name": "Carrot",
+     "detail": "eruption, Fault Line"
+    },
+    {
+     "kind": "plants",
+     "id": "Anemone",
+     "name": "Anemone",
+     "detail": "splash, Vortex"
+    },
+    {
+     "kind": "plants",
+     "id": "Kelp",
+     "name": "Kelp",
+     "detail": "sweep"
     },
     {
      "kind": "effects",
@@ -2245,9 +2707,21 @@
      "id": "SolarFlare",
      "name": "Solar Flare",
      "detail": ""
+    },
+    {
+     "kind": "mulches",
+     "id": "HealSplash",
+     "name": "Heal Splash",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "BombardierBeetle",
+     "name": "Bombardier Beetle",
+     "detail": ""
     }
    ],
-   "more": 16
+   "more": 0
   },
   {
    "id": "Melee",
@@ -2255,18 +2729,102 @@
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
-   "desc": "Close-range hits. Thorns hits back against these.",
+   "desc": "Close-range hits. A plant's melee attacks never miss. <b><link=\"kw:Thorns\">Thorns</link></b> hits back only against an insect's physical ones.",
    "sources": [
     {
      "kind": "plants",
      "id": "AcornKnight",
      "name": "Acorn Knight",
+     "detail": "sword, Buckler Bash"
+    },
+    {
+     "kind": "plants",
+     "id": "Cactus",
+     "name": "Cactus",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "BirdOfParadise",
+     "name": "Bird of Paradise",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Kelp",
+     "name": "Kelp",
      "detail": ""
     },
     {
      "kind": "insects",
-     "id": "WorkerAnt",
-     "name": "Worker Ant",
+     "id": "DarklingBeetle",
+     "name": "Darkling Beetle",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "Duskdarter",
+     "name": "Duskdarter",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "FireAnt",
+     "name": "Fire Ant",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "Firefly",
+     "name": "Firefly",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "FruitFly",
+     "name": "Fruit Fly",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "Harvestman",
+     "name": "Harvestman",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "Mosquito",
+     "name": "Mosquito",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "Moth",
+     "name": "Moth",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "QueenAnt",
+     "name": "Queen Ant",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "Scorpion",
+     "name": "Scorpion",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "ScoutAnt",
+     "name": "Scout Ant",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "Snail",
+     "name": "Snail",
      "detail": ""
     },
     {
@@ -2276,13 +2834,31 @@
      "detail": ""
     },
     {
+     "kind": "insects",
+     "id": "Termite",
+     "name": "Termite",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "Wasp",
+     "name": "Wasp",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "WorkerAnt",
+     "name": "Worker Ant",
+     "detail": ""
+    },
+    {
      "kind": "mulches",
      "id": "Thorns",
      "name": "Thorns",
-     "detail": "hits back at melee attackers"
+     "detail": "hits back at physical melee attackers"
     }
    ],
-   "more": 5
+   "more": 0
   },
   {
    "id": "PassiveDamage",
@@ -2290,7 +2866,7 @@
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
-   "desc": "Damage from a passive ability instead of an attack.",
+   "desc": "Damage from a passive ability instead of an attack. <b>Passive Damage</b> raises it.",
    "sources": [
     {
      "kind": "plants",
@@ -2305,6 +2881,24 @@
      "detail": "Buckler Bash"
     },
     {
+     "kind": "plants",
+     "id": "Calendula",
+     "name": "Calendula",
+     "detail": "her wisps' backfire bolts"
+    },
+    {
+     "kind": "plants",
+     "id": "Snowdrop",
+     "name": "Snowdrop",
+     "detail": "Snow Mark"
+    },
+    {
+     "kind": "plants",
+     "id": "BirdOfParadise",
+     "name": "Bird of Paradise",
+     "detail": "Talon Focus"
+    },
+    {
      "kind": "mulches",
      "id": "Thorns",
      "name": "Thorns",
@@ -2315,9 +2909,15 @@
      "id": "SolarFlare",
      "name": "Solar Flare",
      "detail": ""
+    },
+    {
+     "kind": "mulches",
+     "id": "HealSplash",
+     "name": "Heal Splash",
+     "detail": ""
     }
    ],
-   "more": 3
+   "more": 0
   },
   {
    "id": "SkillDamage",
@@ -2325,13 +2925,13 @@
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
-   "desc": "Damage from a plant's skill.",
+   "desc": "Damage from a plant's skill. <b>Skill Damage</b> raises it.",
    "sources": [
     {
      "kind": "plants",
      "id": "AcornKnight",
      "name": "Acorn Knight",
-     "detail": "Buckler Throw"
+     "detail": "Buckler Throw, Crashing Buckler"
     },
     {
      "kind": "plants",
@@ -2343,10 +2943,76 @@
      "kind": "plants",
      "id": "Waterlily",
      "name": "Waterlily",
-     "detail": "Bubble Prison"
+     "detail": "Bubble Prison's pop (Plant Growth)"
+    },
+    {
+     "kind": "plants",
+     "id": "Calendula",
+     "name": "Calendula",
+     "detail": "Floral Glow's Fire hit"
+    },
+    {
+     "kind": "plants",
+     "id": "BogIris",
+     "name": "Bog Iris",
+     "detail": "Geyser"
+    },
+    {
+     "kind": "plants",
+     "id": "Dandelion",
+     "name": "Dandelion",
+     "detail": "Wind Gust"
+    },
+    {
+     "kind": "plants",
+     "id": "Snowdrop",
+     "name": "Snowdrop",
+     "detail": "Ice Beam"
+    },
+    {
+     "kind": "plants",
+     "id": "Cactus",
+     "name": "Cactus",
+     "detail": "Countering Stance"
+    },
+    {
+     "kind": "plants",
+     "id": "Holly",
+     "name": "Holly",
+     "detail": "Blizzard"
+    },
+    {
+     "kind": "plants",
+     "id": "PoisonShroom",
+     "name": "Poison Shroom",
+     "detail": "Poison Field"
+    },
+    {
+     "kind": "plants",
+     "id": "Stargazer",
+     "name": "Stargazer",
+     "detail": "Fire Wave"
+    },
+    {
+     "kind": "plants",
+     "id": "Carrot",
+     "name": "Carrot",
+     "detail": "Fault Line"
+    },
+    {
+     "kind": "plants",
+     "id": "Hellebore",
+     "name": "Hellebore",
+     "detail": "Protection's counter"
+    },
+    {
+     "kind": "plants",
+     "id": "Anemone",
+     "name": "Anemone",
+     "detail": "Vortex"
     }
    ],
-   "more": 11
+   "more": 0
   },
   {
    "id": "DoT",
@@ -2354,7 +3020,7 @@
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
-   "desc": "Damage dealt in ticks over time.",
+   "desc": "Damage dealt in ticks over time. It never rolls <b>Minimum Damage</b> or <b>Maximum Damage</b>, never gives <b><link=\"kw:Lifesteal\">Lifesteal</link></b>, and keeps hurting burrowed insects. <b>Damage Over Time</b> raises it.",
    "sources": [
     {
      "kind": "effects",
@@ -2363,13 +3029,67 @@
      "detail": ""
     },
     {
+     "kind": "elements",
+     "id": "R_Poisoned",
+     "name": "Poisoned",
+     "detail": ""
+    },
+    {
+     "kind": "elements",
+     "id": "R_Frostbite",
+     "name": "Frostbite",
+     "detail": ""
+    },
+    {
      "kind": "plants",
      "id": "Sunflower",
      "name": "Sunflower",
      "detail": "Sunray"
+    },
+    {
+     "kind": "plants",
+     "id": "Holly",
+     "name": "Holly",
+     "detail": "Blizzard"
+    },
+    {
+     "kind": "plants",
+     "id": "PoisonShroom",
+     "name": "Poison Shroom",
+     "detail": "Toxic Spore, Poison Field"
+    },
+    {
+     "kind": "plants",
+     "id": "Stargazer",
+     "name": "Stargazer",
+     "detail": "her skill's Burn"
+    },
+    {
+     "kind": "insects",
+     "id": "Mosquito",
+     "name": "Mosquito",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "Scorpion",
+     "name": "Scorpion",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "BombardierBeetle",
+     "name": "Bombardier Beetle",
+     "detail": "Scorch"
+    },
+    {
+     "kind": "weather",
+     "id": "Sandstorm",
+     "name": "Sandstorm",
+     "detail": ""
     }
    ],
-   "more": 10
+   "more": 0
   },
   {
    "id": "ElementalDebuff",
@@ -2377,7 +3097,7 @@
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
-   "desc": "Damage dealt by a reaction or an elemental effect.",
+   "desc": "Damage dealt by an <b><link=\"kw:Elemental Reaction\">Elemental Reaction</link></b> or an elemental burn. It never applies an <b><link=\"kw:Elemental Primer\">Elemental Primer</link></b>.",
    "sources": [
     {
      "kind": "effects",
@@ -2392,13 +3112,43 @@
      "detail": ""
     },
     {
-     "kind": "mulches",
-     "id": "SolarFlare",
-     "name": "Solar Flare",
+     "kind": "elements",
+     "id": "R_Poisoned",
+     "name": "Poisoned",
      "detail": ""
+    },
+    {
+     "kind": "elements",
+     "id": "R_Frostbite",
+     "name": "Frostbite",
+     "detail": ""
+    },
+    {
+     "kind": "elements",
+     "id": "R_Brittle",
+     "name": "Brittle",
+     "detail": "bonus hit"
+    },
+    {
+     "kind": "elements",
+     "id": "R_Freeze",
+     "name": "Freeze",
+     "detail": "Fire shatter"
+    },
+    {
+     "kind": "elements",
+     "id": "R_Windshear",
+     "name": "Windshear",
+     "detail": ""
+    },
+    {
+     "kind": "insects",
+     "id": "BombardierBeetle",
+     "name": "Bombardier Beetle",
+     "detail": "Scorch"
     }
    ],
-   "more": 4
+   "more": 0
   },
   {
    "id": "Coordinated",
@@ -2406,16 +3156,34 @@
    "color": "#FFF1D6",
    "isNew": true,
    "group": "Damage",
-   "desc": "Extra hits added on top of an attack, like the Fire hit Floral Glow adds or the Snowdrop's Snow Mark.",
+   "desc": "Hits that work together with an attack or another plant, like the Fire hit <b><link=\"kw:Floral Glow\">Floral Glow</link></b> adds, the Snowdrop's Snow Mark or the Carrot's eruption. <b>Coordinated Damage</b> raises it.",
    "sources": [
     {
      "kind": "plants",
      "id": "Calendula",
      "name": "Calendula",
-     "detail": "Floral Glow's extra Fire hit"
+     "detail": "Floral Glow's Fire hit, her wisps' attacks"
+    },
+    {
+     "kind": "plants",
+     "id": "Snowdrop",
+     "name": "Snowdrop",
+     "detail": "Snow Mark"
+    },
+    {
+     "kind": "plants",
+     "id": "Zinnia",
+     "name": "Zinnia",
+     "detail": "Ablaze's Fire hit, dealt by the plant carrying it"
+    },
+    {
+     "kind": "plants",
+     "id": "Carrot",
+     "name": "Carrot",
+     "detail": "his eruption"
     }
    ],
-   "more": 4
+   "more": 0
   },
   {
    "id": "Counter",
@@ -2423,16 +3191,40 @@
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
-   "desc": "Damage dealt back at an attacker.",
+   "desc": "Damage that answers attackers: hits dealt back at one, and guarding attacks like <b><link=\"kw:Buckler Bash\">Buckler Bash</link></b> and the Cactus's slam. <b>Counter Damage</b> raises it.",
    "sources": [
     {
      "kind": "plants",
      "id": "AcornKnight",
      "name": "Acorn Knight",
      "detail": "Buckler Bash"
+    },
+    {
+     "kind": "plants",
+     "id": "Cactus",
+     "name": "Cactus",
+     "detail": "slam, Countering Stance"
+    },
+    {
+     "kind": "plants",
+     "id": "Calendula",
+     "name": "Calendula",
+     "detail": "her wisps' backfire bolts"
+    },
+    {
+     "kind": "plants",
+     "id": "Hellebore",
+     "name": "Hellebore",
+     "detail": "Protection's counter"
+    },
+    {
+     "kind": "mulches",
+     "id": "IronbarkCounter",
+     "name": "Ironclad Riposte",
+     "detail": "raises it"
     }
    ],
-   "more": 3
+   "more": 0
   },
   {
    "id": "Regeneration",
@@ -2440,7 +3232,7 @@
    "color": "#88FF88",
    "isNew": false,
    "group": "Heal",
-   "desc": "Healing over time from a regeneration effect. <color=#00FF00><b><link=\"kw:Rejuvenator\">Rejuvenator</link></b></color> makes it heal more.",
+   "desc": "Healing over time, from a plant's own regeneration or a regenerative effect. A plant carrying <color=#00FF00><b><link=\"kw:Rejuvenator\">Rejuvenator</link></b></color> is healed more by it.",
    "sources": [
     {
      "kind": "plants",
@@ -2465,9 +3257,57 @@
      "id": "Rejuvenator",
      "name": "Rejuvenator",
      "detail": "boosts it"
+    },
+    {
+     "kind": "plants",
+     "id": "BogIris",
+     "name": "Bog Iris",
+     "detail": "her regeneration"
+    },
+    {
+     "kind": "plants",
+     "id": "AloeVera",
+     "name": "Aloe Vera",
+     "detail": "Soothing Rain"
+    },
+    {
+     "kind": "plants",
+     "id": "Calendula",
+     "name": "Calendula",
+     "detail": "Radiant Aura (Plant Growth)"
+    },
+    {
+     "kind": "plants",
+     "id": "Gloriosa",
+     "name": "Gloriosa",
+     "detail": "her Cinderwisps"
+    },
+    {
+     "kind": "plants",
+     "id": "NeriumOleander",
+     "name": "Oleander",
+     "detail": "Oleandic Ward"
+    },
+    {
+     "kind": "plants",
+     "id": "Rhodiola",
+     "name": "Rhodiola Rosea",
+     "detail": "Rejuvenating Burgeon"
+    },
+    {
+     "kind": "insects",
+     "id": "Mosquito",
+     "name": "Mosquito",
+     "detail": "Bloodsucker"
+    },
+    {
+     "kind": "insects",
+     "id": "Glowworm",
+     "name": "Glowworm",
+     "detail": "Regenerative Glow"
     }
    ],
-   "more": 6
+   "more": 0
   },
   {
    "id": "Lifesteal",
@@ -2475,7 +3315,7 @@
    "color": "#88FF88",
    "isNew": false,
    "group": "Heal",
-   "desc": "Healing from the damage an attack deals.",
+   "desc": "Healing from the damage an attack deals. Never from damage over time.",
    "sources": [
     {
      "kind": "mulches",
@@ -2635,6 +3475,24 @@
      "id": "GrassPrimer",
      "name": "Grass Primer",
      "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "IcePrimer",
+     "name": "Ice Primer",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "PoisonPrimer",
+     "name": "Poison Primer",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "WindPrimer",
+     "name": "Wind Primer",
+     "detail": ""
     }
    ],
    "more": 0
@@ -2663,23 +3521,6 @@
      "kind": "effects",
      "id": "Germinate",
      "name": "Germinate",
-     "detail": ""
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "DamageOverTime",
-   "name": "Damage Over Time",
-   "color": "#FF8000",
-   "isNew": false,
-   "group": "Status",
-   "desc": "Deals damage in ticks while it lasts.",
-   "sources": [
-    {
-     "kind": "effects",
-     "id": "Burn",
-     "name": "Burn",
      "detail": ""
     }
    ],
@@ -2771,7 +3612,7 @@
    "color": "#FFD700",
    "isNew": false,
    "group": "Status",
-   "desc": "Given to everything in range of its source.",
+   "desc": "Given to every plant in range of its source, for as long as it stays in range.",
    "sources": [
     {
      "kind": "effects",
@@ -2800,6 +3641,24 @@
      "kind": "weather",
      "id": "Rain",
      "name": "Rain",
+     "detail": ""
+    },
+    {
+     "kind": "weather",
+     "id": "Snow",
+     "name": "Snow",
+     "detail": ""
+    },
+    {
+     "kind": "weather",
+     "id": "Sandstorm",
+     "name": "Sandstorm",
+     "detail": ""
+    },
+    {
+     "kind": "weather",
+     "id": "Underwater",
+     "name": "Underwater",
      "detail": ""
     }
    ],
@@ -3082,9 +3941,10 @@
    "color": "#FF8000",
    "isNew": false,
    "icon": "fire",
-   "desc": "Every plant gets <color=#FF8000><b>+12% <link=\"kw:Fire Damage\">Fire Damage</link></b></color> and <color=#FF4040><b>-12% <link=\"kw:Water Damage\">Water Damage</link></b></color>. Fire passives are 1 level stronger.",
+   "desc": "Every plant gets <color=#FF8000><b>+12% <link=\"kw:Fire Damage\">Fire Damage</link></b></color> and <color=#FF4040><b>-12% <link=\"kw:Water Damage\">Water Damage</link></b></color>. <color=#FF8000><b>Fire</b></color> plants' passives are 1 level higher. On a dark level it brings daylight.",
    "where": [
     "Level 4",
+    "Level 11",
     "<color=#FF8000><b>Sunny Day</b></color> fertilizer"
    ],
    "effect": "WeatherSunny"
@@ -3095,11 +3955,58 @@
    "color": "#4FC3F7",
    "isNew": false,
    "icon": "water",
-   "desc": "Every plant gets <color=#4FC3F7><b>+12% <link=\"kw:Water Damage\">Water Damage</link></b></color> and <color=#FF4040><b>-12% <link=\"kw:Fire Damage\">Fire Damage</link></b></color>. Water passives are 1 level stronger.",
+   "desc": "Every plant gets <color=#4FC3F7><b>+12% <link=\"kw:Water Damage\">Water Damage</link></b></color> and <color=#FF4040><b>-12% <link=\"kw:Fire Damage\">Fire Damage</link></b></color>. <color=#4FC3F7><b>Water</b></color> plants' passives are 1 level higher, unless water nearby already gives it.",
    "where": [
+    "Level 8",
+    "Level 9",
+    "Level 10",
     "<color=#4FC3F7><b>Rainy Day</b></color> fertilizer"
    ],
    "effect": "WeatherRain"
+  },
+  {
+   "id": "Snow",
+   "name": "Snow",
+   "color": "#00FFFF",
+   "isNew": false,
+   "icon": "ice",
+   "desc": "Every plant gets <color=#00FFFF><b>+12% <link=\"kw:Ice Damage\">Ice Damage</link></b></color>. <color=#00FFFF><b>Ice</b></color> plants' passives are 1 level higher. The <b>Snow Fly</b> gains 25 <b>Armor</b> and <b>Magic Armor</b>, and the <b>Winter Moth</b> 15% evasion.",
+   "where": [
+    "Level 22",
+    "Level 23",
+    "Level 24",
+    "Level 25",
+    "<color=#00FFFF><b>Snowy Day</b></color> fertilizer"
+   ],
+   "effect": ""
+  },
+  {
+   "id": "Sandstorm",
+   "name": "Sandstorm",
+   "color": "#E8D9A8",
+   "isNew": false,
+   "icon": "wind",
+   "desc": "Every plant loses <color=#FF4040><b>10% Accuracy</b></color> and takes <color=#FF4040><b>8</b></color> damage per second. <b>Aloe Vera</b>, <b>Cactus</b> and plants under <b>Snow Ward</b> are immune.",
+   "where": [
+    "Level 12",
+    "Level 13",
+    "Level 14",
+    "Level 15"
+   ],
+   "effect": ""
+  },
+  {
+   "id": "Underwater",
+   "name": "Underwater",
+   "color": "#1B6CA8",
+   "isNew": false,
+   "icon": "water",
+   "desc": "Every plant gets <color=#4FC3F7><b>+20% Water Damage</b></color> and <color=#FF4040><b>-50% Fire Damage</b></color>, and non-<color=#4FC3F7><b>Water</b></color> plants' projectiles fly at half speed. <color=#4FC3F7><b>Water</b></color> plants' passives are 1 level higher. Plants run out of <b>Air</b> unless on an air bubble, then take rising damage. <color=#FF8000><b>Burn</b></color> lasts a quarter as long.",
+   "where": [
+    "Level 26",
+    "Level 27"
+   ],
+   "effect": ""
   }
  ],
  "stats": [

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // applied to every plant while the level's weather includes Sandstorm. reduces Accuracy by
-// 10% per intensity level and deals 12 + 6 per intensity level damage per second - Aloe Vera and Cactus are
+// 10% per intensity level and deals 4 + 4 per intensity level damage per second - Aloe Vera and Cactus are
 // desert-adapted and immune to both, and any plant currently carrying a Holly's Snow Ward
 // (granted by her passive or her Blizzard, at 1.5x power) is also immune for as long as that
 // holds - the immunity is SnowWardEffect's own doing, this just checks for its presence.

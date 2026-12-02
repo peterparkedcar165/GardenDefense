@@ -462,7 +462,7 @@ public class EncyclopediaScreen : MonoBehaviour
             case "fertilizers":
                 return Hex("#8A6A2A");
             case "weather":
-                return e.id == "Sunny" ? PanelOf("Fire") : PanelOf("Water");
+                return PanelOf(WeatherElement((EncyWeather)e));
             case "effects":
                 switch (((EncyEffect)e).type)
                 {
@@ -756,9 +756,9 @@ public class EncyclopediaScreen : MonoBehaviour
         }
         else if (t == "weather")
         {
-            // weather as cards (Tommy): its element's icon (Fire for Sunny, Water for Rain), its name in its colour
+            // weather as cards (Tommy): its element's icon (WeatherElement), its name in its colour
             EncyWeather weather = (EncyWeather)e;
-            Image icon = Icon(window, "Weather", ElementSprite(weather.icon == "fire" ? "Fire" : "Water"), 96f, 96f);
+            Image icon = Icon(window, "Weather", ElementSprite(WeatherElement(weather)), 96f, 96f);
             BottomCentre(icon.rectTransform, 96f, 96f, 2f);
             Text(slot, e.name, 15f, Hex(e.color), Hex("#101010"), 1.5f);
         }
@@ -1707,9 +1707,14 @@ public class EncyclopediaScreen : MonoBehaviour
             row => ChipText(row, panel, "Fertilizer", Hex("#C9D6C2"), sh), e.desc, panel, sh);
     }
 
+    // a weather's element, for its icon and its panel: the element its icon word names (Sunny fire, Rain water, Snow ice,
+    // Sandstorm wind, Underwater water; Tommy 2026-12-02, every weather the game has)
+    private static string WeatherElement(EncyWeather w) =>
+        w == null || string.IsNullOrEmpty(w.icon) ? "Water" : char.ToUpperInvariant(w.icon[0]) + w.icon.Substring(1);
+
     private void WeatherPage(EncyWeather e, RectTransform w, Color panel, Color sh)
     {
-        string element = e.id == "Sunny" ? "Fire" : "Water";
+        string element = WeatherElement(e);
         Top(w, Ecol(element), win => ElementIconIn(win, element, 128f), row => ChipText(row, panel, "Weather", Hex("#C9D6C2"), sh), e.desc, panel, sh);
         RectTransform box = Box(w, panel, Pad);
         Title(box, "Seen on", sh);
@@ -1732,7 +1737,7 @@ public class EncyclopediaScreen : MonoBehaviour
         { "Elemental Reaction", "@Elemental Reactions" }, { "Elemental Reactions", "@Elemental Reactions" },
         { "Attack Stance", "Acorn Knight" }, { "Guard Stance", "Acorn Knight" }, { "Buckler", "Acorn Knight" }, { "Buckler Bash", "Acorn Knight" },
         { "Golden Sap", "Rhodiola Rosea" }, { "Sunray", "Sunflower" }, { "Floral Glow", "Calendula" }, { "Calendula's Ember", "Calendula" },
-        { "Sunny Day", "Sunny" }, { "Rainy Day", "Rain" },
+        { "Sunny Day", "Sunny" }, { "Rainy Day", "Rain" }, { "Snowy Day", "Snow" },
     };
     // a name on more than one tab opens the first of these that has it: a status effect before its reaction, a stat
     // before its damage tag
