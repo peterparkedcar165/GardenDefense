@@ -394,7 +394,8 @@ public class AcornKnight : Aura
             float smackDelay = Mathf.Max(0, bashStrikeFrame) / (Mathf.Max(0.01f, attackClipFrameRate) * bashSpeed);
             BeginAttackWindup(smackDelay, () =>
             {
-                if (target != null && target.IsAlive) Bash(target);
+                Insect bashed = StrikeTarget(target);
+                if (bashed != null && bashed.IsAlive) Bash(bashed);
             });
             return;
         }
@@ -423,15 +424,26 @@ public class AcornKnight : Aura
 
         yield return new WaitForSeconds(Mathf.Max(0, downStrikeFrame) * frame);
         PlaySwordSwish();
+        target = StrikeTarget(target);
         if (target != null && target.IsAlive) facingSign = FacingSignTowards(target);
         SwordStrike(target, facingSign, DownStrikeDamagePercent);
 
         yield return new WaitForSeconds(Mathf.Max(0, upStrikeFrame - downStrikeFrame) * frame);
         PlaySwordSwish();
+        target = StrikeTarget(target);
         if (target != null && target.IsAlive) facingSign = FacingSignTowards(target);
         SwordStrike(target, facingSign, UpStrikeDamagePercent);
 
         _swordSetRoutine = null;
+    }
+
+    // a strike or bash whose target died while he swung goes to the insect his targeting has now, if he can reach one
+    // (Tommy, 2026-12-02); with none, the sword covers the last side and the bash, as before, lands on nothing
+    private Insect StrikeTarget(Insect target)
+    {
+        if (target != null && target.IsAlive) return target;
+        if (_mainTarget == null || !_mainTarget.IsAlive || !CanReachInsect(_mainTarget)) _mainTarget = FindTarget();
+        return _mainTarget != null && _mainTarget.IsAlive ? _mainTarget : target;
     }
 
     private void PlaySwordSwish()

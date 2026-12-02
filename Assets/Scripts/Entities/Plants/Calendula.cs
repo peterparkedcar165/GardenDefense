@@ -465,11 +465,13 @@ public class Calendula : Aura
         BeginAttackWindup(blowDelay, () =>
         {
             _chargeUntil = -1f;
-            _blowDue = -1f;
-            if (!IsAlive) return;
-            // where it is now if she still sees it, else where she last saw it (it died, or slipped out of her sight)
+            if (!IsAlive) { _blowDue = -1f; return; }
+            // where it is now if she still sees it; if it died or slipped out of her sight, the insect her targeting
+            // picks now; with none, where she last saw it
             TrackAttackTarget();
-            if (target != null && SeesTarget(target)) FaceAttackTarget(target.gameObject);
+            _blowDue = -1f;
+            Insect aimed = _attackTarget;
+            if (aimed != null && SeesTarget(aimed)) FaceAttackTarget(aimed.gameObject);
             else FacePoint(_attackTargetLast);
             _attackTarget = null;
             Vector2 to = (Vector2)_attackTargetLast - (Vector2)transform.position;
@@ -491,9 +493,17 @@ public class Calendula : Aura
         return IsValidNightTarget(insect, dist) && InSight(insect);
     }
 
+    // while she winds up: if her target dies or slips out of her sight and her targeting picks another insect in her
+    // range, she turns to that one and blows at it (Tommy, 2026-12-02); with none, the last place stays
     private void TrackAttackTarget()
     {
-        if (_attackTarget != null && SeesTarget(_attackTarget)) _attackTargetLast = _attackTarget.transform.position;
+        if (_attackTarget != null && SeesTarget(_attackTarget)) { _attackTargetLast = _attackTarget.transform.position; return; }
+        if (_blowDue < 0f || !IsAlive) return;
+        Insect next = FindTarget();
+        if (next == null || !next.IsAlive || ReferenceEquals(next, _attackTarget)) return;
+        _attackTarget = next;
+        _attackTargetLast = next.transform.position;
+        FaceAttackTarget(next.gameObject);
     }
 
     // turns her to a place rather than an insect (the remembered one), as her facing does
