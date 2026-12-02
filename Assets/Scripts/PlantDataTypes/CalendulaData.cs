@@ -84,7 +84,7 @@ public class CalendulaData : PlantData
     [Tooltip("Attack Speed the guarded plant gains while her sent wisp guards it")]
     public float guardBaseAttackSpeedBonus = 0.1f;
     public float path3GuardAttackSpeedPerLevel = 0.05f;
-    [Tooltip("Floral Glow's max-level bonus: Attack Speed granted to the carrier for as long as Floral Glow is active")]
+    [Tooltip("unused since 2026-12-02 (Floral Glow's max level sends a second golden wisp now, Tommy): it was the Attack Speed it gave")]
     public float floralGlowMaxLevelAttackSpeedBonus = 0.15f;
     [Tooltip("how fast her sent wisp flies to the plant it will guard")]
     public float floralGlowProjectileSpeed = 8f;
