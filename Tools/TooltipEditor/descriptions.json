@@ -514,8 +514,8 @@
       "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:0.##}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:0.##}</b></color>]",
       "Widen the cone by <color=green><b>{conepl:F0}</b></color> degrees per level. [<color=green><b>+{conepl * effectivePath1Level:F0}</b></color>]"
      ],
-     "maxBonus": "<color=#FFD700><b>Golden Wisps</b></color> now also unleash normal attacks, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * WispDamageShare:F0}</b></color> {FireMagic} every <color=green><b>{WispAttackInterval:0.##}s</b></color>.",
-     "maxBonusDetails": "<color=#FFD700><b>Golden Wisps</b></color> now also unleash normal attacks, dealing <color={PlantData.ElementalColor(elementalType)}><b>[{WispDamageShare * 100f:F0}% Attack Damage]</b></color> {FireMagic} every <color=green><b>[{WispSpeedShare * 100f:F0}% Attack Speed]</b></color>.",
+     "maxBonus": "<color=#FFD700><b>Golden Wisps</b></color> now also unleash normal attacks, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * WispDamageShare:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} every <color=green><b>{WispAttackInterval:0.##}s</b></color>.",
+     "maxBonusDetails": "<color=#FFD700><b>Golden Wisps</b></color> now also unleash normal attacks, dealing <color={PlantData.ElementalColor(elementalType)}><b>[{WispDamageShare * 100f:F0}% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} every <color=green><b>[{WispSpeedShare * 100f:F0}% Attack Speed]</b></color>.",
      "extra": [],
      "overviewFrom": "GetAttackDescription"
     },
