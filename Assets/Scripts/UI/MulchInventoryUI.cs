@@ -835,7 +835,11 @@ public class MulchInventoryUI : MonoBehaviour
 
     private static void AppendTooltipText(System.Text.StringBuilder sb, MulchItem item, MulchEffect effect, string hint)
     {
-        sb.Append("<b>").Append(item.Name).Append("</b>  <size=80%>").Append(MulchData.RarityLabel(item.rarity)).Append("</size>\n\n")
+        // the rarity sits in the top right corner at the title's size (Tommy, 2026-12-02): it is the first line,
+        // right aligned, and the title is drawn on that same line (a line height of 0 between them), kept clear
+        // of the rarity by a right margin so a long name wraps instead of running under it
+        sb.Append("<align=right>").Append(MulchData.RarityLabel(item.rarity)).Append("</align><line-height=0>\n</line-height>")
+          .Append("<margin-right=5em><b>").Append(item.Name).Append("</b></margin>\n\n")
           .Append("<size=90%>When equipped on a plant:</size>\n\n<size=90%>")
           .Append(item.data != null ? item.data.GetDescription(item, effect) : "").Append("</size>");
         string status = effect != null ? effect.GetStatus() : null;
