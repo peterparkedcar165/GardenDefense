@@ -41,7 +41,7 @@ MonoBehaviour:
   startingShield: 0
   baseTenacity: 0
   baseFireResistance: 0
-  baseWaterResistance: 0.3
+  baseWaterResistance: 0
   basePoisonResistance: 0
   baseIceResistance: 0
   baseGrassResistance: 0

@@ -30,6 +30,9 @@ public class Gloriosa : Shooter
     private float LatchHealBase => (GData?.latchHealPerSecond ?? 8f) + (GData?.path3LatchHealPerSecondPerLevel ?? 2f) * effectivePath3Level;
     private float LatchHealMP   => (GData?.latchHealMP        ?? 0.1f) * magicPower;
     private float LatchHeal     => LatchHealBase + LatchHealMP;
+    // boon of the wisp heals LatchHeal every wisp tick (0.25s), not every second, so its texts
+    // multiply by the ticks in a second (Tommy, 2026-12-02: texts match the code)
+    private float BoonTicksPerSecond => 1f / Mathf.Max(GData?.wispTickInterval ?? 1f, 0.05f);
 
     private float LatchFireBase => (GData?.latchFireDamageBonus ?? 0.2f) + (GData?.path3LatchFireDamageBonusPerLevel ?? 0.05f) * effectivePath3Level;
     private float LatchFireMP   => (GData?.latchFireDamageBonusMP ?? 0.05f) * magicPower / 100f;
@@ -308,7 +311,7 @@ public class Gloriosa : Shooter
                $"healing <color=green><b>{WispHealBase:F0}</b></color> [<color=#FFB6C1><b>+{WispHealMP:F0}</b></color>] health " +
                $"and heating <color=orange><b>{wTemp:F1}°</b></color> per second around them. " +
                $"Upon reaching a target, it latches, applying <color=orange><b>Boon of The Wisp</b></color>, " +
-               $"which heals <color=green><b>{LatchHealBase:F0}</b></color> [<color=#FFB6C1><b>+{LatchHealMP:F0}</b></color>] per second " +
+               $"which heals <color=green><b>{LatchHealBase * BoonTicksPerSecond:F0}</b></color> [<color=#FFB6C1><b>+{LatchHealMP * BoonTicksPerSecond:F0}</b></color>] per second " +
                $"and increases <color=orange><b>Fire Damage</b></color> by " +
                $"<color=orange><b>{LatchFireBase * 100f:F0}%</b></color> [<color=#FFB6C1><b>+{LatchFireMP * 100f:F1}%</b></color>]. " +
                $"The effect lingers for <color=orange><b>{lDur:F1}s</b></color>.";
@@ -362,7 +365,7 @@ public class Gloriosa : Shooter
               $"Plants within <color=green><b>{GData?.wispRadius ?? 1.5f:F1}</b></color> radius heal " +
               $"<color=green><b>[({GData?.wispHealPerSecond ?? 4f:F0}) + ({healpl:F0}/Lvl.) + <color=#FFB6C1>{wispHealMP * 100f:F0}% Magic Power</color>]</b></color> health and " +
               $"warm <color=orange><b>[({GData?.wispTemperaturePerSecond ?? 1f:F1}) + ({temppl:F1}/Lvl.)]</b></color> per second. " +
-              $"When a wisp latches: heals <color=green><b>[({GData?.latchHealPerSecond ?? 8f:F0}) + ({lhealpl:F0}/Lvl.) + <color=#FFB6C1>{latchHealMP * 100f:F0}% Magic Power</color>]</b></color> per second and " +
+              $"When a wisp latches: heals <color=green><b>[({(GData?.latchHealPerSecond ?? 8f) * BoonTicksPerSecond:F0}) + ({lhealpl * BoonTicksPerSecond:F0}/Lvl.) + <color=#FFB6C1>{latchHealMP * 100f * BoonTicksPerSecond:0.#}% Magic Power</color>]</b></color> per second and " +
               $"increases <color=orange><b>Fire Damage</b></color> by <color=orange><b>[({(GData?.latchFireDamageBonus ?? 0.2f) * 100f:F0}%) + ({lfirepl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{latchFireMP * 100f:F0}% Magic Power</color>]</b></color>. " +
               $"Lingers for <color=orange><b>[({GData?.latchDuration ?? 3f:F1}) + ({ldurpl:F1}/Lvl.)]s</b></color>. " +
               $"Wisps last <color=green><b>[({GData?.wispDuration ?? 20f:F0}) + ({durpl:F0}/Lvl.)]s</b></color>."
@@ -371,7 +374,7 @@ public class Gloriosa : Shooter
                $"Increase lifetime by <color=green><b>{durpl:F0}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]\n\n" +
                $"Increase healing by <color=green><b>{healpl:F0}</b></color> per second per level. [<color=green><b>+{healpl * effectivePath3Level:F0}</b></color>]\n\n" +
                $"Increase heating by <color=orange><b>{temppl:F1}</b></color>° per second per level. [<color=orange><b>+{temppl * effectivePath3Level:F1}</b></color>]\n\n" +
-               $"Increase <color=orange><b>Boon of The Wisp</b></color> healing by <color=green><b>{lhealpl:F0}</b></color> per second per level. [<color=green><b>+{lhealpl * effectivePath3Level:F0}</b></color>]\n\n" +
+               $"Increase <color=orange><b>Boon of The Wisp</b></color> healing by <color=green><b>{lhealpl * BoonTicksPerSecond:F0}</b></color> per second per level. [<color=green><b>+{lhealpl * effectivePath3Level * BoonTicksPerSecond:F0}</b></color>]\n\n" +
                $"Increase <color=orange><b>Fire Damage</b></color> bonus by <color=orange><b>{lfirepl * 100f:F0}%</b></color> per level. [<color=orange><b>+{lfirepl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
                $"Increase <color=orange><b>Boon of The Wisp</b></color> duration by <color=green><b>{ldurpl:F1}</b></color> seconds per level. [<color=green><b>+{ldurpl * effectivePath3Level:F1}</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +

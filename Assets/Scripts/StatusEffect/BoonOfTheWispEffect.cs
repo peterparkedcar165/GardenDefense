@@ -1,5 +1,5 @@
-// applied by a Cinderwisp while latched. inherits the per-second regen tick from RegenerationEffect
-// and also boosts the plant's fire damage while active
+// applied by a Cinderwisp while latched. inherits the regen tick from RegenerationEffect (each tick
+// heals healingPerSecond, one tick every wisp tick interval) and also boosts the plant's fire damage while active
 public class BoonOfTheWispEffect : RegenerationEffect
 {
     private readonly float _fireDamageFrac;
@@ -29,6 +29,6 @@ public class BoonOfTheWispEffect : RegenerationEffect
 
     public override string GetName() => "<color=orange><b>Boon of The Wisp</b></color>";
     public override string GetDescription() =>
-        $"Recovering <color=orange><b>{healingPerSecond:F0}</b></color> health per second. " +
+        $"Recovering <color=orange><b>{healingPerSecond / TickInterval:F0}</b></color> health per second. " +
         $"<color=orange>Fire Damage</color> increased by <color=green><b>{_fireDamageFrac * 100f:F0}%</b></color>.";
 }

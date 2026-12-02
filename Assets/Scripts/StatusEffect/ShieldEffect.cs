@@ -4,6 +4,10 @@ public abstract class ShieldEffect : StatusEffect
     public readonly float originalAmount;
     public virtual bool IsInfinite => false;
 
+    // what any shield gives a snail on top of its own shielded armor (the Snail's text reads these)
+    public const float SnailShellArmor = 150f;
+    public const float SnailShellSpeedLoss = 0.2f;
+
     protected ShieldEffect(Entity target, float duration, int level, Entity source, float amount)
         : base(target, duration, level, source)
     {
@@ -33,8 +37,8 @@ public abstract class ShieldEffect : StatusEffect
         // so additional shields (of any type) don't stack the bonus
         if (target is Snail && ShieldCount() == 1)
         {
-            target.armorAdder += 150f;
-            ((Insect)target).movementSpeedAdder -= 0.2f;
+            target.armorAdder += SnailShellArmor;
+            ((Insect)target).movementSpeedAdder -= SnailShellSpeedLoss;
         }
     }
 
@@ -47,8 +51,8 @@ public abstract class ShieldEffect : StatusEffect
         // revert only when the last shield is gone (this one is still counted here)
         if (target is Snail && ShieldCount() <= 1)
         {
-            target.armorAdder -= 150f;
-            ((Insect)target).movementSpeedAdder += 0.2f;
+            target.armorAdder -= SnailShellArmor;
+            ((Insect)target).movementSpeedAdder += SnailShellSpeedLoss;
         }
     }
 

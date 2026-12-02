@@ -53,5 +53,5 @@ public class RegenerationEffect : StatusEffect
     protected virtual void HealTick(float share) => HealTarget(healingPerSecond * share);
 
     public override string GetName() => "<color=#88FF88>Regeneration</color>";
-    public override string GetDescription() => $"Recovering <color=#88FF88><b>{healingPerSecond:F0}</b></color> health per second.";
+    public override string GetDescription() => $"Recovering <color=#88FF88><b>{healingPerSecond / TickInterval:F0}</b></color> health per second.";
 }

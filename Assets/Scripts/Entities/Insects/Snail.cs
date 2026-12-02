@@ -25,8 +25,11 @@ public class Snail : Insect
         movementSpeedMultiplier -= moveSpeedBonus;
     }
 
+    // a shield gives its own shell armor and slow on top of this one (ShieldEffect), so the text adds them
+    // (Tommy, 2026-12-02: texts match the code)
     public override string GetAbilityDescription() =>
-        $"Whenever the {ColoredName(this)} is <color=grey><b>Shielded</b></color>, it gains <color=#00CED1><b>{ArmorBonusWhileShielded:F0} Armor</b></color>, " +
+        $"Whenever the {ColoredName(this)} is <color=grey><b>Shielded</b></color>, it gains <color=#00CED1><b>{ArmorBonusWhileShielded + ShieldEffect.SnailShellArmor:F0} Armor</b></color> " +
+        $"and loses <color=red><b>{ShieldEffect.SnailShellSpeedLoss:0.##} Movement Speed</b></color>, " +
         $"otherwise, it gains <color=green><b>{MoveSpeedBonusWhileUnshielded * 100f:F0}% Movement Speed</b></color>.\n\n" +
         $"Spawns <color=grey><b>Shielded</b></color> for <color=grey><b>{(data != null ? data.startingShield : 0f):F0}</b></color>.";
 }
