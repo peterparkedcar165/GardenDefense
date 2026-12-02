@@ -424,7 +424,7 @@ public class Begonia : Aura
         float pcrpl    = BData?.path3PrimerCooldownReductionPerLevel ?? 0.1f;
         float mpMult   = BData?.baseSkillMultiplier ?? 0f;
         string desc = details
-            ? $"Plants within her attack range are granted <color=green><b>Blessing Mist</b></color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds, " +
+            ? $"Grant plants within her mist the <color=#4FC3F7><b>Blessed Mist</b></color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds, " +
               $"increasing <color=green><b>Attack Speed</b></color> by <color=green><b>[({(BData?.baseAttackSpeedBonus ?? 0f) * 100f:F0}%) + ({aspl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{mpMult * 100f:F0}% Magic Power</color>]</b></color>. " +
               $"While active, dealing <color=#4FC3F7><b>Water</b></color> or <color=green><b>Grass</b></color> damage reduces that insect's own primer cooldown for that element by <color=green><b>[({(BData?.basePrimerCooldownReduction ?? 0.5f):F1}s) + ({pcrpl:F1}s/Lvl.)]</b></color>."
             : GetSkillDesription();
@@ -433,7 +433,7 @@ public class Begonia : Aura
                $"Increase duration by <color=green><b>{durpl:F0}</b></color> second per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]\n\n" +
                $"Increase primer cooldown reduction by <color=green><b>{pcrpl:F1}s</b></color> per level. [<color=green><b>+{pcrpl * effectivePath3Level:F1}s</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, $"Plants under <color=green><b>Blessing Mist</b></color> have their <color=green><b>Germinate</b></color> radius increased by <color=green><b>{(BlossomingEffect.GerminateRadiusMultiplier - 1f) * 100f:F0}%</b></color> and its max targets raised to <color=green><b>{BlossomingEffect.GerminateMaxTargetsBonus}</b></color>.")}\n\n" +
+               $"{Level5Section(path3Level, $"Plants under <color=#4FC3F7><b>Blessed Mist</b></color> have their <color=green><b>Germinate</b></color> radius increased by <color=green><b>{(BlossomingEffect.GerminateRadiusMultiplier - 1f) * 100f:F0}%</b></color> and its max targets raised to <color=green><b>{BlossomingEffect.GerminateMaxTargetsBonus}</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }
@@ -449,7 +449,7 @@ public class Begonia : Aura
         $"Their <color=green><b>Germinate</b></color> triggers detonate <color=green><b>{GerminateSpeedupBonus:F1}s</b></color> earlier.";
 
     public override string GetSkillDesription() =>
-        $"Plants within her attack range are granted <color=green><b>Blessing Mist</b></color> for <color=green><b>{skillDuration:F0}s</b></color>, " +
+        $"Grant plants within her mist the <color=#4FC3F7><b>Blessed Mist</b></color> effect for <color=green><b>{skillDuration:F0}s</b></color>, " +
         $"increasing <color=green><b>Attack Speed</b></color> by <color=green><b>{AttackSpeedBonusBase * 100f:F0}%</b></color> [<color=#FFB6C1><b>+{AttackSpeedBonusMP * 100f:F0}%</b></color>]. " +
         $"While active, dealing <color=#4FC3F7><b>Water</b></color> or <color=green><b>Grass</b></color> damage reduces that insect's own primer cooldown for that element by <color=green><b>{PrimerCooldownReduction:F1}s</b></color>.";
 }

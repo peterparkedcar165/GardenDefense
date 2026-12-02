@@ -517,14 +517,14 @@
    "body": "An insect in the flowers gets its <color=#4FC3F7><b>Water</b></color> primer back sooner and has less <color=#00FF00><b>Grass Resistance</b></color>."
   },
   {
-   "key": "Blessing Mist",
-   "title": "Blessing Mist",
+   "key": "Blessed Mist",
+   "title": "Blessed Mist",
    "color": "#4FC3F7",
    "body": "Raises <color=#00FF00><b>Attack Speed</b></color>. <color=#4FC3F7><b>Water</b></color> and <color=#00FF00><b>Grass</b></color> hits recharge that insect's primer for that element faster."
   },
   {
    "key": "Blossom",
-   "title": "Blessing Mist",
+   "title": "Blessed Mist",
    "color": "#4FC3F7",
    "body": "Raises <color=#00FF00><b>Attack Speed</b></color>. <color=#4FC3F7><b>Water</b></color> and <color=#00FF00><b>Grass</b></color> hits recharge that insect's primer for that element faster."
   },
@@ -949,7 +949,7 @@
    "unlock": "Unlocked by clearing Level 4",
    "damage": "Physical",
    "sun": "250",
-   "skillName": "Blessing Mist",
+   "skillName": "Blessed Mist",
    "desc": "The <color=#4FC3F7><b>Begonia</b></color> grows wet flowers that prime nearby insects with water, and sharpens nearby allies' precision and power, blessing them with the strength of water.",
    "stats": [
     {
@@ -1000,12 +1000,12 @@
     "briefMax": "Blessed plants' <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> can crit."
    },
    "skill": {
-    "text": "Plants within her attack range are granted <color=#00FF00><b><link=\"kw:Blessing Mist\">Blessing Mist</link></b></color> for <color=#00FF00><b>20s</b></color>, increasing <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> by <color=#00FF00><b>12%</b></color>. While active, dealing <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> or <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> damage reduces that insect's own primer cooldown for that element by <color=#00FF00><b>0.5s</b></color>.",
-    "max": "Blessing Mist plants' <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> effect has its radius increased by <color=#00FF00><b>50%</b></color>.",
-    "detail": "Plants within her attack range are granted <color=#00FF00><b><link=\"kw:Blessing Mist\">Blessing Mist</link></b></color> for <color=#00FF00><b>[(20) + (1/Lvl.)]</b></color> seconds, increasing <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> by <color=#00FF00><b>[(12%) + (6%/Lvl.) + <color=#FFB6C1>24% <link=\"kw:Magic Power\">Magic Power</link></color>]</b></color>. While active, dealing <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> or <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> damage reduces that insect's own primer cooldown for that element by <color=#00FF00><b>[(0.5s) + (0.1s/Lvl.)]</b></color>.",
-    "detailMax": "Blessing Mist plants' <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> effect has its radius increased by <color=#00FF00><b>50%</b></color>.",
+    "text": "Plants within her attack range are granted <color=#4FC3F7><b><link=\"kw:Blessed Mist\">Blessed Mist</link></b></color> for <color=#00FF00><b>20s</b></color>, increasing <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> by <color=#00FF00><b>12%</b></color>. While active, dealing <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> or <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> damage reduces that insect's own primer cooldown for that element by <color=#00FF00><b>0.5s</b></color>.",
+    "max": "Blessed Mist plants' <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> effect has its radius increased by <color=#00FF00><b>50%</b></color>.",
+    "detail": "Plants within her attack range are granted <color=#4FC3F7><b><link=\"kw:Blessed Mist\">Blessed Mist</link></b></color> for <color=#00FF00><b>[(20) + (1/Lvl.)]</b></color> seconds, increasing <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> by <color=#00FF00><b>[(12%) + (6%/Lvl.) + <color=#FFB6C1>24% <link=\"kw:Magic Power\">Magic Power</link></color>]</b></color>. While active, dealing <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> or <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> damage reduces that insect's own primer cooldown for that element by <color=#00FF00><b>[(0.5s) + (0.1s/Lvl.)]</b></color>.",
+    "detailMax": "Blessed Mist plants' <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> effect has its radius increased by <color=#00FF00><b>50%</b></color>.",
     "brief": "Makes the plants near her <color=#00FF00><b><link=\"kw:Blossom\">Blossom</link></b></color>: faster attacks, and their Water and Grass hits recharge primers faster.",
-    "briefMax": "Blessing Mist plants' <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> covers a bigger area."
+    "briefMax": "Blessed Mist plants' <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> covers a bigger area."
    }
   },
   {
@@ -1584,7 +1584,7 @@
   },
   {
    "id": "Blossoming",
-   "name": "Blessing Mist",
+   "name": "Blessed Mist",
    "color": "#4FC3F7",
    "isNew": false,
    "type": "Buff",
@@ -4868,7 +4868,7 @@
     {
      "kind": "effects",
      "id": "Blossoming",
-     "name": "Blessing Mist",
+     "name": "Blessed Mist",
      "detail": ""
     },
     {
