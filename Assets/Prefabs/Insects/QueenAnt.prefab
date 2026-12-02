@@ -104,6 +104,9 @@ MonoBehaviour:
   baseIceDamage: 0
   baseCriticalChance: 0
   baseCriticalDamage: 0
+  baseCriticalHealChance: 0
+  baseCriticalDotChance: 0
+  baseCriticalReactionChance: 0
   baseMinimumDamage: 0.8
   baseMaximumDamage: 1.2
   baseDotResistance: 0
@@ -128,6 +131,7 @@ MonoBehaviour:
   baseSunGenerationCooldown: 0
   baseEvasion: 0
   baseAccuracy: 0
+  baseVisibility: 1
   baseBonusCritChanceReceived: 0
   baseBonusCritDamageReceived: 0
   baseProjectileSpeed: 0
@@ -168,6 +172,9 @@ MonoBehaviour:
   iceDamage: 0
   criticalChance: 0
   criticalDamage: 0
+  criticalHealChance: 0
+  criticalDotChance: 0
+  criticalReactionChance: 0
   minimumDamage: 0
   maximumDamage: 0
   dotResistance: 0
@@ -186,6 +193,7 @@ MonoBehaviour:
   buffGivenDuration: 0
   buffReceivedDuration: 0
   debuffReceivedDuration: 0
+  damageTakenBonus: 0
   dotDuration: 0
   regenerationDuration: 0
   shieldDuration: 0
@@ -200,6 +208,7 @@ MonoBehaviour:
   bypassShields: 0
   evasion: 0
   accuracy: 0
+  visibility: 1
   bonusCritChanceReceived: 0
   bonusCritDamageReceived: 0
   projectileSpeed: 0
@@ -234,6 +243,9 @@ MonoBehaviour:
   iceDamageAdder: 0
   criticalChanceAdder: 0
   criticalDamageAdder: 0
+  criticalHealChanceAdder: 0
+  criticalDotChanceAdder: 0
+  criticalReactionChanceAdder: 0
   minimumDamageAdder: 0
   maximumDamageAdder: 0
   dotResistanceAdder: 0
@@ -263,6 +275,7 @@ MonoBehaviour:
   sunGenerationCooldownMultiplier: 0
   evasionAdder: 0
   accuracyAdder: 0
+  visibilityAdder: 0
   bonusCritChanceReceivedAdder: 0
   bonusCritDamageReceivedAdder: 0
   projectileSpeedAdder: 0
@@ -315,6 +328,7 @@ MonoBehaviour:
   debuffReceivedDurationMultiplier: 0
   evasionMultiplier: 0
   accuracyMultiplier: 0
+  visibilityMultiplier: 0
   bonusCritChanceReceivedMultiplier: 0
   projectileSpeedMultiplier: 0
   sunYieldMultiplier: 0
@@ -369,6 +383,7 @@ MonoBehaviour:
   baseMovementSpeed: 0
   windVelocity: {x: 0, y: 0}
   windMomentum: {x: 0, y: 0}
+  fallMomentum: {x: 0, y: 0, z: 0}
   lastSource: {fileID: 0}
   aggressivity: 0
   targetingRange: 0
