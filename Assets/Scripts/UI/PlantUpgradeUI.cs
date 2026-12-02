@@ -901,9 +901,11 @@ public class PlantUpgradeUI : EntityInfoPanel
         int sun = GameManager.instance != null ? GameManager.instance.SunCount : 0;
         Plant p = selectedPlant;
 
-        RefreshPath(path1, 0, p.GetPath1Name(), p.path1Level, p.effectivePath1Level, true, p.GetPath1Cost(), allLocked, sun);
-        RefreshPath(path2, 1, p.GetPath2Name(), p.path2Level, p.effectivePath2Level, true, p.GetPath2Cost(), otherLocked, sun);
-        RefreshPath(path3, 2, p.GetPath3Name(), p.path3Level, p.effectivePath3Level, p.path3Unlocked, p.GetPath3Cost(), otherLocked, sun);
+        // the paths named Attack, Passive and Skill for every plant (Tommy, 2026-12-02), not their own names (Petals,
+        // Resurrection); the plants keep those for their texts
+        RefreshPath(path1, 0, "Attack", p.path1Level, p.effectivePath1Level, true, p.GetPath1Cost(), allLocked, sun);
+        RefreshPath(path2, 1, "Passive", p.path2Level, p.effectivePath2Level, true, p.GetPath2Cost(), otherLocked, sun);
+        RefreshPath(path3, 2, "Skill", p.path3Level, p.effectivePath3Level, p.path3Unlocked, p.GetPath3Cost(), otherLocked, sun);
         RefreshLockedSkill(p, sun);
     }
 
