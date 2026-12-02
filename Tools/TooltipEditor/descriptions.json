@@ -9,7 +9,7 @@
    "role": "Tank",
    "deprecated": false,
    "nameTemplate": "{TitleName(\"green\")}",
-   "overview": "The {GetName()} is a melee tank with a sword and buckler, raising his guard under pressure and able to hurl his buckler to stun a target and block the path.",
+   "overview": "A young gritty and determined acornling, the {GetName()} uses his sword to slash his foes, his shield to take cover when he detects danger and to hinder insects within the path.",
    "blockGetters": [],
    "sections": [
     {
@@ -253,7 +253,7 @@
    "role": "Support",
    "deprecated": false,
    "nameTemplate": "{TitleName(\"#4FC3F7\")}",
-   "overview": "The {GetName()} grows wet flowers that prime nearby insects with water, and sharpens nearby allies' precision and power, blessing them with the strength of water.",
+   "overview": "Exiled from [insert evil land], {GetName()}'s censer covers the area in magical water vapor, allowing for various ailments on her foes. She may also come in aid to her allies through numerous buffs.",
    "blockGetters": [],
    "sections": [
     {
@@ -1431,7 +1431,7 @@
    "role": "Support",
    "deprecated": false,
    "nameTemplate": "{TitleName(\"green\")}",
-   "overview": "The {GetName()} drains life from insects and pours it into her allies.",
+   "overview": "A wandering caretaker of the forest, the {GetName()} seeks to inhibit the extinction of nature life by draining the lifeforce of her foes, and passing it on to her friends, healing and resurrecting them.",
    "blockGetters": [],
    "sections": [
     {
@@ -1619,7 +1619,7 @@
    "role": "DPS",
    "deprecated": false,
    "nameTemplate": "{TitleName(\"orange\")}",
-   "overview": "The {GetName()} shoots her targets with sun bolts and generate precious <color=yellow>Sun</color> for the garden.",
+   "overview": "A fragile but striking flower, the {GetName()} burns down her foes by shooting fire bolts, and helps the garden by generating precious <color=yellow>Sun</color>. She summons a powerful beam of firelight that crashes down and disintegrates insects.",
    "blockGetters": [
     "GetSkillDesription"
    ],
