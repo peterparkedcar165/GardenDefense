@@ -478,7 +478,9 @@ public abstract class Insect : Entity, IAttackable
         // fought from now on: the loadout screen stops marking this insect NEW
         if (team != Team.Friendly) SaveManager.instance?.MarkInsectSeen(data);
         waypoints  = _pendingPath ?? PathManager.instance.waypoints;
-        expDrop = data != null && data.expDrop > 0 ? data.expDrop : sunDrop / 2;
+        // an insect without its own exp gives a quarter of its sun, rounded up (half of the old half, Tommy 2026-12-03, when
+        // every insect's exp was halved); every insect has its own today
+        expDrop = data != null && data.expDrop > 0 ? data.expDrop : Mathf.CeilToInt(sunDrop / 2 / 2f);
         aimPoint = transform.Find("AimPoint");
         visual = transform.Find("Visual");
         _shadow = transform.Find("Shadow");
