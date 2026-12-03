@@ -16,13 +16,15 @@ public class Waterlily : Shooter
     // skill tree node unlock ids
     public const string InstantSkillUnlock = "waterlily_instant_skill";
     public const string BubbleBacktrackUnlock = "waterlily_bubble_backtrack";
-    public const string BubblePopDamageUnlock = "waterlily_bubble_pop_damage";
+    // node 5.2, Drowning Prison since 2026-12-03 (was Bursting Pressure's pop hit); the id stays as it was
+    public const string DrowningPrisonUnlock = "waterlily_bubble_pop_damage";
     public const string ExtraTargetUnlock = "waterlily_extra_target";
     public const string ExtendBubbleDurationUnlock = "waterlily_extend_bubble_duration";
 
-    private const float ExtraTargetDamageMultiplier = 0.5f;
-    private const float ExtraTargetOnHitReduction = 0.35f;
-    private const float BubbleDurationExtension = 0.2f;
+    // Twin Bloom: 35% less attack damage, no on hit cut any more (Tommy, 2026-12-03: was 50% and 35% on hit)
+    private const float ExtraTargetDamageMultiplier = 0.65f;
+    // Lingering Tide (Tommy, 2026-12-03: up by 0.5, was 0.2)
+    private const float BubbleDurationExtension = 0.7f;
 
     private float SplashDamageRatio => WLData?.splashDamageRatio ?? 0.35f;
 
@@ -183,8 +185,10 @@ public class Waterlily : Shooter
             insect.ApplyEffect(new StunEffect(insect, MaxSoakStunDuration, 1, this));
 
         // skill tree node 10.2: any Water damage this Waterlily deals to an insect currently caught
-        // in one of her own Bubble Prisons extends that bubble's remaining duration
-        if (hit.elementalType == ElementalType.Water && SkillTreeManager.HasUnlock(this, ExtendBubbleDurationUnlock))
+        // in one of her own Bubble Prisons extends that bubble's remaining duration. the bubble's own
+        // Drowning Prison ticks (node 5.2) don't, or the bubble would keep itself going (proposal, 2026-12-03)
+        if (hit.elementalType == ElementalType.Water && SkillTreeManager.HasUnlock(this, ExtendBubbleDurationUnlock)
+            && !BubblePrisonEffect.IsDrowningTick(hit.tags))
         {
             BubblePrisonEffect bubble = insect.GetEffect<BubblePrisonEffect>();
             if (bubble != null) bubble.duration += BubbleDurationExtension;
@@ -200,8 +204,6 @@ public class Waterlily : Shooter
         attackDamageTotalMultiplier *= extraTargetFactor;
         base.UpdateStats();
         attackDamageTotalMultiplier /= extraTargetFactor;
-        if (extraTarget)
-            onHitEffectiveness *= 1f - ExtraTargetOnHitReduction;
         // splash is a fixed fraction of the bubble's own damage, no per level or magic power scaling
         splashDamage = attackDamage * SplashDamageRatio;
     }

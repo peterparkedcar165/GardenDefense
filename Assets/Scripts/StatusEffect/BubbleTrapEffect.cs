@@ -19,10 +19,18 @@ public class BubblePrisonEffect : Airborne
 
     // skill tree nodes 5.1/5.2
     private const float BacktrackSpeed = 0.3f;
-    private const float PopDamagePercentMaxHealth = 0.1f;
     private readonly bool _hasBacktrack;
-    private readonly bool _hasPopDamage;
-    private static readonly DamageTag[] popDamageTags = { DamageTag.SkillDamage };
+    // node 5.2, Drowning Prison (Tommy, 2026-12-03, replaced Bursting Pressure's 10% max health pop):
+    // the trapped insect takes 4% of its max health a second while the bubble holds it, on the shared
+    // over time timing (OverTimeTicker): one tick a second, and the part of a tick it was partway
+    // through when the bubble runs out on its own. a bubble burst early pays nothing more
+    private const float DrownPercentMaxHealthPerSecond = 0.04f;
+    private readonly bool _drowns;
+    private readonly OverTimeTicker _drownTicks = new OverTimeTicker(1f);
+    private static readonly DamageTag[] drownTags = { DamageTag.SkillDamage, DamageTag.DoT };
+
+    // a hit that is one of these ticks (Waterlily's Lingering Tide leaves them out)
+    public static bool IsDrowningTick(DamageTag[] tags) => ReferenceEquals(tags, drownTags);
     private static Sprite _bubbleSprite;
 
     public BubblePrisonEffect(Entity target, float duration, int level, Entity source, bool rising = false, float damageTakenBonus = 0f, bool popSoak = false)
@@ -35,7 +43,31 @@ public class BubblePrisonEffect : Airborne
         _popSoak = popSoak;
         Plant sourcePlant = source as Plant;
         _hasBacktrack = sourcePlant != null && SkillTreeManager.HasUnlock(sourcePlant, Waterlily.BubbleBacktrackUnlock);
-        _hasPopDamage = sourcePlant != null && SkillTreeManager.HasUnlock(sourcePlant, Waterlily.BubblePopDamageUnlock);
+        _drowns = sourcePlant != null && SkillTreeManager.HasUnlock(sourcePlant, Waterlily.DrowningPrisonUnlock);
+    }
+
+    // one drowning tick, share 1 for a whole one, less for the bit left when the bubble runs out
+    private void Drown(float share)
+    {
+        if (target == null || target.health <= 0f) return;
+        float amount = target.maxHealth * DrownPercentMaxHealthPerSecond * _drownTicks.baseInterval * share;
+        if (source is Plant sourcePlant)
+            target.Damage(amount, sourcePlant.damageType, sourcePlant.elementalType, source, sourcePlant.DotCanCrit, drownTags);
+        else
+            target.Damage(amount, DamageType.Physical, elementalType, drownTags);
+    }
+
+    // a new bubble on the same insect keeps the old one's place in the tick
+    public override void OnReapply(StatusEffect previous)
+    {
+        if (previous is BubblePrisonEffect prev) _drownTicks.CarryFrom(prev._drownTicks);
+    }
+
+    public override void OnNaturalExpire()
+    {
+        if (!_drowns) return;
+        float share = _drownTicks.LeftoverShare(duration);
+        if (share > 0.0001f) Drown(share);
     }
 
     public override string GetName() => "<color=#4FC3F7>Bubble Prison</color>";
@@ -91,6 +123,12 @@ public class BubblePrisonEffect : Airborne
         if (_hasBacktrack && target is Insect backtrackInsect)
             backtrackInsect.PullBackTowardPreviousWaypoint(BacktrackSpeed);
 
+        if (_drowns)
+        {
+            int due = _drownTicks.Advance(deltaTime);
+            for (int i = 0; i < due; i++) Drown(1f);
+        }
+
         if (visual == null) return;
 
         Insect insect = target as Insect;
@@ -136,18 +174,7 @@ public class BubblePrisonEffect : Airborne
         if (bubbleVisual != null)
             UnityEngine.Object.Destroy(bubbleVisual);
 
-        // skill tree node 5.2: a hit of 10% max health when the bubble pops (the bubble's landing deals none)
-        if (_hasPopDamage && target is Insect popInsect && popInsect.IsAlive)
-        {
-            float popDamage = target.maxHealth * PopDamagePercentMaxHealth;
-            Plant sourcePlant = source as Plant;
-            if (sourcePlant != null)
-                target.Damage(popDamage, sourcePlant.damageType, sourcePlant.elementalType, source, true, popDamageTags);
-            else
-                target.Damage(popDamage, DamageType.Physical, elementalType, popDamageTags);
-        }
-
-        // taken back after the pop so the pop hit itself still gets the bonus
+        // taken back only now, so the last drowning tick (OnNaturalExpire, just before this) still gets the bonus
         target.ClearWaterVulnerability(this);
 
         if (_popSoak && source is Waterlily popWaterlily && target is Insect soakInsect && soakInsect.IsAlive)

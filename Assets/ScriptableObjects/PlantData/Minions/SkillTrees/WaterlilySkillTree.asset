@@ -67,8 +67,8 @@ MonoBehaviour:
       unlockId: waterlily_bubble_backtrack
       modifiesSkill: 1
     - id: node5b_bubblepopdamage
-      nodeName: Bursting Pressure
-      description: Bubble Prison deals an extra instance of 10% max health damage when it pops.
+      nodeName: Drowning Prison
+      description: Insects trapped within the Bubble Prison take 4% Max Health as damage per second.
       maxRank: 1
       costPerRank: 2
       effects: []
@@ -120,7 +120,7 @@ MonoBehaviour:
   - nodes:
     - id: node10a_extratarget
       nodeName: Twin Bloom
-      description: Reduce Attack Damage by 50% total, reduce On-Hit effectiveness by 35%. Waterlily can now target an extra most-valid target and shoot at it.
+      description: Reduce Attack Damage by 35% total. Waterlily can now target an extra most-valid target and shoot at it.
       maxRank: 1
       costPerRank: 2
       effects: []
@@ -128,7 +128,7 @@ MonoBehaviour:
       bonusIn: 1
     - id: node10b_extendbubble
       nodeName: Lingering Tide
-      description: Dealing Water damage against a Bubble Prisoned insect extends its duration by 0.2 seconds.
+      description: Dealing Water damage against a Bubble Prisoned insect extends its duration by 0.7 seconds.
       maxRank: 1
       costPerRank: 2
       effects: []
