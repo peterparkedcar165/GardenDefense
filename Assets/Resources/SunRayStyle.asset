@@ -16,9 +16,9 @@ MonoBehaviour:
   color: {r: 1, g: 0.88, b: 0.58, a: 1}
   strength: 0.5
   lean: 31
-  wideRayLength: 1.4
+  wideRayLength: 1.64
   thinRayLength: 0.55
-  threshold: 0.42
+  threshold: 0.51
   fadeAcross: 0.75
   pixelsPerUnit: 64
   wideSpeed: 0.25

@@ -13,8 +13,9 @@ MonoBehaviour:
   m_Name: Level1
   m_EditorClassIdentifier: Assembly-CSharp::LevelConfig
   levelNumber: 1
+  biome: 0
   weather:
-  - type: 0
+  - type: 1
     intensity: 1
   temperature: 2
   maxWaves: 7
@@ -66,7 +67,7 @@ MonoBehaviour:
         timeBetweenSpawns: 0.6
         startDelay: 0
       delayBeforeNext: 13.8
-    - subWaveDuration: 15.96
+    - subWaveDuration: 15.959999
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
@@ -90,7 +91,7 @@ MonoBehaviour:
         timeBetweenSpawns: 0.48
         startDelay: 0
       delayBeforeNext: 9.96
-    - subWaveDuration: 18.88
+    - subWaveDuration: 18.880001
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 4
@@ -107,7 +108,7 @@ MonoBehaviour:
         timeBetweenSpawns: 12
         startDelay: 0
       delayBeforeNext: 16
-    - subWaveDuration: 12.8
+    - subWaveDuration: 12.799999
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 4
@@ -156,7 +157,7 @@ MonoBehaviour:
     trickleSpawns: []
   - waveNumber: 5
     subWaves:
-    - subWaveDuration: 51.5432
+    - subWaveDuration: 51.543198
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 13
@@ -176,7 +177,7 @@ MonoBehaviour:
         timeBetweenSpawns: 1.2
         startDelay: 0
       delayBeforeNext: 11.9995
-    - subWaveDuration: 32.1592
+    - subWaveDuration: 32.159203
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 9
@@ -196,7 +197,7 @@ MonoBehaviour:
         timeBetweenSpawns: 1.2667
         startDelay: 0
       delayBeforeNext: 12.8662
-    - subWaveDuration: 44.1432
+    - subWaveDuration: 44.143204
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 13
@@ -213,4 +214,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 777fd61cdf034642a3eee9bb0001921f, type: 2}
   - {fileID: 11400000, guid: 64316b1c030545a28ed9747c63e660c2, type: 2}
   - {fileID: 11400000, guid: e6799d422a414ef6ab0f8d8226658b3a, type: 2}
+  recommendedPlants: []
   ambience: {fileID: 11400000, guid: d1804b1344ff0b341aff0c11181dc078, type: 2}
