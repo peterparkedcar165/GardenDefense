@@ -48,7 +48,7 @@ public class WaterZone : MonoBehaviour
         // only water on the ground the insect stands on drowns it (Tommy, 2026-12-02): one on low ground whose hitbox
         // reaches the water of a highground beside it lives
         if (Level(WaterTile) != Level(Tile.At(insect.transform.position))) return;
-        // an insect bigger than 64 x 64 (the Queen Ant) wades through it (Tommy, 2026-12-02); the Snail still drowns
+        // an insect drawn bigger than 96 map pixels (the Queen Ant) wades through it (Tommy, 2026-12-02); the Snail still drowns (Insect.TooBigToDrown)
         if (insect.TooBigToDrown) return;
 
         insect.Kill(insect.lastSource);

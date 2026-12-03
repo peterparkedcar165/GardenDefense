@@ -383,9 +383,10 @@ public abstract class Insect : Entity, IAttackable
     public float BaseHitboxRadius => baseHitboxRadius;
     public float VisualHitboxRadius => visualHitboxRadius;
 
-    // an insect whose pixel art is drawn bigger than 64 map pixels (the Queen Ant's 128 frame) wades through water instead
-    // of drowning (Tommy, 2026-12-02); 64 or less (the Snail, the scaled down Scout and Soldier Ants) still drowns. the
-    // drawn size counts its scale (the Queen at 0.85, Tommy 2026-12-03). painted art drowns as before
+    // an insect whose pixel art is drawn bigger than 96 map pixels (the Queen Ant's 128 frame, about 198 drawn) wades through
+    // water instead of drowning (Tommy, 2026-12-02); smaller ones still drown: the Snail (80 since Tommy made it 1.25x on
+    // 2026-12-03; the line was 64 until then, moved so it still drowns), the Wasp (64), the scaled down Scout and Soldier
+    // Ants (54). the drawn size counts its scale (the Queen at 0.85, Tommy 2026-12-03). painted art drowns as before
     private bool _tooBigToDrownKnown, _tooBigToDrown;
     public bool TooBigToDrown
     {
@@ -401,7 +402,7 @@ public abstract class Insect : Entity, IAttackable
             float artPixel = Mathf.Abs(visual.lossyScale.x) / sprite.pixelsPerUnit * 64f;
             if (artPixel < 0.5f) return _tooBigToDrown = false;
             float drawnFrame = Mathf.Max(sprite.rect.width, sprite.rect.height) * artPixel;
-            return _tooBigToDrown = drawnFrame > 64.5f;
+            return _tooBigToDrown = drawnFrame > 96.5f;
         }
     }
     // how far above the Visual's position the middle of the drawn body is, in world units. 0 for an insect whose sprite
