@@ -52,7 +52,7 @@ public class SceneTransition : MonoBehaviour
     public IEnumerator FadeToScene(string sceneName, System.Action beforeLoad) => FadeAndLoad(() => { beforeLoad?.Invoke(); SceneManager.LoadScene(sceneName); });
 
 #if UNITY_EDITOR
-    // a scene that isn't in the build settings (an editor test copy, e.g. Level7_CliffTest), by its asset
+    // a scene that isn't in the build settings (an editor test copy of a level), by its asset
     // path: editor only
     public IEnumerator FadeToScenePath(string path) => FadeAndLoad(() =>
         UnityEditor.SceneManagement.EditorSceneManager.LoadSceneInPlayMode(path, new LoadSceneParameters(LoadSceneMode.Single)));
