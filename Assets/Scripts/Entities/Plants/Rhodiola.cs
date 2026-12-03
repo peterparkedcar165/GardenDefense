@@ -330,7 +330,7 @@ public class Rhodiola : Shooter
         _lastDrainHeal = Mathf.Max(0f, damageDealt) * DrainHealShare;
         Vector3 from = insect.GetAimPoint();
         LaunchDrain(from, _lastDrainHeal);
-        SpreadRegrowth(from, _lastDrainHeal);
+        SpreadRegrowth(from, insect.transform.position, _lastDrainHeal);
     }
 
     // an Echo Seed repeating her attack: a second orb from where the insect was, carrying the same heal, and
@@ -338,24 +338,26 @@ public class Rhodiola : Shooter
     public override void RepeatOnHitEffects(Insect target, Vector3 groundPoint, Vector3 aimPoint)
     {
         LaunchDrain(aimPoint, _lastDrainHeal);
-        SpreadRegrowth(aimPoint, _lastDrainHeal);
+        SpreadRegrowth(aimPoint, groundPoint, _lastDrainHeal);
     }
 
     private void LaunchDrain(Vector3 from, float heal) => LaunchOrb(from, () => OnDrainReturned(heal));
 
     // Spreading Regrowth (skill tree 5.1, Tommy, 2026-12-03): her hit also sends up to SpreadMotes smaller motes
-    // (SpreadMoteSize of her orb) from the insect to the most injured plants within her attack range of her, whichever
-    // insect she hit. each heals its plant for SpreadHealShare of her drain's heal and gives it her Rejuvenating
-    // Burgeon at full strength. none go out while no plant in her range is hurt; they fill no sap
+    // (SpreadMoteSize of her orb) from the insect to the most injured plants within her attack range of the insect she
+    // hit (where it stands; Tommy, 2026-12-03: it was her range around her). each heals its plant for SpreadHealShare of
+    // her drain's heal and gives it her Rejuvenating Burgeon at full strength. none go out while no plant that near the
+    // insect is hurt; they fill no sap
     private const int SpreadMotes = 2;
     private const float SpreadHealShare = 0.35f;
     private const float SpreadMoteSize = 0.75f;
     private readonly List<Plant> _spreadTargets = new List<Plant>();
 
-    private void SpreadRegrowth(Vector3 from, float heal)
+    // from: where the motes rise (the insect's middle). centre: where the range is measured from (the insect's feet)
+    private void SpreadRegrowth(Vector3 from, Vector3 centre, float heal)
     {
         if (!IsAlive || !SkillTreeManager.HasUnlock(this, SpreadingRegrowthUnlock)) return;
-        MostInjuredInRange(_spreadTargets, SpreadMotes);
+        MostInjuredNear(centre, _spreadTargets, SpreadMotes);
         float amount = heal * SpreadHealShare;
         foreach (Plant plant in _spreadTargets)
         {
@@ -364,21 +366,23 @@ public class Rhodiola : Shooter
         }
     }
 
+    // a plant that died or was uprooted on the way gets nothing (the mote still bursts where it was), and neither does
+    // one whose Rhodiola is gone by then
     private void OnSpreadArrived(Plant plant, float amount)
     {
-        if (!IsAlive || plant == null || !plant.IsAlive) return;
+        if (this == null || !IsAlive || plant == null || !plant.IsAlive) return;
         plant.Heal(amount, this);
         ApplyBurgeon(plant);
     }
 
-    // the count lowest health hurt plants within her attack range, herself left out, lowest first
-    private void MostInjuredInRange(List<Plant> into, int count)
+    // the count lowest health hurt plants within her attack range of centre, herself left out, lowest first
+    private void MostInjuredNear(Vector3 centre, List<Plant> into, int count)
     {
         into.Clear();
         foreach (Plant plant in Plant.allPlants)
         {
             if (plant == null || plant == this || !plant.IsAlive || plant.maxHealth <= 0f) continue;
-            if (!Hurt(plant) || !InRange(plant)) continue;
+            if (!Hurt(plant) || Vector2.Distance(centre, plant.transform.position) > attackRange) continue;
             into.Add(plant);
         }
         into.Sort((a, b) => HealthShare(a).CompareTo(HealthShare(b)));
@@ -400,10 +404,11 @@ public class Rhodiola : Shooter
     }
 
     // the orb reaches her staff: all at that moment, and all of it even when she's at full health, she's healed,
-    // her sap fills by the heal she'd get, and she gains Rejuvenating Burgeon
+    // her sap fills by the heal she'd get, and she gains Rejuvenating Burgeon. if she died or was uprooted on the way,
+    // the orb bursts where her staff last was and nothing happens
     private void OnDrainReturned(float heal)
     {
-        if (!IsAlive) return;
+        if (this == null || !IsAlive) return;
         Heal(heal, this);
         AddSap(heal);
         ApplyBurgeon(this);

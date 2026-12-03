@@ -4,9 +4,10 @@ using UnityEngine;
 // it leaves the insect she hit and arcs to the crystal at the tip of her staff, following the tip wherever her
 // animation takes it (a hop into her heal, the staff swung out sideways), and only lands there, never on her body.
 // landing runs onArrive (her heal, her sap, her Rejuvenating Burgeon) and pops the orb into a ring of sparkles
-// flying outward (Burst); the same ring bursts from the insect as the orb rises off it. if she dies or is uprooted
-// first, it fades out where it is with nothing. Spreading Regrowth's smaller motes (Tommy, 2026-12-03) are the same orb
-// flying to another plant's middle instead (target), and fade out with nothing if that plant dies or goes first too
+// flying outward (Burst); the same ring bursts from the insect as the orb rises off it. Spreading Regrowth's smaller
+// motes (Tommy, 2026-12-03) are the same orb flying to another plant's middle instead (target). if the plant it flies
+// to dies or is uprooted first (her, for her own orb), it still flies to where that plant last was and bursts there
+// (Tommy, 2026-12-03; it used to fade out where it was); onArrive finds nothing to heal
 public class RhodiolaDrainOrb : MonoBehaviour
 {
     private const float FrameSeconds = 0.13f;
@@ -16,7 +17,18 @@ public class RhodiolaDrainOrb : MonoBehaviour
     // the plant it flies to, or none for her staff's tip
     private Plant _target;
     private bool _hasTarget;
-    private Vector3 Destination => _hasTarget ? _target.VisualCenter : _owner.StaffTipPosition;
+    private Vector3 _lastDestination;
+
+    // the followed tip or plant's middle, kept as it goes, so once that plant is gone it is the last place it was
+    private Vector3 Destination
+    {
+        get
+        {
+            bool here = _hasTarget ? _target != null && _target.IsAlive : _owner != null && _owner.IsAlive;
+            if (here) _lastDestination = _hasTarget ? _target.VisualCenter : _owner.StaffTipPosition;
+            return _lastDestination;
+        }
+    }
     private System.Action _onArrive;
     private SpriteRenderer _renderer;
     private Vector3 _start;
@@ -77,6 +89,7 @@ public class RhodiolaDrainOrb : MonoBehaviour
         orb._onArrive = onArrive;
         orb._target = target;
         orb._hasTarget = target != null;
+        orb._lastDestination = from;
         orb._size = SizeScale * Mathf.Max(0.01f, sizeScale);
         orb._start = from;
         go.transform.position = from;
@@ -172,9 +185,6 @@ public class RhodiolaDrainOrb : MonoBehaviour
     {
         _age += Time.deltaTime;
         _renderer.sprite = _frames[Mathf.FloorToInt(_age / FrameSeconds) % _frames.Length];
-
-        if (_owner == null || !_owner.IsAlive || (_hasTarget && (_target == null || !_target.IsAlive)))
-        { ReleaseGlitter(); Destroy(gameObject); return; }
 
         // a curve from where it rose to the followed tip, bowed up in the middle: as the tip moves the curve bends
         // with it, and at the end the orb is on the tip
