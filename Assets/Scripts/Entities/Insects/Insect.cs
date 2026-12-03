@@ -364,9 +364,9 @@ public abstract class Insect : Entity, IAttackable
     public float BaseHitboxRadius => baseHitboxRadius;
     public float VisualHitboxRadius => visualHitboxRadius;
 
-    // an insect drawn bigger than 64 x 64 at the map's pixel size (the Queen Ant's 128 frame) wades through water instead
-    // of drowning (Tommy, 2026-12-02); 64 or less (the Snail) still drowns. painted art isn't drawn at the map's pixel
-    // size, so those insects drown as before
+    // an insect whose pixel art is drawn bigger than 64 map pixels (the Queen Ant's 128 frame) wades through water instead
+    // of drowning (Tommy, 2026-12-02); 64 or less (the Snail, the scaled down Scout and Soldier Ants) still drowns. the
+    // drawn size counts its scale (the Queen at 0.85, Tommy 2026-12-03). painted art drowns as before
     private bool _tooBigToDrownKnown, _tooBigToDrown;
     public bool TooBigToDrown
     {
@@ -377,11 +377,12 @@ public abstract class Insect : Entity, IAttackable
             SpriteRenderer drawn = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
             Sprite sprite = spriteLeft != null ? spriteLeft : drawn != null ? drawn.sprite : null;
             if (sprite == null || visual == null || sprite.pixelsPerUnit <= 0f) return _tooBigToDrown = false;
-            // world units an art pixel covers; the map draws 64 game pixels a unit
-            float artPixel = Mathf.Abs(visual.lossyScale.x) / sprite.pixelsPerUnit;
-            bool mapPixelSize = Mathf.Abs(artPixel * 64f - 1f) < 0.05f;
-            float frame = Mathf.Max(sprite.rect.width, sprite.rect.height);
-            return _tooBigToDrown = mapPixelSize && frame > 64.5f;
+            // map pixels an art pixel covers (the map draws 64 game pixels a unit): about 1 for pixel art, scaled or not
+            // (the Queen's 1.55); painted art's are far finer (0.06 to 0.16), so it never counts
+            float artPixel = Mathf.Abs(visual.lossyScale.x) / sprite.pixelsPerUnit * 64f;
+            if (artPixel < 0.5f) return _tooBigToDrown = false;
+            float drawnFrame = Mathf.Max(sprite.rect.width, sprite.rect.height) * artPixel;
+            return _tooBigToDrown = drawnFrame > 64.5f;
         }
     }
     // how far above the Visual's position the middle of the drawn body is, in world units. 0 for an insect whose sprite

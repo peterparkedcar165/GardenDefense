@@ -49,7 +49,7 @@ public class QueenAnt : Ant
     {
         base.Awake();
         LoadData();
-        transform.localScale = Vector3.one * 1f;
+        // her size is her prefab's root scale (0.85, Tommy 2026-12-03); this used to force it to 1 over the prefab's
     }
 
     protected override void Update()
