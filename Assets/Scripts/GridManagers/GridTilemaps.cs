@@ -43,6 +43,16 @@ public static class GridTilemaps
 
     public static bool Has(Tilemap map, Vector3Int cell) => map != null && map.HasTile(cell);
 
+    // the Trees map drawn over what stands under the tree tops (Plant.UnderTreesOrder): those plants, insects and pots
+    // sort on the trees' layer between the boulders and bushes (Collider, LowCollider at 0, campfires at 1) and the trees,
+    // so a boulder in the row above no longer draws over a plant's head (Tommy, 2026-12-03: its shadow over Rhodiola's
+    // hair). set when the level loads, so every level's Trees map follows it whatever order it was saved with
+    public static void DrawTreesOnTop(Tilemap trees)
+    {
+        TilemapRenderer look = trees != null ? trees.GetComponent<TilemapRenderer>() : null;
+        if (look != null && look.sortingOrder <= Plant.UnderTreesOrder) look.sortingOrder = Plant.UnderTreesOrder + 1;
+    }
+
     // the level's maps the pickaxe works on (Tommy, 2026-11-30, GD - Nursery Round 2 Prompt), set by the level's grid
     // manager once its tiles are built: its ground map (cells are found through it, as the manager finds them), the two
     // obstacle maps a rock sits on, and what a cell is without them (the manager's own order with the rocks left out:

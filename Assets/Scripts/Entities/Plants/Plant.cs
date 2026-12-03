@@ -95,12 +95,13 @@ public abstract class Plant : Entity, IAttackable
     }
 
     // a plant standing where only the very top of pines covers its tile (Tile.underTreeTop, Tommy 2026-11-28) is drawn
-    // behind the trees: all its renderers sort as one group on the Colliders layer under its maps (the trees, boulders
-    // and bushes are at 0), its parts kept in their own order. its range circles and glitter sort on their own and stay
+    // behind the trees: all its renderers sort as one group on the Colliders layer, over the boulders and bushes (0) and
+    // campfires (1) and under the Trees map (3, GridTilemaps.DrawTreesOnTop; Tommy, 2026-12-03: it was under them all, so a
+    // boulder above drew over its head), its parts kept in their own order. its range circles and glitter sort on their own and stay
     // over the trees (SortOnItsOwn), and its widget is a canvas, not a renderer, so it stays over them too. a plant moved
     // off such a tile sorts as before. called wherever a plant gets its tile (placing, reviving, transplanting)
     public const string UnderTreesLayer = "Colliders";
-    public const int UnderTreesOrder = -1;
+    public const int UnderTreesOrder = 2;
     private UnityEngine.Rendering.SortingGroup _underTrees;
 
     public void SortUnderTrees()

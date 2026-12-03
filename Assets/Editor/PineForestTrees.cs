@@ -13,7 +13,8 @@ using UnityEngine.Tilemaps;
 [InitializeOnLoad]
 public static class PineForestTrees
 {
-    private const int TreesOrder = 1;
+    // over what stands under the tree tops (Plant.UnderTreesOrder 2) and the boulders and bushes (Tommy, 2026-12-03)
+    private const int TreesOrder = 3;
     private const string MoveUndo = "Move Pine Forests To Trees Map";
     private static readonly HashSet<Tilemap> pending = new HashSet<Tilemap>();
 

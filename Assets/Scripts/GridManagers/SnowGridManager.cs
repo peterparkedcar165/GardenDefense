@@ -41,6 +41,7 @@ public class SnowGridManager : MonoBehaviour
             lowColliderTilemap = GridTilemaps.Sibling(colliderTilemap != null ? colliderTilemap : groundTilemap, "LowCollider");
         // the pine forests' own map beside Collider (Tommy, 2026-11-29), found by its name
         Tilemap treesTilemap = GridTilemaps.Sibling(colliderTilemap != null ? colliderTilemap : groundTilemap, PineForestTile.TreesMap);
+        GridTilemaps.DrawTreesOnTop(treesTilemap);
         Dictionary<Vector2Int, Tile> tileMap = new Dictionary<Vector2Int, Tile>();
 
         for (int x = 0; x < columns; x++)
