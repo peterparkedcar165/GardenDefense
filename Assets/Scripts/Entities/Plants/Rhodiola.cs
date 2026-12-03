@@ -59,9 +59,8 @@ public class Rhodiola : Shooter
     public const string RevivalAoeUnlock      = "rhodiola_revival_aoe";
     public const string RevivalEmpowerUnlock  = "rhodiola_revival_empower";
     public const string InstantSkillUnlock    = "rhodiola_instant_skill";
-    // nodes of her old healing seed (a burst every 8th seed, a seed that bounced on): they do nothing in
-    // this kit until they're redesigned
-    public const string OvergrowthUnlock      = "rhodiola_overgrowth";
+    // node 5.1, Spreading Regrowth since 2026-12-03 (was Overgrowth, a burst every 8th seed of her old kit); the id stays
+    public const string SpreadingRegrowthUnlock = "rhodiola_overgrowth";
     public const string WidespreadBloomUnlock = "rhodiola_widespread_bloom";
 
     // Attack path max level bonus (Tommy, 2026-11-27): this share of her grass damage goes to the heals and shields she
@@ -329,14 +328,64 @@ public class Rhodiola : Shooter
         if (insect == null || !ReferenceEquals(insect, _attackLandingOn)) return;
         _attackLandingOn = null;
         _lastDrainHeal = Mathf.Max(0f, damageDealt) * DrainHealShare;
-        LaunchDrain(insect.GetAimPoint(), _lastDrainHeal);
+        Vector3 from = insect.GetAimPoint();
+        LaunchDrain(from, _lastDrainHeal);
+        SpreadRegrowth(from, _lastDrainHeal);
     }
 
-    // an Echo Seed repeating her attack: a second orb from where the insect was, carrying the same heal
-    public override void RepeatOnHitEffects(Insect target, Vector3 groundPoint, Vector3 aimPoint) =>
+    // an Echo Seed repeating her attack: a second orb from where the insect was, carrying the same heal, and
+    // Spreading Regrowth's motes again
+    public override void RepeatOnHitEffects(Insect target, Vector3 groundPoint, Vector3 aimPoint)
+    {
         LaunchDrain(aimPoint, _lastDrainHeal);
+        SpreadRegrowth(aimPoint, _lastDrainHeal);
+    }
 
-    private void LaunchDrain(Vector3 from, float heal)
+    private void LaunchDrain(Vector3 from, float heal) => LaunchOrb(from, () => OnDrainReturned(heal));
+
+    // Spreading Regrowth (skill tree 5.1, Tommy, 2026-12-03): her hit also sends up to SpreadMotes smaller motes
+    // (SpreadMoteSize of her orb) from the insect to the most injured plants within her attack range of her, whichever
+    // insect she hit. each heals its plant for SpreadHealShare of her drain's heal and gives it her Rejuvenating
+    // Burgeon at full strength. none go out while no plant in her range is hurt; they fill no sap
+    private const int SpreadMotes = 2;
+    private const float SpreadHealShare = 0.35f;
+    private const float SpreadMoteSize = 0.75f;
+    private readonly List<Plant> _spreadTargets = new List<Plant>();
+
+    private void SpreadRegrowth(Vector3 from, float heal)
+    {
+        if (!IsAlive || !SkillTreeManager.HasUnlock(this, SpreadingRegrowthUnlock)) return;
+        MostInjuredInRange(_spreadTargets, SpreadMotes);
+        float amount = heal * SpreadHealShare;
+        foreach (Plant plant in _spreadTargets)
+        {
+            Plant to = plant;
+            LaunchOrb(from, () => OnSpreadArrived(to, amount), to, SpreadMoteSize, false);
+        }
+    }
+
+    private void OnSpreadArrived(Plant plant, float amount)
+    {
+        if (!IsAlive || plant == null || !plant.IsAlive) return;
+        plant.Heal(amount, this);
+        ApplyBurgeon(plant);
+    }
+
+    // the count lowest health hurt plants within her attack range, herself left out, lowest first
+    private void MostInjuredInRange(List<Plant> into, int count)
+    {
+        into.Clear();
+        foreach (Plant plant in Plant.allPlants)
+        {
+            if (plant == null || plant == this || !plant.IsAlive || plant.maxHealth <= 0f) continue;
+            if (!Hurt(plant) || !InRange(plant)) continue;
+            into.Add(plant);
+        }
+        into.Sort((a, b) => HealthShare(a).CompareTo(HealthShare(b)));
+        if (into.Count > count) into.RemoveRange(count, into.Count - count);
+    }
+
+    private void LaunchOrb(Vector3 from, System.Action onArrive, Plant target = null, float sizeScale = 1f, bool burstAtStart = true)
     {
         if (!IsAlive) return;
         // every orb its own arc (Tommy, 2026-11-27): the rise per unit is picked between drainArcPerUnit less and more
@@ -347,7 +396,7 @@ public class Rhodiola : Shooter
         float picked = Mathf.Max(0f, perUnit + Random.Range(-spread, spread));
         float least = (RData?.drainArcMin ?? 0.4f) * (perUnit > 0f ? picked / perUnit : 1f);
         RhodiolaDrainOrb.Launch(this, from, DrainRiseHeight, DrainRiseTime, DrainMoteStartSpeed, DrainMoteSpeed, DrainMoteSpeedUpTime,
-            picked, least, lifeMotePrefab, () => OnDrainReturned(heal));
+            picked, least, lifeMotePrefab, onArrive, target, sizeScale, burstAtStart);
     }
 
     // the orb reaches her staff: all at that moment, and all of it even when she's at full health, she's healed,

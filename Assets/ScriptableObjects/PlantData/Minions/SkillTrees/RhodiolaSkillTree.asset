@@ -59,8 +59,8 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node5a_overgrowth
-      nodeName: Overgrowth
-      description: Every <color=green><b>8th</b></color> attack, the current target is met with a surge of bonus healing worth <color=green><b>4</b></color> attacks' worth.
+      nodeName: Spreading Regrowth
+      description: Attacks can form up to 2 extra smaller life essence that move towards the most injured plants, healing for 35% of the base amount.
       maxRank: 1
       costPerRank: 2
       effects: []

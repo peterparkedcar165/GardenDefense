@@ -5,13 +5,18 @@ using UnityEngine;
 // animation takes it (a hop into her heal, the staff swung out sideways), and only lands there, never on her body.
 // landing runs onArrive (her heal, her sap, her Rejuvenating Burgeon) and pops the orb into a ring of sparkles
 // flying outward (Burst); the same ring bursts from the insect as the orb rises off it. if she dies or is uprooted
-// first, it fades out where it is with nothing
+// first, it fades out where it is with nothing. Spreading Regrowth's smaller motes (Tommy, 2026-12-03) are the same orb
+// flying to another plant's middle instead (target), and fade out with nothing if that plant dies or goes first too
 public class RhodiolaDrainOrb : MonoBehaviour
 {
     private const float FrameSeconds = 0.13f;
     private static Sprite[] _frames;
 
     private Rhodiola _owner;
+    // the plant it flies to, or none for her staff's tip
+    private Plant _target;
+    private bool _hasTarget;
+    private Vector3 Destination => _hasTarget ? _target.VisualCenter : _owner.StaffTipPosition;
     private System.Action _onArrive;
     private SpriteRenderer _renderer;
     private Vector3 _start;
@@ -39,8 +44,10 @@ public class RhodiolaDrainOrb : MonoBehaviour
     // the shortest line it paces its way by, so a very close insect's orb still takes a moment
     private const float MinLength = 0.3f;
 
-    // its size along the way: 75% of the orb's art (Tommy), times half at both ends and full in the middle
+    // its size along the way: 75% of the orb's art (Tommy), times half at both ends and full in the middle. a mote
+    // launched smaller (sizeScale) takes that share of it
     private const float SizeScale = 0.75f;
+    private float _size = SizeScale;
 
     // the trailing glitter: the old seed's particle systems (trailSource, Rhodiola's life mote prefab, with
     // Tommy's tuned fly and trail particles), riding with the orb and left to fade where it lands
@@ -49,9 +56,12 @@ public class RhodiolaDrainOrb : MonoBehaviour
     // from: where it rises (the insect's middle). riseHeight, riseTime: its rise straight up first. startSpeed,
     // topSpeed: then units a second along the straight line to the tip, eased from the one to the other over
     // speedUpTime seconds.
-    // that flight arcs up arcPerUnit for every unit of its line, at least minArc
+    // that flight arcs up arcPerUnit for every unit of its line, at least minArc.
+    // target: the plant it flies to instead of her staff (Spreading Regrowth). sizeScale: its share of the orb's size.
+    // burstAtStart: the ring of sparkles on the insect as it rises, left to her own orb when the smaller ones leave with it
     public static void Launch(Rhodiola owner, Vector3 from, float riseHeight, float riseTime, float startSpeed, float topSpeed, float speedUpTime,
-        float arcPerUnit, float minArc, GameObject trailSource, System.Action onArrive)
+        float arcPerUnit, float minArc, GameObject trailSource, System.Action onArrive,
+        Plant target = null, float sizeScale = 1f, bool burstAtStart = true)
     {
         if (_frames == null)
         {
@@ -65,14 +75,17 @@ public class RhodiolaDrainOrb : MonoBehaviour
         RhodiolaDrainOrb orb = go.AddComponent<RhodiolaDrainOrb>();
         orb._owner = owner;
         orb._onArrive = onArrive;
+        orb._target = target;
+        orb._hasTarget = target != null;
+        orb._size = SizeScale * Mathf.Max(0.01f, sizeScale);
         orb._start = from;
         go.transform.position = from;
-        go.transform.localScale = Vector3.one * (0.5f * SizeScale);
+        go.transform.localScale = Vector3.one * (0.5f * orb._size);
         orb.TakeGlitter(trailSource);
         // her hit on the insect (Tommy, 2026-11-27): the same ring of sparkles as the landing on her staff bursts out
         // where the orb rises. world space, so they stay on the insect's spot as the orb flies off
-        orb.Burst();
-        orb._end = owner.StaffTipPosition;
+        if (burstAtStart) orb.Burst();
+        orb._end = orb.Destination;
         orb._hit = from;
         orb._riseHeight = Mathf.Max(0f, riseHeight);
         orb._riseTime = Mathf.Max(0f, riseTime);
@@ -160,12 +173,13 @@ public class RhodiolaDrainOrb : MonoBehaviour
         _age += Time.deltaTime;
         _renderer.sprite = _frames[Mathf.FloorToInt(_age / FrameSeconds) % _frames.Length];
 
-        if (_owner == null || !_owner.IsAlive) { ReleaseGlitter(); Destroy(gameObject); return; }
+        if (_owner == null || !_owner.IsAlive || (_hasTarget && (_target == null || !_target.IsAlive)))
+        { ReleaseGlitter(); Destroy(gameObject); return; }
 
         // a curve from where it rose to the followed tip, bowed up in the middle: as the tip moves the curve bends
         // with it, and at the end the orb is on the tip
         float dt = Time.deltaTime;
-        Vector3 tip = _owner.StaffTipPosition;
+        Vector3 tip = Destination;
         _end = Vector3.Lerp(_end, tip, 1f - Mathf.Exp(-FollowRate * dt));
 
         // the rise: up off the insect, fast at first and slowing to a float at the top
@@ -192,7 +206,7 @@ public class RhodiolaDrainOrb : MonoBehaviour
         float u = 1f - _t;
         transform.position = u * u * _start + 2f * u * _t * control + _t * _t * end;
         // half size as it leaves the insect, full size halfway, half size again as it reaches her (Tommy), all at 75%
-        transform.localScale = Vector3.one * ((0.5f + 0.5f * Mathf.Sin(Mathf.PI * _t)) * SizeScale);
+        transform.localScale = Vector3.one * ((0.5f + 0.5f * Mathf.Sin(Mathf.PI * _t)) * _size);
 
         if (_t >= 1f) _landWait += dt;
         if (_t >= 1f && (((Vector2)(tip - _end)).sqrMagnitude <= LandGap * LandGap || _landWait >= MaxLandWait))
