@@ -70,8 +70,8 @@ public class CloudShadows : MonoBehaviour
     private bool built;
     private float waited;
 
-    // the camera's fully zoomed out view, or (no CameraFit in the scene) what the camera shows now
-    private static bool TryGetView(bool fallback, out Rect rect)
+    // the camera's fully zoomed out view, or (no CameraFit in the scene) what the camera shows now (the sun rays use it too)
+    internal static bool TryGetView(bool fallback, out Rect rect)
     {
         rect = CameraFit.ZoomedOutView;
         if (rect.width > 0f) return true;
