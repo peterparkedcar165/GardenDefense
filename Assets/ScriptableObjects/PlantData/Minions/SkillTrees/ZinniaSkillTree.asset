@@ -23,7 +23,7 @@ MonoBehaviour:
       - statType: 60
         valuePerRank: 4
       unlockId:
-    ranksToUnlockNext: 5
+    ranksToUnlockNext: 3
   - nodes:
     - id: node2_path1adder
       nodeName: Ember Insight
@@ -45,7 +45,7 @@ MonoBehaviour:
       - statType: 32
         valuePerRank: 5
       unlockId:
-    ranksToUnlockNext: 5
+    ranksToUnlockNext: 3
   - nodes:
     - id: node4_path2adder
       nodeName: Warmth Insight
@@ -95,7 +95,7 @@ MonoBehaviour:
       - statType: 66
         valuePerRank: 5
       unlockId:
-    ranksToUnlockNext: 5
+    ranksToUnlockNext: 3
   - nodes:
     - id: node8_path3adder
       nodeName: Solar Insight

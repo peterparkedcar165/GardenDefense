@@ -23,7 +23,7 @@ MonoBehaviour:
       - statType: 60
         valuePerRank: 4
       unlockId:
-    ranksToUnlockNext: 5
+    ranksToUnlockNext: 3
   - nodes:
     - id: node2_path1adder
       nodeName: Frost Insight
@@ -45,7 +45,7 @@ MonoBehaviour:
       - statType: 24
         valuePerRank: 0.05
       unlockId:
-    ranksToUnlockNext: 5
+    ranksToUnlockNext: 3
   - nodes:
     - id: node4_path2adder
       nodeName: Chilling Insight
@@ -95,7 +95,7 @@ MonoBehaviour:
       - statType: 66
         valuePerRank: 5
       unlockId:
-    ranksToUnlockNext: 5
+    ranksToUnlockNext: 3
   - nodes:
     - id: node8_path3adder
       nodeName: Winter's Insight

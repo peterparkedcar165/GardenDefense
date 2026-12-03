@@ -347,21 +347,23 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
             sb.AppendLine(locked ? $"<color=#B4B4B4>{StripRichText(node.description)}</color>" : node.description);
             sb.AppendLine();
         }
-        // what it takes (Tommy, 2026-12-01): [REQUIRED], then what the node costs, then what the step before it needs, in
-        // points, by that node's name (a choice step's two names joined with or; Claude's reading, proposal); the first
-        // step has only its cost. the points bold, green when they're there and red when they aren't, and the node's name
-        // bold in the node titles' gold (Tommy: "bold and color the number of points, and the name of the previous node")
+        // what it takes (Tommy, 2026-12-01): [REQUIRED], then what the node costs in points, then the levels the step before
+        // it needs, by that node's name (a choice step's two names joined with or; Claude's reading, proposal); the first
+        // step has only its cost. the numbers bold, green when they're there and red when they aren't, and the node's name
+        // bold in the node titles' gold (Tommy: "bold and color the number of points, and the name of the previous node").
+        // the step before is counted in its levels, not the points they cost (Tommy, 2026-12-03: a 2 point node with one
+        // level needs "1 Level")
         bool canAfford = SkillTreeSession.DisplaySkillPoints(plantName) >= node.costPerRank;
         sb.AppendLine("[REQUIRED]:");
         sb.Append(PointsText(node.costPerRank, canAfford));
         if (stepIndex > 0)
         {
             SkillTreeStep previous = tree.steps[stepIndex - 1];
-            int pointsBefore = previous.ranksToUnlockNext * (previous.nodes.Count > 0 ? previous.nodes[0].costPerRank : 1);
+            int levelsBefore = previous.ranksToUnlockNext;
             bool open = SkillTreeSession.IsStepUnlockedDisplay(tree, plantName, stepIndex);
             List<string> names = new List<string>();
             foreach (SkillTreeNode before in previous.nodes) names.Add($"<b><color=#FFD84A>{StripRichText(before.nodeName)}</color></b>");
-            sb.Append('\n').Append(PointsText(pointsBefore, open)).Append(" in ").Append(string.Join(" or ", names));
+            sb.Append('\n').Append(LevelsText(levelsBefore, open)).Append(" in ").Append(string.Join(" or ", names));
         }
 
         ui?.ShowTooltip(title, sb.ToString().TrimEnd(), plant.elementalType);
@@ -370,6 +372,10 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
     // a count of points, bold, green when it's there and red when it isn't
     private static string PointsText(int points, bool there) =>
         $"<b><color={(there ? "#5ED45E" : "#FF7A66")}>{points} point{(points == 1 ? "" : "s")}</color></b>";
+
+    // a count of levels, the same way
+    private static string LevelsText(int levels, bool there) =>
+        $"<b><color={(there ? "#5ED45E" : "#FF7A66")}>{levels} Level{(levels == 1 ? "" : "s")}</color></b>";
 
     public void OnPointerEnter(PointerEventData eventData)
     {

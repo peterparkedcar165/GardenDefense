@@ -23,7 +23,7 @@ MonoBehaviour:
       - statType: 83
         valuePerRank: 0.02
       unlockId:
-    ranksToUnlockNext: 5
+    ranksToUnlockNext: 3
   - nodes:
     - id: node2_path1adder
       nodeName: Growth Insight
@@ -45,7 +45,7 @@ MonoBehaviour:
       - statType: 68
         valuePerRank: 0.1
       unlockId:
-    ranksToUnlockNext: 5
+    ranksToUnlockNext: 3
   - nodes:
     - id: node4_path2adder
       nodeName: Bloom Insight
@@ -94,7 +94,7 @@ MonoBehaviour:
       - statType: 66
         valuePerRank: 5
       unlockId:
-    ranksToUnlockNext: 5
+    ranksToUnlockNext: 3
   - nodes:
     - id: node8_path3adder
       nodeName: Blossom Insight

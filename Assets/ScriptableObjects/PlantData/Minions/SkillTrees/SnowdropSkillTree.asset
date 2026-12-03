@@ -23,7 +23,7 @@ MonoBehaviour:
       - statType: 68
         valuePerRank: 0.15
       unlockId:
-    ranksToUnlockNext: 5
+    ranksToUnlockNext: 3
   - nodes:
     - id: node2_path1adder
       nodeName: Keen Frost
@@ -45,7 +45,7 @@ MonoBehaviour:
       - statType: 75
         valuePerRank: 0.0015
       unlockId:
-    ranksToUnlockNext: 5
+    ranksToUnlockNext: 3
   - nodes:
     - id: node4_path2adder
       nodeName: Glacial Insight
@@ -94,7 +94,7 @@ MonoBehaviour:
       - statType: 66
         valuePerRank: 5
       unlockId:
-    ranksToUnlockNext: 5
+    ranksToUnlockNext: 3
   - nodes:
     - id: node8_path3adder
       nodeName: Beam Insight
