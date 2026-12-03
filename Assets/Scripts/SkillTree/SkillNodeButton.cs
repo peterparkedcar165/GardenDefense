@@ -352,7 +352,7 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
         // step has only its cost. the numbers bold, green when they're there and red when they aren't, and the node's name
         // bold in the node titles' gold (Tommy: "bold and color the number of points, and the name of the previous node").
         // the step before is counted in its levels, not the points they cost (Tommy, 2026-12-03: a 2 point node with one
-        // level needs "1 Level")
+        // level needs "1 level", lowercase like "1 point")
         bool canAfford = SkillTreeSession.DisplaySkillPoints(plantName) >= node.costPerRank;
         sb.AppendLine("[REQUIRED]:");
         sb.Append(PointsText(node.costPerRank, canAfford));
@@ -375,7 +375,7 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
 
     // a count of levels, the same way
     private static string LevelsText(int levels, bool there) =>
-        $"<b><color={(there ? "#5ED45E" : "#FF7A66")}>{levels} Level{(levels == 1 ? "" : "s")}</color></b>";
+        $"<b><color={(there ? "#5ED45E" : "#FF7A66")}>{levels} level{(levels == 1 ? "" : "s")}</color></b>";
 
     public void OnPointerEnter(PointerEventData eventData)
     {
