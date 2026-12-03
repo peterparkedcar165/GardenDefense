@@ -23,8 +23,8 @@ public class Waterlily : Shooter
 
     // Twin Bloom: 35% less attack damage, no on hit cut any more (Tommy, 2026-12-03: was 50% and 35% on hit)
     private const float ExtraTargetDamageMultiplier = 0.65f;
-    // Lingering Tide (Tommy, 2026-12-03: up by 0.5, was 0.2)
-    private const float BubbleDurationExtension = 0.7f;
+    // Lingering Tide (Tommy, 2026-12-03: 0.5, was 0.2)
+    private const float BubbleDurationExtension = 0.5f;
 
     private float SplashDamageRatio => WLData?.splashDamageRatio ?? 0.35f;
 
@@ -186,7 +186,7 @@ public class Waterlily : Shooter
 
         // skill tree node 10.2: any Water damage this Waterlily deals to an insect currently caught
         // in one of her own Bubble Prisons extends that bubble's remaining duration. the bubble's own
-        // Drowning Prison ticks (node 5.2) don't, or the bubble would keep itself going (proposal, 2026-12-03)
+        // Drowning Prison ticks (node 5.2) don't (Tommy, 2026-12-03)
         if (hit.elementalType == ElementalType.Water && SkillTreeManager.HasUnlock(this, ExtendBubbleDurationUnlock)
             && !BubblePrisonEffect.IsDrowningTick(hit.tags))
         {
