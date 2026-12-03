@@ -36,7 +36,9 @@ public abstract class SpawnManager : MonoBehaviour
             return null;
         }
 
-        Vector3 pos = entry.spawnPoint.position + (Vector3)new Vector2(Random.Range(-0.2f, 0.2f), Random.Range(-0.2f, 0.2f));
+        // right on the spawn point, the middle of its tile (Tommy, 2026-12-03; it was up to 0.2 off): insects spread out
+        // from there by their own random point at every waypoint (Insect.WaypointTarget)
+        Vector3 pos = entry.spawnPoint.position;
         GameObject go = Instantiate(insectPrefab, pos, Quaternion.identity);
 
         // build full path: lead-in waypoints (if any) + shared main path

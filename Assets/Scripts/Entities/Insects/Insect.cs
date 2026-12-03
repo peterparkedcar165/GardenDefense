@@ -350,7 +350,26 @@ public abstract class Insect : Entity, IAttackable
     private Transform aimPoint;
     public Transform visual;
     private Transform _shadow;
-    private Vector2 pathOffset;
+    // every waypoint is aimed at its own random point within this many units of its centre, on each axis, picked once
+    // per insect per waypoint (Tommy, 2026-12-03: -0.3 to 0.3), so insects don't all walk one line. it was one offset of
+    // up to 0.1 for the whole path
+    private const float WaypointLeeway = 0.3f;
+    private Vector2[] _waypointOffsets;
+    private Transform[] _waypointOffsetsFor;
+
+    // where this insect heads for at waypoint i: its centre plus this insect's own offset for it. a new path (a reroute,
+    // being dropped by a carrier) gets new offsets
+    protected Vector3 WaypointTarget(int i)
+    {
+        if (_waypointOffsetsFor != waypoints || _waypointOffsets == null || _waypointOffsets.Length != waypoints.Length)
+        {
+            _waypointOffsetsFor = waypoints;
+            _waypointOffsets = new Vector2[waypoints.Length];
+            for (int k = 0; k < waypoints.Length; k++)
+                _waypointOffsets[k] = new Vector2(Random.Range(-WaypointLeeway, WaypointLeeway), Random.Range(-WaypointLeeway, WaypointLeeway));
+        }
+        return waypoints[i].position + (Vector3)_waypointOffsets[i];
+    }
 
     // Base/Visual hit radii for projectiles (see Projectile.cs): Base is this insect's own ground
     // position (transform.position) - a projectile's Base must be within BaseHitboxRadius of it
@@ -466,7 +485,6 @@ public abstract class Insect : Entity, IAttackable
         _spriteRenderer = visual?.GetComponent<SpriteRenderer>();
         _prevPosition = transform.position;
         _spawnPosition = transform.position;   // captured at spawn (the SpawnPoint it came from)
-        pathOffset = new Vector2(Random.Range(-0.1f, 0.1f), Random.Range(-0.1f, 0.1f));
 
 
         CreateHealthWidget();
@@ -975,8 +993,7 @@ public abstract class Insect : Entity, IAttackable
             return;
         }
 
-        Transform waypoint = waypoints[currentWaypointIndex];
-        Vector3 targetPos = waypoint.position + new Vector3(pathOffset.x, pathOffset.y, 0);
+        Vector3 targetPos = WaypointTarget(currentWaypointIndex);
         Vector3 direction = (targetPos - transform.position).normalized;
 
         // clamp the step to the remaining distance instead of always adding the full step -
@@ -1060,7 +1077,7 @@ public abstract class Insect : Entity, IAttackable
         return aimPoint != null ? aimPoint.position : transform.position;
     }
 
-    // the point this far ahead of the insect along the way it walks: its own lane offset, round any
+    // the point this far ahead of the insect along the way it walks: its own waypoint offsets, round any
     // corners, stopping at the end of the path. for things dropped right in its way, like Acorn
     // Knight's thrown shield
     public Vector3 PointAheadOnPath(float distance)
@@ -1070,7 +1087,7 @@ public abstract class Insect : Entity, IAttackable
         for (int i = currentWaypointIndex; i < waypoints.Length && distance > 0f; i++)
         {
             if (waypoints[i] == null) break;
-            Vector3 next = waypoints[i].position + new Vector3(pathOffset.x, pathOffset.y, 0f);
+            Vector3 next = WaypointTarget(i);
             next.z = pos.z;
             float segment = Vector3.Distance(pos, next);
             if (segment >= distance) return pos + (next - pos).normalized * distance;
@@ -1350,7 +1367,7 @@ public abstract class Insect : Entity, IAttackable
         {
             Transform wp = waypoints[currentWaypointIndex - 1];
             if (wp == null) return;
-            targetPos = wp.position + new Vector3(pathOffset.x, pathOffset.y, 0);
+            targetPos = WaypointTarget(currentWaypointIndex - 1);
         }
         else
         {
@@ -1375,7 +1392,7 @@ public abstract class Insect : Entity, IAttackable
         {
             Transform wp = waypoints[currentWaypointIndex - 1];
             if (wp == null) return;
-            targetPos = wp.position + new Vector3(pathOffset.x, pathOffset.y, 0);
+            targetPos = WaypointTarget(currentWaypointIndex - 1);
         }
         else
         {
@@ -1412,7 +1429,7 @@ public abstract class Insect : Entity, IAttackable
 
         Transform wp = waypoints[currentWaypointIndex];
         if (wp == null) return;
-        Vector3 targetPos = wp.position + new Vector3(pathOffset.x, pathOffset.y, 0);
+        Vector3 targetPos = WaypointTarget(currentWaypointIndex);
         Vector3 dir = (targetPos - transform.position).normalized;
         transform.position += dir * GetMoveSpeed() * Time.deltaTime;
 
@@ -1447,8 +1464,7 @@ public abstract class Insect : Entity, IAttackable
         if (currentWaypointIndex >= waypoints.Length)
         return Vector3.zero;
 
-        Transform target = waypoints[currentWaypointIndex];
-        Vector3 targetPos = target.position + new Vector3(pathOffset.x, pathOffset.y, 0);
+        Vector3 targetPos = WaypointTarget(currentWaypointIndex);
         Vector3 direction = (targetPos - transform.position).normalized;
         return direction * movementSpeed;
     }

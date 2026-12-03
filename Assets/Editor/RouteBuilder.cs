@@ -11,8 +11,8 @@ using UnityEngine.Tilemaps;
 // ends is the exit (every other one is an entrance), and it walks the road from the exit back to each entrance:
 // straight on through crossings, splitting at T junctions. Build route then sets, with undo:
 //   the main path (PathManager's waypoints): from where the last lanes merge (with one entrance, from the
-//     entrance) to a cell past the exit, one waypoint per turn
-//   one spawn entry per entrance (the SpawnManager's spawnEntries): its spawn point a cell outside the map and
+//     entrance) to two cells past the exit, one waypoint per turn
+//   one spawn entry per entrance (the SpawnManager's spawnEntries): its spawn point two cells outside the map and
 //     its lead in waypoints, one per turn, up to the main path
 //   one wave start arrow per entrance (StartingPoint), on the road's edge cell, pointing into the map
 //   and, ticked, the off map walls (the Obstacle object's boxes), rebuilt round the map with a one cell gap
@@ -274,12 +274,15 @@ public class RouteBuilder : EditorWindow
         if (plan.entrances.Count > 1) shared = Mathf.Max(1, shared);
 
         var mainCells = lanesFromExit[0].Take(shared).Reverse().ToList();
+        // the finish two cells past the exit, the spawn points two cells outside (Tommy, 2026-12-03: one further than
+        // before); both outside cells are listed so the straight run out makes no extra waypoint
         mainCells.Add(plan.exit.cell + plan.exit.outward);
+        mainCells.Add(plan.exit.cell + plan.exit.outward * 2);
         plan.main.AddRange(Turns(mainCells, true));
 
         foreach (var (walk, end) in lanesFromExit.Zip(plan.entrances, (w, e) => (w, e)))
         {
-            var cells = new List<Vector2Int> { end.cell + end.outward };
+            var cells = new List<Vector2Int> { end.cell + end.outward * 2, end.cell + end.outward };
             cells.AddRange(walk.Skip(shared).Reverse());
             cells.Add(mainCells[0]);
             var lane = Turns(cells, false);
