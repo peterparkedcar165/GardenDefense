@@ -14,6 +14,19 @@ public static class GameOverScreen
         return VictoryScreen.Show(result);
     }
 
+    // the grey comes in over GreySeconds of real time (Tommy, 2026-12-03: it popped in; make it smooth), and goes with the
+    // rest of the screen while Show Map is held (FadeGrey, driven by the screen's Update)
+    private const float GreySeconds = 1f;
+    private static Volume grey;
+    private static float greyIn;
+
+    public static void FadeGrey(float seconds, float share)
+    {
+        if (grey == null) return;
+        greyIn = Mathf.MoveTowards(greyIn, 1f, seconds / GreySeconds);
+        grey.weight = greyIn * share;
+    }
+
     // the level behind at 60% grey: the camera's post processing on, with a saturation volume (the overlay canvas is drawn
     // after it, so the screen keeps its colours)
     private static void GreyOutLevel()
@@ -30,5 +43,9 @@ public static class GameOverScreen
         ColorAdjustments adjust = profile.Add<ColorAdjustments>(true);
         adjust.saturation.Override(-60f);
         volume.profile = profile;
+        // from nothing, faded in by FadeGrey
+        volume.weight = 0f;
+        grey = volume;
+        greyIn = 0f;
     }
 }

@@ -196,6 +196,17 @@ public class VictoryScreen : MonoBehaviour
     private readonly List<(Image image, float delay)> sparkles = new List<(Image, float)>();
     private readonly List<CanvasGroup> buttons = new List<CanvasGroup>();
     private float start;
+    // Show Map (Tommy, 2026-12-03): once the screen has played through, hovering it fades everything else out (the
+    // backdrop too, and the level's grey on a loss) so the map shows as it was, and leaving it brings the screen back, as
+    // Show Map does on the loadout screen. faded: every part of the screen but that button, in one group
+    private const float MapFadeTime = 250f;
+    private float mapShare = 1f, mapTarget = 1f, lastReal;
+    private RectTransform faded, mapButton;
+    private CanvasGroup fadedGroup;
+    // the backdrop fades in as the screen opens (Tommy, 2026-12-03: smooth), over this many real ms
+    private const float OverlayFadeIn = 500f;
+    private Image overlay;
+    private float overlayAlpha;
     private float fillAt, firstAt, firstDone, wisdomAt, wisdomDone, growthAt, unlocksAt, buttonsAt, end;
     private bool leaving;
     private KitBar progressBar;
@@ -226,7 +237,8 @@ public class VictoryScreen : MonoBehaviour
 
         // the level behind, darkened green (red when lost); it catches clicks, so none reach the level
         Color dim = result.lost ? new Color(34f / 255f, 6f / 255f, 6f / 255f, 0.74f) : new Color(8f / 255f, 16f / 255f, 10f / 255f, 0.66f);
-        Image overlay = Img(root, "Overlay", null, dim);
+        overlay = Img(root, "Overlay", null, dim);
+        overlayAlpha = dim.a;
         Stretch(overlay.rectTransform);
         overlay.raycastTarget = true;
         overlay.transform.SetAsFirstSibling();
@@ -321,6 +333,7 @@ public class VictoryScreen : MonoBehaviour
         if (result.lost) BuildProgress(content, contentWidth);
         else if (result.HasUnlocks) BuildUnlocks(content, contentWidth);
         BuildButtons(buttonsY);
+        GroupForMap();
         Update();
     }
 
@@ -475,7 +488,9 @@ public class VictoryScreen : MonoBehaviour
         if (lost) list.Add(("Restart", GreenFace, Hex("#1D3D12"), () => Leave(() => GameManager.instance?.RestartLevelFaded())));
         else if (next) list.Add(("Next Level", BlueFace, Hex("#12305A"), () => Leave(() => GameManager.instance?.StartLevel(level + 1))));
 
-        float total = list.Count * ButtonWidth + (list.Count - 1) * 30f;
+        // Show Map last in the row (below)
+        int count = list.Count + 1;
+        float total = count * ButtonWidth + (count - 1) * 30f;
         float x = 960f - total / 2f + ButtonWidth / 2f;
         RectTransform first = null;
         for (int i = 0; i < list.Count; i++)
@@ -488,6 +503,20 @@ public class VictoryScreen : MonoBehaviour
             pops.Add(new Popped { rect = holder, group = group, rest = holder.anchoredPosition, at = buttonsAt + i * 200f });
             if (i == 0) first = holder;
         }
+
+        // Show Map, a hover only plank in wood (Claude's colour, proposal: Next Level is the blue), live once the screen has
+        // played through like the others
+        int m = list.Count;
+        mapButton = NewRect("Show Map", screen);
+        Centred(mapButton, x + m * (ButtonWidth + 30f), y, ButtonWidth, ButtonHeight);
+        PlankButton map = Button(mapButton, "Show Map", Hex("#A86E45"), Hex("#3C2518"), ButtonWidth / 2f, 0f, null);
+        map.Pressable = false;
+        UIHoverRelay hover = map.gameObject.AddComponent<UIHoverRelay>();
+        hover.onEnter = () => { if (!leaving && Now >= end) mapTarget = 0f; };
+        hover.onExit = () => mapTarget = 1f;
+        CanvasGroup mapGroup = mapButton.gameObject.AddComponent<CanvasGroup>();
+        buttons.Add(mapGroup);
+        pops.Add(new Popped { rect = mapButton, group = mapGroup, rest = mapButton.anchoredPosition, at = buttonsAt + m * 200f });
 
         // Plant Growth's NEW when a plant earned a growth point: the Discoveries tabs' badge, 14 out and 18 up from its
         // top right corner
@@ -502,6 +531,22 @@ public class VictoryScreen : MonoBehaviour
             CanvasGroup group = badge.gameObject.AddComponent<CanvasGroup>();
             pops.Add(new Popped { rect = badge, group = group, rest = badge.anchoredPosition, at = buttonsAt + 650f });
         }
+    }
+
+    // every part of the screen but Show Map moved into one stretched group (same size and place, so nothing moves), which
+    // the map fade turns down
+    private void GroupForMap()
+    {
+        faded = NewRect("Faded", screen);
+        faded.anchorMin = Vector2.zero;
+        faded.anchorMax = Vector2.one;
+        faded.offsetMin = faded.offsetMax = Vector2.zero;
+        fadedGroup = faded.gameObject.AddComponent<CanvasGroup>();
+        List<Transform> parts = new List<Transform>();
+        foreach (Transform child in screen)
+            if (child != faded && child != mapButton) parts.Add(child);
+        foreach (Transform part in parts) part.SetParent(faded, true);
+        faded.SetAsFirstSibling();
     }
 
     private void Leave(System.Action go)
@@ -641,6 +686,24 @@ public class VictoryScreen : MonoBehaviour
 
     private void Update()
     {
+        // the backdrop's fade in, and Show Map's fade out and back, on real time
+        float realNow = Real;
+        float realStep = Mathf.Max(0f, realNow - lastReal);
+        lastReal = realNow;
+        mapShare = Mathf.MoveTowards(mapShare, mapTarget, realStep / MapFadeTime);
+        if (fadedGroup != null)
+        {
+            fadedGroup.alpha = mapShare;
+            fadedGroup.interactable = fadedGroup.blocksRaycasts = mapShare >= 1f;
+        }
+        if (overlay != null)
+        {
+            Color dim = overlay.color;
+            dim.a = overlayAlpha * EaseOut(realNow / OverlayFadeIn) * mapShare;
+            overlay.color = dim;
+        }
+        if (result.lost) GameOverScreen.FadeGrey(realStep / 1000f, mapShare);
+
         float t = Now;
         foreach (Column c in columns) UpdateColumn(c, t);
         foreach (Popped p in pops) Pop(p.rect, p.group, p.rest, t - p.at);
