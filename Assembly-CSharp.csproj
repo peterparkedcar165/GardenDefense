@@ -316,6 +316,7 @@
     <Compile Include="Assets\Scripts\GridManagers\UnderwaterGridManager.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\HarvestmanData.cs" />
     <Compile Include="Assets\Scripts\Tutorial\TutorialPopupUI.cs" />
+    <Compile Include="Assets\Scripts\Environment\SunRayStyle.cs" />
     <Compile Include="Assets\Scripts\Mulch\ThornsMulchEffect.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\CleanGardenFertilizerEffect.cs" />
     <Compile Include="Assets\Scripts\Environment\PathTile.cs" />
@@ -335,6 +336,7 @@
     <Compile Include="Assets\Scripts\Entities\Plants\GhostFungus.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\CounteringStanceEffect.cs" />
     <Compile Include="Assets\Scripts\SkillTree\SkillTreeBonus.cs" />
+    <Compile Include="Assets\Scripts\Environment\SunRays.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\IShooterInsect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Zinnia.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\SunMarkEffect.cs" />
@@ -659,6 +661,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile-2-Pass.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />
+    <None Include="Assets\Shaders\SunRays.shader" />
     <None Include="Assets\Shaders\SpriteSilhouette.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
     <None Include="Assets\Shaders\ScreenBrightness.shader" />
