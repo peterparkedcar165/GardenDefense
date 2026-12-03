@@ -16,12 +16,12 @@ MonoBehaviour:
   - nodes:
     - id: node1_attackrange
       nodeName: Frost Reach
-      description: Increase <color=green><b>Attack Range</b></color> by <color=green><b>0.15</b></color> per level.
+      description: Increase <color=green><b>Attack Range</b></color> by <color=green><b>0.1</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
       - statType: 68
-        valuePerRank: 0.15
+        valuePerRank: 0.1
       unlockId:
     ranksToUnlockNext: 3
   - nodes:

@@ -16,12 +16,12 @@ MonoBehaviour:
   - nodes:
     - id: node1_attackspeed
       nodeName: Warming Rays
-      description: Increase <color=green><b>Attack Speed</b></color> by <color=green><b>0.06</b></color> per level.
+      description: Increase <color=green><b>Attack Speed</b></color> by <color=green><b>0.03</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
       - statType: 61
-        valuePerRank: 0.06
+        valuePerRank: 0.03
       unlockId:
     ranksToUnlockNext: 3
   - nodes:
