@@ -509,7 +509,9 @@ public class VictoryScreen : MonoBehaviour
         int m = list.Count;
         mapButton = NewRect("Show Map", screen);
         Centred(mapButton, x + m * (ButtonWidth + 30f), y, ButtonWidth, ButtonHeight);
-        PlankButton map = Button(mapButton, "Show Map", Hex("#A86E45"), Hex("#3C2518"), ButtonWidth / 2f, 0f, null);
+        // an empty click, not null: without one the kit makes a title plank, which has no Button and doesn't catch the
+        // pointer, so the hover never came (Tommy, 2026-12-03: "the showmap button doesn't seem to be working")
+        PlankButton map = Button(mapButton, "Show Map", Hex("#A86E45"), Hex("#3C2518"), ButtonWidth / 2f, 0f, () => { });
         map.Pressable = false;
         UIHoverRelay hover = map.gameObject.AddComponent<UIHoverRelay>();
         hover.onEnter = () => { if (!leaving && Now >= end) mapTarget = 0f; };
