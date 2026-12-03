@@ -35,12 +35,25 @@ public class WeatherManager : MonoBehaviour
     public float LightLerpSpeed => colorLerpSpeed;
     [Tooltip("seconds for a weather's ambience to fade fully in or out")]
     [SerializeField] private float ambienceFadeDuration = 3f;
+    [Tooltip("seconds for a weather's particles (rain, snow, sandstorm) to build up when it starts and die down when it stops")]
+    [SerializeField] private float particleFadeDuration = 3f;
 
     private Color _baseLightColor = Color.white;
     private float _baseLightIntensity = 1f;
     private Color _targetLightColor = Color.white;
     private float _targetLightIntensity = 1f;
-    private readonly Dictionary<WeatherType, GameObject> _particleInstances = new();
+    // a weather's particles easing in and out (Tommy, 2026-12-03: smooth like the sun rays; they popped on and off):
+    // every system in its prefab (the rain's drops and splashes) emits at its own rate times level, level moving to 1
+    // while the weather is on and to 0 once it's off, over particleFadeDuration; at 0 they stop emitting, and the
+    // effect is switched off once its last drops or flakes are gone. made the first time the weather comes, kept after
+    private class ParticleFade
+    {
+        public GameObject instance;
+        public ParticleSystem[] systems;
+        public float[] rates;
+        public float level, target;
+    }
+    private readonly Dictionary<WeatherType, ParticleFade> _particleFades = new();
 
     private class AmbienceVoice
     {
@@ -112,11 +125,16 @@ public class WeatherManager : MonoBehaviour
         }
         RefreshVisuals();
 
-        // snap to the starting weather's look instead of easing in from the base light
+        // snap to the starting weather's look instead of easing in from the base light, its particles already full
         if (sceneLight != null)
         {
             sceneLight.color = _targetLightColor;
             sceneLight.intensity = _targetLightIntensity;
+        }
+        foreach (ParticleFade fade in _particleFades.Values)
+        {
+            fade.level = fade.target;
+            SetLevel(fade);
         }
     }
 
@@ -135,6 +153,44 @@ public class WeatherManager : MonoBehaviour
                 sceneLight.intensity = Mathf.Lerp(sceneLight.intensity, _targetLightIntensity, t);
         }
         UpdateAmbienceFades(dt);
+        UpdateParticleFades(dt);
+    }
+
+    private void UpdateParticleFades(float dt)
+    {
+        foreach (ParticleFade fade in _particleFades.Values)
+        {
+            if (fade.instance == null) continue;
+            if (fade.level != fade.target)
+            {
+                fade.level = Mathf.MoveTowards(fade.level, fade.target, dt / Mathf.Max(0.01f, particleFadeDuration));
+                SetLevel(fade);
+                if (fade.level <= 0f)
+                    foreach (ParticleSystem system in fade.systems)
+                        if (system != null) system.Stop(false, ParticleSystemStopBehavior.StopEmitting);
+            }
+            // off, and its last drops have landed: switched off until the weather comes back
+            else if (fade.target <= 0f && fade.instance.activeSelf && !AnyAlive(fade))
+                fade.instance.SetActive(false);
+        }
+    }
+
+    // every system emitting at its own rate times the fade's level
+    private static void SetLevel(ParticleFade fade)
+    {
+        for (int i = 0; i < fade.systems.Length; i++)
+        {
+            if (fade.systems[i] == null) continue;
+            var emission = fade.systems[i].emission;
+            emission.rateOverTimeMultiplier = fade.rates[i] * fade.level;
+        }
+    }
+
+    private static bool AnyAlive(ParticleFade fade)
+    {
+        foreach (ParticleSystem system in fade.systems)
+            if (system != null && system.IsAlive(false)) return true;
+        return false;
     }
 
     private void UpdateAmbienceFades(float dt)
@@ -207,9 +263,8 @@ public class WeatherManager : MonoBehaviour
     }
 
     // recomputes the target scene light color/intensity (eased toward in Update, not snapped),
-    // enables/disables each weather's particle prefab (instantiated lazily, the first time it's
-    // actually needed, then just toggled from then on), and starts/stops each weather's ambience
-    // crossfade - see WeatherVisualLibrary
+    // eases each weather's particles in or out (made the first time the weather comes, see
+    // ParticleFade), and starts/stops each weather's ambience crossfade - see WeatherVisualLibrary
     private void RefreshVisuals()
     {
         // sunny on a night or cave level: daylight goes underneath the sunny tint instead of the
@@ -239,11 +294,11 @@ public class WeatherManager : MonoBehaviour
 
             if (entry.particlePrefab != null)
             {
-                if (!_particleInstances.TryGetValue(entry.weather, out GameObject instance))
+                if (!_particleFades.TryGetValue(entry.weather, out ParticleFade fade))
                 {
                     if (shouldBeActive)
                     {
-                        instance = Instantiate(entry.particlePrefab, transform);
+                        GameObject instance = Instantiate(entry.particlePrefab, transform);
                         if (entry.nightMaterial != null && IsNightScene())
                         {
                             Renderer renderer = instance.GetComponent<Renderer>();
@@ -251,12 +306,24 @@ public class WeatherManager : MonoBehaviour
                         }
                         if (entry.nightDimming > 0f && IsNightScene())
                             DimParticles(instance, 1f - entry.nightDimming);
-                        _particleInstances[entry.weather] = instance;
+                        // born at nothing and built up (UpdateParticleFades), in this frame, before it emits
+                        ParticleSystem[] systems = instance.GetComponentsInChildren<ParticleSystem>(true);
+                        fade = new ParticleFade { instance = instance, systems = systems, rates = new float[systems.Length] };
+                        for (int i = 0; i < systems.Length; i++) fade.rates[i] = systems[i].emission.rateOverTimeMultiplier;
+                        SetLevel(fade);
+                        _particleFades[entry.weather] = fade;
                     }
                 }
-                else
+                if (fade != null && fade.instance != null)
                 {
-                    instance.SetActive(shouldBeActive);
+                    fade.target = shouldBeActive ? 1f : 0f;
+                    // back on, from wherever its fade was: switched on and emitting again
+                    if (shouldBeActive)
+                    {
+                        if (!fade.instance.activeSelf) fade.instance.SetActive(true);
+                        foreach (ParticleSystem system in fade.systems)
+                            if (system != null && !system.isEmitting) system.Play(false);
+                    }
                 }
             }
 
