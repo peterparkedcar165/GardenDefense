@@ -178,12 +178,14 @@ public class ProceduralLevel : SpawnManager
             yield break;
         }
         Plant.BankAllExpForLevelEnd();
-        // level actually won: exp becomes persistent here, with its Garden Health and Wisdom Leaf bonuses, and the Victory
+        // level actually won: exp becomes persistent here, with its Garden Health, First Clear and Wisdom Leaf bonuses, and the Victory
         // screen shows it (Tommy, 2026-11-29, GD - End Screens Prompt). each plant's level before is read once the exp is
         // in and before CompleteLevel turns it into level ups
         GameManager gm = GameManager.instance;
-        List<Plant.ExpGain> gains = Plant.CommitPendingExpToSave(gm.GardenHealthExpShare);
+        bool firstClear = SaveManager.instance != null && SaveManager.instance.IsFirstClear(config.levelNumber);
+        List<Plant.ExpGain> gains = Plant.CommitPendingExpToSave(gm.GardenHealthExpShare, firstClear);
         VictoryScreen.Result result = VictoryScreen.Collect(config.levelNumber, gains);
+        result.firstClear = firstClear;
         SaveManager.LevelCompletion done = SaveManager.instance.CompleteLevel(config.levelNumber);
         result.Unlocked(done);
         Debug.Log("level " + config.levelNumber + " completed");

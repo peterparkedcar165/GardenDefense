@@ -1565,8 +1565,9 @@ public abstract class Plant : Entity, IAttackable
     }
 
     // one plant type's exp for a won level (Tommy, 2026-11-29, GD - End Screens Prompt): what it earned (base), the Garden
-    // Health bonus (base x the garden's share: +100% at 200 or more, none from 100, -50% under 100) and the Wisdom Leaf
-    // bonus (base x every wisdom leaf on its living plants, added together). the Victory screen shows each part
+    // Health bonus (base x the garden's share: +100% at 200 or more, none from 100, -50% under 100), the First Clear bonus
+    // (base x FirstClearExpShare the first time the level is won) and the Wisdom Leaf bonus (base x every wisdom leaf on
+    // its living plants, added together). the Victory screen shows each part
     public class ExpGain
     {
         public string plantName;
@@ -1574,14 +1575,19 @@ public abstract class Plant : Entity, IAttackable
         public int healthBonus;
         public int wisdomBonus;
         public float wisdomShare;
-        public int Total => Mathf.Max(0, baseExp + healthBonus + wisdomBonus);
+        public int firstClearBonus;
+        public int Total => Mathf.Max(0, baseExp + healthBonus + firstClearBonus + wisdomBonus);
     }
+
+    // the first time a level is won its plants' exp gets this share of it on top (Tommy, 2026-12-03: "+100% First Clear",
+    // so farming exp is still possible, but less encouraged)
+    public const float FirstClearExpShare = 1f;
 
     // exp only ever becomes real (persistent) here, at a level's end (see ProceduralLevel.RunWaves and LoseLevel). the
     // bonuses are worked out once here, at level end, since exp is a whole number and a small percent per kill would
     // round away
-    public static List<ExpGain> CommitPendingExpToSave(float gardenHealthShare) =>
-        CommitPending(baseExp => Mathf.RoundToInt(baseExp * gardenHealthShare), true, "Level complete", "garden health");
+    public static List<ExpGain> CommitPendingExpToSave(float gardenHealthShare, bool firstClear) =>
+        CommitPending(baseExp => Mathf.RoundToInt(baseExp * gardenHealthShare), firstClear, true, "Level complete", "garden health");
 
     // a lost level's plants keep this share of the exp they earned (Tommy, 2026-11-29)
     public const float LossExpKept = 0.25f;
@@ -1590,9 +1596,9 @@ public abstract class Plant : Entity, IAttackable
     // win's Garden Health bonus goes), and the Wisdom Leaf bonus still counts on all they earned. save false (a test
     // level) works it out without saving
     public static List<ExpGain> CommitLostLevelExp(bool save) =>
-        CommitPending(baseExp => Mathf.RoundToInt(baseExp * LossExpKept) - baseExp, save, "Level lost", "defeat");
+        CommitPending(baseExp => Mathf.RoundToInt(baseExp * LossExpKept) - baseExp, false, save, "Level lost", "defeat");
 
-    private static List<ExpGain> CommitPending(System.Func<int, int> firstBonus, bool save, string what, string bonusName)
+    private static List<ExpGain> CommitPending(System.Func<int, int> firstBonus, bool firstClear, bool save, string what, string bonusName)
     {
         Debug.Log($"[Exp] {what} - total exp gained per plant this level ({pendingLevelExp.Count} plant type(s)):");
         List<ExpGain> gains = new List<ExpGain>();
@@ -1605,10 +1611,11 @@ public abstract class Plant : Entity, IAttackable
                 baseExp = kvp.Value,
                 healthBonus = firstBonus(kvp.Value),
                 wisdomBonus = Mathf.RoundToInt(kvp.Value * wisdom),
+                firstClearBonus = firstClear ? Mathf.RoundToInt(kvp.Value * FirstClearExpShare) : 0,
                 wisdomShare = wisdom,
             };
             gains.Add(gain);
-            Debug.Log($"[Exp]   {kvp.Key}: {gain.baseExp} exp, {bonusName} {gain.healthBonus:+0;-0;0}, wisdom leaf {gain.wisdomBonus:+0;-0;0} = {gain.Total}");
+            Debug.Log($"[Exp]   {kvp.Key}: {gain.baseExp} exp, {bonusName} {gain.healthBonus:+0;-0;0}, first clear {gain.firstClearBonus:+0;-0;0}, wisdom leaf {gain.wisdomBonus:+0;-0;0} = {gain.Total}");
         }
 
         if (save && SaveManager.instance != null)

@@ -7,7 +7,8 @@ using static EndScreenKit;
 
 // the Victory screen (Tommy, 2026-11-29, GD - End Screens Prompt), over the won level with time stopped: the title with
 // its sparkles, the Garden Health chip, the panel with every loadout plant's card, level, exp bar and exp (its base, then
-// the Garden Health bonus, the bar filling, then the Wisdom Leaf bonus, all plants at once), what the win unlocked, and
+// the Garden Health bonus, the bar filling, then the First Clear bonus on a level's first win and the Wisdom Leaf bonus,
+// each topping the bar up, all plants at once), what the win unlocked, and
 // the Plant Growth, Main Menu and Next Level buttons. it always plays in full, a click skips nothing (Tommy, 2026-11-29);
 // the buttons work once all three are shown. times are in ms after it opens, on real time.
 // lost (Tommy, 2026-11-29): the Game Over screen is this screen with a red title, the Defeat cut (-75%) where the Garden
@@ -23,6 +24,7 @@ public class VictoryScreen : MonoBehaviour
         public int healthBonus;
         public int wisdomBonus;
         public float wisdomShare;
+        public int firstClearBonus;
         public int oldLevel = 1;
         public int oldExp;
     }
@@ -33,6 +35,8 @@ public class VictoryScreen : MonoBehaviour
         public int health;
         public int maxHealth;
         public float healthShare;
+        // the level's first win: its First Clear bonus shows (ProceduralLevel sets it)
+        public bool firstClear;
         public readonly List<PlantResult> plants = new List<PlantResult>();
         public PlantData newPlant;
         public bool slotOpened;
@@ -92,6 +96,7 @@ public class VictoryScreen : MonoBehaviour
                 p.healthBonus = g.healthBonus;
                 p.wisdomBonus = g.wisdomBonus;
                 p.wisdomShare = g.wisdomShare;
+                p.firstClearBonus = g.firstClearBonus;
                 total = g.Total;
             }
             if (save != null)
@@ -153,7 +158,10 @@ public class VictoryScreen : MonoBehaviour
         // was to where base and Garden Health take it, which is fillLevel and fillExp
         public float fillFrom, fillTo;
         public int fillLevel, fillExp;
-        // the Wisdom Leaf bonus on the bar the same way, from where the fill left it
+        // the First Clear bonus on the bar the same way, from where the fill left it (where the fill left it when there's none)
+        public float firstTime, firstTo;
+        public int firstLevel, firstExp;
+        // the Wisdom Leaf bonus on the bar the same way, from where the First Clear bonus left it
         public float wisdomTo;
         public int wisdomLevel, wisdomExp;
         public readonly List<float> levelUps = new List<float>();
@@ -162,6 +170,7 @@ public class VictoryScreen : MonoBehaviour
         public TextMeshProUGUI levelText;
         public KitBar bar;
         public Popup health;
+        public Popup firstClear;
         public Popup wisdom;
         public RectTransform levelUp;
         public CanvasGroup levelUpGroup;
@@ -187,7 +196,7 @@ public class VictoryScreen : MonoBehaviour
     private readonly List<(Image image, float delay)> sparkles = new List<(Image, float)>();
     private readonly List<CanvasGroup> buttons = new List<CanvasGroup>();
     private float start;
-    private float fillAt, wisdomAt, wisdomDone, growthAt, unlocksAt, buttonsAt, end;
+    private float fillAt, firstAt, firstDone, wisdomAt, wisdomDone, growthAt, unlocksAt, buttonsAt, end;
     private bool leaving;
     private KitBar progressBar;
 
@@ -279,7 +288,16 @@ public class VictoryScreen : MonoBehaviour
         float longestFill = FillPace * 1400f;
         foreach (Column c in columns) longestFill = Mathf.Max(longestFill, c.fillTime);
         fillAt = HealthAt + FillAfter;
-        wisdomAt = HealthAt + WisdomAfterFill + longestFill;
+        float afterFill = HealthAt + WisdomAfterFill + longestFill;
+        // the First Clear popup comes 100 after the longest fill, its top ups like the Wisdom Leaf's, and the Wisdom Leaf
+        // popup 100 after the longest of them (Tommy, 2026-12-03: "let it show before the wisdom leaf"); on a level won
+        // before, the Wisdom Leaf comes where it always did
+        firstAt = afterFill;
+        float longestFirst = CountLength;
+        foreach (Column c in columns)
+            if (c.firstClear != null && c.firstTo > c.fillTo) longestFirst = Mathf.Max(longestFirst, c.firstTime);
+        firstDone = result.firstClear ? firstAt + CountIn + longestFirst : fillAt + longestFill;
+        wisdomAt = result.firstClear ? firstDone + 100f : afterFill;
         // the Wisdom Leaf top ups start as its bonus lands in the total, and the steps after wait for the longest; with
         // none moving, for the bonus's count in. with no Wisdom Leaf on any plant there is nothing to wait for, and the
         // steps after go from the end of the longest fill (Tommy, 2026-11-30: "if there is no wisdom leaf, don't pause";
@@ -290,9 +308,9 @@ public class VictoryScreen : MonoBehaviour
         {
             if (c.wisdom == null) continue;
             anyWisdom = true;
-            if (c.wisdomTo > c.fillTo) longestWisdom = Mathf.Max(longestWisdom, c.wisdomTime);
+            if (c.wisdomTo > c.firstTo) longestWisdom = Mathf.Max(longestWisdom, c.wisdomTime);
         }
-        wisdomDone = anyWisdom ? wisdomAt + CountIn + longestWisdom : fillAt + longestFill;
+        wisdomDone = anyWisdom ? wisdomAt + CountIn + longestWisdom : firstDone;
         growthAt = wisdomDone + GrowthAfter;
         unlocksAt = wisdomDone + UnlocksAfter;
         buttonsAt = result.lost ? unlocksAt + ButtonsAfterProgress
@@ -345,8 +363,11 @@ public class VictoryScreen : MonoBehaviour
         Advance(r.oldLevel, r.oldExp, c.firstGain, out c.fillLevel, out c.fillExp);
         c.fillFrom = Progress(r.oldLevel, r.oldExp);
         c.fillTo = Progress(c.fillLevel, c.fillExp);
+        c.firstTime = FillTime(Mathf.Max(0, r.firstClearBonus));
+        Advance(c.fillLevel, c.fillExp, Mathf.Max(0, r.firstClearBonus), out c.firstLevel, out c.firstExp);
+        c.firstTo = Progress(c.firstLevel, c.firstExp);
         c.wisdomTime = FillTime(Mathf.Max(0, r.wisdomBonus));
-        Advance(c.fillLevel, c.fillExp, Mathf.Max(0, r.wisdomBonus), out c.wisdomLevel, out c.wisdomExp);
+        Advance(c.firstLevel, c.firstExp, Mathf.Max(0, r.wisdomBonus), out c.wisdomLevel, out c.wisdomExp);
         c.wisdomTo = Progress(c.wisdomLevel, c.wisdomExp);
 
         RectTransform card = PlantCard(column, r.data);
@@ -364,10 +385,12 @@ public class VictoryScreen : MonoBehaviour
 
         string share = (r.healthBonus >= 0 && result.healthShare >= 0f ? "+" : "") + Mathf.RoundToInt(result.healthShare * 100f) + "%";
         c.health = BuildPopup(column, col, r.healthBonus, "(" + share + (result.lost ? " Defeat)" : " Garden Health)"), tight);
+        if (result.firstClear)
+            c.firstClear = BuildPopup(column, col, r.firstClearBonus, "(+" + Mathf.RoundToInt(Plant.FirstClearExpShare * 100f) + "% First Clear)", tight);
         if (r.wisdomShare > 0f)
             c.wisdom = BuildPopup(column, col, r.wisdomBonus, "(+" + Mathf.RoundToInt(r.wisdomShare * 100f) + "% Wisdom Leaf)", tight);
 
-        Advance(r.oldLevel, r.oldExp, c.firstGain + r.wisdomBonus, out int finalLevel, out _);
+        Advance(r.oldLevel, r.oldExp, c.firstGain + r.firstClearBonus + r.wisdomBonus, out int finalLevel, out _);
         c.levelsGained = finalLevel - r.oldLevel;
         if (c.levelsGained > 0)
         {
@@ -608,11 +631,12 @@ public class VictoryScreen : MonoBehaviour
             into.Add(start + InverseCruise((k - from) / (to - from)) * length);
     }
 
-    // when the bar crosses each level: in the fill, then in the Wisdom Leaf top up
+    // when the bar crosses each level: in the fill, then in the First Clear and the Wisdom Leaf top ups
     private void LevelUpTimes(Column c)
     {
         SpinLevelUps(c.levelUps, c.fillFrom, c.fillTo, fillAt, c.fillTime);
-        if (c.wisdom != null) SpinLevelUps(c.levelUps, c.fillTo, c.wisdomTo, wisdomAt + CountIn, c.wisdomTime);
+        if (c.firstClear != null) SpinLevelUps(c.levelUps, c.fillTo, c.firstTo, firstAt + CountIn, c.firstTime);
+        if (c.wisdom != null) SpinLevelUps(c.levelUps, c.firstTo, c.wisdomTo, wisdomAt + CountIn, c.wisdomTime);
     }
 
     private void Update()
@@ -646,28 +670,33 @@ public class VictoryScreen : MonoBehaviour
     private void UpdateColumn(Column c, float t)
     {
         PlantResult r = c.r;
-        float healthIn = HealthAt + CountIn, wisdomIn = wisdomAt + CountIn;
+        float healthIn = HealthAt + CountIn, firstIn = firstAt + CountIn, wisdomIn = wisdomAt + CountIn;
 
         // the total: the base counting up, then each bonus counting in as its popup lands
         float total = r.baseExp * EaseOut((t - BaseStart) / BaseLength)
             + r.healthBonus * EaseOut((t - healthIn) / CountLength)
+            + (c.firstClear != null ? r.firstClearBonus * EaseOut((t - firstIn) / CountLength) : 0f)
             + (c.wisdom != null ? r.wisdomBonus * EaseOut((t - wisdomIn) / CountLength) : 0f);
         SetText(c.total, "+" + Mathf.Max(0, Mathf.RoundToInt(total)) + " EXP");
         bool penalty = r.healthBonus < 0 && t >= healthIn && t < healthIn + 500f;
         c.total.color = penalty ? Penalty : ExpGreen;
-        float swell = Mathf.Max(Swell(t - healthIn), c.wisdom != null ? Swell(t - wisdomIn) : 0f);
+        float swell = Mathf.Max(Swell(t - healthIn), c.firstClear != null ? Swell(t - firstIn) : 0f, c.wisdom != null ? Swell(t - wisdomIn) : 0f);
         Holder(c.total).localScale = Vector3.one * (1f + 0.15f * swell);
 
         PopupAt(c.health, t - HealthAt);
+        if (c.firstClear != null) PopupAt(c.firstClear, t - firstAt);
         if (c.wisdom != null) PopupAt(c.wisdom, t - wisdomAt);
 
-        // the bar: base and Garden Health together from the fill, then the Wisdom Leaf bonus from when it lands, each
+        // the bar: base and Garden Health together from the fill, then the First Clear and the Wisdom Leaf bonuses from when
+        // they land, each
         // spinning like a wheel over its own FillTime: a steady speed on every level, braking only at its end (Spin)
         int level = r.oldLevel, exp = r.oldExp;
         if (t >= fillAt)
             Spin(c.fillFrom, c.fillTo, r.oldLevel, r.oldExp, c.fillLevel, c.fillExp, (t - fillAt) / c.fillTime, out level, out exp);
+        if (c.firstClear != null && t >= firstIn)
+            Spin(c.fillTo, c.firstTo, c.fillLevel, c.fillExp, c.firstLevel, c.firstExp, (t - firstIn) / c.firstTime, out level, out exp);
         if (c.wisdom != null && t >= wisdomIn)
-            Spin(c.fillTo, c.wisdomTo, c.fillLevel, c.fillExp, c.wisdomLevel, c.wisdomExp, (t - wisdomIn) / c.wisdomTime, out level, out exp);
+            Spin(c.firstTo, c.wisdomTo, c.firstLevel, c.firstExp, c.wisdomLevel, c.wisdomExp, (t - wisdomIn) / c.wisdomTime, out level, out exp);
         if (level >= PlantLevelCurve.MaxLevel) c.bar.Set(1f, "MAX");
         else
         {

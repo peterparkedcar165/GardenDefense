@@ -582,9 +582,12 @@ public class SaveManager : MonoBehaviour
         public bool slotOpened;
     }
 
+    // the level has never been won before (asked before CompleteLevel records the win)
+    public bool IsFirstClear(int level) => level > saveData.highestLevelUnlocked;
+
     public LevelCompletion CompleteLevel(int level)
     {
-        bool firstClear = level > saveData.highestLevelUnlocked;
+        bool firstClear = IsFirstClear(level);
         LevelCompletion done = new LevelCompletion();
         // a slot opens the first time its level is beaten (SaveData.LevelToBeatForSlot: 5, 10, 15, 20)
         for (int slot = 4; slot < 8; slot++)
