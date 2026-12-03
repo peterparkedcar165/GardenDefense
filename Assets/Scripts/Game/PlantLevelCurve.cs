@@ -1,8 +1,8 @@
 using UnityEngine;
 
 // exp-to-level curve for a plant's persistent, per-species meta level (SaveData.PlantExpRecord).
-// each level costs a little more than the one before (5%, Tommy 2026-11-27: the 15% curve made the
-// last levels a grind of hundreds of wins), so maxing a plant is still a long "the more you use it,
+// each level costs a little more than the one before (8%, Tommy 2026-12-03; 5% from 2026-11-27, when the 15% curve made
+// the last levels a grind of hundreds of wins), so maxing a plant is still a long "the more you use it,
 // the more it grows" goal. tune BaseExp/GrowthRate here if the pacing needs adjusting - nothing else
 // needs to change
 public static class PlantLevelCurve
@@ -14,8 +14,8 @@ public static class PlantLevelCurve
     // level 1 to 2 (Tommy, 2026-12-02: 1000; 750 from 2026-11-29, after 500 and 2500 earlier that day, 3000 before, and
     // 3500 before 2026-11-27)
     private const int BaseExp = 1000;
-    // each level costs this times the one before (Tommy, 2026-11-27: 1.05, was 1.15)
-    private const float GrowthRate = 1.05f;
+    // each level costs this times the one before (Tommy, 2026-12-03: 1.08; 1.05 from 2026-11-27, 1.15 before)
+    private const float GrowthRate = 1.08f;
 
     // exp needed to go from `level` to `level + 1` - this is also the amount a plant's totalExp
     // (progress within the current level, reset to 0 on every level-up) must reach, since exp
