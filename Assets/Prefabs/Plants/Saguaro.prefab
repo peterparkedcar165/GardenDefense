@@ -334,7 +334,7 @@ MonoBehaviour:
   circleRadius: {fileID: 2060903586872197740}
   lightInnerRadius: 1.2
   lightFalloffStrength: 0.2
-  allowedTiles: 00000000010000000800000004000000
+  allowedTiles: 010000000800000004000000
   targeting: 1
   prioritizeFlying: 0
   sunCost: 0
