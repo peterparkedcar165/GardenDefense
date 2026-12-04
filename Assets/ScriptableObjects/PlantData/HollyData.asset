@@ -27,7 +27,7 @@ MonoBehaviour:
   category: 0
   skillTree: {fileID: 11400000, guid: deef61eaf99145148d8c095dc15a1e80, type: 2}
   fertilizerPossibleStats: 2f00000027000000
-  baseMaxHealth: 200
+  baseMaxHealth: 160
   baseAttackDamage: 6
   baseMagicPower: 0
   baseAttackSpeed: 1.5
