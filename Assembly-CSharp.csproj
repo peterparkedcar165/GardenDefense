@@ -88,7 +88,6 @@
     <Compile Include="Assets\Scripts\Tutorial\TutorialSpeaker.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\MosquitoBiteEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Entity.cs" />
-    <Compile Include="Assets\Scripts\PlantDataTypes\CactusData.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\ColdAuraEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\PuncturedEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\ScoutAnt.cs" />
@@ -236,7 +235,6 @@
     <Compile Include="Assets\Scripts\Entities\Plants\Carrot.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Lobber.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\CorrosionEffect.cs" />
-    <Compile Include="Assets\Scripts\Entities\Plants\Cactus.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\WinterMoth.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\KelpData.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\HardCC\HardCrowdControl.cs" />
@@ -339,6 +337,7 @@
     <Compile Include="Assets\Scripts\Environment\SunRays.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\IShooterInsect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Zinnia.cs" />
+    <Compile Include="Assets\Scripts\StatusEffect\SaguaroShieldEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\SunMarkEffect.cs" />
     <Compile Include="Assets\Scripts\Environment\LightMask.cs" />
     <Compile Include="Assets\Scripts\Mulch\WaveCounter.cs" />
@@ -365,6 +364,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\HeatedComfortEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\IronbarkAggroEffect.cs" />
     <Compile Include="Assets\Scripts\LevelSelector\InsectShowcase.cs" />
+    <Compile Include="Assets\Scripts\PlantDataTypes\SaguaroData.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\MeltFertilizerData.cs" />
     <Compile Include="Assets\Scripts\Spawning\LevelInsectEntry.cs" />
     <Compile Include="Assets\Scripts\Skills\PoisonBlob.cs" />
@@ -552,6 +552,7 @@
     <Compile Include="Assets\Scripts\Entities\Insects\FlyingInsect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\GlowingSwarmEffect.cs" />
     <Compile Include="Assets\Scripts\Mulch\FourLeafCloverMulchEffect.cs" />
+    <Compile Include="Assets\Scripts\Entities\Plants\Saguaro.cs" />
     <Compile Include="Assets\Scripts\Skills\WindGust.cs" />
     <Compile Include="Assets\Scripts\TextIndicators\HealIndicator.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\ICryotolerant.cs" />
@@ -610,7 +611,6 @@
     <Compile Include="Assets\Scripts\Environment\LineOfSight.cs" />
     <Compile Include="Assets\Scripts\Mulch\LifesapMulchEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\Glowworm.cs" />
-    <Compile Include="Assets\Scripts\StatusEffect\CactusShieldEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Stargazer.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\AcornKnightData.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\RekindlingFertilizerData.cs" />
