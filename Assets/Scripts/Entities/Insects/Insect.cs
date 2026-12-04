@@ -186,11 +186,21 @@ public abstract class Insect : Entity, IAttackable
     private bool _isDisplaced = false;
     private bool _returningToPath = false;
 
-    // a knockback that moved this insect itself (the saguaro's home run, HomeRunFlightEffect) sends it walking back to
-    // point, the way a gust's displacement ends
-    public void ReturnTo(Vector3 point)
+    // a knockback that moved this insect itself (the saguaro's home run, HomeRunFlightEffect) sends it walking route, a
+    // way around obstacles to waypoint resumeAt of its path, then on along the path from there (Tommy, 2026-12-04: the
+    // nearest waypoint no further along than the one it was heading for)
+    private List<Vector3> _returnRoute;
+    private int _returnStep, _resumeWaypoint;
+
+    public Transform[] Waypoints => waypoints;
+
+    public void ReturnAlong(List<Vector3> route, int resumeAt)
     {
-        _preDisplacePosition = point;
+        if (route == null || route.Count == 0) return;
+        _returnRoute = route;
+        _returnStep = 0;
+        _resumeWaypoint = resumeAt;
+        _preDisplacePosition = route[0];
         _isDisplaced = false;
         _returningToPath = true;
     }
@@ -927,9 +937,16 @@ public abstract class Insect : Entity, IAttackable
         if (_returningToPath)
         {
             float dist = Vector3.Distance(transform.position, _preDisplacePosition);
-            if (dist < 0.1f)
+            if (dist < 0.1f && _returnRoute != null && _returnStep + 1 < _returnRoute.Count)
+            {
+                _preDisplacePosition = _returnRoute[++_returnStep];
+            }
+            else if (dist < 0.1f)
             {
                 _returningToPath = false;
+                if (_returnRoute != null && waypoints != null)
+                    currentWaypointIndex = Mathf.Clamp(_resumeWaypoint, 0, waypoints.Length);
+                _returnRoute = null;
             }
             else
             {

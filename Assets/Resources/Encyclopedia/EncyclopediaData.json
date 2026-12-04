@@ -2837,7 +2837,7 @@
      "kind": "plants",
      "id": "Saguaro",
      "name": "Saguaro",
-     "detail": "his <b>Home Run</b>'s swing: the walking insects it hits are knocked <color=#00FF00><b>12</b></color> tiles (+0.25 per Skill level) along his line, onto a tile they can stand on, then walk back"
+     "detail": "his <b>Home Run</b>'s swing: the walking insects it hits are knocked <color=#00FF00><b>12</b></color> tiles (+0.25 per Skill level) along his line, over anything in the way, onto the farthest tile they can stand on and walk from; then they walk to the nearest waypoint of their path, never one further along than where they were heading, and go on from there"
     }
    ],
    "more": 0
