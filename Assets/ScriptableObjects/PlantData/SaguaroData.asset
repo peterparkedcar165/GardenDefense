@@ -120,7 +120,7 @@ MonoBehaviour:
   swingDamagePercent: 1.5
   swingArmorPercent: 0.75
   lineWidth: 0.9
-  knockUpForce: 3.5
+  knockUpAirTime: 2
   swingDelay: 1
   batLiftForce: 2.5
   knockbackTiles: 3
