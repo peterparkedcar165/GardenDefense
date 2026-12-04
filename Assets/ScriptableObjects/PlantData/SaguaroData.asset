@@ -120,8 +120,9 @@ MonoBehaviour:
   swingDamagePercent: 1.5
   swingArmorPercent: 0.75
   lineWidth: 0.9
-  knockUpForce: 2.8
-  swingDelay: 0.3
+  knockUpForce: 3.5
+  swingDelay: 1
+  batLiftForce: 2.5
   knockbackTiles: 3
   path3DamagePerLevel: 0.1
   path3KnockbackPerLevel: 0.25

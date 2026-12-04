@@ -45,8 +45,9 @@ public class Saguaro : Aura
     private float BatDamage => attackDamage * BatAdPercent + armor * BatArmorPercent;
     private float KnockbackTiles => (SagData?.knockbackTiles ?? 3f) + (SagData?.path3KnockbackPerLevel ?? 0.25f) * effectivePath3Level;
     private float LineWidth => SagData?.lineWidth ?? 0.9f;
-    private float KnockUpForce => SagData?.knockUpForce ?? 2.8f;
-    private float SwingDelay => SagData?.swingDelay ?? 0.3f;
+    private float KnockUpForce => SagData?.knockUpForce ?? 3.5f;
+    private float SwingDelay => SagData?.swingDelay ?? 1f;
+    private float BatLiftForce => SagData?.batLiftForce ?? 2.5f;
     private Coroutine _homeRun;
     private bool HomeRunning => _homeRun != null;
 
@@ -279,9 +280,10 @@ public class Saguaro : Aura
         _homeRun = StartCoroutine(HomeRunRoutine(dir));
     }
 
-    // he slams the ground: the slam's damage and a knock up on every insect in the line. then, near the top of the
-    // knock up, he swings through the same insects for the swing's damage, batting each one away along the line to a
-    // tile picked as it's hit (HomeRunFlightEffect). flying insects are hit but not batted away (proposal)
+    // he slams the ground: the slam's damage and a hard knock up on every insect in the line (they land hard, taking
+    // fall damage and its stun). SwingDelay later he swings through the same insects for the swing's damage, lifting
+    // each one off the ground again and batting it away along the line to a tile picked as it's hit
+    // (HomeRunFlightEffect). flying insects are hit but not batted away (proposal)
     private IEnumerator HomeRunRoutine(Vector2 dir)
     {
         DamageTag[] tags = IsPath3Maxed ? HomeRunAttackTags : HomeRunTags;
@@ -308,7 +310,9 @@ public class Saguaro : Aura
             if (insect == null || !insect.IsAlive) continue;
             Vector3 from = insect.transform.position;
             insect.Damage(BatDamage, damageType, elementalType, this, false, tags);
-            if (insect != null && insect.IsAlive && CanBeBatted(insect)) BatAway(insect, from, dir);
+            if (insect == null || !insect.IsAlive || !CanBeBatted(insect)) continue;
+            if (insect.isOnGround) insect.ApplyEffect(new KnockUpEffect(insect, 30f, 1, this, BatLiftForce));
+            BatAway(insect, from, dir);
         }
         _homeRun = null;
     }
@@ -485,12 +489,12 @@ public class Saguaro : Aura
 
     public override string GetSkillDesription() =>
         $"Targets a line within his attack range. He slams the ground, dealing <color=purple><b>{SlamDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it, " +
-        $"then smashes them while airborne for <color=purple><b>{BatDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the direction of the swing. " +
+        $"then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them for <color=purple><b>{BatDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the direction of the swing. " +
         "Flying insects are hit but not knocked away.";
 
     private string DetailedSkill() =>
         $"Targets a line within his attack range. He slams the ground, dealing <color=purple><b>[{SlamAdPercent * 100f:F0}% Attack Damage + {SlamArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it, " +
-        $"then smashes them while airborne for <color=purple><b>[{BatAdPercent * 100f:F0}% Attack Damage + {BatArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the direction of the swing. " +
+        $"then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them for <color=purple><b>[{BatAdPercent * 100f:F0}% Attack Damage + {BatArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the direction of the swing. " +
         "Flying insects are hit but not knocked away.";
 
     public override string GetPath1Description(bool details = false)

@@ -43,10 +43,14 @@ public class SaguaroData : PlantData
     public float swingArmorPercent = 0.75f;
     // how wide his line is, in world units (a tile is 1)
     public float lineWidth = 0.9f;
-    // the slam's knock up: an insect flies about half a second and lands softly enough to take no fall damage
-    public float knockUpForce = 2.8f;
-    // seconds from the slam to the swing, about the top of the knock up
-    public float swingDelay = 0.3f;
+    // the slam's knock up (Tommy, 2026-12-04: hard slams, a bit higher): at 3.5 an insect flies about 0.7 s and lands
+    // hard enough for fall damage and its stun (landing at 3 or more, Insect.ApplyGravity)
+    public float knockUpForce = 3.5f;
+    // seconds from the slam to the swing (Tommy, 2026-12-04: 1 s), by when the insects have landed
+    public float swingDelay = 1f;
+    // the swing lifts an insect off the ground again so it flies to its landing tile; below 3, so no second fall
+    // damage (proposal)
+    public float batLiftForce = 2.5f;
     // tiles the swing knocks an insect away
     public float knockbackTiles = 3f;
 
