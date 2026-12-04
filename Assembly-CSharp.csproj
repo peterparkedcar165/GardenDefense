@@ -313,8 +313,8 @@
     <Compile Include="Assets\Scripts\UI\SkillButtonFeel.cs" />
     <Compile Include="Assets\Scripts\GridManagers\UnderwaterGridManager.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\HarvestmanData.cs" />
-    <Compile Include="Assets\Scripts\Tutorial\TutorialPopupUI.cs" />
     <Compile Include="Assets\Scripts\Environment\SunRayStyle.cs" />
+    <Compile Include="Assets\Scripts\Tutorial\TutorialPopupUI.cs" />
     <Compile Include="Assets\Scripts\Mulch\ThornsMulchEffect.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\CleanGardenFertilizerEffect.cs" />
     <Compile Include="Assets\Scripts\Environment\PathTile.cs" />
@@ -332,7 +332,6 @@
     <Compile Include="Assets\Scripts\Mulch\SolarFlareMulchEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\QueensAuraEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\GhostFungus.cs" />
-    <Compile Include="Assets\Scripts\StatusEffect\CounteringStanceEffect.cs" />
     <Compile Include="Assets\Scripts\SkillTree\SkillTreeBonus.cs" />
     <Compile Include="Assets\Scripts\Environment\SunRays.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\IShooterInsect.cs" />
@@ -446,6 +445,7 @@
     <Compile Include="Assets\Scripts\Entities\Projectiles\NeriumOleanderProjectile.cs" />
     <Compile Include="Assets\Scripts\Shop\NurseryMenu.Tools.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\StartingShieldEffect.cs" />
+    <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\HardCC\HomeRunFlightEffect.cs" />
     <Compile Include="Assets\Scripts\Skills\SoothingRain.cs" />
     <Compile Include="Assets\Scripts\Game\SaveData.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\OldCarrotProjectile.cs" />
