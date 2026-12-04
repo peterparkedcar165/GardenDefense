@@ -18,6 +18,7 @@ MonoBehaviour:
   attackStyle: 2
   plantName: Saguaro
   displayName: Saguaro
+  voicePitchSemitones: -20
   role: 0
   elementalType: 3
   damageType: 0

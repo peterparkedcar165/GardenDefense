@@ -18,6 +18,7 @@ MonoBehaviour:
   skillIcon: {fileID: 0}
   plantName: LeafRanger
   displayName: Leaf Ranger
+  voicePitchSemitones: 5
   role: 1
   elementalType: 2
   damageType: 0

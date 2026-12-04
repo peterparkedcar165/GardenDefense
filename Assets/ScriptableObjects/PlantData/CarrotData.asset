@@ -17,6 +17,7 @@ MonoBehaviour:
   attackStyle: 1
   plantName: Carrot
   displayName: Carrot
+  voicePitchSemitones: 1
   role: 1
   elementalType: 2
   damageType: 0

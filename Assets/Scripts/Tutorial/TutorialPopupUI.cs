@@ -10,7 +10,10 @@ using UnityEngine.UI;
 // is called with that id. clicking the last page's click (or its matching event) closes the
 // popup and fires onComplete (TutorialManager uses that to mark the tutorial seen).
 // its look is Tommy's vine frames (2026-11-29, GD - Tutorial Popup Vine Frames Prompt): ApplyLook lays the
-// popup out from the screen's bottom left, the same every time, when it is shown and in the editor's Bake Everything
+// popup out from the screen's bottom left, the same every time, when it is shown and in the editor's Bake Everything.
+// a page types out letter by letter with the speaker's voice (Tommy, 2026-12-04, GD - Tutorial Typewriter and Voices
+// Prompt): the Big Honcho blip every few letters, pitched by the speaking plant (PlantData.voicePitchSemitones). a click,
+// or the Start / Pause key (Space), while it types shows the whole page; a click then goes on as before
 public class TutorialPopupUI : MonoBehaviour, IPointerClickHandler
 {
     // the text window's vine frame, the click target. the popup's own GameObject only parents
@@ -35,6 +38,14 @@ public class TutorialPopupUI : MonoBehaviour, IPointerClickHandler
     [Range(0f, 1f)] [SerializeField] private float dimAlpha = 0.75f;
     [Tooltip("seconds the dim takes to fade in or out (real time, tutorials pause the game)")]
     [SerializeField] private float dimFadeTime = 0.25f;
+
+    [Header("Typing (Tommy, 2026-12-04)")]
+    [Tooltip("letters a second, on real time (tutorials pause the game)")]
+    [SerializeField] private float lettersPerSecond = 60f;
+    [Tooltip("a blip on the first letter or digit of a page and every this many after it; spaces and punctuation don't count")]
+    [SerializeField] private int lettersPerBlip = 3;
+    [Tooltip("the blip's volume, under the sound effects volume")]
+    [Range(0f, 1f)] [SerializeField] private float blipVolume = 0.5f;
 
     [Header("Look (Tommy's vine frames)")]
     [Tooltip("the square vine frame (48 px, 12 px border): the text window, tiled, and the portrait frame, whole, both at 3x")]
@@ -81,6 +92,17 @@ public class TutorialPopupUI : MonoBehaviour, IPointerClickHandler
     private int pageIndex;
     private System.Action onComplete;
 
+    // the page typing out: letters shown of all of them, letters and digits shown (for the blips), seconds to the next one
+    private int _shown, _total, _letters;
+    private float _wait;
+    private bool Typing => _shown < _total;
+    // short stops in the typing (proposal, from the demo page): after a sentence, a comma, at a new line
+    private const float SentencePause = 6f, CommaPause = 3f, LinePause = 2f;
+    private const string BlipClip = "Sounds/UI/blip_big_honcho";
+    private static AudioClip _blip;
+    private AudioSource _voice;
+    private float _voicePitch = 1f;
+
     public bool IsShowing => pages != null && gameObject.activeSelf;
     public string CurrentWaitEventId => (pages != null && pageIndex < pages.Length) ? pages[pageIndex].waitForEventId : null;
 
@@ -115,6 +137,7 @@ public class TutorialPopupUI : MonoBehaviour, IPointerClickHandler
         Debug.Log($"[Tutorial] Popup.Show - {pages.Length} page(s), speaker='{speakerName}'");
         this.pages = pages;
         this.onComplete = onComplete;
+        _voicePitch = Mathf.Pow(2f, (speaker != null ? speaker.voicePitchSemitones : 0f) / 12f);
 
         ApplyLook();
         if (nameplateText != null)
@@ -331,6 +354,7 @@ public class TutorialPopupUI : MonoBehaviour, IPointerClickHandler
 
         // a rebound key shows as the player's own (KeyBindings)
         if (bodyText != null) bodyText.text = KeyBindings.InText(page.text);
+        StartTyping();
 
         // a page waiting on a specific game event doesn't consume clicks: they pass through
         // to whatever's underneath (a plant slot, the confirm button, etc) instead of this popup
@@ -340,13 +364,99 @@ public class TutorialPopupUI : MonoBehaviour, IPointerClickHandler
         // thing clickable is the popup itself
         Dim(!waitsForEvent);
 
-        if (continueHintText != null)
-        {
-            continueHintText.gameObject.SetActive(!waitsForEvent);
-            continueHintText.text = waitsForEvent ? "" : ContinueHintGlyph;
-        }
+        ShowContinueHint();
 
         Debug.Log($"[Tutorial] Popup page {pageIndex + 1}/{pages.Length} - waitsForEvent={(waitsForEvent ? page.waitForEventId : "none")} - \"{page.text}\"");
+    }
+
+    // the ▼ only once the page is all shown, and never on a page waiting for an action
+    private void ShowContinueHint()
+    {
+        if (continueHintText == null || pages == null || pageIndex >= pages.Length) return;
+        bool show = string.IsNullOrEmpty(pages[pageIndex].waitForEventId) && !Typing;
+        continueHintText.gameObject.SetActive(show);
+        continueHintText.text = show ? ContinueHintGlyph : "";
+    }
+
+    // the page starts hidden and types out from its first letter (TMP's maxVisibleCharacters keeps the rich text whole)
+    private void StartTyping()
+    {
+        _shown = _total = _letters = 0;
+        _wait = 0f;
+        if (bodyText == null) return;
+        bodyText.maxVisibleCharacters = 0;
+        bodyText.ForceMeshUpdate();
+        _total = bodyText.textInfo.characterCount;
+        if (lettersPerSecond <= 0f) FinishTyping();
+    }
+
+    private void FinishTyping()
+    {
+        _shown = _total;
+        if (bodyText != null) bodyText.maxVisibleCharacters = 99999;
+        ShowContinueHint();
+    }
+
+    private void Update()
+    {
+        if (pages == null || !Typing || bodyText == null) return;
+        if (KeyBindings.Pressed(KeyAction.StartPause))
+        {
+            FinishTyping();
+            return;
+        }
+
+        float letterTime = 1f / lettersPerSecond;
+        bool blipped = false;
+        _wait -= Time.unscaledDeltaTime;
+        TMP_CharacterInfo[] characters = bodyText.textInfo.characterInfo;
+        while (_wait <= 0f && Typing)
+        {
+            char c = characters[_shown].character;
+            _shown++;
+            if (char.IsLetterOrDigit(c))
+            {
+                _letters++;
+                // the first of a page, then every lettersPerBlip, at most one a frame
+                if (!blipped && (_letters - 1) % Mathf.Max(1, lettersPerBlip) == 0)
+                {
+                    Blip();
+                    blipped = true;
+                }
+            }
+            char next = Typing ? characters[_shown].character : ' ';
+            _wait += letterTime * PauseAfter(c, next);
+        }
+        bodyText.maxVisibleCharacters = _shown;
+        if (!Typing) FinishTyping();
+    }
+
+    // a stop after a sentence's end or a comma (not one inside a number like 1.5), and at a new line
+    private static float PauseAfter(char c, char next)
+    {
+        if (c == '\n') return LinePause;
+        bool ends = char.IsWhiteSpace(next);
+        if (c == '.' || c == '!' || c == '?') return ends ? SentencePause : 1f;
+        if (c == ',') return ends ? CommaPause : 1f;
+        return 1f;
+    }
+
+    // the speaker's voice: one source on the popup, the sound effects' mixer group, heard while the game is paused
+    private void Blip()
+    {
+        if (_blip == null) _blip = Resources.Load<AudioClip>(BlipClip);
+        if (_blip == null) return;
+        if (_voice == null)
+        {
+            _voice = gameObject.AddComponent<AudioSource>();
+            _voice.playOnAwake = false;
+            _voice.spatialBlend = 0f;
+            _voice.ignoreListenerPause = true;
+        }
+        AudioSource sfx = GameManager.instance != null ? GameManager.instance.audioSource : null;
+        _voice.outputAudioMixerGroup = sfx != null ? sfx.outputAudioMixerGroup : null;
+        _voice.pitch = _voicePitch;
+        _voice.PlayOneShot(_blip, blipVolume);
     }
 
     public void OnPointerClick(PointerEventData eventData)
@@ -364,6 +474,12 @@ public class TutorialPopupUI : MonoBehaviour, IPointerClickHandler
             Debug.LogWarning("[Tutorial] Popup clicked with no active page data (likely a stale popup after a script reload) - hiding it");
             gameObject.SetActive(false);
             Dim(false);
+            return;
+        }
+        // a click while the page types shows all of it; the next click goes on
+        if (Typing)
+        {
+            FinishTyping();
             return;
         }
         Debug.Log("[Tutorial] Popup clicked");

@@ -18,6 +18,7 @@ MonoBehaviour:
   skillIcon: {fileID: 0}
   plantName: Begonia
   displayName: Lady Begonia
+  voicePitchSemitones: -1
   role: 2
   elementalType: 1
   damageType: 0

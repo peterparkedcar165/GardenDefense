@@ -17,6 +17,7 @@ MonoBehaviour:
   attackStyle: 0
   plantName: Dandelion
   displayName: Dandelion
+  voicePitchSemitones: 1
   role: 2
   elementalType: 5
   damageType: 1

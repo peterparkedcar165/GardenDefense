@@ -19,6 +19,7 @@ MonoBehaviour:
   attackStyle: 0
   plantName: Calendula
   displayName: Calendula
+  voicePitchSemitones: 6
   role: 2
   elementalType: 0
   damageType: 1

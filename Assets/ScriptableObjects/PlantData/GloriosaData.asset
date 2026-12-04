@@ -17,6 +17,7 @@ MonoBehaviour:
   attackStyle: 0
   plantName: Gloriosa
   displayName: Gloriosa
+  voicePitchSemitones: 7
   role: 2
   elementalType: 0
   damageType: 1

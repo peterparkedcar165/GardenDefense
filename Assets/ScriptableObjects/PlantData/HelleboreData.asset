@@ -17,6 +17,7 @@ MonoBehaviour:
   attackStyle: 0
   plantName: Hellebore
   displayName: Hellebore
+  voicePitchSemitones: 4
   role: 2
   elementalType: 3
   damageType: 1

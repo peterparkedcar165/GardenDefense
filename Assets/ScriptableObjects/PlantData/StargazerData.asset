@@ -17,6 +17,7 @@ MonoBehaviour:
   attackStyle: 0
   plantName: Stargazer
   displayName: Stargazer
+  voicePitchSemitones: 8
   role: 1
   elementalType: 0
   damageType: 1

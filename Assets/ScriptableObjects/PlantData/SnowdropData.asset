@@ -17,6 +17,7 @@ MonoBehaviour:
   attackStyle: 0
   plantName: Snowdrop
   displayName: Snowdrop
+  voicePitchSemitones: 12
   role: 1
   elementalType: 4
   damageType: 1

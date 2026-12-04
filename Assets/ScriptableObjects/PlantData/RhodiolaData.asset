@@ -18,6 +18,7 @@ MonoBehaviour:
   skillIcon: {fileID: 21300000, guid: 6ab76417e38146e58ab7bddd212951a4, type: 3}
   plantName: Rhodiola
   displayName: Rhodiola Rosea
+  voicePitchSemitones: 2
   role: 2
   elementalType: 2
   damageType: 1

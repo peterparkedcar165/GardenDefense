@@ -18,6 +18,7 @@ MonoBehaviour:
   skillIcon: {fileID: 0}
   plantName: BogIris
   displayName: Bog Iris
+  voicePitchSemitones: 3
   role: 0
   elementalType: 1
   damageType: 1

@@ -18,6 +18,7 @@ MonoBehaviour:
   attackStyle: 3
   plantName: Holly
   displayName: Holly
+  voicePitchSemitones: 10
   role: 2
   elementalType: 4
   damageType: 1

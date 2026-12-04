@@ -169,7 +169,12 @@ public class PixelTextEffect : MonoBehaviour
                 to.localScale = localScale;
             }
         }
-        foreach (TextMeshProUGUI copy in copies) copy.enabled = source.enabled;
+        foreach (TextMeshProUGUI copy in copies)
+        {
+            copy.enabled = source.enabled;
+            // a text typing out (the tutorial popup) shows its copies only as far as itself
+            if (copy.maxVisibleCharacters != source.maxVisibleCharacters) copy.maxVisibleCharacters = source.maxVisibleCharacters;
+        }
         ApplyColor();
     }
 

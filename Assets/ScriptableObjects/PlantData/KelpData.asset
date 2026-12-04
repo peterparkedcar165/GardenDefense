@@ -17,6 +17,7 @@ MonoBehaviour:
   attackStyle: 0
   plantName: Kelp
   displayName: Kelp
+  voicePitchSemitones: 3
   role: 2
   elementalType: 5
   damageType: 0

@@ -17,6 +17,7 @@ MonoBehaviour:
   attackStyle: 0
   plantName: Glowshroom
   displayName: Glowshroom
+  voicePitchSemitones: 9
   role: 2
   elementalType: 2
   damageType: 1

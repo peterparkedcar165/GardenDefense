@@ -17,6 +17,7 @@ MonoBehaviour:
   attackStyle: 0
   plantName: PoisonShroom
   displayName: Poison Shroom
+  voicePitchSemitones: 0
   role: 1
   elementalType: 3
   damageType: 1

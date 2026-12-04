@@ -18,6 +18,7 @@ MonoBehaviour:
   skillIcon: {fileID: 21300000, guid: 5f0dc5dfd45a4626802c3b72a2c9c398, type: 3}
   plantName: Waterlily
   displayName: Waterlily
+  voicePitchSemitones: 7
   role: 2
   elementalType: 1
   damageType: 1

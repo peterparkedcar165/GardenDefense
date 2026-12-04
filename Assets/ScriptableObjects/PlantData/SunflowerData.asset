@@ -18,6 +18,7 @@ MonoBehaviour:
   skillIcon: {fileID: 21300000, guid: 2022df879ae24c659d8e7a7c8c83c4ab, type: 3}
   plantName: Sunflower
   displayName: Sunflower
+  voicePitchSemitones: 3
   role: 1
   elementalType: 0
   damageType: 1

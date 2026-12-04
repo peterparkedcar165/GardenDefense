@@ -19,6 +19,7 @@ MonoBehaviour:
   attackStyle: 2
   plantName: AcornKnight
   displayName: Acorn Knight
+  voicePitchSemitones: 1
   role: 0
   elementalType: 2
   damageType: 0

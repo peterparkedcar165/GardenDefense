@@ -17,6 +17,7 @@ MonoBehaviour:
   attackStyle: 3
   plantName: Zinnia
   displayName: Zinnia
+  voicePitchSemitones: 8
   cultivar: 2
   role: 2
   elementalType: 0

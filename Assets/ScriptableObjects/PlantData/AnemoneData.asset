@@ -17,6 +17,7 @@ MonoBehaviour:
   attackStyle: 0
   plantName: Anemone
   displayName: Anemone
+  voicePitchSemitones: 9
   role: 2
   elementalType: 5
   damageType: 1

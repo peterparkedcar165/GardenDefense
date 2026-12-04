@@ -18,6 +18,7 @@ MonoBehaviour:
   attackStyle: 1
   plantName: AloeVera
   displayName: Aloe Vera
+  voicePitchSemitones: 6
   role: 2
   elementalType: 1
   damageType: 1

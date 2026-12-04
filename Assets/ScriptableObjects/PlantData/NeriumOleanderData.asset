@@ -17,6 +17,7 @@ MonoBehaviour:
   attackStyle: 0
   plantName: NeriumOleander
   displayName: Oleander
+  voicePitchSemitones: 5
   role: 2
   elementalType: 3
   damageType: 0

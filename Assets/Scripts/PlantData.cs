@@ -36,6 +36,10 @@ public class PlantData : ScriptableObject
     }
     public string plantName;
     public string displayName;
+    // its voice when it talks in a tutorial (Tommy, 2026-12-04, GD - Tutorial Typewriter and Voices Prompt): semitones
+    // from the Big Honcho blip (560 Hz), played at a pitch of 2 to the power of semitones / 12 (TutorialPopupUI)
+    [Tooltip("tutorial voice: semitones above (or below) the Big Honcho blip, 0 is its own 560 Hz")]
+    public float voicePitchSemitones;
     public PlantRole role;
     public ElementalType elementalType;
     public DamageType damageType;
