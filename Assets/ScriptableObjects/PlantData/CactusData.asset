@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CactusData
   m_EditorClassIdentifier: Assembly-CSharp::CactusData
   plantPrefab: {fileID: 6786905282681172855, guid: 08d298b084132b74c84b6b7c61005f06, type: 3}
-  icon: {fileID: 21300000, guid: 3b781c891ce3af945a263882517b3b80, type: 3}
+  icon: {fileID: 21300000, guid: 723a6fbcff68458dab3fcdc7581368e4, type: 3}
   potLift: 0.0625
   attackStyle: 2
   plantName: Cactus
