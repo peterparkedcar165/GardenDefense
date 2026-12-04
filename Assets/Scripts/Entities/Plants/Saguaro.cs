@@ -43,7 +43,7 @@ public class Saguaro : Aura
     private float BatArmorPercent => SagData?.swingArmorPercent ?? 0.75f;
     private float SlamDamage => attackDamage * SlamAdPercent + armor * SlamArmorPercent;
     private float BatDamage => attackDamage * BatAdPercent + armor * BatArmorPercent;
-    private float KnockbackTiles => (SagData?.knockbackTiles ?? 3f) + (SagData?.path3KnockbackPerLevel ?? 0.25f) * effectivePath3Level;
+    private float KnockbackTiles => (SagData?.knockbackTiles ?? 12f) + (SagData?.path3KnockbackPerLevel ?? 0.25f) * effectivePath3Level;
     private float LineWidth => SagData?.lineWidth ?? 0.9f;
     // the launch speed that keeps an insect up KnockUpAirTime seconds (up and down again under Insect.gravity)
     private float KnockUpAirTime => SagData?.knockUpAirTime ?? 1.5f;

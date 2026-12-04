@@ -51,8 +51,8 @@ public class SaguaroData : PlantData
     // the swing knocks every walking insect up again (Tommy, 2026-12-04: hit like a baseball by a bat): from wherever
     // it is in the air, it flies this many seconds in an arc to its landing tile and lands hard (proposal)
     public float batAirTime = 1.2f;
-    // tiles the swing knocks an insect away
-    public float knockbackTiles = 3f;
+    // tiles the swing knocks an insect away (Tommy, 2026-12-04: 12, was 3)
+    public float knockbackTiles = 12f;
 
     [Header("Path 3 Scaling")]
     // added to both hits' share of attack damage per level

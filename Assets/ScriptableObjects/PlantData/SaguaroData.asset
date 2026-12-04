@@ -123,6 +123,6 @@ MonoBehaviour:
   knockUpAirTime: 1.5
   swingDelay: 0.8
   batAirTime: 1.2
-  knockbackTiles: 3
+  knockbackTiles: 12
   path3DamagePerLevel: 0.1
   path3KnockbackPerLevel: 0.25
