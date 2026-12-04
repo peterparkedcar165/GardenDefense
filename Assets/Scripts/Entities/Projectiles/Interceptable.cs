@@ -9,13 +9,15 @@ public interface IInterceptable
     Vector3 GroundPosition { get; }
     // where it is drawn, for the wind flash of the catch
     Vector3 DrawnPosition { get; }
-    // still on its way to a plant: not caught and not landed yet
+    // still on its way to a plant, not caught and not landed yet, and at least MinProgress of the way from its shooter to
+    // its target (Tommy, 2026-12-04: the catch is at least halfway)
     bool CanBeCaught { get; }
     void Catch(ReturnedShot shot);
 }
 
 public static class Interceptable
 {
+    public const float MinProgress = 0.5f;
     public static readonly List<IInterceptable> live = new List<IInterceptable>();
 }
 

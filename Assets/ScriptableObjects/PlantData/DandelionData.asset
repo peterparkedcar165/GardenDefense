@@ -93,6 +93,7 @@ MonoBehaviour:
     clips: []
   skillSound:
     clips: []
+  beamSeedSprite: {fileID: 4763742732995841216, guid: 4dcf6cf0589d49747a8139a85cbc0b0c, type: 3}
   baseChains: 1
   chainJumpRange: 2
   chainFalloff: 0.1
@@ -111,6 +112,7 @@ MonoBehaviour:
   cycloneTickInterval: 0.5
   cycloneSlow: 0.4
   cyclonePullSpeed: 0.8
+  cycloneDustMaterial: {fileID: 2100000, guid: b57e8b17b2f730244b60942425d4113b, type: 2}
   path3SkillDurationPerLevel: 1
   path3DamagePerLevel: 0.05
   pulseGlitterMaterial: {fileID: 0}

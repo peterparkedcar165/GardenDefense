@@ -25,6 +25,8 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
 
     // in the air on its way to the plants, until it lands or is caught
     private bool flying;
+    // seconds it has flown towards the plants
+    private float flightElapsed;
     private ReturnedShot returned;
     private float speed;
     // reused copy of the insect list for the returned burst, so a kill mid loop is safe
@@ -61,7 +63,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
 
     public Vector3 GroundPosition => transform.position;
     public Vector3 DrawnPosition => visual != null ? visual.position : transform.position;
-    public bool CanBeCaught => flying && returned == null;
+    public bool CanBeCaught => flying && returned == null && flightElapsed >= travelDuration * Interceptable.MinProgress;
 
     public void Catch(ReturnedShot shot)
     {
@@ -72,11 +74,11 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
 
     private IEnumerator FlyRoutine()
     {
-        float elapsed = 0f;
-        while (elapsed < travelDuration)
+        flightElapsed = 0f;
+        while (flightElapsed < travelDuration)
         {
-            elapsed += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsed / travelDuration);
+            flightElapsed += Time.deltaTime;
+            float t = Mathf.Clamp01(flightElapsed / travelDuration);
             transform.position = Vector3.Lerp(startPos, targetPos, t);
             if (visual != null)
             {

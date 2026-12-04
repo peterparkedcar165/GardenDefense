@@ -1,12 +1,14 @@
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 // the dandelion, an apprentice wizard of the wind (Tommy, 2026-12-04, GD - Dandelion Wizard Prompt; he/him). his attack is
-// a wand bolt of Wind Magic that chains on to 1 + Attack level more insects within 2 tiles, each chain 10% weaker, added up
-// (DandelionProjectile). his passive, Intercept, catches an insect's projectile that comes into his attack range, whoever
-// it's aimed at, and sends it back at its shooter as his own (Interceptable, ReturnedShot). his skill charges a cyclone that
-// goes back along the path towards the entrance, carrying, pulling or slowing the insects in it by weight
-// (DandelionCyclone). numbers not set by Tommy are Claude's (proposal), on DandelionData
+// an instant beam of Wind Magic from his wand (Tommy: still projectile damage, and still a shooter, so it needs a clear line
+// to its target) that chains on to 1 + Attack level more insects within 2 tiles, each chain a beam too and 10% weaker,
+// added up (DandelionBeam is how it looks). his passive, Intercept, catches an insect's projectile in his attack range once
+// it's at least halfway to its target, whoever it's aimed at, and sends it back at its shooter as his own (Interceptable,
+// ReturnedShot). his skill charges a cyclone that goes back along the path towards the entrance, carrying, pulling or
+// slowing the insects in it by weight (DandelionCyclone). numbers not set by Tommy are Claude's (proposal), on DandelionData
 public class Dandelion : Shooter
 {
     private DandelionData DData => data as DandelionData;
@@ -18,11 +20,17 @@ public class Dandelion : Shooter
     private const string WindColor = "#B2EBF2";
     private static readonly Color WindTint = new Color(0.698f, 0.922f, 0.949f);
 
-    // wand bolt. a piercing bonus from anywhere adds chains, as it adds the leaf ranger's bounces
+    // wand beam. a piercing bonus from anywhere adds chains, as it adds the leaf ranger's bounces
     public int Chains => (DData?.baseChains ?? 1) + (DData?.path1ChainsPerLevel ?? 1) * effectivePath1Level + piercing;
     private float ChainJump => (DData?.chainJumpRange ?? 2f) * Tile.CellSize;
     private float ChainFalloff => DData?.chainFalloff ?? 0.1f;
-    // the chained hits: attacks only at his attack's level 5 (Tommy). a returned projectile's chains are counters too
+    // each chain's beam goes out this long after the one before, so the jumps can be followed (proposal)
+    private const float ChainHopDelay = 0.06f;
+    // the point of his wand on the 64 px sprite (pixel 10, 31), from the middle of his Visual, facing left
+    private static readonly Vector2 WandTip = new Vector2(-22f / 64f, 1f / 64f);
+    // the beam's hit is still projectile damage (Tommy). the chained hits: attacks only at his attack's level 5 (Tommy).
+    // a returned projectile's chains are counters too
+    private static readonly DamageTag[] HitTags = { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget };
     private static readonly DamageTag[] ChainTags = { DamageTag.Projectile, DamageTag.SingleTarget };
     private static readonly DamageTag[] ChainAttackTags = { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget };
     private static readonly DamageTag[] ReturnedChainTags = { DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.Counter };
@@ -85,44 +93,97 @@ public class Dandelion : Shooter
     protected override float GetPassiveBarFill() =>
         InterceptCooldown > 0f ? Mathf.Clamp01(_interceptTimer / InterceptCooldown) : 1f;
 
-    // wand bolt
+    // wand beam
 
+    // the beam hits his target at once, where it is now (no lead, nothing flies). the target was picked with a clear line
+    // to it, like any shooter's (Plant.InSight), so nothing stands in its way
     protected override void Shoot(Vector3 target)
     {
-        if (projectilePrefab == null) return;
-        GameObject targetGO = FindTarget();
-        GameObject made = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
-        DandelionProjectile bolt = made.GetComponent<DandelionProjectile>();
-        if (bolt == null) return;
-        bolt.SetTarget(targetGO);
-        bolt.Initialize(target, attackDamage, projectileSpeed, maxRange, 0, damageType, elementalType, this);
-        bolt.SetChains(Chains, ChainJump, ChainFalloff, IsPath1Maxed ? ChainAttackTags : ChainTags);
+        GameObject picked = FindTarget();
+        Insect insect = picked != null ? picked.GetComponent<Insect>() : null;
+        if (insect == null || !insect.IsAlive) return;
+        DandelionBeam.Play(WandPoint(), insect.GetAimPoint(), GetMainRenderer(), DData?.beamSeedSprite);
+        insect.Damage(attackDamage, damageType, elementalType, this, true, HitTags);
+        StartCoroutine(ChainRoutine(insect, attackDamage, damageType, elementalType, IsPath1Maxed ? ChainAttackTags : ChainTags));
     }
 
-    // a bolt of his that only chains, from an insect something else of his hit (a returned projectile at his passive's
-    // level 5): damage is that hit's, before the chains' falloff
+    // where his beam leaves him: the point of his wand, on whichever side he faces
+    private Vector3 WandPoint()
+    {
+        SpriteRenderer body = GetMainRenderer();
+        if (body == null) return transform.position + Vector3.up * 0.25f;
+        Vector3 local = new Vector3(body.flipX ? -WandTip.x : WandTip.x, WandTip.y, 0f);
+        return body.transform.TransformPoint(local);
+    }
+
+    // a chain of his beams from an insect something else of his hit (a returned projectile at his passive's level 5):
+    // damage is that hit's, before the chains' falloff
     public void ChainFrom(Insect from, float damage, DamageType type, ElementalType element, bool returnedShot)
     {
-        if (projectilePrefab == null || from == null || Chains <= 0) return;
-        GameObject made = Instantiate(projectilePrefab, from.transform.position, Quaternion.identity);
-        DandelionProjectile bolt = made.GetComponent<DandelionProjectile>();
-        if (bolt == null)
-        {
-            Destroy(made);
-            return;
-        }
-        bolt.Initialize(from.transform.position, damage, projectileSpeed, maxRange, 0, type, element, this);
+        if (from == null) return;
         DamageTag[] tags = returnedShot
             ? (IsPath1Maxed ? ReturnedChainAttackTags : ReturnedChainTags)
             : (IsPath1Maxed ? ChainAttackTags : ChainTags);
-        bolt.SetChains(Chains, ChainJump, ChainFalloff, tags);
-        bolt.StartChainFrom(from);
+        StartCoroutine(ChainRoutine(from, damage, type, element, tags));
+    }
+
+    // jump after jump: each to the nearest insect not hit yet within the jump range of the last one hit, with a clear line
+    // between them unless one of the two flies (proposal), each 10% less of the first hit's damage, added up
+    private IEnumerator ChainRoutine(Insect from, float damage, DamageType type, ElementalType element, DamageTag[] tags)
+    {
+        int chains = Chains;
+        if (chains <= 0) yield break;
+        HashSet<Insect> hit = new HashSet<Insect> { from };
+        Vector3 ground = from.transform.position, aim = from.GetAimPoint();
+        bool flying = from.isFlying;
+        for (int n = 1; n <= chains; n++)
+        {
+            yield return new WaitForSeconds(ChainHopDelay);
+            // the last one hit, where it is now if it's still there
+            if (from != null)
+            {
+                ground = from.transform.position;
+                aim = from.GetAimPoint();
+                flying = from.isFlying;
+            }
+            Insect next = NextChainTarget(ground, flying, hit);
+            if (next == null) yield break;
+            hit.Add(next);
+            Vector3 nextAim = next.GetAimPoint();
+            DandelionBeam.Play(aim, nextAim, GetMainRenderer(), DData?.beamSeedSprite);
+            float share = Mathf.Max(0f, 1f - ChainFalloff * n);
+            from = next;
+            ground = next.transform.position;
+            aim = nextAim;
+            flying = next.isFlying;
+            next.Damage(damage * share, type, element, this, true, tags);
+        }
+    }
+
+    private Insect NextChainTarget(Vector3 ground, bool fromFlying, HashSet<Insect> hit)
+    {
+        Insect nearest = null;
+        float nearestDistance = ChainJump;
+        foreach (Insect i in Insect.allInsects)
+        {
+            if (i == null || !i.IsAlive || i.team == Team.Friendly || i.isBurrowed || hit.Contains(i)) continue;
+            // as far as the leaf ranger's bounce counts it: along the ground and up to how high it flies
+            float along = Vector2.Distance(ground, i.transform.position);
+            float height = i.GetAimPoint().y - i.transform.position.y;
+            float distance = Mathf.Sqrt(along * along + height * height);
+            if (distance > nearestDistance) continue;
+            if (!fromFlying && !i.isFlying && LineOfSight.Blocked(ground, i.transform.position, false, out _)) continue;
+            nearestDistance = distance;
+            nearest = i;
+        }
+        return nearest;
     }
 
     // intercept
 
-    // the first insect projectile in his attack range once it's ready, whoever it's aimed at. a stun or any other hard crowd
-    // control keeps him from catching (proposal)
+    // the first insect projectile in his attack range once it's ready, whoever it's aimed at, and only once it's at least
+    // halfway from its shooter to its target (Tommy; IInterceptable.CanBeCaught). a stun or any other hard crowd control keeps
+    // him from catching (proposal)
     private void TickIntercept()
     {
         float cooldown = InterceptCooldown;
@@ -275,14 +336,14 @@ public class Dandelion : Shooter
     public override string GetPath3Name() => "Cyclone";
 
     public override string GetDescription() =>
-        "An apprentice wizard of the wind. His wand bolts leap from insect to insect, he catches insect projectiles out of the air and sends them back, and his cyclone carries insects back the way they came.";
+        "An apprentice wizard of the wind. His wand beams leap from insect to insect, he catches insect projectiles out of the air and sends them back, and his cyclone carries insects back the way they came.";
 
     public override string GetAttackDescription() => AttackText(false);
 
     private string AttackText(bool details) =>
-        $"Fires a bolt from his wand at a target, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {WindMagic}. " +
-        $"It then chains to {Num($"{Chains}")} more insects, each within {Num($"{ChainJump / Tile.CellSize:0.##}")} tiles of the last, every chain dealing {Num($"{ChainFalloff * 100f:F0}%")} less, added up (the last deals {Num($"{LastChainShare * 100f:F0}%")}). " +
-        "Chained hits are Wind damage too, so they can apply his Wind primer.";
+        $"Casts a beam of wind from his wand that hits a target at once, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {WindMagic}. " +
+        $"It then chains to {Num($"{Chains}")} more insects, each a beam to the nearest one within {Num($"{ChainJump / Tile.CellSize:0.##}")} tiles of the last that nothing stands in the way of, every chain dealing {Num($"{ChainFalloff * 100f:F0}%")} less, added up (the last deals {Num($"{LastChainShare * 100f:F0}%")}). " +
+        "Chained hits are Wind damage too, so they can apply his Wind primer. The beam needs a clear line to its target, like any shot.";
 
     public override string GetPath1Description(bool details = false)
     {
@@ -303,7 +364,7 @@ public class Dandelion : Shooter
         string boost = details
             ? $"<color=#FFB6C1><b>[+{InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color>"
             : $"<color=#FFB6C1><b>[+{InterceptBonus * 100f:F0}%]</b></color>";
-        return $"<b>Intercept:</b> every {Num($"{InterceptCooldown:0.##}s")}, when an insect's projectile comes into his attack range, whoever it's aimed at, he catches it, holds it a moment and sends it back at the insect that shot it, as his own. " +
+        return $"<b>Intercept:</b> every {Num($"{InterceptCooldown:0.##}s")}, when an insect's projectile is in his attack range and at least halfway to its target, whoever it's aimed at, he catches it, holds it a moment and sends it back at the insect that shot it, as his own. " +
                $"It deals its own damage {boost} and keeps its own damage type, element, tags and effects (a Wood Ant's spray puts Corrosion on it), and it is a <color=green><b>Counter</b></color> attack. " +
                "If the shooter is dead, it flies on to the first insect it meets, or bursts where the shooter died.";
     }

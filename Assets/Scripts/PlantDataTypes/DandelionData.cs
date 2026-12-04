@@ -1,12 +1,14 @@
 using UnityEngine;
 
-// the dandelion, an apprentice wizard of the wind (Tommy, 2026-12-04, GD - Dandelion Wizard Prompt): a chaining wand bolt,
+// the dandelion, an apprentice wizard of the wind (Tommy, 2026-12-04, GD - Dandelion Wizard Prompt): a chaining wand beam,
 // the passive that catches insect projectiles and sends them back, and the cyclone. numbers not set by Tommy are Claude's
 // (proposal)
 [CreateAssetMenu(fileName = "DandelionData", menuName = "Scriptable Objects/PlantData/Dandelion")]
 public class DandelionData : PlantData
 {
     [Header("Wand Bolt")]
+    [Tooltip("the dandelion seeds that come off his beam (his old pollen seed), just for show")]
+    public Sprite beamSeedSprite;
     // chains to baseChains + path1ChainsPerLevel per Attack level more insects (Tommy: 1 + Attack path level)
     public int baseChains = 1;
     // how far a chain jumps, in tiles, fixed (Tommy)
@@ -43,13 +45,15 @@ public class DandelionData : PlantData
     // medium and heavy insects inside are this much slower; medium ones are also pulled back towards its middle at this speed
     public float cycloneSlow = 0.4f;
     public float cyclonePullSpeed = 0.8f;
+    [Tooltip("the dust its funnel is made of (the anemone vortex's dust, WindVortexParticle)")]
+    public Material cycloneDustMaterial;
 
     [Header("Path 3 Scaling")]
     public float path3SkillDurationPerLevel = 1f;
     public float path3DamagePerLevel = 0.05f;
 
     [Header("Wind Glints")]
-    [Tooltip("the wind glints of his cyclone's funnel and of a catch, just for show. empty uses the ground mulches' glint (MulchGlitter)")]
+    [Tooltip("the wind glints of a catch, just for show. empty uses the ground mulches' glint (MulchGlitter)")]
     public Material pulseGlitterMaterial;
     [Tooltip("each glint gets a colour between these two (Wind's #B2EBF2 and a mint white)")]
     public Color pulseGlitterColorA = new Color(0.698f, 0.922f, 0.949f);

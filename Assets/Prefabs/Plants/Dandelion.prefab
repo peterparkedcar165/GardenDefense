@@ -480,7 +480,7 @@ MonoBehaviour:
   effectivePath3Level: 0
   path3Unlocked: 0
   mainRenderer: {fileID: 4183141067293570032}
-  projectilePrefab: {fileID: 7388594979766616069, guid: 0d90b779d86440c438abecbf89fe3396, type: 3}
+  projectilePrefab: {fileID: 0}
   baseMaxRange: 0
   maxRange: 0
   basePiercing: 0
