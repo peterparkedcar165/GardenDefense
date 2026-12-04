@@ -703,7 +703,9 @@ public abstract class Insect : Entity, IAttackable
 
     private void ApplyGravity()
     {
-        if (visual == null || !affectedByGravity) return;
+        // a paused frame moves nothing: without this a knock up given while paused (a skill cast while paused) found
+        // the insect still at the ground on the next frame, counted it as landed and zeroed its launch
+        if (visual == null || !affectedByGravity || Time.deltaTime <= 0f) return;
         if (!isOnGround || verticalVelocity < 0f)
         {
             verticalVelocity += gravity * Time.deltaTime;
