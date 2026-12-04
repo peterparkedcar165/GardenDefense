@@ -46,9 +46,9 @@ public class Saguaro : Aura
     private float KnockbackTiles => (SagData?.knockbackTiles ?? 3f) + (SagData?.path3KnockbackPerLevel ?? 0.25f) * effectivePath3Level;
     private float LineWidth => SagData?.lineWidth ?? 0.9f;
     // the launch speed that keeps an insect up KnockUpAirTime seconds (up and down again under Insect.gravity)
-    private float KnockUpAirTime => SagData?.knockUpAirTime ?? 2f;
+    private float KnockUpAirTime => SagData?.knockUpAirTime ?? 1.5f;
     private float KnockUpForce => Insect.gravity * KnockUpAirTime * 0.5f;
-    private float SwingDelay => SagData?.swingDelay ?? 1f;
+    private float SwingDelay => SagData?.swingDelay ?? 0.8f;
     private float BatLiftForce => SagData?.batLiftForce ?? 2.5f;
     private Coroutine _homeRun;
     private bool HomeRunning => _homeRun != null;
