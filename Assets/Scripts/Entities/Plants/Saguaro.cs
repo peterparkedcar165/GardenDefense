@@ -1,57 +1,82 @@
 using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
 
+// the saguaro, a big honcho with a club. his kit is Tommy's (2026-12-03, his saguaro rework prompt): the club swing,
+// a passive that takes his neighbours' physical damage and hits back, and home run. numbers Tommy didn't set are
+// Claude's (proposal), all in SaguaroData
 public class Saguaro : Aura
 {
-    private float _tauntTickTimer;
-    private const float TauntTickInterval  = 0.25f;
-    private const float TauntEffectDuration = 0.35f;
-
     private SaguaroData SagData => data as SaguaroData;
-    // Shield also scales with his own Magic Power, on top of the flat per-level Path3 growth
-    private float ShieldAmount  => (SagData?.baseShieldAmount ?? 100f) + (SagData?.path3ShieldPerLevel ?? 10f) * effectivePath3Level + magicPower * ShieldMagicPowerScaling;
-    private float ShieldMagicPowerScaling => SagData?.shieldMagicPowerScaling ?? 0.5f;
-    // skillDurationAdder is generic (fed by the Fortified Stance skill tree node) - SkillDuration
-    // is otherwise a fully bespoke computed value (doesn't read the generic skillDuration field
-    // at all), so this is the only thing that makes that stat type do anything for him
-    private float SkillDuration => data.baseSkillDuration + (SagData?.path3SkillDurationPerLevel ?? 2f) * effectivePath3Level + skillDurationAdder;
 
-    // skill tree unlock ids
+    // every placed saguaro, for the passive's search for one next to a hurt plant
+    private static readonly List<Saguaro> placed = new List<Saguaro>();
+
+    // growth node unlock ids
     public const string BarbedRetortUnlock = "saguaro_barbed_retort";
     public const string RetaliatorySpikesUnlock = "saguaro_retaliatory_spikes";
     public const string InstantSkillUnlock = "saguaro_instant_skill";
 
-    // Attack: melee AoE damage also scales with a % of his own Armor - both his Armor and the
-    // scaling percentage itself grow per Path1 level
-    private float ArmorScalingPercent => (SagData?.baseArmorScalingPercent ?? 0.5f) + (SagData?.path1ArmorScalingPerLevel ?? 0.05f) * effectivePath1Level;
+    // club swing: attack damage plus a share of his armor, the share growing per attack level
+    private float ArmorScalingPercent => (SagData?.baseArmorScalingPercent ?? 0.35f) + (SagData?.path1ArmorScalingPerLevel ?? 0.05f) * effectivePath1Level;
+    private float SwingDamage => attackDamage + armor * ArmorScalingPercent;
+    private float SwingStun => SagData?.swingStunDuration ?? 0.1f;
+    // max attack level
+    private float MaxArmorHitPercent => SagData?.path1MaxArmorHitPercent ?? 0.15f;
+    private float MaxShieldPercent => SagData?.path1MaxShieldPercent ?? 0.1f;
+    private float MaxShieldCapPercent => SagData?.path1MaxShieldCapPercent ?? 0.35f;
 
-    // Skill: Countering Stance - counter damage dealt as a % of the attacker's own base Attack
-    // Damage (not a % of the damage Saguaro actually received), grows per Path3 level, plus a flat
-    // % of his own Armor on top (same idea as his Attack's own Armor scaling)
-    public float CounterReflectPercent => (SagData?.baseCounterReflectPercent ?? 0.5f) + (SagData?.path3CounterReflectPerLevel ?? 0.1f) * effectivePath3Level;
-    public float CounterArmorScalingPercent => SagData?.counterArmorScalingPercent ?? 0.5f;
+    // passive
+    private float TauntInterval => SagData?.tauntInterval ?? 4f;
+    private float TauntDuration => SagData?.tauntDuration ?? 2f;
+    private float TauntMinHealth => SagData?.tauntMinHealth ?? 0.25f;
+    private float CooldownCutOnHit => SagData?.cooldownCutOnHit ?? 0.1f;
+    private float RetaliationArmorPercent => (SagData?.baseRetaliationArmorPercent ?? 0.2f) + (SagData?.path2RetaliationPerLevel ?? 0.04f) * effectivePath2Level;
+    private float RetaliationDamage => armor * RetaliationArmorPercent;
+    private float _tauntTimer;
 
-    // Passive: taking Melee Physical Damage refunds part of his own attack cooldown
-    private float CooldownRefundOnHit => (SagData?.baseCooldownRefundOnHit ?? 0.3f) + (SagData?.path2CooldownRefundPerLevel ?? 0.05f) * effectivePath2Level;
+    // home run: both hits' share of attack damage grows per skill level, and so does the knockback
+    private float HomeRunBonus => (SagData?.path3DamagePerLevel ?? 0.1f) * effectivePath3Level;
+    private float SlamAdPercent => (SagData?.slamDamagePercent ?? 1f) + HomeRunBonus;
+    private float SlamArmorPercent => SagData?.slamArmorPercent ?? 0.5f;
+    private float BatAdPercent => (SagData?.swingDamagePercent ?? 1.5f) + HomeRunBonus;
+    private float BatArmorPercent => SagData?.swingArmorPercent ?? 0.75f;
+    private float SlamDamage => attackDamage * SlamAdPercent + armor * SlamArmorPercent;
+    private float BatDamage => attackDamage * BatAdPercent + armor * BatArmorPercent;
+    private float KnockbackTiles => (SagData?.knockbackTiles ?? 3f) + (SagData?.path3KnockbackPerLevel ?? 0.25f) * effectivePath3Level;
+    private float LineWidth => SagData?.lineWidth ?? 0.9f;
+    private float KnockUpForce => SagData?.knockUpForce ?? 2.8f;
+    private float SwingDelay => SagData?.swingDelay ?? 0.3f;
+    private Coroutine _homeRun;
+    private bool HomeRunning => _homeRun != null;
 
-    // melee now - fertilizers/skill nodes/auras can't push his AoE radius past his own base
-    // range, same as Acorn Knight/Bird of Paradise: a Melee plant in his data (PlantData.attackStyle)
+    // shared by every hit, nothing writes into them
+    private static readonly DamageTag[] SwingTags = { DamageTag.AoE, DamageTag.Attack, DamageTag.Melee, DamageTag.Counter };
+    private static readonly DamageTag[] ArmorHitTags = { DamageTag.OnHit };
+    private static readonly DamageTag[] RetaliationTags = { DamageTag.PassiveDamage, DamageTag.Counter };
+    private static readonly DamageTag[] RedirectTags = { DamageTag.Redirected };
+    private static readonly DamageTag[] HomeRunTags = { DamageTag.SkillDamage, DamageTag.AoE, DamageTag.Melee };
+    // max skill level (Tommy): the slam and the swing count as attacks, so their on hit effects go off
+    private static readonly DamageTag[] HomeRunAttackTags = { DamageTag.SkillDamage, DamageTag.AoE, DamageTag.Melee, DamageTag.Attack };
 
-    // no targeting needed: the skill just shields Saguaro himself
-    private bool autoCastEnabled = false;
-    public override bool UsesAutoCast => true;
-    public override bool IsAutoCasting => autoCastEnabled;
+    // a retaliation can't set off another one (an insect that hits back when hit)
+    private static bool _retaliating;
+
+    // toggles his target like the acorn knight: the target picks which side he swings at
+    public override bool UsesTargeting => true;
+    protected override GameObject GetHighlightTarget() => FindTarget()?.gameObject;
 
     protected override void Awake()
     {
         base.Awake();
         LoadData();
+        // how long Barbed Retort's and Retaliatory Spikes' Punctured lasts
         basePassiveDuration = 8f;
-        Entity.OnEntityHit += HandleIncomingHit;
         Entity.OnEntityHit += HandleSelfDamaged;
+        if (!BuildingPreview) placed.Add(this);
 
-        // free skill readiness on placement - deliberately bypasses UnlockPath3() (which spends
-        // sun and adds to totalSunSpent) so this can't be abused for an inflated uproot refund
+        // free skill readiness on placement, bypassing UnlockPath3() (which spends sun and adds to totalSunSpent) so
+        // it can't be abused for an inflated uproot refund
         if (SkillTreeManager.HasUnlock(this, InstantSkillUnlock))
         {
             path3Unlocked = true;
@@ -62,227 +87,449 @@ public class Saguaro : Aura
     protected override void OnDestroy()
     {
         base.OnDestroy();
-        Entity.OnEntityHit -= HandleIncomingHit;
         Entity.OnEntityHit -= HandleSelfDamaged;
-    }
-
-    // Countering Stance (skill): a melee hit landing on Saguaro while the stance is active
-    // reflects a % of the attacker's own base Attack Damage, plus a flat % of his own Armor, back
-    // at them - regardless of how much damage the hit itself actually dealt
-    private void HandleIncomingHit(EntityEventData data)
-    {
-        // IsAlive itself is declared separately on Plant/Insect, not the shared Entity base -
-        // health > 0 is the one check both rely on, so it works regardless of which kind source is
-        if (data.target != this || !IsAlive || data.source == null || data.source.health <= 0) return;
-        if (!HasEffect<CounteringStanceEffect>()) return;
-        bool isMelee = data.tags != null && System.Array.Exists(data.tags, t => t == DamageTag.Melee);
-        if (!isMelee) return;
-        float reflectedDamage = data.source.baseAttackDamage * CounterReflectPercent + armor * CounterArmorScalingPercent;
-        data.source.Damage(reflectedDamage, DamageType.Physical, elementalType, this, false, ReflectTags);
-
-        // Retaliatory Spikes (skill tree): the reflected hit also leaves a Punctured stack
-        if (SkillTreeManager.HasUnlock(this, RetaliatorySpikesUnlock))
-            data.source.ApplyEffect(new PuncturedEffect(data.source, passiveDuration, 1, this));
-    }
-
-    // Passive: taking Melee Physical Damage refunds part of his own attack cooldown
-    private void HandleSelfDamaged(EntityEventData data)
-    {
-        if (data.target != this || !IsAlive) return;
-        if (data.damageType != DamageType.Physical) return;
-        bool isMelee = data.tags != null && System.Array.Exists(data.tags, t => t == DamageTag.Melee);
-        if (!isMelee) return;
-        attackCooldownTimer += CooldownRefundOnHit;
-
-        // Barbed Retort (skill tree): any melee hit taken also leaves a Punctured stack on the
-        // attacker, stance active or not - unlike Retaliatory Spikes, which only fires off the
-        // reflected damage during Countering Stance
-        if (SkillTreeManager.HasUnlock(this, BarbedRetortUnlock) && data.source != null && data.source.health > 0)
-            data.source.ApplyEffect(new PuncturedEffect(data.source, passiveDuration, 1, this));
+        placed.Remove(this);
     }
 
     protected override void Update()
     {
         base.Update();
 
-        // one range scan a frame, shared by the auto cast and the attack, and only run when one of
-        // them needs it
-        bool scanned = false, anyInRange = false;
-        if (autoCastEnabled && SkillReady)
-        {
-            anyInRange = HasInsectsInRange();
-            scanned = true;
-            if (anyInRange) TriggerSkill();
-        }
-
         if (attackCooldownTimer < attackCooldown)
             attackCooldownTimer += Time.deltaTime;
-        else if (!IsStunned && !IsChanneling && (scanned ? anyInRange : HasInsectsInRange()))
-            Attack();
+        else if (!IsStunned && !IsChanneling && !HomeRunning)
+        {
+            Insect target = FindTarget();
+            if (target != null) ClubSwing(target);
+        }
 
-        if (HasEffect<ShieldEffect>())
-        {
-            _tauntTickTimer += Time.deltaTime;
-            if (_tauntTickTimer >= TauntTickInterval)
-            {
-                _tauntTickTimer -= TauntTickInterval;
-                ApplyTauntInRange();
-            }
-        }
-        else
-        {
-            _tauntTickTimer = 0f;
-        }
+        TickTaunt();
+        TickLean();
     }
 
-    // click Auto Cast to toggle it on, click again to turn it off — no target to pick
-    public override void ToggleAutoCast() => autoCastEnabled = !autoCastEnabled;
-
-    public override AutoCastState CaptureAutoCastState() =>
-        new AutoCastState { enabled = autoCastEnabled };
-
-    public override void RestoreAutoCastState(AutoCastState state)
+    // the same toggle target helpers every shooter uses (they already check attack range, night and flight)
+    private Insect FindTarget()
     {
-        if (!state.enabled) return;
-        autoCastEnabled = true;
+        GameObject target;
+        switch (targeting)
+        {
+            case TARGETING.First:     target = FindFirst(Insect.allInsects);     break;
+            case TARGETING.Nearest:   target = FindNearest(Insect.allInsects);   break;
+            case TARGETING.Last:      target = FindLast(Insect.allInsects);      break;
+            case TARGETING.Strongest: target = FindStrongest(Insect.allInsects); break;
+            case TARGETING.Fastest:   target = FindFastest(Insect.allInsects);   break;
+            case TARGETING.Slowest:   target = FindSlowest(Insect.allInsects);   break;
+            default:                  target = FindBySharedTargeting(Insect.allInsects); break;
+        }
+        Insect insect = target != null ? target.GetComponent<Insect>() : null;
+        return insect != null && !MeleeOutOfReach(insect) ? insect : null;
     }
 
-    // melee AoE, same pattern as Holly: everything within attackRange gets hit at once, no
-    // targeting or projectile involved. tagged Counter so any Counter Damage bonus (fertilizer,
-    // skill tree, etc.) applies to his regular attack now, not just a separate retaliation hit.
-    // Punctured is still applied per hit automatically by Entity.HandleOnHitEffects (the
-    // centralized on-hit dispatcher already checks "data.source is Saguaro" unconditionally)
-    protected override void Attack()
+    // attack
+
+    // club swing (Tommy): like the acorn knight, he hits every insect in his attack range on his target's side (straight
+    // above or below him counts as either side), each for attack damage plus a share of his armor, stunning it. at max
+    // attack level each hit also deals a share of his armor as physical damage, and a share of all he dealt becomes
+    // saguaro armor on himself
+    private void ClubSwing(Insect target)
     {
-        base.Attack();
-        float armorBonus = armor * ArmorScalingPercent;
+        Attack();
+        FaceAttackTarget(target.gameObject);
+        float side = SideOf(target);
+        Lean(side, SwingLeanDegrees);
+
+        float dealt = 0f;
+        foreach (Insect insect in SideHits(target, side))
+        {
+            if (insect == null || !insect.IsAlive) continue;
+            dealt += Hit(insect, SwingDamage, SwingTags);
+            if (insect.IsAlive) insect.ApplyEffect(new StunEffect(insect, SwingStun, 1, this));
+            if (IsPath1Maxed && insect.IsAlive) dealt += Hit(insect, armor * MaxArmorHitPercent, ArmorHitTags);
+        }
+        if (IsPath1Maxed) GainSaguaroArmor(dealt * MaxShieldPercent);
+    }
+
+    // 1 when the insect is to his right, minus 1 when to his left
+    private float SideOf(Insect insect)
+    {
+        float dx = insect.GetApproachPoint(transform.position).x - transform.position.x;
+        return dx < 0f ? -1f : 1f;
+    }
+
+    // its own list, so a hit that kills an insect can't change it mid swing
+    private List<Insect> SideHits(Insect target, float side)
+    {
+        Vector2 origin = transform.position;
+        List<Insect> hits = new List<Insect>();
         foreach (Insect insect in GetInsectsInRange())
-            insect.Damage(attackDamage + armorBonus, damageType, elementalType, this, false, SlamTags);
+            if ((insect.GetApproachPoint(origin).x - origin.x) * side >= 0f) hits.Add(insect);
+        if (target != null && target.IsAlive && !hits.Contains(target)) hits.Insert(0, target);
+        return hits;
     }
 
-    // shared by every hit instead of a new tag array each time, nothing writes into them
-    private static readonly DamageTag[] SlamTags = { DamageTag.AoE, DamageTag.Attack, DamageTag.Melee, DamageTag.Counter };
-    private static readonly DamageTag[] ReflectTags = { DamageTag.SkillDamage, DamageTag.Counter };
-
-    // Passive: whenever Saguaro is protected by ANY shield (his own skill included), nearby
-    // insects are taunted onto him. walks the live insect list by index from the end with a null
-    // check, so an apply hook that kills or spawns an insect can't break the loop
-    private void ApplyTauntInRange()
+    // one hit, and the health it actually took off the insect (after its armor; a shield it has takes none)
+    private float Hit(Insect insect, float amount, DamageTag[] tags)
     {
+        float before = insect.health;
+        insect.Damage(amount, damageType, elementalType, this, false, tags);
+        return Mathf.Max(0f, before - (insect != null ? insect.health : 0f));
+    }
+
+    // tops up his one saguaro armor, never past its cap (a share of his max health)
+    private void GainSaguaroArmor(float raw)
+    {
+        if (raw <= 0f || !IsAlive) return;
+        float cap = maxHealth * MaxShieldCapPercent;
+        SaguaroShieldEffect shield = GetEffect<SaguaroShieldEffect>();
+        if (shield != null) shield.TopUp(raw, cap);
+        else ApplyEffect(new SaguaroShieldEffect(this, this, raw, cap));
+    }
+
+    // passive
+
+    // every TauntInterval seconds while his health is above TauntMinHealth of his max, he taunts the insects in his
+    // attack range for TauntDuration (Tommy: a taunt; how often and how long are Claude's, proposal). with none in
+    // range he waits and taunts the first that comes
+    private void TickTaunt()
+    {
+        if (_tauntTimer > 0f) _tauntTimer -= Time.deltaTime;
+        if (_tauntTimer > 0f || health <= maxHealth * TauntMinHealth || !HasInsectsInRange()) return;
+        _tauntTimer = TauntInterval;
+
         List<Insect> insects = Insect.allInsects;
         Vector3 center = transform.position;
         float rangeSqr = attackRange * attackRange;
+        // from the end with a null check, so an apply hook that kills or spawns an insect can't break the loop
         for (int i = insects.Count - 1; i >= 0; i--)
         {
             if (i >= insects.Count) continue;
             Insect insect = insects[i];
             if (insect == null || !insect.IsAlive) continue;
             if ((insect.transform.position - center).sqrMagnitude <= rangeSqr)
-                insect.ApplyEffect(new TauntEffect(insect, TauntEffectDuration, 1, this, this) { tauntStrength = 2 });
+                insect.ApplyEffect(new TauntEffect(insect, TauntDuration, 1, this, this) { tauntStrength = 2 });
         }
     }
 
-    // the self-shield is a separate effect with its own lifetime from the stance - draining it
-    // early doesn't cut the stance's resistance/reflection short, see CounteringStanceEffect
+    // a plant next to him is one on the 8 tiles around his (proposal; tiles are a unit apart)
+    private const float NeighbourReach = 1.1f;
+
+    // the passive (Tommy, 2026-12-03): an insect's physical damage on a plant next to a saguaro is his to take, after
+    // that plant's own armor (Entity.Damage calls this with what the plant would have lost). he takes it as true damage,
+    // at max passive level as physical damage his own armor reduces too. the plant's own shield isn't used, his is.
+    // with two saguaros by the plant the first placed takes it, and saguaros don't take each other's (proposal)
+    public static bool TryTakeFor(Plant plant, float damage, Entity source)
+    {
+        if (plant == null || plant is Saguaro || damage <= 0f || plant.occupiedTile == null) return false;
+        Vector3 at = plant.transform.position;
+        for (int i = 0; i < placed.Count; i++)
+        {
+            Saguaro saguaro = placed[i];
+            if (saguaro == null || !saguaro.IsAlive || saguaro.occupiedTile == null) continue;
+            Vector3 d = saguaro.transform.position - at;
+            if (Mathf.Abs(d.x) > NeighbourReach || Mathf.Abs(d.y) > NeighbourReach) continue;
+            DamageType type = saguaro.IsPath2Maxed ? DamageType.Physical : DamageType.True;
+            saguaro.Damage(damage, type, ElementalType.Neutral, source, false, RedirectTags);
+            return true;
+        }
+        return false;
+    }
+
+    // taking physical damage cuts his attack cooldown and hits back at whoever dealt it, ranged insects too, for a share
+    // of his armor as poison damage (Tommy; the share is Claude's, proposal). the true damage he takes for a neighbour
+    // doesn't count; at max passive level, when it's physical, it does. Barbed Retort and Retaliatory Spikes (growth
+    // nodes) add Punctured
+    private void HandleSelfDamaged(EntityEventData data)
+    {
+        if (data.target != this || !IsAlive || data.damageType != DamageType.Physical) return;
+        attackCooldownTimer += CooldownCutOnHit;
+
+        if (_retaliating || !(data.source is Insect attacker) || attacker == null || !attacker.IsAlive) return;
+        _retaliating = true;
+        try
+        {
+            attacker.Damage(RetaliationDamage, damageType, elementalType, this, false, RetaliationTags);
+            if (attacker.IsAlive && SkillTreeManager.HasUnlock(this, RetaliatorySpikesUnlock))
+                attacker.ApplyEffect(new PuncturedEffect(attacker, passiveDuration, 1, this));
+            bool melee = data.tags != null && System.Array.Exists(data.tags, t => t == DamageTag.Melee);
+            if (melee && attacker.IsAlive && SkillTreeManager.HasUnlock(this, BarbedRetortUnlock))
+                attacker.ApplyEffect(new PuncturedEffect(attacker, passiveDuration, 1, this));
+        }
+        finally { _retaliating = false; }
+    }
+
+    // skill
+
+    public override string GetPath3Name() => "Home Run";
+
+    // home run (Tommy): he aims a line within his attack range. an obstacle in the way cuts it short, as melee hits are
     public override void ActivateSkill()
     {
-        if (!SkillReady) return;
-        skillCooldownTimer = skillCooldown;
-        ApplyEffect(new CounteringStanceEffect(this, SkillDuration, 1, this));
-        ApplyEffect(new SaguaroShieldEffect(this, SkillDuration, 1, this, ShieldAmount));
+        if (!SkillReady || HomeRunning) return;
+        SkillTargetingManager.instance.BeginTargeting(attackRange, OnHomeRunAimed, transform.position, attackRange, asLine: true,
+            lineWidth: LineWidth, fixedLineLength: attackRange, lineStopsAtObstaclesFor: this);
     }
+
+    private void OnHomeRunAimed(Vector3 position)
+    {
+        if (!IsAlive || !SkillReady || HomeRunning) return;
+        Vector2 dir = position - transform.position;
+        if (dir.sqrMagnitude < 0.0001f) dir = Vector2.right;
+        dir.Normalize();
+        skillCooldownTimer = skillCooldown;
+        _homeRun = StartCoroutine(HomeRunRoutine(dir));
+    }
+
+    // he slams the ground: the slam's damage and a knock up on every insect in the line. then, near the top of the
+    // knock up, he swings through the same insects for the swing's damage, batting each one away along the line to a
+    // tile picked as it's hit (HomeRunFlightEffect). flying insects are hit but not batted away (proposal)
+    private IEnumerator HomeRunRoutine(Vector2 dir)
+    {
+        DamageTag[] tags = IsPath3Maxed ? HomeRunAttackTags : HomeRunTags;
+        List<Insect> struck = InLine(dir, LineLength(dir));
+        float side = dir.x < 0f ? -1f : 1f;
+        FaceAttackTarget(struck.Count > 0 && struck[0] != null ? struck[0].gameObject : null);
+
+        if (data != null) SfxPlayer.Play(data.skillSound, transform.position);
+        Lean(side, SlamLeanDegrees);
+        foreach (Insect insect in struck)
+        {
+            if (insect == null || !insect.IsAlive) continue;
+            insect.Damage(SlamDamage, damageType, elementalType, this, false, tags);
+            if (insect != null && insect.IsAlive && CanBeBatted(insect))
+                insect.ApplyEffect(new KnockUpEffect(insect, 30f, 1, this, KnockUpForce));
+        }
+
+        yield return new WaitForSeconds(SwingDelay);
+
+        if (data != null) SfxPlayer.Play(data.attackSound, transform.position);
+        Lean(side, BatLeanDegrees);
+        foreach (Insect insect in struck)
+        {
+            if (insect == null || !insect.IsAlive) continue;
+            Vector3 from = insect.transform.position;
+            insect.Damage(BatDamage, damageType, elementalType, this, false, tags);
+            if (insect != null && insect.IsAlive && CanBeBatted(insect)) BatAway(insect, from, dir);
+        }
+        _homeRun = null;
+    }
+
+    // how far the line reaches: his attack range, or up to the first obstacle in the way
+    private float LineLength(Vector2 dir)
+    {
+        Vector2 origin = transform.position;
+        Vector2 end = origin + dir * attackRange;
+        return LineOfSight.Blocked(origin, end, OnHighground, out Vector2 at) ? Vector2.Distance(origin, at) : attackRange;
+    }
+
+    // the insects in the line, nearest first: ahead of him along dir, no further than length, and within half its width
+    // of the middle (their own size counted). burrowed insects can't be hit, and the high ground rule of his melee holds
+    private List<Insect> InLine(Vector2 dir, float length)
+    {
+        Vector2 origin = transform.position;
+        float halfWidth = LineWidth * 0.5f;
+        List<Insect> found = new List<Insect>();
+        foreach (Insect insect in Insect.allInsects)
+        {
+            if (insect == null || !insect.IsAlive || insect.isBurrowed || MeleeOutOfReach(insect)) continue;
+            Vector2 offset = (Vector2)insect.transform.position - origin;
+            float along = Vector2.Dot(offset, dir);
+            float across = Mathf.Abs(offset.x * dir.y - offset.y * dir.x);
+            if (along < -InsectBody || along > length + InsectBody || across > halfWidth + InsectBody) continue;
+            found.Add(insect);
+        }
+        found.Sort((a, b) => Vector2.Dot((Vector2)a.transform.position - origin, dir)
+            .CompareTo(Vector2.Dot((Vector2)b.transform.position - origin, dir)));
+        return found;
+    }
+
+    // how much of an insect's own size counts toward being in the line (proposal)
+    private const float InsectBody = 0.2f;
+
+    // walking insects can be batted; flying, carried or fully tenacious ones can't
+    private static bool CanBeBatted(Insect insect) =>
+        !insect.isFlying && insect.carriedBy == null && insect.tenacity < 1f;
+
+    // the landing rule (Tommy): the insect picks a valid tile first, then flies there. the knockback is shortened by
+    // its tenacity. a valid tile is on the map, isn't water, an obstacle or a plant's, is on the insect's own level of
+    // ground, and has a clear way back to where it was hit (it walks back after landing); the farthest such tile along
+    // the line, else none and it stays put
+    private void BatAway(Insect insect, Vector3 from, Vector2 dir)
+    {
+        float distance = KnockbackTiles * Tile.CellSize * Mathf.Clamp01(1f - insect.tenacity);
+        Tile start = Tile.At(from);
+        bool high = start != null && start.isHighground;
+        bool low = start != null && start.isLowground;
+        for (float d = distance; d >= MinKnockback; d -= KnockbackStep)
+        {
+            Tile tile = Tile.At(from + (Vector3)(dir * d));
+            if (tile == null || tile.isLowground != low || !CanLandOn(tile, high, from)) continue;
+            Vector3 landing = tile.transform.position;
+            landing.z = from.z;
+            insect.ApplyEffect(new HomeRunFlightEffect(insect, this, from, landing, Mathf.Max(MinFlightTime, AirTimeLeft(insect))));
+            return;
+        }
+    }
+
+    private const float MinKnockback = 0.5f;
+    private const float KnockbackStep = 0.25f;
+    private const float MinFlightTime = 0.25f;
+
+    private static bool CanLandOn(Tile tile, bool high, Vector3 from)
+    {
+        if (tile.isOccupied || tile.isHighground != high) return false;
+        TileType type = tile.tileType;
+        if (type == TileType.Water || type == TileType.WaterPotted || type == TileType.Obstacle) return false;
+        Vector3 to = tile.transform.position;
+        Bounds map = CameraFit.MapBounds;
+        if (map.size.sqrMagnitude > 0f && !map.Contains(new Vector3(to.x, to.y, map.center.z))) return false;
+        if (Physics2D.OverlapCircle(to, 0.3f, LandingBlockers) != null) return false;
+        Vector2 back = (Vector2)(from - to);
+        return back.sqrMagnitude < 0.0001f
+            || Physics2D.CircleCast(to, 0.15f, back.normalized, back.magnitude, LandingBlockers).collider == null;
+    }
+
+    private static int _landingBlockers = -1;
+    private static int LandingBlockers => _landingBlockers != -1 ? _landingBlockers : (_landingBlockers = LayerMask.GetMask("Obstacle"));
+
+    // seconds until the insect's knock up lands it: from its height over the ground and its rising speed
+    private static float AirTimeLeft(Insect insect)
+    {
+        if (insect.visual == null || insect.isOnGround) return 0f;
+        float height = Mathf.Max(0f, insect.visual.localPosition.y - 0.4f);
+        float up = -insect.verticalVelocity;
+        float g = Insect.gravity;
+        return (up + Mathf.Sqrt(Mathf.Max(0f, up * up + 2f * g * height))) / g;
+    }
+
+    // the swing and home run show as a lean toward the side he hits, pivoting on his feet (he has no attack animation
+    // yet, proposal)
+    private const float SwingLeanDegrees = 14f;
+    private const float SlamLeanDegrees = 18f;
+    private const float BatLeanDegrees = 24f;
+    private const float LeanTime = 0.28f;
+    private Transform _leanVisual;
+    private Vector3 _leanRestPosition;
+    private Quaternion _leanRestRotation;
+    private float _leanTimer, _leanSide, _leanDegrees;
+
+    private void Lean(float side, float degrees)
+    {
+        if (_leanVisual == null)
+        {
+            SpriteRenderer sr = GetMainRenderer();
+            if (sr == null) return;
+            _leanVisual = sr.transform;
+            _leanRestPosition = _leanVisual.localPosition;
+            _leanRestRotation = _leanVisual.localRotation;
+        }
+        _leanSide = side;
+        _leanDegrees = degrees;
+        _leanTimer = LeanTime;
+    }
+
+    private void TickLean()
+    {
+        if (_leanVisual == null || _leanTimer <= 0f) return;
+        _leanTimer = Mathf.Max(0f, _leanTimer - Time.deltaTime);
+        float angle = Mathf.Sin((1f - _leanTimer / LeanTime) * Mathf.PI) * _leanDegrees * -_leanSide;
+        // his feet are the bottom of the sprite, half its height under the visual's middle
+        Vector3 feet = new Vector3(0f, -0.5f, 0f);
+        Quaternion turn = Quaternion.Euler(0f, 0f, angle);
+        _leanVisual.localRotation = _leanRestRotation * turn;
+        _leanVisual.localPosition = _leanRestPosition + (feet - turn * feet);
+    }
+
+    // stats and upgrades
 
     public override void UpdateStats()
     {
         base.UpdateStats();
-        if (HasEffect<CounteringStanceEffect>())
-        {
-            physicalResistance += CounteringStanceEffect.PhysicalResistanceBonus;
-            // Skill Max Level Bonus: +25% total Armor while the stance is active
-            if (IsPath3Maxed)
-            {
-                armor = Mathf.RoundToInt(armor * 1.25f);
-                physicalResistance = armor / (ArmorCoefficient + armor);
-            }
-        }
         temperatureMax = comfortMax;
     }
 
+    // his attack range never changes (Tommy: fixed range)
     public override void OnPath1Upgrade(int level)
     {
-        baseArmor = data.baseArmor + Mathf.RoundToInt((SagData?.path1ArmorPerLevel ?? 5f) * level);
-        // Attack Max Level Bonus: +25% base Attack Range
-        baseAttackRange = IsPath1Maxed ? data.baseAttackRange * 1.25f : data.baseAttackRange;
+        baseArmor = data.baseArmor + Mathf.RoundToInt((SagData?.path1ArmorPerLevel ?? 8f) * level);
+        baseAttackRange = data.baseAttackRange;
     }
 
     public override void OnPath2Upgrade(int level)
     {
-        float hppl = SagData?.path2HealthPerLevel ?? 60f;
+        float hppl = SagData?.path2HealthPerLevel ?? 70f;
         baseMaxHealth = (data?.baseMaxHealth ?? 250f) + hppl * level;
         health += hppl;
         UpdateHealthBar();
     }
 
+    // texts
+
     public override string GetName() => TitleName("green");
 
     public override string GetDescription() =>
-        $"A hardy desert plant that slams everything around it and counters harder the more it's hit.";
+        "A big honcho with a club. He takes the hits meant for his neighbours and bats insects out of the garden.";
 
-    // simple view: the combined total (Attack Damage + Armor bonus) as one number, tinted
-    // Saguaro's own elemental colour (Poison) - the breakdown only shows up in the detailed
-    // (shift-held) Path1 description below
     public override string GetAttackDescription() =>
-        $"Slams all insects within range, dealing <color=purple><b>{attackDamage + armor * ArmorScalingPercent:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}. Each hit applies <color=green><b>1</b></color> <color=purple><b>Punctured</b></color> stack.";
+        $"Swings his club at every insect on his target's side within his attack range, dealing <color=purple><b>{SwingDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#FFD700><b>Stunning</b></color> them for <color=green><b>{SwingStun:0.##}s</b></color>.";
 
-    public override string GetPassiveDescription() =>
-        $"<color=purple><b>[Punctured]</b></color>: Reduce <color=green><b>Attack Damage</b></color> by <color=red><b>1</b></color>, up to <color=red><b>10</b></color>.\n\n" +
-        $"Whenever the {GetName()} is protected by a <color=#00CED1>Shield</color>, he taunts insects within his attack range.\n\n" +
-        $"Taking <color=green>Melee</color> <color=#A0522D>Physical Damage</color> refunds <color=green><b>{CooldownRefundOnHit:F1}s</b></color> of his attack cooldown.\n\n" +
+    public override string GetPassiveDescription() => PassiveText(false);
+
+    // detailed: the hit back as its share of his armor instead of the number
+    private string PassiveText(bool details) =>
+        $"Every <color=green><b>{TauntInterval:0.##}s</b></color>, while above <color=green><b>{TauntMinHealth * 100f:F0}%</b></color> health, he <color=green><b>Taunts</b></color> insects within his attack range for <color=green><b>{TauntDuration:0.##}s</b></color>.\n\n" +
+        $"{PlantData.DamageTypeLabel(DamageType.Physical)} dealt to plants next to him is given to him: the plant's <color=#00CED1><b>Armor</b></color> reduces it first, then he takes what's left as {PlantData.DamageTypeLabel(IsPath2Maxed ? DamageType.Physical : DamageType.True)}.\n\n" +
+        $"Taking {PlantData.DamageTypeLabel(DamageType.Physical)} cuts <color=green><b>{CooldownCutOnHit:0.##}s</b></color> off his attack cooldown and hits the attacker back for " +
+        (details ? $"<color=purple><b>[{RetaliationArmorPercent * 100f:F0}% Armor]</b></color>" : $"<color=purple><b>{RetaliationDamage:F0}</b></color>") +
+        $" <color=purple>Poison</color> {PlantData.DamageTypeLabel(damageType)}.\n\n" +
         PlantData.RetainAggroLine();
 
     public override string GetSkillDesription() =>
-        $"The {GetName()} enters a <color=green><b>Countering</b></color> stance for <color=green><b>{SkillDuration:F0}s</b></color>, and gains a <color=#00CED1><b>Shield</b></color> for <color=grey><b>{ShieldAmount:F0}</b></color> [<color=#FFB6C1><b>+{magicPower * ShieldMagicPowerScaling:F0}</b></color>] health. " +
-        $"He gains <color=green><b>{CounteringStanceEffect.PhysicalResistanceBonus * 100f:F0}%</b></color> <color=#A0522D><b>Physical Resistance</b></color>. Taking <color=green>Melee Damage</color> while in this stance deals " +
-        $"<color=green><b>{CounterReflectPercent * 100f:F0}%</b></color> of the attacker's own <color=green><b>Base Attack Damage</b></color>, plus <color=#00CED1><b>{CounterArmorScalingPercent * 100f:F0}%</b></color> of his own <color=#00CED1><b>Armor</b></color> [<color=#00CED1><b>+{armor * CounterArmorScalingPercent:F0}</b></color>], back to them.";
+        $"Targets a line within his attack range. He slams the ground, dealing <color=purple><b>{SlamDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it, " +
+        $"then smashes them while airborne for <color=purple><b>{BatDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the direction of the swing. " +
+        "Flying insects are hit but not knocked away.";
+
+    private string DetailedSkill() =>
+        $"Targets a line within his attack range. He slams the ground, dealing <color=purple><b>[{SlamAdPercent * 100f:F0}% Attack Damage + {SlamArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it, " +
+        $"then smashes them while airborne for <color=purple><b>[{BatAdPercent * 100f:F0}% Attack Damage + {BatArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the direction of the swing. " +
+        "Flying insects are hit but not knocked away.";
 
     public override string GetPath1Description(bool details = false)
     {
-        float armorpl   = SagData?.path1ArmorPerLevel        ?? 5f;
+        float armorpl   = SagData?.path1ArmorPerLevel        ?? 8f;
         float scalingpl = SagData?.path1ArmorScalingPerLevel ?? 0.05f;
         string desc = details
-            ? $"Slams all insects within range, dealing <color=purple><b>[100% Attack Damage + {ArmorScalingPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}. Each hit applies <color=green><b>1</b></color> <color=purple><b>Punctured</b></color> stack."
+            ? $"Swings his club at every insect on his target's side within his attack range, dealing <color=purple><b>[100% Attack Damage + {ArmorScalingPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#FFD700><b>Stunning</b></color> them for <color=green><b>{SwingStun:0.##}s</b></color>."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=#00CED1><b>Base Armor</b></color> by <color=#00CED1><b>{armorpl:F0}</b></color> per level. [<color=#00CED1><b>+{armorpl * effectivePath1Level:F0}</b></color>]\n\n" +
                $"Increase <color=#00CED1><b>Armor</b></color> scaling by <color=green><b>{scalingpl * 100f:F0}%</b></color> per level. [<color=green><b>+{scalingpl * effectivePath1Level * 100f:F0}%</b></color>]\n\n" +
-               $"{Level5Section(path1Level, "Increase base <color=#00CED1><b>Attack Range</b></color> by <color=green><b>25%</b></color>.")}\n\n" +
+               $"{Level5Section(path1Level, $"Attacks deal an extra <color=#00CED1><b>{MaxArmorHitPercent * 100f:F0}%</b></color> of his <color=#00CED1><b>Armor</b></color> as {PlantData.DamageTypeLabel(DamageType.Physical)} on hit, and <color=green><b>{MaxShieldPercent * 100f:F0}%</b></color> of the damage his attacks deal becomes a <color=#00CED1><b>Shield</b></color> on himself, up to <color=green><b>{MaxShieldCapPercent * 100f:F0}%</b></color> of his <color=green><b>Max Health</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }
 
     public override string GetPath2Description(bool details = false)
     {
-        float hppl = SagData?.path2HealthPerLevel ?? 60f;
-        float cdrpl = SagData?.path2CooldownRefundPerLevel ?? 0.05f;
-        return $"Passive:\n\n{GetPassiveDescription()}\n\n{UpgradesBreak}" +
+        float hppl = SagData?.path2HealthPerLevel ?? 70f;
+        float retpl = SagData?.path2RetaliationPerLevel ?? 0.04f;
+        return $"Passive:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{hppl * effectivePath2Level:F0}</b></color>]\n\n" +
-               $"Increase Cooldown Refund by <color=green><b>{cdrpl:F2}s</b></color> per level. [<color=green><b>+{cdrpl * effectivePath2Level:F2}s</b></color>]\n\n" +
-               $"{Level5Section(path2Level, "Attacks now apply <color=green><b>2</b></color> <color=purple><b>Punctured</b></color> stacks.")}\n\n" +
+               $"Increase the hit back's <color=#00CED1><b>Armor</b></color> scaling by <color=green><b>{retpl * 100f:F0}%</b></color> per level. [<color=green><b>+{retpl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
+               $"{Level5Section(path2Level, $"The damage he takes for his neighbours becomes {PlantData.DamageTypeLabel(DamageType.Physical)}, reduced by his own <color=#00CED1><b>Armor</b></color> too.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }
 
     public override string GetPath3Description(bool details = false)
     {
-        float shieldpl   = SagData?.path3ShieldPerLevel            ?? 10f;
-        float durpl      = SagData?.path3SkillDurationPerLevel     ?? 2f;
-        float reflectpl  = SagData?.path3CounterReflectPerLevel    ?? 0.05f;
-        return $"Skill:\n\n{GetSkillDesription()}\n\n{UpgradesBreak}" +
-               $"Increase counter damage by <color=green><b>{reflectpl * 100f:F0}%</b></color> per level. [<color=green><b>+{reflectpl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
-               $"Increase Shield by <color=grey><b>{shieldpl:F0}</b></color> per level. [<color=grey><b>+{shieldpl * effectivePath3Level:F0}</b></color>]\n\n" +
-               $"Increase duration by <color=green><b>{durpl:F0}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]\n\n" +
+        float dmgpl = SagData?.path3DamagePerLevel ?? 0.1f;
+        float kbpl = SagData?.path3KnockbackPerLevel ?? 0.25f;
+        string skill = details ? DetailedSkill() : GetSkillDesription();
+        return $"Skill:\n\n{skill}\n\n{UpgradesBreak}" +
+               $"Increase both hits' damage by <color=green><b>{dmgpl * 100f:F0}%</b></color> <color=green><b>Attack Damage</b></color> per level. [<color=green><b>+{dmgpl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
+               $"Increase the knockback by <color=green><b>{kbpl:0.##}</b></color> tiles per level. [<color=green><b>+{kbpl * effectivePath3Level:0.##}</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, "Increase total <color=#00CED1><b>Armor</b></color> by <color=green><b>25%</b></color> while the skill is active.")}\n\n" +
+               $"{Level5Section(path3Level, "The slam and the swing both count as <color=green><b>Attacks</b></color>, triggering on hit effects.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }

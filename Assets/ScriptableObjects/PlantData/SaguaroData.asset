@@ -101,16 +101,27 @@ MonoBehaviour:
     clips: []
   skillSound:
     clips: []
-  baseShieldAmount: 100
-  shieldMagicPowerScaling: 0.5
   baseArmorScalingPercent: 0.35
+  swingStunDuration: 0.1
   path1ArmorScalingPerLevel: 0.05
   path1ArmorPerLevel: 8
+  path1MaxArmorHitPercent: 0.15
+  path1MaxShieldPercent: 0.1
+  path1MaxShieldCapPercent: 0.35
+  tauntInterval: 4
+  tauntDuration: 2
+  tauntMinHealth: 0.25
+  cooldownCutOnHit: 0.1
+  baseRetaliationArmorPercent: 0.2
   path2HealthPerLevel: 70
-  baseCooldownRefundOnHit: 0.3
-  path2CooldownRefundPerLevel: 0.05
-  path3ShieldPerLevel: 40
-  path3SkillDurationPerLevel: 2
-  baseCounterReflectPercent: 0.5
-  path3CounterReflectPerLevel: 0.1
-  counterArmorScalingPercent: 0.5
+  path2RetaliationPerLevel: 0.04
+  slamDamagePercent: 1
+  slamArmorPercent: 0.5
+  swingDamagePercent: 1.5
+  swingArmorPercent: 0.75
+  lineWidth: 0.9
+  knockUpForce: 2.8
+  swingDelay: 0.3
+  knockbackTiles: 3
+  path3DamagePerLevel: 0.1
+  path3KnockbackPerLevel: 0.25

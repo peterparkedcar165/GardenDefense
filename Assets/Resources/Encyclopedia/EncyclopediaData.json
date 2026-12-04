@@ -1895,33 +1895,13 @@
     "Buff",
     "Shield"
    ],
-   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> the Saguaro gives himself with his skill. While he has any <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color>, insects in his attack range are <b><link=\"kw:Taunted\">Taunted</link></b>.",
+   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> the Saguaro builds on himself with his attacks at max Attack level. It lasts until it breaks, and every hit tops it up, never past its cap.",
    "sources": [
     {
      "kind": "plants",
      "id": "Saguaro",
      "name": "Saguaro",
-     "detail": "his skill, cast with <b>Countering Stance</b>: <color=#00FF00><b>100</b></color> <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> (+40 per Skill level, +50% of his <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color>) for <color=#00FF00><b>15s</b></color> (+2s per Skill level)"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "CounteringStance",
-   "name": "Countering Stance",
-   "color": "#A020F0",
-   "isNew": false,
-   "type": "Buff",
-   "tags": [
-    "Buff"
-   ],
-   "desc": "Raises <color=#A0522D><b>Physical Resistance</b></color> and strikes back at every insect that hits the Saguaro in melee.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "Saguaro",
-     "name": "Saguaro",
-     "detail": "his skill, for <color=#00FF00><b>15s</b></color> (+2s per Skill level): <color=#00FF00><b>+15%</b></color> <color=#A0522D><b>Physical Resistance</b></color>; each melee hit on him deals <color=#00FF00><b>50%</b></color> of the attacker's base <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> (+10% per Skill level) plus <color=#00FF00><b>50%</b></color> of his <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> (<color=#00FF00><b>21</b></color> at base) back as <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color> <color=#A0522D><b><link=\"kw:Physical\">Physical</link></b></color> damage; at max Skill level, <color=#00FF00><b>+25%</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> while it lasts"
+     "detail": "at max Attack level: <color=#00FF00><b>10%</b></color> of the damage his attacks deal, up to <color=#00FF00><b>35%</b></color> of his <color=#00FF00><b><link=\"kw:Max Health\">Max Health</link></b></color>"
     }
    ],
    "more": 0
@@ -2527,6 +2507,12 @@
      "id": "Grounded",
      "name": "Grounded",
      "detail": "a flyer brought down, or any insect landing hard after a knock up, takes fall damage and is <b><link=\"kw:Stun\">Stunned</link></b> for <color=#00FF00><b>2s</b></color>"
+    },
+    {
+     "kind": "plants",
+     "id": "Saguaro",
+     "name": "Saguaro",
+     "detail": "each hit of his club swing: <color=#00FF00><b>0.1s</b></color>"
     }
    ],
    "more": 0
@@ -2605,7 +2591,7 @@
      "kind": "plants",
      "id": "Saguaro",
      "name": "Saguaro",
-     "detail": "while he has a <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color>, insects in his attack range"
+     "detail": "every <color=#00FF00><b>4s</b></color> while above <color=#00FF00><b>25%</b></color> health, insects in his attack range, for <color=#00FF00><b>2s</b></color>"
     }
    ],
    "more": 0
@@ -2786,6 +2772,12 @@
      "id": "Carrot",
      "name": "Carrot",
      "detail": "its eruption: burrowed insects it hits, launched <color=#00FF00><b>0.46</b></color> high; at max Upheaval level, a critical strike launches every insect it hits. Its <b>Fault Line</b> carrots: every insect they hit, launched <color=#00FF00><b>1.84</b></color> high and pushed aside"
+    },
+    {
+     "kind": "plants",
+     "id": "Saguaro",
+     "name": "Saguaro",
+     "detail": "his <b>Home Run</b>'s slam: the walking insects in his line, launched <color=#00FF00><b>2.8</b></color>, too low to take fall damage"
     }
    ],
    "more": 0
@@ -2834,6 +2826,12 @@
      "id": "Anemone",
      "name": "Anemone",
      "detail": "at max level, her Vortex's detonation: the insects it blows away, <color=#00FF00><b>0.5s</b></color>, and <color=#FFD700><b><link=\"kw:Stunned\">Stunned</link></b></color> for <color=#00FF00><b>1s</b></color>"
+    },
+    {
+     "kind": "plants",
+     "id": "Saguaro",
+     "name": "Saguaro",
+     "detail": "his <b>Home Run</b>'s swing: the walking insects it hits are knocked <color=#00FF00><b>3</b></color> tiles (+0.25 per Skill level) along his line, onto a tile they can stand on, then walk back"
     }
    ],
    "more": 0
@@ -2873,7 +2871,7 @@
      "kind": "plants",
      "id": "Saguaro",
      "name": "Saguaro",
-     "detail": "each of his slams: <color=#00FF00><b>1</b></color> stack (<color=#00FF00><b>2</b></color> at max Passive level) for <color=#00FF00><b>8s</b></color>, and every new stack renews the time; with Barbed Retort (Plant Growth), <color=#00FF00><b>1</b></color> stack on any insect that hits him with a melee <color=#A0522D><b><link=\"kw:Physical\">Physical</link></b></color> attack; with Retaliatory Spikes (Plant Growth), <color=#00FF00><b>1</b></color> stack with each hit back from his <b>Countering Stance</b>"
+     "detail": "with Barbed Retort (Plant Growth), <color=#00FF00><b>1</b></color> stack on any insect that hits him with a melee <color=#A0522D><b><link=\"kw:Physical\">Physical</link></b></color> attack; with Retaliatory Spikes (Plant Growth), <color=#00FF00><b>1</b></color> stack with each hit back of his passive; each for <color=#00FF00><b>8s</b></color>, and every new stack renews the time"
     }
    ],
    "more": 0
@@ -4060,7 +4058,7 @@
      "kind": "plants",
      "id": "Saguaro",
      "name": "Saguaro",
-     "detail": "slam"
+     "detail": "club swing, Home Run"
     },
     {
      "kind": "plants",
@@ -4335,6 +4333,12 @@
      "id": "HealSplash",
      "name": "Heal Splash",
      "detail": ""
+    },
+    {
+     "kind": "plants",
+     "id": "Saguaro",
+     "name": "Saguaro",
+     "detail": "hit back"
     }
    ],
    "more": 0
@@ -4393,7 +4397,7 @@
      "kind": "plants",
      "id": "Saguaro",
      "name": "Saguaro",
-     "detail": "Countering Stance"
+     "detail": "Home Run"
     },
     {
      "kind": "plants",
@@ -4623,7 +4627,7 @@
      "kind": "plants",
      "id": "Saguaro",
      "name": "Saguaro",
-     "detail": "slam, Countering Stance"
+     "detail": "club swing, hit back"
     },
     {
      "kind": "plants",
@@ -4959,12 +4963,6 @@
      "kind": "effects",
      "id": "SaguaroArmor",
      "name": "Saguaro Armor",
-     "detail": ""
-    },
-    {
-     "kind": "effects",
-     "id": "CounteringStance",
-     "name": "Countering Stance",
      "detail": ""
     },
     {

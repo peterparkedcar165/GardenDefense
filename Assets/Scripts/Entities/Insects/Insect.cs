@@ -185,6 +185,15 @@ public abstract class Insect : Entity, IAttackable
     private Vector3 _preDisplacePosition;
     private bool _isDisplaced = false;
     private bool _returningToPath = false;
+
+    // a knockback that moved this insect itself (the saguaro's home run, HomeRunFlightEffect) sends it walking back to
+    // point, the way a gust's displacement ends
+    public void ReturnTo(Vector3 point)
+    {
+        _preDisplacePosition = point;
+        _isDisplaced = false;
+        _returningToPath = true;
+    }
     private bool _debugOnPath = false;
     private bool _offPathSlownessActive = false;
 

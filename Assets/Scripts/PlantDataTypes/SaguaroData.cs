@@ -1,29 +1,57 @@
 using UnityEngine;
 
+// the saguaro's kit (Tommy, 2026-12-03, his saguaro rework prompt): club swing, the passive that takes his
+// neighbours' physical damage, and home run. numbers not set by Tommy are Claude's (proposal)
 [CreateAssetMenu(fileName = "SaguaroData", menuName = "Scriptable Objects/PlantData/Saguaro")]
 public class SaguaroData : PlantData
 {
-    public float baseShieldAmount = 100f;
-    // Magic Power scaling: flat bonus per point of Saguaro's own Magic Power, same convention as
-    // AloeVera's heal scaling (direct coefficient, not a per-100 normalization)
-    public float shieldMagicPowerScaling = 0.5f;
+    [Header("Club Swing")]
+    // every hit deals attack damage plus this share of his armor
+    public float baseArmorScalingPercent = 0.35f;
+    // each hit stuns this long (Tommy: 0.1 s)
+    public float swingStunDuration = 0.1f;
 
     [Header("Path 1 Scaling")]
-    public float baseArmorScalingPercent = 0.5f;
     public float path1ArmorScalingPerLevel = 0.05f;
-    public float path1ArmorPerLevel = 5f;
+    public float path1ArmorPerLevel = 8f;
+    // level 5 (Tommy): an extra hit of this share of his armor, and this share of what his attacks deal as a shield on
+    // himself, up to this share of his max health
+    public float path1MaxArmorHitPercent = 0.15f;
+    public float path1MaxShieldPercent = 0.1f;
+    public float path1MaxShieldCapPercent = 0.35f;
+
+    [Header("Passive")]
+    // he taunts the insects in his attack range every tauntInterval seconds while his health is above tauntMinHealth
+    // of his max, each taunt lasting tauntDuration (proposal)
+    public float tauntInterval = 4f;
+    public float tauntDuration = 2f;
+    public float tauntMinHealth = 0.25f;
+    // taking physical damage cuts this much off his attack cooldown (Tommy: 0.1 s)
+    public float cooldownCutOnHit = 0.1f;
+    // and hits back at whoever dealt it for this share of his armor as poison damage (proposal)
+    public float baseRetaliationArmorPercent = 0.2f;
 
     [Header("Path 2 Scaling")]
-    public float path2HealthPerLevel = 60f;
-    public float baseCooldownRefundOnHit = 0.3f;
-    public float path2CooldownRefundPerLevel = 0.05f;
+    public float path2HealthPerLevel = 70f;
+    public float path2RetaliationPerLevel = 0.04f;
+
+    [Header("Home Run")]
+    // the slam, then the swing: shares of attack damage and of armor (proposal)
+    public float slamDamagePercent = 1f;
+    public float slamArmorPercent = 0.5f;
+    public float swingDamagePercent = 1.5f;
+    public float swingArmorPercent = 0.75f;
+    // how wide his line is, in world units (a tile is 1)
+    public float lineWidth = 0.9f;
+    // the slam's knock up: an insect flies about half a second and lands softly enough to take no fall damage
+    public float knockUpForce = 2.8f;
+    // seconds from the slam to the swing, about the top of the knock up
+    public float swingDelay = 0.3f;
+    // tiles the swing knocks an insect away
+    public float knockbackTiles = 3f;
 
     [Header("Path 3 Scaling")]
-    public float path3ShieldPerLevel = 10f;
-    public float path3SkillDurationPerLevel = 2f;
-    public float baseCounterReflectPercent = 0.5f;
-    public float path3CounterReflectPerLevel = 0.1f;
-    // Armor scaling: flat bonus added to the skill's reflected damage, same % pattern his Attack
-    // already uses off his own Armor (see ArmorScalingPercent)
-    public float counterArmorScalingPercent = 0.5f;
+    // added to both hits' share of attack damage per level
+    public float path3DamagePerLevel = 0.1f;
+    public float path3KnockbackPerLevel = 0.25f;
 }

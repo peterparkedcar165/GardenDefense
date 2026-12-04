@@ -40,7 +40,10 @@ public enum DamageTag
     SilentHit,
     // this specific hit can never apply an elemental Primer, regardless of its ElementalType or
     // internal cooldown state (e.g. Floral Glow's coordinated hit, unless Igniting Glow is unlocked)
-    NoPrimer
+    NoPrimer,
+    // damage a saguaro took for the plant next to him (Saguaro.TryTakeFor): already rolled and mitigated by that plant,
+    // so it isn't rolled again and can't be passed on a second time
+    Redirected
     // IgnoresPhysicalResistance,
     // IgnoresMagicResistance,
     // IgnoresIceResistance,
@@ -167,10 +170,6 @@ public abstract class Entity : MonoBehaviour
         // particular attack tag combination, unlike Floral Glow/Ablaze below
         if (data.source is BirdOfParadise bird)
             bird.OnAttackHit(insect, effectiveness);
-
-        // Saguaro: every melee AoE attack hit applies 1 flat Punctured stack (2 at Path2 max)
-        if (data.source is Saguaro saguaro)
-            insect.ApplyEffect(new PuncturedEffect(insect, saguaro.passiveDuration, saguaro.IsPath2Maxed ? 2 : 1, saguaro));
 
         // Floral Glow and Ablaze proc off single-target attacks (but not, say, a passive aura
         // tick or an AoE sweep) - requires Attack (already guaranteed by the OnHit gate above,
@@ -840,8 +839,8 @@ public abstract class Entity : MonoBehaviour
             * Mathf.Max(0f, 1f + damageTakenBonus);
 
         // damage variance roll, dot ticks stay flat so aggregated numbers remain stable
-        // min always wins, when min surpasses max every roll lands on min
-        if (!System.Array.Exists(damageTag, t => t == DamageTag.DoT))
+        // min always wins, when min surpasses max every roll lands on min. redirected damage was rolled already
+        if (!System.Array.Exists(damageTag, t => t == DamageTag.DoT) && !System.Array.Exists(damageTag, t => t == DamageTag.Redirected))
         {
             float minRoll = source.minimumDamage;
             float maxRoll = Mathf.Max(source.maximumDamage, minRoll);
@@ -871,6 +870,14 @@ public abstract class Entity : MonoBehaviour
         }
 
         finalDamage = Mathf.Round(finalDamage);
+
+        // the saguaro's passive (Tommy, 2026-12-03): an insect's physical damage on a plant next to him, after this
+        // plant's own armor, is his to take instead, and this plant takes nothing
+        if (this is Plant guarded && source is Insect && damageType == DamageType.Physical
+            && !System.Array.Exists(damageTag, t => t == DamageTag.Redirected)
+            && Saguaro.TryTakeFor(guarded, finalDamage, source))
+            return;
+
         bool bypassShield = System.Array.Exists(damageTag, t => t == DamageTag.BypassShield) || source.bypassShields;
         float healthBefore = health;
         float passed = (!bypassShield && HasShield()) ? DrainShields(finalDamage, source.shieldBonusDamage, source, damageType) : finalDamage;

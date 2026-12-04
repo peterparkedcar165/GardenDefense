@@ -121,7 +121,7 @@ MonoBehaviour:
   - nodes:
     - id: node10a_retaliatoryspikes
       nodeName: Retaliatory Spikes
-      description: Countering Stance's reflected damage also applies <color=purple><b>1</b></color> <color=purple><b>Punctured</b></color> stack to the attacker.
+      description: His hit back also applies <color=purple><b>1</b></color> <color=purple><b>Punctured</b></color> stack to the attacker.
       maxRank: 1
       costPerRank: 2
       effects: []
