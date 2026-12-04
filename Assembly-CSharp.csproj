@@ -50,7 +50,6 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Assets\Scripts\PlantDataTypes\CarrotData.cs" />
-    <Compile Include="Assets\Scripts\Entities\Projectiles\DandelionProjectile.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WindshearFireEffect.cs" />
     <Compile Include="Assets\Scripts\UI\MulchDebugMenu.cs" />
     <Compile Include="Assets\Scripts\UI\EndScreens\VictoryScreen.cs" />
@@ -144,6 +143,7 @@
     <Compile Include="Assets\Scripts\PlantDataTypes\BegoniaData.cs" />
     <Compile Include="Assets\Scripts\UI\PlantIconTooltip.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\HardCC\VortexLiftEffect.cs" />
+    <Compile Include="Assets\Scripts\Entities\Projectiles\DandelionBeam.cs" />
     <Compile Include="Assets\Scripts\Audio\LevelMusic.cs" />
     <Compile Include="Assets\Scripts\Mulch\InflammableMulchData.cs" />
     <Compile Include="Assets\Scripts\UI\SpeedButtonRightClick.cs" />
