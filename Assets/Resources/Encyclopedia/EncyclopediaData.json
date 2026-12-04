@@ -1094,7 +1094,7 @@
   },
   {
    "id": "Cactus",
-   "name": "Cactus",
+   "name": "Saguaro",
    "element": "Poison",
    "locked": true,
    "isNew": false,
@@ -1895,12 +1895,12 @@
     "Buff",
     "Shield"
    ],
-   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> the Cactus gives himself with his skill. While he has any <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color>, insects in his attack range are <b><link=\"kw:Taunted\">Taunted</link></b>.",
+   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> the Saguaro gives himself with his skill. While he has any <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color>, insects in his attack range are <b><link=\"kw:Taunted\">Taunted</link></b>.",
    "sources": [
     {
      "kind": "plants",
      "id": "Cactus",
-     "name": "Cactus",
+     "name": "Saguaro",
      "detail": "his skill, cast with <b>Countering Stance</b>: <color=#00FF00><b>100</b></color> <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> (+40 per Skill level, +50% of his <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color>) for <color=#00FF00><b>15s</b></color> (+2s per Skill level)"
     }
    ],
@@ -1915,12 +1915,12 @@
    "tags": [
     "Buff"
    ],
-   "desc": "Raises <color=#A0522D><b>Physical Resistance</b></color> and strikes back at every insect that hits the Cactus in melee.",
+   "desc": "Raises <color=#A0522D><b>Physical Resistance</b></color> and strikes back at every insect that hits the Saguaro in melee.",
    "sources": [
     {
      "kind": "plants",
      "id": "Cactus",
-     "name": "Cactus",
+     "name": "Saguaro",
      "detail": "his skill, for <color=#00FF00><b>15s</b></color> (+2s per Skill level): <color=#00FF00><b>+15%</b></color> <color=#A0522D><b>Physical Resistance</b></color>; each melee hit on him deals <color=#00FF00><b>50%</b></color> of the attacker's base <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> (+10% per Skill level) plus <color=#00FF00><b>50%</b></color> of his <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> (<color=#00FF00><b>21</b></color> at base) back as <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color> <color=#A0522D><b><link=\"kw:Physical\">Physical</link></b></color> damage; at max Skill level, <color=#00FF00><b>+25%</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> while it lasts"
     }
    ],
@@ -2604,7 +2604,7 @@
     {
      "kind": "plants",
      "id": "Cactus",
-     "name": "Cactus",
+     "name": "Saguaro",
      "detail": "while he has a <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color>, insects in his attack range"
     }
    ],
@@ -2630,7 +2630,7 @@
     {
      "kind": "plants",
      "id": "Cactus",
-     "name": "Cactus",
+     "name": "Saguaro",
      "detail": "insects that attack him"
     },
     {
@@ -2872,7 +2872,7 @@
     {
      "kind": "plants",
      "id": "Cactus",
-     "name": "Cactus",
+     "name": "Saguaro",
      "detail": "each of his slams: <color=#00FF00><b>1</b></color> stack (<color=#00FF00><b>2</b></color> at max Passive level) for <color=#00FF00><b>8s</b></color>, and every new stack renews the time; with Barbed Retort (Plant Growth), <color=#00FF00><b>1</b></color> stack on any insect that hits him with a melee <color=#A0522D><b><link=\"kw:Physical\">Physical</link></b></color> attack; with Retaliatory Spikes (Plant Growth), <color=#00FF00><b>1</b></color> stack with each hit back from his <b>Countering Stance</b>"
     }
    ],
@@ -3051,7 +3051,7 @@
     "Weather",
     "Damage Over Time"
    ],
-   "desc": "Lowers <b>Accuracy</b> and deals <color=#D3D3D3><b><link=\"kw:True Neutral Damage\">True Neutral Damage</link></b></color> every second. <b>Aloe Vera</b>, <b>Cactus</b> and plants under <b>Snow Ward</b> are immune.",
+   "desc": "Lowers <b>Accuracy</b> and deals <color=#D3D3D3><b><link=\"kw:True Neutral Damage\">True Neutral Damage</link></b></color> every second. <b>Aloe Vera</b>, <b>Saguaro</b> and plants under <b>Snow Ward</b> are immune.",
    "sources": [
     {
      "kind": "weather",
@@ -3435,7 +3435,7 @@
     {
      "kind": "plants",
      "id": "Cactus",
-     "name": "Cactus",
+     "name": "Saguaro",
      "detail": "Poison hits"
     },
     {
@@ -3576,7 +3576,7 @@
     {
      "kind": "plants",
      "id": "Cactus",
-     "name": "Cactus",
+     "name": "Saguaro",
      "detail": ""
     },
     {
@@ -4059,7 +4059,7 @@
     {
      "kind": "plants",
      "id": "Cactus",
-     "name": "Cactus",
+     "name": "Saguaro",
      "detail": "slam"
     },
     {
@@ -4160,7 +4160,7 @@
     {
      "kind": "plants",
      "id": "Cactus",
-     "name": "Cactus",
+     "name": "Saguaro",
      "detail": ""
     },
     {
@@ -4392,7 +4392,7 @@
     {
      "kind": "plants",
      "id": "Cactus",
-     "name": "Cactus",
+     "name": "Saguaro",
      "detail": "Countering Stance"
     },
     {
@@ -4611,7 +4611,7 @@
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
-   "desc": "Damage that answers attackers: hits dealt back at one, and guarding attacks like <b><link=\"kw:Buckler Bash\">Buckler Bash</link></b> and the Cactus's slam. <b>Counter Damage</b> raises it.",
+   "desc": "Damage that answers attackers: hits dealt back at one, and guarding attacks like <b><link=\"kw:Buckler Bash\">Buckler Bash</link></b> and the Saguaro's slam. <b>Counter Damage</b> raises it.",
    "sources": [
     {
      "kind": "plants",
@@ -4622,7 +4622,7 @@
     {
      "kind": "plants",
      "id": "Cactus",
-     "name": "Cactus",
+     "name": "Saguaro",
      "detail": "slam, Countering Stance"
     },
     {
@@ -6057,7 +6057,7 @@
    "color": "#E8D9A8",
    "isNew": false,
    "icon": "wind",
-   "desc": "Every plant loses <color=#FF4040><b>10% Accuracy</b></color> and takes <color=#FF4040><b>8</b></color> damage per second. <b>Aloe Vera</b>, <b>Cactus</b> and plants under <b>Snow Ward</b> are immune.",
+   "desc": "Every plant loses <color=#FF4040><b>10% Accuracy</b></color> and takes <color=#FF4040><b>8</b></color> damage per second. <b>Aloe Vera</b>, <b>Saguaro</b> and plants under <b>Snow Ward</b> are immune.",
    "where": [
     "Level 12",
     "Level 13",
@@ -6426,7 +6426,7 @@
     "Insects"
    ],
    "desc": "The chance to dodge attacks.",
-   "how": "Attacks against it miss with a chance of its Evasion minus the attacker's Accuracy. Only attacks can miss: hits from skills and damage over time always land, and so do plants' melee attacks, like the Acorn Knight's, the Bird of Paradise's and the Cactus's.",
+   "how": "Attacks against it miss with a chance of its Evasion minus the attacker's Accuracy. Only attacks can miss: hits from skills and damage over time always land, and so do plants' melee attacks, like the Acorn Knight's, the Bird of Paradise's and the Saguaro's.",
    "tag": ""
   },
   {
@@ -6464,7 +6464,7 @@
     "Plants"
    ],
    "desc": "How likely insects are to pick it as their target.",
-   "how": "When an insect looks for a plant, each plant within its <color=#00FF00><b>Targeting Range</b></color> gets as many tickets as its Taunt Value, and one ticket is drawn: an Acorn Knight (<color=#00FF00><b>6</b></color>) next to a Sunflower (<color=#00FF00><b>3</b></color>) is picked <color=#00FF00><b>2</b></color> times out of <color=#00FF00><b>3</b></color>. Most plants have <color=#00FF00><b>3</b></color>; the Acorn Knight, Cactus, Holly and Hellebore <color=#00FF00><b>6</b></color>; the Aloe Vera, Gloriosa, Oleander and Rhodiola Rosea <color=#00FF00><b>1</b></color>. A plant at <color=#00FF00><b>0</b></color> is never picked. A <b><link=\"kw:Taunted\">Taunted</link></b> insect skips the draw, and the Wasp goes for a plant that makes <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> whenever one is in range.",
+   "how": "When an insect looks for a plant, each plant within its <color=#00FF00><b>Targeting Range</b></color> gets as many tickets as its Taunt Value, and one ticket is drawn: an Acorn Knight (<color=#00FF00><b>6</b></color>) next to a Sunflower (<color=#00FF00><b>3</b></color>) is picked <color=#00FF00><b>2</b></color> times out of <color=#00FF00><b>3</b></color>. Most plants have <color=#00FF00><b>3</b></color>; the Acorn Knight, Saguaro, Holly and Hellebore <color=#00FF00><b>6</b></color>; the Aloe Vera, Gloriosa, Oleander and Rhodiola Rosea <color=#00FF00><b>1</b></color>. A plant at <color=#00FF00><b>0</b></color> is never picked. A <b><link=\"kw:Taunted\">Taunted</link></b> insect skips the draw, and the Wasp goes for a plant that makes <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> whenever one is in range.",
    "tag": ""
   },
   {
@@ -6843,7 +6843,7 @@
     "Plants"
    ],
    "desc": "Increases damage dealt back to attackers.",
-   "how": "Hits tagged <b>Counter Damage</b> deal <color=#00FF00><b>x (1 + Counter Damage)</b></color>: the damage a plant deals back to whatever attacks it, and the attacks of plants built to take hits, like the Cactus's slam and the Acorn Knight's <b><link=\"kw:Buckler Bash\">Buckler Bash</link></b>.",
+   "how": "Hits tagged <b>Counter Damage</b> deal <color=#00FF00><b>x (1 + Counter Damage)</b></color>: the damage a plant deals back to whatever attacks it, and the attacks of plants built to take hits, like the Saguaro's slam and the Acorn Knight's <b><link=\"kw:Buckler Bash\">Buckler Bash</link></b>.",
    "tag": "Counter"
   },
   {
