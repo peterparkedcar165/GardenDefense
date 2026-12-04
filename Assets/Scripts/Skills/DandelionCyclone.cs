@@ -35,7 +35,7 @@ public class DandelionCyclone : MonoBehaviour
     private readonly List<Insect> carried = new List<Insect>();
     private readonly Dictionary<Insect, float> orbitPhase = new Dictionary<Insect, float>();
     private readonly List<Insect> insectSnapshot = new List<Insect>();
-    private ParticleSystem funnel, skirt;
+    private ParticleSystem funnel;
     private bool ended;
 
     // the way back to an entrance from the nearest point of a path within reach of `from`: that point, then the path's
@@ -134,6 +134,7 @@ public class DandelionCyclone : MonoBehaviour
 
     private void Update()
     {
+        ShapeFunnel();
         if (ended) return;
         if (source == null || !source.IsAlive)
         {
@@ -294,8 +295,7 @@ public class DandelionCyclone : MonoBehaviour
         }
         carried.Clear();
 
-        // its wind lets go and the dust settles on its own
-        if (skirt != null) skirt.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+        // its wind lets go and the specks finish on their own
         if (funnel != null)
         {
             funnel.Stop(true, ParticleSystemStopBehavior.StopEmitting);
@@ -310,61 +310,71 @@ public class DandelionCyclone : MonoBehaviour
         carried.Clear();
     }
 
-    // dust colours, a speck picks one between them (the pickaxe's rock dust, DustPuff)
-    private static readonly Color DustDark = new Color32(0x7A, 0x6A, 0x5A, 0xFF);
-    private static readonly Color DustLight = new Color32(0xD8, 0xCB, 0xB5, 0xFF);
+    // the beam's wind colours (Tommy, 2026-12-04: like the beam), a speck picks one between them
+    private static readonly Color SpeckDark = new Color32(0x6F, 0xCB, 0xD9, 0xFF);
+    private static readonly Color SpeckLight = new Color32(0xDE, 0xFA, 0xFE, 0xFF);
 
-    // the tornado (Tommy, 2026-12-04: bigger, dust instead of glitter): a funnel of dust specks leaving its narrow foot and
-    // spreading as they rise, spinning round its middle, about 2.5 tall and as wide at the top as its reach, over a skirt of
-    // dust swirling on the ground round its foot. both made in code with the anemone vortex's dust material
-    // (DandelionData.cycloneDustMaterial), in its own space so they go along with it
+    // the funnel's shape (Tommy, 2026-12-04: like a tornado, small at the bottom and larger on top; proposal numbers): how
+    // tall it is, how wide its foot, how much faster it widens near the top, how fast it spins (radians a second) and how
+    // flat its rings look from above
+    private const float FunnelHeight = 2.6f;
+    private const float FunnelFoot = 0.08f;
+    private const float FunnelFlare = 1.8f;
+    private const float FunnelSpin = 6f;
+    private const float FunnelTilt = 0.3f;
+    private ParticleSystem.Particle[] specks;
+
+    // the tornado: small dust specks (the anemone vortex's dust material, DandelionData.cycloneDustMaterial) each rising from
+    // its foot to its top over its life while it circles the middle, its ring widening faster the higher it goes, from a
+    // narrow foot to as wide as its reach at the top (ShapeFunnel places them every frame). in its own space, so it goes
+    // along with it
     private void BuildFunnel(DandelionData d)
     {
         Material material = d != null ? d.cycloneDustMaterial : null;
         if (material == null) return;
         funnel = MakeDust("Funnel", material, "Non-Colliders_Air");
-        skirt = MakeDust("Skirt", material, "Non-Colliders_Ground");
 
-        // the funnel: a cone pointing up the screen, its specks spinning round the upright axis, which reads as a whirl
         ParticleSystem.MainModule main = funnel.main;
-        main.startLifetime = new ParticleSystem.MinMaxCurve(1.2f, 1.4f);
-        main.startSpeed = new ParticleSystem.MinMaxCurve(1.8f, 2.3f);
-        main.startSize = new ParticleSystem.MinMaxCurve(0.08f, 0.16f);
-        main.maxParticles = 800;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(1.1f, 1.5f);
+        main.startSpeed = 0f;
+        main.startSize = new ParticleSystem.MinMaxCurve(0.035f, 0.07f);
+        main.maxParticles = 900;
         ParticleSystem.EmissionModule emission = funnel.emission;
-        emission.rateOverTime = 320f;
+        emission.rateOverTime = 420f;
+        // born at the foot; ShapeFunnel moves them from there
         ParticleSystem.ShapeModule shape = funnel.shape;
-        shape.shapeType = ParticleSystemShapeType.Cone;
-        shape.angle = 26f;
-        shape.radius = 0.3f;
-        shape.rotation = new Vector3(-90f, 0f, 0f);
-        ParticleSystem.VelocityOverLifetimeModule velocity = funnel.velocityOverLifetime;
-        velocity.orbitalY = new ParticleSystem.MinMaxCurve(4f);
+        shape.enabled = false;
         ParticleSystem.SizeOverLifetimeModule size = funnel.sizeOverLifetime;
         size.enabled = true;
-        size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0.8f, 1f, 1.6f));
-
-        // the skirt: a flattened ring on the ground round its foot, swirling and spreading out
-        main = skirt.main;
-        main.startLifetime = new ParticleSystem.MinMaxCurve(0.6f, 1f);
-        main.startSpeed = new ParticleSystem.MinMaxCurve(0.1f, 0.3f);
-        main.startSize = new ParticleSystem.MinMaxCurve(0.1f, 0.2f);
-        main.maxParticles = 300;
-        emission = skirt.emission;
-        emission.rateOverTime = 140f;
-        shape = skirt.shape;
-        shape.shapeType = ParticleSystemShapeType.Circle;
-        shape.radius = 0.9f;
-        shape.radiusThickness = 0.6f;
-        shape.scale = new Vector3(1f, 0.45f, 1f);
-        velocity = skirt.velocityOverLifetime;
-        velocity.orbitalZ = new ParticleSystem.MinMaxCurve(3f);
-        velocity.radial = new ParticleSystem.MinMaxCurve(0.3f);
-
+        size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 0.8f, 1f, 1.4f));
         funnel.Play();
-        skirt.Play();
     }
 
+    // every speck where its age puts it: up the funnel by how far through its life it is, round the middle by its own
+    // start angle and the spin, out by the funnel's width at that height (a little more or less for each speck)
+    private void ShapeFunnel()
+    {
+        if (funnel == null) return;
+        int max = funnel.main.maxParticles;
+        if (specks == null || specks.Length < max) specks = new ParticleSystem.Particle[max];
+        int count = funnel.GetParticles(specks);
+        float top = Mathf.Max(FunnelFoot, radius);
+        for (int i = 0; i < count; i++)
+        {
+            float life = Mathf.Max(0.01f, specks[i].startLifetime);
+            float age = life - specks[i].remainingLifetime;
+            float t = Mathf.Clamp01(age / life);
+            uint seed = specks[i].randomSeed;
+            float phase = (seed % 6283u) / 1000f;
+            float spread = 0.85f + 0.3f * ((seed / 6283u) % 1000u) / 1000f;
+            float ring = (FunnelFoot + (top - FunnelFoot) * Mathf.Pow(t, FunnelFlare)) * spread;
+            float angle = phase + age * FunnelSpin;
+            specks[i].position = new Vector3(Mathf.Cos(angle) * ring, t * FunnelHeight + Mathf.Sin(angle) * ring * FunnelTilt, 0f);
+        }
+        funnel.SetParticles(specks, count);
+    }
+
+    // a particle system of specks that only move where ShapeFunnel puts them
     private ParticleSystem MakeDust(string name, Material material, string layer)
     {
         GameObject go = new GameObject(name);
@@ -376,26 +386,11 @@ public class DandelionCyclone : MonoBehaviour
         main.loop = true;
         main.playOnAwake = false;
         main.duration = 1f;
-        main.startColor = new ParticleSystem.MinMaxGradient(DustDark, DustLight);
+        main.startColor = new ParticleSystem.MinMaxGradient(SpeckDark, SpeckLight);
         main.startRotation = new ParticleSystem.MinMaxCurve(0f, Mathf.PI * 2f);
         main.gravityModifier = 0f;
         main.simulationSpace = ParticleSystemSimulationSpace.Local;
         main.scalingMode = ParticleSystemScalingMode.Hierarchy;
-
-        ParticleSystem.ShapeModule shape = dust.shape;
-        shape.enabled = true;
-        shape.arc = 360f;
-
-        ParticleSystem.VelocityOverLifetimeModule velocity = dust.velocityOverLifetime;
-        velocity.enabled = true;
-        velocity.space = ParticleSystemSimulationSpace.Local;
-        velocity.x = new ParticleSystem.MinMaxCurve(0f);
-        velocity.y = new ParticleSystem.MinMaxCurve(0f);
-        velocity.z = new ParticleSystem.MinMaxCurve(0f);
-        velocity.orbitalX = new ParticleSystem.MinMaxCurve(0f);
-        velocity.orbitalY = new ParticleSystem.MinMaxCurve(0f);
-        velocity.orbitalZ = new ParticleSystem.MinMaxCurve(0f);
-        velocity.radial = new ParticleSystem.MinMaxCurve(0f);
 
         // each speck comes in quickly, then fades to nothing
         ParticleSystem.ColorOverLifetimeModule color = dust.colorOverLifetime;
