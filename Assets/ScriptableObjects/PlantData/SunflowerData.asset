@@ -30,7 +30,7 @@ MonoBehaviour:
   widgetHeightOffset: 0
   skillTree: {fileID: 11400000, guid: 7dc2623ca4fd4aeca582b4a4a604da71, type: 2}
   fertilizerPossibleStats: 30000000
-  baseMaxHealth: 200
+  baseMaxHealth: 150
   baseAttackDamage: 42
   baseMagicPower: 0
   baseAttackSpeed: 0.3
