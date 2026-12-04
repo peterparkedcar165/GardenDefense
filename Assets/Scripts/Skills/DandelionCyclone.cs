@@ -14,6 +14,9 @@ public class DandelionCyclone : MonoBehaviour
     // how fast a carried insect circles inside it, radians a second, how far from the middle, and how high a walking one
     // is lifted (under the height a fall hurts from: Insect.ApplyGravity, 3 a second)
     private const float OrbitSpeed = 5f;
+    // a caught insect is drawn in from where it was, spiralling to its circle at this many units a second, never snapped
+    // there (Tommy, 2026-12-04: a smooth displacement). its turn slows the further out it is, so it never whips round
+    private const float SuckSpeed = 2f;
     private const float OrbitRadius = 0.45f;
     private const float CarryLift = 0.4f;
     private const float LiftSpeed = 3f;
@@ -33,7 +36,8 @@ public class DandelionCyclone : MonoBehaviour
     private Vector3 chargeFrom;
 
     private readonly List<Insect> carried = new List<Insect>();
-    private readonly Dictionary<Insect, float> orbitPhase = new Dictionary<Insect, float>();
+    // each carried insect's place round the middle: how far out (in the funnel's rings) and at what angle
+    private readonly Dictionary<Insect, Vector2> orbit = new Dictionary<Insect, Vector2>();
     private readonly List<Insect> insectSnapshot = new List<Insect>();
     private ParticleSystem funnel;
     private bool ended;
@@ -208,7 +212,7 @@ public class DandelionCyclone : MonoBehaviour
             if (!held && (insect.isFlying || insect.Weight == InsectWeight.Light))
             {
                 carried.Add(insect);
-                orbitPhase[insect] = Random.Range(0f, Mathf.PI * 2f);
+                orbit[insect] = Polar(insect.transform.position - centre);
                 held = true;
             }
             if (held) Carry(insect, centre);
@@ -222,12 +226,21 @@ public class DandelionCyclone : MonoBehaviour
         }
     }
 
+    // where an offset from its middle lies on the funnel's rings: how far out and at what angle
+    private static Vector2 Polar(Vector3 offset)
+    {
+        float depth = offset.y / FunnelTilt;
+        return new Vector2(Mathf.Sqrt(offset.x * offset.x + depth * depth), Mathf.Atan2(depth, offset.x));
+    }
+
     // inside it, circling its middle, a walking one lifted off the ground
     private void Carry(Insect insect, Vector3 centre)
     {
-        float phase = orbitPhase.TryGetValue(insect, out float p) ? p : 0f;
-        float angle = phase + Time.time * OrbitSpeed;
-        Vector3 at = centre + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle) * 0.5f, 0f) * OrbitRadius;
+        Vector2 place = orbit.TryGetValue(insect, out Vector2 p) ? p : Polar(insect.transform.position - centre);
+        float ring = Mathf.MoveTowards(place.x, OrbitRadius, SuckSpeed * Time.deltaTime);
+        float angle = place.y + OrbitSpeed * OrbitRadius / Mathf.Max(ring, OrbitRadius) * Time.deltaTime;
+        orbit[insect] = new Vector2(ring, angle);
+        Vector3 at = centre + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle) * FunnelTilt, 0f) * ring;
         at.z = insect.transform.position.z;
         insect.transform.position = at;
 
@@ -314,14 +327,17 @@ public class DandelionCyclone : MonoBehaviour
     private static readonly Color SpeckDark = new Color32(0x6F, 0xCB, 0xD9, 0xFF);
     private static readonly Color SpeckLight = new Color32(0xDE, 0xFA, 0xFE, 0xFF);
 
-    // the funnel's shape (Tommy, 2026-12-04: like a tornado, small at the bottom and larger on top; proposal numbers): how
-    // tall it is, how wide its foot, how much faster it widens near the top, how fast it spins (radians a second) and how
-    // flat its rings look from above
-    private const float FunnelHeight = 2.6f;
-    private const float FunnelFoot = 0.08f;
+    // the funnel's shape (Tommy, 2026-12-04: like a tornado, small at the bottom and larger on top, seen from higher up, a
+    // wider foot; proposal numbers): how tall it looks, how wide its foot, how much faster it widens near the top, how fast it
+    // spins (radians a second) and how round its rings look from the camera (1 straight down, 0 side on)
+    private const float FunnelHeight = 2.2f;
+    private const float FunnelFoot = 0.25f;
     private const float FunnelFlare = 1.8f;
     private const float FunnelSpin = 6f;
-    private const float FunnelTilt = 0.3f;
+    private const float FunnelTilt = 0.6f;
+    // a speck's size, and how much smaller and fainter it is on the far side of its ring than on the near side
+    private static readonly Vector2 SpeckSize = new Vector2(0.035f, 0.07f);
+    private const float FarSize = 0.7f, FarAlpha = 0.45f;
     private ParticleSystem.Particle[] specks;
 
     // the tornado: small dust specks (the anemone vortex's dust material, DandelionData.cycloneDustMaterial) each rising from
@@ -337,7 +353,7 @@ public class DandelionCyclone : MonoBehaviour
         ParticleSystem.MainModule main = funnel.main;
         main.startLifetime = new ParticleSystem.MinMaxCurve(1.1f, 1.5f);
         main.startSpeed = 0f;
-        main.startSize = new ParticleSystem.MinMaxCurve(0.035f, 0.07f);
+        main.startSize = SpeckSize.y;
         main.maxParticles = 900;
         ParticleSystem.EmissionModule emission = funnel.emission;
         emission.rateOverTime = 420f;
@@ -369,7 +385,15 @@ public class DandelionCyclone : MonoBehaviour
             float spread = 0.85f + 0.3f * ((seed / 6283u) % 1000u) / 1000f;
             float ring = (FunnelFoot + (top - FunnelFoot) * Mathf.Pow(t, FunnelFlare)) * spread;
             float angle = phase + age * FunnelSpin;
-            specks[i].position = new Vector3(Mathf.Cos(angle) * ring, t * FunnelHeight + Mathf.Sin(angle) * ring * FunnelTilt, 0f);
+            float sin = Mathf.Sin(angle);
+            // the far side of a ring (up the screen) further from the camera, so the near side draws over it
+            specks[i].position = new Vector3(Mathf.Cos(angle) * ring, t * FunnelHeight + sin * ring * FunnelTilt, sin * ring);
+            float near = 0.5f - 0.5f * sin;
+            float shade = ((seed / 6283000u) % 1000u) / 1000f;
+            Color32 colour = Color.Lerp(SpeckDark, SpeckLight, shade);
+            colour.a = (byte)Mathf.RoundToInt(255f * Mathf.Lerp(FarAlpha, 1f, near));
+            specks[i].startColor = colour;
+            specks[i].startSize = Mathf.Lerp(SpeckSize.x, SpeckSize.y, ((seed / 7u) % 1000u) / 1000f) * Mathf.Lerp(FarSize, 1f, near);
         }
         funnel.SetParticles(specks, count);
     }
@@ -405,6 +429,8 @@ public class DandelionCyclone : MonoBehaviour
         renderer.sharedMaterial = material;
         renderer.renderMode = ParticleSystemRenderMode.Billboard;
         renderer.sortingLayerName = layer;
+        // nearest the camera drawn last, so the near side of the funnel covers its far side
+        renderer.sortMode = ParticleSystemSortMode.Depth;
         return dust;
     }
 }
