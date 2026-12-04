@@ -550,8 +550,8 @@ public class Saguaro : Aura
         if (_leanVisual == null || _leanTimer <= 0f) return;
         _leanTimer = Mathf.Max(0f, _leanTimer - Time.deltaTime);
         float angle = Mathf.Sin((1f - _leanTimer / LeanTime) * Mathf.PI) * _leanDegrees * -_leanSide;
-        // his feet are the bottom of the sprite, half its height under the visual's middle
-        Vector3 feet = new Vector3(0f, -0.5f, 0f);
+        // his feet are the bottom of the sprite, half its height under the visual's middle, at the visual's scale
+        Vector3 feet = new Vector3(0f, -0.5f * _leanVisual.localScale.y, 0f);
         Quaternion turn = Quaternion.Euler(0f, 0f, angle);
         _leanVisual.localRotation = _leanRestRotation * turn;
         _leanVisual.localPosition = _leanRestPosition + (feet - turn * feet);

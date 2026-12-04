@@ -87,7 +87,7 @@ MonoBehaviour:
   projectileHeight: 1.2
   basePassiveCooldown: 0
   basePassiveDuration: 0
-  baseSkillCooldown: 35
+  baseSkillCooldown: 5
   baseSkillDuration: 15
   channelDuration: 0
   baseSkillRadius: 0
