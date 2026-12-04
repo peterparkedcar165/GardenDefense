@@ -48,9 +48,9 @@ public class SaguaroData : PlantData
     public float knockUpAirTime = 1.5f;
     // seconds from the slam to the swing (Tommy, 2026-12-04: 0.8 s, was 1), just past the top of the knock up
     public float swingDelay = 0.8f;
-    // an insect that has already landed by the swing (a tenacious one) is lifted again so it flies to its landing tile;
-    // below 3, so no second fall damage (proposal)
-    public float batLiftForce = 2.5f;
+    // the swing knocks every walking insect up again (Tommy, 2026-12-04: hit like a baseball by a bat): from wherever
+    // it is in the air, it flies this many seconds in an arc to its landing tile and lands hard (proposal)
+    public float batAirTime = 1.2f;
     // tiles the swing knocks an insect away
     public float knockbackTiles = 3f;
 

@@ -49,7 +49,7 @@ public class Saguaro : Aura
     private float KnockUpAirTime => SagData?.knockUpAirTime ?? 1.5f;
     private float KnockUpForce => Insect.gravity * KnockUpAirTime * 0.5f;
     private float SwingDelay => SagData?.swingDelay ?? 0.8f;
-    private float BatLiftForce => SagData?.batLiftForce ?? 2.5f;
+    private float BatAirTime => SagData?.batAirTime ?? 1.2f;
     private Coroutine _homeRun;
     private bool HomeRunning => _homeRun != null;
 
@@ -283,16 +283,19 @@ public class Saguaro : Aura
     }
 
     // he slams the ground: the slam's damage and a knock up of KnockUpAirTime on every insect in the line. SwingDelay
-    // later, at the top of it, he swings through the same insects for the swing's damage and bats each one away along
-    // the line to a tile picked as it's hit (HomeRunFlightEffect); it falls the rest of the way there and lands hard
-    // (fall damage and its stun). one already down by then is lifted again first. flying insects are hit but not
-    // batted away (proposal)
+    // later, near the top of it, he swings through the same insects for the swing's damage and bats each one like a
+    // baseball (Tommy, 2026-12-04): knocked up again and away along the line, in an arc of BatAirTime, to a tile
+    // picked as it's hit (HomeRunFlightEffect), landing hard (fall damage and its stun). he channels from the slam to
+    // the swing, so he can't attack meanwhile. flying insects are hit but not batted away (proposal)
     private IEnumerator HomeRunRoutine(Vector2 dir)
     {
         DamageTag[] tags = IsPath3Maxed ? HomeRunAttackTags : HomeRunTags;
         List<Insect> struck = InLine(dir, LineLength(dir));
         float side = dir.x < 0f ? -1f : 1f;
         FaceAttackTarget(struck.Count > 0 && struck[0] != null ? struck[0].gameObject : null);
+
+        // he channels from the slam to the swing (Tommy, 2026-12-04: no attacks while he's in his skill)
+        ApplyEffect(new ChannelingEffect(this, SwingDelay + ChannelSpare, 1, this));
 
         if (data != null) SfxPlayer.Play(data.skillSound, transform.position);
         Lean(side, SlamLeanDegrees);
@@ -314,10 +317,26 @@ public class Saguaro : Aura
             Vector3 from = insect.transform.position;
             insect.Damage(BatDamage, damageType, elementalType, this, false, tags);
             if (insect == null || !insect.IsAlive || !CanBeBatted(insect)) continue;
-            if (insect.isOnGround) insect.ApplyEffect(new KnockUpEffect(insect, 30f, 1, this, BatLiftForce));
+            insect.ApplyEffect(new KnockUpEffect(insect, 30f, 1, this, BatLaunch(insect)));
             BatAway(insect, from, dir);
         }
+        RemoveEffect<ChannelingEffect>();
         _homeRun = null;
+    }
+
+    // the channel lasts the wait and a moment more, ended by hand once the swing is done
+    private const float ChannelSpare = 0.2f;
+
+    // the launch speed that lands the insect BatAirTime seconds from now, from its height now: like a batted ball it
+    // goes up again first. a knock up only adds to an insect still rising, so its rise is taken off (tenacity still
+    // shortens the flight, KnockUpEffect)
+    private float BatLaunch(Insect insect)
+    {
+        float t = Mathf.Max(0.3f, BatAirTime);
+        float height = insect.visual != null ? Mathf.Max(0f, insect.visual.localPosition.y - 0.4f) : 0f;
+        float launch = (Insect.gravity * t * t * 0.5f - height) / t;
+        if (!insect.isOnGround && insect.verticalVelocity < 0f) launch += insect.verticalVelocity;
+        return Mathf.Max(0.5f, launch);
     }
 
     // how far the line reaches: his attack range, or up to the first obstacle in the way
@@ -492,13 +511,13 @@ public class Saguaro : Aura
 
     public override string GetSkillDesription() =>
         $"Targets a line within his attack range. He slams the ground, dealing <color=purple><b>{SlamDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it for <color=green><b>{KnockUpAirTime:0.##}s</b></color>, " +
-        $"then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them while airborne for <color=purple><b>{BatDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the direction of the swing. " +
-        "Flying insects are hit but not knocked away.";
+        $"then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them while airborne for <color=purple><b>{BatDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them up again and <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the direction of the swing, like a batted ball. " +
+        "Flying insects are hit but not knocked away. He can't attack until the swing is done.";
 
     private string DetailedSkill() =>
         $"Targets a line within his attack range. He slams the ground, dealing <color=purple><b>[{SlamAdPercent * 100f:F0}% Attack Damage + {SlamArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it for <color=green><b>{KnockUpAirTime:0.##}s</b></color>, " +
-        $"then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them while airborne for <color=purple><b>[{BatAdPercent * 100f:F0}% Attack Damage + {BatArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the direction of the swing. " +
-        "Flying insects are hit but not knocked away.";
+        $"then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them while airborne for <color=purple><b>[{BatAdPercent * 100f:F0}% Attack Damage + {BatArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them up again and <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the direction of the swing, like a batted ball. " +
+        "Flying insects are hit but not knocked away. He can't attack until the swing is done.";
 
     public override string GetPath1Description(bool details = false)
     {

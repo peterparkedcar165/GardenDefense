@@ -2705,6 +2705,12 @@
      "id": "Sunflower",
      "name": "Sunflower",
      "detail": "on herself as she casts her <color=#FF8000><b><link=\"kw:Sunray\">Sunray</link></b></color>: <color=#00FF00><b>1s</b></color>"
+    },
+    {
+     "kind": "plants",
+     "id": "Saguaro",
+     "name": "Saguaro",
+     "detail": "on himself through his <b>Home Run</b>, from the slam to the swing: <color=#00FF00><b>0.8s</b></color>"
     }
    ],
    "more": 0
@@ -2777,7 +2783,7 @@
      "kind": "plants",
      "id": "Saguaro",
      "name": "Saguaro",
-     "detail": "his <b>Home Run</b>'s slam: the walking insects in his line, up for <color=#00FF00><b>1.5s</b></color>; his swing bats them away near the top, <color=#00FF00><b>0.8s</b></color> later, and they land hard"
+     "detail": "his <b>Home Run</b>: the slam launches the walking insects in his line, up for <color=#00FF00><b>1.5s</b></color>; <color=#00FF00><b>0.8s</b></color> later his swing knocks them up again like a batted ball, flying <color=#00FF00><b>1.2s</b></color> to where they land hard"
     }
    ],
    "more": 0
