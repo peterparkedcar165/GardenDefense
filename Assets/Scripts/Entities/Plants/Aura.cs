@@ -50,7 +50,7 @@ public abstract class Aura : Plant
             if (((Vector2)insect.transform.position - center).sqrMagnitude > rangeSqr) continue;
             // a plant that needs a clear line leaves out what it can't see (line of sight)
             if (NeedsLineOfSight && !InSight(insect)) continue;
-            // a melee aura on high ground can't reach a grounded insect below (Cactus)
+            // a melee aura on high ground can't reach a grounded insect below (Saguaro)
             if (MeleeOutOfReach(insect)) continue;
             _insectsInRange.Add(insect);
         }

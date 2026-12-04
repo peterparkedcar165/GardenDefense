@@ -4,10 +4,10 @@ TextureImporter:
   internalIDToNameTable:
   - first:
       213: 7679083508794041174
-    second: cactus_0
+    second: saguaro_0
   - first:
       213: -850843484704018319
-    second: cactus_1
+    second: saguaro_1
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -103,7 +103,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: cactus_0
+      name: saguaro_0
       rect:
         serializedVersion: 2
         x: 88
@@ -125,7 +125,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: cactus_1
+      name: saguaro_1
       rect:
         serializedVersion: 2
         x: 498
@@ -160,8 +160,8 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      cactus_0: 7679083508794041174
-      cactus_1: -850843484704018319
+      saguaro_0: 7679083508794041174
+      saguaro_1: -850843484704018319
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

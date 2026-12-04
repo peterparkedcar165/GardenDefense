@@ -2412,7 +2412,7 @@ public abstract class Plant : Entity, IAttackable
     // insect is hidden only when the low part of the line to it is blocked (InSight). what it sees is its own lines
     // (RayFan, on the sight grid, LightMask); the part of its range it can't see shows red on its range circle
     // (SightShade). its light is another matter: round, through everything (Tommy, 2026-11-28)
-    // melee plants need one too (Tommy, 2026-11-27: Acorn Knight, Bird of Paradise, Cactus). since 2026-11-30 the plant's
+    // melee plants need one too (Tommy, 2026-11-27: Acorn Knight, Bird of Paradise, Saguaro). since 2026-11-30 the plant's
     // category says (PlantData.attackStyle, Tommy): Shooter and Melee need a clear line, Lobber and Aura don't. a plant
     // with no data keeps the old rule
     public virtual bool NeedsLineOfSight =>

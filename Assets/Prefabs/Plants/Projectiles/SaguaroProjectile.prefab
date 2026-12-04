@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 549939264595078635}
   - component: {fileID: 2931623634712489725}
   m_Layer: 3
-  m_Name: CactusProjectile
+  m_Name: SaguaroProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

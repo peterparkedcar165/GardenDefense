@@ -211,7 +211,7 @@ public class AloeVera : Lobber
         baseAttackSpeed = data.baseAttackSpeed + level * (AVData?.path1AttackSpeedPerLevel ?? 0.02f);
         baseAttackRange = data.baseAttackRange + level * (AVData?.path1AttackRangePerLevel ?? 0.2f);
 
-        // same pattern Cactus.OnPath2Upgrade uses: baseMaxHealth is recomputed from scratch off
+        // same pattern Saguaro.OnPath2Upgrade uses: baseMaxHealth is recomputed from scratch off
         // the full level each call, but health only ever receives the flat per-level increment -
         // correct as long as this fires once per level-up transition, same assumption that
         // pattern already relies on

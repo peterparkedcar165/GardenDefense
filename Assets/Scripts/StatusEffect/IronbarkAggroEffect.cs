@@ -1,4 +1,4 @@
-// retained aggro passive (PlantData.retainsAggro, currently Acorn Knight, Cactus and Bog Iris):
+// retained aggro passive (PlantData.retainsAggro, currently Acorn Knight, Saguaro and Bog Iris):
 // while the plant remains above HealthThreshold, any insect that targets it (High or Medium
 // aggressivity) is forced to keep attacking it instead of retargeting elsewhere. extends
 // TauntEffect so it's picked up by the same taunter checking logic in Insect.target, but

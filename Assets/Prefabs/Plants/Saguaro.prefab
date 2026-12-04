@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3849591162661420664}
   - component: {fileID: 6786905282681172855}
   m_Layer: 3
-  m_Name: Cactus
+  m_Name: Saguaro
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -83,7 +83,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9694a155d120b974a8d3bbe795572779, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Cactus
+  m_EditorClassIdentifier: Assembly-CSharp::Saguaro
   baseMaxHealth: 0
   baseAttackDamage: 0
   baseMagicPower: 0

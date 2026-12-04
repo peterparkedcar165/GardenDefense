@@ -221,7 +221,7 @@ public abstract class Insect : Entity, IAttackable
             IAttackable taunted = GetEffect<TauntEffect>()?.taunter;
             if ((taunted as UnityEngine.Object) != null)
             {
-                // Ironbark family passive: a taunt (e.g. Cactus's pulse) forces every insect onto
+                // Ironbark family passive: a taunt (e.g. Saguaro's pulse) forces every insect onto
                 // it regardless of aggressivity, so the Retained lock should apply the same way -
                 // TryApplyIronbarkAggro already no-ops for a non-Ironbark or non-Plant taunter
                 TryApplyIronbarkAggro(taunted);

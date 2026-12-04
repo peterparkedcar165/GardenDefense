@@ -168,9 +168,9 @@ public abstract class Entity : MonoBehaviour
         if (data.source is BirdOfParadise bird)
             bird.OnAttackHit(insect, effectiveness);
 
-        // Cactus: every melee AoE attack hit applies 1 flat Punctured stack (2 at Path2 max)
-        if (data.source is Cactus cactus)
-            insect.ApplyEffect(new PuncturedEffect(insect, cactus.passiveDuration, cactus.IsPath2Maxed ? 2 : 1, cactus));
+        // Saguaro: every melee AoE attack hit applies 1 flat Punctured stack (2 at Path2 max)
+        if (data.source is Saguaro saguaro)
+            insect.ApplyEffect(new PuncturedEffect(insect, saguaro.passiveDuration, saguaro.IsPath2Maxed ? 2 : 1, saguaro));
 
         // Floral Glow and Ablaze proc off single-target attacks (but not, say, a passive aura
         // tick or an AoE sweep) - requires Attack (already guaranteed by the OnHit gate above,

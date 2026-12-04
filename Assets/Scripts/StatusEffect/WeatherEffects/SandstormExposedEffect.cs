@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // applied to every plant while the level's weather includes Sandstorm. reduces Accuracy by
-// 10% per intensity level and deals 4 + 4 per intensity level damage per second - Aloe Vera and Cactus are
+// 10% per intensity level and deals 4 + 4 per intensity level damage per second - Aloe Vera and Saguaro are
 // desert-adapted and immune to both, and any plant currently carrying a Holly's Snow Ward
 // (granted by her passive or her Blizzard, at 1.5x power) is also immune for as long as that
 // holds - the immunity is SnowWardEffect's own doing, this just checks for its presence.
@@ -27,7 +27,7 @@ public class SandstormExposedEffect : StatusEffect
         effectType = Type.negative;
         basePenalty = PenaltyPerLevel * level;
         damagePerSecond = BaseDamagePerSecond + DamagePerSecondPerLevel * level;
-        desertAdapted = target is AloeVera || target is Cactus;
+        desertAdapted = target is AloeVera || target is Saguaro;
     }
 
     // a plant's kind never changes, so that part is worked out once; snow ward is still read

@@ -12,7 +12,7 @@ public class TauntEffect : StatusEffect
 
     // a weaker (or equal) taunt attempt from a DIFFERENT source is refused rather than overwriting
     // it outright - otherwise two plants periodically re-taunting the same insect on their own
-    // independent timers (e.g. two Cactuses) would flip its target back and forth every tick,
+    // independent timers (e.g. two Saguaros) would flip its target back and forth every tick,
     // since Taunt isn't source-stackable. a STRONGER incoming taunt still overrides. the SAME
     // source refreshing its own taunt is always let through regardless of strength
     public override bool TryBlockNegativeEffect(StatusEffect incoming) =>

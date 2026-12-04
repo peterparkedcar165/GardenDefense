@@ -1,10 +1,10 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "CactusData", menuName = "Scriptable Objects/PlantData/Cactus")]
-public class CactusData : PlantData
+[CreateAssetMenu(fileName = "SaguaroData", menuName = "Scriptable Objects/PlantData/Saguaro")]
+public class SaguaroData : PlantData
 {
     public float baseShieldAmount = 100f;
-    // Magic Power scaling: flat bonus per point of Cactus's own Magic Power, same convention as
+    // Magic Power scaling: flat bonus per point of Saguaro's own Magic Power, same convention as
     // AloeVera's heal scaling (direct coefficient, not a per-100 normalization)
     public float shieldMagicPowerScaling = 0.5f;
 

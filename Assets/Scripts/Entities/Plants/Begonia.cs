@@ -19,7 +19,7 @@ public class Begonia : Aura
     private float _flowerTickTimer;
     private const float FlowerTickInterval = 0.1f;
     // short buffer so BegoniaFlowersEffect naturally lapses shortly after an insect leaves range,
-    // instead of needing to be manually removed - same trick Cactus's taunt pulse uses
+    // instead of needing to be manually removed - same trick Saguaro's taunt pulse uses
     private const float FlowerEffectRefreshDuration = 0.35f;
 
     private float WaterCooldownReduction => (BData?.baseWaterCooldownReduction ?? 2f) + (BData?.path1CooldownReductionPerLevel ?? 0.6f) * effectivePath1Level;

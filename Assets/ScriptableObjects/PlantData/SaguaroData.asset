@@ -10,13 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1233bd25f3a76b14fa4e3b8881a7477b, type: 3}
-  m_Name: CactusData
-  m_EditorClassIdentifier: Assembly-CSharp::CactusData
+  m_Name: SaguaroData
+  m_EditorClassIdentifier: Assembly-CSharp::SaguaroData
   plantPrefab: {fileID: 6786905282681172855, guid: 08d298b084132b74c84b6b7c61005f06, type: 3}
   icon: {fileID: 21300000, guid: 723a6fbcff68458dab3fcdc7581368e4, type: 3}
   potLift: 0.0625
   attackStyle: 2
-  plantName: Cactus
+  plantName: Saguaro
   displayName: Saguaro
   role: 0
   elementalType: 3

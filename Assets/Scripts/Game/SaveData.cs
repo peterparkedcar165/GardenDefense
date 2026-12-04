@@ -224,6 +224,54 @@ public class SaveData
         return 0;
     }
 
+    // plants renamed after saves began, old plantName then new (Tommy, 2026-12-03: the Cactus is the Saguaro), and
+    // the Discoveries keys that changed with them; SaveManager.MigrateRenamedPlants moves a save over when it loads
+    public static readonly string[][] RenamedPlants = { new[] { "Cactus", "Saguaro" } };
+    public static readonly string[][] RenamedDiscoveries =
+    {
+        new[] { "plants:Cactus", "plants:Saguaro" },
+        new[] { "effects:CactusArmor", "effects:SaguaroArmor" },
+    };
+
+    // everything this save keeps under a plant's old name moves to its new one: unlocked, seen, its exp record and its
+    // bought Plant Growth nodes. true if anything moved
+    public bool RenamePlant(string from, string to)
+    {
+        bool changed = RenameIn(unlockedPlants, from, to);
+        changed |= RenameIn(seenPlants, from, to);
+        changed |= RenameIn(seenGrowthPlants, from, to);
+        if (skillPurchases != null)
+            foreach (SkillNodePurchase p in skillPurchases)
+                if (p != null && p.plantName == from) { p.plantName = to; changed = true; }
+        if (plantExp != null)
+        {
+            PlantExpRecord old = plantExp.Find(r => r != null && r.plantName == from);
+            if (old != null)
+            {
+                // a record under both names can't come from play (this runs before any), so the one with more exp stays
+                PlantExpRecord current = plantExp.Find(r => r != null && r.plantName == to);
+                if (current == null) old.plantName = to;
+                else if (old.totalExp > current.totalExp) { plantExp.Remove(current); old.plantName = to; }
+                else plantExp.Remove(old);
+                changed = true;
+            }
+        }
+        // the lookup was built under the old name
+        if (changed) purchaseLookup = null;
+        return changed;
+    }
+
+    // a Discoveries key under its new name, in both lists that hold them
+    public bool RenameDiscovery(string from, string to) => RenameIn(discoveriesSeen, from, to) | RenameIn(discovered, from, to);
+
+    private static bool RenameIn(List<string> list, string from, string to)
+    {
+        if (list == null || !list.Contains(from)) return false;
+        list.RemoveAll(s => s == from);
+        if (!list.Contains(to)) list.Add(to);
+        return true;
+    }
+
 }
 
 [System.Serializable]

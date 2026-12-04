@@ -266,6 +266,7 @@ public class SaveManager : MonoBehaviour
         }
 
         MigrateExpCurve();
+        MigrateRenamedPlants();
 
         // on load, fill any plant gaps caused by levels already completed
         RepairPlantsFromLevels();
@@ -273,6 +274,20 @@ public class SaveManager : MonoBehaviour
         MigrateSeenPlants(fromFile);
         MigrateDiscoveries(fromFile);
         RefundBrokenSkillTrees();
+    }
+
+    // a save from before a plant was renamed keeps all it had under the new name (SaveData.RenamedPlants), before the
+    // repairs below would give the new name a fresh start
+    private void MigrateRenamedPlants()
+    {
+        bool changed = false;
+        foreach (string[] pair in SaveData.RenamedPlants) changed |= saveData.RenamePlant(pair[0], pair[1]);
+        foreach (string[] pair in SaveData.RenamedDiscoveries) changed |= saveData.RenameDiscovery(pair[0], pair[1]);
+        if (changed)
+        {
+            Debug.Log("[Save] renamed plants moved to their new names");
+            Save();
+        }
     }
 
     // a plant whose bought Plant Growth nodes no longer follow its tree's order gets its whole tree back, as Reset does
