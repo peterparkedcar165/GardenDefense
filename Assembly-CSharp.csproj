@@ -128,7 +128,6 @@
     <Compile Include="Assets\Scripts\LevelSelector\LoadoutSlot.cs" />
     <Compile Include="Assets\Scripts\Entities\WaterPot.cs" />
     <Compile Include="Assets\Scripts\SkillTree\SkillTreeManager.cs" />
-    <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\HardCC\WindDisplacedEffect.cs" />
     <Compile Include="Assets\Scripts\Skills\OleanderSprout.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\Harvestman.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\QueenAnt.cs" />
@@ -204,7 +203,6 @@
     <Compile Include="Assets\Scripts\Game\DarknessManager.cs" />
     <Compile Include="Assets\Scripts\Audio\AmbienceProfile.cs" />
     <Compile Include="Assets\Scripts\Environment\CliffSet.cs" />
-    <Compile Include="Assets\Scripts\StatusEffect\PollenBoonEffect.cs" />
     <Compile Include="Assets\Scripts\SkillTree\SkillTreeLineConnector.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\HardCC\FreezeEffect.cs" />
     <Compile Include="Assets\Scripts\UI\FertilizerCard.cs" />
@@ -248,7 +246,6 @@
     <Compile Include="Assets\Scripts\Entities\Projectiles\ShieldThrowProjectile.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\FloralGlowProjectile.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\WoodAnt.cs" />
-    <Compile Include="Assets\Scripts\StatusEffect\PollenHasteEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\CalendulaWisp.cs" />
     <Compile Include="Assets\Scripts\Mulch\InflammableMulchEffect.cs" />
     <Compile Include="Assets\Scripts\UI\MenuPanel\MenuWidgets.cs" />
@@ -397,6 +394,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\OverTimeTicker.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\LeafRanger.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\NeriumOleander.cs" />
+    <Compile Include="Assets\Scripts\Entities\Projectiles\Interceptable.cs" />
     <Compile Include="Assets\Scripts\Mulch\IronbarkCounterMulchEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WindshearWaterEffect.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\HelleboreData.cs" />
@@ -442,6 +440,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\GuidingLightEffect.cs" />
     <Compile Include="Assets\Scripts\Mulch\PathGrowthMulchData.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\AeoniumBloomEffect.cs" />
+    <Compile Include="Assets\Scripts\StatusEffect\WindsweptEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\NeriumOleanderProjectile.cs" />
     <Compile Include="Assets\Scripts\Shop\NurseryMenu.Tools.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\StartingShieldEffect.cs" />
@@ -497,6 +496,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\SnowBondHasteEffect.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\GlowshroomData.cs" />
     <Compile Include="Assets\Scripts\UI\MenuPanel\ElementBadge.cs" />
+    <Compile Include="Assets\Scripts\Skills\DandelionCyclone.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\RhodiolaData.cs" />
     <Compile Include="Assets\Scripts\UI\PointerHover.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\GreedyGrowthFertilizerEffect.cs" />
@@ -553,7 +553,6 @@
     <Compile Include="Assets\Scripts\StatusEffect\GlowingSwarmEffect.cs" />
     <Compile Include="Assets\Scripts\Mulch\FourLeafCloverMulchEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Saguaro.cs" />
-    <Compile Include="Assets\Scripts\Skills\WindGust.cs" />
     <Compile Include="Assets\Scripts\TextIndicators\HealIndicator.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\ICryotolerant.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\SnowAntData.cs" />
@@ -653,6 +652,7 @@
     <Compile Include="Assets\Scripts\DoTAggregator.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\RestrictedStatTypeAttribute.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\EmberProjectile.cs" />
+    <Compile Include="Assets\Scripts\Entities\Insects\InsectLanding.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\DesertLocustData.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Kelp.cs" />
   </ItemGroup>
