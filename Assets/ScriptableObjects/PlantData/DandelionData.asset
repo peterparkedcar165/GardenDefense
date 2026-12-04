@@ -93,22 +93,29 @@ MonoBehaviour:
     clips: []
   skillSound:
     clips: []
-  baseBeamWidth: 1.6
-  baseGustSpeed: 2
-  path1AttackSpeedPerLevel: 0.05
-  path1AttackRangePerLevel: 0.2
-  path1MagicPowerPerLevel: 5
-  basePassiveInterval: 16
-  path2IntervalReductionPerLevel: 1
-  basePassiveProcChance: 0.5
-  path2ProcChancePerLevel: 0.05
-  basePassiveTickReduction: 1
-  path2TickReductionPerLevel: 0.25
-  baseWindGustRange: 10
-  baseGustDamage: 42
-  path3GustDamagePerLevel: 12
-  path3BeamWidthPerLevel: 0.5
-  path3WindGustRangePerLevel: 0.5
-  basePollenHasteBonus: 0.25
-  path3HasteBonusPerLevel: 0.05
-  path3SkillDurationPerLevel: 2
+  baseChains: 1
+  chainJumpRange: 2
+  chainFalloff: 0.1
+  path1ChainsPerLevel: 1
+  path1AttackDamagePerLevel: 4
+  baseInterceptCooldown: 6
+  interceptPause: 0.3
+  interceptMagicPowerScaling: 0.01
+  path2InterceptCooldownPerLevel: 0.5
+  path2MagicPowerPerLevel: 10
+  cycloneChargeTime: 1
+  cycloneSpeedOf: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
+  cycloneRadius: 1.5
+  cycloneAttackDamagePercent: 0.3
+  cycloneMagicPowerPercent: 0.1
+  cycloneTickInterval: 0.5
+  cycloneSlow: 0.4
+  cyclonePullSpeed: 0.8
+  path3SkillDurationPerLevel: 1
+  path3DamagePerLevel: 0.05
+  pulseGlitterMaterial: {fileID: 0}
+  pulseGlitterColorA: {r: 0.698, g: 0.922, b: 0.949, a: 1}
+  pulseGlitterColorB: {r: 0.92, g: 1, b: 0.96, a: 1}
+  catchGlints: 18
+  pulseGlitterLifetime: {x: 0.5, y: 0.9}
+  pulseGlitterSize: {x: 0.07, y: 0.12}

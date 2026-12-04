@@ -5,8 +5,10 @@ using System.Collections.Generic;
 // freestanding lobbed projectile (not a Projectile subclass - that base class is plant-only and
 // travels in a straight line with no arc). flies from the beetle to a fixed impact position set
 // at fire time, then resolves damage there regardless of whether the primary target is still
-// alive - this is the "shoots at the locked position/empty space" behavior from BombardierBeetle
-public class BombardierBeetleProjectile : MonoBehaviour
+// alive - this is the "shoots at the locked position/empty space" behavior from BombardierBeetle.
+// the dandelion's intercept can catch it in the air and lob it back at the beetle, splash and
+// Scorch and all (ReturnedShot)
+public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
 {
     private static readonly DamageTag[] SingleTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget };
     private static readonly DamageTag[] SplashTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.AoE };
@@ -20,6 +22,13 @@ public class BombardierBeetleProjectile : MonoBehaviour
     private DamageType damageType;
     private ElementalType elementalType;
     private Entity source;
+
+    // in the air on its way to the plants, until it lands or is caught
+    private bool flying;
+    private ReturnedShot returned;
+    private float speed;
+    // reused copy of the insect list for the returned burst, so a kill mid loop is safe
+    private readonly List<Insect> insectSnapshot = new List<Insect>();
 
     public void Initialize(Vector3 start, Vector3 target, Plant primaryTarget,
         float primaryDamage, float splashDamage, float splashRadius,
@@ -39,10 +48,26 @@ public class BombardierBeetleProjectile : MonoBehaviour
         this.damageType = damageType;
         this.elementalType = elementalType;
         this.source = source;
-        travelDuration = Vector3.Distance(start, target) / Mathf.Max(0.01f, projectileSpeed);
+        speed = Mathf.Max(0.01f, projectileSpeed);
+        travelDuration = Vector3.Distance(start, target) / speed;
 
         transform.position = start;
+        flying = true;
+        if (!Interceptable.live.Contains(this)) Interceptable.live.Add(this);
         StartCoroutine(FlyRoutine());
+    }
+
+    private void OnDestroy() => Interceptable.live.Remove(this);
+
+    public Vector3 GroundPosition => transform.position;
+    public Vector3 DrawnPosition => visual != null ? visual.position : transform.position;
+    public bool CanBeCaught => flying && returned == null;
+
+    public void Catch(ReturnedShot shot)
+    {
+        returned = shot;
+        StopAllCoroutines();
+        StartCoroutine(ReturnRoutine());
     }
 
     private IEnumerator FlyRoutine()
@@ -62,6 +87,7 @@ public class BombardierBeetleProjectile : MonoBehaviour
             yield return null;
         }
 
+        flying = false;
         transform.position = targetPos;
         Impact();
         Destroy(gameObject);
@@ -90,5 +116,86 @@ public class BombardierBeetleProjectile : MonoBehaviour
 
         if (plant.IsAlive && Random.value < scorchChance)
             plant.ApplyEffect(new ScorchEffect(plant, scorchDuration, 1, source, scorchDPS, scorchHealthPercent));
+    }
+
+    // caught: it hangs a moment, then arcs back at the beetle from wherever it was, at its own speed, following the beetle as
+    // it walks. once the beetle is dead it flies on to where it died, bursting on the first insect it meets, or there
+    private IEnumerator ReturnRoutine()
+    {
+        while (returned.Waiting(Time.deltaTime)) yield return null;
+
+        Insect shooter = source as Insect;
+        Vector3 lastSeen = shooter != null ? shooter.transform.position : transform.position;
+        float fromHeight = visual != null ? visual.localPosition.y : 0f;
+        float covered = 0f;
+        while (true)
+        {
+            bool alive = shooter != null && shooter.IsAlive;
+            if (alive) lastSeen = shooter.transform.position;
+            Vector3 at = new Vector3(transform.position.x, transform.position.y, 0f);
+            Vector3 to = new Vector3(lastSeen.x, lastSeen.y, 0f);
+
+            if (!alive)
+            {
+                Insect met = ReturnedShot.MetOnTheWay(at);
+                if (met != null)
+                {
+                    ReturnedImpact(at, met);
+                    break;
+                }
+            }
+
+            float step = speed * Time.deltaTime;
+            float remaining = Vector3.Distance(at, to);
+            if (step >= remaining)
+            {
+                transform.position = to;
+                ReturnedImpact(to, alive ? shooter : null);
+                break;
+            }
+            transform.position = at + (to - at) / remaining * step;
+            covered += step;
+            if (visual != null)
+            {
+                float t = covered / (covered + remaining - step);
+                Vector3 vp = visual.localPosition;
+                vp.y = Mathf.Lerp(fromHeight, 0f, t) + Mathf.Sin(t * Mathf.PI) * arcPeakHeight * 0.5f;
+                visual.localPosition = vp;
+            }
+            yield return null;
+        }
+
+        flying = false;
+        Destroy(gameObject);
+    }
+
+    // the beetle's own burst, on insects now: its full damage on the one it landed on, the splash on the rest around, each
+    // rolling its Scorch; the one it landed on is where it chains on from at his passive's level 5
+    private void ReturnedImpact(Vector3 at, Insect primary)
+    {
+        Entity owner = returned.by;
+        if (primary != null && primary.IsAlive)
+        {
+            returned.Hit(primary, primaryDamage, damageType, elementalType, false);
+            ScorchInsect(primary, owner);
+        }
+
+        insectSnapshot.Clear();
+        insectSnapshot.AddRange(Insect.allInsects);
+        foreach (Insect insect in insectSnapshot)
+        {
+            if (insect == null || !insect.IsAlive || insect == primary || insect.team == Team.Friendly) continue;
+            if (Vector2.Distance(insect.transform.position, at) > splashRadius) continue;
+            returned.Hit(insect, splashDamage, damageType, elementalType, true);
+            ScorchInsect(insect, owner);
+        }
+
+        if (primary != null) returned.ChainFrom(primary, primaryDamage, damageType, elementalType);
+    }
+
+    private void ScorchInsect(Insect insect, Entity owner)
+    {
+        if (owner == null || insect == null || !insect.IsAlive || Random.value >= scorchChance) return;
+        insect.ApplyEffect(new ScorchEffect(insect, scorchDuration, 1, owner, scorchDPS, scorchHealthPercent));
     }
 }

@@ -94,7 +94,9 @@ public abstract class FlyingInsect : Insect
         // a Freeze that Insect.ApplyEffect is about to block outright for an ICryotolerant flyer
         // shouldn't still ground it on the way through
         bool blockedByCryotolerance = this is ICryotolerant && effect is FreezeEffect;
-        if (effect is HardCrowdControl and not BubblePrisonEffect && !blockedByCryotolerance)
+        // carried off by the dandelion's cyclone (VortexLiftEffect; the anemone's vortex only lifts walkers) it stays in the
+        // air, held but not grounded, so it doesn't fall from its flight height when let go (Tommy, 2026-12-04: flyers are carried)
+        if (effect is HardCrowdControl and not BubblePrisonEffect and not VortexLiftEffect && !blockedByCryotolerance)
         {
             float groundDuration = effect is KnockUpEffect ? 5f : effect.duration + 4f;
             // never cut a longer ground that is already running short (e.g. Waterlily's Soaked)

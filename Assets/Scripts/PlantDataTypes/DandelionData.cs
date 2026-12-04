@@ -1,51 +1,63 @@
 using UnityEngine;
 
+// the dandelion, an apprentice wizard of the wind (Tommy, 2026-12-04, GD - Dandelion Wizard Prompt): a chaining wand bolt,
+// the passive that catches insect projectiles and sends them back, and the cyclone. numbers not set by Tommy are Claude's
+// (proposal)
 [CreateAssetMenu(fileName = "DandelionData", menuName = "Scriptable Objects/PlantData/Dandelion")]
 public class DandelionData : PlantData
 {
-    public float baseBeamWidth;
-    public float baseGustSpeed = 2.5f;
+    [Header("Wand Bolt")]
+    // chains to baseChains + path1ChainsPerLevel per Attack level more insects (Tommy: 1 + Attack path level)
+    public int baseChains = 1;
+    // how far a chain jumps, in tiles, fixed (Tommy)
+    public float chainJumpRange = 2f;
+    // each chain deals this much less, added up: 100%, 90%, 80% ... (Tommy)
+    public float chainFalloff = 0.1f;
 
     [Header("Path 1 Scaling")]
-    public float path1AttackSpeedPerLevel = 0.05f;
-    public float path1AttackRangePerLevel = 0.2f;
-    public float path1MagicPowerPerLevel = 5f;
+    public int path1ChainsPerLevel = 1;
+    public float path1AttackDamagePerLevel = 4f;
 
-    [Header("Path 2 Scaling - Pollinator's Pulse")]
-    public float basePassiveInterval = 16f;
-    public float path2IntervalReductionPerLevel = 1f;
-    public float basePassiveProcChance = 0.5f;
-    public float path2ProcChancePerLevel = 0.05f;
-    public float basePassiveTickReduction = 1f;
-    public float path2TickReductionPerLevel = 0.25f;
+    [Header("Passive: Intercept")]
+    // seconds between two catches (Tommy: 6)
+    public float baseInterceptCooldown = 6f;
+    // how long a caught projectile hangs where it was caught before it flies back
+    public float interceptPause = 0.3f;
+    // the returned damage rises by this much per point of magic power (Tommy: 1%, so 100 magic power doubles it)
+    public float interceptMagicPowerScaling = 0.01f;
 
-    public float baseWindGustRange = 10f;
+    [Header("Path 2 Scaling")]
+    public float path2InterceptCooldownPerLevel = 0.5f;
+    public float path2MagicPowerPerLevel = 10f;
 
-    [Header("Path 3 Scaling - Wind Gust / Pollen Haste")]
-    public float baseGustDamage = 42f;
-    public float path3GustDamagePerLevel = 12f;
-    public float path3BeamWidthPerLevel = 0.25f;
-    public float path3WindGustRangePerLevel = 0.5f;
-    public float basePollenHasteBonus = 0.10f;
-    public float path3HasteBonusPerLevel = 0.04f;
-    // drives the generic Plant.baseSkillDuration/skillDuration stat (see OnPath3Upgrade) -
-    // Pollen Haste's duration reads straight off skillDuration rather than its own field
-    public float path3SkillDurationPerLevel = 2f;
+    [Header("Skill: Cyclone")]
+    // its time is the Skill Duration (Tommy: 8 s, + 1 s per Skill level)
+    public float cycloneChargeTime = 1f;
+    [Tooltip("the cyclone moves at this insect's base movement speed (Tommy: the worker ant's)")]
+    public InsectData cycloneSpeedOf;
+    public float cycloneRadius = 1.5f;
+    // its damage every second, as shares of attack damage and magic power, dealt in ticks
+    public float cycloneAttackDamagePercent = 0.3f;
+    public float cycloneMagicPowerPercent = 0.1f;
+    public float cycloneTickInterval = 0.5f;
+    // medium and heavy insects inside are this much slower; medium ones are also pulled back towards its middle at this speed
+    public float cycloneSlow = 0.4f;
+    public float cyclonePullSpeed = 0.8f;
 
-    [Header("Pulse Glitter")]
-    [Tooltip("wind coloured glints that swirl all over her attack range each time her passive pulses, just for show. empty uses the ground mulches' glint (MulchGlitter)")]
+    [Header("Path 3 Scaling")]
+    public float path3SkillDurationPerLevel = 1f;
+    public float path3DamagePerLevel = 0.05f;
+
+    [Header("Wind Glints")]
+    [Tooltip("the wind glints of his cyclone's funnel and of a catch, just for show. empty uses the ground mulches' glint (MulchGlitter)")]
     public Material pulseGlitterMaterial;
     [Tooltip("each glint gets a colour between these two (Wind's #B2EBF2 and a mint white)")]
     public Color pulseGlitterColorA = new Color(0.698f, 0.922f, 0.949f);
     public Color pulseGlitterColorB = new Color(0.92f, 1f, 0.96f);
-    [Tooltip("glints a pulse puts on each square unit of her range, so a bigger range isn't thinner")]
-    public float pulseGlitterDensity = 1.5f;
+    [Tooltip("glints a catch throws out")]
+    public int catchGlints = 18;
     [Tooltip("seconds a glint lasts, min and max")]
-    public Vector2 pulseGlitterLifetime = new Vector2(0.8f, 1.4f);
+    public Vector2 pulseGlitterLifetime = new Vector2(0.5f, 0.9f);
     [Tooltip("world size of a glint, min and max")]
     public Vector2 pulseGlitterSize = new Vector2(0.07f, 0.12f);
-    [Tooltip("how fast the glints swirl round her, turns a second (anticlockwise)")]
-    public float pulseGlitterSwirl = 0.12f;
-    [Tooltip("how fast a glint rises, units per second, min and max")]
-    public Vector2 pulseGlitterRiseSpeed = new Vector2(0.1f, 0.3f);
 }

@@ -486,8 +486,6 @@ MonoBehaviour:
   basePiercing: 0
   piercing: 0
   piercingAdder: 0
-  windGustPrefab: {fileID: 2201209173165394238, guid: 58e5872e1d7422547b6c55453875aeb0, type: 3}
-  windGustIndicatorPrefab: {fileID: 2096060468615343360, guid: 72fb10fd7def49c4cb333eee5f9af03a, type: 3}
 --- !u!1 &5647405832183044929
 GameObject:
   m_ObjectHideFlags: 0

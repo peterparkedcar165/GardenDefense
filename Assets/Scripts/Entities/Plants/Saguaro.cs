@@ -311,7 +311,7 @@ public class Saguaro : Aura
 
         if (data != null) SfxPlayer.Play(data.attackSound, transform.position);
         Lean(side, BatLeanDegrees);
-        Dictionary<(Transform[], int), WalkBack> walks = new Dictionary<(Transform[], int), WalkBack>();
+        Dictionary<(Transform[], int), InsectLanding.WalkBack> walks = new Dictionary<(Transform[], int), InsectLanding.WalkBack>();
         foreach (Insect insect in struck)
         {
             if (insect == null || !insect.IsAlive) continue;
@@ -379,23 +379,22 @@ public class Saguaro : Aura
     // the landing rule (Tommy, 2026-12-04: the furthest valid tile; knocked up, it goes over obstacles): the insect
     // picks its tile first, then flies there in a straight line over anything in the way. the knockback is shortened by
     // its tenacity. a valid tile is on the map, isn't water, an obstacle or a plant's, and has a way on foot to a
-    // waypoint of the insect's path no further along than the one it was heading for (WalkBack); the farthest such tile
+    // waypoint of the insect's path no further along than the one it was heading for (InsectLanding); the farthest such tile
     // along the line, else none and it stays put. once down it walks to the nearest of those waypoints, around whatever
     // it flew over, and goes on along its path from there (Tommy, 2026-12-04). walks holds one search per path and
     // waypoint, shared by the insects hit together
-    private void BatAway(Insect insect, Vector3 from, Vector2 dir, Dictionary<(Transform[], int), WalkBack> walks)
+    private void BatAway(Insect insect, Vector3 from, Vector2 dir, Dictionary<(Transform[], int), InsectLanding.WalkBack> walks)
     {
+        InsectLanding.WalkBack walk = InsectLanding.WalkBack.For(insect, walks);
+        if (walk == null) return;
         Transform[] path = insect.Waypoints;
-        if (path == null || path.Length == 0) return;
-        int heading = Mathf.Clamp(insect.currentWaypointIndex, 0, path.Length - 1);
-        if (!walks.TryGetValue((path, heading), out WalkBack walk)) walks[(path, heading)] = walk = WalkBack.To(path, heading);
 
         float distance = KnockbackTiles * Tile.CellSize * Mathf.Clamp01(1f - insect.tenacity);
         Tile start = Tile.At(from);
         for (float d = distance; d >= MinKnockback; d -= KnockbackStep)
         {
             Tile tile = Tile.At(from + (Vector3)(dir * d));
-            if (tile == null || tile == start || !walk.next.ContainsKey(tile) || !CanLandOn(tile)) continue;
+            if (tile == null || tile == start || !walk.next.ContainsKey(tile) || !InsectLanding.CanLandOn(tile)) continue;
             Vector3 landing = tile.transform.position;
             landing.z = from.z;
             List<Vector3> route = walk.RouteFrom(tile, path, from.z, out int waypoint);
@@ -407,107 +406,6 @@ public class Saguaro : Aura
     private const float MinKnockback = 0.5f;
     private const float KnockbackStep = 0.25f;
     private const float MinFlightTime = 0.25f;
-
-    private static bool CanLandOn(Tile tile)
-    {
-        if (tile.isOccupied) return false;
-        Vector3 to = tile.transform.position;
-        Bounds map = CameraFit.MapBounds;
-        if (map.size.sqrMagnitude > 0f && !map.Contains(new Vector3(to.x, to.y, map.center.z))) return false;
-        return Physics2D.OverlapCircle(to, 0.3f, LandingBlockers) == null;
-    }
-
-    // ground an insect can walk on: not an obstacle and not water (it would drown)
-    private static bool Walkable(Tile tile) =>
-        tile != null && tile.tileType != TileType.Obstacle && tile.tileType != TileType.Water && tile.tileType != TileType.WaterPotted;
-
-    private static Tile TileAt(Vector3 point) => Tile.allTiles.TryGetValue(Tile.TileKey(point), out Tile tile) ? tile : null;
-
-    // a straight walk from a to b would hit an obstacle or a cliff edge (an insect's body counted)
-    private static bool WalkBlocked(Vector3 a, Vector3 b)
-    {
-        Vector2 step = b - a;
-        float length = step.magnitude;
-        return length > 0.0001f && Physics2D.CircleCast(a, 0.15f, step / length, length, LandingBlockers).collider != null;
-    }
-
-    private static readonly Vector2Int[] WalkSteps =
-    {
-        new Vector2Int(1, 0), new Vector2Int(-1, 0), new Vector2Int(0, 1), new Vector2Int(0, -1),
-        new Vector2Int(1, 1), new Vector2Int(1, -1), new Vector2Int(-1, 1), new Vector2Int(-1, -1),
-    };
-
-    // the ways back onto a path: a search out over the grid from the tiles of every waypoint up to the one the insect
-    // was heading for, in tile steps (diagonals only past two open sides, no step through an obstacle or over a cliff
-    // edge). every tile reached knows the next tile toward its nearest such waypoint on foot, and which waypoint that is
-    public class WalkBack
-    {
-        public readonly Dictionary<Tile, Tile> next = new Dictionary<Tile, Tile>();
-        private readonly Dictionary<Tile, int> _waypoint = new Dictionary<Tile, int>();
-
-        public static WalkBack To(Transform[] path, int heading)
-        {
-            WalkBack walk = new WalkBack();
-            Queue<Tile> open = new Queue<Tile>();
-            // the later waypoints first, so a tie goes to the one that sends it back the least
-            for (int i = heading; i >= 0; i--)
-            {
-                if (path[i] == null) continue;
-                Tile tile = Tile.At(path[i].position);
-                if (!Walkable(tile) || walk.next.ContainsKey(tile)) continue;
-                walk.next[tile] = null;
-                walk._waypoint[tile] = i;
-                open.Enqueue(tile);
-            }
-            while (open.Count > 0)
-            {
-                Tile tile = open.Dequeue();
-                Vector3 at = tile.transform.position;
-                foreach (Vector2Int step in WalkSteps)
-                {
-                    Tile near = TileAt(at + new Vector3(step.x, step.y, 0f) * Tile.CellSize);
-                    if (near == null || walk.next.ContainsKey(near) || !Walkable(near)) continue;
-                    if (step.x != 0 && step.y != 0
-                        && (!Walkable(TileAt(at + new Vector3(step.x, 0f, 0f) * Tile.CellSize))
-                            || !Walkable(TileAt(at + new Vector3(0f, step.y, 0f) * Tile.CellSize)))) continue;
-                    if (WalkBlocked(near.transform.position, at)) continue;
-                    walk.next[near] = tile;
-                    walk._waypoint[near] = walk._waypoint[tile];
-                    open.Enqueue(near);
-                }
-            }
-            return walk;
-        }
-
-        // the walk from a landing tile to its nearest waypoint: the search's tiles, then the waypoint, with every corner
-        // it can see past cut (each leg a straight walk that hits nothing)
-        public List<Vector3> RouteFrom(Tile landing, Transform[] path, float z, out int waypoint)
-        {
-            waypoint = _waypoint[landing];
-            List<Vector3> steps = new List<Vector3>();
-            for (Tile tile = next[landing]; tile != null; tile = next[tile])
-                steps.Add(new Vector3(tile.transform.position.x, tile.transform.position.y, z));
-            Vector3 end = path[waypoint].position;
-            steps.Add(new Vector3(end.x, end.y, z));
-
-            List<Vector3> route = new List<Vector3>();
-            Vector3 at = landing.transform.position;
-            int i = 0;
-            while (i < steps.Count)
-            {
-                int far = i;
-                for (int j = steps.Count - 1; j > i; j--)
-                    if (!WalkBlocked(at, steps[j])) { far = j; break; }
-                route.Add(steps[far]);
-                at = steps[far];
-                i = far + 1;
-            }
-            return route;
-        }
-    }
-
-    private static int _landingBlockers = -1;
-    private static int LandingBlockers => _landingBlockers != -1 ? _landingBlockers : (_landingBlockers = LayerMask.GetMask("Obstacle"));
 
     // seconds until the insect's knock up lands it: from its height over the ground and its rising speed
     private static float AirTimeLeft(Insect insect)

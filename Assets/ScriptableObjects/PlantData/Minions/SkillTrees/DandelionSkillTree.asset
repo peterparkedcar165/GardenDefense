@@ -68,7 +68,7 @@ MonoBehaviour:
       bonusIn: 2
     - id: node5b_overgrowth
       nodeName: Overgrowth
-      description: Dandelion regenerates <color=green><b>1%</b></color> of her <color=green><b>Max Health</b></color> every second.
+      description: Dandelion regenerates <color=green><b>1%</b></color> of his <color=green><b>Max Health</b></color> every second.
       maxRank: 1
       costPerRank: 2
       effects: []

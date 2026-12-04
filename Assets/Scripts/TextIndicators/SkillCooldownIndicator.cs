@@ -1,7 +1,7 @@
 using UnityEngine;
 using TMPro;
 
-// Dandelion's passive pulse: shown on every allied plant whose Skill Cooldown just got reduced.
+// shown on every plant whose Skill Cooldown just got cut by a fixed amount (Plant.ReduceSkillCooldown).
 // reuses the HealIndicator prefab/sizing (same lightweight pattern ShieldIndicator uses) rather
 // than needing its own prefab, then overrides the color and text
 public static class SkillCooldownIndicator

@@ -681,10 +681,10 @@ public abstract class Plant : Entity, IAttackable
     public virtual bool SkillReady => path3Unlocked && skillCooldownTimer <= 0 && !IsSilenced && !IsChanneling;
 
     // call whenever something reduces this plant's Skill Cooldown by a fixed amount outside of
-    // its normal per-frame tick (Dandelion's passive pulse and skill, the Symbiosis/Wither family
+    // its normal per-frame tick (the Symbiosis/Wither family
     // passive, Hellebore/Cattail/Sunflower/BogIris's Tidal Surge, etc.) - centralizes the floor-at-
     // zero clamp and shows the shared wind-colored "-N" indicator so every source reads the same
-    // by: the other plant cutting it (Dandelion's pulse and her skill's refund), which then takes part in this one's
+    // by: the other plant cutting it (the old Dandelion's pulse, until 2026-12-04; none now), which then takes part in this one's
     // kills for a while, like a heal (Tommy, 2026-11-30; AddAssistersTo)
     public void ReduceSkillCooldown(float amount, Plant by = null)
     {
@@ -1994,8 +1994,8 @@ public abstract class Plant : Entity, IAttackable
     // are instant, so instead we remember who gave them and for how long the window stays open
     private const float SupportAssistWindow = 8f;
     private readonly List<HealRecord> recentHeals = new List<HealRecord>();
-    // plants that cut this one's skill cooldown (ReduceSkillCooldown's by: Dandelion's pulse and her skill's refund,
-    // Tommy, 2026-11-30: "when she reduces a plant's cooldown, it works as an assist")
+    // plants that cut this one's skill cooldown (ReduceSkillCooldown's by; it was the old Dandelion's pulse, Tommy,
+    // 2026-11-30: "when she reduces a plant's cooldown, it works as an assist"; kept for any later source)
     private readonly List<HealRecord> recentCooldownHelp = new List<HealRecord>();
 
     // who gave the support and when (a heal or a cooldown cut)

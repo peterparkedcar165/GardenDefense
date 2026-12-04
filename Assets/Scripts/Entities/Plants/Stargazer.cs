@@ -276,7 +276,7 @@ public class Stargazer : Aura
     }
 
     // a beam indicator pivoted at the plant, spanning the whole screen (plant in the middle),
-    // aimed at the mouse, same idea as WindGust/Blizzard but centered on the plant
+    // aimed at the mouse, same idea as Blizzard but centered on the plant
     private void UpdateSkillIndicator()
     {
         if (_skillIndicatorInstance == null) return;

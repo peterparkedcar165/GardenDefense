@@ -61,6 +61,7 @@ MonoBehaviour:
   currencyDropMultiplier: 0
   expDrop: 4
   aggressivity: 0
+  weight: 0
   baseLightEmissionRange: 0
   baseHealingBonus: 0
   baseHealingReceived: 0

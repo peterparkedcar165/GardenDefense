@@ -184,7 +184,7 @@ public class Kelp : Aura
     }
 
     // straight corridor from Kelp to bubbleMaxRange, matching the bubble's actual travel range
-    // and current width, mirroring Dandelion's WindGust aim indicator
+    // and current width, mirroring the old Dandelion Wind Gust's aim indicator (the same prefab)
     private void UpdateBubbleIndicator()
     {
         if (bubbleIndicatorInstance == null) return;

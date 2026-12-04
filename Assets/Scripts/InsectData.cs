@@ -1,5 +1,9 @@
 using UnityEngine;
 
+// how the wind takes an insect (Tommy, 2026-12-04, for the dandelion's cyclone): light ones are carried off, medium ones
+// pulled in, heavy ones only slowed. flyers are carried whatever their weight, and elites count as heavy (Insect.Weight)
+public enum InsectWeight { Light, Medium, Heavy }
+
 [CreateAssetMenu(fileName = "InsectData", menuName = "Scriptable Objects/Insect Data")]
 public class InsectData : ScriptableObject
 {
@@ -69,6 +73,11 @@ public class InsectData : ScriptableObject
     [Tooltip("flying insects only - center of this species' flight-height range, so different " +
         "species visibly hover at different altitudes instead of all flying at the same height")]
     public float baseFlightHeight = 1.5f;
+
+    [Header("Weight")]
+    [Tooltip("how the dandelion's cyclone takes it: light is carried off, medium pulled in, heavy only slowed. flyers are " +
+        "carried whatever this says, elites count as heavy")]
+    public InsectWeight weight = InsectWeight.Medium;
 
     [Header("Other")]
     public int sunDrop;

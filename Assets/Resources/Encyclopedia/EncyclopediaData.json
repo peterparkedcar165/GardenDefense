@@ -1704,47 +1704,6 @@
    "more": 0
   },
   {
-   "id": "PollenBoon",
-   "name": "Pollen Boon",
-   "color": "#B2EBF2",
-   "isNew": false,
-   "type": "Buff",
-   "tags": [
-    "Buff",
-    "Aura"
-   ],
-   "desc": "Raises <color=#FFF1D6><b><link=\"kw:Skill Damage\">Skill Damage</link></b></color> while near a Dandelion.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "Dandelion",
-     "name": "Dandelion",
-     "detail": "at max Passive level, other plants within her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> (<color=#00FF00><b>3</b></color>): <color=#00FF00><b>+33%</b></color> <color=#FFF1D6><b><link=\"kw:Skill Damage\">Skill Damage</link></b></color>; several Dandelions' Boons add up"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "PollenHaste",
-   "name": "Pollen Haste",
-   "color": "#B2EBF2",
-   "isNew": false,
-   "type": "Buff",
-   "tags": [
-    "Buff"
-   ],
-   "desc": "Raises <color=#00FF00><b>Skill Charge Rate</b></color>: the plant's skill comes back faster.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "Dandelion",
-     "name": "Dandelion",
-     "detail": "her <b>Wind Gust</b>, the plants it passes (never herself): <color=#00FF00><b>+25%</b></color> <color=#00FF00><b>Skill Charge Rate</b></color> for <color=#00FF00><b>8s</b></color> (<color=#00FF00><b>+5%</b></color> and <color=#00FF00><b>+2s</b></color> per Skill level); <b>Windfall</b> (skill tree): <color=#00FF00><b>3s</b></color> whenever her <b>Pollinator's Pulse</b> cuts a plant's Skill Cooldown"
-    }
-   ],
-   "more": 0
-  },
-  {
    "id": "IceBeam",
    "name": "Ice Beam",
    "color": "#00FFFF",
@@ -2711,6 +2670,12 @@
      "id": "Saguaro",
      "name": "Saguaro",
      "detail": "on himself through his <b>Home Run</b>, from the slam to the swing: <color=#00FF00><b>0.8s</b></color>"
+    },
+    {
+     "kind": "plants",
+     "id": "Dandelion",
+     "name": "Dandelion",
+     "detail": "on himself as he charges his <b>Cyclone</b>: <color=#00FF00><b>1s</b></color>"
     }
    ],
    "more": 0
@@ -2810,6 +2775,27 @@
    "more": 0
   },
   {
+   "id": "Windswept",
+   "name": "Windswept",
+   "color": "#B2EBF2",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Slow"
+   ],
+   "desc": "Reduces <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> while the insect is inside a cyclone.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Dandelion",
+     "name": "Dandelion",
+     "detail": "his <b>Cyclone</b>: medium and heavy insects inside it (elites are heavy), <color=#00FF00><b>40%</b></color> slower; medium ones are also pulled back along their path towards its middle"
+    }
+   ],
+   "more": 0
+  },
+  {
    "id": "Displaced",
    "name": "Displaced",
    "color": "#B2EBF2",
@@ -2825,7 +2811,7 @@
      "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
-     "detail": "her <b>Wind Gust</b>: the insects it hits are swept along with it for <color=#00FF00><b>1s</b></color> (<color=#00FF00><b>3s</b></color> at max level)"
+     "detail": "his <b>Cyclone</b>, as it ends: each walking insect it carried hops to the nearest tile it can stand on (<color=#00FF00><b>0.35s</b></color>), then walks to the nearest waypoint of its path, never one further along than where it was heading"
     },
     {
      "kind": "plants",
@@ -3040,6 +3026,12 @@
      "id": "Anemone",
      "name": "Anemone",
      "detail": "at max level, insects on the ground inside her Vortex (<color=#00FF00><b>16s</b></color>): while inside, and <color=#00FF00><b>1s</b></color> after"
+    },
+    {
+     "kind": "plants",
+     "id": "Dandelion",
+     "name": "Dandelion",
+     "detail": "his <b>Cyclone</b>: light insects and every flying insect inside it are carried along in it while it lasts; walking ones come down on the nearest tile they can stand on when it ends"
     }
    ],
    "more": 0
@@ -3159,13 +3151,19 @@
     "Debuff",
     "Damage Over Time"
    ],
-   "desc": "Deals <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage every second, plus a share of the plant's <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>. Underwater it lasts a quarter as long.",
+   "desc": "Deals <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage every second, plus a share of its target's <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>. Underwater it lasts a quarter as long.",
    "sources": [
     {
      "kind": "insects",
      "id": "BombardierBeetle",
      "name": "Bombardier Beetle",
      "detail": "each plant its bomb hits (the target and every plant within <color=#00FF00><b>1</b></color> of the blast), <color=#00FF00><b>75%</b></color> chance: <color=#00FF00><b>16</b></color> + <color=#00FF00><b>3%</b></color> <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color> per second for <color=#00FF00><b>8s</b></color>"
+    },
+    {
+     "kind": "plants",
+     "id": "Dandelion",
+     "name": "Dandelion",
+     "detail": "his <b>Intercept</b>: a Bombardier Beetle's bomb he catches and sends back rolls its Scorch on every insect it hits"
     }
    ],
    "more": 0
@@ -3257,6 +3255,12 @@
      "id": "WoodAnt",
      "name": "Wood Ant",
      "detail": "the plant its acid spray hits: <color=#FF0000><b>-25%</b></color> of its <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> at once (only if it has no Corrosion yet), then <color=#FF0000><b>-1</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> every second, for <color=#00FF00><b>8s</b></color>; another spray starts it again and keeps the <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> lost so far"
+    },
+    {
+     "kind": "plants",
+     "id": "Dandelion",
+     "name": "Dandelion",
+     "detail": "his <b>Intercept</b>: a Wood Ant's spray he catches and sends back puts its Corrosion on the insect it hits"
     }
    ],
    "more": 0
@@ -4052,7 +4056,7 @@
      "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
-     "detail": "Wind Gust"
+     "detail": "Cyclone"
     },
     {
      "kind": "plants",
@@ -4391,7 +4395,7 @@
      "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
-     "detail": "Wind Gust"
+     "detail": "Cyclone"
     },
     {
      "kind": "plants",
@@ -4634,6 +4638,12 @@
      "id": "Saguaro",
      "name": "Saguaro",
      "detail": "club swing, hit back"
+    },
+    {
+     "kind": "plants",
+     "id": "Dandelion",
+     "name": "Dandelion",
+     "detail": "Intercept"
     },
     {
      "kind": "plants",
@@ -4909,18 +4919,6 @@
      "kind": "effects",
      "id": "BoggedBarrier",
      "name": "Bogged Barrier",
-     "detail": ""
-    },
-    {
-     "kind": "effects",
-     "id": "PollenBoon",
-     "name": "Pollen Boon",
-     "detail": ""
-    },
-    {
-     "kind": "effects",
-     "id": "PollenHaste",
-     "name": "Pollen Haste",
      "detail": ""
     },
     {
@@ -5208,6 +5206,12 @@
      "kind": "effects",
      "id": "Mire",
      "name": "Mire",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Windswept",
+     "name": "Windswept",
      "detail": ""
     },
     {
@@ -5550,6 +5554,12 @@
     },
     {
      "kind": "effects",
+     "id": "Windswept",
+     "name": "Windswept",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
      "id": "Frostbite",
      "name": "Frostbite",
      "detail": ""
@@ -5675,12 +5685,6 @@
      "kind": "effects",
      "id": "BegoniasBlessing",
      "name": "Blooming Vapor",
-     "detail": ""
-    },
-    {
-     "kind": "effects",
-     "id": "PollenBoon",
-     "name": "Pollen Boon",
      "detail": ""
     },
     {
@@ -6183,7 +6187,7 @@
     "Plants"
    ],
    "desc": "How fast the time left on its skill runs out.",
-   "how": "Plants start at <color=#00FF00><b>100%</b></color>: the time left on the skill goes down by Skill Charge Rate seconds every second. At <color=#00FF00><b>125%</b></color>, a <color=#00FF00><b>100</b></color> second <color=#00FF00><b>Skill Cooldown</b></color> is over in <color=#00FF00><b>80</b></color> seconds. It doesn't change <color=#00FF00><b>Skill Cooldown</b></color> itself, and seconds taken off the time left directly come off as they are. The Dandelion's <b>Pollen Haste</b> gives <color=#00FF00><b>+25%</b></color>, <color=#00FF00><b>5%</b></color> more per Skill level, for as long as her skill lasts (her <color=#00FF00><b>Skill Duration</b></color>).",
+   "how": "Plants start at <color=#00FF00><b>100%</b></color>: the time left on the skill goes down by Skill Charge Rate seconds every second. At <color=#00FF00><b>125%</b></color>, a <color=#00FF00><b>100</b></color> second <color=#00FF00><b>Skill Cooldown</b></color> is over in <color=#00FF00><b>80</b></color> seconds. It doesn't change <color=#00FF00><b>Skill Cooldown</b></color> itself, and seconds taken off the time left directly come off as they are.",
    "tag": ""
   },
   {

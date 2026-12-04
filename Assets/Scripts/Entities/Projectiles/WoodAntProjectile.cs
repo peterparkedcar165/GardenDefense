@@ -4,8 +4,9 @@ using UnityEngine;
 // freestanding projectile like the Bombardier Beetle's (the Projectile base class is plant only), but straight, no lob. its
 // root slides along the ground from the ant to the plant, the blob going from the abdomen's height to the plant's middle
 // above its shadow. on arrival, if the plant is still alive: the ant's damage (Poison Magic) and Corrosion (a share of its
-// armor cut at once on the first spray only, then a flat cut every second; CorrosionEffect)
-public class WoodAntProjectile : MonoBehaviour
+// armor cut at once on the first spray only, then a flat cut every second; CorrosionEffect). the dandelion's intercept can
+// catch it on the way and send it back at the ant, Corrosion and all (ReturnedShot)
+public class WoodAntProjectile : MonoBehaviour, IInterceptable
 {
     private static readonly DamageTag[] Tags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget };
     // how high the blob ends, at the plant's middle
@@ -21,6 +22,11 @@ public class WoodAntProjectile : MonoBehaviour
     private ElementalType elementalType;
     private Entity source;
     private bool flying;
+
+    // caught by the dandelion: on its way back at the ant
+    private ReturnedShot returned;
+    private float speed, height;
+    private Vector3 shooterLastSeen;
 
     // the blob's sprite, for the charge on the ant's abdomen
     public static Sprite SpriteOf(GameObject prefab)
@@ -41,19 +47,39 @@ public class WoodAntProjectile : MonoBehaviour
         this.damageType = damageType;
         this.elementalType = elementalType;
         this.source = source;
+        this.speed = Mathf.Max(0.01f, speed);
         this.corrosionDuration = corrosionDuration;
         this.corrosionInitialShare = corrosionInitialShare;
         this.corrosionPerSecond = corrosionPerSecond;
-        travelTime = Mathf.Max(0.05f, Vector3.Distance(start, end) / Mathf.Max(0.01f, speed));
+        travelTime = Mathf.Max(0.05f, Vector3.Distance(start, end) / this.speed);
         elapsed = 0f;
         flying = true;
         transform.position = start;
         Place(0f);
+        if (!Interceptable.live.Contains(this)) Interceptable.live.Add(this);
+    }
+
+    private void OnDestroy() => Interceptable.live.Remove(this);
+
+    public Vector3 GroundPosition => transform.position;
+    public Vector3 DrawnPosition => visual != null ? visual.position : transform.position;
+    public bool CanBeCaught => flying && returned == null;
+
+    public void Catch(ReturnedShot shot)
+    {
+        returned = shot;
+        height = visual != null ? visual.localPosition.y : launchHeight;
+        shooterLastSeen = source != null ? source.transform.position : transform.position;
     }
 
     private void Update()
     {
         if (!flying) return;
+        if (returned != null)
+        {
+            FlyBack();
+            return;
+        }
         elapsed += Time.deltaTime;
         float t = Mathf.Clamp01(elapsed / travelTime);
         Place(t);
@@ -78,5 +104,59 @@ public class WoodAntProjectile : MonoBehaviour
         target.Damage(damage, damageType, elementalType, source, false, Tags);
         if (target != null && target.IsAlive && corrosionDuration > 0f)
             target.ApplyEffect(new CorrosionEffect(target, corrosionDuration, 1, source, corrosionInitialShare, corrosionPerSecond, false));
+    }
+
+    // back at its own speed, the blob easing to the ant's middle. once the ant is dead it flies on to where it died, hitting
+    // the first insect it meets, and bursts there if it meets none
+    private void FlyBack()
+    {
+        if (returned.Waiting(Time.deltaTime)) return;
+        Insect shooter = source as Insect;
+        bool alive = shooter != null && shooter.IsAlive;
+        if (alive) shooterLastSeen = shooter.transform.position;
+        Vector3 at = new Vector3(transform.position.x, transform.position.y, 0f);
+        Vector3 to = new Vector3(shooterLastSeen.x, shooterLastSeen.y, 0f);
+
+        if (!alive)
+        {
+            Insect met = ReturnedShot.MetOnTheWay(at);
+            if (met != null)
+            {
+                HitBack(met);
+                Finish();
+                return;
+            }
+        }
+
+        float step = speed * Time.deltaTime;
+        float remaining = Vector3.Distance(at, to);
+        float endHeight = alive ? shooter.GetAimPoint().y - shooter.transform.position.y : TargetHeight;
+        if (step >= remaining)
+        {
+            transform.position = to;
+            if (alive) HitBack(shooter);
+            Finish();
+            return;
+        }
+        height = Mathf.Lerp(height, endHeight, step / remaining);
+        transform.position = at + (to - at) / remaining * step;
+        if (visual == null) return;
+        Vector3 local = visual.localPosition;
+        local.y = height;
+        visual.localPosition = local;
+    }
+
+    private void HitBack(Insect insect)
+    {
+        returned.Hit(insect, damage, damageType, elementalType, false);
+        if (insect != null && insect.IsAlive && corrosionDuration > 0f && returned.by != null)
+            insect.ApplyEffect(new CorrosionEffect(insect, corrosionDuration, 1, returned.by, corrosionInitialShare, corrosionPerSecond, false));
+        returned.ChainFrom(insect, damage, damageType, elementalType);
+    }
+
+    private void Finish()
+    {
+        flying = false;
+        Destroy(gameObject);
     }
 }
