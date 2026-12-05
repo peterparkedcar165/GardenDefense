@@ -2,12 +2,12 @@
 using UnityEngine;
 
 // Windshear hits only the insect it reacts on, no explosion (Tommy, 2026-12-04, GD - Windshear Single Target Prompt): two
-// bursts, Wind then the used up primer's element, each 32 x (1 + 1.2 x elemental affinity) Magic (was 52 x (1 + 0.6 x
-// elemental affinity) to every insect within 1.5 tiles)
+// bursts, Wind then the used up primer's element, each 42 x (1 + 1.4 x elemental affinity) Magic (Tommy, 2026-12-05; 32 x
+// (1 + 1.2 x) before; at first 52 x (1 + 0.6 x elemental affinity) to every insect within 1.5 tiles)
 public class WindPrimer : ElementalDebuff
 {
-    private const float BurstBase = 32f;
-    private const float BurstAffinityScaling = 1.2f;
+    private const float BurstBase = 42f;
+    private const float BurstAffinityScaling = 1.4f;
 
     // fires once both bursts are done, with where the reaction happened (nothing listens yet)
     public static event System.Action<Vector3, Entity> OnWindshearTriggered;

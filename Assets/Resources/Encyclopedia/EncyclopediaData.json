@@ -1492,7 +1492,7 @@
    "isNew": false,
    "a": "Wind",
    "b": "Any",
-   "desc": "Reacts with an existing primer, dealing <color=#E0E0E0><b>[32 x (1 + 120% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#B2EBF2>Wind</color> <color=#FFB6C1>Magic</color> damage, then the same again as <color=#FFB6C1>Magic</color> damage of the consumed primer's element, to the insect it reacts on.",
+   "desc": "Reacts with an existing primer, dealing <color=#E0E0E0><b>[42 x (1 + 140% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#B2EBF2>Wind</color> <color=#FFB6C1>Magic</color> damage, then the same again as <color=#FFB6C1>Magic</color> damage of the consumed primer's element, to the insect it reacts on.",
    "brief": "Two quick bursts, one of Wind and one of the consumed primer's element, hit the insect it reacts on.",
    "kind": "reaction"
   }
