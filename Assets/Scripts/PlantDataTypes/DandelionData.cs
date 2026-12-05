@@ -53,8 +53,8 @@ public class DandelionData : PlantData
     // the projectile follows his wand's point through his intercept animation, a little behind it (Tommy, 2026-12-05:
     // "follow the wand's tip's movement, but while being a little bit delayed"); off uses the carry on and turn round above
     public bool interceptFollowWand = true;
-    // how far behind the wand it trails: the smoothing time of its chase, in seconds (proposal)
-    public float interceptFollowLag = 0.12f;
+    // how far behind the wand it trails: the smoothing time of its chase, in seconds (Tommy, 2026-12-05, the Intercept Motion page: 0.52)
+    public float interceptFollowLag = 0.52f;
     // 0 it's reeled in to the wand's point and follows it there; 1 it stays out where it was caught and copies the wand's
     // movement there; between, partway (proposal: 0)
     public float interceptFollowDistance = 0f;

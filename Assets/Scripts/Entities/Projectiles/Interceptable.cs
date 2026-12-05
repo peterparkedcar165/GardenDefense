@@ -141,7 +141,7 @@ public struct InterceptMotion
         pullToward = Mathf.Clamp01(d != null ? d.interceptPullToward : 0f),
         circle = Mathf.Clamp01(d != null ? d.interceptCircle : 0f),
         followWand = d == null || d.interceptFollowWand,
-        followLag = Mathf.Max(0.01f, d != null ? d.interceptFollowLag : 0.12f),
+        followLag = Mathf.Max(0.01f, d != null ? d.interceptFollowLag : 0.52f),
         followDistance = Mathf.Clamp01(d != null ? d.interceptFollowDistance : 0f),
         followSize = Mathf.Max(0f, d != null ? d.interceptFollowSize : 1f),
     };

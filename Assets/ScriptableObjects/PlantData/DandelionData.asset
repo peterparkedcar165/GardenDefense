@@ -125,7 +125,7 @@ MonoBehaviour:
   interceptPullToward: 1
   interceptCircle: 0
   interceptFollowWand: 1
-  interceptFollowLag: 0.12
+  interceptFollowLag: 0.52
   interceptFollowDistance: 0
   interceptFollowSize: 1
   interceptHighlightColor: {r: 0.18431373, g: 0.9372549, b: 0.8745098, a: 1}
