@@ -11,15 +11,16 @@ public interface IInterceptable
     Vector3 DrawnPosition { get; }
     // its own sprite (not its shadow), outlined in his laser colour while he holds it (InterceptHighlight)
     SpriteRenderer Drawn { get; }
-    // still on its way to a plant, not caught and not landed yet, and within CatchDistance of where it is going (Tommy,
-    // 2026-12-04: at most 1 tile from its target; it was at least halfway)
+    // still on its way to a plant, not caught and not landed yet
     bool CanBeCaught { get; }
+    // how far it still is from where it is going, over the ground: he only catches it within his catch distance (Tommy,
+    // 2026-12-04: at most 1 tile from its target; it was at least halfway)
+    float DistanceToTarget { get; }
     void Catch(ReturnedShot shot);
 }
 
 public static class Interceptable
 {
-    public const float CatchDistance = 1f * Tile.CellSize;
     public static readonly List<IInterceptable> live = new List<IInterceptable>();
 }
 
@@ -37,19 +38,22 @@ public class ReturnedShot
     private static readonly DamageTag[] SplashAttackTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.AoE, DamageTag.Counter };
 
     public readonly Dandelion by;
-    // how long he holds it, swinging it round him
-    public readonly float pause;
+    // how he catches, holds and throws it (his DandelionData's numbers)
+    public readonly InterceptMotion motion;
+    public float pause => motion.hold;
+    // its speed on the way back, times its own
+    public float ThrowSpeed => motion.throwSpeed;
     public readonly float multiplier;
     public readonly bool isAttack;
     private float _pauseLeft;
 
-    public ReturnedShot(Dandelion by, float multiplier, bool isAttack, float pause)
+    public ReturnedShot(Dandelion by, float multiplier, bool isAttack, InterceptMotion motion)
     {
         this.by = by;
         this.multiplier = multiplier;
         this.isAttack = isAttack;
-        this.pause = pause;
-        _pauseLeft = pause;
+        this.motion = motion;
+        _pauseLeft = motion.hold;
     }
 
     // true while it still hangs where it was caught
@@ -107,34 +111,50 @@ public class ReturnedShot
     private const float MeetReach = 0.15f;
 }
 
+// the numbers of a catch and its throw, from his DandelionData (the Intercept Motion page edits them)
+public struct InterceptMotion
+{
+    public float hold, slowShare, stillShare, brakeShape, throwShape, throwSpeed, pullToward;
+
+    public static InterceptMotion From(DandelionData d) => new InterceptMotion
+    {
+        hold = Mathf.Max(0.05f, d != null ? d.interceptPause : 1f),
+        slowShare = Mathf.Clamp(d != null ? d.interceptSlowShare : 0.45f, 0f, 0.95f),
+        stillShare = Mathf.Clamp(d != null ? d.interceptStillShare : 0.1f, 0f, 0.95f),
+        brakeShape = Mathf.Max(0.1f, d != null ? d.interceptBrakeShape : 1f),
+        throwShape = Mathf.Max(0.1f, d != null ? d.interceptThrowShape : 1f),
+        throwSpeed = Mathf.Max(0.1f, d != null ? d.interceptThrowSpeed : 1f),
+        pullToward = Mathf.Clamp01(d != null ? d.interceptPullToward : 0f),
+    };
+}
+
 // a projectile while the dandelion holds it (Tommy, 2026-12-04: "it must continue moving", "continue on forward, same
 // velocity that it had, but it would essentially stop at some point, as if the dandelion was pulling it in towards him,
-// and then throw it back towards the shooter"). over his hold it keeps flying the way it was, as fast as it was, slowing
-// evenly to a stop (SlowShare of the hold), hangs a moment (StillShare), then speeds up evenly towards the one it goes back
-// to (the shooter, or his own target if the shooter died: the same pick ReturnedShot.AimAt makes as it's let go), reaching
-// its own speed as he lets it go, so the throw carries straight on. its height stays where it was caught. drawn over every
-// plant and insect meanwhile (the air layer his beams use, above his hold beam); Release puts it back on its own layer
+// and then throw it back towards the shooter"). over his hold it keeps flying the way it was, as fast as it was, slowing to
+// a stop (slow share of the hold, brake shape: v = caught speed x (1 - p)^shape, turning towards him by pull toward), hangs
+// still (still share), then speeds up towards the one it goes back to (the shooter, or his own target if the shooter died:
+// the same pick ReturnedShot.AimAt makes as it's let go; v = throw speed x p^throw shape), reaching the throw speed as he
+// lets it go, so the throw carries straight on. its height stays where it was caught. drawn over every plant and insect
+// meanwhile (the air layer his beams use, above his hold beam); Release puts it back on its own layer
 public class InterceptPull
 {
     private const string Layer = "Non-Colliders_Air";
     private const int Order = 3;
-    // shares of the hold: slowing to a stop, then still, the rest winding up the throw (proposal)
-    private const float SlowShare = 0.45f;
-    private const float StillShare = 0.1f;
 
     private readonly Transform _root;
     private readonly SpriteRenderer _drawn;
     private readonly ReturnedShot _shot;
     private readonly Insect _shooter;
     private readonly Vector2 _caughtVelocity;
-    private readonly float _duration, _speed;
+    private readonly InterceptMotion _m;
+    private readonly float _throwSpeed;
     private readonly int _layer, _order;
-    private Vector3 _aim;
+    private Vector3 _aim, _centre;
     private float _age;
     private bool _released;
 
     // root: the projectile's ground position; velocity: how it was moving over the ground when caught; speed: its own
-    // speed, for the throw
+    // speed, times the throw speed for the throw
     public InterceptPull(Transform root, SpriteRenderer drawn, ReturnedShot shot, Insect shooter, Vector2 velocity, float speed)
     {
         _root = root;
@@ -142,9 +162,10 @@ public class InterceptPull
         _shot = shot;
         _shooter = shooter;
         _caughtVelocity = velocity;
-        _speed = Mathf.Max(0f, speed);
-        _duration = Mathf.Max(0.05f, shot != null ? shot.pause : 1f);
+        _m = shot != null ? shot.motion : InterceptMotion.From(null);
+        _throwSpeed = Mathf.Max(0f, speed) * _m.throwSpeed;
         _aim = root != null ? root.position : Vector3.zero;
+        _centre = _aim;
         if (drawn == null) return;
         _layer = drawn.sortingLayerID;
         _order = drawn.sortingOrder;
@@ -164,22 +185,30 @@ public class InterceptPull
     public void Tick(float deltaTime)
     {
         if (_released || _root == null || deltaTime <= 0f) return;
-        // the speed at the middle of this frame, so the distance it covers is exact for the even slowing and speeding up
-        float mid = (_age + deltaTime * 0.5f) / _duration;
+        // the speed at the middle of this frame, so the distance it covers follows the curve closely
+        float mid = (_age + deltaTime * 0.5f) / _m.hold;
         _age += deltaTime;
         _aim = AimPoint();
+        Dandelion by = _shot != null ? _shot.by : null;
+        if (by != null) _centre = by.transform.position;
 
-        Vector2 velocity;
-        float slowEnd = SlowShare, throwStart = SlowShare + StillShare;
+        Vector2 velocity = Vector2.zero;
+        float slowEnd = _m.slowShare, throwStart = Mathf.Min(0.99f, _m.slowShare + _m.stillShare);
         if (mid < slowEnd)
-            velocity = _caughtVelocity * (1f - mid / slowEnd);
-        else if (mid < throwStart)
-            velocity = Vector2.zero;
-        else
+        {
+            float p = mid / Mathf.Max(0.0001f, slowEnd);
+            float speed = _caughtVelocity.magnitude * Mathf.Pow(1f - p, _m.brakeShape);
+            Vector2 way = _caughtVelocity.sqrMagnitude > 0.0001f ? _caughtVelocity.normalized : Vector2.zero;
+            Vector2 toHim = (Vector2)(_centre - _root.position);
+            if (_m.pullToward > 0f && toHim.sqrMagnitude > 0.0001f)
+                way = Vector2.Lerp(way, toHim.normalized, _m.pullToward * p).normalized;
+            velocity = way * speed;
+        }
+        else if (mid >= throwStart)
         {
             Vector2 toward = (Vector2)(_aim - _root.position);
-            float wound = Mathf.Clamp01((mid - throwStart) / Mathf.Max(0.01f, 1f - throwStart));
-            velocity = toward.sqrMagnitude > 0.0001f ? toward.normalized * (_speed * wound) : Vector2.zero;
+            float p = Mathf.Clamp01((mid - throwStart) / Mathf.Max(0.01f, 1f - throwStart));
+            if (toward.sqrMagnitude > 0.0001f) velocity = toward.normalized * (_throwSpeed * Mathf.Pow(p, _m.throwShape));
         }
         _root.position += (Vector3)(velocity * deltaTime);
     }

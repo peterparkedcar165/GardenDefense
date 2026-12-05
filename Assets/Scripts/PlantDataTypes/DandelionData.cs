@@ -23,8 +23,22 @@ public class DandelionData : PlantData
     [Header("Passive: Intercept")]
     // seconds between two catches (Tommy: 6)
     public float baseInterceptCooldown = 6f;
-    // how long a caught projectile hangs where it was caught before it flies back (Tommy, 2026-12-04: 1 s)
+    // how long he holds a caught projectile before it flies back (Tommy, 2026-12-04: 1 s). this and the numbers below are
+    // what the Intercept Motion page edits (InterceptMotion)
     public float interceptPause = 1f;
+    // tiles from where it is going within which a projectile can be caught (Tommy, 2026-12-04: 1)
+    public float interceptCatchDistance = 1f;
+    // shares of the hold: carrying on and slowing to a stop, then hanging still; the rest winds up the throw (proposal)
+    public float interceptSlowShare = 0.45f;
+    public float interceptStillShare = 0.1f;
+    // how it slows: 1 evenly, above 1 braking hard at first then creeping, below 1 keeping its speed then stopping short
+    public float interceptBrakeShape = 1f;
+    // how the throw speeds up: 1 evenly, above 1 slow at first then a late whip, below 1 quick at first
+    public float interceptThrowShape = 1f;
+    // the throw's speed and its flight back, times its own speed
+    public float interceptThrowSpeed = 1f;
+    // 0 it carries straight on, 1 it curves round towards him by the time it stops, as if pulled in
+    public float interceptPullToward = 0f;
     // the outline round a projectile he holds: his laser's colour (Tommy, 2026-12-04), its cyan
     public Color interceptHighlightColor = new Color32(0x2F, 0xEF, 0xDF, 0xFF);
     // the returned damage rises by this much per point of magic power (Tommy: 1%, so 100 magic power doubles it)

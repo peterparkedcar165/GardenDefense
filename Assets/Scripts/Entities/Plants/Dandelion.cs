@@ -139,6 +139,8 @@ public class Dandelion : Shooter
     // where his beam leaves him: the point of his wand in the frame he's showing, through the sprite's pivot and pixels
     // per unit, on whichever side he faces
     public Vector3 WandTip => WandPoint();
+    // how near its target a projectile must be for him to catch it (Tommy: 1 tile)
+    private float CatchDistance => (DData?.interceptCatchDistance ?? 1f) * Tile.CellSize;
 
     // the first other insect the beam touches on its way to its target, or null: tested like a projectile along it
     // (Projectile.HandleInsectHits), its ground spot running from his feet to the target's and its drawn spot from his wand
@@ -268,10 +270,11 @@ public class Dandelion : Shooter
         }
         if (IsStunned) return;
         float reachSq = attackRange * attackRange;
+        float catchDistance = CatchDistance;
         for (int i = 0; i < Interceptable.live.Count; i++)
         {
             IInterceptable shot = Interceptable.live[i];
-            if (shot == null || !shot.CanBeCaught) continue;
+            if (shot == null || !shot.CanBeCaught || shot.DistanceToTarget > catchDistance) continue;
             Vector2 apart = shot.GroundPosition - transform.position;
             if (apart.sqrMagnitude > reachSq) continue;
             Catch(shot);
@@ -287,8 +290,9 @@ public class Dandelion : Shooter
     {
         _interceptTimer = 0f;
         Vector3 at = shot.DrawnPosition;
-        float hold = DData?.interceptPause ?? 1f;
-        shot.Catch(new ReturnedShot(this, 1f + InterceptBonus, IsPath2Maxed, hold));
+        InterceptMotion motion = InterceptMotion.From(DData);
+        float hold = motion.hold;
+        shot.Catch(new ReturnedShot(this, 1f + InterceptBonus, IsPath2Maxed, motion));
         _held = shot as MonoBehaviour;
         _holdUntil = Time.time + hold;
         if (_held != null) FaceAttackTarget(_held.gameObject);
@@ -591,7 +595,7 @@ public class Dandelion : Shooter
         string boost = details
             ? $"<color=#FFB6C1><b>[+{InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color>"
             : $"<color=#FFB6C1><b>[+{InterceptBonus * 100f:F0}%]</b></color>";
-        return $"<b>Intercept:</b> every {Num($"{InterceptCooldown:0.##}s")}, when an insect's projectile is in his attack range and within {Num($"{Interceptable.CatchDistance / Tile.CellSize:0.##}")} tile of its target, whoever it's aimed at, he catches it on his wand's laser, reels it in to a stop and throws it back over {Num($"{DData?.interceptPause ?? 1f:0.##}s")}, not attacking meanwhile, at the insect that shot it, as his own; if that insect died meanwhile, he sends it at his own target instead. " +
+        return $"<b>Intercept:</b> every {Num($"{InterceptCooldown:0.##}s")}, when an insect's projectile is in his attack range and within {Num($"{CatchDistance / Tile.CellSize:0.##}")} tile of its target, whoever it's aimed at, he catches it on his wand's laser, reels it in to a stop and throws it back over {Num($"{DData?.interceptPause ?? 1f:0.##}s")}, not attacking meanwhile, at the insect that shot it, as his own; if that insect died meanwhile, he sends it at his own target instead. " +
                $"It deals its own damage {boost} and keeps its own damage type, element, tags and effects (a Wood Ant's spray puts Corrosion on it), and it is a <color=green><b>Counter</b></color> attack. " +
                "If the one it is sent at dies on the way, or he has no target, it flies on to the first insect it meets, or bursts where it was headed.";
     }

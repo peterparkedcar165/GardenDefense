@@ -65,7 +65,8 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     public Vector3 GroundPosition => transform.position;
     public Vector3 DrawnPosition => visual != null ? visual.position : transform.position;
     public SpriteRenderer Drawn => visual != null ? visual.GetComponent<SpriteRenderer>() : null;
-    public bool CanBeCaught => flying && returned == null && Vector2.Distance(transform.position, end) <= Interceptable.CatchDistance;
+    public bool CanBeCaught => flying && returned == null;
+    public float DistanceToTarget => Vector2.Distance(transform.position, end);
 
     public void Catch(ReturnedShot shot)
     {
@@ -144,7 +145,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
             }
         }
 
-        float step = speed * Time.deltaTime;
+        float step = speed * returned.ThrowSpeed * Time.deltaTime;
         float remaining = Vector3.Distance(at, to);
         float endHeight = alive ? shooter.GetAimPoint().y - shooter.transform.position.y : TargetHeight;
         if (step >= remaining)
