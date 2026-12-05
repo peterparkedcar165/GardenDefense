@@ -16,6 +16,8 @@ public interface IInterceptable
     // how far it still is from where it is going, over the ground: he only catches it within his catch distance (Tommy,
     // 2026-12-04: at most 1 tile from its target; it was at least halfway)
     float DistanceToTarget { get; }
+    // the insect that shot it, which he faces while he holds it (Tommy, 2026-12-05), or null
+    Insect Sender { get; }
     void Catch(ReturnedShot shot);
 }
 

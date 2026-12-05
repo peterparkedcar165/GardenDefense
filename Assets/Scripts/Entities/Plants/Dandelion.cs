@@ -60,15 +60,16 @@ public class Dandelion : Shooter
         { "dandelion_attack_7", new Vector2(1f, 46f) },
         { "dandelion_attack_8", new Vector2(7f, 42f) },
         // his intercept (Tommy, 2026-12-05, gd_dandelion_intercept), cells like the attack's: the wand's end in each frame,
-        // where his hold laser starts. on frames 4 and 7 the wand is hidden (behind his hair, then mid swing), so they take
-        // the next frame's point
+        // where his hold laser starts, so it follows the wand (Tommy). on frames 4 and 7 the wand is hidden behind his hair
+        // as it swings: frame 4 swinging it back over his head (the top of his hair), frame 7 bringing it up again for the
+        // flick (where it goes behind his hair above his raised hand), so the laser's start sweeps along the wand's path
         { "dandelion_intercept_0", new Vector2(12f, 35f) },
         { "dandelion_intercept_1", new Vector2(14f, 32f) },
         { "dandelion_intercept_2", new Vector2(19f, 28f) },
-        { "dandelion_intercept_3", new Vector2(62f, 36f) },
+        { "dandelion_intercept_3", new Vector2(40f, 10f) },
         { "dandelion_intercept_4", new Vector2(62f, 36f) },
         { "dandelion_intercept_5", new Vector2(63f, 41f) },
-        { "dandelion_intercept_6", new Vector2(13f, 39f) },
+        { "dandelion_intercept_6", new Vector2(21f, 26f) },
         { "dandelion_intercept_7", new Vector2(13f, 39f) },
         { "dandelion_intercept_8", new Vector2(9f, 51f) },
         { "dandelion_intercept_9", new Vector2(9f, 45f) },
@@ -388,8 +389,10 @@ public class Dandelion : Shooter
         float hold = motion.hold;
         shot.Catch(new ReturnedShot(this, 1f + InterceptBonus, IsPath2Maxed, motion));
         _held = shot as MonoBehaviour;
+        _heldShot = shot;
         _holdUntil = Time.time + hold;
-        if (_held != null) FaceAttackTarget(_held.gameObject);
+        GameObject aim = HoldAim();
+        if (aim != null) FaceAttackTarget(aim);
         // his pull back and flick (Tommy, 2026-12-05, gd_dandelion_intercept), at the speed that puts its forward snap
         // (frame 9) on the hold's end, when the projectile is thrown
         PlayBodyAnimation(BodyInterceptTrigger, InterceptClipLength, InterceptClipLength * Mathf.Max(0.05f, hold) / InterceptSnapTime);
@@ -417,20 +420,34 @@ public class Dandelion : Shooter
     // the laser's cyan, for an outline with no data
     private static readonly Color LaserColor = new Color32(0x2F, 0xEF, 0xDF, 0xFF);
     private MonoBehaviour _held;
+    private IInterceptable _heldShot;
     private float _holdUntil = float.MinValue;
 
     protected override bool AttackHeld => Time.time < _holdUntil;
 
-    // keeps facing what he holds, so his wand is on its side
+    // while he holds a projectile he faces whoever it will be sent back at (Tommy, 2026-12-05: the sender or the
+    // retaliation target, not the projectile), so his flick throws it their way
     private void UpdateHold()
     {
         if (ReferenceEquals(_held, null)) return;
         if (_held == null || Time.time >= _holdUntil)
         {
             _held = null;
+            _heldShot = null;
             return;
         }
-        FaceAttackTarget(_held.gameObject);
+        GameObject aim = HoldAim();
+        if (aim != null) FaceAttackTarget(aim);
+    }
+
+    // the insect that shot it while it lives, else the one he would send it at now (his own target, as ReturnedShot.AimAt
+    // picks when the throw comes)
+    private GameObject HoldAim()
+    {
+        Insect sender = _heldShot != null ? _heldShot.Sender : null;
+        if (sender != null && sender.IsAlive) return sender.gameObject;
+        Insect other = ReturnTarget();
+        return other != null ? other.gameObject : null;
     }
 
     // a puff of wind glints where he catches it (proposal), made in code like Begonia's range glitter; a projectile he

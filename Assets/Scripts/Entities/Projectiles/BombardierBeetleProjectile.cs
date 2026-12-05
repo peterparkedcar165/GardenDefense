@@ -69,6 +69,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
     public SpriteRenderer Drawn => visual != null ? visual.GetComponent<SpriteRenderer>() : null;
     public bool CanBeCaught => flying && returned == null;
     public float DistanceToTarget => Vector2.Distance(transform.position, targetPos);
+    public Insect Sender => source as Insect;
 
     public void Catch(ReturnedShot shot)
     {
