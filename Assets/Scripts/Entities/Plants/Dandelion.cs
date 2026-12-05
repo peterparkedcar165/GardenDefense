@@ -25,29 +25,30 @@ public class Dandelion : Shooter
     private float ChainJump => (DData?.chainJumpRange ?? 2f) * Tile.CellSize;
     private float ChainFalloff => DData?.chainFalloff ?? 0.1f;
     // the point of his wand in each frame of his idle (Tommy's idle v2, 2026-12-04: the wand rises and sinks with his
-    // breathing), art pixels from the frame's top left, his unflipped art facing left. read off the sheet's 17 frames: if
-    // the art changes, these need reading off again. a frame not in it uses frame 0's point
+    // breathing), art pixels from the frame's top left, his unflipped art facing left. read off the sheet's 17 frames, after
+    // the sheet was moved 3 px left so he is centred and turns round in place (Tommy, 2026-12-04): if the art changes,
+    // these need reading off again. a frame not in it uses frame 0's point
     private static readonly Dictionary<string, Vector2> WandTips = new Dictionary<string, Vector2>
     {
-        { "dandelion_idle_0", new Vector2(10f, 31f) },
-        { "dandelion_idle_1", new Vector2(11f, 30f) },
-        { "dandelion_idle_2", new Vector2(12f, 29f) },
-        { "dandelion_idle_3", new Vector2(12f, 29f) },
-        { "dandelion_idle_4", new Vector2(12f, 29f) },
-        { "dandelion_idle_5", new Vector2(11f, 30f) },
-        { "dandelion_idle_6", new Vector2(10f, 31f) },
-        { "dandelion_idle_7", new Vector2(10f, 31f) },
-        { "dandelion_idle_8", new Vector2(10f, 31f) },
-        { "dandelion_idle_9", new Vector2(10f, 31f) },
-        { "dandelion_idle_10", new Vector2(10f, 30f) },
-        { "dandelion_idle_11", new Vector2(10f, 29f) },
-        { "dandelion_idle_12", new Vector2(10f, 31f) },
-        { "dandelion_idle_13", new Vector2(10f, 31f) },
-        { "dandelion_idle_14", new Vector2(10f, 31f) },
-        { "dandelion_idle_15", new Vector2(10f, 31f) },
-        { "dandelion_idle_16", new Vector2(10f, 31f) },
+        { "dandelion_idle_0", new Vector2(7f, 31f) },
+        { "dandelion_idle_1", new Vector2(8f, 30f) },
+        { "dandelion_idle_2", new Vector2(9f, 29f) },
+        { "dandelion_idle_3", new Vector2(9f, 29f) },
+        { "dandelion_idle_4", new Vector2(9f, 29f) },
+        { "dandelion_idle_5", new Vector2(8f, 30f) },
+        { "dandelion_idle_6", new Vector2(7f, 31f) },
+        { "dandelion_idle_7", new Vector2(7f, 31f) },
+        { "dandelion_idle_8", new Vector2(7f, 31f) },
+        { "dandelion_idle_9", new Vector2(7f, 31f) },
+        { "dandelion_idle_10", new Vector2(7f, 30f) },
+        { "dandelion_idle_11", new Vector2(7f, 29f) },
+        { "dandelion_idle_12", new Vector2(7f, 31f) },
+        { "dandelion_idle_13", new Vector2(7f, 31f) },
+        { "dandelion_idle_14", new Vector2(7f, 31f) },
+        { "dandelion_idle_15", new Vector2(7f, 31f) },
+        { "dandelion_idle_16", new Vector2(7f, 31f) },
     };
-    private static readonly Vector2 WandTipFrame0 = new Vector2(10f, 31f);
+    private static readonly Vector2 WandTipFrame0 = new Vector2(7f, 31f);
     // the beam's hit is still projectile damage (Tommy). the chained hits: attacks only at his attack's level 5 (Tommy).
     // a returned projectile's chains are counters too
     private static readonly DamageTag[] HitTags = { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget };
