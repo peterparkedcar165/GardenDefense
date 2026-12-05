@@ -229,7 +229,8 @@ public class Dandelion : Shooter
             Vector3 nextAim = next.GetAimPoint();
             lastBeam = DandelionBeam.Play(tip, nextAim, GetMainRenderer(), DData?.beamSeedSprite);
             PlayBeamGlints(nextAim, DData?.targetGlints ?? 10, DData?.targetGlintSpread ?? 0.15f);
-            float share = Mathf.Max(0f, 1f - ChainFalloff * n);
+            // at his passive's level 5 chains deal full damage (Tommy, 2026-12-05)
+            float share = IsPath2Maxed ? 1f : Mathf.Max(0f, 1f - ChainFalloff * n);
             from = next;
             ground = next.transform.position;
             tip = nextAim;
@@ -622,7 +623,7 @@ public class Dandelion : Shooter
                $"Increase number of chains by {Num($"{chainspl}")} per level. [{Num($"+{chainspl * effectivePath2Level}")}]\n\n" +
                $"Reduce cooldown by {Num($"{cdpl:0.##}s")} per level. [{Num($"-{cdpl * effectivePath2Level:0.##}s")}]\n\n" +
                $"Increase <color=#FFB6C1><b>Magic Power</b></color> by {Num($"{mppl:0.##}")} per level. [{Num($"+{mppl * effectivePath2Level:0.##}")}]\n\n" +
-               $"{Level5Section(path2Level, $"The returned projectile is considered an {Num("Attack.")}")}\n\n" +
+               $"{Level5Section(path2Level, $"The returned projectile is considered an {Num("Attack.")}\n\nChains deal full damage.")}\n\n" +
                $"Level: [{Num($"{path2Level}/{pathLevelCap}")}] {Num($"(+{effectivePath2Level - path2Level})")}\n\n" +
                ShiftHint(details);
     }

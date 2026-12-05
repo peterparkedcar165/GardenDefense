@@ -653,7 +653,7 @@
       "Reduce cooldown by <color=green><b>{cdpl:0.##}s</b></color> per level. [<color=green><b>-{cdpl * effectivePath2Level:0.##}s</b></color>]",
       "Increase <color=#FFB6C1><b>Magic Power</b></color> by <color=green><b>{mppl:0.##}</b></color> per level. [<color=green><b>+{mppl * effectivePath2Level:0.##}</b></color>]"
      ],
-     "maxBonus": "The returned projectile is considered an <color=green><b>Attack.</b></color>",
+     "maxBonus": "The returned projectile is considered an <color=green><b>Attack.</b></color>\\n\\nChains deal full damage.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewBuilder": "PassiveText"
