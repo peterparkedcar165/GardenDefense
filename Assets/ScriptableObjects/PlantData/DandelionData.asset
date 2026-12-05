@@ -34,7 +34,7 @@ MonoBehaviour:
   skillTree: {fileID: 11400000, guid: 36343d93b7f640cf8cf14a07eb2d1ea9, type: 2}
   fertilizerPossibleStats: 22000000
   baseMaxHealth: 200
-  baseAttackDamage: 28
+  baseAttackDamage: 32
   baseMagicPower: 0
   baseAttackSpeed: 0.3
   baseAttackRange: 3
@@ -136,14 +136,14 @@ MonoBehaviour:
   cycloneChargeTime: 1
   cycloneSpeedOf: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
   cycloneRadius: 1.5
-  cycloneBaseDamage: 12
+  cycloneBaseDamage: 18
   cycloneMagicPowerPercent: 0.15
   cycloneTickInterval: 0.5
   cycloneSlow: 0.4
   cyclonePullSpeed: 0.8
   cycloneDustMaterial: {fileID: 2100000, guid: b57e8b17b2f730244b60942425d4113b, type: 2}
   path3SkillDurationPerLevel: 2
-  path3CycloneDamagePerLevel: 4
+  path3CycloneDamagePerLevel: 6
   pulseGlitterMaterial: {fileID: 0}
   pulseGlitterColorA: {r: 0.698, g: 0.922, b: 0.949, a: 1}
   pulseGlitterColorB: {r: 0.92, g: 1, b: 0.96, a: 1}
