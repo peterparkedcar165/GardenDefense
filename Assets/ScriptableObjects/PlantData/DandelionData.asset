@@ -81,7 +81,7 @@ MonoBehaviour:
   basePassiveCooldown: 0
   basePassiveDuration: 0
   baseSkillCooldown: 60
-  baseSkillDuration: 8
+  baseSkillDuration: 12
   channelDuration: 0
   baseSkillRadius: 0
   baseSkillDamageMultiplier: 0.25
@@ -96,7 +96,7 @@ MonoBehaviour:
     clips: []
   beamSeedSprite: {fileID: 4763742732995841216, guid: 4dcf6cf0589d49747a8139a85cbc0b0c, type: 3}
   baseChains: 1
-  chainJumpRange: 2
+  chainJumpRange: 3
   chainFalloff: 0.1
   path1AttackDamagePerLevel: 4
   path1AttackRangePerLevel: 0.1
@@ -126,7 +126,7 @@ MonoBehaviour:
   cycloneSlow: 0.4
   cyclonePullSpeed: 0.8
   cycloneDustMaterial: {fileID: 2100000, guid: b57e8b17b2f730244b60942425d4113b, type: 2}
-  path3SkillDurationPerLevel: 1
+  path3SkillDurationPerLevel: 2
   path3CycloneDamagePerLevel: 4
   pulseGlitterMaterial: {fileID: 0}
   pulseGlitterColorA: {r: 0.698, g: 0.922, b: 0.949, a: 1}

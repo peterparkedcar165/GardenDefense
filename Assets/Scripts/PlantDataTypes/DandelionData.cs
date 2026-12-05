@@ -12,8 +12,8 @@ public class DandelionData : PlantData
     // chains to baseChains + path2ChainsPerLevel per Passive level more insects (Tommy: 1 + a level; on the Passive path
     // since 2026-12-04, it was the Attack path's)
     public int baseChains = 1;
-    // how far a chain jumps, in tiles, fixed (Tommy)
-    public float chainJumpRange = 2f;
+    // how far a chain jumps, in tiles, fixed (Tommy: 3 since 2026-12-05, it was 2)
+    public float chainJumpRange = 3f;
     // each chain deals this much less, added up: 100%, 90%, 80% ... (Tommy)
     public float chainFalloff = 0.1f;
 
@@ -62,7 +62,7 @@ public class DandelionData : PlantData
     public float path2MagicPowerPerLevel = 10f;
 
     [Header("Skill: Cyclone")]
-    // its time is the Skill Duration (Tommy: 8 s, + 1 s per Skill level)
+    // its time is the Skill Duration (Tommy, 2026-12-05: 12 s, + 2 s per Skill level; it was 8, + 1)
     public float cycloneChargeTime = 1f;
     [Tooltip("the cyclone moves at this insect's base movement speed (Tommy: the worker ant's)")]
     public InsectData cycloneSpeedOf;
@@ -79,7 +79,8 @@ public class DandelionData : PlantData
     public Material cycloneDustMaterial;
 
     [Header("Path 3 Scaling")]
-    public float path3SkillDurationPerLevel = 1f;
+    // the cyclone's lifetime (Skill Duration) rises this much a level (Tommy, 2026-12-05: 12 s base, + 2 a level)
+    public float path3SkillDurationPerLevel = 2f;
     public float path3CycloneDamagePerLevel = 4f;
 
     [Header("Wind Glints")]

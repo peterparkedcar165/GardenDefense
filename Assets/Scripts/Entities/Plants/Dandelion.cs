@@ -22,7 +22,7 @@ public class Dandelion : Shooter
 
     // wand beam. a piercing bonus from anywhere adds chains, as it adds the leaf ranger's bounces
     public int Chains => (DData?.baseChains ?? 1) + (DData?.path2ChainsPerLevel ?? 1) * effectivePath2Level + piercing;
-    private float ChainJump => (DData?.chainJumpRange ?? 2f) * Tile.CellSize;
+    private float ChainJump => (DData?.chainJumpRange ?? 3f) * Tile.CellSize;
     private float ChainFalloff => DData?.chainFalloff ?? 0.1f;
     // the point of his wand in each frame of his idle (Tommy's idle v2, 2026-12-04: the wand rises and sinks with his
     // breathing), art pixels from the frame's top left, his unflipped art facing left. read off the sheet's 17 frames, after
@@ -553,7 +553,7 @@ public class Dandelion : Shooter
 
     public override void OnPath3Upgrade(int level)
     {
-        baseSkillDuration = data.baseSkillDuration + level * (DData?.path3SkillDurationPerLevel ?? 1f);
+        baseSkillDuration = data.baseSkillDuration + level * (DData?.path3SkillDurationPerLevel ?? 2f);
     }
 
     // texts
@@ -641,7 +641,7 @@ public class Dandelion : Shooter
 
     public override string GetPath3Description(bool details = false)
     {
-        float durpl = DData?.path3SkillDurationPerLevel ?? 1f;
+        float durpl = DData?.path3SkillDurationPerLevel ?? 2f;
         float dmgpl = DData?.path3CycloneDamagePerLevel ?? 4f;
         return $"Skill:\n\n{SkillText(details)}\n\n{UpgradesBreak}" +
                $"Increase cyclone lifetime by {Num($"{durpl:0.##}s")} per level. [{Num($"+{durpl * effectivePath3Level:0.##}s")}]\n\n" +
