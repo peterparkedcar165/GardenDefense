@@ -280,14 +280,13 @@ public class Dandelion : Shooter
         return body.transform.TransformPoint(local);
     }
 
-    // a chain of his beams from an insect something else of his hit (a returned projectile at his passive's level 5):
-    // damage is that hit's, before the chains' falloff
-    // his usual chains from an insect a projectile he sent back hit (Tommy, 2026-12-05): the projectile's own hit is only on
-    // that insect, in its own element; the chains are his, Wind Magic from his attack damage with the usual chain tags, as
-    // after his wand bolt. a chain hit never starts more chains: chains only start from the wand bolt's hit and here
     // true while a chain hit is being dealt: a chain never starts from one
     private bool _dealingChainHit;
 
+    // his usual chains from an insect a projectile he sent back hit, once it's an Attack at his passive's level 5 (Tommy,
+    // 2026-12-05: its max level bonus): the projectile's own hit is only on that insect, in its own element; the chains are
+    // his, Wind Magic from his attack damage with the usual chain tags, as after his wand bolt. a chain hit never starts more
+    // chains: chains only start from the wand bolt's hit and here
     public void ChainFrom(Insect from)
     {
         if (from == null || _dealingChainHit) return;
@@ -392,8 +391,9 @@ public class Dandelion : Shooter
         Vector3 at = shot.DrawnPosition;
         InterceptMotion motion = InterceptMotion.From(DData);
         float hold = motion.hold;
-        // the returned projectile is always an Attack, so it sets off his chains (Tommy, 2026-12-05)
-        shot.Catch(new ReturnedShot(this, 1f + InterceptBonus, true, motion));
+        // the returned projectile is an Attack at his passive's level 5, its max level bonus, and so sets off his chains (Tommy,
+        // 2026-12-05)
+        shot.Catch(new ReturnedShot(this, 1f + InterceptBonus, IsPath2Maxed, motion));
         _held = shot as MonoBehaviour;
         _heldShot = shot;
         _holdUntil = Time.time + hold;
@@ -746,7 +746,7 @@ public class Dandelion : Shooter
                $"Increase number of chains by {Num($"{chainspl}")} per level. [{Num($"+{chainspl * effectivePath2Level}")}]\n\n" +
                $"Reduce cooldown by {Num($"{cdpl:0.##}s")} per level. [{Num($"-{cdpl * effectivePath2Level:0.##}s")}]\n\n" +
                $"Increase <color=#FFB6C1><b>Magic Power</b></color> by {Num($"{mppl:0.##}")} per level. [{Num($"+{mppl * effectivePath2Level:0.##}")}]\n\n" +
-               $"{Level5Section(path2Level, "Chains deal full damage.")}\n\n" +
+               $"{Level5Section(path2Level, $"The returned projectile is considered an {Num("Attack.")}\n\nChains deal full damage.")}\n\n" +
                $"Level: [{Num($"{path2Level}/{pathLevelCap}")}] {Num($"(+{effectivePath2Level - path2Level})")}\n\n" +
                ShiftHint(details);
     }
