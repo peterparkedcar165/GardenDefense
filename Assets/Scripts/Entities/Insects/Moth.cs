@@ -87,7 +87,6 @@ public class Moth : FlyingInsect
 
     private Plant FindNearestLightPlantInRange()
     {
-        if (!OnMap) return null;
         Plant nearest = null;
         float nearestDist = Mathf.Infinity;
         foreach (Plant plant in Plant.allPlants)

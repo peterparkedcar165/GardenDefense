@@ -235,8 +235,6 @@ public abstract class Insect : Entity, IAttackable
             // takes precedence over this base getter entirely, so this only affects shooters that
             // don't need anything fancier than "never melee, consult GetTauntPlantTarget() myself"
             if (this is IShooterInsect) return null;
-            // off the map's tiles it fights nothing (OnMap)
-            if (!OnMap) return null;
 
             // friendlies (minions, hypnotized) fight enemy insects and ignore taunts (which aim at plants)
             if (team == Team.Friendly) return FindNearestEnemyInRange();
@@ -438,9 +436,6 @@ public abstract class Insect : Entity, IAttackable
     {
         base.Awake();
         allInsects.Add(this);
-        // made at its entrance off the map: hidden from its first frame, not only from its first update
-        UpdateOnMap();
-        if (!OnMap) UpdateDarknessVisibility();
     }
 
     void OnDestroy()
@@ -612,16 +607,8 @@ public abstract class Insect : Entity, IAttackable
         _underTrees.enabled = under;
     }
 
-    // on the map's tiles (Tommy, 2026-12-04): one walking in from its entrance, or out at an exit, is off the map until it
-    // stands on a tile. meanwhile it is hidden (UpdateDarknessVisibility, its health bar too), no plant can pick it as a
-    // target (Plant.IsValidNightTarget, Aura), and it picks no plant to attack (target, the shooters' scans); a projectile
-    // already following it still hits it (Projectile.HandleInsectHits)
-    public bool OnMap { get; private set; } = true;
-    private void UpdateOnMap() => OnMap = Tile.OnATile(transform.position);
-
     protected override void Update()
     {
-        UpdateOnMap();
         base.Update();
         ApplyGravity();
         if (isDying)
@@ -643,7 +630,7 @@ public abstract class Insect : Entity, IAttackable
             UpdateTreeCover();
             // burrowed: still travels its (tunnel) path, but can't fight or be off-path slowed
             // while underground and undetectable
-            if (!isBurrowed && OnMap)
+            if (!isBurrowed)
             {
                 UpdateAttack();
                 RefreshEngagement();
@@ -682,30 +669,27 @@ public abstract class Insect : Entity, IAttackable
     // while it stands outside any emitted light, so the player only sees insects in
     // illuminated areas. uses forceRenderingOff so it never fights enabled/SetActive
     // logic elsewhere. visual only , movement, attacks, and targeting are unaffected
-    // off the map's tiles (OnMap) it is hidden the same way, checked every frame
     private float _darknessCheckTimer;
     private const float darknessCheckInterval = 0.15f;
     private Renderer[] _cachedRenderers;
-    private bool _renderersHidden, _darkHidden;
+    private bool _renderersHidden;
 
     private void UpdateDarknessVisibility()
     {
         if (isDying) return;
 
         _darknessCheckTimer -= Time.deltaTime;
-        if (_darknessCheckTimer <= 0f)
-        {
-            _darknessCheckTimer = darknessCheckInterval;
-            // only cave levels (pitchBlack) hide insects in shadow; other dark levels keep them visible
-            bool pitchBlack = DarknessManager.instance != null && DarknessManager.instance.pitchBlack;
-            _darkHidden = pitchBlack && !DarknessManager.instance.IsIlluminated(transform.position);
-        }
-        bool shouldHide = _darkHidden || !OnMap;
+        if (_darknessCheckTimer > 0f) return;
+        _darknessCheckTimer = darknessCheckInterval;
+
+        // only cave levels (pitchBlack) hide insects in shadow; other dark levels keep them visible
+        bool pitchBlack = DarknessManager.instance != null && DarknessManager.instance.pitchBlack;
+        bool shouldHide = pitchBlack && !DarknessManager.instance.IsIlluminated(transform.position);
         if (shouldHide == _renderersHidden && _cachedRenderers != null) return;
         _renderersHidden = shouldHide;
 
-        // read again at each change, so whatever was added to it since (an effect's sprite) goes too
-        _cachedRenderers = GetComponentsInChildren<Renderer>(true);
+        if (_cachedRenderers == null)
+            _cachedRenderers = GetComponentsInChildren<Renderer>(true);
         foreach (Renderer r in _cachedRenderers)
             if (r != null) r.forceRenderingOff = shouldHide;
     }
@@ -809,7 +793,7 @@ public abstract class Insect : Entity, IAttackable
         _widget.SetEnemy(team != Team.Friendly);
         bool selected = PlantUpgradeUI.instance != null && PlantUpgradeUI.instance.GetSelectedInsect() == this;
         bool hurt = health < maxHealth || TotalShield > 0f;
-        _widget.SetVisible(IsAlive && OnMap && (hurt || _widgetHovered || selected));
+        _widget.SetVisible(IsAlive && (hurt || _widgetHovered || selected));
     }
 
     protected virtual Vector3 AimPointOffset => Vector3.zero;
@@ -1222,7 +1206,6 @@ public abstract class Insect : Entity, IAttackable
     // species insists on (PrefersPlant) beats all the others outright
     private IAttackable FindTauntWeightedPlantInRange()
     {
-        if (!OnMap) return null;
         _tauntCandidates.Clear();
         float totalTickets = 0f;
         float preferredTickets = 0f;

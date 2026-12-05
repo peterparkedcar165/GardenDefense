@@ -159,7 +159,7 @@ public class Dandelion : Shooter
         float firstAlong = 1f;
         foreach (Insect insect in Insect.allInsects)
         {
-            if (insect == null || insect == target || !insect.IsAlive || insect.team == Team.Friendly || insect.isBurrowed || !insect.OnMap) continue;
+            if (insect == null || insect == target || !insect.IsAlive || insect.team == Team.Friendly || insect.isBurrowed) continue;
             Vector2 aim = insect.GetAimPoint();
             float along = Vector2.Dot(aim - drawnFrom, drawn) / lengthSq;
             if (along <= 0f || along >= firstAlong) continue;
@@ -242,7 +242,7 @@ public class Dandelion : Shooter
         float nearestDistance = ChainJump;
         foreach (Insect i in Insect.allInsects)
         {
-            if (i == null || !i.IsAlive || i.team == Team.Friendly || i.isBurrowed || !i.OnMap || hit.Contains(i)) continue;
+            if (i == null || !i.IsAlive || i.team == Team.Friendly || i.isBurrowed || hit.Contains(i)) continue;
             // as far as the leaf ranger's bounce counts it: along the ground and up to how high it flies
             float along = Vector2.Distance(ground, i.transform.position);
             float height = i.GetAimPoint().y - i.transform.position.y;

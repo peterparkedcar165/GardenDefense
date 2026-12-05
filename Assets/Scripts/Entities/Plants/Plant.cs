@@ -2511,8 +2511,6 @@ public abstract class Plant : Entity, IAttackable
     public virtual bool IsValidNightTarget(Insect insect, float distance)
     {
         if (cannotTargetInsects) return false;
-        // not yet on the map's tiles, or gone off them (Tommy, 2026-12-04: Insect.OnMap)
-        if (!insect.OnMap) return false;
         if (insect.isBurrowed && !DetectsBurrowed) return false;
         if (DarknessManager.instance == null || !DarknessManager.instance.isDark) return true;
         // melee plants fight at point-blank range regardless of visibility - darkness's halved

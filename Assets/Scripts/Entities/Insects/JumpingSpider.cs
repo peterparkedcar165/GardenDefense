@@ -131,7 +131,6 @@ public class JumpingSpider : Insect
     // targets a plant on water (fatal landing); highground plants ARE valid leap targets
     private bool CheckLeapOpportunity()
     {
-        if (!OnMap) return false;
         IAttackable nearest     = null;
         float       nearestDist = Mathf.Infinity;
         bool        nearestIsHighground = false;
