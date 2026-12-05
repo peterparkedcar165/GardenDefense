@@ -51,6 +51,9 @@ public static class GridTilemaps
     {
         TilemapRenderer look = trees != null ? trees.GetComponent<TilemapRenderer>() : null;
         if (look != null && look.sortingOrder <= Plant.UnderTreesOrder) look.sortingOrder = Plant.UnderTreesOrder + 1;
+        // every cell drawn afresh, so the pieces a scene saved before a change to the forest's art (the pines' random front
+        // and back, Tommy 2026-12-05) show as the tile picks them now
+        if (trees != null) trees.RefreshAllTiles();
     }
 
     // the level's maps the pickaxe works on (Tommy, 2026-11-30, GD - Nursery Round 2 Prompt), set by the level's grid

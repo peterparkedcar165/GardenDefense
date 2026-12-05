@@ -98,6 +98,29 @@ public static class PineForestTrees
             if (entry.Key != null) ClearPinesUnder(entry.Key, entry.Value);
     }
 
+    // every pine forest cell of the open scenes drawn afresh, with the pieces the tile picks now (Tommy, 2026-12-05: the
+    // pines of a row in front of each other at random, where a scene saved them all right in front); undoable, saved with
+    // the scene
+    [MenuItem("Tools/Garden Defense/Redraw Pine Forests")]
+    private static void RedrawForests()
+    {
+        if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+        int maps = 0;
+        foreach (Tilemap map in Object.FindObjectsByType<Tilemap>(FindObjectsInactive.Include))
+        {
+            if (map.name != PineForestTile.TreesMap && map.name != "Collider" && map.name != "Non-Collider_Air") continue;
+            bool forest = false;
+            foreach (Vector3Int cell in map.cellBounds.allPositionsWithin)
+                if (map.GetTile(cell) is PineForestTile) { forest = true; break; }
+            if (!forest) continue;
+            Undo.RegisterCompleteObjectUndo(map, "Redraw Pine Forests");
+            map.RefreshAllTiles();
+            EditorSceneManager.MarkSceneDirty(map.gameObject.scene);
+            maps++;
+        }
+        Debug.Log($"[Trees] redrew the pine forests on {maps} map(s)");
+    }
+
     [MenuItem("Tools/Garden Defense/Move Pine Forests To Trees Map")]
     private static void MoveAllInScene()
     {

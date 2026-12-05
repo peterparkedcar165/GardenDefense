@@ -16,6 +16,11 @@ public class PineForestTile : TileBase
 {
     [Tooltip("64 composites by mask (0 unused): the forest sheet's pieces in order")]
     public Sprite[] pieces;
+    // the same pieces with the left pine of a row in front of the right one (Tommy, 2026-12-05: "all the right trees are
+    // in front of the left trees"), by mask + 64 * order, order bit dy + 2 set for a row (both its pines standing) whose
+    // left pine is in front; made by scratchpad pines/forest_swapped.py, empty where no such row is
+    [Tooltip("the pieces with the left pine of a row in front: mask + 64 * order bits (bit dy + 2)")]
+    public Sprite[] swapped;
     [Tooltip("what it shows in a tile palette")]
     public Sprite paletteIcon;
 
@@ -34,7 +39,7 @@ public class PineForestTile : TileBase
         else
         {
             int mask = MaskAt(position, tilemap, OthersOf(self), ground);
-            tileData.sprite = Pick(mask == 0 ? Full : mask);
+            tileData.sprite = mask == 0 ? Pick(Full) : PickOrdered(mask, RowOrder(position, mask));
         }
         tileData.color = Color.white;
         tileData.transform = Matrix4x4.identity;
@@ -119,6 +124,41 @@ public class PineForestTile : TileBase
     }
 
     private Sprite Pick(int mask) => pieces != null && mask >= 0 && mask < pieces.Length ? pieces[mask] : null;
+
+    // which of the rows covering this cell have their left pine in front: for each row where both pines stand, a coin
+    // toss from its left pine's spot, so the pair is the same way round in every cell it covers
+    private static int RowOrder(Vector3Int p, int mask)
+    {
+        int order = 0;
+        for (int dy = -2; dy <= 0; dy++)
+        {
+            int left = 1 << ((dy + 2) * 2), right = 1 << ((dy + 2) * 2 + 1);
+            if ((mask & left) != 0 && (mask & right) != 0 && LeftInFront(p.x - 1, p.y + dy)) order |= 1 << (dy + 2);
+        }
+        return order;
+    }
+
+    private static bool LeftInFront(int x, int y)
+    {
+        unchecked
+        {
+            uint h = (uint)x * 73856093u ^ (uint)y * 19349663u ^ 0x9E3779B9u;
+            h ^= h >> 16;
+            h *= 0x7FEB352Du;
+            h ^= h >> 15;
+            h *= 0x846CA68Bu;
+            h ^= h >> 16;
+            return (h & 1u) != 0;
+        }
+    }
+
+    private Sprite PickOrdered(int mask, int order)
+    {
+        if (order == 0) return Pick(mask);
+        int i = mask + 64 * order;
+        Sprite s = swapped != null && i < swapped.Length ? swapped[i] : null;
+        return s != null ? s : Pick(mask);
+    }
 
     // the forest's other maps beside one of them (at most two)
     private struct Others
