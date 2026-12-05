@@ -24,15 +24,15 @@ public class DandelionData : PlantData
     // seconds between two catches (Tommy: 6)
     public float baseInterceptCooldown = 6f;
     // how long he holds a caught projectile before it flies back. this and the numbers below are Tommy's from the Intercept
-    // Motion page (2026-12-04, his third save: hold 1, catch 0.75 tiles, slow 0.17, turn 0.61, lowest 0.32, brake 1.2, throw
+    // Motion page (2026-12-04, his fourth save: hold 1, catch 0.75 tiles, slow 0.54, turn 0.37, lowest 0.32, brake 1.2, throw
     // shape 1.85, throw x2, pull 1, circle 0), read into InterceptMotion at each catch
     public float interceptPause = 1f;
     // tiles from where it is going within which a projectile can be caught (Tommy, 2026-12-04: 1)
     public float interceptCatchDistance = 0.75f;
     // shares of the hold: carrying on and slowing down, then turning round at its lowest speed (hanging still when that is
     // 0); the rest winds up the throw (proposal)
-    public float interceptSlowShare = 0.17f;
-    public float interceptStillShare = 0.61f;
+    public float interceptSlowShare = 0.54f;
+    public float interceptStillShare = 0.37f;
     // the lowest it slows to, a share of its caught speed: 0 stops it, above 0 keeps it moving, turning round in a curve
     // towards his side instead of stopping (Tommy, 2026-12-04: "it should never stop")
     public float interceptLowestSpeed = 0.32f;
