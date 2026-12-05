@@ -25,17 +25,18 @@ public static class Interceptable
 }
 
 // a caught projectile on its way back (Tommy, 2026-12-04): it is the dandelion's now, its damage raised by his magic power
-// (each point +1%), with the projectile's own damage tags and its own effects, plus Counter. before his passive's level 5 it
-// isn't an attack, so Attack is taken off; at level 5 it is one (on hit effects, crits) and chains like his attack. it
+// (each point +1%), with its own effects. it is a Projectile, Single Target or AoE (a bomb's splash), Counter and Passive
+// Damage hit that can crit; before his passive's level 5 it isn't an attack, at level 5 it is one (on hit effects) and
+// chains like his attack. it
 // waits where it was caught for Pause seconds while he aims it (Tommy, 2026-12-04: he charges his wand), then flies back at
 // the insect that shot it, or if that one died meanwhile at his own target (AimAt). if the one it flies at dies on the
 // way, or he had no target, it keeps on to the first insect it meets, or bursts where it was headed
 public class ReturnedShot
 {
-    private static readonly DamageTag[] SingleTags = { DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.Counter };
-    private static readonly DamageTag[] SingleAttackTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.Counter };
-    private static readonly DamageTag[] SplashTags = { DamageTag.Projectile, DamageTag.AoE, DamageTag.Counter };
-    private static readonly DamageTag[] SplashAttackTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.AoE, DamageTag.Counter };
+    private static readonly DamageTag[] SingleTags = { DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.Counter, DamageTag.PassiveDamage };
+    private static readonly DamageTag[] SingleAttackTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.Counter, DamageTag.PassiveDamage };
+    private static readonly DamageTag[] SplashTags = { DamageTag.Projectile, DamageTag.AoE, DamageTag.Counter, DamageTag.PassiveDamage };
+    private static readonly DamageTag[] SplashAttackTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.AoE, DamageTag.Counter, DamageTag.PassiveDamage };
 
     public readonly Dandelion by;
     // how he catches, holds and throws it (his DandelionData's numbers)
@@ -84,8 +85,16 @@ public class ReturnedShot
         if (insect == null || !insect.IsAlive) return;
         DamageTag[] tags = splash ? (isAttack ? SplashAttackTags : SplashTags) : (isAttack ? SingleAttackTags : SingleTags);
         float dealt = damage * multiplier;
-        if (by != null) insect.Damage(dealt, damageType, elementalType, by, isAttack, tags);
+        // it can always crit (Tommy, 2026-12-04)
+        if (by != null) insect.Damage(dealt, damageType, elementalType, by, true, tags);
         else insect.Damage(dealt, damageType, elementalType, tags);
+    }
+
+    // where it ends, hit or not: the puff of wind glints he makes when he catches one (Tommy, 2026-12-04). the insects'
+    // projectiles have no landing particles of their own to play with it
+    public void Burst(Vector3 at)
+    {
+        if (by != null) by.PlayCatchGlints(at);
     }
 
     // at his passive's level 5 the one it hit is where it chains on from, like his wand bolt

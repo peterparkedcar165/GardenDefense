@@ -174,6 +174,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     private void Finish()
     {
         flying = false;
+        returned?.Burst(DrawnPosition);
         Destroy(gameObject);
     }
 }

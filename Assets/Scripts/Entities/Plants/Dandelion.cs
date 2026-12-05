@@ -52,10 +52,11 @@ public class Dandelion : Shooter
     // the beam's hit is still projectile damage (Tommy). the chained hits: attacks only at his attack's level 5 (Tommy).
     // a returned projectile's chains are counters too
     private static readonly DamageTag[] HitTags = { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget };
-    private static readonly DamageTag[] ChainTags = { DamageTag.Projectile, DamageTag.SingleTarget };
-    private static readonly DamageTag[] ChainAttackTags = { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget };
-    private static readonly DamageTag[] ReturnedChainTags = { DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.Counter };
-    private static readonly DamageTag[] ReturnedChainAttackTags = { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget, DamageTag.Counter };
+    // every chain hit is Passive Damage, whatever it chains from (Tommy, 2026-12-04)
+    private static readonly DamageTag[] ChainTags = { DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.PassiveDamage };
+    private static readonly DamageTag[] ChainAttackTags = { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget, DamageTag.PassiveDamage };
+    private static readonly DamageTag[] ReturnedChainTags = { DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.Counter, DamageTag.PassiveDamage };
+    private static readonly DamageTag[] ReturnedChainAttackTags = { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget, DamageTag.Counter, DamageTag.PassiveDamage };
 
     // intercept
     private float InterceptCooldown =>
@@ -330,11 +331,12 @@ public class Dandelion : Shooter
         FaceAttackTarget(_held.gameObject);
     }
 
-    // a puff of wind glints where he catches it (proposal), made in code like Begonia's range glitter
+    // a puff of wind glints where he catches it (proposal), made in code like Begonia's range glitter; a projectile he
+    // sent back puffs the same where it ends (Tommy, 2026-12-04: ReturnedShot.Burst)
     private ParticleSystem _glints;
     private bool _glintsTried;
 
-    private void PlayCatchGlints(Vector3 at)
+    public void PlayCatchGlints(Vector3 at)
     {
         if (_glints == null)
         {
@@ -572,8 +574,7 @@ public class Dandelion : Shooter
     // Tommy's text (2026-12-04, the tooltip editor); held shift shows the damage as its share of Attack Damage.
     // the damage type label alone, no element: the number's color shows it (Tommy)
     private string AttackText(bool details) =>
-        $"The {GetName()} casts a magical beam from his wand, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {PlantData.DamageTypeLabel(damageType)} to the first target hit.\n\n" +
-        $"The magical beam chains up to {Num($"{Chains}")} subsequent insects within a {Num($"{ChainJump / Tile.CellSize:0.##}")}-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals {Num($"{ChainFalloff * 100f:F0}%")} reduced damage.";
+        $"The {GetName()} casts a magical beam from his wand, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {PlantData.DamageTypeLabel(damageType)} to the first target hit.";
 
     public override string GetPath1Description(bool details = false)
     {
@@ -590,13 +591,15 @@ public class Dandelion : Shooter
 
     public override string GetPassiveDescription() => PassiveText(false);
 
-    // Tommy's text (2026-12-04, the tooltip editor); held shift shows the bonus per magic power
+    // Tommy's text (2026-12-04, the tooltip editor); held shift shows the bonus per magic power. the chain moved here from
+    // the attack (Tommy, 2026-12-04); it comes first so the cooldown line stays under the intercept it belongs to (proposal)
     private string PassiveText(bool details)
     {
         string boost = details
             ? $"<color=#FFB6C1><b>[{InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color>"
             : $"<color=#FFB6C1><b>{InterceptBonus * 100f:F0}%</b></color>";
-        return $"The {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing {boost} increased damage.\n\n" +
+        return $"The magical beam chains up to {Num($"{Chains}")} subsequent insects within a {Num($"{ChainJump / Tile.CellSize:0.##}")}-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals {Num($"{ChainFalloff * 100f:F0}%")} reduced damage.\n\n" +
+               $"The {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing {boost} increased damage.\n\n" +
                $"Cooldown: {Num($"{InterceptCooldown:0.##}")} seconds";
     }
 

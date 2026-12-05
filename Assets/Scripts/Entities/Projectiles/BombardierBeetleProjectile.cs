@@ -183,6 +183,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
         }
 
         flying = false;
+        returned.Burst(visual != null ? visual.position : transform.position);
         Destroy(gameObject);
     }
 

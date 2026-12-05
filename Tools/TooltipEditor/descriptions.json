@@ -630,8 +630,8 @@
      "key": "attack",
      "title": "Attack",
      "method": "GetPath1Description",
-     "overview": "The {GetName()} casts a magical beam from his wand, dealing <color=#B2EBF2><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} to the first target hit.\\n\\nThe magical beam chains up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color>-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.",
-     "details": "The {GetName()} casts a magical beam from his wand, dealing <color=#B2EBF2><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} to the first target hit.\\n\\nThe magical beam chains up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color>-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.",
+     "overview": "The {GetName()} casts a magical beam from his wand, dealing <color=#B2EBF2><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} to the first target hit.",
+     "details": "The {GetName()} casts a magical beam from his wand, dealing <color=#B2EBF2><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} to the first target hit.",
      "upgrades": [
       "Increase number of chains by <color=green><b>{chainspl}</b></color> per level. [<color=green><b>+{chainspl * effectivePath1Level}</b></color>]",
       "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:0.##}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:0.##}</b></color>]"
@@ -645,8 +645,8 @@
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "The {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing <color=#FFB6C1><b>{InterceptBonus * 100f:F0}%</b></color> increased damage.\\n\\nCooldown: <color=green><b>{InterceptCooldown:0.##}</b></color> seconds",
-     "details": "The {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing <color=#FFB6C1><b>[{InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color> increased damage.\\n\\nCooldown: <color=green><b>{InterceptCooldown:0.##}</b></color> seconds",
+     "overview": "The magical beam chains up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color>-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.\\n\\nThe {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing <color=#FFB6C1><b>{InterceptBonus * 100f:F0}%</b></color> increased damage.\\n\\nCooldown: <color=green><b>{InterceptCooldown:0.##}</b></color> seconds",
+     "details": "The magical beam chains up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color>-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.\\n\\nThe {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing <color=#FFB6C1><b>[{InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color> increased damage.\\n\\nCooldown: <color=green><b>{InterceptCooldown:0.##}</b></color> seconds",
      "upgrades": [
       "Reduce cooldown by <color=green><b>{cdpl:0.##}s</b></color> per level. [<color=green><b>-{cdpl * effectivePath2Level:0.##}s</b></color>]",
       "Increase <color=#FFB6C1><b>Magic Power</b></color> by <color=green><b>{mppl:0.##}</b></color> per level. [<color=green><b>+{mppl * effectivePath2Level:0.##}</b></color>]"
