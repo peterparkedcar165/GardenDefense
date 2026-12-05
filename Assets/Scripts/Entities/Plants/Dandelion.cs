@@ -555,7 +555,6 @@ public class Dandelion : Shooter
 
     private string Num(string text) => $"<color=green><b>{text}</b></color>";
     private string Wind(string text) => $"<color={WindColor}><b>{text}</b></color>";
-    private string WindMagic => $"<color={WindColor}>Wind</color> {PlantData.DamageTypeLabel(damageType)}";
 
     public override string GetName() => TitleName(WindColor);
 
@@ -570,9 +569,10 @@ public class Dandelion : Shooter
 
     public override string GetAttackDescription() => AttackText(false);
 
-    // Tommy's text (2026-12-04, the tooltip editor); held shift shows the damage as its share of Attack Damage
+    // Tommy's text (2026-12-04, the tooltip editor); held shift shows the damage as its share of Attack Damage.
+    // the damage type label alone, no element: the number's color shows it (Tommy)
     private string AttackText(bool details) =>
-        $"The {GetName()} casts a magical beam from his wand, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {WindMagic} to the first target hit.\n\n" +
+        $"The {GetName()} casts a magical beam from his wand, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {PlantData.DamageTypeLabel(damageType)} to the first target hit.\n\n" +
         $"The magical beam chains to up to {Num($"{Chains}")} subsequent insects within a {Num($"{ChainJump / Tile.CellSize:0.##}")}-radius. Each chain deals {Num($"{ChainFalloff * 100f:F0}%")} reduced damage.";
 
     public override string GetPath1Description(bool details = false)
