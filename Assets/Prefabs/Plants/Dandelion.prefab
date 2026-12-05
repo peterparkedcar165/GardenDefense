@@ -175,6 +175,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ae0748496578514f85132041bbcd685, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Dandelion
+  bodyAnimator: {fileID: 6628908030612041828}
   baseMaxHealth: 0
   baseAttackDamage: 0
   baseMagicPower: 0
@@ -496,6 +497,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1528871622940679921}
   - component: {fileID: 4183141067293570032}
+  - component: {fileID: 6628908030612041828}
   m_Layer: 3
   m_Name: Visual
   m_TagString: Untagged
@@ -518,6 +520,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1839221878583724804}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &6628908030612041828
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5647405832183044929}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 2c0bc3f9248842d4967f13095cc7e7c8, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!212 &4183141067293570032
 SpriteRenderer:
   serializedVersion: 2
@@ -567,7 +591,7 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: b4cfd382219049b9b7ddad7eb1616404, type: 3}
+  m_Sprite: {fileID: -4550240834345458624, guid: 5414c7b8646f4c8cbd9813170db20a32, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
