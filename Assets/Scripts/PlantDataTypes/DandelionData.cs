@@ -25,6 +25,8 @@ public class DandelionData : PlantData
     public float baseInterceptCooldown = 6f;
     // how long a caught projectile hangs where it was caught before it flies back (Tommy, 2026-12-04: 1 s)
     public float interceptPause = 1f;
+    // the outline round a projectile he holds: his laser's colour (Tommy, 2026-12-04), its cyan
+    public Color interceptHighlightColor = new Color32(0x2F, 0xEF, 0xDF, 0xFF);
     // the returned damage rises by this much per point of magic power (Tommy: 1%, so 100 magic power doubles it)
     public float interceptMagicPowerScaling = 0.01f;
 

@@ -98,6 +98,7 @@ public class Dandelion : Shooter
         TickIntercept();
         UpdateOvergrowth();
         UpdateCycloneAim();
+        UpdateHold();
     }
 
     // Overgrowth (plant growth node): flat 1%/second self-regen while unlocked
@@ -134,6 +135,8 @@ public class Dandelion : Shooter
 
     // where his beam leaves him: the point of his wand in the frame he's showing, through the sprite's pivot and pixels
     // per unit, on whichever side he faces
+    public Vector3 WandTip => WandPoint();
+
     private Vector3 WandPoint()
     {
         SpriteRenderer body = GetMainRenderer();
@@ -241,13 +244,40 @@ public class Dandelion : Shooter
         }
     }
 
+    // while he holds it (Tommy, 2026-12-04): he faces it, it is outlined in his laser's colour, his old laser runs from his
+    // wand's point to it (DandelionHoldBeam), and he doesn't attack until it flies back
     private void Catch(IInterceptable shot)
     {
         _interceptTimer = 0f;
         Vector3 at = shot.DrawnPosition;
-        shot.Catch(new ReturnedShot(this, 1f + InterceptBonus, IsPath2Maxed, DData?.interceptPause ?? 1f));
+        float hold = DData?.interceptPause ?? 1f;
+        shot.Catch(new ReturnedShot(this, 1f + InterceptBonus, IsPath2Maxed, hold));
+        _held = shot as MonoBehaviour;
+        _holdUntil = Time.time + hold;
+        if (_held != null) FaceAttackTarget(_held.gameObject);
+        InterceptHighlight.Apply(shot.Drawn, DData != null ? DData.interceptHighlightColor : LaserColor, hold);
+        DandelionHoldBeam.Play(this, shot, hold, GetMainRenderer());
         PlayCatchGlints(at);
         StatusIndicator.Spawn(at + Vector3.up * 0.2f, "Intercepted", WindTint);
+    }
+
+    // the laser's cyan, for an outline with no data
+    private static readonly Color LaserColor = new Color32(0x2F, 0xEF, 0xDF, 0xFF);
+    private MonoBehaviour _held;
+    private float _holdUntil = float.MinValue;
+
+    protected override bool AttackHeld => Time.time < _holdUntil;
+
+    // keeps facing what he holds, so his wand is on its side
+    private void UpdateHold()
+    {
+        if (ReferenceEquals(_held, null)) return;
+        if (_held == null || Time.time >= _holdUntil)
+        {
+            _held = null;
+            return;
+        }
+        FaceAttackTarget(_held.gameObject);
     }
 
     // a puff of wind glints where he catches it (proposal), made in code like Begonia's range glitter
@@ -515,7 +545,7 @@ public class Dandelion : Shooter
         string boost = details
             ? $"<color=#FFB6C1><b>[+{InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color>"
             : $"<color=#FFB6C1><b>[+{InterceptBonus * 100f:F0}%]</b></color>";
-        return $"<b>Intercept:</b> every {Num($"{InterceptCooldown:0.##}s")}, when an insect's projectile is in his attack range and at least halfway to its target, whoever it's aimed at, he catches it, holds it for {Num($"{DData?.interceptPause ?? 1f:0.##}s")} and sends it back at the insect that shot it, as his own. " +
+        return $"<b>Intercept:</b> every {Num($"{InterceptCooldown:0.##}s")}, when an insect's projectile is in his attack range and at least halfway to its target, whoever it's aimed at, he catches it and holds it with his wand for {Num($"{DData?.interceptPause ?? 1f:0.##}s")}, not attacking meanwhile, then sends it back at the insect that shot it, as his own. " +
                $"It deals its own damage {boost} and keeps its own damage type, element, tags and effects (a Wood Ant's spray puts Corrosion on it), and it is a <color=green><b>Counter</b></color> attack. " +
                "If the shooter is dead, it flies on to the first insect it meets, or bursts where the shooter died.";
     }

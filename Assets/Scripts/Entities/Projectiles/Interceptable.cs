@@ -7,8 +7,10 @@ public interface IInterceptable
 {
     // where it is over the ground
     Vector3 GroundPosition { get; }
-    // where it is drawn, for the wind flash of the catch
+    // where it is drawn, for the wind flash of the catch and his hold beam
     Vector3 DrawnPosition { get; }
+    // its own sprite (not its shadow), outlined in his laser colour while he holds it (InterceptHighlight)
+    SpriteRenderer Drawn { get; }
     // still on its way to a plant, not caught and not landed yet, and at least MinProgress of the way from its shooter to
     // its target (Tommy, 2026-12-04: the catch is at least halfway)
     bool CanBeCaught { get; }

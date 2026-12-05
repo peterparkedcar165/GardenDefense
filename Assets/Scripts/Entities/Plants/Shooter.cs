@@ -49,7 +49,7 @@ public abstract class Shooter : Plant
         {
             attackCooldownTimer += Time.deltaTime;
         }
-        else if (!IsStunned && !IsChanneling)
+        else if (!IsStunned && !IsChanneling && !AttackHeld)
         {
             GameObject target = FindTarget();
             if (target != null)
@@ -65,6 +65,9 @@ public abstract class Shooter : Plant
         }
 
     }
+
+    // true while something of the plant's own keeps it from attacking (the dandelion holding a projectile he caught)
+    protected virtual bool AttackHeld => false;
 
     protected abstract void Shoot(Vector3 target);
     protected virtual void OnShoot() {}

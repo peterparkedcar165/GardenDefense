@@ -63,6 +63,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
 
     public Vector3 GroundPosition => transform.position;
     public Vector3 DrawnPosition => visual != null ? visual.position : transform.position;
+    public SpriteRenderer Drawn => visual != null ? visual.GetComponent<SpriteRenderer>() : null;
     public bool CanBeCaught => flying && returned == null && flightElapsed >= travelDuration * Interceptable.MinProgress;
 
     public void Catch(ReturnedShot shot)

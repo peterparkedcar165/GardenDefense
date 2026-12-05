@@ -102,6 +102,7 @@ MonoBehaviour:
   path1AttackDamagePerLevel: 4
   baseInterceptCooldown: 6
   interceptPause: 1
+  interceptHighlightColor: {r: 0.18431373, g: 0.9372549, b: 0.8745098, a: 1}
   interceptMagicPowerScaling: 0.01
   path2InterceptCooldownPerLevel: 0.5
   path2MagicPowerPerLevel: 10
