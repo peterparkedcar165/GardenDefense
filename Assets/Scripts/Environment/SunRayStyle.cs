@@ -21,10 +21,10 @@ public class SunRayStyle : ScriptableObject
     public Shader shader;
 
     [Header("Look")]
-    [Tooltip("the light's colour, added on top of the scene")]
+    [Tooltip("the light's colour; the rays colour dodge the scene with it (Tommy, 2026-12-04): scene / (1 - colour x min(0.92, noise x fade x strength))")]
     public Color color = new Color(1f, 0.88f, 0.58f, 1f);
-    [Tooltip("how bright the rays are at their brightest")]
-    [Range(0f, 2f)] public float strength = 0.5f;
+    [Tooltip("how strongly the rays dodge the scene at their brightest (Tommy: 1; it was 0.5 when they were added on top)")]
+    [Range(0f, 2f)] public float strength = 1f;
     [Tooltip("degrees the rays lean from straight down, toward the right (the light comes from the top left)")]
     [Range(-80f, 80f)] public float lean = 31f;
     [Tooltip("tiles from one wide ray to the next, about")]

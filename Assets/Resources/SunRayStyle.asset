@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SunRayStyle
   shader: {fileID: 4800000, guid: 329bc0213fde417ba6e0620be9deefb1, type: 3}
   color: {r: 1, g: 0.88, b: 0.58, a: 1}
-  strength: 0.5
+  strength: 1
   lean: 31
   wideRayLength: 1.64
   thinRayLength: 0.55

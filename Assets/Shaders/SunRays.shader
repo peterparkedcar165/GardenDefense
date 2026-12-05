@@ -1,15 +1,18 @@
 // god rays while the sun is out (Tommy, 2026-12-03, SunRays): many thin beams worked out every frame from scrolling
 // noise across the way the light falls, so they shimmer, split and merge forever. world positions snapped to the
 // map's pixels (64 a tile, Tommy's no mixels rule), brightest where the light comes in (the area's top left) and
-// fading toward the far corner. added on top of the scene (additive), on the unlit Weather layer. the numbers are
-// set every frame from SunRayStyle by SunRays; _RayTime is real seconds, so they move while the game is paused
+// fading toward the far corner. they colour dodge the scene under them (Tommy, 2026-12-04, GD - Sun Ray Color Dodge
+// Prompt: plain dodge, strength 1, so it looks like real light): scene / (1 - r), r = colour x min(0.92, noise x fade x
+// strength), done by the blend (DstColor One gives scene x (1 + out), and out = r / (1 - r)), so no screen copy; above 1
+// is kept by HDR. on the unlit Weather layer. the numbers are set every frame from SunRayStyle by SunRays; _RayTime is
+// real seconds, so they move while the game is paused
 Shader "Custom/SunRays"
 {
     Properties
     {
         _MainTex ("Sprite", 2D) = "white" {}
         _Color ("Light colour", Color) = (1, 0.88, 0.58, 1)
-        _Strength ("Strength", Float) = 0.5
+        _Strength ("Strength", Float) = 1
         _RayTime ("Real seconds (set by SunRays)", Float) = 0
         _Lean ("Lean from straight down toward the right, radians", Float) = 0.55
         _Scale ("Noise cycles a tile: wide rays, thin rays", Vector) = (0.7, 1.8, 0, 0)
@@ -21,7 +24,7 @@ Shader "Custom/SunRays"
     SubShader
     {
         Tags { "Queue" = "Transparent" "RenderType" = "Transparent" "IgnoreProjector" = "True" "PreviewType" = "Plane" }
-        Blend SrcAlpha One
+        Blend DstColor One
         ZWrite Off
         Cull Off
 
@@ -82,7 +85,7 @@ Shader "Custom/SunRays"
                 return lerp(Hash(i), Hash(i + 1.0), u);
             }
 
-            fixed4 frag(v2f i) : SV_Target
+            float4 frag(v2f i) : SV_Target
             {
                 float2 w = i.world;
                 if (_PixelsPerUnit > 0.0) w = (floor(w * _PixelsPerUnit) + 0.5) / _PixelsPerUnit;
@@ -95,7 +98,11 @@ Shader "Custom/SunRays"
                 // brightest at the area's top left, where the light comes in
                 float q = saturate((i.uv.x + (1.0 - i.uv.y)) * 0.5);
                 float fade = 1.0 - q * _Fade;
-                return fixed4(_Color.rgb, saturate(v * fade * _Strength * i.color.a));
+                // how much light, capped under 1 so the dodge never divides by nothing; the weather fade (the sprite's
+                // alpha) takes it down to none
+                float k = min(0.92, saturate(v * fade * _Strength) * i.color.a);
+                float3 r = _Color.rgb * k;
+                return float4(r / (1.0 - r), 1.0);
             }
             ENDCG
         }
