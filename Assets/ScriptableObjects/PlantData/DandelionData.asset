@@ -101,14 +101,14 @@ MonoBehaviour:
   path1ChainsPerLevel: 1
   path1AttackDamagePerLevel: 4
   baseInterceptCooldown: 6
-  interceptPause: 0.8
+  interceptPause: 1
   interceptCatchDistance: 0.75
-  interceptSlowShare: 0.95
+  interceptSlowShare: 0.84
   interceptStillShare: 0
-  interceptLowestSpeed: 0.2
-  interceptBrakeShape: 4
-  interceptThrowShape: 0.2
-  interceptThrowSpeed: 1.8
+  interceptLowestSpeed: 0.32
+  interceptBrakeShape: 1.2
+  interceptThrowShape: 1.85
+  interceptThrowSpeed: 2
   interceptPullToward: 1
   interceptCircle: 0
   interceptHighlightColor: {r: 0.18431373, g: 0.9372549, b: 0.8745098, a: 1}

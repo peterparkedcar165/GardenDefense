@@ -24,24 +24,24 @@ public class DandelionData : PlantData
     // seconds between two catches (Tommy: 6)
     public float baseInterceptCooldown = 6f;
     // how long he holds a caught projectile before it flies back. this and the numbers below are Tommy's from the Intercept
-    // Motion page (2026-12-04: hold 0.8, catch 0.75 tiles, slow 0.95, turn 0, lowest 0.2, brake 4, throw shape 0.2,
-    // throw x1.8, pull 1), read into InterceptMotion at each catch
-    public float interceptPause = 0.8f;
+    // Motion page (2026-12-04, his second save: hold 1, catch 0.75 tiles, slow 0.84, turn 0, lowest 0.32, brake 1.2, throw
+    // shape 1.85, throw x2, pull 1, circle 0), read into InterceptMotion at each catch
+    public float interceptPause = 1f;
     // tiles from where it is going within which a projectile can be caught (Tommy, 2026-12-04: 1)
     public float interceptCatchDistance = 0.75f;
     // shares of the hold: carrying on and slowing down, then turning round at its lowest speed (hanging still when that is
     // 0); the rest winds up the throw (proposal)
-    public float interceptSlowShare = 0.95f;
+    public float interceptSlowShare = 0.84f;
     public float interceptStillShare = 0f;
     // the lowest it slows to, a share of its caught speed: 0 stops it, above 0 keeps it moving, turning round in a curve
     // towards his side instead of stopping (Tommy, 2026-12-04: "it should never stop")
-    public float interceptLowestSpeed = 0.2f;
+    public float interceptLowestSpeed = 0.32f;
     // how it slows: 1 evenly, above 1 braking hard at first then creeping, below 1 keeping its speed then stopping short
-    public float interceptBrakeShape = 4f;
+    public float interceptBrakeShape = 1.2f;
     // how the throw speeds up: 1 evenly, above 1 slow at first then a late whip, below 1 quick at first
-    public float interceptThrowShape = 0.2f;
+    public float interceptThrowShape = 1.85f;
     // the throw's speed and its flight back, times its own speed
-    public float interceptThrowSpeed = 1.8f;
+    public float interceptThrowSpeed = 2f;
     // 0 it carries straight on, 1 it curves round towards him by the time it stops, as if pulled in
     public float interceptPullToward = 1f;
     // how much it circles round him (Tommy, 2026-12-04: "a bar for how much the projectile circles around the dandelion"):
