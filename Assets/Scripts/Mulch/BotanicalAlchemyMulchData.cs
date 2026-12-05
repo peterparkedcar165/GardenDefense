@@ -6,7 +6,7 @@ using UnityEngine;
 // PayReaction do the paying, called where each reaction lands or works: Entity.ApplyEffect (landing),
 // the Burn, Poisoned and Frostbite ticks, Corrosion's armor drops, Sludge used up (DoTEffect.OnApply,
 // SludgeEffect), Brittle's bonus hits and crits on a Fractured insect (Entity.Damage), every insect
-// Germinate's bloom hits, and both hits of Windshear's blast on every insect (WindPrimer)
+// Germinate's bloom hits, and both hits of Windshear on the insect it reacts on (WindPrimer)
 [CreateAssetMenu(fileName = "BotanicalAlchemyMulch", menuName = "Scriptable Objects/Mulch/Botanical Alchemy")]
 public class BotanicalAlchemyMulchData : MulchData
 {

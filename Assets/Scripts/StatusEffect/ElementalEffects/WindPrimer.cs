@@ -1,11 +1,19 @@
 ﻿using System.Collections;
 using UnityEngine;
 
+// Windshear hits only the insect it reacts on, no explosion (Tommy, 2026-12-04, GD - Windshear Single Target Prompt): two
+// bursts, Wind then the used up primer's element, each 32 x (1 + 1.2 x elemental affinity) Magic (was 52 x (1 + 0.6 x
+// elemental affinity) to every insect within 1.5 tiles)
 public class WindPrimer : ElementalDebuff
 {
-    private const float WindshearRadius = 1.5f;
+    private const float BurstBase = 32f;
+    private const float BurstAffinityScaling = 1.2f;
 
+    // fires once both bursts are done, with where the reaction happened (nothing listens yet)
     public static event System.Action<Vector3, Entity> OnWindshearTriggered;
+
+    private static float BurstDamage(Entity source) =>
+        BurstBase * (1f + BurstAffinityScaling * (source != null ? source.elementalAffinity : 0f));
 
     public WindPrimer(Entity target, float duration, int level, Entity source) : base(target, duration, level, source)
     {
@@ -15,8 +23,8 @@ public class WindPrimer : ElementalDebuff
     public override string GetName() => "<color=#B2EBF2>Wind</color>";
     public override string GetDescription()
     {
-        float halfDamage = 52f * (1f + 0.6f * source.elementalAffinity);
-        return $"Reacts with an existing primer, dealing <color=#E0E0E0><b>{halfDamage:F0}</b></color> Wind + <color=#E0E0E0><b>{halfDamage:F0}</b></color> elemental Magic damage to all insects within a <color=#E0E0E0><b>{WindshearRadius:F1}</b></color> radius. (52 × (1 + 0.6× <color=#FFD700>{source.elementalAffinity * 100:F0}% Elemental Affinity</color>))";
+        float halfDamage = BurstDamage(source);
+        return $"Reacts with an existing primer, dealing <color=#E0E0E0><b>{halfDamage:F0}</b></color> Wind + <color=#E0E0E0><b>{halfDamage:F0}</b></color> elemental Magic damage to this insect. ({BurstBase:F0} × (1 + {BurstAffinityScaling:0.##}× <color=#FFD700>{(source != null ? source.elementalAffinity : 0f) * 100:F0}% Elemental Affinity</color>))";
     }
 
     protected override void OnPrimerApply()
@@ -65,22 +73,21 @@ public class WindPrimer : ElementalDebuff
     private static IEnumerator WindshearDelay(Insect target, Entity source, ElementalType primerElement)
     {
         StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Windshear", new Color(0.85f, 1f, 0.85f));
-        // detonate around where the reaction happened, so a dying target does not cancel the AoE
-        Vector3 center = target.transform.position;
-        float halfDamage = 52f * (1f + 0.6f * source.elementalAffinity);
-        DamageTag[] tags = WindshearTags;
+        Vector3 at = target.transform.position;
+        float halfDamage = BurstDamage(source);
 
-        // Botanical Alchemy: setting Windshear off pays the Wind plant, and so does every damage it
-        // deals, both hits on every insect (Tommy, 2026-11-23), at most the cap for this one blast
-        int applied = 0, blastPayouts = 0;
-        MulchManager.PayReaction(source, center, ref applied);
+        // Botanical Alchemy: setting Windshear off pays the Wind plant, and so does each of its two hits (Tommy,
+        // 2026-11-23), at most the cap for this one reaction
+        int applied = 0, burstPayouts = 0;
+        MulchManager.PayReaction(source, at, ref applied);
 
         yield return FirstBurstWait;
-        DealWindshearAoe(center, halfDamage, ElementalType.Wind, source, tags, ref blastPayouts);
+        Burst(target, halfDamage, ElementalType.Wind, source, ref burstPayouts);
         yield return SecondBurstWait;
-        DealWindshearAoe(center, halfDamage, primerElement, source, tags, ref blastPayouts);
+        Burst(target, halfDamage, primerElement, source, ref burstPayouts);
 
-        OnWindshearTriggered?.Invoke(center, source);
+        if (target != null) at = target.transform.position;
+        OnWindshearTriggered?.Invoke(at, source);
     }
 
     // made once and shared by every windshear: nothing writes into them
@@ -88,29 +95,12 @@ public class WindPrimer : ElementalDebuff
     private static readonly WaitForSeconds FirstBurstWait = new WaitForSeconds(0.1f);
     private static readonly WaitForSeconds SecondBurstWait = new WaitForSeconds(0.05f);
 
-    // deals one burst of the reaction damage to every insect within WindshearRadius of the center
-    private static void DealWindshearAoe(Vector3 center, float damage, ElementalType element, Entity source, DamageTag[] tags, ref int payouts)
+    // one burst of the reaction on the insect it reacted on; nothing if it died after the first
+    private static void Burst(Insect target, float damage, ElementalType element, Entity source, ref int payouts)
     {
-        // a snapshot, since the damage can kill insects or set off another windshear. pooled, so
-        // a burst inside this one's damage gets a list of its own
-        System.Collections.Generic.List<Insect> insects = UnityEngine.Pool.ListPool<Insect>.Get();
-        insects.AddRange(Insect.allInsects);
-        try
-        {
-            const float radiusSqr = WindshearRadius * WindshearRadius;
-            for (int i = 0; i < insects.Count; i++)
-            {
-                Insect insect = insects[i];
-                if (insect == null || !insect.IsAlive) continue;
-                if ((insect.transform.position - center).sqrMagnitude > radiusSqr) continue;
-                MulchManager.PayReaction(source, insect.transform.position, ref payouts);
-                insect.Damage(damage, DamageType.Magic, element, source, source?.ElementalReactionCanCrit ?? false, tags);
-            }
-        }
-        finally
-        {
-            UnityEngine.Pool.ListPool<Insect>.Release(insects);
-        }
+        if (target == null || !target.IsAlive) return;
+        MulchManager.PayReaction(source, target.transform.position, ref payouts);
+        target.Damage(damage, DamageType.Magic, element, source, source?.ElementalReactionCanCrit ?? false, WindshearTags);
     }
 
 }
