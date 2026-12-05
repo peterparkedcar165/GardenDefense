@@ -422,7 +422,7 @@ TextureImporter:
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
     spriteID: ec5212c277154946af49bdd280d1a0b0
@@ -439,6 +439,9 @@ TextureImporter:
     nameFileIdTable:
       DandelionWindBeam_0: 5565271181952268228
       DandelionWindBeam_1: 7638507482163375521
+      DandelionWindBeam_10: 8921259855671958934
+      DandelionWindBeam_11: 1610406024733196899
+      DandelionWindBeam_12: 1981684751070521628
       DandelionWindBeam_2: 5090423842274172838
       DandelionWindBeam_3: 1457250681777311122
       DandelionWindBeam_4: 2717686575109920281
@@ -447,9 +450,6 @@ TextureImporter:
       DandelionWindBeam_7: 8626683434416765156
       DandelionWindBeam_8: 7441069153369298111
       DandelionWindBeam_9: 4384299852061755709
-      DandelionWindBeam_10: 8921259855671958934
-      DandelionWindBeam_11: 1610406024733196899
-      DandelionWindBeam_12: 1981684751070521628
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
