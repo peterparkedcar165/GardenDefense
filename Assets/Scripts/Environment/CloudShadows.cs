@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal;
 
 // cloud shadows over levels with sun (Tommy, 2026-11-26), made with the same particle system as the rain,
 // snow and sandstorm (Tommy: same system, same logic, other numbers): one copy of the sandstorm's prefab
@@ -14,7 +16,12 @@ using UnityEngine;
 // shadow out) and lives until it's half a shadow past its right or top edge, so none appears or goes in
 // sight and none drifts by off screen (Tommy, 2026-12-02: they were born along a line upwind of the view,
 // far wider than it, so most never crossed the screen). the view starts full.
-// where two overlap the pixel is darkened once (Custom/CloudShadow, a stencil mark per pixel; Tommy). they
+// where two overlap the pixel is darkened once (Tommy). with soft (wispy) edges (Tommy, 2026-12-04, GD - Wispy Cloud
+// Shadows Prompt) that takes a coverage texture: a second camera that sees only the shadows (on the TransparentFX layer,
+// which the main camera then leaves out) draws them white at their alpha into a texture the size of the screen, keeping
+// the larger value per pixel (Custom/CloudShadowMask), and one sprite over the camera's view on the Weather layer darkens
+// the screen by it once (Custom/CloudShadowCover). CloudShadowStyle.coverageMask off goes back to the old hard edged
+// stencil (Custom/CloudShadow, a stencil mark per pixel). they
 // show on day, desert and snow levels, and on night and desert night levels only while Sunny weather has
 // the sun out; never in the cave or underwater (the interiors). they fade out while it rains, snows or a
 // sandstorm blows. made by ProceduralLevel when the level starts, built once the camera has centred
@@ -44,6 +51,16 @@ public class CloudShadows : MonoBehaviour
     private Biome biome;
     private readonly List<Layer> layers = new List<Layer>();
     private float shown;
+
+    // the coverage texture way (CloudShadowStyle.coverageMask): the layer only its camera sees, that camera, the texture
+    // and the sprite that darkens the screen by it
+    private const int MaskLayer = 1;   // TransparentFX, used by nothing else
+    private bool masked;
+    private Camera mainCamera, maskCamera;
+    private RenderTexture coverage;
+    private SpriteRenderer cover;
+    private Material coverMaterial;
+    private static Sprite _white;
 
     public static CloudShadows Create(LevelConfig config)
     {
@@ -86,6 +103,9 @@ public class CloudShadows : MonoBehaviour
 
     private void Build()
     {
+        mainCamera = Camera.main;
+        masked = style.coverageMask && style.maskShader != null && style.coverShader != null && mainCamera != null;
+        if (masked) BuildMask();
         foreach (CloudShadowStyle.CloudSize size in style.sizes)
         {
             if (size == null || size.sheet == null) continue;
@@ -116,9 +136,15 @@ public class CloudShadows : MonoBehaviour
         particles.transform.localScale = Vector3.one;
         Layer layer = new Layer { size = size, particles = particles, renderer = particles.GetComponent<ParticleSystemRenderer>() };
 
-        // Custom/CloudShadow, so two overlapping shadows darken a pixel once (Tommy); without it, the
-        // weather's own material. either given this size's sheet, black
-        layer.material = style.shader != null ? new Material(style.shader) : new Material(layer.renderer.sharedMaterial);
+        // the coverage way: Custom/CloudShadowMask, seen only by the mask camera. else Custom/CloudShadow, so two
+        // overlapping shadows darken a pixel once (Tommy); without it, the weather's own material. either given this
+        // size's sheet, black
+        if (masked)
+        {
+            layer.material = new Material(style.maskShader);
+            foreach (Transform t in made.GetComponentsInChildren<Transform>(true)) t.gameObject.layer = MaskLayer;
+        }
+        else layer.material = style.shader != null ? new Material(style.shader) : new Material(layer.renderer.sharedMaterial);
         layer.material.name = made.name;
         layer.material.mainTexture = size.sheet;
         layer.renderer.sharedMaterial = layer.material;
@@ -313,22 +339,122 @@ public class CloudShadows : MonoBehaviour
 
     private float appliedOpacity = -1f;
 
-    // every size's darkness: the materials' colour (the shapes are pitch black)
+    // every size's darkness: the materials' colour (the shapes are pitch black), or with the coverage texture the cover's
     private void ApplyAlpha()
     {
         appliedOpacity = style.opacity;
         Color c = new Color(0f, 0f, 0f, style.opacity * shown);
+        bool on = shown > 0f;
         foreach (Layer layer in layers)
         {
-            if (layer.material.HasProperty("_Color")) layer.material.SetColor("_Color", c);
-            if (layer.material.HasProperty("_BaseColor")) layer.material.SetColor("_BaseColor", c);
-            layer.renderer.enabled = shown > 0f;
+            if (!masked)
+            {
+                if (layer.material.HasProperty("_Color")) layer.material.SetColor("_Color", c);
+                if (layer.material.HasProperty("_BaseColor")) layer.material.SetColor("_BaseColor", c);
+            }
+            layer.renderer.enabled = on;
         }
+        if (!masked) return;
+        coverMaterial.SetColor("_Color", c);
+        cover.enabled = on;
+        maskCamera.enabled = on;
+    }
+
+    // ---------- the coverage texture ----------
+
+    private void BuildMask()
+    {
+        // the main camera no longer draws the shadows themselves
+        mainCamera.cullingMask &= ~(1 << MaskLayer);
+
+        GameObject camObject = new GameObject("CloudShadows Mask Camera");
+        camObject.transform.SetParent(transform, false);
+        maskCamera = camObject.AddComponent<Camera>();
+        maskCamera.orthographic = true;
+        maskCamera.cullingMask = 1 << MaskLayer;
+        maskCamera.clearFlags = CameraClearFlags.SolidColor;
+        maskCamera.backgroundColor = new Color(0f, 0f, 0f, 0f);
+        // drawn before the main camera, which reads it
+        maskCamera.depth = mainCamera.depth - 1f;
+        maskCamera.allowHDR = false;
+        maskCamera.allowMSAA = false;
+        maskCamera.useOcclusionCulling = false;
+        UniversalAdditionalCameraData data = maskCamera.GetUniversalAdditionalCameraData();
+        if (data != null)
+        {
+            data.renderPostProcessing = false;
+            data.antialiasing = AntialiasingMode.None;
+            data.renderShadows = false;
+        }
+
+        GameObject coverObject = new GameObject("CloudShadows Cover");
+        coverObject.transform.SetParent(transform, false);
+        cover = coverObject.AddComponent<SpriteRenderer>();
+        cover.sprite = WhiteSprite();
+        coverMaterial = new Material(style.coverShader) { name = "CloudShadows Cover" };
+        cover.sharedMaterial = coverMaterial;
+        cover.sortingLayerName = style.sortingLayer;
+        cover.sortingOrder = style.sortingOrder;
+
+        SyncMask();
+        RenderPipelineManager.beginContextRendering += OnBeginRendering;
+    }
+
+    private static Sprite WhiteSprite()
+    {
+        if (_white != null) return _white;
+        Texture2D tex = new Texture2D(1, 1) { filterMode = FilterMode.Point };
+        tex.SetPixel(0, 0, Color.white);
+        tex.Apply();
+        _white = Sprite.Create(tex, new Rect(0f, 0f, 1f, 1f), new Vector2(0.5f, 0.5f), 1f);
+        return _white;
+    }
+
+    // right before the frame is drawn (after every camera move and zoom): the mask camera sees exactly what the main one
+    // does, the texture is the screen's size, and the cover spans the view
+    private void OnBeginRendering(ScriptableRenderContext context, List<Camera> cameras) => SyncMask();
+
+    private void SyncMask()
+    {
+        if (!masked || mainCamera == null || maskCamera == null) return;
+        int w = Mathf.Max(1, mainCamera.pixelWidth), h = Mathf.Max(1, mainCamera.pixelHeight);
+        if (coverage == null || coverage.width != w || coverage.height != h)
+        {
+            if (coverage != null)
+            {
+                maskCamera.targetTexture = null;
+                coverage.Release();
+                Destroy(coverage);
+            }
+            RenderTextureFormat format = SystemInfo.SupportsRenderTextureFormat(RenderTextureFormat.R8) ? RenderTextureFormat.R8 : RenderTextureFormat.ARGB32;
+            coverage = new RenderTexture(w, h, 24, format) { name = "CloudShadows Coverage", filterMode = FilterMode.Point, useMipMap = false };
+            coverage.Create();
+            maskCamera.targetTexture = coverage;
+            coverMaterial.SetTexture("_CloudMask", coverage);
+        }
+        Transform from = mainCamera.transform;
+        maskCamera.transform.SetPositionAndRotation(from.position, from.rotation);
+        maskCamera.orthographicSize = mainCamera.orthographicSize;
+        maskCamera.nearClipPlane = mainCamera.nearClipPlane;
+        maskCamera.farClipPlane = mainCamera.farClipPlane;
+
+        float height = mainCamera.orthographicSize * 2f;
+        float width = height * mainCamera.aspect;
+        cover.transform.SetPositionAndRotation(new Vector3(from.position.x, from.position.y, 0f), Quaternion.identity);
+        cover.transform.localScale = new Vector3(width * 1.02f, height * 1.02f, 1f);
     }
 
     private void OnDestroy()
     {
+        RenderPipelineManager.beginContextRendering -= OnBeginRendering;
         foreach (Layer layer in layers)
             if (layer.material != null) Destroy(layer.material);
+        if (coverMaterial != null) Destroy(coverMaterial);
+        if (coverage != null)
+        {
+            if (maskCamera != null) maskCamera.targetTexture = null;
+            coverage.Release();
+            Destroy(coverage);
+        }
     }
 }

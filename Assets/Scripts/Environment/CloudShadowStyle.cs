@@ -38,6 +38,14 @@ public class CloudShadowStyle : ScriptableObject
     [Tooltip("Custom/CloudShadow (Shaders/CloudShadow): black shapes at the opacity, where two shadows overlap the " +
         "pixel is darkened once, not twice (Tommy). empty: the weather particles' own material, which adds them up")]
     public Shader shader;
+    [Tooltip("soft edged shadows, overlaps darkened once (Tommy, 2026-12-04, wispy edges): the shadows are drawn into a " +
+        "coverage texture keeping the larger value per pixel (Custom/CloudShadowMask, by a second camera that sees only " +
+        "them), then the screen is darkened once by it (Custom/CloudShadowCover). off: the stencil shader above, hard edges")]
+    public bool coverageMask = true;
+    [Tooltip("Custom/CloudShadowMask (Shaders/CloudShadowMask)")]
+    public Shader maskShader;
+    [Tooltip("Custom/CloudShadowCover (Shaders/CloudShadowCover)")]
+    public Shader coverShader;
     [Tooltip("Tommy's big cloud shadows (Downloads/gd_cloud_shadows_big, 2026-11-26), one entry per size: 256, 512, 1024 px")]
     public CloudSize[] sizes;
 
