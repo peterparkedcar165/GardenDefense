@@ -247,7 +247,13 @@ public class DandelionCyclone : MonoBehaviour
         VortexLiftEffect lift = insect.GetEffect<VortexLiftEffect>();
         if (lift == null) insect.ApplyEffect(new VortexLiftEffect(insect, HoldTime, source));
         else lift.duration = HoldTime;
+        // an immobilize (Tommy, 2026-12-04): a flyer it holds is grounded (FlyingInsect.ApplyEffect) all the while, and for
+        // the usual time after it lets go
+        GroundedEffect ground = insect.GetEffect<GroundedEffect>();
+        float groundFor = HoldTime + FlyingInsect.GroundAfterImmobilize;
+        if (ground != null && ground.duration < groundFor) ground.duration = groundFor;
 
+        // walkers, and grounded flyers sinking from their flight height, are held up at the lift height, never falling
         if (insect.isFlying || insect.visual == null) return;
         Vector3 local = insect.visual.localPosition;
         local.y = Mathf.MoveTowards(local.y, 0.4f + CarryLift, LiftSpeed * Time.deltaTime);

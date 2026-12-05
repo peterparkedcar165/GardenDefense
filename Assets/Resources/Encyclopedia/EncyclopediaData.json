@@ -3031,7 +3031,7 @@
      "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
-     "detail": "his <b>Cyclone</b>: light insects and every flying insect inside it are carried along in it while it lasts; walking ones come down on the nearest tile they can stand on when it ends"
+     "detail": "his <b>Cyclone</b>: light insects and every flying insect inside it are carried along in it while it lasts, a flying one grounded meanwhile and <color=#00FF00><b>4s</b></color> after; they come down on the nearest tile they can stand on when it ends"
     }
    ],
    "more": 0

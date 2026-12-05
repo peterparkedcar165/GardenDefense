@@ -458,8 +458,8 @@ public class Dandelion : Shooter
             : Wind($"{CycloneDamagePerSecond:F0}");
         return $"Charges a cyclone at his position for {Num($"{CycloneChargeTime:0.##}s")}, not attacking meanwhile. It then goes back along the path towards the entrance at {Num($"{CycloneSpeed / Tile.CellSize:0.##}")} tiles per second for {Num($"{skillDuration:0.##}s")}, " +
                $"dealing {damage} {WindMagic} per second to the insects within {Num($"{CycloneRadius / Tile.CellSize:0.##}")} tiles of it. " +
-               $"Light insects and every flying insect are carried along inside it, medium insects are pulled in and heavy ones only slowed; insects it pulls or slows are {Num($"{CycloneSlow * 100f:F0}%")} slower while inside. " +
-               "When it ends, the insects it carried come down on the nearest tile they can stand on and walk back to their path. A path must be within his attack range.";
+               $"Light insects and every flying insect are lifted and carried along inside it, unable to move or attack (flying ones are grounded), medium insects are pulled in and heavy ones only slowed; insects it pulls or slows are {Num($"{CycloneSlow * 100f:F0}%")} slower while inside. " +
+               "When it ends, the insects it carried come down on the nearest tile they can stand on and walk on to the next waypoint of their path. A path must be within his attack range.";
     }
 
     public override string GetPath3Description(bool details = false)
