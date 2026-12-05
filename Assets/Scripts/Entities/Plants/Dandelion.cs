@@ -573,7 +573,7 @@ public class Dandelion : Shooter
     // the damage type label alone, no element: the number's color shows it (Tommy)
     private string AttackText(bool details) =>
         $"The {GetName()} casts a magical beam from his wand, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {PlantData.DamageTypeLabel(damageType)} to the first target hit.\n\n" +
-        $"The magical beam chains to up to {Num($"{Chains}")} subsequent insects within a {Num($"{ChainJump / Tile.CellSize:0.##}")}-radius. Each chain deals {Num($"{ChainFalloff * 100f:F0}%")} reduced damage.";
+        $"The magical beam chains up to {Num($"{Chains}")} subsequent insects within a {Num($"{ChainJump / Tile.CellSize:0.##}")}-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals {Num($"{ChainFalloff * 100f:F0}%")} reduced damage.";
 
     public override string GetPath1Description(bool details = false)
     {

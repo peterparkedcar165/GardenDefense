@@ -633,8 +633,8 @@
      "key": "attack",
      "title": "Attack",
      "method": "GetPath1Description",
-     "overview": "The {GetName()} casts a magical beam from his wand, dealing <color=#B2EBF2><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} to the first target hit.\\n\\nThe magical beam chains to up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color>-radius. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.",
-     "details": "The {GetName()} casts a magical beam from his wand, dealing <color=#B2EBF2><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} to the first target hit.\\n\\nThe magical beam chains to up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color>-radius. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.",
+     "overview": "The {GetName()} casts a magical beam from his wand, dealing <color=#B2EBF2><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} to the first target hit.\\n\\nThe magical beam chains up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color>-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.",
+     "details": "The {GetName()} casts a magical beam from his wand, dealing <color=#B2EBF2><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} to the first target hit.\\n\\nThe magical beam chains up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color>-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.",
      "upgrades": [
       "Increase number of chains by <color=green><b>{chainspl}</b></color> per level. [<color=green><b>+{chainspl * effectivePath1Level}</b></color>]",
       "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:0.##}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:0.##}</b></color>]"
@@ -1933,15 +1933,15 @@
   },
   {
    "group": "Used in plant tooltips",
-   "value": "#FF6B1A",
-   "name": "Flammable",
+   "value": "#FF80C0",
+   "name": "On-Hit",
    "uses": 13
   },
   {
    "group": "Used in plant tooltips",
-   "value": "#FF80C0",
-   "name": "On-Hit",
-   "uses": 11
+   "value": "#FF6B1A",
+   "name": "Flammable",
+   "uses": 13
   },
   {
    "group": "Used in plant tooltips",
