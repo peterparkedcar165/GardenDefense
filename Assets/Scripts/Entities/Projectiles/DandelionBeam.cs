@@ -1,19 +1,18 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// the dandelion's wand beam, as it looks (Tommy, 2026-12-04: an instant beam; the rhodiola's heal beam as a placeholder, in
-// wind colour, with dandelion particles). the beam is her heal beam's frames recoloured to Wind (Resources/DandelionWindBeam),
-// shot out from a to b in ExtendTime, held a moment, then faded; a few dandelion seeds (his old pollen seed sprite) come off
-// along it and drift up and away. just for show: the hits are dealt by the dandelion the moment he casts it. drawn in the
-// air over the ground (Non-Colliders_Air), so trees and plants never cover it
+// the dandelion's wand beam, as it looks (Tommy, 2026-12-04: an instant beam, with dandelion particles). the beam is his
+// laser (gd_dandelion_laser_anim_v2, Resources/DandelionLaser: 30 by 32 tiles, played once at 130 ms a frame, the full beam
+// thinning to a line and then specks, frames 0 to 7; the sheet's empty frames 8 to 12 aren't sliced), tiled from a to b,
+// shot out in ExtendTime; a few dandelion seeds (his old pollen seed sprite) come off along it and drift up and away. just
+// for show: the hits are dealt by the dandelion the moment he casts it. drawn in the air over the ground
+// (Non-Colliders_Air), so trees and plants never cover it
 public class DandelionBeam : MonoBehaviour
 {
-    private const float FrameTime = 0.04f;
+    private const float FrameTime = 0.13f;
     private const float ExtendTime = 0.06f;
-    private const float HoldTime = 0.12f;
-    private const float FadeTime = 0.2f;
-    // the frames are 24 px tall at 64 px a unit
-    private const float BeamHeight = 24f / 64f;
+    // the frames are 32 px tall at 64 px a unit
+    private const float BeamHeight = 32f / 64f;
     private const string Layer = "Non-Colliders_Air";
 
     // the seeds: how many a unit of beam, their size in the world, how long they drift, how fast they rise and sway
@@ -45,7 +44,7 @@ public class DandelionBeam : MonoBehaviour
     {
         if (_frames == null)
         {
-            _frames = Resources.LoadAll<Sprite>("DandelionWindBeam");
+            _frames = Resources.LoadAll<Sprite>("DandelionLaser");
             System.Array.Sort(_frames, (a, b) => FrameIndex(a).CompareTo(FrameIndex(b)));
         }
         return _frames.Length > 0;
@@ -119,23 +118,22 @@ public class DandelionBeam : MonoBehaviour
         float dt = Time.deltaTime;
         _age += dt;
 
+        // his frames once through (they fade the laser out themselves), gone after the last
         if (_beam != null)
         {
             _frameTimer += dt;
-            while (_frameTimer >= FrameTime)
+            while (_beam != null && _frameTimer >= FrameTime)
             {
                 _frameTimer -= FrameTime;
-                _frame = (_frame + 1) % _frames.Length;
-                _beam.sprite = _frames[_frame];
+                _frame++;
+                if (_frame >= _frames.Length)
+                {
+                    Destroy(_beam.gameObject);
+                    _beam = null;
+                }
+                else _beam.sprite = _frames[_frame];
             }
-            float fade = Mathf.Clamp01((_age - ExtendTime - HoldTime) / FadeTime);
-            _beam.color = new Color(1f, 1f, 1f, 1f - fade);
-            Place();
-            if (fade >= 1f)
-            {
-                Destroy(_beam.gameObject);
-                _beam = null;
-            }
+            if (_beam != null) Place();
         }
 
         // each seed comes in quickly, drifts up turning, then fades to nothing

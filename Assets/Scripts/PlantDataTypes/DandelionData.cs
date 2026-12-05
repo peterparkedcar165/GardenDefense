@@ -66,9 +66,9 @@ public class DandelionData : PlantData
     public Vector2 pulseGlitterSize = new Vector2(0.07f, 0.12f);
 
     [Header("Beam Glints")]
-    [Tooltip("glints on his wand's point as a beam leaves it and on each insect a beam hits (Tommy, 2026-12-04), in the beam's colours: each a colour between these two")]
-    public Color beamGlitterColorA = new Color32(0x6F, 0xCB, 0xD9, 0xFF);
-    public Color beamGlitterColorB = new Color32(0xDE, 0xFA, 0xFE, 0xFF);
+    [Tooltip("glints on his wand's point as a beam leaves it and on each insect a beam hits (Tommy, 2026-12-04), in the laser's colours (its cyan and its white core): each a colour between these two")]
+    public Color beamGlitterColorA = new Color32(0x2F, 0xEF, 0xDF, 0xFF);
+    public Color beamGlitterColorB = new Color32(0xD3, 0xFF, 0xFE, 0xFF);
     [Tooltip("glints on his wand's point for each beam he shoots")]
     public int wandGlints = 6;
     [Tooltip("glints on each insect a beam hits, his target and each chain's")]
