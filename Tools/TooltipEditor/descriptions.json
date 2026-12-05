@@ -447,8 +447,8 @@
      "key": "attack",
      "title": "Attack",
      "method": "GetPath1Description",
-     "overview": "Gathers flame in her hand and blows it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {FireMagic} to every insect caught within the <color=green><b>{ConeAngle:F0}</b></color> degree cone.",
-     "details": "Gathers flame in her hand and blows it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {FireMagic} to every insect caught within the <color=green><b>[({CData?.baseConeAngle ?? 30f:F0}) + ({conepl:F0}/Lvl.)]</b></color> degree cone.",
+     "overview": "Gathers flame in her hand and blows it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} to every insect caught within the <color=green><b>{ConeAngle:F0}</b></color> degree cone.",
+     "details": "Gathers flame in her hand and blows it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} to every insect caught within the <color=green><b>[({CData?.baseConeAngle ?? 30f:F0}) + ({conepl:F0}/Lvl.)]</b></color> degree cone.",
      "upgrades": [
       "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]",
       "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:0.##}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:0.##}</b></color>]",
@@ -492,10 +492,7 @@
      "extra": [],
      "overviewFrom": "GetSkillDesription"
     }
-   ],
-   "props": {
-    "FireMagic": "<color=orange><b>Fire</b></color> {PlantData.DamageTypeLabel(damageType)}"
-   }
+   ]
   },
   {
    "id": "Carrot",
@@ -910,8 +907,8 @@
      "key": "skill",
      "title": "Skill",
      "method": "GetPath3Description",
-     "overview": "Targets a plant anywhere on the field, granting <color=#9B30D0><b>Thorned Guard</b></color>: a shield of <color=green><b>{SkillShieldBase:F0}</b></color> [<color=#FFB6C1><b>+{SkillShieldMP:F0}</b></color>] health for <color=green><b>{SkillDur:F0}s</b></color>. While shielded, attackers receive <color=purple><b>{ReflectBase:F0}</b></color> [<color=#FFB6C1><b>+{magicPower * ReflectMP:F0}</b></color>] <color=purple>Poison</color> <color=#FFB6C1>Magic</color> damage per hit. Negative effects are reflected back to the attacker. The protection fades when the shield breaks.",
-     "details": "Targets a plant anywhere on the field, granting <color=#9B30D0><b>Thorned Guard</b></color>: a shield of <color=green><b>[({HData?.shieldAmount ?? 120f:F0}) + ({shieldpl:F0}/Lvl.) + <color=#FFB6C1>{shieldMP * 100f:F0}% Magic Power</color>]</b></color> health for <color=green><b>[({HData?.shieldDuration ?? 12f:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds. While shielded, attackers receive <color=purple><b>[({HData?.reflectPoisonBase ?? 15f:F0}) + ({reflpl:F0}/Lvl.)]</b></color> [<color=#FFB6C1><b>+{reflMP * 100f:F0}% Magic Power</b></color>] <color=purple>Poison</color> <color=#FFB6C1>Magic</color> damage per hit. Negative effects are reflected back to the attacker. The protection fades when the shield breaks.",
+     "overview": "Targets a plant anywhere on the field, granting <color=#9B30D0><b>Thorned Guard</b></color>: a shield of <color=green><b>{SkillShieldBase:F0}</b></color> [<color=#FFB6C1><b>+{SkillShieldMP:F0}</b></color>] health for <color=green><b>{SkillDur:F0}s</b></color>. While shielded, attackers receive <color=purple><b>{ReflectBase:F0}</b></color> [<color=#FFB6C1><b>+{magicPower * ReflectMP:F0}</b></color>] <color=#FFB6C1>Magic</color> damage per hit. Negative effects are reflected back to the attacker. The protection fades when the shield breaks.",
+     "details": "Targets a plant anywhere on the field, granting <color=#9B30D0><b>Thorned Guard</b></color>: a shield of <color=green><b>[({HData?.shieldAmount ?? 120f:F0}) + ({shieldpl:F0}/Lvl.) + <color=#FFB6C1>{shieldMP * 100f:F0}% Magic Power</color>]</b></color> health for <color=green><b>[({HData?.shieldDuration ?? 12f:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds. While shielded, attackers receive <color=purple><b>[({HData?.reflectPoisonBase ?? 15f:F0}) + ({reflpl:F0}/Lvl.)]</b></color> [<color=#FFB6C1><b>+{reflMP * 100f:F0}% Magic Power</b></color>] <color=#FFB6C1>Magic</color> damage per hit. Negative effects are reflected back to the attacker. The protection fades when the shield breaks.",
      "upgrades": [
       "Increase shield by <color=green><b>{shieldpl:F0}</b></color> per level. [<color=green><b>+{shieldpl * effectivePath3Level:F0}</b></color>]",
       "Increase protection duration by <color=green><b>{durpl:F0}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]",
@@ -1454,8 +1451,8 @@
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "Every <color=green><b>{TauntInterval:0.##}s</b></color>, while above <color=green><b>{TauntMinHealth * 100f:F0}%</b></color> health, he <color=green><b>Taunts</b></color> insects within his attack range for <color=green><b>{TauntDuration:0.##}s</b></color>.\\n\\n{PlantData.DamageTypeLabel(DamageType.Physical)} dealt to plants next to him is given to him: the plant's <color=#00CED1><b>Armor</b></color> reduces it first, then he takes what's left as {PlantData.DamageTypeLabel(IsPath2Maxed ? DamageType.Physical : DamageType.True)}.\\n\\nTaking {PlantData.DamageTypeLabel(DamageType.Physical)} cuts <color=green><b>{CooldownCutOnHit:0.##}s</b></color> off his attack cooldown and hits the attacker back for <color=purple><b>{RetaliationDamage:F0}</b></color> <color=purple>Poison</color> {PlantData.DamageTypeLabel(damageType)}.\\n\\n{PlantData.RetainAggroLine()}",
-     "details": "Every <color=green><b>{TauntInterval:0.##}s</b></color>, while above <color=green><b>{TauntMinHealth * 100f:F0}%</b></color> health, he <color=green><b>Taunts</b></color> insects within his attack range for <color=green><b>{TauntDuration:0.##}s</b></color>.\\n\\n{PlantData.DamageTypeLabel(DamageType.Physical)} dealt to plants next to him is given to him: the plant's <color=#00CED1><b>Armor</b></color> reduces it first, then he takes what's left as {PlantData.DamageTypeLabel(IsPath2Maxed ? DamageType.Physical : DamageType.True)}.\\n\\nTaking {PlantData.DamageTypeLabel(DamageType.Physical)} cuts <color=green><b>{CooldownCutOnHit:0.##}s</b></color> off his attack cooldown and hits the attacker back for <color=purple><b>[{RetaliationArmorPercent * 100f:F0}% Armor]</b></color> <color=purple>Poison</color> {PlantData.DamageTypeLabel(damageType)}.\\n\\n{PlantData.RetainAggroLine()}",
+     "overview": "Every <color=green><b>{TauntInterval:0.##}s</b></color>, while above <color=green><b>{TauntMinHealth * 100f:F0}%</b></color> health, he <color=green><b>Taunts</b></color> insects within his attack range for <color=green><b>{TauntDuration:0.##}s</b></color>.\\n\\n{PlantData.DamageTypeLabel(DamageType.Physical)} dealt to plants next to him is given to him: the plant's <color=#00CED1><b>Armor</b></color> reduces it first, then he takes what's left as {PlantData.DamageTypeLabel(IsPath2Maxed ? DamageType.Physical : DamageType.True)}.\\n\\nTaking {PlantData.DamageTypeLabel(DamageType.Physical)} cuts <color=green><b>{CooldownCutOnHit:0.##}s</b></color> off his attack cooldown and hits the attacker back for <color=purple><b>{RetaliationDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.\\n\\n{PlantData.RetainAggroLine()}",
+     "details": "Every <color=green><b>{TauntInterval:0.##}s</b></color>, while above <color=green><b>{TauntMinHealth * 100f:F0}%</b></color> health, he <color=green><b>Taunts</b></color> insects within his attack range for <color=green><b>{TauntDuration:0.##}s</b></color>.\\n\\n{PlantData.DamageTypeLabel(DamageType.Physical)} dealt to plants next to him is given to him: the plant's <color=#00CED1><b>Armor</b></color> reduces it first, then he takes what's left as {PlantData.DamageTypeLabel(IsPath2Maxed ? DamageType.Physical : DamageType.True)}.\\n\\nTaking {PlantData.DamageTypeLabel(DamageType.Physical)} cuts <color=green><b>{CooldownCutOnHit:0.##}s</b></color> off his attack cooldown and hits the attacker back for <color=purple><b>[{RetaliationArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}.\\n\\n{PlantData.RetainAggroLine()}",
      "upgrades": [
       "Increase <color=green><b>Base Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{hppl * effectivePath2Level:F0}</b></color>]",
       "Increase the hit back's <color=#00CED1><b>Armor</b></color> scaling by <color=green><b>{retpl * 100f:F0}%</b></color> per level. [<color=green><b>+{retpl * effectivePath2Level * 100f:F0}%</b></color>]"
@@ -1881,7 +1878,7 @@
    "group": "Elements",
    "value": "purple",
    "name": "Poison",
-   "uses": 27
+   "uses": 23
   },
   {
    "group": "Elements",

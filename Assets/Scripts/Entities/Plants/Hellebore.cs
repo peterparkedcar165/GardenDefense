@@ -266,7 +266,7 @@ public class Hellebore : Shooter
         $"a shield of <color=green><b>{SkillShieldBase:F0}</b></color> [<color=#FFB6C1><b>+{SkillShieldMP:F0}</b></color>] health for <color=green><b>{SkillDur:F0}s</b></color>. " +
         $"While shielded, attackers receive <color=purple><b>{ReflectBase:F0}</b></color> " +
         $"[<color=#FFB6C1><b>+{magicPower * ReflectMP:F0}</b></color>] " +
-        $"<color=purple>Poison</color> <color=#FFB6C1>Magic</color> damage per hit. " +
+        $"<color=#FFB6C1>Magic</color> damage per hit. " +
         $"Negative effects are reflected back to the attacker. The protection fades when the shield breaks.";
 
     public override string GetPath1Name() => "Thorns";
@@ -324,7 +324,7 @@ public class Hellebore : Shooter
               $"for <color=green><b>[({HData?.shieldDuration ?? 12f:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds. " +
               $"While shielded, attackers receive <color=purple><b>[({HData?.reflectPoisonBase ?? 15f:F0}) + ({reflpl:F0}/Lvl.)]</b></color> " +
               $"[<color=#FFB6C1><b>+{reflMP * 100f:F0}% Magic Power</b></color>] " +
-              $"<color=purple>Poison</color> <color=#FFB6C1>Magic</color> damage per hit. " +
+              $"<color=#FFB6C1>Magic</color> damage per hit. " +
               $"Negative effects are reflected back to the attacker. The protection fades when the shield breaks."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +

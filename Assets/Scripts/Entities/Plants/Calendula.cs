@@ -1049,8 +1049,6 @@ public class Calendula : Aura
 
     // ---------- texts ----------
 
-    private string FireMagic => $"<color=orange><b>Fire</b></color> {PlantData.DamageTypeLabel(damageType)}";
-
     public override string GetName() => TitleName("orange");
     public override string GetDescription() => $"A wanderer of the gloomy forest, the {GetName()}'s lantern illuminates the area around her, allowing her friends to see in the dark. She blows the magical golden flames from her lantern and commands her <color=#FFD700><b>Golden Wisp</b></color> to aid a friendly plant.";
     public override string GetPath1Name() => "Petals";
@@ -1058,7 +1056,7 @@ public class Calendula : Aura
     public override string GetPath3Name() => "Floral Glow";
 
     public override string GetAttackDescription()
-        => $"Gathers flame in her hand and blows it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {FireMagic} to every insect caught within the <color=green><b>{ConeAngle:F0}</b></color> degree cone.";
+        => $"Gathers flame in her hand and blows it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} to every insect caught within the <color=green><b>{ConeAngle:F0}</b></color> degree cone.";
 
     public override string GetPassiveDescription() =>
         $"Illuminates the surrounding area allowing plants to gain vision on insects. Her <color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>{LightShare * 100f:F0}%</b></color> of her <color=green><b>Attack Range</b></color>.\n\n" +
@@ -1080,7 +1078,7 @@ public class Calendula : Aura
         float aspl   = CData?.path1AttackSpeedPerLevel  ?? 0.02f;
         float conepl = CData?.path1ConeAnglePerLevel    ?? 3f;
         string desc = details
-            ? $"Gathers flame in her hand and blows it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {FireMagic} to every insect caught within the <color=green><b>[({CData?.baseConeAngle ?? 30f:F0}) + ({conepl:F0}/Lvl.)]</b></color> degree cone."
+            ? $"Gathers flame in her hand and blows it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} to every insect caught within the <color=green><b>[({CData?.baseConeAngle ?? 30f:F0}) + ({conepl:F0}/Lvl.)]</b></color> degree cone."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +

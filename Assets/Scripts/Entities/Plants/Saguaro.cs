@@ -496,7 +496,7 @@ public class Saguaro : Aura
         $"{PlantData.DamageTypeLabel(DamageType.Physical)} dealt to plants next to him is given to him: the plant's <color=#00CED1><b>Armor</b></color> reduces it first, then he takes what's left as {PlantData.DamageTypeLabel(IsPath2Maxed ? DamageType.Physical : DamageType.True)}.\n\n" +
         $"Taking {PlantData.DamageTypeLabel(DamageType.Physical)} cuts <color=green><b>{CooldownCutOnHit:0.##}s</b></color> off his attack cooldown and hits the attacker back for " +
         (details ? $"<color=purple><b>[{RetaliationArmorPercent * 100f:F0}% Armor]</b></color>" : $"<color=purple><b>{RetaliationDamage:F0}</b></color>") +
-        $" <color=purple>Poison</color> {PlantData.DamageTypeLabel(damageType)}.\n\n" +
+        $" {PlantData.DamageTypeLabel(damageType)}.\n\n" +
         PlantData.RetainAggroLine();
 
     public override string GetSkillDesription() =>
