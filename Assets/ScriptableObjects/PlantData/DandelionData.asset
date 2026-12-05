@@ -103,8 +103,8 @@ MonoBehaviour:
   baseInterceptCooldown: 6
   interceptPause: 1
   interceptCatchDistance: 0.75
-  interceptSlowShare: 0.84
-  interceptStillShare: 0
+  interceptSlowShare: 0.17
+  interceptStillShare: 0.61
   interceptLowestSpeed: 0.32
   interceptBrakeShape: 1.2
   interceptThrowShape: 1.85
