@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 // one of the Calendula's golden wisps (Tommy, 2026-12-01, GD - Calendula Rework Prompt). her own one circles her for as long as
 // she lives; the one she sends with Floral Glow flies to a plant, circles it while it guards it and fades when the guard
@@ -20,6 +21,11 @@ public class CalendulaWisp : MonoBehaviour
     private Calendula owner;
     private Plant anchor;
     private SpriteRenderer sprite;
+    // how it's drawn among everything else (Tommy, 2026-12-05: drawn behind a plant above it, which made no sense): the wisp
+    // and its embers sit in one sorting group placed where the wisp's spot on the ground would sort, the middle of the plant
+    // it circles moved by how near or far its circle is there, so it sorts against every plant by height on the screen like
+    // they do, in front of its plant on the near half of the circle and behind it on the far half
+    private SortingGroup sorter;
     private float angle;
     private bool travelling;
     private float travelSpeed;
@@ -32,6 +38,8 @@ public class CalendulaWisp : MonoBehaviour
     private struct Ember
     {
         public SpriteRenderer sprite;
+        // where it is in the world (it sits in the wisp's sorting group, which moves with the wisp)
+        public Vector3 at;
         public Vector3 drift;
         public float age, life, pixels;
     }
@@ -57,18 +65,20 @@ public class CalendulaWisp : MonoBehaviour
     {
         GameObject go = new GameObject("Golden Wisp");
         go.transform.position = at;
-        go.transform.localScale = Vector3.one * WispScale;
         CalendulaWisp wisp = go.AddComponent<CalendulaWisp>();
         wisp.owner = owner;
-        wisp.sprite = go.AddComponent<SpriteRenderer>();
+        GameObject sorting = new GameObject("Golden Wisp Sorting");
+        sorting.transform.position = at;
+        wisp.sorter = sorting.AddComponent<SortingGroup>();
+        GameObject drawn = new GameObject("Wisp");
+        drawn.transform.SetParent(sorting.transform, false);
+        drawn.transform.localScale = Vector3.one * WispScale;
+        wisp.sprite = drawn.AddComponent<SpriteRenderer>();
         wisp.sprite.sprite = look;
-        SpriteRenderer body = owner != null ? owner.MainRenderer : null;
-        if (body != null)
-        {
-            wisp.sprite.sortingLayerID = body.sortingLayerID;
-            wisp.sprite.sortingOrder = body.sortingOrder + 2;
-        }
+        // over its own embers inside its group
+        wisp.sprite.sortingOrder = 1;
         wisp.angle = Random.Range(0f, Mathf.PI * 2f);
+        wisp.Sort(owner);
         return wisp;
     }
 
@@ -102,13 +112,39 @@ public class CalendulaWisp : MonoBehaviour
     public void FireBolt(Insect insect, float damage, float speed, DamageTag[] tags = null)
     {
         if (Gone || owner == null || insect == null) return;
-        CalendulaBolt.Create(owner, sprite.sprite, transform.position, insect, damage, speed, sprite.sortingLayerID, sprite.sortingOrder, tags);
+        // on the plants' layer over them, as the wisp was drawn on the near half of its circle
+        int layer = sorter != null ? sorter.sortingLayerID : sprite.sortingLayerID;
+        int order = sorter != null ? sorter.sortingOrder + 2 : sprite.sortingOrder;
+        CalendulaBolt.Create(owner, sprite.sprite, transform.position, insect, damage, speed, layer, order, tags);
     }
+
+    private float Bob => Mathf.Sin(angle * 2.3f) * BobAmount;
 
     private Vector3 OrbitPoint(Plant plant)
     {
-        float bob = Mathf.Sin(angle * 2.3f) * BobAmount;
-        return plant.transform.position + new Vector3(Mathf.Cos(angle) * OrbitRadius, OrbitHeight + Mathf.Sin(angle) * OrbitRadius * 0.4f + bob, 0f);
+        return plant.transform.position + new Vector3(Mathf.Cos(angle) * OrbitRadius, OrbitHeight + Mathf.Sin(angle) * OrbitRadius * 0.4f + Bob, 0f);
+    }
+
+    // its sorting group on the plant's layer and order, where its spot on the ground sorts: the plant's sort point (its sprite's
+    // middle, or its own sorting group's place when it has one, under tree tops) moved by the wisp's height off its circle,
+    // so the near half sorts in front of the plant and the far half behind it; its look and embers drawn where they are
+    private void Sort(Plant plant)
+    {
+        if (sorter == null) return;
+        SpriteRenderer body = plant != null ? plant.MainRenderer : null;
+        Vector3 at = transform.position;
+        float sortY = at.y - OrbitHeight - Bob;
+        if (body != null)
+        {
+            SortingGroup group = body.GetComponentInParent<SortingGroup>();
+            bool grouped = group != null && group.enabled;
+            sorter.sortingLayerID = grouped ? group.sortingLayerID : body.sortingLayerID;
+            sorter.sortingOrder = grouped ? group.sortingOrder : body.sortingOrder;
+            float middle = grouped ? group.transform.position.y : body.bounds.center.y;
+            sortY += middle - plant.transform.position.y;
+        }
+        sorter.transform.position = new Vector3(at.x, sortY, at.z);
+        sprite.transform.position = at;
     }
 
     private void Update()
@@ -119,6 +155,7 @@ public class CalendulaWisp : MonoBehaviour
             fade += Time.deltaTime;
             float a = Mathf.Clamp01(1f - fade / FadeTime);
             sprite.color = new Color(1f, 1f, 1f, a);
+            Sort(anchor);
             if (fade >= FadeTime && embers.Count == 0) Destroy(gameObject);
             return;
         }
@@ -141,9 +178,9 @@ public class CalendulaWisp : MonoBehaviour
             }
         }
         else transform.position = goal;
-        // drawn in front of the plant on the near half of its circle, behind it on the far half
-        SpriteRenderer body = anchor.MainRenderer;
-        if (body != null) sprite.sortingOrder = body.sortingOrder + (Mathf.Sin(angle) < 0f ? 2 : -1);
+        // drawn in front of the plant on the near half of its circle, behind it on the far half, and against the plants round
+        // it by where it is
+        Sort(anchor);
         ShedEmbers();
     }
 
@@ -169,18 +206,20 @@ public class CalendulaWisp : MonoBehaviour
             GameObject go = new GameObject("Wisp Ember");
             sr = go.AddComponent<SpriteRenderer>();
             sr.sprite = Calendula.PixelSprite();
+            // in the wisp's sorting group, just behind the wisp
+            if (sorter != null) go.transform.SetParent(sorter.transform, false);
+            sr.sortingOrder = 0;
         }
         sr.gameObject.SetActive(true);
-        // just behind the wisp, wherever it is drawn now
-        sr.sortingLayerID = sprite.sortingLayerID;
-        sr.sortingOrder = sprite.sortingOrder - 1;
         float pixels = Mathf.Max(1f, d?.wispEmberPixels ?? 2f) + (Random.value < 0.35f ? 1f : 0f);
         sr.transform.localScale = Vector3.one * pixels;
         sr.color = EmberColours[Random.Range(0, EmberColours.Length)];
-        sr.transform.position = transform.position + (Vector3)(Random.insideUnitCircle * EmberSpread);
+        Vector3 shed = transform.position + (Vector3)(Random.insideUnitCircle * EmberSpread);
+        sr.transform.position = shed;
         embers.Add(new Ember
         {
             sprite = sr,
+            at = shed,
             drift = new Vector3(Random.Range(-0.08f, 0.08f), EmberRise * Random.Range(0.6f, 1.2f), 0f),
             age = 0f,
             life = Mathf.Max(0.05f, d?.wispEmberTime ?? 0.6f) * Random.Range(0.8f, 1.2f),
@@ -207,7 +246,8 @@ public class CalendulaWisp : MonoBehaviour
             }
             float t = ember.age / ember.life;
             float late = Mathf.Clamp01((t - 0.5f) / 0.5f);
-            ember.sprite.transform.position += ember.drift * Time.deltaTime;
+            ember.at += ember.drift * Time.deltaTime;
+            ember.sprite.transform.position = ember.at;
             ember.sprite.transform.localScale = Vector3.one * (ember.pixels * Mathf.Lerp(1f, 0.5f, late));
             Color c = ember.sprite.color;
             c.a = 1f - late;
@@ -218,6 +258,7 @@ public class CalendulaWisp : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (sorter != null) Destroy(sorter.gameObject);
         foreach (Ember ember in embers)
             if (ember.sprite != null) Destroy(ember.sprite.gameObject);
         embers.Clear();
