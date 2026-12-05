@@ -280,7 +280,8 @@ public class Dandelion : Shooter
     }
 
     // while he holds it (Tommy, 2026-12-04): he faces it, it is outlined in his laser's colour (and stays so on its way
-    // back), drawn over everything and bobbing (HeldLook), his old laser runs from his wand's point to it
+    // back), drawn over everything and swung round him like a lasso, with its momentum, then thrown (InterceptSwing), his
+    // old laser runs from his wand's point to it
     // (DandelionHoldBeam), and he doesn't attack until it flies back
     private void Catch(IInterceptable shot)
     {
@@ -590,7 +591,7 @@ public class Dandelion : Shooter
         string boost = details
             ? $"<color=#FFB6C1><b>[+{InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color>"
             : $"<color=#FFB6C1><b>[+{InterceptBonus * 100f:F0}%]</b></color>";
-        return $"<b>Intercept:</b> every {Num($"{InterceptCooldown:0.##}s")}, when an insect's projectile is in his attack range and within {Num($"{Interceptable.CatchDistance / Tile.CellSize:0.##}")} tile of its target, whoever it's aimed at, he catches it and charges his wand for {Num($"{DData?.interceptPause ?? 1f:0.##}s")}, holding it and not attacking meanwhile, then sends it back at the insect that shot it, as his own; if that insect died meanwhile, he sends it at his own target instead. " +
+        return $"<b>Intercept:</b> every {Num($"{InterceptCooldown:0.##}s")}, when an insect's projectile is in his attack range and within {Num($"{Interceptable.CatchDistance / Tile.CellSize:0.##}")} tile of its target, whoever it's aimed at, he catches it on his wand's laser and swings it round behind himself for {Num($"{DData?.interceptPause ?? 1f:0.##}s")}, not attacking meanwhile, then throws it back at the insect that shot it, as his own; if that insect died meanwhile, he sends it at his own target instead. " +
                $"It deals its own damage {boost} and keeps its own damage type, element, tags and effects (a Wood Ant's spray puts Corrosion on it), and it is a <color=green><b>Counter</b></color> attack. " +
                "If the one it is sent at dies on the way, or he has no target, it flies on to the first insect it meets, or bursts where it was headed.";
     }

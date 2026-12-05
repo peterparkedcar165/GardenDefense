@@ -31,7 +31,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
     private float speed;
     // where the beetle was when the bomb was caught, for a way back with no one left to aim at
     private Vector3 senderLastSeen;
-    private HeldLook held;
+    private InterceptSwing held;
     // reused copy of the insect list for the returned burst, so a kill mid loop is safe
     private readonly List<Insect> insectSnapshot = new List<Insect>();
 
@@ -72,7 +72,8 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
     public void Catch(ReturnedShot shot)
     {
         returned = shot;
-        held = new HeldLook(visual, Drawn);
+        held = new InterceptSwing(transform, visual, Drawn, shot, source as Insect,
+            (Vector2)(targetPos - startPos) / Mathf.Max(0.01f, travelDuration), speed);
         senderLastSeen = source != null ? source.transform.position : transform.position;
         StopAllCoroutines();
         StartCoroutine(ReturnRoutine());
