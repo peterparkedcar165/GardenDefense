@@ -114,13 +114,14 @@ public class ReturnedShot
 // the numbers of a catch and its throw, from his DandelionData (the Intercept Motion page edits them)
 public struct InterceptMotion
 {
-    public float hold, slowShare, stillShare, brakeShape, throwShape, throwSpeed, pullToward;
+    public float hold, slowShare, stillShare, lowestSpeed, brakeShape, throwShape, throwSpeed, pullToward;
 
     public static InterceptMotion From(DandelionData d) => new InterceptMotion
     {
         hold = Mathf.Max(0.05f, d != null ? d.interceptPause : 1f),
         slowShare = Mathf.Clamp(d != null ? d.interceptSlowShare : 0.45f, 0f, 0.95f),
         stillShare = Mathf.Clamp(d != null ? d.interceptStillShare : 0.1f, 0f, 0.95f),
+        lowestSpeed = Mathf.Clamp01(d != null ? d.interceptLowestSpeed : 0f),
         brakeShape = Mathf.Max(0.1f, d != null ? d.interceptBrakeShape : 1f),
         throwShape = Mathf.Max(0.1f, d != null ? d.interceptThrowShape : 1f),
         throwSpeed = Mathf.Max(0.1f, d != null ? d.interceptThrowSpeed : 1f),
@@ -130,11 +131,13 @@ public struct InterceptMotion
 
 // a projectile while the dandelion holds it (Tommy, 2026-12-04: "it must continue moving", "continue on forward, same
 // velocity that it had, but it would essentially stop at some point, as if the dandelion was pulling it in towards him,
-// and then throw it back towards the shooter"). over his hold it keeps flying the way it was, as fast as it was, slowing to
-// a stop (slow share of the hold, brake shape: v = caught speed x (1 - p)^shape, turning towards him by pull toward), hangs
-// still (still share), then speeds up towards the one it goes back to (the shooter, or his own target if the shooter died:
-// the same pick ReturnedShot.AimAt makes as it's let go; v = throw speed x p^throw shape), reaching the throw speed as he
-// lets it go, so the throw carries straight on. its height stays where it was caught. drawn over every plant and insect
+// and then throw it back towards the shooter"; then "it should never stop"). over his hold it keeps flying the way it was,
+// as fast as it was, slowing down (slow share of the hold, brake shape: v = low + (caught - low) x (1 - p)^shape, low being
+// lowest speed x its caught speed, turning towards him by pull toward), then for the still share either hangs still (low
+// 0) or keeps moving at its lowest speed, turning round in a curve on his side until it faces the one it goes back to,
+// then speeds up towards that one (the shooter, or his own target if the shooter died: the same pick ReturnedShot.AimAt
+// makes as it's let go; v = low + (throw - low) x p^throw shape), reaching the throw speed as he lets it go, so the throw
+// carries straight on. its height stays where it was caught. drawn over every plant and insect
 // meanwhile (the air layer his beams use, above his hold beam); Release puts it back on its own layer
 public class InterceptPull
 {
@@ -150,7 +153,9 @@ public class InterceptPull
     private readonly float _throwSpeed;
     private readonly int _layer, _order;
     private Vector3 _aim, _centre;
-    private float _age;
+    private float _age, _heading;
+    // which way it turns round at its lowest speed: +1 to its left, -1 to its right, 0 not chosen yet
+    private float _turn;
     private bool _released;
 
     // root: the projectile's ground position; velocity: how it was moving over the ground when caught; speed: its own
@@ -194,21 +199,48 @@ public class InterceptPull
 
         Vector2 velocity = Vector2.zero;
         float slowEnd = _m.slowShare, throwStart = Mathf.Min(0.99f, _m.slowShare + _m.stillShare);
+        float caught = _caughtVelocity.magnitude, low = caught * _m.lowestSpeed;
+        Vector2 toward = (Vector2)(_aim - _root.position);
         if (mid < slowEnd)
         {
             float p = mid / Mathf.Max(0.0001f, slowEnd);
-            float speed = _caughtVelocity.magnitude * Mathf.Pow(1f - p, _m.brakeShape);
+            float speed = low + (caught - low) * Mathf.Pow(1f - p, _m.brakeShape);
             Vector2 way = _caughtVelocity.sqrMagnitude > 0.0001f ? _caughtVelocity.normalized : Vector2.zero;
             Vector2 toHim = (Vector2)(_centre - _root.position);
             if (_m.pullToward > 0f && toHim.sqrMagnitude > 0.0001f)
                 way = Vector2.Lerp(way, toHim.normalized, _m.pullToward * p).normalized;
             velocity = way * speed;
+            if (way.sqrMagnitude > 0.0001f) _heading = Mathf.Atan2(way.y, way.x);
         }
-        else if (mid >= throwStart)
+        else if (mid < throwStart)
         {
-            Vector2 toward = (Vector2)(_aim - _root.position);
+            // still, or turning round at its lowest speed, on his side, to face the one it goes back to by the throw
+            if (low > 0f && toward.sqrMagnitude > 0.0001f)
+            {
+                if (_turn == 0f)
+                {
+                    Vector2 facing = new Vector2(Mathf.Cos(_heading), Mathf.Sin(_heading));
+                    Vector2 side = (Vector2)(_centre - _root.position);
+                    if (side.sqrMagnitude < 0.0001f) side = toward;
+                    _turn = facing.x * side.y - facing.y * side.x >= 0f ? 1f : -1f;
+                }
+                float want = Mathf.Atan2(toward.y, toward.x);
+                float left = Mathf.Repeat(_turn * (want - _heading), 2f * Mathf.PI);
+                // a hair past it the other way: settle back rather than go round again
+                if (left > 2f * Mathf.PI - 0.3f) left -= 2f * Mathf.PI;
+                float timeLeft = Mathf.Max(deltaTime, (throwStart - mid) * _m.hold + deltaTime * 0.5f);
+                _heading += _turn * left * Mathf.Min(1f, deltaTime / timeLeft);
+                velocity = new Vector2(Mathf.Cos(_heading), Mathf.Sin(_heading)) * low;
+            }
+        }
+        else
+        {
             float p = Mathf.Clamp01((mid - throwStart) / Mathf.Max(0.01f, 1f - throwStart));
-            if (toward.sqrMagnitude > 0.0001f) velocity = toward.normalized * (_throwSpeed * Mathf.Pow(p, _m.throwShape));
+            if (toward.sqrMagnitude > 0.0001f)
+            {
+                velocity = toward.normalized * (low + (_throwSpeed - low) * Mathf.Pow(p, _m.throwShape));
+                _heading = Mathf.Atan2(toward.y, toward.x);
+            }
         }
         _root.position += (Vector3)(velocity * deltaTime);
     }

@@ -28,9 +28,13 @@ public class DandelionData : PlantData
     public float interceptPause = 1f;
     // tiles from where it is going within which a projectile can be caught (Tommy, 2026-12-04: 1)
     public float interceptCatchDistance = 1f;
-    // shares of the hold: carrying on and slowing to a stop, then hanging still; the rest winds up the throw (proposal)
+    // shares of the hold: carrying on and slowing down, then turning round at its lowest speed (hanging still when that is
+    // 0); the rest winds up the throw (proposal)
     public float interceptSlowShare = 0.45f;
     public float interceptStillShare = 0.1f;
+    // the lowest it slows to, a share of its caught speed: 0 stops it, above 0 keeps it moving, turning round in a curve
+    // towards his side instead of stopping (Tommy, 2026-12-04: "it should never stop")
+    public float interceptLowestSpeed = 0f;
     // how it slows: 1 evenly, above 1 braking hard at first then creeping, below 1 keeping its speed then stopping short
     public float interceptBrakeShape = 1f;
     // how the throw speeds up: 1 evenly, above 1 slow at first then a late whip, below 1 quick at first

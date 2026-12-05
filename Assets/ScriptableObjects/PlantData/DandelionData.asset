@@ -105,6 +105,7 @@ MonoBehaviour:
   interceptCatchDistance: 1
   interceptSlowShare: 0.45
   interceptStillShare: 0.1
+  interceptLowestSpeed: 0
   interceptBrakeShape: 1
   interceptThrowShape: 1
   interceptThrowSpeed: 1
