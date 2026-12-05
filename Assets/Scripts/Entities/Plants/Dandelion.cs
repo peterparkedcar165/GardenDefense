@@ -7,8 +7,8 @@ using UnityEngine;
 // to its target) that chains on to 1 + Attack level more insects within 2 tiles, each chain a beam too and 10% weaker,
 // added up (DandelionBeam is how it looks). his passive, Intercept, catches an insect's projectile in his attack range once
 // it's within 1 tile of its target, whoever it's aimed at, and sends it back at its shooter as his own (Interceptable,
-// ReturnedShot). his skill charges a cyclone that goes back along the path towards the entrance, carrying, pulling or
-// slowing the insects in it by weight (DandelionCyclone). numbers not set by Tommy are Claude's (proposal), on DandelionData
+// ReturnedShot). his skill charges a cyclone that goes back along the path towards the entrance, carrying every insect
+// in it but a boss, which it slows (DandelionCyclone). numbers not set by Tommy are Claude's (proposal), on DandelionData
 public class Dandelion : Shooter
 {
     private DandelionData DData => data as DandelionData;
@@ -801,7 +801,7 @@ public class Dandelion : Shooter
             ? Wind($"{CycloneBaseDamage:F0}") + $" <color=#FFB6C1><b>[+{CycloneMpPercent * 100f:F0}% Magic Power]</b></color>"
             : Wind($"{CycloneDamagePerSecond:F0}");
         return $"Summons a cyclone at the targeted location, which pulls in insects and deals {damage} {PlantData.DamageTypeLabel(damageType)} per second. The cyclone then moves backwards along the path for {Num($"{skillDuration:0.##}")} seconds.\n\n" +
-               $"Larger insects are instead Slowed by {Num($"{CycloneSlow * 100f:F0}%")}.";
+               $"Bosses are instead Slowed by {Num($"{CycloneSlow * 100f:F0}%")}.";
     }
 
     public override string GetPath3Description(bool details = false)

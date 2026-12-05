@@ -1,7 +1,8 @@
 using UnityEngine;
 
 // how the wind takes an insect (Tommy, 2026-12-04, for the dandelion's cyclone): light ones are carried off, medium ones
-// pulled in, heavy ones only slowed. flyers are carried whatever their weight, and elites count as heavy (Insect.Weight)
+// pulled in, heavy ones only slowed. flyers are carried whatever their weight, and elites count as heavy (Insect.Weight).
+// the cyclone stopped reading it on 2026-12-05 (Tommy: it gathers every insect but a boss, threatType Boss)
 public enum InsectWeight { Light, Medium, Heavy }
 
 [CreateAssetMenu(fileName = "InsectData", menuName = "Scriptable Objects/Insect Data")]

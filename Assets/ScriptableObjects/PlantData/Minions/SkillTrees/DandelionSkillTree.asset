@@ -120,7 +120,7 @@ MonoBehaviour:
   - nodes:
     - id: node10a_tailwind
       nodeName: Hurricane
-      description: The <color=green><b>Cyclone</b></color> now carries medium insects and pulls heavy insects.
+      description: The <color=green><b>Cyclone</b></color> now pulls in bosses.
       maxRank: 1
       costPerRank: 2
       effects: []

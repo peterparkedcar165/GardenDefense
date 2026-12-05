@@ -4,9 +4,10 @@ using UnityEngine;
 // the dandelion's cyclone (Tommy, 2026-12-04, his apprentice wizard kit). it forms where the player cast it while he charges
 // it, already sweeping insects up and hurting them (Tommy); then, off the path, it goes straight to the nearest point of a
 // path, and back along the path from there, towards the entrance, at a constant speed (DandelionData.cycloneSpeed), for its time.
-// insects in it take Wind Magic damage (which puts his Wind primer on them, as any Wind hit does) and are taken by weight:
-// light ones and every flyer are carried along inside it (airborne, an immobilize: flyers grounded), medium ones pulled
-// in, heavy ones only slowed (InsectData.weight, elites heavy). when it ends, the ones it carried come down on a valid
+// insects in it take Wind Magic damage (which puts his Wind primer on them, as any Wind hit does). it gathers every insect
+// but a boss (Tommy, 2026-12-05): each is carried along inside it (airborne, an immobilize: flyers grounded); a boss is only
+// slowed (it went by weight before: light ones and flyers carried, medium ones pulled in, heavy ones and elites slowed).
+// when it ends, the ones it carried come down on a valid
 // tile by the saguaro's rule and walk on to the next waypoint of their path (InsectLanding).
 // numbers not set by Tommy are Claude's (proposal): the charge, the radius, the damage, the pull and the slow
 public class DandelionCyclone : MonoBehaviour
@@ -35,8 +36,8 @@ public class DandelionCyclone : MonoBehaviour
     private int routeStep;
     private float chargeTime, chargeLeft, travelLeft, speed, radius, tickInterval, tickTimer, slowness, pullSpeed;
     private bool primerWithoutCooldown;
-    // plant growth 10.1 Hurricane (Tommy, 2026-12-05): every weight class moves up one inside it, medium insects carried like
-    // light ones and heavy ones pulled like medium ones
+    // plant growth 10.1 Hurricane: it also pulls bosses in towards its middle (proposal, 2026-12-05, since it gathers every
+    // other insect anyway; Tommy's first version carried medium insects and pulled heavy ones)
     private bool hurricane;
     // plant growth 10.2 Elemental Vortex (Tommy, 2026-12-05): the first Windshear that goes off on an insect inside it gives
     // it the element that Windshear used up, for the rest of its life: its damage is that element (still Magic, same
@@ -271,8 +272,8 @@ public class DandelionCyclone : MonoBehaviour
             Vector2 apart = insect.transform.position - centre;
             if (!held && apart.sqrMagnitude > radiusSq) continue;
 
-            // Hurricane moves each weight class up one: medium insects carried like light ones
-            bool lifted = insect.isFlying || insect.Weight == InsectWeight.Light || (hurricane && insect.Weight == InsectWeight.Medium);
+            // every insect but a boss is carried
+            bool lifted = !insect.IsBoss;
             if (!held && lifted)
             {
                 carried.Add(insect);
@@ -283,8 +284,8 @@ public class DandelionCyclone : MonoBehaviour
             else
             {
                 Slow(insect);
-                // and heavy ones pulled like medium ones
-                if (insect.Weight == InsectWeight.Medium || (hurricane && insect.Weight == InsectWeight.Heavy)) Pull(insect, centre);
+                // Hurricane pulls a boss in too
+                if (hurricane) Pull(insect, centre);
             }
 
             if (tick && insect.IsAlive) Hit(insect, damage);

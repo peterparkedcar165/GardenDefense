@@ -174,8 +174,11 @@ public abstract class Insect : Entity, IAttackable
     [System.NonSerialized] public int spawnWave;
     // spawned by its wave's elite group (ProceduralLevel)
     [System.NonSerialized] public bool isElite;
-    // how the wind takes it (InsectData.weight); an elite is always heavy (Tommy, 2026-12-04)
+    // how the wind takes it (InsectData.weight); an elite is always heavy (Tommy, 2026-12-04). the dandelion's cyclone no
+    // longer reads it (it gathers every insect but a boss since 2026-12-05)
     public InsectWeight Weight => isElite ? InsectWeight.Heavy : data != null ? data.weight : InsectWeight.Medium;
+    // a boss (InsectData.threatType Boss): the dandelion's cyclone only slows it
+    public bool IsBoss => data != null && data.threatType == ThreatType.Boss;
     // the plants that hurt it or put an effect on it, each an assist when it dies to another (PlantStats)
     public int Wave => spawnWave > 0 ? spawnWave : (GameManager.instance != null ? GameManager.instance.currentWave : 0);
     public bool movingBackward = false;                 // friendlies that retreat to find a fight
