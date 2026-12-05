@@ -125,8 +125,10 @@ public class Dandelion : Shooter
         Heal(maxHealth * OvergrowthRegenPercent);
     }
 
-    // the bar under his health shows the intercept coming back
+    // the bar under his health shows the intercept coming back, always shown and in wind's colour (Tommy, 2026-12-05)
     protected override bool GetPassiveBarVisible() => true;
+    protected override bool PassiveBarAlwaysShown => true;
+    protected override Color? PassiveBarColor => WindTint;
     protected override float GetPassiveBarFill() =>
         InterceptCooldown > 0f ? Mathf.Clamp01(_interceptTimer / InterceptCooldown) : 1f;
 
