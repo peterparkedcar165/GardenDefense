@@ -181,7 +181,7 @@ public class Dandelion : Shooter
         }
         if (insect == null || !insect.IsAlive) return;
         FaceAttackTarget(insect.gameObject);
-        Vector3 wand = WandPoint();
+        Vector3 wand = SnapWandPoint();
         if (data != null) SfxPlayer.Play(data.attackSound, wand);
         insect = FirstInTheWay(wand, insect) ?? insect;
         Vector3 aim = insect.GetAimPoint();
@@ -239,7 +239,29 @@ public class Dandelion : Shooter
         float ppu = sprite != null ? sprite.pixelsPerUnit : 64f;
         Vector2 pivot = sprite != null ? sprite.pivot : new Vector2(32f, 32f);
         float height = sprite != null ? sprite.rect.height : 64f;
-        Vector3 local = new Vector3((tip.x - pivot.x) / ppu, (height - tip.y - pivot.y) / ppu, 0f);
+        return ArtPoint(body, tip, pivot, height, ppu);
+    }
+
+    // where his wand points on the flick's snap frame (frame 5, dandelion_attack_4), whatever frame shows right now: the beam
+    // leaves at that frame's start, while the frame before it is still on screen until the animator next updates, which
+    // put the beam on his face (Tommy, 2026-12-05: "the beam should come out of his wand, rather than his body"). the attack
+    // sheet's cells are 82 by 76 with a centre pivot at 64 per unit
+    private static readonly Vector2 SnapWandTip = new Vector2(1f, 46f);
+    private static readonly Vector2 AttackCellPivot = new Vector2(41f, 38f);
+    private const float AttackCellHeight = 76f;
+
+    private Vector3 SnapWandPoint()
+    {
+        SpriteRenderer body = GetMainRenderer();
+        if (body == null) return transform.position + Vector3.up * 0.25f;
+        return ArtPoint(body, SnapWandTip, AttackCellPivot, AttackCellHeight, 64f);
+    }
+
+    // an art pixel (from its frame's top left, his unflipped art facing left) in the world, through the frame's pivot and
+    // pixels per unit, on whichever side he faces
+    private static Vector3 ArtPoint(SpriteRenderer body, Vector2 pixel, Vector2 pivot, float height, float ppu)
+    {
+        Vector3 local = new Vector3((pixel.x - pivot.x) / ppu, (height - pixel.y - pivot.y) / ppu, 0f);
         if (body.flipX) local.x = -local.x;
         return body.transform.TransformPoint(local);
     }
