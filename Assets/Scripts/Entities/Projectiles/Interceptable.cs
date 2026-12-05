@@ -11,23 +11,24 @@ public interface IInterceptable
     Vector3 DrawnPosition { get; }
     // its own sprite (not its shadow), outlined in his laser colour while he holds it (InterceptHighlight)
     SpriteRenderer Drawn { get; }
-    // still on its way to a plant, not caught and not landed yet, and at least MinProgress of the way from its shooter to
-    // its target (Tommy, 2026-12-04: the catch is at least halfway)
+    // still on its way to a plant, not caught and not landed yet, and within CatchDistance of where it is going (Tommy,
+    // 2026-12-04: at most 1 tile from its target; it was at least halfway)
     bool CanBeCaught { get; }
     void Catch(ReturnedShot shot);
 }
 
 public static class Interceptable
 {
-    public const float MinProgress = 0.5f;
+    public const float CatchDistance = 1f * Tile.CellSize;
     public static readonly List<IInterceptable> live = new List<IInterceptable>();
 }
 
 // a caught projectile on its way back (Tommy, 2026-12-04): it is the dandelion's now, its damage raised by his magic power
 // (each point +1%), with the projectile's own damage tags and its own effects, plus Counter. before his passive's level 5 it
 // isn't an attack, so Attack is taken off; at level 5 it is one (on hit effects, crits) and chains like his attack. it
-// waits where it was caught for Pause seconds, then flies back at the insect that shot it; if that one died, it keeps on
-// to the first insect it meets, or bursts where the shooter died
+// waits where it was caught for Pause seconds while he aims it (Tommy, 2026-12-04: he charges his wand), then flies back at
+// the insect that shot it, or if that one died meanwhile at his own target (AimAt). if the one it flies at dies on the
+// way, or he had no target, it keeps on to the first insect it meets, or bursts where it was headed
 public class ReturnedShot
 {
     private static readonly DamageTag[] SingleTags = { DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.Counter };
@@ -55,6 +56,20 @@ public class ReturnedShot
         _pauseLeft -= deltaTime;
         return true;
     }
+
+    // what it flies back at, decided once, as he lets it go: the insect that shot it if it's still alive, else the target he
+    // would attack now (Dandelion.ReturnTarget, his targeting choice in his range), else nothing
+    public Insect AimAt(Insect shooter)
+    {
+        if (_aimed) return _aim;
+        _aimed = true;
+        if (shooter != null && shooter.IsAlive) _aim = shooter;
+        else if (by != null && by.IsAlive) _aim = by.ReturnTarget();
+        return _aim;
+    }
+
+    private bool _aimed;
+    private Insect _aim;
 
     // one hit of it on an insect: its own damage, type and element. splash: the bomb's burst round the one it hit
     public void Hit(Insect insect, float damage, DamageType damageType, ElementalType elementalType, bool splash)

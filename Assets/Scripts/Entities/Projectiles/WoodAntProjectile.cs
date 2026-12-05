@@ -64,7 +64,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     public Vector3 GroundPosition => transform.position;
     public Vector3 DrawnPosition => visual != null ? visual.position : transform.position;
     public SpriteRenderer Drawn => visual != null ? visual.GetComponent<SpriteRenderer>() : null;
-    public bool CanBeCaught => flying && returned == null && elapsed >= travelTime * Interceptable.MinProgress;
+    public bool CanBeCaught => flying && returned == null && Vector2.Distance(transform.position, end) <= Interceptable.CatchDistance;
 
     public void Catch(ReturnedShot shot)
     {
@@ -107,12 +107,13 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
             target.ApplyEffect(new CorrosionEffect(target, corrosionDuration, 1, source, corrosionInitialShare, corrosionPerSecond, false));
     }
 
-    // back at its own speed, the blob easing to the ant's middle. once the ant is dead it flies on to where it died, hitting
-    // the first insect it meets, and bursts there if it meets none
+    // back at its own speed, the blob easing to the middle of the one it is sent at (the ant, or his own target if the ant
+    // died while he held it: ReturnedShot.AimAt). once that one is dead it flies on to where it was, hitting the first
+    // insect it meets, and bursts there if it meets none
     private void FlyBack()
     {
         if (returned.Waiting(Time.deltaTime)) return;
-        Insect shooter = source as Insect;
+        Insect shooter = returned.AimAt(source as Insect);
         bool alive = shooter != null && shooter.IsAlive;
         if (alive) shooterLastSeen = shooter.transform.position;
         Vector3 at = new Vector3(transform.position.x, transform.position.y, 0f);

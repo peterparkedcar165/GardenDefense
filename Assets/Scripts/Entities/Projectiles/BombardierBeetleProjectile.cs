@@ -29,6 +29,8 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
     private float flightElapsed;
     private ReturnedShot returned;
     private float speed;
+    // where the beetle was when the bomb was caught, for a way back with no one left to aim at
+    private Vector3 senderLastSeen;
     // reused copy of the insect list for the returned burst, so a kill mid loop is safe
     private readonly List<Insect> insectSnapshot = new List<Insect>();
 
@@ -64,11 +66,12 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
     public Vector3 GroundPosition => transform.position;
     public Vector3 DrawnPosition => visual != null ? visual.position : transform.position;
     public SpriteRenderer Drawn => visual != null ? visual.GetComponent<SpriteRenderer>() : null;
-    public bool CanBeCaught => flying && returned == null && flightElapsed >= travelDuration * Interceptable.MinProgress;
+    public bool CanBeCaught => flying && returned == null && Vector2.Distance(transform.position, targetPos) <= Interceptable.CatchDistance;
 
     public void Catch(ReturnedShot shot)
     {
         returned = shot;
+        senderLastSeen = source != null ? source.transform.position : transform.position;
         StopAllCoroutines();
         StartCoroutine(ReturnRoutine());
     }
@@ -121,14 +124,15 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
             plant.ApplyEffect(new ScorchEffect(plant, scorchDuration, 1, source, scorchDPS, scorchHealthPercent));
     }
 
-    // caught: it hangs a moment, then arcs back at the beetle from wherever it was, at its own speed, following the beetle as
-    // it walks. once the beetle is dead it flies on to where it died, bursting on the first insect it meets, or there
+    // caught: it hangs while he aims it, then arcs back at the beetle (or his own target if the beetle died meanwhile:
+    // ReturnedShot.AimAt) from wherever it was, at its own speed, following that one as it walks. once that one is dead it
+    // flies on to where it was, bursting on the first insect it meets, or there
     private IEnumerator ReturnRoutine()
     {
         while (returned.Waiting(Time.deltaTime)) yield return null;
 
-        Insect shooter = source as Insect;
-        Vector3 lastSeen = shooter != null ? shooter.transform.position : transform.position;
+        Insect shooter = returned.AimAt(source as Insect);
+        Vector3 lastSeen = shooter != null ? shooter.transform.position : senderLastSeen;
         float fromHeight = visual != null ? visual.localPosition.y : 0f;
         float covered = 0f;
         while (true)

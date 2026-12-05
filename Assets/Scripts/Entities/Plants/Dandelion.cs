@@ -6,7 +6,7 @@ using UnityEngine;
 // an instant beam of Wind Magic from his wand (Tommy: still projectile damage, and still a shooter, so it needs a clear line
 // to its target) that chains on to 1 + Attack level more insects within 2 tiles, each chain a beam too and 10% weaker,
 // added up (DandelionBeam is how it looks). his passive, Intercept, catches an insect's projectile in his attack range once
-// it's at least halfway to its target, whoever it's aimed at, and sends it back at its shooter as his own (Interceptable,
+// it's within 1 tile of its target, whoever it's aimed at, and sends it back at its shooter as his own (Interceptable,
 // ReturnedShot). his skill charges a cyclone that goes back along the path towards the entrance, carrying, pulling or
 // slowing the insects in it by weight (DandelionCyclone). numbers not set by Tommy are Claude's (proposal), on DandelionData
 public class Dandelion : Shooter
@@ -220,8 +220,8 @@ public class Dandelion : Shooter
 
     // intercept
 
-    // the first insect projectile in his attack range once it's ready, whoever it's aimed at, and only once it's at least
-    // halfway from its shooter to its target (Tommy; IInterceptable.CanBeCaught). a stun or any other hard crowd control keeps
+    // the first insect projectile in his attack range once it's ready, whoever it's aimed at, and only once it's at most 1
+    // tile from its target (Tommy, 2026-12-04; IInterceptable.CanBeCaught). a stun or any other hard crowd control keeps
     // him from catching (proposal)
     private void TickIntercept()
     {
@@ -259,6 +259,14 @@ public class Dandelion : Shooter
         DandelionHoldBeam.Play(this, shot, hold, GetMainRenderer());
         PlayCatchGlints(at);
         StatusIndicator.Spawn(at + Vector3.up * 0.2f, "Intercepted", WindTint);
+    }
+
+    // what a projectile he held flies back at when the insect that shot it died while he aimed it (Tommy, 2026-12-04): the
+    // target he would attack now, by his targeting choice in his range; null if there is none
+    public Insect ReturnTarget()
+    {
+        GameObject picked = FindTarget();
+        return picked != null ? picked.GetComponent<Insect>() : null;
     }
 
     // the laser's cyan, for an outline with no data
@@ -545,9 +553,9 @@ public class Dandelion : Shooter
         string boost = details
             ? $"<color=#FFB6C1><b>[+{InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color>"
             : $"<color=#FFB6C1><b>[+{InterceptBonus * 100f:F0}%]</b></color>";
-        return $"<b>Intercept:</b> every {Num($"{InterceptCooldown:0.##}s")}, when an insect's projectile is in his attack range and at least halfway to its target, whoever it's aimed at, he catches it and holds it with his wand for {Num($"{DData?.interceptPause ?? 1f:0.##}s")}, not attacking meanwhile, then sends it back at the insect that shot it, as his own. " +
+        return $"<b>Intercept:</b> every {Num($"{InterceptCooldown:0.##}s")}, when an insect's projectile is in his attack range and within {Num($"{Interceptable.CatchDistance / Tile.CellSize:0.##}")} tile of its target, whoever it's aimed at, he catches it and charges his wand for {Num($"{DData?.interceptPause ?? 1f:0.##}s")}, holding it and not attacking meanwhile, then sends it back at the insect that shot it, as his own; if that insect died meanwhile, he sends it at his own target instead. " +
                $"It deals its own damage {boost} and keeps its own damage type, element, tags and effects (a Wood Ant's spray puts Corrosion on it), and it is a <color=green><b>Counter</b></color> attack. " +
-               "If the shooter is dead, it flies on to the first insect it meets, or bursts where the shooter died.";
+               "If the one it is sent at dies on the way, or he has no target, it flies on to the first insect it meets, or bursts where it was headed.";
     }
 
     public override string GetPath2Description(bool details = false)
