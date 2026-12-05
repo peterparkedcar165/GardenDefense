@@ -369,19 +369,78 @@ public class Dandelion : Shooter
         if (!SkillReady || SkillTargetingManager.instance == null) return;
         SkillTargetingManager.instance.BeginTargeting(CycloneRadius, OnCycloneTargeted, transform.position, CycloneCastReach);
         _aimingCyclone = true;
+        _aimPaths = DandelionCyclone.Paths();
         ShowExternalRangeCircle(true);
     }
 
     private void UpdateCycloneAim()
     {
         if (!_aimingCyclone) return;
-        if (SkillTargetingManager.instance != null && SkillTargetingManager.instance.IsTargetingFor(this))
+        SkillTargetingManager targeting = SkillTargetingManager.instance;
+        if (targeting != null && targeting.IsTargetingFor(this))
         {
             ShowExternalRangeCircle(true);
+            DrawCycloneWay(targeting.CurrentAim);
             return;
         }
         _aimingCyclone = false;
+        HideCycloneWay();
         if (!IsSelected && !IsMouseOver) ShowExternalRangeCircle(false);
+    }
+
+    // while aiming, lines along the way the cyclone would go from the aimed spot (Tommy, 2026-12-04): to the nearest point
+    // of the path, then back along it, as far as it gets in its time (or to the entrance). drawn like the other skills' aim
+    // lines (SkillTargetingManager.LineSprite)
+    private const float AimWayWidth = 0.08f;
+    private static readonly Color AimWayColor = new Color(1f, 1f, 1f, 0.5f);
+    private List<List<Vector3>> _aimPaths;
+    private readonly List<SpriteRenderer> _aimWayLines = new List<SpriteRenderer>();
+
+    private void DrawCycloneWay(Vector3 at)
+    {
+        List<Vector3> way = DandelionCyclone.Trim(DandelionCyclone.WayFrom(at, _aimPaths), CycloneSpeed * skillDuration);
+        int used = 0;
+        for (int i = 0; i + 1 < way.Count; i++)
+        {
+            Vector3 a = way[i], b = way[i + 1];
+            float length = Vector2.Distance(a, b);
+            if (length < 0.001f) continue;
+            SpriteRenderer line = AimWayLine(used++);
+            line.transform.SetPositionAndRotation(new Vector3(a.x, a.y, 0f),
+                Quaternion.Euler(0f, 0f, Mathf.Atan2(b.y - a.y, b.x - a.x) * Mathf.Rad2Deg));
+            line.transform.localScale = new Vector3(length, AimWayWidth, 1f);
+            line.gameObject.SetActive(true);
+        }
+        for (int i = used; i < _aimWayLines.Count; i++)
+            if (_aimWayLines[i] != null) _aimWayLines[i].gameObject.SetActive(false);
+    }
+
+    private SpriteRenderer AimWayLine(int index)
+    {
+        while (_aimWayLines.Count <= index) _aimWayLines.Add(null);
+        if (_aimWayLines[index] != null) return _aimWayLines[index];
+        GameObject go = new GameObject("CycloneWayLine");
+        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = SkillTargetingManager.LineSprite;
+        sr.color = AimWayColor;
+        sr.sortingLayerName = "Indicators";
+        _aimWayLines[index] = sr;
+        return sr;
+    }
+
+    private void HideCycloneWay()
+    {
+        foreach (SpriteRenderer line in _aimWayLines)
+            if (line != null) line.gameObject.SetActive(false);
+        _aimPaths = null;
+    }
+
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        foreach (SpriteRenderer line in _aimWayLines)
+            if (line != null) Destroy(line.gameObject);
+        _aimWayLines.Clear();
     }
 
     private void OnCycloneTargeted(Vector3 at)
@@ -482,7 +541,7 @@ public class Dandelion : Shooter
         return $"Forms a cyclone where you choose, wholly inside his attack range, over {Num($"{CycloneChargeTime:0.##}s")}, not attacking meanwhile; it already takes insects in and hurts them as it forms. " +
                $"It then moves to the nearest point of the path if it isn't on it and goes back along the path towards the entrance at {Num($"{CycloneSpeed / Tile.CellSize:0.##}")} tiles per second for {Num($"{skillDuration:0.##}s")}, " +
                $"dealing {damage} {WindMagic} per second to the insects within {Num($"{CycloneRadius / Tile.CellSize:0.##}")} tiles of it. " +
-               $"Light insects and every flying insect are lifted and carried along inside it, unable to move or attack (flying ones are grounded), medium insects are pulled in and heavy ones only slowed; insects it pulls or slows are {Num($"{CycloneSlow * 100f:F0}%")} slower while inside. " +
+               $"Light insects and every flying insect are lifted and carried along inside it, unable to move or attack (flying ones are grounded), medium insects are pulled in, harder the nearer they are to its middle, and heavy ones only slowed; insects it pulls or slows are {Num($"{CycloneSlow * 100f:F0}%")} slower while inside. " +
                "When it ends, the insects it carried come down on the nearest tile they can stand on and walk on to the next waypoint of their path.";
     }
 

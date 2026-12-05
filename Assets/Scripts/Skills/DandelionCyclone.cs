@@ -47,11 +47,11 @@ public class DandelionCyclone : MonoBehaviour
     // the way back to an entrance from the nearest point of a path within reach of `from`: that point, then the path's
     // points back to where insects come in. null when no path comes within reach. where two entrances share the road, it
     // takes the one with the shorter way back (proposal)
-    public static List<Vector3> RouteBackFrom(Vector3 from, float reach)
+    public static List<Vector3> RouteBackFrom(Vector3 from, float reach, List<List<Vector3>> paths = null)
     {
         List<Vector3> best = null;
         float bestDistance = float.MaxValue, bestWayBack = float.MaxValue;
-        foreach (List<Vector3> path in Paths())
+        foreach (List<Vector3> path in paths ?? Paths())
         {
             for (int i = 0; i + 1 < path.Count; i++)
             {
@@ -72,8 +72,41 @@ public class DandelionCyclone : MonoBehaviour
         return best;
     }
 
+    // the whole way of a cyclone formed at `at`: that spot, then straight to the nearest point of a path (however far), then
+    // back along it to the entrance; the spot alone with no path on the map. paths: Paths(), if already made
+    public static List<Vector3> WayFrom(Vector3 at, List<List<Vector3>> paths = null)
+    {
+        List<Vector3> way = new List<Vector3> { Flat(at) };
+        List<Vector3> back = RouteBackFrom(at, float.PositiveInfinity, paths);
+        if (back != null) way.AddRange(back);
+        return way;
+    }
+
+    // the first `length` of a way, cut where it runs out (the stretch a cyclone covers in its time)
+    public static List<Vector3> Trim(List<Vector3> way, float length)
+    {
+        List<Vector3> cut = new List<Vector3>();
+        if (way == null || way.Count == 0) return cut;
+        cut.Add(way[0]);
+        for (int i = 0; i + 1 < way.Count && length > 0f; i++)
+        {
+            float stretch = Vector2.Distance(way[i], way[i + 1]);
+            if (stretch <= length)
+            {
+                cut.Add(way[i + 1]);
+                length -= stretch;
+            }
+            else
+            {
+                cut.Add(way[i] + (way[i + 1] - way[i]) / stretch * length);
+                length = 0f;
+            }
+        }
+        return cut;
+    }
+
     // every way in: an entrance, its lead in, then the shared path (SpawnManager); the shared path alone if there are none
-    private static List<List<Vector3>> Paths()
+    public static List<List<Vector3>> Paths()
     {
         List<List<Vector3>> paths = new List<List<Vector3>>();
         Transform[] main = PathManager.instance != null ? PathManager.instance.waypoints : null;
@@ -124,9 +157,7 @@ public class DandelionCyclone : MonoBehaviour
         GameObject made = new GameObject("Dandelion Cyclone");
         DandelionCyclone cyclone = made.AddComponent<DandelionCyclone>();
         cyclone.source = by;
-        cyclone.route = new List<Vector3> { Flat(at) };
-        List<Vector3> back = RouteBackFrom(at, float.PositiveInfinity);
-        if (back != null) cyclone.route.AddRange(back);
+        cyclone.route = WayFrom(at);
         cyclone.chargeTime = Mathf.Max(0.01f, chargeTime);
         cyclone.chargeLeft = cyclone.chargeTime;
         cyclone.travelLeft = travelTime;
@@ -277,15 +308,20 @@ public class DandelionCyclone : MonoBehaviour
 
     // pulled towards its middle along its own path, so the pull never drags it through anything: only when the middle is
     // behind it (it walks into the middle by itself otherwise)
+    // the further from its middle, the weaker the pull (Tommy, 2026-12-04): full at the middle, falling off in a straight
+    // line to nothing at its edge (proposal)
     private void Pull(Insect insect, Vector3 centre)
     {
         Vector3 at = insect.transform.position;
-        if (Vector2.Distance(at, centre) <= MinPullDistance) return;
+        float distance = Vector2.Distance(at, centre);
+        if (distance <= MinPullDistance) return;
         if (insect.Waypoints == null) return;
         Transform heading = insect.GetCurrentWaypoint();
         if (heading == null) return;
         if (Vector2.Dot(centre - at, heading.position - at) >= 0f) return;
-        insect.PullBackTowardPreviousWaypoint(pullSpeed);
+        float strength = 1f - Mathf.Clamp01(distance / Mathf.Max(0.01f, radius));
+        if (strength <= 0f) return;
+        insect.PullBackTowardPreviousWaypoint(pullSpeed * strength);
     }
 
     // its damage, Wind Magic. at max Skill level its Wind primer skips the insect's Wind internal cooldown and leaves it as

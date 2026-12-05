@@ -110,14 +110,7 @@ public class SkillTargetingManager : MonoBehaviour
 
         if (!isTargeting) return;
 
-        Vector3 mouseWorld = GetMouseWorldPosition();
-
-        if (clampAim)
-        {
-            Vector3 off = mouseWorld - clampCenter;
-            if (off.sqrMagnitude > clampRadius * clampRadius)
-                mouseWorld = clampCenter + off.normalized * clampRadius;
-        }
+        Vector3 mouseWorld = CurrentAim;
 
         if (indicatorInstance != null)
         {
@@ -279,6 +272,25 @@ public class SkillTargetingManager : MonoBehaviour
         cancelledThisFrame = false;
         cancelledPlantThisFrame = false;
     }
+
+    // where the aim is right now: the mouse, kept within the clamp if there is one
+    public Vector3 CurrentAim
+    {
+        get
+        {
+            Vector3 mouseWorld = GetMouseWorldPosition();
+            if (clampAim)
+            {
+                Vector3 off = mouseWorld - clampCenter;
+                if (off.sqrMagnitude > clampRadius * clampRadius)
+                    mouseWorld = clampCenter + off.normalized * clampRadius;
+            }
+            return mouseWorld;
+        }
+    }
+
+    // the plain white line the aim lines are drawn with (1 by 1, pivot on its left edge), for a skill's own preview lines
+    public static Sprite LineSprite => GetLineSprite();
 
     public Vector3 GetMouseWorldPosition()
     {
