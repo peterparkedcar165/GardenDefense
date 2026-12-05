@@ -1044,7 +1044,8 @@ async function boot() {
   $("codeToggle").addEventListener("change", () => currentPlantId && showPlant(currentPlantId, null, true));
   document.addEventListener("keydown", ev => { if (ev.key === "Escape") { $("drawer").hidden = true; setColorPanel(false); } });
   try {
-    const res = await fetch("descriptions.json");
+    // never a cached copy: the texts change with every refresh from the code
+    const res = await fetch("descriptions.json", { cache: "no-store" });
     DATA = await res.json();
   } catch (e) {
     $("content").innerHTML = '<p class="banner warn">The plant descriptions could not be loaded. Reload the page to try again.</p>';
