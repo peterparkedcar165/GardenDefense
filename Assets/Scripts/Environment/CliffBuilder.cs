@@ -120,9 +120,56 @@ public class CliffBuilder : MonoBehaviour
             p.x = Mathf.Clamp(p.x, _min.x, _max.x);
             p.y = Mathf.Clamp(p.y, _min.y, _max.y);
         }
+        if (_previewRaised != null && _previewRaised.TryGetValue(p, out bool previewed)) return previewed;
         foreach (Tilemap map in raisedMaps)
             if (map != null && map.HasTile(p)) return true;
         return false;
+    }
+
+    // the brush's hover preview in the editor (Tommy, 2026-12-05: see what a stroke changes before painting): the cliff
+    // pieces that would differ if these cells were raised (painted) or not (erased), as top and face changes, null where a
+    // piece would go. a cell's piece reads its 8 neighbours, so only the cells within 1 of a changed one are looked at
+    private Dictionary<Vector3Int, bool> _previewRaised;
+
+    public void PreviewChanges(IEnumerable<Vector3Int> cells, bool raised,
+        Dictionary<Vector3Int, TileBase> topChanges, Dictionary<Vector3Int, TileBase> faceChanges)
+    {
+        if (cliffSet == null || tops == null || faces == null || raisedMaps == null) return;
+        TileBase[] topTiles = cliffSet.topTiles ?? new TileBase[0];
+        TileBase[] faceTiles = cliffSet.faceTiles ?? new TileBase[0];
+        FindBounds();
+        BoundsInt area = Area();
+        _previewRaised = new Dictionary<Vector3Int, bool>();
+        try
+        {
+            foreach (Vector3Int c in cells) _previewRaised[c] = raised;
+            var look = new HashSet<Vector3Int>();
+            foreach (Vector3Int c in _previewRaised.Keys)
+                for (int dx = -1; dx <= 1; dx++)
+                    for (int dy = -1; dy <= 1; dy++)
+                    {
+                        Vector3Int p = new Vector3Int(c.x + dx, c.y + dy, 0);
+                        if (!_hasBounds || area.Contains(p)) look.Add(p);
+                    }
+            foreach (Vector3Int p in look)
+            {
+                int bits = Neighbours(p);
+                TileBase top = null, face = null;
+                if (Raised(p))
+                {
+                    int i = TopLut[bits];
+                    if (i >= 0 && i < topTiles.Length) top = topTiles[i];
+                }
+                else
+                {
+                    int i = FaceLut[bits];
+                    if (i >= 0 && i < faceTiles.Length) face = faceTiles[i];
+                }
+                if (tops.GetTile(p) != top) topChanges[p] = top;
+                if (faces.GetTile(p) != face) faceChanges[p] = face;
+            }
+        }
+        finally { _previewRaised = null; }
     }
 
     private int Neighbours(Vector3Int p)
