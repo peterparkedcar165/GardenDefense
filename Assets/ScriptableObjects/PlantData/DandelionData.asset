@@ -113,7 +113,7 @@ MonoBehaviour:
   path1AttackDamagePerLevel: 3
   path1AttackRangePerLevel: 0.1
   path1AttackSpeedPerLevel: 0.05
-  baseInterceptCooldown: 6
+  baseInterceptCooldown: 5
   interceptPause: 1
   interceptCatchDistance: 0.75
   interceptSlowShare: 0.54
@@ -134,8 +134,8 @@ MonoBehaviour:
   path2InterceptCooldownPerLevel: 0.5
   path2MagicPowerPerLevel: 10
   cycloneChargeTime: 1
-  cycloneSpeed: 0.6
-  cycloneRadius: 1.5
+  cycloneSpeed: 0.9
+  cycloneRadius: 1.75
   cycloneBaseDamage: 18
   cycloneMagicPowerPercent: 0.15
   cycloneTickInterval: 0.5
