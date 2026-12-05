@@ -124,7 +124,10 @@ public class Dandelion : Shooter
         GameObject picked = FindTarget();
         Insect insect = picked != null ? picked.GetComponent<Insect>() : null;
         if (insect == null || !insect.IsAlive) return;
-        DandelionBeam.Play(WandPoint(), insect.GetAimPoint(), GetMainRenderer(), DData?.beamSeedSprite);
+        Vector3 wand = WandPoint(), aim = insect.GetAimPoint();
+        DandelionBeam.Play(wand, aim, GetMainRenderer(), DData?.beamSeedSprite);
+        PlayBeamGlints(wand, DData?.wandGlints ?? 6, DData?.wandGlintSpread ?? 0.06f);
+        PlayBeamGlints(aim, DData?.targetGlints ?? 10, DData?.targetGlintSpread ?? 0.15f);
         insect.Damage(attackDamage, damageType, elementalType, this, true, HitTags);
         StartCoroutine(ChainRoutine(insect, attackDamage, damageType, elementalType, IsPath1Maxed ? ChainAttackTags : ChainTags));
     }
@@ -180,6 +183,7 @@ public class Dandelion : Shooter
             hit.Add(next);
             Vector3 nextAim = next.GetAimPoint();
             DandelionBeam.Play(aim, nextAim, GetMainRenderer(), DData?.beamSeedSprite);
+            PlayBeamGlints(nextAim, DData?.targetGlints ?? 10, DData?.targetGlintSpread ?? 0.15f);
             float share = Mathf.Max(0f, 1f - ChainFalloff * n);
             from = next;
             ground = next.transform.position;
@@ -249,49 +253,83 @@ public class Dandelion : Shooter
 
     private void PlayCatchGlints(Vector3 at)
     {
-        if (_glints == null && !BuildGlints()) return;
+        if (_glints == null)
+        {
+            if (_glintsTried) return;
+            _glintsTried = true;
+            DandelionData d = DData;
+            if (d == null) return;
+            _glints = MakeGlints("CatchGlints", d.pulseGlitterColorA, d.pulseGlitterColorB, d.pulseGlitterLifetime, d.pulseGlitterSize);
+            if (_glints == null) return;
+        }
         ParticleSystem.EmitParams burst = new ParticleSystem.EmitParams { position = at, applyShapeToPosition = true };
         _glints.Emit(burst, Mathf.Max(1, DData?.catchGlints ?? 18));
     }
 
-    private bool BuildGlints()
-    {
-        if (_glintsTried) return false;
-        _glintsTried = true;
-        DandelionData d = DData;
-        if (d == null) return false;
+    // glints in his beam's colours (Tommy, 2026-12-04): on his wand's point as a beam leaves it and on each insect a beam
+    // hits. each starts somewhere within the spread and drifts gently outwards (proposal)
+    private ParticleSystem _beamGlints;
+    private bool _beamGlintsTried;
+    private static readonly Vector2 BeamGlintSpeed = new Vector2(0.15f, 0.5f);
 
-        Material material = d.pulseGlitterMaterial;
+    private void PlayBeamGlints(Vector3 at, int count, float spread)
+    {
+        if (count <= 0) return;
+        if (_beamGlints == null)
+        {
+            if (_beamGlintsTried) return;
+            _beamGlintsTried = true;
+            DandelionData d = DData;
+            if (d == null) return;
+            _beamGlints = MakeGlints("BeamGlints", d.beamGlitterColorA, d.beamGlitterColorB, d.beamGlitterLifetime, d.beamGlitterSize);
+            if (_beamGlints == null) return;
+        }
+        ParticleSystem.EmitParams glint = new ParticleSystem.EmitParams { applyShapeToPosition = false };
+        for (int i = 0; i < count; i++)
+        {
+            Vector2 offset = Random.insideUnitCircle * spread;
+            Vector2 outwards = offset.sqrMagnitude > 0.000001f ? offset.normalized : Vector2.up;
+            glint.position = new Vector3(at.x + offset.x, at.y + offset.y, at.z);
+            glint.velocity = outwards * Random.Range(BeamGlintSpeed.x, BeamGlintSpeed.y);
+            _beamGlints.Emit(glint, 1);
+        }
+    }
+
+    // a glint system made in code, emitting only when told to (Emit): the catch's and the beam's
+    private ParticleSystem MakeGlints(string name, Color colorA, Color colorB, Vector2 lifetime, Vector2 size)
+    {
+        DandelionData d = DData;
+        Material material = d != null ? d.pulseGlitterMaterial : null;
         if (material == null)
         {
             MulchRegistry registry = MulchIcon.Registry;
             if (registry != null) material = registry.glitterMaterial;
         }
-        if (material == null) return false;
+        if (material == null) return null;
 
-        GameObject go = new GameObject("CatchGlints");
+        GameObject go = new GameObject(name);
         go.transform.SetParent(transform, false);
-        _glints = go.AddComponent<ParticleSystem>();
-        _glints.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        ParticleSystem glints = go.AddComponent<ParticleSystem>();
+        glints.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
 
-        // only catches make glints (Emit), the system's own emission is off
-        ParticleSystem.MainModule main = _glints.main;
+        // the system's own emission is off
+        ParticleSystem.MainModule main = glints.main;
         main.loop = true;
         main.playOnAwake = false;
         main.duration = 1f;
-        main.startLifetime = new ParticleSystem.MinMaxCurve(d.pulseGlitterLifetime.x, Mathf.Max(d.pulseGlitterLifetime.x, d.pulseGlitterLifetime.y));
+        main.startLifetime = new ParticleSystem.MinMaxCurve(lifetime.x, Mathf.Max(lifetime.x, lifetime.y));
         main.startSpeed = new ParticleSystem.MinMaxCurve(0.4f, 1f);
-        main.startSize = new ParticleSystem.MinMaxCurve(d.pulseGlitterSize.x, Mathf.Max(d.pulseGlitterSize.x, d.pulseGlitterSize.y));
-        main.startColor = new ParticleSystem.MinMaxGradient(d.pulseGlitterColorA, d.pulseGlitterColorB);
+        main.startSize = new ParticleSystem.MinMaxCurve(size.x, Mathf.Max(size.x, size.y));
+        main.startColor = new ParticleSystem.MinMaxGradient(colorA, colorB);
         main.gravityModifier = 0f;
         main.simulationSpace = ParticleSystemSimulationSpace.World;
         main.scalingMode = ParticleSystemScalingMode.Local;
         main.maxParticles = 128;
-        ParticleSystem.EmissionModule emission = _glints.emission;
+        ParticleSystem.EmissionModule emission = glints.emission;
         emission.enabled = false;
 
-        // thrown out of a small ring round the catch
-        ParticleSystem.ShapeModule shape = _glints.shape;
+        // a catch throws them out of a small ring round it
+        ParticleSystem.ShapeModule shape = glints.shape;
         shape.enabled = true;
         shape.shapeType = ParticleSystemShapeType.Circle;
         shape.radius = 0.15f;
@@ -299,7 +337,7 @@ public class Dandelion : Shooter
         shape.arc = 360f;
 
         // each glint appears quickly, then fades to nothing
-        ParticleSystem.ColorOverLifetimeModule color = _glints.colorOverLifetime;
+        ParticleSystem.ColorOverLifetimeModule color = glints.colorOverLifetime;
         color.enabled = true;
         Gradient fade = new Gradient();
         fade.SetKeys(
@@ -311,8 +349,8 @@ public class Dandelion : Shooter
         renderer.sharedMaterial = material;
         renderer.renderMode = ParticleSystemRenderMode.Billboard;
         renderer.sortingLayerName = "Non-Colliders_Air";
-        _glints.Play();
-        return true;
+        glints.Play();
+        return glints;
     }
 
     // cyclone

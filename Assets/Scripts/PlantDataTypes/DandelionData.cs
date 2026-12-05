@@ -64,4 +64,21 @@ public class DandelionData : PlantData
     public Vector2 pulseGlitterLifetime = new Vector2(0.5f, 0.9f);
     [Tooltip("world size of a glint, min and max")]
     public Vector2 pulseGlitterSize = new Vector2(0.07f, 0.12f);
+
+    [Header("Beam Glints")]
+    [Tooltip("glints on his wand's point as a beam leaves it and on each insect a beam hits (Tommy, 2026-12-04), in the beam's colours: each a colour between these two")]
+    public Color beamGlitterColorA = new Color32(0x6F, 0xCB, 0xD9, 0xFF);
+    public Color beamGlitterColorB = new Color32(0xDE, 0xFA, 0xFE, 0xFF);
+    [Tooltip("glints on his wand's point for each beam he shoots")]
+    public int wandGlints = 6;
+    [Tooltip("glints on each insect a beam hits, his target and each chain's")]
+    public int targetGlints = 10;
+    [Tooltip("how far from the wand's point a glint may start, world units")]
+    public float wandGlintSpread = 0.06f;
+    [Tooltip("how far from the insect's middle a glint may start, world units")]
+    public float targetGlintSpread = 0.15f;
+    [Tooltip("seconds a beam glint lasts, min and max")]
+    public Vector2 beamGlitterLifetime = new Vector2(0.35f, 0.6f);
+    [Tooltip("world size of a beam glint, min and max")]
+    public Vector2 beamGlitterSize = new Vector2(0.05f, 0.09f);
 }
