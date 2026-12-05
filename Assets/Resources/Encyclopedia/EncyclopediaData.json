@@ -5968,7 +5968,7 @@
    "name": "Market Day",
    "color": "#FFFFFF",
    "isNew": false,
-   "desc": "Increase plant cost by <b><color=#FF0000>15%</color></b>, but reduce upgrade cost by <b><color=#00FF00>15%</color></b>."
+   "desc": "Increase plant cost by <b><color=#FF0000>10%</color></b>, but reduce upgrade cost by <b><color=#00FF00>15%</color></b>."
   },
   {
    "id": "RootCellar",

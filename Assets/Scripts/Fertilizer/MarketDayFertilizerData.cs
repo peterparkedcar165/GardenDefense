@@ -9,7 +9,8 @@ public class MarketDayFertilizerData : FertilizerData
     [Tooltip("path upgrades cost this much less, e.g. 0.25 = 25% cheaper")]
     public float upgradeCostReduction = 0.15f;
     [Tooltip("placing a plant costs this much more, e.g. 0.25 = 25% more")]
-    public float placementCostIncrease = 0.15f;
+    // 10% (Tommy, 2026-12-05; it was 15%)
+    public float placementCostIncrease = 0.1f;
 
     public override FertilizerEffect CreateEffect() => new MarketDayFertilizerEffect(this);
 

@@ -23,4 +23,4 @@ MonoBehaviour:
     maxWave: 0
     orAlternatives: []
   upgradeCostReduction: 0.15
-  placementCostIncrease: 0.15
+  placementCostIncrease: 0.1
