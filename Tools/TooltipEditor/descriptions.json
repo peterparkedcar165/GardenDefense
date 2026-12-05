@@ -432,66 +432,6 @@
    ]
   },
   {
-   "id": "Cactus",
-   "name": "Cactus",
-   "file": "Assets/Scripts/Entities/Plants/Cactus.cs",
-   "element": "Poison",
-   "damageType": "Physical",
-   "role": "Tank",
-   "deprecated": false,
-   "nameTemplate": "{TitleName(\"green\")}",
-   "overview": "A hardy desert plant that slams everything around it and counters harder the more it's hit.",
-   "blockGetters": [],
-   "sections": [
-    {
-     "key": "attack",
-     "title": "Attack",
-     "method": "GetPath1Description",
-     "overview": "Slams all insects within range, dealing <color=purple><b>{attackDamage + armor * ArmorScalingPercent:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}. Each hit applies <color=green><b>1</b></color> <color=purple><b>Punctured</b></color> stack.",
-     "details": "Slams all insects within range, dealing <color=purple><b>[100% Attack Damage + {ArmorScalingPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}. Each hit applies <color=green><b>1</b></color> <color=purple><b>Punctured</b></color> stack.",
-     "upgrades": [
-      "Increase <color=#00CED1><b>Base Armor</b></color> by <color=#00CED1><b>{armorpl:F0}</b></color> per level. [<color=#00CED1><b>+{armorpl * effectivePath1Level:F0}</b></color>]",
-      "Increase <color=#00CED1><b>Armor</b></color> scaling by <color=green><b>{scalingpl * 100f:F0}%</b></color> per level. [<color=green><b>+{scalingpl * effectivePath1Level * 100f:F0}%</b></color>]"
-     ],
-     "maxBonus": "Increase base <color=#00CED1><b>Attack Range</b></color> by <color=green><b>25%</b></color>.",
-     "maxBonusDetails": null,
-     "extra": [],
-     "overviewFrom": "GetAttackDescription"
-    },
-    {
-     "key": "passive",
-     "title": "Passive",
-     "method": "GetPath2Description",
-     "overview": "<color=purple><b>[Punctured]</b></color>: Reduce <color=green><b>Attack Damage</b></color> by <color=red><b>1</b></color>, up to <color=red><b>10</b></color>.\\n\\nWhenever the {GetName()} is protected by a <color=#00CED1>Shield</color>, he taunts insects within his attack range.\\n\\nTaking <color=green>Melee</color> <color=#A0522D>Physical Damage</color> refunds <color=green><b>{CooldownRefundOnHit:F1}s</b></color> of his attack cooldown.\\n\\n{PlantData.RetainAggroLine()}",
-     "details": null,
-     "upgrades": [
-      "Increase <color=green><b>Base Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{hppl * effectivePath2Level:F0}</b></color>]",
-      "Increase Cooldown Refund by <color=green><b>{cdrpl:F2}s</b></color> per level. [<color=green><b>+{cdrpl * effectivePath2Level:F2}s</b></color>]"
-     ],
-     "maxBonus": "Attacks now apply <color=green><b>2</b></color> <color=purple><b>Punctured</b></color> stacks.",
-     "maxBonusDetails": null,
-     "extra": [],
-     "overviewFrom": "GetPassiveDescription"
-    },
-    {
-     "key": "skill",
-     "title": "Skill",
-     "method": "GetPath3Description",
-     "overview": "The {GetName()} enters a <color=green><b>Countering</b></color> stance for <color=green><b>{SkillDuration:F0}s</b></color>, and gains a <color=#00CED1><b>Shield</b></color> for <color=grey><b>{ShieldAmount:F0}</b></color> [<color=#FFB6C1><b>+{magicPower * ShieldMagicPowerScaling:F0}</b></color>] health. He gains <color=green><b>{CounteringStanceEffect.PhysicalResistanceBonus * 100f:F0}%</b></color> <color=#A0522D><b>Physical Resistance</b></color>. Taking <color=green>Melee Damage</color> while in this stance deals <color=green><b>{CounterReflectPercent * 100f:F0}%</b></color> of the attacker's own <color=green><b>Base Attack Damage</b></color>, plus <color=#00CED1><b>{CounterArmorScalingPercent * 100f:F0}%</b></color> of his own <color=#00CED1><b>Armor</b></color> [<color=#00CED1><b>+{armor * CounterArmorScalingPercent:F0}</b></color>], back to them.",
-     "details": null,
-     "upgrades": [
-      "Increase counter damage by <color=green><b>{reflectpl * 100f:F0}%</b></color> per level. [<color=green><b>+{reflectpl * effectivePath3Level * 100f:F0}%</b></color>]",
-      "Increase Shield by <color=grey><b>{shieldpl:F0}</b></color> per level. [<color=grey><b>+{shieldpl * effectivePath3Level:F0}</b></color>]",
-      "Increase duration by <color=green><b>{durpl:F0}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]"
-     ],
-     "maxBonus": "Increase total <color=#00CED1><b>Armor</b></color> by <color=green><b>25%</b></color> while the skill is active.",
-     "maxBonusDetails": null,
-     "extra": [],
-     "overviewFrom": "GetSkillDesription"
-    }
-   ]
-  },
-  {
    "id": "Calendula",
    "name": "Calendula",
    "file": "Assets/Scripts/Entities/Plants/Calendula.cs",
@@ -686,60 +626,58 @@
    "role": "Support",
    "deprecated": false,
    "nameTemplate": "{TitleName(\"#B2EBF2\")}",
-   "overview": "The {GetName()} rides the wind to support her allies, speeding up their skills and sweeping away anything in her path.",
+   "overview": "A skilled apprentice from the [INSERT SCHOOL NAME] Academy, the {GetName()}'s wand shoots beams that leap from insect to insect, catches projectiles and returns them to senders, and his summons a cyclone that carries insects back the way they came.",
    "blockGetters": [],
    "sections": [
     {
      "key": "attack",
      "title": "Attack",
      "method": "GetPath1Description",
-     "overview": "Fires a pollen seed at a target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.",
-     "details": "Fires a pollen seed at a target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}.",
+     "overview": "The {GetName()} casts a magical beam from his wand, dealing <color=#B2EBF2><b>{attackDamage:F0}</b></color> {WindMagic} to the first target hit.\\n\\nThe magical beam chains to up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color> radius. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.",
+     "details": "The {GetName()} casts a magical beam from his wand, dealing <color=#B2EBF2><b>[100% Attack Damage]</b></color> {WindMagic} to the first target hit.\\n\\nThe magical beam chains to up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color> radius. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.",
      "upgrades": [
-      "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]",
-      "Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rapl:F2}</b></color> per level. [<color=green><b>+{rapl * effectivePath1Level:F2}</b></color>]",
-      "Increase <color=#FFB6C1><b>Magic Power</b></color> by <color=green><b>{mppl:F0}</b></color> per level. [<color=green><b>+{mppl * effectivePath1Level:F0}</b></color>]"
+      "Increase number of chains by <color=green><b>{chainspl}</b></color> per level. [<color=green><b>+{chainspl * effectivePath1Level}</b></color>]",
+      "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:0.##}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:0.##}</b></color>]"
      ],
-     "maxBonus": "Increase the per-attack timer reduction by an additional <color=green><b>1</b></color> second, scaled by proc rate.",
+     "maxBonus": "Chain hits apply <color=#FF80C0><b>On-Hit</b></color> effects.",
      "maxBonusDetails": null,
      "extra": [],
-     "overviewFrom": "GetAttackDescription"
+     "overviewBuilder": "AttackText"
     },
     {
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "Every <color=green><b>{PassiveInterval:F0}</b></color> seconds, reduces the <color=green><b>Skill Cooldown</b></color> of allied plants within her attack radius by <color=green><b>{PassiveTickReduction:F2}</b></color> [<color=#FFB6C1><b>+{PassiveTickReductionMP:F2}</b></color>] seconds. Attacks reduce this timer by an additional <color=green><b>{AttackProcReduction:F2}</b></color> seconds <color=#FF80C0><b>On-Hit</b></color>.",
-     "details": "Every <color=green><b>[({DData?.basePassiveInterval ?? 16f:F0}) - ({intervalpl:F0}/Lvl.)]</b></color> seconds, reduces the <color=green><b>Skill Cooldown</b></color> of allied plants within her attack radius by <color=green><b>[({DData?.basePassiveTickReduction ?? 1f:F2}) + ({reductionpl:F2}/Lvl.)]</b></color> [<color=#FFB6C1><b>+{PassiveTickReductionMPScaling * 100f:F0}% Magic Power</b></color>] seconds. Attacks reduce this timer by an additional <color=green><b>[({(DData?.basePassiveProcChance ?? 0.5f):F2}) + ({chancepl:F2}/Lvl.)]</b></color> seconds <color=#FF80C0><b>On-Hit</b></color>.",
+     "overview": "<b>Intercept:</b> every <color=green><b>{InterceptCooldown:0.##}s</b></color>, when an insect's projectile is in his attack range and within <color=green><b>{CatchDistance / Tile.CellSize:0.##}</b></color> tile of its target, whoever it's aimed at, he catches it on his wand's laser, reels it in to a stop and throws it back over <color=green><b>{DData?.interceptPause ?? 1f:0.##}s</b></color>, not attacking meanwhile, at the insect that shot it, as his own; if that insect died meanwhile, he sends it at his own target instead. It deals its own damage <color=#FFB6C1><b>[+{InterceptBonus * 100f:F0}%]</b></color> and keeps its own damage type, element, tags and effects (a Wood Ant's spray puts Corrosion on it), and it is a <color=green><b>Counter</b></color> attack. If the one it is sent at dies on the way, or he has no target, it flies on to the first insect it meets, or bursts where it was headed.",
+     "details": "<b>Intercept:</b> every <color=green><b>{InterceptCooldown:0.##}s</b></color>, when an insect's projectile is in his attack range and within <color=green><b>{CatchDistance / Tile.CellSize:0.##}</b></color> tile of its target, whoever it's aimed at, he catches it on his wand's laser, reels it in to a stop and throws it back over <color=green><b>{DData?.interceptPause ?? 1f:0.##}s</b></color>, not attacking meanwhile, at the insect that shot it, as his own; if that insect died meanwhile, he sends it at his own target instead. It deals its own damage <color=#FFB6C1><b>[+{InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color> and keeps its own damage type, element, tags and effects (a Wood Ant's spray puts Corrosion on it), and it is a <color=green><b>Counter</b></color> attack. If the one it is sent at dies on the way, or he has no target, it flies on to the first insect it meets, or bursts where it was headed.",
      "upgrades": [
-      "Decrease the timer by <color=green><b>{intervalpl:F0}</b></color> second per level. [<color=green><b>-{intervalpl * effectivePath2Level:F0}</b></color>]",
-      "Increase the per-attack timer reduction rate by <color=green><b>{chancepl * 100f:F0}%</b></color> per level. [<color=green><b>+{chancepl * effectivePath2Level * 100f:F0}%</b></color>]",
-      "Increase the Skill Cooldown reduction by <color=green><b>{reductionpl:F2}</b></color> seconds per level. [<color=green><b>+{reductionpl * effectivePath2Level:F2}</b></color>]"
+      "Decrease the cooldown by <color=green><b>{cdpl:0.##}s</b></color> per level. [<color=green><b>-{cdpl * effectivePath2Level:0.##}s</b></color>]",
+      "Increase <color=#FFB6C1><b>Magic Power</b></color> by <color=green><b>{mppl:0.##}</b></color> per level. [<color=green><b>+{mppl * effectivePath2Level:0.##}</b></color>]"
      ],
-     "maxBonus": "Allied plants within her attack radius have <color=green><b>Skill Damage</b></color> increased by <color=green><b>{SkillDamageAuraBonus * 100f:F0}%</b></color>.",
+     "maxBonus": "The returned projectile counts as an <color=green><b>Attack</b></color>, triggering on hit effects, and chains like his wand bolt.",
      "maxBonusDetails": null,
      "extra": [],
-     "overviewFrom": "GetPassiveDescription"
+     "overviewBuilder": "PassiveText"
     },
     {
      "key": "skill",
      "title": "Skill",
      "method": "GetPath3Description",
-     "overview": "Fires a slow pollen seed with a <color=green><b>{GustHitboxSize:F2}</b></color> unit wide hitbox towards the targeted direction, reaching <color=green><b>{WindGustRange:F1}</b></color> units away. On impact, deals <color={PlantData.ElementalColor(elementalType)}><b>{WindGustDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} to insects and sweeps them along with the wind, <color=#E0E0E0>Displaced</color>, for <color=green><b>1</b></color> second. Allied plants touched by the wind (not herself) gain <color=#B2EBF2><b>Pollen Haste</b></color>, increasing <color=green><b>Skill Charge Rate</b></color> by <color=green><b>{HasteBonus * 100f:F0}%</b></color> for <color=green><b>{HasteDuration:F0}</b></color> seconds. Hits each target once.",
-     "details": "Fires a slow pollen seed with a <color=green><b>[({baseBeam:F2}) + ({beampl:F2}/Lvl.)]</b></color> unit wide hitbox towards the targeted direction, reaching <color=green><b>[({baseRange:F1}) + ({rangepl:F1}/Lvl.)]</b></color> units away. On impact, deals <color={PlantData.ElementalColor(elementalType)}><b>[({baseDmg:F0}) + ({dmgpl:F0}/Lvl.)]</b></color> + <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * 100f:F0}% Magic Power</b></color>] {PlantData.DamageTypeLabel(damageType)} to insects and sweeps them along with the wind, <color=#E0E0E0>Displaced</color>, for <color=green><b>1</b></color> second. Allied plants touched by the wind (not herself) gain <color=#B2EBF2><b>Pollen Haste</b></color>, increasing <color=green><b>Skill Charge Rate</b></color> by <color=green><b>[({baseHaste * 100f:F0}%) + ({hastepl * 100f:F0}%/Lvl.)]</b></color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds. Hits each target once.",
+     "overview": "Forms a cyclone where you choose, wholly inside his attack range, over <color=green><b>{CycloneChargeTime:0.##}s</b></color>, not attacking meanwhile; it already takes insects in and hurts them as it forms. It then moves to the nearest point of the path if it isn't on it and goes back along the path towards the entrance at <color=green><b>{CycloneSpeed / Tile.CellSize:0.##}</b></color> tiles per second for <color=green><b>{skillDuration:0.##}s</b></color>, dealing <color=#B2EBF2><b>{CycloneDamagePerSecond:F0}</b></color> {WindMagic} per second to the insects within <color=green><b>{CycloneRadius / Tile.CellSize:0.##}</b></color> tiles of it. Light insects and every flying insect are lifted and carried along inside it, unable to move or attack (flying ones are grounded), medium insects are pulled in, harder the nearer they are to its middle, and heavy ones only slowed; insects it pulls or slows are <color=green><b>{CycloneSlow * 100f:F0}%</b></color> slower while inside. When it ends, the insects it carried come down on the nearest tile they can stand on and walk on to the next waypoint of their path.",
+     "details": "Forms a cyclone where you choose, wholly inside his attack range, over <color=green><b>{CycloneChargeTime:0.##}s</b></color>, not attacking meanwhile; it already takes insects in and hurts them as it forms. It then moves to the nearest point of the path if it isn't on it and goes back along the path towards the entrance at <color=green><b>{CycloneSpeed / Tile.CellSize:0.##}</b></color> tiles per second for <color=green><b>{skillDuration:0.##}s</b></color>, dealing <color=#B2EBF2><b>[{CycloneAdPercent * 100f:F0}% Attack Damage]</b></color> <color=#FFB6C1><b>[+{CycloneMpPercent * 100f:F0}% Magic Power]</b></color> {WindMagic} per second to the insects within <color=green><b>{CycloneRadius / Tile.CellSize:0.##}</b></color> tiles of it. Light insects and every flying insect are lifted and carried along inside it, unable to move or attack (flying ones are grounded), medium insects are pulled in, harder the nearer they are to its middle, and heavy ones only slowed; insects it pulls or slows are <color=green><b>{CycloneSlow * 100f:F0}%</b></color> slower while inside. When it ends, the insects it carried come down on the nearest tile they can stand on and walk on to the next waypoint of their path.",
      "upgrades": [
-      "Increase damage by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath3Level:F0}</b></color>]",
-      "Increase hitbox size by <color=green><b>{beampl:F2}</b></color> per level. [<color=green><b>+{beampl * effectivePath3Level:F2}</b></color>]",
-      "Increase travel range by <color=green><b>{rangepl:F1}</b></color> per level. [<color=green><b>+{rangepl * effectivePath3Level:F1}</b></color>]",
-      "Increase Pollen Haste's Skill Charge Rate bonus by <color=green><b>{hastepl * 100f:F0}%</b></color> per level. [<color=green><b>+{hastepl * effectivePath3Level * 100f:F0}%</b></color>]",
-      "Increase <color=green><b>Skill Duration</b></color> by <color=green><b>{durpl:F0}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]"
+      "Increase <color=green><b>Skill Duration</b></color> by <color=green><b>{durpl:0.##}s</b></color> per level. [<color=green><b>+{durpl * effectivePath3Level:0.##}s</b></color>]",
+      "Increase the damage by <color=green><b>{dmgpl * 100f:F0}%</b></color> <color=green><b>Attack Damage</b></color> per second per level. [<color=green><b>+{dmgpl * effectivePath3Level * 100f:F0}%</b></color>]"
      ],
-     "maxBonus": "The wind keeps insects trapped for <color=green><b>{Path3MaxTrapExtraDuration:F0}</b></color> extra seconds. Allied plants hit are refunded <color=green><b>{Path3MaxCooldownRefundPercent * 100f:F0}%</b></color> of their total Skill Cooldown.",
+     "maxBonus": "The cyclone's Wind primer ignores the insect's Wind internal cooldown.",
      "maxBonusDetails": null,
      "extra": [],
-     "overviewFrom": "GetSkillDesription"
+     "overviewBuilder": "SkillText"
     }
-   ]
+   ],
+   "props": {
+    "WindMagic": "<color=#B2EBF2>Wind</color> {PlantData.DamageTypeLabel(damageType)}"
+   }
   },
   {
    "id": "GhostFungus",
@@ -994,7 +932,7 @@
    "name": "Holly",
    "file": "Assets/Scripts/Entities/Plants/Holly.cs",
    "element": "Ice",
-   "damageType": "Physical",
+   "damageType": "Magic",
    "role": "Support",
    "deprecated": false,
    "nameTemplate": "{TitleName(\"#00FFFF\")}",
@@ -1489,6 +1427,69 @@
    }
   },
   {
+   "id": "Saguaro",
+   "name": "Saguaro",
+   "file": "Assets/Scripts/Entities/Plants/Saguaro.cs",
+   "element": "Poison",
+   "damageType": "Physical",
+   "role": "Tank",
+   "deprecated": false,
+   "nameTemplate": "{TitleName(\"green\")}",
+   "overview": "A big honcho with a club. He takes the hits meant for his neighbours and bats insects out of the garden.",
+   "blockGetters": [],
+   "sections": [
+    {
+     "key": "attack",
+     "title": "Attack",
+     "method": "GetPath1Description",
+     "overview": "Swings his club at every insect on his target's side within his attack range, dealing <color=purple><b>{SwingDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#FFD700><b>Stunning</b></color> them for <color=green><b>{SwingStun:0.##}s</b></color>.",
+     "details": "Swings his club at every insect on his target's side within his attack range, dealing <color=purple><b>[100% Attack Damage + {ArmorScalingPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#FFD700><b>Stunning</b></color> them for <color=green><b>{SwingStun:0.##}s</b></color>.",
+     "upgrades": [
+      "Increase <color=#00CED1><b>Base Armor</b></color> by <color=#00CED1><b>{armorpl:F0}</b></color> per level. [<color=#00CED1><b>+{armorpl * effectivePath1Level:F0}</b></color>]",
+      "Increase <color=#00CED1><b>Armor</b></color> scaling by <color=green><b>{scalingpl * 100f:F0}%</b></color> per level. [<color=green><b>+{scalingpl * effectivePath1Level * 100f:F0}%</b></color>]"
+     ],
+     "maxBonus": "Attacks deal an extra <color=#00CED1><b>{MaxArmorHitPercent * 100f:F0}%</b></color> of his <color=#00CED1><b>Armor</b></color> as {PlantData.DamageTypeLabel(DamageType.Physical)} on hit, and <color=green><b>{MaxShieldPercent * 100f:F0}%</b></color> of the damage his attacks deal becomes a <color=#00CED1><b>Shield</b></color> on himself, up to <color=green><b>{MaxShieldCapPercent * 100f:F0}%</b></color> of his <color=green><b>Max Health</b></color>.",
+     "maxBonusDetails": null,
+     "extra": [],
+     "overviewFrom": "GetAttackDescription"
+    },
+    {
+     "key": "passive",
+     "title": "Passive",
+     "method": "GetPath2Description",
+     "overview": "Every <color=green><b>{TauntInterval:0.##}s</b></color>, while above <color=green><b>{TauntMinHealth * 100f:F0}%</b></color> health, he <color=green><b>Taunts</b></color> insects within his attack range for <color=green><b>{TauntDuration:0.##}s</b></color>.\\n\\n{PlantData.DamageTypeLabel(DamageType.Physical)} dealt to plants next to him is given to him: the plant's <color=#00CED1><b>Armor</b></color> reduces it first, then he takes what's left as {PlantData.DamageTypeLabel(IsPath2Maxed ? DamageType.Physical : DamageType.True)}.\\n\\nTaking {PlantData.DamageTypeLabel(DamageType.Physical)} cuts <color=green><b>{CooldownCutOnHit:0.##}s</b></color> off his attack cooldown and hits the attacker back for <color=purple><b>{RetaliationDamage:F0}</b></color> <color=purple>Poison</color> {PlantData.DamageTypeLabel(damageType)}.\\n\\n{PlantData.RetainAggroLine()}",
+     "details": "Every <color=green><b>{TauntInterval:0.##}s</b></color>, while above <color=green><b>{TauntMinHealth * 100f:F0}%</b></color> health, he <color=green><b>Taunts</b></color> insects within his attack range for <color=green><b>{TauntDuration:0.##}s</b></color>.\\n\\n{PlantData.DamageTypeLabel(DamageType.Physical)} dealt to plants next to him is given to him: the plant's <color=#00CED1><b>Armor</b></color> reduces it first, then he takes what's left as {PlantData.DamageTypeLabel(IsPath2Maxed ? DamageType.Physical : DamageType.True)}.\\n\\nTaking {PlantData.DamageTypeLabel(DamageType.Physical)} cuts <color=green><b>{CooldownCutOnHit:0.##}s</b></color> off his attack cooldown and hits the attacker back for <color=purple><b>[{RetaliationArmorPercent * 100f:F0}% Armor]</b></color> <color=purple>Poison</color> {PlantData.DamageTypeLabel(damageType)}.\\n\\n{PlantData.RetainAggroLine()}",
+     "upgrades": [
+      "Increase <color=green><b>Base Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{hppl * effectivePath2Level:F0}</b></color>]",
+      "Increase the hit back's <color=#00CED1><b>Armor</b></color> scaling by <color=green><b>{retpl * 100f:F0}%</b></color> per level. [<color=green><b>+{retpl * effectivePath2Level * 100f:F0}%</b></color>]"
+     ],
+     "maxBonus": "The damage he takes for his neighbours becomes {PlantData.DamageTypeLabel(DamageType.Physical)}, reduced by his own <color=#00CED1><b>Armor</b></color> too.",
+     "maxBonusDetails": null,
+     "extra": [],
+     "overviewBuilder": "PassiveText"
+    },
+    {
+     "key": "skill",
+     "title": "Skill",
+     "method": "GetPath3Description",
+     "overview": "Targets a line within his attack range. He slams the ground, dealing <color=purple><b>{SlamDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it for <color=green><b>{KnockUpAirTime:0.##}s</b></color>, then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them while airborne for <color=purple><b>{BatDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them up again and <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the direction of the swing, like a batted ball. Flying insects are hit but not knocked away. He can't attack until the swing is done.",
+     "details": "Targets a line within his attack range. He slams the ground, dealing <color=purple><b>[{SlamAdPercent * 100f:F0}% Attack Damage + {SlamArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it for <color=green><b>{KnockUpAirTime:0.##}s</b></color>, then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them while airborne for <color=purple><b>[{BatAdPercent * 100f:F0}% Attack Damage + {BatArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them up again and <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the direction of the swing, like a batted ball. Flying insects are hit but not knocked away. He can't attack until the swing is done.",
+     "upgrades": [
+      "Increase both hits' damage by <color=green><b>{dmgpl * 100f:F0}%</b></color> <color=green><b>Attack Damage</b></color> per level. [<color=green><b>+{dmgpl * effectivePath3Level * 100f:F0}%</b></color>]",
+      "Increase the knockback by <color=green><b>{kbpl:0.##}</b></color> tiles per level. [<color=green><b>+{kbpl * effectivePath3Level:0.##}</b></color>]"
+     ],
+     "maxBonus": "The slam and the swing both count as <color=green><b>Attacks</b></color>, triggering on hit effects.",
+     "maxBonusDetails": null,
+     "extra": [],
+     "overviewFrom": "GetSkillDesription"
+    }
+   ],
+   "props": {
+    "PlantData.DamageTypeLabel(DamageType.Physical)": "<color=#A0522D><b>Physical Damage</b></color>",
+    "PlantData.DamageTypeLabel(IsPath2Maxed ? DamageType.Physical : DamageType.True)": "<color=white><b>True Damage</b></color> (<color=#A0522D><b>Physical Damage</b></color> at passive level 5)"
+   }
+  },
+  {
    "id": "Snowdrop",
    "name": "Snowdrop",
    "file": "Assets/Scripts/Entities/Plants/Snowdrop.cs",
@@ -1859,31 +1860,31 @@
    "group": "Elements",
    "value": "orange",
    "name": "Fire",
-   "uses": 89
+   "uses": 86
   },
   {
    "group": "Elements",
    "value": "#4FC3F7",
    "name": "Water",
-   "uses": 44
+   "uses": 49
   },
   {
    "group": "Elements",
    "value": "green",
    "name": "Grass",
-   "uses": 1124
+   "uses": 1121
   },
   {
    "group": "Elements",
    "value": "#B2EBF2",
    "name": "Wind",
-   "uses": 20
+   "uses": 22
   },
   {
    "group": "Elements",
    "value": "purple",
    "name": "Poison",
-   "uses": 23
+   "uses": 27
   },
   {
    "group": "Elements",
@@ -1895,13 +1896,13 @@
    "group": "Damage types",
    "value": "#A0522D",
    "name": "Physical",
-   "uses": 10
+   "uses": 8
   },
   {
    "group": "Damage types",
    "value": "#FFB6C1",
    "name": "Magic",
-   "uses": 82
+   "uses": 81
   },
   {
    "group": "Damage types",
@@ -1911,21 +1912,21 @@
   },
   {
    "group": "Used in plant tooltips",
+   "value": "#FFD700",
+   "name": "Critical Chance",
+   "uses": 48
+  },
+  {
+   "group": "Used in plant tooltips",
    "value": "#00CED1",
    "name": "Armor",
    "uses": 46
   },
   {
    "group": "Used in plant tooltips",
-   "value": "#FFD700",
-   "name": "Critical Chance",
-   "uses": 38
-  },
-  {
-   "group": "Used in plant tooltips",
    "value": "red",
    "name": "Max Health",
-   "uses": 32
+   "uses": 30
   },
   {
    "group": "Used in plant tooltips",
@@ -1943,19 +1944,19 @@
    "group": "Used in plant tooltips",
    "value": "#FF80C0",
    "name": "On-Hit",
-   "uses": 12
-  },
-  {
-   "group": "Used in plant tooltips",
-   "value": "#E0E0E0",
-   "name": "Wind Erosion",
-   "uses": 10
+   "uses": 11
   },
   {
    "group": "Used in plant tooltips",
    "value": "#FF69B4",
    "name": "Magic Armor",
    "uses": 10
+  },
+  {
+   "group": "Used in plant tooltips",
+   "value": "#E0E0E0",
+   "name": "Wind Erosion",
+   "uses": 8
   },
   {
    "group": "Used in plant tooltips",
@@ -1989,12 +1990,6 @@
   },
   {
    "group": "Used in plant tooltips",
-   "value": "grey",
-   "name": "Shielded",
-   "uses": 3
-  },
-  {
-   "group": "Used in plant tooltips",
    "value": "#9370DB",
    "name": "Magic Resist",
    "uses": 2
@@ -2025,12 +2020,6 @@
   },
   {
    "group": "Used in plant tooltips",
-   "value": "#6495ED",
-   "name": "Coordinated Damage",
-   "uses": 1
-  },
-  {
-   "group": "Used in plant tooltips",
    "value": "#B0E0E6",
    "name": "Ghost Shroomlet",
    "uses": 1
@@ -2048,10 +2037,22 @@
    "uses": 1
   },
   {
+   "group": "Used in plant tooltips",
+   "value": "#6495ED",
+   "name": "Coordinated Damage",
+   "uses": 1
+  },
+  {
    "group": "Used elsewhere in the game",
    "value": "#888888",
    "name": "Shielded",
    "uses": 17
+  },
+  {
+   "group": "Used elsewhere in the game",
+   "value": "grey",
+   "name": "Shielded",
+   "uses": 15
   },
   {
    "group": "Used elsewhere in the game",
@@ -2121,14 +2122,8 @@
   },
   {
    "group": "Used elsewhere in the game",
-   "value": " + col + ",
-   "name": "\" + value + \"",
-   "uses": 2
-  },
-  {
-   "group": "Used elsewhere in the game",
-   "value": "#B22222",
-   "name": "Corrosion",
+   "value": "#A020F0",
+   "name": "Poison",
    "uses": 2
   },
   {
@@ -2193,54 +2188,6 @@
   },
   {
    "group": "Used elsewhere in the game",
-   "value": " + StatHex[m.Groups[1].Value] + ",
-   "name": "\" + m.Groups[1].Value + \"",
-   "uses": 1
-  },
-  {
-   "group": "Used elsewhere in the game",
-   "value": " + effect.color + ",
-   "name": "\" + effect.name + \"",
-   "uses": 1
-  },
-  {
-   "group": "Used elsewhere in the game",
-   "value": " + Txt(e.element) + ",
-   "name": "\" + e.skillName + \"",
-   "uses": 1
-  },
-  {
-   "group": "Used elsewhere in the game",
-   "value": " + Txt(r.element) + ",
-   "name": "",
-   "uses": 1
-  },
-  {
-   "group": "Used elsewhere in the game",
-   "value": " + (r.value",
-   "name": "",
-   "uses": 1
-  },
-  {
-   "group": "Used elsewhere in the game",
-   "value": " + Txt(e.a) + ",
-   "name": "",
-   "uses": 1
-  },
-  {
-   "group": "Used elsewhere in the game",
-   "value": " + Txt(e.b) + ",
-   "name": "",
-   "uses": 1
-  },
-  {
-   "group": "Used elsewhere in the game",
-   "value": " + tagColor + ",
-   "name": "\" + tag.name + \"",
-   "uses": 1
-  },
-  {
-   "group": "Used elsewhere in the game",
    "value": "#FF8C00",
    "name": "Taunt",
    "uses": 1
@@ -2249,12 +2196,6 @@
    "group": "Used elsewhere in the game",
    "value": "#99FF1A",
    "name": "Regenerative Glow",
-   "uses": 1
-  },
-  {
-   "group": "Used elsewhere in the game",
-   "value": "#A020F0",
-   "name": "Poison",
    "uses": 1
   },
   {
@@ -2298,6 +2239,12 @@
    "value": "#3399FF",
    "name": "Waterlily",
    "uses": 1
+  },
+  {
+   "group": "Used elsewhere in the game",
+   "value": "#B22222",
+   "name": "Corrosion",
+   "uses": 2
   }
  ]
 }

@@ -101,6 +101,8 @@ def apply_edit(code, e, section_info):
         if kind != 'expr': raise SystemExit('GetDescription is a block')
         a, b = strip_span(code, a, b)
         return replace(code, a, b, fmt_multiline(text, line_indent(code, a)))
+    if part in ('overview', 'details') and section_info.get('overviewBuilder'):
+        raise SystemExit(sec + ' text is written by ' + section_info['overviewBuilder'] + '(details), place it by hand: ' + e['plant'])
     getter = section_info.get('overviewFrom') if part == 'overview' else None
     if getter:
         kind, a, b = method_span(code, getter)

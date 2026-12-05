@@ -149,6 +149,132 @@ def statements(block):
         i += 1
     return [re.sub(r'^(\s*//[^\n]*\n)+', '', s).strip() for s in out if s.strip()]
 
+
+# ---------------------------------------------------------------- text helpers inside one plant script
+def private_method(code, name, param):
+    """a non override 'string Name(<param>)' method's body: ('expr', text) or ('block', text)"""
+    m = re.search(r'string\s+' + name + r'\s*\(\s*' + param + r'\s*\)\s*(=>|\{)', code)
+    if not m: return None
+    i = m.end()
+    if m.group(1) == '=>':
+        depth, j = 0, i
+        while True:
+            c = code[j]
+            if is_str_start(code, j): j = skip_string(code, j); continue
+            if c in '({[': depth += 1
+            elif c in ')}]': depth -= 1
+            elif c == ';' and depth == 0: break
+            j += 1
+        return ('expr', code[i:j].strip())
+    depth, j = 1, i
+    while depth:
+        c = code[j]
+        if is_str_start(code, j): j = skip_string(code, j); continue
+        if c == '{': depth += 1
+        elif c == '}': depth -= 1
+        j += 1
+    return ('block', code[i:j - 1])
+
+class TextRenderer:
+    """turns a string expression into one template the way the game shows it: color helpers like
+    Num("x") and Wind($"{a}") are written out as their tags (with the string constants they use as
+    their value), and text builders like AttackText(details) as their text. inside a builder its
+    locals are written out too, and 'details ? A : B' picks A when details is true, else B. outside
+    builders locals and ternaries stay holes, as apply.py writes those pieces back as they are"""
+    def __init__(self, code):
+        self.code = code
+        self.consts = dict(re.findall(r'const\s+string\s+(\w+)\s*=\s*"([^"\\]*)"\s*;', code))
+        self.helpers = {}
+        for m in re.finditer(r'string\s+(\w+)\s*\(\s*string\s+(\w+)\s*\)\s*=>\s*', code):
+            j = m.end()
+            if not is_str_start(code, j): continue
+            end = skip_string(code, j)
+            if code[end:].lstrip()[:1] != ';': continue
+            body = literal_content(code[j:end])
+            for k, v in self.consts.items(): body = body.replace('{' + k + '}', v)
+            self.helpers[m.group(1)] = (m.group(2), body)
+        self.builders = {}
+        for m in re.finditer(r'string\s+(\w+)\s*\(\s*bool\s+details\s*\)\s*(=>|\{)', self.code):
+            src = private_method(code, m.group(1), r'bool\s+details')
+            if src[0] == 'expr':
+                self.builders[m.group(1)] = (src[1], {})
+                continue
+            locals_, ret = {}, None
+            for st in statements(src[1]):
+                lm = re.match(r'(?:string|var)\s+(\w+)\s*=\s*(.*)$', st, re.S)
+                if lm: locals_[lm.group(1)] = lm.group(2).strip(); continue
+                if st.startswith('return '): ret = st[len('return '):]
+            if ret is not None: self.builders[m.group(1)] = (ret, locals_)
+        # private texts with no arguments, like DetailedSkill()
+        self.plain = {}
+        for m in re.finditer(r'(?<!override )string\s+(\w+)\s*\(\s*\)\s*=>', code):
+            src = private_method(code, m.group(1), '')
+            if src and src[0] == 'expr': self.plain[m.group(1)] = src[1]
+
+    @staticmethod
+    def unwrap(expr):
+        expr = expr.strip()
+        while expr.startswith('(') and expr.endswith(')') and skip_hole(expr.replace('(', '{', 1), 0) == len(expr):
+            expr = expr[1:-1].strip()
+        return expr
+
+    def call(self, expr):
+        """'Name(args)' as one call -> (name, args text) else None"""
+        m = re.match(r'(\w+)\s*\(', expr)
+        if not m: return None
+        k = m.end() - 1
+        if skip_hole(expr[:k] + '{' + expr[k + 1:], k) != len(expr): return None
+        return m.group(1), expr[k + 1:-1]
+
+    def as_text(self, expr, details, locals_, deep):
+        """a template if expr is something this can write out, else None"""
+        expr = self.unwrap(expr)
+        if deep:
+            tern = split_ternary(expr)
+            if tern and tern[0] == 'details':
+                return self.render(tern[1] if details else tern[2], details, locals_, deep)
+            if expr in locals_:
+                return self.render(locals_[expr], details, locals_, deep)
+        c = self.call(expr)
+        if c and c[0] in self.helpers and c[1].strip():
+            param, body = self.helpers[c[0]]
+            inner = self.render(c[1], details, locals_, deep)
+            return self.holes(body, details, {}, deep, {param: inner})
+        if c and c[0] in self.builders and c[1].strip() in ('details', 'true', 'false'):
+            d = details if c[1].strip() == 'details' else c[1].strip() == 'true'
+            ret, loc = self.builders[c[0]]
+            return self.render(ret, d, loc, True)
+        return None
+
+    def holes(self, template, details, locals_, deep=False, params=None):
+        """writes out the holes of a template that as_text can"""
+        out, i = [], 0
+        while i < len(template):
+            if template.startswith('{{', i): out.append('{{'); i += 2; continue
+            if template[i] == '{':
+                end = skip_hole(template, i)
+                inner = template[i + 1:end - 1]
+                if params and inner.strip() in params: out.append(params[inner.strip()])
+                else:
+                    t = self.as_text(inner, details, locals_, deep)
+                    out.append(t if t is not None else template[i:end])
+                i = end; continue
+            out.append(template[i]); i += 1
+        return ''.join(out)
+
+    def render(self, expr, details=False, locals_=None, deep=False):
+        locals_ = locals_ or {}
+        t = self.as_text(expr, details, locals_, deep)
+        if t is not None: return t
+        out = []
+        for op in top_level_split(self.unwrap(expr), '+'):
+            lit = literal_content(op)
+            if lit is not None: out.append(self.holes(lit, details, locals_, deep))
+            else:
+                t = self.as_text(op, details, locals_, deep)
+                out.append(t if t is not None else '{' + op + '}')
+        return ''.join(out)
+
 # ---------------------------------------------------------------- plant data (element, damage type)
 ELEMENTS = ['Fire', 'Water', 'Grass', 'Wind', 'Poison', 'Ice', 'Neutral']
 DAMAGE = ['Physical', 'Magic', 'True', 'Environmental']
@@ -184,17 +310,20 @@ for path in sorted(glob.glob(os.path.join(PLANTS, '*.cs'))):
     cls = os.path.basename(path)[:-3]
     code = open(path, encoding='utf-8-sig').read()
     if not re.search(r'override\s+string\s+GetPath1Description', code): continue
+    R = TextRenderer(code)
     getters = {}
     block_getters = set()
     for name in ('GetName', 'GetDescription', 'GetAttackDescription', 'GetPassiveDescription', 'GetSkillDesription'):
         src = method_source(code, name)
         if src and src[0] == 'expr':
-            try: getters[name] = to_template(src[1])
+            try:
+                getters[name] = R.render(src[1])
+                for k, v in R.consts.items(): getters[name] = getters[name].replace('TitleName(' + k + ')', 'TitleName("' + v + '")')
             except Exception as e: problems.append((cls, name, str(e)))
         elif src:
             rets = [st[len('return '):] for st in statements(src[1]) if st.startswith('return ')]
             if len(rets) == 1:
-                getters[name] = to_template(rets[0]); block_getters.add(name)
+                getters[name] = R.render(rets[0]); block_getters.add(name)
             else:
                 problems.append((cls, name, 'block bodied with %d returns' % len(rets)))
     sections = []
@@ -219,10 +348,12 @@ for path in sorted(glob.glob(os.path.join(PLANTS, '*.cs'))):
             call = re.fullmatch(r'(\w+)\(\)', expr.strip())
             if call and call.group(1) in getters:
                 return getters[call.group(1)], None
+            if call and call.group(1) in R.plain:
+                return R.render(R.plain[call.group(1)]), None
             if re.fullmatch(r'\w+', expr.strip()) and expr.strip() in locals_:
                 return resolve(locals_[expr.strip()])
-            t = to_template(expr)
-            return t, None
+            ov, de = R.render(expr, False, locals_), R.render(expr, True, locals_)
+            return ov, (de if de != ov else None)
         if 'desc' in locals_:
             sec['overview'], sec['details'] = resolve(locals_['desc'])
             om = re.fullmatch(r'details\s*\?.*:\s*(\w+)\(\)\s*', locals_['desc'], re.S)
@@ -234,9 +365,20 @@ for path in sorted(glob.glob(os.path.join(PLANTS, '*.cs'))):
         if sec['overview'] is None:
             head = literal_content(ops[0]) or ''
             hm = re.search(r'\{(\w+)\(\)\}', head)
+            bm = re.search(r'\{(\w+)\(details\)\}', head)
+            lm = re.match(r'[^{]*\{(\w+)\}', head)
             if hm and hm.group(1) in getters:
                 sec['overview'] = getters[hm.group(1)]
                 sec['overviewFrom'] = hm.group(1)
+            elif lm and lm.group(1) in locals_:
+                sec['overview'], sec['details'] = resolve(locals_[lm.group(1)])
+                om = re.fullmatch(r'details\s*\?.*:\s*(\w+)\(\)\s*', locals_[lm.group(1)], re.S)
+                if om and om.group(1) in getters: sec['overviewFrom'] = om.group(1)
+                if sec['details'] == sec['overview']: sec['details'] = None
+            elif bm and bm.group(1) in R.builders:
+                # a text builder like AttackText(details): the overview is its false text, details its true one
+                sec['overview'], sec['details'] = resolve(bm.group(1) + '(details)')
+                sec['overviewBuilder'] = bm.group(1)
         for op in ops[1:]:
             lit = literal_content(op)
             if op.startswith('ShiftHint('): continue
@@ -251,7 +393,7 @@ for path in sorted(glob.glob(os.path.join(PLANTS, '*.cs'))):
                 continue
             if lit is not None:
                 body = lit[:-4] if lit.endswith('\\n\\n') else lit
-                sec['upgrades'].append(body)
+                sec['upgrades'].append(R.holes(body, False, locals_))
             else:
                 sec['extra'].append('{' + op + '}')
         sections.append(sec)
@@ -282,6 +424,7 @@ FIXED = [
 def color_uses(text, counts, casing, context):
     for m in re.finditer(r'<color=([^>{]+)>(.*?)</color>', text, re.S):
         raw = m.group(1).strip().strip('"')
+        if re.search(r'[\s+"]', raw): continue  # a color built in code ("<color=" + X + ">"), not a value
         key = raw.lower()
         counts[key] += 1
         casing[key][raw] += 1

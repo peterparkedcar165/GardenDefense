@@ -579,10 +579,11 @@ public class Dandelion : Shooter
     {
         int chainspl = DData?.path1ChainsPerLevel ?? 1;
         float adpl = DData?.path1AttackDamagePerLevel ?? 4f;
+        // the first upgrade line and the max bonus are Tommy's (2026-12-04, the tooltip editor)
         return $"Attack:\n\n{AttackText(details)}\n\n{UpgradesBreak}" +
-               $"Increase the chains by {Num($"{chainspl}")} per level. [{Num($"+{chainspl * effectivePath1Level}")}]\n\n" +
+               $"Increase number of chains by {Num($"{chainspl}")} per level. [{Num($"+{chainspl * effectivePath1Level}")}]\n\n" +
                $"Increase {Num("Base Attack Damage")} by {Num($"{adpl:0.##}")} per level. [{Num($"+{adpl * effectivePath1Level:0.##}")}]\n\n" +
-               $"{Level5Section(path1Level, $"Chained hits count as {Num("Attacks")}, triggering on hit effects.")}\n\n" +
+               $"{Level5Section(path1Level, "Chain hits apply <color=#FF80C0><b>On-Hit</b></color> effects.")}\n\n" +
                $"Level: [{Num($"{path1Level}/{pathLevelCap}")}] {Num($"(+{effectivePath1Level - path1Level})")}\n\n" +
                ShiftHint(details);
     }
