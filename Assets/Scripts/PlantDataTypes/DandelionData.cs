@@ -28,7 +28,7 @@ public class DandelionData : PlantData
     public float baseInterceptCooldown = 6f;
     // how long he holds a caught projectile before it flies back. this and the numbers below are Tommy's from the Intercept
     // Motion page (2026-12-04, his fourth save: hold 1, catch 0.75 tiles, slow 0.54, turn 0.37, lowest 0.32, brake 1.2, throw
-    // shape 1.85, throw x2, pull 1, circle 0), read into InterceptMotion at each catch
+    // shape 1.85, throw x2 (x3 since his 2026-12-05 save), pull 1, circle 0), read into InterceptMotion at each catch
     public float interceptPause = 1f;
     // tiles from where it is going within which a projectile can be caught (Tommy, 2026-12-04: 1)
     public float interceptCatchDistance = 0.75f;
@@ -44,7 +44,7 @@ public class DandelionData : PlantData
     // how the throw speeds up: 1 evenly, above 1 slow at first then a late whip, below 1 quick at first
     public float interceptThrowShape = 1.85f;
     // the throw's speed and its flight back, times its own speed
-    public float interceptThrowSpeed = 2f;
+    public float interceptThrowSpeed = 3f;
     // 0 it carries straight on, 1 it curves round towards him by the time it stops, as if pulled in
     public float interceptPullToward = 1f;
     // how much it circles round him (Tommy, 2026-12-04: "a bar for how much the projectile circles around the dandelion"):
@@ -53,13 +53,13 @@ public class DandelionData : PlantData
     // the projectile follows his wand's point through his intercept animation, a little behind it (Tommy, 2026-12-05:
     // "follow the wand's tip's movement, but while being a little bit delayed"); off uses the carry on and turn round above
     public bool interceptFollowWand = true;
-    // how far behind the wand it trails: the smoothing time of its chase, in seconds (Tommy, 2026-12-05, the Intercept Motion page: 0.52)
-    public float interceptFollowLag = 0.52f;
+    // how far behind the wand it trails: the smoothing time of its chase, in seconds (Tommy, 2026-12-05, the Intercept Motion page: 0.6)
+    public float interceptFollowLag = 0.6f;
     // 0 it's reeled in to the wand's point and follows it there; 1 it stays out where it was caught and copies the wand's
-    // movement there; between, partway (proposal: 0)
-    public float interceptFollowDistance = 0f;
-    // how big the copied movement is against the wand's own (1 the same)
-    public float interceptFollowSize = 1f;
+    // movement there; between, partway (Tommy, 2026-12-05, the Intercept Motion page: 0.2)
+    public float interceptFollowDistance = 0.2f;
+    // how big the copied movement is against the wand's own, 1 the same (Tommy, 2026-12-05, the Intercept Motion page: 2.85)
+    public float interceptFollowSize = 2.85f;
     // the outline round a projectile he holds: his laser's colour (Tommy, 2026-12-04), its cyan
     public Color interceptHighlightColor = new Color32(0x2F, 0xEF, 0xDF, 0xFF);
     // the returned damage rises by this much per point of magic power (Tommy: 1%, so 100 magic power doubles it)

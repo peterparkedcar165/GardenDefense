@@ -121,13 +121,13 @@ MonoBehaviour:
   interceptLowestSpeed: 0.32
   interceptBrakeShape: 1.2
   interceptThrowShape: 1.85
-  interceptThrowSpeed: 2
+  interceptThrowSpeed: 3
   interceptPullToward: 1
   interceptCircle: 0
   interceptFollowWand: 1
-  interceptFollowLag: 0.52
-  interceptFollowDistance: 0
-  interceptFollowSize: 1
+  interceptFollowLag: 0.6
+  interceptFollowDistance: 0.2
+  interceptFollowSize: 2.85
   interceptHighlightColor: {r: 0.18431373, g: 0.9372549, b: 0.8745098, a: 1}
   interceptMagicPowerScaling: 0.01
   path2ChainsPerLevel: 1
