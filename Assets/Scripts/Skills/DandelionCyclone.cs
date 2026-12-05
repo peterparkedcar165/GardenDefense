@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// the dandelion's cyclone (Tommy, 2026-12-04, his apprentice wizard kit). he charges it at his position; it then goes back
-// along the path, towards the entrance, at a constant speed (the worker ant's), for its time. insects in it take Wind Magic
-// damage (which puts his Wind primer on them, as any Wind hit does) and are taken by weight: light ones and every flyer are
-// carried along inside it, medium ones pulled in, heavy ones only slowed (InsectData.weight, elites heavy). when it ends,
-// the ones it carried come down on a valid tile by the saguaro's rule and walk back onto their path (InsectLanding).
+// the dandelion's cyclone (Tommy, 2026-12-04, his apprentice wizard kit). it forms where the player cast it while he charges
+// it, already sweeping insects up and hurting them (Tommy); then, off the path, it goes straight to the nearest point of a
+// path, and back along the path from there, towards the entrance, at a constant speed (the worker ant's), for its time.
+// insects in it take Wind Magic damage (which puts his Wind primer on them, as any Wind hit does) and are taken by weight:
+// light ones and every flyer are carried along inside it (airborne, an immobilize: flyers grounded), medium ones pulled
+// in, heavy ones only slowed (InsectData.weight, elites heavy). when it ends, the ones it carried come down on a valid
+// tile by the saguaro's rule and walk on to the next waypoint of their path (InsectLanding).
 // numbers not set by Tommy are Claude's (proposal): the charge, the radius, the damage, the pull and the slow
 public class DandelionCyclone : MonoBehaviour
 {
@@ -114,13 +116,17 @@ public class DandelionCyclone : MonoBehaviour
         return a + (Vector3)(ab * t);
     }
 
-    public static DandelionCyclone Create(Dandelion by, List<Vector3> route, float chargeTime, float travelTime, float speed,
+    // a cyclone forming at `at`: its way is from there to the nearest point of a path (however far), then back along it;
+    // with no path on the map it stays where it formed
+    public static DandelionCyclone Create(Dandelion by, Vector3 at, float chargeTime, float travelTime, float speed,
         float radius, float tickInterval, float slowness, float pullSpeed, bool primerWithoutCooldown)
     {
         GameObject made = new GameObject("Dandelion Cyclone");
         DandelionCyclone cyclone = made.AddComponent<DandelionCyclone>();
         cyclone.source = by;
-        cyclone.route = route;
+        cyclone.route = new List<Vector3> { Flat(at) };
+        List<Vector3> back = RouteBackFrom(at, float.PositiveInfinity);
+        if (back != null) cyclone.route.AddRange(back);
         cyclone.chargeTime = Mathf.Max(0.01f, chargeTime);
         cyclone.chargeLeft = cyclone.chargeTime;
         cyclone.travelLeft = travelTime;
@@ -130,7 +136,7 @@ public class DandelionCyclone : MonoBehaviour
         cyclone.slowness = slowness;
         cyclone.pullSpeed = pullSpeed;
         cyclone.primerWithoutCooldown = primerWithoutCooldown;
-        cyclone.chargeFrom = Flat(by.transform.position);
+        cyclone.chargeFrom = Flat(at);
         made.transform.position = cyclone.chargeFrom;
         cyclone.BuildFunnel(by.data as DandelionData);
         return cyclone;
@@ -146,13 +152,14 @@ public class DandelionCyclone : MonoBehaviour
             return;
         }
 
-        // charging: it grows at his position and slides onto the path
+        // forming: it grows where it was cast, already taking insects in and hurting them (Tommy, 2026-12-04)
         if (chargeLeft > 0f)
         {
             chargeLeft -= Time.deltaTime;
             float t = 1f - Mathf.Clamp01(chargeLeft / chargeTime);
-            transform.position = Vector3.Lerp(chargeFrom, route[0], t);
+            transform.position = chargeFrom;
             transform.localScale = Vector3.one * Mathf.Lerp(0.3f, 1f, t);
+            Sweep();
             return;
         }
 

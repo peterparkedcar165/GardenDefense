@@ -12,6 +12,8 @@ public class SkillTargetingManager : MonoBehaviour
     private bool cancelledThisFrame = false;
     public bool IsTargeting => isTargeting;
     public bool WasCancelledThisFrame => cancelledThisFrame;
+    // aiming one of this owner's skills right now (the one whose confirm is its method)
+    public bool IsTargetingFor(object owner) => isTargeting && onConfirm != null && ReferenceEquals(onConfirm.Target, owner);
     private Action<Vector3> onConfirm;
     private GameObject indicatorInstance;
 

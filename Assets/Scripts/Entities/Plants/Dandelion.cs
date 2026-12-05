@@ -96,6 +96,7 @@ public class Dandelion : Shooter
         base.Update();
         TickIntercept();
         UpdateOvergrowth();
+        UpdateCycloneAim();
     }
 
     // Overgrowth (plant growth node): flat 1%/second self-regen while unlocked
@@ -356,18 +357,40 @@ public class Dandelion : Shooter
 
     // cyclone
 
+    // the player picks where it forms, shown as a circle its size (Tommy, 2026-12-04: a cast targeting skill), inside his
+    // attack range: the circle's edge stops at his range's edge (Tommy), so its middle is at most his range less its
+    // radius from him. his range shows while the player aims. it forms there while he channels, already sweeping insects
+    // up, then goes to the nearest point of the path if it isn't on it and back along the path from there (DandelionCyclone)
+    private bool _aimingCyclone;
+    private float CycloneCastReach => Mathf.Max(0f, attackRange - CycloneRadius);
+
     public override void ActivateSkill()
     {
-        List<Vector3> route = DandelionCyclone.RouteBackFrom(transform.position, attackRange);
-        if (route == null)
+        if (!SkillReady || SkillTargetingManager.instance == null) return;
+        SkillTargetingManager.instance.BeginTargeting(CycloneRadius, OnCycloneTargeted, transform.position, CycloneCastReach);
+        _aimingCyclone = true;
+        ShowExternalRangeCircle(true);
+    }
+
+    private void UpdateCycloneAim()
+    {
+        if (!_aimingCyclone) return;
+        if (SkillTargetingManager.instance != null && SkillTargetingManager.instance.IsTargetingFor(this))
         {
-            StatusIndicator.Spawn(transform.position + Vector3.up * 0.5f, "No path in range", WindTint);
+            ShowExternalRangeCircle(true);
             return;
         }
+        _aimingCyclone = false;
+        if (!IsSelected && !IsMouseOver) ShowExternalRangeCircle(false);
+    }
+
+    private void OnCycloneTargeted(Vector3 at)
+    {
+        if (!IsAlive || !SkillReady) return;
         skillCooldownTimer = skillCooldown;
         float charge = CycloneChargeTime;
         ApplyEffect(new ChannelingEffect(this, charge, 1, this));
-        DandelionCyclone.Create(this, route, charge, skillDuration, CycloneSpeed, CycloneRadius,
+        DandelionCyclone.Create(this, at, charge, skillDuration, CycloneSpeed, CycloneRadius,
             DData?.cycloneTickInterval ?? 0.5f, CycloneSlow, DData?.cyclonePullSpeed ?? 0.8f, IsPath3Maxed);
     }
 
@@ -456,10 +479,11 @@ public class Dandelion : Shooter
         string damage = details
             ? Wind($"[{CycloneAdPercent * 100f:F0}% Attack Damage]") + $" <color=#FFB6C1><b>[+{CycloneMpPercent * 100f:F0}% Magic Power]</b></color>"
             : Wind($"{CycloneDamagePerSecond:F0}");
-        return $"Charges a cyclone at his position for {Num($"{CycloneChargeTime:0.##}s")}, not attacking meanwhile. It then goes back along the path towards the entrance at {Num($"{CycloneSpeed / Tile.CellSize:0.##}")} tiles per second for {Num($"{skillDuration:0.##}s")}, " +
+        return $"Forms a cyclone where you choose, wholly inside his attack range, over {Num($"{CycloneChargeTime:0.##}s")}, not attacking meanwhile; it already takes insects in and hurts them as it forms. " +
+               $"It then moves to the nearest point of the path if it isn't on it and goes back along the path towards the entrance at {Num($"{CycloneSpeed / Tile.CellSize:0.##}")} tiles per second for {Num($"{skillDuration:0.##}s")}, " +
                $"dealing {damage} {WindMagic} per second to the insects within {Num($"{CycloneRadius / Tile.CellSize:0.##}")} tiles of it. " +
                $"Light insects and every flying insect are lifted and carried along inside it, unable to move or attack (flying ones are grounded), medium insects are pulled in and heavy ones only slowed; insects it pulls or slows are {Num($"{CycloneSlow * 100f:F0}%")} slower while inside. " +
-               "When it ends, the insects it carried come down on the nearest tile they can stand on and walk on to the next waypoint of their path. A path must be within his attack range.";
+               "When it ends, the insects it carried come down on the nearest tile they can stand on and walk on to the next waypoint of their path.";
     }
 
     public override string GetPath3Description(bool details = false)
