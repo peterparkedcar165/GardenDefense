@@ -11,6 +11,9 @@ public class DandelionHoldBeam : MonoBehaviour
     private const float FadeTime = 0.15f;
     // the frames are 24 px tall at 64 px a unit
     private const float BeamHeight = 24f / 64f;
+    // drawn at half its thickness across, its length as before (Tommy, 2026-12-05, like his attack beam); a tiled sprite
+    // drawn shorter would be cut, so it's the renderer that is squashed
+    private const float Thickness = 0.5f;
     private const string Layer = "Non-Colliders_Air";
 
     private static Sprite[] _frames;
@@ -53,6 +56,7 @@ public class DandelionHoldBeam : MonoBehaviour
         GameObject drawn = new GameObject("Beam");
         drawn.layer = LayerMask.NameToLayer("Ignore Raycast");
         drawn.transform.SetParent(go.transform, false);
+        drawn.transform.localScale = new Vector3(1f, Thickness, 1f);
         SpriteRenderer sr = drawn.AddComponent<SpriteRenderer>();
         if (look != null)
         {
