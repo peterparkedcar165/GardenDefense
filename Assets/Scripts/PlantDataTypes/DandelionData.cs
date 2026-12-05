@@ -44,6 +44,9 @@ public class DandelionData : PlantData
     public float interceptThrowSpeed = 1.8f;
     // 0 it carries straight on, 1 it curves round towards him by the time it stops, as if pulled in
     public float interceptPullToward = 1f;
+    // how much it circles round him (Tommy, 2026-12-04: "a bar for how much the projectile circles around the dandelion"):
+    // 0 it carries straight on, 1 its carrying on is steered fully into going round him, at its own speed
+    public float interceptCircle = 0f;
     // the outline round a projectile he holds: his laser's colour (Tommy, 2026-12-04), its cyan
     public Color interceptHighlightColor = new Color32(0x2F, 0xEF, 0xDF, 0xFF);
     // the returned damage rises by this much per point of magic power (Tommy: 1%, so 100 magic power doubles it)

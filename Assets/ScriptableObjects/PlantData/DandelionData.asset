@@ -110,6 +110,7 @@ MonoBehaviour:
   interceptThrowShape: 0.2
   interceptThrowSpeed: 1.8
   interceptPullToward: 1
+  interceptCircle: 0
   interceptHighlightColor: {r: 0.18431373, g: 0.9372549, b: 0.8745098, a: 1}
   interceptMagicPowerScaling: 0.01
   path2InterceptCooldownPerLevel: 0.5

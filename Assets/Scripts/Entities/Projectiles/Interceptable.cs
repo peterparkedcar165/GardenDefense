@@ -114,7 +114,7 @@ public class ReturnedShot
 // the numbers of a catch and its throw, from his DandelionData (the Intercept Motion page edits them)
 public struct InterceptMotion
 {
-    public float hold, slowShare, stillShare, lowestSpeed, brakeShape, throwShape, throwSpeed, pullToward;
+    public float hold, slowShare, stillShare, lowestSpeed, brakeShape, throwShape, throwSpeed, pullToward, circle;
 
     public static InterceptMotion From(DandelionData d) => new InterceptMotion
     {
@@ -126,6 +126,7 @@ public struct InterceptMotion
         throwShape = Mathf.Max(0.1f, d != null ? d.interceptThrowShape : 1f),
         throwSpeed = Mathf.Max(0.1f, d != null ? d.interceptThrowSpeed : 1f),
         pullToward = Mathf.Clamp01(d != null ? d.interceptPullToward : 0f),
+        circle = Mathf.Clamp01(d != null ? d.interceptCircle : 0f),
     };
 }
 
@@ -137,7 +138,9 @@ public struct InterceptMotion
 // 0) or keeps moving at its lowest speed, turning round in a curve on his side until it faces the one it goes back to,
 // then speeds up towards that one (the shooter, or his own target if the shooter died: the same pick ReturnedShot.AimAt
 // makes as it's let go; v = low + (throw - low) x p^throw shape), reaching the throw speed as he lets it go, so the throw
-// carries straight on. its height stays where it was caught. drawn over every plant and insect
+// carries straight on. circle (Tommy: "how much the projectile circles around the dandelion") steers its carrying on round
+// him instead of straight: its way leans from where it was going to across the line to him, the way it was already
+// passing him, by circle (eased in over the first quarter of the slowing), at its own speed, so it swings round him. its height stays where it was caught. drawn over every plant and insect
 // meanwhile (the air layer his beams use, above his hold beam); Release puts it back on its own layer
 public class InterceptPull
 {
@@ -156,6 +159,8 @@ public class InterceptPull
     private float _age, _heading;
     // which way it turns round at its lowest speed: +1 to its left, -1 to its right, 0 not chosen yet
     private float _turn;
+    // which way it swings round him with circle above 0: +1 round to its left, -1 to its right, 0 not chosen yet
+    private float _swing;
     private bool _released;
 
     // root: the projectile's ground position; velocity: how it was moving over the ground when caught; speed: its own
@@ -209,6 +214,13 @@ public class InterceptPull
             Vector2 toHim = (Vector2)(_centre - _root.position);
             if (_m.pullToward > 0f && toHim.sqrMagnitude > 0.0001f)
                 way = Vector2.Lerp(way, toHim.normalized, _m.pullToward * p).normalized;
+            if (_m.circle > 0f && toHim.sqrMagnitude > 0.0001f)
+            {
+                // across the line to him, the way it was already passing him
+                if (_swing == 0f) _swing = toHim.x * _caughtVelocity.y - toHim.y * _caughtVelocity.x <= 0f ? 1f : -1f;
+                Vector2 round = _swing > 0f ? new Vector2(toHim.y, -toHim.x) : new Vector2(-toHim.y, toHim.x);
+                way = Vector2.Lerp(way, round.normalized, _m.circle * Mathf.Min(1f, p / 0.25f)).normalized;
+            }
             velocity = way * speed;
             if (way.sqrMagnitude > 0.0001f) _heading = Mathf.Atan2(way.y, way.x);
         }
