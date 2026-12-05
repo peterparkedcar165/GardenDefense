@@ -49,29 +49,14 @@ public class WaterZone : MonoBehaviour
         // reaches the water of a highground beside it lives
         Tile underFeet = Tile.At(insect.transform.position);
         if (Level(WaterTile) != Level(underFeet)) return;
-        // and only where its shadow touches the water (Tommy, 2026-12-05: the Snail since it's 1.25x drowned when its body
-        // reached the water tile above its path; "check for if their shadows touch the water"). with no shadow showing, only
-        // the water its feet are in
-        Rect? shadow = insect.ShadowRect;
-        if (shadow.HasValue) { if (!shadow.Value.Overlaps(ZoneRect)) return; }
-        else if (underFeet != null && WaterTile != null && underFeet != WaterTile) return;
+        // and only when the middle of its shadow is in this water tile (Tommy, 2026-12-05: the Snail since it's 1.25x drowned
+        // when its body reached the water tile above its path; "if at least the water tile touches the middle point of the
+        // shadow"). with no shadow showing, its feet
+        if (WaterTile != null && Tile.At(insect.ShadowMiddle) != WaterTile) return;
         // an insect drawn bigger than 96 map pixels (the Queen Ant) wades through it (Tommy, 2026-12-02); the Snail still drowns (Insect.TooBigToDrown)
         if (insect.TooBigToDrown) return;
 
         insect.Kill(insect.lastSource);
-    }
-
-    // the water this zone covers on the ground, as a rect (its trigger box), compared flat so depth never matters
-    private BoxCollider2D zoneBox;
-    private Rect ZoneRect
-    {
-        get
-        {
-            if (zoneBox == null) zoneBox = GetComponent<BoxCollider2D>();
-            if (zoneBox == null) return new Rect(transform.position.x - 0.25f, transform.position.y - 0.25f, 0.5f, 0.5f);
-            Bounds b = zoneBox.bounds;
-            return new Rect(b.min.x, b.min.y, b.size.x, b.size.y);
-        }
     }
 
     // the water tile this zone covers

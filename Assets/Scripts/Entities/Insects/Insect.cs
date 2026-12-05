@@ -373,15 +373,14 @@ public abstract class Insect : Entity, IAttackable
     private Transform _shadow;
     private Renderer _shadowRenderer;
 
-    // where its shadow lies on the ground, as a rect (x, y, width, height), or null while it shows none: water drowns it
-    // where its shadow touches (Tommy, 2026-12-05: "check for if their shadows touch the water"; WaterZone)
-    public Rect? ShadowRect
+    // the middle of its shadow on the ground (its feet when it shows none): water drowns it when the middle of its shadow is
+    // in a water tile (Tommy, 2026-12-05; WaterZone)
+    public Vector3 ShadowMiddle
     {
         get
         {
-            if (_shadowRenderer == null || !_shadowRenderer.enabled || !_shadowRenderer.gameObject.activeInHierarchy) return null;
-            Bounds b = _shadowRenderer.bounds;
-            return new Rect(b.min.x, b.min.y, b.size.x, b.size.y);
+            if (_shadowRenderer == null || !_shadowRenderer.enabled || !_shadowRenderer.gameObject.activeInHierarchy) return transform.position;
+            return _shadowRenderer.bounds.center;
         }
     }
     // every waypoint is aimed at its own random point within this many units of its centre, on each axis, picked once
