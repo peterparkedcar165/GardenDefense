@@ -633,8 +633,9 @@
      "overview": "The {GetName()} casts a magical beam from his wand, dealing <color=#B2EBF2><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} to the first target hit.",
      "details": "The {GetName()} casts a magical beam from his wand, dealing <color=#B2EBF2><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} to the first target hit.",
      "upgrades": [
-      "Increase number of chains by <color=green><b>{chainspl}</b></color> per level. [<color=green><b>+{chainspl * effectivePath1Level}</b></color>]",
-      "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:0.##}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:0.##}</b></color>]"
+      "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:0.##}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:0.##}</b></color>]",
+      "Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:0.##}</b></color> per level. [<color=green><b>+{rangepl * effectivePath1Level:0.##}</b></color>]",
+      "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:0.##}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:0.##}</b></color>]"
      ],
      "maxBonus": "Chain hits apply <color=#FF80C0><b>On-Hit</b></color> effects.",
      "maxBonusDetails": null,
@@ -645,9 +646,10 @@
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "The magical beam chains up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color>-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.\\n\\nThe {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing <color=#FFB6C1><b>{InterceptBonus * 100f:F0}%</b></color> increased damage.\\n\\nCooldown: <color=green><b>{InterceptCooldown:0.##}</b></color> seconds",
-     "details": "The magical beam chains up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color>-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.\\n\\nThe {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing <color=#FFB6C1><b>[{InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color> increased damage.\\n\\nCooldown: <color=green><b>{InterceptCooldown:0.##}</b></color> seconds",
+     "overview": "The {GetName()}'s attack chains up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color>-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.\\n\\nThe {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing <color=#FFB6C1><b>{(1f + InterceptBonus) * 100f:F0}%</b></color> of the original damage.\\n\\nCooldown: <color=green><b>{InterceptCooldown:0.##}s</b></color>",
+     "details": "The {GetName()}'s attack chains up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color>-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.\\n\\nThe {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing <color=#FFB6C1><b>[100% + {InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color> of the original damage.\\n\\nCooldown: <color=green><b>{InterceptCooldown:0.##}s</b></color>",
      "upgrades": [
+      "Increase number of chains by <color=green><b>{chainspl}</b></color> per level. [<color=green><b>+{chainspl * effectivePath2Level}</b></color>]",
       "Reduce cooldown by <color=green><b>{cdpl:0.##}s</b></color> per level. [<color=green><b>-{cdpl * effectivePath2Level:0.##}s</b></color>]",
       "Increase <color=#FFB6C1><b>Magic Power</b></color> by <color=green><b>{mppl:0.##}</b></color> per level. [<color=green><b>+{mppl * effectivePath2Level:0.##}</b></color>]"
      ],
@@ -660,11 +662,11 @@
      "key": "skill",
      "title": "Skill",
      "method": "GetPath3Description",
-     "overview": "Summons a cyclone at the targeted location, which pulls in insects and deals <color=#B2EBF2><b>{CycloneDamagePerSecond:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} per second. The cyclone then moves backwards along the path.\\n\\nLarger insects are instead Slowed by <color=green><b>{CycloneSlow * 100f:F0}%</b></color>.",
-     "details": "Summons a cyclone at the targeted location, which pulls in insects and deals <color=#B2EBF2><b>[{CycloneAdPercent * 100f:F0}% Attack Damage]</b></color> <color=#FFB6C1><b>[+{CycloneMpPercent * 100f:F0}% Magic Power]</b></color> {PlantData.DamageTypeLabel(damageType)} per second. The cyclone then moves backwards along the path.\\n\\nLarger insects are instead Slowed by <color=green><b>{CycloneSlow * 100f:F0}%</b></color>.",
+     "overview": "Summons a cyclone at the targeted location, which pulls in insects and deals <color=#B2EBF2><b>{CycloneDamagePerSecond:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} per second. The cyclone then moves backwards along the path for <color=green><b>{skillDuration:0.##}</b></color> seconds.\\n\\nLarger insects are instead Slowed by <color=green><b>{CycloneSlow * 100f:F0}%</b></color>.",
+     "details": "Summons a cyclone at the targeted location, which pulls in insects and deals <color=#B2EBF2><b>{CycloneBaseDamage:F0}</b></color> <color=#FFB6C1><b>[+{CycloneMpPercent * 100f:F0}% Magic Power]</b></color> {PlantData.DamageTypeLabel(damageType)} per second. The cyclone then moves backwards along the path for <color=green><b>{skillDuration:0.##}</b></color> seconds.\\n\\nLarger insects are instead Slowed by <color=green><b>{CycloneSlow * 100f:F0}%</b></color>.",
      "upgrades": [
-      "Increase <color=green><b>Skill Duration</b></color> by <color=green><b>{durpl:0.##}s</b></color> per level. [<color=green><b>+{durpl * effectivePath3Level:0.##}s</b></color>]",
-      "Increase the damage by <color=green><b>{dmgpl * 100f:F0}%</b></color> <color=green><b>Attack Damage</b></color> per second per level. [<color=green><b>+{dmgpl * effectivePath3Level * 100f:F0}%</b></color>]"
+      "Increase cyclone lifetime by <color=green><b>{durpl:0.##}s</b></color> per level. [<color=green><b>+{durpl * effectivePath3Level:0.##}s</b></color>]",
+      "Increase the damage by <color=green><b>{dmgpl:0.##}</b></color> per second per level. [<color=green><b>+{dmgpl * effectivePath3Level:0.##}</b></color>]"
      ],
      "maxBonus": "The cyclone's Wind primer ignores the insect's Wind internal cooldown.",
      "maxBonusDetails": null,
@@ -1866,7 +1868,7 @@
    "group": "Elements",
    "value": "green",
    "name": "Grass",
-   "uses": 1107
+   "uses": 1113
   },
   {
    "group": "Elements",

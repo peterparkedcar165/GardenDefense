@@ -9,7 +9,8 @@ public class DandelionData : PlantData
     [Header("Wand Bolt")]
     [Tooltip("the dandelion seeds that come off his beam (his old pollen seed), just for show")]
     public Sprite beamSeedSprite;
-    // chains to baseChains + path1ChainsPerLevel per Attack level more insects (Tommy: 1 + Attack path level)
+    // chains to baseChains + path2ChainsPerLevel per Passive level more insects (Tommy: 1 + a level; on the Passive path
+    // since 2026-12-04, it was the Attack path's)
     public int baseChains = 1;
     // how far a chain jumps, in tiles, fixed (Tommy)
     public float chainJumpRange = 2f;
@@ -17,8 +18,10 @@ public class DandelionData : PlantData
     public float chainFalloff = 0.1f;
 
     [Header("Path 1 Scaling")]
-    public int path1ChainsPerLevel = 1;
     public float path1AttackDamagePerLevel = 4f;
+    // Tommy, 2026-12-04: 0.1 range and 0.03 attack speed a level
+    public float path1AttackRangePerLevel = 0.1f;
+    public float path1AttackSpeedPerLevel = 0.03f;
 
     [Header("Passive: Intercept")]
     // seconds between two catches (Tommy: 6)
@@ -53,6 +56,8 @@ public class DandelionData : PlantData
     public float interceptMagicPowerScaling = 0.01f;
 
     [Header("Path 2 Scaling")]
+    [UnityEngine.Serialization.FormerlySerializedAs("path1ChainsPerLevel")]
+    public int path2ChainsPerLevel = 1;
     public float path2InterceptCooldownPerLevel = 0.5f;
     public float path2MagicPowerPerLevel = 10f;
 
@@ -62,9 +67,10 @@ public class DandelionData : PlantData
     [Tooltip("the cyclone moves at this insect's base movement speed (Tommy: the worker ant's)")]
     public InsectData cycloneSpeedOf;
     public float cycloneRadius = 1.5f;
-    // its damage every second, as shares of attack damage and magic power, dealt in ticks
-    public float cycloneAttackDamagePercent = 0.3f;
-    public float cycloneMagicPowerPercent = 0.1f;
+    // its damage every second, dealt in ticks: a flat amount plus a share of magic power (Tommy, 2026-12-04: 12, + 4 a Skill
+    // level, + 15% magic power; it was 30% attack damage + 10% magic power)
+    public float cycloneBaseDamage = 12f;
+    public float cycloneMagicPowerPercent = 0.15f;
     public float cycloneTickInterval = 0.5f;
     // medium and heavy insects inside are this much slower; medium ones are also pulled back towards its middle at this speed
     public float cycloneSlow = 0.4f;
@@ -74,7 +80,7 @@ public class DandelionData : PlantData
 
     [Header("Path 3 Scaling")]
     public float path3SkillDurationPerLevel = 1f;
-    public float path3DamagePerLevel = 0.05f;
+    public float path3CycloneDamagePerLevel = 4f;
 
     [Header("Wind Glints")]
     [Tooltip("the wind glints of a catch, just for show. empty uses the ground mulches' glint (MulchGlitter)")]

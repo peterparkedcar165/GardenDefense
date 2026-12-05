@@ -21,7 +21,7 @@ MonoBehaviour:
   role: 2
   elementalType: 5
   damageType: 1
-  sunCost: 85
+  sunCost: 105
   placementLimit: 0
   tauntValue: 3
   category: 0
@@ -98,8 +98,9 @@ MonoBehaviour:
   baseChains: 1
   chainJumpRange: 2
   chainFalloff: 0.1
-  path1ChainsPerLevel: 1
   path1AttackDamagePerLevel: 4
+  path1AttackRangePerLevel: 0.1
+  path1AttackSpeedPerLevel: 0.03
   baseInterceptCooldown: 6
   interceptPause: 1
   interceptCatchDistance: 0.75
@@ -113,19 +114,20 @@ MonoBehaviour:
   interceptCircle: 0
   interceptHighlightColor: {r: 0.18431373, g: 0.9372549, b: 0.8745098, a: 1}
   interceptMagicPowerScaling: 0.01
+  path2ChainsPerLevel: 1
   path2InterceptCooldownPerLevel: 0.5
   path2MagicPowerPerLevel: 10
   cycloneChargeTime: 1
   cycloneSpeedOf: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
   cycloneRadius: 1.5
-  cycloneAttackDamagePercent: 0.3
-  cycloneMagicPowerPercent: 0.1
+  cycloneBaseDamage: 12
+  cycloneMagicPowerPercent: 0.15
   cycloneTickInterval: 0.5
   cycloneSlow: 0.4
   cyclonePullSpeed: 0.8
   cycloneDustMaterial: {fileID: 2100000, guid: b57e8b17b2f730244b60942425d4113b, type: 2}
   path3SkillDurationPerLevel: 1
-  path3DamagePerLevel: 0.05
+  path3CycloneDamagePerLevel: 4
   pulseGlitterMaterial: {fileID: 0}
   pulseGlitterColorA: {r: 0.698, g: 0.922, b: 0.949, a: 1}
   pulseGlitterColorB: {r: 0.92, g: 1, b: 0.96, a: 1}

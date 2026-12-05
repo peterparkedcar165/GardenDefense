@@ -21,7 +21,7 @@ public class Dandelion : Shooter
     private static readonly Color WindTint = new Color(0.698f, 0.922f, 0.949f);
 
     // wand beam. a piercing bonus from anywhere adds chains, as it adds the leaf ranger's bounces
-    public int Chains => (DData?.baseChains ?? 1) + (DData?.path1ChainsPerLevel ?? 1) * effectivePath1Level + piercing;
+    public int Chains => (DData?.baseChains ?? 1) + (DData?.path2ChainsPerLevel ?? 1) * effectivePath2Level + piercing;
     private float ChainJump => (DData?.chainJumpRange ?? 2f) * Tile.CellSize;
     private float ChainFalloff => DData?.chainFalloff ?? 0.1f;
     // the point of his wand in each frame of his idle (Tommy's idle v2, 2026-12-04: the wand rises and sinks with his
@@ -70,10 +70,11 @@ public class Dandelion : Shooter
     private float CycloneChargeTime => DData?.cycloneChargeTime ?? 1f;
     private float CycloneSpeed => DData != null && DData.cycloneSpeedOf != null ? DData.cycloneSpeedOf.baseMovementSpeed : 0.6f;
     private float CycloneRadius => (DData?.cycloneRadius ?? 1.5f) * Tile.CellSize;
-    private float CycloneAdPercent => (DData?.cycloneAttackDamagePercent ?? 0.3f) + (DData?.path3DamagePerLevel ?? 0.05f) * effectivePath3Level;
-    private float CycloneMpPercent => DData?.cycloneMagicPowerPercent ?? 0.1f;
+    // flat, + 4 a Skill level, + 15% magic power (Tommy, 2026-12-04)
+    private float CycloneBaseDamage => (DData?.cycloneBaseDamage ?? 12f) + (DData?.path3CycloneDamagePerLevel ?? 4f) * effectivePath3Level;
+    private float CycloneMpPercent => DData?.cycloneMagicPowerPercent ?? 0.15f;
     private float CycloneSlow => DData?.cycloneSlow ?? 0.4f;
-    public float CycloneDamagePerSecond => attackDamage * CycloneAdPercent + magicPower * CycloneMpPercent;
+    public float CycloneDamagePerSecond => CycloneBaseDamage + magicPower * CycloneMpPercent;
 
     // Overgrowth (plant growth node): flat self regen while unlocked
     private float overgrowthTickTimer;
@@ -541,6 +542,8 @@ public class Dandelion : Shooter
     public override void OnPath1Upgrade(int level)
     {
         baseAttackDamage = data.baseAttackDamage + level * (DData?.path1AttackDamagePerLevel ?? 4f);
+        baseAttackRange = data.baseAttackRange + level * (DData?.path1AttackRangePerLevel ?? 0.1f);
+        baseAttackSpeed = data.baseAttackSpeed + level * (DData?.path1AttackSpeedPerLevel ?? 0.03f);
     }
 
     public override void OnPath2Upgrade(int level)
@@ -578,12 +581,15 @@ public class Dandelion : Shooter
 
     public override string GetPath1Description(bool details = false)
     {
-        int chainspl = DData?.path1ChainsPerLevel ?? 1;
         float adpl = DData?.path1AttackDamagePerLevel ?? 4f;
-        // the first upgrade line and the max bonus are Tommy's (2026-12-04, the tooltip editor)
+        float rangepl = DData?.path1AttackRangePerLevel ?? 0.1f;
+        float aspl = DData?.path1AttackSpeedPerLevel ?? 0.03f;
+        // the max bonus is Tommy's (2026-12-04, the tooltip editor); range and attack speed a level since 2026-12-04 (Tommy),
+        // the chains a level moved to the passive
         return $"Attack:\n\n{AttackText(details)}\n\n{UpgradesBreak}" +
-               $"Increase number of chains by {Num($"{chainspl}")} per level. [{Num($"+{chainspl * effectivePath1Level}")}]\n\n" +
                $"Increase {Num("Base Attack Damage")} by {Num($"{adpl:0.##}")} per level. [{Num($"+{adpl * effectivePath1Level:0.##}")}]\n\n" +
+               $"Increase {Num("Base Attack Range")} by {Num($"{rangepl:0.##}")} per level. [{Num($"+{rangepl * effectivePath1Level:0.##}")}]\n\n" +
+               $"Increase {Num("Base Attack Speed")} by {Num($"{aspl:0.##}")} per level. [{Num($"+{aspl * effectivePath1Level:0.##}")}]\n\n" +
                $"{Level5Section(path1Level, "Chain hits apply <color=#FF80C0><b>On-Hit</b></color> effects.")}\n\n" +
                $"Level: [{Num($"{path1Level}/{pathLevelCap}")}] {Num($"(+{effectivePath1Level - path1Level})")}\n\n" +
                ShiftHint(details);
@@ -591,24 +597,29 @@ public class Dandelion : Shooter
 
     public override string GetPassiveDescription() => PassiveText(false);
 
-    // Tommy's text (2026-12-04, the tooltip editor); held shift shows the bonus per magic power. the chain moved here from
-    // the attack (Tommy, 2026-12-04); it comes first so the cooldown line stays under the intercept it belongs to (proposal)
+    // Tommy's text (2026-12-04, the tooltip editor). the chain moved here from the attack (Tommy, 2026-12-04); it comes first
+    // so the cooldown line stays under the intercept it belongs to (proposal). the returned damage is shown as its share of
+    // the original, 100% plus the magic power part; held shift shows that formula. the cooldown is written like a skill's
+    // (SkillCooldownLine), its number green as the path lowers it (Tommy)
     private string PassiveText(bool details)
     {
-        string boost = details
-            ? $"<color=#FFB6C1><b>[{InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color>"
-            : $"<color=#FFB6C1><b>{InterceptBonus * 100f:F0}%</b></color>";
-        return $"The magical beam chains up to {Num($"{Chains}")} subsequent insects within a {Num($"{ChainJump / Tile.CellSize:0.##}")}-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals {Num($"{ChainFalloff * 100f:F0}%")} reduced damage.\n\n" +
-               $"The {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing {boost} increased damage.\n\n" +
-               $"Cooldown: {Num($"{InterceptCooldown:0.##}")} seconds";
+        string share = details
+            ? $"<color=#FFB6C1><b>[100% + {InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color>"
+            : $"<color=#FFB6C1><b>{(1f + InterceptBonus) * 100f:F0}%</b></color>";
+        return $"The {GetName()}'s attack chains up to {Num($"{Chains}")} subsequent insects within a {Num($"{ChainJump / Tile.CellSize:0.##}")}-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals {Num($"{ChainFalloff * 100f:F0}%")} reduced damage.\n\n" +
+               $"The {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing {share} of the original damage.\n\n" +
+               $"Cooldown: {Num($"{InterceptCooldown:0.##}s")}";
     }
 
     public override string GetPath2Description(bool details = false)
     {
+        int chainspl = DData?.path2ChainsPerLevel ?? 1;
         float cdpl = DData?.path2InterceptCooldownPerLevel ?? 0.5f;
         float mppl = DData?.path2MagicPowerPerLevel ?? 10f;
-        // the first upgrade line and the max bonus are Tommy's (2026-12-04, the tooltip editor)
+        // the chain and cooldown lines and the max bonus are Tommy's (2026-12-04, the tooltip editor; the chains a level moved
+        // here from the attack the same day)
         return $"Passive:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
+               $"Increase number of chains by {Num($"{chainspl}")} per level. [{Num($"+{chainspl * effectivePath2Level}")}]\n\n" +
                $"Reduce cooldown by {Num($"{cdpl:0.##}s")} per level. [{Num($"-{cdpl * effectivePath2Level:0.##}s")}]\n\n" +
                $"Increase <color=#FFB6C1><b>Magic Power</b></color> by {Num($"{mppl:0.##}")} per level. [{Num($"+{mppl * effectivePath2Level:0.##}")}]\n\n" +
                $"{Level5Section(path2Level, $"The returned projectile is considered an {Num("Attack.")}")}\n\n" +
@@ -618,23 +629,23 @@ public class Dandelion : Shooter
 
     public override string GetSkillDesription() => SkillText(false);
 
-    // Tommy's text (2026-12-04, the tooltip editor); held shift shows the damage as its shares of Attack Damage and Magic Power
+    // Tommy's text (2026-12-04, the tooltip editor); held shift shows the damage as its flat part and its share of Magic Power
     private string SkillText(bool details)
     {
         string damage = details
-            ? Wind($"[{CycloneAdPercent * 100f:F0}% Attack Damage]") + $" <color=#FFB6C1><b>[+{CycloneMpPercent * 100f:F0}% Magic Power]</b></color>"
+            ? Wind($"{CycloneBaseDamage:F0}") + $" <color=#FFB6C1><b>[+{CycloneMpPercent * 100f:F0}% Magic Power]</b></color>"
             : Wind($"{CycloneDamagePerSecond:F0}");
-        return $"Summons a cyclone at the targeted location, which pulls in insects and deals {damage} {PlantData.DamageTypeLabel(damageType)} per second. The cyclone then moves backwards along the path.\n\n" +
+        return $"Summons a cyclone at the targeted location, which pulls in insects and deals {damage} {PlantData.DamageTypeLabel(damageType)} per second. The cyclone then moves backwards along the path for {Num($"{skillDuration:0.##}")} seconds.\n\n" +
                $"Larger insects are instead Slowed by {Num($"{CycloneSlow * 100f:F0}%")}.";
     }
 
     public override string GetPath3Description(bool details = false)
     {
         float durpl = DData?.path3SkillDurationPerLevel ?? 1f;
-        float dmgpl = DData?.path3DamagePerLevel ?? 0.05f;
+        float dmgpl = DData?.path3CycloneDamagePerLevel ?? 4f;
         return $"Skill:\n\n{SkillText(details)}\n\n{UpgradesBreak}" +
-               $"Increase {Num("Skill Duration")} by {Num($"{durpl:0.##}s")} per level. [{Num($"+{durpl * effectivePath3Level:0.##}s")}]\n\n" +
-               $"Increase the damage by {Num($"{dmgpl * 100f:F0}%")} {Num("Attack Damage")} per second per level. [{Num($"+{dmgpl * effectivePath3Level * 100f:F0}%")}]\n\n" +
+               $"Increase cyclone lifetime by {Num($"{durpl:0.##}s")} per level. [{Num($"+{durpl * effectivePath3Level:0.##}s")}]\n\n" +
+               $"Increase the damage by {Num($"{dmgpl:0.##}")} per second per level. [{Num($"+{dmgpl * effectivePath3Level:0.##}")}]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
                $"{Level5Section(path3Level, "The cyclone's Wind primer ignores the insect's Wind internal cooldown.")}\n\n" +
                $"Level: [{Num($"{path3Level}/{pathLevelCap}")}] {Num($"(+{effectivePath3Level - path3Level})")}\n\n" +
