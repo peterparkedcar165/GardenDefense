@@ -626,15 +626,15 @@
    "role": "Support",
    "deprecated": false,
    "nameTemplate": "{TitleName(\"#B2EBF2\")}",
-   "overview": "A skilled apprentice from the [INSERT SCHOOL NAME] Academy, the {GetName()}'s wand shoots beams that leap from insect to insect, catches projectiles and returns them to senders, and his summons a cyclone that carries insects back the way they came.",
+   "overview": "A skilled apprentice from the [INSERT SCHOOL NAME] Academy, the {GetName()}'s wand shoots beams that leap from insect to insect, catches projectiles and returns them to senders, and he summons a cyclone that carries insects back the way they came.",
    "blockGetters": [],
    "sections": [
     {
      "key": "attack",
      "title": "Attack",
      "method": "GetPath1Description",
-     "overview": "The {GetName()} casts a magical beam from his wand, dealing <color=#B2EBF2><b>{attackDamage:F0}</b></color> {WindMagic} to the first target hit.\\n\\nThe magical beam chains to up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color> radius. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.",
-     "details": "The {GetName()} casts a magical beam from his wand, dealing <color=#B2EBF2><b>[100% Attack Damage]</b></color> {WindMagic} to the first target hit.\\n\\nThe magical beam chains to up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color> radius. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.",
+     "overview": "The {GetName()} casts a magical beam from his wand, dealing <color=#B2EBF2><b>{attackDamage:F0}</b></color> {WindMagic} to the first target hit.\\n\\nThe magical beam chains to up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color>-radius. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.",
+     "details": "The {GetName()} casts a magical beam from his wand, dealing <color=#B2EBF2><b>[100% Attack Damage]</b></color> {WindMagic} to the first target hit.\\n\\nThe magical beam chains to up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color>-radius. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.",
      "upgrades": [
       "Increase number of chains by <color=green><b>{chainspl}</b></color> per level. [<color=green><b>+{chainspl * effectivePath1Level}</b></color>]",
       "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:0.##}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:0.##}</b></color>]"
@@ -648,13 +648,13 @@
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "<b>Intercept:</b> every <color=green><b>{InterceptCooldown:0.##}s</b></color>, when an insect's projectile is in his attack range and within <color=green><b>{CatchDistance / Tile.CellSize:0.##}</b></color> tile of its target, whoever it's aimed at, he catches it on his wand's laser, reels it in to a stop and throws it back over <color=green><b>{DData?.interceptPause ?? 1f:0.##}s</b></color>, not attacking meanwhile, at the insect that shot it, as his own; if that insect died meanwhile, he sends it at his own target instead. It deals its own damage <color=#FFB6C1><b>[+{InterceptBonus * 100f:F0}%]</b></color> and keeps its own damage type, element, tags and effects (a Wood Ant's spray puts Corrosion on it), and it is a <color=green><b>Counter</b></color> attack. If the one it is sent at dies on the way, or he has no target, it flies on to the first insect it meets, or bursts where it was headed.",
-     "details": "<b>Intercept:</b> every <color=green><b>{InterceptCooldown:0.##}s</b></color>, when an insect's projectile is in his attack range and within <color=green><b>{CatchDistance / Tile.CellSize:0.##}</b></color> tile of its target, whoever it's aimed at, he catches it on his wand's laser, reels it in to a stop and throws it back over <color=green><b>{DData?.interceptPause ?? 1f:0.##}s</b></color>, not attacking meanwhile, at the insect that shot it, as his own; if that insect died meanwhile, he sends it at his own target instead. It deals its own damage <color=#FFB6C1><b>[+{InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color> and keeps its own damage type, element, tags and effects (a Wood Ant's spray puts Corrosion on it), and it is a <color=green><b>Counter</b></color> attack. If the one it is sent at dies on the way, or he has no target, it flies on to the first insect it meets, or bursts where it was headed.",
+     "overview": "The {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing <color=#FFB6C1><b>{InterceptBonus * 100f:F0}%</b></color> increased damage.\\n\\nCooldown: <color=green><b>{InterceptCooldown:0.##}</b></color> seconds",
+     "details": "The {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing <color=#FFB6C1><b>[{InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color> increased damage.\\n\\nCooldown: <color=green><b>{InterceptCooldown:0.##}</b></color> seconds",
      "upgrades": [
-      "Decrease the cooldown by <color=green><b>{cdpl:0.##}s</b></color> per level. [<color=green><b>-{cdpl * effectivePath2Level:0.##}s</b></color>]",
+      "Reduce cooldown by <color=green><b>{cdpl:0.##}s</b></color> per level. [<color=green><b>-{cdpl * effectivePath2Level:0.##}s</b></color>]",
       "Increase <color=#FFB6C1><b>Magic Power</b></color> by <color=green><b>{mppl:0.##}</b></color> per level. [<color=green><b>+{mppl * effectivePath2Level:0.##}</b></color>]"
      ],
-     "maxBonus": "The returned projectile counts as an <color=green><b>Attack</b></color>, triggering on hit effects, and chains like his wand bolt.",
+     "maxBonus": "The returned projectile is considered an <color=green><b>Attack.</b></color>",
      "maxBonusDetails": null,
      "extra": [],
      "overviewBuilder": "PassiveText"
@@ -663,8 +663,8 @@
      "key": "skill",
      "title": "Skill",
      "method": "GetPath3Description",
-     "overview": "Forms a cyclone where you choose, wholly inside his attack range, over <color=green><b>{CycloneChargeTime:0.##}s</b></color>, not attacking meanwhile; it already takes insects in and hurts them as it forms. It then moves to the nearest point of the path if it isn't on it and goes back along the path towards the entrance at <color=green><b>{CycloneSpeed / Tile.CellSize:0.##}</b></color> tiles per second for <color=green><b>{skillDuration:0.##}s</b></color>, dealing <color=#B2EBF2><b>{CycloneDamagePerSecond:F0}</b></color> {WindMagic} per second to the insects within <color=green><b>{CycloneRadius / Tile.CellSize:0.##}</b></color> tiles of it. Light insects and every flying insect are lifted and carried along inside it, unable to move or attack (flying ones are grounded), medium insects are pulled in, harder the nearer they are to its middle, and heavy ones only slowed; insects it pulls or slows are <color=green><b>{CycloneSlow * 100f:F0}%</b></color> slower while inside. When it ends, the insects it carried come down on the nearest tile they can stand on and walk on to the next waypoint of their path.",
-     "details": "Forms a cyclone where you choose, wholly inside his attack range, over <color=green><b>{CycloneChargeTime:0.##}s</b></color>, not attacking meanwhile; it already takes insects in and hurts them as it forms. It then moves to the nearest point of the path if it isn't on it and goes back along the path towards the entrance at <color=green><b>{CycloneSpeed / Tile.CellSize:0.##}</b></color> tiles per second for <color=green><b>{skillDuration:0.##}s</b></color>, dealing <color=#B2EBF2><b>[{CycloneAdPercent * 100f:F0}% Attack Damage]</b></color> <color=#FFB6C1><b>[+{CycloneMpPercent * 100f:F0}% Magic Power]</b></color> {WindMagic} per second to the insects within <color=green><b>{CycloneRadius / Tile.CellSize:0.##}</b></color> tiles of it. Light insects and every flying insect are lifted and carried along inside it, unable to move or attack (flying ones are grounded), medium insects are pulled in, harder the nearer they are to its middle, and heavy ones only slowed; insects it pulls or slows are <color=green><b>{CycloneSlow * 100f:F0}%</b></color> slower while inside. When it ends, the insects it carried come down on the nearest tile they can stand on and walk on to the next waypoint of their path.",
+     "overview": "Summons a cyclone at the targeted location, which pulls in insects and deals <color=#B2EBF2><b>{CycloneDamagePerSecond:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} per second. The cyclone then moves backwards along the path.\\n\\nLarger insects are instead Slowed by <color=green><b>{CycloneSlow * 100f:F0}%</b></color>.",
+     "details": "Summons a cyclone at the targeted location, which pulls in insects and deals <color=#B2EBF2><b>[{CycloneAdPercent * 100f:F0}% Attack Damage]</b></color> <color=#FFB6C1><b>[+{CycloneMpPercent * 100f:F0}% Magic Power]</b></color> {PlantData.DamageTypeLabel(damageType)} per second. The cyclone then moves backwards along the path.\\n\\nLarger insects are instead Slowed by <color=green><b>{CycloneSlow * 100f:F0}%</b></color>.",
      "upgrades": [
       "Increase <color=green><b>Skill Duration</b></color> by <color=green><b>{durpl:0.##}s</b></color> per level. [<color=green><b>+{durpl * effectivePath3Level:0.##}s</b></color>]",
       "Increase the damage by <color=green><b>{dmgpl * 100f:F0}%</b></color> <color=green><b>Attack Damage</b></color> per second per level. [<color=green><b>+{dmgpl * effectivePath3Level * 100f:F0}%</b></color>]"
@@ -1872,7 +1872,7 @@
    "group": "Elements",
    "value": "green",
    "name": "Grass",
-   "uses": 1121
+   "uses": 1107
   },
   {
    "group": "Elements",

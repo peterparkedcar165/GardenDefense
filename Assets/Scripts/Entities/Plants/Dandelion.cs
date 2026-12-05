@@ -566,14 +566,14 @@ public class Dandelion : Shooter
 
     // Tommy's text (2026-12-04, the tooltip editor)
     public override string GetDescription() =>
-        $"A skilled apprentice from the [INSERT SCHOOL NAME] Academy, the {GetName()}'s wand shoots beams that leap from insect to insect, catches projectiles and returns them to senders, and his summons a cyclone that carries insects back the way they came.";
+        $"A skilled apprentice from the [INSERT SCHOOL NAME] Academy, the {GetName()}'s wand shoots beams that leap from insect to insect, catches projectiles and returns them to senders, and he summons a cyclone that carries insects back the way they came.";
 
     public override string GetAttackDescription() => AttackText(false);
 
     // Tommy's text (2026-12-04, the tooltip editor); held shift shows the damage as its share of Attack Damage
     private string AttackText(bool details) =>
         $"The {GetName()} casts a magical beam from his wand, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {WindMagic} to the first target hit.\n\n" +
-        $"The magical beam chains to up to {Num($"{Chains}")} subsequent insects within a {Num($"{ChainJump / Tile.CellSize:0.##}")} radius. Each chain deals {Num($"{ChainFalloff * 100f:F0}%")} reduced damage.";
+        $"The magical beam chains to up to {Num($"{Chains}")} subsequent insects within a {Num($"{ChainJump / Tile.CellSize:0.##}")}-radius. Each chain deals {Num($"{ChainFalloff * 100f:F0}%")} reduced damage.";
 
     public override string GetPath1Description(bool details = false)
     {
@@ -590,40 +590,39 @@ public class Dandelion : Shooter
 
     public override string GetPassiveDescription() => PassiveText(false);
 
+    // Tommy's text (2026-12-04, the tooltip editor); held shift shows the bonus per magic power
     private string PassiveText(bool details)
     {
         string boost = details
-            ? $"<color=#FFB6C1><b>[+{InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color>"
-            : $"<color=#FFB6C1><b>[+{InterceptBonus * 100f:F0}%]</b></color>";
-        return $"<b>Intercept:</b> every {Num($"{InterceptCooldown:0.##}s")}, when an insect's projectile is in his attack range and within {Num($"{CatchDistance / Tile.CellSize:0.##}")} tile of its target, whoever it's aimed at, he catches it on his wand's laser, reels it in to a stop and throws it back over {Num($"{DData?.interceptPause ?? 1f:0.##}s")}, not attacking meanwhile, at the insect that shot it, as his own; if that insect died meanwhile, he sends it at his own target instead. " +
-               $"It deals its own damage {boost} and keeps its own damage type, element, tags and effects (a Wood Ant's spray puts Corrosion on it), and it is a <color=green><b>Counter</b></color> attack. " +
-               "If the one it is sent at dies on the way, or he has no target, it flies on to the first insect it meets, or bursts where it was headed.";
+            ? $"<color=#FFB6C1><b>[{InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color>"
+            : $"<color=#FFB6C1><b>{InterceptBonus * 100f:F0}%</b></color>";
+        return $"The {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing {boost} increased damage.\n\n" +
+               $"Cooldown: {Num($"{InterceptCooldown:0.##}")} seconds";
     }
 
     public override string GetPath2Description(bool details = false)
     {
         float cdpl = DData?.path2InterceptCooldownPerLevel ?? 0.5f;
         float mppl = DData?.path2MagicPowerPerLevel ?? 10f;
+        // the first upgrade line and the max bonus are Tommy's (2026-12-04, the tooltip editor)
         return $"Passive:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
-               $"Decrease the cooldown by {Num($"{cdpl:0.##}s")} per level. [{Num($"-{cdpl * effectivePath2Level:0.##}s")}]\n\n" +
+               $"Reduce cooldown by {Num($"{cdpl:0.##}s")} per level. [{Num($"-{cdpl * effectivePath2Level:0.##}s")}]\n\n" +
                $"Increase <color=#FFB6C1><b>Magic Power</b></color> by {Num($"{mppl:0.##}")} per level. [{Num($"+{mppl * effectivePath2Level:0.##}")}]\n\n" +
-               $"{Level5Section(path2Level, $"The returned projectile counts as an {Num("Attack")}, triggering on hit effects, and chains like his wand bolt.")}\n\n" +
+               $"{Level5Section(path2Level, $"The returned projectile is considered an {Num("Attack.")}")}\n\n" +
                $"Level: [{Num($"{path2Level}/{pathLevelCap}")}] {Num($"(+{effectivePath2Level - path2Level})")}\n\n" +
                ShiftHint(details);
     }
 
     public override string GetSkillDesription() => SkillText(false);
 
+    // Tommy's text (2026-12-04, the tooltip editor); held shift shows the damage as its shares of Attack Damage and Magic Power
     private string SkillText(bool details)
     {
         string damage = details
             ? Wind($"[{CycloneAdPercent * 100f:F0}% Attack Damage]") + $" <color=#FFB6C1><b>[+{CycloneMpPercent * 100f:F0}% Magic Power]</b></color>"
             : Wind($"{CycloneDamagePerSecond:F0}");
-        return $"Forms a cyclone where you choose, wholly inside his attack range, over {Num($"{CycloneChargeTime:0.##}s")}, not attacking meanwhile; it already takes insects in and hurts them as it forms. " +
-               $"It then moves to the nearest point of the path if it isn't on it and goes back along the path towards the entrance at {Num($"{CycloneSpeed / Tile.CellSize:0.##}")} tiles per second for {Num($"{skillDuration:0.##}s")}, " +
-               $"dealing {damage} {WindMagic} per second to the insects within {Num($"{CycloneRadius / Tile.CellSize:0.##}")} tiles of it. " +
-               $"Light insects and every flying insect are lifted and carried along inside it, unable to move or attack (flying ones are grounded), medium insects are pulled in, harder the nearer they are to its middle, and heavy ones only slowed; insects it pulls or slows are {Num($"{CycloneSlow * 100f:F0}%")} slower while inside. " +
-               "When it ends, the insects it carried come down on the nearest tile they can stand on and walk on to the next waypoint of their path.";
+        return $"Summons a cyclone at the targeted location, which pulls in insects and deals {damage} {PlantData.DamageTypeLabel(damageType)} per second. The cyclone then moves backwards along the path.\n\n" +
+               $"Larger insects are instead Slowed by {Num($"{CycloneSlow * 100f:F0}%")}.";
     }
 
     public override string GetPath3Description(bool details = false)
