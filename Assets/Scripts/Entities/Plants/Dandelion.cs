@@ -112,7 +112,14 @@ public class Dandelion : Shooter
     // cyclone
     private float CycloneChargeTime => DData?.cycloneChargeTime ?? 1f;
     private float CycloneSpeed => DData?.cycloneSpeed ?? 0.6f;
-    private float CycloneRadius => (DData?.cycloneRadius ?? 1.5f) * Tile.CellSize;
+    private float CycloneRadius => (DData?.cycloneRadius ?? 1.5f) * Tile.CellSize * CycloneSize;
+    // plant growth 10.1 Hurricane (Tommy, 2026-12-05, round 2): the cyclone is 35% bigger (its reach and its look) and lasts
+    // 50% longer, on top of its Skill Duration; the node's text says these numbers
+    private const float HurricaneSize = 1.35f;
+    private const float HurricaneDuration = 1.5f;
+    private bool HasHurricane => SkillTreeManager.HasUnlock(this, HurricaneUnlock);
+    private float CycloneSize => HasHurricane ? HurricaneSize : 1f;
+    private float CycloneDuration => skillDuration * (HasHurricane ? HurricaneDuration : 1f);
     // flat, + 6 a Skill level, + 15% magic power (Tommy, 2026-12-05)
     private float CycloneBaseDamage => (DData?.cycloneBaseDamage ?? 18f) + (DData?.path3CycloneDamagePerLevel ?? 6f) * effectivePath3Level;
     private float CycloneMpPercent => DData?.cycloneMagicPowerPercent ?? 0.15f;
@@ -646,7 +653,7 @@ public class Dandelion : Shooter
 
     private void DrawCycloneWay(Vector3 at)
     {
-        List<Vector3> way = DandelionCyclone.Trim(DandelionCyclone.WayFrom(at, _aimPaths), CycloneSpeed * skillDuration);
+        List<Vector3> way = DandelionCyclone.Trim(DandelionCyclone.WayFrom(at, _aimPaths), CycloneSpeed * CycloneDuration);
         int used = 0;
         for (int i = 0; i + 1 < way.Count; i++)
         {
@@ -697,9 +704,9 @@ public class Dandelion : Shooter
         skillCooldownTimer = skillCooldown;
         float charge = CycloneChargeTime;
         ApplyEffect(new ChannelingEffect(this, charge, 1, this));
-        DandelionCyclone.Create(this, at, charge, skillDuration, CycloneSpeed, CycloneRadius,
+        DandelionCyclone.Create(this, at, charge, CycloneDuration, CycloneSpeed, CycloneRadius,
             DData?.cycloneTickInterval ?? 0.5f, CycloneSlow, DData?.cyclonePullSpeed ?? 0.8f, IsPath3Maxed,
-            SkillTreeManager.HasUnlock(this, HurricaneUnlock), SkillTreeManager.HasUnlock(this, ElementalVortexUnlock));
+            CycloneSize, SkillTreeManager.HasUnlock(this, ElementalVortexUnlock));
     }
 
     // upgrades
@@ -800,7 +807,7 @@ public class Dandelion : Shooter
         string damage = details
             ? Wind($"{CycloneBaseDamage:F0}") + $" <color=#FFB6C1><b>[+{CycloneMpPercent * 100f:F0}% Magic Power]</b></color>"
             : Wind($"{CycloneDamagePerSecond:F0}");
-        return $"Summons a cyclone at the targeted location, which pulls in insects and deals {damage} {PlantData.DamageTypeLabel(damageType)} per second. The cyclone then moves backwards along the path for {Num($"{skillDuration:0.##}")} seconds.\n\n" +
+        return $"Summons a cyclone at the targeted location, which pulls in insects and deals {damage} {PlantData.DamageTypeLabel(damageType)} per second. The cyclone then moves backwards along the path for {Num($"{CycloneDuration:0.##}")} seconds.\n\n" +
                $"Bosses are instead Slowed by {Num($"{CycloneSlow * 100f:F0}%")}.";
     }
 

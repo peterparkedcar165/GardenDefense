@@ -36,9 +36,10 @@ public class DandelionCyclone : MonoBehaviour
     private int routeStep;
     private float chargeTime, chargeLeft, travelLeft, speed, radius, tickInterval, tickTimer, slowness, pullSpeed;
     private bool primerWithoutCooldown;
-    // plant growth 10.1 Hurricane: it also pulls bosses in towards its middle (proposal, 2026-12-05, since it gathers every
-    // other insect anyway; Tommy's first version carried medium insects and pulled heavy ones)
-    private bool hurricane;
+    // how big its funnel is drawn, 1.35 with plant growth 10.1 Hurricane (Tommy, 2026-12-05: 35% bigger and 50% longer, its
+    // reach and time come in already grown, Dandelion.CycloneSize); his first Hurricane carried medium insects and pulled
+    // heavy ones, then for a moment pulled bosses in
+    private float scale = 1f;
     // plant growth 10.2 Elemental Vortex (Tommy, 2026-12-05): the first Windshear that goes off on an insect inside it gives
     // it the element that Windshear used up, for the rest of its life: its damage is that element (still Magic, same
     // numbers), which puts that element's primer on the insects it hits (each primer's own rules and internal cooldowns),
@@ -163,7 +164,7 @@ public class DandelionCyclone : MonoBehaviour
     // a cyclone forming at `at`: its way is from there to the nearest point of a path (however far), then back along it;
     // with no path on the map it stays where it formed
     public static DandelionCyclone Create(Dandelion by, Vector3 at, float chargeTime, float travelTime, float speed,
-        float radius, float tickInterval, float slowness, float pullSpeed, bool primerWithoutCooldown, bool hurricane = false,
+        float radius, float tickInterval, float slowness, float pullSpeed, bool primerWithoutCooldown, float scale = 1f,
         bool elementalVortex = false)
     {
         GameObject made = new GameObject("Dandelion Cyclone");
@@ -179,7 +180,7 @@ public class DandelionCyclone : MonoBehaviour
         cyclone.slowness = slowness;
         cyclone.pullSpeed = pullSpeed;
         cyclone.primerWithoutCooldown = primerWithoutCooldown;
-        cyclone.hurricane = hurricane;
+        cyclone.scale = Mathf.Max(0.1f, scale);
         cyclone.elementalVortex = elementalVortex;
         if (elementalVortex) WindPrimer.OnWindshearReaction += cyclone.OnWindshear;
         cyclone.chargeFrom = Flat(at);
@@ -281,12 +282,7 @@ public class DandelionCyclone : MonoBehaviour
                 held = true;
             }
             if (held) Carry(insect, centre);
-            else
-            {
-                Slow(insect);
-                // Hurricane pulls a boss in too
-                if (hurricane) Pull(insect, centre);
-            }
+            else Slow(insect);
 
             if (tick && insect.IsAlive) Hit(insect, damage);
         }
@@ -337,7 +333,8 @@ public class DandelionCyclone : MonoBehaviour
     // pulled towards its middle along its own path, so the pull never drags it through anything: only when the middle is
     // behind it (it walks into the middle by itself otherwise)
     // the further from its middle, the weaker the pull (Tommy, 2026-12-04): full at the middle, falling off in a straight
-    // line to nothing at its edge (proposal)
+    // line to nothing at its edge (proposal). nothing calls it since 2026-12-05 (it carries every insect but a boss, which
+    // it only slows), kept in case a pull comes back
     private void Pull(Insect insect, Vector3 centre)
     {
         Vector3 at = insect.transform.position;
@@ -440,9 +437,10 @@ public class DandelionCyclone : MonoBehaviour
         main.startLifetime = new ParticleSystem.MinMaxCurve(1.1f, 1.5f);
         main.startSpeed = 0f;
         main.startSize = SpeckSize.y;
-        main.maxParticles = 900;
+        // a bigger funnel (Hurricane) gets as many more specks, so it looks as thick
+        main.maxParticles = Mathf.CeilToInt(900 * scale);
         ParticleSystem.EmissionModule emission = funnel.emission;
-        emission.rateOverTime = 420f;
+        emission.rateOverTime = 420f * scale;
         // born at the foot; ShapeFunnel moves them from there
         ParticleSystem.ShapeModule shape = funnel.shape;
         shape.enabled = false;
@@ -460,7 +458,8 @@ public class DandelionCyclone : MonoBehaviour
         int max = funnel.main.maxParticles;
         if (specks == null || specks.Length < max) specks = new ParticleSystem.Particle[max];
         int count = funnel.GetParticles(specks);
-        float top = Mathf.Max(FunnelFoot, radius);
+        float foot = FunnelFoot * scale, height = FunnelHeight * scale;
+        float top = Mathf.Max(foot, radius);
         for (int i = 0; i < count; i++)
         {
             float life = Mathf.Max(0.01f, specks[i].startLifetime);
@@ -469,11 +468,11 @@ public class DandelionCyclone : MonoBehaviour
             uint seed = specks[i].randomSeed;
             float phase = (seed % 6283u) / 1000f;
             float spread = 0.85f + 0.3f * ((seed / 6283u) % 1000u) / 1000f;
-            float ring = (FunnelFoot + (top - FunnelFoot) * Mathf.Pow(t, FunnelFlare)) * spread;
+            float ring = (foot + (top - foot) * Mathf.Pow(t, FunnelFlare)) * spread;
             float angle = phase + age * FunnelSpin;
             float sin = Mathf.Sin(angle);
             // the far side of a ring (up the screen) further from the camera, so the near side draws over it
-            specks[i].position = new Vector3(Mathf.Cos(angle) * ring, t * FunnelHeight + sin * ring * FunnelTilt, sin * ring);
+            specks[i].position = new Vector3(Mathf.Cos(angle) * ring, t * height + sin * ring * FunnelTilt, sin * ring);
             float near = 0.5f - 0.5f * sin;
             float shade = ((seed / 6283000u) % 1000u) / 1000f;
             Color32 colour = Color.Lerp(SpeckDark, SpeckLight, shade) * vortexTint;

@@ -120,7 +120,7 @@ MonoBehaviour:
   - nodes:
     - id: node10a_tailwind
       nodeName: Hurricane
-      description: The <color=green><b>Cyclone</b></color> now pulls in bosses.
+      description: The <color=green><b>Cyclone</b></color> is <color=green><b>35%</b></color> larger and lasts <color=green><b>50%</b></color> longer.
       maxRank: 1
       costPerRank: 2
       effects: []
