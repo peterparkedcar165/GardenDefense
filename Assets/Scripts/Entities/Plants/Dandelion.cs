@@ -47,6 +47,18 @@ public class Dandelion : Shooter
         { "dandelion_idle_14", new Vector2(7f, 31f) },
         { "dandelion_idle_15", new Vector2(7f, 31f) },
         { "dandelion_idle_16", new Vector2(7f, 31f) },
+        // his wand flick (Tommy, 2026-12-05, gd_dandelion_attack): 82 by 76 cells, the export's 76 widened by 6 empty
+        // columns on the right so his body is the middle, read off each frame: the wand's top left end while it points
+        // left, its top while he raises it (frames 2 to 4). the beam leaves on frame 5 (dandelion_attack_4)
+        { "dandelion_attack_0", new Vector2(15f, 37f) },
+        { "dandelion_attack_1", new Vector2(18f, 35f) },
+        { "dandelion_attack_2", new Vector2(23f, 33f) },
+        { "dandelion_attack_3", new Vector2(28f, 34f) },
+        { "dandelion_attack_4", new Vector2(1f, 46f) },
+        { "dandelion_attack_5", new Vector2(1f, 46f) },
+        { "dandelion_attack_6", new Vector2(1f, 46f) },
+        { "dandelion_attack_7", new Vector2(1f, 46f) },
+        { "dandelion_attack_8", new Vector2(7f, 42f) },
     };
     private static readonly Vector2 WandTipFrame0 = new Vector2(7f, 31f);
     // the beam's hit is still projectile damage (Tommy). the chained hits: attacks only at his attack's level 5 (Tommy).
@@ -120,15 +132,55 @@ public class Dandelion : Shooter
 
     // wand beam
 
-    // the beam hits at once, where things are now (no lead, nothing flies). the target was picked with a clear line to it,
-    // like any shooter's (Plant.InSight), but another insect on the way takes it first, as it would a projectile (Tommy,
-    // 2026-12-04: like the snowdrop's ice beam, FirstInTheWay)
+    // his wand flick (Tommy, 2026-12-05, gd_dandelion_attack): 9 frames over 0.91 s, the beam leaves on frame 5, 0.45 s in,
+    // as the wand snaps forward. played faster only when his attack comes round sooner than the clip lasts (Rhodiola's way)
+    private const string BodyAttackTrigger = "Attack";
+    private const float AttackClipLength = 0.91f;
+    private const float AttackReleaseTime = 0.45f;
+    private Insect _flickTarget;
+    private Coroutine _flickRoutine;
+
+    // the attack sound plays when the beam leaves, not when the flick starts
+    protected override bool PlaysOwnAttackSound => true;
+
     protected override void Shoot(Vector3 target)
     {
         GameObject picked = FindTarget();
         Insect insect = picked != null ? picked.GetComponent<Insect>() : null;
         if (insect == null || !insect.IsAlive) return;
+        if (_flickRoutine != null) { StopCoroutine(_flickRoutine); _flickRoutine = null; ReleaseBeam(); }
+        _flickTarget = insect;
+        float speed = Mathf.Max(1f, AttackClipLength / Mathf.Max(0.01f, attackCooldown));
+        PlayBodyAnimation(BodyAttackTrigger, AttackClipLength, AttackClipLength / speed);
+        _flickRoutine = StartCoroutine(ReleaseAfter(AttackReleaseTime / speed));
+    }
+
+    private IEnumerator ReleaseAfter(float seconds)
+    {
+        if (seconds > 0f) yield return new WaitForSeconds(seconds);
+        _flickRoutine = null;
+        ReleaseBeam();
+    }
+
+    // the beam hits at once, where things are now (no lead, nothing flies). the target was picked with a clear line to it,
+    // like any shooter's (Plant.InSight), but another insect on the way takes it first, as it would a projectile (Tommy,
+    // 2026-12-04: like the snowdrop's ice beam, FirstInTheWay). if the insect the flick was for died, or left his range or
+    // his sight meanwhile, it goes to whoever his targeting picks now; nothing if he was stunned, caught a projectile or
+    // started his cyclone since the flick began
+    private void ReleaseBeam()
+    {
+        Insect insect = _flickTarget;
+        _flickTarget = null;
+        if (!IsAlive || IsStunned || IsChanneling || AttackHeld) return;
+        if (insect == null || !insect.IsAlive || !CanReachInsect(insect))
+        {
+            GameObject again = FindTarget();
+            insect = again != null ? again.GetComponent<Insect>() : null;
+        }
+        if (insect == null || !insect.IsAlive) return;
+        FaceAttackTarget(insect.gameObject);
         Vector3 wand = WandPoint();
+        if (data != null) SfxPlayer.Play(data.attackSound, wand);
         insect = FirstInTheWay(wand, insect) ?? insect;
         Vector3 aim = insect.GetAimPoint();
         DandelionBeam beam = DandelionBeam.Play(wand, aim, GetMainRenderer(), DData?.beamSeedSprite);
