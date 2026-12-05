@@ -13,9 +13,22 @@ public class Dandelion : Shooter
 {
     private DandelionData DData => data as DandelionData;
 
-    // plant growth node unlock ids still in use
-    public const string OvergrowthUnlock   = "dandelion_overgrowth";
-    public const string InstantSkillUnlock = "dandelion_instant_skill";
+    // plant growth node unlock ids (Tommy, 2026-12-05, GD - Dandelion Plant Growth Prompt). the ids keep the names the nodes
+    // had first, so saves keep what was bought: 5.1 Counterspell, 5.2 Double Catch, 10.1 Hurricane, 10.2 Elemental Vortex
+    public const string CounterspellUnlock    = "dandelion_windfall";
+    public const string DoubleCatchUnlock     = "dandelion_overgrowth";
+    public const string HurricaneUnlock       = "dandelion_tailwind";
+    public const string ElementalVortexUnlock = "dandelion_seedbomb";
+    public const string InstantSkillUnlock    = "dandelion_instant_skill";
+
+    // Counterspell (Tommy): once a projectile he caught is sent back, +1.5 attack speed for his next 3 wand bolts; a new
+    // one before they're used starts the 3 again (proposal)
+    private const float CounterspellAttackSpeed = 1.5f;
+    private const int CounterspellAttacks = 3;
+    // Double Catch (Tommy): Intercept holds 2 charges, coming back one at a time on its cooldown (proposal)
+    private const int DoubleCatchCharges = 2;
+    // the bar's second charge fills over the first in his laser's cyan (proposal)
+    private static readonly Color SecondChargeColor = new Color32(0x2F, 0xEF, 0xDF, 0xFF);
 
     private const string WindColor = "#B2EBF2";
     private static readonly Color WindTint = new Color(0.698f, 0.922f, 0.949f);
@@ -89,8 +102,10 @@ public class Dandelion : Shooter
         Mathf.Max(0.5f, (DData?.baseInterceptCooldown ?? 6f) - (DData?.path2InterceptCooldownPerLevel ?? 0.5f) * effectivePath2Level);
     private float InterceptMpScaling => DData?.interceptMagicPowerScaling ?? 0.01f;
     private float InterceptBonus => magicPower * InterceptMpScaling;
-    // seconds since his last catch; ready once it reaches the cooldown, so ready from the start
-    private float _interceptTimer = float.MaxValue;
+    // catches he has in hand (1, 2 with Double Catch), full from the start, and how far the next one has come back
+    private int _interceptCharges = -1;
+    private float _rechargeTimer;
+    private int MaxInterceptCharges => SkillTreeManager.HasUnlock(this, DoubleCatchUnlock) ? DoubleCatchCharges : 1;
 
     // cyclone
     private float CycloneChargeTime => DData?.cycloneChargeTime ?? 1f;
@@ -101,10 +116,6 @@ public class Dandelion : Shooter
     private float CycloneMpPercent => DData?.cycloneMagicPowerPercent ?? 0.15f;
     private float CycloneSlow => DData?.cycloneSlow ?? 0.4f;
     public float CycloneDamagePerSecond => CycloneBaseDamage + magicPower * CycloneMpPercent;
-
-    // Overgrowth (plant growth node): flat self regen while unlocked
-    private float overgrowthTickTimer;
-    private const float OvergrowthRegenPercent = 0.01f;
 
     protected override void Awake()
     {
@@ -124,27 +135,22 @@ public class Dandelion : Shooter
     {
         base.Update();
         TickIntercept();
-        UpdateOvergrowth();
         UpdateCycloneAim();
         UpdateHold();
-    }
-
-    // Overgrowth (plant growth node): flat 1%/second self-regen while unlocked
-    private void UpdateOvergrowth()
-    {
-        if (!SkillTreeManager.HasUnlock(this, OvergrowthUnlock)) return;
-        overgrowthTickTimer += Time.deltaTime;
-        if (overgrowthTickTimer < 1f) return;
-        overgrowthTickTimer -= 1f;
-        Heal(maxHealth * OvergrowthRegenPercent);
     }
 
     // the bar under his health shows the intercept coming back, always shown and in wind's colour (Tommy, 2026-12-05)
     protected override bool GetPassiveBarVisible() => true;
     protected override bool PassiveBarAlwaysShown => true;
     protected override Color? PassiveBarColor => WindTint;
+    // with Double Catch two colours (Tommy): the first charge fills in wind's colour; once it's full the second fills over it
+    // in his laser's cyan
     protected override float GetPassiveBarFill() =>
-        InterceptCooldown > 0f ? Mathf.Clamp01(_interceptTimer / InterceptCooldown) : 1f;
+        _interceptCharges >= 1 ? 1f : RechargeShare();
+    protected override float GetPassiveBarSecondFill() =>
+        MaxInterceptCharges < 2 ? -1f : _interceptCharges >= 2 ? 1f : _interceptCharges == 1 ? RechargeShare() : 0f;
+    protected override Color? PassiveBarSecondColor => SecondChargeColor;
+    private float RechargeShare() => InterceptCooldown > 0f ? Mathf.Clamp01(_rechargeTimer / InterceptCooldown) : 1f;
 
     // wand beam
 
@@ -204,6 +210,25 @@ public class Dandelion : Shooter
         PlayBeamGlints(aim, DData?.targetGlints ?? 10, DData?.targetGlintSpread ?? 0.15f);
         insect.Damage(attackDamage, damageType, elementalType, this, true, HitTags);
         StartCoroutine(ChainRoutine(insect, beam, aim, attackDamage, damageType, elementalType, IsPath1Maxed ? ChainAttackTags : ChainTags));
+        SpendCounterspell();
+    }
+
+    // Counterspell (plant growth 5.1): a wand bolt uses one of its attacks; the last one ends it
+    private void SpendCounterspell()
+    {
+        CounterspellEffect counterspell = GetEffect<CounterspellEffect>();
+        if (counterspell == null) return;
+        counterspell.attacksLeft--;
+        if (counterspell.attacksLeft <= 0) RemoveEffect<CounterspellEffect>();
+    }
+
+    // Counterspell starts as a caught projectile is sent back
+    private void StartCounterspell()
+    {
+        if (!SkillTreeManager.HasUnlock(this, CounterspellUnlock)) return;
+        CounterspellEffect counterspell = GetEffect<CounterspellEffect>();
+        if (counterspell != null) counterspell.attacksLeft = CounterspellAttacks;
+        else ApplyEffect(new CounterspellEffect(this, this, CounterspellAttackSpeed, CounterspellAttacks));
     }
 
     // where his beam leaves him: the point of his wand in the frame he's showing, through the sprite's pivot and pixels
@@ -362,11 +387,22 @@ public class Dandelion : Shooter
     private void TickIntercept()
     {
         float cooldown = InterceptCooldown;
-        if (_interceptTimer < cooldown)
+        int max = MaxInterceptCharges;
+        if (_interceptCharges < 0) _interceptCharges = max;
+        if (_interceptCharges > max) _interceptCharges = max;
+        // charges come back one at a time on the cooldown
+        if (_interceptCharges < max)
         {
-            _interceptTimer += Time.deltaTime;
-            return;
+            _rechargeTimer += Time.deltaTime;
+            if (_rechargeTimer >= cooldown)
+            {
+                _interceptCharges++;
+                _rechargeTimer = 0f;
+            }
         }
+        else _rechargeTimer = 0f;
+        // one projectile at a time: with a second charge he catches again once the first is sent back
+        if (_interceptCharges <= 0 || Time.time < _holdUntil) return;
         if (IsStunned) return;
         float reachSq = attackRange * attackRange;
         float catchDistance = CatchDistance;
@@ -387,7 +423,7 @@ public class Dandelion : Shooter
     // (DandelionHoldBeam), and he doesn't attack until it flies back
     private void Catch(IInterceptable shot)
     {
-        _interceptTimer = 0f;
+        _interceptCharges--;
         Vector3 at = shot.DrawnPosition;
         InterceptMotion motion = InterceptMotion.From(DData);
         float hold = motion.hold;
@@ -438,6 +474,8 @@ public class Dandelion : Shooter
         if (ReferenceEquals(_held, null)) return;
         if (_held == null || Time.time >= _holdUntil)
         {
+            // the hold is over and the projectile is sent back (it's still there): Counterspell starts
+            if (_held != null) StartCounterspell();
             _held = null;
             _heldShot = null;
             return;
@@ -658,7 +696,8 @@ public class Dandelion : Shooter
         float charge = CycloneChargeTime;
         ApplyEffect(new ChannelingEffect(this, charge, 1, this));
         DandelionCyclone.Create(this, at, charge, skillDuration, CycloneSpeed, CycloneRadius,
-            DData?.cycloneTickInterval ?? 0.5f, CycloneSlow, DData?.cyclonePullSpeed ?? 0.8f, IsPath3Maxed);
+            DData?.cycloneTickInterval ?? 0.5f, CycloneSlow, DData?.cyclonePullSpeed ?? 0.8f, IsPath3Maxed,
+            SkillTreeManager.HasUnlock(this, HurricaneUnlock), SkillTreeManager.HasUnlock(this, ElementalVortexUnlock));
     }
 
     // upgrades

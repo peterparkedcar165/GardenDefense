@@ -193,6 +193,9 @@ public abstract class Plant : Entity, IAttackable
     // bar's position under the health bar
     protected virtual Color? AttackBarColor => null;
     protected virtual Color? PassiveBarColor => null;
+    // a second fill drawn over the passive bar in its own colour (the Dandelion's second Intercept charge); below 0 none
+    protected virtual float GetPassiveBarSecondFill() => -1f;
+    protected virtual Color? PassiveBarSecondColor => null;
     // true puts the passive bar right under the health bar, above the attack bar (rhodiola's sap)
     protected virtual bool PassiveBarFirst => false;
     // a passive bar that shows whenever the plant is alive, not only while it's hovered or selected, its widget with it
@@ -906,7 +909,11 @@ public abstract class Plant : Entity, IAttackable
 
     private void UpdatePassiveBar(bool focused)
     {
-        if ((focused || PassiveBarAlwaysShown) && GetPassiveBarVisible()) _widget.SetExtraBar("passive", GetPassiveBarFill(), PassiveBarColor);
+        if ((focused || PassiveBarAlwaysShown) && GetPassiveBarVisible())
+        {
+            _widget.SetExtraBar("passive", GetPassiveBarFill(), PassiveBarColor);
+            _widget.SetExtraBarOverlay("passive", GetPassiveBarSecondFill(), PassiveBarSecondColor);
+        }
         else _widget.RemoveExtraBar("passive");
     }
 

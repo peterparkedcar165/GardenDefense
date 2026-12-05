@@ -11,6 +11,8 @@ public class WindPrimer : ElementalDebuff
 
     // fires once both bursts are done, with where the reaction happened (nothing listens yet)
     public static event System.Action<Vector3, Entity> OnWindshearTriggered;
+    // fires as a Windshear goes off: the insect it reacted on and the element it used up (the Dandelion's Elemental Vortex)
+    public static event System.Action<Insect, ElementalType> OnWindshearReaction;
 
     private static float BurstDamage(Entity source) =>
         BurstBase * (1f + BurstAffinityScaling * (source != null ? source.elementalAffinity : 0f));
@@ -73,6 +75,7 @@ public class WindPrimer : ElementalDebuff
     private static IEnumerator WindshearDelay(Insect target, Entity source, ElementalType primerElement)
     {
         StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Windshear", new Color(0.85f, 1f, 0.85f));
+        OnWindshearReaction?.Invoke(target, primerElement);
         Vector3 at = target.transform.position;
         float halfDamage = BurstDamage(source);
 

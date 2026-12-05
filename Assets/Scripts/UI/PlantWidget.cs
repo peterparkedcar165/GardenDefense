@@ -39,6 +39,11 @@ public class PlantWidget : MonoBehaviour
         public float displayed = -1f;
         public Image frame;
         public Image fill;
+        // an optional second fill over the first, in its own colour (overlayTarget below 0: none)
+        public Image overlay;
+        public Color? overlayColor;
+        public float overlayTarget = -1f;
+        public float overlayDisplayed = -1f;
     }
 
     private Transform owner;
@@ -195,12 +200,24 @@ public class PlantWidget : MonoBehaviour
         bar.displayed = EaseUpOnly(bar.displayed, bar.target);
     }
 
+    // a second fill over an extra bar, in its own colour (the Dandelion's second Intercept charge, Tommy 2026-12-05); a value
+    // below 0 hides it. the bar must have been set this frame
+    public void SetExtraBarOverlay(string key, float value, Color? color)
+    {
+        Bar bar = FindBar(key);
+        if (bar == null) return;
+        bar.overlayColor = color;
+        bar.overlayTarget = value < 0f ? -1f : Mathf.Clamp01(value);
+        bar.overlayDisplayed = value < 0f ? -1f : EaseUpOnly(bar.overlayDisplayed, bar.overlayTarget);
+    }
+
     public void RemoveExtraBar(string key)
     {
         Bar bar = FindBar(key);
         if (bar == null) return;
         if (bar.frame != null) Destroy(bar.frame.gameObject);
         if (bar.fill != null) Destroy(bar.fill.gameObject);
+        if (bar.overlay != null) Destroy(bar.overlay.gameObject);
         extraBars.Remove(bar);
         layoutDirty = true;
     }
@@ -339,6 +356,7 @@ public class PlantWidget : MonoBehaviour
             {
                 bar.frame = NewImage("ExtraFrame", framesRoot, Style.barThin, Image.Type.Sliced, Color.white);
                 bar.fill = NewImage("ExtraFill", fillsRoot, Style.fillThin, Image.Type.Sliced, Color.white);
+                bar.overlay = NewImage("ExtraOverlay", fillsRoot, Style.fillThin, Image.Type.Sliced, Color.white);
             }
             Place(bar.frame, left, barTop, width, ExtraBarHeight);
             barTop += 1 - ExtraBarHeight;
@@ -435,6 +453,11 @@ public class PlantWidget : MonoBehaviour
             Bar bar = extraBars[i];
             bar.fill.color = bar.color ?? Style.ExtraBarColor(i);
             PlaceFill(bar.fill, bar.frame, bar.displayed);
+            if (bar.overlay != null)
+            {
+                bar.overlay.color = bar.overlayColor ?? bar.fill.color;
+                PlaceFill(bar.overlay, bar.frame, bar.overlayDisplayed < 0f ? 0f : bar.overlayDisplayed);
+            }
         }
 
         if (!showCircle) return;

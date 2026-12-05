@@ -35,6 +35,16 @@ public class DandelionCyclone : MonoBehaviour
     private int routeStep;
     private float chargeTime, chargeLeft, travelLeft, speed, radius, tickInterval, tickTimer, slowness, pullSpeed;
     private bool primerWithoutCooldown;
+    // plant growth 10.1 Hurricane (Tommy, 2026-12-05): every weight class moves up one inside it, medium insects carried like
+    // light ones and heavy ones pulled like medium ones
+    private bool hurricane;
+    // plant growth 10.2 Elemental Vortex (Tommy, 2026-12-05): the first Windshear that goes off on an insect inside it gives
+    // it the element that Windshear used up, for the rest of its life: its damage is that element (still Magic, same
+    // numbers), which puts that element's primer on the insects it hits (each primer's own rules and internal cooldowns),
+    // it keeps its Wind touch, so it goes on setting off Windshear, and it's tinted that element's colour
+    private bool elementalVortex;
+    private ElementalType? vortexElement;
+    private Color vortexTint = Color.white;
     private Vector3 chargeFrom;
 
     private readonly List<Insect> carried = new List<Insect>();
@@ -152,7 +162,8 @@ public class DandelionCyclone : MonoBehaviour
     // a cyclone forming at `at`: its way is from there to the nearest point of a path (however far), then back along it;
     // with no path on the map it stays where it formed
     public static DandelionCyclone Create(Dandelion by, Vector3 at, float chargeTime, float travelTime, float speed,
-        float radius, float tickInterval, float slowness, float pullSpeed, bool primerWithoutCooldown)
+        float radius, float tickInterval, float slowness, float pullSpeed, bool primerWithoutCooldown, bool hurricane = false,
+        bool elementalVortex = false)
     {
         GameObject made = new GameObject("Dandelion Cyclone");
         DandelionCyclone cyclone = made.AddComponent<DandelionCyclone>();
@@ -167,10 +178,23 @@ public class DandelionCyclone : MonoBehaviour
         cyclone.slowness = slowness;
         cyclone.pullSpeed = pullSpeed;
         cyclone.primerWithoutCooldown = primerWithoutCooldown;
+        cyclone.hurricane = hurricane;
+        cyclone.elementalVortex = elementalVortex;
+        if (elementalVortex) WindPrimer.OnWindshearReaction += cyclone.OnWindshear;
         cyclone.chargeFrom = Flat(at);
         made.transform.position = cyclone.chargeFrom;
         cyclone.BuildFunnel(by.data as DandelionData);
         return cyclone;
+    }
+
+    // a Windshear somewhere: the first on an insect inside it gives it that element (Elemental Vortex)
+    private void OnWindshear(Insect insect, ElementalType used)
+    {
+        if (ended || vortexElement.HasValue || insect == null || used == ElementalType.Wind || used == ElementalType.Neutral) return;
+        bool inside = carried.Contains(insect) || (insect.transform.position - transform.position).sqrMagnitude <= radius * radius;
+        if (!inside) return;
+        vortexElement = used;
+        vortexTint = PlantData.ElementColor(used);
     }
 
     private void Update()
@@ -247,7 +271,9 @@ public class DandelionCyclone : MonoBehaviour
             Vector2 apart = insect.transform.position - centre;
             if (!held && apart.sqrMagnitude > radiusSq) continue;
 
-            if (!held && (insect.isFlying || insect.Weight == InsectWeight.Light))
+            // Hurricane moves each weight class up one: medium insects carried like light ones
+            bool lifted = insect.isFlying || insect.Weight == InsectWeight.Light || (hurricane && insect.Weight == InsectWeight.Medium);
+            if (!held && lifted)
             {
                 carried.Add(insect);
                 orbit[insect] = Polar(insect.transform.position - centre);
@@ -257,7 +283,8 @@ public class DandelionCyclone : MonoBehaviour
             else
             {
                 Slow(insect);
-                if (insect.Weight == InsectWeight.Medium) Pull(insect, centre);
+                // and heavy ones pulled like medium ones
+                if (insect.Weight == InsectWeight.Medium || (hurricane && insect.Weight == InsectWeight.Heavy)) Pull(insect, centre);
             }
 
             if (tick && insect.IsAlive) Hit(insect, damage);
@@ -326,11 +353,15 @@ public class DandelionCyclone : MonoBehaviour
 
     // its damage, Wind Magic. at max Skill level its Wind primer skips the insect's Wind internal cooldown and leaves it as
     // it was, so other plants' Wind hits still wait on it
+    // with Elemental Vortex's element: that element's damage, then the Wind touch its Wind hit would have given (Windshear
+    // with any other primer there)
     private void Hit(Insect insect, float damage)
     {
         float kept = insect.windInternalCooldown;
         if (primerWithoutCooldown) insect.windInternalCooldown = 0f;
-        insect.Damage(damage, source.damageType, source.elementalType, source, false, Tags);
+        ElementalType element = vortexElement ?? source.elementalType;
+        insect.Damage(damage, source.damageType, element, source, false, Tags);
+        if (element != ElementalType.Wind && insect != null && insect.IsAlive) insect.ApplyWindTouch(source);
         if (primerWithoutCooldown && insect != null) insect.windInternalCooldown = kept;
     }
 
@@ -374,6 +405,7 @@ public class DandelionCyclone : MonoBehaviour
     {
         // gone without ending (the level unloaded): nothing to set down
         carried.Clear();
+        if (elementalVortex) WindPrimer.OnWindshearReaction -= OnWindshear;
     }
 
     // the beam's wind colours (Tommy, 2026-12-04: like the beam), a speck picks one between them
@@ -443,7 +475,7 @@ public class DandelionCyclone : MonoBehaviour
             specks[i].position = new Vector3(Mathf.Cos(angle) * ring, t * FunnelHeight + sin * ring * FunnelTilt, sin * ring);
             float near = 0.5f - 0.5f * sin;
             float shade = ((seed / 6283000u) % 1000u) / 1000f;
-            Color32 colour = Color.Lerp(SpeckDark, SpeckLight, shade);
+            Color32 colour = Color.Lerp(SpeckDark, SpeckLight, shade) * vortexTint;
             colour.a = (byte)Mathf.RoundToInt(255f * Mathf.Lerp(FarAlpha, 1f, near));
             specks[i].startColor = colour;
             specks[i].startSize = Mathf.Lerp(SpeckSize.x, SpeckSize.y, ((seed / 7u) % 1000u) / 1000f) * Mathf.Lerp(FarSize, 1f, near);

@@ -562,6 +562,18 @@ public abstract class Entity : MonoBehaviour
     // different entity than source (e.g. Floral Glow's bonus hit is sourced from Calendula, but
     // should scale with the blessed ally's own onHitEffectiveness, not Calendula's) - defaults to
     // source.onHitEffectiveness when not provided
+    // the Wind primer a Wind hit puts on an insect (it only lands where another primer is, and sets off Windshear), with no
+    // hit of its own: the Dandelion's cyclone keeps it while it deals another element (Elemental Vortex, Tommy 2026-12-05)
+    public void ApplyWindTouch(Entity source)
+    {
+        if (!(this is Insect windInsect) || windInternalCooldown > 0) return;
+        if (!(windInsect.HasEffect<FirePrimer>() || windInsect.HasEffect<IcePrimer>() ||
+              windInsect.HasEffect<WaterPrimer>() || windInsect.HasEffect<PoisonPrimer>() ||
+              windInsect.HasEffect<GrassPrimer>())) return;
+        windInternalCooldown = MulchManager.PrimerCooldown(ElementInternalCooldown(windInternalCooldownAdder, windInternalCooldownMultiplier), source);
+        ApplyEffect(new WindPrimer(this, 0.5f, 1, source));
+    }
+
     public virtual void Damage(float damageDealt, DamageType damageType, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null) // damage with source
     {
         if (this is Insect burrowedCheck && burrowedCheck.isBurrowed
@@ -719,14 +731,7 @@ public abstract class Entity : MonoBehaviour
             elementalMultiplier = Mathf.Max(0f, 1 - windResistance) * (1 + source.windDamage);
             if (this is Insect windInsect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff))
                 {
-                    if (windInternalCooldown <= 0 &&
-                        (windInsect.HasEffect<FirePrimer>() || windInsect.HasEffect<IcePrimer>() ||
-                         windInsect.HasEffect<WaterPrimer>()   || windInsect.HasEffect<PoisonPrimer>() ||
-                         windInsect.HasEffect<GrassPrimer>()))
-                    {
-                        windInternalCooldown = MulchManager.PrimerCooldown(ElementInternalCooldown(windInternalCooldownAdder, windInternalCooldownMultiplier), source);
-                        ApplyEffect(new WindPrimer(this, 0.5f, 1, source));
-                    }
+                    ApplyWindTouch(source);
                     if (source is Anemone anemone)
                         anemone.ApplyWindErosion(windInsect);
                 }

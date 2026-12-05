@@ -15,7 +15,7 @@ MonoBehaviour:
   steps:
   - nodes:
     - id: node1_attackspeed
-      nodeName: Pollen Barrage
+      nodeName: Quick Incantation
       description: Increase <color=green><b>Attack Speed</b></color> by <color=green><b>0.03</b></color> per level.
       maxRank: 5
       costPerRank: 1
@@ -26,7 +26,7 @@ MonoBehaviour:
     ranksToUnlockNext: 3
   - nodes:
     - id: node2_path1adder
-      nodeName: Keen Petals
+      nodeName: Wand Insight
       description: <color=green><b>+1 Bonus Attack Tree Level</b></color>
       maxRank: 1
       costPerRank: 2
@@ -37,18 +37,18 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node3_attackrange
-      nodeName: Far Reach
-      description: Increase <color=green><b>Attack Range</b></color> by <color=green><b>0.1</b></color> per level.
+      nodeName: Arcane Study
+      description: Increase <color=#FFB6C1><b>Magic Power</b></color> by <color=green><b>5</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
-      - statType: 68
-        valuePerRank: 0.1
+      - statType: 32
+        valuePerRank: 5
       unlockId:
     ranksToUnlockNext: 3
   - nodes:
     - id: node4_path2adder
-      nodeName: Blooming Insight
+      nodeName: Catcher's Insight
       description: <color=green><b>+1 Bonus Passive Tree Level</b></color>
       maxRank: 1
       costPerRank: 2
@@ -59,16 +59,16 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node5a_windfall
-      nodeName: Windfall
-      description: Whenever <b>Pollinator's Pulse</b> reduces an allied plant's <color=green><b>Skill Cooldown</b></color>, that plant also gains <color=#B2EBF2><b>Pollen Haste</b></color> for <color=green><b>3</b></color> seconds.
+      nodeName: Counterspell
+      description: After an <color=green><b>Intercept</b></color>, he gains <color=green><b>1.5</b></color> Attack Speed for his next <color=green><b>3</b></color> attacks.
       maxRank: 1
       costPerRank: 2
       effects: []
       unlockId: dandelion_windfall
       bonusIn: 2
     - id: node5b_overgrowth
-      nodeName: Overgrowth
-      description: Dandelion regenerates <color=green><b>1%</b></color> of his <color=green><b>Max Health</b></color> every second.
+      nodeName: Double Catch
+      description: <color=green><b>Intercept</b></color> can hold <color=green><b>2</b></color> charges.
       maxRank: 1
       costPerRank: 2
       effects: []
@@ -77,7 +77,7 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node7_instantskill
-      nodeName: Ready Gust
+      nodeName: Ready Cyclone
       description: Automatically unlocks Skill.
       maxRank: 1
       costPerRank: 2
@@ -86,7 +86,7 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node6_skillcooldown
-      nodeName: Swift Gust
+      nodeName: Swift Cyclone
       description: Reduce <color=green><b>Skill Cooldown</b></color> by <color=green><b>5</b></color> seconds per level.
       maxRank: 5
       costPerRank: 1
@@ -97,7 +97,7 @@ MonoBehaviour:
     ranksToUnlockNext: 3
   - nodes:
     - id: node8_path3adder
-      nodeName: Gust Insight
+      nodeName: Storm Insight
       description: <color=green><b>+1 Bonus Skill Tree Level</b></color>
       maxRank: 1
       costPerRank: 2
@@ -119,16 +119,16 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node10a_tailwind
-      nodeName: Tailwind
-      description: The <color=green><b>Wind Gust</b></color> travels <color=green><b>50%</b></color> faster.
+      nodeName: Hurricane
+      description: The <color=green><b>Cyclone</b></color> now carries medium insects and pulls heavy insects.
       maxRank: 1
       costPerRank: 2
       effects: []
       unlockId: dandelion_tailwind
       modifiesSkill: 1
     - id: node10b_seedbomb
-      nodeName: Seed Bomb
-      description: When the <color=green><b>Wind Gust</b></color> reaches the end of its path, it detonates, dealing its damage again to every insect still caught within it.
+      nodeName: Elemental Vortex
+      description: 'The first <color=#B2EBF2><b>Windshear</b></color> inside the <color=green><b>Cyclone</b></color> gives it that element: it deals that element''s damage and applies its primer to every insect inside.'
       maxRank: 1
       costPerRank: 2
       effects: []
