@@ -169,7 +169,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         returned.Hit(insect, damage, damageType, elementalType, false);
         if (insect != null && insect.IsAlive && corrosionDuration > 0f && returned.by != null)
             insect.ApplyEffect(new CorrosionEffect(insect, corrosionDuration, 1, returned.by, corrosionInitialShare, corrosionPerSecond, false));
-        returned.ChainFrom(insect, damage, damageType, elementalType);
+        returned.ChainFrom(insect);
     }
 
     private void Finish()

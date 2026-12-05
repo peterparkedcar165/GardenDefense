@@ -209,7 +209,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
             ScorchInsect(insect, owner);
         }
 
-        if (primary != null) returned.ChainFrom(primary, primaryDamage, damageType, elementalType);
+        if (primary != null) returned.ChainFrom(primary);
     }
 
     private void ScorchInsect(Insect insect, Entity owner)

@@ -83,8 +83,6 @@ public class Dandelion : Shooter
     // every chain hit is Passive Damage, whatever it chains from (Tommy, 2026-12-04)
     private static readonly DamageTag[] ChainTags = { DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.PassiveDamage };
     private static readonly DamageTag[] ChainAttackTags = { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget, DamageTag.PassiveDamage };
-    private static readonly DamageTag[] ReturnedChainTags = { DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.Counter, DamageTag.PassiveDamage };
-    private static readonly DamageTag[] ReturnedChainAttackTags = { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget, DamageTag.Counter, DamageTag.PassiveDamage };
 
     // intercept
     private float InterceptCooldown =>
@@ -284,13 +282,17 @@ public class Dandelion : Shooter
 
     // a chain of his beams from an insect something else of his hit (a returned projectile at his passive's level 5):
     // damage is that hit's, before the chains' falloff
-    public void ChainFrom(Insect from, float damage, DamageType type, ElementalType element, bool returnedShot)
+    // his usual chains from an insect a projectile he sent back hit (Tommy, 2026-12-05): the projectile's own hit is only on
+    // that insect, in its own element; the chains are his, Wind Magic from his attack damage with the usual chain tags, as
+    // after his wand bolt. a chain hit never starts more chains: chains only start from the wand bolt's hit and here
+    // true while a chain hit is being dealt: a chain never starts from one
+    private bool _dealingChainHit;
+
+    public void ChainFrom(Insect from)
     {
-        if (from == null) return;
-        DamageTag[] tags = returnedShot
-            ? (IsPath1Maxed ? ReturnedChainAttackTags : ReturnedChainTags)
-            : (IsPath1Maxed ? ChainAttackTags : ChainTags);
-        StartCoroutine(ChainRoutine(from, null, from.GetAimPoint(), damage, type, element, tags));
+        if (from == null || _dealingChainHit) return;
+        StartCoroutine(ChainRoutine(from, null, from.GetAimPoint(), attackDamage, damageType, elementalType,
+            IsPath1Maxed ? ChainAttackTags : ChainTags));
     }
 
     // jump after jump: each to the nearest insect not hit yet within the jump range of the last one hit, with a clear line
@@ -327,7 +329,10 @@ public class Dandelion : Shooter
             ground = next.transform.position;
             tip = nextAim;
             flying = next.isFlying;
-            next.Damage(damage * share, type, element, this, true, tags);
+            // nothing the chain hit sets off (its on hit effects) can start more chains (Tommy, 2026-12-05)
+            _dealingChainHit = true;
+            try { next.Damage(damage * share, type, element, this, true, tags); }
+            finally { _dealingChainHit = false; }
         }
     }
 
@@ -387,7 +392,8 @@ public class Dandelion : Shooter
         Vector3 at = shot.DrawnPosition;
         InterceptMotion motion = InterceptMotion.From(DData);
         float hold = motion.hold;
-        shot.Catch(new ReturnedShot(this, 1f + InterceptBonus, IsPath2Maxed, motion));
+        // the returned projectile is always an Attack, so it sets off his chains (Tommy, 2026-12-05)
+        shot.Catch(new ReturnedShot(this, 1f + InterceptBonus, true, motion));
         _held = shot as MonoBehaviour;
         _heldShot = shot;
         _holdUntil = Time.time + hold;
@@ -740,7 +746,7 @@ public class Dandelion : Shooter
                $"Increase number of chains by {Num($"{chainspl}")} per level. [{Num($"+{chainspl * effectivePath2Level}")}]\n\n" +
                $"Reduce cooldown by {Num($"{cdpl:0.##}s")} per level. [{Num($"-{cdpl * effectivePath2Level:0.##}s")}]\n\n" +
                $"Increase <color=#FFB6C1><b>Magic Power</b></color> by {Num($"{mppl:0.##}")} per level. [{Num($"+{mppl * effectivePath2Level:0.##}")}]\n\n" +
-               $"{Level5Section(path2Level, $"The returned projectile is considered an {Num("Attack.")}\n\nChains deal full damage.")}\n\n" +
+               $"{Level5Section(path2Level, "Chains deal full damage.")}\n\n" +
                $"Level: [{Num($"{path2Level}/{pathLevelCap}")}] {Num($"(+{effectivePath2Level - path2Level})")}\n\n" +
                ShiftHint(details);
     }

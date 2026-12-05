@@ -27,9 +27,9 @@ public static class Interceptable
 }
 
 // a caught projectile on its way back (Tommy, 2026-12-04): it is the dandelion's now, its damage raised by his magic power
-// (each point +1%), with its own effects. it is a Projectile, Single Target or AoE (a bomb's splash), Counter and Passive
-// Damage hit that can crit; before his passive's level 5 it isn't an attack, at level 5 it is one (on hit effects) and
-// chains like his attack. it
+// (each point +1%), with its own effects. it is an Attack (Tommy, 2026-12-05: so it sets off his chains), Projectile, Single
+// Target or AoE (a bomb's splash), Counter and Passive Damage hit that can crit, in its own element; the insect it lands on
+// is where his usual Wind chains start (Dandelion.ChainFrom). it
 // waits where it was caught for Pause seconds while he aims it (Tommy, 2026-12-04: he charges his wand), then flies back at
 // the insect that shot it, or if that one died meanwhile at his own target (AimAt). if the one it flies at dies on the
 // way, or he had no target, it keeps on to the first insect it meets, or bursts where it was headed
@@ -99,11 +99,11 @@ public class ReturnedShot
         if (by != null) by.PlayCatchGlints(at);
     }
 
-    // at his passive's level 5 the one it hit is where it chains on from, like his wand bolt
-    public void ChainFrom(Insect insect, float damage, DamageType damageType, ElementalType elementalType)
+    // the one it hit is where his chains start, his usual Wind chains (only its own hit is in its element)
+    public void ChainFrom(Insect insect)
     {
         if (!isAttack || by == null || !by.IsAlive || insect == null) return;
-        by.ChainFrom(insect, damage * multiplier, damageType, elementalType, true);
+        by.ChainFrom(insect);
     }
 
     // with the shooter dead: the first insect it meets on its way, or null
