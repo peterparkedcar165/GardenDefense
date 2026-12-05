@@ -4,13 +4,16 @@ using UnityEngine;
 // the dandelion's wand beam, as it looks (Tommy, 2026-12-04: an instant beam, with dandelion particles). the beam is his
 // laser (gd_dandelion_laser_anim_v2, Resources/DandelionLaser: 30 by 32 tiles, played once at 130 ms a frame, the full beam
 // thinning to a line and then specks, frames 0 to 7; the sheet's empty frames 8 to 12 aren't sliced), tiled from a to b,
-// shot out in ExtendTime; a few dandelion seeds (his old pollen seed sprite) come off along it and drift up and away. just
-// for show: the hits are dealt by the dandelion the moment he casts it. drawn in the air over the ground
-// (Non-Colliders_Air), so trees and plants never cover it
+// shot out in ExtendTime (a chain's beams start each from the last one's tip as it lands, Dandelion.ChainRoutine); a few
+// dandelion seeds (his old pollen seed sprite) come off along it and drift up and away. just for show: the hits are dealt
+// by the dandelion the moment he casts it. drawn in the air over the ground (Non-Colliders_Air), so trees and plants never
+// cover it
 public class DandelionBeam : MonoBehaviour
 {
     private const float FrameTime = 0.13f;
-    private const float ExtendTime = 0.06f;
+    // how long it takes to shoot out from a to b; a chain's next beam leaves when this one lands (Tommy, 2026-12-04:
+    // shorter gaps between the bounces; was 0.06)
+    private const float ExtendTime = 0.03f;
     // the frames are 32 px tall at 64 px a unit
     private const float BeamHeight = 32f / 64f;
     private const string Layer = "Non-Colliders_Air";
@@ -56,10 +59,14 @@ public class DandelionBeam : MonoBehaviour
         return cut >= 0 && int.TryParse(s.name.Substring(cut + 1), out int i) ? i : 0;
     }
 
-    // a beam from a to b. look: the sprite it's drawn like (his material). seed: the dandelion seed sprite, none without
-    public static void Play(Vector3 from, Vector3 to, SpriteRenderer look, Sprite seed)
+    // shot out all the way to its end (or gone)
+    public bool Landed => _age >= ExtendTime || _beam == null;
+
+    // a beam from a to b, or null if his laser's frames aren't there. look: the sprite it's drawn like (his material).
+    // seed: the dandelion seed sprite, none without
+    public static DandelionBeam Play(Vector3 from, Vector3 to, SpriteRenderer look, Sprite seed)
     {
-        if (!Load()) return;
+        if (!Load()) return null;
         GameObject go = new GameObject("DandelionBeam");
         DandelionBeam beam = go.AddComponent<DandelionBeam>();
         beam._from = new Vector3(from.x, from.y, 0f);
@@ -71,6 +78,7 @@ public class DandelionBeam : MonoBehaviour
         beam._beam.enabled = true;
         beam.Place();
         if (seed != null) beam.ThrowSeeds(look, seed);
+        return beam;
     }
 
     private SpriteRenderer MakeRenderer(string objName, SpriteRenderer look, int order)

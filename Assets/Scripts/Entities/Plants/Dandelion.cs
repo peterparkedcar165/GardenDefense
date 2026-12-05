@@ -24,8 +24,6 @@ public class Dandelion : Shooter
     public int Chains => (DData?.baseChains ?? 1) + (DData?.path1ChainsPerLevel ?? 1) * effectivePath1Level + piercing;
     private float ChainJump => (DData?.chainJumpRange ?? 2f) * Tile.CellSize;
     private float ChainFalloff => DData?.chainFalloff ?? 0.1f;
-    // each chain's beam goes out this long after the one before, so the jumps can be followed (proposal)
-    private const float ChainHopDelay = 0.06f;
     // the point of his wand in each frame of his idle (Tommy's idle v2, 2026-12-04: the wand rises and sinks with his
     // breathing), art pixels from the frame's top left, his unflipped art facing left. read off the sheet's 17 frames: if
     // the art changes, these need reading off again. a frame not in it uses frame 0's point
@@ -125,11 +123,11 @@ public class Dandelion : Shooter
         Insect insect = picked != null ? picked.GetComponent<Insect>() : null;
         if (insect == null || !insect.IsAlive) return;
         Vector3 wand = WandPoint(), aim = insect.GetAimPoint();
-        DandelionBeam.Play(wand, aim, GetMainRenderer(), DData?.beamSeedSprite);
+        DandelionBeam beam = DandelionBeam.Play(wand, aim, GetMainRenderer(), DData?.beamSeedSprite);
         PlayBeamGlints(wand, DData?.wandGlints ?? 6, DData?.wandGlintSpread ?? 0.06f);
         PlayBeamGlints(aim, DData?.targetGlints ?? 10, DData?.targetGlintSpread ?? 0.15f);
         insect.Damage(attackDamage, damageType, elementalType, this, true, HitTags);
-        StartCoroutine(ChainRoutine(insect, attackDamage, damageType, elementalType, IsPath1Maxed ? ChainAttackTags : ChainTags));
+        StartCoroutine(ChainRoutine(insect, beam, aim, attackDamage, damageType, elementalType, IsPath1Maxed ? ChainAttackTags : ChainTags));
     }
 
     // where his beam leaves him: the point of his wand in the frame he's showing, through the sprite's pivot and pixels
@@ -156,38 +154,41 @@ public class Dandelion : Shooter
         DamageTag[] tags = returnedShot
             ? (IsPath1Maxed ? ReturnedChainAttackTags : ReturnedChainTags)
             : (IsPath1Maxed ? ChainAttackTags : ChainTags);
-        StartCoroutine(ChainRoutine(from, damage, type, element, tags));
+        StartCoroutine(ChainRoutine(from, null, from.GetAimPoint(), damage, type, element, tags));
     }
 
     // jump after jump: each to the nearest insect not hit yet within the jump range of the last one hit, with a clear line
-    // between them unless one of the two flies (proposal), each 10% less of the first hit's damage, added up
-    private IEnumerator ChainRoutine(Insect from, float damage, DamageType type, ElementalType element, DamageTag[] tags)
+    // between them unless one of the two flies (proposal), each 10% less of the first hit's damage, added up. each chain's
+    // beam leaves the moment the last beam has shot out all the way (DandelionBeam.Landed), from that beam's tip, so one's
+    // end touches the next one's start (Tommy, 2026-12-04). lastBeam: the beam that hit from, null if none did (a returned
+    // projectile); tip: where that beam ended, or from's middle
+    private IEnumerator ChainRoutine(Insect from, DandelionBeam lastBeam, Vector3 tip, float damage, DamageType type,
+        ElementalType element, DamageTag[] tags)
     {
         int chains = Chains;
         if (chains <= 0) yield break;
         HashSet<Insect> hit = new HashSet<Insect> { from };
-        Vector3 ground = from.transform.position, aim = from.GetAimPoint();
+        Vector3 ground = from.transform.position;
         bool flying = from.isFlying;
         for (int n = 1; n <= chains; n++)
         {
-            yield return new WaitForSeconds(ChainHopDelay);
-            // the last one hit, where it is now if it's still there
+            while (lastBeam != null && !lastBeam.Landed) yield return null;
+            // the last one hit, where it is now if it's still there, for the search
             if (from != null)
             {
                 ground = from.transform.position;
-                aim = from.GetAimPoint();
                 flying = from.isFlying;
             }
             Insect next = NextChainTarget(ground, flying, hit);
             if (next == null) yield break;
             hit.Add(next);
             Vector3 nextAim = next.GetAimPoint();
-            DandelionBeam.Play(aim, nextAim, GetMainRenderer(), DData?.beamSeedSprite);
+            lastBeam = DandelionBeam.Play(tip, nextAim, GetMainRenderer(), DData?.beamSeedSprite);
             PlayBeamGlints(nextAim, DData?.targetGlints ?? 10, DData?.targetGlintSpread ?? 0.15f);
             float share = Mathf.Max(0f, 1f - ChainFalloff * n);
             from = next;
             ground = next.transform.position;
-            aim = nextAim;
+            tip = nextAim;
             flying = next.isFlying;
             next.Damage(damage * share, type, element, this, true, tags);
         }
