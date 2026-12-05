@@ -371,6 +371,19 @@ public abstract class Insect : Entity, IAttackable
     private Transform aimPoint;
     public Transform visual;
     private Transform _shadow;
+    private Renderer _shadowRenderer;
+
+    // where its shadow lies on the ground, as a rect (x, y, width, height), or null while it shows none: water drowns it
+    // where its shadow touches (Tommy, 2026-12-05: "check for if their shadows touch the water"; WaterZone)
+    public Rect? ShadowRect
+    {
+        get
+        {
+            if (_shadowRenderer == null || !_shadowRenderer.enabled || !_shadowRenderer.gameObject.activeInHierarchy) return null;
+            Bounds b = _shadowRenderer.bounds;
+            return new Rect(b.min.x, b.min.y, b.size.x, b.size.y);
+        }
+    }
     // every waypoint is aimed at its own random point within this many units of its centre, on each axis, picked once
     // per insect per waypoint (Tommy, 2026-12-03: -0.3 to 0.3), so insects don't all walk one line. it was one offset of
     // up to 0.1 for the whole path
@@ -506,6 +519,7 @@ public abstract class Insect : Entity, IAttackable
         aimPoint = transform.Find("AimPoint");
         visual = transform.Find("Visual");
         _shadow = transform.Find("Shadow");
+        _shadowRenderer = _shadow != null ? _shadow.GetComponent<Renderer>() : null;
         _spriteRenderer = visual?.GetComponent<SpriteRenderer>();
         _prevPosition = transform.position;
         _spawnPosition = transform.position;   // captured at spawn (the SpawnPoint it came from)
