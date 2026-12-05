@@ -126,6 +126,8 @@ public class ReturnedShot
 public struct InterceptMotion
 {
     public float hold, slowShare, stillShare, lowestSpeed, brakeShape, throwShape, throwSpeed, pullToward, circle;
+    public bool followWand;
+    public float followLag, followDistance, followSize;
 
     public static InterceptMotion From(DandelionData d) => new InterceptMotion
     {
@@ -138,6 +140,10 @@ public struct InterceptMotion
         throwSpeed = Mathf.Max(0.1f, d != null ? d.interceptThrowSpeed : 1f),
         pullToward = Mathf.Clamp01(d != null ? d.interceptPullToward : 0f),
         circle = Mathf.Clamp01(d != null ? d.interceptCircle : 0f),
+        followWand = d == null || d.interceptFollowWand,
+        followLag = Mathf.Max(0.01f, d != null ? d.interceptFollowLag : 0.12f),
+        followDistance = Mathf.Clamp01(d != null ? d.interceptFollowDistance : 0f),
+        followSize = Mathf.Max(0f, d != null ? d.interceptFollowSize : 1f),
     };
 }
 
@@ -173,6 +179,11 @@ public class InterceptPull
     // which way it swings round him with circle above 0: +1 round to its left, -1 to its right, 0 not chosen yet
     private float _swing;
     private bool _released;
+    // following his wand: where its drawn middle aims for is the wand's point as it was at the catch, plus the wand's
+    // movement since (times the swing size), plus as much of its catch offset from the wand as it keeps (keeps its distance)
+    private bool _following;
+    private Vector3 _tipAtCatch, _offsetAtCatch;
+    private Vector2 _followVelocity;
 
     // root: the projectile's ground position; velocity: how it was moving over the ground when caught; speed: its own
     // speed, times the throw speed for the throw
@@ -187,6 +198,15 @@ public class InterceptPull
         _throwSpeed = Mathf.Max(0f, speed) * _m.throwSpeed;
         _aim = root != null ? root.position : Vector3.zero;
         _centre = _aim;
+        Dandelion by = shot != null ? shot.by : null;
+        if (_m.followWand && by != null && root != null)
+        {
+            _following = true;
+            _tipAtCatch = by.WandTip;
+            Vector3 drawnAt = drawn != null ? drawn.transform.position : root.position;
+            _offsetAtCatch = drawnAt - _tipAtCatch;
+            _followVelocity = velocity;
+        }
         if (drawn == null) return;
         _layer = drawn.sortingLayerID;
         _order = drawn.sortingOrder;
@@ -206,6 +226,7 @@ public class InterceptPull
     public void Tick(float deltaTime)
     {
         if (_released || _root == null || deltaTime <= 0f) return;
+        if (_following && FollowWand(deltaTime)) return;
         // the speed at the middle of this frame, so the distance it covers follows the curve closely
         float mid = (_age + deltaTime * 0.5f) / _m.hold;
         _age += deltaTime;
@@ -266,6 +287,25 @@ public class InterceptPull
             }
         }
         _root.position += (Vector3)(velocity * deltaTime);
+    }
+
+    // the hold following his wand's point (Tommy, 2026-12-05): its drawn middle chases where the wand's movement says it
+    // should be, smoothed by the lag (so it trails a little behind, and carries on at first with the speed it was caught
+    // at); its ground position moves with it, its height kept. false once he's gone, so the other motion carries on
+    private bool FollowWand(float deltaTime)
+    {
+        Dandelion by = _shot != null ? _shot.by : null;
+        if (by == null || !by.IsAlive) { _following = false; return false; }
+        _age += deltaTime;
+        Vector3 tip = by.WandTip;
+        Vector3 want = _tipAtCatch + (tip - _tipAtCatch) * _m.followSize + _offsetAtCatch * _m.followDistance;
+        Vector3 lift = _drawn != null ? _drawn.transform.position - _root.position : Vector3.zero;
+        Vector2 at = _root.position;
+        Vector2 to = (Vector2)(want - lift);
+        Vector2 next = Vector2.SmoothDamp(at, to, ref _followVelocity, _m.followLag, Mathf.Infinity, deltaTime);
+        _root.position = new Vector3(next.x, next.y, _root.position.z);
+        if (_followVelocity.sqrMagnitude > 0.0001f) _heading = Mathf.Atan2(_followVelocity.y, _followVelocity.x);
+        return true;
     }
 
     public void Release()

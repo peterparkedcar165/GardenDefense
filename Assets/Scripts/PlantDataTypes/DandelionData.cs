@@ -50,6 +50,16 @@ public class DandelionData : PlantData
     // how much it circles round him (Tommy, 2026-12-04: "a bar for how much the projectile circles around the dandelion"):
     // 0 it carries straight on, 1 its carrying on is steered fully into going round him, at its own speed
     public float interceptCircle = 0f;
+    // the projectile follows his wand's point through his intercept animation, a little behind it (Tommy, 2026-12-05:
+    // "follow the wand's tip's movement, but while being a little bit delayed"); off uses the carry on and turn round above
+    public bool interceptFollowWand = true;
+    // how far behind the wand it trails: the smoothing time of its chase, in seconds (proposal)
+    public float interceptFollowLag = 0.12f;
+    // 0 it's reeled in to the wand's point and follows it there; 1 it stays out where it was caught and copies the wand's
+    // movement there; between, partway (proposal: 0)
+    public float interceptFollowDistance = 0f;
+    // how big the copied movement is against the wand's own (1 the same)
+    public float interceptFollowSize = 1f;
     // the outline round a projectile he holds: his laser's colour (Tommy, 2026-12-04), its cyan
     public Color interceptHighlightColor = new Color32(0x2F, 0xEF, 0xDF, 0xFF);
     // the returned damage rises by this much per point of magic power (Tommy: 1%, so 100 magic power doubles it)
