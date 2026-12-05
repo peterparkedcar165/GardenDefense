@@ -556,8 +556,6 @@ public class Dandelion : Shooter
     private string Num(string text) => $"<color=green><b>{text}</b></color>";
     private string Wind(string text) => $"<color={WindColor}><b>{text}</b></color>";
     private string WindMagic => $"<color={WindColor}>Wind</color> {PlantData.DamageTypeLabel(damageType)}";
-    // what the last chain deals, as a share of the bolt
-    private float LastChainShare => Mathf.Max(0f, 1f - ChainFalloff * Chains);
 
     public override string GetName() => TitleName(WindColor);
 
@@ -566,15 +564,16 @@ public class Dandelion : Shooter
     public override string GetPath2Name() => "Intercept";
     public override string GetPath3Name() => "Cyclone";
 
+    // Tommy's text (2026-12-04, the tooltip editor)
     public override string GetDescription() =>
-        "An apprentice wizard of the wind. His wand beams leap from insect to insect, he catches insect projectiles out of the air and sends them back, and his cyclone carries insects back the way they came.";
+        $"A skilled apprentice from the [INSERT SCHOOL NAME] Academy, the {GetName()}'s wand shoots beams that leap from insect to insect, catches projectiles and returns them to senders, and his summons a cyclone that carries insects back the way they came.";
 
     public override string GetAttackDescription() => AttackText(false);
 
+    // Tommy's text (2026-12-04, the tooltip editor); held shift shows the damage as its share of Attack Damage
     private string AttackText(bool details) =>
-        $"Casts a beam of wind from his wand that hits a target at once, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {WindMagic}. " +
-        $"It then chains to {Num($"{Chains}")} more insects, each a beam to the nearest one within {Num($"{ChainJump / Tile.CellSize:0.##}")} tiles of the last that nothing stands in the way of, every chain dealing {Num($"{ChainFalloff * 100f:F0}%")} less, added up (the last deals {Num($"{LastChainShare * 100f:F0}%")}). " +
-        "Chained hits are Wind damage too, so they can apply his Wind primer. The beam needs a clear line to its target, like any shot, and the first insect in its way takes it instead.";
+        $"The {GetName()} casts a magical beam from his wand, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {WindMagic} to the first target hit.\n\n" +
+        $"The magical beam chains to up to {Num($"{Chains}")} subsequent insects within a {Num($"{ChainJump / Tile.CellSize:0.##}")} radius. Each chain deals {Num($"{ChainFalloff * 100f:F0}%")} reduced damage.";
 
     public override string GetPath1Description(bool details = false)
     {
