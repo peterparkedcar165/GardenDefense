@@ -132,6 +132,7 @@
     <Compile Include="Assets\Scripts\Entities\Insects\QueenAnt.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\SeedLoanFertilizerData.cs" />
     <Compile Include="Assets\Scripts\Mulch\FourLeafCloverMulchData.cs" />
+    <Compile Include="Assets\Scripts\Entities\Projectiles\DandelionHoldBeam.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\SoldierAnt.cs" />
     <Compile Include="Assets\Scripts\Shop\PotLooks.cs" />
     <Compile Include="Assets\Scripts\Environment\WaterTile.cs" />
@@ -330,6 +331,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\QueensAuraEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\GhostFungus.cs" />
     <Compile Include="Assets\Scripts\SkillTree\SkillTreeBonus.cs" />
+    <Compile Include="Assets\Scripts\Entities\Projectiles\InterceptHighlight.cs" />
     <Compile Include="Assets\Scripts\Environment\SunRays.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\IShooterInsect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Zinnia.cs" />
