@@ -16,6 +16,9 @@ public class DandelionBeam : MonoBehaviour
     private const float ExtendTime = 0.03f;
     // the frames are 32 px tall at 64 px a unit
     private const float BeamHeight = 32f / 64f;
+    // drawn at half its thickness across, its length as before (Tommy, 2026-12-05: "half as wide"); a tiled sprite drawn
+    // shorter would be cut, so it's the renderer that is squashed
+    private const float Thickness = 0.5f;
     private const string Layer = "Non-Colliders_Air";
 
     // the seeds: how many a unit of beam, their size in the world, how long they drift, how fast they rise and sway
@@ -76,6 +79,7 @@ public class DandelionBeam : MonoBehaviour
         beam._beam.tileMode = SpriteTileMode.Continuous;
         beam._beam.sprite = _frames[0];
         beam._beam.enabled = true;
+        beam._beam.transform.localScale = new Vector3(1f, Thickness, 1f);
         beam.Place();
         if (seed != null) beam.ThrowSeeds(look, seed);
         return beam;
