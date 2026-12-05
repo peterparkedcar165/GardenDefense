@@ -59,6 +59,21 @@ public class Dandelion : Shooter
         { "dandelion_attack_6", new Vector2(1f, 46f) },
         { "dandelion_attack_7", new Vector2(1f, 46f) },
         { "dandelion_attack_8", new Vector2(7f, 42f) },
+        // his intercept (Tommy, 2026-12-05, gd_dandelion_intercept), cells like the attack's: the wand's end in each frame,
+        // where his hold laser starts. on frames 4 and 7 the wand is hidden (behind his hair, then mid swing), so they take
+        // the next frame's point
+        { "dandelion_intercept_0", new Vector2(12f, 35f) },
+        { "dandelion_intercept_1", new Vector2(14f, 32f) },
+        { "dandelion_intercept_2", new Vector2(19f, 28f) },
+        { "dandelion_intercept_3", new Vector2(62f, 36f) },
+        { "dandelion_intercept_4", new Vector2(62f, 36f) },
+        { "dandelion_intercept_5", new Vector2(63f, 41f) },
+        { "dandelion_intercept_6", new Vector2(13f, 39f) },
+        { "dandelion_intercept_7", new Vector2(13f, 39f) },
+        { "dandelion_intercept_8", new Vector2(9f, 51f) },
+        { "dandelion_intercept_9", new Vector2(9f, 45f) },
+        { "dandelion_intercept_10", new Vector2(11f, 36f) },
+        { "dandelion_intercept_11", new Vector2(11f, 36f) },
     };
     private static readonly Vector2 WandTipFrame0 = new Vector2(7f, 31f);
     // the beam's hit is still projectile damage (Tommy). the chained hits: attacks only at his attack's level 5 (Tommy).
@@ -375,6 +390,9 @@ public class Dandelion : Shooter
         _held = shot as MonoBehaviour;
         _holdUntil = Time.time + hold;
         if (_held != null) FaceAttackTarget(_held.gameObject);
+        // his pull back and flick (Tommy, 2026-12-05, gd_dandelion_intercept), at the speed that puts its forward snap
+        // (frame 9) on the hold's end, when the projectile is thrown
+        PlayBodyAnimation(BodyInterceptTrigger, InterceptClipLength, InterceptClipLength * Mathf.Max(0.05f, hold) / InterceptSnapTime);
         // the outline stays on for good, on its way back too (Tommy, 2026-12-04), and goes with the projectile
         InterceptHighlight.Apply(shot.Drawn, DData != null ? DData.interceptHighlightColor : LaserColor, float.PositiveInfinity);
         DandelionHoldBeam.Play(this, shot, hold, GetMainRenderer());
@@ -389,6 +407,12 @@ public class Dandelion : Shooter
         GameObject picked = FindTarget();
         return picked != null ? picked.GetComponent<Insect>() : null;
     }
+
+    // the intercept clip: 12 frames over 1.42 s, slow pull back, a hold with the wand behind him, the flick, the forward
+    // snap on frame 9 at 1.03 s, then a recoil and a blink
+    private const string BodyInterceptTrigger = "Intercept";
+    private const float InterceptClipLength = 1.42f;
+    private const float InterceptSnapTime = 1.03f;
 
     // the laser's cyan, for an outline with no data
     private static readonly Color LaserColor = new Color32(0x2F, 0xEF, 0xDF, 0xFF);
