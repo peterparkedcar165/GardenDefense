@@ -107,76 +107,49 @@ public class ReturnedShot
     private const float MeetReach = 0.15f;
 }
 
-// a projectile while the dandelion holds it (Tommy, 2026-12-04): like a lasso or a ball on a chain, with momentum. his laser
-// catches it moving and pulls it round him: it keeps going the way it was going, curves in to SwingRadius from him and
-// sweeps round behind him (at least MinSweep), and is let go where its swing points at the one it goes back to (the
-// shooter, or his own target if the shooter died: the same pick ReturnedShot.AimAt makes as it's let go), flying on from
-// there. it starts at the speed it was caught at and leaves at its own speed. drawn over every plant and insect meanwhile
-// (the air layer his beams use, above his hold beam); Release puts it back on its own layer and order
-public class InterceptSwing
+// a projectile while the dandelion holds it (Tommy, 2026-12-04: "it must continue moving", "continue on forward, same
+// velocity that it had, but it would essentially stop at some point, as if the dandelion was pulling it in towards him,
+// and then throw it back towards the shooter"). over his hold it keeps flying the way it was, as fast as it was, slowing
+// evenly to a stop (SlowShare of the hold), hangs a moment (StillShare), then speeds up evenly towards the one it goes back
+// to (the shooter, or his own target if the shooter died: the same pick ReturnedShot.AimAt makes as it's let go), reaching
+// its own speed as he lets it go, so the throw carries straight on. its height stays where it was caught. drawn over every
+// plant and insect meanwhile (the air layer his beams use, above his hold beam); Release puts it back on its own layer
+public class InterceptPull
 {
     private const string Layer = "Non-Colliders_Air";
     private const int Order = 3;
-    // how far from him it swings, how much of a turn it makes at least, and how high it flies meanwhile (proposal)
-    private const float SwingRadius = 0.7f * Tile.CellSize;
-    private const float MinSweep = Mathf.PI;
-    private const float SwingHeight = 0.3f;
-    // how fast the point it is let go at may follow a target that moves or changes, radians a second
-    private const float AimTurnSpeed = 6f;
-    // the swing's starting and ending speed relative to an even sweep, kept where the sweep never runs backwards
-    private const float MaxSlope = 2.5f;
+    // shares of the hold: slowing to a stop, then still, the rest winding up the throw (proposal)
+    private const float SlowShare = 0.45f;
+    private const float StillShare = 0.1f;
 
-    private readonly Transform _root, _visual;
+    private readonly Transform _root;
     private readonly SpriteRenderer _drawn;
     private readonly ReturnedShot _shot;
     private readonly Insect _shooter;
-    private readonly float _duration, _startRadius, _startAngle, _startHeight, _spin, _startSlope, _endSlope;
+    private readonly Vector2 _caughtVelocity;
+    private readonly float _duration, _speed;
     private readonly int _layer, _order;
-    private Vector3 _centre, _aim;
-    private float _releaseAngle, _sweep, _age;
+    private Vector3 _aim;
+    private float _age;
     private bool _released;
 
-    // root: the projectile's ground position; visual: its drawn part, raised by its height; velocity: how it was moving
-    // over the ground when caught; speed: its own speed, for the throw
-    public InterceptSwing(Transform root, Transform visual, SpriteRenderer drawn, ReturnedShot shot, Insect shooter,
-        Vector2 velocity, float speed)
+    // root: the projectile's ground position; velocity: how it was moving over the ground when caught; speed: its own
+    // speed, for the throw
+    public InterceptPull(Transform root, SpriteRenderer drawn, ReturnedShot shot, Insect shooter, Vector2 velocity, float speed)
     {
         _root = root;
-        _visual = visual;
         _drawn = drawn;
         _shot = shot;
         _shooter = shooter;
+        _caughtVelocity = velocity;
+        _speed = Mathf.Max(0f, speed);
         _duration = Mathf.Max(0.05f, shot != null ? shot.pause : 1f);
-        _centre = Centre();
-        _aim = AimPoint();
-
-        Vector2 from = (Vector2)(root.position - _centre);
-        _startRadius = from.magnitude;
-        _startAngle = Mathf.Atan2(from.y, from.x);
-        _startHeight = visual != null ? visual.localPosition.y : 0f;
-        // it keeps turning the way it was already going round him; straight at him, it goes round the left
-        float cross = from.x * velocity.y - from.y * velocity.x;
-        _spin = cross < 0f ? -1f : 1f;
-        _releaseAngle = ReleaseAngle(_aim);
-        _sweep = Mathf.Repeat(_spin * (_releaseAngle - _startAngle), 2f * Mathf.PI);
-        if (_sweep < MinSweep) _sweep += 2f * Mathf.PI;
-
-        // the speeds at both ends, as slopes of the sweep against an even one: the speed it was caught at (the laser turns
-        // it, it doesn't stop it) at first, its throw speed at the end
-        _startSlope = Mathf.Clamp(velocity.magnitude / Mathf.Max(0.05f, _startRadius) * _duration / _sweep, 0f, MaxSlope);
-        _endSlope = Mathf.Clamp(speed / SwingRadius * _duration / _sweep, 0f, MaxSlope);
-
+        _aim = root != null ? root.position : Vector3.zero;
         if (drawn == null) return;
         _layer = drawn.sortingLayerID;
         _order = drawn.sortingOrder;
         drawn.sortingLayerName = Layer;
         drawn.sortingOrder = Order;
-    }
-
-    private Vector3 Centre()
-    {
-        Dandelion by = _shot != null ? _shot.by : null;
-        return by != null ? by.transform.position : _centre;
     }
 
     // the one it will go back to as things are now: the shooter, else his own target, else where it last aimed
@@ -188,46 +161,27 @@ public class InterceptSwing
         return target != null ? target.transform.position : _aim;
     }
 
-    // the angle round him where its swing, SwingRadius out, heads straight at `aim`: where the line from `aim` just touches
-    // the circle, on the side its turn needs (square to the line from him to it if `aim` is inside the circle)
-    private float ReleaseAngle(Vector3 aim)
-    {
-        Vector2 toward = (Vector2)(aim - _centre);
-        if (toward.sqrMagnitude < 0.0001f) toward = Vector2.left;
-        float distance = toward.magnitude;
-        float touch = distance > SwingRadius ? Mathf.Acos(SwingRadius / distance) : Mathf.PI * 0.5f;
-        return Mathf.Atan2(toward.y, toward.x) - _spin * touch;
-    }
-
     public void Tick(float deltaTime)
     {
-        if (_released || _root == null) return;
+        if (_released || _root == null || deltaTime <= 0f) return;
+        // the speed at the middle of this frame, so the distance it covers is exact for the even slowing and speeding up
+        float mid = (_age + deltaTime * 0.5f) / _duration;
         _age += deltaTime;
-        float t = Mathf.Clamp01(_age / _duration);
-        _centre = Centre();
         _aim = AimPoint();
 
-        // the throw follows the one it goes back to as it moves or changes, smoothly
-        float wanted = ReleaseAngle(_aim);
-        float turn = Mathf.DeltaAngle(_releaseAngle * Mathf.Rad2Deg, wanted * Mathf.Rad2Deg) * Mathf.Deg2Rad;
-        turn = Mathf.Clamp(turn, -AimTurnSpeed * deltaTime, AimTurnSpeed * deltaTime);
-        _releaseAngle += turn;
-        _sweep = Mathf.Max(0f, _sweep + _spin * turn);
-
-        // how far round it has come: a curve from its own speed round him to its throw speed (cubic, ends fixed)
-        float t2 = t * t, t3 = t2 * t;
-        float along = (t3 - 2f * t2 + t) * _startSlope + (-2f * t3 + 3f * t2) + (t3 - t2) * _endSlope;
-        float angle = _startAngle + _spin * _sweep * along;
-        float eased = t * t * (3f - 2f * t);
-        float radius = Mathf.Lerp(_startRadius, SwingRadius, eased);
-
-        Vector3 at = _centre + new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * radius;
-        at.z = _root.position.z;
-        _root.position = at;
-        if (_visual == null) return;
-        Vector3 local = _visual.localPosition;
-        local.y = Mathf.Lerp(_startHeight, SwingHeight, eased);
-        _visual.localPosition = local;
+        Vector2 velocity;
+        float slowEnd = SlowShare, throwStart = SlowShare + StillShare;
+        if (mid < slowEnd)
+            velocity = _caughtVelocity * (1f - mid / slowEnd);
+        else if (mid < throwStart)
+            velocity = Vector2.zero;
+        else
+        {
+            Vector2 toward = (Vector2)(_aim - _root.position);
+            float wound = Mathf.Clamp01((mid - throwStart) / Mathf.Max(0.01f, 1f - throwStart));
+            velocity = toward.sqrMagnitude > 0.0001f ? toward.normalized * (_speed * wound) : Vector2.zero;
+        }
+        _root.position += (Vector3)(velocity * deltaTime);
     }
 
     public void Release()

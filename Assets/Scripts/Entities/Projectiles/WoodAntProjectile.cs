@@ -25,7 +25,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
 
     // caught by the dandelion: on its way back at the ant
     private ReturnedShot returned;
-    private InterceptSwing held;
+    private InterceptPull held;
     private float speed, height;
     private Vector3 shooterLastSeen;
 
@@ -72,7 +72,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         returned = shot;
         height = visual != null ? visual.localPosition.y : launchHeight;
         Vector2 heading = (Vector2)(end - start);
-        held = new InterceptSwing(transform, visual, Drawn, shot, source as Insect,
+        held = new InterceptPull(transform, Drawn, shot, source as Insect,
             heading.sqrMagnitude > 0.0001f ? heading.normalized * speed : Vector2.zero, speed);
         shooterLastSeen = source != null ? source.transform.position : transform.position;
     }
