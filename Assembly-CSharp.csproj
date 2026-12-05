@@ -247,6 +247,7 @@
     <Compile Include="Assets\Scripts\Entities\Projectiles\ShieldThrowProjectile.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\FloralGlowProjectile.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\WoodAnt.cs" />
+    <Compile Include="Assets\Scripts\StatusEffect\CounterspellEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\CalendulaWisp.cs" />
     <Compile Include="Assets\Scripts\Mulch\InflammableMulchEffect.cs" />
     <Compile Include="Assets\Scripts\UI\MenuPanel\MenuWidgets.cs" />
