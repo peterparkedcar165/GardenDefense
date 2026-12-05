@@ -9,14 +9,20 @@ using UnityEngine.Tilemaps;
 // the first time, set up like Collider and drawn just over it, Colliders layer order 1), so a bush or a stone painted on
 // Collider can share a cell with a tree top and is drawn under it. painting trees over a bush on Collider replaces the
 // bush (one tile a cell), so trees first, then bushes. Tools > Garden Defense > Move Pine Forests To Trees Map moves the
-// forests already on Collider or Non-Collider_Air in the open scene. editor only, undone with the paint
+// forests already on Collider or Non-Collider_Air in the open scene. editor only, undone with the paint.
+// and the other way round (Tommy, 2026-12-05): a bush, stone or any other tile painted on Collider or LowCollider over a
+// pine takes that cell from the forest, unless the cell is a tree top (only pines' crowns, PineForestTile.IsTopRow), where
+// both stay as before, the bush or stone drawn under the crowns
 [InitializeOnLoad]
 public static class PineForestTrees
 {
     // over what stands under the tree tops (Plant.UnderTreesOrder 2) and the boulders and bushes (Tommy, 2026-12-03)
     private const int TreesOrder = 3;
     private const string MoveUndo = "Move Pine Forests To Trees Map";
+    private const string ClearUndo = "Clear Pines Under Obstacles";
     private static readonly HashSet<Tilemap> pending = new HashSet<Tilemap>();
+    // cells just painted on Collider or LowCollider, by map, to look at once the paint is done
+    private static readonly Dictionary<Tilemap, HashSet<Vector3Int>> paintedObstacles = new Dictionary<Tilemap, HashSet<Vector3Int>>();
 
     static PineForestTrees()
     {
@@ -24,17 +30,57 @@ public static class PineForestTrees
         Tilemap.tilemapTileChanged += OnTilesChanged;
     }
 
-    // a pine painted on Collider: moved once the paint is done (not inside the map's own change)
+    // a pine painted on Collider: moved once the paint is done (not inside the map's own change). any other tile painted
+    // on Collider or LowCollider: the pines under it looked at once the paint is done
     private static void OnTilesChanged(Tilemap map, Tilemap.SyncTile[] changes)
     {
-        if (map == null || map.name != "Collider" || EditorApplication.isPlayingOrWillChangePlaymode) return;
+        if (map == null || EditorApplication.isPlayingOrWillChangePlaymode) return;
+        if (map.name != "Collider" && map.name != "LowCollider") return;
         foreach (Tilemap.SyncTile change in changes)
         {
-            if (!(change.tile is PineForestTile)) continue;
-            if (pending.Count == 0) EditorApplication.delayCall += MovePending;
-            pending.Add(map);
-            return;
+            if (change.tile is PineForestTile)
+            {
+                if (map.name != "Collider") continue;
+                if (pending.Count == 0 && paintedObstacles.Count == 0) EditorApplication.delayCall += MovePending;
+                pending.Add(map);
+                continue;
+            }
+            if (change.tile == null) continue;
+            if (pending.Count == 0 && paintedObstacles.Count == 0) EditorApplication.delayCall += MovePending;
+            if (!paintedObstacles.TryGetValue(map, out HashSet<Vector3Int> cells))
+                paintedObstacles[map] = cells = new HashSet<Vector3Int>();
+            cells.Add(change.position);
         }
+    }
+
+    // the pine cells under tiles just painted on Collider or LowCollider, except tree tops, taken off the forest's map.
+    // every cell is judged before any is taken, on the forest as it was
+    private static void ClearPinesUnder(Tilemap map, HashSet<Vector3Int> cells)
+    {
+        Tilemap trees = GridTilemaps.Sibling(map, PineForestTile.TreesMap);
+        Tilemap collider = map.name == "Collider" ? map : GridTilemaps.Sibling(map, "Collider");
+        Dictionary<Tilemap, List<Vector3Int>> clear = new Dictionary<Tilemap, List<Vector3Int>>();
+        foreach (Vector3Int cell in cells)
+        {
+            TileBase painted = map.GetTile(cell);
+            if (painted == null || painted is PineForestTile) continue;
+            if (GridTilemaps.ForestAt(trees, collider, cell, out Tilemap holder) != GridTilemaps.Forest.Trunk) continue;
+            if (holder == null || holder == map) continue;
+            if (!clear.TryGetValue(holder, out List<Vector3Int> list)) clear[holder] = list = new List<Vector3Int>();
+            list.Add(cell);
+        }
+        if (clear.Count == 0) return;
+        Tilemap[] holders = new Tilemap[clear.Count];
+        clear.Keys.CopyTo(holders, 0);
+        Undo.RegisterCompleteObjectUndo(holders, ClearUndo);
+        int count = 0;
+        foreach (KeyValuePair<Tilemap, List<Vector3Int>> entry in clear)
+        {
+            entry.Key.SetTiles(entry.Value.ToArray(), new TileBase[entry.Value.Count]);
+            count += entry.Value.Count;
+        }
+        EditorSceneManager.MarkSceneDirty(map.gameObject.scene);
+        Debug.Log($"[Trees] took {count} pine cell(s) off the forest under what was painted on {map.name} (tree tops are kept)");
     }
 
     private static void MovePending()
@@ -44,6 +90,12 @@ public static class PineForestTrees
         pending.Clear();
         foreach (Tilemap map in maps)
             if (map != null) MoveForest(map);
+
+        // the cells to look at, judged on the forest as it stood when they were painted
+        List<KeyValuePair<Tilemap, HashSet<Vector3Int>>> painted = new List<KeyValuePair<Tilemap, HashSet<Vector3Int>>>(paintedObstacles);
+        paintedObstacles.Clear();
+        foreach (KeyValuePair<Tilemap, HashSet<Vector3Int>> entry in painted)
+            if (entry.Key != null) ClearPinesUnder(entry.Key, entry.Value);
     }
 
     [MenuItem("Tools/Garden Defense/Move Pine Forests To Trees Map")]
