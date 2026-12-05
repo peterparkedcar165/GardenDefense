@@ -23,8 +23,8 @@ public class DandelionData : PlantData
     [Header("Passive: Intercept")]
     // seconds between two catches (Tommy: 6)
     public float baseInterceptCooldown = 6f;
-    // how long a caught projectile hangs where it was caught before it flies back
-    public float interceptPause = 0.3f;
+    // how long a caught projectile hangs where it was caught before it flies back (Tommy, 2026-12-04: 1 s)
+    public float interceptPause = 1f;
     // the returned damage rises by this much per point of magic power (Tommy: 1%, so 100 magic power doubles it)
     public float interceptMagicPowerScaling = 0.01f;
 

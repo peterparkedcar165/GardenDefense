@@ -101,7 +101,7 @@ MonoBehaviour:
   path1ChainsPerLevel: 1
   path1AttackDamagePerLevel: 4
   baseInterceptCooldown: 6
-  interceptPause: 0.3
+  interceptPause: 1
   interceptMagicPowerScaling: 0.01
   path2InterceptCooldownPerLevel: 0.5
   path2MagicPowerPerLevel: 10
