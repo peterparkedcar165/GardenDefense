@@ -98,8 +98,10 @@ public class Dandelion : Shooter
     private static readonly DamageTag[] ChainAttackTags = { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget, DamageTag.PassiveDamage };
 
     // intercept
+    // never under 1 second, whatever lowers it (Tommy, 2026-12-05; it was 0.5)
+    private const float MinInterceptCooldown = 1f;
     private float InterceptCooldown =>
-        Mathf.Max(0.5f, (DData?.baseInterceptCooldown ?? 6f) - (DData?.path2InterceptCooldownPerLevel ?? 0.5f) * effectivePath2Level);
+        Mathf.Max(MinInterceptCooldown, (DData?.baseInterceptCooldown ?? 6f) - (DData?.path2InterceptCooldownPerLevel ?? 0.5f) * effectivePath2Level);
     private float InterceptMpScaling => DData?.interceptMagicPowerScaling ?? 0.01f;
     private float InterceptBonus => magicPower * InterceptMpScaling;
     // catches he has in hand (1, 2 with Double Catch), full from the start, and how far the next one has come back
