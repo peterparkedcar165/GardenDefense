@@ -95,6 +95,7 @@ public class WoodAnt : Ant, IShooterInsect
 
     private Plant NearestPlantInRange()
     {
+        if (!OnMap) return null;
         Plant best = null;
         float bestDistance = float.MaxValue;
         foreach (Plant plant in Plant.allPlants)

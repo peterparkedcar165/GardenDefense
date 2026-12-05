@@ -94,6 +94,7 @@ public class BombardierBeetle : Insect, IShooterInsect
     // "backline" plant) rather than the nearest one
     private Plant FindBacklineTarget()
     {
+        if (!OnMap) return null;
         Plant best = null;
         float bestPathDist = -1f;
 

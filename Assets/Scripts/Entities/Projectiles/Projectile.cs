@@ -378,6 +378,8 @@ public abstract class Projectile : MonoBehaviour
             Insect insect = _insectSnapshot[i];
             if (insect == null || !insect.IsAlive || insect.team == Team.Friendly) continue;
             if (_alreadyHit.Contains(insect)) continue;
+            // off the map's tiles only the insect it was following can be hit (Tommy, 2026-12-04: Insect.OnMap)
+            if (!insect.OnMap && insect != trackedInsect) continue;
 
             float baseReach = baseHitboxRadius + insect.BaseHitboxRadius;
             if ((basePos - insect.transform.position).sqrMagnitude > baseReach * baseReach) continue;

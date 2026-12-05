@@ -21,6 +21,18 @@ public class Tile : MonoBehaviour
     private void Awake()  => allTiles[TileKey(transform.position)] = this;
 
     // the tile a point is on, or null off the grid (the obstacle cell a line of sight starts in, LightMask.OwnCell)
+    // whether a point stands on one of the map's tiles, inside its square (Tommy, 2026-12-04: insects count as on the map only
+    // there). a scene with no tiles counts as all map
+    public static bool OnATile(Vector3 point)
+    {
+        if (allTiles.Count == 0) return true;
+        Tile tile = At(point);
+        if (tile == null) return false;
+        Vector2 apart = (Vector2)(point - tile.transform.position);
+        float half = CellSize * 0.5f + 0.001f;
+        return Mathf.Abs(apart.x) <= half && Mathf.Abs(apart.y) <= half;
+    }
+
     public static Tile At(Vector3 point)
     {
         Tile best = null;

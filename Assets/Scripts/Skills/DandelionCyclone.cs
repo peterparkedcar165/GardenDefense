@@ -245,7 +245,8 @@ public class DandelionCyclone : MonoBehaviour
             if (insect == null || !insect.IsAlive || insect.team == Team.Friendly || insect.isBurrowed || insect.carriedBy != null) continue;
             bool held = carried.Contains(insect);
             Vector2 apart = insect.transform.position - centre;
-            if (!held && apart.sqrMagnitude > radiusSq) continue;
+            // one off the map's tiles isn't taken in (Insect.OnMap); one it already carries stays carried
+            if (!held && (apart.sqrMagnitude > radiusSq || !insect.OnMap)) continue;
 
             if (!held && (insect.isFlying || insect.Weight == InsectWeight.Light))
             {

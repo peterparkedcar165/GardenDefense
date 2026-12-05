@@ -46,7 +46,7 @@ public abstract class Aura : Plant
 
         foreach (Insect insect in Insect.allInsects)
         {
-            if (insect == null || !insect.IsAlive) continue;
+            if (insect == null || !insect.IsAlive || !insect.OnMap) continue;
             if (((Vector2)insect.transform.position - center).sqrMagnitude > rangeSqr) continue;
             // a plant that needs a clear line leaves out what it can't see (line of sight)
             if (NeedsLineOfSight && !InSight(insect)) continue;
@@ -63,7 +63,7 @@ public abstract class Aura : Plant
         float rangeSqr = attackRange * attackRange;
         foreach (Insect insect in Insect.allInsects)
         {
-            if (insect == null || !insect.IsAlive) continue;
+            if (insect == null || !insect.IsAlive || !insect.OnMap) continue;
             if (((Vector2)insect.transform.position - center).sqrMagnitude > rangeSqr) continue;
             if (NeedsLineOfSight && !InSight(insect)) continue;
             if (MeleeOutOfReach(insect)) continue;
