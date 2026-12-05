@@ -5,7 +5,8 @@ using UnityEngine;
 // home run; the dandelion's cyclone drops what it carried by the same rule). a valid tile is on the map, isn't water, an
 // obstacle or a plant's, and has a way on foot to a waypoint of the insect's path no further along than the one it was
 // heading for. once down it walks to the nearest of those waypoints, around whatever it flew over, and goes on along its
-// path from there (Insect.ReturnAlong)
+// path from there (Insect.ReturnAlong). the cyclone's drop walks instead to the next waypoint along the path from where it
+// came down (WalkBack.Onward)
 public static class InsectLanding
 {
     public static bool CanLandOn(Tile tile)
@@ -84,12 +85,53 @@ public static class InsectLanding
             return walk;
         }
 
-        public static WalkBack To(Transform[] path, int heading)
+        // the way to the next waypoint along an insect's path from a landing tile (Tommy, 2026-12-04, the dandelion's
+        // cyclone: the next available waypoint, not the nearest): the end of the stretch of its path nearest the tile,
+        // or if it can't walk there the first one after it it can, never past the one it was heading for. null when it
+        // can walk to none of them. made: the searches already made, one waypoint each
+        public static WalkBack Onward(Insect insect, Tile landing, Dictionary<(Transform[], int), WalkBack> made)
+        {
+            Transform[] path = insect.Waypoints;
+            if (path == null || path.Length == 0 || landing == null) return null;
+            int heading = Mathf.Clamp(insect.currentWaypointIndex, 0, path.Length - 1);
+            for (int i = NextAlong(landing.transform.position, path, heading); i <= heading; i++)
+            {
+                if (path[i] == null) continue;
+                if (!made.TryGetValue((path, i), out WalkBack walk)) made[(path, i)] = walk = Between(path, i, i);
+                if (walk.next.ContainsKey(landing)) return walk;
+            }
+            return null;
+        }
+
+        // the waypoint at the end of the stretch of the path nearest a point, the stretches up to the one ending at
+        // heading; a point as near two stretches (at the waypoint between them) goes on to the later one
+        private static int NextAlong(Vector3 point, Transform[] path, int heading)
+        {
+            Vector2 at = point;
+            int best = 0;
+            float bestDistance = path[0] != null ? ((Vector2)path[0].position - at).sqrMagnitude : float.MaxValue;
+            for (int i = 1; i <= heading; i++)
+            {
+                if (path[i - 1] == null || path[i] == null) continue;
+                Vector2 a = path[i - 1].position, b = path[i].position, ab = b - a;
+                float t = ab.sqrMagnitude > 0f ? Mathf.Clamp01(Vector2.Dot(at - a, ab) / ab.sqrMagnitude) : 0f;
+                float distance = (a + ab * t - at).sqrMagnitude;
+                if (distance > bestDistance + 0.0001f) continue;
+                bestDistance = Mathf.Min(bestDistance, distance);
+                best = i;
+            }
+            return best;
+        }
+
+        public static WalkBack To(Transform[] path, int heading) => Between(path, 0, heading);
+
+        // the search from the tiles of waypoints first to last of a path
+        private static WalkBack Between(Transform[] path, int first, int last)
         {
             WalkBack walk = new WalkBack();
             Queue<Tile> open = new Queue<Tile>();
             // the later waypoints first, so a tie goes to the one that sends it back the least
-            for (int i = heading; i >= 0; i--)
+            for (int i = last; i >= first; i--)
             {
                 if (path[i] == null) continue;
                 Tile tile = Tile.At(path[i].position);
@@ -118,7 +160,7 @@ public static class InsectLanding
             return walk;
         }
 
-        // the walk from a landing tile to its nearest waypoint: the search's tiles, then the waypoint, with every corner
+        // the walk from a landing tile to its search's nearest waypoint: the search's tiles, then the waypoint, with every corner
         // it can see past cut (each leg a straight walk that hits nothing)
         public List<Vector3> RouteFrom(Tile landing, Transform[] path, float z, out int waypoint)
         {

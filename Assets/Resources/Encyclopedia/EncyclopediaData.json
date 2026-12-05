@@ -2811,7 +2811,7 @@
      "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
-     "detail": "his <b>Cyclone</b>, as it ends: each walking insect it carried hops to the nearest tile it can stand on (<color=#00FF00><b>0.35s</b></color>), then walks to the nearest waypoint of its path, never one further along than where it was heading"
+     "detail": "his <b>Cyclone</b>, as it ends: each walking insect it carried hops to the nearest tile it can stand on (<color=#00FF00><b>0.35s</b></color>), then walks on to the next waypoint of its path it can reach, never one further along than where it was heading"
     },
     {
      "kind": "plants",

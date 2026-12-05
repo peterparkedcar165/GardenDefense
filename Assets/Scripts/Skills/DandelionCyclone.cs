@@ -285,12 +285,15 @@ public class DandelionCyclone : MonoBehaviour
         if (primerWithoutCooldown && insect != null) insect.windInternalCooldown = kept;
     }
 
-    // over: what it carried comes down, each on the valid tile nearest it, then walks back onto its path
+    // over: what it carried comes down, each on the valid tile nearest it, then walks on to the next waypoint along its path
+    // from there that it can reach (Tommy, 2026-12-04: the next available one, not the nearest), and on from there
     private void End()
     {
         if (ended) return;
         ended = true;
         Dictionary<(Transform[], int), InsectLanding.WalkBack> walks = new Dictionary<(Transform[], int), InsectLanding.WalkBack>();
+        // kept apart from walks: these are keyed by the one waypoint they lead to, walks by the one an insect was heading for
+        Dictionary<(Transform[], int), InsectLanding.WalkBack> onward = new Dictionary<(Transform[], int), InsectLanding.WalkBack>();
         foreach (Insect insect in carried)
         {
             if (insect == null || !insect.IsAlive) continue;
@@ -303,7 +306,8 @@ public class DandelionCyclone : MonoBehaviour
             if (tile == null) continue;
             Vector3 landing = tile.transform.position;
             landing.z = from.z;
-            List<Vector3> back = walk.RouteFrom(tile, insect.Waypoints, from.z, out int waypoint);
+            InsectLanding.WalkBack next = InsectLanding.WalkBack.Onward(insect, tile, onward) ?? walk;
+            List<Vector3> back = next.RouteFrom(tile, insect.Waypoints, from.z, out int waypoint);
             insect.ApplyEffect(new CycloneDropEffect(insect, source, from, landing, DropTime, back, waypoint));
         }
         carried.Clear();
@@ -443,5 +447,5 @@ public class CycloneDropEffect : HomeRunFlightEffect
         : base(target, source, from, to, flightTime, route, waypoint) { }
 
     public override string GetName() => "<color=#B2EBF2>Dropped</color>";
-    public override string GetDescription() => "Set down by a cyclone. Once down, it walks to the nearest waypoint of its path, never one further along than where it was heading, and goes on from there.";
+    public override string GetDescription() => "Set down by a cyclone. Once down, it walks on to the next waypoint of its path it can reach, never one further along than where it was heading, and goes on from there.";
 }
