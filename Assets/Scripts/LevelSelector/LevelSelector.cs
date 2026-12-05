@@ -108,6 +108,7 @@ public class LevelSelector : MonoBehaviour
         // saved in the scene by the bake; this runs anyway (it changes nothing on an up to date scene), so
         // a scene baked with older buttons still shows the current ones
         SkinButtons();
+        AddTestButton();
         int highestLevelUnlocked = SaveManager.instance.saveData.highestLevelUnlocked;
         level1.interactable = true;
         level2.interactable = highestLevelUnlocked >= 1;
@@ -156,6 +157,7 @@ public class LevelSelector : MonoBehaviour
 
     private void DisableAllButtons()
     {
+        if (testButton != null) testButton.interactable = false;
         level1.interactable = false;
         level2.interactable = false;
         level3.interactable = false;
@@ -186,6 +188,34 @@ public class LevelSelector : MonoBehaviour
         if (level28 != null) level28.interactable = false;
         if (level29 != null) level29.interactable = false;
         if (level30 != null) level30.interactable = false;
+    }
+
+    // the Test level (Tommy, 2026-12-04: Scenes/Test, level 1's map without trees, a win or loss saves nothing): a plank in
+    // the screen's bottom right corner, so it starts like any level, through the loadout screen. only while the scene is
+    // in the build settings
+    private const string TestScene = "Test";
+    private Button testButton;
+
+    private void AddTestButton()
+    {
+        if (testButton != null || level1 == null || !Application.CanStreamedLevelBeLoaded(TestScene)) return;
+        RectTransform parent = level1.transform.parent as RectTransform;
+        if (parent == null) return;
+        PlankButton plank = PlankButton.Create(parent, "Test", GameControlsStyle.Instance.pause, InsectShowcaseStyle.Instance.font, OnTestSelected);
+        RectTransform rect = plank.Rect;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 0f);
+        rect.localScale = Vector3.one * PlankScale;
+        rect.anchoredPosition = new Vector2(-36f, 36f);
+        testButton = plank.GetComponent<Button>();
+    }
+
+    private void OnTestSelected()
+    {
+        DisableAllButtons();
+        SaveManager.instance.selectedLevel = 0;
+        LoadoutSelectionUI.instance?.ResetUnlockedScroll();
+        SceneTransition transition = FindAnyObjectByType<SceneTransition>();
+        transition.StartCoroutine(transition.FadeToScene(TestScene));
     }
 
     public void OnLevelSelected(int level)
