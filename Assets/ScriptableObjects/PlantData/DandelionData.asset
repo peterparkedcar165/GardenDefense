@@ -134,7 +134,7 @@ MonoBehaviour:
   path2InterceptCooldownPerLevel: 0.5
   path2MagicPowerPerLevel: 10
   cycloneChargeTime: 1
-  cycloneSpeedOf: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
+  cycloneSpeed: 0.6
   cycloneRadius: 1.5
   cycloneBaseDamage: 18
   cycloneMagicPowerPercent: 0.15

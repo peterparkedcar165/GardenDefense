@@ -109,10 +109,10 @@ public class Dandelion : Shooter
 
     // cyclone
     private float CycloneChargeTime => DData?.cycloneChargeTime ?? 1f;
-    private float CycloneSpeed => DData != null && DData.cycloneSpeedOf != null ? DData.cycloneSpeedOf.baseMovementSpeed : 0.6f;
+    private float CycloneSpeed => DData?.cycloneSpeed ?? 0.6f;
     private float CycloneRadius => (DData?.cycloneRadius ?? 1.5f) * Tile.CellSize;
-    // flat, + 4 a Skill level, + 15% magic power (Tommy, 2026-12-04)
-    private float CycloneBaseDamage => (DData?.cycloneBaseDamage ?? 12f) + (DData?.path3CycloneDamagePerLevel ?? 4f) * effectivePath3Level;
+    // flat, + 6 a Skill level, + 15% magic power (Tommy, 2026-12-05)
+    private float CycloneBaseDamage => (DData?.cycloneBaseDamage ?? 18f) + (DData?.path3CycloneDamagePerLevel ?? 6f) * effectivePath3Level;
     private float CycloneMpPercent => DData?.cycloneMagicPowerPercent ?? 0.15f;
     private float CycloneSlow => DData?.cycloneSlow ?? 0.4f;
     public float CycloneDamagePerSecond => CycloneBaseDamage + magicPower * CycloneMpPercent;
@@ -805,7 +805,7 @@ public class Dandelion : Shooter
     public override string GetPath3Description(bool details = false)
     {
         float durpl = DData?.path3SkillDurationPerLevel ?? 2f;
-        float dmgpl = DData?.path3CycloneDamagePerLevel ?? 4f;
+        float dmgpl = DData?.path3CycloneDamagePerLevel ?? 6f;
         return $"Skill:\n\n{SkillText(details)}\n\n{UpgradesBreak}" +
                $"Increase cyclone lifetime by {Num($"{durpl:0.##}s")} per level. [{Num($"+{durpl * effectivePath3Level:0.##}s")}]\n\n" +
                $"Increase the damage by {Num($"{dmgpl:0.##}")} per second per level. [{Num($"+{dmgpl * effectivePath3Level:0.##}")}]\n\n" +

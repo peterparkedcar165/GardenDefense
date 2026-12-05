@@ -3,7 +3,7 @@ using UnityEngine;
 
 // the dandelion's cyclone (Tommy, 2026-12-04, his apprentice wizard kit). it forms where the player cast it while he charges
 // it, already sweeping insects up and hurting them (Tommy); then, off the path, it goes straight to the nearest point of a
-// path, and back along the path from there, towards the entrance, at a constant speed (the worker ant's), for its time.
+// path, and back along the path from there, towards the entrance, at a constant speed (DandelionData.cycloneSpeed), for its time.
 // insects in it take Wind Magic damage (which puts his Wind primer on them, as any Wind hit does) and are taken by weight:
 // light ones and every flyer are carried along inside it (airborne, an immobilize: flyers grounded), medium ones pulled
 // in, heavy ones only slowed (InsectData.weight, elites heavy). when it ends, the ones it carried come down on a valid
