@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DandelionData
   plantPrefab: {fileID: 8616843614421381350, guid: 14b6b2e1b55eded4096408a60a06b44a, type: 3}
   icon: {fileID: -4550240834345458624, guid: 5414c7b8646f4c8cbd9813170db20a32, type: 3}
+  skillIcon: {fileID: 0}
+  potLift: 0
   attackStyle: 0
   plantName: Dandelion
   displayName: Dandelion
@@ -21,14 +23,18 @@ MonoBehaviour:
   role: 2
   elementalType: 5
   damageType: 1
+  harmless: 0
   sunCost: 105
   placementLimit: 0
   tauntValue: 3
+  retainsAggro: 0
+  generatesSun: 0
   category: 0
+  widgetHeightOffset: 0
   skillTree: {fileID: 11400000, guid: 36343d93b7f640cf8cf14a07eb2d1ea9, type: 2}
   fertilizerPossibleStats: 22000000
   baseMaxHealth: 200
-  baseAttackDamage: 24
+  baseAttackDamage: 28
   baseMagicPower: 0
   baseAttackSpeed: 0.3
   baseAttackRange: 3
@@ -57,7 +63,7 @@ MonoBehaviour:
   baseMagicPenFlat: 0
   baseMagicPenPercent: 0
   baseLifesteal: 0
-  baseBonusEffectChance: 0
+  baseVisibility: 1
   baseCriticalChance: 0.05
   baseCriticalDamage: 1.5
   baseDotDamage: 0
@@ -75,6 +81,12 @@ MonoBehaviour:
   baseProjectileSpeed: 2.4
   baseMaxRange: 33
   basePiercing: 0
+  baseProjectileHitboxRadius: 0.1
+  baseProjectileVisualHitboxRadius: 0.1
+  projectileEmitLight: 0
+  projectileLightRadius: 0.5
+  projectileLightIntensity: 0.4
+  projectileLightColor: {r: 1, g: 1, b: 1, a: 1}
   baseAoERadius: 0
   minFlightDuration: 0.5
   projectileHeight: 1.2
@@ -98,9 +110,9 @@ MonoBehaviour:
   baseChains: 1
   chainJumpRange: 3
   chainFalloff: 0.1
-  path1AttackDamagePerLevel: 4
+  path1AttackDamagePerLevel: 3
   path1AttackRangePerLevel: 0.1
-  path1AttackSpeedPerLevel: 0.03
+  path1AttackSpeedPerLevel: 0.05
   baseInterceptCooldown: 6
   interceptPause: 1
   interceptCatchDistance: 0.75
