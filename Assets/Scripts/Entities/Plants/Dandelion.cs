@@ -118,14 +118,17 @@ public class Dandelion : Shooter
 
     // wand beam
 
-    // the beam hits his target at once, where it is now (no lead, nothing flies). the target was picked with a clear line
-    // to it, like any shooter's (Plant.InSight), so nothing stands in its way
+    // the beam hits at once, where things are now (no lead, nothing flies). the target was picked with a clear line to it,
+    // like any shooter's (Plant.InSight), but another insect on the way takes it first, as it would a projectile (Tommy,
+    // 2026-12-04: like the snowdrop's ice beam, FirstInTheWay)
     protected override void Shoot(Vector3 target)
     {
         GameObject picked = FindTarget();
         Insect insect = picked != null ? picked.GetComponent<Insect>() : null;
         if (insect == null || !insect.IsAlive) return;
-        Vector3 wand = WandPoint(), aim = insect.GetAimPoint();
+        Vector3 wand = WandPoint();
+        insect = FirstInTheWay(wand, insect) ?? insect;
+        Vector3 aim = insect.GetAimPoint();
         DandelionBeam beam = DandelionBeam.Play(wand, aim, GetMainRenderer(), DData?.beamSeedSprite);
         PlayBeamGlints(wand, DData?.wandGlints ?? 6, DData?.wandGlintSpread ?? 0.06f);
         PlayBeamGlints(aim, DData?.targetGlints ?? 10, DData?.targetGlintSpread ?? 0.15f);
@@ -136,6 +139,38 @@ public class Dandelion : Shooter
     // where his beam leaves him: the point of his wand in the frame he's showing, through the sprite's pivot and pixels
     // per unit, on whichever side he faces
     public Vector3 WandTip => WandPoint();
+
+    // the first other insect the beam touches on its way to its target, or null: tested like a projectile along it
+    // (Projectile.HandleInsectHits), its ground spot running from his feet to the target's and its drawn spot from his wand
+    // to the target's middle, both within the projectile hit sizes (PlantData's projectile hitbox radii) plus the insect's,
+    // so one walking under a beam that rises to a flyer isn't in its way
+    private Insect FirstInTheWay(Vector3 wand, Insect target)
+    {
+        Vector2 drawnFrom = wand, drawnTo = target.GetAimPoint();
+        Vector2 groundFrom = transform.position, groundTo = target.transform.position;
+        Vector2 drawn = drawnTo - drawnFrom;
+        float lengthSq = drawn.sqrMagnitude;
+        if (lengthSq < 0.0001f) return null;
+        float baseRadius = data != null ? data.baseProjectileHitboxRadius : 0.1f;
+        float visualRadius = data != null ? data.baseProjectileVisualHitboxRadius : 0.1f;
+        Insect first = null;
+        float firstAlong = 1f;
+        foreach (Insect insect in Insect.allInsects)
+        {
+            if (insect == null || insect == target || !insect.IsAlive || insect.team == Team.Friendly || insect.isBurrowed) continue;
+            Vector2 aim = insect.GetAimPoint();
+            float along = Vector2.Dot(aim - drawnFrom, drawn) / lengthSq;
+            if (along <= 0f || along >= firstAlong) continue;
+            float visualReach = visualRadius + insect.VisualHitboxRadius;
+            if ((drawnFrom + drawn * along - aim).sqrMagnitude > visualReach * visualReach) continue;
+            float baseReach = baseRadius + insect.BaseHitboxRadius;
+            Vector2 ground = Vector2.Lerp(groundFrom, groundTo, along);
+            if ((ground - (Vector2)insect.transform.position).sqrMagnitude > baseReach * baseReach) continue;
+            firstAlong = along;
+            first = insect;
+        }
+        return first;
+    }
 
     private Vector3 WandPoint()
     {
@@ -244,8 +279,9 @@ public class Dandelion : Shooter
         }
     }
 
-    // while he holds it (Tommy, 2026-12-04): he faces it, it is outlined in his laser's colour, his old laser runs from his
-    // wand's point to it (DandelionHoldBeam), and he doesn't attack until it flies back
+    // while he holds it (Tommy, 2026-12-04): he faces it, it is outlined in his laser's colour (and stays so on its way
+    // back), drawn over everything and bobbing (HeldLook), his old laser runs from his wand's point to it
+    // (DandelionHoldBeam), and he doesn't attack until it flies back
     private void Catch(IInterceptable shot)
     {
         _interceptTimer = 0f;
@@ -255,7 +291,8 @@ public class Dandelion : Shooter
         _held = shot as MonoBehaviour;
         _holdUntil = Time.time + hold;
         if (_held != null) FaceAttackTarget(_held.gameObject);
-        InterceptHighlight.Apply(shot.Drawn, DData != null ? DData.interceptHighlightColor : LaserColor, hold);
+        // the outline stays on for good, on its way back too (Tommy, 2026-12-04), and goes with the projectile
+        InterceptHighlight.Apply(shot.Drawn, DData != null ? DData.interceptHighlightColor : LaserColor, float.PositiveInfinity);
         DandelionHoldBeam.Play(this, shot, hold, GetMainRenderer());
         PlayCatchGlints(at);
         StatusIndicator.Spawn(at + Vector3.up * 0.2f, "Intercepted", WindTint);
@@ -532,7 +569,7 @@ public class Dandelion : Shooter
     private string AttackText(bool details) =>
         $"Casts a beam of wind from his wand that hits a target at once, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {WindMagic}. " +
         $"It then chains to {Num($"{Chains}")} more insects, each a beam to the nearest one within {Num($"{ChainJump / Tile.CellSize:0.##}")} tiles of the last that nothing stands in the way of, every chain dealing {Num($"{ChainFalloff * 100f:F0}%")} less, added up (the last deals {Num($"{LastChainShare * 100f:F0}%")}). " +
-        "Chained hits are Wind damage too, so they can apply his Wind primer. The beam needs a clear line to its target, like any shot.";
+        "Chained hits are Wind damage too, so they can apply his Wind primer. The beam needs a clear line to its target, like any shot, and the first insect in its way takes it instead.";
 
     public override string GetPath1Description(bool details = false)
     {

@@ -103,3 +103,52 @@ public class ReturnedShot
 
     private const float MeetReach = 0.15f;
 }
+
+// how a projectile looks while the dandelion holds it (Tommy, 2026-12-04): drawn over every plant and insect (the air
+// layer his beams use, above his hold beam), bobbing gently up and down round the height it was caught at. Release puts it
+// back on its own layer and order as it flies back, its height wherever the bob left it
+public class HeldLook
+{
+    private const string Layer = "Non-Colliders_Air";
+    private const int Order = 3;
+    // how far up and down it bobs and how long one bob takes (proposal)
+    private const float BobHeight = 0.05f;
+    private const float BobPeriod = 0.5f;
+
+    private readonly Transform _visual;
+    private readonly SpriteRenderer _drawn;
+    private readonly float _restY;
+    private readonly int _layer, _order;
+    private float _age;
+    private bool _released;
+
+    public HeldLook(Transform visual, SpriteRenderer drawn)
+    {
+        _visual = visual;
+        _drawn = drawn;
+        _restY = visual != null ? visual.localPosition.y : 0f;
+        if (drawn == null) return;
+        _layer = drawn.sortingLayerID;
+        _order = drawn.sortingOrder;
+        drawn.sortingLayerName = Layer;
+        drawn.sortingOrder = Order;
+    }
+
+    public void Tick(float deltaTime)
+    {
+        if (_released || _visual == null) return;
+        _age += deltaTime;
+        Vector3 local = _visual.localPosition;
+        local.y = _restY + Mathf.Sin(_age * 2f * Mathf.PI / BobPeriod) * BobHeight;
+        _visual.localPosition = local;
+    }
+
+    public void Release()
+    {
+        if (_released) return;
+        _released = true;
+        if (_drawn == null) return;
+        _drawn.sortingLayerID = _layer;
+        _drawn.sortingOrder = _order;
+    }
+}

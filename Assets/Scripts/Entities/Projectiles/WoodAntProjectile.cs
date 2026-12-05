@@ -25,6 +25,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
 
     // caught by the dandelion: on its way back at the ant
     private ReturnedShot returned;
+    private HeldLook held;
     private float speed, height;
     private Vector3 shooterLastSeen;
 
@@ -70,6 +71,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     {
         returned = shot;
         height = visual != null ? visual.localPosition.y : launchHeight;
+        held = new HeldLook(visual, Drawn);
         shooterLastSeen = source != null ? source.transform.position : transform.position;
     }
 
@@ -112,7 +114,17 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     // insect it meets, and bursts there if it meets none
     private void FlyBack()
     {
-        if (returned.Waiting(Time.deltaTime)) return;
+        if (returned.Waiting(Time.deltaTime))
+        {
+            held?.Tick(Time.deltaTime);
+            return;
+        }
+        if (held != null)
+        {
+            held.Release();
+            held = null;
+            if (visual != null) height = visual.localPosition.y;
+        }
         Insect shooter = returned.AimAt(source as Insect);
         bool alive = shooter != null && shooter.IsAlive;
         if (alive) shooterLastSeen = shooter.transform.position;

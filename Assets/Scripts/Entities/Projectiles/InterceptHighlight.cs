@@ -1,8 +1,9 @@
 using UnityEngine;
 
-// a caught projectile's outline in the dandelion's laser colour while he holds it (Tommy, 2026-12-04), the same ring of
-// coloured silhouettes round the sprite as the plants' and insects' highlight (Entity.SetHighlight). it sits on the
-// projectile's own drawn sprite, follows its sprite and flip, and takes itself off after its time
+// a caught projectile's outline in the dandelion's laser colour (Tommy, 2026-12-04: while he holds it and on its way back),
+// the same ring of coloured silhouettes round the sprite as the plants' and insects' highlight (Entity.SetHighlight). it
+// sits on the projectile's own drawn sprite, follows its sprite, flip, layer and order, and takes itself off after its
+// time (never, for an endless one: it goes with the projectile)
 public class InterceptHighlight : MonoBehaviour
 {
     private const int Copies = 8;
@@ -73,6 +74,8 @@ public class InterceptHighlight : MonoBehaviour
         {
             if (copy == null) continue;
             copy.sprite = _drawn.sprite;
+            copy.sortingLayerID = _drawn.sortingLayerID;
+            copy.sortingOrder = _drawn.sortingOrder - 1;
             copy.flipX = _drawn.flipX;
             copy.flipY = _drawn.flipY;
             copy.enabled = _drawn.enabled;
