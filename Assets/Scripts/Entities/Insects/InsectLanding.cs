@@ -105,7 +105,7 @@ public static class InsectLanding
 
         // the waypoint at the end of the stretch of the path nearest a point, the stretches up to the one ending at
         // heading; a point as near two stretches (at the waypoint between them) goes on to the later one
-        private static int NextAlong(Vector3 point, Transform[] path, int heading)
+        public static int NextAlong(Vector3 point, Transform[] path, int heading)
         {
             Vector2 at = point;
             int best = 0;

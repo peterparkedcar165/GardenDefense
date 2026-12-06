@@ -91,7 +91,138 @@ public class DandelionCyclone : MonoBehaviour
         List<Vector3> way = new List<Vector3> { Flat(at) };
         List<Vector3> back = RouteBackFrom(at, float.PositiveInfinity, paths);
         if (back != null) way.AddRange(back);
+        return OnMap(way);
+    }
+
+    // the way cut where it leaves the map (Tommy, 2026-12-06: it stops moving once it reaches the spawn point): the spawn
+    // points sit off the map's edge, so it stops where its road comes onto the map and waits there, in sight, as insects
+    // walk in. a way that starts off the map is left as it is
+    private static List<Vector3> OnMap(List<Vector3> way)
+    {
+        Bounds map = CameraFit.MapBounds;
+        if (map.size.sqrMagnitude <= 0f || way.Count == 0 || !OnMap(map, way[0])) return way;
+        for (int i = 1; i < way.Count; i++)
+        {
+            if (OnMap(map, way[i])) continue;
+            List<Vector3> cut = way.GetRange(0, i);
+            cut.Add(MapEdge(map, way[i - 1], way[i]));
+            return cut;
+        }
         return way;
+    }
+
+    private static bool OnMap(Bounds map, Vector3 point) =>
+        point.x >= map.min.x && point.x <= map.max.x && point.y >= map.min.y && point.y <= map.max.y;
+
+    // where a stretch from a point on the map to one off it crosses the map's edge
+    private static Vector3 MapEdge(Bounds map, Vector3 a, Vector3 b)
+    {
+        Vector2 d = b - a;
+        float t = 1f;
+        if (d.x > 0f) t = Mathf.Min(t, (map.max.x - a.x) / d.x);
+        else if (d.x < 0f) t = Mathf.Min(t, (map.min.x - a.x) / d.x);
+        if (d.y > 0f) t = Mathf.Min(t, (map.max.y - a.y) / d.y);
+        else if (d.y < 0f) t = Mathf.Min(t, (map.min.y - a.y) / d.y);
+        return a + (Vector3)(d * Mathf.Clamp01(t));
+    }
+
+    // every road in as an insect walks it (its entrance's lead in, then the shared path, as SpawnManager builds it), with
+    // its spawn point, for telling which road a point is on
+    private struct Road
+    {
+        public Transform[] waypoints;
+        public Vector3 start;
+    }
+
+    private static List<Road> Roads()
+    {
+        List<Road> roads = new List<Road>();
+        Transform[] main = PathManager.instance != null && PathManager.instance.waypoints != null ? PathManager.instance.waypoints : new Transform[0];
+        foreach (SpawnManager spawner in FindObjectsByType<SpawnManager>(FindObjectsSortMode.None))
+        {
+            if (spawner.spawnEntries == null) continue;
+            foreach (SpawnEntry entry in spawner.spawnEntries)
+            {
+                if (entry == null || entry.spawnPoint == null) continue;
+                Transform[] lead = entry.leadInWaypoints ?? new Transform[0];
+                Transform[] full = new Transform[lead.Length + main.Length];
+                lead.CopyTo(full, 0);
+                main.CopyTo(full, lead.Length);
+                roads.Add(new Road { waypoints = full, start = Flat(entry.spawnPoint.position) });
+            }
+        }
+        return roads;
+    }
+
+    // how far a point is from a road: its spawn point (when it has one), then its waypoints
+    private static float DistanceToRoad(Vector3 point, Vector3? start, Transform[] path)
+    {
+        float best = float.MaxValue;
+        Vector3? last = start;
+        foreach (Transform waypoint in path)
+        {
+            if (waypoint == null) continue;
+            Vector3 at = Flat(waypoint.position);
+            best = Mathf.Min(best, last.HasValue ? Vector2.Distance(point, ClosestOnSegment(point, last.Value, at)) : Vector2.Distance(point, at));
+            last = at;
+        }
+        if (last.HasValue && best == float.MaxValue) best = Vector2.Distance(point, last.Value);
+        return best;
+    }
+
+    private static bool SameRoad(Transform[] a, Transform[] b)
+    {
+        if (a == b) return true;
+        if (a == null || b == null || a.Length != b.Length) return false;
+        for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false;
+        return true;
+    }
+
+    // how many waypoints a road has before the shared path, -1 when it doesn't end with the shared path (a tunnel's)
+    private static int LeadLength(Transform[] path, Transform[] main)
+    {
+        int lead = path.Length - main.Length;
+        if (lead < 0) return -1;
+        for (int i = 0; i < main.Length; i++) if (path[lead + i] != main[i]) return -1;
+        return lead;
+    }
+
+    // what it set down goes on along the road it's on now (Tommy, 2026-12-06: on a map with two entrances, an insect from
+    // the first carried onto the second's road walks the second road from there, not back to its own): when another road
+    // is clearly nearer to where the cyclone is than its own, it takes that road, heading no further along than it was (the
+    // same waypoint of the shared path, or where the new road joins it if it hadn't got that far). on the shared path both
+    // roads are as near, so it keeps its own
+    private static void TakeRoadHere(Insect insect, Vector3 here, List<Road> roads)
+    {
+        Transform[] own = insect.Waypoints;
+        Transform[] main = PathManager.instance != null ? PathManager.instance.waypoints : null;
+        if (own == null || own.Length == 0 || main == null || roads.Count < 2) return;
+        int ownLead = LeadLength(own, main);
+        if (ownLead < 0) return;
+        Vector3? ownStart = null;
+        foreach (Road road in roads)
+            if (SameRoad(road.waypoints, own)) { ownStart = road.start; break; }
+        float ownDistance = DistanceToRoad(here, ownStart, own);
+        Road? best = null;
+        float bestDistance = ownDistance - 0.05f;
+        foreach (Road road in roads)
+        {
+            if (SameRoad(road.waypoints, own)) continue;
+            float distance = DistanceToRoad(here, road.start, road.waypoints);
+            if (distance >= bestDistance) continue;
+            bestDistance = distance;
+            best = road;
+        }
+        if (!best.HasValue) return;
+        Transform[] taken = best.Value.waypoints;
+        int lead = LeadLength(taken, main);
+        int heading = insect.currentWaypointIndex >= ownLead ? lead + (insect.currentWaypointIndex - ownLead) : lead;
+        heading = Mathf.Clamp(heading, 0, taken.Length - 1);
+        insect.RerouteTo(taken);
+        // a flyer goes straight on to the next waypoint along its new road; a walker's landing finds its way (End)
+        insect.currentWaypointIndex = insect.isFlying
+            ? InsectLanding.WalkBack.NextAlong(insect.transform.position, taken, heading)
+            : heading;
     }
 
     // the first `length` of a way, cut where it runs out (the stretch a cyclone covers in its time)
@@ -372,10 +503,13 @@ public class DandelionCyclone : MonoBehaviour
         Dictionary<(Transform[], int), InsectLanding.WalkBack> walks = new Dictionary<(Transform[], int), InsectLanding.WalkBack>();
         // kept apart from walks: these are keyed by the one waypoint they lead to, walks by the one an insect was heading for
         Dictionary<(Transform[], int), InsectLanding.WalkBack> onward = new Dictionary<(Transform[], int), InsectLanding.WalkBack>();
+        List<Road> roads = carried.Count > 0 ? Roads() : null;
+        Vector3 here = Flat(transform.position);
         foreach (Insect insect in carried)
         {
             if (insect == null || !insect.IsAlive) continue;
             insect.RemoveEffect<VortexLiftEffect>();
+            TakeRoadHere(insect, here, roads);
             if (insect.isFlying) continue;
             InsectLanding.WalkBack walk = InsectLanding.WalkBack.For(insect, walks);
             if (walk == null) continue;
