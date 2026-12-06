@@ -483,7 +483,7 @@ public class VictoryScreen : MonoBehaviour
         // after a win, Restart after a loss (the old Game Over screen had Restart first; Claude's order, proposal)
         // every way out goes through the scene fade, which covers this screen too (Tommy, 2026-11-29)
         bool lost = result.lost;
-        list.Add(("Plant Growth", GreenFace, Hex("#1D3D12"), () => Leave(() => { SkillTreeUI.AfterLevel = level; SkillTreeUI.AfterLevelLost = lost; GameManager.instance?.LeaveLevelTo("SkillTree"); })));
+        list.Add(("Plant Growth", GreenFace, Hex("#1D3D12"), () => Leave(() => OpenPlantGrowth(level, lost))));
         list.Add(("Main Menu", YellowFace, Hex("#4A2814"), () => Leave(() => GameManager.instance?.LeaveLevelTo("MainMenu"))));
         if (lost) list.Add(("Restart", GreenFace, Hex("#1D3D12"), () => Leave(() => GameManager.instance?.RestartLevelFaded())));
         else if (next) list.Add(("Next Level", BlueFace, Hex("#12305A"), () => Leave(() => GameManager.instance?.StartLevel(level + 1))));
@@ -549,6 +549,20 @@ public class VictoryScreen : MonoBehaviour
             if (child != faded && child != mapButton) parts.Add(child);
         foreach (Transform part in parts) part.SetParent(faded, true);
         faded.SetAsFirstSibling();
+    }
+
+    // Plant Growth over this screen (Tommy, 2026-12-06: Escape there comes back here): its scene is added over the level,
+    // which stays loaded and stopped under it, and this screen stays as it is; coming back lets its buttons work again.
+    // Plant Growth's own Main Menu and Next Level (Restart) still leave the level
+    private void OpenPlantGrowth(int level, bool lost)
+    {
+        SkillTreeUI.AfterLevel = level;
+        SkillTreeUI.AfterLevelLost = lost;
+        SkillTreeUI.OverLevelClosed = () => leaving = false;
+        System.Action open = () => UnityEngine.SceneManagement.SceneManager.LoadScene("SkillTree", UnityEngine.SceneManagement.LoadSceneMode.Additive);
+        SceneTransition t = FindAnyObjectByType<SceneTransition>();
+        if (t != null) t.StartCoroutine(t.FadeThrough(open));
+        else open();
     }
 
     private void Leave(System.Action go)

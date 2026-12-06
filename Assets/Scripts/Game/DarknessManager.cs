@@ -60,7 +60,8 @@ public class DarknessManager : MonoBehaviour
     static void Init()
     {
         _dynamicSources.Clear();
-        SceneManager.sceneLoaded += (_, __) => _dynamicSources.Clear();
+        // a scene added over the level (Plant Growth over its end screen) leaves them
+        SceneManager.sceneLoaded += (_, mode) => { if (mode != LoadSceneMode.Additive) _dynamicSources.Clear(); };
     }
 
     void Awake()

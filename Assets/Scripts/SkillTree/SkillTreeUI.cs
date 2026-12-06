@@ -1,5 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
 using TMPro;
 using UnityEngine.UI;
 using System.Collections.Generic;
@@ -30,14 +32,25 @@ public class SkillTreeUI : MonoBehaviour
 
     // the level's number when Plant Growth is opened from its end screen (Tommy, 2026-11-29 for a win, 2026-12-01 for a
     // loss), 0 otherwise: then it gets Main Menu and Next Level (Restart after a loss) in its top corners. used once and
-    // cleared, so a visit from the main menu is the usual one. Escape still goes to the main menu (there is no back
-    // button to hide)
+    // cleared, so a visit from the main menu is the usual one. from the main menu Escape goes back to it
     public static int AfterLevel;
     public static bool AfterLevelLost;
+
+    // opened over the level's end screen (Tommy, 2026-12-06: Escape there goes back to the end screen it came from): the
+    // level stays loaded under this scene, added on top of it, and Escape takes this scene away again and calls this (the
+    // end screen's buttons work again). set by the end screen just before it adds the scene, used once
+    public static System.Action OverLevelClosed;
+    private System.Action _backToEndScreen;
+    private bool OverLevel => _backToEndScreen != null;
+    // over the end screen (500), under the scene fade (1000)
+    private const int OverLevelOrder = 900;
 
     void Awake()
     {
         instance = this;
+        _backToEndScreen = OverLevelClosed;
+        OverLevelClosed = null;
+        if (OverLevel) SitOverLevel();
         SkinScreen();
         if (AfterLevel > 0) BuildAfterLevelButtons(AfterLevel, AfterLevelLost);
         AfterLevel = 0;
@@ -110,7 +123,10 @@ public class SkillTreeUI : MonoBehaviour
     void Update()
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame && !TutorialManager.BlocksEscape)
-            OnBack();
+        {
+            if (OverLevel) BackToEndScreen();
+            else OnBack();
+        }
 
         if (tooltipPanel != null && tooltipPanel.activeSelf)
             PositionTooltipAtCursor();
@@ -584,10 +600,53 @@ public class SkillTreeUI : MonoBehaviour
         r.sizeDelta = new Vector2(EndScreenKit.ButtonWidth / 1.5f, EndScreenKit.ButtonHeight / 1.5f);
     }
 
-    // the same as Victory's Next Level: the level after the won one (or the lost one again), from its loadout
+    // over the level: drawn over its end screen and under the scene fade, this scene's camera after the level's (so it looks
+    // as it does on its own), one audio listener and one event system, the level's
+    private void SitOverLevel()
+    {
+        Scene mine = gameObject.scene;
+        bool otherEvents = false;
+        foreach (EventSystem events in FindObjectsByType<EventSystem>(FindObjectsSortMode.None))
+            if (events.gameObject.scene != mine) otherEvents = true;
+        float top = float.MinValue;
+        foreach (Camera cam in Camera.allCameras)
+            if (cam.gameObject.scene != mine) top = Mathf.Max(top, cam.depth);
+        foreach (GameObject root in mine.GetRootGameObjects())
+        {
+            foreach (Canvas c in root.GetComponentsInChildren<Canvas>(true))
+                if (c.isRootCanvas) c.sortingOrder = OverLevelOrder;
+            foreach (AudioListener listener in root.GetComponentsInChildren<AudioListener>(true)) listener.enabled = false;
+            if (otherEvents)
+                foreach (EventSystem events in root.GetComponentsInChildren<EventSystem>(true)) events.gameObject.SetActive(false);
+            if (top > float.MinValue)
+                foreach (Camera cam in root.GetComponentsInChildren<Camera>(true)) cam.depth = top + 1f;
+        }
+    }
+
+    // back to the end screen under it, behind the scene fade: this scene goes and the end screen is as it was
+    private void BackToEndScreen()
+    {
+        if (SceneTransition.IsTransitioning) return;
+        if (SkillTreeSession.HasPending)
+            Debug.Log("Skill Tree: leaving with unconfirmed picks - they will be lost.");
+        System.Action back = _backToEndScreen;
+        Scene mine = gameObject.scene;
+        System.Action close = () => { SceneManager.UnloadSceneAsync(mine); back?.Invoke(); };
+        SceneTransition t = FindAnyObjectByType<SceneTransition>();
+        if (t != null) t.StartCoroutine(t.FadeThrough(close));
+        else close();
+    }
+
+    // the same as Victory's Next Level: the level after the won one (or the lost one again), from its loadout. over the
+    // level it leaves the level as Victory does (GameManager, which also starts time again)
     private void StartLevel(int level)
     {
         if (SceneTransition.IsTransitioning) return;
+        if (OverLevel && GameManager.instance != null)
+        {
+            GameManager.instance.StartLevel(level);
+            return;
+        }
         if (SaveManager.instance != null) SaveManager.instance.selectedLevel = level;
         LoadoutSelectionUI.instance?.ResetUnlockedScroll();
         SceneTransition t = FindAnyObjectByType<SceneTransition>();
@@ -600,6 +659,12 @@ public class SkillTreeUI : MonoBehaviour
         if (SkillTreeSession.HasPending)
             Debug.Log("Skill Tree: leaving with unconfirmed picks - they will be lost.");
         if (SceneTransition.IsTransitioning) return;
+        // over the level: left as Victory's Main Menu leaves it (GameManager, which also starts time again)
+        if (OverLevel && GameManager.instance != null)
+        {
+            GameManager.instance.LeaveLevelTo("MainMenu");
+            return;
+        }
         SceneTransition t = FindAnyObjectByType<SceneTransition>();
         if (t != null) t.StartCoroutine(t.FadeToScene("MainMenu"));
     }

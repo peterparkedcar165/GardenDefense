@@ -18,7 +18,8 @@ public abstract class Insect : Entity, IAttackable
     {
         allInsects = new List<Insect>();
         friendlyInsects = new List<Insect>();
-        SceneManager.sceneLoaded += (scene, mode) => { allInsects.Clear(); friendlyInsects.Clear(); };
+        // a scene added over the level (Plant Growth over its end screen) leaves them
+        SceneManager.sceneLoaded += (scene, mode) => { if (mode == LoadSceneMode.Additive) return; allInsects.Clear(); friendlyInsects.Clear(); };
     }
     public int currentWaypointIndex = 0;
     protected Transform[] waypoints;

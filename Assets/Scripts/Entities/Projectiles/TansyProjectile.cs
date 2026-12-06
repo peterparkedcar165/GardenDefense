@@ -93,6 +93,8 @@ public class TansyProjectile : MonoBehaviour
 
     private static void ClearOrbitsOnSceneLoaded(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
     {
+        // a scene added over the level (Plant Growth over its end screen) leaves them
+        if (mode == UnityEngine.SceneManagement.LoadSceneMode.Additive) return;
         _orbitersByCenter.Clear();
         _queuedByCenter.Clear();
     }

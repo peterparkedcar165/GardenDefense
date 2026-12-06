@@ -65,6 +65,8 @@ public abstract class Plant : Entity, IAttackable
         allPlants = new List<Plant>();
         SceneManager.sceneLoaded += (scene, mode) =>
         {
+            // a scene added over the level (Plant Growth over its end screen) leaves them
+            if (mode == LoadSceneMode.Additive) return;
             allPlants.Clear();
             HideDeadPlantGhosts();
         };
