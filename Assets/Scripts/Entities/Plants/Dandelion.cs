@@ -102,7 +102,8 @@ public class Dandelion : Shooter
     private const float MinInterceptCooldown = 1f;
     private float InterceptCooldown =>
         Mathf.Max(MinInterceptCooldown, (DData?.baseInterceptCooldown ?? 6f) - (DData?.path2InterceptCooldownPerLevel ?? 0.5f) * effectivePath2Level);
-    private float InterceptMpScaling => DData?.interceptMagicPowerScaling ?? 0.01f;
+    private float InterceptBase => DData?.interceptBaseShare ?? 2f;
+    private float InterceptMpScaling => DData?.interceptMagicPowerScaling ?? 0.02f;
     private float InterceptBonus => magicPower * InterceptMpScaling;
     // catches he has in hand (1, 2 with Double Catch), full from the start, and how far the next one has come back
     private int _interceptCharges = -1;
@@ -438,7 +439,7 @@ public class Dandelion : Shooter
         float hold = motion.hold;
         // the returned projectile is an Attack at his passive's level 5, its max level bonus, and so sets off his chains (Tommy,
         // 2026-12-05)
-        shot.Catch(new ReturnedShot(this, 1f + InterceptBonus, IsPath2Maxed, motion));
+        shot.Catch(new ReturnedShot(this, InterceptBase + InterceptBonus, IsPath2Maxed, motion));
         _held = shot as MonoBehaviour;
         _heldShot = shot;
         _holdUntil = Time.time + hold;
@@ -771,13 +772,13 @@ public class Dandelion : Shooter
 
     // Tommy's text (2026-12-04, the tooltip editor). the chain moved here from the attack (Tommy, 2026-12-04); it comes first
     // so the cooldown line stays under the intercept it belongs to (proposal). the returned damage is shown as its share of
-    // the original, 100% plus the magic power part; held shift shows that formula. the cooldown is written like a skill's
+    // the original, 200% plus the magic power part (Tommy, 2026-12-06; 100% before); held shift shows that formula. the cooldown is written like a skill's
     // (SkillCooldownLine), its number green as the path lowers it (Tommy)
     private string PassiveText(bool details)
     {
         string share = details
-            ? $"<color=#FFB6C1><b>[100% + {InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color>"
-            : $"<color=#FFB6C1><b>{(1f + InterceptBonus) * 100f:F0}%</b></color>";
+            ? $"<color=#FFB6C1><b>[{InterceptBase * 100f:0.##}% + {InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color>"
+            : $"<color=#FFB6C1><b>{(InterceptBase + InterceptBonus) * 100f:F0}%</b></color>";
         return $"The {GetName()}'s attack chains up to {Num($"{Chains}")} subsequent insects within a {Num($"{ChainJump / Tile.CellSize:0.##}")}-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals {Num($"{ChainFalloff * 100f:F0}%")} reduced damage.\n\n" +
                $"The {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing {share} of the original damage.\n\n" +
                $"Cooldown: {Num($"{InterceptCooldown:0.##}s")}";

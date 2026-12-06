@@ -129,7 +129,8 @@ MonoBehaviour:
   interceptFollowDistance: 0.2
   interceptFollowSize: 2.85
   interceptHighlightColor: {r: 0.18431373, g: 0.9372549, b: 0.8745098, a: 1}
-  interceptMagicPowerScaling: 0.01
+  interceptBaseShare: 2
+  interceptMagicPowerScaling: 0.02
   path2ChainsPerLevel: 1
   path2InterceptCooldownPerLevel: 0.5
   path2MagicPowerPerLevel: 10

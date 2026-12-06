@@ -62,8 +62,10 @@ public class DandelionData : PlantData
     public float interceptFollowSize = 2.85f;
     // the outline round a projectile he holds: his laser's colour (Tommy, 2026-12-04), its cyan
     public Color interceptHighlightColor = new Color32(0x2F, 0xEF, 0xDF, 0xFF);
-    // the returned damage rises by this much per point of magic power (Tommy: 1%, so 100 magic power doubles it)
-    public float interceptMagicPowerScaling = 0.01f;
+    // the returned damage before magic power, a share of the original (Tommy, 2026-12-06: 2, 200%; it was 1)
+    public float interceptBaseShare = 2f;
+    // the returned damage rises by this much per point of magic power (Tommy, 2026-12-06: 2%; it was 1%)
+    public float interceptMagicPowerScaling = 0.02f;
 
     [Header("Path 2 Scaling")]
     [UnityEngine.Serialization.FormerlySerializedAs("path1ChainsPerLevel")]
