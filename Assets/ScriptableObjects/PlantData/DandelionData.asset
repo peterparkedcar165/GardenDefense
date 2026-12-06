@@ -142,6 +142,7 @@ MonoBehaviour:
   cycloneTickInterval: 0.5
   cycloneSlow: 0.4
   cyclonePullSpeed: 0.8
+  cycloneDropStun: 1
   cycloneDustMaterial: {fileID: 2100000, guid: b57e8b17b2f730244b60942425d4113b, type: 2}
   path3SkillDurationPerLevel: 2
   path3CycloneDamagePerLevel: 6

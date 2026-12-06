@@ -88,6 +88,9 @@ public class DandelionData : PlantData
     // medium and heavy insects inside are this much slower; medium ones are also pulled back towards its middle at this speed
     public float cycloneSlow = 0.4f;
     public float cyclonePullSpeed = 0.8f;
+    // when it ends, what it carried stays put this many seconds once down, a Stun (Tommy, 2026-12-06: immobilized for an
+    // extra second, not walking off right away); scaled like any immobilize, by his Immobilize Duration and its tenacity
+    public float cycloneDropStun = 1f;
     [Tooltip("the dust its funnel is made of (the anemone vortex's dust, WindVortexParticle)")]
     public Material cycloneDustMaterial;
 

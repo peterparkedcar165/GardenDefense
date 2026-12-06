@@ -2462,6 +2462,12 @@
      "detail": "at max level, her Vortex's detonation: <color=#00FF00><b>1s</b></color>"
     },
     {
+     "kind": "plants",
+     "id": "Dandelion",
+     "name": "Dandelion",
+     "detail": "his <b>Cyclone</b>, as it ends: each insect it carried, once it's down: <color=#00FF00><b>1s</b></color>"
+    },
+    {
      "kind": "effects",
      "id": "Grounded",
      "name": "Grounded",
@@ -2811,7 +2817,7 @@
      "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
-     "detail": "his <b>Cyclone</b>, as it ends: each walking insect it carried hops to the nearest tile it can stand on (<color=#00FF00><b>0.35s</b></color>), then walks on to the next waypoint of its path it can reach, never one further along than where it was heading"
+     "detail": "his <b>Cyclone</b>, as it ends: each walking insect it carried hops to the nearest tile it can stand on (<color=#00FF00><b>0.35s</b></color>), is <color=#FFD700><b><link=\"kw:Stunned\">Stunned</link></b></color> there for <color=#00FF00><b>1s</b></color>, then walks on to the next waypoint of its path it can reach, never one further along than where it was heading"
     },
     {
      "kind": "plants",

@@ -35,6 +35,8 @@ public class DandelionCyclone : MonoBehaviour
     private List<Vector3> route;
     private int routeStep;
     private float chargeTime, chargeLeft, travelLeft, speed, radius, tickInterval, tickTimer, slowness, pullSpeed;
+    // how long what it carried is stunned once down (DandelionData.cycloneDropStun)
+    private float dropStun = 1f;
     private bool primerWithoutCooldown;
     // how big its funnel is drawn, 1.35 with plant growth 10.1 Hurricane (Tommy, 2026-12-05: 35% bigger and 50% longer, its
     // reach and time come in already grown, Dandelion.CycloneSize); his first Hurricane carried medium insects and pulled
@@ -315,6 +317,7 @@ public class DandelionCyclone : MonoBehaviour
         cyclone.elementalVortex = elementalVortex;
         if (elementalVortex) WindPrimer.OnWindshearReaction += cyclone.OnWindshear;
         cyclone.chargeFrom = Flat(at);
+        if (by.data is DandelionData d) cyclone.dropStun = d.cycloneDropStun;
         made.transform.position = cyclone.chargeFrom;
         cyclone.BuildFunnel(by.data as DandelionData);
         return cyclone;
@@ -494,8 +497,9 @@ public class DandelionCyclone : MonoBehaviour
         if (primerWithoutCooldown && insect != null) insect.windInternalCooldown = kept;
     }
 
-    // over: what it carried comes down, each on the valid tile nearest it, then walks on to the next waypoint along its path
-    // from there that it can reach (Tommy, 2026-12-04: the next available one, not the nearest), and on from there
+    // over: what it carried comes down, each on the valid tile nearest it, stays there stunned for a second (Tommy,
+    // 2026-12-06: still immobilized for an extra second, not moving right away), then walks on to the next waypoint along
+    // its path from there that it can reach (Tommy, 2026-12-04: the next available one, not the nearest), and on from there
     private void End()
     {
         if (ended) return;
@@ -510,17 +514,7 @@ public class DandelionCyclone : MonoBehaviour
             if (insect == null || !insect.IsAlive) continue;
             insect.RemoveEffect<VortexLiftEffect>();
             TakeRoadHere(insect, here, roads);
-            if (insect.isFlying) continue;
-            InsectLanding.WalkBack walk = InsectLanding.WalkBack.For(insect, walks);
-            if (walk == null) continue;
-            Vector3 from = insect.transform.position;
-            Tile tile = InsectLanding.NearestLanding(from, walk, LandingRings);
-            if (tile == null) continue;
-            Vector3 landing = tile.transform.position;
-            landing.z = from.z;
-            InsectLanding.WalkBack next = InsectLanding.WalkBack.Onward(insect, tile, onward) ?? walk;
-            List<Vector3> back = next.RouteFrom(tile, insect.Waypoints, from.z, out int waypoint);
-            insect.ApplyEffect(new CycloneDropEffect(insect, source, from, landing, DropTime, back, waypoint));
+            if (!Drop(insect, walks, onward)) Stun(insect);
         }
         carried.Clear();
 
@@ -531,6 +525,31 @@ public class DandelionCyclone : MonoBehaviour
             Destroy(gameObject, funnel.main.startLifetime.constantMax + 0.1f);
         }
         else Destroy(gameObject);
+    }
+
+    // a walker's hop down to the valid tile nearest it, stunned once there (CycloneDropEffect); false when there's no hop
+    // (a flyer, or no path or tile to come down on)
+    private bool Drop(Insect insect, Dictionary<(Transform[], int), InsectLanding.WalkBack> walks,
+        Dictionary<(Transform[], int), InsectLanding.WalkBack> onward)
+    {
+        if (insect.isFlying) return false;
+        InsectLanding.WalkBack walk = InsectLanding.WalkBack.For(insect, walks);
+        if (walk == null) return false;
+        Vector3 from = insect.transform.position;
+        Tile tile = InsectLanding.NearestLanding(from, walk, LandingRings);
+        if (tile == null) return false;
+        Vector3 landing = tile.transform.position;
+        landing.z = from.z;
+        InsectLanding.WalkBack next = InsectLanding.WalkBack.Onward(insect, tile, onward) ?? walk;
+        List<Vector3> back = next.RouteFrom(tile, insect.Waypoints, from.z, out int waypoint);
+        insect.ApplyEffect(new CycloneDropEffect(insect, source, from, landing, DropTime, back, waypoint, dropStun));
+        return true;
+    }
+
+    // one with no hop is stunned where it was let go
+    private void Stun(Insect insect)
+    {
+        if (dropStun > 0f) insect.ApplyEffect(new StunEffect(insect, dropStun, 1, source));
     }
 
     private void OnDestroy()
@@ -654,13 +673,28 @@ public class DandelionCyclone : MonoBehaviour
     }
 }
 
-// what the cyclone carried coming down (Tommy, 2026-12-04): a short hop to its landing tile, then the walk back onto its path,
-// as a home run's knockback ends (HomeRunFlightEffect)
+// what the cyclone carried coming down (Tommy, 2026-12-04): a short hop to its landing tile, a Stun once there (Tommy,
+// 2026-12-06: an extra second immobilized), then the walk back onto its path, as a home run's knockback ends
+// (HomeRunFlightEffect: the walk is set as it lands and starts when the stun is over)
 public class CycloneDropEffect : HomeRunFlightEffect
 {
-    public CycloneDropEffect(Entity target, Entity source, Vector3 from, Vector3 to, float flightTime, List<Vector3> route, int waypoint)
-        : base(target, source, from, to, flightTime, route, waypoint) { }
+    private readonly float _stun;
+
+    public CycloneDropEffect(Entity target, Entity source, Vector3 from, Vector3 to, float flightTime, List<Vector3> route, int waypoint,
+        float stun = 1f)
+        : base(target, source, from, to, flightTime, route, waypoint)
+    {
+        _stun = stun;
+    }
 
     public override string GetName() => "<color=#B2EBF2>Dropped</color>";
-    public override string GetDescription() => "Set down by a cyclone. Once down, it walks on to the next waypoint of its path it can reach, never one further along than where it was heading, and goes on from there.";
+    public override string GetDescription() => $"Set down by a cyclone. Once down, it is Stunned for {_stun:0.##} {(Mathf.Approximately(_stun, 1f) ? "second" : "seconds")}, then walks on to the next waypoint of its path it can reach, never one further along than where it was heading, and goes on from there.";
+
+    // landed: stunned there (only when the hop ran its course, not when it was cleansed or cut short)
+    public override void OnNaturalExpire()
+    {
+        base.OnNaturalExpire();
+        if (_stun > 0f && target is Insect insect && insect != null && insect.IsAlive)
+            insect.ApplyEffect(new StunEffect(insect, _stun, 1, source));
+    }
 }
