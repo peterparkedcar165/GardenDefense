@@ -35,7 +35,8 @@ public class VictoryScreen : MonoBehaviour
         public int health;
         public int maxHealth;
         public float healthShare;
-        // the level's first win: its First Clear bonus shows (ProceduralLevel sets it)
+        // some plant's first win of the level: the First Clear bonus shows on those plants (ProceduralLevel sets it; each
+        // plant's own since 2026-12-06, Tommy)
         public bool firstClear;
         public readonly List<PlantResult> plants = new List<PlantResult>();
         public PlantData newPlant;
@@ -398,7 +399,7 @@ public class VictoryScreen : MonoBehaviour
 
         string share = (r.healthBonus >= 0 && result.healthShare >= 0f ? "+" : "") + Mathf.RoundToInt(result.healthShare * 100f) + "%";
         c.health = BuildPopup(column, col, r.healthBonus, "(" + share + (result.lost ? " Defeat)" : " Garden Health)"), tight);
-        if (result.firstClear)
+        if (r.firstClearBonus > 0)
             c.firstClear = BuildPopup(column, col, r.firstClearBonus, "(+" + Mathf.RoundToInt(Plant.FirstClearExpShare * 100f) + "% First Clear)", tight);
         if (r.wisdomShare > 0f)
             c.wisdom = BuildPopup(column, col, r.wisdomBonus, "(+" + Mathf.RoundToInt(r.wisdomShare * 100f) + "% Wisdom Leaf)", tight);

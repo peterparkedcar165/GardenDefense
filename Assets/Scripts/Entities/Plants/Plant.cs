@@ -1121,11 +1121,16 @@ public abstract class Plant : Entity, IAttackable
     // lets another plant show/hide THIS plant's own range circle (e.g. Carrot highlighting its
     // Soil Bond target while Carrot itself is selected) without marking this plant as selected -
     // Select()/Deselect() are reserved for this plant's own actual selection state
-    public void ShowExternalRangeCircle(bool show)
+    // seenFrom: a plant that targets through this range with its own eyes, so the red part of the circle is what it can't
+    // see from where it stands (a max level Snowdrop's bond, Tommy, 2026-12-06); null, this plant's own
+    public void ShowExternalRangeCircle(bool show, Plant seenFrom = null)
     {
+        _sightFrom = show ? seenFrom : null;
         if (ShowRangeCircle && circleRadius != null)
             circleRadius.gameObject.SetActive(show);
     }
+
+    private Plant _sightFrom;
 
     protected override void Start()
     {
@@ -1576,7 +1581,7 @@ public abstract class Plant : Entity, IAttackable
 
     // one plant type's exp for a won level (Tommy, 2026-11-29, GD - End Screens Prompt): what it earned (base), the Garden
     // Health bonus (base x the garden's share: +100% at 200 or more, none from 100, -50% under 100), the First Clear bonus
-    // (base x FirstClearExpShare the first time the level is won) and the Wisdom Leaf bonus (base x every wisdom leaf on
+    // (base x FirstClearExpShare the first time this plant wins the level) and the Wisdom Leaf bonus (base x every wisdom leaf on
     // its living plants, added together). the Victory screen shows each part
     public class ExpGain
     {
@@ -1589,15 +1594,15 @@ public abstract class Plant : Entity, IAttackable
         public int Total => Mathf.Max(0, baseExp + healthBonus + firstClearBonus + wisdomBonus);
     }
 
-    // the first time a level is won its plants' exp gets this share of it on top (Tommy, 2026-12-03: "+100% First Clear",
-    // so farming exp is still possible, but less encouraged)
+    // the first time a plant wins a level its exp gets this share of it on top (Tommy, 2026-12-03: "+100% First Clear",
+    // so farming exp is still possible, but less encouraged; 2026-12-06: the plant's first win there, not the player's)
     public const float FirstClearExpShare = 1f;
 
     // exp only ever becomes real (persistent) here, at a level's end (see ProceduralLevel.RunWaves and LoseLevel). the
     // bonuses are worked out once here, at level end, since exp is a whole number and a small percent per kill would
-    // round away
-    public static List<ExpGain> CommitPendingExpToSave(float gardenHealthShare, bool firstClear) =>
-        CommitPending(baseExp => Mathf.RoundToInt(baseExp * gardenHealthShare), firstClear, true, "Level complete", "garden health");
+    // round away. firstClearFor says, by plant name, which plants are winning the level for the first time
+    public static List<ExpGain> CommitPendingExpToSave(float gardenHealthShare, System.Func<string, bool> firstClearFor) =>
+        CommitPending(baseExp => Mathf.RoundToInt(baseExp * gardenHealthShare), firstClearFor, true, "Level complete", "garden health");
 
     // a lost level's plants keep this share of the exp they earned (Tommy, 2026-11-29)
     public const float LossExpKept = 0.25f;
@@ -1606,9 +1611,9 @@ public abstract class Plant : Entity, IAttackable
     // win's Garden Health bonus goes), and the Wisdom Leaf bonus still counts on all they earned. save false (a test
     // level) works it out without saving
     public static List<ExpGain> CommitLostLevelExp(bool save) =>
-        CommitPending(baseExp => Mathf.RoundToInt(baseExp * LossExpKept) - baseExp, false, save, "Level lost", "defeat");
+        CommitPending(baseExp => Mathf.RoundToInt(baseExp * LossExpKept) - baseExp, null, save, "Level lost", "defeat");
 
-    private static List<ExpGain> CommitPending(System.Func<int, int> firstBonus, bool firstClear, bool save, string what, string bonusName)
+    private static List<ExpGain> CommitPending(System.Func<int, int> firstBonus, System.Func<string, bool> firstClearFor, bool save, string what, string bonusName)
     {
         Debug.Log($"[Exp] {what} - total exp gained per plant this level ({pendingLevelExp.Count} plant type(s)):");
         List<ExpGain> gains = new List<ExpGain>();
@@ -1621,7 +1626,7 @@ public abstract class Plant : Entity, IAttackable
                 baseExp = kvp.Value,
                 healthBonus = firstBonus(kvp.Value),
                 wisdomBonus = Mathf.RoundToInt(kvp.Value * wisdom),
-                firstClearBonus = firstClear ? Mathf.RoundToInt(kvp.Value * FirstClearExpShare) : 0,
+                firstClearBonus = firstClearFor != null && firstClearFor(kvp.Key) ? Mathf.RoundToInt(kvp.Value * FirstClearExpShare) : 0,
                 wisdomShare = wisdom,
             };
             gains.Add(gain);
@@ -2406,10 +2411,14 @@ public abstract class Plant : Entity, IAttackable
     // Bond calls this on its bonded ally rather than re-deriving a plain circle from its
     // attackRange, so a plant with exotic reach (like Nerium Oleander's sprout-chain targeting,
     // which bypasses the normal range circle entirely) is still seen correctly through the bond
-    public virtual bool CanReachInsect(Insect insect)
+    public virtual bool CanReachInsect(Insect insect) => InReach(insect) && InSight(insect);
+
+    // within its range circle and a target it could pick, its line of sight aside: a plant that looks with its own eyes
+    // through another's range asks only this (a max level Snowdrop through her bond, Tommy, 2026-12-06)
+    public bool InReach(Insect insect)
     {
         float dist = insect.SeenDistance(Vector3.Distance(transform.position, insect.transform.position)); // see FindNearest
-        return IsWithinAttackRange(insect, dist) && IsValidNightTarget(insect, dist) && IsValidFlightTarget(insect) && InSight(insect);
+        return IsWithinAttackRange(insect, dist) && IsValidNightTarget(insect, dist) && IsValidFlightTarget(insect);
     }
 
     // ---------- line of sight (Tommy, 2026-11-27) ----------
@@ -2441,10 +2450,14 @@ public abstract class Plant : Entity, IAttackable
     // out past its range by a cell, in half cell steps so small range changes don't cast again
     private float FanReach => Mathf.Ceil((attackRange + 1f) * 2f) * 0.5f;
 
-    private RayFan EnsureFan()
+    private RayFan EnsureFan() => SightFanReaching(FanReach);
+
+    // its lines out to at least this far (another plant's range circle painted as seen from here, see SightFrom), in half
+    // cell steps; never shorter than its own sight needs
+    public RayFan SightFanReaching(float reach)
     {
         Vector2 here = transform.position;
-        float reach = FanReach;
+        reach = Mathf.Max(FanReach, Mathf.Ceil(reach * 2f) * 0.5f);
         bool high = OnHighground;
         if (_fan != null && _fan.Fits(here, high, reach)) return _fan;
         if (_fan != null) reach = Mathf.Max(reach, _fan.Reach);
@@ -2452,6 +2465,9 @@ public abstract class Plant : Entity, IAttackable
         _sightVersion++;
         return _fan;
     }
+
+    // goes up whenever its lines are cast again
+    public int SightVersion => _sightVersion;
 
     // can this plant see a point on the ground (an ally, or a ground insect's spot)
     public bool CanSee(Vector3 point)
@@ -2489,7 +2505,23 @@ public abstract class Plant : Entity, IAttackable
                       $"; circleRadius '{(circleRadius != null ? circleRadius.name : "none")}' active {(circleRadius != null && circleRadius.gameObject.activeInHierarchy)}");
         }
 #endif
-        if (!NeedsLineOfSight || circleRadius == null || !circleRadius.gameObject.activeInHierarchy) return;
+        if (circleRadius == null || !circleRadius.gameObject.activeInHierarchy) return;
+        // shown by another plant that targets through this range with its own eyes (a max level Snowdrop's bond, Tommy,
+        // 2026-12-06): the red part is what that plant can't see, from where it stands
+        Plant from = _sightFrom != null && _sightFrom.IsAlive && _sightFrom.NeedsLineOfSight ? _sightFrom : null;
+        if (from != null)
+        {
+            Vector2 centre = circleRadius.position;
+            if (_sightShade == null) _sightShade = SightShade.On(circleRadius);
+            RayFan seen = from.SightFanReaching(Vector2.Distance(centre, from.transform.position) + attackRange + 1f);
+            _sightShade.ShowFrom(seen, from.SightVersion, attackRange, centre);
+            return;
+        }
+        if (!NeedsLineOfSight)
+        {
+            if (_sightShade != null) _sightShade.Hide();
+            return;
+        }
         RayFan fan = EnsureFan();
         if (_sightShade == null) _sightShade = SightShade.On(circleRadius);
         _sightShade.Show(fan, _sightVersion, attackRange);

@@ -16,6 +16,9 @@ public class SightShade : MonoBehaviour
     // shared by every shade, like the paint buffer
     private static float[] _texelTurn;
     private static float[] _texelDist;
+    // and where it is in circle space (the middle at 0, the edge at 0.5), for painting from another spot
+    private static float[] _texelX;
+    private static float[] _texelY;
     private static Color32[] _paint;
 
     private SpriteRenderer _renderer;
@@ -60,18 +63,55 @@ public class SightShade : MonoBehaviour
     public void Show(RayFan fan, int version, float range)
     {
         if (fan == null) { Hide(); return; }
-        if (ReferenceEquals(fan, _fan) && version == _version && Mathf.Approximately(range, _range)) return;
+        if (!_fromElsewhere && ReferenceEquals(fan, _fan) && version == _version && Mathf.Approximately(range, _range)) return;
         _fan = fan;
         _version = version;
         _range = range;
+        _fromElsewhere = false;
         _renderer.enabled = Paint(fan, range);
     }
+
+    // the circle seen from another spot (the fan's own middle, not the circle's): a plant that targets through this
+    // circle with its own eyes, a max level Snowdrop through her bond (Tommy, 2026-12-06). centre is the circle's middle
+    public void ShowFrom(RayFan fan, int version, float range, Vector2 centre)
+    {
+        if (fan == null) { Hide(); return; }
+        if (_fromElsewhere && ReferenceEquals(fan, _fan) && version == _version && Mathf.Approximately(range, _range) && centre == _centre) return;
+        _fan = fan;
+        _version = version;
+        _range = range;
+        _centre = centre;
+        _fromElsewhere = true;
+        _renderer.enabled = PaintFrom(fan, range, centre);
+    }
+
+    private bool _fromElsewhere;
+    private Vector2 _centre;
 
     public void Hide()
     {
         if (_renderer != null) _renderer.enabled = false;
         _fan = null;
         _version = -1;
+    }
+
+    // a texel is red when it's inside the circle and the fan's middle can't see the ground there. false if nothing's
+    // hidden
+    private bool PaintFrom(RayFan fan, float range, Vector2 centre)
+    {
+        EnsureTables();
+        float toWorld = 2f * range;
+        _blocked = 0;
+        for (int i = 0; i < _paint.Length; i++)
+        {
+            bool hidden = _texelDist[i] <= 0.5f && !fan.Sees(centre + new Vector2(_texelX[i], _texelY[i]) * toWorld);
+            _paint[i] = hidden ? ShadeColor : default;
+            if (hidden) _blocked++;
+        }
+        if (_blocked == 0) return false;
+        _texture.SetPixels32(_paint);
+        _texture.Apply(false);
+        return true;
     }
 
     // a texel is red when it's inside the circle and further out than its line gets (RayFan). false if nothing's
@@ -99,6 +139,8 @@ public class SightShade : MonoBehaviour
         if (_texelTurn != null) return;
         _texelTurn = new float[Size * Size];
         _texelDist = new float[Size * Size];
+        _texelX = new float[Size * Size];
+        _texelY = new float[Size * Size];
         _paint = new Color32[Size * Size];
         for (int y = 0; y < Size; y++)
         {
@@ -106,6 +148,8 @@ public class SightShade : MonoBehaviour
             {
                 float u = (x + 0.5f) / Size - 0.5f, v = (y + 0.5f) / Size - 0.5f;
                 int i = y * Size + x;
+                _texelX[i] = u;
+                _texelY[i] = v;
                 _texelDist[i] = Mathf.Sqrt(u * u + v * v);
                 float turn = Mathf.Atan2(v, u) / (2f * Mathf.PI);
                 _texelTurn[i] = turn < 0f ? turn + 1f : turn;

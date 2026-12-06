@@ -186,6 +186,21 @@ public class SaveData
         GetOrCreatePlantRecord(plantName).totalExp += amount;
     }
 
+    // has this plant won this level before (its First Clear bonus is spent there)
+    public bool HasPlantCleared(string plantName, int level)
+    {
+        foreach (PlantExpRecord r in plantExp)
+            if (r.plantName == plantName) return r.clearedLevels != null && r.clearedLevels.Contains(level);
+        return false;
+    }
+
+    public void MarkPlantCleared(string plantName, int level)
+    {
+        PlantExpRecord record = GetOrCreatePlantRecord(plantName);
+        if (record.clearedLevels == null) record.clearedLevels = new List<int>();
+        if (!record.clearedLevels.Contains(level)) record.clearedLevels.Add(level);
+    }
+
     public int GetPlantLevel(string plantName)
     {
         foreach (PlantExpRecord r in plantExp)
@@ -299,4 +314,7 @@ public class PlantExpRecord
     public int skillPoints = 0;
     // earned since Plant Growth last showed this plant (its +N tag)
     public int newSkillPoints = 0;
+    // the levels this plant has won, each once: its First Clear bonus is its own (Tommy, 2026-12-06: a plant's first time
+    // completing a level, not the player's). saves from before have none, so each plant's next win of a level counts
+    public List<int> clearedLevels = new List<int>();
 }

@@ -52,8 +52,10 @@ public class Snowdrop : Shooter
     public override bool IsAutoCasting => boundTile != null;
     public override string AutoCastLabel => "Bond";
 
-    // Path2 max: insects visible from the bonded plant's attack radius are also visible to
-    // this Snowdrop - mirrors Carrot's Soil Bond range-sharing pattern exactly
+    // Path2 max: insects within the bonded plant's attack radius are also in this Snowdrop's range.
+    // she still looks with her own eyes (Tommy, 2026-12-06: the red part of the bonded plant's circle
+    // is what she can't see from where she stands), so only the partner's reach is asked here, and
+    // her own line of sight (Plant.InSight, from her) decides the rest, as for any target
     protected override bool IsWithinAttackRange(Insect insect, float distance)
     {
         // the insect FindTarget(excluding) leaves out, only set for the length of that call
@@ -63,7 +65,7 @@ public class Snowdrop : Shooter
         // Snowdrop about the same insect, which asked the Carrot, forever (a stack overflow)
         if (_resolvingBond || !IsPath2Maxed || boundPartner == null || !boundPartner.IsAlive) return false;
         _resolvingBond = true;
-        try { return boundPartner.CanReachInsect(insect); }
+        try { return boundPartner.InReach(insect); }
         finally { _resolvingBond = false; }
     }
 
@@ -116,6 +118,11 @@ public class Snowdrop : Shooter
 
     protected override void Update()
     {
+        // her sight lines out over the bonded plant's whole range at max level, so seeing an insect there is a look up,
+        // not a walk along the line every time (cast again only when she or the blockers change)
+        if (IsPath2Maxed && boundPartner != null && boundPartner.IsAlive && NeedsLineOfSight)
+            SightFanReaching(Vector2.Distance(transform.position, boundPartner.transform.position) + boundPartner.attackRange + 1f);
+
         base.Update();
 
         // strictly both: the skill has to be active AND she has to actually be attacking right
@@ -449,7 +456,9 @@ public class Snowdrop : Shooter
         if (desired != null)
         {
             desired.SetHighlight(BondHighlightColor);
-            desired.ShowExternalRangeCircle(true);
+            // at max level she targets through its range herself, so its circle's red part is what she can't see
+            // from where she stands (Tommy, 2026-12-06)
+            desired.ShowExternalRangeCircle(true, IsPath2Maxed ? this : null);
         }
         _bondHighlighted = desired;
     }

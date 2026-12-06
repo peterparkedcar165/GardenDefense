@@ -184,10 +184,17 @@ public class ProceduralLevel : SpawnManager
         // screen shows it (Tommy, 2026-11-29, GD - End Screens Prompt). each plant's level before is read once the exp is
         // in and before CompleteLevel turns it into level ups
         GameManager gm = GameManager.instance;
-        bool firstClear = SaveManager.instance != null && SaveManager.instance.IsFirstClear(config.levelNumber);
-        List<Plant.ExpGain> gains = Plant.CommitPendingExpToSave(gm.GardenHealthExpShare, firstClear);
+        // First Clear is each plant's own (Tommy, 2026-12-06: its first time completing this level, not the player's).
+        // a plant that earned exp here has won it, and its bonus there is spent; one that earned none keeps it
+        SaveData save = SaveManager.instance != null ? SaveManager.instance.saveData : null;
+        int levelNumber = config.levelNumber;
+        List<Plant.ExpGain> gains = Plant.CommitPendingExpToSave(gm.GardenHealthExpShare,
+            plantName => save != null && !save.HasPlantCleared(plantName, levelNumber));
+        if (save != null)
+            foreach (Plant.ExpGain gain in gains)
+                if (gain.baseExp > 0) save.MarkPlantCleared(gain.plantName, levelNumber);
         VictoryScreen.Result result = VictoryScreen.Collect(config.levelNumber, gains);
-        result.firstClear = firstClear;
+        result.firstClear = gains.Exists(g => g.firstClearBonus > 0);
         SaveManager.LevelCompletion done = SaveManager.instance.CompleteLevel(config.levelNumber);
         result.Unlocked(done);
         Debug.Log("level " + config.levelNumber + " completed");
