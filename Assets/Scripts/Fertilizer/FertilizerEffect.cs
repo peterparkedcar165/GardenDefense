@@ -30,8 +30,8 @@ public abstract class FertilizerEffect
     // an insect reached the end of the path (every leak goes through Insect.DamagePlayerBase)
     public virtual void OnInsectLeaked(Insect insect) {}
 
-    // a flat discount off the next plant bought, read by FertilizerManager.GetPlacementCost
-    public virtual int PlacementDiscount => 0;
+    // the share of its price taken off the next plant bought (0.5 is half price), read by FertilizerManager.GetPlacementCost
+    public virtual float PlacementDiscount => 0f;
 
     // a plant was just bought and placed (see Tile)
     public virtual void OnPlantBought(Plant plant) {}

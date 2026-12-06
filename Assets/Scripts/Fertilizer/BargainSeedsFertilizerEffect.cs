@@ -24,7 +24,7 @@ public class BargainSeedsFertilizerEffect : FertilizerEffect
 
     public override void Deactivate() {}
 
-    public override int PlacementDiscount => Available ? typedData.discount : 0;
+    public override float PlacementDiscount => Available ? typedData.discountShare : 0f;
 
     public override string GetStatus() => Available ? "Discount ready this wave" : "Discount used this wave";
 

@@ -140,15 +140,14 @@ public class FertilizerManager : MonoBehaviour
     public void NotifyPlantUprooted(Plant plant, bool fullRefund) => activeEffect?.OnPlantUprooted(plant, fullRefund);
 
     // what placing a fresh plant of this species costs right now: the skill tree's reduction, then
-    // market day's multiplier, then flat discounts (bargain seeds). Tile charges this and
+    // market day's multiplier, then a share off (bargain seeds, half price). Tile charges this and
     // PlantSlotButton shows it, so the shown and charged cost always agree
     public static int GetPlacementCost(PlantData data)
     {
         int cost = SkillTreeManager.GetEffectiveSunCost(data);
         if (data == null) return cost;
-        cost = Mathf.RoundToInt(cost * Mathf.Max(0f, PlacementCostMultiplier));
-        int discount = instance != null && instance.activeEffect != null ? instance.activeEffect.PlacementDiscount : 0;
-        return Mathf.Max(0, cost - discount);
+        float share = instance != null && instance.activeEffect != null ? Mathf.Clamp01(instance.activeEffect.PlacementDiscount) : 0f;
+        return Mathf.Max(0, Mathf.RoundToInt(cost * Mathf.Max(0f, PlacementCostMultiplier) * (1f - share)));
     }
 
     // solar loan: pays the debt off out of sun just gained, returns what's left to bank

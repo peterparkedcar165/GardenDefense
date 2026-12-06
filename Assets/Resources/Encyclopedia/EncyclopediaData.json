@@ -562,7 +562,7 @@
    "key": "Bargain Seeds",
    "title": "Bargain Seeds",
    "color": "#FFFFFF",
-   "body": "The first plant placed each wave costs <b><color=#00FF00>25</color></b> less <color=#FFFF00><b>Sun</b></color>."
+   "body": "The first plant placed each wave costs <b><color=#00FF00>50%</color></b> less <color=#FFFF00><b>Sun</b></color>."
   },
   {
    "key": "Market Day",
@@ -5967,7 +5967,7 @@
    "name": "Bargain Seeds",
    "color": "#FFFFFF",
    "isNew": false,
-   "desc": "The first plant placed each wave costs <b><color=#00FF00>25</color></b> less <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color>."
+   "desc": "The first plant placed each wave costs <b><color=#00FF00>50%</color></b> less <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color>."
   },
   {
    "id": "MarketDay",
