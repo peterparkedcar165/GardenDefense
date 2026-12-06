@@ -210,8 +210,8 @@ public class ReviveGlitter : MonoBehaviour
 }
 
 // sparkles rising from a tile where a plant has fallen, while a Rhodiola is on the field (Tommy, 2026-11-27; not only
-// while one is selected since 2026-11-28): a sign there's a plant her skill can bring back. the revive beam's glitter, born over the tile and drifting up, on real time but
-// frozen while paused. Stop lets the last ones fade
+// while one is selected since 2026-11-28): a sign there's a plant her skill can bring back. the revive beam's glitter, born over the tile and drifting up, on real time,
+// paused or not (Tommy, 2026-12-06: it plays while the game is paused too; it froze then before). Stop lets the last ones fade
 public class DeadPlantGlitter : MonoBehaviour
 {
     // twice the first 5 (Tommy, 2026-11-28)
@@ -222,7 +222,7 @@ public class DeadPlantGlitter : MonoBehaviour
     private static readonly Color SparkleColor = new Color(0.74f, 1f, 0.675f, 1f);
     private ParticleSystem _ps;
     private float _budget;
-    private bool _stopping, _paused;
+    private bool _stopping;
 
     public static DeadPlantGlitter Begin(Vector3 tileCenter, Material glint = null)
     {
@@ -243,13 +243,6 @@ public class DeadPlantGlitter : MonoBehaviour
 
     private void Update()
     {
-        bool paused = Time.timeScale <= 0f;
-        if (paused != _paused)
-        {
-            _paused = paused;
-            if (paused) _ps.Pause(); else _ps.Play();
-        }
-        if (paused) return;
         if (_stopping)
         {
             if (_ps.particleCount == 0) Destroy(gameObject);
