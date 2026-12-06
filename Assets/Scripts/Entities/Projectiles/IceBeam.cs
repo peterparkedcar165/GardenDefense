@@ -11,8 +11,9 @@ using System.Collections.Generic;
 public class IceBeam : MonoBehaviour
 {
     // SilentHit: the beam doesn't play the Snowdrop's hitSound, which is her projectile's (Tommy, 2026-11-29: the cold snap
-    // is "for when a snowdrop lands a projectile hit")
-    private static readonly DamageTag[] attackTags = { DamageTag.Attack, DamageTag.SingleTarget, DamageTag.SkillDamage, DamageTag.SilentHit };
+    // is "for when a snowdrop lands a projectile hit"). Beam: an attack like her projectile's, so Floral Glow and Ablaze
+    // go off on it too (Tommy, 2026-12-06)
+    private static readonly DamageTag[] attackTags = { DamageTag.Attack, DamageTag.SingleTarget, DamageTag.SkillDamage, DamageTag.SilentHit, DamageTag.Beam };
 
     [SerializeField] private SpriteRenderer beamSprite;
     [SerializeField] private float beamWidth = 0.5f;

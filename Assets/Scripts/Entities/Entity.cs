@@ -43,7 +43,10 @@ public enum DamageTag
     NoPrimer,
     // damage a saguaro took for the plant next to him (Saguaro.TryTakeFor): already rolled and mitigated by that plant,
     // so it isn't rolled again and can't be passed on a second time
-    Redirected
+    Redirected,
+    // a beam's hit (the Snowdrop's Ice Beam): with Attack and SingleTarget it counts like a single target projectile's
+    // for Floral Glow and Ablaze (Tommy, 2026-12-06: the Ice Beam is an attack)
+    Beam
     // IgnoresPhysicalResistance,
     // IgnoresMagicResistance,
     // IgnoresIceResistance,
@@ -174,12 +177,13 @@ public abstract class Entity : MonoBehaviour
         // Floral Glow and Ablaze proc off single-target attacks (but not, say, a passive aura
         // tick or an AoE sweep) - requires Attack (already guaranteed by the OnHit gate above,
         // checked again here for clarity), plus either a melee hit, or a single-target
-        // projectile hit (SingleTarget alone doesn't qualify a non-projectile, non-melee hit).
+        // projectile or beam hit (SingleTarget alone doesn't qualify a non-projectile, non-melee hit;
+        // the Snowdrop's Ice Beam is a Beam since 2026-12-06, Tommy).
         // Tansy's own Floral Glow (the orbiting-projectile version) doesn't proc through here -
         // it deals its damage directly off the projectile instead
         if (data.tags == null || !System.Array.Exists(data.tags, t => t == DamageTag.Attack)) return;
         bool isMelee = System.Array.Exists(data.tags, t => t == DamageTag.Melee);
-        bool isSingleTargetProjectile = System.Array.Exists(data.tags, t => t == DamageTag.Projectile)
+        bool isSingleTargetProjectile = System.Array.Exists(data.tags, t => t == DamageTag.Projectile || t == DamageTag.Beam)
             && System.Array.Exists(data.tags, t => t == DamageTag.SingleTarget);
         if (!isMelee && !isSingleTargetProjectile) return;
 
