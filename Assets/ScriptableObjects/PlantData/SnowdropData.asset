@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SnowdropData
   plantPrefab: {fileID: -1218289086641490182, guid: 21a1c1a83dbeb7646befb06cee88d601, type: 3}
   icon: {fileID: 3997787884886350849, guid: 66cc86ab63224114c893b2c8e527b49d, type: 3}
+  skillIcon: {fileID: 0}
+  potLift: 0
   attackStyle: 0
   plantName: Snowdrop
   displayName: Snowdrop
@@ -21,17 +23,21 @@ MonoBehaviour:
   role: 1
   elementalType: 4
   damageType: 1
+  harmless: 0
   sunCost: 125
   placementLimit: 0
   tauntValue: 3
+  retainsAggro: 0
+  generatesSun: 0
   category: 0
+  widgetHeightOffset: 0
   skillTree: {fileID: 11400000, guid: 84f8614f737b4d32ac46ef913451db9c, type: 2}
   fertilizerPossibleStats: 17000000
   baseMaxHealth: 160
-  baseAttackDamage: 16
+  baseAttackDamage: 12
   baseMagicPower: 0
-  baseAttackSpeed: 0.2
-  baseAttackRange: 2
+  baseAttackSpeed: 0.3
+  baseAttackRange: 3
   baseAttackChargeTime: 0
   baseArmor: 0
   baseMagicArmor: 0
@@ -57,6 +63,7 @@ MonoBehaviour:
   baseMagicPenFlat: 0
   baseMagicPenPercent: 0
   baseLifesteal: 0
+  baseVisibility: 1
   baseCriticalChance: 0.05
   baseCriticalDamage: 1.5
   baseDotDamage: 0
