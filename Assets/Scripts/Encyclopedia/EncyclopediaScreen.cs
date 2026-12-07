@@ -798,11 +798,12 @@ public class EncyclopediaScreen : MonoBehaviour
 
     // a plant's icon or an insect's sprite, standing on the bottom of a window. a plant plays its idle animation when it
     // has one and animate is on: on the page and in its sources, and on the left only on the picked card (Tommy,
-    // 2026-11-28)
+    // 2026-11-28). an insect with an idle plays it the same way (Tommy, 2026-12-07: the Soldier Ant's)
     private Image Portrait(RectTransform window, string kind, string id, float size, bool dark, bool animate = true)
     {
         Sprite sprite = null;
         PlantData plant = null;
+        InsectData insect = null;
         if (kind == "plants")
         {
             plantData.TryGetValue(id, out plant);
@@ -810,7 +811,7 @@ public class EncyclopediaScreen : MonoBehaviour
         }
         else if (kind == "insects")
         {
-            InsectData insect = art != null ? art.Insect(id) : null;
+            insect = art != null ? art.Insect(id) : null;
             if (insect != null) sprite = insect.sprite;
         }
         Image image = Img(window, "Portrait " + id, sprite, Color.white);
@@ -823,6 +824,7 @@ public class EncyclopediaScreen : MonoBehaviour
             image.color = Hex("#120D0A");
         }
         else if (plant != null && animate) PlantPortraitAnimator.ShowIdle(image, plant);
+        else if (insect != null && animate) PlantPortraitAnimator.ShowIdle(image, insect);
         return image;
     }
 

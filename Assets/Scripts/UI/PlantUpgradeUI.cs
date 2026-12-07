@@ -383,7 +383,8 @@ public class PlantUpgradeUI : EntityInfoPanel
         // the name line holds one line only: the description is in the portrait's tooltip
         entityNameText.text = insect.GetName();
         SetPortrait(cachedInsectRenderer != null ? cachedInsectRenderer.sprite : null);
-        PlantPortraitAnimator.Stop(entityIcon);
+        // an insect with an idle plays it on its portrait (Tommy, 2026-12-07); the rest keep the still sprite
+        PlantPortraitAnimator.ShowIdle(entityIcon, insect.data);
 
         statusEffectPanel?.Show(insect);
         RefreshStats();

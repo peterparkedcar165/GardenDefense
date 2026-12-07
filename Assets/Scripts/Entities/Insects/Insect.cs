@@ -224,6 +224,20 @@ public abstract class Insect : Entity, IAttackable
     protected bool ShowingAttackPose => spriteAttackLeft != null && _attackPoseTimer > 0f;
     [System.NonSerialized] protected SpriteRenderer _spriteRenderer;
     protected bool _facingRight = false;
+    // an idle animation, facing left like spriteLeft (Tommy, 2026-12-07: the Soldier Ant's): this Animator on its Visual
+    // plays it while the insect stands still, from its first frame each time it stops, and walking shows spriteLeft
+    // again. its first frame is the insect's portrait (InsectData.sprite) and the portraits play it (PlantPortraitAnimator).
+    // an insect with none keeps spriteLeft standing still too, and an Animator not named here (the acorn knight's shield)
+    // runs as before
+    [Tooltip("the Animator on the Visual that plays its idle while it stands still; none keeps spriteLeft standing still")]
+    [SerializeField] private Animator idleAnimator;
+    public RuntimeAnimatorController IdleController => idleAnimator != null ? idleAnimator.runtimeAnimatorController : null;
+    [System.NonSerialized] private Animator _idleAnimator;
+    private bool _idling;
+    private float _stillTime;
+    // slower than this many units a second counts as standing still, once it has for this many seconds
+    private const float StillSpeed = 0.05f;
+    private const float StillDelay = 0.1f;
 
     protected override SpriteRenderer GetMainRenderer() => _spriteRenderer != null ? _spriteRenderer : base.GetMainRenderer();
     private Vector3 _prevPosition;
@@ -524,6 +538,9 @@ public abstract class Insect : Entity, IAttackable
         _shadow = transform.Find("Shadow");
         _shadowRenderer = _shadow != null ? _shadow.GetComponent<Renderer>() : null;
         _spriteRenderer = visual?.GetComponent<SpriteRenderer>();
+        // the idle waits until the insect stands still (ShowIdle)
+        _idleAnimator = IdleController != null ? idleAnimator : null;
+        if (_idleAnimator != null) _idleAnimator.enabled = false;
         _prevPosition = transform.position;
         _spawnPosition = transform.position;   // captured at spawn (the SpawnPoint it came from)
 
@@ -713,13 +730,40 @@ public abstract class Insect : Entity, IAttackable
 
     private void TrackFacing()
     {
-        float deltaX = transform.position.x - _prevPosition.x;
-        if (Mathf.Abs(deltaX) > 0.001f)
-            _facingRight = deltaX > 0;
+        Vector2 delta = transform.position - _prevPosition;
+        if (Mathf.Abs(delta.x) > 0.001f)
+            _facingRight = delta.x > 0;
+        // how long it has stood still; a paused frame moves nothing and changes nothing
+        if (Time.deltaTime > 0f)
+            _stillTime = delta.magnitude < StillSpeed * Time.deltaTime ? _stillTime + Time.deltaTime : 0f;
         _prevPosition = transform.position;
     }
 
-    protected virtual void UpdateFacingSprite() => ShowFacing(ShowingAttackPose ? spriteAttackLeft : spriteLeft);
+    protected virtual void UpdateFacingSprite()
+    {
+        if (ShowIdle()) return;
+        ShowFacing(ShowingAttackPose ? spriteAttackLeft : spriteLeft);
+    }
+
+    // plays the idle while it stands still (not while an attack pose is up or it's dying), mirrored while it faces right
+    // like spriteLeft; true while the idle shows. a frozen insect's idle holds its frame
+    protected bool ShowIdle()
+    {
+        bool idle = _idleAnimator != null && !isDying && !ShowingAttackPose && _stillTime >= StillDelay;
+        if (idle != _idling)
+        {
+            _idling = idle;
+            if (_idleAnimator != null)
+            {
+                _idleAnimator.enabled = idle;
+                if (idle) _idleAnimator.Play(0, 0, 0f);
+            }
+        }
+        if (!idle) return false;
+        _idleAnimator.speed = HasEffect<FreezeEffect>() ? 0f : 1f;
+        if (_spriteRenderer != null) _spriteRenderer.flipX = _facingRight;
+        return true;
+    }
 
     // shows the insect's left facing sprite, mirrored while it faces right. an insect with no sprite of its own (the
     // acorn knight's shield) keeps its own look and flip

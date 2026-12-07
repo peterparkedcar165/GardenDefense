@@ -7,7 +7,8 @@ using UnityEngine.UI;
 // by their pivots the way the game draws them, so a plant drawn on a bigger canvas than its icon (the Acorn Knight's
 // 192 px frames round his 64 px icon) shows at the same size. the icon's own Image stays laid out as before but is
 // hidden behind the frames, lending them its colour and material (a darkened or greyed card stays so). a plant whose
-// prefab doesn't animate its main renderer keeps its still icon
+// prefab doesn't animate its main renderer keeps its still icon. an insect with an idle plays it the same way (Tommy,
+// 2026-12-07)
 [DisallowMultipleComponent]
 public class PlantPortraitAnimator : MonoBehaviour
 {
@@ -24,10 +25,15 @@ public class PlantPortraitAnimator : MonoBehaviour
     private bool _hidIcon;
 
     // the plant's idle on this icon Image when its prefab animates its main renderer; the still icon otherwise
-    public static void ShowIdle(Image icon, PlantData data)
+    public static void ShowIdle(Image icon, PlantData data) => PlayIdle(icon, IdleController(data));
+
+    // an insect's idle on this Image showing its sprite (Tommy, 2026-12-07: the Soldier Ant's), when its prefab has one
+    // (Insect.IdleController); the still sprite otherwise. its sprite is the idle's first frame, so the frames line up on it
+    public static void ShowIdle(Image icon, InsectData data) => PlayIdle(icon, IdleController(data));
+
+    private static void PlayIdle(Image icon, RuntimeAnimatorController controller)
     {
         if (icon == null) return;
-        RuntimeAnimatorController controller = IdleController(data);
         PlantPortraitAnimator self = icon.GetComponent<PlantPortraitAnimator>();
         if (controller == null)
         {
@@ -74,6 +80,13 @@ public class PlantPortraitAnimator : MonoBehaviour
         SpriteRenderer main = prefab != null ? prefab.MainRenderer : null;
         Animator animator = main != null ? main.GetComponent<Animator>() : null;
         return animator != null ? animator.runtimeAnimatorController : null;
+    }
+
+    // the controller an insect prefab plays while it stands still (Insect.ShowIdle), or null
+    private static RuntimeAnimatorController IdleController(InsectData data)
+    {
+        Insect prefab = data != null && data.insectPrefab != null ? data.insectPrefab.GetComponent<Insect>() : null;
+        return prefab != null ? prefab.IdleController : null;
     }
 
     private void Bind(Image icon)
