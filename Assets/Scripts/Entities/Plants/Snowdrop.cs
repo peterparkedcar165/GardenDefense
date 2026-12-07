@@ -17,6 +17,9 @@ public class Snowdrop : Shooter
     private float SnowMarkPercentMP => (SData?.snowMarkDamagePercentMP ?? 0.01f) * magicPower / 100f;
     public float SnowMarkPercent   => (SData?.snowMarkDamagePercentBase ?? 0.02f) + (SData?.snowMarkDamagePercentPerLevel ?? 0.01f) * effectivePath2Level + snowMarkPercentAdder + SnowMarkPercentMP;
     public float SnowMarkDuration  => SData?.snowMarkDuration ?? 6f;
+    // the marking hit and the detonation against an insect with a shield at that moment (Tommy, 2026-12-07: 200%, +40% a
+    // Passive level), checked before the hit drains it, as Brittle's x3 is
+    public float MarkShieldMultiplier => (SData?.markShieldMultiplierBase ?? 2f) + (SData?.markShieldMultiplierPerLevel ?? 0.4f) * effectivePath2Level;
     private float IceBeamAttackSpeed => (SData?.iceBeamAttackSpeed ?? 3f) + (SData?.iceBeamAttackSpeedPerLevel ?? 0.4f) * effectivePath3Level;
     // Path3 max: bonus Attack Speed granted to the bonded partner while the Ice Beam is active
     public float PartnerHasteBonus => SData?.path3MaxBondedPartnerHasteBonus ?? 0.15f;
@@ -31,7 +34,7 @@ public class Snowdrop : Shooter
     public const string MarkCritUnlock      = "snowdrop_mark_crit";
 
     // Twin Shot (skill tree): grants the same bonus second shot Path1 max does, independently of
-    // her actual Path1 level
+    // his actual Path1 level
     private bool HasSecondTarget => IsPath1Maxed || SkillTreeManager.HasUnlock(this, SecondTargetUnlock);
 
     // the generic effect system ages/expires this on its own - no separate timer needed
@@ -53,9 +56,9 @@ public class Snowdrop : Shooter
     public override string AutoCastLabel => "Bond";
 
     // Path2 max: insects within the bonded plant's attack radius are also in this Snowdrop's range.
-    // she still looks with her own eyes (Tommy, 2026-12-06: the red part of the bonded plant's circle
-    // is what she can't see from where she stands), so only the partner's reach is asked here, and
-    // her own line of sight (Plant.InSight, from her) decides the rest, as for any target
+    // he still looks with his own eyes (Tommy, 2026-12-06: the red part of the bonded plant's circle
+    // is what he can't see from where he stands), so only the partner's reach is asked here, and
+    // his own line of sight (Plant.InSight, from him) decides the rest, as for any target
     protected override bool IsWithinAttackRange(Insect insect, float distance)
     {
         // the insect FindTarget(excluding) leaves out, only set for the length of that call
@@ -103,8 +106,8 @@ public class Snowdrop : Shooter
         Entity.OnEntityKilled += OnAnyEntityKilled;
     }
 
-    // Lingering Frost (skill tree): scoring an assist (she hit the insect at some point, but
-    // didn't land the killing blow herself) while the Skill is active refunds 1 second of the
+    // Lingering Frost (skill tree): scoring an assist (he hit the insect at some point, but
+    // didn't land the killing blow himself) while the Skill is active refunds 1 second of the
     // Ice Beam's remaining duration
     private void OnAnyEntityKilled(EntityEventData data)
     {
@@ -118,14 +121,14 @@ public class Snowdrop : Shooter
 
     protected override void Update()
     {
-        // her sight lines out over the bonded plant's whole range at max level, so seeing an insect there is a look up,
-        // not a walk along the line every time (cast again only when she or the blockers change)
+        // his sight lines out over the bonded plant's whole range at max level, so seeing an insect there is a look up,
+        // not a walk along the line every time (cast again only when he or the blockers change)
         if (IsPath2Maxed && boundPartner != null && boundPartner.IsAlive && NeedsLineOfSight)
             SightFanReaching(Vector2.Distance(transform.position, boundPartner.transform.position) + boundPartner.attackRange + 1f);
 
         base.Update();
 
-        // strictly both: the skill has to be active AND she has to actually be attacking right
+        // strictly both: the skill has to be active AND he has to actually be attacking right
         // now (a valid target, and not stunned/channeling - the same conditions Shooter.Update
         // itself requires before it'll call Shoot at all) - fails either one and it's inactive,
         // no partial state. toggled every frame rather than only on a shot, so it
@@ -153,8 +156,8 @@ public class Snowdrop : Shooter
                 // sweeping in from whatever direction it was left facing last time
                 if (!_beamWasActive) iceBeam.SnapToTarget(aimPoint);
                 // capped to attackRange, not maxRange (Shooter's own maxRange is a separate
-                // "furthest a projectile can travel" stat that can run longer than her actual
-                // targeting range) - the beam should never reach further than she can actually see.
+                // "furthest a projectile can travel" stat that can run longer than his actual
+                // targeting range) - the beam should never reach further than he can actually see.
                 // Path2 max removes that cap entirely (Mathf.Infinity, not just the current
                 // target's own distance - otherwise anything standing behind that target would
                 // get excluded from the piercing scan even though piercing should still reach it)
@@ -255,7 +258,7 @@ public class Snowdrop : Shooter
     {
         Insect excluded = excluding != null ? excluding.GetComponent<Insect>() : null;
 
-        // the old copied list never changed the forced pick, so when the left out insect is her
+        // the old copied list never changed the forced pick, so when the left out insect is his
         // forced target (only if a snowdrop got placed on another snowdrop's bonded tile) the
         // copied list is still used, to pick exactly as before
         if (excluded != null && ReferenceEquals(excluded, forcedPriorityTarget))
@@ -300,6 +303,7 @@ public class Snowdrop : Shooter
         }
 
         float bonus = SnowMarkFlatDamage + insect.maxHealth * SnowMarkPercent;
+        if (insect.HasShield()) bonus *= MarkShieldMultiplier;
         insect.Damage(bonus, DamageType.Magic, ElementalType.Ice, this, SnowMarkCanCrit, bonusTags);
         if (!insect.IsAlive) return;
 
@@ -313,7 +317,7 @@ public class Snowdrop : Shooter
 
     // Snow Bond: dealing the SAME bonus % Max Health hit, sourced from this Snowdrop, whenever
     // the bonded partner lands an Attack, PassiveDamage, or SkillDamage hit on the insect
-    // currently carrying her Snow Mark - and only hers (see OnIceAttackHit). consumes the mark
+    // currently carrying his Snow Mark - and only his (see OnIceAttackHit). consumes the mark
     // either way the detonation resolves. subscribed to OnEntityHit rather than OnHit since OnHit
     // only ever fires for DamageTag.Attack hits, and PassiveDamage/SkillDamage-only hits (no
     // Attack tag) still need to qualify here
@@ -335,6 +339,7 @@ public class Snowdrop : Shooter
         bool isAttack = System.Array.Exists(data.tags, t => t == DamageTag.Attack);
         float percentMultiplier = isAttack ? 4f : 1f;
         float bonus = SnowMarkFlatDamage + insect.maxHealth * SnowMarkPercent * percentMultiplier;
+        if (insect.HasShield()) bonus *= MarkShieldMultiplier;
         insect.Damage(bonus, DamageType.Magic, ElementalType.Ice, this, SnowMarkCanCrit, bonusTags);
         insect.RemoveEffect<SnowMarkEffect>();
     }
@@ -456,8 +461,8 @@ public class Snowdrop : Shooter
         if (desired != null)
         {
             desired.SetHighlight(BondHighlightColor);
-            // at max level she targets through its range herself, so its circle's red part is what she can't see
-            // from where she stands (Tommy, 2026-12-06)
+            // at max level he targets through its range himself, so its circle's red part is what he can't see
+            // from where he stands (Tommy, 2026-12-06)
             desired.ShowExternalRangeCircle(true, IsPath2Maxed ? this : null);
         }
         _bondHighlighted = desired;
@@ -499,18 +504,19 @@ public class Snowdrop : Shooter
     public override string GetName() => TitleName("#00FFFF");
 
     public override string GetDescription() =>
-        $"The {GetName()} is a frosty flower who marks her prey for her bonded partner to finish off.";
+        $"The {GetName()} is a frosty flower who marks his prey for his bonded partner to finish off.";
 
     public override string GetAttackDescription() =>
-        $"Fires a magical snowball at her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.";
+        $"Fires a magical snowball at his target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.";
 
     public override string GetPassiveDescription() =>
         $"Bond with a plant, excluding other <color=#00FFFF><b>Snowdrops</b></color> or other plants already bound.\n\n" +
         $"Attacks against unmarked targets deal <color=#00FFFF><b>{SnowMarkFlatDamage:F0}</b></color> + <color=#00FFFF><b>{(SnowMarkPercent - SnowMarkPercentMP) * 100f:F1}%</b></color> [<color=#FFB6C1><b>+{SnowMarkPercentMP * 100f:F1}%</b></color>] of its <color=red><b>Max Health</b></color> as {PlantData.DamageTypeLabel(damageType)}, and apply <color=#00FFFF><b>Snow Mark</b></color> for <color=green><b>{SnowMarkDuration:F0}s</b></color> <color=#FF80C0><b>On-Hit</b></color>.\n\n" +
-        $"The bonded plant will target at highest priority the <color=#00FFFF><b>Snow Marked</b></color> insect. Direct damage inflicted by the bonded plant against the <color=#00FFFF><b>Marked</b></color> insect detonates the <color=#00FFFF><b>Snow Mark</b></color>, dealing <color=#00FFFF><b>{SnowMarkFlatDamage:F0}</b></color> + <color=#00FFFF><b>{SnowMarkPercent * 100f:F1}%</b></color> of the target's <color=red><b>Max Health</b></color> as {PlantData.DamageTypeLabel(damageType)}. If the detonation was dealt by an <color=#00FFFF><b>Attack</b></color>, deal <color=#00FFFF><b>{SnowMarkPercent * 400f:F1}%</b></color> <color=red><b>Max Health</b></color> instead.";
+        $"The bonded plant will target at highest priority the <color=#00FFFF><b>Snow Marked</b></color> insect. Direct damage inflicted by the bonded plant against the <color=#00FFFF><b>Marked</b></color> insect detonates the <color=#00FFFF><b>Snow Mark</b></color>, dealing <color=#00FFFF><b>{SnowMarkFlatDamage:F0}</b></color> + <color=#00FFFF><b>{SnowMarkPercent * 100f:F1}%</b></color> of the target's <color=red><b>Max Health</b></color> as {PlantData.DamageTypeLabel(damageType)}. If the detonation was dealt by an <color=#00FFFF><b>Attack</b></color>, deal <color=#00FFFF><b>{SnowMarkPercent * 400f:F1}%</b></color> <color=red><b>Max Health</b></color> instead.\n\n" +
+        $"Against <color=grey><b>Shielded</b></color> insects, <color=#00FFFF><b>Snow Mark</b></color> deals <color=green><b>{MarkShieldMultiplier * 100f:F0}%</b></color> damage.";
 
     public override string GetSkillDesription() =>
-        $"{GetName()}'s attacks become an <color=#00FFFF><b>Ice Beam</b></color> for <color=green><b>{skillDuration:F0}s</b></color>, within which her Attack Speed is fixed at <color=green><b>{IceBeamAttackSpeed:F1}</b></color>.";
+        $"{GetName()}'s attacks become an <color=#00FFFF><b>Ice Beam</b></color> for <color=green><b>{skillDuration:F0}s</b></color>, within which his Attack Speed is fixed at <color=green><b>{IceBeamAttackSpeed:F1}</b></color>.";
 
     public override string GetPath1Name() => "Frost Shot";
     public override string GetPath2Name() => "Snow Mark";
@@ -522,7 +528,7 @@ public class Snowdrop : Shooter
         float aspl = SData?.path1AttackSpeedPerLevel ?? 0.05f;
         float arpl = SData?.path1AttackRangePerLevel ?? 0.2f;
         string desc = details
-            ? $"Fires a magical snowball at her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}."
+            ? $"Fires a magical snowball at his target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
@@ -540,7 +546,8 @@ public class Snowdrop : Shooter
         string desc = details
             ? $"Bond with a plant, excluding other <color=#00FFFF><b>Snowdrops</b></color> or other plants already bound.\n\n" +
               $"Attacks against unmarked targets deal <color=#00FFFF><b>[({SData?.snowMarkFlatDamageBase ?? 12f:F0}) + ({flatpl:F0}/Lvl.)]</b></color> + <color=#00FFFF><b>[({(SData?.snowMarkDamagePercentBase ?? 0.02f) * 100f:F1}%) + ({pctpl * 100f:F1}%/Lvl.) + <color=#FFB6C1>{(SData?.snowMarkDamagePercentMP ?? 0.01f) * 100f:F0}% Magic Power</color>]</b></color> of its <color=red><b>Max Health</b></color> as {PlantData.DamageTypeLabel(damageType)}, and apply <color=#00FFFF><b>Snow Mark</b></color> for <color=green><b>{SnowMarkDuration:F0}s</b></color> <color=#FF80C0><b>On-Hit</b></color>.\n\n" +
-              $"The bonded plant will target at highest priority the <color=#00FFFF><b>Snow Marked</b></color> insect. Direct damage inflicted by the bonded plant against the <color=#00FFFF><b>Marked</b></color> insect detonates the <color=#00FFFF><b>Snow Mark</b></color>, dealing the same bonus as <color=red><b>Max Health</b></color> {PlantData.DamageTypeLabel(damageType)}. If the detonation was dealt by an <color=#00FFFF><b>Attack</b></color>, deal quadruple that <color=red><b>Max Health</b></color> percentage instead."
+              $"The bonded plant will target at highest priority the <color=#00FFFF><b>Snow Marked</b></color> insect. Direct damage inflicted by the bonded plant against the <color=#00FFFF><b>Marked</b></color> insect detonates the <color=#00FFFF><b>Snow Mark</b></color>, dealing the same bonus as <color=red><b>Max Health</b></color> {PlantData.DamageTypeLabel(damageType)}. If the detonation was dealt by an <color=#00FFFF><b>Attack</b></color>, deal quadruple that <color=red><b>Max Health</b></color> percentage instead.\n\n" +
+              $"Against <color=grey><b>Shielded</b></color> insects, <color=#00FFFF><b>Snow Mark</b></color> deals <color=green><b>[({(SData?.markShieldMultiplierBase ?? 2f) * 100f:F0}%) + ({(SData?.markShieldMultiplierPerLevel ?? 0.4f) * 100f:F0}%/Lvl.)]</b></color> damage."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase damage by <color=green><b>{flatpl:F0}</b></color> per level. [<color=green><b>+{flatpl * effectivePath2Level:F0}</b></color>]\n\n" +
@@ -555,7 +562,7 @@ public class Snowdrop : Shooter
         float durpl = SData?.iceBeamDurationPerLevel ?? 1f;
         float aspl = SData?.iceBeamAttackSpeedPerLevel ?? 0.4f;
         string desc = details
-            ? $"{GetName()}'s attacks become an <color=#00FFFF><b>Ice Beam</b></color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds, within which her Attack Speed is fixed at <color=green><b>[({(SData?.iceBeamAttackSpeed ?? 3f):F0}) + ({aspl:F1}/Lvl.)]</b></color>."
+            ? $"{GetName()}'s attacks become an <color=#00FFFF><b>Ice Beam</b></color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds, within which his Attack Speed is fixed at <color=green><b>[({(SData?.iceBeamAttackSpeed ?? 3f):F0}) + ({aspl:F1}/Lvl.)]</b></color>."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase duration by <color=green><b>{durpl:F0}</b></color> second per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]\n\n" +

@@ -72,7 +72,7 @@ public class SightShade : MonoBehaviour
     }
 
     // the circle seen from another spot (the fan's own middle, not the circle's): a plant that targets through this
-    // circle with its own eyes, a max level Snowdrop through her bond (Tommy, 2026-12-06). centre is the circle's middle
+    // circle with its own eyes, a max level Snowdrop through his bond (Tommy, 2026-12-06). centre is the circle's middle
     public void ShowFrom(RayFan fan, int version, float range, Vector2 centre)
     {
         if (fan == null) { Hide(); return; }

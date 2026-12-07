@@ -1,17 +1,17 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-// Snowdrop's Ice Beam skill - a permanent child of her prefab, not something spawned/destroyed
-// per shot. Snowdrop toggles it active/inactive based on whether she currently has the
+// Snowdrop's Ice Beam skill - a permanent child of his prefab, not something spawned/destroyed
+// per shot. Snowdrop toggles it active/inactive based on whether he currently has the
 // IceBeamEffect status and a target, and while active calls UpdateBeam every frame so it
-// continuously rotates to track her current target and keeps its length up to date; actual
+// continuously rotates to track his current target and keeps its length up to date; actual
 // damage is only dealt when Snowdrop's own attack cooldown fires (DealDamage), using whatever
-// the beam is touching at that exact moment - so DPS still matches her attack speed, even
+// the beam is touching at that exact moment - so DPS still matches his attack speed, even
 // though the visual itself is continuous
 public class IceBeam : MonoBehaviour
 {
-    // SilentHit: the beam doesn't play the Snowdrop's hitSound, which is her projectile's (Tommy, 2026-11-29: the cold snap
-    // is "for when a snowdrop lands a projectile hit"). Beam: an attack like her projectile's, so Floral Glow and Ablaze
+    // SilentHit: the beam doesn't play the Snowdrop's hitSound, which is his projectile's (Tommy, 2026-11-29: the cold snap
+    // is "for when a snowdrop lands a projectile hit"). Beam: an attack like his projectile's, so Floral Glow and Ablaze
     // go off on it too (Tommy, 2026-12-06)
     private static readonly DamageTag[] attackTags = { DamageTag.Attack, DamageTag.SingleTarget, DamageTag.SkillDamage, DamageTag.SilentHit, DamageTag.Beam };
 
@@ -96,10 +96,10 @@ public class IceBeam : MonoBehaviour
         }
     }
 
-    // line of sight (Tommy, 2026-11-27): the beam stops at the first obstacle in its way, like her shots (from low
+    // line of sight (Tommy, 2026-11-27): the beam stops at the first obstacle in its way, like his shots (from low
     // ground an obstacle there or a cliff, from high ground only an obstacle on high ground or a decoration tier's
     // cliff). it rises in a straight line
-    // from her to the target's body, so it runs over the ground toward the target's feet, and the part of it higher
+    // from him to the target's body, so it runs over the ground toward the target's feet, and the part of it higher
     // than Projectile.FliesOverHeight (on its way up to a flying insect) passes over them all. gives how far along
     // the beam it reaches
     private Plant _owner;

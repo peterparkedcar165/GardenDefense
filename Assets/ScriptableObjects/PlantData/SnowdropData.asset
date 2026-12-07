@@ -115,6 +115,8 @@ MonoBehaviour:
   snowMarkDamagePercentPerLevel: 0.002
   snowMarkDamagePercentMP: 0.01
   snowMarkDuration: 8
+  markShieldMultiplierBase: 2
+  markShieldMultiplierPerLevel: 0.4
   iceBeamDurationPerLevel: 2
   iceBeamAttackSpeed: 2.5
   iceBeamAttackSpeedPerLevel: 0.3

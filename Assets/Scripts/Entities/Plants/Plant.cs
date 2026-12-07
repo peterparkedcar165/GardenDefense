@@ -182,7 +182,7 @@ public abstract class Plant : Entity, IAttackable
     // generic hook: when set, FindNearest/FindFirst/FindLast/FindStrongest return this insect
     // first (if still alive, hostile, and within whatever this plant's own IsWithinAttackRange
     // allows) before falling back to their normal selection logic. null for every plant by
-    // default - currently only driven by Snowdrop, which points her bonded partner's own
+    // default - currently only driven by Snowdrop, which points his bonded partner's own
     // instance at the current Snow Mark carrier
     public Insect forcedPriorityTarget;
 
@@ -2414,7 +2414,7 @@ public abstract class Plant : Entity, IAttackable
     public virtual bool CanReachInsect(Insect insect) => InReach(insect) && InSight(insect);
 
     // within its range circle and a target it could pick, its line of sight aside: a plant that looks with its own eyes
-    // through another's range asks only this (a max level Snowdrop through her bond, Tommy, 2026-12-06)
+    // through another's range asks only this (a max level Snowdrop through his bond, Tommy, 2026-12-06)
     public bool InReach(Insect insect)
     {
         float dist = insect.SeenDistance(Vector3.Distance(transform.position, insect.transform.position)); // see FindNearest

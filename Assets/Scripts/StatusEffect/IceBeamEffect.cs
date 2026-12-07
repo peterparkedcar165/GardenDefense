@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // the authoritative source of truth for "is Ice Beam active" (Snowdrop.IceBeamActive just reads
-// HasEffect<IceBeamEffect>() off herself) - the generic effect system ages and expires this on
+// HasEffect<IceBeamEffect>() off himself) - the generic effect system ages and expires this on
 // its own, so the fixed Attack Speed override needs to be un-done the instant that happens,
 // not just whenever Snowdrop next happens to check a timer
 public class IceBeamEffect : StatusEffect
