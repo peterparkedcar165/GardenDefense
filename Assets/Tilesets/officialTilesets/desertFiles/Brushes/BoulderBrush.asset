@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46d47746b82c4efbb2a9c8dec8bc5f94, type: 3}
+  m_Name: BoulderBrush
+  m_EditorClassIdentifier: Assembly-CSharp::RandomVariantTile
+  variants:
+  - {fileID: 11400000, guid: 0da029174df646f3bdda2a8d6e307710, type: 2}
+  - {fileID: 11400000, guid: 3da3d5c302374437b84cf85c9b5b1e28, type: 2}
+  - {fileID: 11400000, guid: 04f605d879e6404d8b8b1288f2131330, type: 2}
+  - {fileID: 11400000, guid: 4a6a4818950041308ef8d74a3d8c2ff2, type: 2}
+  - {fileID: 11400000, guid: cfed7e198d30409b920b734fe8f1867f, type: 2}
+  - {fileID: 11400000, guid: 3f271b03bfa4416e8574226d742f4d6d, type: 2}
+  - {fileID: 11400000, guid: 519f7500158a49f68595f8ba1b68a60d, type: 2}
+  - {fileID: 11400000, guid: d6dacfda2abb4b3ba6031fa9c257c071, type: 2}
+  - {fileID: 11400000, guid: d7b1d32c1e9844a6a48ff4a2b1183dfe, type: 2}
+  - {fileID: 11400000, guid: 04564f1cc7ad442bbae74ed46115cfc5, type: 2}
+  - {fileID: 11400000, guid: 9f7620af89cd463ebad40e7aa097837e, type: 2}
+  - {fileID: 11400000, guid: 2a5ab0a5a21b4bdbb14cb83a943c50e0, type: 2}
+  - {fileID: 11400000, guid: 286a9bec882f4c13b2f74684f59ea00b, type: 2}
+  - {fileID: 11400000, guid: 4f577d91ae7a41c581ff2cb64dce84d3, type: 2}
+  seed: 0

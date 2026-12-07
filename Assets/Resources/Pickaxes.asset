@@ -30,6 +30,7 @@ MonoBehaviour:
     sprite: {fileID: 21300000, guid: 596113b8074f4b87808dcf7327c4e157, type: 3}
   breakable:
   - boulder_*
+  - desert_boulder_*
   - Decorations-Sheet_0
   - caveTileset_56
   - underwater_2

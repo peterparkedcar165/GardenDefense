@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46d47746b82c4efbb2a9c8dec8bc5f94, type: 3}
+  m_Name: LowColliderBrush
+  m_EditorClassIdentifier: Assembly-CSharp::RandomVariantTile
+  variants:
+  - {fileID: 11400000, guid: 24b4a842023742a783e7cf4e5ce6b002, type: 2}
+  - {fileID: 11400000, guid: 203bab7b704e4cd9b7716fe344170acb, type: 2}
+  - {fileID: 11400000, guid: 2a0f5db4171948b3b9546bb10b9ca45b, type: 2}
+  - {fileID: 11400000, guid: 3d7de6b0c8e04e91abb9bc3d31c75ff2, type: 2}
+  - {fileID: 11400000, guid: 5e30de78172246b789eb1166b1916214, type: 2}
+  - {fileID: 11400000, guid: 1efaf5ce6a71453ba89b5baed992c43d, type: 2}
+  - {fileID: 11400000, guid: 486b8bd34aa64ba0a0e477a1d566585f, type: 2}
+  - {fileID: 11400000, guid: 0ddda113d9fe411b96cd1fb13f1875bf, type: 2}
+  seed: 28
