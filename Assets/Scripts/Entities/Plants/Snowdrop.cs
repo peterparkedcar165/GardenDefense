@@ -17,8 +17,8 @@ public class Snowdrop : Shooter
     private float SnowMarkPercentMP => (SData?.snowMarkDamagePercentMP ?? 0.01f) * magicPower / 100f;
     public float SnowMarkPercent   => (SData?.snowMarkDamagePercentBase ?? 0.02f) + (SData?.snowMarkDamagePercentPerLevel ?? 0.01f) * effectivePath2Level + snowMarkPercentAdder + SnowMarkPercentMP;
     public float SnowMarkDuration  => SData?.snowMarkDuration ?? 6f;
-    // the marking hit and the detonation against an insect with a shield at that moment (Tommy, 2026-12-07: 200%, +40% a
-    // Passive level), checked before the hit drains it, as Brittle's x3 is
+    // what the marking hit and the detonation do to a shield (Tommy, 2026-12-07: 200%, +40% a Passive level; the shield
+    // only, health takes the normal hit), see DamageMark
     public float MarkShieldMultiplier => (SData?.markShieldMultiplierBase ?? 2f) + (SData?.markShieldMultiplierPerLevel ?? 0.4f) * effectivePath2Level;
     private float IceBeamAttackSpeed => (SData?.iceBeamAttackSpeed ?? 3f) + (SData?.iceBeamAttackSpeedPerLevel ?? 0.4f) * effectivePath3Level;
     // Path3 max: bonus Attack Speed granted to the bonded partner while the Ice Beam is active
@@ -303,8 +303,7 @@ public class Snowdrop : Shooter
         }
 
         float bonus = SnowMarkFlatDamage + insect.maxHealth * SnowMarkPercent;
-        if (insect.HasShield()) bonus *= MarkShieldMultiplier;
-        insect.Damage(bonus, DamageType.Magic, ElementalType.Ice, this, SnowMarkCanCrit, bonusTags);
+        DamageMark(insect, bonus);
         if (!insect.IsAlive) return;
 
         insect.ApplyEffect(new SnowMarkEffect(insect, SnowMarkDuration, 1, this));
@@ -339,9 +338,18 @@ public class Snowdrop : Shooter
         bool isAttack = System.Array.Exists(data.tags, t => t == DamageTag.Attack);
         float percentMultiplier = isAttack ? 4f : 1f;
         float bonus = SnowMarkFlatDamage + insect.maxHealth * SnowMarkPercent * percentMultiplier;
-        if (insect.HasShield()) bonus *= MarkShieldMultiplier;
-        insect.Damage(bonus, DamageType.Magic, ElementalType.Ice, this, SnowMarkCanCrit, bonusTags);
+        DamageMark(insect, bonus);
         insect.RemoveEffect<SnowMarkEffect>();
+    }
+
+    // a Snow Mark hit (marking or detonating): against a shield it does MarkShieldMultiplier times its damage to the shield
+    // only; health takes the normal hit, and only the part the shield didn't use (Tommy, 2026-12-07: a 100 hit at 400% on
+    // a 200 shield breaks it with 50 of the hit, and the other 50 goes to health)
+    private void DamageMark(Insect insect, float bonus)
+    {
+        insect.NextHitShieldMultiplier = MarkShieldMultiplier;
+        try { insect.Damage(bonus, DamageType.Magic, ElementalType.Ice, this, SnowMarkCanCrit, bonusTags); }
+        finally { if (insect != null) insect.NextHitShieldMultiplier = 1f; }
     }
 
     public override void ActivateSkill()
@@ -513,7 +521,7 @@ public class Snowdrop : Shooter
         $"Bond with a plant, excluding other <color=#00FFFF><b>Snowdrops</b></color> or other plants already bound.\n\n" +
         $"Attacks against unmarked targets deal <color=#00FFFF><b>{SnowMarkFlatDamage:F0}</b></color> + <color=#00FFFF><b>{(SnowMarkPercent - SnowMarkPercentMP) * 100f:F1}%</b></color> [<color=#FFB6C1><b>+{SnowMarkPercentMP * 100f:F1}%</b></color>] of its <color=red><b>Max Health</b></color> as {PlantData.DamageTypeLabel(damageType)}, and apply <color=#00FFFF><b>Snow Mark</b></color> for <color=green><b>{SnowMarkDuration:F0}s</b></color> <color=#FF80C0><b>On-Hit</b></color>.\n\n" +
         $"The bonded plant will target at highest priority the <color=#00FFFF><b>Snow Marked</b></color> insect. Direct damage inflicted by the bonded plant against the <color=#00FFFF><b>Marked</b></color> insect detonates the <color=#00FFFF><b>Snow Mark</b></color>, dealing <color=#00FFFF><b>{SnowMarkFlatDamage:F0}</b></color> + <color=#00FFFF><b>{SnowMarkPercent * 100f:F1}%</b></color> of the target's <color=red><b>Max Health</b></color> as {PlantData.DamageTypeLabel(damageType)}. If the detonation was dealt by an <color=#00FFFF><b>Attack</b></color>, deal <color=#00FFFF><b>{SnowMarkPercent * 400f:F1}%</b></color> <color=red><b>Max Health</b></color> instead.\n\n" +
-        $"Against <color=grey><b>Shielded</b></color> insects, <color=#00FFFF><b>Snow Mark</b></color> deals <color=green><b>{MarkShieldMultiplier * 100f:F0}%</b></color> damage.";
+        $"<color=#00FFFF><b>Snow Mark</b></color> deals <color=green><b>{MarkShieldMultiplier * 100f:F0}%</b></color> damage to <color=grey><b>Shields</b></color>.";
 
     public override string GetSkillDesription() =>
         $"{GetName()}'s attacks become an <color=#00FFFF><b>Ice Beam</b></color> for <color=green><b>{skillDuration:F0}s</b></color>, within which his Attack Speed is fixed at <color=green><b>{IceBeamAttackSpeed:F1}</b></color>.";
@@ -547,7 +555,7 @@ public class Snowdrop : Shooter
             ? $"Bond with a plant, excluding other <color=#00FFFF><b>Snowdrops</b></color> or other plants already bound.\n\n" +
               $"Attacks against unmarked targets deal <color=#00FFFF><b>[({SData?.snowMarkFlatDamageBase ?? 12f:F0}) + ({flatpl:F0}/Lvl.)]</b></color> + <color=#00FFFF><b>[({(SData?.snowMarkDamagePercentBase ?? 0.02f) * 100f:F1}%) + ({pctpl * 100f:F1}%/Lvl.) + <color=#FFB6C1>{(SData?.snowMarkDamagePercentMP ?? 0.01f) * 100f:F0}% Magic Power</color>]</b></color> of its <color=red><b>Max Health</b></color> as {PlantData.DamageTypeLabel(damageType)}, and apply <color=#00FFFF><b>Snow Mark</b></color> for <color=green><b>{SnowMarkDuration:F0}s</b></color> <color=#FF80C0><b>On-Hit</b></color>.\n\n" +
               $"The bonded plant will target at highest priority the <color=#00FFFF><b>Snow Marked</b></color> insect. Direct damage inflicted by the bonded plant against the <color=#00FFFF><b>Marked</b></color> insect detonates the <color=#00FFFF><b>Snow Mark</b></color>, dealing the same bonus as <color=red><b>Max Health</b></color> {PlantData.DamageTypeLabel(damageType)}. If the detonation was dealt by an <color=#00FFFF><b>Attack</b></color>, deal quadruple that <color=red><b>Max Health</b></color> percentage instead.\n\n" +
-              $"Against <color=grey><b>Shielded</b></color> insects, <color=#00FFFF><b>Snow Mark</b></color> deals <color=green><b>[({(SData?.markShieldMultiplierBase ?? 2f) * 100f:F0}%) + ({(SData?.markShieldMultiplierPerLevel ?? 0.4f) * 100f:F0}%/Lvl.)]</b></color> damage."
+              $"<color=#00FFFF><b>Snow Mark</b></color> deals <color=green><b>[({(SData?.markShieldMultiplierBase ?? 2f) * 100f:F0}%) + ({(SData?.markShieldMultiplierPerLevel ?? 0.4f) * 100f:F0}%/Lvl.)]</b></color> damage to <color=grey><b>Shields</b></color>."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase damage by <color=green><b>{flatpl:F0}</b></color> per level. [<color=green><b>+{flatpl * effectivePath2Level:F0}</b></color>]\n\n" +

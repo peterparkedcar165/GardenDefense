@@ -1412,7 +1412,7 @@
    "isNew": false,
    "a": "Grass",
    "b": "Ice",
-   "desc": "Inflict <color=#00FF00><b>[11 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> additional <color=#00FF00>Grass</color> damage upon being hurt, tripled while the target is shielded. Reduce <color=#00CED1><b><link=\"kw:Shield\">Shield</link> Toughness</b></color> by <color=#FF0000><b>[25% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>. Lasts <color=#00FF00><b>8</b></color> seconds.",
+   "desc": "Inflict <color=#00FF00><b>[11 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> additional <color=#00FF00>Grass</color> damage upon being hurt, tripled against its shield. Reduce <color=#00CED1><b><link=\"kw:Shield\">Shield</link> Toughness</b></color> by <color=#FF0000><b>[25% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>. Lasts <color=#00FF00><b>8</b></color> seconds.",
    "brief": "Every hit deals bonus damage, and the insect's shields break faster.",
    "kind": "reaction"
   },
@@ -3190,7 +3190,7 @@
      "kind": "elements",
      "id": "R_Brittle",
      "name": "Brittle reaction",
-     "detail": "<color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> + <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color>: <color=#00FF00><b>[11 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> bonus <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> damage per hit, tripled while shielded; <color=#00CED1><b><link=\"kw:Shield\">Shield</link> Toughness</b></color> <color=#FF0000><b>-[25% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>; for <color=#00FF00><b>8s</b></color>"
+     "detail": "<color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> + <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color>: <color=#00FF00><b>[11 x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> bonus <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> damage per hit, tripled against shields; <color=#00CED1><b><link=\"kw:Shield\">Shield</link> Toughness</b></color> <color=#FF0000><b>-[25% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>; for <color=#00FF00><b>8s</b></color>"
     }
    ],
    "more": 0

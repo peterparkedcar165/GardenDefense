@@ -578,8 +578,17 @@ public abstract class Entity : MonoBehaviour
         ApplyEffect(new WindPrimer(this, 0.5f, 1, source));
     }
 
+    // the next sourced hit on this entity does this many times its damage to shields only; health takes the normal hit,
+    // and only the part of it the shields didn't use (the Snowdrop's Snow Mark on a shielded insect, Tommy, 2026-12-07).
+    // its maker sets it just before the hit and puts it back to 1 after
+    [System.NonSerialized] public float NextHitShieldMultiplier = 1f;
+
     public virtual void Damage(float damageDealt, DamageType damageType, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null) // damage with source
     {
+        // taken now, so a hit made inside this one (Brittle's bonus hit) doesn't get it too
+        float shieldHitMultiplier = NextHitShieldMultiplier;
+        NextHitShieldMultiplier = 1f;
+
         if (this is Insect burrowedCheck && burrowedCheck.isBurrowed
             && !System.Array.Exists(damageTag, t => t == DamageTag.CanHitBurrowed)
             && !System.Array.Exists(damageTag, t => t == DamageTag.DoT))
@@ -624,12 +633,14 @@ public abstract class Entity : MonoBehaviour
 
         if (this.HasEffect<BrittleEffect>() && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff))
         {
-            // tripled if the target is currently shielded - checked before this hit drains any
-            // shield below, so it reflects whether it was protected at the moment it got hit
+            // tripled against shields only (Tommy, 2026-12-07, with the Snow Mark's shield bonus: health takes the normal
+            // hit, and only the part of it the shields didn't use; it tripled the whole hit while shielded before). made
+            // before this hit drains any shield below
             BrittleEffect brittle = GetEffect<BrittleEffect>();
             float brittleDamage = brittle.bonusDamage;
-            if (this.HasShield()) brittleDamage *= 3f;
-            Damage(brittleDamage, damageType, ElementalType.Grass, source, false, ReactionHitTags);
+            NextHitShieldMultiplier = 3f;
+            try { Damage(brittleDamage, damageType, ElementalType.Grass, source, false, ReactionHitTags); }
+            finally { NextHitShieldMultiplier = 1f; }
             // Botanical Alchemy: every bonus hit pays the plant that applied the Brittle
             MulchManager.ReactionEvent(brittle, brittle.source, transform.position);
         }
@@ -889,7 +900,7 @@ public abstract class Entity : MonoBehaviour
 
         bool bypassShield = System.Array.Exists(damageTag, t => t == DamageTag.BypassShield) || source.bypassShields;
         float healthBefore = health;
-        float passed = (!bypassShield && HasShield()) ? DrainShields(finalDamage, source.shieldBonusDamage, source, damageType) : finalDamage;
+        float passed = (!bypassShield && HasShield()) ? DrainShields(finalDamage, source.shieldBonusDamage, source, damageType, shieldHitMultiplier) : finalDamage;
         health -= passed;
         health = Mathf.Max(0f, health);
         // the Stats window (PlantStats): only the health actually removed counts, overkill counts nothing
@@ -1619,9 +1630,11 @@ public abstract class Entity : MonoBehaviour
         OnShieldExpire?.Invoke(new EntityEventData { target = this, source = shield.source, position = transform.position, amount = shield.amount });
     }
 
-    private float DrainShields(float damage, float attackerShieldBonus, Entity source = null, DamageType damageType = DamageType.Physical)
+    // hitMultiplier: this one hit's own extra against shields (NextHitShieldMultiplier); what a shield takes is the damage
+    // times the multiplier, and what reaches health is the part of the plain damage the shield didn't use
+    private float DrainShields(float damage, float attackerShieldBonus, Entity source = null, DamageType damageType = DamageType.Physical, float hitMultiplier = 1f)
     {
-        float multiplier = (1f + attackerShieldBonus) * (1f - shieldToughness);
+        float multiplier = (1f + attackerShieldBonus) * Mathf.Max(0f, hitMultiplier) * (1f - shieldToughness);
         float remaining  = damage;
 
         // Pass 1: finite shields first (excluding Snow Ward, which is always drained last - see Pass 3)
