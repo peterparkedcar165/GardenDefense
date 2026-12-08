@@ -187,6 +187,14 @@ public abstract class Plant : Entity, IAttackable
     public Insect forcedPriorityTarget;
 
     public virtual bool ShowRangeCircle => true;
+
+    // the radius a range circle shows: the range, but no further than the map's farthest corner from where it stands, so a
+    // range wider than the map (the Leaf Ranger's 99, Tommy 2026-12-07: shown so the player sees what blocks his line of
+    // sight) covers the map with its red parts at a size that reads. ranges up to WideRange never ask the map
+    public const float WideRange = 8f;
+    public static float RangeCircleRadius(Vector2 at, float range) =>
+        range <= WideRange ? range : Mathf.Min(range, LightMask.FarthestCornerFrom(at));
+    private float ShownRange => RangeCircleRadius(transform.position, attackRange);
     protected virtual bool GetPassiveBarVisible() => passiveCooldown > 0f && passiveCooldownTimer > 0f;
     protected virtual float GetPassiveBarFill() => passiveCooldown > 0f ? Mathf.Clamp01(1f - passiveCooldownTimer / passiveCooldown) : 1f;
     protected virtual bool GetAttackBarVisible() => false;
@@ -518,7 +526,8 @@ public abstract class Plant : Entity, IAttackable
         if (ShowRangeCircle && circleRadius != null)
         {
             // circleRadius.localScale = new Vector3((attackRange * 2f)  + plantSpriteRadius, (attackRange * 2f) + plantSpriteRadius, 1f); // INCLUDES SPRITE
-            circleRadius.localScale = new Vector3(attackRange * 2f, attackRange * 2f, 1f);
+            float shown = ShownRange;
+            circleRadius.localScale = new Vector3(shown * 2f, shown * 2f, 1f);
         }
         if (darkCircleRadius != null)
             darkCircleRadius.localScale = new Vector3(attackRange, attackRange, 1f);
@@ -2513,8 +2522,8 @@ public abstract class Plant : Entity, IAttackable
         {
             Vector2 centre = circleRadius.position;
             if (_sightShade == null) _sightShade = SightShade.On(circleRadius);
-            RayFan seen = from.SightFanReaching(Vector2.Distance(centre, from.transform.position) + attackRange + 1f);
-            _sightShade.ShowFrom(seen, from.SightVersion, attackRange, centre);
+            RayFan seen = from.SightFanReaching(Vector2.Distance(centre, from.transform.position) + ShownRange + 1f);
+            _sightShade.ShowFrom(seen, from.SightVersion, ShownRange, centre);
             return;
         }
         if (!NeedsLineOfSight)
@@ -2524,7 +2533,7 @@ public abstract class Plant : Entity, IAttackable
         }
         RayFan fan = EnsureFan();
         if (_sightShade == null) _sightShade = SightShade.On(circleRadius);
-        _sightShade.Show(fan, _sightVersion, attackRange);
+        _sightShade.Show(fan, _sightVersion, ShownRange);
     }
 
     // a melee plant (see IsMeleeAttacker) can't normally pick a flying insect as a target - it

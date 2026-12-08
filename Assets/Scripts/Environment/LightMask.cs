@@ -340,6 +340,18 @@ public static class LightMask
         }
     }
 
+    // how far the sight grid's farthest corner (the level and its margin, where every line ends) is from a point: a range
+    // past it reaches the whole map (Plant.RangeCircleRadius). infinite while there's no grid
+    public static float FarthestCornerFrom(Vector2 world)
+    {
+        Ensure();
+        if (_owner == null) return float.PositiveInfinity;
+        float x1 = _origin.x + (float)_w / PixelsPerUnit, y1 = _origin.y + (float)_h / PixelsPerUnit;
+        float dx = Mathf.Max(Mathf.Abs(world.x - _origin.x), Mathf.Abs(world.x - x1));
+        float dy = Mathf.Max(Mathf.Abs(world.y - _origin.y), Mathf.Abs(world.y - y1));
+        return Mathf.Sqrt(dx * dx + dy * dy);
+    }
+
     // how far a straight line from origin along dir (normalised) gets before a pixel stops it, out to maxDistance (all
     // of it when nothing does). a line through a pixel corner is stopped only when both pixels beside it stop it
     public static float March(Vector2 origin, Vector2 dir, float maxDistance, int skip, int level)

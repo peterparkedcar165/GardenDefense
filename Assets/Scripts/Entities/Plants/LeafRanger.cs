@@ -2,7 +2,10 @@ using UnityEngine;
 
 public class LeafRanger : Shooter
 {
-    public override bool ShowRangeCircle => false;
+    // his range reaches past the map, but his circle shows (Tommy, 2026-12-07) so the player sees what blocks his line of
+    // sight: it covers the map from where he stands (Plant.RangeCircleRadius) with its red parts. the darkness circle
+    // would cover it all the same, so it stays off
+    public override bool ShowDarkCircle => false;
     private LeafRangerData LRData => data as LeafRangerData;
 
     // Passive: how far a bounced arrow can seek its next target - scales with Passive (Path2)
@@ -13,8 +16,7 @@ public class LeafRanger : Shooter
     private float BounceSpeedMultiplier => LRData?.bounceSpeedMultiplier ?? 0.66f;
 
     // shows the bounce radius stuck to whichever insect is currently highlighted (his own red
-    // target highlight), on top of it - ShowRangeCircle is false since his own attack range
-    // isn't shown on himself, but this is a separate indicator entirely, stuck to the target.
+    // target highlight), on top of it - a separate indicator from his own range circle, stuck to the target.
     //
     // BounceRadius is the hypotenuse of a right triangle (see RetargetNextBounce in
     // LeafRangerProjectile), not a flat ground-plane radius: its two legs are the ground-plane

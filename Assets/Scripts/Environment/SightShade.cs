@@ -9,21 +9,28 @@ public class SightShade : MonoBehaviour
 {
     // well over the circle itself (0.2), so the blocked part reads clearly (Tommy, 2026-11-27: 0.32, then 0.5, then this)
     private static readonly Color32 ShadeColor = new Color32(255, 38, 38, 179);
-    // texels across the circle: 256 keeps the edge smooth on the widest ranges
-    private const int Size = 256;
+    // texels across the circle: 256 keeps the edge smooth on ordinary ranges; a circle as wide as the map (the Leaf
+    // Ranger's, Tommy 2026-12-07) gets 512, so its red parts still have the shape of what hides them
+    private const int Size = 256, WideSize = 512;
+    private static int SizeFor(float range) => range > Plant.WideRange ? WideSize : Size;
 
-    // per texel: its direction as a turn (0 to 1) and how far it is from the middle (circle space: the edge is at 0.5);
-    // shared by every shade, like the paint buffer
-    private static float[] _texelTurn;
-    private static float[] _texelDist;
-    // and where it is in circle space (the middle at 0, the edge at 0.5), for painting from another spot
-    private static float[] _texelX;
-    private static float[] _texelY;
-    private static Color32[] _paint;
+    // per texel: its direction as a turn (0 to 1) and how far it is from the middle (circle space: the edge is at 0.5),
+    // and where it is in circle space (the middle at 0, the edge at 0.5), for painting from another spot; one set per
+    // size, shared by every shade of that size, like the paint buffer
+    private sealed class Tables
+    {
+        public float[] turn, dist, x, y;
+        public Color32[] paint;
+    }
+    private static readonly System.Collections.Generic.Dictionary<int, Tables> _tables = new System.Collections.Generic.Dictionary<int, Tables>();
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() => _tables.Clear();
 
     private SpriteRenderer _renderer;
     private Texture2D _texture;
     private Sprite _sprite;
+    private int _size;
     private RayFan _fan;
     private int _version = -1;
     private float _range = -1f;
@@ -38,14 +45,8 @@ public class SightShade : MonoBehaviour
         go.layer = circle.gameObject.layer;
         go.transform.SetParent(circle, false);
         SightShade shade = go.GetComponent<SightShade>();
-        shade._texture = new Texture2D(Size, Size, TextureFormat.RGBA32, false)
-        {
-            name = "SightShade", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp
-        };
-        // one unit across, like the circle's own sprite, which its transform scales to twice the range
-        shade._sprite = Sprite.Create(shade._texture, new Rect(0, 0, Size, Size), new Vector2(0.5f, 0.5f), Size, 0, SpriteMeshType.FullRect);
         shade._renderer = go.GetComponent<SpriteRenderer>();
-        shade._renderer.sprite = shade._sprite;
+        shade.EnsureTexture(Size);
         SpriteRenderer circleSprite = circle.GetComponent<SpriteRenderer>();
         if (circleSprite == null) circleSprite = circle.GetComponentInChildren<SpriteRenderer>(true);
         if (circleSprite != null && circleSprite != shade._renderer)
@@ -56,6 +57,22 @@ public class SightShade : MonoBehaviour
         }
         shade._renderer.enabled = false;
         return shade;
+    }
+
+    // its picture at this many texels across, made again when the size changes
+    private void EnsureTexture(int size)
+    {
+        if (_texture != null && _size == size) return;
+        if (_sprite != null) Destroy(_sprite);
+        if (_texture != null) Destroy(_texture);
+        _size = size;
+        _texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+        {
+            name = "SightShade", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp
+        };
+        // one unit across, like the circle's own sprite, which its transform scales to twice the range
+        _sprite = Sprite.Create(_texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size, 0, SpriteMeshType.FullRect);
+        _renderer.sprite = _sprite;
     }
 
     // the lines from the circle's middle (RayFan), or null for a plant that sees everything; version changes whenever
@@ -99,17 +116,19 @@ public class SightShade : MonoBehaviour
     // hidden
     private bool PaintFrom(RayFan fan, float range, Vector2 centre)
     {
-        EnsureTables();
+        EnsureTexture(SizeFor(range));
+        Tables tb = TablesFor(_size);
+        Color32[] paint = tb.paint;
         float toWorld = 2f * range;
         _blocked = 0;
-        for (int i = 0; i < _paint.Length; i++)
+        for (int i = 0; i < paint.Length; i++)
         {
-            bool hidden = _texelDist[i] <= 0.5f && !fan.Sees(centre + new Vector2(_texelX[i], _texelY[i]) * toWorld);
-            _paint[i] = hidden ? ShadeColor : default;
+            bool hidden = tb.dist[i] <= 0.5f && !fan.Sees(centre + new Vector2(tb.x[i], tb.y[i]) * toWorld);
+            paint[i] = hidden ? ShadeColor : default;
             if (hidden) _blocked++;
         }
         if (_blocked == 0) return false;
-        _texture.SetPixels32(_paint);
+        _texture.SetPixels32(paint);
         _texture.Apply(false);
         return true;
     }
@@ -118,43 +137,44 @@ public class SightShade : MonoBehaviour
     // hidden
     private bool Paint(RayFan fan, float range)
     {
-        EnsureTables();
+        EnsureTexture(SizeFor(range));
+        Tables tb = TablesFor(_size);
+        Color32[] paint = tb.paint;
         float toWorld = 2f * range;
         _blocked = 0;
-        for (int i = 0; i < _paint.Length; i++)
+        for (int i = 0; i < paint.Length; i++)
         {
-            float d = _texelDist[i];
-            bool hidden = d <= 0.5f && !fan.Seen(fan.Index01(_texelTurn[i]), d * toWorld);
-            _paint[i] = hidden ? ShadeColor : default;
+            float d = tb.dist[i];
+            bool hidden = d <= 0.5f && !fan.Seen(fan.Index01(tb.turn[i]), d * toWorld);
+            paint[i] = hidden ? ShadeColor : default;
             if (hidden) _blocked++;
         }
         if (_blocked == 0) return false;
-        _texture.SetPixels32(_paint);
+        _texture.SetPixels32(paint);
         _texture.Apply(false);
         return true;
     }
 
-    private static void EnsureTables()
+    private static Tables TablesFor(int size)
     {
-        if (_texelTurn != null) return;
-        _texelTurn = new float[Size * Size];
-        _texelDist = new float[Size * Size];
-        _texelX = new float[Size * Size];
-        _texelY = new float[Size * Size];
-        _paint = new Color32[Size * Size];
-        for (int y = 0; y < Size; y++)
+        if (_tables.TryGetValue(size, out Tables tb)) return tb;
+        int n = size * size;
+        tb = new Tables { turn = new float[n], dist = new float[n], x = new float[n], y = new float[n], paint = new Color32[n] };
+        for (int y = 0; y < size; y++)
         {
-            for (int x = 0; x < Size; x++)
+            for (int x = 0; x < size; x++)
             {
-                float u = (x + 0.5f) / Size - 0.5f, v = (y + 0.5f) / Size - 0.5f;
-                int i = y * Size + x;
-                _texelX[i] = u;
-                _texelY[i] = v;
-                _texelDist[i] = Mathf.Sqrt(u * u + v * v);
+                float u = (x + 0.5f) / size - 0.5f, v = (y + 0.5f) / size - 0.5f;
+                int i = y * size + x;
+                tb.x[i] = u;
+                tb.y[i] = v;
+                tb.dist[i] = Mathf.Sqrt(u * u + v * v);
                 float turn = Mathf.Atan2(v, u) / (2f * Mathf.PI);
-                _texelTurn[i] = turn < 0f ? turn + 1f : turn;
+                tb.turn[i] = turn < 0f ? turn + 1f : turn;
             }
         }
+        _tables[size] = tb;
+        return tb;
     }
 
     private void OnDestroy()
@@ -169,7 +189,7 @@ public class SightShade : MonoBehaviour
     {
         Transform circle = transform.parent;
         return $"red area: active {gameObject.activeInHierarchy}, renderer {(_renderer == null ? "missing" : _renderer.enabled ? "on" : "off")}, " +
-               $"{_blocked} red texels of {Size * Size}, built for range {_range:F2} version {_version}, " +
+               $"{_blocked} red texels of {_size * _size}, built for range {_range:F2} version {_version}, " +
                $"layer {(_renderer != null ? _renderer.sortingLayerName + " " + _renderer.sortingOrder : "-")}, " +
                $"material {(_renderer != null && _renderer.sharedMaterial != null ? _renderer.sharedMaterial.name : "none")}, " +
                $"bounds {(_renderer != null ? _renderer.bounds.center.ToString("F2") + " " + _renderer.bounds.size.ToString("F2") : "-")}; " +

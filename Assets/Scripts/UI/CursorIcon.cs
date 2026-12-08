@@ -232,6 +232,8 @@ public class CursorIcon : MonoBehaviour
         // the plant predicts its own placed range: skill tree, both kinds of fertilizer, highground
         // and the melee clamp, with the same formula its real stats use
         float range = cachedPlant.PreviewAttackRange(tile.isHighground);
+        // a range wider than the map shows as far as the map goes (the Leaf Ranger's, Plant.RangeCircleRadius)
+        range = Plant.RangeCircleRadius(tile.transform.position, range);
         rangePreviewCircle.gameObject.SetActive(true);
         rangePreviewCircle.position = new Vector3(tile.transform.position.x, tile.transform.position.y, rangePreviewCircle.position.z);
         rangePreviewCircle.localScale = new Vector3(range * 2f, range * 2f, 1f);
@@ -268,7 +270,10 @@ public class CursorIcon : MonoBehaviour
         if (!cachedPlant.NeedsLineOfSight) { _previewShade.Hide(); return; }
         if (_previewFan == null || _previewRaysTile != tile || !_previewFan.Fits(tile.transform.position, tile.isHighground, range))
         {
-            _previewFan = LineOfSight.Cast(tile.transform.position, tile.isHighground, range + 0.5f, _previewFan, 1f);
+            // a circle as wide as the map takes a line every 4 pixels at its edge: still finer than its red picture's
+            // texels, and quick enough to follow the cursor
+            float raysPerPixel = range > Plant.WideRange ? 0.25f : 1f;
+            _previewFan = LineOfSight.Cast(tile.transform.position, tile.isHighground, range + 0.5f, _previewFan, raysPerPixel);
             _previewRaysTile = tile;
             _previewRaysVersion++;
         }
