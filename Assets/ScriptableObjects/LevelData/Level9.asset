@@ -13,12 +13,13 @@ MonoBehaviour:
   m_Name: Level9
   m_EditorClassIdentifier: Assembly-CSharp::LevelConfig
   levelNumber: 9
+  biome: 0
   weather:
   - type: 2
     intensity: 1
   temperature: 2
   maxWaves: 20
-  startSunCount: 850
+  startSunCount: 950
   startHealth: 200
   maxUpgradeLevel: 5
   minWaveDuration: 25
@@ -194,7 +195,7 @@ MonoBehaviour:
         timeBetweenSpawns: 2.7
         startDelay: 1.35
       delayBeforeNext: 12
-    - subWaveDuration: 8.4
+    - subWaveDuration: 8.400001
       spawns:
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 3
@@ -329,7 +330,7 @@ MonoBehaviour:
         timeBetweenSpawns: 1.35
         startDelay: 4.05
       delayBeforeNext: 12
-    - subWaveDuration: 17.4
+    - subWaveDuration: 17.400002
       spawns:
       - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
         count: 1
@@ -648,7 +649,7 @@ MonoBehaviour:
         timeBetweenSpawns: 1.25
         startDelay: 1.2
       delayBeforeNext: 4.5
-    - subWaveDuration: 15.3
+    - subWaveDuration: 15.299999
       spawns:
       - insectData: {fileID: 11400000, guid: bfaeec096dd4d294aa1a34cebfaa6ee4, type: 2}
         count: 2
@@ -1872,7 +1873,7 @@ MonoBehaviour:
         timeBetweenSpawns: 1.2
         startDelay: 12
       delayBeforeNext: 4.5
-    - subWaveDuration: 23.7
+    - subWaveDuration: 23.699999
       spawns:
       - insectData: {fileID: 11400000, guid: bfaeec096dd4d294aa1a34cebfaa6ee4, type: 2}
         count: 3
@@ -1922,7 +1923,7 @@ MonoBehaviour:
         timeBetweenSpawns: 1.25
         startDelay: 1.2
       delayBeforeNext: 4.5
-    - subWaveDuration: 11.7
+    - subWaveDuration: 11.700001
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 4
@@ -1963,7 +1964,7 @@ MonoBehaviour:
         timeBetweenSpawns: 1.2
         startDelay: 7.2
       delayBeforeNext: 4.5
-    - subWaveDuration: 15.3
+    - subWaveDuration: 15.299999
       spawns:
       - insectData: {fileID: 11400000, guid: bfaeec096dd4d294aa1a34cebfaa6ee4, type: 2}
         count: 2
@@ -2024,7 +2025,7 @@ MonoBehaviour:
         timeBetweenSpawns: 1.25
         startDelay: 1.2
       delayBeforeNext: 4.5
-    - subWaveDuration: 15.3
+    - subWaveDuration: 15.299999
       spawns:
       - insectData: {fileID: 11400000, guid: eef97bedbfb96a34792e956cd9f4ee08, type: 2}
         count: 1
@@ -2563,7 +2564,7 @@ MonoBehaviour:
         timeBetweenSpawns: 1.2
         startDelay: 7.2
       delayBeforeNext: 4.5
-    - subWaveDuration: 15.3
+    - subWaveDuration: 15.299999
       spawns:
       - insectData: {fileID: 11400000, guid: bfaeec096dd4d294aa1a34cebfaa6ee4, type: 2}
         count: 2
@@ -2619,4 +2620,5 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 64316b1c030545a28ed9747c63e660c2, type: 2}
   - {fileID: 11400000, guid: ac7935a746c34747a9ada8620a1f1e27, type: 2}
   - {fileID: 11400000, guid: d821f48f4ef44bb8b4bfb509223b91a2, type: 2}
+  recommendedPlants: []
   ambience: {fileID: 11400000, guid: a53efb8b7d84dfe438423cd008ebef91, type: 2}
