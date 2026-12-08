@@ -82,36 +82,7 @@ public static class GameSettings
 
     // Pause on lost focus (Tommy, 2026-12-02, on unless turned off): the whole game stands still while its window has no
     // focus (insects, timers, the mulch drops' clocks, clouds, weather, every animation) and goes on where it was once the
-    // window has focus again. a build does it by not running in the background
+    // window has focus again. a build does it by not running in the background. the editor keeps play mode running in the
+    // background whatever runInBackground says, so clicking away from Unity pauses nothing there (Tommy, 2026-12-07)
     private static void ApplyRunInBackground() => Application.runInBackground = !PauseOnLostFocus;
-
-#if UNITY_EDITOR
-    // the editor keeps play mode running in the background whatever runInBackground says, so there play mode is paused
-    // while Unity itself has no focus and unpaused when it has it again. clicking the Inspector or another of Unity's
-    // windows pauses nothing, and a pause made by hand before is left as it is
-    private static bool editorPausedByFocus;
-
-    [UnityEditor.InitializeOnLoadMethod]
-    private static void HookEditorFocus()
-    {
-        UnityEditor.EditorApplication.focusChanged -= OnEditorFocus;
-        UnityEditor.EditorApplication.focusChanged += OnEditorFocus;
-    }
-
-    private static void OnEditorFocus(bool focused)
-    {
-        if (!UnityEditor.EditorApplication.isPlaying) { editorPausedByFocus = false; return; }
-        if (!focused)
-        {
-            if (!PauseOnLostFocus || UnityEditor.EditorApplication.isPaused) return;
-            UnityEditor.EditorApplication.isPaused = true;
-            editorPausedByFocus = true;
-        }
-        else if (editorPausedByFocus)
-        {
-            editorPausedByFocus = false;
-            UnityEditor.EditorApplication.isPaused = false;
-        }
-    }
-#endif
 }
