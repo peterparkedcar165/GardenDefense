@@ -6,6 +6,8 @@ public class LeafRanger : Shooter
     // sight: it covers the map from where he stands (Plant.RangeCircleRadius) with its red parts. the darkness circle
     // would cover it all the same, so it stays off
     public override bool ShowDarkCircle => false;
+    // his circle covers the map, so it is fainter than the others' 20% (Tommy, 2026-12-08); its red parts stay as they are
+    public override float RangeCircleAlpha => 0.1f;
     private LeafRangerData LRData => data as LeafRangerData;
 
     // Passive: how far a bounced arrow can seek its next target - scales with Passive (Path2)

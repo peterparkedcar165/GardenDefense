@@ -20,6 +20,9 @@ public class CursorIcon : MonoBehaviour
     [SerializeField] private GameObject rangePreviewPrefab;
     private Transform rangePreviewCircle;
     private Transform darkRangePreviewCircle;
+    // the preview circle's renderer and its own alpha, which a plant's RangeCircleAlpha replaces while it is placed
+    private SpriteRenderer rangePreviewSprite;
+    private float rangePreviewAlpha;
     private Camera  cam;
 
     private RectTransform rectTransform;
@@ -39,6 +42,8 @@ public class CursorIcon : MonoBehaviour
             DontDestroyOnLoad(obj);
             rangePreviewCircle = obj.transform;
             rangePreviewCircle.gameObject.SetActive(false);
+            rangePreviewSprite = rangePreviewCircle.GetComponentInChildren<SpriteRenderer>(true);
+            if (rangePreviewSprite != null) rangePreviewAlpha = rangePreviewSprite.color.a;
 
             // same gold recolor Plant.cs uses for its own placed-plant dark circle, so the
             // placement preview reads as the same "reduced range at night" indicator
@@ -237,6 +242,12 @@ public class CursorIcon : MonoBehaviour
         rangePreviewCircle.gameObject.SetActive(true);
         rangePreviewCircle.position = new Vector3(tile.transform.position.x, tile.transform.position.y, rangePreviewCircle.position.z);
         rangePreviewCircle.localScale = new Vector3(range * 2f, range * 2f, 1f);
+        if (rangePreviewSprite != null)
+        {
+            Color c = rangePreviewSprite.color;
+            c.a = cachedPlant.RangeCircleAlpha >= 0f ? cachedPlant.RangeCircleAlpha : rangePreviewAlpha;
+            rangePreviewSprite.color = c;
+        }
         ShowPreviewSight(tile, range);
 
         // same half-range darkness indicator placed plants show while selected (see Plant.cs's

@@ -187,6 +187,10 @@ public abstract class Plant : Entity, IAttackable
     public Insect forcedPriorityTarget;
 
     public virtual bool ShowRangeCircle => true;
+    // the range circle's alpha, placed and in the placing preview; below 0 keeps the circle's own (0.2)
+    public virtual float RangeCircleAlpha => -1f;
+    // the circle's own alpha before RangeCircleAlpha, for the target indicator copied from it
+    private float _circleOwnAlpha = -1f;
 
     // the radius a range circle shows: the range, but no further than the map's farthest corner from where it stands, so a
     // range wider than the map (the Leaf Ranger's 99, Tommy 2026-12-07: shown so the player sees what blocks his line of
@@ -1008,7 +1012,7 @@ public abstract class Plant : Entity, IAttackable
                 if (copiedShade != null) Destroy(copiedShade.gameObject);
                 _targetRangeIndicator.localPosition = Vector3.zero;
                 SpriteRenderer sr = _targetRangeIndicator.GetComponentInChildren<SpriteRenderer>();
-                if (sr != null) sr.color = new Color(0f, 1f, 0f, sr.color.a * 0.6f);
+                if (sr != null) sr.color = new Color(0f, 1f, 0f, (_circleOwnAlpha >= 0f ? _circleOwnAlpha : sr.color.a) * 0.6f);
                 _targetRangeIndicator.gameObject.SetActive(true);
             }
         }
@@ -1161,6 +1165,17 @@ public abstract class Plant : Entity, IAttackable
             // its circles stay over the tree tops when it stands behind them (the dark one is a copy of this one)
             SortOnItsOwn(circleRadius);
             circleRadius.gameObject.SetActive(false);
+            SpriteRenderer circleSprite = circleRadius.GetComponentInChildren<SpriteRenderer>(true);
+            if (circleSprite != null)
+            {
+                _circleOwnAlpha = circleSprite.color.a;
+                if (RangeCircleAlpha >= 0f)
+                {
+                    Color c = circleSprite.color;
+                    c.a = RangeCircleAlpha;
+                    circleSprite.color = c;
+                }
+            }
             if (!ShowDarkCircle) return;
             darkCircleRadius = Instantiate(circleRadius, circleRadius.parent);
             darkCircleRadius.name = "DarkCircleRadius";
