@@ -598,13 +598,13 @@
    "key": "Sunny Day",
    "title": "Sunny Day",
    "color": "#FF8000",
-   "body": "Change the weather to Sunny."
+   "body": "Change the weather to <color=#FF8000>Sunny</color>."
   },
   {
    "key": "Rainy Day",
    "title": "Rainy Day",
    "color": "#4FC3F7",
-   "body": "Change the weather to Rain."
+   "body": "Change the weather to <color=#4FC3F7>Rain</color>."
   }
  ],
  "rxInfo": "When an insect carrying one element's primer is inflicted with another element's, both primers are consumed, and an <b><link=\"kw:Elemental Reaction\">Elemental Reaction</link></b> is generated. For <color=#00FF00><b>5</b></color> seconds after a Freeze, <color=#4FC3F7>Water</color> and <color=#00FFFF>Ice</color> don't react on that insect, nor <color=#00FF00>Grass</color> and <color=#4FC3F7>Water</color> for <color=#00FF00><b>2</b></color> seconds after a Germinate: both primers stay instead.\n\nNumbers and effectiveness are calculated from the applicator of the second primer. Damage dealt by a reaction never applies primers.",
@@ -6009,14 +6009,14 @@
    "name": "Sunny Day",
    "color": "#FF8000",
    "isNew": false,
-   "desc": "Change the weather to Sunny."
+   "desc": "Change the weather to <color=#FF8000>Sunny</color>."
   },
   {
    "id": "RainyDay",
    "name": "Rainy Day",
    "color": "#4FC3F7",
    "isNew": false,
-   "desc": "Change the weather to Rain."
+   "desc": "Change the weather to <color=#4FC3F7>Rain</color>."
   }
  ],
  "weather": [

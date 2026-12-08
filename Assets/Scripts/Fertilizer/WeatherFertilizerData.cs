@@ -13,6 +13,17 @@ public class WeatherFertilizerData : FertilizerData
 
     public override FertilizerEffect CreateEffect() => new WeatherFertilizerEffect(this);
 
+    // the weather's name in its element's colour (Tommy, 2026-12-07)
     public override string GetDescription() =>
-        $"Change the weather to {weather}.";
+        $"Change the weather to <color={PlantData.ElementalColor(WeatherElement(weather, elementalType))}>{weather}</color>.";
+
+    // the element a weather favours: sunny fire, rain water, snow ice, windy wind; any other its fertilizer's own element
+    public static ElementalType WeatherElement(WeatherType w, ElementalType otherwise) => w switch
+    {
+        WeatherType.Sunny => ElementalType.Fire,
+        WeatherType.Rain  => ElementalType.Water,
+        WeatherType.Snow  => ElementalType.Ice,
+        WeatherType.Windy => ElementalType.Wind,
+        _                 => otherwise
+    };
 }
