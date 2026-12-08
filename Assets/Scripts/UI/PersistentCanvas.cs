@@ -24,6 +24,9 @@ public class PersistentCanvas : MonoBehaviour
 
     private void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        // a scene added over the level (Plant Growth over its end screen) leaves the level's panel as it is: it was hidden
+        // and stayed hidden once the end screen was back (Tommy, 2026-12-08)
+        if (mode == LoadSceneMode.Additive) return;
         Hide();
     }
 
