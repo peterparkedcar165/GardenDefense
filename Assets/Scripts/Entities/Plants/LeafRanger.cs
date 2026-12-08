@@ -68,10 +68,16 @@ public class LeafRanger : Shooter
         Entity.OnEntityHit -= OnAnyEntityHit;
     }
 
-    // Executioner: any hit of his own that leaves an insect below 10% Health finishes it off
     private void OnAnyEntityHit(EntityEventData data)
     {
-        if (data.source != this || !SkillTreeManager.HasUnlock(this, ExecutionerUnlock)) return;
+        if (data.source != this) return;
+        // passive, base kit (Tommy, 2026-12-08): a hit of his on a carrier (Duskdarter, Darkling Beetle) makes it drop the
+        // insect it carries; a damage over time tick of his is no hit (Claude's pick, proposal)
+        if (data.target is ICarrierInsect carrier && carrier.CarriedInsect != null
+            && (data.tags == null || System.Array.IndexOf(data.tags, DamageTag.DoT) < 0))
+            carrier.DropCarriedInsect();
+        // Executioner: any hit of his own that leaves an insect below 10% Health finishes it off
+        if (!SkillTreeManager.HasUnlock(this, ExecutionerUnlock)) return;
         if (data.target is not Insect insect || !insect.IsAlive) return;
         if (insect.health > 0f && insect.health <= insect.maxHealth * ExecutionerHealthThreshold) insect.Kill(this);
     }
@@ -234,12 +240,15 @@ public class LeafRanger : Shooter
                ShiftHint(details);
     }
 
+    // the carrier drop, in the passive's overview and detailed texts (Claude's wording, proposal)
+    private const string CarrierText = "His hits make carriers drop the insect they are carrying.";
+
     public override string GetPassiveDescription()
     {
         float baseCrit = LRData?.baseCritChanceBonus    ?? 0.1f;
         float critpl   = LRData?.path2CritChancePerLevel ?? 0.05f;
         float totalCrit = baseCrit + critpl * effectivePath2Level;
-        return $"The {GetName()}'s vision can never be impaired.\n\nGains <color=green><b>{totalCrit * 100f:F0}%</b></color> <color=green>Base Critical Chance</color>, and <color=green><b>{piercing}</b></color> <color=green>Piercing</color>.\n\n<color=green>Piercing</color> instead bounces from target to target, up to a maximum of <color=green><b>{piercing}</b></color> additional targets, within a <color=green><b>{BounceRadius:F1}</b></color> radius.";
+        return $"The {GetName()}'s vision can never be impaired.\n\n{CarrierText}\n\nGains <color=green><b>{totalCrit * 100f:F0}%</b></color> <color=green>Base Critical Chance</color>, and <color=green><b>{piercing}</b></color> <color=green>Piercing</color>.\n\n<color=green>Piercing</color> instead bounces from target to target, up to a maximum of <color=green><b>{piercing}</b></color> additional targets, within a <color=green><b>{BounceRadius:F1}</b></color> radius.";
     }
 
     public override string GetPath2Description(bool details = false)
@@ -250,7 +259,7 @@ public class LeafRanger : Shooter
         float baseBounceRadius = LRData?.baseBounceRadius ?? 2f;
         float bouncepl = LRData?.path2BounceRadiusPerLevel ?? 0.5f;
         string desc = details
-            ? $"The {GetName()}'s vision can never be impaired.\n\nGains <color=green><b>[({baseCrit * 100f:F0}%) + ({critpl * 100f:F0}%/Lvl.)]</b></color> <color=green>Base Critical Chance</color>, and <color=green><b>[(0) + (1/Lvl.)]</b></color> <color=green>Piercing</color>.\n\n<color=green>Piercing</color> instead bounces from target to target, up to a maximum of <color=green><b>[(0) + (1/Lvl.)]</b></color> additional targets, within a <color=green><b>[({baseBounceRadius:F1}) + ({bouncepl:F1}/Lvl.)]</b></color> radius."
+            ? $"The {GetName()}'s vision can never be impaired.\n\n{CarrierText}\n\nGains <color=green><b>[({baseCrit * 100f:F0}%) + ({critpl * 100f:F0}%/Lvl.)]</b></color> <color=green>Base Critical Chance</color>, and <color=green><b>[(0) + (1/Lvl.)]</b></color> <color=green>Piercing</color>.\n\n<color=green>Piercing</color> instead bounces from target to target, up to a maximum of <color=green><b>[(0) + (1/Lvl.)]</b></color> additional targets, within a <color=green><b>[({baseBounceRadius:F1}) + ({bouncepl:F1}/Lvl.)]</b></color> radius."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green>Piercing</color> by <color=green><b>1</b></color> per level. [<color=green><b>+{effectivePath2Level}</b></color>]\n\n" +
