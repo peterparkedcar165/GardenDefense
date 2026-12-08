@@ -24,6 +24,9 @@ public class BombardierBeetle : Insect, IShooterInsect
         aggressivity = Aggressivity.High;
     }
 
+    // a lobber: its shot falls on a plant on highground too (Tommy, 2026-12-08)
+    protected override bool LobsOntoHighground => true;
+
     protected override void Update()
     {
         base.Update();
