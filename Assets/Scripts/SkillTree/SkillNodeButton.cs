@@ -24,7 +24,14 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
     [SerializeField] private Image background;
     [SerializeField] private TMP_Text rankText;
 
-    private const float Px = 2f;
+    // the whole node, frame included, 64 by 64 canvas units (Tommy, 2026-12-08; it was 92 with the frame's 46 art px at 2
+    // each), so its art is drawn at NodeSize / FrameSize canvas units an art pixel
+    public const float NodeSize = 64f;
+    private const float Px = NodeSize / FrameSize;
+    // the rank under it, 15% smaller with the rest of the plant's panel (SkillTreePlantPanel.Scale): its size, and its
+    // capitals start this far under the frame (canvas units)
+    private const float RankSize = 20f * SkillTreePlantPanel.Scale;
+    private const float RankGap = 4f * SkillTreePlantPanel.Scale;
     // art pixels: the skill frame (Tommy's gold and wood one, 2026-11-25; its dark window is 33), the
     // coloured window drawn in it, the biggest an icon is drawn (at a whole number scale), the locked
     // cover's vines (their own 40)
@@ -34,8 +41,6 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
     private const float FrameWindowSize = 33f;
     private const float IconMax = 24f;
     private const float VinesSize = 40f;
-    // canvas units: the rank's capitals start this far under the frame
-    private const float RankGap = 4f;
 
     private SkillTreeUI ui;
     private SkillTreeData tree;
@@ -189,12 +194,12 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
 
         if (rankText != null)
         {
-            // under the bigger frame, a gap of RankGap to its capitals (top aligned: they start 6 under
-            // the rect's top at the native size)
+            // under the frame, a gap of RankGap to its capitals (top aligned: they start 3 font px under the rect's
+            // top, a font px 2 canvas units at size 20)
             RectTransform rank = rankText.rectTransform;
-            float rectTop = -FrameSize * Px * 0.5f - RankGap + 6f;
+            float rectTop = -FrameSize * Px * 0.5f - RankGap + 3f * 2f * RankSize / 20f;
             rank.anchoredPosition = new Vector2(rank.anchoredPosition.x, rectTop - rank.sizeDelta.y * (1f - rank.pivot.y));
-            rankText.fontSize = 20f;
+            rankText.fontSize = RankSize;
             rankText.textWrappingMode = TextWrappingModes.NoWrap;
             rankText.overflowMode = TextOverflowModes.Overflow;
             rankText.raycastTarget = false;

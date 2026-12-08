@@ -91,9 +91,15 @@ public class SkillTreePlantPanel : MonoBehaviour
         columns.Clear();
         SkillTreeData tree = plantData.skillTree;
 
+        // the chain 15% smaller as a whole (Tommy, 2026-12-08): its place on the row and the step from node to node (the
+        // prefab's node box and the spacing) times Scale; each node is 64 across inside its box (SkillNodeButton.NodeSize)
+        RectTransform chain = (RectTransform)nodesContainer;
+        chain.anchoredPosition = new Vector2(chain.anchoredPosition.x * Scale, chain.anchoredPosition.y);
+        Vector2 box = ((RectTransform)nodeButtonPrefab.transform).sizeDelta;
+
         HorizontalLayoutGroup rowLayout = nodesContainer.GetComponent<HorizontalLayoutGroup>();
         if (rowLayout == null) rowLayout = nodesContainer.gameObject.AddComponent<HorizontalLayoutGroup>();
-        rowLayout.spacing = stepSpacing;
+        rowLayout.spacing = (box.x + stepSpacing) * Scale - box.x;
         rowLayout.childAlignment = TextAnchor.MiddleCenter;
         rowLayout.childControlWidth = false;
         rowLayout.childControlHeight = false;
@@ -116,10 +122,10 @@ public class SkillTreePlantPanel : MonoBehaviour
             GameObject column = new GameObject($"Step{stepIndex + 1}", typeof(RectTransform));
             column.transform.SetParent(nodesContainer, false);
             VerticalLayoutGroup colLayout = column.AddComponent<VerticalLayoutGroup>();
-            // a fork's two nodes far enough apart for the upper one's rank between the 92 unit frames
-            // (Tommy's gold skill frame, 2026-11-25): the frames overhang the 75 unit nodes by 17, plus the
-            // rank's 14 tall capitals and 4 clear above and below
-            colLayout.spacing = Mathf.Max(forkNodeSpacing, MinForkSpacing);
+            // a fork's two nodes far enough apart for the upper one's rank between the frames (Tommy's gold skill
+            // frame, 2026-11-25), 15% closer with the rest (2026-12-08): 64 unit frames in 75 unit boxes leave 34
+            // between them, room for the rank's 12 tall capitals and 3 clear above and below
+            colLayout.spacing = (box.y + Mathf.Max(forkNodeSpacing, MinForkSpacing)) * Scale - box.y;
             colLayout.childAlignment = TextAnchor.MiddleCenter;
             colLayout.childControlWidth = false;
             colLayout.childControlHeight = false;
@@ -171,7 +177,7 @@ public class SkillTreePlantPanel : MonoBehaviour
             {
                 string numbers = max ? $"{exp}" : $"{exp}/{next}";
                 string withWord = "Exp " + numbers;
-                expText.text = expFill == null || expText.GetPreferredValues(withWord).x <= ExpBarWidth - 12f ? withWord : numbers;
+                expText.text = expFill == null || expText.GetPreferredValues(withWord).x <= ExpBarWidth - 12f * Scale ? withWord : numbers;
             }
             if (expFill != null)
             {
@@ -207,15 +213,26 @@ public class SkillTreePlantPanel : MonoBehaviour
 
     // ---- the look ----
 
-    private const float Px = 2f;
+    // the whole panel 15% smaller (Tommy, 2026-12-08): its art at 1.7 canvas units an art pixel (it was 2), its words,
+    // gaps and places with it; the nodes are 64 by 64 (SkillNodeButton.NodeSize) and the portrait shows the plant 1:1
+    // (PortraitPx), as Tommy picked
+    public const float Scale = 0.85f;
+    private const float Px = 2f * Scale;
+    // canvas units a font pixel at size 20 (the pixel font's own grid), for placing words of any size
+    private const float FontPx = 2f;
+    private const float TextSize = 20f * Scale;
+    private const float PointsTextSize = 40f * Scale;
+    // the portrait frame at one canvas unit an art pixel (Tommy, 2026-12-08): its 64 by 64 opening shows a 64 px plant at
+    // exactly its size, 1:1
+    private const float PortraitPx = 1f;
     // canvas units: the exp bar (96 by 13 art px: a little bigger than the kit's 88 by 11 so the numbers fit better,
-    // Tommy 2026-11-27; the words stay size 20), the links' core (2 art px) and with their outline (4)
-    private const float ExpBarWidth = 192f;
-    private const float ExpBarHeight = 26f;
-    private const float LinkCore = 4f;
-    private const float LinkOutline = 8f;
+    // Tommy 2026-11-27; the words stay the panel's size), the links' core (2 art px) and with their outline (4)
+    private const float ExpBarWidth = 192f * Scale;
+    private const float ExpBarHeight = 26f * Scale;
+    private const float LinkCore = 4f * Scale;
+    private const float LinkOutline = 8f * Scale;
     // the shortest vine between the card and the first node (16 art px)
-    private const float MinStem = 32f;
+    private const float MinStem = 32f * Scale;
     // the wood card (Tommy, 2026-11-27, Downloads/gd_wood_skill_panel), in art px: its frame reaches 16 in from every
     // side before the planks, its corner flowers and leaves 43, and the contents keep 4 clear of the frame
     public const float WoodFramePx = 16f;
@@ -233,21 +250,21 @@ public class SkillTreePlantPanel : MonoBehaviour
     private const float NamePlateMinPx = 76f;
     private const float NameCapFromPlateTopPx = 12f;
     // the points box keeps this far from the portrait frame (canvas units)
-    private const float ChipGap = 8f;
+    private const float ChipGap = 8f * Scale;
     // the points: a small square in Tommy's vine frame, the mulch slots' (PlantInfoPanelStyle.mulchSlotFrame), as big as
     // the bag's mulch slots, the number in its opening and the word Points under it (Tommy, 2026-11-27)
-    private const float ChipSize = 64f;
+    private const float ChipSize = 64f * Scale;
     // under the portrait: the level line on the in game upgrade buttons' plank (PlantInfoPanelStyle.upgradeButton, its
     // trim over it, in the buttons' wood colour and words; Tommy, 2026-11-27) as wide as the exp bar, then the exp bar
     // (the level first, the exp under it). its capitals sit in the middle of the plank's wood, 6 px under its top
-    private const float LevelBoxHeightFallback = 28f;
+    private const float LevelBoxHeightFallback = 28f * Scale;
     private const float LevelCapFromTopPx = 6f;
-    private const float UnderPortraitGap = 16f;
-    private const float LevelToExpGap = 12f;
+    private const float UnderPortraitGap = 16f * Scale;
+    private const float LevelToExpGap = 12f * Scale;
     // the vine out of the card starts this far inside it, under the wood, so it leaves the frame's visible edge
-    private const float StemInside = 60f;
+    private const float StemInside = 60f * Scale;
     // the rows sit this far apart (SkillTreeUI sets the layout's spacing); each row is as tall as its card
-    public const float RowGap = 40f;
+    public const float RowGap = 40f * Scale;
 
     private static string DisplayName(PlantData d) => string.IsNullOrEmpty(d.displayName) ? d.plantName : d.displayName;
     private static float PlateWidth(float nameWidth) => Mathf.Max(NamePlateMinPx, Mathf.Ceil(nameWidth / Px) + 2f * NamePlateSidePx) * Px;
@@ -273,24 +290,27 @@ public class SkillTreePlantPanel : MonoBehaviour
         RectTransform root = (RectTransform)transform;
 
         foreach (TMP_Text t in new[] { nameText, expText, levelText })
-            if (t != null) SetText(t, 20f, kit.text);
-        if (pointsText != null) SetText(pointsText, 40f, s.points);
+            if (t != null) SetText(t, TextSize, kit.text);
+        if (pointsText != null) SetText(pointsText, PointsTextSize, s.points);
 
-        // the portrait, centred where the plant's old square was: Tommy's portrait frame (PortraitFrameLook, Tommy
-        // 2026-11-27: the same as the info panel's), 80 art px, or the plant bar's bevel frame at the square's own
-        // size when that frame isn't there
+        // the portrait, centred where the plant's old square was (its place on the row times Scale, with the rest): Tommy's
+        // portrait frame (PortraitFrameLook, Tommy 2026-11-27: the same as the info panel's), 80 art px at PortraitPx, or the
+        // plant bar's bevel frame at the square's own size times Scale when that frame isn't there
         bool frameLook = PortraitFrameLook.Available;
-        Rect portrait = new Rect(-50f, -50f, 100f, 100f);
+        float framePx = PortraitPx / PortraitFrameLook.Px;
+        float frameSize = PortraitFrameLook.Size * framePx;
+        Rect portrait = new Rect(-50f * Scale, -50f * Scale, 100f * Scale, 100f * Scale);
         if (plantSprite != null)
         {
             RectTransform p = plantSprite.rectTransform;
             Vector2 centre = root.InverseTransformPoint(p.TransformPoint(p.rect.center));
-            Vector2 size = frameLook ? Vector2.one * PortraitFrameLook.Size : p.rect.size;
+            centre.x *= Scale;
+            Vector2 size = frameLook ? Vector2.one * frameSize : p.rect.size * Scale;
             portrait = new Rect(centre - size * 0.5f, size);
             plantSprite.enabled = false;
         }
         else if (frameLook)
-            portrait = new Rect(-PortraitFrameLook.Size * 0.5f, -PortraitFrameLook.Size * 0.5f, PortraitFrameLook.Size, PortraitFrameLook.Size);
+            portrait = new Rect(-frameSize * 0.5f, -frameSize * 0.5f, frameSize, frameSize);
 
         // the name plate: as wide as this plant's name with its ornaments clear. every card is as wide as the widest
         // plate of all the plants with a tree needs (Tommy, 2026-11-27: the cards all the same width, only the plate
@@ -380,14 +400,14 @@ public class SkillTreePlantPanel : MonoBehaviour
         if (nameText != null)
         {
             nameText.alignment = TextAlignmentOptions.Top;
-            PlaceText(nameText.rectTransform, portrait.center.x, plateTop - NameCapFromPlateTopPx * Px, 20f, Mathf.Max(plateWidth, nameWidth + 8f));
+            PlaceText(nameText.rectTransform, portrait.center.x, plateTop - NameCapFromPlateTopPx * Px, TextSize, Mathf.Max(plateWidth, nameWidth + 8f * Scale));
         }
 
         // the portrait: the backdrop in the element's backdrop colour, the plant's still icon in the opening (an idle
         // animation here was tried and dropped, Tommy 2026-11-24), and the frame over them in the element's colour
+        Rect frameOpening = new Rect(PortraitFrameLook.Opening.position * framePx, PortraitFrameLook.Opening.size * framePx);
         Rect opening = frameLook
-            ? new Rect(portrait.xMin + PortraitFrameLook.Opening.x, portrait.yMax - PortraitFrameLook.Opening.y - PortraitFrameLook.Opening.height,
-                PortraitFrameLook.Opening.width, PortraitFrameLook.Opening.height)
+            ? new Rect(portrait.xMin + frameOpening.x, portrait.yMax - frameOpening.y - frameOpening.height, frameOpening.width, frameOpening.height)
             : new Rect(portrait.center - portrait.size * (32f / 72f), portrait.size * (64f / 72f));
         RectTransform backdrop = NewImage("PortraitBackdrop", root, look.slotBackdrop, PlantData.ElementBackdropColor(element), false);
         if (frameLook) PortraitFrameLook.MakeBackdrop(backdrop.GetComponent<Image>());
@@ -430,11 +450,11 @@ public class SkillTreePlantPanel : MonoBehaviour
             RectTransform box = NewImage("PointsFrame", root, vine != null ? vine : kit.stripSunken, vine != null ? Color.white : panel, vine == null);
             Place(box, chip);
             box.SetSiblingIndex(next++);
-            TextMeshProUGUI word = NewText("PointsLabel", root, "Points", 20f, s.mutedText);
-            PlaceText(word.rectTransform, chip.center.x, chip.yMin - 6f, 20f, chip.width + 48f);
+            TextMeshProUGUI word = NewText("PointsLabel", root, "Points", TextSize, s.mutedText);
+            PlaceText(word.rectTransform, chip.center.x, chip.yMin - 6f * Scale, TextSize, chip.width + 48f * Scale);
             word.gameObject.AddComponent<PixelTextEffect>().Color = shadow;
             pointsText.alignment = TextAlignmentOptions.Top;
-            PlaceText(pointsText.rectTransform, chip.center.x, chip.center.y + 7f * Px, 40f, chip.width);
+            PlaceText(pointsText.rectTransform, chip.center.x, chip.center.y + 7f * Px, PointsTextSize, chip.width);
         }
 
         // the level line on the upgrade buttons' plank in their wood colour, its trim over it, its words in the buttons'
@@ -446,8 +466,8 @@ public class SkillTreePlantPanel : MonoBehaviour
             box.SetSiblingIndex(levelText.transform.GetSiblingIndex());
             if (levelPlank && look.upgradeButtonTrim != null) Stretch(NewImage("Trim", box, look.upgradeButtonTrim, Color.white, true));
             levelText.alignment = TextAlignmentOptions.Top;
-            float capTop = levelPlank ? levelBox.yMax - LevelCapFromTopPx * Px : levelBox.center.y + 7f;
-            PlaceText(levelText.rectTransform, levelBox.center.x, capTop, 20f, levelBox.width);
+            float capTop = levelPlank ? levelBox.yMax - LevelCapFromTopPx * Px : levelBox.center.y + 7f * Scale;
+            PlaceText(levelText.rectTransform, levelBox.center.x, capTop, TextSize, levelBox.width);
             if (levelPlank) levelText.color = look.normal.text;
         }
 
@@ -466,7 +486,7 @@ public class SkillTreePlantPanel : MonoBehaviour
             expFill = fill.GetComponent<Image>();
             expText.color = Color.white;
             expText.alignment = TextAlignmentOptions.Top;
-            PlaceText(expText.rectTransform, expBar.center.x, expBar.yMax - (ExpBarHeight - 7f * Px) * 0.5f, 20f, ExpBarWidth);
+            PlaceText(expText.rectTransform, expBar.center.x, expBar.yMax - (ExpBarHeight - 7f * Px) * 0.5f, TextSize, ExpBarWidth);
             expText.gameObject.AddComponent<PixelTextEffect>().Color = new Color32(0x14, 0x14, 0x14, 0xFF);
         }
         if (nameText != null) nameText.gameObject.AddComponent<PixelTextEffect>().Color = shadow;
@@ -477,10 +497,10 @@ public class SkillTreePlantPanel : MonoBehaviour
         // the screen is left (Tommy, 2026-11-27). made before CentreGroup, which moves it with the card
         if (SaveManager.instance != null && !SaveManager.instance.HasSeenPlantGrowth(plantData.plantName))
         {
-            RectTransform badge = InsectShowcase.AddBadge(root, "NEW", 20f);
+            RectTransform badge = InsectShowcase.AddBadge(root, "NEW", TextSize);
             badge.anchorMin = badge.anchorMax = new Vector2(0.5f, 0.5f);
             badge.pivot = new Vector2(0f, 1f);
-            badge.anchoredPosition = new Vector2(portrait.xMin + 3f * Px, portrait.yMax - 3f * Px);
+            badge.anchoredPosition = new Vector2(portrait.xMin + 3f * PortraitPx, portrait.yMax - 3f * PortraitPx);
         }
 
         // points this plant earned since Plant Growth last showed it (Tommy, 2026-11-29): a +N tag like NEW, sitting on its
@@ -488,7 +508,7 @@ public class SkillTreePlantPanel : MonoBehaviour
         int gained = SaveManager.instance != null ? SaveManager.instance.saveData.GetNewPlantSkillPoints(plantData.plantName) : 0;
         if (gained > 0)
         {
-            RectTransform tag = InsectShowcase.AddBadge(root, "+" + gained, 20f);
+            RectTransform tag = InsectShowcase.AddBadge(root, "+" + gained, TextSize);
             tag.anchorMin = tag.anchorMax = new Vector2(0.5f, 0.5f);
             if (hasChip)
             {
@@ -498,7 +518,7 @@ public class SkillTreePlantPanel : MonoBehaviour
             else
             {
                 tag.pivot = new Vector2(1f, 1f);
-                tag.anchoredPosition = new Vector2(portrait.xMax - 3f * Px, portrait.yMax - 3f * Px);
+                tag.anchoredPosition = new Vector2(portrait.xMax - 3f * PortraitPx, portrait.yMax - 3f * PortraitPx);
             }
         }
 
@@ -564,7 +584,7 @@ public class SkillTreePlantPanel : MonoBehaviour
             }
 
             // branch or join halfway across the gap, on the row's middle line
-            float midX = Mathf.Round((Centre(container, from[0]).x + edge + Centre(container, to[0]).x - edge) * 0.25f) * Px;
+            float midX = Mathf.Round((Centre(container, from[0]).x + edge + Centre(container, to[0]).x - edge) * 0.5f / Px) * Px;
             List<SkillNodeButton> targets = to;
             System.Func<bool> anyOpen = () =>
             {
@@ -628,7 +648,7 @@ public class SkillTreePlantPanel : MonoBehaviour
     {
         RectTransform r = t.rectTransform;
         float rectTop = r.anchoredPosition.y + r.sizeDelta.y * (1f - r.pivot.y);
-        return rectTop - 3f * Px * t.fontSize / 20f;
+        return rectTop - 3f * FontPx * t.fontSize / 20f;
     }
 
     private static void SetText(TMP_Text t, float size, Color color)
@@ -648,7 +668,7 @@ public class SkillTreePlantPanel : MonoBehaviour
         r.anchorMin = r.anchorMax = new Vector2(0.5f, 0.5f);
         r.pivot = new Vector2(0.5f, 1f);
         r.sizeDelta = new Vector2(width, size * 1.4f);
-        r.anchoredPosition = new Vector2(x, capTop + 3f * Px * size / 20f);
+        r.anchoredPosition = new Vector2(x, capTop + 3f * FontPx * size / 20f);
     }
 
     private static TextMeshProUGUI NewText(string name, Transform parent, string value, float size, Color color)
@@ -673,7 +693,8 @@ public class SkillTreePlantPanel : MonoBehaviour
         Image image = go.GetComponent<Image>();
         image.sprite = sprite;
         image.type = sliced && sprite != null ? Image.Type.Sliced : Image.Type.Simple;
-        image.pixelsPerUnitMultiplier = 1f;
+        // a sliced or tiled piece's borders and tiles at the panel's scale (its sprites are drawn 2 canvas units an art px)
+        image.pixelsPerUnitMultiplier = 1f / Scale;
         image.color = color;
         image.raycastTarget = false;
         return r;
