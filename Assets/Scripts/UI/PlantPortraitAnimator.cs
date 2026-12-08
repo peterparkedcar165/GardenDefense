@@ -82,7 +82,7 @@ public class PlantPortraitAnimator : MonoBehaviour
         return animator != null ? animator.runtimeAnimatorController : null;
     }
 
-    // the controller an insect prefab plays while it stands still (Insect.ShowIdle), or null
+    // the controller an insect prefab plays its Idle and Walk from (Insect.ShowBody), its default state the Idle, or null
     private static RuntimeAnimatorController IdleController(InsectData data)
     {
         Insect prefab = data != null && data.insectPrefab != null ? data.insectPrefab.GetComponent<Insect>() : null;

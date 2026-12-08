@@ -224,16 +224,21 @@ public abstract class Insect : Entity, IAttackable
     protected bool ShowingAttackPose => spriteAttackLeft != null && _attackPoseTimer > 0f;
     [System.NonSerialized] protected SpriteRenderer _spriteRenderer;
     protected bool _facingRight = false;
-    // an idle animation, facing left like spriteLeft (Tommy, 2026-12-07: the Soldier Ant's): this Animator on its Visual
-    // plays it while the insect stands still, from its first frame each time it stops, and walking shows spriteLeft
-    // again. its first frame is the insect's portrait (InsectData.sprite) and the portraits play it (PlantPortraitAnimator).
-    // an insect with none keeps spriteLeft standing still too, and an Animator not named here (the acorn knight's shield)
-    // runs as before
-    [Tooltip("the Animator on the Visual that plays its idle while it stands still; none keeps spriteLeft standing still")]
-    [SerializeField] private Animator idleAnimator;
-    public RuntimeAnimatorController IdleController => idleAnimator != null ? idleAnimator.runtimeAnimatorController : null;
-    [System.NonSerialized] private Animator _idleAnimator;
-    private bool _idling;
+    // its body animation, facing left like spriteLeft (Tommy, 2026-12-07: the Soldier Ant's idle and walk): this Animator
+    // on its Visual plays its controller's Idle state while the insect stands still and its Walk state while it walks,
+    // each from its first frame when it starts (with no Walk, walking shows spriteLeft). moved while it can't walk itself
+    // (carried, stunned, caught in the cyclone) it idles. the idle's first frame is the insect's portrait (InsectData.sprite)
+    // and the portraits play the controller's default state, Idle (PlantPortraitAnimator). an insect with none shows
+    // spriteLeft, and an Animator not named here (the acorn knight's shield) runs as before
+    [Tooltip("the Animator on the Visual that plays its Idle state standing still and its Walk state walking; none shows spriteLeft")]
+    [UnityEngine.Serialization.FormerlySerializedAs("idleAnimator")]
+    [SerializeField] private Animator bodyAnimator;
+    public RuntimeAnimatorController IdleController => bodyAnimator != null ? bodyAnimator.runtimeAnimatorController : null;
+    [System.NonSerialized] private Animator _bodyAnimator;
+    private bool _hasWalk;
+    private int _bodyState;   // the state playing, 0 while it shows its sprite
+    private static readonly int IdleState = Animator.StringToHash("Idle");
+    private static readonly int WalkState = Animator.StringToHash("Walk");
     private float _stillTime;
     // slower than this many units a second counts as standing still, once it has for this many seconds
     private const float StillSpeed = 0.05f;
@@ -538,9 +543,13 @@ public abstract class Insect : Entity, IAttackable
         _shadow = transform.Find("Shadow");
         _shadowRenderer = _shadow != null ? _shadow.GetComponent<Renderer>() : null;
         _spriteRenderer = visual?.GetComponent<SpriteRenderer>();
-        // the idle waits until the insect stands still (ShowIdle)
-        _idleAnimator = IdleController != null ? idleAnimator : null;
-        if (_idleAnimator != null) _idleAnimator.enabled = false;
+        // off until ShowBody picks a state; asked for its Walk while the prefab still has it on
+        _bodyAnimator = IdleController != null ? bodyAnimator : null;
+        if (_bodyAnimator != null)
+        {
+            _hasWalk = _bodyAnimator.isActiveAndEnabled && _bodyAnimator.HasState(0, WalkState);
+            _bodyAnimator.enabled = false;
+        }
         _prevPosition = transform.position;
         _spawnPosition = transform.position;   // captured at spawn (the SpawnPoint it came from)
 
@@ -741,26 +750,32 @@ public abstract class Insect : Entity, IAttackable
 
     protected virtual void UpdateFacingSprite()
     {
-        if (ShowIdle()) return;
+        if (ShowBody()) return;
         ShowFacing(ShowingAttackPose ? spriteAttackLeft : spriteLeft);
     }
 
-    // plays the idle while it stands still (not while an attack pose is up or it's dying), mirrored while it faces right
-    // like spriteLeft; true while the idle shows. a frozen insect's idle holds its frame
-    protected bool ShowIdle()
+    // plays the Idle while it stands still or is moved without walking, the Walk while it walks (not while an attack pose
+    // is up or it's dying), mirrored while it faces right like spriteLeft; true while one shows. a frozen insect's holds
+    // its frame
+    protected bool ShowBody()
     {
-        bool idle = _idleAnimator != null && !isDying && !ShowingAttackPose && _stillTime >= StillDelay;
-        if (idle != _idling)
+        int state = 0;
+        if (_bodyAnimator != null && !isDying && !ShowingAttackPose)
         {
-            _idling = idle;
-            if (_idleAnimator != null)
+            bool walking = _stillTime < StillDelay && carriedBy == null && !HasEffect<HardCrowdControl>();
+            state = !walking ? IdleState : _hasWalk ? WalkState : 0;
+        }
+        if (state != _bodyState)
+        {
+            _bodyState = state;
+            if (_bodyAnimator != null)
             {
-                _idleAnimator.enabled = idle;
-                if (idle) _idleAnimator.Play(0, 0, 0f);
+                _bodyAnimator.enabled = state != 0;
+                if (state != 0) _bodyAnimator.Play(state, 0, 0f);
             }
         }
-        if (!idle) return false;
-        _idleAnimator.speed = HasEffect<FreezeEffect>() ? 0f : 1f;
+        if (state == 0) return false;
+        _bodyAnimator.speed = HasEffect<FreezeEffect>() ? 0f : 1f;
         if (_spriteRenderer != null) _spriteRenderer.flipX = _facingRight;
         return true;
     }
