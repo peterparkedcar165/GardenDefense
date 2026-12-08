@@ -1322,9 +1322,10 @@ public abstract class Insect : Entity, IAttackable
         return last; // floating point fallback
     }
 
-    // a lobber's shot comes down on its target from above, so from the ground it still reaches a plant on highground, and a
-    // taunt from one lands on it (Tommy, 2026-12-08: the bombardier beetle is a lobber)
-    protected virtual bool LobsOntoHighground => false;
+    // a lobber's shot comes down on its target from above, so it reaches any plant, on highground and on water, and a taunt
+    // from a highground plant lands on it (Tommy, 2026-12-08: the bombardier beetle is a lobber; "lobber should be able to
+    // reach anyone")
+    protected virtual bool IsLobber => false;
 
     // retained aggro passive: forces this insect to keep attacking the given plant (if its data
     // has retainsAggro and it is above the health threshold) instead of retargeting elsewhere later
@@ -1344,10 +1345,11 @@ public abstract class Insect : Entity, IAttackable
     // bypasses normal target selection) can't pull an insect onto terrain it can't reach
     protected bool CanReachPlant(Plant plant)
     {
-        if (plant.occupiedTile == null) return true;
-        if (isOnGround && plant.occupiedTile.isHighground && !LobsOntoHighground) return false;
-        // non-flying insects cannot reach plants sitting on water
-        if (!isFlying && plant.occupiedTile.tileType == TileType.Water) return false;
+        if (plant.occupiedTile == null || IsLobber) return true;
+        if (isOnGround && plant.occupiedTile.isHighground) return false;
+        // a melee insect would walk onto the water to hit a plant there and drown; a flyer and a shooter reach it from where
+        // they are (Tommy, 2026-12-08)
+        if (!isFlying && this is not IShooterInsect && plant.occupiedTile.tileType == TileType.Water) return false;
         return true;
     }
 
@@ -1917,7 +1919,7 @@ public abstract class Insect : Entity, IAttackable
     private bool IsTauntBlockedByHighground(TauntEffect taunt)
     {
         if (!IsOnHighground(taunt.taunter)) return false;
-        if (isFlying || LobsOntoHighground) return false;
+        if (isFlying || IsLobber) return false;
         if (!isOnGround) return false;
         return true;
     }
