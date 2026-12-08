@@ -1062,7 +1062,7 @@
    "role": "DPS",
    "deprecated": false,
    "nameTemplate": "{TitleName(\"green\")}",
-   "overview": "The {GetName()} shoots slow but precise arrow shots from across the garden. His arrows can bounce to another target instead of being destroyed.",
+   "overview": "The {GetName()} shoots slow but precise arrow shots from across the garden.",
    "blockGetters": [
     "GetPassiveDescription",
     "GetSkillDesription"
@@ -1078,7 +1078,7 @@
       "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]",
       "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]"
      ],
-     "maxBonus": "Increase <color=green><b>Armor Penetration</b></color> by <color=green><b>30</b></color>.",
+     "maxBonus": "<color=green><b>Long Shot:</b></color> his arrows deal <color=green><b>{LongShotPerTile * 100f:0.#}%</b></color> more damage for every tile they travel, up to <color=green><b>{LongShotCap * 100f:F0}%</b></color>.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetAttackDescription"
@@ -1087,14 +1087,13 @@
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "The {GetName()}'s vision can never be impaired.\\n\\nGains <color=green><b>{totalCrit * 100f:F0}%</b></color> <color=green>Base Critical Chance</color>, and <color=green><b>{piercing}</b></color> <color=green>Piercing</color>.\\n\\n<color=green>Piercing</color> instead bounces from target to target, up to a maximum of <color=green><b>{piercing}</b></color> additional targets, within a <color=green><b>{BounceRadius:F1}</b></color> radius.",
-     "details": "The {GetName()}'s vision can never be impaired.\\n\\nGains <color=green><b>[({baseCrit * 100f:F0}%) + ({critpl * 100f:F0}%/Lvl.)]</b></color> <color=green>Base Critical Chance</color>, and <color=green><b>[(0) + (1/Lvl.)]</b></color> <color=green>Piercing</color>.\\n\\n<color=green>Piercing</color> instead bounces from target to target, up to a maximum of <color=green><b>[(0) + (1/Lvl.)]</b></color> additional targets, within a <color=green><b>[({baseBounceRadius:F1}) + ({bouncepl:F1}/Lvl.)]</b></color> radius.",
+     "overview": "The {GetName()}'s vision can never be impaired.\\n\\nHis hits make carriers drop the insect they are carrying.\\n\\nGains <color=green><b>{totalCrit * 100f:F0}%</b></color> <color=green>Base Critical Chance</color>, and <color=green><b>{piercing}</b></color> <color=green>Piercing</color>.",
+     "details": "The {GetName()}'s vision can never be impaired.\\n\\nHis hits make carriers drop the insect they are carrying.\\n\\nGains <color=green><b>[({baseCrit * 100f:F0}%) + ({critpl * 100f:F0}%/Lvl.)]</b></color> <color=green>Base Critical Chance</color>, and <color=green><b>[(0) + (1/Lvl.)]</b></color> <color=green>Piercing</color>.",
      "upgrades": [
       "Increase <color=green>Piercing</color> by <color=green><b>1</b></color> per level. [<color=green><b>+{effectivePath2Level}</b></color>]",
-      "Increase <color=green>Base Critical Chance</color> by <color=green><b>{critpl * 100f:F0}%</b></color> per level. [<color=green><b>+{critpl * effectivePath2Level * 100f:F0}%</b></color>]",
-      "Increase <color=green>Bounce Radius</color> by <color=green><b>{bouncepl:F1}</b></color> per level. [<color=green><b>{BounceRadius:F1}</b></color>]"
+      "Increase <color=green>Base Critical Chance</color> by <color=green><b>{critpl * 100f:F0}%</b></color> per level. [<color=green><b>+{critpl * effectivePath2Level * 100f:F0}%</b></color>]"
      ],
-     "maxBonus": "Upon shooting, grant a level of <color=green><b>Verdant Fervor</b></color>, increasing <b>Total Attack Speed</b> by <color=green><b>3%</b></color> per level for <color=green><b>{passiveDuration:F0}s</b></color>.",
+     "maxBonus": "Upon shooting, grant a level of <color=green><b>Verdant Fervor</b></color>, increasing <b>Total Attack Speed</b> by <color=green><b>3%</b></color> per level for <color=green><b>{passiveDuration:F0}s</b></color>.\\n\\n<color=green><b>Hindering Arrows:</b></color> when his arrow makes a carrier drop its passenger, it cannot pick up another insect for <color=green><b>{HinderingSeconds:0.#}</b></color> seconds.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetPassiveDescription"
@@ -1114,7 +1113,10 @@
      "extra": [],
      "overviewFrom": "GetSkillDesription"
     }
-   ]
+   ],
+   "props": {
+    "CarrierText": "His hits make carriers drop the insect they are carrying."
+   }
   },
   {
    "id": "MorningGlory",

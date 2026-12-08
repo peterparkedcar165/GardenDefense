@@ -1,3 +1,4 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Plant Tooltip Editor</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,6 +101,11 @@ main { overflow-y: auto; min-width: 0; }
 .section > h3 small { font-family: var(--f-body); font-weight: 400; font-size: 12px; color: var(--muted); }
 .field { margin-bottom: 14px; }
 .field-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 5px; }
+.step-head { font-family: var(--f-display); font-size: 14px; margin: 18px 0 8px; color: var(--muted); }
+.step-head:first-of-type { margin-top: 4px; }
+.gnode { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 2px; margin-bottom: 10px; }
+.gnode .meta { margin-bottom: 8px; }
+.growth-note { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
 .field-label { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
 .status { font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 8px; }
 .status.edited { background: var(--edited-bg); color: var(--edited); border: 1px solid var(--edited); }
@@ -728,7 +734,8 @@ async function markDeleted(f) {
 }
 
 // ---------------------------------------------------------------- plant view
-const SECTION_TITLES = { attack: ["Attack", "Path 1"], passive: ["Passive", "Path 2"], skill: ["Skill", "Path 3"] };
+const SECTION_TITLES = { attack: ["Attack", "Path 1"], passive: ["Passive", "Path 2"], skill: ["Skill", "Path 3"], growth: ["Plant Growth", "Growth tree"] };
+let GROWTH = null;
 function plantSections(plant) {
   if (plant.sections) return plant.sections;
   return ["attack", "passive", "skill"].map(k => ({ key: k, title: SECTION_TITLES[k][0], overview: "", details: null, upgrades: [], maxBonus: "", maxBonusDetails: null }));
@@ -796,10 +803,44 @@ function showPlant(id, scrollKey, keepScroll) {
     box.append(add);
     c.append(box);
   }
+  appendGrowth(c, plant);
   buildTokenMenu(plant);
   renderPlantList();
   if (scrollKey) { const el = document.getElementById("f-" + scrollKey); if (el) el.scrollIntoView({ block: "center" }); }
   else $("main").scrollTop = keepScroll ? scrollBefore : 0;
+}
+// ---------------------------------------------------------------- plant growth (SkillTree assets)
+function appendGrowth(c, plant) {
+  const tree = GROWTH && GROWTH.plants && GROWTH.plants[plant.id];
+  const box = document.createElement("div"); box.className = "section"; box.id = "growth";
+  const h3 = document.createElement("h3"); h3.textContent = "Plant Growth";
+  const sm = document.createElement("small"); sm.textContent = "Growth tree · node names and descriptions"; h3.append(sm);
+  box.append(h3);
+  if (!tree) {
+    const p = document.createElement("p"); p.className = "growth-note";
+    p.textContent = GROWTH ? "No growth tree for this plant yet." : "The growth tree could not be loaded.";
+    box.append(p); c.append(box); return;
+  }
+  const PATH = ["", "Attack", "Passive", "Skill"];
+  tree.steps.forEach((step, si) => {
+    const choice = step.nodes.length > 1;
+    const sh = document.createElement("div"); sh.className = "step-head";
+    sh.textContent = "Step " + (si + 1) + (choice ? " · pick one" : "");
+    box.append(sh);
+    step.nodes.forEach((n, ni) => {
+      const pos = (si + 1) + (choice ? "." + (ni + 1) : "");
+      const card = document.createElement("div"); card.className = "gnode";
+      const meta = document.createElement("div"); meta.className = "meta";
+      const tags = [choice ? pos : null, n.maxRank > 1 ? "Max rank " + n.maxRank : "1 rank", (n.cost || 0) + (n.cost === 1 ? " point" : " points") + (n.maxRank > 1 ? " per rank" : ""),
+        n.bonusIn ? (PATH[n.bonusIn] || "Path " + n.bonusIn) + " bonus" : null, n.modifiesSkill ? "Changes Skill" : null];
+      for (const t of tags.filter(Boolean)) { const s = document.createElement("span"); s.className = "tag"; s.textContent = t; meta.append(s); }
+      card.append(meta);
+      card.append(fieldEl(makeField({ plant, section: "growth", part: "name", index: n.id, label: pos + " · name", original: n.name }), plant));
+      card.append(fieldEl(makeField({ plant, section: "growth", part: "description", index: n.id, label: pos + " " + n.name + " · description", original: n.description }), plant));
+      box.append(card);
+    });
+  });
+  c.append(box);
 }
 function mobilePicker() {
   const sel = document.createElement("select"); sel.className = "mobile-pick"; sel.id = "mobilePick"; sel.setAttribute("aria-label", "Plant");
@@ -940,7 +981,7 @@ function openChanges() {
   header.append(h, copy, close);
   const body = document.createElement("div"); body.className = "body";
   const intro = document.createElement("p"); intro.className = "banner";
-  intro.textContent = "Edits save as you type. When you're ready, tell Claude Code \"apply my tooltip edits\" and it writes these into the plant scripts.";
+  intro.textContent = "Edits save as you type. When you're ready, tell Claude Code \"apply my tooltip edits\" and it writes these into the plant scripts (and Plant Growth edits into the SkillTree assets).";
   body.append(intro);
   const list = [...edits.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   if (!list.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "No changes yet. Edit any tooltip and it shows up here."; body.append(p); }
@@ -1047,6 +1088,7 @@ async function boot() {
     // never a cached copy: the texts change with every refresh from the code
     const res = await fetch("descriptions.json", { cache: "no-store" });
     DATA = await res.json();
+    try { const g = await fetch("growth.json", { cache: "no-store" }); if (g.ok) GROWTH = await g.json(); } catch (e) { GROWTH = null; }
   } catch (e) {
     $("content").innerHTML = '<p class="banner warn">The plant descriptions could not be loaded. Reload the page to try again.</p>';
     setSaveState("Not loaded", true); return;
@@ -1076,3 +1118,5 @@ async function boot() {
 }
 boot();
 </script>
+
+</body></html>
