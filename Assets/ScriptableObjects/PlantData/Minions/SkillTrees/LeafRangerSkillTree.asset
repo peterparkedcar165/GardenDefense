@@ -119,19 +119,19 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node10a_executioner
-      nodeName: Executioner
-      description: When dealing damage that would reduce the target's Health to under <color=green><b>10%</b></color>, execute it.
+      nodeName: Leaping Arrows
+      description: <color=green><b>Piercing</b></color> instead bounces within a <color=green><b>2.5</b></color>-radius.
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: leafranger_executioner
+      unlockId: leafranger_leaping_arrows
       bonusIn: 1
     - id: node10b_trueflight
-      nodeName: True Flight
-      description: <color=green><b>Piercing</b></color> no longer reduces damage to subsequent targets. Attacks deal <color=green><b>3%</b></color> bonus damage per unit of distance traveled.
+      nodeName: Ricochet
+      description: Arrows <color=green><b>ricochet</b></color> off of obstacles.
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: leafranger_true_flight
+      unlockId: leafranger_ricochet
       bonusIn: 1
     ranksToUnlockNext: 1

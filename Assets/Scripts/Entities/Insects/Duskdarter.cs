@@ -58,7 +58,7 @@ public class Duskdarter : FlyingInsect, ICarrierInsect
 
         // only begins looking for a pickup while actually flying (e.g. not while grounded by a
         // hard CC, or already mid-landing-for-pickup)
-        if (carriedInsect != null || _isPickingUp || !isFlying) return;
+        if (carriedInsect != null || _isPickingUp || !isFlying || Time.time < _pickupsHeldUntil) return;
 
         pickupCheckTimer -= Time.deltaTime;
         if (pickupCheckTimer <= 0f)
@@ -158,6 +158,15 @@ public class Duskdarter : FlyingInsect, ICarrierInsect
             _carriedRenderer.sortingOrder = ownRenderer.sortingOrder - 1;
         }
         return true;
+    }
+
+    // Hindering Arrows (LeafRanger): no pickups until this time; a hold while one runs changes nothing
+    private float _pickupsHeldUntil = float.MinValue;
+
+    public void HoldPickups(float seconds)
+    {
+        if (Time.time < _pickupsHeldUntil) return;
+        _pickupsHeldUntil = Time.time + seconds;
     }
 
     public void DropCarriedInsect()

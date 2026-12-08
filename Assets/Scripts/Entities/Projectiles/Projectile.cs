@@ -216,6 +216,12 @@ public abstract class Projectile : MonoBehaviour
     // FliesOverHeight (on its way up to a flying insect, about 2 up) flies over them all, wherever it is by then
     public const float FliesOverHeight = 1f;
     protected virtual bool StopsAtBlockers => source != null && source.NeedsLineOfSight && _visualHeightOffset <= FliesOverHeight;
+    // the ground the shot's line counts from: its plant's, unless the shot keeps its own (the Leaf Ranger's arrow takes
+    // the ground of the insect it last hit, Tommy 2026-12-08)
+    protected virtual bool ShotFromHigh => source.OnHighground;
+    // how far the shot has gone, for maxRange: a straight line from where it started, unless the shot counts its whole
+    // path (the Leaf Ranger's arrow, over every bounce and ricochet)
+    protected virtual float RangeTravelled => Vector3.Distance(spawnPosition, transform.position);
 
     // stopped by a blocker: no hit, but it breaks as it would on an insect (Tommy, 2026-12-02: its break particles and its
     // hit sounds), then is gone, its particles left to fade
@@ -285,7 +291,7 @@ public abstract class Projectile : MonoBehaviour
 
         Vector3 stepFrom = transform.position;
         transform.position += direction * groundSpeed * Time.deltaTime;
-        if (StopsAtBlockers && LineOfSight.Blocked(stepFrom, transform.position, source.OnHighground, out Vector2 blockedAt))
+        if (StopsAtBlockers && LineOfSight.Blocked(stepFrom, transform.position, ShotFromHigh, out Vector2 blockedAt))
         {
             transform.position = new Vector3(blockedAt.x, blockedAt.y, transform.position.z);
             OnBlocked();
@@ -322,7 +328,7 @@ public abstract class Projectile : MonoBehaviour
             OnBeforeDestroy();
             Destroy(gameObject);
         }
-        else if (maxRange > 0f && Vector3.Distance(spawnPosition, transform.position) >= maxRange)
+        else if (maxRange > 0f && RangeTravelled >= maxRange)
         {
             OnBeforeDestroy();
             Destroy(gameObject);

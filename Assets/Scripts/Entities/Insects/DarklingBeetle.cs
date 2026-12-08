@@ -41,7 +41,7 @@ public class DarklingBeetle : Insect, ICarrierInsect
         if (carriedInsect != null && !carriedInsect.IsAlive)
             DropCarriedInsect();
 
-        if (carriedInsect != null || _isPickingUp) return;
+        if (carriedInsect != null || _isPickingUp || Time.time < _pickupsHeldUntil) return;
 
         pickupCheckTimer -= Time.deltaTime;
         if (pickupCheckTimer <= 0f)
@@ -101,6 +101,15 @@ public class DarklingBeetle : Insect, ICarrierInsect
             _carriedRenderer.sortingOrder = ownRenderer.sortingOrder - 1;
         }
         return true;
+    }
+
+    // Hindering Arrows (LeafRanger): no pickups until this time; a hold while one runs changes nothing
+    private float _pickupsHeldUntil = float.MinValue;
+
+    public void HoldPickups(float seconds)
+    {
+        if (Time.time < _pickupsHeldUntil) return;
+        _pickupsHeldUntil = Time.time + seconds;
     }
 
     public void DropCarriedInsect()

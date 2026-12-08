@@ -33,6 +33,15 @@ public static class LineOfSight
     public static bool Blocked(Vector2 a, Vector2 b, bool fromHigh, out Vector2 at) =>
         LightMask.Blocked(a, b, LightMask.LevelOf(a, fromHigh), out at);
 
+    // the way out of the blocker a line moving along dir met at a point (a ricochet's mirror): pointing back against the
+    // line, away from the blocker's surface there. levelFrom: where the line's ground was decided (its step's start)
+    public static Vector2 SurfaceNormal(Vector2 at, Vector2 dir, bool fromHigh, Vector2 levelFrom) =>
+        LightMask.SurfaceNormal(at, dir, LightMask.LevelOf(levelFrom, fromHigh));
+
+    // whether a point sits on something that stops a line from this ground
+    public static bool StopsAt(Vector2 p, bool fromHigh, Vector2 levelFrom) =>
+        LightMask.StopsAt(p, LightMask.LevelOf(levelFrom, fromHigh));
+
 #if UNITY_EDITOR
     // F8 readout (editor only; Plant for a selected plant, CursorIcon while placing one): what the lines from origin
     // meet, to find out why a plant sees past something it shouldn't (Tommy, 2026-11-27, Level 5)

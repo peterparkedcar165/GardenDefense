@@ -10,15 +10,25 @@ public class LeafRanger : Shooter
     public override float RangeCircleAlpha => 0.1f;
     private LeafRangerData LRData => data as LeafRangerData;
 
-    // Passive: how far a bounced arrow can seek its next target - scales with Passive (Path2)
-    // level rather than Attack range, since bouncing is a passive-tree ability
-    private float BounceRadius => (LRData?.baseBounceRadius ?? 2f) + (LRData?.path2BounceRadiusPerLevel ?? 0.5f) * effectivePath2Level;
+    // Plant Growth 10.1, Leaping Arrows (Tommy, 2026-12-08, GD - Leaf Ranger Rework Prompt; his passive's bounce until
+    // then): how far a bounced arrow can seek its next target, a flat 2.5 (no Passive scaling any more)
+    private bool LeapingArrows => SkillTreeManager.HasUnlock(this, LeapingArrowsUnlock);
+    private float BounceRadius => LRData?.baseBounceRadius ?? 2.5f;
 
-    // Passive: projectile speed from the first bounce onward, as a % of the arrow's original speed
+    // projectile speed from the first bounce onward, as a % of the arrow's original speed
     private float BounceSpeedMultiplier => LRData?.bounceSpeedMultiplier ?? 0.66f;
 
-    // shows the bounce radius stuck to whichever insect is currently highlighted (his own red
-    // target highlight), on top of it - a separate indicator from his own range circle, stuck to the target.
+    // Attack max level bonus, Long Shot (Tommy, 2026-12-08; it was +30 Armor Penetration): more damage for every tile the
+    // arrow has travelled (its whole path, bounces and ricochets too), up to a cap
+    private float LongShotPerTile => LRData?.longShotPerTile ?? 0.03f;
+    private float LongShotCap => LRData?.longShotCap ?? 0.6f;
+
+    // Passive max level bonus, Hindering Arrows (Tommy, 2026-12-08): a carrier his hit makes drop its passenger can't pick
+    // up another insect for this long
+    private float HinderingSeconds => LRData?.hinderingArrowsSeconds ?? 8f;
+
+    // with Leaping Arrows, shows the bounce radius stuck to whichever insect is currently highlighted (his own red target
+    // highlight), on top of it - a separate indicator from his own range circle, stuck to the target. none without it
     //
     // BounceRadius is the hypotenuse of a right triangle (see RetargetNextBounce in
     // LeafRangerProjectile), not a flat ground-plane radius: its two legs are the ground-plane
@@ -29,6 +39,7 @@ public class LeafRanger : Shooter
     // reach, same math RetargetNextBounce uses to decide what's actually in range
     protected override float GetTargetRangeIndicatorRadius(Insect target)
     {
+        if (!LeapingArrows) return 0f;
         float height = target.GetAimPoint().y - target.transform.position.y;
         float groundRadiusSq = BounceRadius * BounceRadius - height * height;
         return groundRadiusSq > 0f ? Mathf.Sqrt(groundRadiusSq) : 0f;
@@ -43,8 +54,11 @@ public class LeafRanger : Shooter
     public const string FocusedStrikesUnlock = "leafranger_focused_strikes";
     public const string VerdantFocusUnlock   = "leafranger_verdant_focus";
     public const string InstantSkillUnlock   = "leafranger_instant_skill";
+    // 10.1 and 10.2 (Tommy, 2026-12-08): Leaping Arrows took Executioner's place, Ricochet True Flight's (gone). Executioner
+    // is off the tree, kept for later (a candidate for the Skill's max level bonus): no node grants it now
+    public const string LeapingArrowsUnlock  = "leafranger_leaping_arrows";
+    public const string RicochetUnlock       = "leafranger_ricochet";
     public const string ExecutionerUnlock    = "leafranger_executioner";
-    public const string TrueFlightUnlock     = "leafranger_true_flight";
 
     private const float ExecutionerHealthThreshold = 0.1f;
 
@@ -75,7 +89,12 @@ public class LeafRanger : Shooter
         // insect it carries; a damage over time tick of his is no hit (Claude's pick, proposal)
         if (data.target is ICarrierInsect carrier && carrier.CarriedInsect != null
             && (data.tags == null || System.Array.IndexOf(data.tags, DamageTag.DoT) < 0))
+        {
             carrier.DropCarriedInsect();
+            // Hindering Arrows, passive max level: only when his hit breaks a tie, and a later hit doesn't start the time
+            // again (Tommy, 2026-12-08; ICarrierInsect.HoldPickups)
+            if (IsPath2Maxed) carrier.HoldPickups(HinderingSeconds);
+        }
         // Executioner: any hit of his own that leaves an insect below 10% Health finishes it off
         if (!SkillTreeManager.HasUnlock(this, ExecutionerUnlock)) return;
         if (data.target is not Insect insect || !insect.IsAlive) return;
@@ -90,9 +109,8 @@ public class LeafRanger : Shooter
             + (LRData?.baseCritChanceBonus ?? 0.1f)
             + (LRData?.path2CritChancePerLevel ?? 0.05f) * effectivePath2Level;
 
+        // the attack's max level bonus is Long Shot now (on the arrow), no longer +30 Armor Penetration (Tommy, 2026-12-08)
         base.UpdateStats();
-        if (IsPath1Maxed)
-            armorPenFlat += 30f;
     }
 
     protected override void Update()
@@ -187,8 +205,8 @@ public class LeafRanger : Shooter
         {
             arrow.SetTarget(targetObj);
             arrow.Initialize(targetPos, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
-            arrow.SetBounceRadius(BounceRadius);
-            arrow.SetBounceSpeedMultiplier(BounceSpeedMultiplier);
+            arrow.SetUp(LeapingArrows, BounceRadius, BounceSpeedMultiplier, SkillTreeManager.HasUnlock(this, RicochetUnlock),
+                IsPath1Maxed ? LongShotPerTile : 0f, LongShotCap);
         }
     }
 
@@ -216,7 +234,7 @@ public class LeafRanger : Shooter
     public override string GetName() => TitleName("green");
 
     public override string GetDescription() =>
-        $"The {GetName()} shoots slow but precise arrow shots from across the garden. His arrows can bounce to another target instead of being destroyed.";
+        $"The {GetName()} shoots slow but precise arrow shots from across the garden.";
 
     public override string GetPath1Name() => "Attack";
     public override string GetPath2Name() => "Passive";
@@ -235,20 +253,19 @@ public class LeafRanger : Shooter
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]\n\n" +
-               $"{Level5Section(path1Level, "Increase <color=green><b>Armor Penetration</b></color> by <color=green><b>30</b></color>.")}\n\n" +
+               $"{Level5Section(path1Level, $"<color=green><b>Long Shot:</b></color> his arrows deal <color=green><b>{LongShotPerTile * 100f:0.#}%</b></color> more damage for every tile they travel, up to <color=green><b>{LongShotCap * 100f:F0}%</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }
-
-    // the carrier drop, in the passive's overview and detailed texts (Claude's wording, proposal)
-    private const string CarrierText = "His hits make carriers drop the insect they are carrying.";
 
     public override string GetPassiveDescription()
     {
         float baseCrit = LRData?.baseCritChanceBonus    ?? 0.1f;
         float critpl   = LRData?.path2CritChancePerLevel ?? 0.05f;
         float totalCrit = baseCrit + critpl * effectivePath2Level;
-        return $"The {GetName()}'s vision can never be impaired.\n\n{CarrierText}\n\nGains <color=green><b>{totalCrit * 100f:F0}%</b></color> <color=green>Base Critical Chance</color>, and <color=green><b>{piercing}</b></color> <color=green>Piercing</color>.\n\n<color=green>Piercing</color> instead bounces from target to target, up to a maximum of <color=green><b>{piercing}</b></color> additional targets, within a <color=green><b>{BounceRadius:F1}</b></color> radius.";
+        return $"The {GetName()}'s vision can never be impaired.\n\n" +
+               $"His hits make carriers drop the insect they are carrying.\n\n" +
+               $"Gains <color=green><b>{totalCrit * 100f:F0}%</b></color> <color=green>Base Critical Chance</color>, and <color=green><b>{piercing}</b></color> <color=green>Piercing</color>.";
     }
 
     public override string GetPath2Description(bool details = false)
@@ -256,16 +273,15 @@ public class LeafRanger : Shooter
         float baseCrit = LRData?.baseCritChanceBonus    ?? 0.1f;
         float critpl   = LRData?.path2CritChancePerLevel ?? 0.05f;
         float totalCrit = baseCrit + critpl * effectivePath2Level;
-        float baseBounceRadius = LRData?.baseBounceRadius ?? 2f;
-        float bouncepl = LRData?.path2BounceRadiusPerLevel ?? 0.5f;
         string desc = details
-            ? $"The {GetName()}'s vision can never be impaired.\n\n{CarrierText}\n\nGains <color=green><b>[({baseCrit * 100f:F0}%) + ({critpl * 100f:F0}%/Lvl.)]</b></color> <color=green>Base Critical Chance</color>, and <color=green><b>[(0) + (1/Lvl.)]</b></color> <color=green>Piercing</color>.\n\n<color=green>Piercing</color> instead bounces from target to target, up to a maximum of <color=green><b>[(0) + (1/Lvl.)]</b></color> additional targets, within a <color=green><b>[({baseBounceRadius:F1}) + ({bouncepl:F1}/Lvl.)]</b></color> radius."
+            ? $"The {GetName()}'s vision can never be impaired.\n\n" +
+              $"His hits make carriers drop the insect they are carrying.\n\n" +
+              $"Gains <color=green><b>[({baseCrit * 100f:F0}%) + ({critpl * 100f:F0}%/Lvl.)]</b></color> <color=green>Base Critical Chance</color>, and <color=green><b>[(0) + (1/Lvl.)]</b></color> <color=green>Piercing</color>."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green>Piercing</color> by <color=green><b>1</b></color> per level. [<color=green><b>+{effectivePath2Level}</b></color>]\n\n" +
                $"Increase <color=green>Base Critical Chance</color> by <color=green><b>{critpl * 100f:F0}%</b></color> per level. [<color=green><b>+{critpl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
-               $"Increase <color=green>Bounce Radius</color> by <color=green><b>{bouncepl:F1}</b></color> per level. [<color=green><b>{BounceRadius:F1}</b></color>]\n\n" +
-               $"{Level5Section(path2Level, $"Upon shooting, grant a level of <color=green><b>Verdant Fervor</b></color>, increasing <b>Total Attack Speed</b> by <color=green><b>3%</b></color> per level for <color=green><b>{passiveDuration:F0}s</b></color>.")}\n\n" +
+               $"{Level5Section(path2Level, $"Upon shooting, grant a level of <color=green><b>Verdant Fervor</b></color>, increasing <b>Total Attack Speed</b> by <color=green><b>3%</b></color> per level for <color=green><b>{passiveDuration:F0}s</b></color>.\n\n<color=green><b>Hindering Arrows:</b></color> when his arrow makes a carrier drop its passenger, it cannot pick up another insect for <color=green><b>{HinderingSeconds:0.#}</b></color> seconds.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }

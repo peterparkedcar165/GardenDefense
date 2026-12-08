@@ -106,10 +106,12 @@ MonoBehaviour:
   baseSkillAttackSpeedBonus: 2
   path1AttackDamagePerLevel: 18
   path1AttackSpeedPerLevel: 0.03
+  longShotPerTile: 0.03
+  longShotCap: 0.6
   baseCritChanceBonus: 0.1
   path2CritChancePerLevel: 0.03
-  baseBounceRadius: 1.5
-  path2BounceRadiusPerLevel: 0.3
+  hinderingArrowsSeconds: 8
+  baseBounceRadius: 2.5
   bounceSpeedMultiplier: 0.66
   path3AttackSpeedBonusPerLevel: 0.2
   path3SkillDurationPerLevel: 1

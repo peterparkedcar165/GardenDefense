@@ -412,6 +412,35 @@ public static class LightMask
         return March(a, d / dist, dist, skip, level);
     }
 
+    // the way out of what stopped a line at a point, for a ricochet (the Leaf Ranger's arrow, Tommy 2026-12-08): the
+    // pixels within a few of it that stop a line on this ground, their pull away from the point added up and turned to
+    // face the line. the way back along the line (dir reversed) when none are near or they give no clear way
+    public static Vector2 SurfaceNormal(Vector2 world, Vector2 dir, int level)
+    {
+        Ensure();
+        Vector2 back = dir.sqrMagnitude > 1e-8f ? -dir.normalized : Vector2.up;
+        if (_owner == null) return back;
+        const int Reach = 3;
+        int cx = PixelX(world.x), cy = PixelY(world.y);
+        Vector2 away = Vector2.zero;
+        for (int y = -Reach; y <= Reach; y++)
+            for (int x = -Reach; x <= Reach; x++)
+            {
+                if (x * x + y * y > Reach * Reach || !Stops(cx + x, cy + y, 0, level)) continue;
+                away -= PixelCentre(cx + x, cy + y) - world;
+            }
+        if (away.sqrMagnitude < 1e-8f) return back;
+        Vector2 n = away.normalized;
+        return Vector2.Dot(n, back) > 0.05f ? n : back;
+    }
+
+    // whether a pixel next to a point stops a line on this ground (where a ricochet puts the arrow back)
+    public static bool StopsAt(Vector2 world, int level)
+    {
+        Ensure();
+        return _owner != null && Stops(PixelX(world.x), PixelY(world.y), 0, level);
+    }
+
     // whether a straight line from a to b, starting on this ground (level), runs into something, and where
     public static bool Blocked(Vector2 a, Vector2 b, int level, out Vector2 at)
     {

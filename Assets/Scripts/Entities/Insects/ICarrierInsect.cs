@@ -10,4 +10,7 @@ public interface ICarrierInsect
     Insect CarriedInsect { get; }
     bool TryCarry(Insect target);
     void DropCarriedInsect();
+    // no pickups for this long from now (the Leaf Ranger's Hindering Arrows, Tommy 2026-12-08); while it already can't
+    // pick one up, this doesn't make the time longer or start it again
+    void HoldPickups(float seconds);
 }

@@ -1,50 +1,78 @@
 using UnityEngine;
 
+// the Leaf Ranger's arrow (Tommy, 2026-12-08, GD - Leaf Ranger Rework Prompt). in his base kit it pierces like any other
+// piercing shot: straight on through insects until its Piercing is used up, damage halved from the 2nd hit. with Plant
+// Growth 10.1 (Leaping Arrows) its Piercing bounces from insect to insect instead; with 10.2 (Ricochet) it glances off an
+// obstacle or a cliff it would break on. its ground follows it: after a hit it counts as on the ground of the insect it
+// hit, so once it has hit one on low ground, low obstacles and the cliffs stop it (or it ricochets off them). its range
+// and Long Shot measure its whole path, every bounce and ricochet included
 public class LeafRangerProjectile : Projectile
 {
     // made once and shared by every hit: nothing writes into it
     private static readonly DamageTag[] HitTags = { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget };
 
-    // True Flight (skill tree): +3% damage per unit of distance already traveled when it hits
-    private const float TrueFlightBonusPerUnit = 0.03f;
-
-    // bounce chain, same feel as NeriumOleanderProjectile - minus its sprout mechanic, and minus
-    // its Path1-max "can rebounce onto an already-hit target" exception: this one never revisits
-    // an insect it's already hit, no matter what (enforced for free - it only ever searches
-    // among insects _alreadyHit doesn't contain). "piercing" is reused directly as the bounce
-    // counter (how many extra targets beyond the first it can still redirect to). detection
-    // itself goes through the base class's normal Base+Visual dual check (HandleInsectHits(),
-    // UseAutomaticInsectHits stays true/default) rather than Collider2D/OnTriggerEnter2D, same as
-    // every other projectile - only what happens after a hit (OnAfterHit) differs
+    // Leaping Arrows: the bounce chain, same feel as NeriumOleanderProjectile - minus its sprout mechanic, and minus its
+    // Path1-max "can rebounce onto an already-hit target" exception: this one never revisits an insect it's already hit
+    // (it only searches among insects _alreadyHit doesn't contain). "piercing" is reused directly as the bounce counter
+    // (how many extra targets beyond the first it can still redirect to). detection goes through the base class's normal
+    // Base+Visual dual check; only what happens after a hit (OnAfterHit) differs
     private const float BounceHitPause = 0.05f;
     private float pauseTimer = 0f;
     private bool awaitingRetarget = false;
     private bool hasBounced = false;
-    private float bounceRadius = 2f;
+    private bool leaping;
+    private float bounceRadius = 2.5f;
     private float bounceSpeedMultiplier = 0.66f;
 
-    // both set by LeafRanger right after Initialize(), straight from LeafRangerData - how far a
-    // bounce can seek its next target (scaled by Passive level rather than reusing maxRange), and
-    // how much the arrow slows down from the first bounce onward
-    public void SetBounceRadius(float radius) => bounceRadius = radius;
-    public void SetBounceSpeedMultiplier(float multiplier) => bounceSpeedMultiplier = multiplier;
+    // Ricochet: it is put this far out of the blocker along its way out, and every ricochet counts at least this much on
+    // its path, so an arrow wedged in a corner still reaches its range and ends (Claude's pick, proposal)
+    private bool ricochet;
+    private const float RicochetClearance = 2f / LightMask.PixelsPerUnit;
+    private const float RicochetMinTravel = 0.1f;
+    private const int RicochetClearSteps = 4;
+
+    // Long Shot (his attack's max level bonus): extra damage a tile travelled, up to the cap; 0 a tile without it
+    private float longShotPerTile;
+    private float longShotCap;
+
+    // the ground it counts as on (its plant's at the start, then the last hit insect's), and how far it has gone in all
+    private bool onHigh;
+    private float travelled;
+    private Vector3 lastPos;
+
+    // set by LeafRanger right after Initialize(), from his Plant Growth unlocks and LeafRangerData
+    public void SetUp(bool leapingArrows, float radius, float speedMultiplier, bool ricochets, float longShotPerTile, float longShotCap)
+    {
+        leaping = leapingArrows;
+        bounceRadius = radius;
+        bounceSpeedMultiplier = speedMultiplier;
+        ricochet = ricochets;
+        this.longShotPerTile = longShotPerTile;
+        this.longShotCap = longShotCap;
+    }
 
     public override void Initialize(Vector3 target, float projectileDamage, float projectileSpeed, float maxRange, int piercing, DamageType damageType, ElementalType elementalType, Shooter source)
     {
         base.Initialize(target, projectileDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, source);
+        onHigh = source != null && source.OnHighground;
+        travelled = 0f;
+        lastPos = transform.position;
     }
 
-    protected override void Update()
+    protected override bool ShotFromHigh => onHigh;
+    protected override float RangeTravelled => travelled;
+
+    protected override void OnBaseMoved()
     {
-        base.Update();
+        travelled += Vector3.Distance(lastPos, transform.position);
+        lastPos = transform.position;
     }
 
     protected override void Move()
     {
-        // freezes the arrow in place at the point of impact; the actual retarget (and the
-        // destroy-if-nothing-found fallback) happens once the pause elapses, same as Oleander.
-        // base.Move() (and therefore HandleInsectHits()) simply doesn't run while paused, so no
-        // new hit can register mid-freeze
+        // Leaping Arrows: freezes the arrow in place at the point of impact; the actual retarget (and the
+        // destroy-if-nothing-found fallback) happens once the pause elapses, same as Oleander. base.Move() (and
+        // therefore HandleInsectHits()) simply doesn't run while paused, so no new hit can register mid-freeze
         if (pauseTimer > 0f)
         {
             pauseTimer -= Time.deltaTime;
@@ -73,26 +101,61 @@ public class LeafRangerProjectile : Projectile
         visual.rotation = Quaternion.Euler(0f, 0f, angle - 180f);
     }
 
-    protected override bool DisablePierceFalloff =>
-        source is LeafRanger lr && SkillTreeManager.HasUnlock(lr, LeafRanger.TrueFlightUnlock);
+    // Ricochet (Plant Growth 10.2, Tommy 2026-12-08): instead of breaking on an obstacle or a cliff it glances off it, the
+    // angle out equal to the angle in (mirrored round the surface's way out, read from the blocker's pixels around the
+    // spot). no hit: no damage, no Piercing used, no hit sounds, only its break sparks. it drops the insect it homed on
+    // and keeps its speed and height, and goes on until its Piercing hits are used (no ricochet cap) or its whole path
+    // reaches its range
+    protected override void OnBlocked()
+    {
+        if (!ricochet)
+        {
+            base.OnBlocked();
+            return;
+        }
+        Vector2 at = transform.position;
+        Vector2 from = lastPos;
+        travelled += Vector2.Distance(from, at) + RicochetMinTravel;
+        Vector2 d = ((Vector2)direction).normalized;
+        Vector2 n = LineOfSight.SurfaceNormal(at, d, onHigh, from);
+        Vector2 r = d - 2f * Vector2.Dot(d, n) * n;
+        // never on into the blocker: straight back when the mirror wouldn't leave it
+        if (Vector2.Dot(r, n) <= 0.01f) r = -d;
+        direction = new Vector3(r.x, r.y, 0f).normalized;
+
+        // just outside the blocker along its way out, a little farther while that spot is still in it
+        Vector2 p = at + n * RicochetClearance;
+        for (int i = 0; i < RicochetClearSteps && LineOfSight.StopsAt(p, onHigh, from); i++) p += n * RicochetClearance;
+        transform.position = new Vector3(p.x, p.y, transform.position.z);
+        lastPos = transform.position;
+
+        trackedTarget = null;
+        trackedInsect = null;
+        PlaceVisualAndShadow();
+        PlayHitParticles();
+    }
 
     protected override void OnHit(Insect insect)
     {
         float damage = projectileDamage;
-        if (DisablePierceFalloff)
-        {
-            float distanceTraveled = Vector3.Distance(spawnPosition, transform.position);
-            damage *= 1f + TrueFlightBonusPerUnit * distanceTraveled;
-        }
+        // Long Shot: its whole path so far, a tile a world unit
+        if (longShotPerTile > 0f) damage *= 1f + Mathf.Min(longShotCap, longShotPerTile * travelled);
         insect.Damage(damage, damageType, elementalType, source, true, HitTags);
         PlaySound(hit);
+        // from now on it counts as on the ground of the insect it hit (Tommy, 2026-12-08: all his arrows)
+        onHigh = LineOfSight.HighAt(insect.transform.position);
     }
 
-    // called after every hit (not just once piercing/bounces run out) - redirects toward the
-    // nearest un-hit target as long as any bounces remain, instead of the base class's default
-    // "just keep flying straight until piercing runs out, then destroy"
+    // with Leaping Arrows, called after every hit (not just once piercing/bounces run out) - redirects toward the
+    // nearest un-hit target as long as any bounces remain, instead of the base class's default "just keep flying
+    // straight until piercing runs out, then destroy" (which it does without them)
     protected override void OnAfterHit(Insect insect)
     {
+        if (!leaping)
+        {
+            base.OnAfterHit(insect);
+            return;
+        }
         if (piercing > 0)
         {
             piercing--;
@@ -112,8 +175,9 @@ public class LeafRangerProjectile : Projectile
         Destroy(gameObject);
     }
 
-    // nearest live, un-hit, hostile insect within bounceRadius - returns false (nothing
-    // redirected) once none remain, so the caller destroys the arrow instead
+    // nearest live, un-hit, hostile insect within bounceRadius that the arrow can see from where it is, on the ground it
+    // counts as on (so a bounce never aims into a cliff; Claude's pick, proposal) - returns false (nothing redirected)
+    // once none remain, so the caller destroys the arrow instead
     private bool RetargetNextBounce()
     {
         Insect nearest = null;
@@ -131,15 +195,13 @@ public class LeafRangerProjectile : Projectile
             float groundDist = Vector3.Distance(transform.position, i.transform.position);
             float height = i.GetAimPoint().y - i.transform.position.y;
             float dist = Mathf.Sqrt(groundDist * groundDist + height * height);
-            if (dist < nearestDist)
-            {
-                nearestDist = dist;
-                nearest = i;
-            }
+            if (dist >= nearestDist) continue;
+            if (!LineOfSight.Sees(transform.position, i.transform.position, onHigh)) continue;
+            nearestDist = dist;
+            nearest = i;
         }
         if (nearest == null) return false;
 
-        spawnPosition = transform.position;
         trackedTarget = nearest.gameObject;
         trackedInsect = nearest;
         direction = (nearest.GetAimPoint() - transform.position).normalized;
