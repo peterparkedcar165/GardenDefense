@@ -59,6 +59,7 @@
     <Compile Include="Assets\Editor\MainMenuPlanks.cs" />
     <Compile Include="Assets\Editor\RouteBuilder.cs" />
     <Compile Include="Assets\Editor\ColliderExclusivity.cs" />
+    <Compile Include="Assets\Editor\LedgeTiers.cs" />
     <Compile Include="Assets\Editor\NewLevel.cs" />
     <Compile Include="Assets\Editor\GardenBrush.cs" />
   </ItemGroup>
