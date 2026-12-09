@@ -71,6 +71,9 @@ public class UnderwaterGridManager : MonoBehaviour
                 else                  t.tileType = TileType.Seafloor;
 
                 if (hasHighgroundGround) t.isHighground = true;
+                // a ledge cell (the ledge brush, Tommy 2026-12-09) is cliff only: no plant stands there, and it blocks no sight
+                // itself (its cliffs do). a boulder on it stays the obstacle it is
+                if (!hasCollider && LedgeFloors.IsLedge(highgroundGroundTilemap, cell)) { t.obstacleBlocksSight = false; t.tileType = TileType.Obstacle; }
                 t.underTreeTop = forest == GridTilemaps.Forest.Top;
                 GridTilemaps.ShapeObstacle(t, cell, colliderIsForest ? null : colliderTilemap, lowColliderTilemap, lightColliderTilemap,
                     forest == GridTilemaps.Forest.Trunk ? forestMap : null);
@@ -81,7 +84,8 @@ public class UnderwaterGridManager : MonoBehaviour
         // what a cell is once the pickaxe breaks its rock (Tommy, 2026-11-30): the order above without the rocks (a lamp
         // on LightCollider still blocks it)
         GridTilemaps.SetLevel(groundTilemap, colliderTilemap, lowColliderTilemap, cell =>
-            GridTilemaps.ForestAt(treesTilemap, colliderTilemap, cell, out _) == GridTilemaps.Forest.Trunk
+            LedgeFloors.IsLedge(highgroundGroundTilemap, cell) ? TileType.Obstacle
+            : GridTilemaps.ForestAt(treesTilemap, colliderTilemap, cell, out _) == GridTilemaps.Forest.Trunk
                 || GridTilemaps.Has(lightColliderTilemap, cell) ? TileType.Obstacle
             : GridTilemaps.Has(pathTilemap, cell) ? TileType.Path
             : TileType.Seafloor);

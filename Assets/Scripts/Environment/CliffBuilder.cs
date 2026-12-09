@@ -12,7 +12,9 @@ using UnityEngine.Tilemaps;
 // counts as the one beside it inside, so no cliff runs along the map's edge.
 //
 // in play it also lays a thin edge collider on every border between a raised and a low cell, on the
-// Obstacle layer, so insects' chase sweeps, pushes and wind stop at a cliff like at an obstacle tile
+// Obstacle layer, so insects' chase sweeps, pushes and wind stop at a cliff like at an obstacle tile.
+// ledges (LedgeTile, Tommy 2026-12-09) are painted on the level's high ground; a decoration tier counts the ones on its
+// floor or higher as raised (LedgeFloors), so a band of them draws stacked cliffs
 [ExecuteAlways]
 public class CliffBuilder : MonoBehaviour
 {
@@ -92,16 +94,62 @@ public class CliffBuilder : MonoBehaviour
         Tilemap.tilemapTileChanged -= OnTilesChanged;
     }
 
-    // painting raised ground in the editor redraws the cliffs (the cliff maps changing doesn't come back here)
+    // painting raised ground in the editor redraws the cliffs (the cliff maps changing doesn't come back here), and so
+    // does painting ledges on the level's high ground for a decoration tier (their floors are worked out again)
     private void OnTilesChanged(Tilemap map, Tilemap.SyncTile[] changes)
     {
         if (Application.isPlaying || raisedMaps == null) return;
-        foreach (Tilemap raised in raisedMaps)
-            if (raised == map) { Rebuild(); return; }
+        if (!Reads(map)) return;
+        LedgeFloors.Invalidate(map);
+        Rebuild();
+    }
+
+    // the maps whose cells raise this tier's ground: its own raised maps, and for a decoration tier the level's high
+    // ground, where the ledge brush's cells stand
+    public bool Reads(Tilemap map)
+    {
+        if (map == null || raisedMaps == null) return false;
+        if (System.Array.IndexOf(raisedMaps, map) >= 0) return true;
+        FindLedges();
+        return map == _ledges;
+    }
+
+    // the ledge brush (LedgeTile, Tommy 2026-12-09): a decoration tier (CliffTops2 and up, its number its floor) counts
+    // a ledge cell on the level's HighgroundGround as raised when the ledge stands on its floor or higher, so a band of
+    // ledges draws one cliff per floor. the level's own tier needs nothing: a ledge is a tile on its raised map
+    private int _tier = 1;
+    private Tilemap _ledges;
+    private Dictionary<Vector3Int, TileBase> _previewLedges;
+
+    private void FindLedges()
+    {
+        _tier = 1;
+        _ledges = null;
+        if (buildEdges || tops == null) return;
+        string name = tops.name;
+        int k = name.Length;
+        while (k > 0 && char.IsDigit(name[k - 1])) k--;
+        if (k == name.Length || !int.TryParse(name.Substring(k), out int tier) || tier < 2) return;
+        _tier = tier;
+        _ledges = GridTilemaps.Sibling(tops, "HighgroundGround");
+    }
+
+    private bool RaisedByLedge(Vector3Int p)
+    {
+        if (_ledges == null) return false;
+        Vector2Int min = _min, max = _max;
+        if (!_hasBounds)
+        {
+            BoundsInt b = _ledges.cellBounds;
+            min = new Vector2Int(b.xMin, b.yMin);
+            max = new Vector2Int(b.xMax - 1, b.yMax - 1);
+        }
+        return LedgeFloors.FloorAt(_ledges, min, max, p, _previewLedges) >= _tier;
     }
 
     private void FindBounds()
     {
+        FindLedges();
         _hasBounds = false;
         if (boundsMap == null) return;
         foreach (Vector3Int p in boundsMap.cellBounds.allPositionsWithin)
@@ -111,6 +159,15 @@ public class CliffBuilder : MonoBehaviour
             _min = Vector2Int.Min(_min, (Vector2Int)p);
             _max = Vector2Int.Max(_max, (Vector2Int)p);
         }
+    }
+
+    // the map's first and last cells (its ground's), false when it has no bounds map
+    public bool MapBounds(out Vector2Int min, out Vector2Int max)
+    {
+        FindBounds();
+        min = _min;
+        max = _max;
+        return _hasBounds;
     }
 
     private bool Raised(Vector3Int p)
@@ -123,32 +180,42 @@ public class CliffBuilder : MonoBehaviour
         if (_previewRaised != null && _previewRaised.TryGetValue(p, out bool previewed)) return previewed;
         foreach (Tilemap map in raisedMaps)
             if (map != null && map.HasTile(p)) return true;
-        return false;
+        return RaisedByLedge(p);
     }
 
     // the brush's hover preview in the editor (Tommy, 2026-12-05: see what a stroke changes before painting): the cliff
-    // pieces that would differ if these cells were raised (painted) or not (erased), as top and face changes, null where a
-    // piece would go. a cell's piece reads its 8 neighbours, so only the cells within 1 of a changed one are looked at
+    // pieces that would differ once map has the stroke's tiles (null for an erase), as top and face changes, null where a
+    // piece would go. a cell's piece reads its 8 neighbours, so only the cells within 1 of a changed one are looked at,
+    // or every cell when the stroke moves the ledges' floors (a ledge's floor hangs on the whole band)
     private Dictionary<Vector3Int, bool> _previewRaised;
 
-    public void PreviewChanges(IEnumerable<Vector3Int> cells, bool raised,
+    public void PreviewChanges(Tilemap map, IEnumerable<KeyValuePair<Vector3Int, TileBase>> stroke,
         Dictionary<Vector3Int, TileBase> topChanges, Dictionary<Vector3Int, TileBase> faceChanges)
     {
-        if (cliffSet == null || tops == null || faces == null || raisedMaps == null) return;
+        if (cliffSet == null || tops == null || faces == null || raisedMaps == null || map == null) return;
         TileBase[] topTiles = cliffSet.topTiles ?? new TileBase[0];
         TileBase[] faceTiles = cliffSet.faceTiles ?? new TileBase[0];
         FindBounds();
         BoundsInt area = Area();
+        bool raises = System.Array.IndexOf(raisedMaps, map) >= 0;
         _previewRaised = new Dictionary<Vector3Int, bool>();
+        if (map == _ledges)
+        {
+            _previewLedges = new Dictionary<Vector3Int, TileBase>();
+            foreach (KeyValuePair<Vector3Int, TileBase> s in stroke) _previewLedges[s.Key] = s.Value;
+        }
         try
         {
-            foreach (Vector3Int c in cells) _previewRaised[c] = raised;
+            if (raises)
+                foreach (KeyValuePair<Vector3Int, TileBase> s in stroke) _previewRaised[s.Key] = s.Value != null;
             var look = new HashSet<Vector3Int>();
-            foreach (Vector3Int c in _previewRaised.Keys)
+            if (_previewLedges != null)
+                foreach (Vector3Int p in area.allPositionsWithin) look.Add(p);
+            foreach (KeyValuePair<Vector3Int, TileBase> s in stroke)
                 for (int dx = -1; dx <= 1; dx++)
                     for (int dy = -1; dy <= 1; dy++)
                     {
-                        Vector3Int p = new Vector3Int(c.x + dx, c.y + dy, 0);
+                        Vector3Int p = new Vector3Int(s.Key.x + dx, s.Key.y + dy, 0);
                         if (!_hasBounds || area.Contains(p)) look.Add(p);
                     }
             foreach (Vector3Int p in look)
@@ -169,7 +236,11 @@ public class CliffBuilder : MonoBehaviour
                 if (faces.GetTile(p) != face) faceChanges[p] = face;
             }
         }
-        finally { _previewRaised = null; }
+        finally
+        {
+            _previewRaised = null;
+            _previewLedges = null;
+        }
     }
 
     private int Neighbours(Vector3Int p)

@@ -11,7 +11,8 @@ using UnityEngine.Tilemaps;
 // - a pine painted on Collider moves to the Trees map and joins the forest there (PineForestTrees)
 // - anything else painted on Collider or LowCollider over a pine takes that cell off the forest, tree tops excepted
 //   (PineForestTrees.ClearPinesUnder)
-// - painting or erasing raised ground redraws the cliffs round it (CliffBuilder)
+// - painting or erasing raised ground redraws the cliffs round it (CliffBuilder), and ledges (LedgeTile) the cliffs of
+//   every floor they reach
 // and every changed cell's neighbours are redrawn, so forests, paths and water show their new shapes for an erase too.
 // a cell that will be emptied shows empty (PreviewBlankTile). flood fill keeps Unity's own preview
 [CustomEditor(typeof(GardenBrush))]
@@ -112,12 +113,10 @@ public class GardenBrushEditor : GridBrushEditor
     {
         foreach (CliffBuilder builder in Object.FindObjectsByType<CliffBuilder>(FindObjectsInactive.Exclude))
         {
-            if (builder == null || builder.raisedMaps == null || System.Array.IndexOf(builder.raisedMaps, map) < 0) continue;
-            var cells = new List<Vector3Int>();
-            foreach (KeyValuePair<Vector3Int, TileBase> s in stroke) cells.Add(s.Key);
+            if (builder == null || !builder.Reads(map)) continue;
             var tops = new Dictionary<Vector3Int, TileBase>();
             var faces = new Dictionary<Vector3Int, TileBase>();
-            builder.PreviewChanges(cells, !erase, tops, faces);
+            builder.PreviewChanges(map, stroke, tops, faces);
             foreach (KeyValuePair<Vector3Int, TileBase> t in tops) Show(builder.tops, t.Key, t.Value != null ? t.Value : PreviewBlankTile.Instance);
             foreach (KeyValuePair<Vector3Int, TileBase> f in faces) Show(builder.faces, f.Key, f.Value != null ? f.Value : PreviewBlankTile.Instance);
         }

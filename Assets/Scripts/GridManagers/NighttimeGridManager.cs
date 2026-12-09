@@ -70,6 +70,9 @@ public class NighttimeGridManager : MonoBehaviour
 
                 // water over highground ground is highground water: the HighgroundWater map is gone (Tommy, 2026-11-28)
                 if (hasHighgroundGround) t.isHighground = true;
+                // a ledge cell (the ledge brush, Tommy 2026-12-09) is cliff only: no plant stands there, and it blocks no sight
+                // itself (its cliffs do). a boulder on it stays the obstacle it is
+                if (!hasCollider && LedgeFloors.IsLedge(highgroundGroundTilemap, cell)) { t.obstacleBlocksSight = false; t.tileType = TileType.Obstacle; }
                 t.underTreeTop = forest == GridTilemaps.Forest.Top;
                 GridTilemaps.ShapeObstacle(t, cell, colliderIsForest ? null : colliderTilemap, lowColliderTilemap,
                     forest == GridTilemaps.Forest.Trunk ? forestMap : null);
@@ -80,7 +83,8 @@ public class NighttimeGridManager : MonoBehaviour
 
         // what a cell is once the pickaxe breaks its rock (Tommy, 2026-11-30): the order above without the rocks
         GridTilemaps.SetLevel(groundTilemap, colliderTilemap, lowColliderTilemap, cell =>
-            GridTilemaps.ForestAt(treesTilemap, colliderTilemap, cell, out _) == GridTilemaps.Forest.Trunk ? TileType.Obstacle
+            LedgeFloors.IsLedge(highgroundGroundTilemap, cell) ? TileType.Obstacle
+            : GridTilemaps.ForestAt(treesTilemap, colliderTilemap, cell, out _) == GridTilemaps.Forest.Trunk ? TileType.Obstacle
             : GridTilemaps.Has(pathTilemap, cell) ? TileType.Path
             : GridTilemaps.Has(waterTilemap, cell) || GridTilemaps.Has(lowgroundWaterTilemap, cell) ? TileType.Water
             : GridTilemaps.Has(dirtTilemap, cell) ? TileType.Dirt

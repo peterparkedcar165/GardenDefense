@@ -19,17 +19,22 @@ public static class HighgroundTiers
     private const string Undo_ = "Add Highground Tier";
 
     [MenuItem("Tools/Garden Defense/Add Highground Tier")]
-    private static void AddTier()
+    private static void AddTierFromMenu()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) return;
+        if (AddTier(true) == null)
+            EditorUtility.DisplayDialog(Undo_, "This level has no cliffs to build on (no CliffBuilder with its maps).", "OK");
+    }
+
+    // the next tier in the open level, or null when it has no cliffs to build on. select: pick its raised map to paint
+    // on (the menu; the ledge brush adds tiers quietly, LedgeTiers)
+    internal static CliffBuilder AddTier(bool select)
+    {
         CliffBuilder[] builders = Object.FindObjectsByType<CliffBuilder>(FindObjectsInactive.Include);
         CliffBuilder level = builders.FirstOrDefault(b => b.buildEdges);
         if (level == null || level.tops == null || level.faces == null || level.raisedMaps == null
             || level.raisedMaps.Length == 0 || level.raisedMaps[0] == null)
-        {
-            EditorUtility.DisplayDialog(Undo_, "This level has no cliffs to build on (no CliffBuilder with its maps).", "OK");
-            return;
-        }
+            return null;
 
         Transform grid = level.tops.transform.parent;
         int n = 2;
@@ -64,8 +69,11 @@ public static class HighgroundTiers
         builder.Rebuild();
 
         EditorSceneManager.MarkSceneDirty(grid.gameObject.scene);
-        Selection.activeGameObject = raised.gameObject;
-        Debug.Log($"[Highground] tier {n} added: paint its ground on {raised.name} (now selected), the cliffs draw themselves on {faces.name} and {tops.name}");
+        if (select) Selection.activeGameObject = raised.gameObject;
+        Debug.Log(select
+            ? $"[Highground] tier {n} added: paint its ground on {raised.name} (now selected), the cliffs draw themselves on {faces.name} and {tops.name}"
+            : $"[Highground] tier {n} added for the ledges' floor {n} ({raised.name}, {faces.name}, {tops.name})");
+        return builder;
     }
 
     // a LowCollider map beside Collider in the open level, for a level that has none (Tommy, 2026-11-28: Level 6 was
