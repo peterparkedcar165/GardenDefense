@@ -340,7 +340,7 @@ public partial class NurseryMenu : MonoBehaviour
             if (step >= SaveData.GardenHealthPrices.Length) price.SetWord("MAX", Done, false);
             else price.SetPrice(SaveData.GardenHealthPrices[step]);
         });
-        // the level end bonus under the row, as on Tommy's Nursery canvas (2026-11-30): perfect from 200
+        // the level end bonus under the row, as on Tommy's Nursery canvas (2026-11-30): perfect from 180 since 2026-12-09 (was 200)
         Para(page, $"Level-end EXP bonus: {GameManager.PerfectGardenHealth} or more counts as perfect, so the extra health is a cushion.\n" +
             $"Under 100: -50%. 100 to {GameManager.PerfectGardenHealth - 1}: +0%. {GameManager.PerfectGardenHealth} and up: +100%.", 15f, Cream, Ink, 2f);
     }
