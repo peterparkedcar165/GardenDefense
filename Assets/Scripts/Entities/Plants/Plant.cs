@@ -806,7 +806,7 @@ public abstract class Plant : Entity, IAttackable
         baseSkillHealth               = data.baseSkillHealth;
         elementalType                 = data.elementalType;
         damageType                    = data.damageType;
-        if (elementalType == ElementalType.Fire) heatResistanceAdder += 0.5f; // 50% resistance to heat-driven warming, not full immunity
+        if (elementalType == ElementalType.Fire) heatResistanceAdder += 0.25f; // 25% resistance to heat-driven warming (Tommy, 2026-12-10; was 50%)
         if (elementalType == ElementalType.Ice)  coldResistanceAdder += 0.5f; // 50% resistance to cold-driven cooling, not full immunity
         // comfort by element (Tommy, 2026-12-10, GD - Temperature Rework Prompt): 5 to 20, Fire 5 to 30, Ice -5 to 20; a
         // heat immune plant (data.heatImmune: Aloe Vera, Saguaro, Holly) is comfortable up to 40. every meter runs from
@@ -904,8 +904,29 @@ public abstract class Plant : Entity, IAttackable
         // a plant with mulches always shows its widget, so its rarity squares stay visible like
         // items in teamfight tactics (proposal: the vault only says they sit above the plant)
         bool mulched = mulches.Count > 0;
-        _widget.SetVisible(IsAlive && (focused || hurt || skill || always || mulched || PassiveBarAlwaysShown));
+        // the temperature bar, the lowest bar, shown all the time on Hot and Cold levels (Tommy, 2026-12-10)
+        bool warmth = UpdateTemperatureBar();
+        _widget.SetVisible(IsAlive && (focused || hurt || skill || always || mulched || PassiveBarAlwaysShown || warmth));
         UpdateMulchMarkers();
+    }
+
+    // the plant's place on its -10 to 40 meter, in a colour for how far past its comfort it is, with a mark at each end of
+    // its comfort; only where the weather moves the meter (Hot and Cold). true while shown
+    private bool UpdateTemperatureBar()
+    {
+        WeatherManager weather = WeatherManager.instance;
+        bool show = IsAlive && weather != null && (weather.temperature == TemperatureType.Hot || weather.temperature == TemperatureType.Cold);
+        if (!show)
+        {
+            _widget.RemoveTemperatureBar();
+            return false;
+        }
+        float range = Mathf.Max(0.01f, temperatureMax - temperatureMin);
+        PlantWidgetStyle style = PlantWidget.Style;
+        Color color = style != null ? style.TemperatureColor(temperature - comfortMax, comfortMin - temperature, IsFrozenSolid) : Color.white;
+        _widget.SetTemperatureBar((temperature - temperatureMin) / range, color,
+            (comfortMin - temperatureMin) / range, (comfortMax - temperatureMin) / range);
+        return true;
     }
 
     // the rarity squares by the health bar, rebuilt only when what's equipped changes
@@ -1434,9 +1455,15 @@ public abstract class Plant : Entity, IAttackable
         }
         temperature = Mathf.Clamp(temperature, temperatureMin, temperatureMax);
 
-        if (WeatherManager.instance != null && WeatherManager.instance.temperature == TemperatureType.Hot
-            && occupiedTile != null && (occupiedTile.tileType == TileType.Water || occupiedTile.isWaterAdjacent))
-            temperature = Mathf.Min(temperature, 10f);
+        // on or next to water on a Hot level a plant is Hydrated, +50% Heat Resistance (Tommy, 2026-12-10: in place of
+        // water holding it at 10)
+        bool hydrated = WeatherManager.instance != null && WeatherManager.instance.temperature == TemperatureType.Hot
+            && occupiedTile != null && (occupiedTile.tileType == TileType.Water || occupiedTile.isWaterAdjacent);
+        if (hydrated != HasEffect<HydratedEffect>())
+        {
+            if (hydrated) ApplyEffect(new HydratedEffect(this));
+            else RemoveEffect<HydratedEffect>();
+        }
 
         if (WeatherManager.instance != null && WeatherManager.instance.temperature == TemperatureType.Cold
             && occupiedTile != null && (occupiedTile.isHeatSource || occupiedTile.isHeatAdjacent))

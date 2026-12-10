@@ -469,7 +469,7 @@ public class WeatherManager : MonoBehaviour
         switch (type)
         {
             // Tommy, 2026-12-10 (GD - Temperature Rework Prompt): heat weakens, cold slows and hurts, both by how far past comfort
-            case TemperatureType.Hot:    return "The heat raises plant temperature 1 degree a second. Past its comfort a plant is Overheated: it loses 2.5% Max Health (its Health with it) and 1.75 Armor and Magic Armor per degree, at most 50% and 35. Heat deals no damage.";
+            case TemperatureType.Hot:    return "The heat raises plant temperature 1 degree a second. Past its comfort a plant is Overheated: it loses 2.5% Max Health (its Health with it) and 1.75 Armor and Magic Armor per degree, at most 50% and 35. Heat deals no damage. Plants on or next to water are Hydrated: +50% Heat Resistance.";
             case TemperatureType.Warm:   return "Pleasantly warm. No significant effect on plants.";
             case TemperatureType.Normal: return "Conditions normal. Plants are neither heated nor cooled, so they stay in their comfort range.";
             case TemperatureType.Chill:  return "Pleasantly cool. No significant effect on plants.";

@@ -87,6 +87,29 @@ public class PlantWidgetStyle : ScriptableObject
     [Range(0f, 1f)] public float glowMinAlpha = 0.7f;
     [Range(0f, 1f)] public float glowMaxAlpha = 1f;
 
+    [Header("Temperature bar (Tommy, 2026-12-10: the lowest bar on Hot and Cold levels)")]
+    [Tooltip("inside the plant's comfort")]
+    public Color temperatureComfort = new Color32(0xA5, 0xD6, 0x6B, 0xFF);
+    [Tooltip("just above its comfort, turning to Hot by 20 degrees past")]
+    public Color temperatureWarm = new Color32(0xFF, 0xB3, 0x30, 0xFF);
+    public Color temperatureHot = new Color32(0xE5, 0x39, 0x35, 0xFF);
+    [Tooltip("just below its comfort, turning to Cold by 20 degrees past")]
+    public Color temperatureCool = new Color32(0x81, 0xD4, 0xFA, 0xFF);
+    public Color temperatureCold = new Color32(0x1E, 0x5B, 0xE8, 0xFF);
+    [Tooltip("Frozen Solid")]
+    public Color temperatureFrozen = new Color32(0xE3, 0xF6, 0xFF, 0xFF);
+    [Tooltip("the two 1 pixel lines at the ends of the plant's comfort")]
+    public Color temperatureMark = new Color32(0x14, 0x14, 0x14, 0xFF);
+
+    // the fill's colour from how far the plant is past its comfort (degrees above it, degrees below it), full at 20 past
+    public Color TemperatureColor(float degreesAbove, float degreesBelow, bool frozen)
+    {
+        if (frozen) return temperatureFrozen;
+        if (degreesAbove > 0f) return Color.Lerp(temperatureWarm, temperatureHot, Mathf.Clamp01(degreesAbove / ClimateEffect.FullAt));
+        if (degreesBelow > 0f) return Color.Lerp(temperatureCool, temperatureCold, Mathf.Clamp01(degreesBelow / ClimateEffect.FullAt));
+        return temperatureComfort;
+    }
+
     public Color ExtraBarColor(int index)
     {
         if (extraBarColors == null || extraBarColors.Length == 0) return Color.white;

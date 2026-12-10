@@ -44,7 +44,13 @@ public class PlantWidget : MonoBehaviour
         public Color? overlayColor;
         public float overlayTarget = -1f;
         public float overlayDisplayed = -1f;
+        // the temperature bar (SetTemperatureBar): kept the lowest, with a mark at each end of the plant's comfort
+        public bool temperature;
+        public float markMin, markMax;
+        public Image markMinImage, markMaxImage;
     }
+
+    private const string TemperatureKey = "temperature";
 
     private Transform owner;
     private float baseHeightUnits;
@@ -192,12 +198,38 @@ public class PlantWidget : MonoBehaviour
         if (bar == null)
         {
             bar = new Bar { key = key };
-            extraBars.Add(bar);
+            // the temperature bar stays the lowest
+            int temperatureAt = extraBars.FindIndex(b => b.temperature);
+            if (temperatureAt >= 0) extraBars.Insert(temperatureAt, bar);
+            else extraBars.Add(bar);
             layoutDirty = true;
         }
         bar.color = color;
         bar.target = Mathf.Clamp01(value);
         bar.displayed = EaseUpOnly(bar.displayed, bar.target);
+    }
+
+    // the plant's temperature (Tommy, 2026-12-10): the lowest bar, filled to its place on its meter (0 to 1) in a colour for how
+    // comfortable it is, with a 1 pixel line where its comfort starts and ends (0 to 1 along the bar). follows the meter at once
+    public void SetTemperatureBar(float fraction, Color color, float comfortMin, float comfortMax)
+    {
+        Bar bar = FindBar(TemperatureKey);
+        if (bar == null)
+        {
+            bar = new Bar { key = TemperatureKey, temperature = true };
+            extraBars.Add(bar);
+            layoutDirty = true;
+        }
+        bar.color = color;
+        bar.target = Mathf.Clamp01(fraction);
+        bar.displayed = bar.target;
+        bar.markMin = Mathf.Clamp01(comfortMin);
+        bar.markMax = Mathf.Clamp01(comfortMax);
+    }
+
+    public void RemoveTemperatureBar()
+    {
+        if (FindBar(TemperatureKey) != null) RemoveExtraBar(TemperatureKey);
     }
 
     // a second fill over an extra bar, in its own colour (the Dandelion's second Intercept charge, Tommy 2026-12-05); a value
@@ -218,6 +250,8 @@ public class PlantWidget : MonoBehaviour
         if (bar.frame != null) Destroy(bar.frame.gameObject);
         if (bar.fill != null) Destroy(bar.fill.gameObject);
         if (bar.overlay != null) Destroy(bar.overlay.gameObject);
+        if (bar.markMinImage != null) Destroy(bar.markMinImage.gameObject);
+        if (bar.markMaxImage != null) Destroy(bar.markMaxImage.gameObject);
         extraBars.Remove(bar);
         layoutDirty = true;
     }
@@ -358,6 +392,11 @@ public class PlantWidget : MonoBehaviour
                 bar.fill = NewImage("ExtraFill", fillsRoot, Style.fillThin, Image.Type.Sliced, Color.white);
                 bar.overlay = NewImage("ExtraOverlay", fillsRoot, Style.fillThin, Image.Type.Sliced, Color.white);
             }
+            if (bar.temperature && bar.markMinImage == null)
+            {
+                bar.markMinImage = NewImage("ComfortMin", fillsRoot, null, Image.Type.Simple, Style.temperatureMark);
+                bar.markMaxImage = NewImage("ComfortMax", fillsRoot, null, Image.Type.Simple, Style.temperatureMark);
+            }
             Place(bar.frame, left, barTop, width, ExtraBarHeight);
             barTop += 1 - ExtraBarHeight;
         }
@@ -402,6 +441,20 @@ public class PlantWidget : MonoBehaviour
         // written only when different, so a settled bar doesn't touch its rect every frame
         Vector2 position = new Vector2(Mathf.Round(frameRect.anchoredPosition.x) + 1f, Mathf.Round(frameRect.anchoredPosition.y) - 1f);
         Vector2 size = new Vector2(fillWidth, Mathf.Round(frameRect.sizeDelta.y) - 2f);
+        if (rect.anchoredPosition != position) rect.anchoredPosition = position;
+        if (rect.sizeDelta != size) rect.sizeDelta = size;
+    }
+
+    // a 1 pixel line across the inside of a bar, on the whole pixel nearest that share of it
+    private void PlaceMark(Image mark, Image frame, float fraction)
+    {
+        if (mark == null) return;
+        RectTransform frameRect = frame.rectTransform;
+        int inside = Width - 2;
+        float x = Mathf.Round(frameRect.anchoredPosition.x) + 1f + Mathf.Clamp(Mathf.Round(inside * fraction), 0f, inside - 1);
+        Vector2 position = new Vector2(x, Mathf.Round(frameRect.anchoredPosition.y) - 1f);
+        Vector2 size = new Vector2(1f, Mathf.Round(frameRect.sizeDelta.y) - 2f);
+        RectTransform rect = mark.rectTransform;
         if (rect.anchoredPosition != position) rect.anchoredPosition = position;
         if (rect.sizeDelta != size) rect.sizeDelta = size;
     }
@@ -457,6 +510,11 @@ public class PlantWidget : MonoBehaviour
             {
                 bar.overlay.color = bar.overlayColor ?? bar.fill.color;
                 PlaceFill(bar.overlay, bar.frame, bar.overlayDisplayed < 0f ? 0f : bar.overlayDisplayed);
+            }
+            if (bar.temperature)
+            {
+                PlaceMark(bar.markMinImage, bar.frame, bar.markMin);
+                PlaceMark(bar.markMaxImage, bar.frame, bar.markMax);
             }
         }
 
