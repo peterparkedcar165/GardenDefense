@@ -88,6 +88,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\MosquitoBiteEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Entity.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\ColdAuraEffect.cs" />
+    <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\ClimateEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\PuncturedEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\ScoutAnt.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\EngagedEffect.cs" />
@@ -274,6 +275,7 @@
     <Compile Include="Assets\Scripts\Fertilizer\WeatherFertilizerData.cs" />
     <Compile Include="Assets\Scripts\UI\PathHoverTrigger.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\SoakedEffect.cs" />
+    <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\OverheatedEffect.cs" />
     <Compile Include="Assets\Scripts\Spawning\ProceduralLevel.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\Ant.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\ElementalEffects\GrassPrimer.cs" />
@@ -468,6 +470,7 @@
     <Compile Include="Assets\Scripts\Mulch\HealSplashMulchData.cs" />
     <Compile Include="Assets\Scripts\UI\MenuPanel\SettingsMenu.cs" />
     <Compile Include="Assets\Scripts\Skills\LightFader.cs" />
+    <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\FrozenSolidEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Sunflower.cs" />
     <Compile Include="Assets\Scripts\TextIndicators\DamageIndicator.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\CattailData.cs" />
@@ -609,6 +612,7 @@
     <Compile Include="Assets\Scripts\Environment\ParticleLightResponse.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\AloeVeraProjectile.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\IronbarkCounterShieldEffect.cs" />
+    <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\FrostbittenEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\CaveSpider.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\AirBubbleEffect.cs" />
     <Compile Include="Assets\Scripts\Environment\LineOfSight.cs" />
