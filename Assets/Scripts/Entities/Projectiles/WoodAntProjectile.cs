@@ -118,9 +118,9 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     // insect it meets, and bursts there if it meets none
     private void FlyBack()
     {
-        if (returned.Waiting(Time.deltaTime))
+        if (returned.Waiting(returned.Clock(Time.deltaTime)))
         {
-            held?.Tick(Time.deltaTime);
+            held?.Tick(returned.Clock(Time.deltaTime));
             return;
         }
         if (held != null)

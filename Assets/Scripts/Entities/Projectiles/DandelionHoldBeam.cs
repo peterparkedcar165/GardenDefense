@@ -80,7 +80,8 @@ public class DandelionHoldBeam : MonoBehaviour
             Destroy(gameObject);
             return;
         }
-        float dt = Time.deltaTime;
+        // held still while he is Frozen Solid: no fade, no flicker, kept till he thaws (Tommy, 2026-12-10)
+        float dt = _by.IsFrozenSolid ? 0f : Time.deltaTime;
         _age += dt;
         _frameTimer += dt;
         while (_frameTimer >= FrameTime)

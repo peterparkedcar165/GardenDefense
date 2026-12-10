@@ -482,6 +482,8 @@ public class Dandelion : Shooter
     private void UpdateHold()
     {
         if (ReferenceEquals(_held, null)) return;
+        // frozen solid: he keeps what he holds, as it is, until he thaws (Tommy, 2026-12-10)
+        if (_held != null && IsFrozenSolid) { _holdUntil += Time.deltaTime; return; }
         if (_held == null || Time.time >= _holdUntil)
         {
             // the hold is over and the projectile is sent back (it's still there): Counterspell starts

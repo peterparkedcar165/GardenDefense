@@ -134,9 +134,9 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
     // flies on to where it was, bursting on the first insect it meets, or there
     private IEnumerator ReturnRoutine()
     {
-        while (returned.Waiting(Time.deltaTime))
+        while (returned.Waiting(returned.Clock(Time.deltaTime)))
         {
-            held?.Tick(Time.deltaTime);
+            held?.Tick(returned.Clock(Time.deltaTime));
             yield return null;
         }
         held?.Release();

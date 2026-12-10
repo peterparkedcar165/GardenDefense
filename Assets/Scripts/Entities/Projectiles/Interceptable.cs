@@ -59,6 +59,10 @@ public class ReturnedShot
         _pauseLeft = motion.hold;
     }
 
+    // the time a held projectile gets this frame: none while he is Frozen Solid (Tommy, 2026-12-10: what he holds is kept,
+    // and doesn't move, until he thaws)
+    public float Clock(float deltaTime) => by != null && by.IsFrozenSolid ? 0f : deltaTime;
+
     // true while it still hangs where it was caught
     public bool Waiting(float deltaTime)
     {

@@ -1449,6 +1449,8 @@ public abstract class Plant : Entity, IAttackable
 
         // frozen solid at the bottom of the meter, thawed only above 0 (Tommy, 2026-12-10); the meter still drifts
         bool frozen = IsFrozenSolid;
+        // a skill's body animation keeps the body for as long after the thaw as it had left
+        if (frozen && _bodyInterruptUntil > Time.time) _bodyInterruptUntil += Time.deltaTime;
         if (!frozen && temperature <= temperatureMin + 0.0001f) ApplyEffect(new FrozenSolidEffect(this));
         else if (frozen && temperature > FrozenSolidEffect.ThawAbove) RemoveEffect<FrozenSolidEffect>();
     }
