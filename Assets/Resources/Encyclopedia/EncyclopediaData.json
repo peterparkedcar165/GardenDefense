@@ -3053,13 +3053,13 @@
     "Weather",
     "Damage Over Time"
    ],
-   "desc": "Lowers <b>Accuracy</b> and deals <color=#D3D3D3><b><link=\"kw:True Neutral Damage\">True Neutral Damage</link></b></color> every second. <b>Aloe Vera</b>, <b>Saguaro</b> and plants under <b>Snow Ward</b> are immune.",
+   "desc": "Lowers <b>Accuracy</b> and deals <color=#D3D3D3><b><link=\"kw:True Neutral Damage\">True Neutral Damage</link></b></color> every 3 seconds. <b>Aloe Vera</b>, <b>Saguaro</b> and plants under <b>Snow Ward</b> are immune.",
    "sources": [
     {
      "kind": "weather",
      "id": "Sandstorm",
      "name": "Sandstorm",
-     "detail": "every plant, all level: <color=#FF4040><b>-10%</b></color> <b>Accuracy</b> and <color=#FF4040><b>8</b></color> damage every <color=#00FF00><b>1s</b></color>"
+     "detail": "every plant, all level: <color=#FF4040><b>-10%</b></color> <b>Accuracy</b> and <color=#FF4040><b>8</b></color> damage every <color=#00FF00><b>3s</b></color>"
     }
    ],
    "more": 0
@@ -4807,7 +4807,7 @@
      "kind": "weather",
      "id": "Sandstorm",
      "name": "Sandstorm",
-     "detail": "<color=#00FF00><b>8</b></color> damage every second, as damage over time"
+     "detail": "<color=#00FF00><b>8</b></color> damage every 3 seconds, as damage over time"
     },
     {
      "kind": "weather",
@@ -6136,7 +6136,7 @@
    "color": "#E8D9A8",
    "isNew": false,
    "icon": "wind",
-   "desc": "Every plant loses <color=#FF4040><b>10% Accuracy</b></color> and takes <color=#FF4040><b>8</b></color> damage per second. <b>Aloe Vera</b>, <b>Saguaro</b> and plants under <b>Snow Ward</b> are immune.",
+   "desc": "Every plant loses <color=#FF4040><b>10% Accuracy</b></color> and takes <color=#FF4040><b>8</b></color> damage every <color=#00FF00><b>3</b></color> seconds. <b>Aloe Vera</b>, <b>Saguaro</b> and plants under <b>Snow Ward</b> are immune.",
    "where": [
     "Level 12",
     "Level 13",
