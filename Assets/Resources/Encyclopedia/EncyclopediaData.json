@@ -3086,6 +3086,71 @@
    "more": 0
   },
   {
+   "id": "Overheated",
+   "name": "Overheated",
+   "color": "#FF8000",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Weather"
+   ],
+   "desc": "Lowers <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color> (its <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> with it, given back as the plant cools) and <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color>, more the hotter the plant is past its comfort. No damage.",
+   "sources": [
+    {
+     "kind": "weather",
+     "id": "Hot",
+     "name": "Hot",
+     "detail": "past its comfort: <color=#FF4040><b>-2.5%</b></color> <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color> and <color=#FF4040><b>-1.75</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> per degree, at most <color=#FF4040><b>-50%</b></color> and <color=#FF4040><b>-35</b></color> at <color=#00FF00><b>20</b></color> degrees past"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Frostbitten",
+   "name": "Frostbitten",
+   "color": "#00FFFF",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Weather",
+    "Damage Over Time"
+   ],
+   "desc": "Lowers <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> and deals <b><link=\"kw:Ice\">Ice</link></b> True damage every second, based on its <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>, more the colder the plant is past its comfort. None while <color=#00FFFF><b><link=\"kw:Frozen Solid\">Frozen Solid</link></b></color>.",
+   "sources": [
+    {
+     "kind": "weather",
+     "id": "Cold",
+     "name": "Cold",
+     "detail": "below its comfort: <color=#FF4040><b>-2.5%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> per degree (at most <color=#FF4040><b>-50%</b></color>); <color=#00FF00><b>1%</b></color> of <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color> every second just below comfort, up to <color=#00FF00><b>8%</b></color> at <color=#00FF00><b>20</b></color> degrees below"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "FrozenSolid",
+   "name": "Frozen Solid",
+   "color": "#00FFFF",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Weather",
+    "Crowd Control"
+   ],
+   "desc": "The plant can't attack or cast its skill; its cooldowns still tick, and every attack and animation waits where it was and goes on when it thaws. No cold damage while frozen. Not the <b><link=\"kw:Freeze\">Freeze</link></b> reaction.",
+   "sources": [
+    {
+     "kind": "weather",
+     "id": "Cold",
+     "name": "Cold",
+     "detail": "at <color=#00FF00><b>-10</b></color>, the coldest a plant gets, until it is warmed above <color=#00FF00><b>0</b></color>; every plant, <b><link=\"kw:Ice\">Ice</link></b> ones too"
+    }
+   ],
+   "more": 0
+  },
+  {
    "id": "MosquitoBite",
    "name": "Mosquito Bite",
    "color": "#8B0000",
@@ -4742,7 +4807,7 @@
      "kind": "weather",
      "id": "Sandstorm",
      "name": "Sandstorm",
-     "detail": "<color=#00FF00><b>8</b></color> damage every second, as damage over time; Levels 12 to 15 are Hot too"
+     "detail": "<color=#00FF00><b>8</b></color> damage every second, as damage over time"
     },
     {
      "kind": "weather",
@@ -4752,9 +4817,9 @@
     },
     {
      "kind": "weather",
-     "id": "Snow",
-     "name": "Snow",
-     "detail": "Levels 22 to 25 are Cold (Frostbitten)"
+     "id": "Cold",
+     "name": "Cold",
+     "detail": "<color=#00FFFF><b><link=\"kw:Frostbitten\">Frostbitten</link></b></color>: <color=#00FF00><b>1%</b></color> to <color=#00FF00><b>8%</b></color> of <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color> every second"
     }
    ],
    "more": 0
@@ -6092,6 +6157,38 @@
     "Level 27"
    ],
    "effect": "WeatherUnderwater"
+  },
+  {
+   "id": "Hot",
+   "name": "Hot",
+   "color": "#FF8000",
+   "isNew": false,
+   "icon": "fire",
+   "desc": "Plants warm up <color=#00FF00><b>1</b></color> degree a second (<b><link=\"kw:Fire\">Fire</link></b> plants half as fast). A plant starts at <color=#00FF00><b>10</b></color> and is comfortable from <color=#00FF00><b>5</b></color> to <color=#00FF00><b>20</b></color> (<b><link=\"kw:Fire\">Fire</link></b> plants up to <color=#00FF00><b>30</b></color>, <b><link=\"kw:Ice\">Ice</link></b> plants from <color=#00FF00><b>-5</b></color>; <b>Aloe Vera</b>, <b>Saguaro</b> and <b>Holly</b> never overheat). Past it a plant is <color=#FF8000><b><link=\"kw:Overheated\">Overheated</link></b></color>: it loses <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color> (its <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> with it, given back as it cools) and <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color>, more the hotter it gets. Heat deals no damage. Standing on or next to water keeps a plant at <color=#00FF00><b>10</b></color> or cooler; heavy <b>Rain</b> or <b>Snow</b> cools plants back down.",
+   "where": [
+    "Level 11",
+    "Level 12",
+    "Level 13",
+    "Level 14",
+    "Level 15"
+   ],
+   "effect": "Overheated"
+  },
+  {
+   "id": "Cold",
+   "name": "Cold",
+   "color": "#00FFFF",
+   "isNew": false,
+   "icon": "ice",
+   "desc": "Plants cool down <color=#00FF00><b>1</b></color> degree a second (<b><link=\"kw:Ice\">Ice</link></b> plants half as fast). A plant starts at <color=#00FF00><b>10</b></color> and is comfortable from <color=#00FF00><b>5</b></color> to <color=#00FF00><b>20</b></color> (<b><link=\"kw:Fire\">Fire</link></b> plants up to <color=#00FF00><b>30</b></color>, <b><link=\"kw:Ice\">Ice</link></b> plants from <color=#00FF00><b>-5</b></color>; <b>Aloe Vera</b>, <b>Saguaro</b> and <b>Holly</b> never overheat). Below it a plant is <color=#00FFFF><b><link=\"kw:Frostbitten\">Frostbitten</link></b></color>: slower attacks and damage every second, more the colder it gets. At <color=#00FF00><b>-10</b></color> it is <color=#00FFFF><b><link=\"kw:Frozen Solid\">Frozen Solid</link></b></color> until it is warmed above <color=#00FF00><b>0</b></color>. A plant on or next to a heat source stays at <color=#00FF00><b>10</b></color> or warmer; strong <b>Sunny</b> weather warms plants back up.",
+   "where": [
+    "Level 21",
+    "Level 22",
+    "Level 23",
+    "Level 24",
+    "Level 25"
+   ],
+   "effect": "Frostbitten"
   }
  ],
  "stats": [
