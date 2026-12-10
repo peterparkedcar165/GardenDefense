@@ -455,13 +455,7 @@ public class Saguaro : Aura
         _leanVisual.localPosition = _leanRestPosition + (feet - turn * feet);
     }
 
-    // stats and upgrades
-
-    public override void UpdateStats()
-    {
-        base.UpdateStats();
-        temperatureMax = comfortMax;
-    }
+    // stats and upgrades (his heat immunity is his data's heatImmune, Plant.LoadData)
 
     // his attack range never changes (Tommy: fixed range)
     public override void OnPath1Upgrade(int level)

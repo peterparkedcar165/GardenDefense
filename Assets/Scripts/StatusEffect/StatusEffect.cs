@@ -34,6 +34,10 @@ public class StatusEffect
     // alone instead of scaling it by the source's and target's duration stats again
     public bool durationIsFinal;
 
+    // the level's own climate on a plant (Overheated, Frostbitten): no plant or insect gives it, so no ward blocks or
+    // reflects it (Entity.ApplyEffect); Plant.UpdateTemperature puts it on and takes it off
+    public bool climate;
+
     // an elemental reaction's effect (Burn, Poisoned, Frostbite, Corrosion, Freeze, Steam, Sludge,
     // Brittle, Fracture, Germinate): applying it pays Botanical Alchemy (Entity.ApplyEffect)
     public virtual bool IsReaction => false;

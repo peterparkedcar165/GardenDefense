@@ -861,9 +861,11 @@ public class PlantUpgradeUI : EntityInfoPanel
 
         string state;
         Color color;
-        if (plant.temperature < plant.comfortMin)      { state = "Cold";    color = style.temperatureCold; }
-        else if (plant.temperature > plant.comfortMax) { state = "Hot";     color = style.temperatureHot; }
-        else                                           { state = "Comfort"; color = style.temperatureComfort; }
+        // the plant's own comfort with it (Tommy, 2026-12-10: comfort zones per plant), the marks show it on the bar
+        if (plant.temperature < plant.comfortMin)      { state = "Frostbitten"; color = style.temperatureCold; }
+        else if (plant.temperature > plant.comfortMax) { state = "Overheated";  color = style.temperatureHot; }
+        else                                           { state = "Comfort";     color = style.temperatureComfort; }
+        state += $" ({plant.comfortMin:0} to {plant.comfortMax:0})";
         if (temperatureBar.fill != null) temperatureBar.fill.color = color;
         if (temperatureBar.text != null && (plant.temperature != shownTemperature || state != shownTemperatureState))
         {

@@ -111,8 +111,10 @@ public class PlantData : ScriptableObject
     public float baseGrassResistance;
     public float baseWindResistance;
     public float baseDotResistance;
-    public float baseHeatResistance;   // slows temperature rise in Hot weather, does not reduce the resulting damage
-    public float baseColdResistance;   // slows temperature drop in Cold weather, does not reduce the resulting damage
+    public float baseHeatResistance;   // slows temperature rise in Hot weather, not the Overheated penalty itself
+    public float baseColdResistance;   // slows temperature drop in Cold weather, not the Frostbitten penalty itself
+    [Tooltip("immune to heat (Tommy, 2026-12-10: Aloe Vera, Saguaro, Holly): comfortable up to 40, the hottest a level gets, so never Overheated")]
+    public bool heatImmune;
     public float baseRespiration;      // slows Air depletion while Submerged, same shape as heat/cold resistance
 
     [Header("Offensive")]

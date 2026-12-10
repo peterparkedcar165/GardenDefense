@@ -1731,8 +1731,9 @@ public abstract class Entity : MonoBehaviour
             return;
         */
 
-        // Hellebore Protection intercept: negative effects aimed at a shielded entity can be reflected
-        if (effect.effectType == StatusEffect.Type.negative)
+        // Hellebore Protection intercept: negative effects aimed at a shielded entity can be reflected (not the
+        // level's climate, StatusEffect.climate)
+        if (effect.effectType == StatusEffect.Type.negative && !effect.climate)
         {
             bool blocked = false;
             StatusEffect[] guards = RentEffectSnapshot(out int guardCount);

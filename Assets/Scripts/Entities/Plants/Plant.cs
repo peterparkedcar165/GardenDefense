@@ -663,10 +663,12 @@ public abstract class Plant : Entity, IAttackable
 
     [Header("Temperature")]
     public float temperature = 10f;
-    public float baseComfortMin = 0f,    comfortMinAdder,    comfortMin;
+    // set from the plant's element and data when it loads (LoadData), whatever a prefab holds
+    public float baseComfortMin = 5f,    comfortMinAdder,    comfortMin;
     public float baseComfortMax = 20f,   comfortMaxAdder,    comfortMax;
     public float baseTemperatureMin = -10f, temperatureMinAdder, temperatureMin;
-    public float baseTemperatureMax = 30f,  temperatureMaxAdder, temperatureMax;
+    public float baseTemperatureMax = 40f,  temperatureMaxAdder, temperatureMax;
+    public const float TemperatureFloor = -10f, TemperatureCeiling = 40f;
     // percentage: slows how fast temperature drifts from Hot/Cold weather, not the damage it deals
     public float baseHeatResistance, heatResistanceAdder, heatResistanceMultiplier, heatResistance;
     public float baseColdResistance, coldResistanceAdder, coldResistanceMultiplier, coldResistance;
@@ -806,6 +808,13 @@ public abstract class Plant : Entity, IAttackable
         damageType                    = data.damageType;
         if (elementalType == ElementalType.Fire) heatResistanceAdder += 0.5f; // 50% resistance to heat-driven warming, not full immunity
         if (elementalType == ElementalType.Ice)  coldResistanceAdder += 0.5f; // 50% resistance to cold-driven cooling, not full immunity
+        // comfort by element (Tommy, 2026-12-10, GD - Temperature Rework Prompt): 5 to 20, Fire 5 to 30, Ice -5 to 20; a
+        // heat immune plant (data.heatImmune: Aloe Vera, Saguaro, Holly) is comfortable up to 40. every meter runs from
+        // -10 to 40 and starts at 10, inside every zone
+        baseComfortMin = elementalType == ElementalType.Ice ? -5f : 5f;
+        baseComfortMax = data.heatImmune ? TemperatureCeiling : elementalType == ElementalType.Fire ? 30f : 20f;
+        baseTemperatureMin = TemperatureFloor;
+        baseTemperatureMax = TemperatureCeiling;
         // a preview copy (the loadout screen's texts) keeps its base stats: no skill tree (Tommy, 2026-11-27)
         if (!BuildingPreview) SkillTreeManager.ApplyTo(this);
         if (!BuildingPreview) FertilizerManager.instance?.NotifyPlantPlaced(this);
@@ -1389,9 +1398,8 @@ public abstract class Plant : Entity, IAttackable
         }
     }
 
+    // running out of Air's damage (UpdateAir): 6% Max Health every 2 s, 2% more each tick
     private static readonly DamageTag[] temperatureDamageTags = { DamageTag.Weather };
-    private float temperatureDamageTimer;
-    private int temperatureDamageTicks;   // consecutive ticks spent out of comfort, resets on return
     private const float TemperatureDamageRampPerTick = 0.02f;  // +2% max health damage per tick
 
     private void UpdateTemperature()
@@ -1434,29 +1442,28 @@ public abstract class Plant : Entity, IAttackable
             && occupiedTile != null && (occupiedTile.isHeatSource || occupiedTile.isHeatAdjacent))
             temperature = Mathf.Max(temperature, 10f);
 
-        bool tooCold = temperature < comfortMin;
-        bool tooHot  = temperature > comfortMax;
+        // past comfort (Tommy, 2026-12-10, GD - Temperature Rework Prompt): no ramping damage any more, but Overheated above
+        // it and Frostbitten below it, both scaled by how far past, full at 20 degrees
+        ClimateEffect<OverheatedEffect>(temperature - comfortMax, () => new OverheatedEffect(this));
+        ClimateEffect<FrostbittenEffect>(comfortMin - temperature, () => new FrostbittenEffect(this));
+    }
 
-        if (tooCold || tooHot)
+    // on while the plant is past its comfort (degreesPast above 0), told every frame how far past, off back inside
+    private void ClimateEffect<T>(float degreesPast, System.Func<T> make) where T : ClimateEffect
+    {
+        T effect = GetEffect<T>();
+        if (degreesPast <= 0f)
         {
-            temperatureDamageTimer += Time.deltaTime;
-            if (temperatureDamageTimer >= 2f)
-            {
-                temperatureDamageTimer = 0f;
-                temperatureDamageTicks++;
-                // first tick is the base rate, each tick after ramps up another 2% max health,
-                // rewarding regulating plants that return the target to comfort before it stacks
-                float dmg = maxHealth * 0.03f * 2f + maxHealth * TemperatureDamageRampPerTick * (temperatureDamageTicks - 1);
-                ElementalType dmgElement = tooCold ? ElementalType.Ice : ElementalType.Fire;
-                Damage(dmg, DamageType.True, dmgElement, temperatureDamageTags);
-                DamageIndicator.Spawn(GetIndicatorPosition(), dmg, dmgElement, false);
-            }
+            if (effect != null) RemoveEffect<T>();
+            return;
         }
-        else
+        if (effect == null)
         {
-            temperatureDamageTimer = 0f;
-            temperatureDamageTicks = 0;
+            ApplyEffect(make());
+            effect = GetEffect<T>();
+            if (effect == null) return;
         }
+        effect.SetDegreesPast(degreesPast);
     }
 
     public virtual void ActivateSkill() {}

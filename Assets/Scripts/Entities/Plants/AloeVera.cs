@@ -88,7 +88,6 @@ public class AloeVera : Lobber
         skillChargeRateAdder -= rainChargeBonus;
 
         aoERadiusAdder -= path1RadiusBonus;
-        temperatureMax = comfortMax;
         float healpl  = AVData?.path2HealPerLevel           ?? 8f;
         float temppl  = AVData?.path2TempReductionPerLevel  ?? 0.5f;
         float healpl3 = AVData?.path3SkillHealPerLevel      ?? 2f;
