@@ -40,7 +40,7 @@ public class Termite : Insect
     private void SpawnCompanions()
     {
         if (termitePrefab == null) return;
-        int count = TData?.companionCount ?? 2;
+        int count = TData != null ? TData.RollCompanions() : 2;
         for (int i = 0; i < count; i++)
         {
             Vector3 offset = new Vector3(Random.Range(-0.3f, 0.3f), Random.Range(-0.15f, 0.15f), 0f);
@@ -78,5 +78,5 @@ public class Termite : Insect
 
     public override string GetAbilityDescription() =>
         $"Increases Attack Damage by <color=green><b>{TermiteSwarmEffect.attackBonusPerLevel:F0}</b></color> for every other Termite within a " +
-        $"<b>{(TData?.swarmRange ?? 3f):F0}</b>-radius.";
+        $"<b>{(TData?.swarmRange ?? 3f):F0}</b>-radius. Comes in swarms of <color=green><b>{TData?.swarmSizeMin ?? 3}</b></color> to <color=green><b>{TData?.swarmSizeMax ?? 7}</b></color>.";
 }

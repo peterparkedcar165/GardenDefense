@@ -457,9 +457,9 @@ public class ProceduralLevel : SpawnManager
     private static void AddPreview(List<WavePreviewEntry> list, InsectData data, int count, bool elite, float first)
     {
         if (data == null || count <= 0) return;
-        // each Fruit Fly and Termite brings its companions
-        int companions = data is FruitFlyData fly ? fly.companionCount : data is TermiteData termite ? termite.companionCount : 0;
-        count *= 1 + Mathf.Max(0, companions);
+        // each Fruit Fly and Termite brings its companions (a Termite swarm's size is random: its average)
+        float companions = data is FruitFlyData fly ? fly.companionCount : data is TermiteData termite ? termite.AverageCompanions : 0f;
+        count = Mathf.RoundToInt(count * (1f + Mathf.Max(0f, companions)));
         foreach (WavePreviewEntry e in list)
             if (e.data == data && e.elite == elite)
             {

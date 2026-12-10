@@ -66,4 +66,5 @@ MonoBehaviour:
     clips: []
   bonusPerTermite: 3
   swarmRange: 2
-  companionCount: 2
+  swarmSizeMin: 3
+  swarmSizeMax: 7
