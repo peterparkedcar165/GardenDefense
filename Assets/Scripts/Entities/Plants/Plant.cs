@@ -1446,6 +1446,24 @@ public abstract class Plant : Entity, IAttackable
         // it and Frostbitten below it, both scaled by how far past, full at 20 degrees
         ClimateEffect<OverheatedEffect>(temperature - comfortMax, () => new OverheatedEffect(this));
         ClimateEffect<FrostbittenEffect>(comfortMin - temperature, () => new FrostbittenEffect(this));
+
+        // frozen solid at the bottom of the meter, thawed only above 0 (Tommy, 2026-12-10); the meter still drifts
+        bool frozen = IsFrozenSolid;
+        if (!frozen && temperature <= temperatureMin + 0.0001f) ApplyEffect(new FrozenSolidEffect(this));
+        else if (frozen && temperature > FrozenSolidEffect.ThawAbove) RemoveEffect<FrozenSolidEffect>();
+    }
+
+    public bool IsFrozenSolid => HasEffect<FrozenSolidEffect>();
+
+    // a timed step that waits with the plant while it is Frozen Solid (Tommy, 2026-12-10: a frozen plant is paused, not
+    // cancelled, so an attack in progress finishes on thaw): counts only the time it isn't frozen
+    protected IEnumerator WaitUnfrozen(float seconds)
+    {
+        for (float t = 0f; t < seconds;)
+        {
+            yield return null;
+            if (!IsFrozenSolid) t += Time.deltaTime;
+        }
     }
 
     // on while the plant is past its comfort (degreesPast above 0), told every frame how far past, off back inside
@@ -2645,7 +2663,7 @@ public abstract class Plant : Entity, IAttackable
     private IEnumerator AttackWindupRoutine(float windupSeconds, System.Action onResolve)
     {
         if (windupSeconds > 0f)
-            yield return new WaitForSeconds(windupSeconds);
+            yield return WaitUnfrozen(windupSeconds);
         _attackWindupRoutine = null;
         onResolve?.Invoke();
     }
@@ -2719,7 +2737,7 @@ public abstract class Plant : Entity, IAttackable
 
     private IEnumerator ResetBodySpeedAfter(float delay)
     {
-        yield return new WaitForSeconds(delay);
+        yield return WaitUnfrozen(delay);
         if (bodyAnimator != null) bodyAnimator.speed = 1f;
         _bodySpeedResetRoutine = null;
     }

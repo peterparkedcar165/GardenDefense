@@ -871,7 +871,7 @@ public class Calendula : Aura
     // the bolt fizzles if the insect dies first, and never comes if she, the hit plant, or that wisp (its guard over) is gone
     private IEnumerator Backfire(CalendulaWisp wisp, Plant hitPlant, Insect attacker)
     {
-        yield return new WaitForSeconds(BackfireDelay);
+        yield return WaitUnfrozen(BackfireDelay);
         if (!IsAlive || wisp == null || wisp.Gone || hitPlant == null || !hitPlant.IsAlive) yield break;
         if (attacker == null || !attacker.IsAlive) yield break;
         if (hitPlant != this && hitPlant != _guarded) yield break;

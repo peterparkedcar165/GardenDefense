@@ -189,7 +189,7 @@ public class Dandelion : Shooter
 
     private IEnumerator ReleaseAfter(float seconds)
     {
-        if (seconds > 0f) yield return new WaitForSeconds(seconds);
+        if (seconds > 0f) yield return WaitUnfrozen(seconds);
         _flickRoutine = null;
         ReleaseBeam();
     }

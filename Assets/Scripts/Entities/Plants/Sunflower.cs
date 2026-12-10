@@ -89,7 +89,7 @@ public class Sunflower : Shooter
 
     private IEnumerator DisableBookAnimatorAfter(float delay)
     {
-        yield return new WaitForSeconds(delay);
+        yield return WaitUnfrozen(delay);
         if (bookAnimator != null) bookAnimator.enabled = false;
         _bookAnimatorDisableRoutine = null;
     }
@@ -395,7 +395,7 @@ public class Sunflower : Shooter
     // pose: a skill only cuts the attack's animation short, the attack itself carries on
     private IEnumerator InvokeAfter(float delay, System.Action action)
     {
-        yield return new WaitForSeconds(delay);
+        yield return WaitUnfrozen(delay);
         action?.Invoke();
     }
 
@@ -508,8 +508,8 @@ public class Sunflower : Shooter
 
     private IEnumerator ChannelAndSpawn(Vector3 position)
     {
-        yield return new WaitForSeconds(channelDuration);
-        yield return new WaitForSeconds(SunraySpawnExtraDelay);
+        yield return WaitUnfrozen(channelDuration);
+        yield return WaitUnfrozen(SunraySpawnExtraDelay);
 
         // the beam starts 1 tile narrower than the damage area's base diameter (Tommy, 2026-11-26: a diameter
         // of 2 draws a 1 tile beam, 3 a 2 tile beam) and grows by its own Visual Width Per Level, the damage
@@ -544,7 +544,7 @@ public class Sunflower : Shooter
     private IEnumerator SpawnSunray(Vector3 spawnPosition, float visualScale)
     {
         SfxPlayer.Play(SFData?.sunraySpawnSound, spawnPosition);
-        yield return new WaitForSeconds(SFData?.sunraySpawnLeadTime ?? 0.1f);
+        yield return WaitUnfrozen(SFData?.sunraySpawnLeadTime ?? 0.1f);
 
         GameObject obj = Instantiate(sunrayPrefab, spawnPosition, Quaternion.identity);
         Sunray sunray = obj.GetComponent<Sunray>();

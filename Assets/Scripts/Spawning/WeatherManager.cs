@@ -473,7 +473,7 @@ public class WeatherManager : MonoBehaviour
             case TemperatureType.Warm:   return "Pleasantly warm. No significant effect on plants.";
             case TemperatureType.Normal: return "Conditions normal. Plants are neither heated nor cooled, so they stay in their comfort range.";
             case TemperatureType.Chill:  return "Pleasantly cool. No significant effect on plants.";
-            case TemperatureType.Cold:   return "The cold lowers plant temperature 1 degree a second. Below its comfort a plant is Frostbitten: it loses 2.5% Attack Speed per degree (at most 50%) and takes 2% of its Max Health every second, up to 10% at 20 degrees below.";
+            case TemperatureType.Cold:   return "The cold lowers plant temperature 1 degree a second. Below its comfort a plant is Frostbitten: it loses 2.5% Attack Speed per degree (at most 50%) and takes 1% of its Max Health every second, up to 8% at 20 degrees below. At -10 it freezes solid (no attacks, no skill, no cold damage) until warmed above 0.";
             default:                     return "";
         }
     }

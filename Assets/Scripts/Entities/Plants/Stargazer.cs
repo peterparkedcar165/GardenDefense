@@ -326,7 +326,7 @@ public class Stargazer : Aura
 
     private IEnumerator FireSweep(Vector2 dir)
     {
-        yield return new WaitForSeconds(SkillDelay);
+        yield return WaitUnfrozen(SkillDelay);
         if (fireWavePrefab == null) yield break;
 
         // start the wave at the back of the lane (behind the plant) so it sweeps the full screen.

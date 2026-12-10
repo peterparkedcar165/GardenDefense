@@ -422,13 +422,13 @@ public class AcornKnight : Aura
         float frame = 1f / (Mathf.Max(0.01f, attackClipFrameRate) * speed);
         float facingSign = FacingSignTowards(target);
 
-        yield return new WaitForSeconds(Mathf.Max(0, downStrikeFrame) * frame);
+        yield return WaitUnfrozen(Mathf.Max(0, downStrikeFrame) * frame);
         PlaySwordSwish();
         target = StrikeTarget(target);
         if (target != null && target.IsAlive) facingSign = FacingSignTowards(target);
         SwordStrike(target, facingSign, DownStrikeDamagePercent);
 
-        yield return new WaitForSeconds(Mathf.Max(0, upStrikeFrame - downStrikeFrame) * frame);
+        yield return WaitUnfrozen(Mathf.Max(0, upStrikeFrame - downStrikeFrame) * frame);
         PlaySwordSwish();
         target = StrikeTarget(target);
         if (target != null && target.IsAlive) facingSign = FacingSignTowards(target);
@@ -658,7 +658,7 @@ public class AcornKnight : Aura
 
     private IEnumerator ReleaseShieldRoutine(Vector2 landPos, float damage)
     {
-        yield return new WaitForSeconds(Mathf.Max(0, shieldReleaseFrame) / Mathf.Max(0.01f, attackClipFrameRate));
+        yield return WaitUnfrozen(Mathf.Max(0, shieldReleaseFrame) / Mathf.Max(0.01f, attackClipFrameRate));
         _throwRoutine = null;
 
         GameObject obj = Instantiate(shieldProjectilePrefab, transform.position, Quaternion.identity);

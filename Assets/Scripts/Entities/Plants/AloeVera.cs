@@ -311,7 +311,7 @@ public class AloeVera : Lobber
 
     private IEnumerator ChannelAndSpawn(Vector3 position)
     {
-        yield return new WaitForSeconds(channelDuration);
+        yield return WaitUnfrozen(channelDuration);
         if (soothingRainPrefab == null) yield break;
         GameObject obj = Instantiate(soothingRainPrefab, position, Quaternion.identity);
         obj.GetComponent<SoothingRain>()?.Initialize(baseSkillRadius, skillDuration, skillHealPerTick, baseSkillHealInterval, baseSkillTempReduction, this);

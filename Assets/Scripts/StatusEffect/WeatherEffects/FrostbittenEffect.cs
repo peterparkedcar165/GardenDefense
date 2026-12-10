@@ -1,12 +1,12 @@
 using UnityEngine;
 
 // colder than comfort (Tommy, 2026-12-10; the name is Claude's proposal): for every degree past it, -2.5% Attack Speed,
-// full at 20 degrees past (-50%), and every second True Ice damage of its Max Health: 2% just below comfort, rising
-// evenly to 10% at 20 degrees past (by how cold, not by how long)
+// full at 20 degrees past (-50%), and every second True Ice damage of its Max Health: 1% just below comfort, rising
+// evenly to 8% at 20 degrees past (Tommy: by how cold, not by how long; was 2 to 10%). none while Frozen Solid
 public class FrostbittenEffect : ClimateEffect
 {
     public const float AttackSpeedPerDegree = 0.025f;
-    public const float DamageAtEdge = 0.02f, DamageAtFull = 0.10f;
+    public const float DamageAtEdge = 0.01f, DamageAtFull = 0.08f;
     private const float TickInterval = 1f;
 
     private static readonly DamageTag[] DamageTags = { DamageTag.Weather, DamageTag.DoT };
@@ -32,6 +32,8 @@ public class FrostbittenEffect : ClimateEffect
 
     public override void OnTick(float deltaTime)
     {
+        // the ice encases a frozen plant: no cold damage, the next tick a full second after the thaw
+        if (target.HasEffect<FrozenSolidEffect>()) { tickTimer = 0f; return; }
         tickTimer += deltaTime;
         if (tickTimer < TickInterval) return;
         tickTimer -= TickInterval;

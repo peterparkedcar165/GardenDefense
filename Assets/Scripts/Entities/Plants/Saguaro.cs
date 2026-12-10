@@ -307,7 +307,7 @@ public class Saguaro : Aura
                 insect.ApplyEffect(new KnockUpEffect(insect, 30f, 1, this, KnockUpForce));
         }
 
-        yield return new WaitForSeconds(SwingDelay);
+        yield return WaitUnfrozen(SwingDelay);
 
         if (data != null) SfxPlayer.Play(data.attackSound, transform.position);
         Lean(side, BatLeanDegrees);

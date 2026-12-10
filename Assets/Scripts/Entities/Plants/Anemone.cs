@@ -46,7 +46,7 @@ public class Anemone : Shooter
         for (int i = 0; i < count; i++)
         {
             FireProjectile(target);
-            if (i < count - 1) yield return new WaitForSeconds(0.1f);
+            if (i < count - 1) yield return WaitUnfrozen(0.1f);
         }
     }
 

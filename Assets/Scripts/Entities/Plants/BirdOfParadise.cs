@@ -163,7 +163,7 @@ public class BirdOfParadise : Aura
 
     private System.Collections.IEnumerator DelayedExtraProc(Insect insect, float effectiveness)
     {
-        yield return new WaitForSeconds(ExtraProcDelay);
+        yield return WaitUnfrozen(ExtraProcDelay);
         if (insect == null || !insect.IsAlive) yield break;
         ApplyOnHitPackage(insect, effectiveness);
     }

@@ -281,7 +281,7 @@ public class Rhodiola : Shooter
 
     private System.Collections.IEnumerator ReleaseAfter(float seconds)
     {
-        if (seconds > 0f) yield return new WaitForSeconds(seconds);
+        if (seconds > 0f) yield return WaitUnfrozen(seconds);
         _releaseRoutine = null;
         ReleaseFlick();
     }
