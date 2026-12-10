@@ -118,3 +118,4 @@ MonoBehaviour:
   path3SkillHealPerLevel: 4
   path3SkillDurationPerLevel: 3
   path3RadiusPerLevel: 0.3
+  splashMaterial: {fileID: 2100000, guid: 51fc9e5147854019a1547c0f44328f6b, type: 2}

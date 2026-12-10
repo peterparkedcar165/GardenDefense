@@ -40,4 +40,22 @@ public class AloeVeraData : PlantData
     public float path3SkillHealPerLevel = 2f;
     public float path3SkillDurationPerLevel = 1f;
     public float path3RadiusPerLevel = 0.3f;
+
+    [Header("Splash (Tommy, 2026-12-10)")]
+    [Tooltip("the droplets' material (Material/AloeSplash); none: no splash")]
+    public Material splashMaterial;
+    [Tooltip("droplets thrown out, plus this many more for every tile of the burst's radius")]
+    public int splashDroplets = 10;
+    public int splashDropletsPerRadius = 6;
+    [Tooltip("their colours, picked between these two")]
+    public Color splashColorA = new Color32(0xB3, 0xEC, 0xFF, 0xF2);
+    public Color splashColorB = new Color32(0x4F, 0xC3, 0xF7, 0xF2);
+    [Tooltip("seconds a droplet lives")]
+    public Vector2 splashLifetime = new Vector2(0.3f, 0.55f);
+    [Tooltip("its size in world units (64 px a unit)")]
+    public Vector2 splashSize = new Vector2(0.07f, 0.12f);
+    [Tooltip("how far out it flies, times the burst's radius, over its life")]
+    public Vector2 splashReach = new Vector2(0.45f, 0.9f);
+    [Tooltip("how fast it is thrown up before it falls back")]
+    public Vector2 splashLift = new Vector2(0.9f, 1.8f);
 }

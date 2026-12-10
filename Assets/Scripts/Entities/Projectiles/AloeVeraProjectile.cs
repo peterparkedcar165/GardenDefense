@@ -23,6 +23,8 @@ public class AloeVeraProjectile : MonoBehaviour
     private AloeVera source;
 
     private float bobDuration; // set by AloeVera based on attack speed
+    // the splash's look, kept from the start in case she is gone by the time it lands
+    private AloeVeraData splashData;
 
     [Header("Arc Timing")]
     public float fallTime = 0.28f;   // seconds for the visual to fall from peak to 0
@@ -65,6 +67,7 @@ public class AloeVeraProjectile : MonoBehaviour
         this.elementalType     = elementalType;
         this.source            = source;
 
+        splashData = source != null ? source.data as AloeVeraData : null;
         visual = transform.Find("Visual");
         if (visual != null)
         {
@@ -191,6 +194,7 @@ public class AloeVeraProjectile : MonoBehaviour
         transform.position = GetTargetPosition();
         SetVisualY(0f);
 
+        AloeSplash.Play(transform.position, aoERadius, splashData, visual != null ? visual.GetComponent<SpriteRenderer>() : null);
         Explode();
         Destroy(gameObject);
     }
