@@ -377,13 +377,14 @@ public class Saguaro : Aura
     // the landing rule (Tommy, 2026-12-04: the furthest valid tile; knocked up, it goes over obstacles): the insect
     // picks its tile first, then flies there in a straight line over anything in the way. the knockback is shortened by
     // its tenacity. a valid tile is on the map, isn't water, an obstacle or a plant's, and has a way on foot to a
-    // waypoint of the insect's path no further along than the one it was heading for (InsectLanding); the farthest such tile
-    // along the line, else none and it stays put. once down it walks to the nearest of those waypoints, around whatever
-    // it flew over, and goes on along its path from there (Tommy, 2026-12-04). walks holds one search per path and
-    // waypoint, shared by the insects hit together
+    // waypoint of the insect's path, any of them (InsectLanding.WalkBack.ToNearest); the farthest such tile along the line,
+    // else none and it stays put. once down it walks to the nearest waypoint on foot, around whatever it flew over, even
+    // one further along than where it was heading (Tommy, 2026-12-11: that's the player's mistake), and goes on along its
+    // path from there. walks holds the searches, shared by the insects hit together
     private void BatAway(Insect insect, Vector3 from, Vector2 dir, Dictionary<(Transform[], int), InsectLanding.WalkBack> walks)
     {
-        InsectLanding.WalkBack walk = InsectLanding.WalkBack.For(insect, walks);
+        // the nearest waypoint of its whole path, even one further along (Tommy, 2026-12-11)
+        InsectLanding.WalkBack walk = InsectLanding.WalkBack.ToNearest(insect, walks);
         if (walk == null) return;
         Transform[] path = insect.Waypoints;
 

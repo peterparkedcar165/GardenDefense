@@ -6,7 +6,8 @@ using UnityEngine;
 // obstacle or a plant's, and has a way on foot to a waypoint of the insect's path no further along than the one it was
 // heading for. once down it walks to the nearest of those waypoints, around whatever it flew over, and goes on along its
 // path from there (Insect.ReturnAlong). the cyclone's drop walks instead to the next waypoint along the path from where it
-// came down (WalkBack.Onward)
+// came down (WalkBack.Onward). the home run's walk takes the nearest waypoint of the whole path, further along included
+// (WalkBack.ToNearest, Tommy, 2026-12-11: batting an insect ahead is the player's mistake)
 public static class InsectLanding
 {
     public static bool CanLandOn(Tile tile)
@@ -124,6 +125,17 @@ public static class InsectLanding
         }
 
         public static WalkBack To(Transform[] path, int heading) => Between(path, 0, heading);
+
+        // the search from every waypoint of an insect's path, those past the one it was heading for included (Tommy,
+        // 2026-12-11, the saguaro's home run: the insect is smart and makes for the nearest one on foot); null when it has
+        // no path. made: the searches already made, this one under the key (path, -1)
+        public static WalkBack ToNearest(Insect insect, Dictionary<(Transform[], int), WalkBack> made)
+        {
+            Transform[] path = insect.Waypoints;
+            if (path == null || path.Length == 0) return null;
+            if (!made.TryGetValue((path, -1), out WalkBack walk)) made[(path, -1)] = walk = Between(path, 0, path.Length - 1);
+            return walk;
+        }
 
         // the search from the tiles of waypoints first to last of a path
         private static WalkBack Between(Transform[] path, int first, int last)

@@ -3,7 +3,8 @@ using UnityEngine;
 // the saguaro's home run (Tommy, 2026-12-03): the swing knocks the insect away to a tile picked the moment it's hit,
 // one it can stand on and walk back to its path from, so it never lands on a tree or anything else blocked. it travels
 // there in a straight line over flightTime, over anything in the way, its own knock up carrying it through the air,
-// then walks route to a waypoint of its path and goes on from there (Insect.ReturnAlong). a hard crowd control, so it
+// then walks route to the nearest waypoint of its path, further along included (Tommy, 2026-12-11), and goes on from
+// there (Insect.ReturnAlong). a hard crowd control, so it
 // can't walk or attack meanwhile
 public class HomeRunFlightEffect : DisplacedEffect
 {
@@ -28,7 +29,7 @@ public class HomeRunFlightEffect : DisplacedEffect
     }
 
     public override string GetName() => "<color=#B2EBF2>Knocked Away</color>";
-    public override string GetDescription() => "Batted away by a Home Run. When it lands, it walks to the nearest waypoint of its path, never one further along than where it was heading, and goes on from there.";
+    public override string GetDescription() => "Batted away by a Home Run. When it lands, it walks to the nearest waypoint of its path, even one further along, and goes on from there.";
 
     public override void OnTick(float deltaTime)
     {
