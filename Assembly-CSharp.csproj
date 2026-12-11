@@ -398,6 +398,7 @@
     <Compile Include="Assets\Scripts\Entities\Plants\Plant.cs" />
     <Compile Include="Assets\Scripts\Mulch\CasterMulchEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\OverTimeTicker.cs" />
+    <Compile Include="Assets\Scripts\UI\TemperatureBarTooltip.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\LeafRanger.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\NeriumOleander.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\Interceptable.cs" />
