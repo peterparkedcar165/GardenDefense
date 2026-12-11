@@ -90,8 +90,10 @@ public class AloeVera : Shooter
     private float LingeringExtraDuration => AVData?.lingeringPuddlesExtraDuration ?? 2f;
     public float PuddleDuration => (AVData?.puddleDuration ?? 4f) + (LingeringPuddles ? LingeringExtraDuration : 0f);
     public int MaxPuddles => AVData?.maxPuddles ?? 4;
-    private float PuddleHealShare => AVData?.puddleHealMaxHealthPerSecond ?? 0.02f;
-    public float PuddleHealPerSecond => maxHealth * PuddleHealShare;
+    // the puddles' healing a second (Tommy, 2026-12-11): 8, +2 per Passive level
+    private float PuddleBaseHeal => AVData?.basePuddleHealPerSecond ?? 8f;
+    private float PuddleHealPerLevel => AVData?.path2PuddleHealPerLevel ?? 2f;
+    public float PuddleHealPerSecond => PuddleBaseHeal + PuddleHealPerLevel * effectivePath2Level;
     private float PuddleCoolingPerLevel => AVData?.path2PuddleCoolingPerLevel ?? 0.3f;
     public float PuddleCoolingPerSecond => (AVData?.puddleCoolingPerSecond ?? 1.5f) + PuddleCoolingPerLevel * effectivePath2Level;
     private float CleansingTideRate => AVData?.cleansingTideDepletionRate ?? 2f;
@@ -424,7 +426,7 @@ public class AloeVera : Shooter
     private string PassiveText(bool details)
     {
         string heal = details
-            ? $"<color=green><b>[{PuddleHealShare * 100f:0.#}% Max Health]</b></color>"
+            ? $"<color=green><b>[({PuddleBaseHeal:0.#}) + ({PuddleHealPerLevel:0.#}/Lvl.)]</b></color>"
             : $"<color=green><b>{PuddleHealPerSecond:F0}</b></color>";
         string cool = details
             ? $"<color=#4FC3F7><b>[({AVData?.puddleCoolingPerSecond ?? 1.5f:0.#}) + ({PuddleCoolingPerLevel:0.#}/Lvl.)]</b></color>"
@@ -452,6 +454,7 @@ public class AloeVera : Shooter
     public override string GetPath2Description(bool details = false)
     {
         return $"Passive:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
+               $"Increase puddle healing by <color=green><b>{PuddleHealPerLevel:0.#}</b></color> a second per level. [<color=green><b>+{PuddleHealPerLevel * effectivePath2Level:0.#}</b></color>]\n\n" +
                $"Increase puddle cooling by <color=#4FC3F7><b>{PuddleCoolingPerLevel:0.#}</b></color> degrees a second per level. [<color=#4FC3F7><b>+{PuddleCoolingPerLevel * effectivePath2Level:0.#}</b></color>]\n\n" +
                $"Increase the puddles' max size by <color=green><b>{PuddleMaxRadiusPerLevel * 2f:0.#}</b></color> tiles across per level. [<color=green><b>+{PuddleMaxRadiusPerLevel * 2f * effectivePath2Level:0.#}</b></color>]\n\n" +
                $"{Level5Section(path2Level, $"Each shot's heal also restores <color=green><b>{MissingHealthHeal * 100f:F0}%</b></color> of the target's <color=green><b>Missing Health</b></color>.")}\n\n" +

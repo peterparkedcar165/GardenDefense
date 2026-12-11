@@ -115,7 +115,7 @@ MonoBehaviour:
   puddleMaxRadius: 1
   puddleDuration: 4
   maxPuddles: 4
-  puddleHealMaxHealthPerSecond: 0.02
+  basePuddleHealPerSecond: 8
   puddleCoolingPerSecond: 1.5
   tsunamiWidth: 3
   tsunamiLength: 6
@@ -136,6 +136,7 @@ MonoBehaviour:
   path1AttackRangePerLevel: 0.2
   path1MaxHealthPerLevel: 20
   path1MaxShotsPerVolley: 8
+  path2PuddleHealPerLevel: 2
   path2PuddleCoolingPerLevel: 0.3
   path2PuddleMaxRadiusPerLevel: 0.1
   path2MissingHealthHeal: 0.03

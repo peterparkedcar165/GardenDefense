@@ -35,8 +35,8 @@ public class AloeVeraData : PlantData
     public float puddleDuration = 4f;
     [Tooltip("her shot puddles at once; a new one dries up the oldest")]
     public int maxPuddles = 4;
-    [Tooltip("share of her Max Health a puddle heals each plant or friendly minion in it, a second")]
-    public float puddleHealMaxHealthPerSecond = 0.02f;
+    [Tooltip("healing a second her puddles give each plant or friendly minion in one, through Aloe Gellified (Tommy, 2026-12-11: 8, +2 per Passive level)")]
+    public float basePuddleHealPerSecond = 8f;
     [Tooltip("degrees a second a puddle cools the plants in it, down to 10")]
     public float puddleCoolingPerSecond = 1.5f;
 
@@ -76,6 +76,7 @@ public class AloeVeraData : PlantData
     public int path1MaxShotsPerVolley = 8;
 
     [Header("Path 2 Scaling")]
+    public float path2PuddleHealPerLevel = 2f;
     public float path2PuddleCoolingPerLevel = 0.3f;
     public float path2PuddleMaxRadiusPerLevel = 0.1f;
     [Tooltip("max Passive level: share of the target's missing health each shot's heal also restores")]

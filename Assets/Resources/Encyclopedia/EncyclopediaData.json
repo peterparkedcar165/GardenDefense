@@ -1820,7 +1820,7 @@
      "kind": "plants",
      "id": "AloeVera",
      "name": "Aloe Vera",
-     "detail": "plants and friendly minions in her puddles, given every <color=#00FF00><b>0.1s</b></color> for <color=#00FF00><b>0.15s</b></color>, once however many of her puddles they stand in: <color=#00FF00><b>2%</b></color> of her Max Health a second as healing, and plants cool <color=#00FF00><b>1.5</b></color> degrees a second (<color=#00FF00><b>+0.3</b></color> per Passive level), down to <color=#00FF00><b>10</b></color>"
+     "detail": "plants and friendly minions in her puddles, given every <color=#00FF00><b>0.1s</b></color> for <color=#00FF00><b>0.15s</b></color>, once however many of her puddles they stand in: <color=#00FF00><b>8</b></color> healing a second (<color=#00FF00><b>+2</b></color> per Passive level), and plants cool <color=#00FF00><b>1.5</b></color> degrees a second (<color=#00FF00><b>+0.3</b></color> per Passive level), down to <color=#00FF00><b>10</b></color>"
     }
    ],
    "more": 0
