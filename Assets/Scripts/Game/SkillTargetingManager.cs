@@ -52,6 +52,84 @@ public class SkillTargetingManager : MonoBehaviour
         return _lineSprite;
     }
 
+    // half circle mode (Tommy, 2026-12-11, the saguaro's home run): the half of a circle round clampCenter that faces the
+    // aim, the skill's whole area, with a line and an arrowhead down its middle, the way the skill knocks insects
+    private bool halfCircleMode;
+    private static Sprite _halfCircleSprite;
+    private const int HalfCircleTexels = 64;
+
+    // a half disc one unit in radius, its flat side on the pivot (left edge, middle) and its round side facing right:
+    // see through inside, a lighter rim. rotate it to face a direction, scale it by a radius
+    public static Sprite HalfCircleSprite
+    {
+        get
+        {
+            if (_halfCircleSprite != null) return _halfCircleSprite;
+            int r = HalfCircleTexels, w = r, h = r * 2;
+            Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false);
+            tex.wrapMode = TextureWrapMode.Clamp;
+            Color32[] px = new Color32[w * h];
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                {
+                    float dx = x + 0.5f, dy = y + 0.5f - r;
+                    float d = Mathf.Sqrt(dx * dx + dy * dy);
+                    byte a = 0;
+                    if (d <= r) a = (byte)(d > r - 2.5f || x < 2 ? 200 : 70);
+                    px[y * w + x] = new Color32(255, 255, 255, a);
+                }
+            tex.SetPixels32(px);
+            tex.Apply();
+            _halfCircleSprite = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0f, 0.5f), r, 0, SpriteMeshType.FullRect);
+            return _halfCircleSprite;
+        }
+    }
+
+    private GameObject CreateHalfCircleIndicator(float radius)
+    {
+        GameObject root = new GameObject("SkillHalfCircleIndicator");
+        GameObject area = new GameObject("Area");
+        area.transform.SetParent(root.transform, false);
+        area.transform.localScale = new Vector3(radius, radius, 1f);
+        SpriteRenderer sr = area.AddComponent<SpriteRenderer>();
+        sr.sprite = HalfCircleSprite;
+        sr.color = new Color(1f, 1f, 1f, 0.5f);
+        sr.sortingLayerName = "Indicators";
+
+        // the knock direction: a line from the middle out to the edge, and an arrowhead on it
+        const float width = 0.08f, head = 0.35f;
+        float tip = radius * 0.92f;
+        AddIndicatorLine(root.transform, Vector3.zero, 0f, tip, width);
+        AddIndicatorLine(root.transform, new Vector3(tip, 0f, 0f), 150f, head, width);
+        AddIndicatorLine(root.transform, new Vector3(tip, 0f, 0f), -150f, head, width);
+        return root;
+    }
+
+    private static void AddIndicatorLine(Transform parent, Vector3 from, float angle, float length, float width)
+    {
+        GameObject line = new GameObject("Line");
+        line.transform.SetParent(parent, false);
+        line.transform.localPosition = from;
+        line.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
+        line.transform.localScale = new Vector3(length, width, 1f);
+        SpriteRenderer sr = line.AddComponent<SpriteRenderer>();
+        sr.sprite = GetLineSprite();
+        sr.color = new Color(1f, 1f, 1f, 0.85f);
+        sr.sortingLayerName = "Indicators";
+        sr.sortingOrder = 1;
+    }
+
+    // aims a half circle of this radius round center (the aim stays within it); confirm hands over the aim point, whose
+    // direction from center is the way the half circle faces
+    public void BeginHalfCircleTargeting(Vector3 center, float radius, Action<Vector3> onConfirm)
+    {
+        BeginTargeting(radius, onConfirm, center, radius);
+        if (indicatorInstance != null) Destroy(indicatorInstance);
+        halfCircleMode = true;
+        indicatorInstance = CreateHalfCircleIndicator(radius);
+        indicatorInstance.transform.position = center;
+    }
+
     private GameObject CreateLineIndicator(Sprite sprite)
     {
         GameObject obj = new GameObject("SkillLineIndicator");
@@ -114,7 +192,14 @@ public class SkillTargetingManager : MonoBehaviour
 
         if (indicatorInstance != null)
         {
-            if (lineMode)
+            if (halfCircleMode)
+            {
+                Vector3 toward = mouseWorld - clampCenter;
+                indicatorInstance.transform.position = clampCenter;
+                if (toward.sqrMagnitude > 0.0001f)
+                    indicatorInstance.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(toward.y, toward.x) * Mathf.Rad2Deg);
+            }
+            else if (lineMode)
             {
                 Vector3 delta = mouseWorld - clampCenter;
                 float length = fixedLineLength ?? delta.magnitude;
@@ -176,6 +261,7 @@ public class SkillTargetingManager : MonoBehaviour
 
         this.onConfirm = onConfirm;
         isTargeting = true;
+        halfCircleMode = false;
 
         clampAim = clampCenter.HasValue;
         this.clampCenter = clampCenter ?? Vector3.zero;

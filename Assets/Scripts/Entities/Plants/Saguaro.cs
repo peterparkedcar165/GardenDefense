@@ -44,7 +44,6 @@ public class Saguaro : Aura
     private float SlamDamage => attackDamage * SlamAdPercent + armor * SlamArmorPercent;
     private float BatDamage => attackDamage * BatAdPercent + armor * BatArmorPercent;
     private float KnockbackTiles => (SagData?.knockbackTiles ?? 12f) + (SagData?.path3KnockbackPerLevel ?? 0.25f) * effectivePath3Level;
-    private float LineWidth => SagData?.lineWidth ?? 0.9f;
     // the launch speed that keeps an insect up KnockUpAirTime seconds (up and down again under Insect.gravity)
     private float KnockUpAirTime => SagData?.knockUpAirTime ?? 1.5f;
     private float KnockUpForce => Insect.gravity * KnockUpAirTime * 0.5f;
@@ -140,6 +139,8 @@ public class Saguaro : Aura
         FaceAttackTarget(target.gameObject);
         float side = SideOf(target);
         Lean(side, SwingLeanDegrees);
+        // the swing's hitbox, shown for a moment (Tommy, 2026-12-11): the half of his range on the side he swings at
+        HitboxFlash.HalfCircle(transform.position, side > 0f ? 0f : 180f, attackRange, HitboxFlashColor);
 
         float dealt = 0f;
         foreach (Insect insect in SideHits(target, side))
@@ -151,6 +152,9 @@ public class Saguaro : Aura
         }
         if (IsPath1Maxed) GainSaguaroArmor(dealt * MaxShieldPercent);
     }
+
+    // the colour his hit areas flash in (proposal)
+    private static readonly Color HitboxFlashColor = new Color(1f, 0.95f, 0.8f, 0.55f);
 
     // 1 when the insect is to his right, minus 1 when to his left
     private float SideOf(Insect insect)
@@ -264,12 +268,12 @@ public class Saguaro : Aura
 
     public override string GetPath3Name() => "Home Run";
 
-    // home run (Tommy): he aims a line within his attack range. an obstacle in the way cuts it short, as melee hits are
+    // home run (Tommy, 2026-12-11): he aims a half circle of his attack range, the skill's whole area, with a line down its
+    // middle the way the insects are batted (SkillTargetingManager.BeginHalfCircleTargeting). it was a line until then
     public override void ActivateSkill()
     {
         if (!SkillReady || HomeRunning) return;
-        SkillTargetingManager.instance.BeginTargeting(attackRange, OnHomeRunAimed, transform.position, attackRange, asLine: true,
-            lineWidth: LineWidth, fixedLineLength: attackRange, lineStopsAtObstaclesFor: this);
+        SkillTargetingManager.instance.BeginHalfCircleTargeting(transform.position, attackRange, OnHomeRunAimed);
     }
 
     private void OnHomeRunAimed(Vector3 position)
@@ -282,16 +286,17 @@ public class Saguaro : Aura
         _homeRun = StartCoroutine(HomeRunRoutine(dir));
     }
 
-    // he slams the ground: the slam's damage and a knock up of KnockUpAirTime on every insect in the line. SwingDelay
+    // he slams the ground: the slam's damage and a knock up of KnockUpAirTime on every insect in the half circle. SwingDelay
     // later, near the top of it, he swings through the same insects for the swing's damage and bats each one like a
-    // baseball (Tommy, 2026-12-04): knocked up again and away along the line, in an arc of BatAirTime, to a tile
+    // baseball (Tommy, 2026-12-04): knocked up again and away along the aimed direction, in an arc of BatAirTime, to a tile
     // picked as it's hit (HomeRunFlightEffect), landing hard (fall damage and its stun). he channels from the slam to
     // the swing, so he can't attack meanwhile. flying insects are hit but not batted away (proposal)
     private IEnumerator HomeRunRoutine(Vector2 dir)
     {
         DamageTag[] tags = IsPath3Maxed ? HomeRunAttackTags : HomeRunTags;
-        List<Insect> struck = InLine(dir, LineLength(dir));
+        List<Insect> struck = InHalfCircle(dir);
         float side = dir.x < 0f ? -1f : 1f;
+        HitboxFlash.HalfCircle(transform.position, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg, attackRange, HitboxFlashColor);
         FaceAttackTarget(struck.Count > 0 && struck[0] != null ? struck[0].gameObject : null);
 
         // he channels from the slam to the swing (Tommy, 2026-12-04: no attacks while he's in his skill)
@@ -342,37 +347,23 @@ public class Saguaro : Aura
         return Mathf.Max(0.5f, launch);
     }
 
-    // how far the line reaches: his attack range, or up to the first obstacle in the way
-    private float LineLength(Vector2 dir)
+    // the insects in the half circle he aimed, nearest first: within his attack range and seen, as his swing (the high
+    // ground rule of his melee holds), on the dir side of him (its edge counts, as the swing's straight up or down does).
+    // burrowed insects can't be hit
+    private List<Insect> InHalfCircle(Vector2 dir)
     {
         Vector2 origin = transform.position;
-        Vector2 end = origin + dir * attackRange;
-        return LineOfSight.Blocked(origin, end, OnHighground, out Vector2 at) ? Vector2.Distance(origin, at) : attackRange;
-    }
-
-    // the insects in the line, nearest first: ahead of him along dir, no further than length, and within half its width
-    // of the middle (their own size counted). burrowed insects can't be hit, and the high ground rule of his melee holds
-    private List<Insect> InLine(Vector2 dir, float length)
-    {
-        Vector2 origin = transform.position;
-        float halfWidth = LineWidth * 0.5f;
         List<Insect> found = new List<Insect>();
-        foreach (Insect insect in Insect.allInsects)
+        foreach (Insect insect in GetInsectsInRange())
         {
-            if (insect == null || !insect.IsAlive || insect.isBurrowed || MeleeOutOfReach(insect)) continue;
-            Vector2 offset = (Vector2)insect.transform.position - origin;
-            float along = Vector2.Dot(offset, dir);
-            float across = Mathf.Abs(offset.x * dir.y - offset.y * dir.x);
-            if (along < -InsectBody || along > length + InsectBody || across > halfWidth + InsectBody) continue;
+            if (insect.isBurrowed) continue;
+            if (Vector2.Dot((Vector2)insect.GetApproachPoint(origin) - origin, dir) < 0f) continue;
             found.Add(insect);
         }
-        found.Sort((a, b) => Vector2.Dot((Vector2)a.transform.position - origin, dir)
-            .CompareTo(Vector2.Dot((Vector2)b.transform.position - origin, dir)));
+        found.Sort((a, b) => ((Vector2)a.transform.position - origin).sqrMagnitude
+            .CompareTo(((Vector2)b.transform.position - origin).sqrMagnitude));
         return found;
     }
-
-    // how much of an insect's own size counts toward being in the line (proposal)
-    private const float InsectBody = 0.2f;
 
     // walking insects can be batted; flying, carried or fully tenacious ones can't
     private static bool CanBeBatted(Insect insect) =>
@@ -496,13 +487,13 @@ public class Saguaro : Aura
         PlantData.RetainAggroLine();
 
     public override string GetSkillDesription() =>
-        $"Targets a line within his attack range. He slams the ground, dealing <color=purple><b>{SlamDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it for <color=green><b>{KnockUpAirTime:0.##}s</b></color>, " +
-        $"then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them while airborne for <color=purple><b>{BatDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them up again and <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the direction of the swing, like a batted ball. " +
+        $"Targets a direction: the half of his attack range that way. He slams the ground, dealing <color=purple><b>{SlamDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it for <color=green><b>{KnockUpAirTime:0.##}s</b></color>, " +
+        $"then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them while airborne for <color=purple><b>{BatDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them up again and <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the aimed direction, like a batted ball. " +
         "Flying insects are hit but not knocked away. He can't attack until the swing is done.";
 
     private string DetailedSkill() =>
-        $"Targets a line within his attack range. He slams the ground, dealing <color=purple><b>[{SlamAdPercent * 100f:F0}% Attack Damage + {SlamArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it for <color=green><b>{KnockUpAirTime:0.##}s</b></color>, " +
-        $"then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them while airborne for <color=purple><b>[{BatAdPercent * 100f:F0}% Attack Damage + {BatArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them up again and <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the direction of the swing, like a batted ball. " +
+        $"Targets a direction: the half of his attack range that way. He slams the ground, dealing <color=purple><b>[{SlamAdPercent * 100f:F0}% Attack Damage + {SlamArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it for <color=green><b>{KnockUpAirTime:0.##}s</b></color>, " +
+        $"then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them while airborne for <color=purple><b>[{BatAdPercent * 100f:F0}% Attack Damage + {BatArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them up again and <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the aimed direction, like a batted ball. " +
         "Flying insects are hit but not knocked away. He can't attack until the swing is done.";
 
     public override string GetPath1Description(bool details = false)

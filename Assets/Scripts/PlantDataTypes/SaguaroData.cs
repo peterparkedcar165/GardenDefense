@@ -41,8 +41,6 @@ public class SaguaroData : PlantData
     public float slamArmorPercent = 0.5f;
     public float swingDamagePercent = 1.5f;
     public float swingArmorPercent = 0.75f;
-    // how wide his line is, in world units (a tile is 1)
-    public float lineWidth = 0.9f;
     // seconds an insect stays up after the slam (Tommy, 2026-12-04: 1.5 s, was 2); the launch speed
     // is worked out from it (Saguaro.KnockUpForce), and tenacity shortens it. it lands hard: fall damage and its stun
     public float knockUpAirTime = 1.5f;
