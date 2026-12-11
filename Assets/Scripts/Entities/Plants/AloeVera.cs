@@ -57,8 +57,8 @@ public class AloeVera : Shooter
 
     private float ShotAttackDamageShare         => AVData?.shotAttackDamageShare         ?? 0.2f;
     private float ShotDamageMaxHealthScaling    => AVData?.shotDamageMaxHealthScaling    ?? 0.02f;
-    private float ShotHealMaxHealthScaling      => AVData?.shotHealMaxHealthScaling      ?? 0.02f;
-    private float ShotHealMagicPowerScaling     => AVData?.shotHealMagicPowerScaling     ?? 0.044f;
+    private float ShotHealMaxHealthScaling      => AVData?.shotHealMaxHealthScaling      ?? 0.012f;
+    private float ShotHealMagicPowerScaling     => AVData?.shotHealMagicPowerScaling     ?? 0.014f;
     private float TsunamiDamageMaxHealthScaling => AVData?.tsunamiDamageMaxHealthScaling ?? 0.10f;
     private float TsunamiHealMaxHealthScaling   => AVData?.tsunamiHealMaxHealthScaling   ?? 0.10f;
     private float ShotDamageMaxHealthBonus      => maxHealth * ShotDamageMaxHealthScaling;
@@ -90,10 +90,13 @@ public class AloeVera : Shooter
     private float LingeringExtraDuration => AVData?.lingeringPuddlesExtraDuration ?? 2f;
     public float PuddleDuration => (AVData?.puddleDuration ?? 4f) + (LingeringPuddles ? LingeringExtraDuration : 0f);
     public int MaxPuddles => AVData?.maxPuddles ?? 4;
-    // the puddles' healing a second (Tommy, 2026-12-11): 8, +2 per Passive level
-    private float PuddleBaseHeal => AVData?.basePuddleHealPerSecond ?? 8f;
-    private float PuddleHealPerLevel => AVData?.path2PuddleHealPerLevel ?? 2f;
-    public float PuddleHealPerSecond => PuddleBaseHeal + PuddleHealPerLevel * effectivePath2Level;
+    // the puddles' healing a second (Tommy, 2026-12-11): 6, +1 per Passive level, +0.8% of her Max Health, +2% of her Magic Power
+    private float PuddleBaseHeal => AVData?.basePuddleHealPerSecond ?? 6f;
+    private float PuddleHealPerLevel => AVData?.path2PuddleHealPerLevel ?? 1f;
+    private float PuddleHealMaxHealthScaling => AVData?.puddleHealMaxHealthScaling ?? 0.008f;
+    private float PuddleHealMagicPowerScaling => AVData?.puddleHealMagicPowerScaling ?? 0.02f;
+    private float PuddleHealBonus => maxHealth * PuddleHealMaxHealthScaling + magicPower * PuddleHealMagicPowerScaling;
+    public float PuddleHealPerSecond => PuddleBaseHeal + PuddleHealPerLevel * effectivePath2Level + PuddleHealBonus;
     private float PuddleCoolingPerLevel => AVData?.path2PuddleCoolingPerLevel ?? 0.3f;
     public float PuddleCoolingPerSecond => (AVData?.puddleCoolingPerSecond ?? 1.5f) + PuddleCoolingPerLevel * effectivePath2Level;
     private float CleansingTideRate => AVData?.cleansingTideDepletionRate ?? 2f;
@@ -426,8 +429,8 @@ public class AloeVera : Shooter
     private string PassiveText(bool details)
     {
         string heal = details
-            ? $"<color=green><b>[({PuddleBaseHeal:0.#}) + ({PuddleHealPerLevel:0.#}/Lvl.)]</b></color>"
-            : $"<color=green><b>{PuddleHealPerSecond:F0}</b></color>";
+            ? $"<color=green><b>[({PuddleBaseHeal:0.#}) + ({PuddleHealPerLevel:0.#}/Lvl.) + <color=#FFB6C1>{PuddleHealMagicPowerScaling * 100f:0.#}% Magic Power</color> + <color=#FFB6C1>{PuddleHealMaxHealthScaling * 100f:0.#}% Max Health</color>]</b></color>"
+            : $"<color=green><b>{PuddleHealPerSecond:0.#}</b></color> [<color=#FFB6C1><b>+{PuddleHealBonus:0.#}</b></color>]";
         string cool = details
             ? $"<color=#4FC3F7><b>[({AVData?.puddleCoolingPerSecond ?? 1.5f:0.#}) + ({PuddleCoolingPerLevel:0.#}/Lvl.)]</b></color>"
             : $"<color=#4FC3F7><b>{PuddleCoolingPerSecond:0.#}</b></color>";

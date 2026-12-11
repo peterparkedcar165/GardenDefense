@@ -105,9 +105,9 @@ MonoBehaviour:
   shotInterval: 0.08
   shotAttackDamageShare: 0.2
   baseShotHeal: 5
-  shotHealMagicPowerScaling: 0.044
+  shotHealMagicPowerScaling: 0.014
   shotDamageMaxHealthScaling: 0.02
-  shotHealMaxHealthScaling: 0.02
+  shotHealMaxHealthScaling: 0.012
   tsunamiDamageMaxHealthScaling: 0.1
   tsunamiHealMaxHealthScaling: 0.1
   puddleStartRadius: 0.5
@@ -115,7 +115,9 @@ MonoBehaviour:
   puddleMaxRadius: 1
   puddleDuration: 4
   maxPuddles: 4
-  basePuddleHealPerSecond: 8
+  basePuddleHealPerSecond: 6
+  puddleHealMaxHealthScaling: 0.008
+  puddleHealMagicPowerScaling: 0.02
   puddleCoolingPerSecond: 1.5
   tsunamiWidth: 3
   tsunamiLength: 6
@@ -136,7 +138,7 @@ MonoBehaviour:
   path1AttackRangePerLevel: 0.2
   path1MaxHealthPerLevel: 20
   path1MaxShotsPerVolley: 8
-  path2PuddleHealPerLevel: 2
+  path2PuddleHealPerLevel: 1
   path2PuddleCoolingPerLevel: 0.3
   path2PuddleMaxRadiusPerLevel: 0.1
   path2MissingHealthHeal: 0.03

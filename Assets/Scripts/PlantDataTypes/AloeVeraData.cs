@@ -16,12 +16,12 @@ public class AloeVeraData : PlantData
     [Tooltip("healing a shot gives a plant or friendly minion")]
     public float baseShotHeal = 5f;
     [Tooltip("share of her Magic Power each shot heals on top")]
-    public float shotHealMagicPowerScaling = 0.044f;
+    public float shotHealMagicPowerScaling = 0.014f;
 
     // flat share of her own current Max Health added to each output, on top of its other sources
     [Header("Max Health Scaling")]
     public float shotDamageMaxHealthScaling = 0.02f;
-    public float shotHealMaxHealthScaling = 0.02f;
+    public float shotHealMaxHealthScaling = 0.012f;
     public float tsunamiDamageMaxHealthScaling = 0.10f;
     public float tsunamiHealMaxHealthScaling = 0.10f;
 
@@ -35,8 +35,10 @@ public class AloeVeraData : PlantData
     public float puddleDuration = 4f;
     [Tooltip("her shot puddles at once; a new one dries up the oldest")]
     public int maxPuddles = 4;
-    [Tooltip("healing a second her puddles give each plant or friendly minion in one, through Aloe Gellified (Tommy, 2026-12-11: 8, +2 per Passive level)")]
-    public float basePuddleHealPerSecond = 8f;
+    [Tooltip("healing a second her puddles give each plant or friendly minion in one, through Aloe Gellified (Tommy, 2026-12-11: 6, +1 per Passive level, +0.8% of her Max Health, +2% of her Magic Power)")]
+    public float basePuddleHealPerSecond = 6f;
+    public float puddleHealMaxHealthScaling = 0.008f;
+    public float puddleHealMagicPowerScaling = 0.02f;
     [Tooltip("degrees a second a puddle cools the plants in it, down to 10")]
     public float puddleCoolingPerSecond = 1.5f;
 
@@ -76,7 +78,7 @@ public class AloeVeraData : PlantData
     public int path1MaxShotsPerVolley = 8;
 
     [Header("Path 2 Scaling")]
-    public float path2PuddleHealPerLevel = 2f;
+    public float path2PuddleHealPerLevel = 1f;
     public float path2PuddleCoolingPerLevel = 0.3f;
     public float path2PuddleMaxRadiusPerLevel = 0.1f;
     [Tooltip("max Passive level: share of the target's missing health each shot's heal also restores")]
