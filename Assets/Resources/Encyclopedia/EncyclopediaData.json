@@ -1811,15 +1811,16 @@
    "isNew": false,
    "type": "Buff",
    "tags": [
-    "Buff"
+    "Buff",
+    "Regenerative"
    ],
-   "desc": "Coated in aloe gel from standing in an Aloe Vera's puddle: raises <color=#FF8000><b>Heat Resistance</b></color>, so the heat warms the plant more slowly. It adds to <b>Hydrated</b>.",
+   "desc": "Coated in aloe gel from an Aloe Vera's puddle: heals over time, and cools a plant down to <color=#00FF00><b>10</b></color> degrees (never warming a cold one). Only her puddles give it, again and again while the plant stands in one, so it ends a moment after it steps out or the puddle dries up.",
    "sources": [
     {
      "kind": "plants",
      "id": "AloeVera",
      "name": "Aloe Vera",
-     "detail": "plants in her puddles, on any level: <color=#00FF00><b>+50%</b></color> <color=#FF8000><b>Heat Resistance</b></color>, for as long as they stand in one"
+     "detail": "plants and friendly minions in her puddles, given every <color=#00FF00><b>0.1s</b></color> for <color=#00FF00><b>0.15s</b></color>: <color=#00FF00><b>2%</b></color> of her Max Health a second as healing, and plants cool <color=#00FF00><b>1.5</b></color> degrees a second (<color=#00FF00><b>+0.3</b></color> per Passive level), down to <color=#00FF00><b>10</b></color>"
     }
    ],
    "more": 0
@@ -4885,7 +4886,7 @@
      "kind": "plants",
      "id": "AloeVera",
      "name": "Aloe Vera",
-     "detail": "her puddles"
+     "detail": "her puddles (Aloe Gellified)"
     },
     {
      "kind": "plants",
@@ -5699,6 +5700,12 @@
      "kind": "effects",
      "id": "RegenerativeGlow",
      "name": "Regenerative Glow",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "AloeGellified",
+     "name": "Aloe Gellified",
      "detail": ""
     }
    ],

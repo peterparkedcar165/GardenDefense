@@ -5,17 +5,14 @@ using System.Collections.Generic;
 // puddle of hers makes one at its feet; each further hit on that target grows it and renews its time. a puddle stays
 // where it was made, so a target that walked out of it starts a new one, and she keeps only so many at once (the oldest
 // dries up). the Hydrating Tsunami leaves one under each plant it heals, outside that count.
-// plants and friendly minions in a puddle are healed and cooled, and plants are Aloe Gellified (AloeGellifiedEffect, Tommy:
-// its own effect, not Hydrated) while in one;
+// plants and friendly minions in a puddle are Aloe Gellified (AloeGellifiedEffect, Tommy: her own effect, it heals them and
+// cools the plants): given every 0.1 s to everything in one, lasting 0.15 s. the puddle itself heals and cools nothing;
 // walking insects in one get the Water primer, with no damage: as they step in, and again while inside whenever they carry
 // no primer. a spot covered by several puddles counts once, by the best of them
 public class AloePuddle : MonoBehaviour
 {
     public static readonly List<AloePuddle> all = new List<AloePuddle>();
 
-    private static readonly HealTag[] RegenerationTags = { HealTag.Regeneration };
-    // heals come in steps this far apart, so the numbers shown aren't one a frame
-    private const float HealStep = 0.5f;
     // how long a dried up puddle takes to fade away
     private const float DryTime = 0.35f;
     // how fast the drawn puddle catches up with its size, in tiles a second
@@ -145,10 +142,6 @@ public class AloePuddle : MonoBehaviour
         {
             _wasInside.Clear();
             _nowInside.Clear();
-            // the last puddle gone: nothing ticks to take Aloe Gellified off, so it goes now
-            foreach (Plant plant in _gellified)
-                if (plant != null) plant.RemoveEffect<AloeGellifiedEffect>();
-            _gellified.Clear();
         }
     }
 
@@ -185,11 +178,9 @@ public class AloePuddle : MonoBehaviour
     // what every puddle does, once a frame for all of them together
 
     private static int _lastTickFrame = -1;
-    private static float _healTimer;
+    private static float _gelTimer;
     private static HashSet<Insect> _wasInside = new HashSet<Insect>();
     private static HashSet<Insect> _nowInside = new HashSet<Insect>();
-    private static HashSet<Plant> _gellified = new HashSet<Plant>();
-    private static HashSet<Plant> _nowGellified = new HashSet<Plant>();
     private static readonly List<Plant> _plants = new List<Plant>();
     private static readonly List<Insect> _insects = new List<Insect>();
 
@@ -223,11 +214,11 @@ public class AloePuddle : MonoBehaviour
 
     private static void TickAll(float dt)
     {
-        _healTimer += dt;
-        bool healNow = _healTimer >= HealStep;
-        if (healNow) _healTimer -= HealStep;
+        // Aloe Gellified is given every 0.1 s (a long frame gives it once, not several times)
+        _gelTimer += dt;
+        bool gelNow = _gelTimer >= AloeGellifiedEffect.RenewEvery;
+        if (gelNow) _gelTimer = Mathf.Min(_gelTimer - AloeGellifiedEffect.RenewEvery, AloeGellifiedEffect.RenewEvery);
 
-        _nowGellified.Clear();
         _plants.Clear();
         _plants.AddRange(Plant.allPlants);
         foreach (Plant plant in _plants)
@@ -237,14 +228,7 @@ public class AloePuddle : MonoBehaviour
             AloePuddle best = Best(at);
             if (best == null) continue;
 
-            // Aloe Gellified while it stands in one
-            _nowGellified.Add(plant);
-            if (!plant.HasEffect<AloeGellifiedEffect>())
-                plant.ApplyEffect(new AloeGellifiedEffect(plant, best.owner != null ? best.owner : null));
-
-            // cools it down to 10, never warms a cold plant up
-            if (plant.temperature > 10f)
-                plant.temperature = Mathf.Max(plant.temperature - best.coolingPerSecond * dt, 10f);
+            if (gelNow) Gellify(plant, best);
 
             // Cleansing Tide (Plant Growth): debuffs deplete faster in her puddles. this is on top of the normal countdown
             float rate = DepletionAt(at);
@@ -258,28 +242,19 @@ public class AloePuddle : MonoBehaviour
                     effect.duration -= (rate - 1f) * dt;
                 }
             }
-
-            if (healNow && best.healPerSecond > 0f)
-                plant.Heal(best.healPerSecond * HealStep, best.owner != null ? best.owner : null, RegenerationTags);
         }
 
-        // off the plants that left every puddle (or whose puddle dried up)
-        foreach (Plant plant in _gellified)
-            if (plant != null && !_nowGellified.Contains(plant)) plant.RemoveEffect<AloeGellifiedEffect>();
-        HashSet<Plant> swapPlants = _gellified;
-        _gellified = _nowGellified;
-        _nowGellified = swapPlants;
-
-        _insects.Clear();
-        _insects.AddRange(Insect.friendlyInsects);
-        if (healNow)
+        if (gelNow)
+        {
+            _insects.Clear();
+            _insects.AddRange(Insect.friendlyInsects);
             foreach (Insect ally in _insects)
             {
                 if (ally == null || !ally.IsAlive) continue;
                 AloePuddle best = Best(ally.transform.position);
-                if (best != null && best.healPerSecond > 0f)
-                    ally.Heal(best.healPerSecond * HealStep, best.owner != null ? best.owner : null);
+                if (best != null) Gellify(ally, best);
             }
+        }
 
         // walking insects: the Water primer as they step in, and again while inside whenever they carry none
         _nowInside.Clear();
@@ -299,6 +274,15 @@ public class AloePuddle : MonoBehaviour
         HashSet<Insect> swap = _wasInside;
         _wasInside = _nowInside;
         _nowInside = swap;
+    }
+
+    // Aloe Gellified from the best puddle it stands in: renewed if it has it, else given
+    private static void Gellify(Entity target, AloePuddle best)
+    {
+        Entity by = best.owner != null ? best.owner : null;
+        AloeGellifiedEffect gel = target.GetEffect<AloeGellifiedEffect>();
+        if (gel != null) gel.Renew(by, best.healPerSecond, best.coolingPerSecond);
+        else target.ApplyEffect(new AloeGellifiedEffect(target, by, best.healPerSecond, best.coolingPerSecond));
     }
 
     private static bool CarriesPrimer(Insect insect)

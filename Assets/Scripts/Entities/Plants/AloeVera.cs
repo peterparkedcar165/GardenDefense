@@ -433,7 +433,7 @@ public class AloeVera : Shooter
             ? $"<color=#4FC3F7><b>[({AVData?.puddleCoolingPerSecond ?? 1.5f:0.#}) + ({PuddleCoolingPerLevel:0.#}/Lvl.)]</b></color>"
             : $"<color=#4FC3F7><b>{PuddleCoolingPerSecond:0.#}</b></color>";
         return $"A shot that lands on a target without a puddle of hers makes one at its feet, <color=green><b>{PuddleStartRadius:0.#}</b></color> radius. Each further hit on that target grows it by <color=green><b>{PuddleGrowthPerHit:0.#}</b></color>, up to <color=green><b>{PuddleMaxRadius:0.#}</b></color>, and renews its <color=green><b>{PuddleDuration:0.#}s</b></color>. Puddles stay where they are made. She keeps up to <color=green><b>{MaxPuddles}</b></color> at once; a new one dries up the oldest.\n\n" +
-               $"Plants and friendly minions in a puddle heal {heal} Health a second, and plants cool by {cool} degrees a second, down to <color=green><b>10</b></color>. Plants in it are <color={AloeGellifiedEffect.TextColor}><b>Aloe Gellified</b></color>: <color=green><b>+{AloeGellifiedEffect.HeatResistanceBonus * 100f:F0}%</b></color> <color=#FF8000><b>Heat Resistance</b></color>.\n\n" +
+               $"Plants and friendly minions in a puddle are <color={AloeGellifiedEffect.TextColor}><b>Aloe Gellified</b></color>, given every <color=green><b>{AloeGellifiedEffect.RenewEvery:0.##}s</b></color> for <color=green><b>{AloeGellifiedEffect.Lasts:0.##}s</b></color>: they heal {heal} Health a second, and plants cool by {cool} degrees a second, down to <color=green><b>10</b></color>.\n\n" +
                $"Walking insects in a puddle get the <color=#4FC3F7><b>Water</b></color> primer, without damage: as they step in, and again while inside whenever they carry no primer.";
     }
 

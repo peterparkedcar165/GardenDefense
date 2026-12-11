@@ -1370,8 +1370,9 @@ public class PlantUpgradeUI : EntityInfoPanel
                  $"(<color=#00FFFF>Cold Resistance</color> <color={Num}><b>{p.coldResistance * 100f:0}%</b></color>).");
         if (p.HasEffect<HydratedEffect>())
             Line($"<color=#4FC3F7><b>Hydrated</b></color> (by water): <color={Num}><b>+{HydratedEffect.HeatResistanceBonus * 100f:0}%</b></color> Heat Resistance.");
-        if (p.HasEffect<AloeGellifiedEffect>())
-            Line($"<color={AloeGellifiedEffect.TextColor}><b>Aloe Gellified</b></color> (in an Aloe Vera's puddle): <color={Num}><b>+{AloeGellifiedEffect.HeatResistanceBonus * 100f:0}%</b></color> Heat Resistance.");
+        AloeGellifiedEffect gel = p.GetEffect<AloeGellifiedEffect>();
+        if (gel != null)
+            Line($"<color={AloeGellifiedEffect.TextColor}><b>Aloe Gellified</b></color> (in an Aloe Vera's puddle): cools it {Deg(gel.CoolingPerSecond)} a second, down to {Deg(10f)}.");
         OverheatedEffect over = p.GetEffect<OverheatedEffect>();
         if (over != null)
             Line($"<color={Hot}><b>Overheated</b></color>, {Deg(over.DegreesPast, Hot)} past comfort: " +
