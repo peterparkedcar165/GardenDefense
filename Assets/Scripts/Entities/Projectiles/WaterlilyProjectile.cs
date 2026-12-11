@@ -1,6 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+// the waterlily's bubble. its look (Tommy, 2026-12-11, gd_waterlily_pack) is played in code from her data's frames: it
+// appears at her mouth (Appear, frame by frame with her attack, holding still), flies with its travel frames looping, and
+// pops wherever it ends (a hit, a blocker, its range), the pop left to play out on its own
 public class WaterlilyProjectile : Projectile
 {
     // made once and shared by every hit: nothing writes into it
@@ -40,6 +43,12 @@ public class WaterlilyProjectile : Projectile
     private bool _targetLost;
     private bool _reachedDestination;
 
+    // the look: its frames, how long each shows, and how long it still holds at her mouth appearing
+    private Sprite[] _appearFrames, _travelFrames, _popFrames;
+    private float _frameTime = 0.1f, _appearFrameTime = 0.1f;
+    private float _appearLeft, _animTimer;
+    private SpriteRenderer _visualRenderer;
+
     public override void Initialize(Vector3 target, float projectileDamage, float projectileSpeed, float maxRange, int piercing, DamageType damageType, ElementalType elementalType, Shooter source)
     {
         base.Initialize(target, projectileDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, source);
@@ -68,10 +77,56 @@ public class WaterlilyProjectile : Projectile
         TrackDestination();
         // this projectile sets the visual height itself for the whole flight
         holdVisualHeight = true;
+
+        _appearFrames = data != null ? data.bubbleAppearFrames : null;
+        _travelFrames = data != null ? data.bubbleTravelFrames : null;
+        _popFrames = data != null ? data.bubblePopFrames : null;
+        _frameTime = Mathf.Max(0.01f, data != null ? data.animationFrameTime : 0.1f);
+        _visualRenderer = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
+        ShowFrame(_travelFrames, 0);
+    }
+
+    // it appears at her mouth first: its appear frames after the empty first one, frameTime each (her attack's own
+    // frames), holding still meanwhile; then it flies
+    public void Appear(float frameTime)
+    {
+        if (_appearFrames == null || _appearFrames.Length < 2) return;
+        _appearFrameTime = Mathf.Max(0.01f, frameTime);
+        _appearLeft = (_appearFrames.Length - 1) * _appearFrameTime;
+        _animTimer = 0f;
+        ShowFrame(_appearFrames, 1);
+    }
+
+    private void ShowFrame(Sprite[] frames, int index)
+    {
+        if (_visualRenderer == null || frames == null || frames.Length == 0) return;
+        _visualRenderer.sprite = frames[Mathf.Clamp(index, 0, frames.Length - 1)];
+    }
+
+    private void Animate()
+    {
+        _animTimer += Time.deltaTime;
+        if (_appearLeft > 0f)
+        {
+            _appearLeft -= Time.deltaTime;
+            if (_appearLeft > 0f) { ShowFrame(_appearFrames, 1 + Mathf.FloorToInt(_animTimer / _appearFrameTime)); return; }
+            _animTimer = 0f;
+        }
+        if (_travelFrames != null && _travelFrames.Length > 0)
+            ShowFrame(_travelFrames, Mathf.FloorToInt(_animTimer / _frameTime) % _travelFrames.Length);
+    }
+
+    // wherever it ends, it pops there (its pop frames play out on their own)
+    protected override void OnBeforeDestroy()
+    {
+        if (_popFrames != null && _popFrames.Length > 0)
+            SpriteStripPlayer.PlayOnce(_popFrames, _frameTime, visual != null ? visual.position : transform.position, _visualRenderer);
+        base.OnBeforeDestroy();
     }
 
     protected override void Update()
     {
+        Animate();
         base.Update();
         bobPhase1 += bobSpeed * Time.deltaTime;
         bobPhase2 += bobSpeed * Time.deltaTime;
@@ -103,6 +158,9 @@ public class WaterlilyProjectile : Projectile
 
     protected override void Move()
     {
+        // still appearing at her mouth: it holds there
+        if (_appearLeft > 0f) return;
+
         // speed eases in over _accelDuration from the moment it spawns, smooth at both ends (no
         // snap at the start or when it reaches full speed)
         if (_accelTimer < _accelDuration)

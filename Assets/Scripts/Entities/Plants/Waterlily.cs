@@ -208,19 +208,52 @@ public class Waterlily : Shooter
         splashDamage = attackDamage * SplashDamageRatio;
     }
 
+    // her look (Tommy, 2026-12-11, gd_waterlily_pack): her attack clip plays (sped up only when her attack cooldown is
+    // shorter than it), and on its bubble frame the bubble appears at her mouth and flies once it has appeared. the target
+    // is picked again then: the one she aimed at if it still lives, else whatever she would pick now, else the spot she
+    // aimed at
+    private const string BodyAttackTrigger = "Attack";
+    private const string BodySkillTrigger = "Skill";
+    private float FrameTime => Mathf.Max(0.01f, WLData?.animationFrameTime ?? 0.1f);
+
     protected override void Shoot(Vector3 target)
     {
-        GameObject primary = FindTarget();
-        FireBubble(primary, target);
-
-        // skill tree node 10.1: an extra bubble at the next-most-valid target under the same
-        // targeting rule, excluding whichever insect the primary shot already picked
-        if (SkillTreeManager.HasUnlock(this, ExtraTargetUnlock))
+        GameObject aimed = FindTarget();
+        float clipLength = Mathf.Max(1, WLData?.attackClipFrames ?? 10) * FrameTime;
+        float speed = Mathf.Max(1f, clipLength / Mathf.Max(0.01f, attackCooldown));
+        PlayBodyAnimation(BodyAttackTrigger, clipLength, clipLength / speed);
+        float frameTime = FrameTime / speed;
+        float delay = Mathf.Max(0, WLData?.attackBubbleFrame ?? 4) * frameTime;
+        BeginAttackWindup(delay, () =>
         {
-            GameObject secondary = FindSecondTarget(primary);
-            if (secondary != null)
-                FireBubble(secondary, PredictTargetPosition(secondary));
-        }
+            if (!IsAlive) return;
+            GameObject primary = aimed != null && aimed.GetComponent<Insect>() is Insect still && still.IsAlive ? aimed : FindTarget();
+            Vector3 at = primary != null ? PredictTargetPosition(primary) : target;
+            if (primary != null) FaceAttackTarget(primary);
+            FireBubble(primary, at, frameTime);
+
+            // skill tree node 10.1: an extra bubble at the next-most-valid target under the same
+            // targeting rule, excluding whichever insect the primary shot already picked
+            if (SkillTreeManager.HasUnlock(this, ExtraTargetUnlock))
+            {
+                GameObject secondary = FindSecondTarget(primary);
+                if (secondary != null)
+                    FireBubble(secondary, PredictTargetPosition(secondary), frameTime);
+            }
+        });
+    }
+
+    // a pixel of her 128 px frame (from the top left) in the world, as her body shows it now (mirrored when she faces
+    // right): her frames pivot on her body's middle, pixel (64, 72 from the top)
+    private Vector3 ArtPoint(Vector2 pixel)
+    {
+        SpriteRenderer body = MainRenderer;
+        float ppu = body != null && body.sprite != null ? body.sprite.pixelsPerUnit : 64f;
+        Vector2 local = new Vector2(pixel.x - 64f, 72f - pixel.y) / ppu;
+        if (body != null && body.flipX) local.x = -local.x;
+        Vector3 world = (body != null ? body.transform : transform).TransformPoint(local);
+        world.z = transform.position.z;
+        return world;
     }
 
     // the insect FindSecondTarget leaves out, only set for the length of that call
@@ -268,14 +301,17 @@ public class Waterlily : Shooter
         }
     }
 
-    private void FireBubble(GameObject targetObj, Vector3 targetPos)
+    // the bubble starts at her mouth, appearing there frame by frame with her attack (frameTime each), then flies
+    private void FireBubble(GameObject targetObj, Vector3 targetPos, float frameTime)
     {
-        GameObject projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+        Vector3 mouth = ArtPoint(WLData?.mouthPixel ?? new Vector2(40f, 73f));
+        GameObject projectile = Instantiate(projectilePrefab, mouth, Quaternion.identity);
         WaterlilyProjectile bubble = projectile.GetComponent<WaterlilyProjectile>();
         if (bubble != null)
         {
             bubble.SetTarget(targetObj);
             bubble.Initialize(targetPos, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
+            bubble.Appear(frameTime);
         }
     }
 
@@ -303,11 +339,27 @@ public class Waterlily : Shooter
         SkillTargetingManager.instance.BeginTargeting(skillAoERadius, OnTargetConfirmed);
     }
 
+    // her skill (Tommy, 2026-12-11, gd_waterlily_pack): her cast clip plays, the big bubble forming over her head, and on
+    // its release frame the Bubble Prison sets off from there to the aimed spot. she channels until then (no attacks),
+    // and a freeze holds the cast where it is
     private void OnTargetConfirmed(Vector3 position)
     {
         if (bubbleTrapPrefab == null) return;
         skillCooldownTimer = skillCooldown;
-        GameObject obj = Instantiate(bubbleTrapPrefab, transform.position, Quaternion.identity);
+        float clipLength = Mathf.Max(1, WLData?.skillClipFrames ?? 22) * FrameTime;
+        PlayBodyAnimation(BodySkillTrigger, clipLength, clipLength, interrupt: true);
+        float release = Mathf.Max(0, WLData?.skillReleaseFrame ?? 17) * FrameTime;
+        ApplyEffect(new ChannelingEffect(this, release + 0.2f, 1, this));
+        StartCoroutine(ReleasePrison(position, release));
+    }
+
+    private System.Collections.IEnumerator ReleasePrison(Vector3 position, float delay)
+    {
+        yield return WaitUnfrozen(delay);
+        RemoveEffect<ChannelingEffect>();
+        if (!IsAlive || bubbleTrapPrefab == null) yield break;
+        Vector3 from = ArtPoint(WLData?.skillBubblePixel ?? new Vector2(64f, 32f));
+        GameObject obj = Instantiate(bubbleTrapPrefab, from, Quaternion.identity);
         BubblePrison bubble = obj.GetComponent<BubblePrison>();
         if (bubble != null)
             bubble.Initialize(position, skillAoERadius, BubbleDuration, BubbleDamageTaken, this);

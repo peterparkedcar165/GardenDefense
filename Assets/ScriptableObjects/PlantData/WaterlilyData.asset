@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: WaterlilyData
   m_EditorClassIdentifier: Assembly-CSharp::WaterlilyData
   plantPrefab: {fileID: -3831059976541133089, guid: 961eb0b65f44f3f40ba93ba95e58c21c, type: 3}
-  icon: {fileID: 21300000, guid: b7a95b314b85b1f48a778c916f6762ef, type: 3}
+  icon: {fileID: 7821970418337084103, guid: 4a1631d51a875c8525a9e2d37bc27155, type: 3}
   attackStyle: 1
   skillIcon: {fileID: 21300000, guid: 5f0dc5dfd45a4626802c3b72a2c9c398, type: 3}
   plantName: Waterlily
@@ -136,3 +136,19 @@ MonoBehaviour:
   bubbleDurationMP: 2
   path3SkillDurationPerLevel: 2
   path3RadiusPerLevel: 0.15
+  bubbleAppearFrames:
+  - {fileID: -6838774036449285155, guid: 33d939e539177389aae355dc25a62006, type: 3}
+  - {fileID: 3371506417893999618, guid: 33d939e539177389aae355dc25a62006, type: 3}
+  - {fileID: 8606676934973404413, guid: 33d939e539177389aae355dc25a62006, type: 3}
+  - {fileID: 2096358646986223217, guid: 33d939e539177389aae355dc25a62006, type: 3}
+  bubbleTravelFrames:
+  - {fileID: -4467719449792717713, guid: b1fa657698d8f1452b000574fe1a1526, type: 3}
+  - {fileID: -685481896515218276, guid: b1fa657698d8f1452b000574fe1a1526, type: 3}
+  - {fileID: 4236113333508666454, guid: b1fa657698d8f1452b000574fe1a1526, type: 3}
+  - {fileID: -8735870175479000617, guid: b1fa657698d8f1452b000574fe1a1526, type: 3}
+  bubblePopFrames:
+  - {fileID: -4532160379473252246, guid: 61bcfeefba88d1e9dc08ca7f2e848d83, type: 3}
+  - {fileID: 3981756075572129962, guid: 61bcfeefba88d1e9dc08ca7f2e848d83, type: 3}
+  - {fileID: 3648154512445325591, guid: 61bcfeefba88d1e9dc08ca7f2e848d83, type: 3}
+  - {fileID: -1192911013168832244, guid: 61bcfeefba88d1e9dc08ca7f2e848d83, type: 3}
+  - {fileID: -5378318696584076413, guid: 61bcfeefba88d1e9dc08ca7f2e848d83, type: 3}

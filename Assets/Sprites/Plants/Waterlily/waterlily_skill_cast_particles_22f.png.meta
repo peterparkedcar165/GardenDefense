@@ -1,0 +1,691 @@
+fileFormatVersion: 2
+guid: 2af09edbf4010c73c8b2ba4c5b080f20
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6449262705063619008
+    second: waterlily_skill_cast_particles_22f_0
+  - first:
+      213: -6454370635073985180
+    second: waterlily_skill_cast_particles_22f_1
+  - first:
+      213: -1601520614463429294
+    second: waterlily_skill_cast_particles_22f_2
+  - first:
+      213: -181330856909321097
+    second: waterlily_skill_cast_particles_22f_3
+  - first:
+      213: -566595441330394443
+    second: waterlily_skill_cast_particles_22f_4
+  - first:
+      213: 8750888614787887754
+    second: waterlily_skill_cast_particles_22f_5
+  - first:
+      213: 3583329526603803208
+    second: waterlily_skill_cast_particles_22f_6
+  - first:
+      213: -3218536827165039118
+    second: waterlily_skill_cast_particles_22f_7
+  - first:
+      213: 6961692087745511945
+    second: waterlily_skill_cast_particles_22f_8
+  - first:
+      213: 1721605688585751798
+    second: waterlily_skill_cast_particles_22f_9
+  - first:
+      213: 4553046800446638114
+    second: waterlily_skill_cast_particles_22f_10
+  - first:
+      213: -7429986541774549769
+    second: waterlily_skill_cast_particles_22f_11
+  - first:
+      213: -3518045999092875129
+    second: waterlily_skill_cast_particles_22f_12
+  - first:
+      213: 8197763957104592715
+    second: waterlily_skill_cast_particles_22f_13
+  - first:
+      213: 250379527704641231
+    second: waterlily_skill_cast_particles_22f_14
+  - first:
+      213: 7835744691679308291
+    second: waterlily_skill_cast_particles_22f_15
+  - first:
+      213: -6557859122251354020
+    second: waterlily_skill_cast_particles_22f_16
+  - first:
+      213: -8155929573241069344
+    second: waterlily_skill_cast_particles_22f_17
+  - first:
+      213: 5967412436902975323
+    second: waterlily_skill_cast_particles_22f_18
+  - first:
+      213: 8538724618518693309
+    second: waterlily_skill_cast_particles_22f_19
+  - first:
+      213: -2261261384117662652
+    second: waterlily_skill_cast_particles_22f_20
+  - first:
+      213: 7225319730180687200
+    second: waterlily_skill_cast_particles_22f_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53a3a8b4cc2271f93e4ad089ca4b4044
+      internalID: -6449262705063619008
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3532cbde9b93ac87d74e58884aad16c8
+      internalID: -6454370635073985180
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee572a107b7c48753d5ce81f14587ee8
+      internalID: -1601520614463429294
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ecd22308e172721bc53e50bbf404eb9
+      internalID: -181330856909321097
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6d6833c14fa90415fa7a52ddbddf7d8
+      internalID: -566595441330394443
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5967fea5e2eb190d4746b5d3eaffe5a3
+      internalID: 8750888614787887754
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee753e0d0f5704c0b32b7ee60056b85
+      internalID: 3583329526603803208
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dbac1fa949d7476dc620e4f0626de1e
+      internalID: -3218536827165039118
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_8
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30ac480bf89c1a2c9fbb185d27937554
+      internalID: 6961692087745511945
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_9
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5608c452ca4aae4247313cb65d7a6aa5
+      internalID: 1721605688585751798
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_10
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00f7062b15516c318829cfe6f19bc6af
+      internalID: 4553046800446638114
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_11
+      rect:
+        serializedVersion: 2
+        x: 1408
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 029d3a2d9904be9fd12a14648f47cbda
+      internalID: -7429986541774549769
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_12
+      rect:
+        serializedVersion: 2
+        x: 1536
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b2a4fd48df150a384e476192ae81ca0
+      internalID: -3518045999092875129
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_13
+      rect:
+        serializedVersion: 2
+        x: 1664
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab5321ca560dba1cf444d2ff27a4ebc9
+      internalID: 8197763957104592715
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_14
+      rect:
+        serializedVersion: 2
+        x: 1792
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d53be8b7a3e5b3361f94fd5a100acfab
+      internalID: 250379527704641231
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_15
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65c88d7392650b992271dee4f3771c96
+      internalID: 7835744691679308291
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_16
+      rect:
+        serializedVersion: 2
+        x: 2048
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8d332c9406aa16f758cd9140fcee078
+      internalID: -6557859122251354020
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_17
+      rect:
+        serializedVersion: 2
+        x: 2176
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67afb7219ea94285e6b8e599c0e9a3f4
+      internalID: -8155929573241069344
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_18
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 028f70bbeedb15a2d7d1438dcc5ddaee
+      internalID: 5967412436902975323
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_19
+      rect:
+        serializedVersion: 2
+        x: 2432
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 949b3d97dfbba304a41513b871af2985
+      internalID: 8538724618518693309
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_20
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d73af39220dc4f61a8a62843f9f79d5
+      internalID: -2261261384117662652
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: waterlily_skill_cast_particles_22f_21
+      rect:
+        serializedVersion: 2
+        x: 2688
+        y: 0
+        width: 128
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4375}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData:
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56fa09502a68da73dd7efd3fc869b569
+      internalID: 7225319730180687200
+      vertices: []
+      indices:
+      edges: []
+      weights: []
+    outline: []
+    customData:
+    physicsShape: []
+    bones: []
+    spriteID: ace1f074db1dbbc118011b99f6789312
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":22.0,"y":1.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.4375},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      waterlily_skill_cast_particles_22f_0: -6449262705063619008
+      waterlily_skill_cast_particles_22f_1: -6454370635073985180
+      waterlily_skill_cast_particles_22f_2: -1601520614463429294
+      waterlily_skill_cast_particles_22f_3: -181330856909321097
+      waterlily_skill_cast_particles_22f_4: -566595441330394443
+      waterlily_skill_cast_particles_22f_5: 8750888614787887754
+      waterlily_skill_cast_particles_22f_6: 3583329526603803208
+      waterlily_skill_cast_particles_22f_7: -3218536827165039118
+      waterlily_skill_cast_particles_22f_8: 6961692087745511945
+      waterlily_skill_cast_particles_22f_9: 1721605688585751798
+      waterlily_skill_cast_particles_22f_10: 4553046800446638114
+      waterlily_skill_cast_particles_22f_11: -7429986541774549769
+      waterlily_skill_cast_particles_22f_12: -3518045999092875129
+      waterlily_skill_cast_particles_22f_13: 8197763957104592715
+      waterlily_skill_cast_particles_22f_14: 250379527704641231
+      waterlily_skill_cast_particles_22f_15: 7835744691679308291
+      waterlily_skill_cast_particles_22f_16: -6557859122251354020
+      waterlily_skill_cast_particles_22f_17: -8155929573241069344
+      waterlily_skill_cast_particles_22f_18: 5967412436902975323
+      waterlily_skill_cast_particles_22f_19: 8538724618518693309
+      waterlily_skill_cast_particles_22f_20: -2261261384117662652
+      waterlily_skill_cast_particles_22f_21: 7225319730180687200
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
