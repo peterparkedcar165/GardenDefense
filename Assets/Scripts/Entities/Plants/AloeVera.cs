@@ -1,15 +1,14 @@
 ﻿using UnityEngine;
-using System.Collections;
 using System.Collections.Generic;
 
-// the water gun aloe vera (Tommy, 2026-12-11, GD - Aloe Vera Water Gun Prompt). her attack is a volley of fast water
-// shots at one target (AloeWaterShot): damage on an insect, healing on a plant or friendly minion. her passive is the
-// puddles they leave (AloePuddle). her skill is the Hydrating Tsunami (AloeTsunami), aimed as a line. she is a Shooter
-// (Tommy, 2026-12-11): she needs a clear line to whatever she shoots, ally or insect, and her shots crash into what's in
-// the way. one attack is one volley
+// the aloe vera (Tommy, 2026-12-11). her attack is a holy water burst (AloeBurst, GD - Aloe Vera Holy Water Burst Prompt;
+// it was a water gun, GD - Aloe Vera Water Gun Prompt): a circle under her target that bursts a moment later, hurting the
+// insects and healing the plants in it. her passive is the puddles it leaves (AloePuddle). her skill is the Hydrating
+// Tsunami (AloeTsunami), aimed as a line. she is a Shooter for her targeting (Tommy): she picks only what she can see;
+// nothing travels, so nothing blocks or catches the burst
 public class AloeVera : Shooter
 {
-    // a shot's healing, for the tooltips and the shots (fed by Restorative Mist through healAmountAdder)
+    // a burst's healing, for the tooltips and the bursts (fed by Restorative Mist through healAmountAdder)
     [Header("Aloe Vera")]
     public float healAmount;
     // fed by the Restorative Mist skill tree node (StatType.HealAmountFlat)
@@ -25,15 +24,14 @@ public class AloeVera : Shooter
     public override bool UsesAutoCast => true;
     public override bool IsAutoCasting => autoCastEnabled;
 
-    private Coroutine _volley;
-    // what FindTarget picked last, for the volley Shoot starts right after
+    // what FindTarget picked last, for the burst Shoot casts right after
     private GameObject _aimedAt;
 
     private AloeVeraData AVData => data as AloeVeraData;
     private float DrizzleBarrierDuration => 16f * (1f + skillDurationMultiplier) + skillDurationAdder;
 
     // skill tree unlock ids
-    public const string PressureNozzleUnlock   = "aloevera_pressure_nozzle";
+    public const string SwiftBloomUnlock       = "aloevera_swift_bloom";
     public const string LingeringPuddlesUnlock = "aloevera_lingering_puddles";
     public const string InstantSkillUnlock     = "aloevera_instant_skill";
     public const string RogueWaveUnlock        = "aloevera_rogue_wave";
@@ -55,30 +53,28 @@ public class AloeVera : Shooter
 
     // her numbers, each from her data with the code's own default when there is none
 
-    private float ShotAttackDamageShare         => AVData?.shotAttackDamageShare         ?? 0.2f;
-    private float ShotDamageMaxHealthScaling    => AVData?.shotDamageMaxHealthScaling    ?? 0.02f;
-    private float ShotHealMaxHealthScaling      => AVData?.shotHealMaxHealthScaling      ?? 0.012f;
-    private float ShotHealMagicPowerScaling     => AVData?.shotHealMagicPowerScaling     ?? 0.014f;
+    private float BurstDamageMaxHealthScaling   => AVData?.burstDamageMaxHealthScaling   ?? 0.10f;
+    private float BurstHealMaxHealthScaling     => AVData?.burstHealMaxHealthScaling     ?? 0.06f;
+    private float BurstHealMagicPowerScaling    => AVData?.burstHealMagicPowerScaling    ?? 0.07f;
     private float TsunamiDamageMaxHealthScaling => AVData?.tsunamiDamageMaxHealthScaling ?? 0.10f;
     private float TsunamiHealMaxHealthScaling   => AVData?.tsunamiHealMaxHealthScaling   ?? 0.10f;
-    private float ShotDamageMaxHealthBonus      => maxHealth * ShotDamageMaxHealthScaling;
-    // a shot's damage (Tommy, 2026-12-11): 20% of her Attack Damage and 2% of her Max Health
-    public float ShotDamage                     => attackDamage * ShotAttackDamageShare + ShotDamageMaxHealthBonus;
-    private float ShotHealPerLevel              => AVData?.path1ShotHealPerLevel ?? 1f;
-    private float ShotHealBonus                 => magicPower * ShotHealMagicPowerScaling + maxHealth * ShotHealMaxHealthScaling;
+    private float BurstDamageMaxHealthBonus     => maxHealth * BurstDamageMaxHealthScaling;
+    // a burst's damage to each insect in it: her full Attack Damage and 10% of her Max Health
+    public float BurstDamage                    => attackDamage + BurstDamageMaxHealthBonus;
+    private float BurstHealPerLevel             => AVData?.path1BurstHealPerLevel ?? 5f;
+    private float BurstHealBonus                => magicPower * BurstHealMagicPowerScaling + maxHealth * BurstHealMaxHealthScaling;
 
-    private bool PressureNozzle   => SkillTreeManager.HasUnlock(this, PressureNozzleUnlock);
+    private bool SwiftBloom       => SkillTreeManager.HasUnlock(this, SwiftBloomUnlock);
     private bool LingeringPuddles => SkillTreeManager.HasUnlock(this, LingeringPuddlesUnlock);
     private bool RogueWave        => SkillTreeManager.HasUnlock(this, RogueWaveUnlock);
     private bool CleansingTide    => SkillTreeManager.HasUnlock(this, CleansingTideUnlock);
 
-    private int BaseShotsPerVolley => AVData?.shotsPerVolley ?? 5;
-    private int MaxLevelShots      => AVData?.path1MaxShotsPerVolley ?? 8;
-    private int NozzleShots        => AVData?.pressureNozzleShots ?? 1;
-    public int ShotsPerVolley =>
-        (IsPath1Maxed ? MaxLevelShots : BaseShotsPerVolley) + (PressureNozzle ? NozzleShots : 0);
-    private float ShotInterval => AVData?.shotInterval ?? 0.08f;
-    private float MissingHealthHeal => AVData?.path2MissingHealthHeal ?? 0.03f;
+    // the burst's circle and delay (Swift Bloom: sooner and wider), and the max Attack level echo
+    public float BurstRadius => (AVData?.burstRadius ?? 1f) + (SwiftBloom ? (AVData?.swiftBloomExtraRadius ?? 0.25f) : 0f);
+    public float BurstDelay  => (AVData?.burstDelay ?? 0.6f) * (SwiftBloom ? (AVData?.swiftBloomDelayMultiplier ?? 0.5f) : 1f);
+    private float EchoDelay  => AVData?.echoDelay ?? 1f;
+    private float EchoShare  => AVData?.echoShare ?? 0.5f;
+    private float MissingHealthHeal => AVData?.path2MissingHealthHeal ?? 0.15f;
 
     // puddles (radii; the texts give them as tiles across, Tommy: 1 across, up to 2)
     public float PuddleStartRadius  => AVData?.puddleStartRadius ?? 0.5f;
@@ -130,8 +126,8 @@ public class AloeVera : Shooter
         base.UpdateStats();
         skillChargeRateAdder -= rainChargeBonus;
 
-        // a shot's healing grows with the Attack path (Tommy, 2026-12-11)
-        healAmount = (AVData?.baseShotHeal ?? 5f) + ShotHealPerLevel * effectivePath1Level + ShotHealBonus + healAmountAdder;
+        // a burst's healing grows with the Attack path (Tommy, 2026-12-11)
+        healAmount = (AVData?.baseBurstHeal ?? 25f) + BurstHealPerLevel * effectivePath1Level + BurstHealBonus + healAmountAdder;
     }
 
     protected override void Update()
@@ -172,7 +168,7 @@ public class AloeVera : Shooter
         autoCastPosition = state.targetPosition;
     }
 
-    // whom she shoots, in this order, each in range and in sight: the injured plant with the lowest Health, the injured
+    // whom she bursts on, in this order, each in range and in sight: the injured plant with the lowest Health, the injured
     // friendly minion with the lowest Health, an insect by her targeting mode, and on a Hot level the hottest plant
     protected override GameObject FindTarget()
     {
@@ -230,54 +226,14 @@ public class AloeVera : Shooter
         return null;
     }
 
-    // one attack is one volley at what FindTarget just picked (the Shooter calls it once its cooldown is up, and plays the
-    // attack sound once)
-    protected override void Shoot(Vector3 target)
+    // one attack is one burst under what FindTarget just picked (the Shooter calls it once its cooldown is up, and plays
+    // the attack sound once): the circle goes where the target stands now and stays there
+    protected override void Shoot(Vector3 predicted)
     {
-        if (_volley != null) StopCoroutine(_volley);
-        _volley = StartCoroutine(Volley(_aimedAt));
-    }
-
-    // the volley's shots, a short beat apart, all at one target. if it dies or goes out of sight before the volley is
-    // done, the rest go to whatever she would pick next. a fast enough Attack Speed squeezes the beat so a volley ends
-    // before the next
-    private IEnumerator Volley(GameObject first)
-    {
-        int shots = ShotsPerVolley;
-        float interval = Mathf.Min(ShotInterval, attackCooldown * 0.8f / Mathf.Max(1, shots));
-        Entity target = first != null ? first.GetComponent<Entity>() : null;
-        for (int i = 0; i < shots; i++)
-        {
-            if (i > 0) yield return WaitUnfrozen(interval);
-            if (!IsAlive || IsStunned) break;
-            if (!Alive(target) || !Seen(target))
-            {
-                GameObject next = PickTarget();
-                target = next != null ? next.GetComponent<Entity>() : null;
-                if (target == null) break;
-            }
-            FaceAttackTarget(target.gameObject);
-            ShootAt(target);
-        }
-        _volley = null;
-    }
-
-    private static bool Alive(Entity e) =>
-        e != null && (e is Plant p ? p.IsAlive : e is Insect i ? i.IsAlive : e.health > 0f);
-
-    // in her sight: an insect by the line to its body (a flyer's low part only), anything else by its spot on the ground
-    private bool Seen(Entity e) =>
-        e is Insect insect && insect.team != Team.Friendly ? InSight(insect) : CanSee(e.transform.position);
-
-    private static bool Heals(Entity target) =>
-        target is Plant || (target is Insect ins && ins.team == Team.Friendly);
-
-    private void ShootAt(Entity target)
-    {
-        bool heal = Heals(target);
-        float amount = heal ? healAmount : ShotDamage;
-        float missingShare = heal && IsPath2Maxed ? MissingHealthHeal : 0f;
-        AloeWaterShot.Fire(this, target, heal, amount, missingShare, ShotDamage);
+        Entity target = _aimedAt != null ? _aimedAt.GetComponent<Entity>() : null;
+        if (target == null) return;
+        AloeBurst.Cast(this, target, target.transform.position, BurstRadius, BurstDelay, BurstDamage, healAmount,
+            IsPath2Maxed ? MissingHealthHeal : 0f, IsPath1Maxed);
     }
 
     public override void OnPath1Upgrade(int level)
@@ -422,10 +378,23 @@ public class AloeVera : Shooter
     public override string GetName() => TitleName("#4FC3F7");
 
     public override string GetDescription() =>
-        $"The {GetName()} fires a water gun: quick volleys of water that hurt insects and heal plants, leaving cooling puddles where they land. She heals injured allies before she engages insects.";
+        $"The {GetName()} summons bursts of holy water: a circle under her target that bursts a moment later, hurting insects and healing plants, and leaves a cooling puddle. She heals injured allies before she engages insects.";
 
-    public override string GetAttackDescription() =>
-        $"Fires a volley of <color=green><b>{ShotsPerVolley}</b></color> water shots at one target. Each shot deals <color={PlantData.ElementalColor(elementalType)}><b>{ShotDamage:F0}</b></color> [<color=#FFB6C1><b>+{ShotDamageMaxHealthBonus:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} to an insect, or heals a plant or friendly minion for <color=green><b>{healAmount:F0}</b></color> [<color=#FFB6C1><b>+{ShotHealBonus:F0}</b></color>] Health. An insect a shot meets on its way takes the shot instead. She heals the injured ally with the lowest Health in range before she engages insects.";
+    public override string GetAttackDescription() => AttackText(false);
+
+    // detailed: the damage and healing as what they're made of
+    private string AttackText(bool details)
+    {
+        string damage = details
+            ? $"<color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage + <color=#FFB6C1>{BurstDamageMaxHealthScaling * 100f:0.#}% Max Health</color>]</b></color>"
+            : $"<color={PlantData.ElementalColor(elementalType)}><b>{BurstDamage:F0}</b></color> [<color=#FFB6C1><b>+{BurstDamageMaxHealthBonus:F0}</b></color>]";
+        string heal = details
+            ? $"<color=green><b>[({AVData?.baseBurstHeal ?? 25f:F0}) + ({BurstHealPerLevel:F0}/Lvl.) + <color=#FFB6C1>{BurstHealMagicPowerScaling * 100f:0.#}% Magic Power</color> + <color=#FFB6C1>{BurstHealMaxHealthScaling * 100f:0.#}% Max Health</color>]</b></color>"
+            : $"<color=green><b>{healAmount:F0}</b></color> [<color=#FFB6C1><b>+{BurstHealBonus:F0}</b></color>]";
+        return $"Summons a circle of holy water <color=green><b>{BurstRadius * 2f:0.##}</b></color> tiles across under her target, which bursts <color=green><b>{BurstDelay:0.##}s</b></color> later where it was cast. " +
+               $"Every insect in it, flying ones too, takes {damage} {PlantData.DamageTypeLabel(damageType)}, and every plant and friendly minion in it but her is healed for {heal} Health. " +
+               "She heals the injured ally with the lowest Health in range before she engages insects.";
+    }
 
     public override string GetPassiveDescription() => PassiveText(false);
 
@@ -438,7 +407,7 @@ public class AloeVera : Shooter
         string cool = details
             ? $"<color=#4FC3F7><b>[({AVData?.puddleCoolingPerSecond ?? 1.5f:0.#}) + ({PuddleCoolingPerLevel:0.#}/Lvl.)]</b></color>"
             : $"<color=#4FC3F7><b>{PuddleCoolingPerSecond:0.#}</b></color>";
-        return $"A shot that lands on a target without a puddle of hers makes one centred on it, <color=green><b>{PuddleStartRadius * 2f:0.#}</b></color> tile across. Each further hit on that target grows it by <color=green><b>{PuddleGrowthPerHit * 2f:0.#}</b></color>, up to <color=green><b>{PuddleMaxRadius * 2f:0.#}</b></color> tiles across, and renews its <color=green><b>{PuddleDuration:0.#}s</b></color>. Puddles stay where they are made. She keeps up to <color=green><b>{MaxPuddles}</b></color> at once; a new one dries up the oldest.\n\n" +
+        return $"A burst on a target without a puddle of hers makes one where it bursts, <color=green><b>{PuddleStartRadius * 2f:0.#}</b></color> tile across. Each further burst on that target grows it by <color=green><b>{PuddleGrowthPerHit * 2f:0.#}</b></color>, up to <color=green><b>{PuddleMaxRadius * 2f:0.#}</b></color> tiles across, and renews its <color=green><b>{PuddleDuration:0.#}s</b></color>. Puddles stay where they are made. She keeps up to <color=green><b>{MaxPuddles}</b></color> at once; a new one dries up the oldest.\n\n" +
                $"Plants and friendly minions in a puddle are <color={AloeGellifiedEffect.TextColor}><b>Aloe Gellified</b></color>, given every <color=green><b>{AloeGellifiedEffect.RenewEvery:0.##}s</b></color> for <color=green><b>{AloeGellifiedEffect.Lasts:0.##}s</b></color>: they heal {heal} Health a second, and plants cool by {cool} degrees a second, down to <color=green><b>10</b></color>. Several of her puddles count once; another Aloe Vera's puddles add their own.";
     }
 
@@ -446,14 +415,12 @@ public class AloeVera : Shooter
     {
         float rangepl = AVData?.path1AttackRangePerLevel ?? 0.2f;
         float hppl    = AVData?.path1MaxHealthPerLevel   ?? 20f;
-        string desc = details
-            ? $"Fires a volley of <color=green><b>{ShotsPerVolley}</b></color> water shots at one target. Each shot deals <color={PlantData.ElementalColor(elementalType)}><b>[{ShotAttackDamageShare * 100f:0.#}% Attack Damage + <color=#FFB6C1>{ShotDamageMaxHealthScaling * 100f:0.#}% Max Health</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} to an insect, or heals a plant or friendly minion for <color=green><b>[({AVData?.baseShotHeal ?? 5f:F0}) + ({ShotHealPerLevel:F0}/Lvl.) + <color=#FFB6C1>{ShotHealMagicPowerScaling * 100f:0.#}% Magic Power</color> + <color=#FFB6C1>{ShotHealMaxHealthScaling * 100f:0.#}% Max Health</color>]</b></color> Health. An insect a shot meets on its way takes the shot instead. She heals the injured ally with the lowest Health in range before she engages insects."
-            : GetAttackDescription();
+        string desc = AttackText(details);
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
-               $"Increase each shot's <color=green><b>Base Healing</b></color> by <color=green><b>{ShotHealPerLevel:F0}</b></color> per level. [<color=green><b>+{ShotHealPerLevel * effectivePath1Level:F0}</b></color>]\n\n" +
+               $"Increase each burst's <color=green><b>Base Healing</b></color> by <color=green><b>{BurstHealPerLevel:F0}</b></color> per level. [<color=green><b>+{BurstHealPerLevel * effectivePath1Level:F0}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:F1}</b></color> per level. [<color=green><b>+{rangepl * effectivePath1Level:F1}</b></color>]\n\n" +
                $"Increase <color=red><b>Base Max Health</b></color> by <color=red><b>{hppl:F0}</b></color> per level. [<color=red><b>+{hppl * effectivePath1Level:F0}</b></color>]\n\n" +
-               $"{Level5Section(path1Level, $"Each volley fires <color=green><b>{MaxLevelShots}</b></color> shots instead of <color=green><b>{BaseShotsPerVolley}</b></color>.")}\n\n" +
+               $"{Level5Section(path1Level, $"The circle bursts again <color=green><b>{EchoDelay:0.##}s</b></color> later, for <color=green><b>{EchoShare * 100f:F0}%</b></color> of the damage and healing. It renews the puddle without growing it.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }
@@ -464,7 +431,7 @@ public class AloeVera : Shooter
                $"Increase puddle healing by <color=green><b>{PuddleHealPerLevel:0.#}</b></color> a second per level. [<color=green><b>+{PuddleHealPerLevel * effectivePath2Level:0.#}</b></color>]\n\n" +
                $"Increase puddle cooling by <color=#4FC3F7><b>{PuddleCoolingPerLevel:0.#}</b></color> degrees a second per level. [<color=#4FC3F7><b>+{PuddleCoolingPerLevel * effectivePath2Level:0.#}</b></color>]\n\n" +
                $"Increase the puddles' max size by <color=green><b>{PuddleMaxRadiusPerLevel * 2f:0.#}</b></color> tiles across per level. [<color=green><b>+{PuddleMaxRadiusPerLevel * 2f * effectivePath2Level:0.#}</b></color>]\n\n" +
-               $"{Level5Section(path2Level, $"Each shot's heal also restores <color=green><b>{MissingHealthHeal * 100f:F0}%</b></color> of the target's <color=green><b>Missing Health</b></color>.")}\n\n" +
+               $"{Level5Section(path2Level, $"Each burst's heal also restores <color=green><b>{MissingHealthHeal * 100f:F0}%</b></color> of the target's <color=green><b>Missing Health</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }

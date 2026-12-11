@@ -38,12 +38,12 @@ MonoBehaviour:
   - nodes:
     - id: node3_healamount
       nodeName: Restorative Mist
-      description: Increase each shot's <color=green><b>Healing</b></color> by <color=green><b>1</b></color> per level.
+      description: Increase each burst's <color=green><b>Healing</b></color> by <color=green><b>5</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
       - statType: 76
-        valuePerRank: 1
+        valuePerRank: 5
       unlockId:
     ranksToUnlockNext: 3
   - nodes:
@@ -59,12 +59,12 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node5a_flashdrop
-      nodeName: Pressure Nozzle
-      description: Each volley fires <color=green><b>1</b></color> more shot.
+      nodeName: Swift Bloom
+      description: Her holy water bursts <color=green><b>50%</b></color> sooner, and its circle is <color=green><b>0.5</b></color> tiles wider.
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: aloevera_pressure_nozzle
+      unlockId: aloevera_swift_bloom
       bonusIn: 1
     - id: node5b_coolingtouch
       nodeName: Lingering Puddles

@@ -111,17 +111,20 @@ MonoBehaviour:
       minPitch: 0.9
       maxPitch: 1.1
       alwaysPlay: 0
-  shotsPerVolley: 5
-  shotInterval: 0.08
-  shotAttackDamageShare: 0.2
-  baseShotHeal: 5
-  shotHealMagicPowerScaling: 0.014
-  shotDamageMaxHealthScaling: 0.02
-  shotHealMaxHealthScaling: 0.012
+  burstRadius: 1
+  burstDelay: 0.6
+  echoDelay: 1
+  echoShare: 0.5
+  baseBurstHeal: 25
+  burstHealMagicPowerScaling: 0.07
+  burstScorchCut: 0.35
+  burstSplashDroplets: 18
+  burstDamageMaxHealthScaling: 0.1
+  burstHealMaxHealthScaling: 0.06
   tsunamiDamageMaxHealthScaling: 0.1
   tsunamiHealMaxHealthScaling: 0.1
   puddleStartRadius: 0.5
-  puddleGrowthPerHit: 0.2
+  puddleGrowthPerHit: 0.5
   puddleMaxRadius: 1
   puddleDuration: 4
   maxPuddles: 4
@@ -145,20 +148,20 @@ MonoBehaviour:
       minPitch: 0.95
       maxPitch: 1.05
       alwaysPlay: 0
-  pressureNozzleShots: 1
+  swiftBloomDelayMultiplier: 0.5
+  swiftBloomExtraRadius: 0.25
   lingeringPuddlesExtraDuration: 2
   lingeringPuddlesMaxRadius: 1.5
   rogueWaveExtraWidth: 1
   rogueWaveLengthMultiplier: 1.5
   cleansingTideDepletionRate: 2
-  path1ShotHealPerLevel: 1
+  path1BurstHealPerLevel: 5
   path1AttackRangePerLevel: 0.2
   path1MaxHealthPerLevel: 20
-  path1MaxShotsPerVolley: 8
   path2PuddleHealPerLevel: 1
   path2PuddleCoolingPerLevel: 0.3
   path2PuddleMaxRadiusPerLevel: 0.1
-  path2MissingHealthHeal: 0.03
+  path2MissingHealthHeal: 0.15
   path3TsunamiDamagePerLevel: 20
   path3TsunamiHealPerLevel: 10
   path3TsunamiLengthPerLevel: 0.5

@@ -1,8 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-// the aloe vera's puddles (Tommy, 2026-12-11, GD - Aloe Vera Water Gun Prompt). a shot that lands on a target with no
-// puddle of hers makes one at its feet; each further hit on that target grows it and renews its time. a puddle stays
+// the aloe vera's puddles (Tommy, 2026-12-11, GD - Aloe Vera Water Gun Prompt; made by her holy water bursts since the
+// Holy Water Burst Prompt). a burst on a target with no puddle of hers makes one where it burst; each further burst on
+// that target grows it and renews its time (the max Attack level echo only renews it). a puddle stays
 // where it was made, so a target that walked out of it starts a new one, and she keeps only so many at once (the oldest
 // dries up). the Hydrating Tsunami leaves one under each plant it heals, outside that count.
 // plants and friendly minions in a puddle are Aloe Gellified (AloeGellifiedEffect, Tommy: her own effect, it heals them and
@@ -40,9 +41,9 @@ public class AloePuddle : MonoBehaviour
     public bool Drying => dryTimer >= 0f;
     public float Radius => radius;
 
-    // a shot of hers landed on target, standing at feet: grow the puddle she made for it if it still stands in it,
-    // else make a new one there (drying up her oldest when she has too many)
-    public static void ShotLanded(AloeVera owner, Entity target, Vector3 feet)
+    // a burst of hers on target, centred at feet: grow the puddle she made for it if the burst is in it, else make a new
+    // one there (drying up her oldest when she has too many)
+    public static void BurstLanded(AloeVera owner, Entity target, Vector3 feet)
     {
         if (owner == null) return;
         if (target != null)
@@ -76,7 +77,20 @@ public class AloePuddle : MonoBehaviour
         Make(owner, target, feet, owner.PuddleStartRadius, owner.PuddleMaxRadius, owner.PuddleDuration, true);
     }
 
-    // a puddle of hers at a spot. countsTowardCap: one of her shot puddles, which she keeps only so many of
+    // the max Attack level echo: renews the puddle she made for target there, without growing it
+    public static void Renew(AloeVera owner, Entity target, Vector3 at)
+    {
+        if (owner == null || target == null) return;
+        foreach (AloePuddle p in all)
+        {
+            if (p.Drying || !p.countsTowardCap || !ReferenceEquals(p.owner, owner) || !ReferenceEquals(p.madeFor, target)) continue;
+            if (Vector2.Distance(p.transform.position, at) > p.radius) continue;
+            p.timeLeft = p.duration;
+            return;
+        }
+    }
+
+    // a puddle of hers at a spot. countsTowardCap: one of her burst puddles, which she keeps only so many of
     public static AloePuddle Make(AloeVera owner, Entity madeFor, Vector3 at, float radius, float maxRadius, float duration, bool countsTowardCap)
     {
         GameObject go = new GameObject("AloePuddle");

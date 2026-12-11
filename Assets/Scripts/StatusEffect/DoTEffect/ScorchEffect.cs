@@ -37,7 +37,7 @@ public class ScorchEffect : DoTEffect
     }
 
     // shaves a fixed fraction of the original (fully-resolved) duration off however much of
-    // this Scorch is left, e.g. each Aloe Vera water shot heal reducing it by 7% of its starting length
+    // this Scorch is left, e.g. each Aloe Vera holy water burst heal reducing it by 35% of its starting length
     public void ReduceByFraction(float fraction)
     {
         duration = Mathf.Max(0f, duration - originalDuration * fraction);

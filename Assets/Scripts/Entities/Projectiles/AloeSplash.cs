@@ -1,11 +1,13 @@
 using UnityEngine;
 
-// the splash where an aloe vera shot lands (Tommy, 2026-12-10, a droplet's burst then): droplets thrown out round the burst in little arcs that
+// the splash of an aloe vera holy water burst (Tommy, 2026-12-10, a droplet's burst then, a water shot's after): droplets thrown out round the burst in little arcs that
 // fall back and fade, in her water's blues, made in code (its numbers on her data). one short lived system a burst, gone after
 public static class AloeSplash
 {
-    // droplets: how many to throw, or below 0 the data's own count for this radius (a water gun shot throws fewer)
-    public static void Play(Vector3 at, float radius, AloeVeraData data, SpriteRenderer like, int droplets = -1)
+    // droplets: how many to throw, or below 0 the data's own count for this radius. colorA and colorB: other colours than
+    // the data's (the burst's sparkles), lift: times the data's throw up
+    public static void Play(Vector3 at, float radius, AloeVeraData data, SpriteRenderer like, int droplets = -1,
+        Color? colorA = null, Color? colorB = null, float lift = 1f)
     {
         if (data == null || data.splashMaterial == null) return;
         GameObject go = new GameObject("AloeSplash");
@@ -21,7 +23,7 @@ public static class AloeSplash
         main.startLifetime = new ParticleSystem.MinMaxCurve(data.splashLifetime.x, longest);
         main.startSpeed = 0f;
         main.startSize = new ParticleSystem.MinMaxCurve(data.splashSize.x, Mathf.Max(data.splashSize.x, data.splashSize.y));
-        main.startColor = new ParticleSystem.MinMaxGradient(data.splashColorA, data.splashColorB);
+        main.startColor = new ParticleSystem.MinMaxGradient(colorA ?? data.splashColorA, colorB ?? data.splashColorB);
         // pulled back down after the throw up, so each droplet makes a little arc
         main.gravityModifier = 0.55f;
         main.simulationSpace = ParticleSystemSimulationSpace.World;
@@ -58,7 +60,7 @@ public static class AloeSplash
         int count = droplets >= 0 ? Mathf.Max(1, droplets)
             : Mathf.Max(1, data.splashDroplets + Mathf.RoundToInt(data.splashDropletsPerRadius * Mathf.Max(0f, radius)));
         float reachMin = Mathf.Max(0f, data.splashReach.x), reachMax = Mathf.Max(reachMin, data.splashReach.y);
-        float liftMin = Mathf.Max(0f, data.splashLift.x), liftMax = Mathf.Max(liftMin, data.splashLift.y);
+        float liftMin = Mathf.Max(0f, data.splashLift.x) * lift, liftMax = Mathf.Max(liftMin, data.splashLift.y * lift);
         ParticleSystem.EmitParams drop = new ParticleSystem.EmitParams { applyShapeToPosition = false };
         for (int i = 0; i < count; i++)
         {
