@@ -13,6 +13,10 @@ public class OverheatedEffect : ClimateEffect
 
     public OverheatedEffect(Entity target) : base(target, ElementalType.Fire) { }
 
+    // what it takes now: the share of Max Health, and the Armor and Magic Armor
+    public float MaxHealthCut => 1f - healthScale;
+    public float ArmorCut => armorDrop;
+
     protected override void Apply(float degrees)
     {
         float scale = 1f - MaxHealthPerDegree * FullAt * Share(degrees);

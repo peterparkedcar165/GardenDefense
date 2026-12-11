@@ -20,7 +20,9 @@ public class FrostbittenEffect : ClimateEffect
         tags = Tags;
     }
 
-    private float DamageShare => DamageAtEdge + (DamageAtFull - DamageAtEdge) * Share(degreesPast);
+    public float DamageShare => DamageAtEdge + (DamageAtFull - DamageAtEdge) * Share(degreesPast);
+    // the share of Attack Speed it takes now
+    public float AttackSpeedCut => 1f - speedScale;
 
     protected override void Apply(float degrees)
     {

@@ -182,7 +182,6 @@ public class PlantUpgradeUI : EntityInfoPanel
     private float shownHealth = float.NaN, shownMaxHealth = float.NaN, shownShield = float.NaN;
     private float shownAir = float.NaN;
     private float shownTemperature = float.NaN;
-    private string shownTemperatureState;
     private int shownSkillSeconds = ShownNoPrice;
     private int shownTransplant = ShownNoPrice;
     private int shownAutoCast = ShownNoPrice;
@@ -859,19 +858,17 @@ public class PlantUpgradeUI : EntityInfoPanel
         float min = plant.temperatureMin, max = plant.temperatureMax;
         SetFill(temperatureBar.fill, temperatureBar.shine, Fraction(plant.temperature, min, max));
 
-        string state;
+        // the bar and the number only (Tommy, 2026-12-10); how it feels, its comfort and what it does are in the bar's tooltip
         Color color;
-        // the plant's own comfort with it (Tommy, 2026-12-10: comfort zones per plant), the marks show it on the bar
-        if (plant.temperature < plant.comfortMin)      { state = "Frostbitten"; color = style.temperatureCold; }
-        else if (plant.temperature > plant.comfortMax) { state = "Overheated";  color = style.temperatureHot; }
-        else                                           { state = "Comfort";     color = style.temperatureComfort; }
-        state += $" ({plant.comfortMin:0} to {plant.comfortMax:0})";
+        if (plant.temperature < plant.comfortMin)      color = style.temperatureCold;
+        else if (plant.temperature > plant.comfortMax) color = style.temperatureHot;
+        else                                           color = style.temperatureComfort;
         if (temperatureBar.fill != null) temperatureBar.fill.color = color;
-        if (temperatureBar.text != null && (plant.temperature != shownTemperature || state != shownTemperatureState))
+        if (temperatureTip == null && temperatureBar.root != null) temperatureTip = TemperatureBarTooltip.On(temperatureBar.root, this);
+        if (temperatureBar.text != null && plant.temperature != shownTemperature)
         {
             shownTemperature = plant.temperature;
-            shownTemperatureState = state;
-            temperatureBar.text.text = $"{plant.temperature:F1}° {state}";
+            temperatureBar.text.text = $"{plant.temperature:F1}°";
         }
 
         if (comfortMinImage == null && tempComfortMinIndicator != null) comfortMinImage = tempComfortMinIndicator.GetComponent<Image>();
@@ -1332,6 +1329,62 @@ public class PlantUpgradeUI : EntityInfoPanel
         int count = System.Enum.GetValues(typeof(TARGETING)).Length;
         selectedPlant.targeting = (TARGETING)((((int)selectedPlant.targeting + step) % count + count) % count);
         ShowTargetingMode(selectedPlant);
+    }
+
+    private TemperatureBarTooltip temperatureTip;
+
+    // the temperature bar's tooltip (Tommy, 2026-12-10): the plant's temperature and how it feels, its comfort and the
+    // lines around it, and what the temperature is doing to it now
+    public void ShowTemperatureTooltip()
+    {
+        Plant p = selectedPlant;
+        if (p == null) return;
+        const string Hot = "#FF8000", Cold = "#00FFFF", Num = "green", Bad = "red";
+        string Deg(float v, string c = Num) => $"<color={c}><b>{v:0.#}°</b></color>";
+
+        // now
+        bool frozen = p.IsFrozenSolid;
+        string feel = frozen ? $"<color={Cold}><b>Frozen Solid</b></color>"
+            : p.temperature > p.comfortMax ? $"<color={Hot}><b>Hot</b></color>"
+            : p.temperature < p.comfortMin ? $"<color={Cold}><b>Cold</b></color>"
+            : "<color=green><b>Comfortable</b></color>";
+        string now = $"<b>{p.temperature:F1}°</b>: {feel}";
+
+        // its comfort and what lies past it
+        var zone = new System.Text.StringBuilder();
+        zone.Append($"<b>Comfort</b>: {Deg(p.comfortMin)} to {Deg(p.comfortMax)}");
+        if (p.comfortMax >= p.temperatureMax) zone.Append($"\n<b>Heat</b>: never overheats");
+        else zone.Append($"\n<b>Above {p.comfortMax:0}°</b>: <color={Hot}>Overheated</color>, worse the hotter it gets");
+        zone.Append($"\n<b>Below {p.comfortMin:0}°</b>: <color={Cold}>Frostbitten</color>, worse the colder it gets");
+        zone.Append($"\n<b>At {Plant.TemperatureFloor:0}°</b>: <color={Cold}>Frozen Solid</color> until warmed above {Deg(FrozenSolidEffect.ThawAbove)}");
+
+        // what the weather and the temperature do to it now
+        var effects = new System.Text.StringBuilder();
+        void Line(string text) { if (effects.Length > 0) effects.Append('\n'); effects.Append(text); }
+        WeatherManager w = WeatherManager.instance;
+        if (w != null && w.temperature == TemperatureType.Hot)
+            Line($"The heat warms it <color={Num}><b>{Mathf.Max(0f, 1f - p.heatResistance):0.##}°</b></color> a second " +
+                 $"(<color=#FF8000>Heat Resistance</color> <color={Num}><b>{p.heatResistance * 100f:0}%</b></color>).");
+        else if (w != null && w.temperature == TemperatureType.Cold)
+            Line($"The cold cools it <color={Num}><b>{Mathf.Max(0f, 1f - p.coldResistance):0.##}°</b></color> a second " +
+                 $"(<color=#00FFFF>Cold Resistance</color> <color={Num}><b>{p.coldResistance * 100f:0}%</b></color>).");
+        if (p.HasEffect<HydratedEffect>())
+            Line($"<color=#4FC3F7><b>Hydrated</b></color> (by water): <color={Num}><b>+{HydratedEffect.HeatResistanceBonus * 100f:0}%</b></color> Heat Resistance.");
+        OverheatedEffect over = p.GetEffect<OverheatedEffect>();
+        if (over != null)
+            Line($"<color={Hot}><b>Overheated</b></color>, {Deg(over.DegreesPast, Hot)} past comfort: " +
+                 $"<color=#FF6B81>Max Health</color> <color={Bad}><b>-{over.MaxHealthCut * 100f:0.#}%</b></color> (its Health with it, given back as it cools), " +
+                 $"<color=#00CED1>Armor</color> and <color=#FF69B4>Magic Armor</color> <color={Bad}><b>-{over.ArmorCut:0.#}</b></color>.");
+        FrostbittenEffect frost = p.GetEffect<FrostbittenEffect>();
+        if (frost != null)
+            Line($"<color={Cold}><b>Frostbitten</b></color>, {Deg(frost.DegreesPast, Cold)} past comfort: " +
+                 $"<color=green>Attack Speed</color> <color={Bad}><b>-{frost.AttackSpeedCut * 100f:0.#}%</b></color>" +
+                 (frozen ? ", no cold damage while frozen." : $", <color={Bad}><b>{frost.DamageShare * 100f:0.#}%</b></color> of its <color=#FF6B81>Max Health</color> as damage every second."));
+        if (frozen)
+            Line($"<color={Cold}><b>Frozen Solid</b></color>: it can't attack or cast its skill, its cooldowns still tick, and every attack and animation waits where it was.");
+        if (effects.Length == 0) Line("Nothing: it is comfortable.");
+
+        ShowSectionedTooltip("Temperature", new[] { now, zone.ToString(), "<b>Effects</b>\n" + effects });
     }
 
     // the display holds 72 art pixels at the game's width, so every mode fits by its full name,

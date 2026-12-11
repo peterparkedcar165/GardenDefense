@@ -20,6 +20,8 @@ public abstract class ClimateEffect : StatusEffect
         climate = true;
     }
 
+    public float DegreesPast => degreesPast;
+
     public void SetDegreesPast(float degrees)
     {
         float d = Mathf.Clamp(Mathf.Round(degrees * 10f) / 10f, 0f, FullAt);
