@@ -214,6 +214,7 @@ public class Waterlily : Shooter
     // aimed at
     private const string BodyAttackTrigger = "Attack";
     private const string BodySkillTrigger = "Skill";
+    private static readonly int SkillStateHash = Animator.StringToHash("Skill");
     private float FrameTime => Mathf.Max(0.01f, WLData?.animationFrameTime ?? 0.1f);
 
     protected override void Shoot(Vector3 target)
@@ -348,6 +349,12 @@ public class Waterlily : Shooter
         skillCooldownTimer = skillCooldown;
         float clipLength = Mathf.Max(1, WLData?.skillClipFrames ?? 22) * FrameTime;
         PlayBodyAnimation(BodySkillTrigger, clipLength, clipLength, interrupt: true);
+        // and straight into the cast state, so it starts this frame whatever state she is in (Tommy, 2026-12-11: the cast
+        // didn't show); the trigger's own Any State transition then has nothing left to do
+        if (bodyAnimator != null && bodyAnimator.isInitialized && bodyAnimator.HasState(0, SkillStateHash))
+            bodyAnimator.Play(SkillStateHash, 0, 0f);
+        else
+            Debug.LogWarning($"[Waterlily] no Skill state to play: animator {(bodyAnimator != null ? "set" : "missing")}, controller {(bodyAnimator != null && bodyAnimator.runtimeAnimatorController != null ? bodyAnimator.runtimeAnimatorController.name : "none")}", this);
         float release = Mathf.Max(0, WLData?.skillReleaseFrame ?? 17) * FrameTime;
         ApplyEffect(new ChannelingEffect(this, release + 0.2f, 1, this));
         StartCoroutine(ReleasePrison(position, release));
