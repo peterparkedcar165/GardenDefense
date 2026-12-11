@@ -99,7 +99,7 @@ MonoBehaviour:
     clips: []
   hitSound:
     clips:
-    - clip: {fileID: 8300000, guid: 84022bba19404f7c85c755a447c70c10, type: 3}
+    - clip: {fileID: 8300000, guid: 6486abd5555142a5b12d73af4243df33, type: 3}
       volume: 0.3
       minPitch: 0.95
       maxPitch: 1.05
