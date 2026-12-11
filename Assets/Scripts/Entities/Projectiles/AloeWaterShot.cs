@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 // one shot of the aloe vera's water gun (Tommy, 2026-12-11, GD - Aloe Vera Water Gun Prompt): flies straight and fast
 // at its target, no arc and no hover. on an insect it deals her shot damage, on a plant or friendly minion it heals.
@@ -6,7 +7,11 @@ using UnityEngine;
 // where it was and makes its puddle there. made in code, with a placeholder streak (AloeArt).
 // she is a Shooter (Tommy, 2026-12-11), so like every Shooter's projectile it crashes into the first blocker on its way
 // (LineOfSight.Blocked, from her ground) and is gone, no hit and no puddle, unless it has climbed past
-// Projectile.FliesOverHeight on its way up to a flyer. its root moves on the ground, its visual at the shot's height
+// Projectile.FliesOverHeight on its way up to a flyer. its root moves on the ground, its visual at the shot's height.
+// any hostile insect it meets on the way takes it, whatever it was aimed at, a heal for a plant included (Tommy,
+// 2026-12-11): the same two part check as every projectile (Projectile.HandleInsectHits), the ground positions within
+// both hitboxes and the shot's height within reach of the insect's body, so a low shot passes under a flyer. that
+// insect takes her shot damage and gets the puddle
 public class AloeWaterShot : MonoBehaviour
 {
     private static readonly DamageTag[] ShotTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget };
@@ -25,7 +30,10 @@ public class AloeWaterShot : MonoBehaviour
     private Entity target;
     private bool heal;
     private float amount;
+    private float damage;
     private float missingHealthShare;
+    private float baseHitbox;
+    private float visualHitbox;
     private DamageType damageType;
     private ElementalType elementalType;
     private float speed;
@@ -38,8 +46,9 @@ public class AloeWaterShot : MonoBehaviour
     private Transform visual;
     private SpriteRenderer sr;
 
-    // heal: heals the target by amount (plus missingHealthShare of its missing health), else damages it by amount
-    public static void Fire(AloeVera source, Entity target, bool heal, float amount, float missingHealthShare)
+    // heal: heals the target by amount (plus missingHealthShare of its missing health), else damages it by amount.
+    // damage: what an insect that catches it on the way takes
+    public static void Fire(AloeVera source, Entity target, bool heal, float amount, float missingHealthShare, float damage)
     {
         if (source == null || target == null) return;
         GameObject go = new GameObject("AloeWaterShot");
@@ -53,6 +62,9 @@ public class AloeWaterShot : MonoBehaviour
         shot.heal = heal;
         shot.amount = amount;
         shot.missingHealthShare = missingHealthShare;
+        shot.damage = damage;
+        shot.baseHitbox = source.data != null ? source.data.baseProjectileHitboxRadius : 0.1f;
+        shot.visualHitbox = source.data != null ? source.data.baseProjectileVisualHitboxRadius : 0.1f;
         shot.damageType = source.damageType;
         shot.elementalType = source.elementalType;
         shot.speed = Mathf.Max(1f, source.projectileSpeed);
@@ -121,7 +133,45 @@ public class AloeWaterShot : MonoBehaviour
             Splash();
             PlayHitSound();
             Destroy(gameObject);
+            return;
         }
+
+        Insect caught = Caught();
+        if (caught != null) HitOnTheWay(caught);
+    }
+
+    // the first hostile insect the shot meets where it is now (see the class note), or null
+    private Insect Caught()
+    {
+        Vector3 basePos = transform.position;
+        Vector3 visualPos = visual.position;
+        List<Insect> insects = Insect.allInsects;
+        for (int i = 0; i < insects.Count; i++)
+        {
+            Insect insect = insects[i];
+            if (insect == null || !insect.IsAlive || insect.team == Team.Friendly || insect.isBurrowed) continue;
+            float baseReach = baseHitbox + insect.BaseHitboxRadius;
+            Vector2 flat = basePos - insect.transform.position;
+            if (flat.sqrMagnitude > baseReach * baseReach) continue;
+            float visualReach = visualHitbox + insect.VisualHitboxRadius;
+            if ((visualPos - insect.GetAimPoint()).sqrMagnitude > visualReach * visualReach) continue;
+            return insect;
+        }
+        return null;
+    }
+
+    // caught by an insect: it takes her shot damage and gets the puddle, as if it had been the target
+    private void HitOnTheWay(Insect insect)
+    {
+        bool sourceAlive = source != null;
+        Vector3 at = insect.transform.position;
+        if (sourceAlive) insect.Damage(damage, damageType, elementalType, source, true, ShotTags);
+        else insect.Damage(damage, damageType, elementalType, ShotTags);
+        if (sourceAlive) AloePuddle.ShotLanded(source, insect, at);
+        Splash();
+        // a hit with her alive plays her hit sound through Entity.Damage
+        if (!sourceAlive) PlayHitSound();
+        Destroy(gameObject);
     }
 
     private void Land()

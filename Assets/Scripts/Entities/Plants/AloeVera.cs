@@ -277,7 +277,7 @@ public class AloeVera : Shooter
         bool heal = Heals(target);
         float amount = heal ? healAmount : ShotDamage;
         float missingShare = heal && IsPath2Maxed ? MissingHealthHeal : 0f;
-        AloeWaterShot.Fire(this, target, heal, amount, missingShare);
+        AloeWaterShot.Fire(this, target, heal, amount, missingShare, ShotDamage);
     }
 
     public override void OnPath1Upgrade(int level)
@@ -421,7 +421,7 @@ public class AloeVera : Shooter
         $"The {GetName()} fires a water gun: quick volleys of water that hurt insects and heal plants, leaving cooling puddles where they land. She heals injured allies before she engages insects.";
 
     public override string GetAttackDescription() =>
-        $"Fires a volley of <color=green><b>{ShotsPerVolley}</b></color> water shots at one target. Each shot deals <color={PlantData.ElementalColor(elementalType)}><b>{ShotDamage:F0}</b></color> [<color=#FFB6C1><b>+{ShotDamageMaxHealthBonus:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} to an insect, or heals a plant or friendly minion for <color=green><b>{healAmount:F0}</b></color> [<color=#FFB6C1><b>+{ShotHealBonus:F0}</b></color>] Health. She heals the injured ally with the lowest Health in range before she engages insects.";
+        $"Fires a volley of <color=green><b>{ShotsPerVolley}</b></color> water shots at one target. Each shot deals <color={PlantData.ElementalColor(elementalType)}><b>{ShotDamage:F0}</b></color> [<color=#FFB6C1><b>+{ShotDamageMaxHealthBonus:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} to an insect, or heals a plant or friendly minion for <color=green><b>{healAmount:F0}</b></color> [<color=#FFB6C1><b>+{ShotHealBonus:F0}</b></color>] Health. An insect a shot meets on its way takes the shot instead. She heals the injured ally with the lowest Health in range before she engages insects.";
 
     public override string GetPassiveDescription() => PassiveText(false);
 
@@ -443,7 +443,7 @@ public class AloeVera : Shooter
         float rangepl = AVData?.path1AttackRangePerLevel ?? 0.2f;
         float hppl    = AVData?.path1MaxHealthPerLevel   ?? 20f;
         string desc = details
-            ? $"Fires a volley of <color=green><b>{ShotsPerVolley}</b></color> water shots at one target. Each shot deals <color={PlantData.ElementalColor(elementalType)}><b>[{ShotAttackDamageShare * 100f:0.#}% Attack Damage + <color=#FFB6C1>{ShotDamageMaxHealthScaling * 100f:0.#}% Max Health</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} to an insect, or heals a plant or friendly minion for <color=green><b>[({AVData?.baseShotHeal ?? 5f:F0}) + ({ShotHealPerLevel:F0}/Lvl.) + <color=#FFB6C1>{ShotHealMagicPowerScaling * 100f:0.#}% Magic Power</color> + <color=#FFB6C1>{ShotHealMaxHealthScaling * 100f:0.#}% Max Health</color>]</b></color> Health. She heals the injured ally with the lowest Health in range before she engages insects."
+            ? $"Fires a volley of <color=green><b>{ShotsPerVolley}</b></color> water shots at one target. Each shot deals <color={PlantData.ElementalColor(elementalType)}><b>[{ShotAttackDamageShare * 100f:0.#}% Attack Damage + <color=#FFB6C1>{ShotDamageMaxHealthScaling * 100f:0.#}% Max Health</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} to an insect, or heals a plant or friendly minion for <color=green><b>[({AVData?.baseShotHeal ?? 5f:F0}) + ({ShotHealPerLevel:F0}/Lvl.) + <color=#FFB6C1>{ShotHealMagicPowerScaling * 100f:0.#}% Magic Power</color> + <color=#FFB6C1>{ShotHealMaxHealthScaling * 100f:0.#}% Max Health</color>]</b></color> Health. An insect a shot meets on its way takes the shot instead. She heals the injured ally with the lowest Health in range before she engages insects."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase each shot's <color=green><b>Base Healing</b></color> by <color=green><b>{ShotHealPerLevel:F0}</b></color> per level. [<color=green><b>+{ShotHealPerLevel * effectivePath1Level:F0}</b></color>]\n\n" +
