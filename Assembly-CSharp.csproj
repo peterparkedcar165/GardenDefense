@@ -90,6 +90,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\ColdAuraEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\AloeSplash.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\ClimateEffect.cs" />
+    <Compile Include="Assets\Scripts\Game\HitboxFlash.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\PuncturedEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\ScoutAnt.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\EngagedEffect.cs" />
