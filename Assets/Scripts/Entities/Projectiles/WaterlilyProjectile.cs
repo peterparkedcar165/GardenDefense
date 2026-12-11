@@ -83,6 +83,8 @@ public class WaterlilyProjectile : Projectile
         _popFrames = data != null ? data.bubblePopFrames : null;
         _frameTime = Mathf.Max(0.01f, data != null ? data.animationFrameTime : 0.1f);
         _visualRenderer = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
+        // lobbed: in the air it draws over the insects it flies over (Projectile.LobbedOrder)
+        if (_visualRenderer != null) _visualRenderer.sortingOrder = LobbedOrder;
         ShowFrame(_travelFrames, 0);
     }
 

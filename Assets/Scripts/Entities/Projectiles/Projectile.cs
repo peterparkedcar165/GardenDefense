@@ -215,6 +215,11 @@ public abstract class Projectile : MonoBehaviour
     // below; Tommy, 2026-11-28, flat again). a shot whose visual has climbed higher than
     // FliesOverHeight (on its way up to a flying insect, about 2 up) flies over them all, wherever it is by then
     public const float FliesOverHeight = 1f;
+    // a lobbed projectile in the air draws over the insects and plants it flies over (Tommy, 2026-12-11: "lobbed
+    // projectiles render behind insects, which doesn't make logical sense"): insects draw at 1 and 2 on the Plants layer
+    // and a projectile at 1 with them, sorted by height on screen, so an arc high up went behind them. 3 is a projectile
+    // the dandelion holds (Interceptable)
+    public const int LobbedOrder = 4;
     protected virtual bool StopsAtBlockers => source != null && source.NeedsLineOfSight && _visualHeightOffset <= FliesOverHeight;
     // the ground the shot's line counts from: its plant's, unless the shot keeps its own (the Leaf Ranger's arrow takes
     // the ground of the insect it last hit, Tommy 2026-12-08)

@@ -114,6 +114,7 @@ MonoBehaviour:
   baseHealAmount: 32
   healMagicPowerScaling: 0.22
   baseTempReduction: 5
+  directHitGroundDuration: 3
   attackMaxHealthScaling: 0.05
   healMaxHealthScaling: 0.04
   tsunamiDamageMaxHealthScaling: 0.1

@@ -2506,6 +2506,12 @@
      "id": "Stun",
      "name": "Stun",
      "detail": "and any other crowd control on a flyer: its duration + <color=#00FF00><b>4s</b></color>"
+    },
+    {
+     "kind": "plants",
+     "id": "AloeVera",
+     "name": "Aloe Vera",
+     "detail": "her droplet, on a flying insect it lands right on: <color=#00FF00><b>3s</b></color>"
     }
    ],
    "more": 0

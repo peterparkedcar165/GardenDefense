@@ -239,12 +239,15 @@ public class AloeVera : Lobber
                 if (i + 1 < PredictionPasses) flight = FlightTime(start, landing);
             }
 
+        // a flyer is met at its body's height, where it flies (Tommy, 2026-12-11: her droplet hits flying insects)
+        float endHeight = aimed is Insect flyer && flyer.isFlying ? Mathf.Max(0f, flyer.GetAimPoint().y - flyer.transform.position.y) : 0f;
+
         GameObject obj = Instantiate(projectilePrefab, start, Quaternion.identity);
         AloeVeraProjectile proj = obj.GetComponent<AloeVeraProjectile>();
         if (proj == null) return;
         proj.arcPeakHeight = projectileHeight;
         proj.Initialize(aimed, landing, flight, attackDamage, aoERadius, healAmount, tempReduction,
-                        damageType, elementalType, this, IsPath2Maxed ? MissingHealthHeal : 0f);
+                        damageType, elementalType, this, IsPath2Maxed ? MissingHealthHeal : 0f, endHeight);
     }
 
     private const int PredictionPasses = 4;
@@ -409,7 +412,8 @@ public class AloeVera : Lobber
             ? $"<color=green><b>[({AVData?.baseHealAmount ?? 32f:F0}) + ({HealPerLevel:F0}/Lvl.) + <color=#FFB6C1>{HealMagicPowerScaling * 100f:0.#}% Magic Power</color> + <color=#FFB6C1>{HealMaxHealthScaling * 100f:0.#}% Max Health</color>]</b></color>"
             : $"<color=green><b>{healAmount:F0}</b></color> [<color=#FFB6C1><b>+{HealBonus:F0}</b></color>]";
         return $"Lobs a water droplet to where her target will be when it lands, bursting within <color=green><b>{aoERadius:0.#}</b></color> radius. " +
-               $"Insects on the ground in it take {damage} {PlantData.DamageTypeLabel(damageType)}, and plants and friendly minions in it are healed for {heal} Health, plants also cooling by <color=#4FC3F7><b>{tempReduction:0.#}</b></color> degrees, down to <color=green><b>10</b></color>. " +
+               $"Insects in it, flying ones too, take {damage} {PlantData.DamageTypeLabel(damageType)}, and plants and friendly minions in it are healed for {heal} Health, plants also cooling by <color=#4FC3F7><b>{tempReduction:0.#}</b></color> degrees, down to <color=green><b>10</b></color>. " +
+               $"A flying insect it lands right on is <color=#8B4513><b>Grounded</b></color> for <color=green><b>{AVData?.directHitGroundDuration ?? 3f:0.#}s</b></color>. " +
                "She heals the injured ally with the lowest Health in range before she engages insects.";
     }
 

@@ -14,6 +14,8 @@ public class AloeVeraData : PlantData
     public float healMagicPowerScaling = 0.22f;
     [Tooltip("degrees the burst cools each plant in it, down to 10")]
     public float baseTempReduction = 5f;
+    [Tooltip("seconds a flying insect the droplet lands right on is Grounded (Tommy, 2026-12-11; the length is Claude's pick)")]
+    public float directHitGroundDuration = 3f;
 
     // flat share of her own current Max Health added to each output, on top of its other sources
     [Header("Max Health Scaling")]
