@@ -88,6 +88,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\MosquitoBiteEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Entity.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\ColdAuraEffect.cs" />
+    <Compile Include="Assets\Scripts\Entities\Projectiles\AloeSplash.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\ClimateEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\PuncturedEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\ScoutAnt.cs" />
@@ -636,6 +637,7 @@
     <Compile Include="Assets\Scripts\Fertilizer\CleanGardenFertilizerData.cs" />
     <Compile Include="Assets\Scripts\Environment\ScallopSandTile.cs" />
     <Compile Include="Assets\Scripts\Environment\CloudShadows.cs" />
+    <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\HydratedEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\CalendulaBreath.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\FruitFly.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\ElementalEffects\ElementalDebuff.cs" />
