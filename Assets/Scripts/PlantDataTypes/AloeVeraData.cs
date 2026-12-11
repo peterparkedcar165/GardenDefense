@@ -1,45 +1,89 @@
 using UnityEngine;
 
+// the water gun aloe vera (Tommy, 2026-12-11, GD - Aloe Vera Water Gun Prompt): volleys of fast water shots that hurt
+// insects or heal plants, puddles where they land, and the Hydrating Tsunami. her shot damage is the plant's
+// baseAttackDamage and her shot speed its baseProjectileSpeed, so buffs to those reach the shots
 [CreateAssetMenu(fileName = "AloeVeraData", menuName = "Scriptable Objects/PlantData/AloeVera")]
 public class AloeVeraData : PlantData
 {
-    [Header("Aloe Vera")]
-    public float baseHealAmount = 24f;
-    public float baseTempReduction = 4.5f;
+    [Header("Water Gun")]
+    [Tooltip("shots in a volley, all at one target")]
+    public int shotsPerVolley = 5;
+    [Tooltip("seconds between a volley's shots")]
+    public float shotInterval = 0.08f;
+    [Tooltip("healing a shot gives a plant or friendly minion")]
+    public float baseShotHeal = 5f;
+    [Tooltip("share of her Magic Power each shot heals on top")]
+    public float shotHealMagicPowerScaling = 0.044f;
 
-    [Header("Soothing Rain")]
-    public float baseSkillHealPerTick = 10f;
-    public float baseSkillHealInterval = 1f;
-    public float baseSkillTempReduction = 2f;
-
-    // how long the water droplet hovers/bobs at the peak of its arc above the target before
-    // falling - scaled down by Attack Speed at runtime (see AloeVera.Fire), and reduced to 0
-    // outright by the Flash Drop skill tree node
-    [Header("Attack Arc")]
-    public float baseLobTime = 0.4f;
-
-    // Max Health scaling: flat % of her own current Max Health added on top of each output's
-    // other sources (Magic Power included) - same direct-coefficient convention as her existing
-    // Magic Power bonuses, just independently tunable per output here
+    // flat share of her own current Max Health added to each output, on top of its other sources
     [Header("Max Health Scaling")]
-    public float healMaxHealthScaling      = 0.05f;
-    public float attackMaxHealthScaling    = 0.05f;
-    public float skillHealMaxHealthScaling = 0.05f;
+    public float shotDamageMaxHealthScaling = 0.01f;
+    public float shotHealMaxHealthScaling = 0.01f;
+    public float tsunamiDamageMaxHealthScaling = 0.10f;
+    public float tsunamiHealMaxHealthScaling = 0.10f;
+
+    [Header("Puddles")]
+    [Tooltip("a new puddle's radius in tiles")]
+    public float puddleStartRadius = 0.5f;
+    [Tooltip("added to its radius by every further hit on the same target")]
+    public float puddleGrowthPerHit = 0.2f;
+    public float puddleMaxRadius = 1.5f;
+    [Tooltip("seconds a puddle lasts, renewed by every hit that grows it")]
+    public float puddleDuration = 4f;
+    [Tooltip("her shot puddles at once; a new one dries up the oldest")]
+    public int maxPuddles = 4;
+    [Tooltip("share of her Max Health a puddle heals each plant or friendly minion in it, a second")]
+    public float puddleHealMaxHealthPerSecond = 0.02f;
+    [Tooltip("degrees a second a puddle cools the plants in it, down to 10")]
+    public float puddleCoolingPerSecond = 1.5f;
+
+    [Header("Hydrating Tsunami")]
+    public float tsunamiWidth = 3f;
+    public float tsunamiLength = 6f;
+    [Tooltip("tiles a second the wave rolls")]
+    public float tsunamiSpeed = 6f;
+    public float baseTsunamiDamage = 60f;
+    public float baseTsunamiHeal = 40f;
+    [Tooltip("tiles a walking insect is knocked back")]
+    public float tsunamiKnockback = 1.5f;
+    [Tooltip("the puddle it leaves under each plant: radius and seconds (these don't count toward maxPuddles)")]
+    public float tsunamiPuddleRadius = 1f;
+    public float tsunamiPuddleDuration = 6f;
+    [Tooltip("max Skill level: overhealing becomes a shield up to this much")]
+    public float drizzleBarrierCap = 120f;
+
+    [Header("Plant Growth")]
+    [Tooltip("Pressure Nozzle: extra shots a volley")]
+    public int pressureNozzleShots = 1;
+    [Tooltip("Lingering Puddles: extra seconds and the bigger max radius")]
+    public float lingeringPuddlesExtraDuration = 2f;
+    public float lingeringPuddlesMaxRadius = 2f;
+    [Tooltip("Rogue Wave: extra width in tiles and length multiplier")]
+    public float rogueWaveExtraWidth = 1f;
+    public float rogueWaveLengthMultiplier = 1.5f;
+    [Tooltip("Cleansing Tide: how fast debuffs deplete on plants in her puddles (2 is twice as fast)")]
+    public float cleansingTideDepletionRate = 2f;
 
     [Header("Path 1 Scaling")]
     public float path1AttackSpeedPerLevel = 0.02f;
     public float path1AttackRangePerLevel = 0.2f;
-    // Attack path also grants flat Max Health per level
     public float path1MaxHealthPerLevel = 20f;
+    public float path1ShotDamagePerLevel = 1f;
+    [Tooltip("max Attack level: shots a volley")]
+    public int path1MaxShotsPerVolley = 7;
 
     [Header("Path 2 Scaling")]
-    public float path2HealPerLevel = 8f;
-    public float path2TempReductionPerLevel = 0.5f;
+    public float path2ShotHealPerLevel = 1f;
+    public float path2PuddleCoolingPerLevel = 0.3f;
+    public float path2PuddleMaxRadiusPerLevel = 0.1f;
+    [Tooltip("max Passive level: share of the target's missing health each shot's heal also restores")]
+    public float path2MissingHealthHeal = 0.03f;
 
     [Header("Path 3 Scaling")]
-    public float path3SkillHealPerLevel = 2f;
-    public float path3SkillDurationPerLevel = 1f;
-    public float path3RadiusPerLevel = 0.3f;
+    public float path3TsunamiDamagePerLevel = 20f;
+    public float path3TsunamiHealPerLevel = 10f;
+    public float path3TsunamiLengthPerLevel = 0.5f;
 
     [Header("Splash (Tommy, 2026-12-10)")]
     [Tooltip("the droplets' material (Material/AloeSplash); none: no splash")]
@@ -58,4 +102,7 @@ public class AloeVeraData : PlantData
     public Vector2 splashReach = new Vector2(0.45f, 0.9f);
     [Tooltip("how fast it is thrown up before it falls back")]
     public Vector2 splashLift = new Vector2(0.9f, 1.8f);
+    [Tooltip("a shot's splash: droplets and the radius it is played at")]
+    public int shotSplashDroplets = 4;
+    public float shotSplashRadius = 0.35f;
 }

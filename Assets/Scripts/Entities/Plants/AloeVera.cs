@@ -2,21 +2,17 @@
 using System.Collections;
 using System.Collections.Generic;
 
+// the water gun aloe vera (Tommy, 2026-12-11, GD - Aloe Vera Water Gun Prompt). her attack is a volley of fast water
+// shots at one target (AloeWaterShot): damage on an insect, healing on a plant or friendly minion. her passive is the
+// puddles they leave (AloePuddle). her skill is the Hydrating Tsunami (AloeTsunami), aimed as a line. she keeps the
+// Lobber's targeting (no line of sight needed) and its timing: one volley each attack
 public class AloeVera : Lobber
 {
+    // a shot's healing, for the tooltips and the shots (fed by Restorative Mist through healAmountAdder)
     [Header("Aloe Vera")]
-    public float baseHealAmount = 24f;
-    public float baseTempReduction = 4.5f;
     public float healAmount;
-    public float tempReduction;
     // fed by the Restorative Mist skill tree node (StatType.HealAmountFlat)
     public float healAmountAdder;
-    public float baseSkillHealPerTick = 10f;
-    public float baseSkillHealInterval = 1f;
-    public float baseSkillTempReduction = 2f;
-    public float skillHealPerTick;
-    public float channelDuration = 1.5f;
-    [SerializeField] private GameObject soothingRainPrefab;
 
     private bool _isSkillTargeting = false;
     private readonly HashSet<Plant> _highlightedPlants = new HashSet<Plant>();
@@ -28,28 +24,22 @@ public class AloeVera : Lobber
     public override bool UsesAutoCast => true;
     public override bool IsAutoCasting => autoCastEnabled;
 
+    private Coroutine _volley;
+
     private AloeVeraData AVData => data as AloeVeraData;
     private float DrizzleBarrierDuration => 16f * (1f + skillDurationMultiplier) + skillDurationAdder;
 
     // skill tree unlock ids
-    public const string FlashDropUnlock        = "aloevera_flash_drop";
-    public const string CoolingTouchUnlock     = "aloevera_cooling_touch";
+    public const string PressureNozzleUnlock   = "aloevera_pressure_nozzle";
+    public const string LingeringPuddlesUnlock = "aloevera_lingering_puddles";
     public const string InstantSkillUnlock     = "aloevera_instant_skill";
-    public const string MonsoonUnlock          = "aloevera_monsoon";
-    public const string CleansingRainUnlock    = "aloevera_cleansing_rain";
+    public const string RogueWaveUnlock        = "aloevera_rogue_wave";
+    public const string CleansingTideUnlock    = "aloevera_cleansing_tide";
 
     protected override void Awake()
     {
         base.Awake();
         LoadData();
-        if (AVData != null)
-        {
-            baseHealAmount        = AVData.baseHealAmount;
-            baseTempReduction     = AVData.baseTempReduction;
-            baseSkillHealPerTick   = AVData.baseSkillHealPerTick;
-            baseSkillHealInterval  = AVData.baseSkillHealInterval;
-            baseSkillTempReduction = AVData.baseSkillTempReduction;
-        }
 
         // free skill readiness on placement - deliberately bypasses UnlockPath3() (which spends
         // sun and adds to totalSunSpent) so this can't be abused for an inflated uproot refund
@@ -60,40 +50,82 @@ public class AloeVera : Lobber
         }
     }
 
-    // Max Health scaling: her own bulk feeds back into everything she outputs - healing, attack
-    // damage, and skill healing all take a flat % of her current Max Health on top of their
-    // other sources (Magic Power included). each independently tunable from the inspector
-    private float HealMaxHealthScaling       => AVData?.healMaxHealthScaling       ?? 0.05f;
-    private float AttackMaxHealthScaling     => AVData?.attackMaxHealthScaling     ?? 0.05f;
-    private float SkillHealMaxHealthScaling  => AVData?.skillHealMaxHealthScaling  ?? 0.05f;
-    private float HealMaxHealthBonus       => maxHealth * HealMaxHealthScaling;
-    private float AttackMaxHealthBonus     => maxHealth * AttackMaxHealthScaling;
-    private float SkillHealMaxHealthBonus  => maxHealth * SkillHealMaxHealthScaling;
+    // her numbers, each from her data with the code's own default when there is none
+
+    private float ShotDamageMaxHealthScaling    => AVData?.shotDamageMaxHealthScaling    ?? 0.01f;
+    private float ShotHealMaxHealthScaling      => AVData?.shotHealMaxHealthScaling      ?? 0.01f;
+    private float ShotHealMagicPowerScaling     => AVData?.shotHealMagicPowerScaling     ?? 0.044f;
+    private float TsunamiDamageMaxHealthScaling => AVData?.tsunamiDamageMaxHealthScaling ?? 0.10f;
+    private float TsunamiHealMaxHealthScaling   => AVData?.tsunamiHealMaxHealthScaling   ?? 0.10f;
+    private float ShotDamageMaxHealthBonus      => maxHealth * ShotDamageMaxHealthScaling;
+    private float ShotHealBonus                 => magicPower * ShotHealMagicPowerScaling + maxHealth * ShotHealMaxHealthScaling;
+
+    private bool PressureNozzle   => SkillTreeManager.HasUnlock(this, PressureNozzleUnlock);
+    private bool LingeringPuddles => SkillTreeManager.HasUnlock(this, LingeringPuddlesUnlock);
+    private bool RogueWave        => SkillTreeManager.HasUnlock(this, RogueWaveUnlock);
+    private bool CleansingTide    => SkillTreeManager.HasUnlock(this, CleansingTideUnlock);
+
+    private int BaseShotsPerVolley => AVData?.shotsPerVolley ?? 5;
+    private int MaxLevelShots      => AVData?.path1MaxShotsPerVolley ?? 7;
+    private int NozzleShots        => AVData?.pressureNozzleShots ?? 1;
+    public int ShotsPerVolley =>
+        (IsPath1Maxed ? MaxLevelShots : BaseShotsPerVolley) + (PressureNozzle ? NozzleShots : 0);
+    private float ShotInterval => AVData?.shotInterval ?? 0.08f;
+    private float MissingHealthHeal => AVData?.path2MissingHealthHeal ?? 0.03f;
+
+    // puddles
+    public float PuddleStartRadius  => AVData?.puddleStartRadius ?? 0.5f;
+    public float PuddleGrowthPerHit => AVData?.puddleGrowthPerHit ?? 0.2f;
+    private float PuddleMaxRadiusPerLevel => AVData?.path2PuddleMaxRadiusPerLevel ?? 0.1f;
+    public float PuddleMaxRadius =>
+        (LingeringPuddles ? (AVData?.lingeringPuddlesMaxRadius ?? 2f) : (AVData?.puddleMaxRadius ?? 1.5f))
+        + PuddleMaxRadiusPerLevel * effectivePath2Level;
+    private float LingeringExtraDuration => AVData?.lingeringPuddlesExtraDuration ?? 2f;
+    public float PuddleDuration => (AVData?.puddleDuration ?? 4f) + (LingeringPuddles ? LingeringExtraDuration : 0f);
+    public int MaxPuddles => AVData?.maxPuddles ?? 4;
+    private float PuddleHealShare => AVData?.puddleHealMaxHealthPerSecond ?? 0.02f;
+    public float PuddleHealPerSecond => maxHealth * PuddleHealShare;
+    private float PuddleCoolingPerLevel => AVData?.path2PuddleCoolingPerLevel ?? 0.3f;
+    public float PuddleCoolingPerSecond => (AVData?.puddleCoolingPerSecond ?? 1.5f) + PuddleCoolingPerLevel * effectivePath2Level;
+    private float CleansingTideRate => AVData?.cleansingTideDepletionRate ?? 2f;
+    public float PuddleDebuffDepletionRate => CleansingTide ? CleansingTideRate : 1f;
+
+    // hydrating tsunami
+    private float TsunamiBaseDamage   => AVData?.baseTsunamiDamage ?? 60f;
+    private float TsunamiBaseHeal     => AVData?.baseTsunamiHeal ?? 40f;
+    private float TsunamiDamagePerLevel => AVData?.path3TsunamiDamagePerLevel ?? 20f;
+    private float TsunamiHealPerLevel   => AVData?.path3TsunamiHealPerLevel ?? 10f;
+    private float TsunamiLengthPerLevel => AVData?.path3TsunamiLengthPerLevel ?? 0.5f;
+    private float RogueWaveExtraWidth   => AVData?.rogueWaveExtraWidth ?? 1f;
+    private float RogueWaveLengthMultiplier => AVData?.rogueWaveLengthMultiplier ?? 1.5f;
+    public float TsunamiDamage => TsunamiBaseDamage + TsunamiDamagePerLevel * effectivePath3Level + maxHealth * TsunamiDamageMaxHealthScaling;
+    public float TsunamiHeal   => TsunamiBaseHeal + TsunamiHealPerLevel * effectivePath3Level + maxHealth * TsunamiHealMaxHealthScaling;
+    public float TsunamiWidth  => (AVData?.tsunamiWidth ?? 3f) + (RogueWave ? RogueWaveExtraWidth : 0f);
+    public float TsunamiLength =>
+        ((AVData?.tsunamiLength ?? 6f) + TsunamiLengthPerLevel * effectivePath3Level) * (RogueWave ? RogueWaveLengthMultiplier : 1f);
+    public float TsunamiSpeed => AVData?.tsunamiSpeed ?? 6f;
+    public float TsunamiKnockback => AVData?.tsunamiKnockback ?? 1.5f;
+    public float TsunamiPuddleRadius => AVData?.tsunamiPuddleRadius ?? 1f;
+    public float TsunamiPuddleDuration => (AVData?.tsunamiPuddleDuration ?? 6f) + (LingeringPuddles ? LingeringExtraDuration : 0f);
+    private float DrizzleBarrierCap => AVData?.drizzleBarrierCap ?? 120f;
 
     public override void UpdateStats()
     {
-        float path1RadiusBonus = IsPath1Maxed ? baseAoERadius : 0f;
-        aoERadiusAdder += path1RadiusBonus;
         // hidden, undocumented, skill charges faster per level of rain exposure (Plant.RainSkillChargeBonus)
         float rainChargeBonus = RainSkillChargeBonus;
         skillChargeRateAdder += rainChargeBonus;
 
         // attackDamage is computed inside base.UpdateStats() itself, so the Max Health bonus has
-        // to go in via the adder before that call rather than added on afterward like the two heal values below -
+        // to go in via the adder before that call rather than added on afterward like the heal below -
         // uses last frame's maxHealth, same one-frame lag that trick always has
-        float attackMaxHealthBonus = AttackMaxHealthBonus;
-        attackDamageAdder += attackMaxHealthBonus;
+        float shotDamageMaxHealthBonus = ShotDamageMaxHealthBonus;
+        attackDamageAdder += shotDamageMaxHealthBonus;
         base.UpdateStats();
-        attackDamageAdder -= attackMaxHealthBonus;
+        attackDamageAdder -= shotDamageMaxHealthBonus;
         skillChargeRateAdder -= rainChargeBonus;
 
-        aoERadiusAdder -= path1RadiusBonus;
-        float healpl  = AVData?.path2HealPerLevel           ?? 8f;
-        float temppl  = AVData?.path2TempReductionPerLevel  ?? 0.5f;
-        float healpl3 = AVData?.path3SkillHealPerLevel      ?? 2f;
-        healAmount       = baseHealAmount       + healpl  * effectivePath2Level + magicPower * 0.22f + HealMaxHealthBonus + healAmountAdder;
-        tempReduction    = baseTempReduction    + temppl  * effectivePath2Level;
-        skillHealPerTick = baseSkillHealPerTick + healpl3 * effectivePath3Level + magicPower * 0.14f + SkillHealMaxHealthBonus;
+        float healpl = AVData?.path2ShotHealPerLevel ?? 1f;
+        healAmount = (AVData?.baseShotHeal ?? 5f) + healpl * effectivePath2Level + ShotHealBonus + healAmountAdder;
     }
 
     protected override void Update()
@@ -102,7 +134,7 @@ public class AloeVera : Lobber
         UpdateHighlights();
 
         if (autoCastEnabled && SkillReady)
-            CastSoothingRain(autoCastPosition);
+            CastTsunami(autoCastPosition);
     }
 
     // click Auto Cast to pick a target, click again to turn it off
@@ -114,7 +146,7 @@ public class AloeVera : Lobber
             return;
         }
         _isSkillTargeting = true;
-        SkillTargetingManager.instance.BeginTargeting(baseSkillRadius, OnAutoCastTargetConfirmed);
+        BeginWaveTargeting(OnAutoCastTargetConfirmed);
     }
 
     private void OnAutoCastTargetConfirmed(Vector3 position)
@@ -181,34 +213,55 @@ public class AloeVera : Lobber
         return null;
     }
 
+    // one attack is one volley (the Lobber calls this once its cooldown is up, and plays the attack sound once)
     protected override void Fire(GameObject target, Vector3 landingPos)
     {
-        if (projectilePrefab == null) return;
-        // heal mode for plants and for friendly minions; otherwise it's an attack on an enemy
-        bool isHealMode = target.GetComponent<Plant>() != null
-                       || (target.GetComponent<Insect>() is Insect ins && ins.team == Team.Friendly);
+        if (_volley != null) StopCoroutine(_volley);
+        _volley = StartCoroutine(Volley(target));
+    }
 
-        // Flash Drop (skill tree): skips the hover/lingering phase entirely, landing instantly.
-        // no clamp otherwise - baseLobTime fully controls how long the droplet hovers, scaled
-        // down as Attack Speed rises
-        float bobDuration = SkillTreeManager.HasUnlock(this, FlashDropUnlock)
-            ? 0f
-            : (AVData?.baseLobTime ?? 0.4f) / Mathf.Max(attackSpeed, 0.01f);
+    // the volley's shots, a short beat apart, all at one target. if it dies before the volley is done, the rest go to
+    // whatever she would pick next. a fast enough Attack Speed squeezes the beat so a volley ends before the next
+    private IEnumerator Volley(GameObject first)
+    {
+        int shots = ShotsPerVolley;
+        float interval = Mathf.Min(ShotInterval, attackCooldown * 0.8f / Mathf.Max(1, shots));
+        Entity target = first != null ? first.GetComponent<Entity>() : null;
+        for (int i = 0; i < shots; i++)
+        {
+            if (i > 0) yield return WaitUnfrozen(interval);
+            if (!IsAlive || IsStunned) break;
+            if (!Alive(target))
+            {
+                GameObject next = FindLobberTarget();
+                target = next != null ? next.GetComponent<Entity>() : null;
+                if (target == null) break;
+            }
+            FaceAttackTarget(target.gameObject);
+            Shoot(target);
+        }
+        _volley = null;
+    }
 
-        GameObject obj = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
-        AloeVeraProjectile proj = obj.GetComponent<AloeVeraProjectile>();
-        if (proj == null) return;
-        proj.arcPeakHeight = projectileHeight;
-        proj.Initialize(target.transform, landingPos,
-                        attackDamage, projectileSpeed, aoERadius,
-                        healAmount, tempReduction, isHealMode, bobDuration,
-                        damageType, elementalType, this);
+    private static bool Alive(Entity e) =>
+        e != null && (e is Plant p ? p.IsAlive : e is Insect i ? i.IsAlive : e.health > 0f);
+
+    private static bool Heals(Entity target) =>
+        target is Plant || (target is Insect ins && ins.team == Team.Friendly);
+
+    private void Shoot(Entity target)
+    {
+        bool heal = Heals(target);
+        float amount = heal ? healAmount : attackDamage;
+        float missingShare = heal && IsPath2Maxed ? MissingHealthHeal : 0f;
+        AloeWaterShot.Fire(this, target, heal, amount, missingShare, transform.position + Vector3.up * 0.3f);
     }
 
     public override void OnPath1Upgrade(int level)
     {
-        baseAttackSpeed = data.baseAttackSpeed + level * (AVData?.path1AttackSpeedPerLevel ?? 0.02f);
-        baseAttackRange = data.baseAttackRange + level * (AVData?.path1AttackRangePerLevel ?? 0.2f);
+        baseAttackSpeed  = data.baseAttackSpeed  + level * (AVData?.path1AttackSpeedPerLevel ?? 0.02f);
+        baseAttackRange  = data.baseAttackRange  + level * (AVData?.path1AttackRangePerLevel ?? 0.2f);
+        baseAttackDamage = data.baseAttackDamage + level * (AVData?.path1ShotDamagePerLevel  ?? 1f);
 
         // same pattern Saguaro.OnPath2Upgrade uses: baseMaxHealth is recomputed from scratch off
         // the full level each call, but health only ever receives the flat per-level increment -
@@ -219,31 +272,66 @@ public class AloeVera : Lobber
         health += hppl;
     }
 
-    public override void OnPath3Upgrade(int level)
-    {
-        baseSkillDuration = data.baseSkillDuration + (AVData?.path3SkillDurationPerLevel ?? 1f) * level;
-        baseSkillRadius   = data.baseSkillRadius   + (AVData?.path3RadiusPerLevel        ?? 0.3f) * level;
-    }
+    // skill
+
+    public override string GetPath3Name() => "Hydrating Tsunami";
 
     public override void ActivateSkill()
     {
         if (!SkillReady) return;
         _isSkillTargeting = true;
-        SkillTargetingManager.instance.BeginTargeting(baseSkillRadius, OnTargetConfirmed);
+        BeginWaveTargeting(OnTargetConfirmed);
+    }
+
+    // aimed as a line from her, as wide and long as the wave (like the Saguaro's slam line)
+    private void BeginWaveTargeting(System.Action<Vector3> onConfirm)
+    {
+        float length = TsunamiLength;
+        SkillTargetingManager.instance.BeginTargeting(length, onConfirm, transform.position, length, asLine: true,
+            lineWidth: TsunamiWidth, fixedLineLength: length);
     }
 
     private void OnTargetConfirmed(Vector3 position)
     {
         _isSkillTargeting = false;
-        CastSoothingRain(position);
+        CastTsunami(position);
     }
 
     // shared by the manual skill cast and auto cast, does not reopen targeting on its own
-    private void CastSoothingRain(Vector3 position)
+    private void CastTsunami(Vector3 toward)
     {
+        if (!IsAlive || !SkillReady) return;
+        Vector2 dir = toward - transform.position;
+        if (dir.sqrMagnitude < 0.0001f) dir = Vector2.right;
         skillCooldownTimer = skillCooldown;
-        BeginChannel();   // can't attack until the rain appears (set channelDuration in data)
-        StartCoroutine(ChannelAndSpawn(position));
+        AloeTsunami.Cast(this, dir.normalized);
+    }
+
+    // heals target and says how much went past its max health (the Tsunami's Drizzle Barrier)
+    private bool _catchingOverflow;
+    private float _caughtOverflow;
+    public float HealCatchingOverflow(Entity target, float amount)
+    {
+        _catchingOverflow = true;
+        _caughtOverflow = 0f;
+        target.Heal(amount, this);
+        _catchingOverflow = false;
+        return _caughtOverflow;
+    }
+
+    public override void OnHealOverflow(Entity healed, float overflow)
+    {
+        base.OnHealOverflow(healed, overflow);
+        if (_catchingOverflow) _caughtOverflow += overflow;
+    }
+
+    // inside the wave aimed along dir: ahead of her, no further than its length, within half its width
+    private bool InWave(Vector2 at, Vector2 dir)
+    {
+        Vector2 offset = at - (Vector2)transform.position;
+        float along = Vector2.Dot(offset, dir);
+        float across = Mathf.Abs(offset.x * dir.y - offset.y * dir.x);
+        return along >= 0f && along <= TsunamiLength && across <= TsunamiWidth * 0.5f;
     }
 
     private void UpdateHighlights()
@@ -259,26 +347,20 @@ public class AloeVera : Lobber
         desired.Clear();
         Color highlightColor = Color.cyan;
 
-        if (_isSkillTargeting)
+        if (_isSkillTargeting || (autoCastEnabled && isSelected))
         {
-            Vector3 mousePos = SkillTargetingManager.instance.GetMouseWorldPosition();
-            foreach (Plant plant in Plant.allPlants)
+            Vector3 toward = _isSkillTargeting ? SkillTargetingManager.instance.GetMouseWorldPosition() : autoCastPosition;
+            Vector2 dir = toward - transform.position;
+            if (dir.sqrMagnitude > 0.0001f)
             {
-                if (plant == null) continue;
-                if (Vector2.Distance(mousePos, plant.transform.position) <= baseSkillRadius)
-                    desired.Add(plant);
+                dir.Normalize();
+                foreach (Plant plant in Plant.allPlants)
+                {
+                    if (plant == null || plant == this) continue;
+                    if (InWave(plant.transform.position, dir)) desired.Add(plant);
+                }
             }
-            highlightColor = Color.cyan;
-        }
-        else if (autoCastEnabled && isSelected)
-        {
-            foreach (Plant plant in Plant.allPlants)
-            {
-                if (plant == null) continue;
-                if (Vector2.Distance(autoCastPosition, plant.transform.position) <= baseSkillRadius)
-                    desired.Add(plant);
-            }
-            highlightColor = Color.yellow;
+            highlightColor = _isSkillTargeting ? Color.cyan : Color.yellow;
         }
         else if (isSelected)
         {
@@ -309,78 +391,88 @@ public class AloeVera : Lobber
             if (p != null) p.ClearHighlight();
     }
 
-    private IEnumerator ChannelAndSpawn(Vector3 position)
-    {
-        yield return WaitUnfrozen(channelDuration);
-        if (soothingRainPrefab == null) yield break;
-        GameObject obj = Instantiate(soothingRainPrefab, position, Quaternion.identity);
-        obj.GetComponent<SoothingRain>()?.Initialize(baseSkillRadius, skillDuration, skillHealPerTick, baseSkillHealInterval, baseSkillTempReduction, this);
-    }
+    // texts
 
     public override string GetName() => TitleName("#4FC3F7");
 
     public override string GetDescription() =>
-        $"The {GetName()} lobs arcing water droplets that burst on impact. She prioritizes healing injured allies before engaging insects.";
+        $"The {GetName()} fires a water gun: quick volleys of water that hurt insects and heal plants, leaving cooling puddles where they land. She heals injured allies before she engages insects.";
 
     public override string GetAttackDescription() =>
-        $"Lob a water droplet that bursts on landing, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> [<color=#FFB6C1><b>+{AttackMaxHealthBonus:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} to all insects within <color=green><b>{aoERadius:F1}</b></color> radius.";
+        $"Fires a volley of <color=green><b>{ShotsPerVolley}</b></color> water shots at one target. Each shot deals <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> [<color=#FFB6C1><b>+{ShotDamageMaxHealthBonus:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} to an insect, or heals a plant or friendly minion for <color=green><b>{healAmount:F0}</b></color> [<color=#FFB6C1><b>+{ShotHealBonus:F0}</b></color>] Health. She heals the injured ally with the lowest Health in range before she engages insects.";
 
-    public override string GetPassiveDescription() =>
-        $"Water droplets also heal plants, restoring <color=green><b>{healAmount:F0}</b></color> [<color=#FFB6C1><b>+{magicPower * 0.22f + HealMaxHealthBonus:F0}</b></color>] Health and reducing temperature by <color=#4FC3F7><b>{tempReduction:F1}</b></color>, until comfort, for all plants within <color=green><b>{aoERadius:F1}</b></color> radius. If an injured plant is within range, switch targetting to the one with the lowest Health.";
+    public override string GetPassiveDescription() => PassiveText(false);
+
+    // detailed: each number as what it's made of
+    private string PassiveText(bool details)
+    {
+        string heal = details
+            ? $"<color=green><b>[{PuddleHealShare * 100f:0.#}% Max Health]</b></color>"
+            : $"<color=green><b>{PuddleHealPerSecond:F0}</b></color>";
+        string cool = details
+            ? $"<color=#4FC3F7><b>[({AVData?.puddleCoolingPerSecond ?? 1.5f:0.#}) + ({PuddleCoolingPerLevel:0.#}/Lvl.)]</b></color>"
+            : $"<color=#4FC3F7><b>{PuddleCoolingPerSecond:0.#}</b></color>";
+        return $"A shot that lands on a target without a puddle of hers makes one at its feet, <color=green><b>{PuddleStartRadius:0.#}</b></color> radius. Each further hit on that target grows it by <color=green><b>{PuddleGrowthPerHit:0.#}</b></color>, up to <color=green><b>{PuddleMaxRadius:0.#}</b></color>, and renews its <color=green><b>{PuddleDuration:0.#}s</b></color>. Puddles stay where they are made. She keeps up to <color=green><b>{MaxPuddles}</b></color> at once; a new one dries up the oldest.\n\n" +
+               $"Plants and friendly minions in a puddle heal {heal} Health a second, and plants cool by {cool} degrees a second, down to <color=green><b>10</b></color>. On Hot levels the plants in it are <color=#4FC3F7><b>Hydrated</b></color>.\n\n" +
+               $"Walking insects in a puddle get the <color=#4FC3F7><b>Water</b></color> primer, without damage: as they step in, and again while inside whenever they carry no primer.";
+    }
 
     public override string GetPath1Description(bool details = false)
     {
         float aspl    = AVData?.path1AttackSpeedPerLevel ?? 0.02f;
         float rangepl = AVData?.path1AttackRangePerLevel ?? 0.2f;
         float hppl    = AVData?.path1MaxHealthPerLevel   ?? 20f;
+        float dmgpl   = AVData?.path1ShotDamagePerLevel  ?? 1f;
+        float healpl  = AVData?.path2ShotHealPerLevel    ?? 1f;
         string desc = details
-            ? $"Lob a water droplet that bursts on landing, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage + <color=#FFB6C1>{AttackMaxHealthScaling * 100f:F0}% Max Health</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} to all insects within <color=green><b>{aoERadius:F1}</b></color> radius."
+            ? $"Fires a volley of <color=green><b>{ShotsPerVolley}</b></color> water shots at one target. Each shot deals <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage + <color=#FFB6C1>{ShotDamageMaxHealthScaling * 100f:0.#}% Max Health</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} to an insect, or heals a plant or friendly minion for <color=green><b>[({AVData?.baseShotHeal ?? 5f:F0}) + ({healpl:F0}/Passive Lvl.) + <color=#FFB6C1>{ShotHealMagicPowerScaling * 100f:0.#}% Magic Power</color> + <color=#FFB6C1>{ShotHealMaxHealthScaling * 100f:0.#}% Max Health</color>]</b></color> Health. She heals the injured ally with the lowest Health in range before she engages insects."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:F1}</b></color> per level. [<color=green><b>+{rangepl * effectivePath1Level:F1}</b></color>]\n\n" +
                $"Increase <color=red><b>Base Max Health</b></color> by <color=red><b>{hppl:F0}</b></color> per level. [<color=red><b>+{hppl * effectivePath1Level:F0}</b></color>]\n\n" +
-               $"{Level5Section(path1Level, $"Increase the splash radius to <color=green><b>{baseAoERadius * 2f:F1}</b></color>.")}\n\n" +
+               $"Increase each shot's <color=green><b>Base Attack Damage</b></color> by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath1Level:F0}</b></color>]\n\n" +
+               $"{Level5Section(path1Level, $"Each volley fires <color=green><b>{MaxLevelShots}</b></color> shots instead of <color=green><b>{BaseShotsPerVolley}</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }
 
     public override string GetPath2Description(bool details = false)
     {
-        float healpl = AVData?.path2HealPerLevel          ?? 8f;
-        float temppl = AVData?.path2TempReductionPerLevel ?? 0.5f;
-        string desc = details
-            ? $"Water droplets also heal plants, restoring <color=green><b>[({baseHealAmount:F0}) + ({healpl:F0}/Lvl.) + <color=#FFB6C1>22% Magic Power</color> + <color=#FFB6C1>{HealMaxHealthScaling * 100f:F0}% Max Health</color>]</b></color> Health and reducing temperature by <color=#4FC3F7><b>[({baseTempReduction:F1}) + ({temppl:F1}/Lvl.)]</b></color>, until comfort, for all plants within <color=green><b>{aoERadius:F1}</b></color> radius. If an injured plant is within range, switch targetting to the one with the lowest Health."
-            : GetPassiveDescription();
-        return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
-               $"Increase <color=green><b>Base Healing</b></color> by <color=green><b>{healpl:F0}</b></color> per level. [<color=green><b>+{healpl * effectivePath2Level:F0}</b></color>]\n\n" +
-               $"Increase temperature reduction by <color=green><b>{temppl:F1}</b></color> per level. [<color=green><b>+{temppl * effectivePath2Level:F1}</b></color>]\n\n" +
-               $"{Level5Section(path2Level, "Heals also restore an additional <color=green><b>12%</b></color> of the target's <color=green><b>Missing Health</b></color>.")}\n\n" +
+        float healpl   = AVData?.path2ShotHealPerLevel ?? 1f;
+        return $"Passive:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
+               $"Increase each shot's <color=green><b>Base Healing</b></color> by <color=green><b>{healpl:F0}</b></color> per level. [<color=green><b>+{healpl * effectivePath2Level:F0}</b></color>]\n\n" +
+               $"Increase puddle cooling by <color=#4FC3F7><b>{PuddleCoolingPerLevel:0.#}</b></color> degrees a second per level. [<color=#4FC3F7><b>+{PuddleCoolingPerLevel * effectivePath2Level:0.#}</b></color>]\n\n" +
+               $"Increase the puddles' max radius by <color=green><b>{PuddleMaxRadiusPerLevel:0.#}</b></color> per level. [<color=green><b>+{PuddleMaxRadiusPerLevel * effectivePath2Level:0.#}</b></color>]\n\n" +
+               $"{Level5Section(path2Level, $"Each shot's heal also restores <color=green><b>{MissingHealthHeal * 100f:F0}%</b></color> of the target's <color=green><b>Missing Health</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }
 
-    public override string GetSkillDesription()
+    public override string GetSkillDesription() => SkillText(false);
+
+    // detailed: the damage and healing as what they're made of
+    private string SkillText(bool details)
     {
-        float totalHealing = skillHealPerTick * Mathf.Floor(skillDuration / baseSkillHealInterval);
-        return $"Channels for <color=green><b>{channelDuration:F1}s</b></color>, then calls down a Soothing Rain on a targeted area, healing all plants within <color=green><b>{baseSkillRadius:F1}</b></color> radius for <color=green><b>{skillHealPerTick:F0}</b></color> [<color=#FFB6C1><b>+{magicPower * 0.14f + SkillHealMaxHealthBonus:F0}</b></color>] Health and reducing temperature by <color=#4FC3F7><b>{baseSkillTempReduction:F1}</b></color>, until comfort, every <color=green><b>{baseSkillHealInterval:F1}s</b></color> over <color=green><b>{skillDuration:F0}</b></color> seconds. " +
-               $"For a total of <color=green><b>{totalHealing:F0}</b></color> Health.";
+        string damage = details
+            ? $"<color={PlantData.ElementalColor(elementalType)}><b>[({TsunamiBaseDamage:F0}) + ({TsunamiDamagePerLevel:F0}/Lvl.) + <color=#FFB6C1>{TsunamiDamageMaxHealthScaling * 100f:F0}% Max Health</color>]</b></color>"
+            : $"<color={PlantData.ElementalColor(elementalType)}><b>{TsunamiDamage:F0}</b></color>";
+        string heal = details
+            ? $"<color=green><b>[({TsunamiBaseHeal:F0}) + ({TsunamiHealPerLevel:F0}/Lvl.) + <color=#FFB6C1>{TsunamiHealMaxHealthScaling * 100f:F0}% Max Health</color>]</b></color>"
+            : $"<color=green><b>{TsunamiHeal:F0}</b></color>";
+        return $"Targets a direction. A wave of aloe water <color=green><b>{TsunamiWidth:0.#}</b></color> tiles wide crashes forward <color=green><b>{TsunamiLength:0.#}</b></color> tiles. " +
+               $"Insects it reaches take {damage} {PlantData.DamageTypeLabel(damageType)} and are knocked back <color=green><b>{TsunamiKnockback:0.#}</b></color> tiles; flying insects are hit but not knocked back. " +
+               $"Plants it reaches are healed for {heal} Health and get a puddle under them, <color=green><b>{TsunamiPuddleRadius:0.#}</b></color> radius for <color=green><b>{TsunamiPuddleDuration:0.#}s</b></color>, that doesn't count toward her puddle limit.";
     }
 
     public override string GetPath3Description(bool details = false)
     {
-        float healpl3  = AVData?.path3SkillHealPerLevel    ?? 2f;
-        float durpl    = AVData?.path3SkillDurationPerLevel ?? 1f;
-        float radiuspl = AVData?.path3RadiusPerLevel        ?? 0.3f;
-        string desc = details
-            ? $"Channels for <color=green><b>{channelDuration:F1}</b></color> seconds, then calls down a Soothing Rain on a targeted area, healing all plants within <color=green><b>[({data.baseSkillRadius:F1}) + ({radiuspl:F1}/Lvl.)]</b></color> radius for <color=green><b>[({baseSkillHealPerTick:F0}) + ({healpl3:F0}/Lvl.) + <color=#FFB6C1>14% Magic Power</color> + <color=#FFB6C1>{SkillHealMaxHealthScaling * 100f:F0}% Max Health</color>]</b></color> Health and reducing temperature by <color=#4FC3F7><b>{baseSkillTempReduction:F1}</b></color>, until comfort, every <color=green><b>{baseSkillHealInterval:F1}</b></color> seconds over <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds."
-            : GetSkillDesription();
-        return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
-               $"Increase <color=green><b>Base Healing</b></color> by <color=green><b>{healpl3:F0}</b></color> per tick per level. [<color=green><b>+{healpl3 * effectivePath3Level:F0}</b></color>]\n\n" +
-               $"Increase rain duration by <color=green><b>{durpl:F0}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]\n\n" +
-               $"Increase rain radius by <color=green><b>{radiuspl:F1}</b></color> per level. [<color=green><b>+{radiuspl * effectivePath3Level:F1}</b></color>]\n\n" +
+        return $"Skill:\n\n{SkillText(details)}\n\n{UpgradesBreak}" +
+               $"Increase the wave's damage by <color=green><b>{TsunamiDamagePerLevel:F0}</b></color> per level. [<color=green><b>+{TsunamiDamagePerLevel * effectivePath3Level:F0}</b></color>]\n\n" +
+               $"Increase the wave's healing by <color=green><b>{TsunamiHealPerLevel:F0}</b></color> per level. [<color=green><b>+{TsunamiHealPerLevel * effectivePath3Level:F0}</b></color>]\n\n" +
+               $"Increase the wave's length by <color=green><b>{TsunamiLengthPerLevel:0.#}</b></color> tiles per level. [<color=green><b>+{TsunamiLengthPerLevel * effectivePath3Level:0.#}</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, $"Overhealing from Soothing Rain accumulates into <color=#4FC3F7><b>Drizzle Barrier</b></color>, shielding plants for up to <color=green><b>120</b></color> for <color=green><b>{DrizzleBarrierDuration:F0}s</b></color>.")}\n\n" +
+               $"{Level5Section(path3Level, $"Overhealing from the wave becomes <color=#4FC3F7><b>Drizzle Barrier</b></color>, shielding the plant for up to <color=green><b>{DrizzleBarrierCap:F0}</b></color> for <color=green><b>{DrizzleBarrierDuration:F0}s</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }

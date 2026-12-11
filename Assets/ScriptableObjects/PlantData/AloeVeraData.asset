@@ -29,9 +29,9 @@ MonoBehaviour:
   skillTree: {fileID: 11400000, guid: 6d3e213aad0d4c48b25c53dcc865825a, type: 2}
   fertilizerPossibleStats: 18000000
   baseMaxHealth: 200
-  baseAttackDamage: 42
+  baseAttackDamage: 6
   baseMagicPower: 0
-  baseAttackSpeed: 0.14
+  baseAttackSpeed: 0.4
   baseAttackRange: 4
   baseAttackChargeTime: 0
   baseArmor: 0
@@ -74,7 +74,7 @@ MonoBehaviour:
   baseIceDamage: 0
   baseLightEmissionRange: 0
   baseMinionDamage: 0
-  baseProjectileSpeed: 4
+  baseProjectileSpeed: 12
   baseMaxRange: 50
   basePiercing: 0
   baseProjectileHitboxRadius: 0.1
@@ -87,7 +87,7 @@ MonoBehaviour:
   projectileHeight: 3
   basePassiveCooldown: 0
   basePassiveDuration: 0
-  baseSkillCooldown: 120
+  baseSkillCooldown: 60
   baseSkillDuration: 15
   channelDuration: 0
   baseSkillRadius: 2
@@ -101,21 +101,46 @@ MonoBehaviour:
     clips: []
   skillSound:
     clips: []
-  baseHealAmount: 32
-  baseTempReduction: 5
-  baseSkillHealPerTick: 9
-  baseSkillHealInterval: 0.5
-  baseSkillTempReduction: 1.6
-  baseLobTime: 0.4
-  healMaxHealthScaling: 0.04
-  attackMaxHealthScaling: 0.05
-  skillHealMaxHealthScaling: 0.02
+  shotsPerVolley: 5
+  shotInterval: 0.08
+  baseShotHeal: 5
+  shotHealMagicPowerScaling: 0.044
+  shotDamageMaxHealthScaling: 0.01
+  shotHealMaxHealthScaling: 0.01
+  tsunamiDamageMaxHealthScaling: 0.1
+  tsunamiHealMaxHealthScaling: 0.1
+  puddleStartRadius: 0.5
+  puddleGrowthPerHit: 0.2
+  puddleMaxRadius: 1.5
+  puddleDuration: 4
+  maxPuddles: 4
+  puddleHealMaxHealthPerSecond: 0.02
+  puddleCoolingPerSecond: 1.5
+  tsunamiWidth: 3
+  tsunamiLength: 6
+  tsunamiSpeed: 6
+  baseTsunamiDamage: 60
+  baseTsunamiHeal: 40
+  tsunamiKnockback: 1.5
+  tsunamiPuddleRadius: 1
+  tsunamiPuddleDuration: 6
+  drizzleBarrierCap: 120
+  pressureNozzleShots: 1
+  lingeringPuddlesExtraDuration: 2
+  lingeringPuddlesMaxRadius: 2
+  rogueWaveExtraWidth: 1
+  rogueWaveLengthMultiplier: 1.5
+  cleansingTideDepletionRate: 2
   path1AttackSpeedPerLevel: 0.02
   path1AttackRangePerLevel: 0.2
   path1MaxHealthPerLevel: 20
-  path2HealPerLevel: 8
-  path2TempReductionPerLevel: 1.2
-  path3SkillHealPerLevel: 4
-  path3SkillDurationPerLevel: 3
-  path3RadiusPerLevel: 0.3
+  path1ShotDamagePerLevel: 1
+  path1MaxShotsPerVolley: 7
+  path2ShotHealPerLevel: 1
+  path2PuddleCoolingPerLevel: 0.3
+  path2PuddleMaxRadiusPerLevel: 0.1
+  path2MissingHealthHeal: 0.03
+  path3TsunamiDamagePerLevel: 20
+  path3TsunamiHealPerLevel: 10
+  path3TsunamiLengthPerLevel: 0.5
   splashMaterial: {fileID: 2100000, guid: 51fc9e5147854019a1547c0f44328f6b, type: 2}

@@ -1,0 +1,287 @@
+using UnityEngine;
+using System.Collections.Generic;
+
+// the aloe vera's puddles (Tommy, 2026-12-11, GD - Aloe Vera Water Gun Prompt). a shot that lands on a target with no
+// puddle of hers makes one at its feet; each further hit on that target grows it and renews its time. a puddle stays
+// where it was made, so a target that walked out of it starts a new one, and she keeps only so many at once (the oldest
+// dries up). the Hydrating Tsunami leaves one under each plant it heals, outside that count.
+// plants and friendly minions in a puddle are healed and cooled (plants also Hydrated on Hot levels, Plant.UpdateTemperature);
+// walking insects in one get the Water primer, with no damage: as they step in, and again while inside whenever they carry
+// no primer. a spot covered by several puddles counts once, by the best of them
+public class AloePuddle : MonoBehaviour
+{
+    public static readonly List<AloePuddle> all = new List<AloePuddle>();
+
+    private static readonly HealTag[] RegenerationTags = { HealTag.Regeneration };
+    // heals come in steps this far apart, so the numbers shown aren't one a frame
+    private const float HealStep = 0.5f;
+    // how long a dried up puddle takes to fade away
+    private const float DryTime = 0.35f;
+    // how fast the drawn puddle catches up with its size, in tiles a second
+    private const float GrowSpeed = 3f;
+
+    private AloeVera owner;
+    private Entity madeFor;
+    private bool countsTowardCap;
+    private float radius;
+    private float maxRadius;
+    private float duration;
+    private float timeLeft;
+    private float shownRadius;
+    private float dryTimer = -1f;
+    private SpriteRenderer sr;
+    private Color baseColor;
+
+    // her numbers, kept from the last frame she was alive
+    private float healPerSecond;
+    private float coolingPerSecond;
+    private float debuffDepletionRate = 1f;
+
+    public bool Drying => dryTimer >= 0f;
+    public float Radius => radius;
+
+    // a shot of hers landed on target, standing at feet: grow the puddle she made for it if it still stands in it,
+    // else make a new one there (drying up her oldest when she has too many)
+    public static void ShotLanded(AloeVera owner, Entity target, Vector3 feet)
+    {
+        if (owner == null) return;
+        if (target != null)
+        {
+            foreach (AloePuddle p in all)
+            {
+                if (p.Drying || !p.countsTowardCap || !ReferenceEquals(p.owner, owner) || !ReferenceEquals(p.madeFor, target)) continue;
+                if (Vector2.Distance(p.transform.position, feet) > p.radius) continue;
+                p.Grow(owner.PuddleGrowthPerHit, owner.PuddleMaxRadius, owner.PuddleDuration);
+                return;
+            }
+        }
+
+        int mine = 0;
+        AloePuddle oldest = null;
+        foreach (AloePuddle p in all)
+        {
+            if (p.Drying || !p.countsTowardCap || !ReferenceEquals(p.owner, owner)) continue;
+            mine++;
+            if (oldest == null) oldest = p;
+        }
+        // all is in the order they were made, so the first one of hers is her oldest
+        for (int extra = mine - owner.MaxPuddles + 1; extra > 0 && oldest != null; extra--)
+        {
+            oldest.DryUp();
+            oldest = null;
+            foreach (AloePuddle p in all)
+                if (!p.Drying && p.countsTowardCap && ReferenceEquals(p.owner, owner)) { oldest = p; break; }
+        }
+
+        Make(owner, target, feet, owner.PuddleStartRadius, owner.PuddleMaxRadius, owner.PuddleDuration, true);
+    }
+
+    // a puddle of hers at a spot. countsTowardCap: one of her shot puddles, which she keeps only so many of
+    public static AloePuddle Make(AloeVera owner, Entity madeFor, Vector3 at, float radius, float maxRadius, float duration, bool countsTowardCap)
+    {
+        GameObject go = new GameObject("AloePuddle");
+        go.transform.position = new Vector3(at.x, at.y, 0f);
+        AloePuddle puddle = go.AddComponent<AloePuddle>();
+        puddle.owner = owner;
+        puddle.madeFor = madeFor;
+        puddle.countsTowardCap = countsTowardCap;
+        puddle.radius = radius;
+        puddle.maxRadius = Mathf.Max(radius, maxRadius);
+        puddle.duration = duration;
+        puddle.timeLeft = duration;
+        puddle.shownRadius = radius * 0.5f;
+        puddle.sr = AloeArt.AddRenderer(go, AloeArt.Puddle, owner, AloeArt.PuddleLayer, AloeArt.PuddleOrder);
+        puddle.baseColor = puddle.sr.color;
+        puddle.ReadOwner();
+        puddle.Draw();
+        all.Add(puddle);
+        return puddle;
+    }
+
+    // is this spot in any puddle that hasn't dried up (Plant.UpdateTemperature: Hydrated)
+    public static bool Covers(Vector3 at)
+    {
+        for (int i = 0; i < all.Count; i++)
+        {
+            AloePuddle p = all[i];
+            if (p != null && !p.Drying && Vector2.Distance(p.transform.position, at) <= p.radius) return true;
+        }
+        return false;
+    }
+
+    private void Grow(float by, float max, float newDuration)
+    {
+        maxRadius = Mathf.Max(maxRadius, max);
+        radius = Mathf.Min(radius + by, maxRadius);
+        duration = newDuration;
+        timeLeft = newDuration;
+    }
+
+    public void DryUp()
+    {
+        if (Drying) return;
+        dryTimer = 0f;
+    }
+
+    private void ReadOwner()
+    {
+        if (owner == null) return;
+        healPerSecond = owner.PuddleHealPerSecond;
+        coolingPerSecond = owner.PuddleCoolingPerSecond;
+        debuffDepletionRate = owner.PuddleDebuffDepletionRate;
+    }
+
+    private void Draw()
+    {
+        float s = shownRadius * 2f;
+        transform.localScale = new Vector3(s, s, 1f);
+    }
+
+    private void OnDestroy()
+    {
+        all.Remove(this);
+        if (all.Count == 0) { _wasInside.Clear(); _nowInside.Clear(); }
+    }
+
+    private void Update()
+    {
+        if (Time.frameCount != _lastTickFrame)
+        {
+            _lastTickFrame = Time.frameCount;
+            TickAll(Time.deltaTime);
+        }
+
+        if (Drying)
+        {
+            dryTimer += Time.deltaTime;
+            Color c = baseColor;
+            c.a *= Mathf.Clamp01(1f - dryTimer / DryTime);
+            sr.color = c;
+            if (dryTimer >= DryTime) Destroy(gameObject);
+            return;
+        }
+
+        ReadOwner();
+        timeLeft -= Time.deltaTime;
+        if (timeLeft <= 0f) { DryUp(); return; }
+
+        shownRadius = Mathf.MoveTowards(shownRadius, radius, GrowSpeed * Time.deltaTime);
+        Draw();
+        // thins out over its last second
+        Color col = baseColor;
+        col.a *= Mathf.Lerp(0.55f, 1f, Mathf.Clamp01(timeLeft));
+        sr.color = col;
+    }
+
+    // what every puddle does, once a frame for all of them together
+
+    private static int _lastTickFrame = -1;
+    private static float _healTimer;
+    private static HashSet<Insect> _wasInside = new HashSet<Insect>();
+    private static HashSet<Insect> _nowInside = new HashSet<Insect>();
+    private static readonly List<Plant> _plants = new List<Plant>();
+    private static readonly List<Insect> _insects = new List<Insect>();
+
+    // the best puddle covering a spot: the one that heals most (null when none does)
+    private static AloePuddle Best(Vector3 at)
+    {
+        AloePuddle best = null;
+        for (int i = 0; i < all.Count; i++)
+        {
+            AloePuddle p = all[i];
+            if (p == null || p.Drying) continue;
+            if (Vector2.Distance(p.transform.position, at) > p.radius) continue;
+            if (best == null || p.healPerSecond > best.healPerSecond) best = p;
+        }
+        return best;
+    }
+
+    // the fastest debuff depletion among the puddles covering a spot
+    private static float DepletionAt(Vector3 at)
+    {
+        float rate = 1f;
+        for (int i = 0; i < all.Count; i++)
+        {
+            AloePuddle p = all[i];
+            if (p == null || p.Drying) continue;
+            if (Vector2.Distance(p.transform.position, at) > p.radius) continue;
+            rate = Mathf.Max(rate, p.debuffDepletionRate);
+        }
+        return rate;
+    }
+
+    private static void TickAll(float dt)
+    {
+        _healTimer += dt;
+        bool healNow = _healTimer >= HealStep;
+        if (healNow) _healTimer -= HealStep;
+
+        _plants.Clear();
+        _plants.AddRange(Plant.allPlants);
+        foreach (Plant plant in _plants)
+        {
+            if (plant == null || !plant.IsAlive) continue;
+            Vector3 at = plant.transform.position;
+            AloePuddle best = Best(at);
+            if (best == null) continue;
+
+            // cools it down to 10, never warms a cold plant up
+            if (plant.temperature > 10f)
+                plant.temperature = Mathf.Max(plant.temperature - best.coolingPerSecond * dt, 10f);
+
+            // Cleansing Tide (Plant Growth): debuffs deplete faster in her puddles. this is on top of the normal countdown
+            float rate = DepletionAt(at);
+            if (rate > 1f)
+            {
+                List<StatusEffect> effects = plant.activeEffects;
+                for (int e = 0; e < effects.Count; e++)
+                {
+                    StatusEffect effect = effects[e];
+                    if (effect.effectType != StatusEffect.Type.negative || effect.climate) continue;
+                    effect.duration -= (rate - 1f) * dt;
+                }
+            }
+
+            if (healNow && best.healPerSecond > 0f)
+                plant.Heal(best.healPerSecond * HealStep, best.owner != null ? best.owner : null, RegenerationTags);
+        }
+
+        _insects.Clear();
+        _insects.AddRange(Insect.friendlyInsects);
+        if (healNow)
+            foreach (Insect ally in _insects)
+            {
+                if (ally == null || !ally.IsAlive) continue;
+                AloePuddle best = Best(ally.transform.position);
+                if (best != null && best.healPerSecond > 0f)
+                    ally.Heal(best.healPerSecond * HealStep, best.owner != null ? best.owner : null);
+            }
+
+        // walking insects: the Water primer as they step in, and again while inside whenever they carry none
+        _nowInside.Clear();
+        _insects.Clear();
+        _insects.AddRange(Insect.allInsects);
+        foreach (Insect insect in _insects)
+        {
+            if (insect == null || !insect.IsAlive || insect.isFlying || insect.isBurrowed || !insect.isOnGround) continue;
+            AloePuddle best = Best(insect.transform.position);
+            if (best == null) continue;
+            _nowInside.Add(insect);
+            if (best.owner == null) continue;
+            bool steppedIn = !_wasInside.Contains(insect);
+            if (steppedIn || !CarriesPrimer(insect))
+                insect.ApplyEffect(new WaterPrimer(insect, insect.elementalDebuffDuration, 1, best.owner));
+        }
+        HashSet<Insect> swap = _wasInside;
+        _wasInside = _nowInside;
+        _nowInside = swap;
+    }
+
+    private static bool CarriesPrimer(Insect insect)
+    {
+        List<StatusEffect> effects = insect.activeEffects;
+        for (int i = 0; i < effects.Count; i++)
+            if (effects[i].effectType == StatusEffect.Type.primer) return true;
+        return false;
+    }
+}

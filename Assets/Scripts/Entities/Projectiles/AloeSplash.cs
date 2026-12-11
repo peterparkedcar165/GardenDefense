@@ -1,10 +1,11 @@
 using UnityEngine;
 
-// the splash where an aloe vera droplet bursts (Tommy, 2026-12-10): droplets thrown out round the burst in little arcs that
+// the splash where an aloe vera shot lands (Tommy, 2026-12-10, a droplet's burst then): droplets thrown out round the burst in little arcs that
 // fall back and fade, in her water's blues, made in code (its numbers on her data). one short lived system a burst, gone after
 public static class AloeSplash
 {
-    public static void Play(Vector3 at, float radius, AloeVeraData data, SpriteRenderer like)
+    // droplets: how many to throw, or below 0 the data's own count for this radius (a water gun shot throws fewer)
+    public static void Play(Vector3 at, float radius, AloeVeraData data, SpriteRenderer like, int droplets = -1)
     {
         if (data == null || data.splashMaterial == null) return;
         GameObject go = new GameObject("AloeSplash");
@@ -54,7 +55,8 @@ public static class AloeSplash
         }
 
         ps.Play();
-        int count = Mathf.Max(1, data.splashDroplets + Mathf.RoundToInt(data.splashDropletsPerRadius * Mathf.Max(0f, radius)));
+        int count = droplets >= 0 ? Mathf.Max(1, droplets)
+            : Mathf.Max(1, data.splashDroplets + Mathf.RoundToInt(data.splashDropletsPerRadius * Mathf.Max(0f, radius)));
         float reachMin = Mathf.Max(0f, data.splashReach.x), reachMax = Mathf.Max(reachMin, data.splashReach.y);
         float liftMin = Mathf.Max(0f, data.splashLift.x), liftMax = Mathf.Max(liftMin, data.splashLift.y);
         ParticleSystem.EmitParams drop = new ParticleSystem.EmitParams { applyShapeToPosition = false };

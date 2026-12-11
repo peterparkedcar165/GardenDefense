@@ -389,21 +389,12 @@ MonoBehaviour:
   effectivePath3Level: 0
   path3Unlocked: 0
   mainRenderer: {fileID: 7028219029107938175}
-  projectilePrefab: {fileID: 7388594979766616069, guid: 94ca55cdac7e1fe4d8f1d8a60fa74eaa, type: 3}
+  projectilePrefab: {fileID: 0}
   baseAoERadius: 1.5
   aoERadius: 0
   minFlightDuration: 0.5
   projectileHeight: 1.2
-  baseHealAmount: 24
-  baseTempReduction: 4.5
   healAmount: 0
-  tempReduction: 0
-  baseSkillHealPerTick: 10
-  baseSkillHealInterval: 1
-  baseSkillTempReduction: 2
-  skillHealPerTick: 0
-  channelDuration: 1.5
-  soothingRainPrefab: {fileID: 8482905087334200380, guid: 98e2c3218138cf54e88285ff4f7017c6, type: 3}
 --- !u!1 &6784474226973136681
 GameObject:
   m_ObjectHideFlags: 0

@@ -1784,26 +1784,6 @@
    "more": 0
   },
   {
-   "id": "CoolingTouch",
-   "name": "Cooling Touch",
-   "color": "#4FC3F7",
-   "isNew": false,
-   "type": "Buff",
-   "tags": [
-    "Buff"
-   ],
-   "desc": "Raises <b>Heat Resistance</b>, so hot weather warms the plant up more slowly.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "AloeVera",
-     "name": "Aloe Vera",
-     "detail": "with Cooling Touch (Plant Growth), every plant her water droplets splash: <color=#00FF00><b>+25%</b></color> <b>Heat Resistance</b> for <color=#00FF00><b>4s</b></color>"
-    }
-   ],
-   "more": 0
-  },
-  {
    "id": "DrizzleBarrier",
    "name": "Drizzle Barrier",
    "color": "#4FC3F7",
@@ -1813,33 +1793,13 @@
     "Buff",
     "Shield"
    ],
-   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> made of the extra healing a plant gets from Soothing Rain. In Hot weather it keeps the plant from heating up.",
+   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> made of the extra healing a plant gets from the Aloe Vera's Hydrating Tsunami. In Hot weather it keeps the plant from heating up.",
    "sources": [
     {
      "kind": "plants",
      "id": "AloeVera",
      "name": "Aloe Vera",
-     "detail": "at max Skill level, her Soothing Rain's overhealing on each plant, up to <color=#00FF00><b>120</b></color>, for <color=#00FF00><b>16s</b></color>, renewed by every rain tick while the plant stays in it"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "Monsoon",
-   "name": "Monsoon",
-   "color": "#4FC3F7",
-   "isNew": false,
-   "type": "Buff",
-   "tags": [
-    "Buff"
-   ],
-   "desc": "Raises <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color> while the plant stands in Soothing Rain.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "AloeVera",
-     "name": "Aloe Vera",
-     "detail": "with Monsoon (Plant Growth), plants in her Soothing Rain: <color=#00FF00><b>+12%</b></color> <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color>, until <color=#00FF00><b>1s</b></color> after they leave it"
+     "detail": "at max Skill level, her <b>Hydrating Tsunami</b>'s overhealing on each plant it reaches, up to <color=#00FF00><b>120</b></color>, for <color=#00FF00><b>16s</b></color>, renewed by every wave that reaches the plant"
     }
    ],
    "more": 0
@@ -2188,12 +2148,6 @@
      "id": "RainyDay",
      "name": "Rainy Day",
      "detail": "makes the level's weather Rain"
-    },
-    {
-     "kind": "plants",
-     "id": "AloeVera",
-     "name": "Aloe Vera",
-     "detail": "her skill, Soothing Rain: plants in the rain, for <color=#00FF00><b>15s</b></color>: the same <color=#00FF00><b>+12%</b></color> and <color=#FF4040><b>-12%</b></color>, <color=#00FF00><b>8%</b></color> more each per skill level"
     }
    ],
    "more": 0
@@ -2827,6 +2781,12 @@
     },
     {
      "kind": "plants",
+     "id": "AloeVera",
+     "name": "Aloe Vera",
+     "detail": "her <b>Hydrating Tsunami</b>: the walking insects it reaches are knocked <color=#00FF00><b>1.5</b></color> tiles back along the wave, then walk back to where they were"
+    },
+    {
+     "kind": "plants",
      "id": "Saguaro",
      "name": "Saguaro",
      "detail": "his <b>Home Run</b>'s swing: the walking insects it hits are knocked <color=#00FF00><b>12</b></color> tiles (+0.25 per Skill level) along his line, over anything in the way, onto the farthest tile they can stand on and walk from; then they walk to the nearest waypoint of their path, never one further along than where they were heading, and go on from there"
@@ -3102,6 +3062,12 @@
      "id": "Hot",
      "name": "Hot",
      "detail": "a plant on or next to water: <color=#00FF00><b>+50%</b></color> <color=#FF8000><b>Heat Resistance</b></color>"
+    },
+    {
+     "kind": "plants",
+     "id": "AloeVera",
+     "name": "Aloe Vera",
+     "detail": "a plant in her puddles on a Hot level: <color=#00FF00><b>+50%</b></color> <color=#FF8000><b>Heat Resistance</b></color>"
     }
    ],
    "more": 0
@@ -3465,6 +3431,12 @@
      "id": "Begonia",
      "name": "Begonia",
      "detail": "her flowers"
+    },
+    {
+     "kind": "plants",
+     "id": "AloeVera",
+     "name": "Aloe Vera",
+     "detail": "her Water hits, and walking insects in her puddles, without damage"
     }
    ],
    "more": 3
@@ -3928,7 +3900,7 @@
      "kind": "plants",
      "id": "AloeVera",
      "name": "Aloe Vera",
-     "detail": ""
+     "detail": "her water shots"
     },
     {
      "kind": "plants",
@@ -4051,6 +4023,12 @@
     },
     {
      "kind": "plants",
+     "id": "AloeVera",
+     "name": "Aloe Vera",
+     "detail": "her water shots"
+    },
+    {
+     "kind": "plants",
      "id": "PoisonShroom",
      "name": "Poison Shroom",
      "detail": ""
@@ -4154,7 +4132,7 @@
      "kind": "plants",
      "id": "AloeVera",
      "name": "Aloe Vera",
-     "detail": "burst"
+     "detail": "Hydrating Tsunami"
     },
     {
      "kind": "plants",
@@ -4494,6 +4472,12 @@
      "id": "Snowdrop",
      "name": "Snowdrop",
      "detail": "Ice Beam"
+    },
+    {
+     "kind": "plants",
+     "id": "AloeVera",
+     "name": "Aloe Vera",
+     "detail": "Hydrating Tsunami"
     },
     {
      "kind": "plants",
@@ -4887,7 +4871,7 @@
      "kind": "plants",
      "id": "AloeVera",
      "name": "Aloe Vera",
-     "detail": "Soothing Rain"
+     "detail": "her puddles"
     },
     {
      "kind": "plants",
@@ -5039,20 +5023,8 @@
     },
     {
      "kind": "effects",
-     "id": "CoolingTouch",
-     "name": "Cooling Touch",
-     "detail": ""
-    },
-    {
-     "kind": "effects",
      "id": "DrizzleBarrier",
      "name": "Drizzle Barrier",
-     "detail": ""
-    },
-    {
-     "kind": "effects",
-     "id": "Monsoon",
-     "name": "Monsoon",
      "detail": ""
     },
     {
@@ -6507,7 +6479,7 @@
     "Plants"
    ],
    "desc": "How fast its projectiles fly, in tiles per second.",
-   "how": "A faster projectile reaches its target sooner, and plants that shoot aim ahead of a moving insect by how long the shot will take. The Leaf Ranger's fly at <color=#00FF00><b>10</b></color>, the Sunflower's at <color=#00FF00><b>3</b></color>, and the Aloe Vera's Flash Drop in Plant Growth adds <color=#00FF00><b>2</b></color> to hers. <b><link=\"kw:Underwater\">Underwater</link></b>, every plant that isn't a <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plant loses <color=#00FF00><b>50%</b></color> of its base.",
+   "how": "A faster projectile reaches its target sooner, and plants that shoot aim ahead of a moving insect by how long the shot will take. The Aloe Vera's water shots fly at <color=#00FF00><b>12</b></color>, the Leaf Ranger's arrows at <color=#00FF00><b>10</b></color>, the Sunflower's at <color=#00FF00><b>3</b></color>. <b><link=\"kw:Underwater\">Underwater</link></b>, every plant that isn't a <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plant loses <color=#00FF00><b>50%</b></color> of its base.",
    "tag": "Projectile"
   },
   {

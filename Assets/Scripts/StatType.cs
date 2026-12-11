@@ -118,7 +118,7 @@ public enum StatType
     // Mark bonus damage), same pattern as MaxSlowStacksFlat/ToxicSporeDurationFlat above - plant-
     // specific since SnowMarkPercent isn't a generic Entity/Plant field
     SnowMarkPercentFlat,
-    // Aloe Vera-specific: flat addition to her Passive's own heal amount (healAmount), same
+    // Aloe Vera-specific: flat addition to each water shot's heal (healAmount), same
     // pattern as SnowMarkPercentFlat above - plant-specific since healAmount isn't a generic
     // Entity/Plant field
     HealAmountFlat,
