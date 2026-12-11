@@ -38,7 +38,7 @@ MonoBehaviour:
   - nodes:
     - id: node3_healamount
       nodeName: Restorative Mist
-      description: Increase each burst's <color=green><b>Healing</b></color> by <color=green><b>5</b></color> per level.
+      description: Increase each droplet's <color=green><b>Healing</b></color> by <color=green><b>5</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
@@ -59,12 +59,14 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node5a_flashdrop
-      nodeName: Swift Bloom
-      description: Her holy water bursts <color=green><b>50%</b></color> sooner, and its circle is <color=green><b>0.5</b></color> tiles wider.
+      nodeName: Flash Drop
+      description: Water droplets fall immediately on the target instead of lingering above them. Increase <color=green><b>Projectile Speed</b></color> by <color=green><b>2</b></color>.
       maxRank: 1
       costPerRank: 2
-      effects: []
-      unlockId: aloevera_swift_bloom
+      effects:
+      - statType: 71
+        valuePerRank: 2
+      unlockId: aloevera_flash_drop
       bonusIn: 1
     - id: node5b_coolingtouch
       nodeName: Lingering Puddles

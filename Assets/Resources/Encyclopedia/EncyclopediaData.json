@@ -3913,6 +3913,12 @@
     },
     {
      "kind": "plants",
+     "id": "AloeVera",
+     "name": "Aloe Vera",
+     "detail": "her droplets"
+    },
+    {
+     "kind": "plants",
      "id": "Glowshroom",
      "name": "Glowshroom",
      "detail": ""
@@ -4135,7 +4141,7 @@
      "kind": "plants",
      "id": "AloeVera",
      "name": "Aloe Vera",
-     "detail": "her holy water burst, Hydrating Tsunami"
+     "detail": "her droplet's burst, Hydrating Tsunami"
     },
     {
      "kind": "plants",
@@ -6494,7 +6500,7 @@
     "Plants"
    ],
    "desc": "How fast its projectiles fly, in tiles per second.",
-   "how": "A faster projectile reaches its target sooner, and plants that shoot aim ahead of a moving insect by how long the shot will take. The Leaf Ranger's arrows fly at <color=#00FF00><b>10</b></color>, the Sunflower's at <color=#00FF00><b>3</b></color>. <b><link=\"kw:Underwater\">Underwater</link></b>, every plant that isn't a <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plant loses <color=#00FF00><b>50%</b></color> of its base.",
+   "how": "A faster projectile reaches its target sooner, and plants that shoot aim ahead of a moving insect by how long the shot will take. The Leaf Ranger's arrows fly at <color=#00FF00><b>10</b></color>, the Sunflower's at <color=#00FF00><b>3</b></color>, and the Aloe Vera's Flash Drop in Plant Growth adds <color=#00FF00><b>2</b></color> to hers. <b><link=\"kw:Underwater\">Underwater</link></b>, every plant that isn't a <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plant loses <color=#00FF00><b>50%</b></color> of its base.",
    "tag": "Projectile"
   },
   {

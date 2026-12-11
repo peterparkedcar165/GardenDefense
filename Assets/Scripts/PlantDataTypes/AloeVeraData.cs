@@ -1,33 +1,27 @@
 using UnityEngine;
 
-// the aloe vera (Tommy, 2026-12-11): her attack summons a circle of holy water under her target that bursts a moment
-// later, hurting insects and healing plants in it and leaving her puddle (GD - Aloe Vera Holy Water Burst Prompt; it
-// was a water gun, GD - Aloe Vera Water Gun Prompt), her puddles heal and cool, and her skill is the Hydrating Tsunami.
-// a burst deals her full Attack Damage (baseAttackDamage) plus a share of her Max Health, so buffs to those reach it
+// the aloe vera (Tommy, 2026-12-11): her attack lobs a water droplet that bursts on landing, hurting insects and healing
+// and cooling plants in its radius and leaving her puddle (her old droplet, back after the water gun and the holy water
+// burst), her puddles heal and cool, and her skill is the Hydrating Tsunami. the droplet deals her Attack Damage
+// (baseAttackDamage) plus a share of her Max Health, so buffs to those reach it
 [CreateAssetMenu(fileName = "AloeVeraData", menuName = "Scriptable Objects/PlantData/AloeVera")]
 public class AloeVeraData : PlantData
 {
-    [Header("Holy Water Burst")]
-    [Tooltip("the circle's radius in tiles (2 across)")]
-    public float burstRadius = 1f;
-    [Tooltip("seconds from the circle appearing to its burst")]
-    public float burstDelay = 0.6f;
-    [Tooltip("max Attack level: seconds after the burst that it bursts again, and the share of the damage and healing it does")]
-    public float echoDelay = 1f;
-    public float echoShare = 0.5f;
-    [Tooltip("healing a burst gives each plant or friendly minion in it")]
-    public float baseBurstHeal = 25f;
+    [Header("Droplet")]
+    [Tooltip("healing the droplet's burst gives each plant or friendly minion in it")]
+    public float baseHealAmount = 32f;
     [Tooltip("share of her Magic Power each burst heals on top")]
-    public float burstHealMagicPowerScaling = 0.07f;
-    [Tooltip("share of Scorch's duration each burst heal cuts off a plant's Scorch")]
-    public float burstScorchCut = 0.35f;
-    [Tooltip("droplets the burst throws out")]
-    public int burstSplashDroplets = 18;
+    public float healMagicPowerScaling = 0.22f;
+    [Tooltip("degrees the burst cools each plant in it, down to 10")]
+    public float baseTempReduction = 5f;
+    // how long the water droplet hovers over its target before falling: scaled down by Attack Speed at runtime
+    // (AloeVera.Fire), and 0 with the Flash Drop skill tree node
+    public float baseLobTime = 0.4f;
 
     // flat share of her own current Max Health added to each output, on top of its other sources
     [Header("Max Health Scaling")]
-    public float burstDamageMaxHealthScaling = 0.10f;
-    public float burstHealMaxHealthScaling = 0.06f;
+    public float attackMaxHealthScaling = 0.05f;
+    public float healMaxHealthScaling = 0.04f;
     public float tsunamiDamageMaxHealthScaling = 0.10f;
     public float tsunamiHealMaxHealthScaling = 0.10f;
 
@@ -39,7 +33,7 @@ public class AloeVeraData : PlantData
     public float puddleMaxRadius = 1f;
     [Tooltip("seconds a puddle lasts, renewed by every hit that grows it")]
     public float puddleDuration = 4f;
-    [Tooltip("her burst puddles at once; a new one dries up the oldest")]
+    [Tooltip("her droplet puddles at once; a new one dries up the oldest")]
     public int maxPuddles = 4;
     [Tooltip("healing a second her puddles give each plant or friendly minion in one, through Aloe Gellified (Tommy, 2026-12-11: 6, +1 per Passive level, +0.8% of her Max Health, +2% of her Magic Power)")]
     public float basePuddleHealPerSecond = 6f;
@@ -66,9 +60,6 @@ public class AloeVeraData : PlantData
     public SoundEffect tsunamiHitSound;
 
     [Header("Plant Growth")]
-    [Tooltip("Swift Bloom: the burst's delay is multiplied by this, and its circle is this much wider in radius")]
-    public float swiftBloomDelayMultiplier = 0.5f;
-    public float swiftBloomExtraRadius = 0.25f;
     [Tooltip("Lingering Puddles: extra seconds and the bigger max radius")]
     public float lingeringPuddlesExtraDuration = 2f;
     public float lingeringPuddlesMaxRadius = 1.5f;
@@ -80,7 +71,7 @@ public class AloeVeraData : PlantData
 
     // the Attack path raises her healing, range and Max Health (Tommy, 2026-12-11)
     [Header("Path 1 Scaling")]
-    public float path1BurstHealPerLevel = 5f;
+    public float path1HealPerLevel = 5f;
     public float path1AttackRangePerLevel = 0.2f;
     public float path1MaxHealthPerLevel = 20f;
 
@@ -88,7 +79,7 @@ public class AloeVeraData : PlantData
     public float path2PuddleHealPerLevel = 1f;
     public float path2PuddleCoolingPerLevel = 0.3f;
     public float path2PuddleMaxRadiusPerLevel = 0.1f;
-    [Tooltip("max Passive level: share of the target's missing health each burst's heal also restores")]
+    [Tooltip("max Passive level: share of the target's missing health each droplet's heal also restores")]
     public float path2MissingHealthHeal = 0.15f;
 
     [Header("Path 3 Scaling")]

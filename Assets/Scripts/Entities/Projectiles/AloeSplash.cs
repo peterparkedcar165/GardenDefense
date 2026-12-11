@@ -1,11 +1,11 @@
 using UnityEngine;
 
-// the splash of an aloe vera holy water burst (Tommy, 2026-12-10, a droplet's burst then, a water shot's after): droplets thrown out round the burst in little arcs that
+// the splash where an aloe vera droplet bursts (Tommy, 2026-12-10): droplets thrown out round the burst in little arcs that
 // fall back and fade, in her water's blues, made in code (its numbers on her data). one short lived system a burst, gone after
 public static class AloeSplash
 {
     // droplets: how many to throw, or below 0 the data's own count for this radius. colorA and colorB: other colours than
-    // the data's (the burst's sparkles), lift: times the data's throw up
+    // the data's, lift: times the data's throw up
     public static void Play(Vector3 at, float radius, AloeVeraData data, SpriteRenderer like, int droplets = -1,
         Color? colorA = null, Color? colorB = null, float lift = 1f)
     {

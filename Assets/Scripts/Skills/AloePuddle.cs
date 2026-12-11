@@ -1,9 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-// the aloe vera's puddles (Tommy, 2026-12-11, GD - Aloe Vera Water Gun Prompt; made by her holy water bursts since the
-// Holy Water Burst Prompt). a burst on a target with no puddle of hers makes one where it burst; each further burst on
-// that target grows it and renews its time (the max Attack level echo only renews it). a puddle stays
+// the aloe vera's puddles (Tommy, 2026-12-11, GD - Aloe Vera Water Gun Prompt; made where her attack lands, her lobbed
+// droplet's burst now). a droplet landing on a target with no puddle of hers makes one where it lands; each further one on
+// that target grows it and renews its time (Renew only renews it). a puddle stays
 // where it was made, so a target that walked out of it starts a new one, and she keeps only so many at once (the oldest
 // dries up). the Hydrating Tsunami leaves one under each plant it heals, outside that count.
 // plants and friendly minions in a puddle are Aloe Gellified (AloeGellifiedEffect, Tommy: her own effect, it heals them and
@@ -41,8 +41,8 @@ public class AloePuddle : MonoBehaviour
     public bool Drying => dryTimer >= 0f;
     public float Radius => radius;
 
-    // a burst of hers on target, centred at feet: grow the puddle she made for it if the burst is in it, else make a new
-    // one there (drying up her oldest when she has too many)
+    // her attack landed on target, centred at feet: grow the puddle she made for it if the landing is in it, else make a
+    // new one there (drying up her oldest when she has too many)
     public static void BurstLanded(AloeVera owner, Entity target, Vector3 feet)
     {
         if (owner == null) return;
@@ -90,7 +90,7 @@ public class AloePuddle : MonoBehaviour
         }
     }
 
-    // a puddle of hers at a spot. countsTowardCap: one of her burst puddles, which she keeps only so many of
+    // a puddle of hers at a spot. countsTowardCap: one of her attack's puddles, which she keeps only so many of
     public static AloePuddle Make(AloeVera owner, Entity madeFor, Vector3 at, float radius, float maxRadius, float duration, bool countsTowardCap)
     {
         GameObject go = new GameObject("AloePuddle");

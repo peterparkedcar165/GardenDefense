@@ -15,7 +15,7 @@ MonoBehaviour:
   plantPrefab: {fileID: 6400457055945215967, guid: 25a089a02ba2ad942ad40b59a95b10a0, type: 3}
   icon: {fileID: 21300000, guid: be010596fb33f744097b2282949165ad, type: 3}
   potLift: 0.109375
-  attackStyle: 0
+  attackStyle: 1
   plantName: AloeVera
   displayName: Aloe Vera
   voicePitchSemitones: 6
@@ -29,9 +29,9 @@ MonoBehaviour:
   skillTree: {fileID: 11400000, guid: 6d3e213aad0d4c48b25c53dcc865825a, type: 2}
   fertilizerPossibleStats: 18000000
   baseMaxHealth: 200
-  baseAttackDamage: 20
+  baseAttackDamage: 42
   baseMagicPower: 0
-  baseAttackSpeed: 0.4
+  baseAttackSpeed: 0.14
   baseAttackRange: 4
   baseAttackChargeTime: 0
   baseArmor: 0
@@ -74,7 +74,7 @@ MonoBehaviour:
   baseIceDamage: 0
   baseLightEmissionRange: 0
   baseMinionDamage: 0
-  baseProjectileSpeed: 12
+  baseProjectileSpeed: 4
   baseMaxRange: 50
   basePiercing: 0
   baseProjectileHitboxRadius: 0.1
@@ -111,16 +111,12 @@ MonoBehaviour:
       minPitch: 0.9
       maxPitch: 1.1
       alwaysPlay: 0
-  burstRadius: 1
-  burstDelay: 0.6
-  echoDelay: 1
-  echoShare: 0.5
-  baseBurstHeal: 25
-  burstHealMagicPowerScaling: 0.07
-  burstScorchCut: 0.35
-  burstSplashDroplets: 18
-  burstDamageMaxHealthScaling: 0.1
-  burstHealMaxHealthScaling: 0.06
+  baseHealAmount: 32
+  healMagicPowerScaling: 0.22
+  baseTempReduction: 5
+  baseLobTime: 0.4
+  attackMaxHealthScaling: 0.05
+  healMaxHealthScaling: 0.04
   tsunamiDamageMaxHealthScaling: 0.1
   tsunamiHealMaxHealthScaling: 0.1
   puddleStartRadius: 0.5
@@ -148,14 +144,12 @@ MonoBehaviour:
       minPitch: 0.95
       maxPitch: 1.05
       alwaysPlay: 0
-  swiftBloomDelayMultiplier: 0.5
-  swiftBloomExtraRadius: 0.25
   lingeringPuddlesExtraDuration: 2
   lingeringPuddlesMaxRadius: 1.5
   rogueWaveExtraWidth: 1
   rogueWaveLengthMultiplier: 1.5
   cleansingTideDepletionRate: 2
-  path1BurstHealPerLevel: 5
+  path1HealPerLevel: 5
   path1AttackRangePerLevel: 0.2
   path1MaxHealthPerLevel: 20
   path2PuddleHealPerLevel: 1

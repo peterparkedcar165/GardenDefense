@@ -389,7 +389,7 @@ MonoBehaviour:
   effectivePath3Level: 0
   path3Unlocked: 0
   mainRenderer: {fileID: 7028219029107938175}
-  projectilePrefab: {fileID: 0}
+  projectilePrefab: {fileID: 7388594979766616069, guid: 94ca55cdac7e1fe4d8f1d8a60fa74eaa, type: 3}
   healAmount: 0
 --- !u!1 &6784474226973136681
 GameObject:
