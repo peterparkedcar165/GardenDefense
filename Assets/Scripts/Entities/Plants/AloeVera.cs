@@ -2,8 +2,8 @@
 using System.Collections.Generic;
 
 // the aloe vera (Tommy, 2026-12-11). her attack is her old lobbed water droplet again (AloeVeraProjectile; Tommy:
-// "revert her attack to her old lobbing projectile", after the water gun and the holy water burst): it hovers over its
-// target and bursts on landing, hurting insects and healing and cooling plants in its radius. her passive is the puddles
+// "revert her attack to her old lobbing projectile", after the water gun and the holy water burst), catapulted to where
+// its target will be (Fire), bursting on landing, hurting insects and healing and cooling plants in its radius. her passive is the puddles
 // it leaves (AloePuddle). her skill is the Hydrating Tsunami (AloeTsunami), aimed as a line. a Lobber: no line of sight
 public class AloeVera : Lobber
 {
@@ -30,7 +30,6 @@ public class AloeVera : Lobber
     private float DrizzleBarrierDuration => 16f * (1f + skillDurationMultiplier) + skillDurationAdder;
 
     // skill tree unlock ids
-    public const string FlashDropUnlock        = "aloevera_flash_drop";
     public const string LingeringPuddlesUnlock = "aloevera_lingering_puddles";
     public const string InstantSkillUnlock     = "aloevera_instant_skill";
     public const string RogueWaveUnlock        = "aloevera_rogue_wave";
@@ -61,7 +60,6 @@ public class AloeVera : Lobber
     private float HealPerLevel                  => AVData?.path1HealPerLevel ?? 5f;
     private float HealBonus                     => magicPower * HealMagicPowerScaling + maxHealth * HealMaxHealthScaling;
 
-    private bool FlashDrop        => SkillTreeManager.HasUnlock(this, FlashDropUnlock);
     private bool LingeringPuddles => SkillTreeManager.HasUnlock(this, LingeringPuddlesUnlock);
     private bool RogueWave        => SkillTreeManager.HasUnlock(this, RogueWaveUnlock);
     private bool CleansingTide    => SkillTreeManager.HasUnlock(this, CleansingTideUnlock);
@@ -223,23 +221,37 @@ public class AloeVera : Lobber
         return null;
     }
 
-    // one attack is one droplet (the Lobber calls this once its cooldown is up, and plays the attack sound once). it hovers
-    // over its target for baseLobTime / Attack Speed before falling, not at all with Flash Drop (Plant Growth)
+    // one attack is one droplet (the Lobber calls this once its cooldown is up, and plays the attack sound once),
+    // catapulted to where its target will be when it comes down (Tommy, 2026-12-11): an insect's spot that many seconds
+    // ahead along the way it walks, round its turns and corners (Insect.PredictPosition), worked out a few times over so
+    // the flight time and the landing agree; a plant where it stands. the Lobber's own straight line guess isn't used
     protected override void Fire(GameObject target, Vector3 landingPos)
     {
         if (projectilePrefab == null || target == null) return;
-        bool isHealMode = target.GetComponent<Plant>() != null
-                       || (target.GetComponent<Insect>() is Insect ins && ins.team == Team.Friendly);
-        float bobDuration = FlashDrop ? 0f : (AVData?.baseLobTime ?? 0.4f) / Mathf.Max(attackSpeed, 0.01f);
+        Entity aimed = target.GetComponent<Entity>();
+        Vector3 start = transform.position;
+        Vector3 landing = target.transform.position;
+        float flight = FlightTime(start, landing);
+        if (aimed is Insect insect)
+            for (int i = 0; i < PredictionPasses; i++)
+            {
+                landing = insect.PredictPosition(flight);
+                if (i + 1 < PredictionPasses) flight = FlightTime(start, landing);
+            }
 
-        GameObject obj = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+        GameObject obj = Instantiate(projectilePrefab, start, Quaternion.identity);
         AloeVeraProjectile proj = obj.GetComponent<AloeVeraProjectile>();
         if (proj == null) return;
         proj.arcPeakHeight = projectileHeight;
-        proj.Initialize(target.transform, landingPos, attackDamage, projectileSpeed, aoERadius,
-                        healAmount, tempReduction, isHealMode, bobDuration, damageType, elementalType, this,
-                        IsPath2Maxed ? MissingHealthHeal : 0f);
+        proj.Initialize(aimed, landing, flight, attackDamage, aoERadius, healAmount, tempReduction,
+                        damageType, elementalType, this, IsPath2Maxed ? MissingHealthHeal : 0f);
     }
+
+    private const int PredictionPasses = 4;
+
+    // a lob's time in the air: its length at her Projectile Speed, never under her data's minFlightDuration
+    private float FlightTime(Vector3 a, Vector3 b) =>
+        Mathf.Max(minFlightDuration, Vector2.Distance(a, b) / Mathf.Max(0.1f, projectileSpeed));
 
     public override void OnPath1Upgrade(int level)
     {
@@ -396,7 +408,7 @@ public class AloeVera : Lobber
         string heal = details
             ? $"<color=green><b>[({AVData?.baseHealAmount ?? 32f:F0}) + ({HealPerLevel:F0}/Lvl.) + <color=#FFB6C1>{HealMagicPowerScaling * 100f:0.#}% Magic Power</color> + <color=#FFB6C1>{HealMaxHealthScaling * 100f:0.#}% Max Health</color>]</b></color>"
             : $"<color=green><b>{healAmount:F0}</b></color> [<color=#FFB6C1><b>+{HealBonus:F0}</b></color>]";
-        return $"Lobs a water droplet that hovers over its target, then falls and bursts within <color=green><b>{aoERadius:0.#}</b></color> radius. " +
+        return $"Lobs a water droplet to where her target will be when it lands, bursting within <color=green><b>{aoERadius:0.#}</b></color> radius. " +
                $"Insects on the ground in it take {damage} {PlantData.DamageTypeLabel(damageType)}, and plants and friendly minions in it are healed for {heal} Health, plants also cooling by <color=#4FC3F7><b>{tempReduction:0.#}</b></color> degrees, down to <color=green><b>10</b></color>. " +
                "She heals the injured ally with the lowest Health in range before she engages insects.";
     }

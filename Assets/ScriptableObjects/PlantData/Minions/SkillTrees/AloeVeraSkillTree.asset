@@ -60,7 +60,7 @@ MonoBehaviour:
   - nodes:
     - id: node5a_flashdrop
       nodeName: Flash Drop
-      description: Water droplets fall immediately on the target instead of lingering above them. Increase <color=green><b>Projectile Speed</b></color> by <color=green><b>2</b></color>.
+      description: Her droplets fly faster, landing sooner. Increase <color=green><b>Projectile Speed</b></color> by <color=green><b>2</b></color>.
       maxRank: 1
       costPerRank: 2
       effects:

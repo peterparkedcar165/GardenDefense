@@ -14,9 +14,6 @@ public class AloeVeraData : PlantData
     public float healMagicPowerScaling = 0.22f;
     [Tooltip("degrees the burst cools each plant in it, down to 10")]
     public float baseTempReduction = 5f;
-    // how long the water droplet hovers over its target before falling: scaled down by Attack Speed at runtime
-    // (AloeVera.Fire), and 0 with the Flash Drop skill tree node
-    public float baseLobTime = 0.4f;
 
     // flat share of her own current Max Health added to each output, on top of its other sources
     [Header("Max Health Scaling")]

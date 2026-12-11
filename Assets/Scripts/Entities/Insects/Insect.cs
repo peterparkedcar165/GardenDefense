@@ -1191,21 +1191,78 @@ public abstract class Insect : Entity, IAttackable
     // the point this far ahead of the insect along the way it walks: its own waypoint offsets, round any
     // corners, stopping at the end of the path. for things dropped right in its way, like Acorn
     // Knight's thrown shield
-    public Vector3 PointAheadOnPath(float distance)
+    public Vector3 PointAheadOnPath(float distance) => PointAheadFrom(transform.position, currentWaypointIndex, ref distance);
+
+    // walks distance from pos along its path from waypoint first on, round the corners; distance is left with what it
+    // didn't use (the path ended first)
+    private Vector3 PointAheadFrom(Vector3 pos, int first, ref float distance)
     {
-        Vector3 pos = transform.position;
         if (waypoints == null) return pos;
-        for (int i = currentWaypointIndex; i < waypoints.Length && distance > 0f; i++)
+        for (int i = Mathf.Max(0, first); i < waypoints.Length && distance > 0f; i++)
         {
             if (waypoints[i] == null) break;
             Vector3 next = WaypointTarget(i);
             next.z = pos.z;
             float segment = Vector3.Distance(pos, next);
-            if (segment >= distance) return pos + (next - pos).normalized * distance;
+            if (segment >= distance) { Vector3 at = pos + (next - pos).normalized * distance; distance = 0f; return at; }
             pos = next;
             distance -= segment;
         }
         return pos;
+    }
+
+    // moves pos toward stop by up to distance, taking what it used off distance; true when it ran out on the way
+    private static bool StepToward(ref Vector3 pos, Vector3 stop, ref float distance)
+    {
+        stop.z = pos.z;
+        float segment = Vector3.Distance(pos, stop);
+        if (segment >= distance) { pos += (stop - pos).normalized * distance; distance = 0f; return true; }
+        pos = stop;
+        distance -= segment;
+        return false;
+    }
+
+    // where it will stand in seconds from now if it keeps doing what it does now (Tommy, 2026-12-11: the aloe vera's
+    // catapulted droplet, "careful of turns and corners"): the way Move() takes it, walking along its path round its
+    // corners, chasing the plant it targets until it is in reach, or walking its way back to the path after a knock, then
+    // on along the path. where it is when it can't walk now (paused, attacking, held, in the air, carried, dying); a push
+    // still sliding it adds what's left of the slide. an insect that moves its own way (Move overridden) can override this
+    public virtual Vector3 PredictPosition(float seconds)
+    {
+        Vector3 here = transform.position;
+        if (seconds <= 0f || isDying || waypoints == null) return here;
+        if (movementPaused || attackMovementPaused || carriedBy != null) return here;
+        // momentum fades at 5 a second (Move), so what's left of a push carries it about momentum / 5 further
+        if (windMomentum.sqrMagnitude > 0.001f) return here + (Vector3)(windMomentum / 5f);
+        if (HasEffect<HardCrowdControl>() || HasEffect<BubblePrisonEffect>()) return here;
+        if (affectedByGravity && !isOnGround) return here;
+
+        float distance = GetMoveSpeed() * seconds;
+        if (_returningToPath)
+        {
+            // the walk back (as Move: the stop it's heading for, the rest of its route), then the path from where it resumes
+            Vector3 pos = here;
+            if (StepToward(ref pos, _preDisplacePosition, ref distance)) return pos;
+            if (_returnRoute != null)
+                for (int i = _returnStep + 1; i < _returnRoute.Count; i++)
+                    if (StepToward(ref pos, _returnRoute[i], ref distance)) return pos;
+            int resume = _returnRoute != null ? _resumeWaypoint : currentWaypointIndex;
+            return PointAheadFrom(pos, resume, ref distance);
+        }
+
+        IAttackable moveTarget = target;
+        if (moveTarget != null && moveTarget.IsAlive)
+        {
+            if (moveTarget is Insect ti && !CanReach(this, ti)) return here;
+            if (!ChasesTarget) return here;
+            Vector3 approach = moveTarget.GetApproachPoint(here);
+            approach.z = here.z;
+            float gap = Vector3.Distance(here, approach) - attackRange;
+            if (gap <= 0f) return here;
+            return here + (approach - here).normalized * Mathf.Min(distance, gap);
+        }
+        if (team == Team.Friendly) return here;
+        return PointAheadFrom(here, currentWaypointIndex, ref distance);
     }
 
     public Transform GetCurrentWaypoint()

@@ -83,7 +83,7 @@ MonoBehaviour:
   projectileLightRadius: 0.5
   projectileLightColor: {r: 1, g: 1, b: 1, a: 1}
   baseAoERadius: 1.5
-  minFlightDuration: 1.2
+  minFlightDuration: 0.6
   projectileHeight: 3
   basePassiveCooldown: 0
   basePassiveDuration: 0
@@ -114,7 +114,6 @@ MonoBehaviour:
   baseHealAmount: 32
   healMagicPowerScaling: 0.22
   baseTempReduction: 5
-  baseLobTime: 0.4
   attackMaxHealthScaling: 0.05
   healMaxHealthScaling: 0.04
   tsunamiDamageMaxHealthScaling: 0.1
