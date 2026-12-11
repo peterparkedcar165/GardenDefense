@@ -545,7 +545,6 @@
     <Compile Include="Assets\Scripts\UI\SettingsSkin.cs" />
     <Compile Include="Assets\Scripts\UI\TallPanelLook.cs" />
     <Compile Include="Assets\Scripts\UI\StatusEffectPanel.cs" />
-    <Compile Include="Assets\Scripts\Skills\AloeBurst.cs" />
     <Compile Include="Assets\Scripts\Mulch\MulchItem.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\FloralGlowEffect.cs" />
     <Compile Include="Assets\Scripts\UI\PixelButton.cs" />
@@ -615,6 +614,7 @@
     <Compile Include="Assets\Scripts\AttackChargeAnimationRelay.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\SunGrantFertilizerData.cs" />
     <Compile Include="Assets\Scripts\Environment\ParticleLightResponse.cs" />
+    <Compile Include="Assets\Scripts\Entities\Projectiles\AloeVeraProjectile.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\IronbarkCounterShieldEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\FrostbittenEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\CaveSpider.cs" />
