@@ -288,6 +288,7 @@
     <Compile Include="Assets\Scripts\Audio\MusicManager.cs" />
     <Compile Include="Assets\Scripts\Audio\SfxPlayer.cs" />
     <Compile Include="Assets\Scripts\Tutorial\TutorialEvents.cs" />
+    <Compile Include="Assets\Scripts\Game\SpriteStripPlayer.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\HardCC\WebbedEffect.cs" />
     <Compile Include="Assets\Scripts\UI\PlantSlotLook.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\FractureEffect.cs" />
