@@ -433,6 +433,7 @@
     <Compile Include="Assets\Scripts\Entities\Insects\Wasp.cs" />
     <Compile Include="Assets\Scripts\Shop\NurseryMenu.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\BlessingOfTheSunEffect.cs" />
+    <Compile Include="Assets\Scripts\StatusEffect\AloeGellifiedEffect.cs" />
     <Compile Include="Assets\Scripts\Tutorial\TutorialPage.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\HelleboreProjectile.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\JumpingSpider.cs" />
