@@ -320,87 +320,11 @@ TextureImporter:
       edges: []
       weights: []
     outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c202c7fc6f1261940800000000000000
-      internalID: 5266434158183063596
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: smallBubble16x16 1_1
-      rect:
-        serializedVersion: 2
-        x: 16
-        y: 0
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: a28fdf664d22bfd4c9d848c8e9202963
-      internalID: 1926453732
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: smallBubble16x16 1_2
-      rect:
-        serializedVersion: 2
-        x: 32
-        y: 0
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: b7ab0e803f95c5447a9950247f41b32c
-      internalID: 1584914760
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: smallBubble16x16 1_3
-      rect:
-        serializedVersion: 2
-        x: 48
-        y: 0
-        width: 16
-        height: 16
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 7e772acc901847e4698f8a7247b0144f
-      internalID: 476505880
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: ab61f90d06b74d288a669c481ae75877
-    internalID: 0
+    spriteID: a28fdf664d22bfd4c9d848c8e9202963
+    internalID: 1926453732
     vertices: []
     indices: 
     edges: []
