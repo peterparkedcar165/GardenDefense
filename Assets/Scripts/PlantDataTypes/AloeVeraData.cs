@@ -56,6 +56,8 @@ public class AloeVeraData : PlantData
     public float tsunamiPuddleDuration = 4f;
     [Tooltip("max Skill level: overhealing becomes a shield up to this much")]
     public float drizzleBarrierCap = 120f;
+    [Tooltip("played as the wave reaches an insect or plant, at most once every 0.1 s a wave (Tommy, 2026-12-11: aloeVeraTsunamiHit, volume 0.3)")]
+    public SoundEffect tsunamiHitSound;
 
     [Header("Plant Growth")]
     [Tooltip("Pressure Nozzle: extra shots a volley")]

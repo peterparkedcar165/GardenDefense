@@ -119,6 +119,7 @@ public class AloeWaterShot : MonoBehaviour
         {
             transform.position = new Vector3(blockedAt.x, blockedAt.y, transform.position.z);
             Splash();
+            PlayHitSound();
             Destroy(gameObject);
         }
     }
@@ -127,6 +128,9 @@ public class AloeWaterShot : MonoBehaviour
     {
         // she may be gone by now (a destroyed plant compares equal to null): then the shot lands as nobody's
         bool sourceAlive = source != null;
+        // her hit sound (Tommy, 2026-12-11: aloeVeraProjectileHit) on every landing: a hit on an insect plays it already
+        // (Entity.Damage plays the plant's hitSound on attack hits), every other landing here
+        bool sounded = false;
         if (Alive(target))
         {
             if (heal)
@@ -137,14 +141,20 @@ public class AloeWaterShot : MonoBehaviour
             }
             else if (target is Insect insect)
             {
-                if (sourceAlive) insect.Damage(amount, damageType, elementalType, source, true, ShotTags);
+                if (sourceAlive) { insect.Damage(amount, damageType, elementalType, source, true, ShotTags); sounded = true; }
                 else insect.Damage(amount, damageType, elementalType, ShotTags);
             }
         }
 
         if (sourceAlive) AloePuddle.ShotLanded(source, target, feet);
         Splash();
+        if (!sounded) PlayHitSound();
         Destroy(gameObject);
+    }
+
+    private void PlayHitSound()
+    {
+        if (data != null) SfxPlayer.Play(data.hitSound, visual.position);
     }
 
     private void Splash() =>

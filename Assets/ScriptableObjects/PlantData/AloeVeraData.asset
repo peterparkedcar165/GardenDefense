@@ -98,7 +98,12 @@ MonoBehaviour:
   attackSound:
     clips: []
   hitSound:
-    clips: []
+    clips:
+    - clip: {fileID: 8300000, guid: 731b3dad3f4f4d4e95a996dbcbc080c1, type: 3}
+      volume: 0.3
+      minPitch: 0.95
+      maxPitch: 1.05
+      alwaysPlay: 0
   skillSound:
     clips: []
   shotsPerVolley: 5
@@ -128,6 +133,13 @@ MonoBehaviour:
   tsunamiPuddleRadius: 1
   tsunamiPuddleDuration: 4
   drizzleBarrierCap: 120
+  tsunamiHitSound:
+    clips:
+    - clip: {fileID: 8300000, guid: 67a09941d2794ce0944a9b880f3c789c, type: 3}
+      volume: 0.3
+      minPitch: 0.95
+      maxPitch: 1.05
+      alwaysPlay: 0
   pressureNozzleShots: 1
   lingeringPuddlesExtraDuration: 2
   lingeringPuddlesMaxRadius: 1.5

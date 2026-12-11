@@ -16,6 +16,9 @@ public class AloeTsunami : MonoBehaviour
     private const float PushPerTile = 5f;
     private const float FadeTime = 0.25f;
     private const float SprayEvery = 0.06f;
+    // its hit sound plays as it reaches an insect or plant, but no more often than this (proposal)
+    private const float HitSoundEvery = 0.1f;
+    private float lastHitSound = -1f;
 
     private AloeVera source;
     private AloeVeraData data;
@@ -114,6 +117,7 @@ public class AloeTsunami : MonoBehaviour
             if (insect == null || !insect.IsAlive || insect.isBurrowed || reached.Contains(insect)) continue;
             if (!Swept(insect.transform.position)) continue;
             reached.Add(insect);
+            HitSound(insect.transform.position);
             if (sourceAlive) insect.Damage(damage, damageType, elementalType, source, false, WaveTags);
             else insect.Damage(damage, damageType, elementalType, WaveTags);
             if (insect == null) continue;
@@ -142,12 +146,21 @@ public class AloeTsunami : MonoBehaviour
             if (plant == null || !plant.IsAlive || reached.Contains(plant)) continue;
             if (!Swept(plant.transform.position)) continue;
             reached.Add(plant);
+            HitSound(plant.transform.position);
             if (cleansing) Cleanse(plant);
             float overflow = sourceAlive ? source.HealCatchingOverflow(plant, heal) : 0f;
             if (!sourceAlive) plant.Heal(heal, null);
             if (barrier && sourceAlive && plant.IsAlive) Shield(plant, overflow);
             if (sourceAlive) AloePuddle.Make(source, null, plant.transform.position, puddleRadius, puddleRadius, puddleDuration, false);
         }
+    }
+
+    // Tommy, 2026-12-11: aloeVeraTsunamiHit (AloeVeraData.tsunamiHitSound)
+    private void HitSound(Vector3 at)
+    {
+        if (data == null || Time.time - lastHitSound < HitSoundEvery) return;
+        lastHitSound = Time.time;
+        SfxPlayer.Play(data.tsunamiHitSound, at);
     }
 
     // max Skill level: the overhealing becomes Drizzle Barrier, renewed by every wave that reaches the plant
