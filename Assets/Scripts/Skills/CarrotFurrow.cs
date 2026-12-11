@@ -131,13 +131,12 @@ public class CarrotFurrow : MonoBehaviour
             _hit.Add(insect);
 
             HitInsect(insect, damage * segmentScale, liveSource);
-            if (!insect.IsAlive) continue;
 
-            if (path3Maxed)
-            {
+            if (path3Maxed && insect.IsAlive)
                 HitInsect(insect, insect.maxHealth * MaxHealthDamagePercent * segmentScale, liveSource);
-                if (!insect.IsAlive) continue;
-            }
+
+            // knocked up and pushed even when the furrow killed it, its body flying before it fades (Tommy, 2026-12-11)
+            if (insect == null) continue;
 
             insect.ApplyEffect(new KnockUpEffect(insect, 30f, 1, liveSource, knockUpForce));
             // pushed sideways, away from the line of carrots (whichever side of it the insect is

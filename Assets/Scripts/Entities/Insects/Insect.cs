@@ -656,7 +656,8 @@ public abstract class Insect : Entity, IAttackable
         ApplyGravity();
         if (isDying)
         {
-            // no more movement/tracking once dying, matching Move()'s own isDying guard
+            // no more walking or tracking once dying (Move()'s own isDying guard), but a knock back still carries the body
+            CorpseDrift();
         }
         else if (carriedBy != null)
         {
@@ -802,7 +803,8 @@ public abstract class Insect : Entity, IAttackable
             if (pos.y <= 0.4f)
             {
                 pos.y = 0.4f;
-                if (verticalVelocity >= 3f && !FallDamageImmune)
+                // a body knocked up by the hit that killed it lands without hurting anything (Tommy, 2026-12-11)
+                if (verticalVelocity >= 3f && !FallDamageImmune && !isDying)
                 {
                     float healthPercent = Mathf.Lerp(fallDamageHealthMin, fallDamageHealthMax, Mathf.Clamp01((verticalVelocity - 3f) / (fallDamageHealthVelocityCap - 3f)));
                     float fallDmg = (verticalVelocity * fallDamageMultiplier + maxHealth * healthPercent);
@@ -1585,6 +1587,40 @@ public abstract class Insect : Entity, IAttackable
     }
 
     protected bool isDying = false;
+    // killed and fading out (Kill): its body may still be flying from the hit that killed it
+    public bool IsDying => isDying;
+
+    // the knock that comes with a killing hit still plays (Tommy, 2026-12-11: "for visual satisfaction"): a knock up
+    // still launches the body (gravity runs on while dying), a knock back still slides it (here, as Move() would, stopped
+    // by obstacles unless it flies), a home run still carries it to its tile. it fades once it is down and still
+    private void CorpseDrift()
+    {
+        if (windVelocity.sqrMagnitude > 0.001f)
+        {
+            windMomentum += windVelocity;
+            windVelocity = Vector2.zero;
+        }
+        if (windMomentum.sqrMagnitude <= 0.001f)
+        {
+            windMomentum = Vector2.zero;
+            return;
+        }
+        Vector3 step = (Vector3)windMomentum * Time.deltaTime;
+        if (isFlying || !Physics2D.OverlapCircle(transform.position + step, 0.3f, ObstacleLayer))
+            transform.position += step;
+        else
+            windMomentum = Vector2.zero;
+        windMomentum = Vector2.Lerp(windMomentum, Vector2.zero, 5f * Time.deltaTime);
+    }
+
+    // still flying from a knock: in the air under gravity, sliding, or carried by a home run
+    private bool CorpseMoving =>
+        (affectedByGravity && visual != null && (verticalVelocity < 0f || !isOnGround))
+        || windMomentum.sqrMagnitude > 0.001f || windVelocity.sqrMagnitude > 0.001f
+        || HasEffect<HomeRunFlightEffect>();
+
+    // the longest a body waits for its knock to finish before it fades anyway
+    private const float CorpseFlightCap = 3f;
 
     // the wave this insect spawned in, and whether MulchManager still counts it there (for the
     // mulch guaranteed when a wave's last insect dies or leaks)
@@ -1667,6 +1703,12 @@ public abstract class Insect : Entity, IAttackable
 
     private IEnumerator DeathFade()
     {
+        // the knock of the killing hit lands right after Kill (the hit's knock comes after its damage), so look a frame
+        // later, then let the body fly until it is down and still
+        yield return null;
+        for (float waited = 0f; waited < CorpseFlightCap && CorpseMoving; waited += Time.deltaTime)
+            yield return null;
+
         // the health bar is deliberately left active here (no more premature SetActive(false))
         // so GetComponentsInChildren below picks up its sprites too - body and health bar fade
         // out together, in sync, instead of the bar vanishing a frame ahead of everything else

@@ -116,11 +116,12 @@ public class AloeTsunami : MonoBehaviour
             reached.Add(insect);
             if (sourceAlive) insect.Damage(damage, damageType, elementalType, source, false, WaveTags);
             else insect.Damage(damage, damageType, elementalType, WaveTags);
-            if (insect == null || !insect.IsAlive) continue;
+            if (insect == null) continue;
             if (insect.isFlying || insect.carriedBy != null || insect.tenacity >= 1f) continue;
             float tenacityScale = Mathf.Sqrt(Mathf.Max(0f, 1f - insect.tenacity));
+            // knocked back even when the wave killed it, its body sliding before it fades (Tommy, 2026-12-11)
             insect.windVelocity += dir * knockback * PushPerTile * tenacityScale;
-            insect.ApplyEffect(new DisplacedEffect(insect, 0.5f, 1, sourceAlive ? source : null));
+            if (insect.IsAlive) insect.ApplyEffect(new DisplacedEffect(insect, 0.5f, 1, sourceAlive ? source : null));
         }
 
         // friendly minions are healed too (no puddle)

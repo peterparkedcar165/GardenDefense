@@ -229,7 +229,8 @@ public class Carrot : Shooter
     // runs on the plant because projectiles/instant hits destroy themselves on impact
     public void PushInsect(Insect insect, Vector2 direction, float distance, float duration = 0.15f)
     {
-        if (insect == null || !insect.IsAlive) return;
+        // a body killed by the hit is pushed too (Tommy, 2026-12-11)
+        if (insect == null || (!insect.IsAlive && !insect.IsDying)) return;
         StartCoroutine(PushRoutine(insect, direction.normalized, distance, duration));
     }
 
@@ -239,7 +240,7 @@ public class Carrot : Shooter
         float speed = distance / duration;
         while (moved < distance)
         {
-            if (insect == null || !insect.IsAlive) yield break;
+            if (insect == null || (!insect.IsAlive && !insect.IsDying)) yield break;
             float step = Mathf.Min(speed * Time.deltaTime, distance - moved);
             Vector3 clamped = Insect.ClampStepAgainstObstacles(insect.transform.position, (Vector3)(direction * step));
             insect.transform.position += clamped;
@@ -296,7 +297,8 @@ public class Carrot : Shooter
         {
             bool wasBurrowed = insect.isBurrowed;
             insect.Damage(attackDamage, damageType, elementalType, this, false, eruptTags, crit);
-            if (!insect.IsAlive) continue;
+            // knocked up even when the eruption killed it, its body flying before it fades (Tommy, 2026-12-11)
+            if (insect == null) continue;
 
             if (wasBurrowed || (crit && IsPath1Maxed))
                 insect.ApplyEffect(new KnockUpEffect(insect, 30f, 1, this, EruptionKnockUpForce));

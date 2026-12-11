@@ -303,7 +303,8 @@ public class Saguaro : Aura
         {
             if (insect == null || !insect.IsAlive) continue;
             insect.Damage(SlamDamage, damageType, elementalType, this, false, tags);
-            if (insect != null && insect.IsAlive && CanBeBatted(insect))
+            // knocked up even when the slam killed it, its body flying before it fades (Tommy, 2026-12-11)
+            if (insect != null && CanBeBatted(insect))
                 insect.ApplyEffect(new KnockUpEffect(insect, 30f, 1, this, KnockUpForce));
         }
 
@@ -317,7 +318,8 @@ public class Saguaro : Aura
             if (insect == null || !insect.IsAlive) continue;
             Vector3 from = insect.transform.position;
             insect.Damage(BatDamage, damageType, elementalType, this, false, tags);
-            if (insect == null || !insect.IsAlive || !CanBeBatted(insect)) continue;
+            // batted away even when the swing killed it: the body flies to its tile, then fades (Tommy, 2026-12-11)
+            if (insect == null || !CanBeBatted(insect)) continue;
             insect.ApplyEffect(new KnockUpEffect(insect, 30f, 1, this, BatLaunch(insect)));
             BatAway(insect, from, dir, walks);
         }
