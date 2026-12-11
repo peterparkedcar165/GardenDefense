@@ -55,8 +55,33 @@ public class WaterZone : MonoBehaviour
         if (WaterTile != null && Tile.At(insect.ShadowMiddle) != WaterTile) return;
         // an insect drawn bigger than 96 map pixels (the Queen Ant) wades through it (Tommy, 2026-12-02); the Snail still drowns (Insect.TooBigToDrown)
         if (insect.TooBigToDrown) return;
+        // it stays in the water while it fades: one splash, one kill
+        if (!insect.IsAlive) return;
 
+        PlaySplash(insect.transform.position);
         insect.Kill(insect.lastSource);
+    }
+
+    // an insect drowning (Tommy, 2026-12-11: his Water splash, Resources/Sounds/Insects/waterSplash; volume 0.3 and pitch
+    // 0.9 to 1.1, proposal). once a frame at most, so insects drowning together splash once. loaded the first time it's
+    // needed, like UISounds, so no scene or prefab holds it
+    private static SoundEffect _splash;
+    private static bool _splashLoaded;
+    private static int _splashFrame = -1;
+
+    private static void PlaySplash(Vector3 at)
+    {
+        if (_splashFrame == Time.frameCount) return;
+        if (!_splashLoaded)
+        {
+            _splashLoaded = true;
+            AudioClip clip = Resources.Load<AudioClip>("Sounds/Insects/waterSplash");
+            if (clip != null)
+                _splash = new SoundEffect { clips = new[] { new SoundClip { clip = clip, volume = 0.3f, minPitch = 0.9f, maxPitch = 1.1f } } };
+        }
+        if (_splash == null) return;
+        _splashFrame = Time.frameCount;
+        SfxPlayer.Play(_splash, at);
     }
 
     // the water tile this zone covers
