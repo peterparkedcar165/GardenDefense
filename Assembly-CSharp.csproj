@@ -119,6 +119,7 @@
     <Compile Include="Assets\Scripts\Entities\Projectiles\RhodiolaProjectile.cs" />
     <Compile Include="Assets\Scripts\TextIndicators\ShieldIndicator.cs" />
     <Compile Include="Assets\Scripts\Environment\RoadTile.cs" />
+    <Compile Include="Assets\Scripts\Entities\Projectiles\AloeArt.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\SnowAnt.cs" />
     <Compile Include="Assets\Scripts\UI\CursorManager.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\VerdantFervorEffect.cs" />
@@ -363,6 +364,7 @@
     <Compile Include="Assets\Scripts\Spawning\ThreatType.cs" />
     <Compile Include="Assets\Scripts\SkillTree\SkillTreeStyle.cs" />
     <Compile Include="Assets\Scripts\Mulch\IronbarkCounterMulchData.cs" />
+    <Compile Include="Assets\Scripts\Skills\AloePuddle.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\HeatedComfortEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\IronbarkAggroEffect.cs" />
     <Compile Include="Assets\Scripts\LevelSelector\InsectShowcase.cs" />
@@ -452,12 +454,11 @@
     <Compile Include="Assets\Scripts\Shop\NurseryMenu.Tools.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\StartingShieldEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\HardCC\HomeRunFlightEffect.cs" />
-    <Compile Include="Assets\Scripts\Skills\SoothingRain.cs" />
     <Compile Include="Assets\Scripts\Game\SaveData.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\OldCarrotProjectile.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\MorningGloryProjectile.cs" />
     <Compile Include="Assets\Scripts\Tutorial\TutorialContent.cs" />
-    <Compile Include="Assets\Scripts\StatusEffect\MonsoonSurgeEffect.cs" />
+    <Compile Include="Assets\Scripts\Skills\AloeTsunami.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\RejuvenatingBurgeonEffect.cs" />
     <Compile Include="Assets\Scripts\UI\PickaxeTool.cs" />
     <Compile Include="Assets\Scripts\Encyclopedia\EncyclopediaFill.cs" />
@@ -482,6 +483,7 @@
     <Compile Include="Assets\Scripts\Entities\Projectiles\WaterlilyProjectile.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\Termite.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\AquaticSniperEffect.cs" />
+    <Compile Include="Assets\Scripts\Entities\Projectiles\AloeWaterShot.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\Scorpion.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\DoTEffect\ToxicSporeEffect.cs" />
     <Compile Include="Assets\Scripts\UI\PlantSlotButton.cs" />
@@ -543,7 +545,6 @@
     <Compile Include="Assets\Scripts\UI\TallPanelLook.cs" />
     <Compile Include="Assets\Scripts\UI\StatusEffectPanel.cs" />
     <Compile Include="Assets\Scripts\Mulch\MulchItem.cs" />
-    <Compile Include="Assets\Scripts\StatusEffect\CoolingTouchEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\FloralGlowEffect.cs" />
     <Compile Include="Assets\Scripts\UI\PixelButton.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\BombardierBeetleData.cs" />
@@ -612,7 +613,6 @@
     <Compile Include="Assets\Scripts\AttackChargeAnimationRelay.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\SunGrantFertilizerData.cs" />
     <Compile Include="Assets\Scripts\Environment\ParticleLightResponse.cs" />
-    <Compile Include="Assets\Scripts\Entities\Projectiles\AloeVeraProjectile.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\IronbarkCounterShieldEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\FrostbittenEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\CaveSpider.cs" />
