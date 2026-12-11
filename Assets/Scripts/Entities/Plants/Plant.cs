@@ -1456,10 +1456,9 @@ public abstract class Plant : Entity, IAttackable
         temperature = Mathf.Clamp(temperature, temperatureMin, temperatureMax);
 
         // on or next to water on a Hot level a plant is Hydrated, +50% Heat Resistance (Tommy, 2026-12-10: in place of
-        // water holding it at 10). an aloe vera's puddle counts as water (2026-12-11)
+        // water holding it at 10). an aloe vera's puddle gives its own effect instead (AloeGellifiedEffect, 2026-12-11)
         bool hydrated = WeatherManager.instance != null && WeatherManager.instance.temperature == TemperatureType.Hot
-            && ((occupiedTile != null && (occupiedTile.tileType == TileType.Water || occupiedTile.isWaterAdjacent))
-                || AloePuddle.Covers(transform.position));
+            && occupiedTile != null && (occupiedTile.tileType == TileType.Water || occupiedTile.isWaterAdjacent);
         if (hydrated != HasEffect<HydratedEffect>())
         {
             if (hydrated) ApplyEffect(new HydratedEffect(this));

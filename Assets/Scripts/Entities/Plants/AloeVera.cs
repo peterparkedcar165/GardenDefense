@@ -4,9 +4,10 @@ using System.Collections.Generic;
 
 // the water gun aloe vera (Tommy, 2026-12-11, GD - Aloe Vera Water Gun Prompt). her attack is a volley of fast water
 // shots at one target (AloeWaterShot): damage on an insect, healing on a plant or friendly minion. her passive is the
-// puddles they leave (AloePuddle). her skill is the Hydrating Tsunami (AloeTsunami), aimed as a line. she keeps the
-// Lobber's targeting (no line of sight needed) and its timing: one volley each attack
-public class AloeVera : Lobber
+// puddles they leave (AloePuddle). her skill is the Hydrating Tsunami (AloeTsunami), aimed as a line. she is a Shooter
+// (Tommy, 2026-12-11): she needs a clear line to whatever she shoots, ally or insect, and her shots crash into what's in
+// the way. one attack is one volley
+public class AloeVera : Shooter
 {
     // a shot's healing, for the tooltips and the shots (fed by Restorative Mist through healAmountAdder)
     [Header("Aloe Vera")]
@@ -25,6 +26,8 @@ public class AloeVera : Lobber
     public override bool IsAutoCasting => autoCastEnabled;
 
     private Coroutine _volley;
+    // what FindTarget picked last, for the volley Shoot starts right after
+    private GameObject _aimedAt;
 
     private AloeVeraData AVData => data as AloeVeraData;
     private float DrizzleBarrierDuration => 16f * (1f + skillDurationMultiplier) + skillDurationAdder;
@@ -166,7 +169,15 @@ public class AloeVera : Lobber
         autoCastPosition = state.targetPosition;
     }
 
-    public override GameObject FindLobberTarget()
+    // whom she shoots, in this order, each in range and in sight: the injured plant with the lowest Health, the injured
+    // friendly minion with the lowest Health, an insect by her targeting mode, and on a Hot level the hottest plant
+    protected override GameObject FindTarget()
+    {
+        _aimedAt = PickTarget();
+        return _aimedAt;
+    }
+
+    private GameObject PickTarget()
     {
         // priority 1: an injured plant (lowest health wins)
         Plant bestPlant = null;
@@ -176,6 +187,7 @@ public class AloeVera : Lobber
             if (plant == this || plant == null || !plant.IsAlive) continue;
             if (plant.health >= plant.maxHealth) continue;
             if (Vector3.Distance(transform.position, plant.transform.position) > attackRange) continue;
+            if (!CanSee(plant.transform.position)) continue;
             if (plant.health < lowestPlantHealth) { lowestPlantHealth = plant.health; bestPlant = plant; }
         }
         if (bestPlant != null) return bestPlant.gameObject;
@@ -188,11 +200,12 @@ public class AloeVera : Lobber
             if (ally == null || !ally.IsAlive) continue;
             if (ally.health >= ally.maxHealth) continue;
             if (Vector3.Distance(transform.position, ally.transform.position) > attackRange) continue;
+            if (!CanSee(ally.transform.position)) continue;
             if (ally.health < lowestAllyHealth) { lowestAllyHealth = ally.health; bestAlly = ally; }
         }
         if (bestAlly != null) return bestAlly.gameObject;
 
-        GameObject enemyTarget = base.FindLobberTarget();
+        GameObject enemyTarget = base.FindTarget();
         if (enemyTarget != null) return enemyTarget;
 
         // last resort: nothing hurt to heal and nothing to attack - while it's Hot, proactively
@@ -205,6 +218,7 @@ public class AloeVera : Lobber
             {
                 if (plant == this || plant == null || !plant.IsAlive) continue;
                 if (Vector3.Distance(transform.position, plant.transform.position) > attackRange) continue;
+                if (!CanSee(plant.transform.position)) continue;
                 if (plant.temperature > highestTemp) { highestTemp = plant.temperature; hottest = plant; }
             }
             if (hottest != null) return hottest.gameObject;
@@ -213,15 +227,17 @@ public class AloeVera : Lobber
         return null;
     }
 
-    // one attack is one volley (the Lobber calls this once its cooldown is up, and plays the attack sound once)
-    protected override void Fire(GameObject target, Vector3 landingPos)
+    // one attack is one volley at what FindTarget just picked (the Shooter calls it once its cooldown is up, and plays the
+    // attack sound once)
+    protected override void Shoot(Vector3 target)
     {
         if (_volley != null) StopCoroutine(_volley);
-        _volley = StartCoroutine(Volley(target));
+        _volley = StartCoroutine(Volley(_aimedAt));
     }
 
-    // the volley's shots, a short beat apart, all at one target. if it dies before the volley is done, the rest go to
-    // whatever she would pick next. a fast enough Attack Speed squeezes the beat so a volley ends before the next
+    // the volley's shots, a short beat apart, all at one target. if it dies or goes out of sight before the volley is
+    // done, the rest go to whatever she would pick next. a fast enough Attack Speed squeezes the beat so a volley ends
+    // before the next
     private IEnumerator Volley(GameObject first)
     {
         int shots = ShotsPerVolley;
@@ -231,14 +247,14 @@ public class AloeVera : Lobber
         {
             if (i > 0) yield return WaitUnfrozen(interval);
             if (!IsAlive || IsStunned) break;
-            if (!Alive(target))
+            if (!Alive(target) || !Seen(target))
             {
-                GameObject next = FindLobberTarget();
+                GameObject next = PickTarget();
                 target = next != null ? next.GetComponent<Entity>() : null;
                 if (target == null) break;
             }
             FaceAttackTarget(target.gameObject);
-            Shoot(target);
+            ShootAt(target);
         }
         _volley = null;
     }
@@ -246,15 +262,19 @@ public class AloeVera : Lobber
     private static bool Alive(Entity e) =>
         e != null && (e is Plant p ? p.IsAlive : e is Insect i ? i.IsAlive : e.health > 0f);
 
+    // in her sight: an insect by the line to its body (a flyer's low part only), anything else by its spot on the ground
+    private bool Seen(Entity e) =>
+        e is Insect insect && insect.team != Team.Friendly ? InSight(insect) : CanSee(e.transform.position);
+
     private static bool Heals(Entity target) =>
         target is Plant || (target is Insect ins && ins.team == Team.Friendly);
 
-    private void Shoot(Entity target)
+    private void ShootAt(Entity target)
     {
         bool heal = Heals(target);
         float amount = heal ? healAmount : attackDamage;
         float missingShare = heal && IsPath2Maxed ? MissingHealthHeal : 0f;
-        AloeWaterShot.Fire(this, target, heal, amount, missingShare, transform.position + Vector3.up * 0.3f);
+        AloeWaterShot.Fire(this, target, heal, amount, missingShare);
     }
 
     public override void OnPath1Upgrade(int level)
@@ -413,7 +433,7 @@ public class AloeVera : Lobber
             ? $"<color=#4FC3F7><b>[({AVData?.puddleCoolingPerSecond ?? 1.5f:0.#}) + ({PuddleCoolingPerLevel:0.#}/Lvl.)]</b></color>"
             : $"<color=#4FC3F7><b>{PuddleCoolingPerSecond:0.#}</b></color>";
         return $"A shot that lands on a target without a puddle of hers makes one at its feet, <color=green><b>{PuddleStartRadius:0.#}</b></color> radius. Each further hit on that target grows it by <color=green><b>{PuddleGrowthPerHit:0.#}</b></color>, up to <color=green><b>{PuddleMaxRadius:0.#}</b></color>, and renews its <color=green><b>{PuddleDuration:0.#}s</b></color>. Puddles stay where they are made. She keeps up to <color=green><b>{MaxPuddles}</b></color> at once; a new one dries up the oldest.\n\n" +
-               $"Plants and friendly minions in a puddle heal {heal} Health a second, and plants cool by {cool} degrees a second, down to <color=green><b>10</b></color>. On Hot levels the plants in it are <color=#4FC3F7><b>Hydrated</b></color>.\n\n" +
+               $"Plants and friendly minions in a puddle heal {heal} Health a second, and plants cool by {cool} degrees a second, down to <color=green><b>10</b></color>. Plants in it are <color={AloeGellifiedEffect.TextColor}><b>Aloe Gellified</b></color>: <color=green><b>+{AloeGellifiedEffect.HeatResistanceBonus * 100f:F0}%</b></color> <color=#FF8000><b>Heat Resistance</b></color>.\n\n" +
                $"Walking insects in a puddle get the <color=#4FC3F7><b>Water</b></color> primer, without damage: as they step in, and again while inside whenever they carry no primer.";
     }
 

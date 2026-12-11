@@ -390,10 +390,6 @@ MonoBehaviour:
   path3Unlocked: 0
   mainRenderer: {fileID: 7028219029107938175}
   projectilePrefab: {fileID: 0}
-  baseAoERadius: 1.5
-  aoERadius: 0
-  minFlightDuration: 0.5
-  projectileHeight: 1.2
   healAmount: 0
 --- !u!1 &6784474226973136681
 GameObject:

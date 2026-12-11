@@ -15,7 +15,7 @@ MonoBehaviour:
   plantPrefab: {fileID: 6400457055945215967, guid: 25a089a02ba2ad942ad40b59a95b10a0, type: 3}
   icon: {fileID: 21300000, guid: be010596fb33f744097b2282949165ad, type: 3}
   potLift: 0.109375
-  attackStyle: 1
+  attackStyle: 0
   plantName: AloeVera
   displayName: Aloe Vera
   voicePitchSemitones: 6
@@ -87,7 +87,7 @@ MonoBehaviour:
   projectileHeight: 3
   basePassiveCooldown: 0
   basePassiveDuration: 0
-  baseSkillCooldown: 60
+  baseSkillCooldown: 0
   baseSkillDuration: 15
   channelDuration: 0
   baseSkillRadius: 2

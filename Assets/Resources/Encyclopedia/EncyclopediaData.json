@@ -1805,6 +1805,26 @@
    "more": 0
   },
   {
+   "id": "AloeGellified",
+   "name": "Aloe Gellified",
+   "color": "#7CD992",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Coated in aloe gel from standing in an Aloe Vera's puddle: raises <color=#FF8000><b>Heat Resistance</b></color>, so the heat warms the plant more slowly. It adds to <b>Hydrated</b>.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "AloeVera",
+     "name": "Aloe Vera",
+     "detail": "plants in her puddles, on any level: <color=#00FF00><b>+50%</b></color> <color=#FF8000><b>Heat Resistance</b></color>, for as long as they stand in one"
+    }
+   ],
+   "more": 0
+  },
+  {
    "id": "SaguaroArmor",
    "name": "Saguaro Armor",
    "color": "#A020F0",
@@ -3062,12 +3082,6 @@
      "id": "Hot",
      "name": "Hot",
      "detail": "a plant on or next to water: <color=#00FF00><b>+50%</b></color> <color=#FF8000><b>Heat Resistance</b></color>"
-    },
-    {
-     "kind": "plants",
-     "id": "AloeVera",
-     "name": "Aloe Vera",
-     "detail": "a plant in her puddles on a Hot level: <color=#00FF00><b>+50%</b></color> <color=#FF8000><b>Heat Resistance</b></color>"
     }
    ],
    "more": 0
@@ -5025,6 +5039,12 @@
      "kind": "effects",
      "id": "DrizzleBarrier",
      "name": "Drizzle Barrier",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "AloeGellified",
+     "name": "Aloe Gellified",
      "detail": ""
     },
     {

@@ -3,7 +3,10 @@ using UnityEngine;
 // one shot of the aloe vera's water gun (Tommy, 2026-12-11, GD - Aloe Vera Water Gun Prompt): flies straight and fast
 // at its target, no arc and no hover. on an insect it deals her shot damage, on a plant or friendly minion it heals.
 // either way it leaves or grows her puddle where the target stands (AloePuddle). a shot whose target dies flies on to
-// where it was and makes its puddle there. made in code, with a placeholder streak (AloeArt)
+// where it was and makes its puddle there. made in code, with a placeholder streak (AloeArt).
+// she is a Shooter (Tommy, 2026-12-11), so like every Shooter's projectile it crashes into the first blocker on its way
+// (LineOfSight.Blocked, from her ground) and is gone, no hit and no puddle, unless it has climbed past
+// Projectile.FliesOverHeight on its way up to a flyer. its root moves on the ground, its visual at the shot's height
 public class AloeWaterShot : MonoBehaviour
 {
     private static readonly DamageTag[] ShotTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget };
@@ -13,6 +16,9 @@ public class AloeWaterShot : MonoBehaviour
     private const float ScorchCutPerShot = 0.07f;
     // close enough to count as landed
     private const float LandDistance = 0.08f;
+    // the height it leaves her at, and a plant's body height it aims at
+    private const float MuzzleHeight = 0.3f;
+    private const float PlantBodyHeight = 0.25f;
 
     private AloeVera source;
     private AloeVeraData data;
@@ -23,18 +29,23 @@ public class AloeWaterShot : MonoBehaviour
     private DamageType damageType;
     private ElementalType elementalType;
     private float speed;
-    private Vector3 aim;
+    private bool fromHigh;
+    private bool stopsAtBlockers;
+    // where the target stands, and how high its body is above that, followed while it lives
     private Vector3 feet;
+    private float targetHeight;
+    private float height;
+    private Transform visual;
     private SpriteRenderer sr;
 
     // heal: heals the target by amount (plus missingHealthShare of its missing health), else damages it by amount
-    public static void Fire(AloeVera source, Entity target, bool heal, float amount, float missingHealthShare, Vector3 from)
+    public static void Fire(AloeVera source, Entity target, bool heal, float amount, float missingHealthShare)
     {
         if (source == null || target == null) return;
         GameObject go = new GameObject("AloeWaterShot");
         int ignore = LayerMask.NameToLayer("Ignore Raycast");
         if (ignore >= 0) go.layer = ignore;
-        go.transform.position = from;
+        go.transform.position = source.transform.position;
         AloeWaterShot shot = go.AddComponent<AloeWaterShot>();
         shot.source = source;
         shot.data = source.data as AloeVeraData;
@@ -45,41 +56,71 @@ public class AloeWaterShot : MonoBehaviour
         shot.damageType = source.damageType;
         shot.elementalType = source.elementalType;
         shot.speed = Mathf.Max(1f, source.projectileSpeed);
-        shot.sr = AloeArt.AddRenderer(go, AloeArt.Streak, source, AloeArt.ShotLayer, AloeArt.ShotOrder);
+        shot.fromHigh = source.OnHighground;
+        shot.stopsAtBlockers = source.NeedsLineOfSight;
+        shot.height = MuzzleHeight;
+
+        GameObject vis = new GameObject("Visual");
+        vis.transform.SetParent(go.transform, false);
+        vis.transform.localPosition = new Vector3(0f, MuzzleHeight, 0f);
+        shot.visual = vis.transform;
+        shot.sr = AloeArt.AddRenderer(vis, AloeArt.Streak, source, AloeArt.ShotLayer, AloeArt.ShotOrder);
         shot.Track();
-        shot.Face(shot.aim - from);
+        shot.Face(shot.feet - go.transform.position, shot.targetHeight - shot.height);
     }
 
     private static bool Alive(Entity e) =>
         e != null && (e is Plant p ? p.IsAlive : e is Insect i ? i.IsAlive : e.health > 0f);
 
-    // where it flies (the body) and where its puddle goes (the feet), followed while the target lives
     private void Track()
     {
         if (!Alive(target)) return;
         feet = target.transform.position;
-        aim = target is Insect insect ? insect.GetAimPoint() : feet + Vector3.up * 0.25f;
+        targetHeight = target is Insect insect ? insect.GetAimPoint().y - feet.y : PlantBodyHeight;
     }
 
-    private void Face(Vector3 dir)
+    // the streak points the way it is seen to move: along the ground, tilted up or down by its climb
+    private void Face(Vector3 ground, float climb)
     {
-        if (dir.sqrMagnitude < 0.0001f) return;
-        transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg);
+        Vector2 seen = new Vector2(ground.x, ground.y + climb);
+        if (seen.sqrMagnitude < 0.0001f) return;
+        visual.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(seen.y, seen.x) * Mathf.Rad2Deg);
     }
 
     private void Update()
     {
         Track();
-        Vector3 to = aim - transform.position;
+        Vector3 toGround = feet - transform.position;
+        toGround.z = 0f;
+        float groundDist = toGround.magnitude;
+        float heightGap = targetHeight - height;
+        float remaining = Mathf.Sqrt(groundDist * groundDist + heightGap * heightGap);
         float step = speed * Time.deltaTime;
-        if (to.magnitude <= Mathf.Max(LandDistance, step))
+        if (remaining <= Mathf.Max(LandDistance, step))
         {
-            transform.position = aim;
+            transform.position = new Vector3(feet.x, feet.y, transform.position.z);
+            height = targetHeight;
+            visual.localPosition = new Vector3(0f, height, 0f);
             Land();
             return;
         }
-        transform.position += to.normalized * step;
-        Face(to);
+
+        // the speed split between the ground and the climb, so both finish together (as Projectile.Move)
+        Vector3 stepFrom = transform.position;
+        Vector3 groundStep = toGround / remaining * step;
+        float climb = heightGap / remaining * step;
+        transform.position += groundStep;
+        height += climb;
+        visual.localPosition = new Vector3(0f, height, 0f);
+        Face(groundStep, climb);
+
+        if (stopsAtBlockers && height <= Projectile.FliesOverHeight
+            && LineOfSight.Blocked(stepFrom, transform.position, fromHigh, out Vector2 blockedAt))
+        {
+            transform.position = new Vector3(blockedAt.x, blockedAt.y, transform.position.z);
+            Splash();
+            Destroy(gameObject);
+        }
     }
 
     private void Land()
@@ -102,8 +143,11 @@ public class AloeWaterShot : MonoBehaviour
         }
 
         if (sourceAlive) AloePuddle.ShotLanded(source, target, feet);
-        AloeSplash.Play(transform.position, data != null ? data.shotSplashRadius : 0.35f, data, sr,
-            data != null ? data.shotSplashDroplets : 4);
+        Splash();
         Destroy(gameObject);
     }
+
+    private void Splash() =>
+        AloeSplash.Play(visual.position, data != null ? data.shotSplashRadius : 0.35f, data, sr,
+            data != null ? data.shotSplashDroplets : 4);
 }
