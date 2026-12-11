@@ -305,6 +305,8 @@ public class AloeVera : Shooter
         BeginWaveTargeting(OnTargetConfirmed);
     }
 
+    protected override bool PlaysSkillSoundOnCast => true;
+
     // aimed as a line from her, as wide and long as the wave (like the Saguaro's slam line)
     private void BeginWaveTargeting(System.Action<Vector3> onConfirm)
     {
@@ -326,6 +328,8 @@ public class AloeVera : Shooter
         Vector2 dir = toward - transform.position;
         if (dir.sqrMagnitude < 0.0001f) dir = Vector2.right;
         skillCooldownTimer = skillCooldown;
+        // her skill sound as the wave goes out, from the button and from auto cast alike (Tommy: waveMovingWater)
+        if (data != null) SfxPlayer.Play(data.skillSound, transform.position);
         AloeTsunami.Cast(this, dir.normalized);
     }
 

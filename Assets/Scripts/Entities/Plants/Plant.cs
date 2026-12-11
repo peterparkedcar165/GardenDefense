@@ -1528,9 +1528,13 @@ public abstract class Plant : Entity, IAttackable
 
     public void TriggerSkill()
     {
-        if (data != null) SfxPlayer.Play(data.skillSound, transform.position);
+        if (data != null && !PlaysSkillSoundOnCast) SfxPlayer.Play(data.skillSound, transform.position);
         ActivateSkill();
     }
+
+    // a plant whose skill is aimed first plays its skill sound itself when the skill goes off (Tommy, 2026-12-11: the
+    // aloe vera's wave), not when the button is pressed and the aim begins
+    protected virtual bool PlaysSkillSoundOnCast => false;
 
     private void RecomputeEffectivePathLevels()
     {

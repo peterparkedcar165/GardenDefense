@@ -268,6 +268,9 @@ public class Saguaro : Aura
 
     public override string GetPath3Name() => "Home Run";
 
+    // his skill sound plays at the slam (HomeRunRoutine), not when the aim begins
+    protected override bool PlaysSkillSoundOnCast => true;
+
     // home run (Tommy, 2026-12-11): he aims a half circle of his attack range, the skill's whole area, with an arrow down its
     // middle the way the insects are batted (SkillTargetingManager.BeginHalfCircleTargeting). it was a line until then.
     // the arrow reaches as far as any insect can be batted (Tommy): from the half circle's edge, the knockback's full length

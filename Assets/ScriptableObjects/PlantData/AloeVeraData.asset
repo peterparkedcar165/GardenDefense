@@ -105,7 +105,12 @@ MonoBehaviour:
       maxPitch: 1.05
       alwaysPlay: 0
   skillSound:
-    clips: []
+    clips:
+    - clip: {fileID: 8300000, guid: a1c499a1271b4962ba297ebdae1f0f8a, type: 3}
+      volume: 0.2
+      minPitch: 0.9
+      maxPitch: 1.1
+      alwaysPlay: 0
   shotsPerVolley: 5
   shotInterval: 0.08
   shotAttackDamageShare: 0.2
