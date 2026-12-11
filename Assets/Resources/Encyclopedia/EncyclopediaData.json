@@ -1814,13 +1814,13 @@
     "Buff",
     "Regenerative"
    ],
-   "desc": "Coated in aloe gel from an Aloe Vera's puddle: heals over time, and cools a plant down to <color=#00FF00><b>10</b></color> degrees (never warming a cold one). Only her puddles give it, again and again while the plant stands in one, so it ends a moment after it steps out or the puddle dries up.",
+   "desc": "Coated in aloe gel from an Aloe Vera's puddle: heals over time, and cools a plant down to <color=#00FF00><b>10</b></color> degrees (never warming a cold one). Only her puddles give it, again and again while the plant stands in one, so it ends a moment after it steps out or the puddle dries up. Each Aloe Vera gives one: several of her puddles count once, another Aloe Vera's puddles add their own.",
    "sources": [
     {
      "kind": "plants",
      "id": "AloeVera",
      "name": "Aloe Vera",
-     "detail": "plants and friendly minions in her puddles, given every <color=#00FF00><b>0.1s</b></color> for <color=#00FF00><b>0.15s</b></color>: <color=#00FF00><b>2%</b></color> of her Max Health a second as healing, and plants cool <color=#00FF00><b>1.5</b></color> degrees a second (<color=#00FF00><b>+0.3</b></color> per Passive level), down to <color=#00FF00><b>10</b></color>"
+     "detail": "plants and friendly minions in her puddles, given every <color=#00FF00><b>0.1s</b></color> for <color=#00FF00><b>0.15s</b></color>, once however many of her puddles they stand in: <color=#00FF00><b>2%</b></color> of her Max Health a second as healing, and plants cool <color=#00FF00><b>1.5</b></color> degrees a second (<color=#00FF00><b>+0.3</b></color> per Passive level), down to <color=#00FF00><b>10</b></color>"
     }
    ],
    "more": 0
@@ -3451,7 +3451,7 @@
      "kind": "plants",
      "id": "AloeVera",
      "name": "Aloe Vera",
-     "detail": "her Water hits, and walking insects in her puddles, without damage"
+     "detail": "her Water hits, and insects on the ground in her puddles (a Grounded flyer once it lands), without damage"
     }
    ],
    "more": 3

@@ -6,9 +6,11 @@ using System.Collections.Generic;
 // where it was made, so a target that walked out of it starts a new one, and she keeps only so many at once (the oldest
 // dries up). the Hydrating Tsunami leaves one under each plant it heals, outside that count.
 // plants and friendly minions in a puddle are Aloe Gellified (AloeGellifiedEffect, Tommy: her own effect, it heals them and
-// cools the plants): given every 0.1 s to everything in one, lasting 0.15 s. the puddle itself heals and cools nothing;
-// walking insects in one get the Water primer, with no damage: as they step in, and again while inside whenever they carry
-// no primer. a spot covered by several puddles counts once, by the best of them
+// cools the plants): given every 0.1 s to everything in one, lasting 0.15 s. the puddle itself heals and cools nothing.
+// each aloe vera's puddles give it once (Tommy, 2026-12-11): a target in several of hers gets one, by the best of them,
+// and another aloe vera's puddles give their own on top (the effect is source stackable);
+// insects on the ground in one get the Water primer, with no damage: as they step in, and again while inside whenever they
+// carry no primer. a flyer never touches it; a Grounded one does once it has landed (Grounded clears isFlying)
 public class AloePuddle : MonoBehaviour
 {
     public static readonly List<AloePuddle> all = new List<AloePuddle>();
@@ -228,7 +230,7 @@ public class AloePuddle : MonoBehaviour
             AloePuddle best = Best(at);
             if (best == null) continue;
 
-            if (gelNow) Gellify(plant, best);
+            if (gelNow) GellifyAll(plant);
 
             // Cleansing Tide (Plant Growth): debuffs deplete faster in her puddles. this is on top of the normal countdown
             float rate = DepletionAt(at);
@@ -251,8 +253,7 @@ public class AloePuddle : MonoBehaviour
             foreach (Insect ally in _insects)
             {
                 if (ally == null || !ally.IsAlive) continue;
-                AloePuddle best = Best(ally.transform.position);
-                if (best != null) Gellify(ally, best);
+                GellifyAll(ally);
             }
         }
 
@@ -276,13 +277,38 @@ public class AloePuddle : MonoBehaviour
         _nowInside = swap;
     }
 
-    // Aloe Gellified from the best puddle it stands in: renewed if it has it, else given
-    private static void Gellify(Entity target, AloePuddle best)
+    // Aloe Gellified from each aloe vera whose puddle it stands in, once per aloe vera (by her best puddle there):
+    // renewed if it has hers, else given. puddles left by an aloe vera that is gone count as one more giver
+    private static readonly Dictionary<AloeVera, AloePuddle> _bestByOwner = new Dictionary<AloeVera, AloePuddle>();
+    private static AloePuddle _bestOrphan;
+    private static void GellifyAll(Entity target)
     {
-        Entity by = best.owner != null ? best.owner : null;
-        AloeGellifiedEffect gel = target.GetEffect<AloeGellifiedEffect>();
-        if (gel != null) gel.Renew(by, best.healPerSecond, best.coolingPerSecond);
-        else target.ApplyEffect(new AloeGellifiedEffect(target, by, best.healPerSecond, best.coolingPerSecond));
+        _bestByOwner.Clear();
+        _bestOrphan = null;
+        Vector3 at = target.transform.position;
+        for (int i = 0; i < all.Count; i++)
+        {
+            AloePuddle p = all[i];
+            if (p == null || p.Drying) continue;
+            if (Vector2.Distance(p.transform.position, at) > p.radius) continue;
+            if (p.owner == null)
+            {
+                if (_bestOrphan == null || p.healPerSecond > _bestOrphan.healPerSecond) _bestOrphan = p;
+                continue;
+            }
+            if (!_bestByOwner.TryGetValue(p.owner, out AloePuddle had) || p.healPerSecond > had.healPerSecond)
+                _bestByOwner[p.owner] = p;
+        }
+        foreach (KeyValuePair<AloeVera, AloePuddle> pair in _bestByOwner) Gellify(target, pair.Key, pair.Value);
+        if (_bestOrphan != null) Gellify(target, null, _bestOrphan);
+        _bestByOwner.Clear();
+    }
+
+    private static void Gellify(Entity target, Entity by, AloePuddle puddle)
+    {
+        AloeGellifiedEffect gel = target.GetEffect<AloeGellifiedEffect>(by);
+        if (gel != null) gel.Renew(puddle.healPerSecond, puddle.coolingPerSecond);
+        else target.ApplyEffect(new AloeGellifiedEffect(target, by, puddle.healPerSecond, puddle.coolingPerSecond));
     }
 
     private static bool CarriesPrimer(Insect insect)

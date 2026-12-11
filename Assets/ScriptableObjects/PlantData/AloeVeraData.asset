@@ -29,7 +29,7 @@ MonoBehaviour:
   skillTree: {fileID: 11400000, guid: 6d3e213aad0d4c48b25c53dcc865825a, type: 2}
   fertilizerPossibleStats: 18000000
   baseMaxHealth: 200
-  baseAttackDamage: 6
+  baseAttackDamage: 20
   baseMagicPower: 0
   baseAttackSpeed: 0.4
   baseAttackRange: 4
@@ -103,15 +103,16 @@ MonoBehaviour:
     clips: []
   shotsPerVolley: 5
   shotInterval: 0.08
+  shotAttackDamageShare: 0.2
   baseShotHeal: 5
   shotHealMagicPowerScaling: 0.044
-  shotDamageMaxHealthScaling: 0.01
-  shotHealMaxHealthScaling: 0.01
+  shotDamageMaxHealthScaling: 0.02
+  shotHealMaxHealthScaling: 0.02
   tsunamiDamageMaxHealthScaling: 0.1
   tsunamiHealMaxHealthScaling: 0.1
   puddleStartRadius: 0.5
   puddleGrowthPerHit: 0.2
-  puddleMaxRadius: 1.5
+  puddleMaxRadius: 1
   puddleDuration: 4
   maxPuddles: 4
   puddleHealMaxHealthPerSecond: 0.02
@@ -123,20 +124,18 @@ MonoBehaviour:
   baseTsunamiHeal: 40
   tsunamiKnockback: 1.5
   tsunamiPuddleRadius: 1
-  tsunamiPuddleDuration: 6
+  tsunamiPuddleDuration: 4
   drizzleBarrierCap: 120
   pressureNozzleShots: 1
   lingeringPuddlesExtraDuration: 2
-  lingeringPuddlesMaxRadius: 2
+  lingeringPuddlesMaxRadius: 1.5
   rogueWaveExtraWidth: 1
   rogueWaveLengthMultiplier: 1.5
   cleansingTideDepletionRate: 2
-  path1AttackSpeedPerLevel: 0.02
+  path1ShotHealPerLevel: 1
   path1AttackRangePerLevel: 0.2
   path1MaxHealthPerLevel: 20
-  path1ShotDamagePerLevel: 1
-  path1MaxShotsPerVolley: 7
-  path2ShotHealPerLevel: 1
+  path1MaxShotsPerVolley: 8
   path2PuddleCoolingPerLevel: 0.3
   path2PuddleMaxRadiusPerLevel: 0.1
   path2MissingHealthHeal: 0.03

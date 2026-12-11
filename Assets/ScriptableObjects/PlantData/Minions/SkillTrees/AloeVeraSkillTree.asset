@@ -68,7 +68,7 @@ MonoBehaviour:
       bonusIn: 1
     - id: node5b_coolingtouch
       nodeName: Lingering Puddles
-      description: Her puddles last <color=green><b>2s</b></color> longer, and her shots grow them up to <color=green><b>2</b></color> radius.
+      description: Her puddles last <color=green><b>2s</b></color> longer, and her shots grow them up to <color=green><b>3</b></color> tiles across.
       maxRank: 1
       costPerRank: 2
       effects: []

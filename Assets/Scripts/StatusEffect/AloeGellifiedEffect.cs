@@ -4,7 +4,8 @@ using UnityEngine;
 // and cools, no Heat Resistance). only her puddles give it (AloePuddle): every 0.1 s to everything in one, lasting
 // 0.15 s, so it ends just after the target steps out or the puddle dries up. while it lasts it heals her puddle healing a
 // second (Regenerative, in 0.5 s ticks on the shared over time timing) and cools a plant her puddle cooling a second,
-// down to 10 (never warming a cold one). a renewal keeps the one instance, its tick and its place, with the newest numbers
+// down to 10 (never warming a cold one). a renewal keeps the one instance, its tick and its place, with the newest numbers.
+// source stackable (Tommy, 2026-12-11): one from each aloe vera, so several of hers count once but two aloe veras add up
 public class AloeGellifiedEffect : StatusEffect
 {
     public const float Lasts = 0.15f;
@@ -28,15 +29,15 @@ public class AloeGellifiedEffect : StatusEffect
         elementalType = ElementalType.Water;
         durationIsFinal = true;
         tags = RegenTags;
+        sourceStackable = true;
         _healPerSecond = healPerSecond;
         _coolingPerSecond = coolingPerSecond;
     }
 
-    // the puddle gives it again: another 0.15 s, from whichever puddle covers the target best now
-    public void Renew(Entity by, float healPerSecond, float coolingPerSecond)
+    // her puddle gives it again: another 0.15 s, with the numbers of her puddle that covers the target best now
+    public void Renew(float healPerSecond, float coolingPerSecond)
     {
         duration = Lasts;
-        source = by;
         _healPerSecond = healPerSecond;
         _coolingPerSecond = coolingPerSecond;
     }

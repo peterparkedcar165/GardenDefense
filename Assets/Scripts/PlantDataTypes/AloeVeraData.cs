@@ -1,8 +1,8 @@
 using UnityEngine;
 
 // the water gun aloe vera (Tommy, 2026-12-11, GD - Aloe Vera Water Gun Prompt): volleys of fast water shots that hurt
-// insects or heal plants, puddles where they land, and the Hydrating Tsunami. her shot damage is the plant's
-// baseAttackDamage and her shot speed its baseProjectileSpeed, so buffs to those reach the shots
+// insects or heal plants, puddles where they land, and the Hydrating Tsunami. a shot deals a share of her Attack Damage
+// (baseAttackDamage) plus a share of her Max Health, and flies at her Projectile Speed, so buffs to those reach the shots
 [CreateAssetMenu(fileName = "AloeVeraData", menuName = "Scriptable Objects/PlantData/AloeVera")]
 public class AloeVeraData : PlantData
 {
@@ -11,6 +11,8 @@ public class AloeVeraData : PlantData
     public int shotsPerVolley = 5;
     [Tooltip("seconds between a volley's shots")]
     public float shotInterval = 0.08f;
+    [Tooltip("share of her Attack Damage a shot deals (Tommy, 2026-12-11: 20%)")]
+    public float shotAttackDamageShare = 0.2f;
     [Tooltip("healing a shot gives a plant or friendly minion")]
     public float baseShotHeal = 5f;
     [Tooltip("share of her Magic Power each shot heals on top")]
@@ -18,17 +20,17 @@ public class AloeVeraData : PlantData
 
     // flat share of her own current Max Health added to each output, on top of its other sources
     [Header("Max Health Scaling")]
-    public float shotDamageMaxHealthScaling = 0.01f;
-    public float shotHealMaxHealthScaling = 0.01f;
+    public float shotDamageMaxHealthScaling = 0.02f;
+    public float shotHealMaxHealthScaling = 0.02f;
     public float tsunamiDamageMaxHealthScaling = 0.10f;
     public float tsunamiHealMaxHealthScaling = 0.10f;
 
     [Header("Puddles")]
-    [Tooltip("a new puddle's radius in tiles")]
+    [Tooltip("a new puddle's radius in tiles (half of how far across it is)")]
     public float puddleStartRadius = 0.5f;
     [Tooltip("added to its radius by every further hit on the same target")]
     public float puddleGrowthPerHit = 0.2f;
-    public float puddleMaxRadius = 1.5f;
+    public float puddleMaxRadius = 1f;
     [Tooltip("seconds a puddle lasts, renewed by every hit that grows it")]
     public float puddleDuration = 4f;
     [Tooltip("her shot puddles at once; a new one dries up the oldest")]
@@ -49,7 +51,7 @@ public class AloeVeraData : PlantData
     public float tsunamiKnockback = 1.5f;
     [Tooltip("the puddle it leaves under each plant: radius and seconds (these don't count toward maxPuddles)")]
     public float tsunamiPuddleRadius = 1f;
-    public float tsunamiPuddleDuration = 6f;
+    public float tsunamiPuddleDuration = 4f;
     [Tooltip("max Skill level: overhealing becomes a shield up to this much")]
     public float drizzleBarrierCap = 120f;
 
@@ -58,23 +60,22 @@ public class AloeVeraData : PlantData
     public int pressureNozzleShots = 1;
     [Tooltip("Lingering Puddles: extra seconds and the bigger max radius")]
     public float lingeringPuddlesExtraDuration = 2f;
-    public float lingeringPuddlesMaxRadius = 2f;
+    public float lingeringPuddlesMaxRadius = 1.5f;
     [Tooltip("Rogue Wave: extra width in tiles and length multiplier")]
     public float rogueWaveExtraWidth = 1f;
     public float rogueWaveLengthMultiplier = 1.5f;
     [Tooltip("Cleansing Tide: how fast debuffs deplete on plants in her puddles (2 is twice as fast)")]
     public float cleansingTideDepletionRate = 2f;
 
+    // the Attack path raises her healing, range and Max Health (Tommy, 2026-12-11)
     [Header("Path 1 Scaling")]
-    public float path1AttackSpeedPerLevel = 0.02f;
+    public float path1ShotHealPerLevel = 1f;
     public float path1AttackRangePerLevel = 0.2f;
     public float path1MaxHealthPerLevel = 20f;
-    public float path1ShotDamagePerLevel = 1f;
     [Tooltip("max Attack level: shots a volley")]
-    public int path1MaxShotsPerVolley = 7;
+    public int path1MaxShotsPerVolley = 8;
 
     [Header("Path 2 Scaling")]
-    public float path2ShotHealPerLevel = 1f;
     public float path2PuddleCoolingPerLevel = 0.3f;
     public float path2PuddleMaxRadiusPerLevel = 0.1f;
     [Tooltip("max Passive level: share of the target's missing health each shot's heal also restores")]
