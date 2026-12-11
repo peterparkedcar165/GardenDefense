@@ -168,10 +168,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -188,12 +188,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_1
       rect:
         serializedVersion: 2
-        x: 128
+        x: 64
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -210,12 +210,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_2
       rect:
         serializedVersion: 2
-        x: 256
+        x: 128
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -232,12 +232,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_3
       rect:
         serializedVersion: 2
-        x: 384
+        x: 192
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -254,12 +254,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_4
       rect:
         serializedVersion: 2
-        x: 512
+        x: 256
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -276,12 +276,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_5
       rect:
         serializedVersion: 2
-        x: 640
+        x: 320
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -298,12 +298,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_6
       rect:
         serializedVersion: 2
-        x: 768
+        x: 384
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -320,12 +320,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_7
       rect:
         serializedVersion: 2
-        x: 896
+        x: 448
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -342,12 +342,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_8
       rect:
         serializedVersion: 2
-        x: 1024
+        x: 512
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -364,12 +364,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_9
       rect:
         serializedVersion: 2
-        x: 1152
+        x: 576
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -386,12 +386,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_10
       rect:
         serializedVersion: 2
-        x: 1280
+        x: 640
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -408,12 +408,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_11
       rect:
         serializedVersion: 2
-        x: 1408
+        x: 704
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -430,12 +430,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_12
       rect:
         serializedVersion: 2
-        x: 1536
+        x: 768
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -452,12 +452,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_13
       rect:
         serializedVersion: 2
-        x: 1664
+        x: 832
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -474,12 +474,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_14
       rect:
         serializedVersion: 2
-        x: 1792
+        x: 896
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -496,12 +496,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_15
       rect:
         serializedVersion: 2
-        x: 1920
+        x: 960
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -518,12 +518,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_16
       rect:
         serializedVersion: 2
-        x: 2048
+        x: 1024
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -540,12 +540,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_17
       rect:
         serializedVersion: 2
-        x: 2176
+        x: 1088
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -562,12 +562,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_18
       rect:
         serializedVersion: 2
-        x: 2304
+        x: 1152
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -584,12 +584,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_19
       rect:
         serializedVersion: 2
-        x: 2432
+        x: 1216
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -606,12 +606,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_20
       rect:
         serializedVersion: 2
-        x: 2560
+        x: 1280
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -628,12 +628,12 @@ TextureImporter:
       name: waterlily_skill_cast_22f_21
       rect:
         serializedVersion: 2
-        x: 2688
+        x: 1344
         y: 0
-        width: 128
-        height: 128
-      alignment: 9
-      pivot: {x: 0.5, y: 0.4375}
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData:
       outline: []
@@ -660,7 +660,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":22.0,"y":1.0},"gridSpriteSize":{"x":128.0,"y":128.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.4375},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":22.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":1,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       waterlily_skill_cast_22f_0: 1962007836377352060
       waterlily_skill_cast_22f_1: -5620022600588707225

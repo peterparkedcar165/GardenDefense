@@ -21,19 +21,20 @@ public class WaterlilyData : PlantData
     [Tooltip("when the bubble's target dies or is lost, it keeps coming down onto the target's last spot and ends no higher than this above the ground, so it still hits grounded insects. most grounded insects aim at about 0.4")]
     public float projectileGroundAimHeight = 0.4f;
 
-    // her look (Tommy, 2026-12-11, gd_waterlily_pack): 128 px frames, her body's middle on pixel (64, 72 from the top)
+    // her look (Tommy, 2026-12-11, gd_waterlily_pack): 64 px frames like every plant (Tommy: "base 64x64"), the middle of
+    // the pack's 128 px frames, centred on her body; the pixels below are in the pack's 128 px frame, as its README gives them
     [Header("Look")]
     [Tooltip("seconds a frame of her animations and of her bubble's (Tommy's 6_Lily.gif: 0.1)")]
     public float animationFrameTime = 0.1f;
     public int attackClipFrames = 10;
     [Tooltip("the attack frame, counted from 0, her bubble appears at her mouth on; it shows its appear frames, one an attack frame, then flies")]
     public int attackBubbleFrame = 4;
-    [Tooltip("her mouth in her 128 px frame, from the top left (the pack's README)")]
+    [Tooltip("her mouth in the pack's 128 px frame, from the top left (its README)")]
     public Vector2 mouthPixel = new Vector2(40, 73);
     public int skillClipFrames = 22;
     [Tooltip("the skill frame, counted from 0, the Bubble Prison sets off on, from the bubble formed over her head")]
     public int skillReleaseFrame = 17;
-    [Tooltip("the middle of that bubble in her 128 px frame, from the top left")]
+    [Tooltip("the middle of that bubble in the pack's 128 px frame, from the top left")]
     public Vector2 skillBubblePixel = new Vector2(64, 32);
     [Tooltip("her bubble: appearing at her mouth (the first frame empty), flying (looping), popping")]
     public Sprite[] bubbleAppearFrames;

@@ -243,8 +243,8 @@ public class Waterlily : Shooter
         });
     }
 
-    // a pixel of her 128 px frame (from the top left) in the world, as her body shows it now (mirrored when she faces
-    // right): her frames pivot on her body's middle, pixel (64, 72 from the top)
+    // a pixel of the pack's 128 px frame (from the top left) in the world, as her body shows it now (mirrored when she
+    // faces right): her 64 px frames are its middle, centred on her body's middle, pack pixel (64, 72 from the top)
     private Vector3 ArtPoint(Vector2 pixel)
     {
         SpriteRenderer body = MainRenderer;
