@@ -268,12 +268,14 @@ public class Saguaro : Aura
 
     public override string GetPath3Name() => "Home Run";
 
-    // home run (Tommy, 2026-12-11): he aims a half circle of his attack range, the skill's whole area, with a line down its
-    // middle the way the insects are batted (SkillTargetingManager.BeginHalfCircleTargeting). it was a line until then
+    // home run (Tommy, 2026-12-11): he aims a half circle of his attack range, the skill's whole area, with an arrow down its
+    // middle the way the insects are batted (SkillTargetingManager.BeginHalfCircleTargeting). it was a line until then.
+    // the arrow reaches as far as any insect can be batted (Tommy): from the half circle's edge, the knockback's full length
     public override void ActivateSkill()
     {
         if (!SkillReady || HomeRunning) return;
-        SkillTargetingManager.instance.BeginHalfCircleTargeting(transform.position, attackRange, OnHomeRunAimed);
+        SkillTargetingManager.instance.BeginHalfCircleTargeting(transform.position, attackRange, OnHomeRunAimed,
+            attackRange + KnockbackTiles * Tile.CellSize);
     }
 
     private void OnHomeRunAimed(Vector3 position)

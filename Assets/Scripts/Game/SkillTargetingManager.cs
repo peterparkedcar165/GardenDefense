@@ -53,7 +53,8 @@ public class SkillTargetingManager : MonoBehaviour
     }
 
     // half circle mode (Tommy, 2026-12-11, the saguaro's home run): the half of a circle round clampCenter that faces the
-    // aim, the skill's whole area, with a line and an arrowhead down its middle, the way the skill knocks insects
+    // aim, the skill's whole area, with a line and an arrowhead down its middle, the way the skill knocks insects, out to
+    // the farthest any of them can be knocked
     private bool halfCircleMode;
     private static Sprite _halfCircleSprite;
     private const int HalfCircleTexels = 64;
@@ -85,7 +86,7 @@ public class SkillTargetingManager : MonoBehaviour
         }
     }
 
-    private GameObject CreateHalfCircleIndicator(float radius)
+    private GameObject CreateHalfCircleIndicator(float radius, float arrowLength)
     {
         GameObject root = new GameObject("SkillHalfCircleIndicator");
         GameObject area = new GameObject("Area");
@@ -96,9 +97,9 @@ public class SkillTargetingManager : MonoBehaviour
         sr.color = new Color(1f, 1f, 1f, 0.5f);
         sr.sortingLayerName = "Indicators";
 
-        // the knock direction: a line from the middle out to the edge, and an arrowhead on it
+        // the knock direction: a line from the middle out as far as the knock reaches, and an arrowhead on its tip
         const float width = 0.08f, head = 0.35f;
-        float tip = radius * 0.92f;
+        float tip = arrowLength;
         AddIndicatorLine(root.transform, Vector3.zero, 0f, tip, width);
         AddIndicatorLine(root.transform, new Vector3(tip, 0f, 0f), 150f, head, width);
         AddIndicatorLine(root.transform, new Vector3(tip, 0f, 0f), -150f, head, width);
@@ -119,14 +120,14 @@ public class SkillTargetingManager : MonoBehaviour
         sr.sortingOrder = 1;
     }
 
-    // aims a half circle of this radius round center (the aim stays within it); confirm hands over the aim point, whose
-    // direction from center is the way the half circle faces
-    public void BeginHalfCircleTargeting(Vector3 center, float radius, Action<Vector3> onConfirm)
+    // aims a half circle of this radius round center (the aim stays within it), its arrow arrowLength long from center
+    // (the radius when not given); confirm hands over the aim point, whose direction from center is the way it faces
+    public void BeginHalfCircleTargeting(Vector3 center, float radius, Action<Vector3> onConfirm, float arrowLength = -1f)
     {
         BeginTargeting(radius, onConfirm, center, radius);
         if (indicatorInstance != null) Destroy(indicatorInstance);
         halfCircleMode = true;
-        indicatorInstance = CreateHalfCircleIndicator(radius);
+        indicatorInstance = CreateHalfCircleIndicator(radius, arrowLength > 0f ? arrowLength : radius);
         indicatorInstance.transform.position = center;
     }
 

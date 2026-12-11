@@ -1592,7 +1592,8 @@ public abstract class Insect : Entity, IAttackable
 
     // the knock that comes with a killing hit still plays (Tommy, 2026-12-11: "for visual satisfaction"): a knock up
     // still launches the body (gravity runs on while dying), a knock back still slides it (here, as Move() would, stopped
-    // by obstacles unless it flies), a home run still carries it to its tile. it fades once it is down and still
+    // by obstacles unless it flies), a home run still carries it toward its tile. it moves only while it fades: the
+    // fade keeps its own 0.4 s, it doesn't wait for the knock to finish (Tommy)
     private void CorpseDrift()
     {
         if (windVelocity.sqrMagnitude > 0.001f)
@@ -1612,15 +1613,6 @@ public abstract class Insect : Entity, IAttackable
             windMomentum = Vector2.zero;
         windMomentum = Vector2.Lerp(windMomentum, Vector2.zero, 5f * Time.deltaTime);
     }
-
-    // still flying from a knock: in the air under gravity, sliding, or carried by a home run
-    private bool CorpseMoving =>
-        (affectedByGravity && visual != null && (verticalVelocity < 0f || !isOnGround))
-        || windMomentum.sqrMagnitude > 0.001f || windVelocity.sqrMagnitude > 0.001f
-        || HasEffect<HomeRunFlightEffect>();
-
-    // the longest a body waits for its knock to finish before it fades anyway
-    private const float CorpseFlightCap = 3f;
 
     // the wave this insect spawned in, and whether MulchManager still counts it there (for the
     // mulch guaranteed when a wave's last insect dies or leaks)
@@ -1703,12 +1695,6 @@ public abstract class Insect : Entity, IAttackable
 
     private IEnumerator DeathFade()
     {
-        // the knock of the killing hit lands right after Kill (the hit's knock comes after its damage), so look a frame
-        // later, then let the body fly until it is down and still
-        yield return null;
-        for (float waited = 0f; waited < CorpseFlightCap && CorpseMoving; waited += Time.deltaTime)
-            yield return null;
-
         // the health bar is deliberately left active here (no more premature SetActive(false))
         // so GetComponentsInChildren below picks up its sprites too - body and health bar fade
         // out together, in sync, instead of the bar vanishing a frame ahead of everything else
