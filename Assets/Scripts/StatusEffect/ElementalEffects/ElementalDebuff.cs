@@ -1,9 +1,8 @@
 using UnityEngine;
 
 // shared base for the six elemental Primers. also owns the square icon shown above the insect
-// for as long as a Primer is active - since landing a second, different Primer always reacts
-// immediately (removing both), an insect only ever carries one Primer at a time in practice, so
-// a single icon slot is enough.
+// for as long as a Primer is active: right above its health bar and in front of it, whether the
+// bar shows or not (Tommy, 2026-12-18), the newest primer's if it ever carries two.
 //
 // OnApply/OnExpire are sealed here specifically so the icon can never go missing because a
 // subclass's own override forgot to call base.OnApply()/base.OnExpire() - subclasses implement
@@ -20,6 +19,8 @@ public abstract class ElementalDebuff : StatusEffect
     private static bool _insectsLayerIdSet;
 
     private GameObject _icon;
+    // the insect whose health bar shows this primer's icon
+    private Insect _iconOnBar;
 
     public ElementalDebuff(Entity target, float duration, int level, Entity source) : base(target, duration, level, source)
     {
@@ -68,6 +69,7 @@ public abstract class ElementalDebuff : StatusEffect
 
     public sealed override void OnExpire()
     {
+        if (_iconOnBar != null) _iconOnBar.ClearTopIcon(this);
         if (_icon != null) Object.Destroy(_icon);
         OnPrimerExpire();
     }
@@ -89,6 +91,14 @@ public abstract class ElementalDebuff : StatusEffect
         Sprite sprite = _iconSet != null ? _iconSet.Get(elementalType) : null;
         if (sprite == null) return;
 
+        // on its health bar widget: right above the bar, in front of it, shown even while the bar is hidden
+        if (insect.ShowTopIcon(this, sprite, _iconSet.iconScale, _iconSet.gapAboveBar))
+        {
+            _iconOnBar = insect;
+            return;
+        }
+
+        // the old health bar: a sprite at a fixed height over the body
         Transform parent = insect.visual != null ? insect.visual : insect.transform;
         if (!_iconNames.TryGetValue(elementalType, out string iconName))
         {

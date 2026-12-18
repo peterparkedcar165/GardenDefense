@@ -872,6 +872,23 @@ public abstract class Insect : Entity, IAttackable
         bool selected = PlantUpgradeUI.instance != null && PlantUpgradeUI.instance.GetSelectedInsect() == this;
         bool hurt = health < maxHealth || TotalShield > 0f;
         _widget.SetVisible(IsAlive && (hurt || _widgetHovered || selected));
+        // the primer icon over the bar stays up whether the bar shows or not, but not on a dying insect or one hidden
+        // in the dark
+        _widget.SetTopIconAllowed(IsAlive && !_renderersHidden);
+    }
+
+    // a primer's icon over this insect's health bar (ElementalDebuff), up until ClearTopIcon with the same key. false
+    // when it has no bar widget (the old bar), and the primer places its own icon then
+    public bool ShowTopIcon(object key, Sprite sprite, float scale, int gapPixels)
+    {
+        if (_widget == null) return false;
+        _widget.SetTopIcon(key, sprite, scale, gapPixels);
+        return true;
+    }
+
+    public void ClearTopIcon(object key)
+    {
+        if (_widget != null) _widget.ClearTopIcon(key);
     }
 
     protected virtual Vector3 AimPointOffset => Vector3.zero;

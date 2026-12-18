@@ -8,7 +8,12 @@ public class PrimerIconSet : ScriptableObject
     public Sprite fire, water, grass, poison, ice, wind;
 
     [Header("Layout")]
+    // the icon's size: world units per sprite unit
     public float iconScale = 0.35f;
+    // art pixels between the top of the insect's health bar and the icon's bottom (it sits right above the bar, in
+    // front of it, whether the bar shows or not)
+    [Min(0)] public int gapAboveBar = 1;
+    // only for an insect still on the old health bar (no PlantWidgetStyle): the icon's height over its body
     public float iconHeight = 0.9f;
 
     public Sprite Get(ElementalType type) => type switch

@@ -82,6 +82,17 @@ public class PlantWidget : MonoBehaviour
     private readonly List<Image> mulchMarkers = new List<Image>();
     private int markerCount;
 
+    // an icon just above the bars and drawn in front of them, up even while the bars are hidden (an insect's primer:
+    // Tommy, 2026-12-18, "always" on top of its health bar). a sprite renderer of its own, not part of the canvas, so
+    // hiding the bars leaves it up. the newest one set shows; each goes by the key it was set with
+    private readonly List<KeyValuePair<object, Sprite>> topIcons = new List<KeyValuePair<object, Sprite>>();
+    private SpriteRenderer topIcon;
+    private float topIconScale = 1f;
+    private int topIconGap = 1;
+    private bool topIconAllowed = true;
+    // the highest pixel of the bars, circle and mulch squares, in canvas units above the widget's middle (Layout)
+    private int topEdge = HealthBarHeight / 2;
+
     // height from the owner's own sprite (FollowSpriteTop): the highest point of its visible
     // pixels, in world units above the owner, taken as the highest seen over its first moments of
     // idle animation so a bobbing petal can't poke through the bar. negative infinity until then
@@ -274,6 +285,83 @@ public class PlantWidget : MonoBehaviour
         markerCount = count;
     }
 
+    // shows this sprite above the bars until ClearTopIcon(key). scale: world units per sprite unit; gapPixels: the art
+    // pixels between the widget's top and the icon's bottom
+    public void SetTopIcon(object key, Sprite sprite, float scale, int gapPixels)
+    {
+        topIcons.RemoveAll(entry => entry.Key == key);
+        topIcons.Add(new KeyValuePair<object, Sprite>(key, sprite));
+        topIconScale = scale;
+        topIconGap = Mathf.Max(0, gapPixels);
+        RefreshTopIcon();
+    }
+
+    public void ClearTopIcon(object key)
+    {
+        if (topIcons.RemoveAll(entry => entry.Key == key) > 0) RefreshTopIcon();
+    }
+
+    // false hides the icon without forgetting it (the owner dying, or hidden in the dark)
+    public void SetTopIconAllowed(bool allowed)
+    {
+        if (topIconAllowed == allowed) return;
+        topIconAllowed = allowed;
+        RefreshTopIcon();
+    }
+
+    private void RefreshTopIcon()
+    {
+        Sprite sprite = topIcons.Count > 0 ? topIcons[topIcons.Count - 1].Value : null;
+        bool show = sprite != null && topIconAllowed && Style != null;
+        if (topIcon == null)
+        {
+            if (!show) return;
+            GameObject go = new GameObject("TopIcon");
+            go.transform.SetParent(transform, false);
+            // it sorts on its own, so an insect drawn under the tree tops (a sorting group on the insect) still has it
+            // in front of its bar
+            UnityEngine.Rendering.SortingGroup group = go.AddComponent<UnityEngine.Rendering.SortingGroup>();
+            group.sortAtRoot = true;
+            group.sortingLayerName = Style.sortingLayer;
+            group.sortingOrder = Style.sortingOrder + 1;
+            topIcon = go.AddComponent<SpriteRenderer>();
+            topIcon.sortingLayerName = Style.sortingLayer;
+            topIcon.sortingOrder = Style.sortingOrder + 1;
+        }
+        topIcon.sprite = sprite;
+        if (topIcon.enabled != show) topIcon.enabled = show;
+    }
+
+    // the icon's drawn part centred on the bar, its lowest drawn pixel topIconGap art pixels above the widget's highest
+    // one. the drawn part comes from the sprite's tight mesh, so the blank margins round each icon (not the same on
+    // every element's) don't count
+    private void PlaceTopIcon()
+    {
+        Sprite sprite = topIcon.sprite;
+        if (sprite == null) return;
+        // a canvas unit is this many world units, so the icon's local scale is its world scale over it
+        float unit = Mathf.Max(1, Style.pixelScale) / PixelsPerUnit;
+        float scale = topIconScale / unit;
+        Vector3 localScale = new Vector3(scale, scale, 1f);
+        if (!spriteVertices.TryGetValue(sprite, out Vector2[] vertices))
+        {
+            vertices = sprite.vertices;
+            spriteVertices[sprite] = vertices;
+        }
+        float minX = float.PositiveInfinity, maxX = float.NegativeInfinity, minY = float.PositiveInfinity;
+        foreach (Vector2 vertex in vertices)
+        {
+            minX = Mathf.Min(minX, vertex.x);
+            maxX = Mathf.Max(maxX, vertex.x);
+            minY = Mathf.Min(minY, vertex.y);
+        }
+        if (float.IsPositiveInfinity(minY)) { minX = maxX = 0f; minY = sprite.bounds.min.y; }
+        Vector3 local = new Vector3(-(minX + maxX) * 0.5f * scale, topEdge + topIconGap - minY * scale, 0f);
+        Transform icon = topIcon.transform;
+        if (icon.localScale != localScale) icon.localScale = localScale;
+        if (icon.localPosition != local) icon.localPosition = local;
+    }
+
     private Bar FindBar(string key)
     {
         foreach (Bar bar in extraBars)
@@ -419,6 +507,10 @@ public class PlantWidget : MonoBehaviour
         for (int i = 0; i < markerCount && i < mulchMarkers.Count; i++)
             Place(mulchMarkers[i], markerLeft + i * markerStep, top + 1 + markerSize, markerSize, markerSize);
 
+        topEdge = top;
+        if (markerCount > 0) topEdge = Mathf.Max(topEdge, top + 1 + markerSize);
+        if (showCircle) topEdge = Mathf.Max(topEdge, circleTop);
+
         if (!showCircle) return;
         Place(circleInside, circleLeft, circleTop, CircleSize, CircleSize);
         Place(circleCharge, circleLeft, circleTop, CircleSize, CircleSize);
@@ -463,7 +555,10 @@ public class PlantWidget : MonoBehaviour
     {
         if (owner == null) { Destroy(gameObject); return; }
         MeasureSpriteTop();
-        if (Style == null || canvas == null || !canvas.enabled) return;
+        // the top icon keeps the widget placed while the bars are hidden
+        bool barsShown = canvas != null && canvas.enabled;
+        bool iconShown = topIcon != null && topIcon.enabled;
+        if (Style == null || canvas == null || (!barsShown && !iconShown)) return;
         if (layoutDirty || builtWidth != Width) Layout();
 
         // one canvas unit = one art pixel, times the style's whole number scale, whatever the
@@ -486,6 +581,9 @@ public class PlantWidget : MonoBehaviour
         Vector3 pos = owner.position;
         Vector3 snapped = new Vector3(Mathf.Round(pos.x * ppu) / ppu, Mathf.Round(pos.y * ppu) / ppu + heightPixels / ppu, pos.z);
         if (transform.position != snapped) transform.position = snapped;
+
+        if (iconShown) PlaceTopIcon();
+        if (!barsShown) return;
 
         float totalDisplay = maxHealth + shield;
         if (totalDisplay > 0f)
