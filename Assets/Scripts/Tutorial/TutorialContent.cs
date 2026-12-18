@@ -67,7 +67,7 @@ public static class TutorialContent
     public static readonly TutorialPage[] Level2StartLevel =
     {
         new TutorialPage("Hiya! I'm the <b><color=orange>Sunflower</color></b>. I'm happy to meet you!"),
-        new TutorialPage("Click on me, that'll select me.\n\nThen, place me on any <b><color=#8B4513>Dirt Tile</color></b> on the map!", TutorialEvents.PlaceSunflowerOnDirt), // player is expected to select the sunflower and place her on any dirt tile, once done, proceed tutorial
+        new TutorialPage("Click on me (or press <b>{slot:Sunflower}</b>), that'll select me.\n\nThen, place me on any <b><color=#8B4513>Dirt Tile</color></b> on the map!", TutorialEvents.PlaceSunflowerOnDirt), // player is expected to select the sunflower and place her on any dirt tile, once done, proceed tutorial
         new TutorialPage("See, unlike the <b><color=green>Acorn Knight</color></b>, I'm a <b><color=orange>Fire</color></b> plant, so I can't be placed on <b><color=green>Grass Tiles</color></b>.\n\nWe <b><color=orange>Fire</color></b> plants do however benefit from a <b><color=orange>Sunny Weather</color></b>. So, we get an extra <b>Passive</b> point whenever we're exposed to the <b><color=orange>sun</color></b>!"),
         new TutorialPage("I can help you defend the garden in many ways!\n\nMy fireballs deal <color=orange><b>Fire</b></color> <color=#FFB6C1><b>Magic Damage</b></color>, so I'm really the perfect solution to the tough <b>Soldier Ants</b>!"),
         new TutorialPage("As for my <b>passive</b>, I produce <b><color=orange>Sun</color></b> as time passes, so you'll be able to place and upgrade more plants as long as I'm on the field!\n\nLanding shots with my fireballs also <b>reduces</b> the cooldown on my <b><color=orange>sun</color></b> generation!"),
@@ -88,7 +88,7 @@ public static class TutorialContent
     public static readonly TutorialPage[] Level3StartLevel =
     {
         new TutorialPage("Hi! I'm <b><color=#3399FF>Waterlily</color></b>, soooo nice to meet you!"),
-        new TutorialPage("Click on me, that'll select me.\n\nThen, place me on any <b><color=#4FC3F7>Water</color></b> tile on the map!\n\nYup, I'm an <b><color=#4FC3F7>aquatic</color></b> plant so I can only be placed on <b><color=#4FC3F7>Water</color></b>.", TutorialEvents.PlaceWaterlilyOnWater), // player is expected to select the waterlily and place her on any water tile, once done, proceed tutorial
+        new TutorialPage("Click on me (or press <b>{slot:Waterlily}</b>), that'll select me.\n\nThen, place me on any <b><color=#4FC3F7>Water</color></b> tile on the map!\n\nYup, I'm an <b><color=#4FC3F7>aquatic</color></b> plant so I can only be placed on <b><color=#4FC3F7>Water</color></b>.", TutorialEvents.PlaceWaterlilyOnWater), // player is expected to select the waterlily and place her on any water tile, once done, proceed tutorial
         new TutorialPage("I shoot slow-moving bubbles that deal <color=#4FC3F7><b>Water</b></color> <b><color=#FFB6C1>Magic Damage</color></b> to insects in an area around the impact!"),
         new TutorialPage("My <b>passive</b> makes it so that my attacks inflict <b><color=#4FC3F7>Soaked</color></b> on insects, which <b><color=#87CEEB>Slows</color></b> them down but also <b>grounds</b> flying insects!"),
         new TutorialPage("My skill lets me shoot a huge bubble that deals damage and traps insects in place while keeping them airborne!"), // player can click on the panel to close the tutorial.

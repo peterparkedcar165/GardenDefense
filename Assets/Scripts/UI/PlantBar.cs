@@ -37,12 +37,11 @@ public class PlantBar : MonoBehaviour
         if (FertilizerSelectionUI.instance != null && FertilizerSelectionUI.instance.IsOpen) return;
         if (MulchDebugMenu.instance != null && MulchDebugMenu.instance.IsOpen) return;
 
-        // Level1StartLevel's "place me on Dirt/Grass" pages explicitly tell the player they can
-        // press 1 instead of clicking (see TutorialContent), so number-key selection is let
-        // through only while one of those exact pages is up - every other tutorial page blocks it
+        // tutorial pages that ask the player to place a plant let the number keys through (same
+        // action as clicking the slot the page points at); every other tutorial page blocks them
+        // so the player can't skip ahead
         bool tutorialActive = TutorialManager.instance != null && TutorialManager.instance.IsAnyTutorialActive
-            && !TutorialManager.instance.IsWaitingForEvent(TutorialEvents.PlaceAcornKnightOnDirt)
-            && !TutorialManager.instance.IsWaitingForEvent(TutorialEvents.PlaceAcornKnightOnGrass);
+            && !TutorialManager.instance.IsWaitingForPlantPlacement();
 
         for (int i = 0; i < slots.Count && i < SlotKeys && !tutorialActive; i++)
         {
@@ -117,5 +116,19 @@ public class PlantBar : MonoBehaviour
         foreach (var data in plantRegistry.plants)
             if (data != null && data.plantName == plantName) return data;
         return null;
+    }
+
+    // the display name of the Select key for whichever slot holds this plant (so tutorials for
+    // plants whose loadout position isn't known at write time can say "or press 2" / "or press 3"
+    // dynamically). empty if the plant isn't in the current loadout, or isn't in one of the first
+    // SlotKeys slots
+    public string SlotKeyName(string plantName)
+    {
+        for (int i = 0; i < slots.Count && i < SlotKeys; i++)
+        {
+            if (slots[i] != null && slots[i].Data != null && slots[i].Data.plantName == plantName)
+                return KeyBindings.Name(KeyBindings.Get(KeyBindings.Select(i)));
+        }
+        return "";
     }
 }

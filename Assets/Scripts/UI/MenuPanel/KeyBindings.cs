@@ -176,6 +176,32 @@ public static class KeyBindings
         string space = Name(KeyAction.StartPause), one = Name(KeyAction.Select1);
         if (space != "Space") s = s.Replace("ress <b>Space</b>", "ress <b>" + space + "</b>");
         if (one != "1") s = s.Replace("ress <b>1</b>", "ress <b>" + one + "</b>");
+        s = SubstituteSlotTokens(s);
         return s;
+    }
+
+    // "{slot:PlantName}" becomes the Select key for whichever loadout slot holds that plant - lets
+    // a tutorial page for a plant whose slot isn't known at write time (every plant other than the
+    // Acorn Knight) still say "or press 2" / "or press 3" dynamically. only resolved while PlantBar
+    // exists (in a level); elsewhere the token substitutes to an empty string
+    private static string SubstituteSlotTokens(string s)
+    {
+        const string token = "{slot:";
+        int i = s.IndexOf(token);
+        if (i < 0) return s;
+        System.Text.StringBuilder sb = new System.Text.StringBuilder();
+        int start = 0;
+        while (i >= 0)
+        {
+            sb.Append(s, start, i - start);
+            int end = s.IndexOf('}', i + token.Length);
+            if (end < 0) { start = i; break; }
+            string plantName = s.Substring(i + token.Length, end - i - token.Length);
+            sb.Append(PlantBar.instance != null ? PlantBar.instance.SlotKeyName(plantName) : "");
+            start = end + 1;
+            i = s.IndexOf(token, start);
+        }
+        sb.Append(s, start, s.Length - start);
+        return sb.ToString();
     }
 }

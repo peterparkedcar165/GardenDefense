@@ -124,6 +124,18 @@ public class TutorialManager : MonoBehaviour
         return false;
     }
 
+    // true while the current page is waiting on the player placing a plant (any of the "Place X
+    // on Y" tutorial events). lets PlantBar let the number keys through on these pages instead of
+    // blocking them like every other tutorial page - the player is already being asked to select
+    // the plant, so pressing its slot key is the same action as clicking the slot
+    public bool IsWaitingForPlantPlacement()
+    {
+        return IsWaitingForEvent(TutorialEvents.PlaceAcornKnightOnDirt)
+            || IsWaitingForEvent(TutorialEvents.PlaceAcornKnightOnGrass)
+            || IsWaitingForEvent(TutorialEvents.PlaceSunflowerOnDirt)
+            || IsWaitingForEvent(TutorialEvents.PlaceWaterlilyOnWater);
+    }
+
     // true while plant path upgrades (Attack/Passive/Skill, any plant) should be completely
     // blocked because Level1PlantInfo hasn't yet taught the system - see PlantUpgradeUI's
     // OnPathXUpgradeClicked. only ever applies during level 1, and latches permanently false
