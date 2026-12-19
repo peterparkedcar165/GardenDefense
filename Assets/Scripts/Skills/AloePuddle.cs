@@ -16,7 +16,7 @@ public class AloePuddle : MonoBehaviour
 {
     public static readonly List<AloePuddle> all = new List<AloePuddle>();
 
-    // how long a dried up puddle takes to fade away
+    // how long a puddle dried up early (her oldest, when she has too many) takes to fade away, from the alpha it had
     private const float DryTime = 0.35f;
     // how fast the drawn puddle catches up with its size, in tiles a second
     private const float GrowSpeed = 3f;
@@ -30,6 +30,9 @@ public class AloePuddle : MonoBehaviour
     private float timeLeft;
     private float shownRadius;
     private float dryTimer = -1f;
+    private float dryFromAlpha = 1f;
+    // share of its time it stays at full alpha (AloeVeraData.puddleFadeStart, Tommy 2026-12-19: fades from about 70%)
+    private float fadeStart = 0.7f;
     private SpriteRenderer sr;
     private Color baseColor;
 
@@ -104,7 +107,9 @@ public class AloePuddle : MonoBehaviour
         puddle.duration = duration;
         puddle.timeLeft = duration;
         puddle.shownRadius = radius * 0.5f;
-        puddle.sr = AloeArt.AddRenderer(go, AloeArt.Puddle, owner, AloeArt.PuddleLayer, AloeArt.PuddleOrder);
+        AloeVeraData data = owner != null ? owner.data as AloeVeraData : null;
+        puddle.fadeStart = data != null ? data.puddleFadeStart : 0.7f;
+        puddle.sr = AloeArt.AddRenderer(go, AloeArt.PuddleFor(data), owner, AloeArt.PuddleLayer, AloeArt.PuddleOrder);
         puddle.baseColor = puddle.sr.color;
         puddle.ReadOwner();
         puddle.Draw();
@@ -135,6 +140,7 @@ public class AloePuddle : MonoBehaviour
     {
         if (Drying) return;
         dryTimer = 0f;
+        dryFromAlpha = sr != null ? sr.color.a : baseColor.a;
     }
 
     private void ReadOwner()
@@ -173,7 +179,7 @@ public class AloePuddle : MonoBehaviour
         {
             dryTimer += Time.deltaTime;
             Color c = baseColor;
-            c.a *= Mathf.Clamp01(1f - dryTimer / DryTime);
+            c.a = dryFromAlpha * Mathf.Clamp01(1f - dryTimer / DryTime);
             sr.color = c;
             if (dryTimer >= DryTime) Destroy(gameObject);
             return;
@@ -181,13 +187,21 @@ public class AloePuddle : MonoBehaviour
 
         ReadOwner();
         timeLeft -= Time.deltaTime;
-        if (timeLeft <= 0f) { DryUp(); return; }
+        // its time is up: it has faded out already, so it goes at once (it works until then)
+        if (timeLeft <= 0f)
+        {
+            all.Remove(this);
+            Destroy(gameObject);
+            return;
+        }
 
         shownRadius = Mathf.MoveTowards(shownRadius, radius, GrowSpeed * Time.deltaTime);
         Draw();
-        // thins out over its last second
+        // full for the first fadeStart of its time, then evenly down to nothing by its end (Tommy, 2026-12-19); a hit that
+        // grows or renews it sets its time back, so it's full again
+        float fadeSeconds = Mathf.Max(0.0001f, (1f - fadeStart) * duration);
         Color col = baseColor;
-        col.a *= Mathf.Lerp(0.55f, 1f, Mathf.Clamp01(timeLeft));
+        col.a *= Mathf.Clamp01(timeLeft / fadeSeconds);
         sr.color = col;
     }
 

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // the splash where an aloe vera droplet bursts (Tommy, 2026-12-10): droplets thrown out round the burst in little arcs that
-// fall back and fade, in her water's blues, made in code (its numbers on her data). one short lived system a burst, gone after
+// fall back and fade, in her puddle's mint gel (her data's colours; blues until 2026-12-19), made in code (its numbers on her data). one short lived system a burst, gone after
 public static class AloeSplash
 {
     // droplets: how many to throw, or below 0 the data's own count for this radius. colorA and colorB: other colours than

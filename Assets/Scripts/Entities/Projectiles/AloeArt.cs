@@ -1,8 +1,9 @@
 using UnityEngine;
 
-// placeholder looks for the aloe vera (Tommy, 2026-12-11, GD - Aloe Vera Water Gun Prompt), drawn in code in her blues
-// until real art is picked: a flat round puddle and a wave crest. each is made once and shared. they use her own sprite
-// material, so they are lit like the plants
+// looks for the aloe vera (Tommy, 2026-12-11, GD - Aloe Vera Water Gun Prompt): her puddle is Tommy's art since
+// 2026-12-19 (AloeVeraData.puddleSprite, PuddleFor), the round puddle drawn here only when her data has none; the wave crest
+// is still drawn in code in her blues. each drawn one is made once and shared. they use her own sprite material, so they
+// are lit like the plants
 public static class AloeArt
 {
     private static readonly Color32 Deep  = new Color32(0x2B, 0x8F, 0xD6, 0xFF);
@@ -18,7 +19,11 @@ public static class AloeArt
     public const string WaveLayer = "Plants";
     public const int WaveOrder = 50;
 
-    // 32 by 32 pixels, one tile across at scale 1: a flat round puddle, see through, with a light rim and a few glints
+    // her puddle's sprite: her data's art, at full alpha, one tile across at scale 1 like the drawn one
+    public static Sprite PuddleFor(AloeVeraData data) => data != null && data.puddleSprite != null ? data.puddleSprite : Puddle;
+
+    // the old placeholder, 32 by 32 pixels, one tile across at scale 1: a flat round puddle, see through, with a light rim
+    // and a few glints
     public static Sprite Puddle
     {
         get

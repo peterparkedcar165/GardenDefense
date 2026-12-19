@@ -92,9 +92,9 @@ public class AloeVeraData : PlantData
     [Tooltip("droplets thrown out, plus this many more for every tile of the burst's radius")]
     public int splashDroplets = 10;
     public int splashDropletsPerRadius = 6;
-    [Tooltip("their colours, picked between these two")]
-    public Color splashColorA = new Color32(0xB3, 0xEC, 0xFF, 0xF2);
-    public Color splashColorB = new Color32(0x4F, 0xC3, 0xF7, 0xF2);
+    [Tooltip("their colours, picked between these two: her puddle's mint gel (Tommy, 2026-12-19; her blues before)")]
+    public Color splashColorA = new Color32(0xD2, 0xF1, 0xCE, 0xF2);
+    public Color splashColorB = new Color32(0x8E, 0xD8, 0x95, 0xF2);
     [Tooltip("seconds a droplet lives")]
     public Vector2 splashLifetime = new Vector2(0.3f, 0.55f);
     [Tooltip("its size in world units (64 px a unit)")]
@@ -103,4 +103,10 @@ public class AloeVeraData : PlantData
     public Vector2 splashReach = new Vector2(0.45f, 0.9f);
     [Tooltip("how fast it is thrown up before it falls back")]
     public Vector2 splashLift = new Vector2(0.9f, 1.8f);
+
+    [Header("Puddle look (Tommy, 2026-12-19)")]
+    [Tooltip("her puddle, 64 px at 64 PPU: one tile across at scale 1 (Sprites/Plants/aloe_puddle, PixelLab puddle #2). none: the old drawn placeholder")]
+    public Sprite puddleSprite;
+    [Tooltip("share of its time a puddle stays at full alpha; then it fades evenly to nothing by its end (renewing it starts again)")]
+    [Range(0f, 1f)] public float puddleFadeStart = 0.7f;
 }
