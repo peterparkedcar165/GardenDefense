@@ -101,7 +101,12 @@ MonoBehaviour:
   basePassiveDamage: 0
   baseSkillDamage: 0
   attackSound:
-    clips: []
+    clips:
+    - clip: {fileID: 8300000, guid: f54be83b2a25471093694e608d487613, type: 3}
+      volume: 0.15
+      minPitch: 0.95
+      maxPitch: 1.05
+      alwaysPlay: 1
   hitSound:
     clips: []
   skillSound:
