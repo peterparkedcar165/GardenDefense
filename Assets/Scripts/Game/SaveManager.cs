@@ -376,9 +376,13 @@ public class SaveManager : MonoBehaviour
             saveData.flowerPotLevel = 1;
     }
 
+    // the save cheats, each only with Alt held (DebugKeys; Tommy, 2026-12-19): Alt+U every level and plant, Alt+I back to
+    // level 1, Alt+- and Alt+= one level less or more, Alt+O no pot upgrades, Alt+[ and Alt+] 99999 or no currency, Alt+;
+    // 20 growth points each, Alt+' every plant back to level 1, Alt+T tutorials unseen; Alt+0 resets everything (editor
+    // and development builds only)
     void Update()
     {
-        if (UnityEngine.InputSystem.Keyboard.current.uKey.wasPressedThisFrame)
+        if (DebugKeys.Pressed(UnityEngine.InputSystem.Key.U))
         {
             saveData.highestLevelUnlocked = plantRegistry != null ? plantRegistry.plants.Length - 1 : 40;
             saveData.unlockedPlants.Clear();
@@ -389,7 +393,7 @@ public class SaveManager : MonoBehaviour
             LoadoutSelectionUI.instance?.RefreshUI();
             Debug.Log("Unlocked all levels and plants");
         }
-        if (UnityEngine.InputSystem.Keyboard.current.iKey.wasPressedThisFrame)
+        if (DebugKeys.Pressed(UnityEngine.InputSystem.Key.I))
         {
             saveData.highestLevelUnlocked = 0;
             saveData.unlockedPlants.Clear();
@@ -402,7 +406,7 @@ public class SaveManager : MonoBehaviour
             LoadoutSelectionUI.instance?.RefreshUI();
             Debug.Log("Reset to level 1 only (seen plants forgotten)");
         }
-        if (UnityEngine.InputSystem.Keyboard.current.minusKey.wasPressedThisFrame)
+        if (DebugKeys.Pressed(UnityEngine.InputSystem.Key.Minus))
         {
             if (saveData.highestLevelUnlocked > 0)
             {
@@ -415,7 +419,7 @@ public class SaveManager : MonoBehaviour
             LoadoutSelectionUI.instance?.RefreshUI();
             Debug.Log($"highestLevelUnlocked decreased to {saveData.highestLevelUnlocked}");
         }
-        if (UnityEngine.InputSystem.Keyboard.current.equalsKey.wasPressedThisFrame)
+        if (DebugKeys.Pressed(UnityEngine.InputSystem.Key.Equals))
         {
             int maxLevel = plantRegistry != null ? plantRegistry.plants.Length - 1 : 40;
             saveData.highestLevelUnlocked = Mathf.Min(maxLevel, saveData.highestLevelUnlocked + 1);
@@ -425,26 +429,26 @@ public class SaveManager : MonoBehaviour
             LoadoutSelectionUI.instance?.RefreshUI();
             Debug.Log($"highestLevelUnlocked increased to {saveData.highestLevelUnlocked}");
         }
-        if (UnityEngine.InputSystem.Keyboard.current.oKey.wasPressedThisFrame)
+        if (DebugKeys.Pressed(UnityEngine.InputSystem.Key.O))
         {
             saveData.flowerPotLevel = 0;
             saveData.waterPotLevel  = 0;
             Save();
             Debug.Log("Reset shop upgrades");
         }
-        if (UnityEngine.InputSystem.Keyboard.current.leftBracketKey.wasPressedThisFrame)
+        if (DebugKeys.Pressed(UnityEngine.InputSystem.Key.LeftBracket))
         {
             saveData.currency += 99999;
             Save();
             Debug.Log("Added 99999 currency");
         }
-        if (UnityEngine.InputSystem.Keyboard.current.rightBracketKey.wasPressedThisFrame)
+        if (DebugKeys.Pressed(UnityEngine.InputSystem.Key.RightBracket))
         {
             saveData.currency = 0;
             Save();
             Debug.Log("Removed all currency");
         }
-        if (UnityEngine.InputSystem.Keyboard.current.semicolonKey.wasPressedThisFrame)
+        if (DebugKeys.Pressed(UnityEngine.InputSystem.Key.Semicolon))
         {
             // no single "current plant" to target from here, so this dev shortcut just tops up
             // every unlocked plant at once
@@ -456,7 +460,7 @@ public class SaveManager : MonoBehaviour
         }
         // every plant back to level 1 (Tommy, 2026-11-29: Plant Growth's Reset button already refunds the trees): no exp, no
         // growth points, no +N tags, empty trees, staged picks dropped
-        if (UnityEngine.InputSystem.Keyboard.current.quoteKey.wasPressedThisFrame)
+        if (DebugKeys.Pressed(UnityEngine.InputSystem.Key.Quote))
         {
             foreach (PlantExpRecord record in saveData.plantExp)
             {
@@ -471,16 +475,16 @@ public class SaveManager : MonoBehaviour
             SkillTreeUI.instance?.RefreshAll();
             Debug.Log("Reset every plant to level 1: no exp, growth points or growth picks");
         }
-        if (UnityEngine.InputSystem.Keyboard.current.tKey.wasPressedThisFrame)
+        if (DebugKeys.Pressed(UnityEngine.InputSystem.Key.T))
         {
             saveData.seenTutorials.Clear();
             Save();
             Debug.Log("Cleared all seen tutorials");
         }
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        // 0 (the number row's) starts the game over from nothing (Tommy, 2026-11-30: "a new hotkey that resets EVERYTHING",
-        // then 0, after numpad * and F12). only in the editor and development builds, so a stray key can't wipe a player's save
-        if (UnityEngine.InputSystem.Keyboard.current.digit0Key.wasPressedThisFrame)
+        // Alt+0 (the number row's) starts the game over from nothing (Tommy, 2026-11-30: "a new hotkey that resets EVERYTHING",
+        // then 0, after numpad * and F12; Alt since 2026-12-19). only in the editor and development builds, so a stray key can't wipe a player's save
+        if (DebugKeys.Pressed(UnityEngine.InputSystem.Key.Digit0))
             ResetEverything();
 #endif
     }

@@ -161,6 +161,9 @@ public class GameManager : MonoBehaviour
         GameHUD.instance?.HoldPauseButton(false);
     }
 
+    // no menu covering the level (the settings, fertilizer pick, test menu, loadout; a confirm popup or a plant's Stats)
+    public bool MenusClosed => SpaceAllowed && !ConfirmPopup.IsOpen && !PlantStatsWindow.IsOpen;
+
     private bool SpaceAllowed =>
         (SettingsManager.instance == null || !SettingsManager.instance.IsOpen)
         && (FertilizerSelectionUI.instance == null || !FertilizerSelectionUI.instance.IsOpen)
@@ -183,9 +186,17 @@ public class GameManager : MonoBehaviour
             if (SpaceAllowed) TogglePause();
         }
 
+        // Enter is also the UI's Submit, which clicks the button last clicked while it stays selected (the speed button, an
+        // upgrade): in a level, with no menu, popup or tutorial up, no button stays selected, so Enter only calls the next
+        // wave (Tommy, 2026-12-19). a menu or popup that is open keeps its own
+        UnityEngine.EventSystems.EventSystem events = UnityEngine.EventSystems.EventSystem.current;
+        if (IsGameActive && !gameOver && events != null && events.currentSelectedGameObject != null && MenusClosed
+            && (TutorialManager.instance == null || !TutorialManager.instance.IsAnyTutorialActive))
+            events.SetSelectedGameObject(null);
+
         // numpad plus and minus make the game faster and slower (Tommy, 2026-11-28), the speed button looking
-        // pressed while either is held. only the numpad's own keys: the main keyboard's minus and equals stay
-        // the save cheats (SaveManager)
+        // pressed while either is held. only the numpad's own keys unless rebound (the main keyboard's Alt+- and
+        // Alt+= are save cheats, SaveManager)
         bool speedKeys = IsGameActive && SpaceAllowed;
         if (speedKeys && KeyBindings.Pressed(KeyAction.Faster)) FasterSpeed();
         if (speedKeys && KeyBindings.Pressed(KeyAction.Slower)) SlowerSpeed();
@@ -196,18 +207,18 @@ public class GameManager : MonoBehaviour
             GameHUD.instance?.HoldSpeedButton(speedKeyDown);
         }
 
-        // cheatcode m grants 99999 sun while in a level
-        if (IsGameActive && Keyboard.current.mKey.wasPressedThisFrame)
+        // the cheat Alt+M grants 99999 sun while in a level (DebugKeys: Alt held, Tommy 2026-12-19)
+        if (IsGameActive && DebugKeys.Pressed(Key.M))
         {
             SunCount += 99999;
             UpdateSun();
         }
 
 #if UNITY_EDITOR || DEVELOPMENT_BUILD
-        // dev shortcut n opens the mulch, fertilizer and weather test menu while in a level. checked
+        // dev shortcut Alt+N opens the mulch, fertilizer and weather test menu while in a level. checked
         // here, not in MulchDebugMenu, because that script sits on its own panel, which is switched off
         // (so its Update doesn't run) whenever the panel is closed
-        if (IsGameActive && Keyboard.current.nKey.wasPressedThisFrame
+        if (IsGameActive && DebugKeys.Pressed(Key.N)
             && MulchDebugMenu.instance != null && !MulchDebugMenu.instance.IsOpen)
             MulchDebugMenu.instance.Show();
 #endif

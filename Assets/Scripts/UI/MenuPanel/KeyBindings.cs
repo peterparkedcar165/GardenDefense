@@ -29,8 +29,10 @@ public static class KeyBindings
         { KeyAction.Faster, Key.NumpadPlus },
         { KeyAction.Slower, Key.NumpadMinus },
         { KeyAction.FlowerPot, Key.F },
-        { KeyAction.WaterPot, Key.W },
-        { KeyAction.CallNextWave, Key.None },
+        // E, easy to reach from WASD (Tommy, 2026-12-19: off W, which also moves the camera up; E is Claude's pick)
+        { KeyAction.WaterPot, Key.E },
+        // Enter (Tommy, 2026-12-19; nothing set before), the numpad's Enter too (AliasOf)
+        { KeyAction.CallNextWave, Key.Enter },
         { KeyAction.Select1, Key.Digit1 }, { KeyAction.Select2, Key.Digit2 }, { KeyAction.Select3, Key.Digit3 }, { KeyAction.Select4, Key.Digit4 },
         { KeyAction.Select5, Key.Digit5 }, { KeyAction.Select6, Key.Digit6 }, { KeyAction.Select7, Key.Digit7 }, { KeyAction.Select8, Key.Digit8 },
         { KeyAction.Cycle1, Key.F1 }, { KeyAction.Cycle2, Key.F2 }, { KeyAction.Cycle3, Key.F3 }, { KeyAction.Cycle4, Key.F4 },
@@ -40,13 +42,12 @@ public static class KeyBindings
 
     private static readonly Dictionary<KeyAction, Key> keys = new Dictionary<KeyAction, Key>();
 
-    // the debug keys (SaveManager's save cheats, 0 resetting everything, M's sun, N's test menu): in the editor and
-    // development builds no action can take one, so a press never does both (GD - Safety Net Prompt keeps them to those builds)
-    private static readonly Key[] debugKeys =
-    {
-        Key.U, Key.I, Key.O, Key.T, Key.M, Key.N, Key.Minus, Key.Equals,
-        Key.LeftBracket, Key.RightBracket, Key.Semicolon, Key.Quote, Key.Digit0,
-    };
+    // the cheat and debug keys need Alt held (DebugKeys, Tommy 2026-12-19), so every key but Alt can go to an action, and
+    // while Alt is held no action starts
+
+    // a saved key still on a default that moved (2026-12-19: Water Pot from W, Call Next Wave from none) moves with it,
+    // once; a key the player picked stays
+    private const string MovedDefaultsKey = "Keys.MovedDefaults.2026-12-19";
 
     public static KeyAction Select(int slot) => KeyAction.Select1 + slot;
     public static KeyAction Cycle(int slot) => KeyAction.Cycle1 + slot;
@@ -60,6 +61,37 @@ public static class KeyBindings
             int saved = PlayerPrefs.GetInt(PrefKey(d.Key), (int)d.Value);
             keys[d.Key] = Enum.IsDefined(typeof(Key), saved) ? (Key)saved : d.Value;
         }
+
+        if (PlayerPrefs.GetInt(MovedDefaultsKey, 0) == 0)
+        {
+            // W is the camera's up, so a Water Pot left on W gets E, or no key when another action has E
+            if (keys[KeyAction.WaterPot] == Key.W) MoveSaved(KeyAction.WaterPot, Key.E, Key.None);
+            if (keys[KeyAction.CallNextWave] == Key.None) MoveSaved(KeyAction.CallNextWave, Key.Enter, Key.None);
+            PlayerPrefs.SetInt(MovedDefaultsKey, 1);
+            PlayerPrefs.Save();
+        }
+
+        // an action still on its default whose key the player gave another action has no key, so one key never does two
+        // things (a default that changed since they picked it)
+        foreach (KeyValuePair<KeyAction, Key> d in defaults)
+        {
+            if (PlayerPrefs.HasKey(PrefKey(d.Key)) || keys[d.Key] == Key.None) continue;
+            foreach (KeyValuePair<KeyAction, Key> other in defaults)
+                if (other.Key != d.Key && PlayerPrefs.HasKey(PrefKey(other.Key)) && keys[other.Key] == keys[d.Key])
+                {
+                    keys[d.Key] = Key.None;
+                    break;
+                }
+        }
+    }
+
+    // gives a saved action its new key, or fallback when another action already has that key
+    private static void MoveSaved(KeyAction action, Key key, Key fallback)
+    {
+        foreach (KeyValuePair<KeyAction, Key> other in keys)
+            if (other.Key != action && other.Value == key) { key = fallback; break; }
+        keys[action] = key;
+        PlayerPrefs.SetInt(PrefKey(action), (int)key);
     }
 
     private static string PrefKey(KeyAction action) => "Key." + action;
@@ -88,14 +120,9 @@ public static class KeyBindings
         Changed?.Invoke();
     }
 
-    public static bool CanBind(Key key)
-    {
-        if (key == Key.None || key == Key.Escape) return false;
-#if UNITY_EDITOR || DEVELOPMENT_BUILD
-        if (Array.IndexOf(debugKeys, key) >= 0) return false;
-#endif
-        return true;
-    }
+    // Alt is the cheats' key (DebugKeys), so no action can take it
+    public static bool CanBind(Key key) =>
+        key != Key.None && key != Key.Escape && key != Key.LeftAlt && key != Key.RightAlt;
 
     // the menu is waiting for a key: no action answers to it meanwhile, nor on the frame it got one
     private static bool listening;
@@ -120,9 +147,36 @@ public static class KeyBindings
         return kb == null || key == Key.None ? null : kb[key];
     }
 
-    public static bool Pressed(KeyAction action) { KeyControl k = Control(action); return k != null && k.wasPressedThisFrame; }
-    public static bool Released(KeyAction action) { KeyControl k = Control(action); return k != null && k.wasReleasedThisFrame; }
-    public static bool Held(KeyAction action) { KeyControl k = Control(action); return k != null && k.isPressed; }
+    // the numpad's Enter does what Enter does, unless an action has it of its own
+    private static KeyControl AliasControl(KeyAction action)
+    {
+        if (listening || listenEndedFrame == Time.frameCount) return null;
+        Keyboard kb = Keyboard.current;
+        if (kb == null || Get(action) != Key.Enter) return null;
+        foreach (Key k in keys.Values)
+            if (k == Key.NumpadEnter) return null;
+        return kb[Key.NumpadEnter];
+    }
+
+    // a press with Alt held is a cheat's (DebugKeys), never an action's too
+    public static bool Pressed(KeyAction action)
+    {
+        if (DebugKeys.AltHeld) return false;
+        KeyControl k = Control(action), alias = AliasControl(action);
+        return (k != null && k.wasPressedThisFrame) || (alias != null && alias.wasPressedThisFrame);
+    }
+
+    public static bool Released(KeyAction action)
+    {
+        KeyControl k = Control(action), alias = AliasControl(action);
+        return (k != null && k.wasReleasedThisFrame) || (alias != null && alias.wasReleasedThisFrame);
+    }
+
+    public static bool Held(KeyAction action)
+    {
+        KeyControl k = Control(action), alias = AliasControl(action);
+        return (k != null && k.isPressed) || (alias != null && alias.isPressed);
+    }
 
     // a key's name on the key caps and in the hints
     public static string Name(Key key)

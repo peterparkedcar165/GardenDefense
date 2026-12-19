@@ -93,9 +93,12 @@ public class WaveCallBar : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     }
 
     // the key does nothing while a menu is over the level
+    // never from behind an open menu, popup or tutorial (Tommy, 2026-12-19: Enter, which a popup's button may also answer to)
     private void CallFromKey()
     {
         if (SettingsManager.instance != null && SettingsManager.instance.IsOpen) return;
+        if (GameManager.instance != null && !GameManager.instance.MenusClosed) return;
+        if (TutorialManager.instance != null && TutorialManager.instance.IsAnyTutorialActive) return;
         if (GameManager.instance == null || GameManager.instance.IsLevelOver) return;
         ProceduralLevel level = ProceduralLevel.Instance;
         if (level == null || !level.CallNextWave()) return;
@@ -188,7 +191,7 @@ public class WaveCallBar : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
                     $"Calling it now gives {Good(sun.ToString())} {SunWord} and refunds {Good(cut.ToString("0.#") + "s")} " +
                     $"of every plant's Skill Cooldown.\n<color=#BBBBBB>{RateLine()}</color>"
                 };
-                tipFooter = ready ? "<color=grey>[Left click to call it now]</color>"
+                tipFooter = ready ? $"<color=grey>[{CallHint} to call it now]</color>"
                     : opensIn > 0 ? $"<color=grey>[Can be called in {opensIn}s, at half time, or once the field is clear]</color>"
                     : null;
                 break;
@@ -204,10 +207,14 @@ public class WaveCallBar : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         }
     }
 
+    // the footer's way to call it: the click, and the player's key when one is set
+    private static string CallHint => KeyBindings.Get(KeyAction.CallNextWave) == UnityEngine.InputSystem.Key.None
+        ? "Left click" : $"Left click or {KeyBindings.Name(KeyAction.CallNextWave)}";
+
     private void Update()
     {
         if (hovered) ShowTip();
-        // the Call Next Wave key, not set unless the player sets one (Tommy, 2026-11-30): as a click on the bar
+        // the Call Next Wave key, Enter unless rebound (Tommy, 2026-12-19; nothing set before): as a click on the bar
         if (KeyBindings.Pressed(KeyAction.CallNextWave)) CallFromKey();
         ProceduralLevel level = ProceduralLevel.Instance;
         bool hasNext = level != null && level.HasNextWave;

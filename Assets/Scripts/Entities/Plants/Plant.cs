@@ -2579,8 +2579,9 @@ public abstract class Plant : Entity, IAttackable
     private void UpdateSightShade()
     {
 #if UNITY_EDITOR
-        // F8 on a selected plant: its line of sight readout in the console (LineOfSight.LogReadout)
-        if (_isSelected && UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.f8Key.wasPressedThisFrame)
+        // Alt+F8 on a selected plant: its line of sight readout in the console (LineOfSight.LogReadout); Alt since 2026-12-19
+        // (DebugKeys), so F8 alone is only Cycle 8's targeting key
+        if (_isSelected && DebugKeys.Pressed(UnityEngine.InputSystem.Key.F8))
         {
             LineOfSight.LogReadout($"{name} (needs line of sight: {NeedsLineOfSight})", transform.position, OnHighground, attackRange, NeedsLineOfSight ? EnsureFan() : null, occupiedTile);
             Debug.Log($"[LineOfSight] {name}: sight version {_sightVersion}; " + (_sightShade != null ? _sightShade.Describe() : "no red area made yet") +

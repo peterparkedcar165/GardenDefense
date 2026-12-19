@@ -84,7 +84,7 @@ public partial class NurseryMenu : MonoBehaviour
     {
         UnityEngine.InputSystem.Keyboard kb = UnityEngine.InputSystem.Keyboard.current;
         if (kb != null && kb.escapeKey.wasPressedThisFrame && !TutorialManager.BlocksEscape) { Leave(); return; }
-        // a debug key changing the money or the levels shows at once
+        // a debug key (Alt+[ and the like) changing the money or the levels shows at once
         SaveData save = Save;
         if (save != null && (save.currency != shownCurrency || save.highestLevelUnlocked != shownLevel)) Refresh();
     }

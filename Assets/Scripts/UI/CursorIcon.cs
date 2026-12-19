@@ -290,8 +290,8 @@ public class CursorIcon : MonoBehaviour
         }
         _previewShade.Show(_previewFan, _previewRaysVersion, range);
 #if UNITY_EDITOR
-        // F8 while placing or moving a plant: the preview's line of sight readout in the console
-        if (UnityEngine.InputSystem.Keyboard.current != null && UnityEngine.InputSystem.Keyboard.current.f8Key.wasPressedThisFrame)
+        // Alt+F8 while placing or moving a plant: the preview's line of sight readout in the console (DebugKeys)
+        if (DebugKeys.Pressed(UnityEngine.InputSystem.Key.F8))
         {
             LineOfSight.LogReadout($"preview of {cachedPlant.name}", tile.transform.position, tile.isHighground, range, _previewFan, tile);
             Debug.Log($"[LineOfSight] preview: version {_previewRaysVersion}; " + _previewShade.Describe());

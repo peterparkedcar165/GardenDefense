@@ -70,7 +70,7 @@ public class SettingsMenu : MonoBehaviour
         TextMeshProUGUI showAgain = null;
         showAgain = MenuPanel.Chip(c, "Show again", Gold, 40f, 10, () =>
         {
-            // as the T debug key: every tutorial counts as unseen again
+            // as the Alt+T debug key: every tutorial counts as unseen again
             if (SaveManager.instance == null) return;
             SaveManager.instance.saveData.seenTutorials.Clear();
             SaveManager.instance.Save();
@@ -227,8 +227,8 @@ public class SettingsMenu : MonoBehaviour
         }
     }
 
-    // while a key cap waits: the first key pressed is its new one; Esc stops waiting. a key no action may take (the
-    // debug keys, in the editor) says so and keeps it waiting
+    // while a key cap waits: the first key pressed is its new one; Esc stops waiting. a key no action may take (Alt, the
+    // cheats' key since 2026-12-19) says so and keeps it waiting
     private void UpdateListening()
     {
         if (listeningFor == null) return;
@@ -241,7 +241,7 @@ public class SettingsMenu : MonoBehaviour
             if (!KeyBindings.CanBind(k.keyCode))
             {
                 TextMeshProUGUI cap = keyCaps[listeningFor.Value];
-                SetText(cap, "Debug key");
+                SetText(cap, "Cheat key");
                 cap.color = Refused;
                 return;
             }
