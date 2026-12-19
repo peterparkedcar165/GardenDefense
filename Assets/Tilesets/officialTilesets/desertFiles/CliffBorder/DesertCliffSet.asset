@@ -108,3 +108,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: bc54b4044fce422980a22b39e1e6ac38, type: 2}
   - {fileID: 11400000, guid: 83814d9a4d3643f19c8ec07454bd46b7, type: 2}
   - {fileID: 11400000, guid: bfb210ddcce646978c395cd5706558d7, type: 2}
+  topLut: []
+  faceLut: []
+  useInstead: {fileID: 11400000, guid: a7d6543d3f4e4bd88137a2e6e9c23429, type: 2}
