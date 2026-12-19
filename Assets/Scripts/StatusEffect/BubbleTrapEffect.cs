@@ -33,6 +33,16 @@ public class BubblePrisonEffect : Airborne
     public static bool IsDrowningTick(DamageTag[] tags) => ReferenceEquals(tags, drownTags);
     private static Sprite _bubbleSprite;
 
+    // the bubble round the insect, Tommy's big bubble (2026-12-18) from its waterlily's data: the hold frames loop while
+    // it's trapped, 64 PPU at scale 1, and when the prison ends (it runs out or bursts early) the pop frames play once
+    // where it was. without them it keeps the old 16 px bubble at scale 4, with no pop
+    private SpriteRenderer _bubbleRenderer;
+    private Sprite[] _holdFrames, _popFrames;
+    private float _frameTime = 0.1f;
+    private float _animTimer;
+    // a new prison on this insect took this one's place: no pop, the new bubble is already round it
+    private bool _replaced;
+
     public BubblePrisonEffect(Entity target, float duration, int level, Entity source, bool rising = false, float damageTakenBonus = 0f, bool popSoak = false)
         : base(target, duration, level, source)
     {
@@ -60,7 +70,11 @@ public class BubblePrisonEffect : Airborne
     // a new bubble on the same insect keeps the old one's place in the tick
     public override void OnReapply(StatusEffect previous)
     {
-        if (previous is BubblePrisonEffect prev) _drownTicks.CarryFrom(prev._drownTicks);
+        if (previous is BubblePrisonEffect prev)
+        {
+            _drownTicks.CarryFrom(prev._drownTicks);
+            prev._replaced = true;
+        }
     }
 
     public override void OnNaturalExpire()
@@ -84,17 +98,33 @@ public class BubblePrisonEffect : Airborne
         if (insect == null) return;
         visual = insect.transform.Find("Visual");
 
-        // the sprite is looked up once for every bubble
-        if (_bubbleSprite == null) _bubbleSprite = Resources.Load<Sprite>("bubblePrisonTrapped");
-        Sprite bubbleSprite = _bubbleSprite;
+        WaterlilyData data = (source as Plant)?.data as WaterlilyData;
+        bool bigBubble = data != null && data.prisonHoldFrames != null && data.prisonHoldFrames.Length > 0;
+        if (bigBubble)
+        {
+            _holdFrames = data.prisonHoldFrames;
+            _popFrames = data.prisonPopFrames;
+            _frameTime = Mathf.Max(0.01f, data.animationFrameTime);
+        }
+        // the old sprite is looked up once for every bubble
+        else if (_bubbleSprite == null) _bubbleSprite = Resources.Load<Sprite>("bubblePrisonTrapped");
+        Sprite bubbleSprite = bigBubble ? _holdFrames[0] : _bubbleSprite;
         if (bubbleSprite != null && visual != null)
         {
             bubbleVisual = new GameObject("BubblePrisonVisual");
             bubbleVisual.transform.SetParent(visual);
             bubbleVisual.transform.localPosition = Vector3.zero;
-            bubbleVisual.transform.localScale = Vector3.one * 4f; // SIZE OF BUBBLE
+            if (bigBubble)
+            {
+                // scale 1 in the world, whatever the insect's own scale
+                Vector3 parent = visual.lossyScale;
+                bubbleVisual.transform.localScale = new Vector3(
+                    1f / Mathf.Max(0.0001f, Mathf.Abs(parent.x)), 1f / Mathf.Max(0.0001f, Mathf.Abs(parent.y)), 1f);
+            }
+            else bubbleVisual.transform.localScale = Vector3.one * 4f; // SIZE OF BUBBLE
             SpriteRenderer sr = bubbleVisual.AddComponent<SpriteRenderer>();
             sr.sprite = bubbleSprite;
+            _bubbleRenderer = sr;
             SpriteRenderer insectSR = visual.GetComponent<SpriteRenderer>();
             if (insectSR != null)
             {
@@ -120,6 +150,13 @@ public class BubblePrisonEffect : Airborne
 
     public override void OnTick(float deltaTime)
     {
+        if (_bubbleRenderer != null && _holdFrames != null)
+        {
+            _animTimer += deltaTime;
+            Sprite frame = _holdFrames[Mathf.FloorToInt(_animTimer / _frameTime) % _holdFrames.Length];
+            if (_bubbleRenderer.sprite != frame) _bubbleRenderer.sprite = frame;
+        }
+
         if (_hasBacktrack && target is Insect backtrackInsect)
             backtrackInsect.PullBackTowardPreviousWaypoint(BacktrackSpeed);
 
@@ -172,7 +209,12 @@ public class BubblePrisonEffect : Airborne
     public override void OnExpire()
     {
         if (bubbleVisual != null)
+        {
+            // it bursts where it was, its pop frames playing out on their own
+            if (!_replaced && _popFrames != null && _popFrames.Length > 0)
+                SpriteStripPlayer.PlayOnce(_popFrames, _frameTime, bubbleVisual.transform.position, _bubbleRenderer);
             UnityEngine.Object.Destroy(bubbleVisual);
+        }
 
         // taken back only now, so the last drowning tick (OnNaturalExpire, just before this) still gets the bonus
         target.ClearWaterVulnerability(this);

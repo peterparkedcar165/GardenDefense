@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaterlilyData
   plantPrefab: {fileID: -3831059976541133089, guid: 961eb0b65f44f3f40ba93ba95e58c21c, type: 3}
   icon: {fileID: 4184690666148111777, guid: 4a1631d51a875c8525a9e2d37bc27155, type: 3}
-  attackStyle: 1
+  attackStyle: 0
   skillIcon: {fileID: 21300000, guid: 5f0dc5dfd45a4626802c3b72a2c9c398, type: 3}
   plantName: Waterlily
   displayName: Waterlily
@@ -117,10 +117,6 @@ MonoBehaviour:
   splashDamageRatio: 0.35
   splashMaxExtraTargets: 2
   maxSoakStacks: 4
-  projectileRiseHeight: 0.8
-  projectileRiseDuration: 0.3
-  projectileLaunchAccelDuration: 0.6
-  projectileGroundAimHeight: 0.4
   path1AttackDamagePerLevel: 5
   path1AttackRangePerLevel: 0.2
   path1AttackSpeedPerLevel: 0.03
@@ -152,3 +148,23 @@ MonoBehaviour:
   - {fileID: 3648154512445325591, guid: 61bcfeefba88d1e9dc08ca7f2e848d83, type: 3}
   - {fileID: -1192911013168832244, guid: 61bcfeefba88d1e9dc08ca7f2e848d83, type: 3}
   - {fileID: -5378318696584076413, guid: 61bcfeefba88d1e9dc08ca7f2e848d83, type: 3}
+  prisonAppearFrames:
+  - {fileID: 8668927115792590672, guid: 4854277e3977490e9f380ee7770c3585, type: 3}
+  - {fileID: -4423876120007428097, guid: 4854277e3977490e9f380ee7770c3585, type: 3}
+  - {fileID: -4390830815589462315, guid: 4854277e3977490e9f380ee7770c3585, type: 3}
+  - {fileID: -1354789992198706695, guid: 4854277e3977490e9f380ee7770c3585, type: 3}
+  - {fileID: 3748659926441775064, guid: 4854277e3977490e9f380ee7770c3585, type: 3}
+  - {fileID: -7727282520664072501, guid: 4854277e3977490e9f380ee7770c3585, type: 3}
+  prisonHoldFrames:
+  - {fileID: -6327693175298356300, guid: 3c0059d4a5124ba7b827b8b633c78542, type: 3}
+  - {fileID: 2047848499240012986, guid: 3c0059d4a5124ba7b827b8b633c78542, type: 3}
+  - {fileID: 2327590524401187229, guid: 3c0059d4a5124ba7b827b8b633c78542, type: 3}
+  prisonPopFrames:
+  - {fileID: -1564792026778421629, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
+  - {fileID: -5558638972626050084, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
+  - {fileID: -2215803797830433441, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
+  - {fileID: 8362209804676351249, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
+  - {fileID: -5481803085665272715, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
+  - {fileID: 2451766701667338698, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
+  - {fileID: 8211054040992140963, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
+  - {fileID: -8570621147696561347, guid: d61cd4c747e041769251ea4d798656cb, type: 3}

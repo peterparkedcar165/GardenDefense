@@ -4,7 +4,8 @@ using System.Collections.Generic;
 
 public class Waterlily : Shooter
 {
-    // its shot rises and falls onto the target, no clear line needed (Tommy, 2026-11-27): a Lobber (PlantData.attackStyle)
+    // a Shooter (PlantData.attackStyle; Tommy, 2026-12-18): her bubble homes on its target and needs a clear line, a
+    // blocker in the way stops it. she was a Lobber from 2026-11-27, her shot rising and falling onto the target
 
     public float AoERange, baseAoERange, AoERangeMultiplier, AoERangeAdder;
     public float skillAoERadius;

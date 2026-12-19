@@ -16,6 +16,13 @@ public class BubblePrison : MonoBehaviour
     private const float arcRiseEnd = 0.5f;
     private const float spawnScaleDuration = 0.3f;
 
+    // its look, Tommy's big bubble (2026-12-18), from her data: it grows over her head as it sets off (its appear frames
+    // after the empty first one, in place of the old scale up from nothing), then its hold frames loop while it flies,
+    // 64 PPU at scale 1. without those frames it keeps the old 16 px bubble at scale 4, scaling up
+    private Sprite[] appearFrames, holdFrames;
+    private float frameTime = 0.1f;
+    private SpriteRenderer visualRenderer;
+
     public void Initialize(Vector3 target, float trapRadius, float duration, float damageTakenBonus, Plant source)
     {
         this.targetPosition = target;
@@ -28,7 +35,33 @@ public class BubblePrison : MonoBehaviour
         foreach (Transform t in GetComponentsInChildren<Transform>(true))
             t.gameObject.layer = ignoreLayer;
         StartCoroutine(BubbleRoutine());
-        StartCoroutine(SpawnScale());
+
+        WaterlilyData data = source != null ? source.data as WaterlilyData : null;
+        visualRenderer = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
+        if (data != null && data.prisonHoldFrames != null && data.prisonHoldFrames.Length > 0 && visualRenderer != null)
+        {
+            appearFrames = data.prisonAppearFrames;
+            holdFrames = data.prisonHoldFrames;
+            frameTime = Mathf.Max(0.01f, data.animationFrameTime);
+            visual.localScale = Vector3.one;
+            StartCoroutine(Animate());
+        }
+        else
+            StartCoroutine(SpawnScale());
+    }
+
+    private IEnumerator Animate()
+    {
+        int appearing = appearFrames != null ? Mathf.Max(0, appearFrames.Length - 1) : 0;
+        float elapsed = 0f;
+        while (true)
+        {
+            int frame = Mathf.FloorToInt(elapsed / frameTime);
+            Sprite sprite = frame < appearing ? appearFrames[1 + frame] : holdFrames[(frame - appearing) % holdFrames.Length];
+            if (visualRenderer.sprite != sprite) visualRenderer.sprite = sprite;
+            yield return null;
+            elapsed += Time.deltaTime;
+        }
     }
 
     private IEnumerator SpawnScale()

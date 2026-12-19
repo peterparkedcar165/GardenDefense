@@ -11,16 +11,6 @@ public class WaterlilyData : PlantData
     [Tooltip("Soaked stack cap, flat, no per level scaling")]
     public int maxSoakStacks = 4;
 
-    [Header("Bubble Projectile")]
-    [Tooltip("the bubble leaves from the waterlily and rises straight up this far before it starts coming down onto the target (her sprite top is about 0.6 above her base)")]
-    public float projectileRiseHeight = 0.8f;
-    [Tooltip("seconds the rise takes. it eases to a stop at the top, then the bubble heads down to the target")]
-    public float projectileRiseDuration = 0.3f;
-    [Tooltip("seconds the bubble takes to speed up from 0 to full projectile speed, counted from the moment it spawns (so it overlaps the rise). 0 = full speed right away")]
-    public float projectileLaunchAccelDuration = 0.6f;
-    [Tooltip("when the bubble's target dies or is lost, it keeps coming down onto the target's last spot and ends no higher than this above the ground, so it still hits grounded insects. most grounded insects aim at about 0.4")]
-    public float projectileGroundAimHeight = 0.4f;
-
     // her look (Tommy, 2026-12-11, gd_waterlily_pack): 64 px frames like every plant (Tommy: "base 64x64"), the middle of
     // the pack's 128 px frames, centred on her body; the pixels below are in the pack's 128 px frame, as its README gives them
     [Header("Look")]
@@ -40,6 +30,10 @@ public class WaterlilyData : PlantData
     public Sprite[] bubbleAppearFrames;
     public Sprite[] bubbleTravelFrames;
     public Sprite[] bubblePopFrames;
+    [Tooltip("the Bubble Prison, Tommy's big bubble (2026-12-18), 128 px frames at 64 PPU drawn at scale 1: growing as it sets off over her head (the first frame empty), held round it while it flies and round each insect it traps (looping), bursting when a prison ends")]
+    public Sprite[] prisonAppearFrames;
+    public Sprite[] prisonHoldFrames;
+    public Sprite[] prisonPopFrames;
 
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 5f;
