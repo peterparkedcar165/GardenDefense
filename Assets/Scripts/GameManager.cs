@@ -18,7 +18,9 @@ public class GameManager : MonoBehaviour
     public AudioClip buttonClick, plantPlace, plantSelect;
     private bool paused = false;
     public float gameSpeed = 1f;
-    private float[] speeds = { 0.5f, 1f, 2f, 4f };
+    // 3x between 2x and 4x (Tommy, 2026-12-19); 4x is for testing only, the released game tops out at 3x (Open Loops).
+    // the starting speed setting names them in this order (GameSettings.SpeedNames)
+    private float[] speeds = { 0.5f, 1f, 2f, 3f, 4f };
     private int speedIndex = 1; // starts at 1x
     public int currentWave = 0;
 

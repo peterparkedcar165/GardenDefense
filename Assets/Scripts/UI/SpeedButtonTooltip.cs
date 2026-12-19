@@ -53,7 +53,7 @@ public class SpeedButtonTooltip : MonoBehaviour, IPointerEnterHandler, IPointerE
             foreach (float speed in gm.Speeds)
             {
                 if (lines.Length > 0) lines.Append('\n');
-                // the button's own label: 0.5x, 1x, 2x, 4x
+                // the button's own label: 0.5x, 1x, 2x, 3x, 4x
                 string name = speed + "x";
                 if (Mathf.Approximately(speed, gm.gameSpeed))
                     lines.Append($"<color=green><b>> {name}</b></color>: {Meaning(speed)}");
@@ -70,6 +70,7 @@ public class SpeedButtonTooltip : MonoBehaviour, IPointerEnterHandler, IPointerE
         if (Mathf.Approximately(speed, 1f)) return "normal speed";
         if (Mathf.Approximately(speed, 0.5f)) return "half speed";
         if (Mathf.Approximately(speed, 2f)) return "twice as fast";
+        if (Mathf.Approximately(speed, 3f)) return "three times as fast";
         if (Mathf.Approximately(speed, 4f)) return "four times as fast";
         return speed > 1f ? speed + " times as fast" : speed + " of the normal speed";
     }

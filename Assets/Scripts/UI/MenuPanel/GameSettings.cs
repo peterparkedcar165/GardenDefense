@@ -20,9 +20,13 @@ public static class GameSettings
     public static float Brightness { get; private set; } = 0.5f;
 
     // gameplay
-    public static readonly string[] SpeedNames = { "0.5x", "1x", "2x", "4x" };
-    // into GameManager's speeds (0.5, 1, 2, 4)
+    public static readonly string[] SpeedNames = { "0.5x", "1x", "2x", "3x", "4x" };
+    // into GameManager's speeds (0.5, 1, 2, 3, 4)
     public static int StartSpeedIndex { get; private set; } = 1;
+    // the starting speed is saved under its own key since 3x came in (2026-12-19): the old key's index 3 was 4x, so a
+    // setting saved before then is moved over once, 4x staying 4x
+    private const string StartSpeedKey = "StartingGameSpeed2";
+    private const string OldStartSpeedKey = "StartingGameSpeed";
     public static bool ConfirmUproot { get; private set; }
     public static bool PauseOnLostFocus { get; private set; } = true;
 
@@ -38,7 +42,13 @@ public static class GameSettings
         VSync = PlayerPrefs.GetInt("VSync", 1) == 1;
         FrameRateIndex = Mathf.Clamp(PlayerPrefs.GetInt("FrameRateLimit", 1), 0, FrameRates.Length - 1);
         Brightness = Mathf.Clamp01(PlayerPrefs.GetFloat("Brightness", 0.5f));
-        StartSpeedIndex = Mathf.Clamp(PlayerPrefs.GetInt("StartingGameSpeed", 1), 0, SpeedNames.Length - 1);
+        if (!PlayerPrefs.HasKey(StartSpeedKey) && PlayerPrefs.HasKey(OldStartSpeedKey))
+        {
+            int old = PlayerPrefs.GetInt(OldStartSpeedKey, 1);
+            PlayerPrefs.SetInt(StartSpeedKey, old >= 3 ? 4 : Mathf.Max(0, old));
+            PlayerPrefs.Save();
+        }
+        StartSpeedIndex = Mathf.Clamp(PlayerPrefs.GetInt(StartSpeedKey, 1), 0, SpeedNames.Length - 1);
         ConfirmUproot = PlayerPrefs.GetInt("ConfirmUproot", 0) == 1;
         PauseOnLostFocus = PlayerPrefs.GetInt("PauseOnLostFocus", 1) == 1;
         ColourBlind = PlayerPrefs.GetInt("ColourBlindColours", 0) == 1;
@@ -65,7 +75,7 @@ public static class GameSettings
         Changed?.Invoke();
     }
 
-    public static void SetStartSpeed(int index) { StartSpeedIndex = index; Save("StartingGameSpeed", index); }
+    public static void SetStartSpeed(int index) { StartSpeedIndex = index; Save(StartSpeedKey, index); }
     public static void SetConfirmUproot(bool on) { ConfirmUproot = on; Save("ConfirmUproot", on); }
     public static void SetPauseOnLostFocus(bool on) { PauseOnLostFocus = on; ApplyRunInBackground(); Save("PauseOnLostFocus", on); }
 
