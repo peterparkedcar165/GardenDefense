@@ -2,14 +2,15 @@ using UnityEngine;
 
 // looks for the aloe vera (Tommy, 2026-12-11, GD - Aloe Vera Water Gun Prompt): her puddle is Tommy's art since
 // 2026-12-19 (AloeVeraData.puddleSprite, PuddleFor), the round puddle drawn here only when her data has none; the wave crest
-// is still drawn in code in her blues. each drawn one is made once and shared. they use her own sprite material, so they
-// are lit like the plants
+// is drawn in code. both in her puddle's mint gel (Tommy, 2026-12-19: the wave to match the new puddle; her blues before).
+// each drawn one is made once and shared. they use her own sprite material, so they are lit like the plants
 public static class AloeArt
 {
-    private static readonly Color32 Deep  = new Color32(0x2B, 0x8F, 0xD6, 0xFF);
-    private static readonly Color32 Mid   = new Color32(0x4F, 0xC3, 0xF7, 0xFF);
-    private static readonly Color32 Light = new Color32(0xB3, 0xEC, 0xFF, 0xFF);
-    private static readonly Color32 Foam  = new Color32(0xF2, 0xFC, 0xFF, 0xFF);
+    // colours of her puddle art: its body greens and its shine
+    private static readonly Color32 Deep  = new Color32(0x89, 0xD1, 0x88, 0xFF);
+    private static readonly Color32 Mid   = new Color32(0xAA, 0xE6, 0xAA, 0xFF);
+    private static readonly Color32 Light = new Color32(0xD2, 0xF1, 0xCE, 0xFF);
+    private static readonly Color32 Foam  = new Color32(0xEE, 0xFE, 0xF2, 0xFF);
     private static readonly Color32 Clear = new Color32(0, 0, 0, 0);
 
     private static Sprite _puddle, _wave;
