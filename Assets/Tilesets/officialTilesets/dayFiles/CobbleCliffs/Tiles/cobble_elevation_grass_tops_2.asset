@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 13312, guid: 0000000000000000e000000000000000, type: 0}
   m_Name: cobble_elevation_grass_tops_2
   m_EditorClassIdentifier: UnityEngine.dll::UnityEngine.Tilemaps.Tile
-  m_Sprite: {fileID: -2951024217798963481, guid: b29c7086995b48bf9e8fe7826ee06dbc, type: 3}
+  m_Sprite: {fileID: 3834107020162870717, guid: b63a5a7319804fdaa405c6fff7b2cdb8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_Transform:
     e00: 1
