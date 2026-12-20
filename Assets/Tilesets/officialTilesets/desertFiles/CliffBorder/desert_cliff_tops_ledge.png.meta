@@ -1,0 +1,2795 @@
+fileFormatVersion: 2
+guid: 79c405925de24340a8ec2cc4b3a31a3c
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5881002135500326279
+    second: desert_cliff_tops_ledge_0
+  - first:
+      213: 5004661665728174805
+    second: desert_cliff_tops_ledge_1
+  - first:
+      213: 8689497635751748082
+    second: desert_cliff_tops_ledge_2
+  - first:
+      213: -6934069969097398898
+    second: desert_cliff_tops_ledge_3
+  - first:
+      213: -998667772797383095
+    second: desert_cliff_tops_ledge_4
+  - first:
+      213: 1657739749496634983
+    second: desert_cliff_tops_ledge_5
+  - first:
+      213: -8663158839629034398
+    second: desert_cliff_tops_ledge_6
+  - first:
+      213: -966452360752269035
+    second: desert_cliff_tops_ledge_7
+  - first:
+      213: 5017440652627841318
+    second: desert_cliff_tops_ledge_8
+  - first:
+      213: 968410739506746253
+    second: desert_cliff_tops_ledge_9
+  - first:
+      213: 2716173702156687629
+    second: desert_cliff_tops_ledge_10
+  - first:
+      213: 6673435868172305446
+    second: desert_cliff_tops_ledge_11
+  - first:
+      213: -8952370751594636116
+    second: desert_cliff_tops_ledge_12
+  - first:
+      213: -4953505328279362147
+    second: desert_cliff_tops_ledge_13
+  - first:
+      213: -511225467626023502
+    second: desert_cliff_tops_ledge_14
+  - first:
+      213: -4051724446481027653
+    second: desert_cliff_tops_ledge_15
+  - first:
+      213: 5164908819766969230
+    second: desert_cliff_tops_ledge_16
+  - first:
+      213: 1028549409152270759
+    second: desert_cliff_tops_ledge_17
+  - first:
+      213: -1614050563484318129
+    second: desert_cliff_tops_ledge_18
+  - first:
+      213: -4613386614057341780
+    second: desert_cliff_tops_ledge_19
+  - first:
+      213: 1354708313132943790
+    second: desert_cliff_tops_ledge_20
+  - first:
+      213: 8620959646273292451
+    second: desert_cliff_tops_ledge_21
+  - first:
+      213: -9155880445953908401
+    second: desert_cliff_tops_ledge_22
+  - first:
+      213: 1738620581912695914
+    second: desert_cliff_tops_ledge_23
+  - first:
+      213: -4664294229457625032
+    second: desert_cliff_tops_ledge_24
+  - first:
+      213: -5425998201202112139
+    second: desert_cliff_tops_ledge_25
+  - first:
+      213: -5679548599100882707
+    second: desert_cliff_tops_ledge_26
+  - first:
+      213: 395115213229166754
+    second: desert_cliff_tops_ledge_27
+  - first:
+      213: -590734006995900535
+    second: desert_cliff_tops_ledge_28
+  - first:
+      213: -3496550727909129423
+    second: desert_cliff_tops_ledge_29
+  - first:
+      213: -8094974704634627606
+    second: desert_cliff_tops_ledge_30
+  - first:
+      213: -7859886709533030321
+    second: desert_cliff_tops_ledge_31
+  - first:
+      213: 1997414045069441578
+    second: desert_cliff_tops_ledge_32
+  - first:
+      213: -4529419999166594780
+    second: desert_cliff_tops_ledge_33
+  - first:
+      213: -4460719276720262306
+    second: desert_cliff_tops_ledge_34
+  - first:
+      213: 7801344126067548219
+    second: desert_cliff_tops_ledge_35
+  - first:
+      213: -141585851198845413
+    second: desert_cliff_tops_ledge_36
+  - first:
+      213: 7108041989200649466
+    second: desert_cliff_tops_ledge_37
+  - first:
+      213: 7510623400453965917
+    second: desert_cliff_tops_ledge_38
+  - first:
+      213: -2357201068654959482
+    second: desert_cliff_tops_ledge_39
+  - first:
+      213: 2865549495637403628
+    second: desert_cliff_tops_ledge_40
+  - first:
+      213: 6293865304029804677
+    second: desert_cliff_tops_ledge_41
+  - first:
+      213: -4167264062617538589
+    second: desert_cliff_tops_ledge_42
+  - first:
+      213: -253952537471977179
+    second: desert_cliff_tops_ledge_43
+  - first:
+      213: 4456200119102423313
+    second: desert_cliff_tops_ledge_44
+  - first:
+      213: -233752400605092226
+    second: desert_cliff_tops_ledge_45
+  - first:
+      213: 844572075093753148
+    second: desert_cliff_tops_ledge_46
+  - first:
+      213: -2718132788605430697
+    second: desert_cliff_tops_ledge_47
+  - first:
+      213: -4039993962009384234
+    second: desert_cliff_tops_ledge_48
+  - first:
+      213: -9080514245210556602
+    second: desert_cliff_tops_ledge_49
+  - first:
+      213: -4553896365771162983
+    second: desert_cliff_tops_ledge_50
+  - first:
+      213: 7126788721342273428
+    second: desert_cliff_tops_ledge_51
+  - first:
+      213: 5887927871192591201
+    second: desert_cliff_tops_ledge_52
+  - first:
+      213: 4782515270169236134
+    second: desert_cliff_tops_ledge_53
+  - first:
+      213: 1611436824051767940
+    second: desert_cliff_tops_ledge_54
+  - first:
+      213: -963037364932503217
+    second: desert_cliff_tops_ledge_55
+  - first:
+      213: -5825503867711379469
+    second: desert_cliff_tops_ledge_56
+  - first:
+      213: -6169213449398896593
+    second: desert_cliff_tops_ledge_57
+  - first:
+      213: -3243512738014237668
+    second: desert_cliff_tops_ledge_58
+  - first:
+      213: 5320694904729246904
+    second: desert_cliff_tops_ledge_59
+  - first:
+      213: 8179976693694070804
+    second: desert_cliff_tops_ledge_60
+  - first:
+      213: -1624162646047830469
+    second: desert_cliff_tops_ledge_61
+  - first:
+      213: -6593334494055617625
+    second: desert_cliff_tops_ledge_62
+  - first:
+      213: -9081765897688994084
+    second: desert_cliff_tops_ledge_63
+  - first:
+      213: 4336984729359641802
+    second: desert_cliff_tops_ledge_64
+  - first:
+      213: -6422324748271882441
+    second: desert_cliff_tops_ledge_65
+  - first:
+      213: -5187771058816518116
+    second: desert_cliff_tops_ledge_66
+  - first:
+      213: 7122790644598554131
+    second: desert_cliff_tops_ledge_67
+  - first:
+      213: 6715438786455174968
+    second: desert_cliff_tops_ledge_68
+  - first:
+      213: 7629570953074899420
+    second: desert_cliff_tops_ledge_69
+  - first:
+      213: -3087537625221802803
+    second: desert_cliff_tops_ledge_70
+  - first:
+      213: -815025418500469883
+    second: desert_cliff_tops_ledge_71
+  - first:
+      213: 2409547055815299326
+    second: desert_cliff_tops_ledge_72
+  - first:
+      213: 7932818024256625198
+    second: desert_cliff_tops_ledge_73
+  - first:
+      213: -8462992892565888857
+    second: desert_cliff_tops_ledge_74
+  - first:
+      213: 3758156412471203831
+    second: desert_cliff_tops_ledge_75
+  - first:
+      213: 523935714974369259
+    second: desert_cliff_tops_ledge_76
+  - first:
+      213: -1759811769380335505
+    second: desert_cliff_tops_ledge_77
+  - first:
+      213: -4197868997504503262
+    second: desert_cliff_tops_ledge_78
+  - first:
+      213: 6183211794687011922
+    second: desert_cliff_tops_ledge_79
+  - first:
+      213: -4461351173930707810
+    second: desert_cliff_tops_ledge_80
+  - first:
+      213: 8613067526738904497
+    second: desert_cliff_tops_ledge_81
+  - first:
+      213: 3044350114985781744
+    second: desert_cliff_tops_ledge_82
+  - first:
+      213: -8642952435108385951
+    second: desert_cliff_tops_ledge_83
+  - first:
+      213: -8469717730484752991
+    second: desert_cliff_tops_ledge_84
+  - first:
+      213: 3407484972314916384
+    second: desert_cliff_tops_ledge_85
+  - first:
+      213: 4780886399330079349
+    second: desert_cliff_tops_ledge_86
+  - first:
+      213: 7563599836554460006
+    second: desert_cliff_tops_ledge_87
+  - first:
+      213: -6773630920354830363
+    second: desert_cliff_tops_ledge_88
+  - first:
+      213: 1842397318198081932
+    second: desert_cliff_tops_ledge_89
+  - first:
+      213: 6194599298640575495
+    second: desert_cliff_tops_ledge_90
+  - first:
+      213: 884700927265687896
+    second: desert_cliff_tops_ledge_91
+  - first:
+      213: -4009978970271167111
+    second: desert_cliff_tops_ledge_92
+  - first:
+      213: 282214860720320223
+    second: desert_cliff_tops_ledge_93
+  - first:
+      213: -4332506456634847032
+    second: desert_cliff_tops_ledge_94
+  - first:
+      213: -2114711175837947864
+    second: desert_cliff_tops_ledge_95
+  - first:
+      213: 7053830973277217096
+    second: desert_cliff_tops_ledge_96
+  - first:
+      213: 6161930485328975514
+    second: desert_cliff_tops_ledge_97
+  - first:
+      213: 1092625362870152522
+    second: desert_cliff_tops_ledge_98
+  - first:
+      213: 4032846109610173662
+    second: desert_cliff_tops_ledge_99
+  - first:
+      213: -216988898703583030
+    second: desert_cliff_tops_ledge_100
+  - first:
+      213: -3996298273360116285
+    second: desert_cliff_tops_ledge_101
+  - first:
+      213: 3708360382302551478
+    second: desert_cliff_tops_ledge_102
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 4096
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 895f7e56babd416f97dec2464b3de9bd
+      internalID: -5881002135500326279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5cc495185d9475cbe5e8f936d36da98
+      internalID: 5004661665728174805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21611a9f7d864501b9754b22cbfa9965
+      internalID: 8689497635751748082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3add3ac88aef47999969011dc48d1111
+      internalID: -6934069969097398898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf3cef218f0411f82c201be9308834a
+      internalID: -998667772797383095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83efcb1489da478d9a8115f9a038e3cf
+      internalID: 1657739749496634983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2528cee26d2744e68eee256088fa3d5a
+      internalID: -8663158839629034398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc5fce4bea2e4eef93ed8e50aa4bfe7b
+      internalID: -966452360752269035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d341e96475f46e6aba390639f40a9aa
+      internalID: 5017440652627841318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 640
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42f3ee36e2a346b2ba49d00885e7b774
+      internalID: 968410739506746253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb8f19712c694d8784551c398a71e3db
+      internalID: 2716173702156687629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_11
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b6199b5e2a84287a697e160c931da5d
+      internalID: 6673435868172305446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_12
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6562ca8897a04ee983524541d39e4dce
+      internalID: -8952370751594636116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_13
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 897a8c4dea5144b39b703baa0cf35498
+      internalID: -4953505328279362147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_14
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42665f6557654fa99a0aa79c584dd678
+      internalID: -511225467626023502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_15
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8fb0191baf2404a91b840099c007500
+      internalID: -4051724446481027653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_16
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bea1511869d4d329da85ffd615b74e8
+      internalID: 5164908819766969230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_17
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f997d1843e5341158121ac1ddde8d50f
+      internalID: 1028549409152270759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_18
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38aae163152a4975ad48a620e1101fff
+      internalID: -1614050563484318129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_19
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 576
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ec9bdb513434074a5f33282e7d1decd
+      internalID: -4613386614057341780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_20
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1de6d156e9114287b223d3be70a550c6
+      internalID: 1354708313132943790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_21
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2273b04af99347f19a9f3702cb950ab2
+      internalID: 8620959646273292451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_22
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b3ad6b5a8b944949436d8f44221eac9
+      internalID: -9155880445953908401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_23
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16f22b959d3490f93d7baea44cea972
+      internalID: 1738620581912695914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_24
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 560d9f7c5e1340fbab0f0aa8c4edf275
+      internalID: -4664294229457625032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_25
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3eb141ef4cf749e2bdedc57acb6b7cb6
+      internalID: -5425998201202112139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_26
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1ac6204ad2b4b8aa01a83845a380296
+      internalID: -5679548599100882707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_27
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10cc62671734c2fa4a8adf80a82a870
+      internalID: 395115213229166754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d80c654817444d4caaf18fc2931cb017
+      internalID: -590734006995900535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_29
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 512
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1fcc92942594560bdf685d86e35a069
+      internalID: -3496550727909129423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2487dc54261c48a28ef8625baac57ca0
+      internalID: -8094974704634627606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_31
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d36ee59bce74e1d91cf3639074b0413
+      internalID: -7859886709533030321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_32
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f1aade0dc84f3ab0dc741bd7760505
+      internalID: 1997414045069441578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_33
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcbadddd82b14bcd8f5cfe73c2efb7e3
+      internalID: -4529419999166594780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4161087874c84fbaa4652d4cb6233a01
+      internalID: -4460719276720262306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_35
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbc4947c01fd4b0d9d114016528a7313
+      internalID: 7801344126067548219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_36
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a62391f7f22401b95f9563065699a35
+      internalID: -141585851198845413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_37
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 837b185fe7714ba4b66c8c4c6b19a598
+      internalID: 7108041989200649466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_38
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bf1000ce14a4493848bf7e2a81c2ab5
+      internalID: 7510623400453965917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_39
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 448
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58ac8cd0bbf44f46a465611018a49b5c
+      internalID: -2357201068654959482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a0d2afe9da94ffb916ccb7c709e4ce9
+      internalID: 2865549495637403628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_41
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee540ab09c394d7e871b55a8d9e9d1fe
+      internalID: 6293865304029804677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_42
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75a20797d2524ab1bf2af41d09337133
+      internalID: -4167264062617538589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_43
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 980c672f4a0b42fe9644c99853f6c857
+      internalID: -253952537471977179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_44
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b20d0fd1a7064a00b127d1fe32e5aa79
+      internalID: 4456200119102423313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_45
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32f6fab3ae7448f8b4a40a1eb12cb432
+      internalID: -233752400605092226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_46
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e37b3d7ac16244f681aa0e070d1c3608
+      internalID: 844572075093753148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_47
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2abe488c0eb24ccbb048dba01f696ee7
+      internalID: -2718132788605430697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_48
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a51b3e58a754b2b98a86ebcfeeadb87
+      internalID: -4039993962009384234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_49
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82c68944ddf64ae2b507a6b2ed9fabf1
+      internalID: -9080514245210556602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f021a7f8dd544e289aee59837c986b9
+      internalID: -4553896365771162983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_51
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40c8375b7fd44d3990b635f429d77cf5
+      internalID: 7126788721342273428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_52
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 627c8253b15d4b76b66598ddef265b01
+      internalID: 5887927871192591201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_53
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27120746ff454bbdb0164e8258f81589
+      internalID: 4782515270169236134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_54
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 076f19e4d5bc4e4190d70f85e019f12a
+      internalID: 1611436824051767940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_55
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9672050c7bb417382fa4e53a818bbae
+      internalID: -963037364932503217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_56
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aed9a119de9748e9b0baf8a35592faf0
+      internalID: -5825503867711379469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_57
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8df9fc3e37b7487b8307a89d41d10ced
+      internalID: -6169213449398896593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_58
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 512de10046de42f494a614485c99995f
+      internalID: -3243512738014237668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_59
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 320
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc29c85414334ae1971f2e64a8debca8
+      internalID: 5320694904729246904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adb46801f5c04fce98bdfa2015600bd0
+      internalID: 8179976693694070804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_61
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b43ef214ed1e46b7b898ab731891258b
+      internalID: -1624162646047830469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_62
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e5bff1879f94cc090007ad8b0f2e702
+      internalID: -6593334494055617625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_63
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8933474f3c3949bfbfeaac640ddcaea2
+      internalID: -9081765897688994084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_64
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65c91d9750a749539cd636994d1ec67b
+      internalID: 4336984729359641802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_65
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ffb43ac1e14a4d962e3dde333ac978
+      internalID: -6422324748271882441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_66
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99e7ea14c8b54e2e9741d53782584d89
+      internalID: -5187771058816518116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_67
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e75f29641784e7cadf60b3c248ddad6
+      internalID: 7122790644598554131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_68
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df0acfaf4a764f6d872e2ef87ade7e5f
+      internalID: 6715438786455174968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_69
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 256
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72aa41c8e1854e14a7d0526be7dd2681
+      internalID: 7629570953074899420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_70
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bfc5beaf55f46b3941de92883e35f82
+      internalID: -3087537625221802803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_71
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ef9a84c8f6846f4982a57da4400e0e4
+      internalID: -815025418500469883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_72
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 094bed921fb542d6bd1c7f4d45689059
+      internalID: 2409547055815299326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_73
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 592377d39cc84747aa2b7cd89fc8f297
+      internalID: 7932818024256625198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_74
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ae9a609bb874653b04f65de943f781b
+      internalID: -8462992892565888857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_75
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca3084eb8ae0401c80a082999a37abcc
+      internalID: 3758156412471203831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_76
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dafdad0cefba453bb44a298792102349
+      internalID: 523935714974369259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_77
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6d27cbb5e2146ce87e6d505161e6f38
+      internalID: -1759811769380335505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_78
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2a254c9fde44cedb411357aa99e39b5
+      internalID: -4197868997504503262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_79
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 192
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90ec076117a147089991801bdb1e9c66
+      internalID: 6183211794687011922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6f5b47d2506404da833f6b637be1a19
+      internalID: -4461351173930707810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_81
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efe5f35dcd9045e680a2404dee15a1b3
+      internalID: 8613067526738904497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_82
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17840251a6394b88b9d174d6cc5b883e
+      internalID: 3044350114985781744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_83
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dca773e6ed9468598ec646109a51e81
+      internalID: -8642952435108385951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_84
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 049245123bd94221b4899ebad0599898
+      internalID: -8469717730484752991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_85
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c55b03af09ea48d4af0ee6e92c420fd5
+      internalID: 3407484972314916384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_86
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6866c95f630e4266a9c5b8fd2d5fd63e
+      internalID: 4780886399330079349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_87
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b749ec85707f462982fdc54ede5584a2
+      internalID: 7563599836554460006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_88
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67d5cc054b5b49569d34e837ac6f15fb
+      internalID: -6773630920354830363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_89
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 128
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 455bdc302b064eb392bf3f1959217851
+      internalID: 1842397318198081932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_90
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3824d3c3cf54c1d9efe923a14743450
+      internalID: 6194599298640575495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_91
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3148d8f3d0f2485c87ab2fd3d670c6ca
+      internalID: 884700927265687896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_92
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf61371782949f69a9c6925525144af
+      internalID: -4009978970271167111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_93
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c79e871237e6490d9d3b2bee08d4073c
+      internalID: 282214860720320223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_94
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 887c0243e49b44ee951262cd180cf9e3
+      internalID: -4332506456634847032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_95
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e73166783ba4c93921f5ca354cd28d1
+      internalID: -2114711175837947864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_96
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec7df291cfd242178bed677e839ab66f
+      internalID: 7053830973277217096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_97
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d76b9edcedf44ff2ac9f477be38c7a8a
+      internalID: 6161930485328975514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_98
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 673713e4523746379b068e4d57eb2e8c
+      internalID: 1092625362870152522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_99
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 64
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fca189b77854b0b9893161dba2ce141
+      internalID: 4032846109610173662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_100
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14e13ea90055422fbe9fca7ec23b2fd1
+      internalID: -216988898703583030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_101
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f8d5489fa464e4383ac604fe7ce0691
+      internalID: -3996298273360116285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: desert_cliff_tops_ledge_102
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 64
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9dac88c540d41708152d187ad21e0f1
+      internalID: 3708360382302551478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: dc1ee968c4e844b4bd9bfcd17110de07
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      desert_cliff_tops_ledge_0: -5881002135500326279
+      desert_cliff_tops_ledge_1: 5004661665728174805
+      desert_cliff_tops_ledge_2: 8689497635751748082
+      desert_cliff_tops_ledge_3: -6934069969097398898
+      desert_cliff_tops_ledge_4: -998667772797383095
+      desert_cliff_tops_ledge_5: 1657739749496634983
+      desert_cliff_tops_ledge_6: -8663158839629034398
+      desert_cliff_tops_ledge_7: -966452360752269035
+      desert_cliff_tops_ledge_8: 5017440652627841318
+      desert_cliff_tops_ledge_9: 968410739506746253
+      desert_cliff_tops_ledge_10: 2716173702156687629
+      desert_cliff_tops_ledge_11: 6673435868172305446
+      desert_cliff_tops_ledge_12: -8952370751594636116
+      desert_cliff_tops_ledge_13: -4953505328279362147
+      desert_cliff_tops_ledge_14: -511225467626023502
+      desert_cliff_tops_ledge_15: -4051724446481027653
+      desert_cliff_tops_ledge_16: 5164908819766969230
+      desert_cliff_tops_ledge_17: 1028549409152270759
+      desert_cliff_tops_ledge_18: -1614050563484318129
+      desert_cliff_tops_ledge_19: -4613386614057341780
+      desert_cliff_tops_ledge_20: 1354708313132943790
+      desert_cliff_tops_ledge_21: 8620959646273292451
+      desert_cliff_tops_ledge_22: -9155880445953908401
+      desert_cliff_tops_ledge_23: 1738620581912695914
+      desert_cliff_tops_ledge_24: -4664294229457625032
+      desert_cliff_tops_ledge_25: -5425998201202112139
+      desert_cliff_tops_ledge_26: -5679548599100882707
+      desert_cliff_tops_ledge_27: 395115213229166754
+      desert_cliff_tops_ledge_28: -590734006995900535
+      desert_cliff_tops_ledge_29: -3496550727909129423
+      desert_cliff_tops_ledge_30: -8094974704634627606
+      desert_cliff_tops_ledge_31: -7859886709533030321
+      desert_cliff_tops_ledge_32: 1997414045069441578
+      desert_cliff_tops_ledge_33: -4529419999166594780
+      desert_cliff_tops_ledge_34: -4460719276720262306
+      desert_cliff_tops_ledge_35: 7801344126067548219
+      desert_cliff_tops_ledge_36: -141585851198845413
+      desert_cliff_tops_ledge_37: 7108041989200649466
+      desert_cliff_tops_ledge_38: 7510623400453965917
+      desert_cliff_tops_ledge_39: -2357201068654959482
+      desert_cliff_tops_ledge_40: 2865549495637403628
+      desert_cliff_tops_ledge_41: 6293865304029804677
+      desert_cliff_tops_ledge_42: -4167264062617538589
+      desert_cliff_tops_ledge_43: -253952537471977179
+      desert_cliff_tops_ledge_44: 4456200119102423313
+      desert_cliff_tops_ledge_45: -233752400605092226
+      desert_cliff_tops_ledge_46: 844572075093753148
+      desert_cliff_tops_ledge_47: -2718132788605430697
+      desert_cliff_tops_ledge_48: -4039993962009384234
+      desert_cliff_tops_ledge_49: -9080514245210556602
+      desert_cliff_tops_ledge_50: -4553896365771162983
+      desert_cliff_tops_ledge_51: 7126788721342273428
+      desert_cliff_tops_ledge_52: 5887927871192591201
+      desert_cliff_tops_ledge_53: 4782515270169236134
+      desert_cliff_tops_ledge_54: 1611436824051767940
+      desert_cliff_tops_ledge_55: -963037364932503217
+      desert_cliff_tops_ledge_56: -5825503867711379469
+      desert_cliff_tops_ledge_57: -6169213449398896593
+      desert_cliff_tops_ledge_58: -3243512738014237668
+      desert_cliff_tops_ledge_59: 5320694904729246904
+      desert_cliff_tops_ledge_60: 8179976693694070804
+      desert_cliff_tops_ledge_61: -1624162646047830469
+      desert_cliff_tops_ledge_62: -6593334494055617625
+      desert_cliff_tops_ledge_63: -9081765897688994084
+      desert_cliff_tops_ledge_64: 4336984729359641802
+      desert_cliff_tops_ledge_65: -6422324748271882441
+      desert_cliff_tops_ledge_66: -5187771058816518116
+      desert_cliff_tops_ledge_67: 7122790644598554131
+      desert_cliff_tops_ledge_68: 6715438786455174968
+      desert_cliff_tops_ledge_69: 7629570953074899420
+      desert_cliff_tops_ledge_70: -3087537625221802803
+      desert_cliff_tops_ledge_71: -815025418500469883
+      desert_cliff_tops_ledge_72: 2409547055815299326
+      desert_cliff_tops_ledge_73: 7932818024256625198
+      desert_cliff_tops_ledge_74: -8462992892565888857
+      desert_cliff_tops_ledge_75: 3758156412471203831
+      desert_cliff_tops_ledge_76: 523935714974369259
+      desert_cliff_tops_ledge_77: -1759811769380335505
+      desert_cliff_tops_ledge_78: -4197868997504503262
+      desert_cliff_tops_ledge_79: 6183211794687011922
+      desert_cliff_tops_ledge_80: -4461351173930707810
+      desert_cliff_tops_ledge_81: 8613067526738904497
+      desert_cliff_tops_ledge_82: 3044350114985781744
+      desert_cliff_tops_ledge_83: -8642952435108385951
+      desert_cliff_tops_ledge_84: -8469717730484752991
+      desert_cliff_tops_ledge_85: 3407484972314916384
+      desert_cliff_tops_ledge_86: 4780886399330079349
+      desert_cliff_tops_ledge_87: 7563599836554460006
+      desert_cliff_tops_ledge_88: -6773630920354830363
+      desert_cliff_tops_ledge_89: 1842397318198081932
+      desert_cliff_tops_ledge_90: 6194599298640575495
+      desert_cliff_tops_ledge_91: 884700927265687896
+      desert_cliff_tops_ledge_92: -4009978970271167111
+      desert_cliff_tops_ledge_93: 282214860720320223
+      desert_cliff_tops_ledge_94: -4332506456634847032
+      desert_cliff_tops_ledge_95: -2114711175837947864
+      desert_cliff_tops_ledge_96: 7053830973277217096
+      desert_cliff_tops_ledge_97: 6161930485328975514
+      desert_cliff_tops_ledge_98: 1092625362870152522
+      desert_cliff_tops_ledge_99: 4032846109610173662
+      desert_cliff_tops_ledge_100: -216988898703583030
+      desert_cliff_tops_ledge_101: -3996298273360116285
+      desert_cliff_tops_ledge_102: 3708360382302551478
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -78,6 +78,9 @@ public class CliffBuilder : MonoBehaviour
          14,  15,  14,  16,  14,  15,  14,  16,  14,  15,  14,  16,  14,  15,  14,  16
     };
 
+    // a set's own lookup table when it has one (the ledge shadow art, 2026-12-19), else the built in one above
+    private static int[] Table(int[] own, int[] builtIn) => own != null && own.Length == 256 ? own : builtIn;
+
     // the map's cells (from boundsMap's tiles), or none
     private bool _hasBounds;
     private Vector2Int _min, _max;
@@ -195,6 +198,7 @@ public class CliffBuilder : MonoBehaviour
         if (cliffSet == null || tops == null || faces == null || raisedMaps == null || map == null) return;
         TileBase[] topTiles = cliffSet.topTiles ?? new TileBase[0];
         TileBase[] faceTiles = cliffSet.faceTiles ?? new TileBase[0];
+        int[] topLut = Table(cliffSet.topLut, TopLut), faceLut = Table(cliffSet.faceLut, FaceLut);
         FindBounds();
         BoundsInt area = Area();
         bool raises = System.Array.IndexOf(raisedMaps, map) >= 0;
@@ -224,12 +228,12 @@ public class CliffBuilder : MonoBehaviour
                 TileBase top = null, face = null;
                 if (Raised(p))
                 {
-                    int i = TopLut[bits];
+                    int i = topLut[bits];
                     if (i >= 0 && i < topTiles.Length) top = topTiles[i];
                 }
                 else
                 {
-                    int i = FaceLut[bits];
+                    int i = faceLut[bits];
                     if (i >= 0 && i < faceTiles.Length) face = faceTiles[i];
                 }
                 if (tops.GetTile(p) != top) topChanges[p] = top;
@@ -278,6 +282,7 @@ public class CliffBuilder : MonoBehaviour
         if (cliffSet == null || tops == null || faces == null || raisedMaps == null) return;
         TileBase[] topTiles = cliffSet.topTiles ?? new TileBase[0];
         TileBase[] faceTiles = cliffSet.faceTiles ?? new TileBase[0];
+        int[] topLut = Table(cliffSet.topLut, TopLut), faceLut = Table(cliffSet.faceLut, FaceLut);
         FindBounds();
 
         var wantTops = new Dictionary<Vector3Int, TileBase>();
@@ -287,12 +292,12 @@ public class CliffBuilder : MonoBehaviour
             int bits = Neighbours(p);
             if (Raised(p))
             {
-                int i = TopLut[bits];
+                int i = topLut[bits];
                 if (i >= 0 && i < topTiles.Length && topTiles[i] != null) wantTops[p] = topTiles[i];
             }
             else
             {
-                int i = FaceLut[bits];
+                int i = faceLut[bits];
                 if (i >= 0 && i < faceTiles.Length && faceTiles[i] != null) wantFaces[p] = faceTiles[i];
             }
         }

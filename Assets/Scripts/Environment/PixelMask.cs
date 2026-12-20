@@ -99,8 +99,8 @@ public static class PixelMask
 
     // a cliff top piece's drawn edge (Tommy, 2026-11-28: cliff edges rugged as drawn): which of its pixels lie outside
     // the outline, on the low side. the piece is see through in the middle, so whatever the middle reaches without
-    // crossing a drawn pixel (half opaque or more) is the raised top; the drawn outline and rim tufts are raised too;
-    // the see through rest is outside
+    // crossing a drawn pixel (fully opaque; the cliffs' shadows don't count) is the raised top; the drawn outline and rim
+    // tufts are raised too; the see through rest, shadows included, is outside
     public class Edge
     {
         public int width, height;
@@ -133,7 +133,10 @@ public static class PixelMask
             for (int x = 0; x < w; x++)
             {
                 int i = (y0 + y) * texW + x0 + x;
-                drawn[y * w + x] = i >= 0 && i < pixels.Length && pixels[i].a >= 128;
+                // only fully drawn pixels: the outline and tufts are opaque, the cliffs' shadows see through (alpha 178 and
+                // 89, Tommy's ledge shadows, 2026-12-19: "make sure that the shadows of cliffs don't count for the cliff
+                // hitboxes"), so the raised ground ends at the drawn outline and a shadow is low ground
+                drawn[y * w + x] = i >= 0 && i < pixels.Length && pixels[i].a == 255;
             }
         // the middle, or the see through pixel nearest it
         int start = -1;
