@@ -172,7 +172,8 @@ MonoBehaviour:
   prisonProjectileTransparency: 0.15
   prisonAnchorFromBottom: 0.1
   prisonSplashRingParticles: 150
-  prisonSplashSprayParticles: 100
+  prisonSplashFloatParticles: 100
+  prisonSplashOutlineParticles: 80
   prisonTrappedExtraSize: 0.15
   prisonBubbleTransparency: 0.502
   path1AttackDamagePerLevel: 5

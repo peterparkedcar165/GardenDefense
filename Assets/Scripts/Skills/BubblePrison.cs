@@ -40,13 +40,16 @@ public class BubblePrison : MonoBehaviour
     private Vector2 spriteAnchor;
     private Vector3 anchor;
 
-    // the splash when it lands (Tommy, 2026-12-22: lots of water particles), her bubble's hit burst played twice, kept
-    // from the start so it still splashes if she dies while it flies: a ring of droplets thrown out along the ground to
-    // the trap radius, and a spray thrown up that falls back over the trap area
+    // the splash when it lands (Tommy, 2026-12-22: lots of water particles), her bubble's hit burst (little bubbles)
+    // played three times, kept from the start so it still splashes if she dies while it flies: a ring thrown out along
+    // the ground to the trap radius, bubbles floating up over the trap area (they're bubbles: they float, they don't
+    // fall like drops), and bubbles evenly round the big bubble's outline where it pops, showing its roundness
     private GameObject splashPrefab;
-    private int splashRing = 150, splashSpray = 100;
+    private int splashRing = 150, splashFloat = 100, splashOutline = 80;
     private const float RingLifetime = 0.7f;
     private static Gradient _fade;
+    // the drawn bubble's box in its sprite's units (PixelMask.DrawnBox), for where its outline is when it pops
+    private Rect drawnBox;
 
     // at the start of her cast: the bubble at her ground spot, drawn at chargePoint (the bubble over her head), size 0
     public void Charge(Vector3 target, float trapRadius, Vector3 chargePoint, Plant source)
@@ -68,7 +71,8 @@ public class BubblePrison : MonoBehaviour
         if (data != null)
         {
             splashRing = Mathf.Max(0, data.prisonSplashRingParticles);
-            splashSpray = Mathf.Max(0, data.prisonSplashSprayParticles);
+            splashFloat = Mathf.Max(0, data.prisonSplashFloatParticles);
+            splashOutline = Mathf.Max(0, data.prisonSplashOutlineParticles);
         }
         if (data != null && data.prisonHoldFrames != null && data.prisonHoldFrames.Length > 0 && visualRenderer != null)
         {
@@ -77,6 +81,7 @@ public class BubblePrison : MonoBehaviour
             visualRenderer.sprite = holdFrames[0];
             FitToCircle();
             Rect drawn = PixelMask.DrawnBox(holdFrames[0]);
+            drawnBox = drawn;
             spriteAnchor = new Vector2(drawn.center.x, drawn.yMin + drawn.height * Mathf.Clamp01(data.prisonAnchorFromBottom));
             Color tint = visualRenderer.color;
             tint.a = 1f - Mathf.Clamp01(data.prisonProjectileTransparency);
@@ -209,31 +214,82 @@ public class BubblePrison : MonoBehaviour
             }
         }
 
-        // the spray: thrown up from all over the middle of the area, falling back under gravity
-        if (splashSpray > 0)
+        // floating: little bubbles all over the area, drifting a little and rising slowly as they fade
+        if (splashFloat > 0)
         {
-            ParticleSystem spray = SplashSystem(at, splashSpray);
-            if (spray != null)
+            ParticleSystem floating = SplashSystem(at, splashFloat);
+            if (floating != null)
             {
-                var main = spray.main;
-                main.startLifetime = new ParticleSystem.MinMaxCurve(0.6f, 1f);
-                main.startSpeed = new ParticleSystem.MinMaxCurve(2.5f, 4.5f);
-                main.startSize = new ParticleSystem.MinMaxCurve(0.1f, 0.25f);
-                main.gravityModifier = 1f;
-                var shape = spray.shape;
+                Float(floating, new ParticleSystem.MinMaxCurve(1f, 1.8f), new ParticleSystem.MinMaxCurve(0.05f, 0.3f), -0.08f);
+                var main = floating.main;
+                main.startDelay = new ParticleSystem.MinMaxCurve(0f, 0.25f);
+                main.startSize = new ParticleSystem.MinMaxCurve(0.08f, 0.22f);
+                var shape = floating.shape;
                 shape.enabled = true;
-                shape.shapeType = ParticleSystemShapeType.Cone;
-                shape.angle = 30f;
-                shape.radius = Mathf.Max(0.05f, trapRadius * 0.7f);
-                shape.rotation = new Vector3(-90f, 0f, 0f);
-                var limit = spray.limitVelocityOverLifetime;
-                limit.enabled = false;
-                var color = spray.colorOverLifetime;
-                color.enabled = true;
-                color.color = new ParticleSystem.MinMaxGradient(Fade());
-                spray.Play();
+                shape.shapeType = ParticleSystemShapeType.Circle;
+                shape.radius = Mathf.Max(0.05f, trapRadius * 0.8f);
+                shape.radiusThickness = 1f;
+                shape.arc = 360f;
+                shape.arcMode = ParticleSystemShapeMultiModeValue.Random;
+                floating.Play();
             }
         }
+
+        // the outline: little bubbles evenly round where the big bubble was drawn, drifting outward and up
+        if (splashOutline > 0 && visual != null)
+        {
+            Vector3 middle;
+            float radius;
+            if (drawnBox.width > 0f)
+            {
+                middle = visual.TransformPoint(drawnBox.center);
+                radius = drawnBox.width * 0.5f * Mathf.Abs(visual.lossyScale.x);
+            }
+            else
+            {
+                Bounds drawn = visualRenderer != null ? visualRenderer.bounds : new Bounds(at, Vector3.one * trapRadius * 2f);
+                middle = drawn.center;
+                radius = drawn.extents.x;
+            }
+            middle.z = at.z;
+            ParticleSystem outline = SplashSystem(middle, splashOutline);
+            if (outline != null)
+            {
+                Float(outline, new ParticleSystem.MinMaxCurve(0.9f, 1.5f), new ParticleSystem.MinMaxCurve(0.2f, 0.6f), -0.06f);
+                var main = outline.main;
+                main.startSize = new ParticleSystem.MinMaxCurve(0.1f, 0.22f);
+                var shape = outline.shape;
+                shape.enabled = true;
+                shape.shapeType = ParticleSystemShapeType.Circle;
+                shape.radius = Mathf.Max(0.05f, radius);
+                shape.radiusThickness = 0f;
+                shape.arc = 360f;
+                shape.arcMode = ParticleSystemShapeMultiModeValue.BurstSpread;
+                outline.Play();
+            }
+        }
+    }
+
+    // bubbles that float: rising slowly (a little gravity turned upward), wobbling side to side, fading from halfway
+    private static void Float(ParticleSystem ps, ParticleSystem.MinMaxCurve lifetime, ParticleSystem.MinMaxCurve speed, float gravity)
+    {
+        var main = ps.main;
+        main.startLifetime = lifetime;
+        main.startSpeed = speed;
+        main.gravityModifier = gravity;
+        var limit = ps.limitVelocityOverLifetime;
+        limit.enabled = false;
+        var noise = ps.noise;
+        noise.enabled = true;
+        noise.separateAxes = false;
+        noise.strength = 0.3f;
+        noise.frequency = 0.6f;
+        noise.scrollSpeed = 0.4f;
+        noise.damping = true;
+        noise.quality = ParticleSystemNoiseQuality.Low;
+        var color = ps.colorOverLifetime;
+        color.enabled = true;
+        color.color = new ParticleSystem.MinMaxGradient(Fade());
     }
 
     // one copy of her bubble's hit burst at the spot, stopped and emptied so it can be set up, bursting count droplets
@@ -254,7 +310,7 @@ public class BubblePrison : MonoBehaviour
         // radius and keep the spray near the ground; nothing else in it moves them
         var velocity = ps.velocityOverLifetime;
         velocity.enabled = false;
-        Destroy(obj, main.duration + 1.5f);
+        Destroy(obj, main.duration + 2.5f);
         return ps;
     }
 
