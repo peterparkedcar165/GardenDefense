@@ -18,13 +18,13 @@ public class BubblePrison : MonoBehaviour
 
     // its look, Tommy's big bubble (2026-12-18), from her data: it grows over her head as it sets off (its appear frames
     // after the empty first one, in place of the old scale up from nothing), then its hold frames loop while it flies,
-    // at half her animation speed (prisonFrameTime). it is scaled so the drawn bubble is as wide as the targeting
-    // circle, twice the trap radius, its shadow growing with it (Tommy, 2026-12-22), and it is as see through as her
-    // data's transparency bar, read every frame. without those frames it keeps the old 16 px bubble at scale 4, scaling up
+    // at half her animation speed (prisonFrameTime). the drawn bubble, its ground shadow and the targeting circle are
+    // exactly as wide (Tommy, 2026-12-22), each measured by its drawn pixels (PixelMask.DrawnBox), the shadow keeping
+    // its flatness. it is always opaque: the transparency bar is only for the bubbles round trapped insects. without
+    // those frames it keeps the old 16 px bubble at scale 4, scaling up
     private Sprite[] appearFrames, holdFrames;
     private float frameTime = 0.1f;
     private SpriteRenderer visualRenderer;
-    private WaterlilyData lookData;
 
     public void Initialize(Vector3 target, float trapRadius, float duration, float damageTakenBonus, Plant source)
     {
@@ -46,23 +46,31 @@ public class BubblePrison : MonoBehaviour
             appearFrames = data.prisonAppearFrames;
             holdFrames = data.prisonHoldFrames;
             frameTime = Mathf.Max(0.01f, data.prisonFrameTime);
-            lookData = data;
-            float size = SizeToCircle(data, holdFrames[0]);
-            visual.localScale = Vector3.one * size;
-            Transform shadow = transform.Find("Shadow");
-            if (shadow != null) shadow.localScale *= size;
+            FitToCircle();
             StartCoroutine(Animate());
         }
         else
             StartCoroutine(SpawnScale());
     }
 
-    // the scale that makes the drawn bubble (prisonBubbleDrawnPixels of its frame) as wide as the targeting circle
-    private float SizeToCircle(WaterlilyData data, Sprite frame)
+    // the drawn bubble (its full hold frame) and its shadow scaled to the targeting circle's drawn width
+    private void FitToCircle()
     {
-        float ppu = frame != null ? frame.pixelsPerUnit : 64f;
-        float drawnWidth = Mathf.Max(1f, data.prisonBubbleDrawnPixels) / ppu;
-        return trapRadius > 0f ? 2f * trapRadius / drawnWidth : 1f;
+        float width = SkillTargetingManager.instance != null ? SkillTargetingManager.instance.CircleWidth(trapRadius) : 2f * trapRadius;
+        if (width <= 0f) return;
+        float rootScale = Mathf.Max(0.0001f, Mathf.Abs(transform.lossyScale.x));
+
+        float bubble = PixelMask.DrawnBox(holdFrames[0]).width;
+        if (bubble > 0f) visual.localScale = Vector3.one * (width / rootScale / bubble);
+
+        Transform shadow = transform.Find("Shadow");
+        SpriteRenderer shadowRenderer = shadow != null ? shadow.GetComponent<SpriteRenderer>() : null;
+        float drawn = shadowRenderer != null ? PixelMask.DrawnBox(shadowRenderer.sprite).width : 0f;
+        if (drawn <= 0f) return;
+        Vector3 was = shadow.localScale;
+        float x = width / rootScale / drawn;
+        float flatness = Mathf.Abs(was.x) > 0.0001f ? was.y / Mathf.Abs(was.x) : 1f;
+        shadow.localScale = new Vector3(x, x * flatness, was.z);
     }
 
     private IEnumerator Animate()
@@ -74,9 +82,6 @@ public class BubblePrison : MonoBehaviour
             int frame = Mathf.FloorToInt(elapsed / frameTime);
             Sprite sprite = frame < appearing ? appearFrames[1 + frame] : holdFrames[(frame - appearing) % holdFrames.Length];
             if (visualRenderer.sprite != sprite) visualRenderer.sprite = sprite;
-            float alpha = 1f - Mathf.Clamp01(lookData != null ? lookData.prisonBubbleTransparency : 0f);
-            Color tint = visualRenderer.color;
-            if (!Mathf.Approximately(tint.a, alpha)) { tint.a = alpha; visualRenderer.color = tint; }
             yield return null;
             elapsed += Time.deltaTime;
         }

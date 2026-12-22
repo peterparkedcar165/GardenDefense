@@ -157,7 +157,8 @@ public class BubblePrisonEffect : Airborne
     }
 
     // the big bubble centred on the insect's drawn body and prisonTrappedExtraSize wider than its wider side, in the
-    // world, whatever the insect's own scale. scale 1 in the world when the body can't be measured
+    // world, whatever the insect's own scale, both measured by their drawn pixels (PixelMask.DrawnBox). scale 1 in the
+    // world when either can't be measured
     private static void FitToInsect(Transform bubble, SpriteRenderer insectSR, WaterlilyData data, Sprite bubbleSprite)
     {
         Transform parent = bubble.parent;
@@ -165,10 +166,10 @@ public class BubblePrisonEffect : Airborne
         float sx = Mathf.Max(0.0001f, Mathf.Abs(scale.x)), sy = Mathf.Max(0.0001f, Mathf.Abs(scale.y));
         Rect body = insectSR != null ? PixelMask.DrawnBox(insectSR.sprite) : new Rect();
         float bodyWidth = Mathf.Max(body.width * sx, body.height * sy);
+        float drawn = PixelMask.DrawnBox(bubbleSprite).width;
         float world = 1f;
-        if (bodyWidth > 0f)
+        if (bodyWidth > 0f && drawn > 0f)
         {
-            float drawn = Mathf.Max(1f, data.prisonBubbleDrawnPixels) / Mathf.Max(1f, bubbleSprite.pixelsPerUnit);
             world = bodyWidth * (1f + data.prisonTrappedExtraSize) / drawn;
             // the body box is in the insect sprite's own units, mirrored with it when it faces right (round its pivot)
             Vector2 middle = body.center;

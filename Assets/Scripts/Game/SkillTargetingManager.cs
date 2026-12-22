@@ -282,6 +282,21 @@ public class SkillTargetingManager : MonoBehaviour
         }
     }
 
+    // how wide the targeting circle BeginTargeting shows for this radius is drawn in the world: its sprite's drawn pixels
+    // (PixelMask.DrawnBox, 254 of the Circle's 256) at the scale it gets there, twice the radius. twice the radius when
+    // there is no circle (Tommy, 2026-12-22: the Bubble Prison, its shadow and the circle are exactly as wide)
+    public float CircleWidth(float radius)
+    {
+        SpriteRenderer circle = targetIndicatorPrefab != null ? targetIndicatorPrefab.GetComponentInChildren<SpriteRenderer>(true) : null;
+        if (circle == null || circle.sprite == null) return radius * 2f;
+        float drawn = PixelMask.DrawnBox(circle.sprite).width;
+        if (drawn <= 0f) return radius * 2f;
+        // a renderer on a child keeps its own scale under the root's
+        float own = 1f;
+        for (Transform t = circle.transform; t != null && t != targetIndicatorPrefab.transform; t = t.parent) own *= Mathf.Abs(t.localScale.x);
+        return radius * 2f * drawn * own;
+    }
+
     public void BeginPlantTargeting(Action<Plant> onConfirm, Plant source = null)
     {
         PlantSelector.instance?.ClearAll();
