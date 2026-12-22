@@ -17,7 +17,7 @@ public class WaterlilyData : PlantData
     [Tooltip("seconds a frame of her animations and of her bubble's (Tommy's 6_Lily.gif: 0.1)")]
     public float animationFrameTime = 0.1f;
     public int attackClipFrames = 10;
-    [Tooltip("the attack frame, counted from 0, her bubble appears at her mouth on; it shows its appear frames, one an attack frame, then flies")]
+    [Tooltip("the attack frame, counted from 0, her bubble leaves her mouth on; it flies at once, showing its appear frames, one an attack frame")]
     public int attackBubbleFrame = 4;
     [Tooltip("her mouth in the pack's 128 px frame, from the top left (its README)")]
     public Vector2 mouthPixel = new Vector2(40, 73);

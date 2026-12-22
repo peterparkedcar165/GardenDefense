@@ -2,10 +2,11 @@ using UnityEngine;
 using System.Collections.Generic;
 
 // the waterlily's bubble. its look (Tommy, 2026-12-11, gd_waterlily_pack) is played in code from her data's frames: it
-// appears at her mouth (Appear, frame by frame with her attack, holding still), flies with its travel frames looping, and
-// pops wherever it ends (a hit, a blocker, its range), the pop left to play out on its own. once it has appeared it homes
-// on its target like any shot (Tommy, 2026-12-18: she's no longer a Lobber, no rise and no lobbed descent), its height
-// meeting the target's on the way, at full speed and at the normal projectile order
+// leaves her mouth at once, its appear frames playing as it goes (Appear, frame by frame with her attack; Tommy,
+// 2026-12-22: it moves right away, it held still at her mouth until they were done), then its travel frames loop, and it
+// pops wherever it ends (a hit, a blocker, its range), the pop left to play out on its own. it homes on its target like
+// any shot (Tommy, 2026-12-18: she's no longer a Lobber, no rise and no lobbed descent), its height meeting the target's
+// on the way, at full speed and at the normal projectile order
 public class WaterlilyProjectile : Projectile
 {
     // made once and shared by every hit: nothing writes into it
@@ -41,8 +42,8 @@ public class WaterlilyProjectile : Projectile
         ShowFrame(_travelFrames, 0);
     }
 
-    // it appears at her mouth first: its appear frames after the empty first one, frameTime each (her attack's own
-    // frames), holding still meanwhile; then it flies
+    // its appear frames after the empty first one, frameTime each (her attack's own frames), while it already flies; then
+    // its travel frames
     public void Appear(float frameTime)
     {
         if (_appearFrames == null || _appearFrames.Length < 2) return;
@@ -109,13 +110,6 @@ public class WaterlilyProjectile : Projectile
 
         if (source is Waterlily waterlily)
             waterlily.ApplyStackingSoak(insect);
-    }
-
-    protected override void Move()
-    {
-        // still appearing at her mouth: it holds there
-        if (_appearLeft > 0f) return;
-        base.Move();
     }
 
     // the hit burst travels out exactly as far as her splash radius, with the same fit Calendula's

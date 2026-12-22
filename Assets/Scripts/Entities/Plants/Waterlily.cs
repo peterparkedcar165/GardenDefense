@@ -210,7 +210,7 @@ public class Waterlily : Shooter
     }
 
     // her look (Tommy, 2026-12-11, gd_waterlily_pack): her attack clip plays (sped up only when her attack cooldown is
-    // shorter than it), and on its bubble frame the bubble appears at her mouth and flies once it has appeared. the target
+    // shorter than it), and on its bubble frame the bubble leaves her mouth, growing as it flies. the target
     // is picked again then: the one she aimed at if it still lives, else whatever she would pick now, else the spot she
     // aimed at
     private const string BodyAttackTrigger = "Attack";
@@ -303,7 +303,7 @@ public class Waterlily : Shooter
         }
     }
 
-    // the bubble starts at her mouth, appearing there frame by frame with her attack (frameTime each), then flies
+    // the bubble starts at her mouth and flies at once, its appear frames playing with her attack's (frameTime each)
     private void FireBubble(GameObject targetObj, Vector3 targetPos, float frameTime)
     {
         Vector3 mouth = ArtPoint(WLData?.mouthPixel ?? new Vector2(40f, 73f));
