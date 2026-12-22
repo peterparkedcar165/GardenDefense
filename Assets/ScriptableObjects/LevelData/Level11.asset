@@ -19,7 +19,7 @@ MonoBehaviour:
     intensity: 1
   temperature: 0
   maxWaves: 20
-  startSunCount: 400
+  startSunCount: 450
   startHealth: 200
   maxUpgradeLevel: 5
   minWaveDuration: 20
@@ -151,7 +151,7 @@ MonoBehaviour:
         timeBetweenSpawns: 1.1
         startDelay: 1
       delayBeforeNext: 6.65
-    - subWaveDuration: 8.95
+    - subWaveDuration: 2.3
       spawns:
       - insectData: {fileID: 11400000, guid: 972f93f4d1bdccd46bde44c77d2d71ed, type: 2}
         count: 2
@@ -161,7 +161,7 @@ MonoBehaviour:
         count: 2
         timeBetweenSpawns: 1.1
         startDelay: 1.2
-      delayBeforeNext: 6.65
+      delayBeforeNext: 0
     trickleSpawns: []
   - waveNumber: 3
     subWaves:
