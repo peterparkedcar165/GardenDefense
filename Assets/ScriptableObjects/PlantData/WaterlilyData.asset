@@ -14,14 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaterlilyData
   plantPrefab: {fileID: -3831059976541133089, guid: 961eb0b65f44f3f40ba93ba95e58c21c, type: 3}
   icon: {fileID: 4184690666148111777, guid: 4a1631d51a875c8525a9e2d37bc27155, type: 3}
-  attackStyle: 0
   skillIcon: {fileID: 21300000, guid: 5f0dc5dfd45a4626802c3b72a2c9c398, type: 3}
+  potLift: 0
+  attackStyle: 0
   plantName: Waterlily
   displayName: Waterlily
   voicePitchSemitones: 7
   role: 2
   elementalType: 1
   damageType: 1
+  harmless: 0
   sunCost: 105
   placementLimit: 0
   tauntValue: 3
@@ -53,6 +55,7 @@ MonoBehaviour:
   baseDotResistance: 0
   baseHeatResistance: 0
   baseColdResistance: 0
+  heatImmune: 0
   baseRespiration: 0
   basePhysicalDamage: 0
   baseMagicDamage: 0
@@ -61,6 +64,7 @@ MonoBehaviour:
   baseMagicPenFlat: 0
   baseMagicPenPercent: 0
   baseLifesteal: 0
+  baseVisibility: 1
   baseCriticalChance: 0.05
   baseCriticalDamage: 1.5
   baseDotDamage: 0
@@ -121,20 +125,13 @@ MonoBehaviour:
   projectileRiseDuration: 0.3
   projectileLaunchAccelDuration: 0.6
   projectileGroundAimHeight: 0.4
-  path1AttackDamagePerLevel: 5
-  path1AttackRangePerLevel: 0.2
-  path1AttackSpeedPerLevel: 0.03
-  path1SplashTargetsPerLevel: 1
-  path2AoERangePerLevel: 0.1
-  baseSoakDuration: 4
-  path2SoakDurationPerLevel: 0.5
-  soakDurationMP: 1
-  baseBubbleDamageTaken: 0.15
-  path3DamageTakenPerLevel: 0.05
-  bubbleDamageTakenMP: 0.05
-  bubbleDurationMP: 2
-  path3SkillDurationPerLevel: 2
-  path3RadiusPerLevel: 0.15
+  animationFrameTime: 0.1
+  attackClipFrames: 10
+  attackBubbleFrame: 4
+  mouthPixel: {x: 40, y: 73}
+  skillClipFrames: 22
+  skillReleaseFrame: 17
+  skillBubblePixel: {x: 64, y: 32}
   bubbleAppearFrames:
   - {fileID: -6838774036449285155, guid: 33d939e539177389aae355dc25a62006, type: 3}
   - {fileID: 3371506417893999618, guid: 33d939e539177389aae355dc25a62006, type: 3}
@@ -174,4 +171,18 @@ MonoBehaviour:
   prisonFrameTime: 0.2
   prisonBubbleDrawnPixels: 100
   prisonTrappedExtraSize: 0.15
-  prisonBubbleTransparency: 0
+  prisonBubbleTransparency: 0.502
+  path1AttackDamagePerLevel: 5
+  path1AttackRangePerLevel: 0.2
+  path1AttackSpeedPerLevel: 0.03
+  path1SplashTargetsPerLevel: 1
+  path2AoERangePerLevel: 0.1
+  baseSoakDuration: 4
+  path2SoakDurationPerLevel: 0.5
+  soakDurationMP: 1
+  baseBubbleDamageTaken: 0.15
+  path3DamageTakenPerLevel: 0.05
+  bubbleDamageTakenMP: 0.05
+  bubbleDurationMP: 2
+  path3SkillDurationPerLevel: 2
+  path3RadiusPerLevel: 0.1

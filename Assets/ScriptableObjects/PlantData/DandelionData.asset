@@ -55,6 +55,7 @@ MonoBehaviour:
   baseDotResistance: 0
   baseHeatResistance: 0
   baseColdResistance: 0
+  heatImmune: 0
   baseRespiration: 0
   basePhysicalDamage: 0
   baseMagicDamage: 0
@@ -103,9 +104,9 @@ MonoBehaviour:
   attackSound:
     clips:
     - clip: {fileID: 8300000, guid: f54be83b2a25471093694e608d487613, type: 3}
-      volume: 0.2
-      minPitch: 1.1
-      maxPitch: 1.2
+      volume: 0.1
+      minPitch: 0.9
+      maxPitch: 1.1
       alwaysPlay: 1
   hitSound:
     clips: []
