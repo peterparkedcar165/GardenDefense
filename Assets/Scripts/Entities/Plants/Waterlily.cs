@@ -336,9 +336,9 @@ public class Waterlily : Shooter
         SkillTargetingManager.instance.BeginTargeting(skillAoERadius, OnTargetConfirmed);
     }
 
-    // her skill (Tommy, 2026-12-11, gd_waterlily_pack): her cast clip plays, the big bubble forming over her head, and on
-    // its release frame the Bubble Prison sets off from there to the aimed spot. she channels until then (no attacks),
-    // and a freeze holds the cast where it is
+    // her skill (Tommy, 2026-12-11, gd_waterlily_pack): her cast clip plays and she channels until its release frame (no
+    // attacks), a freeze holding the cast where it is. since 2026-12-22 (Tommy) the Bubble Prison itself grows over her
+    // head while she charges, from nothing to full size, and fires at the aimed spot once it is full, on that frame
     private void OnTargetConfirmed(Vector3 position)
     {
         if (bubbleTrapPrefab == null) return;
@@ -353,19 +353,28 @@ public class Waterlily : Shooter
             Debug.LogWarning($"[Waterlily] no Skill state to play: animator {(bodyAnimator != null ? "set" : "missing")}, controller {(bodyAnimator != null && bodyAnimator.runtimeAnimatorController != null ? bodyAnimator.runtimeAnimatorController.name : "none")}", this);
         float release = Mathf.Max(0, WLData?.skillReleaseFrame ?? 17) * FrameTime;
         ApplyEffect(new ChannelingEffect(this, release + 0.2f, 1, this));
-        StartCoroutine(ReleasePrison(position, release));
+        StartCoroutine(ChargePrison(position, release));
     }
 
-    private System.Collections.IEnumerator ReleasePrison(Vector3 position, float delay)
+    // the bubble at her ground spot, drawn over her head (skillBubblePixel), growing with the time she has charged (only
+    // time she isn't Frozen Solid counts, like WaitUnfrozen), then fired at full size
+    private System.Collections.IEnumerator ChargePrison(Vector3 position, float chargeTime)
     {
-        yield return WaitUnfrozen(delay);
-        RemoveEffect<ChannelingEffect>();
-        if (!IsAlive || bubbleTrapPrefab == null) yield break;
-        Vector3 from = ArtPoint(WLData?.skillBubblePixel ?? new Vector2(64f, 32f));
-        GameObject obj = Instantiate(bubbleTrapPrefab, from, Quaternion.identity);
+        GameObject obj = Instantiate(bubbleTrapPrefab, transform.position, Quaternion.identity);
         BubblePrison bubble = obj.GetComponent<BubblePrison>();
         if (bubble != null)
-            bubble.Initialize(position, skillAoERadius, BubbleDuration, BubbleDamageTaken, this);
+            bubble.Charge(position, skillAoERadius, ArtPoint(WLData?.skillBubblePixel ?? new Vector2(64f, 32f)), this);
+        for (float t = 0f; t < chargeTime;)
+        {
+            yield return null;
+            if (!IsAlive) break;
+            if (!IsFrozenSolid) t += Time.deltaTime;
+            if (bubble != null) bubble.SetGrowth(t / chargeTime);
+        }
+        RemoveEffect<ChannelingEffect>();
+        if (bubble == null) yield break;
+        if (IsAlive) bubble.Fire(BubbleDuration, BubbleDamageTaken);
+        else Destroy(bubble.gameObject);
     }
 
     public override string GetName() => TitleName("#3399FF");

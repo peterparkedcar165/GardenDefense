@@ -33,7 +33,7 @@ public class WaterlilyData : PlantData
     [Tooltip("her mouth in the pack's 128 px frame, from the top left (its README)")]
     public Vector2 mouthPixel = new Vector2(40, 73);
     public int skillClipFrames = 22;
-    [Tooltip("the skill frame, counted from 0, the Bubble Prison sets off on, from the bubble formed over her head")]
+    [Tooltip("the skill frame, counted from 0, the Bubble Prison fires on: it grows over her head from nothing to full size from the start of her cast until then (Tommy, 2026-12-22)")]
     public int skillReleaseFrame = 17;
     [Tooltip("the middle of that bubble in the pack's 128 px frame, from the top left")]
     public Vector2 skillBubblePixel = new Vector2(64, 32);
@@ -41,11 +41,11 @@ public class WaterlilyData : PlantData
     public Sprite[] bubbleAppearFrames;
     public Sprite[] bubbleTravelFrames;
     public Sprite[] bubblePopFrames;
-    [Tooltip("the Bubble Prison, Tommy's big bubble (2026-12-18), 128 px frames at 64 PPU drawn at scale 1: growing as it sets off over her head (the first frame empty), held round it while it flies and round each insect it traps (looping), bursting when a prison ends")]
+    [Tooltip("the Bubble Prison, Tommy's big bubble (2026-12-18), 128 px frames at 64 PPU: held (looping) while it grows over her head, flies and round each insect it traps, bursting when a prison ends. the appear frames aren't used since 2026-12-22: it grows by scale (Tommy)")]
     public Sprite[] prisonAppearFrames;
     public Sprite[] prisonHoldFrames;
     public Sprite[] prisonPopFrames;
-    [Tooltip("seconds a frame of the Bubble Prison's appear and hold frames, flying and round trapped insects (Tommy, 2026-12-22: half speed, 0.2, was animationFrameTime 0.1). the pop keeps animationFrameTime")]
+    [Tooltip("seconds a frame of the Bubble Prison's hold frames, growing, flying and round trapped insects (Tommy, 2026-12-22: half speed, 0.2, was animationFrameTime 0.1). the pop keeps animationFrameTime")]
     public float prisonFrameTime = 0.2f;
     [Tooltip("the bubble round a trapped insect is this much bigger than the insect's drawn body, its wider side: 0.15 = 15% (Tommy, 2026-12-22)")]
     public float prisonTrappedExtraSize = 0.15f;
