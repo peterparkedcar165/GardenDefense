@@ -9,6 +9,9 @@ public class Termite : Insect
     // set to true on companion termites so they don't spawn their own companions
     public bool isCompanion = false;
 
+    // this spawn's swarm size, from its wave's spawn entry (ProceduralLevel, before Start); 0: TermiteData's range
+    [System.NonSerialized] public int swarmSizeMin, swarmSizeMax;
+
     private float scanTimer = 0f;
     private const float scanInterval = 0.3f;
     private const float buffDuration = 0.35f;
@@ -40,7 +43,8 @@ public class Termite : Insect
     private void SpawnCompanions()
     {
         if (termitePrefab == null) return;
-        int count = TData != null ? TData.RollCompanions() : 2;
+        int count = swarmSizeMin > 0 ? TermiteData.RollCompanions(swarmSizeMin, swarmSizeMax)
+            : TData != null ? TData.RollCompanions() : 2;
         for (int i = 0; i < count; i++)
         {
             Vector3 offset = new Vector3(Random.Range(-0.3f, 0.3f), Random.Range(-0.15f, 0.15f), 0f);

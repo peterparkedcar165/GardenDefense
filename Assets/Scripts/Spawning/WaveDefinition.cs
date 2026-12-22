@@ -48,6 +48,14 @@ public class WaveSpawnEntry
 
     [Tooltip("offset within the sub-wave before this entry starts spawning")]
     public float startDelay = 0f;
+
+    // a Termite's swarm size for this entry (Tommy, 2026-12-22: Level 11 opens with small groups of 3): the termite and its
+    // companions, picked between these two for each spawn. 0: its TermiteData's range. other insects ignore it
+    [Tooltip("Termites only: the swarm size for this entry (the termite and its companions), picked between min and max for each spawn. 0: the TermiteData's own range")]
+    [Min(0)] public int swarmSizeMin = 0;
+    [Min(0)] public int swarmSizeMax = 0;
+
+    public bool HasSwarmSize => swarmSizeMin > 0;
 }
 
 // a background spawner that just loops for the wave's whole duration, independent of the

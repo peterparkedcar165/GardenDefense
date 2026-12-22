@@ -11,6 +11,10 @@ public class TermiteData : InsectData
     [Min(1)] public int swarmSizeMin = 3;
     [Min(1)] public int swarmSizeMax = 7;
 
-    public int RollCompanions() => Mathf.Max(0, Random.Range(swarmSizeMin, Mathf.Max(swarmSizeMin, swarmSizeMax) + 1) - 1);
-    public float AverageCompanions => Mathf.Max(0f, (swarmSizeMin + Mathf.Max(swarmSizeMin, swarmSizeMax)) * 0.5f - 1f);
+    public int RollCompanions() => RollCompanions(swarmSizeMin, swarmSizeMax);
+    public float AverageCompanions => AverageCompanionsFor(swarmSizeMin, swarmSizeMax);
+
+    // a swarm size set on a spawn entry instead of this range (WaveSpawnEntry.swarmSizeMin, swarmSizeMax)
+    public static int RollCompanions(int min, int max) => Mathf.Max(0, Random.Range(Mathf.Max(1, min), Mathf.Max(min, max) + 1) - 1);
+    public static float AverageCompanionsFor(int min, int max) => Mathf.Max(0f, (Mathf.Max(1, min) + Mathf.Max(min, max)) * 0.5f - 1f);
 }

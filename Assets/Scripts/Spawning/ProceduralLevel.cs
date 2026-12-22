@@ -429,7 +429,9 @@ public class ProceduralLevel : SpawnManager
                 {
                     if (sub.spawns != null)
                         foreach (WaveSpawnEntry entry in sub.spawns)
-                            if (Spawns(entry)) AddPreview(list, entry.insectData, entry.count, false, start + entry.startDelay);
+                            if (Spawns(entry)) AddPreview(list, entry.insectData, entry.count, false, start + entry.startDelay,
+                                entry.HasSwarmSize && entry.insectData is TermiteData
+                                    ? TermiteData.AverageCompanionsFor(entry.swarmSizeMin, entry.swarmSizeMax) : (float?)null);
                     start += sub.subWaveDuration;
                 }
             if (scripted.trickleSpawns != null)
@@ -454,11 +456,13 @@ public class ProceduralLevel : SpawnManager
         return list;
     }
 
-    private static void AddPreview(List<WavePreviewEntry> list, InsectData data, int count, bool elite, float first)
+    // companions: how many each one brings when its spawn entry sets it (a Termite swarm size on the entry, its exact number
+    // when fixed), else the insect's own
+    private static void AddPreview(List<WavePreviewEntry> list, InsectData data, int count, bool elite, float first, float? companionsOverride = null)
     {
         if (data == null || count <= 0) return;
         // each Fruit Fly and Termite brings its companions (a Termite swarm's size is random: its average)
-        float companions = data is FruitFlyData fly ? fly.companionCount : data is TermiteData termite ? termite.AverageCompanions : 0f;
+        float companions = companionsOverride ?? (data is FruitFlyData fly ? fly.companionCount : data is TermiteData termite ? termite.AverageCompanions : 0f);
         count = Mathf.RoundToInt(count * (1f + Mathf.Max(0f, companions)));
         foreach (WavePreviewEntry e in list)
             if (e.data == data && e.elite == elite)
@@ -573,7 +577,13 @@ public class ProceduralLevel : SpawnManager
 
         for (int i = 0; i < entry.count; i++)
         {
-            Spawn(entry.insectData.insectPrefab, waveNumber);
+            Insect spawned = Spawn(entry.insectData.insectPrefab, waveNumber);
+            // the entry's own swarm size, set before the termite's Start rolls its companions
+            if (entry.HasSwarmSize && spawned is Termite termite)
+            {
+                termite.swarmSizeMin = entry.swarmSizeMin;
+                termite.swarmSizeMax = Mathf.Max(entry.swarmSizeMin, entry.swarmSizeMax);
+            }
             if (i < entry.count - 1)
                 yield return new WaitForSeconds(entry.timeBetweenSpawns);
         }
