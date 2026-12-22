@@ -11,6 +11,17 @@ public class WaterlilyData : PlantData
     [Tooltip("Soaked stack cap, flat, no per level scaling")]
     public int maxSoakStacks = 4;
 
+    // her attack path's max level bonus (Tommy, 2026-12-22): her bubble is lobbed, as it was from 2026-11-27 to 2026-12-18
+    [Header("Lobbed Bubble (attack path max level)")]
+    [Tooltip("the bubble leaves her mouth and rises straight up this far before it starts coming down onto the target (her sprite top is about 0.6 above her base)")]
+    public float projectileRiseHeight = 0.8f;
+    [Tooltip("seconds the rise takes. it eases to a stop at the top, then the bubble heads down to the target")]
+    public float projectileRiseDuration = 0.3f;
+    [Tooltip("seconds the bubble takes to speed up from 0 to full projectile speed, counted from the moment it leaves her mouth (so it overlaps the rise). 0 = full speed right away")]
+    public float projectileLaunchAccelDuration = 0.6f;
+    [Tooltip("when the bubble's target dies or is lost, it keeps coming down onto the target's last spot and ends no higher than this above the ground, so it still hits grounded insects. most grounded insects aim at about 0.4")]
+    public float projectileGroundAimHeight = 0.4f;
+
     // her look (Tommy, 2026-12-11, gd_waterlily_pack): 64 px frames like every plant (Tommy: "base 64x64"), the middle of
     // the pack's 128 px frames, centred on her body; the pixels below are in the pack's 128 px frame, as its README gives them
     [Header("Look")]
@@ -41,8 +52,6 @@ public class WaterlilyData : PlantData
     [Tooltip("base attack speed added per attack path level (Tommy, 2026-11-30)")]
     public float path1AttackSpeedPerLevel = 0.03f;
     public int path1SplashTargetsPerLevel = 1;
-    [Tooltip("attack path max bonus: damaging an insect already at max Soaked stacks stuns it for this long")]
-    public float maxSoakStunDuration = 0.5f;
 
     [Header("Path 2 Scaling")]
     public float path2AoERangePerLevel = 0.05f;

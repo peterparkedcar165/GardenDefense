@@ -117,11 +117,14 @@ MonoBehaviour:
   splashDamageRatio: 0.35
   splashMaxExtraTargets: 2
   maxSoakStacks: 4
+  projectileRiseHeight: 0.8
+  projectileRiseDuration: 0.3
+  projectileLaunchAccelDuration: 0.6
+  projectileGroundAimHeight: 0.4
   path1AttackDamagePerLevel: 5
   path1AttackRangePerLevel: 0.2
   path1AttackSpeedPerLevel: 0.03
   path1SplashTargetsPerLevel: 1
-  maxSoakStunDuration: 0.5
   path2AoERangePerLevel: 0.1
   baseSoakDuration: 4
   path2SoakDurationPerLevel: 0.5

@@ -1752,7 +1752,7 @@
       "Increase splash targets by <color=green><b>{targetspl}</b></color> per level. [<color=green><b>+{targetspl * effectivePath1Level}</b></color>]",
       "Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:F1}</b></color> per level. [<color=green><b>+{rangepl * effectivePath1Level:F1}</b></color>]"
      ],
-     "maxBonus": "Dealing damage to an insect at max <color=#4FC3F7><b>Soaked</b></color> stacks <color=#FFD700><b>Stuns</b></color> it for <color=green><b>{MaxSoakStunDuration:F1}s</b></color>.",
+     "maxBonus": "{GetName()} now lobs projectiles, passing over obstacles.",
      "maxBonusDetails": null,
      "extra": []
     },

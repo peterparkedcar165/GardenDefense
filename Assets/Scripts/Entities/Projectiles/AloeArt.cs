@@ -17,6 +17,11 @@ public static class AloeArt
 
     public const string PuddleLayer = "Non-Colliders_Ground";
     public const int PuddleOrder = 20;
+    // the puddle again over the flower and water pots (Tommy, 2026-12-22: over the pots, still under the plants), shown
+    // only where a pot is (PotMask): on the Plants layer over the pots (-4 and lower) and under the range circles (-1) and
+    // the plants (0). the puddle itself stays under the insects and the plants' shadows
+    public const string OverPotsLayer = "Plants";
+    public const int OverPotsOrder = -3;
     public const string WaveLayer = "Plants";
     public const int WaveOrder = 50;
 

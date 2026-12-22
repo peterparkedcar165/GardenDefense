@@ -16,6 +16,8 @@ public class PotBonus : MonoBehaviour
         Transform visual = pot.transform.Find("Visual");
         SpriteRenderer sr = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
         if (sr != null && look != null && look.sprite != null) sr.sprite = look.sprite;
+        // its shape, so an aloe vera's puddle shows over it (Tommy, 2026-12-22)
+        AloePuddle.PotMask(pot, tile != null && tile.underTreeTop);
         if (look == null || look.stat == PotBonusKind.None) return;
         PotBonus bonus = pot.AddComponent<PotBonus>();
         bonus.tile = tile;

@@ -54,10 +54,10 @@ public abstract class Projectile : MonoBehaviour
     private float _visualHeightVelocity; // derived each frame for VisualHeading's rotation use
     // lets a subclass take over the visual's height for a moment. while true, Move leaves the height
     // alone and Base travels at full speed, then the normal convergence below picks up from wherever
-    // the subclass left it. no projectile uses it now (the waterlily's lobbed bubble did until 2026-12-18)
+    // the subclass left it. the waterlily's lobbed bubble uses it (her attack path's max level, since 2026-12-22)
     protected bool holdVisualHeight;
     // scales this frame's travel speed, 1 = full projectileSpeed. lets a subclass ease its speed in
-    // without touching projectileSpeed itself (unused since the waterlily's bubble stopped lobbing, 2026-12-18)
+    // without touching projectileSpeed itself (the waterlily's lobbed bubble speeding up after it leaves her mouth)
     protected float speedMultiplier = 1f;
     protected float VisualHeightOffset { get => _visualHeightOffset; set => _visualHeightOffset = value; }
     // protected rather than private so a subclass with its own post-hit behavior (e.g.
@@ -341,8 +341,8 @@ public abstract class Projectile : MonoBehaviour
     }
 
     // runs right after Base moves each frame, before Visual is placed and hits are checked, so a
-    // subclass holding the visual height can set it from Base's new position (unused since the
-    // waterlily's arc went, 2026-12-18)
+    // subclass holding the visual height can set it from Base's new position (the waterlily's
+    // lobbed arc)
     protected virtual void OnBaseMoved() { }
 
     // puts Visual at its rest offset plus the current height, and Shadow on the ground under Base.

@@ -5,7 +5,11 @@ using System.Collections.Generic;
 public class Waterlily : Shooter
 {
     // a Shooter (PlantData.attackStyle; Tommy, 2026-12-18): her bubble homes on its target and needs a clear line, a
-    // blocker in the way stops it. she was a Lobber from 2026-11-27, her shot rising and falling onto the target
+    // blocker in the way stops it. she was a Lobber from 2026-11-27, her shot rising and falling onto the target.
+    // at her attack path's max level she lobs again (Tommy, 2026-12-22, in place of the stun at max Soaked stacks): her
+    // bubble rises and comes down onto its target (WaterlilyProjectile), and she needs no clear line (NeedsLineOfSight)
+    public bool LobsBubbles => IsPath1Maxed;
+    public override bool NeedsLineOfSight => !LobsBubbles && base.NeedsLineOfSight;
 
     public float AoERange, baseAoERange, AoERangeMultiplier, AoERangeAdder;
     public float skillAoERadius;
@@ -50,8 +54,6 @@ public class Waterlily : Shooter
 
     // how many nearest insects around the main target the splash hits, +1 per attack path level
     public int SplashTargets => (WLData?.splashMaxExtraTargets ?? 2) + (WLData?.path1SplashTargetsPerLevel ?? 1) * effectivePath1Level;
-
-    private float MaxSoakStunDuration => WLData?.maxSoakStunDuration ?? 0.5f;
 
     // applies or refreshes the stacking Soaked, called on both the direct hit and splash damage.
     // if this waterlily's own cap can't push the stack any higher (e.g. a lower level waterlily
@@ -177,13 +179,6 @@ public class Waterlily : Shooter
     {
         if (hit.source != this) return;
         if (hit.target is not Insect insect) return;
-
-        // attack path max bonus: any damage she deals to an insect already at her max Soaked
-        // stacks stuns it. this event fires inside Damage, before the hit's own soak is applied,
-        // so the hit that first reaches the cap doesn't stun, the next one does
-        if (IsPath1Maxed && hit.damage > 0f && insect.IsAlive
-            && (insect.GetEffect<SoakedEffect>()?.level ?? 0) >= MaxSoakStacks)
-            insect.ApplyEffect(new StunEffect(insect, MaxSoakStunDuration, 1, this));
 
         // skill tree node 10.2: any Water damage this Waterlily deals to an insect currently caught
         // in one of her own Bubble Prisons extends that bubble's remaining duration. the bubble's own
@@ -408,7 +403,7 @@ public class Waterlily : Shooter
                $"Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]\n\n" +
                $"Increase splash targets by <color=green><b>{targetspl}</b></color> per level. [<color=green><b>+{targetspl * effectivePath1Level}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:F1}</b></color> per level. [<color=green><b>+{rangepl * effectivePath1Level:F1}</b></color>]\n\n" +
-               $"{Level5Section(path1Level, $"Dealing damage to an insect at max <color=#4FC3F7><b>Soaked</b></color> stacks <color=#FFD700><b>Stuns</b></color> it for <color=green><b>{MaxSoakStunDuration:F1}s</b></color>.")}\n\n" +
+               $"{Level5Section(path1Level, $"{GetName()} now lobs projectiles, passing over obstacles.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }

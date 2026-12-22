@@ -5,7 +5,8 @@ public abstract class Shooter : Plant
 {
     public override bool UsesTargeting => true;
     // whether its shots need a clear line comes from its category (PlantData.attackStyle: Shooter yes, Lobber no, Tommy
-    // 2026-11-30); Carrot and Waterlily are shooters in code but Lobbers in data, their attacks come from above or below
+    // 2026-11-30); Carrot is a shooter in code but a Lobber in data, its attack comes from below. the Waterlily lobs only at
+    // her attack path's max level (Waterlily.NeedsLineOfSight)
     public GameObject projectilePrefab;
     // base and final (projectileSpeed lives on Entity now)
     public float baseMaxRange, maxRange;

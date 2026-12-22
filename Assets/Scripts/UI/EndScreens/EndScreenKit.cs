@@ -169,8 +169,12 @@ public static class EndScreenKit
         return card;
     }
 
+    // a name too long for a card's name slot gets a smaller font (Tommy, 2026-12-22), down to this size
+    public const float NameSlotWidth = 90f;
+    public const float SmallestName = 10f;
+
     // a plant's card: its idle in the window, its name in the slot in its element's colour (letter spacing -1 past
-    // 10 letters)
+    // 10 letters, then smaller until it fits the slot)
     public static RectTransform PlantCard(RectTransform parent, PlantData plant)
     {
         ElementalType element = plant != null ? plant.elementalType : ElementalType.Neutral;
@@ -184,8 +188,25 @@ public static class EndScreenKit
         string name = plant != null ? plant.displayName : "";
         TextMeshProUGUI label = Label(slot, name, 15f, ElementText(element), null, TextAlignmentOptions.Center);
         Stretch(Holder(label));
-        if (name.Length > 10) Spacing(label, -1f);
+        float spacing = name.Length > 10 ? -1f : 0f;
+        if (spacing != 0f) Spacing(label, spacing);
+        ShrinkToFit(label, NameSlotWidth, SmallestName, spacing);
         return card;
+    }
+
+    // a text wider than width gets a smaller font, a whole size at a time and never under smallest, on the text and its
+    // shadow. letter spacing given in canvas units (Spacing) stays the same at each size
+    public static void ShrinkToFit(TextMeshProUGUI face, float width, float smallest, float spacingUnits = 0f)
+    {
+        TextMeshProUGUI back = Holder(face).GetComponent<TextMeshProUGUI>();
+        float size = face.fontSize;
+        while (size > smallest && face.GetPreferredValues(face.text).x > width)
+        {
+            size = Mathf.Max(smallest, size - 1f);
+            face.fontSize = size;
+            if (back != null) back.fontSize = size;
+            if (spacingUnits != 0f) Spacing(face, spacingUnits);
+        }
     }
 
     // the plant info panel's health bar, as Plant Growth's exp bar draws it (Tommy, 2026-11-29: the exp bars use the same bar

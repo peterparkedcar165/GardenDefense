@@ -12,6 +12,8 @@ using System.Collections.Generic;
 // and another aloe vera's puddles give their own on top (the effect is source stackable);
 // insects on the ground in one get the Water primer, with no damage: as they step in, and again while inside whenever they
 // carry no primer. a flyer never touches it; a Grounded one does once it has landed (Grounded clears isFlying)
+// it's drawn on the ground, under the insects and the plants' shadows, and again over the flower and water pots, under
+// their plants (Tommy, 2026-12-22): a copy over the pots, shown only inside each pot's mask (PotMask)
 public class AloePuddle : MonoBehaviour
 {
     public static readonly List<AloePuddle> all = new List<AloePuddle>();
@@ -34,6 +36,8 @@ public class AloePuddle : MonoBehaviour
     // share of its time it stays at full alpha (AloeVeraData.puddleFadeStart, Tommy 2026-12-19: fades from about 70%)
     private float fadeStart = 0.7f;
     private SpriteRenderer sr;
+    // its copy over the pots (AloeArt.OverPotsOrder), drawn only inside the pots' masks (PotMask)
+    private SpriteRenderer overPots;
     private Color baseColor;
 
     // her numbers, kept from the last frame she was alive
@@ -110,11 +114,31 @@ public class AloePuddle : MonoBehaviour
         AloeVeraData data = owner != null ? owner.data as AloeVeraData : null;
         puddle.fadeStart = data != null ? data.puddleFadeStart : 0.7f;
         puddle.sr = AloeArt.AddRenderer(go, AloeArt.PuddleFor(data), owner, AloeArt.PuddleLayer, AloeArt.PuddleOrder);
+        GameObject over = new GameObject("OverPots");
+        over.transform.SetParent(go.transform, false);
+        puddle.overPots = AloeArt.AddRenderer(over, puddle.sr.sprite, owner, AloeArt.OverPotsLayer, AloeArt.OverPotsOrder);
+        puddle.overPots.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
         puddle.baseColor = puddle.sr.color;
         puddle.ReadOwner();
         puddle.Draw();
         all.Add(puddle);
         return puddle;
+    }
+
+    // a placed flower or water pot's shape as a sprite mask, so the puddles' copies show over it (PotBonus.Dress calls it
+    // as the pot is placed, with its look's sprite on). not under tree tops: the pot is drawn behind the trees there, and a
+    // copy over it would draw over the trees, so there a puddle stays under the pot
+    public static void PotMask(GameObject pot, bool underTreeTop)
+    {
+        if (pot == null || underTreeTop) return;
+        Transform visual = pot.transform.Find("Visual");
+        SpriteRenderer look = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
+        if (look == null || look.sprite == null) return;
+        GameObject go = new GameObject("PuddleMask");
+        go.layer = visual.gameObject.layer;
+        go.transform.SetParent(visual, false);
+        SpriteMask mask = go.AddComponent<SpriteMask>();
+        mask.sprite = look.sprite;
     }
 
     // is this spot in any puddle that hasn't dried up
@@ -180,7 +204,7 @@ public class AloePuddle : MonoBehaviour
             dryTimer += Time.deltaTime;
             Color c = baseColor;
             c.a = dryFromAlpha * Mathf.Clamp01(1f - dryTimer / DryTime);
-            sr.color = c;
+            SetColor(c);
             if (dryTimer >= DryTime) Destroy(gameObject);
             return;
         }
@@ -202,7 +226,14 @@ public class AloePuddle : MonoBehaviour
         float fadeSeconds = Mathf.Max(0.0001f, (1f - fadeStart) * duration);
         Color col = baseColor;
         col.a *= Mathf.Clamp01(timeLeft / fadeSeconds);
-        sr.color = col;
+        SetColor(col);
+    }
+
+    // the puddle and its copy over the pots fade together
+    private void SetColor(Color c)
+    {
+        sr.color = c;
+        if (overPots != null) overPots.color = c;
     }
 
     // what every puddle does, once a frame for all of them together
