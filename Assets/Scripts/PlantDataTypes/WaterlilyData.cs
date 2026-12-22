@@ -45,6 +45,15 @@ public class WaterlilyData : PlantData
     public Sprite[] prisonAppearFrames;
     public Sprite[] prisonHoldFrames;
     public Sprite[] prisonPopFrames;
+    [Tooltip("seconds a frame of the Bubble Prison's appear and hold frames, flying and round trapped insects (Tommy, 2026-12-22: half speed, 0.2, was animationFrameTime 0.1). the pop keeps animationFrameTime")]
+    public float prisonFrameTime = 0.2f;
+    [Tooltip("how wide the bubble is drawn in its full hold frames, in pixels (100 of the 128). the flying Bubble Prison is scaled so this width matches the targeting circle's width, twice the skill radius (Tommy, 2026-12-22)")]
+    public float prisonBubbleDrawnPixels = 100f;
+    [Tooltip("the bubble round a trapped insect is this much bigger than the insect's drawn body, its wider side: 0.15 = 15% (Tommy, 2026-12-22)")]
+    public float prisonTrappedExtraSize = 0.15f;
+    [Tooltip("how see through the Bubble Prison is, flying, round trapped insects (drawn in front of them) and popping: 0 = as drawn, 1 = invisible (Tommy, 2026-12-22). the flying bubble's shadow is left as it is")]
+    [Range(0f, 1f)]
+    public float prisonBubbleTransparency = 0f;
 
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 5f;

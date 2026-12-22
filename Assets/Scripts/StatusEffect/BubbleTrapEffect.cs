@@ -34,12 +34,17 @@ public class BubblePrisonEffect : Airborne
     private static Sprite _bubbleSprite;
 
     // the bubble round the insect, Tommy's big bubble (2026-12-18) from its waterlily's data: the hold frames loop while
-    // it's trapped, 64 PPU at scale 1, and when the prison ends (it runs out or bursts early) the pop frames play once
-    // where it was. without them it keeps the old 16 px bubble at scale 4, with no pop
+    // it's trapped (prisonFrameTime, half speed), and when the prison ends (it runs out or bursts early) the pop frames
+    // play once where it was (animationFrameTime). since 2026-12-22 (Tommy) it is drawn in front of the insect, centred
+    // on its drawn body and 15% wider than it (prisonTrappedExtraSize, the body's wider side), and as see through as
+    // the data's transparency bar, read every tick, so the insect shows through it; the pop keeps its size and
+    // transparency. without those frames it keeps the old 16 px bubble at scale 4, with no pop
     private SpriteRenderer _bubbleRenderer;
     private Sprite[] _holdFrames, _popFrames;
     private float _frameTime = 0.1f;
+    private float _popFrameTime = 0.1f;
     private float _animTimer;
+    private WaterlilyData _lookData;
     // a new prison on this insect took this one's place: no pop, the new bubble is already round it
     private bool _replaced;
 
@@ -104,33 +109,36 @@ public class BubblePrisonEffect : Airborne
         {
             _holdFrames = data.prisonHoldFrames;
             _popFrames = data.prisonPopFrames;
-            _frameTime = Mathf.Max(0.01f, data.animationFrameTime);
+            _frameTime = Mathf.Max(0.01f, data.prisonFrameTime);
+            _popFrameTime = Mathf.Max(0.01f, data.animationFrameTime);
+            _lookData = data;
         }
         // the old sprite is looked up once for every bubble
         else if (_bubbleSprite == null) _bubbleSprite = Resources.Load<Sprite>("bubblePrisonTrapped");
         Sprite bubbleSprite = bigBubble ? _holdFrames[0] : _bubbleSprite;
         if (bubbleSprite != null && visual != null)
         {
+            SpriteRenderer insectSR = visual.GetComponent<SpriteRenderer>();
+            // in front of every part of the insect drawn with its body
+            int front = insectSR != null ? insectSR.sortingOrder : 0;
+            if (insectSR != null)
+                foreach (SpriteRenderer part in visual.GetComponentsInChildren<SpriteRenderer>())
+                    if (part.sortingLayerID == insectSR.sortingLayerID && part.sortingOrder > front) front = part.sortingOrder;
+
             bubbleVisual = new GameObject("BubblePrisonVisual");
             bubbleVisual.transform.SetParent(visual);
             bubbleVisual.transform.localPosition = Vector3.zero;
-            if (bigBubble)
-            {
-                // scale 1 in the world, whatever the insect's own scale
-                Vector3 parent = visual.lossyScale;
-                bubbleVisual.transform.localScale = new Vector3(
-                    1f / Mathf.Max(0.0001f, Mathf.Abs(parent.x)), 1f / Mathf.Max(0.0001f, Mathf.Abs(parent.y)), 1f);
-            }
+            if (bigBubble) FitToInsect(bubbleVisual.transform, insectSR, data, bubbleSprite);
             else bubbleVisual.transform.localScale = Vector3.one * 4f; // SIZE OF BUBBLE
             SpriteRenderer sr = bubbleVisual.AddComponent<SpriteRenderer>();
             sr.sprite = bubbleSprite;
             _bubbleRenderer = sr;
-            SpriteRenderer insectSR = visual.GetComponent<SpriteRenderer>();
             if (insectSR != null)
             {
                 sr.sortingLayerID = insectSR.sortingLayerID;
-                sr.sortingOrder = insectSR.sortingOrder + 1;
+                sr.sortingOrder = front + 1;
             }
+            ApplyTransparency();
         }
 
         if (target is FlyingInsect fi)
@@ -148,6 +156,38 @@ public class BubblePrisonEffect : Airborne
             ri.fallDamageSource = source;
     }
 
+    // the big bubble centred on the insect's drawn body and prisonTrappedExtraSize wider than its wider side, in the
+    // world, whatever the insect's own scale. scale 1 in the world when the body can't be measured
+    private static void FitToInsect(Transform bubble, SpriteRenderer insectSR, WaterlilyData data, Sprite bubbleSprite)
+    {
+        Transform parent = bubble.parent;
+        Vector3 scale = parent != null ? parent.lossyScale : Vector3.one;
+        float sx = Mathf.Max(0.0001f, Mathf.Abs(scale.x)), sy = Mathf.Max(0.0001f, Mathf.Abs(scale.y));
+        Rect body = insectSR != null ? PixelMask.DrawnBox(insectSR.sprite) : new Rect();
+        float bodyWidth = Mathf.Max(body.width * sx, body.height * sy);
+        float world = 1f;
+        if (bodyWidth > 0f)
+        {
+            float drawn = Mathf.Max(1f, data.prisonBubbleDrawnPixels) / Mathf.Max(1f, bubbleSprite.pixelsPerUnit);
+            world = bodyWidth * (1f + data.prisonTrappedExtraSize) / drawn;
+            // the body box is in the insect sprite's own units, mirrored with it when it faces right (round its pivot)
+            Vector2 middle = body.center;
+            if (insectSR.flipX) middle.x = -middle.x;
+            bubble.localPosition = new Vector3(middle.x, middle.y, 0f);
+        }
+        bubble.localScale = new Vector3(world / sx, world / sy, 1f);
+    }
+
+    private void ApplyTransparency()
+    {
+        if (_bubbleRenderer == null || _lookData == null) return;
+        float alpha = 1f - Mathf.Clamp01(_lookData.prisonBubbleTransparency);
+        Color tint = _bubbleRenderer.color;
+        if (Mathf.Approximately(tint.a, alpha)) return;
+        tint.a = alpha;
+        _bubbleRenderer.color = tint;
+    }
+
     public override void OnTick(float deltaTime)
     {
         if (_bubbleRenderer != null && _holdFrames != null)
@@ -155,6 +195,7 @@ public class BubblePrisonEffect : Airborne
             _animTimer += deltaTime;
             Sprite frame = _holdFrames[Mathf.FloorToInt(_animTimer / _frameTime) % _holdFrames.Length];
             if (_bubbleRenderer.sprite != frame) _bubbleRenderer.sprite = frame;
+            ApplyTransparency();
         }
 
         if (_hasBacktrack && target is Insect backtrackInsect)
@@ -210,9 +251,9 @@ public class BubblePrisonEffect : Airborne
     {
         if (bubbleVisual != null)
         {
-            // it bursts where it was, its pop frames playing out on their own
+            // it bursts where it was, as big and as see through, its pop frames playing out on their own
             if (!_replaced && _popFrames != null && _popFrames.Length > 0)
-                SpriteStripPlayer.PlayOnce(_popFrames, _frameTime, bubbleVisual.transform.position, _bubbleRenderer);
+                SpriteStripPlayer.PlayOnce(_popFrames, _popFrameTime, bubbleVisual.transform.position, _bubbleRenderer, sameSizeAndTint: true);
             UnityEngine.Object.Destroy(bubbleVisual);
         }
 

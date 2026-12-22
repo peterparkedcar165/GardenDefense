@@ -18,10 +18,13 @@ public class BubblePrison : MonoBehaviour
 
     // its look, Tommy's big bubble (2026-12-18), from her data: it grows over her head as it sets off (its appear frames
     // after the empty first one, in place of the old scale up from nothing), then its hold frames loop while it flies,
-    // 64 PPU at scale 1. without those frames it keeps the old 16 px bubble at scale 4, scaling up
+    // at half her animation speed (prisonFrameTime). it is scaled so the drawn bubble is as wide as the targeting
+    // circle, twice the trap radius, its shadow growing with it (Tommy, 2026-12-22), and it is as see through as her
+    // data's transparency bar, read every frame. without those frames it keeps the old 16 px bubble at scale 4, scaling up
     private Sprite[] appearFrames, holdFrames;
     private float frameTime = 0.1f;
     private SpriteRenderer visualRenderer;
+    private WaterlilyData lookData;
 
     public void Initialize(Vector3 target, float trapRadius, float duration, float damageTakenBonus, Plant source)
     {
@@ -42,12 +45,24 @@ public class BubblePrison : MonoBehaviour
         {
             appearFrames = data.prisonAppearFrames;
             holdFrames = data.prisonHoldFrames;
-            frameTime = Mathf.Max(0.01f, data.animationFrameTime);
-            visual.localScale = Vector3.one;
+            frameTime = Mathf.Max(0.01f, data.prisonFrameTime);
+            lookData = data;
+            float size = SizeToCircle(data, holdFrames[0]);
+            visual.localScale = Vector3.one * size;
+            Transform shadow = transform.Find("Shadow");
+            if (shadow != null) shadow.localScale *= size;
             StartCoroutine(Animate());
         }
         else
             StartCoroutine(SpawnScale());
+    }
+
+    // the scale that makes the drawn bubble (prisonBubbleDrawnPixels of its frame) as wide as the targeting circle
+    private float SizeToCircle(WaterlilyData data, Sprite frame)
+    {
+        float ppu = frame != null ? frame.pixelsPerUnit : 64f;
+        float drawnWidth = Mathf.Max(1f, data.prisonBubbleDrawnPixels) / ppu;
+        return trapRadius > 0f ? 2f * trapRadius / drawnWidth : 1f;
     }
 
     private IEnumerator Animate()
@@ -59,6 +74,9 @@ public class BubblePrison : MonoBehaviour
             int frame = Mathf.FloorToInt(elapsed / frameTime);
             Sprite sprite = frame < appearing ? appearFrames[1 + frame] : holdFrames[(frame - appearing) % holdFrames.Length];
             if (visualRenderer.sprite != sprite) visualRenderer.sprite = sprite;
+            float alpha = 1f - Mathf.Clamp01(lookData != null ? lookData.prisonBubbleTransparency : 0f);
+            Color tint = visualRenderer.color;
+            if (!Mathf.Approximately(tint.a, alpha)) { tint.a = alpha; visualRenderer.color = tint; }
             yield return null;
             elapsed += Time.deltaTime;
         }

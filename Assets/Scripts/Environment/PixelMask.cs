@@ -26,6 +26,7 @@ public static class PixelMask
     private static readonly Dictionary<Sprite, Shape> Shapes = new Dictionary<Sprite, Shape>();
     private static readonly Dictionary<Sprite, Edge> Edges = new Dictionary<Sprite, Edge>();
     private static readonly Dictionary<Texture2D, Color32[]> TexturePixels = new Dictionary<Texture2D, Color32[]>();
+    private static readonly Dictionary<Sprite, Rect> Boxes = new Dictionary<Sprite, Rect>();
 
     // the copied textures are only needed while a level builds its obstacles
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -34,6 +35,7 @@ public static class PixelMask
         Shapes.Clear();
         Edges.Clear();
         TexturePixels.Clear();
+        Boxes.Clear();
         UnityEngine.SceneManagement.SceneManager.sceneLoaded -= DropPixels;
         UnityEngine.SceneManagement.SceneManager.sceneLoaded += DropPixels;
     }
@@ -175,6 +177,84 @@ public static class PixelMask
         bool[] outside = new bool[w * h];
         for (int i = 0; i < outside.Length; i++) outside[i] = !drawn[i] && !top[i];
         return new Edge { width = w, height = h, outside = outside };
+    }
+
+    // the box round a sprite's drawn pixels (at least half opaque), in sprite units around its pivot, so it leaves out
+    // the empty border of a frame (Tommy, 2026-12-22: a trapped insect's bubble is 15% bigger than the insect). only
+    // the sprite's own part of its texture is copied and only the box is kept, once per sprite. the sprite's own bounds
+    // when its pixels can't be read (tightly packed or rotated) or it has nothing drawn
+    public static Rect DrawnBox(Sprite sprite)
+    {
+        if (sprite == null) return new Rect();
+        if (Boxes.TryGetValue(sprite, out Rect cached)) return cached;
+        Rect box = new Rect(sprite.bounds.min, sprite.bounds.size);
+        bool readable = sprite.texture != null
+            && !(sprite.packed && (sprite.packingMode == SpritePackingMode.Tight || sprite.packingRotation != SpritePackingRotation.None));
+        if (readable)
+        {
+            Rect r = sprite.packed ? sprite.textureRect : sprite.rect;
+            RectInt region = new RectInt(Mathf.RoundToInt(r.x), Mathf.RoundToInt(r.y), Mathf.RoundToInt(r.width), Mathf.RoundToInt(r.height));
+            byte[] alpha = RegionAlpha(sprite.texture, region);
+            if (alpha != null)
+            {
+                int minX = int.MaxValue, minY = int.MaxValue, maxX = -1, maxY = -1;
+                for (int y = 0; y < region.height; y++)
+                    for (int x = 0; x < region.width; x++)
+                    {
+                        if (alpha[y * region.width + x] < 128) continue;
+                        if (x < minX) minX = x;
+                        if (x > maxX) maxX = x;
+                        if (y < minY) minY = y;
+                        if (y > maxY) maxY = y;
+                    }
+                if (maxX >= 0)
+                {
+                    // a packed sprite's part of the atlas may start inside its own rect
+                    Vector2 offset = sprite.packed ? sprite.textureRectOffset : Vector2.zero;
+                    float ppu = sprite.pixelsPerUnit;
+                    box = Rect.MinMaxRect(
+                        (minX + offset.x - sprite.pivot.x) / ppu, (minY + offset.y - sprite.pivot.y) / ppu,
+                        (maxX + 1 + offset.x - sprite.pivot.x) / ppu, (maxY + 1 + offset.y - sprite.pivot.y) / ppu);
+                }
+            }
+        }
+        Boxes[sprite] = box;
+        return box;
+    }
+
+    // the alpha of one part of a texture, row by row from the bottom left, read straight when it's readable, otherwise
+    // only that part copied off the graphics card
+    private static byte[] RegionAlpha(Texture2D tex, RectInt r)
+    {
+        if (r.width <= 0 || r.height <= 0) return null;
+        try
+        {
+            byte[] alpha = new byte[r.width * r.height];
+            if (tex.isReadable)
+            {
+                Color[] colors = tex.GetPixels(r.x, r.y, r.width, r.height);
+                for (int i = 0; i < alpha.Length; i++) alpha[i] = (byte)Mathf.RoundToInt(Mathf.Clamp01(colors[i].a) * 255f);
+                return alpha;
+            }
+            RenderTexture rt = RenderTexture.GetTemporary(r.width, r.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            RenderTexture previous = RenderTexture.active;
+            Graphics.Blit(tex, rt, new Vector2((float)r.width / tex.width, (float)r.height / tex.height),
+                new Vector2((float)r.x / tex.width, (float)r.y / tex.height));
+            RenderTexture.active = rt;
+            Texture2D copy = new Texture2D(r.width, r.height, TextureFormat.RGBA32, false, true);
+            copy.ReadPixels(new Rect(0, 0, r.width, r.height), 0, 0, false);
+            RenderTexture.active = previous;
+            RenderTexture.ReleaseTemporary(rt);
+            Color32[] pixels = copy.GetPixels32();
+            Object.Destroy(copy);
+            for (int i = 0; i < alpha.Length; i++) alpha[i] = pixels[i].a;
+            return alpha;
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogWarning($"[PixelMask] couldn't read the pixels of {tex.name}: {e.Message}");
+            return null;
+        }
     }
 
     // the texture's pixels, read straight when it's readable, otherwise copied off the graphics card
