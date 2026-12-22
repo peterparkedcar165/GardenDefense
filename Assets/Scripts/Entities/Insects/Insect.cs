@@ -139,6 +139,30 @@ public abstract class Insect : Entity, IAttackable
     protected virtual bool FallDamageImmune => false;
     public bool isOnGround => visual != null && visual.localPosition.y <= 0.4f;
 
+    // how far this insect's body is lifted above where it normally is, in world units: knocked up, hanging in a Bubble
+    // Prison, carried up by a vortex, falling. the Visual's ground is 0.4; a flyer cruising at its own flight height
+    // counts as 0, like an insect on the ground (Tommy, 2026-12-22: splash reach counts height, see SplashDistance)
+    public float Lift
+    {
+        get
+        {
+            if (visual == null) return 0f;
+            float rest = 0.4f;
+            if (isFlying && this is FlyingInsect flyer) rest += flyer.flightHeight;
+            return Mathf.Max(0f, visual.localPosition.y - rest) * Mathf.Abs(transform.lossyScale.y);
+        }
+    }
+
+    // how far a splash has to reach this insect: across the ground from the splash's spot to this insect's, and up or
+    // down from the splash's height (the Lift of the insect it burst on) to this insect's Lift. so a splash on an insect
+    // knocked high into the air doesn't reach the insects on the ground under it (Tommy, 2026-12-22)
+    public float SplashDistance(Vector3 groundCenter, float centerLift)
+    {
+        Vector2 across = transform.position - groundCenter;
+        float up = Lift - centerLift;
+        return Mathf.Sqrt(across.sqrMagnitude + up * up);
+    }
+
     [SerializeField] public InsectData data;
 
     // base and final

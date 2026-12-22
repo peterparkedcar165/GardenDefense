@@ -81,8 +81,10 @@ public class Waterlily : Shooter
 
     // her bubble's splash, an on hit effect of her attack (Entity.HandleOnHitEffects calls it as the
     // bubble's damage lands): splash damage and a Soaked stack on the nearest insects around center,
-    // never the insect the bubble hit itself
-    public void Splash(Insect mainTarget, Vector3 center)
+    // never the insect the bubble hit itself. its reach counts height too (Insect.SplashDistance): it bursts at
+    // centerLift, the height the hit insect was lifted to, so a bubble on an insect knocked high into the air doesn't
+    // splash the insects on the ground under it (Tommy, 2026-12-22)
+    public void Splash(Insect mainTarget, Vector3 center, float centerLift = 0f)
     {
         DamageTag[] splashTags = { DamageTag.AoE, DamageTag.PassiveDamage };
 
@@ -90,7 +92,7 @@ public class Waterlily : Shooter
         foreach (Insect splashedInsect in Insect.allInsects)
         {
             if (splashedInsect == null || !splashedInsect.IsAlive || splashedInsect == mainTarget) continue;
-            if (Vector3.Distance(center, splashedInsect.transform.position) <= AoERange)
+            if (splashedInsect.SplashDistance(center, centerLift) <= AoERange)
                 splashTargets.Add(splashedInsect);
         }
 
@@ -99,7 +101,7 @@ public class Waterlily : Shooter
         if (splashTargets.Count > SplashTargets)
         {
             splashTargets.Sort((a, b) =>
-                Vector3.Distance(center, a.transform.position).CompareTo(Vector3.Distance(center, b.transform.position)));
+                a.SplashDistance(center, centerLift).CompareTo(b.SplashDistance(center, centerLift)));
             splashTargets.RemoveRange(SplashTargets, splashTargets.Count - SplashTargets);
         }
 
@@ -120,7 +122,7 @@ public class Waterlily : Shooter
         Vector3 center = targetHere ? target.transform.position : groundPoint;
         PlaySplashBurst(targetHere ? target.GetAimPoint() : aimPoint);
         if (targetHere) ApplyStackingSoak(target);
-        Splash(target, center);
+        Splash(target, center, targetHere ? target.Lift : 0f);
     }
 
     // her bubble's hit burst prefab (off her projectile prefab), also the Bubble Prison's landing splash

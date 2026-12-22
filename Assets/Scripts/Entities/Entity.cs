@@ -155,7 +155,7 @@ public abstract class Entity : MonoBehaviour
         // alive check below, so a bubble that kills its target still splashes. a miss never gets
         // here, so a missed bubble doesn't splash
         if (data.source is Waterlily waterlily && HasTag(data.tags, DamageTag.Projectile))
-            waterlily.Splash(insect, data.position);
+            waterlily.Splash(insect, data.position, insect.Lift);
 
         // Rhodiola: her attack's drained life comes out of the insect as its on hit effect (Tommy, 2026-11-27).
         // before the alive check too, so a hit that kills still drains
