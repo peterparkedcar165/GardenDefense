@@ -47,9 +47,15 @@ public class WaterlilyData : PlantData
     public Sprite[] prisonPopFrames;
     [Tooltip("seconds a frame of the Bubble Prison's hold frames, growing, flying and round trapped insects (Tommy, 2026-12-22: half speed, 0.2, was animationFrameTime 0.1). the pop keeps animationFrameTime")]
     public float prisonFrameTime = 0.2f;
+    [Tooltip("how see through the flying Bubble Prison is, always (Tommy, 2026-12-22: 15% flat). 0 = opaque. the bubbles round trapped insects have their own bar below")]
+    [Range(0f, 1f)]
+    public float prisonProjectileTransparency = 0.15f;
+    [Tooltip("the point of the flying Bubble Prison that sits on its spot (over her head while it grows, then on its way and on the target, its shadow under it), as a share of the drawn bubble's height from its bottom: 0 = its bottom edge, 0.5 = its middle (Tommy, 2026-12-22: towards the bottom, not the middle; 0.1 is Claude's pick)")]
+    [Range(0f, 1f)]
+    public float prisonAnchorFromBottom = 0.1f;
     [Tooltip("the bubble round a trapped insect is this much bigger than the insect's drawn body, its wider side: 0.15 = 15% (Tommy, 2026-12-22)")]
     public float prisonTrappedExtraSize = 0.15f;
-    [Tooltip("how see through the bubbles round trapped insects are (drawn in front of them), and their pops: 0 = as drawn, 1 = invisible (Tommy, 2026-12-22). the flying Bubble Prison is always opaque, as wide as the targeting circle and its shadow")]
+    [Tooltip("how see through the bubbles round trapped insects are (drawn in front of them), and their pops: 0 = as drawn, 1 = invisible (Tommy, 2026-12-22). the flying Bubble Prison has its own (prisonProjectileTransparency)")]
     [Range(0f, 1f)]
     public float prisonBubbleTransparency = 0f;
 

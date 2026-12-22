@@ -25,12 +25,20 @@ public class BubblePrison : MonoBehaviour
     // its look, Tommy's big bubble (2026-12-18), from her data: its hold frames loop the whole time at half her
     // animation speed (prisonFrameTime); the appear frames aren't used, the growth is scale only. at full size the
     // drawn bubble, its ground shadow and the targeting circle are exactly as wide (Tommy, 2026-12-22), each measured by
-    // its drawn pixels (PixelMask.DrawnBox), the shadow keeping its flatness. it is always opaque: the transparency bar
-    // is only for the bubbles round trapped insects. without those frames it keeps the old 16 px bubble at scale 4
+    // its drawn pixels (PixelMask.DrawnBox), the shadow keeping its flatness. it is 15% see through, flat
+    // (prisonProjectileTransparency; the bar for the bubbles round trapped insects doesn't touch it). without those
+    // frames it keeps the old 16 px bubble at scale 4
     private Sprite[] holdFrames;
     private float frameTime = 0.1f;
     private SpriteRenderer visualRenderer;
     private Vector3 fullVisualScale, fullShadowScale;
+
+    // the point of the drawn bubble that sits on its spot, towards its bottom (Tommy, 2026-12-22: not its middle;
+    // prisonAnchorFromBottom of its drawn height up from its bottom edge), in the sprite's own units round its pivot.
+    // that spot (anchor, local to the prison) is over her head while it grows, so it grows upward from there, then
+    // goes down to the target with the shadow under it. the old bubble keeps its middle there
+    private Vector2 spriteAnchor;
+    private Vector3 anchor;
 
     // at the start of her cast: the bubble at her ground spot, drawn at chargePoint (the bubble over her head), size 0
     public void Charge(Vector3 target, float trapRadius, Vector3 chargePoint, Plant source)
@@ -54,15 +62,25 @@ public class BubblePrison : MonoBehaviour
             frameTime = Mathf.Max(0.01f, data.prisonFrameTime);
             visualRenderer.sprite = holdFrames[0];
             FitToCircle();
+            Rect drawn = PixelMask.DrawnBox(holdFrames[0]);
+            spriteAnchor = new Vector2(drawn.center.x, drawn.yMin + drawn.height * Mathf.Clamp01(data.prisonAnchorFromBottom));
+            Color tint = visualRenderer.color;
+            tint.a = 1f - Mathf.Clamp01(data.prisonProjectileTransparency);
+            visualRenderer.color = tint;
             StartCoroutine(Animate());
         }
 
-        if (visual != null)
-        {
-            Vector3 lift = chargePoint - transform.position;
-            visual.localPosition = new Vector3(lift.x, lift.y, visual.localPosition.z);
-        }
+        Vector3 lift = chargePoint - transform.position;
+        anchor = new Vector3(lift.x, lift.y, visual != null ? visual.localPosition.z : 0f);
         SetGrowth(0f);
+    }
+
+    // the drawn bubble placed so its anchor point is on the anchor spot, at its present scale
+    private void PlaceVisual()
+    {
+        if (visual == null) return;
+        Vector3 scale = visual.localScale;
+        visual.localPosition = new Vector3(anchor.x - spriteAnchor.x * scale.x, anchor.y - spriteAnchor.y * scale.y, anchor.z);
     }
 
     // how far it has grown, 0 to 1, as her cast goes on
@@ -71,6 +89,7 @@ public class BubblePrison : MonoBehaviour
         grown = Mathf.Clamp01(grown);
         if (visual != null) visual.localScale = fullVisualScale * grown;
         if (shadow != null) shadow.localScale = fullShadowScale * grown;
+        PlaceVisual();
     }
 
     // full size: it flies to the target and traps what it lands on
@@ -124,8 +143,8 @@ public class BubblePrison : MonoBehaviour
     {
         float totalDistance = Vector3.Distance(transform.position, targetPosition);
         float speed = Mathf.Min(travelSpeed, totalDistance / minTravelTime);
-        // it leaves her head and ends on the ground at the target
-        Vector3 start = visual != null ? visual.localPosition : Vector3.zero;
+        // its anchor leaves her head and ends on the ground at the target
+        Vector3 start = anchor;
 
         // travel with parabolic arc
         while (Vector3.Distance(transform.position, targetPosition) > 0.05f)
@@ -140,15 +159,16 @@ public class BubblePrison : MonoBehaviour
                     arcY = Mathf.Sin(progress / arcRiseEnd * Mathf.PI * 0.5f) * arcPeakHeight;
                 else
                     arcY = Mathf.Cos((progress - arcRiseEnd) / (1f - arcRiseEnd) * Mathf.PI * 0.5f) * arcPeakHeight;
-                visual.localPosition = new Vector3(Mathf.Lerp(start.x, 0f, progress), arcY + Mathf.Lerp(start.y, 0f, progress), start.z);
+                anchor = new Vector3(Mathf.Lerp(start.x, 0f, progress), arcY + Mathf.Lerp(start.y, 0f, progress), start.z);
+                PlaceVisual();
             }
 
             yield return null;
         }
 
         transform.position = targetPosition;
-        if (visual != null)
-            visual.localPosition = new Vector3(0f, 0f, visual.localPosition.z);
+        anchor = new Vector3(0f, 0f, start.z);
+        PlaceVisual();
 
         // impact: traps what it lands on, no damage (Tommy, 2026-11-28: the impact damage is gone)
         ImpactInsects();
@@ -158,7 +178,8 @@ public class BubblePrison : MonoBehaviour
 
     private void ImpactInsects()
     {
-        Transform center = visual ?? transform;
+        // round the aimed spot, where the anchor and shadow landed (the drawn bubble's middle is above it)
+        Transform center = transform;
         List<Insect> snapshot = new List<Insect>(Insect.allInsects);
         foreach (Insect insect in snapshot)
         {

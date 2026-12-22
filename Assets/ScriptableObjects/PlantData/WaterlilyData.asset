@@ -169,6 +169,8 @@ MonoBehaviour:
   - {fileID: 8211054040992140963, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
   - {fileID: -8570621147696561347, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
   prisonFrameTime: 0.2
+  prisonProjectileTransparency: 0.15
+  prisonAnchorFromBottom: 0.1
   prisonTrappedExtraSize: 0.15
   prisonBubbleTransparency: 0.502
   path1AttackDamagePerLevel: 5
