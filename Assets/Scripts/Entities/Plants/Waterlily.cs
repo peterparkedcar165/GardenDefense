@@ -123,6 +123,10 @@ public class Waterlily : Shooter
         Splash(target, center);
     }
 
+    // her bubble's hit burst prefab (off her projectile prefab), also the Bubble Prison's landing splash
+    public GameObject SplashParticlePrefab =>
+        projectilePrefab != null && projectilePrefab.GetComponent<Projectile>() is Projectile bubble ? bubble.HitParticlePrefab : null;
+
     // the bubble's own hit burst (off her projectile prefab), fitted to her splash radius like the
     // bubble fits it (WaterlilyProjectile.ConfigureHitParticles)
     private void PlaySplashBurst(Vector3 position)

@@ -53,6 +53,10 @@ public class WaterlilyData : PlantData
     [Tooltip("the point of the flying Bubble Prison that sits on its spot (over her head while it grows, then on its way and on the target, its shadow under it), as a share of the drawn bubble's height from its bottom: 0 = its bottom edge, 0.5 = its middle (Tommy, 2026-12-22: towards the bottom, not the middle; 0.1 is Claude's pick)")]
     [Range(0f, 1f)]
     public float prisonAnchorFromBottom = 0.1f;
+    [Tooltip("water droplets the Bubble Prison throws out along the ground when it lands, spreading to its trap radius (Tommy, 2026-12-22: lots of water particles; 150 is Claude's pick). her bubble's hit burst, scaled up")]
+    public int prisonSplashRingParticles = 150;
+    [Tooltip("water droplets it throws up when it lands, falling back down over the trap area (100 is Claude's pick)")]
+    public int prisonSplashSprayParticles = 100;
     [Tooltip("the bubble round a trapped insect is this much bigger than the insect's drawn body, its wider side: 0.15 = 15% (Tommy, 2026-12-22)")]
     public float prisonTrappedExtraSize = 0.15f;
     [Tooltip("how see through the bubbles round trapped insects are (drawn in front of them), and their pops: 0 = as drawn, 1 = invisible (Tommy, 2026-12-22). the flying Bubble Prison has its own (prisonProjectileTransparency)")]

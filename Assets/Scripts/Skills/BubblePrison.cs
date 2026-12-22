@@ -40,6 +40,14 @@ public class BubblePrison : MonoBehaviour
     private Vector2 spriteAnchor;
     private Vector3 anchor;
 
+    // the splash when it lands (Tommy, 2026-12-22: lots of water particles), her bubble's hit burst played twice, kept
+    // from the start so it still splashes if she dies while it flies: a ring of droplets thrown out along the ground to
+    // the trap radius, and a spray thrown up that falls back over the trap area
+    private GameObject splashPrefab;
+    private int splashRing = 150, splashSpray = 100;
+    private const float RingLifetime = 0.7f;
+    private static Gradient _fade;
+
     // at the start of her cast: the bubble at her ground spot, drawn at chargePoint (the bubble over her head), size 0
     public void Charge(Vector3 target, float trapRadius, Vector3 chargePoint, Plant source)
     {
@@ -56,6 +64,12 @@ public class BubblePrison : MonoBehaviour
         fullShadowScale = shadow != null ? shadow.localScale : Vector3.one;
         WaterlilyData data = source != null ? source.data as WaterlilyData : null;
         visualRenderer = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
+        if (source is Waterlily lily) splashPrefab = lily.SplashParticlePrefab;
+        if (data != null)
+        {
+            splashRing = Mathf.Max(0, data.prisonSplashRingParticles);
+            splashSpray = Mathf.Max(0, data.prisonSplashSprayParticles);
+        }
         if (data != null && data.prisonHoldFrames != null && data.prisonHoldFrames.Length > 0 && visualRenderer != null)
         {
             holdFrames = data.prisonHoldFrames;
@@ -172,8 +186,87 @@ public class BubblePrison : MonoBehaviour
 
         // impact: traps what it lands on, no damage (Tommy, 2026-11-28: the impact damage is gone)
         ImpactInsects();
+        Splash();
 
         Destroy(gameObject);
+    }
+
+    private void Splash()
+    {
+        if (splashPrefab == null) return;
+        Vector3 at = transform.position;
+
+        // the ring: out along the ground, stopping at the trap radius
+        if (splashRing > 0)
+        {
+            ParticleSystem ring = SplashSystem(at, splashRing);
+            if (ring != null)
+            {
+                var main = ring.main;
+                main.startSize = new ParticleSystem.MinMaxCurve(0.12f, 0.3f);
+                ParticleRadiusFit.FitBurstToRadius(ring, trapRadius, RingLifetime);
+                ring.Play();
+            }
+        }
+
+        // the spray: thrown up from all over the middle of the area, falling back under gravity
+        if (splashSpray > 0)
+        {
+            ParticleSystem spray = SplashSystem(at, splashSpray);
+            if (spray != null)
+            {
+                var main = spray.main;
+                main.startLifetime = new ParticleSystem.MinMaxCurve(0.6f, 1f);
+                main.startSpeed = new ParticleSystem.MinMaxCurve(2.5f, 4.5f);
+                main.startSize = new ParticleSystem.MinMaxCurve(0.1f, 0.25f);
+                main.gravityModifier = 1f;
+                var shape = spray.shape;
+                shape.enabled = true;
+                shape.shapeType = ParticleSystemShapeType.Cone;
+                shape.angle = 30f;
+                shape.radius = Mathf.Max(0.05f, trapRadius * 0.7f);
+                shape.rotation = new Vector3(-90f, 0f, 0f);
+                var limit = spray.limitVelocityOverLifetime;
+                limit.enabled = false;
+                var color = spray.colorOverLifetime;
+                color.enabled = true;
+                color.color = new ParticleSystem.MinMaxGradient(Fade());
+                spray.Play();
+            }
+        }
+    }
+
+    // one copy of her bubble's hit burst at the spot, stopped and emptied so it can be set up, bursting count droplets
+    // at once, gone once they have all faded
+    private ParticleSystem SplashSystem(Vector3 at, int count)
+    {
+        GameObject obj = Instantiate(splashPrefab, at, Quaternion.identity);
+        ParticleSystem ps = obj.GetComponent<ParticleSystem>();
+        if (ps == null) { Destroy(obj); return null; }
+        ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+        var main = ps.main;
+        main.maxParticles = Mathf.Max(main.maxParticles, count);
+        var emission = ps.emission;
+        emission.enabled = true;
+        emission.rateOverTime = 0f;
+        emission.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)Mathf.Min(count, short.MaxValue)) });
+        // the prefab halves its droplets' speed here (speed modifier 0.5), which would stop the ring at half the trap
+        // radius and keep the spray near the ground; nothing else in it moves them
+        var velocity = ps.velocityOverLifetime;
+        velocity.enabled = false;
+        Destroy(obj, main.duration + 1.5f);
+        return ps;
+    }
+
+    // full until halfway through a droplet's life, then fading out, like the ring's (ParticleRadiusFit)
+    private static Gradient Fade()
+    {
+        if (_fade != null) return _fade;
+        _fade = new Gradient();
+        _fade.SetKeys(
+            new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+            new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 0.5f), new GradientAlphaKey(0f, 1f) });
+        return _fade;
     }
 
     private void ImpactInsects()

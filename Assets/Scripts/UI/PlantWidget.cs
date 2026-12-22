@@ -6,7 +6,8 @@ using System.Collections.Generic;
 // generic extra bars stacked under it (each a value from 0 to 1 and a color, added and removed at
 // runtime), and a circle on the bar's left end that fills clockwise as the skill charges and pulses
 // when it's ready. a world space canvas built in code, one canvas unit = one art pixel, every
-// position and frame a whole pixel; only fill lengths are free, so they glide (see PlaceFill). the owner feeds it every frame (SetHealth, SetSkill,
+// position and frame inside it a whole pixel; only fill lengths are free, so they glide (see PlaceFill). the widget itself
+// follows its owner without snapping (Tommy, 2026-12-22), so it glides along with a moving insect. the owner feeds it every frame (SetHealth, SetSkill,
 // SetExtraBar, SetVisible); the look comes from Resources/PlantWidgetStyle.asset. insects get the
 // same widget without the circle (Tommy, 2026-11-20), at the style's insect width, enemies in red
 public class PlantWidget : MonoBehaviour
@@ -562,7 +563,7 @@ public class PlantWidget : MonoBehaviour
         if (layoutDirty || builtWidth != Width) Layout();
 
         // one canvas unit = one art pixel, times the style's whole number scale, whatever the
-        // owner's own scale is. snapped to the pixel grid so nothing ever lands between pixels
+        // owner's own scale is
         float ppu = PixelsPerUnit;
         float worldScale = Mathf.Max(1, Style.pixelScale) / ppu;
         Vector3 parentScale = owner.lossyScale;
@@ -578,9 +579,11 @@ public class PlantWidget : MonoBehaviour
             ? Mathf.Round(baseHeightUnits * ppu)
             : Mathf.Ceil(measuredTop * ppu) + Style.gapAboveSprite + lowestBelowMiddle;
         heightPixels += Style.verticalOffset + heightOffsetPixels;
+        // right on the owner, its height a whole number of pixels above it: not snapped to the pixel grid (Tommy,
+        // 2026-12-22: the bars and the primer icon over them move along with the insect instead of a pixel at a time)
         Vector3 pos = owner.position;
-        Vector3 snapped = new Vector3(Mathf.Round(pos.x * ppu) / ppu, Mathf.Round(pos.y * ppu) / ppu + heightPixels / ppu, pos.z);
-        if (transform.position != snapped) transform.position = snapped;
+        Vector3 placed = new Vector3(pos.x, pos.y + heightPixels / ppu, pos.z);
+        if (transform.position != placed) transform.position = placed;
 
         if (iconShown) PlaceTopIcon();
         if (!barsShown) return;
