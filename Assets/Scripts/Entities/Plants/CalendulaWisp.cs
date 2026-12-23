@@ -4,9 +4,10 @@ using UnityEngine.Rendering;
 
 // one of the Calendula's golden wisps (Tommy, 2026-12-01, GD - Calendula Rework Prompt). her own one circles her for as long as
 // she lives; the one she sends with Floral Glow flies to a plant, circles it while it guards it and fades when the guard
-// ends. both shoot her backfire bolts (CalendulaBolt). the look is Gloriosa's fiery wisp recoloured golden
-// (goldenWisp.png), a placeholder until art exists. it sheds golden embers as it flies (Tommy, 2026-12-01), more while it
-// flies to a plant than while it circles one
+// ends. both shoot her backfire bolts (CalendulaBolt). its look is Tommy's winged petal wisp flapping (calendula_wisp_flap.png,
+// 9 frames of 32 by 32, 2026-12-23), one art pixel to one game pixel; the bolts keep the old placeholder, Gloriosa's fiery
+// wisp recoloured golden (goldenWisp.png). it sheds golden embers as it flies (Tommy, 2026-12-01), more while it flies to a
+// plant than while it circles one
 public class CalendulaWisp : MonoBehaviour
 {
     // world units: how wide it circles, how high over the plant's feet, and how big it is drawn
@@ -14,6 +15,7 @@ public class CalendulaWisp : MonoBehaviour
     private const float OrbitHeight = 0.75f;
     private const float OrbitSpeed = 2.2f;
     private const float BobAmount = 0.06f;
+    // the old placeholder look's scale (goldenWisp.png, 125 per unit), for a wisp made without the flap frames
     private const float WispScale = 0.2f;
     private const float FadeTime = 0.35f;
     private const float ArrivalDistance = 0.1f;
@@ -31,6 +33,12 @@ public class CalendulaWisp : MonoBehaviour
     private float travelSpeed;
     private System.Action<CalendulaWisp, Plant> onArrive;
     private float fade = -1f;
+    // its wing flap, looped at frameTime a frame from a random frame (Claude's pick, so two wisps don't flap together), and
+    // the look its bolts wear
+    private Sprite[] frames;
+    private float frameTime;
+    private float frameClock;
+    private Sprite boltLook;
 
     // its embers: art pixel squares in golds that drift up a little, then shrink and fade (the look and the numbers,
     // CalendulaData's wisp ember fields, are Claude's, proposal). they live in the world, so they stay where they were
@@ -61,8 +69,10 @@ public class CalendulaWisp : MonoBehaviour
     // where on its circle it is, in radians (a second wisp circles opposite the first)
     public void SetAngle(float radians) => angle = radians;
 
-    public static CalendulaWisp Create(Calendula owner, Sprite look, Vector3 at)
+    // flap: its frames (none, and it wears the bolt look still); boltLook: what its bolts look like
+    public static CalendulaWisp Create(Calendula owner, Sprite[] flap, float flapFrameTime, Sprite boltLook, Vector3 at)
     {
+        bool flaps = flap != null && flap.Length > 0 && flap[0] != null;
         GameObject go = new GameObject("Golden Wisp");
         go.transform.position = at;
         CalendulaWisp wisp = go.AddComponent<CalendulaWisp>();
@@ -72,9 +82,18 @@ public class CalendulaWisp : MonoBehaviour
         wisp.sorter = sorting.AddComponent<SortingGroup>();
         GameObject drawn = new GameObject("Wisp");
         drawn.transform.SetParent(sorting.transform, false);
-        drawn.transform.localScale = Vector3.one * WispScale;
+        drawn.transform.localScale = Vector3.one * (flaps ? 1f : WispScale);
         wisp.sprite = drawn.AddComponent<SpriteRenderer>();
-        wisp.sprite.sprite = look;
+        wisp.boltLook = boltLook;
+        if (flaps)
+        {
+            wisp.frames = flap;
+            wisp.frameTime = flapFrameTime;
+            wisp.frameClock = Random.Range(0, flap.Length) * Mathf.Max(0f, flapFrameTime);
+            wisp.sprite.sprite = flap[0];
+            wisp.Animate(0f);
+        }
+        else wisp.sprite.sprite = boltLook;
         // over its own embers inside its group
         wisp.sprite.sortingOrder = 1;
         wisp.angle = Random.Range(0f, Mathf.PI * 2f);
@@ -115,10 +134,19 @@ public class CalendulaWisp : MonoBehaviour
         // on the plants' layer over them, as the wisp was drawn on the near half of its circle
         int layer = sorter != null ? sorter.sortingLayerID : sprite.sortingLayerID;
         int order = sorter != null ? sorter.sortingOrder + 2 : sprite.sortingOrder;
-        CalendulaBolt.Create(owner, sprite.sprite, transform.position, insect, damage, speed, layer, order, tags);
+        CalendulaBolt.Create(owner, boltLook != null ? boltLook : sprite.sprite, transform.position, insect, damage, speed, layer, order, tags);
     }
 
     private float Bob => Mathf.Sin(angle * 2.3f) * BobAmount;
+
+    // the wing flap's next frame, still flapping while it fades
+    private void Animate(float deltaTime)
+    {
+        if (frames == null || frames.Length < 2 || frameTime <= 0f) return;
+        frameClock = Mathf.Repeat(frameClock + deltaTime, frameTime * frames.Length);
+        Sprite frame = frames[Mathf.Min(frames.Length - 1, (int)(frameClock / frameTime))];
+        if (frame != null) sprite.sprite = frame;
+    }
 
     private Vector3 OrbitPoint(Plant plant)
     {
@@ -150,6 +178,7 @@ public class CalendulaWisp : MonoBehaviour
     private void Update()
     {
         UpdateEmbers();
+        Animate(Time.deltaTime);
         if (fade >= 0f)
         {
             fade += Time.deltaTime;

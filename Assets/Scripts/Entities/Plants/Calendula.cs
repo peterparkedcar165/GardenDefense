@@ -16,7 +16,12 @@ public class Calendula : Aura
     private CalendulaData CData => data as CalendulaData;
 
     [Header("Golden Wisps")]
-    // her wisps' look: Gloriosa's fiery wisp recoloured golden (Tommy's placeholder, goldenWisp.png)
+    // her wisps' look: Tommy's winged petal wisp flapping (calendula_wisp_flap.png, 9 frames of 32 by 32 at 64 per unit,
+    // 2026-12-23), at wispFlapFrameTime seconds a frame (his 130 ms)
+    [SerializeField] private Sprite[] wispFlapFrames;
+    [SerializeField] private float wispFlapFrameTime = 0.13f;
+    // the look of the bolts her wisps shoot: Gloriosa's fiery wisp recoloured golden (Tommy's placeholder, goldenWisp.png),
+    // which the wisps wore too until his wing flap
     [SerializeField] private Sprite goldenWispSprite;
     // her breath's flames: her old fire particle recoloured to her lantern's golds (goldenFireParticle.png, Tommy 2026-12-01)
     [SerializeField] private Sprite goldenFlameSprite;
@@ -152,19 +157,22 @@ public class Calendula : Aura
     protected override void Start()
     {
         base.Start();
-        if (BuildingPreview || goldenWispSprite == null) return;
+        if (BuildingPreview || !HasWispLook) return;
         _wispsMade = true;
         MakeOwnWisps();
     }
 
+    // whether her wisps have something to look like: the flap frames, or the old placeholder
+    private bool HasWispLook => (wispFlapFrames != null && wispFlapFrames.Length > 0 && wispFlapFrames[0] != null) || goldenWispSprite != null;
+
     // as many wisps of her own as she should have; a second one circles opposite the first
     private void MakeOwnWisps()
     {
-        if (!_wispsMade || goldenWispSprite == null || !IsAlive) return;
+        if (!_wispsMade || !HasWispLook || !IsAlive) return;
         _ownWisps.RemoveAll(w => w == null || w.Gone);
         while (_ownWisps.Count < OwnWispCount)
         {
-            CalendulaWisp wisp = CalendulaWisp.Create(this, goldenWispSprite, transform.position);
+            CalendulaWisp wisp = CalendulaWisp.Create(this, wispFlapFrames, wispFlapFrameTime, goldenWispSprite, transform.position);
             if (_ownWisps.Count > 0) wisp.SetAngle(_ownWisps[0].Angle + Mathf.PI * 2f * _ownWisps.Count / OwnWispCount);
             wisp.Orbit(this);
             _ownWisps.Add(wisp);
@@ -918,7 +926,7 @@ public class Calendula : Aura
         VanishSentWisps();
         _guarded = null;
 
-        if (goldenWispSprite == null)
+        if (!HasWispLook)
         {
             // safety fallback so the skill still does something without the wisp's look, rather than
             // silently consuming the cooldown for nothing
@@ -930,7 +938,7 @@ public class Calendula : Aura
         int count = SentWispCount;
         for (int i = 0; i < count; i++)
         {
-            CalendulaWisp wisp = CalendulaWisp.Create(this, goldenWispSprite, from);
+            CalendulaWisp wisp = CalendulaWisp.Create(this, wispFlapFrames, wispFlapFrameTime, goldenWispSprite, from);
             // a second one circles opposite the first
             if (i > 0) wisp.SetAngle(_sentWisps[0].Angle + Mathf.PI * 2f * i / count);
             wisp.SendTo(targetPlant, CData?.floralGlowProjectileSpeed ?? 8f, (w, plant) => WispArrived(w, plant, level));

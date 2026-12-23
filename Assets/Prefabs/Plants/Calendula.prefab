@@ -544,6 +544,17 @@ MonoBehaviour:
   floralGlowProjectilePrefab: {fileID: 7388594979766616069, guid: 0cbf4ae5f35798444a06e5f339aa9843, type: 3}
   floralGlowFlyParticlePrefab: {fileID: 4511358385442513055, guid: 4e585ec476fb0d74e82875f46665bd3a, type: 3}
   floralGlowHitParticlePrefab: {fileID: 4511358385442513055, guid: bcd34b388d815e04eb01f93e677c6bbe, type: 3}
+  wispFlapFrames:
+  - {fileID: -7681490571705298809, guid: efb5619765aa46dfa8517daf7c5079ca, type: 3}
+  - {fileID: -5952905530841784783, guid: efb5619765aa46dfa8517daf7c5079ca, type: 3}
+  - {fileID: -5479533645425892936, guid: efb5619765aa46dfa8517daf7c5079ca, type: 3}
+  - {fileID: -8935610119786821487, guid: efb5619765aa46dfa8517daf7c5079ca, type: 3}
+  - {fileID: 3577628250630428268, guid: efb5619765aa46dfa8517daf7c5079ca, type: 3}
+  - {fileID: -5497929001802472836, guid: efb5619765aa46dfa8517daf7c5079ca, type: 3}
+  - {fileID: -6701851974424584783, guid: efb5619765aa46dfa8517daf7c5079ca, type: 3}
+  - {fileID: 4207832681496489843, guid: efb5619765aa46dfa8517daf7c5079ca, type: 3}
+  - {fileID: 4938322321446358734, guid: efb5619765aa46dfa8517daf7c5079ca, type: 3}
+  wispFlapFrameTime: 0.13
   goldenWispSprite: {fileID: 21300000, guid: edb3e92af634448e9ac826530cf76b14, type: 3}
   goldenFlameSprite: {fileID: 21300000, guid: dea64fedc2174965b5327c0500a78ca4, type: 3}
 --- !u!1 &6784474226973136681
