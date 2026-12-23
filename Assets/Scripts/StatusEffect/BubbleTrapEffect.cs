@@ -34,8 +34,11 @@ public class BubblePrisonEffect : Airborne
     private static Sprite _bubbleSprite;
 
     // the bubble round the insect, Tommy's big bubble (2026-12-18) from its waterlily's data: the hold frames loop while
-    // it's trapped (prisonFrameTime, half speed), and when the prison ends (it runs out or bursts early) the pop frames
-    // play once where it was (animationFrameTime). since 2026-12-22 (Tommy) it is drawn in front of the insect, centred
+    // it's trapped (prisonFrameTime, half speed). running out, it pops round the insect while it still holds it, and
+    // lets it go only once the pop has played (Tommy, 2026-12-22): the pop frames (animationFrameTime, 0.8 s for 8)
+    // start that long before the prison's end, so it holds as long as before, and from then on nothing extends it.
+    // ended any other way (burst early, the insect dying), it lets go at once and the pop plays where it was, as
+    // before. since 2026-12-22 (Tommy) it is drawn in front of the insect, centred
     // on its drawn body and 15% wider than it (prisonTrappedExtraSize, the body's wider side), and as see through as
     // the data's transparency bar, read every tick, so the insect shows through it; the pop keeps its size and
     // transparency. without those frames it keeps the old 16 px bubble at scale 4, with no pop
@@ -45,6 +48,10 @@ public class BubblePrisonEffect : Airborne
     private float _popFrameTime = 0.1f;
     private float _animTimer;
     private WaterlilyData _lookData;
+    // the pop playing round the insect at the end of the prison, how long it has played
+    private bool _popping;
+    private float _popTimer;
+    private float PopLength => _popFrames != null ? _popFrames.Length * _popFrameTime : 0f;
     // a new prison on this insect took this one's place: no pop, the new bubble is already round it
     private bool _replaced;
 
@@ -193,8 +200,21 @@ public class BubblePrisonEffect : Airborne
     {
         if (_bubbleRenderer != null && _holdFrames != null)
         {
-            _animTimer += deltaTime;
-            Sprite frame = _holdFrames[Mathf.FloorToInt(_animTimer / _frameTime) % _holdFrames.Length];
+            // the last PopLength of the prison: it pops round the insect, which it lets go as the pop ends. a hit that
+            // would add time (her node 10.2) can't once it has started
+            if (!_popping && PopLength > 0f && duration <= PopLength) _popping = true;
+            Sprite frame;
+            if (_popping)
+            {
+                frame = _popFrames[Mathf.Min(Mathf.FloorToInt(_popTimer / _popFrameTime), _popFrames.Length - 1)];
+                _popTimer += deltaTime;
+                duration = Mathf.Min(duration, Mathf.Max(0f, PopLength - _popTimer + deltaTime));
+            }
+            else
+            {
+                _animTimer += deltaTime;
+                frame = _holdFrames[Mathf.FloorToInt(_animTimer / _frameTime) % _holdFrames.Length];
+            }
             if (_bubbleRenderer.sprite != frame) _bubbleRenderer.sprite = frame;
             ApplyTransparency();
         }
@@ -252,8 +272,9 @@ public class BubblePrisonEffect : Airborne
     {
         if (bubbleVisual != null)
         {
-            // it bursts where it was, as big and as see through, its pop frames playing out on their own
-            if (!_replaced && _popFrames != null && _popFrames.Length > 0)
+            // ended early it bursts where it was, as big and as see through, its pop frames playing out on their own
+            // (one that ran out has already popped round the insect)
+            if (!_replaced && !_popping && _popFrames != null && _popFrames.Length > 0)
                 SpriteStripPlayer.PlayOnce(_popFrames, _popFrameTime, bubbleVisual.transform.position, _bubbleRenderer, sameSizeAndTint: true);
             UnityEngine.Object.Destroy(bubbleVisual);
         }
