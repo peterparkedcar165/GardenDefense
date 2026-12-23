@@ -11,7 +11,7 @@ using static EncyclopediaUI;
 // the Encyclopedia screen (Tommy, 2026-11-28: "put in the game whatever is in the mockup at the moment"), built in code
 // from the mockup artifact (claude.ai/artifact/SfsmHv9oEqcPTJoRaVjTs5) with its data from EncyclopediaData.json: the
 // title and Back planks, nine tabs, the tall panel on the left with the cards (plants, insects, elements, weather;
-// five a row, a plant row shown once one of its plants is unlocked, the elements three a row on big cards) or the rows
+// five a row, a plant row shown once one of its plants is unlocked, the elements six a row on cards at the card art's own size) or the rows
 // (tags, status effects, mulches, fertilizers, stats) under their group titles, and the wood panel on the right with its name
 // plate and the page of what is picked, an entry or a group title. bold glossary words and the base stat chips show
 // their meaning when hovered; a bold word that names a page opens it when clicked, and the Back to button by the name
@@ -642,33 +642,37 @@ public class EncyclopediaScreen : MonoBehaviour
                 }
                 list = shown;
             }
-            for (int i = 0; i < list.Count; i++) Card(list[i], (i % 5) * 138f, (i / 5) * 176f + 8f, false);
+            for (int i = 0; i < list.Count; i++) Card(list[i], (i % 5) * 138f, (i / 5) * 176f + 8f, 1.5f);
             int rows = (list.Count + 4) / 5;
             gridContent.sizeDelta = new Vector2(0f, rows * 176f + 8f);
         }
         KeepScroll(gridScroll, y, picked);
     }
 
-    // the Elements tab (Tommy): the Elemental Primers title, the elements 3 a row on big cards 20 under it (184 by 234,
-    // 20 apart across and 12 down, the block centred), the Elemental Reactions title 20 under them and the reactions
-    // 5 a row 20 under that; no Elemental Reactions title while none is discovered
+    // the Elements tab (Tommy): the Elemental Primers title, the elements 6 a row 20 under it on cards at the card art's
+    // own size (92 by 117, half the 184 by 234 they were, Tommy 2026-12-22: all six in one row; 20 apart across and 12
+    // down, the block centred), the Elemental Reactions title 20 under them and the reactions 5 a row 20 under that; no
+    // Elemental Reactions title while none is discovered
     private void RenderElements()
     {
-        const float bigW = 184f, bigH = 234f, gapX = 20f, gapY = 12f;
+        const float elementScale = 1f, gapX = 20f, gapY = 12f;
+        const int perRow = 6;
+        float elW = CardW * elementScale, elH = CardH * elementScale;
         List<EncyEntry> list = Entries(tab);
         List<EncyEntry> elements = list.Where(e => ((EncyElement)e).kind == "element").ToList();
         List<EncyEntry> reactions = list.Where(e => ((EncyElement)e).kind != "element").ToList();
-        float bx = (690f - 3f * bigW - 2f * gapX) / 2f;
+        int across = Mathf.Clamp(elements.Count, 1, perRow);
+        float bx = (690f - across * elW - (across - 1) * gapX) / 2f;
         float elTop = 4f + 58f + 20f;
-        float bottom = elTop + Mathf.Ceil(elements.Count / 3f) * (bigH + gapY) - gapY;
+        float bottom = elTop + Mathf.Ceil(elements.Count / (float)perRow) * (elH + gapY) - gapY;
         TopLeft(LeftTitle(gridContent, "Elemental Primers"), 0f, 4f, 690f, 58f);
-        for (int i = 0; i < elements.Count; i++) Card(elements[i], bx + (i % 3) * (bigW + gapX), elTop + (i / 3) * (bigH + gapY), true);
+        for (int i = 0; i < elements.Count; i++) Card(elements[i], bx + (i % perRow) * (elW + gapX), elTop + (i / perRow) * (elH + gapY), elementScale);
         if (reactions.Count > 0)
         {
             float barTop = bottom + 20f;
             TopLeft(LeftTitle(gridContent, "Elemental Reactions"), 0f, barTop, 690f, 58f);
             float top = barTop + 58f + 20f;
-            for (int j = 0; j < reactions.Count; j++) Card(reactions[j], (j % 5) * 138f, top + (j / 5) * 176f, false);
+            for (int j = 0; j < reactions.Count; j++) Card(reactions[j], (j % 5) * 138f, top + (j / 5) * 176f, 1.5f);
             bottom = top + ((reactions.Count + 4) / 5) * 176f;
         }
         gridContent.sizeDelta = new Vector2(0f, bottom);
@@ -694,16 +698,21 @@ public class EncyclopediaScreen : MonoBehaviour
         s.velocity = Vector2.zero;
     }
 
-    // a card at (x, y) on the left: big for the Elements tab's elements (the card sprite at 2x)
-    private void Card(EncyEntry e, float x, float y, bool big)
+    // the card art's own size; a card is it at a scale, and so are its window, its bottom slot and an element's icon,
+    // name and outline: 1.5 for the lists, 1 for the Elements tab's elements (2 until 2026-12-22)
+    private const float CardW = 92f, CardH = 117f;
+
+    // a card at (x, y) on the left, the card art at scale k
+    private void Card(EncyEntry e, float x, float y, float k)
     {
         PlantInfoPanelStyle ps = PlantInfoPanelStyle.Instance;
         string t = tab;
         bool selected = Sel(t) == e.id;
         bool locked = e is EncyPlant lp && lp.locked;
-        float w = big ? 184f : 138f, h = big ? 234f : 175.5f;
+        float w = CardW * k, h = CardH * k;
         RectTransform card = NewRect("Card " + e.id, gridContent);
-        TopLeft(card, x, y - (selected ? 6f : 0f), w, big ? h : 176f);
+        // the list cards keep their old 176 tall rect (their art is 175.5)
+        TopLeft(card, x, y - (selected ? 6f : 0f), w, Mathf.Approximately(k, 1.5f) ? 176f : h);
         if (selected) picked = card;
         Color wood = TintOf(e, t);
         if (selected)
@@ -717,12 +726,10 @@ public class EncyclopediaScreen : MonoBehaviour
         Image trim = Img(card, "Trim", ps.plantCardTrim, Color.white);
         TopLeft(trim.rectTransform, 0f, 0f, w, h);
         RectTransform window = NewRect("Window", card);
-        if (big) TopLeft(window, 30f, 30f, 124f, 132f);
-        else TopLeft(window, 22.5f, 22.5f, 93f, 99f);
+        TopLeft(window, 15f * k, 15f * k, 62f * k, 66f * k);
         window.gameObject.AddComponent<RectMask2D>();
         RectTransform slot = Row(card, 4f, TextAnchor.MiddleCenter);
-        if (big) TopLeft(slot, 32f, 178f, 120f, 28f);
-        else TopLeft(slot, 24f, 133.5f, 90f, 21f);
+        TopLeft(slot, 16f * k, 89f * k, 60f * k, 14f * k);
 
         if (t == "plants" || t == "insects")
         {
@@ -741,7 +748,7 @@ public class EncyclopediaScreen : MonoBehaviour
             EncyElement el = (EncyElement)e;
             if (el.kind == "element")
             {
-                float size = big ? 128f : 96f;
+                float size = 64f * k;
                 Image icon = Icon(window, "Element", ElementSprite(el.name), size, size);
                 BottomCentre(icon.rectTransform, size, size, 2f);
             }
@@ -752,7 +759,7 @@ public class EncyclopediaScreen : MonoBehaviour
                 if (el.b != "Any") Icon(pair, "B", ElementSprite(el.b), 46f, 46f);
                 BottomCentre(pair, el.b != "Any" ? 92f : 46f, 46f, 26f);
             }
-            Text(slot, el.name, big ? 20f : 15f, el.kind == "element" ? Hex(Txt(el.name)) : Gold, Hex("#101010"), big ? 2f : 1.5f);
+            Text(slot, el.name, 10f * k, el.kind == "element" ? Hex(Txt(el.name)) : Gold, Hex("#101010"), 1f * k);
         }
         else if (t == "weather")
         {
