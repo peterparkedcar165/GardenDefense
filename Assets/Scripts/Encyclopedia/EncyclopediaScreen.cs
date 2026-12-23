@@ -649,13 +649,14 @@ public class EncyclopediaScreen : MonoBehaviour
         KeepScroll(gridScroll, y, picked);
     }
 
-    // the Elements tab (Tommy): the Elemental Primers title, the elements 6 a row 20 under it on cards at the card art's
-    // own size (92 by 117, half the 184 by 234 they were, Tommy 2026-12-22: all six in one row; 20 apart across and 12
-    // down, the block centred), the Elemental Reactions title 20 under them and the reactions 5 a row 20 under that; no
+    // the Elements tab (Tommy): the Elemental Primers title, the elements 6 a row 20 under it (Tommy 2026-12-22: all six
+    // in one row) on cards at 1.125 times the card art (103.5 by 131.6; they were 184 by 234, then the art's own 92 by
+    // 117, then a little bigger, as big as six still fit the 690 wide list with 12 between them: 681), 12 apart both
+    // ways, the block centred, the Elemental Reactions title 20 under them and the reactions 5 a row 20 under that; no
     // Elemental Reactions title while none is discovered
     private void RenderElements()
     {
-        const float elementScale = 1f, gapX = 20f, gapY = 12f;
+        const float elementScale = 1.125f, gapX = 12f, gapY = 12f;
         const int perRow = 6;
         float elW = CardW * elementScale, elH = CardH * elementScale;
         List<EncyEntry> list = Entries(tab);
@@ -699,7 +700,7 @@ public class EncyclopediaScreen : MonoBehaviour
     }
 
     // the card art's own size; a card is it at a scale, and so are its window, its bottom slot and an element's icon,
-    // name and outline: 1.5 for the lists, 1 for the Elements tab's elements (2 until 2026-12-22)
+    // name and outline: 1.5 for the lists, 1.125 for the Elements tab's elements (2 until 2026-12-22)
     private const float CardW = 92f, CardH = 117f;
 
     // a card at (x, y) on the left, the card art at scale k
