@@ -40,6 +40,14 @@ public class AcornKnight : Aura
     [SerializeField] private float shieldLandAhead = 0.4f;
     [SerializeField] private float shieldBounceHeight = 0.35f;
 
+    // the screen jolts each time the thrown shield strikes an insect (Tommy, 2026-12-24: "i want screen to shake when the
+    // shield hits a target"; ScreenShake.Bump, how far in game pixels and how long it takes to settle, Claude's picks)
+    [Header("Screen Shake")]
+    [Tooltip("how far the view jolts, in game pixels, each time the thrown shield strikes an insect")]
+    [SerializeField] private float shieldHitShakePixels = 3f;
+    [Tooltip("seconds the jolt takes to settle (0: a single frame)")]
+    [SerializeField] private float shieldHitShakeSeconds = ScreenShake.BumpSeconds;
+
     // while the throw animation plays he faces where the shield is going instead of his target,
     // and starts no attack
     private float _throwFacingUntil;
@@ -701,10 +709,12 @@ public class AcornKnight : Aura
         else _shieldOut = false;
     }
 
-    // every insect the flying shield strikes (it deals the damage itself): Stunned, routed through
-    // the ordinary StunEffect like any other hard CC in the game
+    // every insect the flying shield strikes (it deals the damage itself), each bounce of a Ricochet Buckler too: the
+    // screen jolts, even when the hit killed it, and it's Stunned, routed through the ordinary StunEffect like any other
+    // hard CC in the game
     private void OnShieldHit(Insect insect)
     {
+        ScreenShake.Bump(shieldHitShakePixels, shieldHitShakeSeconds);
         if (insect != null && insect.IsAlive)
             insect.ApplyEffect(new StunEffect(insect, ShieldStunDuration, 1, this));
     }
