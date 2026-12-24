@@ -119,29 +119,6 @@ public class BubblePrison : MonoBehaviour
         PlaceVisual();
     }
 
-    // whether it has left for its target yet
-    public bool Fired => fired;
-
-    // its drawn part as it is now: the middle in the world and the width in world units (false when Charge had no frames
-    // to measure it by)
-    public bool DrawnCircle(out Vector3 centre, out float width)
-    {
-        centre = transform.position;
-        width = 0f;
-        if (visual == null || drawnBox.width <= 0f) return false;
-        centre = visual.TransformPoint(drawnBox.center);
-        width = drawnBox.width * Mathf.Abs(visual.lossyScale.x);
-        return true;
-    }
-
-    // drawn just in front of this renderer, on its layer (the Waterlily's cast glow behind it, Tommy 2026-12-24)
-    public void DrawOver(Renderer below)
-    {
-        if (visualRenderer == null || below == null) return;
-        visualRenderer.sortingLayerID = below.sortingLayerID;
-        visualRenderer.sortingOrder = below.sortingOrder + 1;
-    }
-
     // full size: it flies to the target and traps what it lands on
     public void Fire(float duration, float damageTakenBonus)
     {

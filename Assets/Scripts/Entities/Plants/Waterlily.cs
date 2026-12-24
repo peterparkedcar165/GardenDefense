@@ -420,7 +420,6 @@ public class Waterlily : Shooter
         if (bubble != null)
         {
             bubble.Charge(position, skillAoERadius, ArtPoint(WLData?.skillBubblePixel ?? new Vector2(64f, 32f)), this);
-            StartGlow(bubble);
         }
         for (float t = 0f; t < chargeTime;)
         {
@@ -433,87 +432,6 @@ public class Waterlily : Shooter
         if (bubble == null) yield break;
         if (IsAlive) bubble.Fire(BubbleDuration, BubbleDamageTaken);
         else Destroy(bubble.gameObject);
-    }
-
-    // her cast glow (Tommy, 2026-12-24): the white ball over her head with the particles gathering to it while she casts,
-    // her skill clip's SkillParticles child (the pack's particle frames on its own renderer, apart from her body). its white
-    // ball is kept the size of the Bubble Prison growing there and centred on it, the particles scaled with it, and the
-    // bubble is drawn just in front of it. once the bubble has fired, the glow's last frames (the ball shrinking to a dot,
-    // the ring) stay where the bubble left, at the size they had then
-    private const string GlowChild = "SkillParticles";
-    // the white ball's width in pack pixels in each of the 22 particle frames, read off
-    // waterlily_skill_cast_particles_22f.png: frames 0 and 1 have none yet (frame 2's width stands in), and from 17 on the
-    // bubble has fired (unused). its middle is pack pixel (64, 32) from the top left in every frame
-    private static readonly int[] GlowBallPixels = { 8, 8, 8, 16, 18, 18, 20, 16, 18, 18, 20, 16, 18, 18, 19, 30, 30, 8, 8, 8, 8, 8 };
-    private static readonly Vector2 GlowBallPixel = new Vector2(64f, 32f);
-    private SpriteRenderer _glow;
-    private bool _glowSearched;
-    private BubblePrison _glowBubble;
-    private bool _glowPlaced;
-    private float _glowUnitsPerPixel;
-    private Vector3 _glowCentre;
-    private Sprite _glowFrame;
-    private int _glowFrameWidth;
-
-    private void StartGlow(BubblePrison bubble)
-    {
-        if (!_glowSearched)
-        {
-            _glowSearched = true;
-            Transform child = transform.Find(GlowChild);
-            _glow = child != null ? child.GetComponent<SpriteRenderer>() : null;
-        }
-        if (_glow == null) return;
-        _glowBubble = bubble;
-        _glowPlaced = false;
-        bubble.DrawOver(_glow);
-    }
-
-    // the white ball's width in the frame the clip shows (the frame's number is the end of its sprite's name)
-    private int GlowBallWidth(Sprite frame)
-    {
-        if (frame == _glowFrame) return _glowFrameWidth;
-        _glowFrame = frame;
-        _glowFrameWidth = 18;
-        string name = frame.name;
-        int cut = name.LastIndexOf('_');
-        if (cut >= 0 && int.TryParse(name.Substring(cut + 1), out int index) && index >= 0 && index < GlowBallPixels.Length)
-            _glowFrameWidth = GlowBallPixels[index];
-        return _glowFrameWidth;
-    }
-
-    // after the animator has set this frame's glow sprite and the charge has grown the bubble
-    private void LateUpdate()
-    {
-        if (_glow == null) return;
-        Sprite frame = _glow.sprite;
-        Transform glow = _glow.transform;
-        if (frame == null)
-        {
-            if (_glowPlaced)
-            {
-                glow.localPosition = Vector3.zero;
-                glow.localScale = Vector3.one;
-                _glowPlaced = false;
-                _glowBubble = null;
-            }
-            return;
-        }
-        if (_glowBubble != null && !_glowBubble.Fired && _glowBubble.DrawnCircle(out Vector3 centre, out float width))
-        {
-            _glowUnitsPerPixel = width / Mathf.Max(1, GlowBallWidth(frame));
-            _glowCentre = centre;
-            _glowPlaced = true;
-        }
-        if (!_glowPlaced) return;
-        float ppu = frame.pixelsPerUnit;
-        float scale = _glowUnitsPerPixel * ppu;
-        Vector2 ballFromPivot = new Vector2(GlowBallPixel.x - frame.pivot.x, frame.rect.height - GlowBallPixel.y - frame.pivot.y) / ppu;
-        float parentScale = glow.parent != null ? Mathf.Abs(glow.parent.lossyScale.x) : 1f;
-        glow.localScale = Vector3.one * (scale / Mathf.Max(0.0001f, parentScale));
-        Vector3 at = _glowCentre - (Vector3)(ballFromPivot * scale);
-        at.z = glow.position.z;
-        glow.position = at;
     }
 
     public override string GetName() => TitleName("#3399FF");
