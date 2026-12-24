@@ -360,14 +360,14 @@ public class Snowdrop : Shooter
     }
 
     // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): his bonded partner is attacking his marked insect (it can reach
-    // the insect carrying his Snow Mark), which always clears the bar, or the insects in his own reach score 3 or more
-    // (SnowdropData.autoCastMinScore 3)
+    // the insect carrying his Snow Mark and sees it past obstacles, unless it's a lobber), which always clears the bar, or
+    // the insects in his own reach score 3 or more (SnowdropData.autoCastMinScore 3)
     public override AutoCastPlan PlanAutoCast()
     {
         float inReach = AutoCastAim.ReachableScore(this);
         Insect mark = FindCurrentMark();
         Plant partner = BoundPartner;
-        if (mark != null && partner != null && partner.IsAlive && partner.CanReachInsect(mark))
+        if (mark != null && partner != null && partner.IsAlive && partner.CanReachInsect(mark) && AutoCastAim.Hittable(mark, partner))
             return AutoCastPlan.Now(Mathf.Max(AutoCastMinScore, inReach, 1f), ActivateSkill);
         return inReach > 0f ? AutoCastPlan.Now(inReach, ActivateSkill) : default;
     }

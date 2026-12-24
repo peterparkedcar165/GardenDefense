@@ -76,18 +76,18 @@ public class Zinnia : Aura
 
     // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the sun conjured at her own spot, worth the insects within
     // reach of the plants it would cover (every plant inside ArtificialSunRadius, herself too), each insect counted once.
-    // 2 (ZinniaData.autoCastMinScore 2)
+    // a plant there has to see the insect past obstacles itself (Tommy, 2026-12-24: obstacles count, lobbers aside), not
+    // her. 2 (ZinniaData.autoCastMinScore 2)
     public override AutoCastPlan PlanAutoCast()
     {
         float radius = ArtificialSunRadius, score = 0f;
         foreach (Insect insect in Insect.allInsects)
         {
-            if (!AutoCastAim.Hittable(insect, this)) continue;
             foreach (Plant plant in Plant.allPlants)
             {
                 if (plant == null || !plant.IsAlive) continue;
                 if (Vector2.Distance(transform.position, plant.transform.position) > radius) continue;
-                if (!plant.CanReachInsect(insect)) continue;
+                if (!AutoCastAim.Hittable(insect, plant) || !plant.CanReachInsect(insect)) continue;
                 score += AutoCastAim.Score(insect);
                 break;
             }

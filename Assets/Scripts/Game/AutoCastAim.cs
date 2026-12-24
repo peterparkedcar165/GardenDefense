@@ -46,7 +46,8 @@ public static class AutoCastAim
     }
 
     // a skill can hit it: alive, one of the wave, not burrowed unless the plant senses burrowed insects, not flying when
-    // the skill only hits the ground, and not hidden in a pitch black cave's shadow (the player can't see it there either)
+    // the skill only hits the ground, not hidden in a pitch black cave's shadow (the player can't see it there either),
+    // and in the plant's clear view (InClearView: obstacles and cliffs in between hide it, unless the plant is a lobber)
     public static bool Hittable(Insect insect, Plant by, bool hitsFlying = true)
     {
         if (insect == null || !insect.IsAlive || insect.team == Team.Friendly) return false;
@@ -54,7 +55,30 @@ public static class AutoCastAim
         if (insect.isFlying && !hitsFlying) return false;
         DarknessManager dark = DarknessManager.instance;
         if (dark != null && dark.pitchBlack && !dark.IsIlluminated(insect.transform.position)) return false;
-        return true;
+        return by == null || InClearView(insect, by);
+    }
+
+    // Tommy, 2026-12-24: "all plants should take obstacles into account for the skill autocast, UNLESS they are lobbers".
+    // a lobber (PlantData.attackStyle Lobber) sees past everything. every other plant, an aura plant too though its
+    // attacks need no line, only counts an insect it has a clear straight line to, at any distance, blocked the way its
+    // sight is (LineOfSight: from low ground obstacles and cliffs, from high ground only what stands up there). a flyer
+    // is hidden only when the low part of the line to it is blocked, as Plant.InSight has it
+    public static bool InClearView(Insect insect, Plant plant)
+    {
+        if (plant == null || insect == null) return true;
+        if (plant.data != null && plant.data.attackStyle == AttackStyle.Lobber) return true;
+        Vector2 from = plant.transform.position;
+        Vector2 to = insect.transform.position;
+        if (insect.isFlying)
+        {
+            Vector2 toward = to - from;
+            float ground = toward.magnitude;
+            if (ground < 0.001f) return true;
+            float height = insect.GetAimPoint().y - insect.transform.position.y;
+            float lowPart = height > Projectile.FliesOverHeight ? ground * Projectile.FliesOverHeight / height : ground;
+            to = from + toward / ground * lowPart;
+        }
+        return LineOfSight.Sees(from, to, plant.OnHighground);
     }
 
     // an insect the plant sees within its own attack range (Tommy, 2026-12-24: first for the acorn knight's auto cast, kept
