@@ -342,6 +342,41 @@ public class Waterlily : Shooter
         SkillTargetingManager.instance.BeginTargeting(skillAoERadius, OnTargetConfirmed);
     }
 
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the best circle among the insects other plants can reach, so
+    // the trapped ones get hit, led to where they will be when the bubble lands (her charge to the release frame, then its
+    // flight: 4 tiles a second, a second at least, as BubblePrison flies). with no other plant there, her own reach counts.
+    // 3 insects or an elite (WaterlilyData.autoCastMinScore 3)
+    public override AutoCastPlan PlanAutoCast()
+    {
+        if (bubbleTrapPrefab == null) return default;
+        float release = Mathf.Max(0, WLData?.skillReleaseFrame ?? 17) * FrameTime;
+        Vector3 from = transform.position;
+        System.Func<Insect, float> lead = insect => release + Mathf.Max(Vector2.Distance(from, insect.transform.position) / 4f, 1f);
+        bool others = HasOtherPlant();
+        System.Func<Insect, float> inReach = insect => InSomeReach(insect.PredictPosition(lead(insect)), others) ? 1f : 0f;
+        if (!AutoCastAim.BestCircle(this, from, 0f, skillAoERadius, lead, inReach, out Vector3 at, out float score))
+            return default;
+        return AutoCastPlan.At(at, score, () => OnTargetConfirmed(at));
+    }
+
+    private bool HasOtherPlant()
+    {
+        foreach (Plant plant in Plant.allPlants)
+            if (plant != null && plant != this && plant.IsAlive) return true;
+        return false;
+    }
+
+    // a point some plant's attack range covers: another plant's, or hers when she is alone
+    private bool InSomeReach(Vector2 at, bool others)
+    {
+        foreach (Plant plant in Plant.allPlants)
+        {
+            if (plant == null || !plant.IsAlive || (others && plant == this)) continue;
+            if (Vector2.Distance(plant.transform.position, at) <= plant.attackRange) return true;
+        }
+        return false;
+    }
+
     // her skill (Tommy, 2026-12-11, gd_waterlily_pack): her cast clip plays and she channels until its release frame (no
     // attacks), a freeze holding the cast where it is. since 2026-12-22 (Tommy) the Bubble Prison itself grows over her
     // head while she charges, from nothing to full size, and fires at the aimed spot once it is full, on that frame

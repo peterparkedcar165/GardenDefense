@@ -178,6 +178,9 @@ public class SettingsMenu : MonoBehaviour
         KeyCell(grid, "Water Pot", KeyAction.WaterPot);
         KeyCell(grid, "Call Next Wave", KeyAction.CallNextWave);
         KeyCell(grid, "Discoveries Previous Page", KeyAction.DiscoveriesBack);
+        // its own row, the cell beside it left empty so each plant's Select and Cycle stay side by side
+        KeyCell(grid, "Toggle Auto Cast", KeyAction.ToggleAutoCast);
+        NewRect("Empty", grid);
         for (int i = 0; i < 8; i++)
         {
             KeyCell(grid, "Select Plant " + (i + 1), KeyBindings.Select(i));

@@ -26,12 +26,6 @@ public class Tansy : Aura
 
     public bool NurturingGlowActive => SkillTreeManager.HasUnlock(this, NurturingGlowUnlock);
 
-    private bool autoCastEnabled = false;
-    private Tile autoCastTargetTile = null;
-    private Plant _autoCastHighlighted;
-    public override bool UsesAutoCast => true;
-    public override bool IsAutoCasting => autoCastEnabled;
-
     // skill tree node unlock ids
     public const string GuidingLightUnlock  = "tansy_guiding_light";
     public const string RadiantAuraUnlock   = "tansy_radiant_aura";
@@ -301,81 +295,31 @@ public class Tansy : Aura
                 }
             }
         }
-
-        if (autoCastEnabled)
-        {
-            // resolved live from the tile (not a pinned instance), so if the target plant dies
-            // and gets revived, the auto-cast picks the new instance back up on its own
-            Plant currentTarget = Plant.GetPlantOnTile(autoCastTargetTile);
-            if (currentTarget != null && currentTarget.IsAlive && SkillReady)
-            {
-                int myLevel = effectivePath3Level + 1;
-                // filtered to THIS Tansy's own instance (see OnTargetConfirmed) - another
-                // Tansy's instance on the same target stacks additively, it never gets waited out
-                TansyGlowEffect existing = currentTarget.GetEffect<TansyGlowEffect>(this);
-                if (existing == null || existing.level <= myLevel)
-                    CastFloralGlow(currentTarget);
-            }
-        }
-
-        UpdateAutoCastHighlight();
     }
 
-    // while this Tansy is selected and auto casting, highlight its locked target in yellow
-    private void UpdateAutoCastHighlight()
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): outside the release for now, so the simple rule: an insect in
+    // the Tansy's range, and Floral Glow on the plant it is attacking, else the plant nearest it, never herself nor a
+    // plant holding a stronger glow of hers, picked each cast. its score is that insect's
+    public override AutoCastPlan PlanAutoCast()
     {
-        Plant desired = (IsSelected && autoCastEnabled) ? Plant.GetPlantOnTile(autoCastTargetTile) : null;
-        if (_autoCastHighlighted != null && _autoCastHighlighted != desired)
-            _autoCastHighlighted.ClearHighlight();
-        if (desired != null)
-            desired.SetHighlight(Color.yellow);
-        _autoCastHighlighted = desired;
-    }
-
-    public override AutoCastState CaptureAutoCastState() =>
-        new AutoCastState { enabled = autoCastEnabled, targetTile = autoCastTargetTile };
-
-    public override void RestoreAutoCastState(AutoCastState state)
-    {
-        if (!state.enabled || state.targetTile == null) return;
-        autoCastEnabled = true;
-        autoCastTargetTile = state.targetTile;
+        Insect insect = AutoCastAim.BestReachable(this, out float score);
+        if (insect == null) return default;
+        Plant ally = insect.target as Plant;
+        if (ally == null || !ally.IsAlive || ally == this) ally = AutoCastAim.NearestPlant(insect.transform.position, this);
+        if (ally == null) return default;
+        TansyGlowEffect existing = ally.GetEffect<TansyGlowEffect>(this);
+        if (existing != null && existing.level > effectivePath3Level + 1) return default;
+        return AutoCastPlan.At(ally.transform.position, score, () => CastFloralGlow(ally));
     }
 
     protected override void OnDestroy()
     {
         base.OnDestroy();
         Plant.OnPlantPlaced -= HandlePlantPlaced;
-        // unity null check: on a plant already destroyed at teardown the call would throw and
-        // skip the projectile cleanup below
-        if (_autoCastHighlighted != null) _autoCastHighlighted.ClearHighlight();
-
         foreach (TansyProjectile proj in _orbitProjectiles)
             if (proj != null) Destroy(proj.gameObject);
         if (_floralGlowProjectile != null) Destroy(_floralGlowProjectile.gameObject);
         if (_floralGlowProjectileSecondary != null) Destroy(_floralGlowProjectileSecondary.gameObject);
-    }
-
-    // click Auto Cast to pick a target, click again to turn it off
-    public override void ToggleAutoCast()
-    {
-        if (autoCastEnabled)
-        {
-            autoCastEnabled = false;
-            autoCastTargetTile = null;
-            return;
-        }
-        SkillTargetingManager.instance.BeginPlantTargeting(OnAutoCastTargetConfirmed, this);
-    }
-
-    private void OnAutoCastTargetConfirmed(Plant targetPlant)
-    {
-        if (targetPlant == null) return;
-        // can't lock auto-cast onto herself - silently ignore and keep waiting for a real target,
-        // as if nothing was clicked
-        if (targetPlant == this) { SkillTargetingManager.instance.BeginPlantTargeting(OnAutoCastTargetConfirmed, this); return; }
-        autoCastEnabled = true;
-        autoCastTargetTile = targetPlant.occupiedTile;
     }
 
     public override void ActivateSkill()

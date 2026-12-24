@@ -12,11 +12,6 @@ public class Kelp : Aura
     [SerializeField] private GameObject bubbleIndicatorPrefab;
     private GameObject bubbleIndicatorInstance;
 
-    private bool autoCastEnabled = false;
-    private Vector3 autoCastPosition;
-    public override bool UsesAutoCast => true;
-    public override bool IsAutoCasting => autoCastEnabled;
-
     public override bool UsesTargeting => true;
 
     private float AttackSplashRadius => KData?.attackSplashRadius ?? 1f;
@@ -59,38 +54,12 @@ public class Kelp : Aura
         else if (!IsStunned && !IsChanneling && FindTarget() != null)
             Attack();
 
-        if (autoCastEnabled && SkillReady)
-            OnTargetConfirmed(autoCastPosition);
-
         UpdateBubbleIndicator();
     }
 
-    // click Auto Cast to pick a direction, click again to turn it off
-    public override void ToggleAutoCast()
-    {
-        if (autoCastEnabled)
-        {
-            autoCastEnabled = false;
-            return;
-        }
-        BeginBubbleTargeting(OnAutoCastTargetConfirmed);
-    }
-
-    private void OnAutoCastTargetConfirmed(Vector3 position)
-    {
-        autoCastEnabled = true;
-        autoCastPosition = position;
-    }
-
-    public override AutoCastState CaptureAutoCastState() =>
-        new AutoCastState { enabled = autoCastEnabled, targetPosition = autoCastPosition };
-
-    public override void RestoreAutoCastState(AutoCastState state)
-    {
-        if (!state.enabled) return;
-        autoCastEnabled = true;
-        autoCastPosition = state.targetPosition;
-    }
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): outside the release for now, so the simple rule: the bubble
+    // sent toward the best insect in the Kelp's range. its score is that insect's
+    public override AutoCastPlan PlanAutoCast() => bubbleProjectilePrefab == null ? default : AtInsectInRange(OnTargetConfirmed);
 
     protected override void Attack()
     {
@@ -170,8 +139,8 @@ public class Kelp : Aura
         BeginBubbleTargeting(OnTargetConfirmed);
     }
 
-    // shared by the manual skill cast and the auto-cast direction picker: both aim with the
-    // same corridor indicator, just confirming into a different callback
+    // the manual skill cast's aim, the corridor indicator (it once also served the old per plant auto cast's direction
+    // picker, gone since auto cast became one button for every plant, 2026-12-24)
     private void BeginBubbleTargeting(System.Action<Vector3> callback)
     {
         if (bubbleIndicatorInstance != null) return;

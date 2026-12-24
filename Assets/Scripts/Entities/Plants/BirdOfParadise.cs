@@ -201,6 +201,10 @@ public class BirdOfParadise : Aura
         ApplyEffect(new ThreeTalonStrikeEffect(this, skillDuration, 1, this, SkillAttackSpeedBonus));
     }
 
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): outside the release for now, so the simple rule: an insect in
+    // the Bird of Paradise's range. its score is that insect's
+    public override AutoCastPlan PlanAutoCast() => WhenInsectInRange(ActivateSkill);
+
     public override void OnPath1Upgrade(int level)
     {
         baseAttackDamage = data.baseAttackDamage + (BOPData?.path1AttackDamagePerLevel ?? 4f) * level;

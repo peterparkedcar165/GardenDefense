@@ -43,9 +43,8 @@ public class Carrot : Shooter
     private Plant _bondHighlighted;
     private static readonly Color BondHighlightColor = new Color(1f, 0.55f, 0f);
 
-    public override bool UsesAutoCast => true;
-    public override bool IsAutoCasting => boundTile != null;
-    public override string AutoCastLabel => "Bond";
+    public override bool UsesBond => true;
+    public override bool IsBonded => boundTile != null;
 
     // hidden baseline: Carrot can always sense and strike burrowed insects, and its eruption
     // knocks them up on any hit (see Shoot). unrelated to Soil Bond's level
@@ -112,7 +111,7 @@ public class Carrot : Shooter
     // click Bond to pick a Shooter plant to link with, click again to break the bond.
     // clicking anything that isn't a Shooter (including Carrot itself) is silently rejected and
     // stays in targeting mode - spamming clicks on invalid plants never confirms anything
-    public override void ToggleAutoCast()
+    public override void ToggleBond()
     {
         if (boundTile != null)
         {
@@ -189,13 +188,12 @@ public class Carrot : Shooter
         attackCooldownTimer = Mathf.Min(attackCooldown, attackCooldownTimer + CountdownBonus);
     }
 
-    public override AutoCastState CaptureAutoCastState() =>
-        new AutoCastState { enabled = boundTile != null, targetTile = boundTile };
+    public override BondState CaptureBondState() => new BondState { partnerTile = boundTile };
 
-    public override void RestoreAutoCastState(AutoCastState state)
+    public override void RestoreBondState(BondState state)
     {
-        if (!state.enabled || state.targetTile == null) return;
-        boundTile = state.targetTile;
+        if (state.partnerTile == null) return;
+        boundTile = state.partnerTile;
     }
 
     // the eruption strikes at the target's actual base (ground contact point), not its aim point
@@ -390,6 +388,10 @@ public class Carrot : Shooter
             sr.enabled = true;
         }
     }
+
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): outside the release for now, so the simple rule: Upheaval
+    // toward the best insect in the Carrot's range. its score is that insect's. the Bond stays the player's (ToggleBond)
+    public override AutoCastPlan PlanAutoCast() => AtInsectInRange(OnSkillTargetConfirmed);
 
     private void OnSkillTargetConfirmed(Vector3 target)
     {

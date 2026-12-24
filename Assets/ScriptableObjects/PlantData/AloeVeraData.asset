@@ -95,6 +95,7 @@ MonoBehaviour:
   baseSkillHealth: 0
   basePassiveDamage: 0
   baseSkillDamage: 0
+  autoCastMinScore: 2
   attackSound:
     clips: []
   hitSound:

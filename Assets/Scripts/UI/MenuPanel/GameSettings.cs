@@ -29,6 +29,9 @@ public static class GameSettings
     private const string OldStartSpeedKey = "StartingGameSpeed";
     public static bool ConfirmUproot { get; private set; }
     public static bool PauseOnLostFocus { get; private set; } = true;
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): plants cast their skills by themselves (AutoCaster). on for a
+    // new player, kept between levels and sessions; the Auto Cast button and its key flip it. casting by hand works either way
+    public static bool AutoCast { get; private set; } = true;
 
     // accessibility
     public static bool ColourBlind { get; private set; }
@@ -51,6 +54,7 @@ public static class GameSettings
         StartSpeedIndex = Mathf.Clamp(PlayerPrefs.GetInt(StartSpeedKey, 1), 0, SpeedNames.Length - 1);
         ConfirmUproot = PlayerPrefs.GetInt("ConfirmUproot", 0) == 1;
         PauseOnLostFocus = PlayerPrefs.GetInt("PauseOnLostFocus", 1) == 1;
+        AutoCast = PlayerPrefs.GetInt("AutoCast", 1) == 1;
         ColourBlind = PlayerPrefs.GetInt("ColourBlindColours", 0) == 1;
         LargeText = PlayerPrefs.GetInt("LargeText", 0) == 1;
         ReduceFlashing = PlayerPrefs.GetInt("ReduceFlashing", 0) == 1;
@@ -78,6 +82,7 @@ public static class GameSettings
     public static void SetStartSpeed(int index) { StartSpeedIndex = index; Save(StartSpeedKey, index); }
     public static void SetConfirmUproot(bool on) { ConfirmUproot = on; Save("ConfirmUproot", on); }
     public static void SetPauseOnLostFocus(bool on) { PauseOnLostFocus = on; ApplyRunInBackground(); Save("PauseOnLostFocus", on); }
+    public static void SetAutoCast(bool on) { AutoCast = on; Save("AutoCast", on); }
 
     public static void SetColourBlind(bool on) { ColourBlind = on; Save("ColourBlindColours", on); }
     public static void SetLargeText(bool on) { LargeText = on; Save("LargeText", on); }

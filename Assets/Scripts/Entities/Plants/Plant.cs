@@ -17,17 +17,14 @@ public enum TARGETING { Nearest, First, Last, Strongest, Fastest, Slowest, MostD
 // a plant's job in the garden, replaces the old families. no mechanics read it yet
 public enum PlantRole { Tank, DPS, Support }
 
-// generic snapshot of a plant's auto-cast state, captured on death and restored on revival.
-// targetTile is used by plants that auto-cast onto another plant (e.g. Calendula), so the
-// auto-cast keeps working even if that target plant itself dies and gets revived later, since
-// it's resolved live from the tile rather than pinned to the old (destroyed) instance.
-// targetPosition is used by plants that auto-cast onto a fixed area (e.g. Begonia)
+// a plant's bond (Carrot's Soil Bond, Snowdrop's Snow Bond), captured on death and restored on revival. the partner is
+// kept by its tile, so the bond keeps working even if that plant itself dies and gets revived later, since it's resolved
+// live from the tile rather than pinned to the old (destroyed) instance. it was the per plant auto cast state until auto
+// cast became one button for every plant (Tommy, 2026-12-24); the bonds are all that is left of it
 [System.Serializable]
-public struct AutoCastState
+public struct BondState
 {
-    public bool enabled;
-    public Tile targetTile;
-    public Vector3 targetPosition;
+    public Tile partnerTile;
 }
 
 [System.Serializable]
@@ -44,7 +41,7 @@ public class DeadPlantRecord
     public int exp;
     public float skillCooldownRemaining;
     public float deathTime;
-    public AutoCastState autoCastState;
+    public BondState bondState;
     public int orbitRadius;
     public Dictionary<string, float> mulchCarry;
     // the mulches it had equipped, stopped. a rhodiola skill revive brings them back
@@ -305,13 +302,13 @@ public abstract class Plant : Entity, IAttackable
     public bool IsHovered  => _hoverHighlighted;
     public bool IsSelected => PlantUpgradeUI.instance != null && PlantUpgradeUI.instance.GetSelectedPlant() == this;
 
-    // overridden by plants that support UsesAutoCast, so their auto-cast survives their own
-    // death and revival. see AutoCastState for how the target is preserved
-    public virtual AutoCastState CaptureAutoCastState() => default;
-    public virtual void RestoreAutoCastState(AutoCastState state) { }
+    // overridden by plants with a bond (UsesBond), so it survives their own death and revival. see BondState for how
+    // the partner is kept
+    public virtual BondState CaptureBondState() => default;
+    public virtual void RestoreBondState(BondState state) { }
 
-    // finds whichever plant currently occupies a tile (if any). used to resolve an auto-cast
-    // target live rather than pinning to a specific instance, so a target that dies and gets
+    // finds whichever plant currently occupies a tile (if any). used to resolve a bond partner
+    // live rather than pinning to a specific instance, so a partner that dies and gets
     // revived (a brand new instance on the same tile) is picked back up automatically
     public static Plant GetPlantOnTile(Tile tile)
     {
@@ -381,7 +378,7 @@ public abstract class Plant : Entity, IAttackable
             exp          = exp,
             skillCooldownRemaining = skillCooldownTimer,
             deathTime    = Time.time,
-            autoCastState = CaptureAutoCastState(),
+            bondState    = CaptureBondState(),
             orbitRadius  = orbitRadius,
             mulchCarry   = new Dictionary<string, float>(mulchCarry),
             stats        = Stats,
@@ -491,7 +488,7 @@ public abstract class Plant : Entity, IAttackable
         plant.UpdateHealthBar();
         // the cooldown kept ticking while the plant was dead, resume as if it never died
         plant.skillCooldownTimer = Mathf.Max(0f, record.skillCooldownRemaining - (Time.time - record.deathTime));
-        plant.RestoreAutoCastState(record.autoCastState);
+        plant.RestoreBondState(record.bondState);
         plant.orbitRadius = record.orbitRadius > 0 ? record.orbitRadius : 1;
         if (record.mulchCarry != null)
             foreach (KeyValuePair<string, float> entry in record.mulchCarry)
@@ -629,14 +626,58 @@ public abstract class Plant : Entity, IAttackable
     public virtual bool CommandsMinions => false;
     public virtual void RelocateMinionFormation(Vector3 worldPoint) { }
 
-    // plants whose skill can be locked onto a plant target and recast automatically
-    // whenever it comes off cooldown, until toggled off (Calendula)
-    public virtual bool UsesAutoCast => false;
-    public virtual bool IsAutoCasting => false;
-    public virtual void ToggleAutoCast() { }
-    // overridable label for the auto-cast button, since it isn't always about "casting" a
-    // skill on a timer (e.g. Carrot's is a one-time, permanent link, so it reads better as "Bond")
-    public virtual string AutoCastLabel => "Auto Cast";
+    // plants with a bond (Carrot, Snowdrop): the info panel's Bond button picks the partner, a second click breaks it.
+    // a bond, not the skill, so it stays its own button now that auto cast is one button for every plant (Tommy, 2026-12-24)
+    public virtual bool UsesBond => false;
+    public virtual bool IsBonded => false;
+    public virtual void ToggleBond() { }
+
+    // ---------- auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt) ----------
+
+    // what this plant would cast its skill at right now and how good that cast is (AutoCastAim does the searching). each
+    // plant gives its own rule and calls the same code its manual cast runs on confirm. none by default: a plant without
+    // a rule never casts by itself
+    public virtual AutoCastPlan PlanAutoCast() => default;
+
+    // how good a plan must be before it is cast (PlantData.autoCastMinScore)
+    public float AutoCastMinScore => data != null ? data.autoCastMinScore : 1f;
+
+    // the plan last made, for the debug overlay (Alt+A)
+    public AutoCastPlan LastAutoCastPlan { get; private set; }
+
+    public bool SkillUnlocked => path3Unlocked;
+
+    // AutoCaster asks a plant whose skill is ready for its plan and casts it once it scores enough, the skill sound first as
+    // a manual cast plays it (TriggerSkill), unless the skill plays its own when it goes off. never while the player is
+    // aiming something of this plant's. castIt false only makes the plan, for the overlay. true when it cast
+    public bool TryAutoCast(bool castIt)
+    {
+        if (!IsAlive || !path3Unlocked) { LastAutoCastPlan = default; return false; }
+        if (SkillTargetingManager.instance != null && SkillTargetingManager.instance.IsAimingFor(this)) return false;
+        AutoCastPlan plan = PlanAutoCast();
+        LastAutoCastPlan = plan;
+        if (!castIt || !SkillReady || !plan.CanCast || plan.score < AutoCastMinScore) return false;
+        if (data != null && !PlaysSkillSoundOnCast) SfxPlayer.Play(data.skillSound, transform.position);
+        plan.cast();
+        return true;
+    }
+
+    // the simple rule for the plants outside the release (the prompt: the DLC plants, cast when an insect is in range):
+    // the best insect this plant's own attack can reach, its score the plan's
+    protected AutoCastPlan WhenInsectInRange(System.Action cast)
+    {
+        Insect best = AutoCastAim.BestReachable(this, out float score);
+        return best != null ? AutoCastPlan.Now(score, cast) : default;
+    }
+
+    // the same, aimed at that insect (a circle on it, a line or a direction toward it)
+    protected AutoCastPlan AtInsectInRange(System.Action<Vector3> cast)
+    {
+        Insect best = AutoCastAim.BestReachable(this, out float score);
+        if (best == null) return default;
+        Vector3 at = best.transform.position;
+        return AutoCastPlan.At(at, score, () => cast(at));
+    }
     // sunCost is the final, actually-charged placement cost: baseSunCost minus any
     // sunCostReductionAdder from skill tree nodes or fertilizers (StatType.SunCostReduction),
     // computed once in LoadData after those effects are applied
@@ -1520,9 +1561,10 @@ public abstract class Plant : Entity, IAttackable
     // gone by now, groundPoint and aimPoint are where it was when the attack hit
     public virtual void RepeatOnHitEffects(Insect target, Vector3 groundPoint, Vector3 aimPoint) {}
 
-    // every caller (UI button/hotkey, auto-cast plants) should call this instead of ActivateSkill()
+    // every manual caller (UI button/hotkey) should call TriggerSkill instead of ActivateSkill()
     // directly, so the skill sound plays uniformly regardless of which plant/path triggers it -
-    // ActivateSkill() itself stays the per-plant override point for the actual skill behaviour
+    // ActivateSkill() itself stays the per-plant override point for the actual skill behaviour.
+    // auto cast plays the same sound itself before its plan's cast (TryAutoCast)
     // this plant's numbers this level (the info panel's Stats window)
     public PlantStats Stats { get; private set; }
 

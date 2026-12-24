@@ -473,6 +473,18 @@ public class Sunflower : Shooter
         SkillTargetingManager.instance.BeginTargeting(skillAoERadius, OnTargetConfirmed);
     }
 
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the best circle anywhere on the field, led to where the
+    // insects will be when the beam comes down (the channel, the extra beat, the spawn lead in) and half a second into it.
+    // 3 insects or an elite (SunflowerData.autoCastMinScore 3)
+    public override AutoCastPlan PlanAutoCast()
+    {
+        if (sunrayPrefab == null) return default;
+        float lead = channelDuration + SunraySpawnExtraDelay + (SFData?.sunraySpawnLeadTime ?? 0.1f) + 0.5f;
+        if (!AutoCastAim.BestCircle(this, transform.position, 0f, skillAoERadius, _ => lead, null, out Vector3 at, out float score))
+            return default;
+        return AutoCastPlan.At(at, score, () => OnTargetConfirmed(at));
+    }
+
     // the channel starts the instant the player casts, even mid attack: the Skill pose cuts the
     // Attack pose off (Attack to Skill has no exit time), while the attack's orbs keep charging
     // and fire as normal. the channel still stops new attacks from starting until it ends

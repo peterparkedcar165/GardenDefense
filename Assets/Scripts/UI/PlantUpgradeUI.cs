@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.EventSystems;
+using UnityEngine.Serialization;
 using TMPro;
 
 // the info panel for the selected plant or insect, built from Tommy's plant info panel pack
@@ -155,9 +156,13 @@ public class PlantUpgradeUI : EntityInfoPanel
     [SerializeField] private Button transplantButton;        // visible only while the Transplant fertilizer is active
     [SerializeField] private TMP_Text transplantCooldownText;
 
-    [Header("Auto Cast")]
-    [SerializeField] private Button autoCastButton;          // visible only for plants that support auto cast
-    [SerializeField] private TMP_Text autoCastButtonText;
+    [Header("Bond")]
+    // visible only for plants with a bond (Carrot, Snowdrop). it was the per plant auto cast button until auto cast became
+    // the one Auto Cast button left of the Sun count (Tommy, 2026-12-24)
+    [FormerlySerializedAs("autoCastButton")]
+    [SerializeField] private Button bondButton;
+    [FormerlySerializedAs("autoCastButtonText")]
+    [SerializeField] private TMP_Text bondButtonText;
 
     [Header("Status Effects")]
     [SerializeField] private StatusEffectPanel statusEffectPanel;
@@ -184,8 +189,7 @@ public class PlantUpgradeUI : EntityInfoPanel
     private float shownTemperature = float.NaN;
     private int shownSkillSeconds = ShownNoPrice;
     private int shownTransplant = ShownNoPrice;
-    private int shownAutoCast = ShownNoPrice;
-    private string shownAutoCastLabel;
+    private int shownBond = ShownNoPrice;
     // the comfort marks' images, looked up once
     private Image comfortMinImage, comfortMaxImage;
 
@@ -283,7 +287,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         {
             RefreshSkillButton();
             RefreshTransplantButton();
-            RefreshAutoCastButton();
+            RefreshBondButton();
             RefreshPaths();
             if (KeyBindings.Pressed(KeyAction.CastSkill) && selectedPlant.SkillReady)
             {
@@ -604,13 +608,13 @@ public class PlantUpgradeUI : EntityInfoPanel
         bool targeting = plant.UsesTargeting;
         if (targetingControl != null)
             targetingControl.SetActive(targeting);
-        if (autoCastButton != null)
+        if (bondButton != null)
         {
-            autoCastButton.gameObject.SetActive(plant.UsesAutoCast);
+            bondButton.gameObject.SetActive(plant.UsesBond);
             Transform home = targeting || actionSlot == null ? sideButtons : actionSlot;
-            if (home != null && autoCastButton.transform.parent != home)
-                autoCastButton.transform.SetParent(home, false);
-            ((RectTransform)autoCastButton.transform).anchoredPosition = Vector2.zero;
+            if (home != null && bondButton.transform.parent != home)
+                bondButton.transform.SetParent(home, false);
+            ((RectTransform)bondButton.transform).anchoredPosition = Vector2.zero;
         }
         if (relocateMinionsButton != null)
             relocateMinionsButton.gameObject.SetActive(plant.CommandsMinions);
@@ -652,7 +656,7 @@ public class PlantUpgradeUI : EntityInfoPanel
     {
         if (statsButton != null) statsButton.gameObject.SetActive(false);
         if (targetingControl != null) targetingControl.SetActive(false);
-        foreach (Button b in new[] { autoCastButton, relocateMinionsButton, flyingToggleButton, radiusToggleButton, transplantButton })
+        foreach (Button b in new[] { bondButton, relocateMinionsButton, flyingToggleButton, radiusToggleButton, transplantButton })
             if (b != null) b.gameObject.SetActive(false);
     }
 
@@ -1118,23 +1122,17 @@ public class PlantUpgradeUI : EntityInfoPanel
 
     private bool transplantShown;
 
-    private void RefreshAutoCastButton()
+    private void RefreshBondButton()
     {
-        if (autoCastButton == null || !selectedPlant.UsesAutoCast) return;
+        if (bondButton == null || !selectedPlant.UsesBond) return;
         bool targeting = SkillTargetingManager.instance.IsPlantTargeting;
-        if (autoCastButtonText == null) return;
-        // 2 picking, 1 on, 0 off; built again only when that or the plant's label changes
-        int state = targeting ? 2 : selectedPlant.IsAutoCasting ? 1 : 0;
-        string label = selectedPlant.AutoCastLabel;
-        if (state == shownAutoCast && label == shownAutoCastLabel) return;
-        shownAutoCast = state;
-        shownAutoCastLabel = label;
-        autoCastButtonText.text = targeting ? "Pick one" : $"{ShortAutoCastLabel(selectedPlant)}: {(selectedPlant.IsAutoCasting ? "On" : "Off")}";
+        if (bondButtonText == null) return;
+        // 2 picking, 1 on, 0 off; built again only when that changes
+        int state = targeting ? 2 : selectedPlant.IsBonded ? 1 : 0;
+        if (state == shownBond) return;
+        shownBond = state;
+        bondButtonText.text = targeting ? "Pick one" : $"Bond: {(selectedPlant.IsBonded ? "On" : "Off")}";
     }
-
-    // "Auto Cast" doesn't fit the 73 pixel button with its state, so it reads "Auto"
-    private static string ShortAutoCastLabel(Plant plant) =>
-        plant.AutoCastLabel == "Auto Cast" ? "Auto" : plant.AutoCastLabel;
 
     private static string FlyingLabel(Plant plant) => plant.prioritizeFlying ? "Flyers" : "Default";
     private static string RadiusLabel(Plant plant) => $"Orbit {plant.orbitRadius}";
@@ -1222,10 +1220,10 @@ public class PlantUpgradeUI : EntityInfoPanel
         PlantSelector.instance?.SetTransplantMode(selectedPlant);
     }
 
-    public void OnAutoCastButtonClicked()
+    public void OnBondButtonClicked()
     {
-        if (selectedPlant == null || !selectedPlant.UsesAutoCast) return;
-        selectedPlant.ToggleAutoCast();
+        if (selectedPlant == null || !selectedPlant.UsesBond) return;
+        selectedPlant.ToggleBond();
     }
 
     // round 6: two arrow buttons around a display with the mode's name. left steps back through the

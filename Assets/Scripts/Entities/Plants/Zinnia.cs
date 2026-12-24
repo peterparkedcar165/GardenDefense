@@ -11,11 +11,6 @@ public class Zinnia : Aura
     // reused every frame by UpdateHighlights instead of a new set each time
     private readonly HashSet<Plant> _desiredHighlights = new HashSet<Plant>();
 
-    // no targeting needed: the skill just conjures the sun at her own position
-    private bool autoCastEnabled = false;
-    public override bool UsesAutoCast => true;
-    public override bool IsAutoCasting => autoCastEnabled;
-
     private float FireDamageBonusBase => (ZData?.baseFireDamageBonus ?? 0f)   + (ZData?.path2FireDamageBonusPerLevel ?? 0.04f) * effectivePath2Level;
     private float FireDamageBonusMP   => (ZData?.basePassiveMultiplier ?? 0f) * magicPower / 100f;
     private float FireDamageBonus     => FireDamageBonusBase + FireDamageBonusMP;
@@ -76,22 +71,28 @@ public class Zinnia : Aura
         else if (!IsStunned && !IsChanneling && (HasInsectsInRange() || HasPlantsInRange()))
             Attack();
 
-        if (autoCastEnabled && SkillReady)
-            TriggerSkill();
-
         UpdateHighlights();
     }
 
-    // click Auto Cast to toggle it on, click again to turn it off — no target to pick
-    public override void ToggleAutoCast() => autoCastEnabled = !autoCastEnabled;
-
-    public override AutoCastState CaptureAutoCastState() =>
-        new AutoCastState { enabled = autoCastEnabled };
-
-    public override void RestoreAutoCastState(AutoCastState state)
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the sun conjured at her own spot, worth the insects within
+    // reach of the plants it would cover (every plant inside ArtificialSunRadius, herself too), each insect counted once.
+    // 2 (ZinniaData.autoCastMinScore 2)
+    public override AutoCastPlan PlanAutoCast()
     {
-        if (!state.enabled) return;
-        autoCastEnabled = true;
+        float radius = ArtificialSunRadius, score = 0f;
+        foreach (Insect insect in Insect.allInsects)
+        {
+            if (!AutoCastAim.Hittable(insect, this)) continue;
+            foreach (Plant plant in Plant.allPlants)
+            {
+                if (plant == null || !plant.IsAlive) continue;
+                if (Vector2.Distance(transform.position, plant.transform.position) > radius) continue;
+                if (!plant.CanReachInsect(insect)) continue;
+                score += AutoCastAim.Score(insect);
+                break;
+            }
+        }
+        return score > 0f ? AutoCastPlan.Now(score, ActivateSkill) : default;
     }
 
     protected override void Attack()

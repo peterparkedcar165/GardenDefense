@@ -229,6 +229,20 @@ public class BogIris : Shooter
         SkillTargetingManager.instance.BeginTargeting(GeyserRadius, OnTargetConfirmed);
     }
 
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the best circle anywhere on the field, flyers counting double,
+    // led to where the insects will be when the geyser bursts (a second, half that in rain, as SpawnGeyser waits) and a
+    // moment more. 3 insects (BogIrisData.autoCastMinScore 3)
+    public override AutoCastPlan PlanAutoCast()
+    {
+        if (geyserPrefab == null) return default;
+        bool isRaining = WeatherManager.instance != null && WeatherManager.instance.HasWeather(WeatherType.Rain);
+        float lead = (isRaining ? 0.5f : 1f) + 0.25f;
+        if (!AutoCastAim.BestCircle(this, transform.position, 0f, GeyserRadius, _ => lead,
+                insect => insect.isFlying ? 2f : 1f, out Vector3 at, out float score))
+            return default;
+        return AutoCastPlan.At(at, score, () => OnTargetConfirmed(at));
+    }
+
     private void OnTargetConfirmed(Vector3 position)
     {
         skillCooldownTimer = skillCooldown;

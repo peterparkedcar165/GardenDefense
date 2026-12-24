@@ -183,6 +183,28 @@ public class PoisonShroom : Shooter
         SkillTargetingManager.instance.BeginTargeting(activeRadius, OnTargetConfirmed);
     }
 
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the best circle anywhere on the field, insects already
+    // debuffed counting double (any negative effect on them: her spores' poison, a slow, a stun; a primer alone doesn't
+    // count), led to where they will be when the blob lands (4 tiles a second, a second at least, as PoisonBlob flies).
+    // 3 (PoisonShroomData.autoCastMinScore 3)
+    public override AutoCastPlan PlanAutoCast()
+    {
+        if (poisonBlobPrefab == null) return default;
+        Vector3 from = transform.position;
+        if (!AutoCastAim.BestCircle(this, from, 0f, activeRadius,
+                insect => Mathf.Max(Vector2.Distance(from, insect.transform.position) / 4f, 1f),
+                insect => Debuffed(insect) ? 2f : 1f, out Vector3 at, out float score))
+            return default;
+        return AutoCastPlan.At(at, score, () => OnTargetConfirmed(at));
+    }
+
+    private static bool Debuffed(Insect insect)
+    {
+        foreach (StatusEffect effect in insect.activeEffects)
+            if (effect != null && effect.effectType == StatusEffect.Type.negative) return true;
+        return false;
+    }
+
     private void OnTargetConfirmed(Vector3 position)
     {
         if (poisonBlobPrefab == null) return;

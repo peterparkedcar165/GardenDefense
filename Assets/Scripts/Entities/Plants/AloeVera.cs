@@ -18,11 +18,6 @@ public class AloeVera : Lobber
     // reused every frame by UpdateHighlights instead of a new set each time
     private readonly HashSet<Plant> _desiredHighlights = new HashSet<Plant>();
 
-    private bool autoCastEnabled = false;
-    private Vector3 autoCastPosition;
-    public override bool UsesAutoCast => true;
-    public override bool IsAutoCasting => autoCastEnabled;
-
     // degrees a droplet's burst cools each plant in it
     public float tempReduction;
 
@@ -134,38 +129,6 @@ public class AloeVera : Lobber
     {
         base.Update();
         UpdateHighlights();
-
-        if (autoCastEnabled && SkillReady)
-            CastTsunami(autoCastPosition);
-    }
-
-    // click Auto Cast to pick a target, click again to turn it off
-    public override void ToggleAutoCast()
-    {
-        if (autoCastEnabled)
-        {
-            autoCastEnabled = false;
-            return;
-        }
-        _isSkillTargeting = true;
-        BeginWaveTargeting(OnAutoCastTargetConfirmed);
-    }
-
-    private void OnAutoCastTargetConfirmed(Vector3 position)
-    {
-        _isSkillTargeting = false;
-        autoCastEnabled = true;
-        autoCastPosition = position;
-    }
-
-    public override AutoCastState CaptureAutoCastState() =>
-        new AutoCastState { enabled = autoCastEnabled, targetPosition = autoCastPosition };
-
-    public override void RestoreAutoCastState(AutoCastState state)
-    {
-        if (!state.enabled) return;
-        autoCastEnabled = true;
-        autoCastPosition = state.targetPosition;
     }
 
     // whom she lobs at, in this order, each in range: the injured plant with the lowest Health, the injured friendly
@@ -297,6 +260,35 @@ public class AloeVera : Lobber
         CastTsunami(position);
     }
 
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the best line for her wave, picked each cast: the insects it
+    // hits where they will be when it reaches them (it rolls out at TsunamiSpeed), and the plants it heals, each worth
+    // twice its missing share of health, at most 1 (a plant at half health counts 1). a wave with only plants in it is
+    // still worth it once they are hurt enough. 2 (AloeVeraData.autoCastMinScore 2)
+    public override AutoCastPlan PlanAutoCast()
+    {
+        Vector3 from = transform.position;
+        float speed = Mathf.Max(0.5f, TsunamiSpeed);
+        if (!AutoCastAim.BestLine(this, from, TsunamiLength, TsunamiWidth,
+                insect => Vector2.Distance(from, insect.transform.position) / speed, null, null, HealWorth, false,
+                out Vector2 dir, out float score))
+            return default;
+        Vector3 toward = from + (Vector3)(dir * TsunamiLength);
+        return AutoCastPlan.At(toward, score, () => CastTsunami(toward));
+    }
+
+    // the plants her wave along dir would heal, each worth twice its missing share of health, at most 1
+    private float HealWorth(Vector2 dir, float length)
+    {
+        float worth = 0f;
+        foreach (Plant plant in Plant.allPlants)
+        {
+            if (plant == null || plant == this || !plant.IsAlive || plant.maxHealth <= 0f) continue;
+            if (!InWave(plant.transform.position, dir)) continue;
+            worth += Mathf.Min(1f, 2f * plant.MissingHealth / plant.maxHealth);
+        }
+        return worth;
+    }
+
     // shared by the manual skill cast and auto cast, does not reopen targeting on its own
     private void CastTsunami(Vector3 toward)
     {
@@ -349,9 +341,9 @@ public class AloeVera : Lobber
         desired.Clear();
         Color highlightColor = Color.cyan;
 
-        if (_isSkillTargeting || (autoCastEnabled && isSelected))
+        if (_isSkillTargeting)
         {
-            Vector3 toward = _isSkillTargeting ? SkillTargetingManager.instance.GetMouseWorldPosition() : autoCastPosition;
+            Vector3 toward = SkillTargetingManager.instance.GetMouseWorldPosition();
             Vector2 dir = toward - transform.position;
             if (dir.sqrMagnitude > 0.0001f)
             {
@@ -362,7 +354,7 @@ public class AloeVera : Lobber
                     if (InWave(plant.transform.position, dir)) desired.Add(plant);
                 }
             }
-            highlightColor = _isSkillTargeting ? Color.cyan : Color.yellow;
+            highlightColor = Color.cyan;
         }
         else if (isSelected)
         {

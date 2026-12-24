@@ -795,6 +795,15 @@ public class Rhodiola : Shooter
         SkillTargetingManager.instance.BeginDeadTileTargeting(OnTargetConfirmed);
     }
 
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): as soon as a plant has fallen, the one most worth bringing back
+    // (AutoCastAim.BestDeadTile: the highest level, then the most Sun spent), wherever it lies. its score is 1
+    public override AutoCastPlan PlanAutoCast()
+    {
+        Tile tile = AutoCastAim.BestDeadTile();
+        if (tile == null) return default;
+        return AutoCastPlan.At(tile.transform.position, 1f, () => OnTargetConfirmed(tile));
+    }
+
     private void OnTargetConfirmed(Tile tile)
     {
         // nothing to revive at the targeted tile - don't consume the skill (the player can

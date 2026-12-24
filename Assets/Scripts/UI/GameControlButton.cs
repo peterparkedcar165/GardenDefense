@@ -76,6 +76,14 @@ public class GameControlButton : MonoBehaviour, IPointerEnterHandler, IPointerEx
         Relayout();
     }
 
+    // a plank with only its word and no icon at all (the Auto Cast button); the word sits centred on its own
+    public void SetWordOnly(GameControlsStyle.ButtonColors value, string text)
+    {
+        if (icon != null) { icon.sprite = null; icon.enabled = false; }
+        if (iconShadow != null) { iconShadow.sprite = null; iconShadow.enabled = false; }
+        Set(value, null, 0, text);
+    }
+
     public void SetKeyHeld(bool held)
     {
         if (keyHeld == held) return;

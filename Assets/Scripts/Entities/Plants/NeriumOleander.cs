@@ -9,11 +9,6 @@ public class NeriumOleander : Shooter
 
     private OleanderSprout currentSprout;
 
-    private bool autoCastEnabled = false;
-    private Vector3 autoCastPosition;
-    public override bool UsesAutoCast => true;
-    public override bool IsAutoCasting => autoCastEnabled;
-
     // bounce distance is just the oleander's own attack range; not shown separately in tooltips
     public float BounceSearchRadius => attackRange;
     private float SproutDuration   => (OleanderData?.baseSproutDuration ?? 15f) + (OleanderData?.path3SproutDurationPerLevel ?? 3f) * effectivePath3Level;
@@ -66,7 +61,6 @@ public class NeriumOleander : Shooter
     protected override void Update()
     {
         base.Update();
-        UpdateAutoCast();
 
         _wardAuraTickTimer += Time.deltaTime;
         if (_wardAuraTickTimer >= WardAuraTickInterval)
@@ -76,11 +70,9 @@ public class NeriumOleander : Shooter
         }
     }
 
-    private void UpdateAutoCast()
-    {
-        if (!autoCastEnabled) return;
-        if (SkillReady) OnTargetConfirmed(autoCastPosition);
-    }
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): outside the release for now, so the simple rule: the sprout on
+    // the best insect in the Nerium Oleander's range, picked each cast. its score is that insect's
+    public override AutoCastPlan PlanAutoCast() => AtInsectInRange(OnTargetConfirmed);
 
     // Passive - Oleandic Ward: every allied plant within attack range gets its Ward
     // (re)confirmed, same continuous-presence shape Holly's Snow Ward aura uses
@@ -365,33 +357,6 @@ public class NeriumOleander : Shooter
         if (sprout == null) sprout = obj.AddComponent<OleanderSprout>();
         sprout.Initialize(this, BounceSearchRadius, SproutDuration, CurseReduction);
         currentSprout = sprout;
-    }
-
-    // click Auto Cast to lock in an area, click again to turn it off
-    public override void ToggleAutoCast()
-    {
-        if (autoCastEnabled)
-        {
-            autoCastEnabled = false;
-            return;
-        }
-        SkillTargetingManager.instance.BeginTargeting(BounceSearchRadius, OnAutoCastTargetConfirmed);
-    }
-
-    private void OnAutoCastTargetConfirmed(Vector3 position)
-    {
-        autoCastEnabled = true;
-        autoCastPosition = position;
-    }
-
-    public override AutoCastState CaptureAutoCastState() =>
-        new AutoCastState { enabled = autoCastEnabled, targetPosition = autoCastPosition };
-
-    public override void RestoreAutoCastState(AutoCastState state)
-    {
-        if (!state.enabled) return;
-        autoCastEnabled = true;
-        autoCastPosition = state.targetPosition;
     }
 
     public override void OnPath1Upgrade(int level)

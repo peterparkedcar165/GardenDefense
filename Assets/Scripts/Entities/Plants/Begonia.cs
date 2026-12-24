@@ -7,11 +7,6 @@ public class Begonia : Aura
     // reused every frame by UpdateHighlights instead of a new set each time
     private readonly HashSet<Plant> _desiredHighlights = new HashSet<Plant>();
 
-    // no target to remember anymore - just whether to auto-recast on herself every time ready
-    private bool autoCastEnabled = false;
-    public override bool UsesAutoCast => true;
-    public override bool IsAutoCasting => autoCastEnabled;
-
     private BegoniaData BData => data as BegoniaData;
 
     // Attack: her flowers tick independently of the generic attackSpeed/attackCooldown cycle -
@@ -129,8 +124,6 @@ public class Begonia : Aura
             || Mathf.Abs(BlessingGrassDamage - _grantedGrass) > BlessingRefreshThreshold)
             ApplyAuraToAllInRange();
 
-        if (autoCastEnabled && SkillReady) ActivateSkill();
-
         _flowerTickTimer += Time.deltaTime;
         if (_flowerTickTimer >= FlowerTickInterval)
         {
@@ -207,14 +200,21 @@ public class Begonia : Aura
         }
     }
 
-    // simple on/off now - no target to pick, so there's no targeting step to begin
-    public override void ToggleAutoCast() => autoCastEnabled = !autoCastEnabled;
-
-    public override AutoCastState CaptureAutoCastState() =>
-        new AutoCastState { enabled = autoCastEnabled };
-
-    public override void RestoreAutoCastState(AutoCastState state) =>
-        autoCastEnabled = state.enabled;
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt). the prompt's rule picks the spot covering the most plants in
+    // combat, but Blossoming has no spot any more: it is cast round her, on every plant within her range. so it goes off
+    // when enough of the plants it would cover are in the fight (AutoCastAim.InCombat), herself among them; each counts 1.
+    // 2 plants (BegoniaData.autoCastMinScore 2)
+    public override AutoCastPlan PlanAutoCast()
+    {
+        float fighting = 0f;
+        foreach (Plant plant in Plant.allPlants)
+        {
+            if (plant == null || !plant.IsAlive) continue;
+            if (Vector2.Distance(transform.position, plant.transform.position) > attackRange) continue;
+            if (AutoCastAim.InCombat(plant)) fighting += 1f;
+        }
+        return fighting > 0f ? AutoCastPlan.Now(fighting, ActivateSkill) : default;
+    }
 
     private void UpdateHighlights()
     {

@@ -38,11 +38,6 @@ public class Gloriosa : Shooter
     private float LatchFireMP   => (GData?.latchFireDamageBonusMP ?? 0.05f) * magicPower / 100f;
     private float LatchFire     => LatchFireBase + LatchFireMP;
 
-    // no targeting needed: the skill just summons wisps wherever Gloriosa stands
-    private bool autoCastEnabled = false;
-    public override bool UsesAutoCast => true;
-    public override bool IsAutoCasting => autoCastEnabled;
-
     protected override void Awake()
     {
         base.Awake();
@@ -63,22 +58,11 @@ public class Gloriosa : Shooter
     {
         base.Update();
         UpdateHighlights();
-
-        if (autoCastEnabled && SkillReady)
-            TriggerSkill();
     }
 
-    // click Auto Cast to toggle it on, click again to turn it off — no target to pick
-    public override void ToggleAutoCast() => autoCastEnabled = !autoCastEnabled;
-
-    public override AutoCastState CaptureAutoCastState() =>
-        new AutoCastState { enabled = autoCastEnabled };
-
-    public override void RestoreAutoCastState(AutoCastState state)
-    {
-        if (!state.enabled) return;
-        autoCastEnabled = true;
-    }
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): outside the release for now, so the simple rule: an insect in
+    // the Gloriosa's range. its score is that insect's
+    public override AutoCastPlan PlanAutoCast() => WhenInsectInRange(ActivateSkill);
 
     protected override GameObject FindTarget()
     {

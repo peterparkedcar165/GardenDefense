@@ -104,6 +104,7 @@ public static class TutorialContent
         new TutorialPage("You can cast my skill by clicking on me, then clicking on the <b>Skill Icon</b> or just by <b>Pressing \"Q\"</b> as a shortcut, then you'll have to aim and click with your mouse to cast it!", TutorialEvents.AcornShieldLanded), // here, the player is expected to cast the acorn skill. the game runs from the cast until the shield lands (AcornKnight), then pauses again for page 3
         new TutorialPage("My skill allows me to throw my buckler in a straight line, dropping on the ground when it reaches the destination or it hits an insect. It deals damage, and <b>stuns</b> for a little bit, but it stays on the ground, blocking the path, so insects have no choice but to munch on my buckler."), // shown once the thrown shield has landed on the ground
         new TutorialPage("I just won't be able to hold a <color=orange><b>Guard Stance</b></color> while my buckler is on the floor, so I will be vulnerable. Just remember that...\n\n\nPlease."),
+        new TutorialPage("(placeholder) See the <b>AUTO</b> button next to the <b>Sun</b> count? While it's on, we plants cast our skills by ourselves. You can still cast any skill yourself, anytime!"), // placeholder (2026-12-24, GD - Auto Cast Prompt): points at the Auto Cast button, left of the Sun count. Tommy writes the real line in the Tutorial Popup Editor
     };
 
     // the first time a Waterlily puts a Water primer on an insect, 1 second after it lands (see

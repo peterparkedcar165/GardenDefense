@@ -631,6 +631,19 @@ public class Dandelion : Shooter
         ShowExternalRangeCircle(true);
     }
 
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): a spot just ahead of the biggest group on the path: every insect
+    // he could catch is tried as the middle where it will be once the cyclone has formed (its charge time, and a moment
+    // more), within his cast reach, scoring the insects that will be inside it then. the cyclone then runs back along the
+    // path through the rest of them. 3 insects or an elite (DandelionData.autoCastMinScore 3)
+    public override AutoCastPlan PlanAutoCast()
+    {
+        float lead = CycloneChargeTime + 0.25f;
+        float reach = Mathf.Max(0.01f, CycloneCastReach);
+        if (!AutoCastAim.BestCircle(this, transform.position, reach, CycloneRadius, _ => lead, null, out Vector3 at, out float score))
+            return default;
+        return AutoCastPlan.At(at, score, () => OnCycloneTargeted(at));
+    }
+
     private void UpdateCycloneAim()
     {
         if (!_aimingCyclone) return;

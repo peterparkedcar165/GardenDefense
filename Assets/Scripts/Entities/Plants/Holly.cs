@@ -152,6 +152,32 @@ public class Holly : Aura
             asLine: true, lineWidth: BlizzardWidth, lineSprite: blizzardSprite, fixedLineLength: skillRadius, lineStopsAtObstaclesFor: this);
     }
 
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the best line for her blizzard: the insects in it (it always
+    // reaches skillRadius, cut at the first obstacle as the skill is) where they will be a moment in, plus half for every
+    // plant it would shield. a line with no insect in it isn't cast. 2 (HollyData.autoCastMinScore 2)
+    public override AutoCastPlan PlanAutoCast()
+    {
+        if (blizzardPrefab == null) return default;
+        Vector3 from = transform.position;
+        if (!AutoCastAim.BestLine(this, from, skillRadius, BlizzardWidth, _ => 0.5f, null, this, ShieldWorth, true,
+                out Vector2 dir, out float score))
+            return default;
+        Vector3 toward = from + (Vector3)(dir * skillRadius);
+        return AutoCastPlan.At(toward, score, () => OnTargetConfirmed(toward));
+    }
+
+    // half for every plant the blizzard along dir, this long, would shield
+    private float ShieldWorth(Vector2 dir, float length)
+    {
+        float worth = 0f;
+        foreach (Plant plant in Plant.allPlants)
+        {
+            if (plant == null || plant == this || !plant.IsAlive) continue;
+            if (AutoCastAim.InLine(plant.transform.position, transform.position, dir, length, BlizzardWidth)) worth += 0.5f;
+        }
+        return worth;
+    }
+
     private void OnTargetConfirmed(Vector3 position)
     {
         if (blizzardPrefab == null) return;

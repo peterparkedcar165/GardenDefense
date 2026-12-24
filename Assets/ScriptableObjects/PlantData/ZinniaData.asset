@@ -87,6 +87,7 @@ MonoBehaviour:
   baseSkillHealth: 0
   basePassiveDamage: 0
   baseSkillDamage: 0
+  autoCastMinScore: 2
   baseDetonationMultiplier: 0.45
   baseDetonationFlat: 25
   baseFireDamageBonus: 0.06

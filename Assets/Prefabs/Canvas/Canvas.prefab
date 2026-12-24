@@ -2659,8 +2659,8 @@ MonoBehaviour:
   lockedSquareHover: {fileID: 1363838811473937573}
   transplantButton: {fileID: 1409889322920954501}
   transplantCooldownText: {fileID: 3303083633120871892}
-  autoCastButton: {fileID: 417328025293150655}
-  autoCastButtonText: {fileID: 1367256345160350707}
+  bondButton: {fileID: 417328025293150655}
+  bondButtonText: {fileID: 1367256345160350707}
   statusEffectPanel: {fileID: 5874041719140294294}
   statsPanels: {fileID: 271362836130452038}
   tooltipPanel: {fileID: 7725806532909872268}
@@ -17130,7 +17130,7 @@ GameObject:
   - component: {fileID: 417328025293150655}
   - component: {fileID: 1555984405203437414}
   m_Layer: 5
-  m_Name: AutoCastButton
+  m_Name: BondButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17240,7 +17240,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 6380393365747941065}
         m_TargetAssemblyTypeName: PlantUpgradeUI, Assembly-CSharp
-        m_MethodName: OnAutoCastButtonClicked
+        m_MethodName: OnBondButtonClicked
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

@@ -51,9 +51,8 @@ public class Snowdrop : Shooter
 
     public Plant BoundPartner => boundPartner;
 
-    public override bool UsesAutoCast => true;
-    public override bool IsAutoCasting => boundTile != null;
-    public override string AutoCastLabel => "Bond";
+    public override bool UsesBond => true;
+    public override bool IsBonded => boundTile != null;
 
     // Path2 max: insects within the bonded plant's attack radius are also in this Snowdrop's range.
     // he still looks with his own eyes (Tommy, 2026-12-06: the red part of the bonded plant's circle
@@ -360,10 +359,23 @@ public class Snowdrop : Shooter
         UpdateStats();
     }
 
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): his bonded partner is attacking his marked insect (it can reach
+    // the insect carrying his Snow Mark), which always clears the bar, or the insects in his own reach score 3 or more
+    // (SnowdropData.autoCastMinScore 3)
+    public override AutoCastPlan PlanAutoCast()
+    {
+        float inReach = AutoCastAim.ReachableScore(this);
+        Insect mark = FindCurrentMark();
+        Plant partner = BoundPartner;
+        if (mark != null && partner != null && partner.IsAlive && partner.CanReachInsect(mark))
+            return AutoCastPlan.Now(Mathf.Max(AutoCastMinScore, inReach, 1f), ActivateSkill);
+        return inReach > 0f ? AutoCastPlan.Now(inReach, ActivateSkill) : default;
+    }
+
     // click Bond to pick any plant on the field to link with, click again to break the bond.
     // clicking itself is silently rejected and stays in targeting mode - spamming clicks on an
     // invalid plant never confirms anything
-    public override void ToggleAutoCast()
+    public override void ToggleBond()
     {
         if (boundTile != null)
         {
@@ -488,13 +500,12 @@ public class Snowdrop : Shooter
         }
     }
 
-    public override AutoCastState CaptureAutoCastState() =>
-        new AutoCastState { enabled = boundTile != null, targetTile = boundTile };
+    public override BondState CaptureBondState() => new BondState { partnerTile = boundTile };
 
-    public override void RestoreAutoCastState(AutoCastState state)
+    public override void RestoreBondState(BondState state)
     {
-        if (!state.enabled || state.targetTile == null) return;
-        boundTile = state.targetTile;
+        if (state.partnerTile == null) return;
+        boundTile = state.partnerTile;
     }
 
     public override void OnPath1Upgrade(int level)

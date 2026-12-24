@@ -88,6 +88,18 @@ public class GameHUD : MonoBehaviour
         // the timer bar is also the button that calls the next wave early (WaveCallBar)
         if (nextWaveFill != null && nextWaveFill.rectTransform.parent is RectTransform bar)
             WaveCallBar.Attach(bar, nextWaveFill, waveCountText);
+        // the Auto Cast button, a copy of the speed button left of the Sun count, outside the right panel (Tommy,
+        // 2026-12-24; AutoCastButton). made before the speed button gets its tooltip, so the copy has none of it
+        if (speedButton != null && sunText != null && sunText.rectTransform.parent is RectTransform sunDisplay)
+        {
+            RectTransform sunIcon = sunDisplay.Find("SunImage") as RectTransform;
+            if (rightPanel == null && transform.parent != null)
+            {
+                Transform found = transform.parent.Find("UIScreen");
+                if (found != null) rightPanel = found.GetComponent<Image>();
+            }
+            AutoCastButton.Attach(speedButton, sunDisplay, sunIcon, rightPanel != null ? rightPanel.rectTransform : null);
+        }
         // the speed button's tooltip lists every speed (SpeedButtonTooltip); the start, pause and resume
         // button's says what it does and that space works it (PauseButtonTooltip)
         if (speedButton != null && speedButton.GetComponent<SpeedButtonTooltip>() == null)

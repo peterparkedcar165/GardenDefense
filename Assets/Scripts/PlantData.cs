@@ -182,6 +182,13 @@ public class PlantData : ScriptableObject
     public float basePassiveDamage;
     public float baseSkillDamage;
 
+    [Header("Auto Cast")]
+    [Tooltip("how good a cast must be before auto cast casts it (Tommy, 2026-12-24, GD - Auto Cast Prompt): the plant's " +
+        "plan scores each insect it would hit 1, plus half its health over 1000 (at most 1 more), times 3 for an elite, " +
+        "5 for a boss, plus 0.5 past the path's halfway point. so 3 is about 3 insects or one elite. each plant's own " +
+        "rule says what else counts (plants it heals, fallen plants). Alt+A shows every plan's score in play mode")]
+    public float autoCastMinScore = 1f;
+
     [Header("Audio")]
     [Tooltip("played when this plant unleashes its attack (shot fired, melee swing, lob thrown)")]
     public SoundEffect attackSound;

@@ -602,6 +602,37 @@ public class AcornKnight : Aura
         SkillTargetingManager.instance.BeginTargeting(SkillThrowRange, OnTargetConfirmed, transform.position, SkillThrowRange, asLine: true, lineWidth: GetProjectileLineWidth(), lineStopsAtObstaclesFor: this);
     }
 
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the insect attacking a plant, else the strongest insect within
+    // his throw, the throw led to where it will be when the buckler gets there (its release frame, then its flight). a
+    // throw the first obstacle would stop short of it isn't made. its score is that insect's
+    public override AutoCastPlan PlanAutoCast()
+    {
+        if (_shieldOut || shieldProjectilePrefab == null) return default;
+        Vector2 from = transform.position;
+        float release = Mathf.Max(0, shieldReleaseFrame) / Mathf.Max(0.01f, attackClipFrameRate);
+        Vector3 aim = Vector3.zero;
+        float bestScore = 0f;
+        bool found = false, bestAttacking = false;
+        foreach (Insect insect in Insect.allInsects)
+        {
+            if (!AutoCastAim.Hittable(insect, this)) continue;
+            float distance = Vector2.Distance(from, insect.transform.position);
+            if (distance > SkillThrowRange) continue;
+            Vector3 at = insect.PredictPosition(release + distance / Mathf.Max(0.1f, ShieldThrowSpeed));
+            if (Vector2.Distance(from, at) > SkillThrowRange || LineOfSight.Blocked(from, at, OnHighground, out _)) continue;
+            bool attacking = insect.target is Plant;
+            float score = AutoCastAim.Score(insect);
+            bool better = !found || (attacking && !bestAttacking) || (attacking == bestAttacking && score > bestScore);
+            if (!better) continue;
+            found = true;
+            aim = at;
+            bestScore = score;
+            bestAttacking = attacking;
+        }
+        if (!found) return default;
+        return AutoCastPlan.At(aim, bestScore, () => OnTargetConfirmed(aim));
+    }
+
     // reads straight off the projectile prefab's own CircleCollider2D so the targeting line always
     // matches whatever the projectile's actual hit width is tuned to, rather than a second
     // hardcoded number that can silently drift out of sync with it

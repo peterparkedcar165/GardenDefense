@@ -69,12 +69,6 @@ public class Calendula : Aura
     // damage would - without it, that hit is tagged NoPrimer so it never does (see FloralGlowEffect)
     public bool IgnitingGlowActive => SkillTreeManager.HasUnlock(this, IgnitingGlowUnlock);
 
-    private bool autoCastEnabled = false;
-    private Tile autoCastTargetTile = null;
-    private Plant _autoCastHighlighted;
-    public override bool UsesAutoCast => true;
-    public override bool IsAutoCasting => autoCastEnabled;
-
     // she aims her blow, so she has a target (and the targeting choice)
     public override bool UsesTargeting => true;
 
@@ -319,76 +313,21 @@ public class Calendula : Aura
             }
         }
 
-        // never auto casts while the game is paused (any pause: the pause button, a menu, a
-        // tutorial). unlocking the skill mid pause would otherwise fire it on the spot, before the
-        // player finishes buying the upgrades that make it stronger. it casts once time runs again
-        if (autoCastEnabled && Time.timeScale > 0f)
-        {
-            // resolved live from the tile (not a pinned instance), so if the target plant dies
-            // and gets revived, the auto-cast picks the new instance back up on its own
-            Plant currentTarget = Plant.GetPlantOnTile(autoCastTargetTile);
-            if (currentTarget != null && currentTarget.IsAlive && SkillReady && !HasForeignFloralGlow(currentTarget))
-                CastFloralGlow(currentTarget, effectivePath3Level + 1);
-        }
-
-        UpdateAutoCastHighlight();
         UpdateWispAttacks();
         TrackAttackTarget();
         UpdateCharge();
         UpdateHandFlame();
     }
 
-    // while this Calendula is selected and auto casting, highlight its locked target in yellow
-    private void UpdateAutoCastHighlight()
-    {
-        Plant desired = (IsSelected && autoCastEnabled) ? Plant.GetPlantOnTile(autoCastTargetTile) : null;
-        if (_autoCastHighlighted != null && _autoCastHighlighted != desired)
-            _autoCastHighlighted.ClearHighlight();
-        if (desired != null)
-            desired.SetHighlight(Color.yellow);
-        _autoCastHighlighted = desired;
-    }
-
-    public override AutoCastState CaptureAutoCastState() =>
-        new AutoCastState { enabled = autoCastEnabled, targetTile = autoCastTargetTile };
-
-    public override void RestoreAutoCastState(AutoCastState state)
-    {
-        if (!state.enabled || state.targetTile == null) return;
-        autoCastEnabled = true;
-        autoCastTargetTile = state.targetTile;
-    }
-
     protected override void OnDestroy()
     {
         base.OnDestroy();
         Entity.OnEntityHit -= HandleEntityHit;
-        // unity null check, the plant may already be destroyed at scene teardown
-        if (_autoCastHighlighted != null) _autoCastHighlighted.ClearHighlight();
         foreach (CalendulaWisp wisp in _ownWisps)
             if (wisp != null) wisp.Vanish();
         VanishSentWisps();
         ClearSparks();
         if (_handFlame != null) Destroy(_handFlame.gameObject);
-    }
-
-    // click Auto Cast to pick a target, click again to turn it off
-    public override void ToggleAutoCast()
-    {
-        if (autoCastEnabled)
-        {
-            autoCastEnabled = false;
-            autoCastTargetTile = null;
-            return;
-        }
-        SkillTargetingManager.instance.BeginPlantTargeting(OnAutoCastTargetConfirmed, this);
-    }
-
-    private void OnAutoCastTargetConfirmed(Plant targetPlant)
-    {
-        if (targetPlant == null) return;
-        autoCastEnabled = true;
-        autoCastTargetTile = targetPlant.occupiedTile;
     }
 
     // ---------- attack: the blow ----------
@@ -908,6 +847,24 @@ public class Calendula : Aura
         }
 
         CastFloralGlow(targetPlant, effectivePath3Level + 1);
+    }
+
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the strongest single target attacker (a Shooter or Melee plant)
+    // that is attacking now, picked again each cast: an insect within its reach, the most attack damage times attack speed.
+    // not herself (her own wisps guard her already) nor a plant another Calendula glows on. its score is 1
+    public override AutoCastPlan PlanAutoCast()
+    {
+        Plant best = AutoCastAim.BestAlly(StrikerStrength, out _);
+        if (best == null) return default;
+        return AutoCastPlan.At(best.transform.position, 1f, () => CastFloralGlow(best, effectivePath3Level + 1));
+    }
+
+    private float StrikerStrength(Plant plant)
+    {
+        if (plant == this || HasForeignFloralGlow(plant) || plant.data == null) return 0f;
+        if (plant.data.attackStyle != AttackStyle.Shooter && plant.data.attackStyle != AttackStyle.Melee) return 0f;
+        if (AutoCastAim.BestReachable(plant, out _) == null) return 0f;
+        return Mathf.Max(0.01f, plant.attackDamage * plant.attackSpeed);
     }
 
     private bool HasForeignFloralGlow(Plant plant)

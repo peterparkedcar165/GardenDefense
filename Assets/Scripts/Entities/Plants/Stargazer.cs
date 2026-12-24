@@ -303,6 +303,10 @@ public class Stargazer : Aura
         if (sr != null) sr.enabled = true;
     }
 
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): outside the release for now, so the simple rule: the wave sent
+    // toward the best insect in the Stargazer's range. its score is that insect's
+    public override AutoCastPlan PlanAutoCast() => AtInsectInRange(OnTargetConfirmed);
+
     private void OnTargetConfirmed(Vector3 position)
     {
         if (_skillIndicatorInstance != null) { Destroy(_skillIndicatorInstance); _skillIndicatorInstance = null; }

@@ -79,6 +79,10 @@ public class Anemone : Shooter
         SkillTargetingManager.instance.BeginTargeting(VortexRadius, OnTargetConfirmed);
     }
 
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): outside the release for now, so the simple rule: the vortex on
+    // the best insect in the Anemone's range. its score is that insect's
+    public override AutoCastPlan PlanAutoCast() => vortexPrefab == null ? default : AtInsectInRange(OnTargetConfirmed);
+
     private void OnTargetConfirmed(Vector3 position)
     {
         if (vortexPrefab == null) return;

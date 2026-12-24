@@ -101,6 +101,7 @@ MonoBehaviour:
   baseSkillHealth: 0
   basePassiveDamage: 0
   baseSkillDamage: 0
+  autoCastMinScore: 3
   attackSound:
     clips:
     - clip: {fileID: 8300000, guid: f54be83b2a25471093694e608d487613, type: 3}

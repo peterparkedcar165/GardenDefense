@@ -281,6 +281,42 @@ public class Saguaro : Aura
             attackRange + KnockbackTiles * Tile.CellSize);
     }
 
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the best half circle: every direction (AutoCastAim's evenly
+    // round and toward each insect) scored by the insects his slam would strike there (InHalfCircle, the skill's own),
+    // and of two equal ones the one that bats them back up their path. 2 insects or an elite (SaguaroData.autoCastMinScore 2)
+    private readonly List<Vector2> _autoDirections = new List<Vector2>();
+
+    public override AutoCastPlan PlanAutoCast()
+    {
+        if (HomeRunning) return default;
+        Vector2 from = transform.position;
+        AutoCastAim.CandidateDirections(this, from, _autoDirections);
+        float best = 0f, bestBack = float.NegativeInfinity;
+        Vector2 bestDir = Vector2.right;
+        foreach (Vector2 dir in _autoDirections)
+        {
+            float score = 0f, back = 0f;
+            foreach (Insect insect in InHalfCircle(dir))
+            {
+                if (!AutoCastAim.Hittable(insect, this)) continue;
+                score += AutoCastAim.Score(insect);
+                // how much this way points back where it came from: away from the point it walks to next
+                Vector2 ahead = (Vector2)insect.PointAheadOnPath(1f) - (Vector2)insect.transform.position;
+                if (ahead.sqrMagnitude > 0.0001f) back -= Vector2.Dot(dir, ahead.normalized);
+            }
+            if (score <= 0f) continue;
+            if (score > best + 0.001f || (Mathf.Abs(score - best) <= 0.001f && back > bestBack))
+            {
+                best = score;
+                bestBack = back;
+                bestDir = dir;
+            }
+        }
+        if (best <= 0f) return default;
+        Vector3 toward = transform.position + (Vector3)(bestDir * attackRange);
+        return AutoCastPlan.At(toward, best, () => OnHomeRunAimed(toward));
+    }
+
     private void OnHomeRunAimed(Vector3 position)
     {
         if (!IsAlive || !SkillReady || HomeRunning) return;

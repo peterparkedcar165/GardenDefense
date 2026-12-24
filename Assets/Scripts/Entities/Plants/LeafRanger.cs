@@ -45,11 +45,6 @@ public class LeafRanger : Shooter
         return groundRadiusSq > 0f ? Mathf.Sqrt(groundRadiusSq) : 0f;
     }
 
-    // no targeting needed: the skill just buffs herself
-    private bool autoCastEnabled = false;
-    public override bool UsesAutoCast => true;
-    public override bool IsAutoCasting => autoCastEnabled;
-
     // skill tree node unlock ids
     public const string FocusedStrikesUnlock = "leafranger_focused_strikes";
     public const string VerdantFocusUnlock   = "leafranger_verdant_focus";
@@ -117,34 +112,11 @@ public class LeafRanger : Shooter
     {
         base.Update();
         basePiercing = data.basePiercing + effectivePath2Level;
-
-        if (autoCastEnabled && SkillReady && HasValidTarget())
-            TriggerSkill();
     }
 
-    // only auto-casts while at least one actual enemy insect is alive anywhere on the map - no
-    // point spending the cooldown on an attack speed buff with nothing around to shoot
-    private bool HasValidTarget()
-    {
-        foreach (Insect insect in Insect.allInsects)
-        {
-            if (insect != null && insect.IsAlive && insect.team != Team.Friendly)
-                return true;
-        }
-        return false;
-    }
-
-    // click Auto Cast to toggle it on, click again to turn it off — no target to pick
-    public override void ToggleAutoCast() => autoCastEnabled = !autoCastEnabled;
-
-    public override AutoCastState CaptureAutoCastState() =>
-        new AutoCastState { enabled = autoCastEnabled };
-
-    public override void RestoreAutoCastState(AutoCastState state)
-    {
-        if (!state.enabled) return;
-        autoCastEnabled = true;
-    }
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): an insect in his range, as his own auto cast had it (it waited
+    // for an insect, now it must be one he can shoot); the skill just speeds up his own shots. its score is that insect's
+    public override AutoCastPlan PlanAutoCast() => WhenInsectInRange(ActivateSkill);
 
     public override bool IsValidNightTarget(Insect insect, float distance) => !cannotTargetInsects;
 

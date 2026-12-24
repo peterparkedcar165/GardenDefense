@@ -14,6 +14,12 @@ public class SkillTargetingManager : MonoBehaviour
     public bool WasCancelledThisFrame => cancelledThisFrame;
     // aiming one of this owner's skills right now (the one whose confirm is its method)
     public bool IsTargetingFor(object owner) => isTargeting && onConfirm != null && ReferenceEquals(onConfirm.Target, owner);
+    // the player is aiming something of this plant's right now: a point, a plant (its skill or its bond) or a dead tile.
+    // auto cast leaves such a plant alone (AutoCaster)
+    public bool IsAimingFor(Plant plant) =>
+        plant != null && (IsTargetingFor(plant)
+        || (isPlantTargeting && (ReferenceEquals(PlantTargetingSource, plant) || (onPlantConfirm != null && ReferenceEquals(onPlantConfirm.Target, plant))))
+        || (isDeadTileTargeting && onDeadTileConfirm != null && ReferenceEquals(onDeadTileConfirm.Target, plant)));
     private Action<Vector3> onConfirm;
     private GameObject indicatorInstance;
 

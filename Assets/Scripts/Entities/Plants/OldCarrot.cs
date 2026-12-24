@@ -34,9 +34,8 @@ public class OldCarrot : Shooter
     private Plant _bondHighlighted;
     private static readonly Color BondHighlightColor = new Color(1f, 0.45f, 0.75f);
 
-    public override bool UsesAutoCast => true;
-    public override bool IsAutoCasting => boundTile != null;
-    public override string AutoCastLabel => "Bond";
+    public override bool UsesBond => true;
+    public override bool IsBonded => boundTile != null;
 
     public float PsionicCooldown    => Mathf.Max(0.5f, (GData?.psionicCooldownBase ?? 3f) - (GData?.psionicCooldownReductionPerLevel ?? 0.3f) * effectivePath2Level);
     public float PsionicDamageFlat  => (GData?.psionicDamageBase ?? 30f) + (GData?.psionicDamagePerLevel ?? 20f) * effectivePath2Level;
@@ -104,7 +103,7 @@ public class OldCarrot : Shooter
     // click Bond to pick a Shooter plant to link with, click again to break the bond.
     // clicking anything that isn't a Shooter (including OldCarrot itself) is silently rejected and
     // stays in targeting mode - spamming clicks on invalid plants never confirms anything
-    public override void ToggleAutoCast()
+    public override void ToggleBond()
     {
         if (boundTile != null)
         {
@@ -179,13 +178,12 @@ public class OldCarrot : Shooter
             piercing, damageType, elementalType, this);
     }
 
-    public override AutoCastState CaptureAutoCastState() =>
-        new AutoCastState { enabled = boundTile != null, targetTile = boundTile };
+    public override BondState CaptureBondState() => new BondState { partnerTile = boundTile };
 
-    public override void RestoreAutoCastState(AutoCastState state)
+    public override void RestoreBondState(BondState state)
     {
-        if (!state.enabled || state.targetTile == null) return;
-        boundTile = state.targetTile;
+        if (state.partnerTile == null) return;
+        boundTile = state.partnerTile;
     }
 
     // Path1 max, called by both OldCarrotProjectile and PsionicOldCarrotProjectile so attack and

@@ -12,6 +12,8 @@ public enum KeyAction
     Cycle1, Cycle2, Cycle3, Cycle4, Cycle5, Cycle6, Cycle7, Cycle8,
     // Discoveries' Back to button, the page a word or a chip was opened from (Tommy, 2026-11-30: a hotkey, nothing set yet)
     DiscoveriesBack,
+    // the Auto Cast button (Tommy, 2026-12-24, GD - Auto Cast Prompt)
+    ToggleAutoCast,
 }
 
 // the one place that holds each action's key (Tommy, 2026-11-30, GD - Settings Menu Prompt), saved in PlayerPrefs; every
@@ -38,6 +40,9 @@ public static class KeyBindings
         { KeyAction.Cycle1, Key.F1 }, { KeyAction.Cycle2, Key.F2 }, { KeyAction.Cycle3, Key.F3 }, { KeyAction.Cycle4, Key.F4 },
         { KeyAction.Cycle5, Key.F5 }, { KeyAction.Cycle6, Key.F6 }, { KeyAction.Cycle7, Key.F7 }, { KeyAction.Cycle8, Key.F8 },
         { KeyAction.DiscoveriesBack, Key.None },
+        // R, free in every default (the prompt's pick, 2026-12-24); an R a player already gave another action stays theirs
+        // and this one starts with no key (Load)
+        { KeyAction.ToggleAutoCast, Key.R },
     };
 
     private static readonly Dictionary<KeyAction, Key> keys = new Dictionary<KeyAction, Key>();
