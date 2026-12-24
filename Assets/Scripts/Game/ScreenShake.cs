@@ -8,6 +8,8 @@ using UnityEngine.SceneManagement;
 //   ScreenShake.Bump(pixels)               one jolt that springs back and settles in BumpSeconds (0.15 s)
 //   ScreenShake.Bump(pixels, 0)            the view jumps for a single frame only
 //   ScreenShake.Shake(pixels, seconds)     a shake that keeps going that long, easing out over its last part
+//   int shake = ScreenShake.Begin(pixels)  a shake that keeps going until ScreenShake.End(shake), then eases out
+//                                          (for something whose length isn't known when it starts, like a beam)
 //   ScreenShake.StopAll()                  ends every shake now
 // pixels is how far the view may move, in game pixels (64 to a unit), and it moves by whole game pixels. shakes at the
 // same time don't add up: the strongest one at each moment shows. it runs on real time, so the game speed doesn't change
@@ -35,10 +37,13 @@ public class ScreenShake : MonoBehaviour
     {
         public float pixels, seconds, elapsed, seed;
         public bool bump;
+        // what Begin handed out for it, 0 for the rest and once it is ended
+        public int id;
         public Vector2 direction;
     }
 
     private readonly List<Wave> waves = new List<Wave>();
+    private static int lastId;
     private Camera cam;
     // the camera as the game left it this frame, and as the shake set it, while a shake has it moved
     private bool moved;
@@ -67,6 +72,34 @@ public class ScreenShake : MonoBehaviour
         ScreenShake shaker = OnMainCamera(true);
         if (shaker == null || pixels <= 0f || seconds <= 0f) return;
         shaker.waves.Add(new Wave { pixels = pixels, seconds = seconds, seed = Random.value * 100f });
+    }
+
+    // a shake of up to that many game pixels that keeps going until End is called with what this returns; 0 when there
+    // is no camera to shake (End takes 0 and does nothing)
+    public static int Begin(float pixels)
+    {
+        ScreenShake shaker = OnMainCamera(true);
+        if (shaker == null || pixels <= 0f) return 0;
+        int id = ++lastId;
+        shaker.waves.Add(new Wave { pixels = pixels, seconds = float.PositiveInfinity, seed = Random.value * 100f, id = id });
+        return id;
+    }
+
+    // ends a shake Begin started: it eases out over the next MaxEaseOut seconds
+    public static void End(int shake)
+    {
+        if (shake == 0) return;
+        ScreenShake shaker = OnMainCamera(false);
+        if (shaker == null) return;
+        for (int i = 0; i < shaker.waves.Count; i++)
+        {
+            Wave wave = shaker.waves[i];
+            if (wave.id != shake) continue;
+            wave.seconds = wave.elapsed + MaxEaseOut;
+            wave.id = 0;
+            shaker.waves[i] = wave;
+            return;
+        }
     }
 
     public static void StopAll()
@@ -163,9 +196,9 @@ public class ScreenShake : MonoBehaviour
             }
         }
 
-        // whole game pixels
+        if (strongest <= 0f) return;
+        // whole game pixels. a frame that rounds to no move still closes in, so the view doesn't step in and out
         offset = new Vector2(Mathf.Round(offset.x), Mathf.Round(offset.y));
-        if (offset == Vector2.zero) return;
 
         restPosition = transform.position;
         restSize = cam.orthographicSize;

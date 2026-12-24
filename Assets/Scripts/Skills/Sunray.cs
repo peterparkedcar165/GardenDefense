@@ -20,6 +20,14 @@ public class Sunray : MonoBehaviour
     private float endLeadTime;
     private AudioSource activeLoop;
 
+    // the screen shakes for as long as the beam is down (Tommy, 2026-12-24: "a strength 1 shake for the sunray skill, for
+    // the duration of it"): from when it appears until its time is up or its sunflower dies, then it eases out as the
+    // beam shrinks (ScreenShake.Begin and End). two beams at once (max level) still shake 1, the strongest shows
+    [Header("Screen Shake")]
+    [Tooltip("how far the view shakes, in game pixels, for as long as the beam is down")]
+    [SerializeField] private float shakePixels = 1f;
+    private int _shake;
+
     private static readonly DamageTag[] damageTags = new DamageTag[] { DamageTag.SkillDamage, DamageTag.AoE, DamageTag.DoT };
 
 
@@ -192,8 +200,18 @@ public class Sunray : MonoBehaviour
 
             DarknessManager.RegisterLightSource(transform, 5f);
         }
+        _shake = ScreenShake.Begin(shakePixels);
         StartCoroutine(SunrayRoutine());
     }
+
+    private void EndShake()
+    {
+        ScreenShake.End(_shake);
+        _shake = 0;
+    }
+
+    // gone some other way (its scene unloading): its shake ends with it
+    private void OnDestroy() => EndShake();
 
     private IEnumerator SunrayRoutine()
     {
@@ -269,6 +287,7 @@ public class Sunray : MonoBehaviour
             SfxPlayer.StopLooping(activeLoop);
             SfxPlayer.Play(endSound, transform.position);
         }
+        EndShake();
 
         // mechanical illumination ends the instant the skill's duration is up, independent of
         // however long the visual fade-out animation below takes to finish - LightFader.FadeOut
