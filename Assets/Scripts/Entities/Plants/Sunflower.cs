@@ -473,14 +473,18 @@ public class Sunflower : Shooter
         SkillTargetingManager.instance.BeginTargeting(skillAoERadius, OnTargetConfirmed);
     }
 
-    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the best circle anywhere on the field, led to where the
-    // insects will be when the beam comes down (the channel, the extra beat, the spawn lead in) and half a second into it.
-    // 3 insects or an elite (SunflowerData.autoCastMinScore 3)
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the best circle, its insects led to where they will be when the
+    // beam comes down (the channel, the extra beat, the spawn lead in) and half a second into it, along their paths round
+    // their turns (Insect.PredictPosition), so a fast one is met where it will be. only the insects she sees count
+    // (Tommy, 2026-12-24: AutoCastAim.SeenInRange, as the acorn knight: within her attack range, in her line of sight, in
+    // the dark by her own rule); the beam itself comes down wherever they will be. 3 insects or an elite
+    // (SunflowerData.autoCastMinScore 3)
     public override AutoCastPlan PlanAutoCast()
     {
         if (sunrayPrefab == null) return default;
         float lead = channelDuration + SunraySpawnExtraDelay + (SFData?.sunraySpawnLeadTime ?? 0.1f) + 0.5f;
-        if (!AutoCastAim.BestCircle(this, transform.position, 0f, skillAoERadius, _ => lead, null, out Vector3 at, out float score))
+        if (!AutoCastAim.BestCircle(this, transform.position, 0f, skillAoERadius, _ => lead,
+                insect => AutoCastAim.SeenInRange(insect, this) ? 1f : 0f, out Vector3 at, out float score))
             return default;
         return AutoCastPlan.At(at, score, () => OnTargetConfirmed(at));
     }
