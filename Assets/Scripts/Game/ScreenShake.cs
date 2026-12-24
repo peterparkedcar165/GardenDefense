@@ -12,8 +12,9 @@ using UnityEngine.SceneManagement;
 // pixels is how far the view may move, in game pixels (64 to a unit), and it moves by whole game pixels. shakes at the
 // same time don't add up: the strongest one at each moment shows. it runs on real time, so the game speed doesn't change
 // it, and it waits while the game is paused (the view rests meanwhile). only the world shakes: the camera is moved after
-// everything else has moved it this frame and after the HUD is placed, and put back as soon as the frame is drawn, so
-// the HUD, mouse clicks and the camera's own panning (CameraFit) never see it. the view also closes in by the shake's
+// everything else has moved it this frame but before the HUD is laid out (a HUD drawn through the camera follows it and
+// stays put on screen), and put back as soon as the frame is drawn, so the HUD, mouse clicks and the camera's own
+// panning (CameraFit) never see it. the view also closes in by the shake's
 // size while it shakes (about half a percent for 3 pixels), so a view that shows the map edge to edge never shows past
 // the map. it lives on each scene's main camera, added the first time it's needed. to try it in the editor or a
 // development build: Alt+K bumps, Alt+L shakes for 2 seconds
