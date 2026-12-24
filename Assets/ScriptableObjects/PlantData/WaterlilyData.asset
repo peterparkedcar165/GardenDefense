@@ -93,8 +93,8 @@ MonoBehaviour:
   projectileHeight: 1.2
   basePassiveCooldown: 0
   basePassiveDuration: 0
-  baseSkillCooldown: 100
-  baseSkillDuration: 8
+  baseSkillCooldown: 45
+  baseSkillDuration: 4
   channelDuration: 0
   baseSkillRadius: 1
   baseSkillDamageMultiplier: 0.04
@@ -189,5 +189,5 @@ MonoBehaviour:
   path3DamageTakenPerLevel: 0.05
   bubbleDamageTakenMP: 0.05
   bubbleDurationMP: 2
-  path3SkillDurationPerLevel: 2
-  path3RadiusPerLevel: 0.1
+  path3SkillDurationPerLevel: 1
+  path3RadiusPerLevel: 0.05
