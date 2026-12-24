@@ -41,12 +41,12 @@ public class AcornKnight : Aura
     [SerializeField] private float shieldBounceHeight = 0.35f;
 
     // the screen jolts each time the thrown shield strikes an insect (Tommy, 2026-12-24: "i want screen to shake when the
-    // shield hits a target"; ScreenShake.Bump, how far in game pixels and how long it takes to settle, Claude's picks)
+    // shield hits a target"; ScreenShake.Bump: 4 game pixels, settling in 0.2 s, Tommy's numbers the same day)
     [Header("Screen Shake")]
     [Tooltip("how far the view jolts, in game pixels, each time the thrown shield strikes an insect")]
-    [SerializeField] private float shieldHitShakePixels = 3f;
+    [SerializeField] private float shieldHitShakePixels = 4f;
     [Tooltip("seconds the jolt takes to settle (0: a single frame)")]
-    [SerializeField] private float shieldHitShakeSeconds = ScreenShake.BumpSeconds;
+    [SerializeField] private float shieldHitShakeSeconds = 0.2f;
 
     // while the throw animation plays he faces where the shield is going instead of his target,
     // and starts no attack

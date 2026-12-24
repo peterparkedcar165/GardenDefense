@@ -437,6 +437,8 @@ MonoBehaviour:
   attackClipFrames: 12
   downStrikeFrame: 2
   upStrikeFrame: 6
+  shieldHitShakePixels: 4
+  shieldHitShakeSeconds: 0.2
 --- !u!58 &3849591162661420664
 CircleCollider2D:
   m_ObjectHideFlags: 0
