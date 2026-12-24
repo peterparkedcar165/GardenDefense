@@ -207,8 +207,14 @@ public class GameManager : MonoBehaviour
             GameHUD.instance?.HoldSpeedButton(speedKeyDown);
         }
 
-        // the cheat Alt+M grants 99999 sun while in a level (DebugKeys: Alt held, Tommy 2026-12-19)
-        if (IsGameActive && DebugKeys.Pressed(Key.M))
+        // the cheat M grants 99999 sun while in a level: M alone in the editor and development builds (Tommy, 2026-12-24),
+        // Alt+M in a release build as every cheat (DebugKeys, Tommy 2026-12-19), so a player never gets it from one key
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        bool sunCheat = DebugKeys.PressedAltOrNot(Key.M);
+#else
+        bool sunCheat = DebugKeys.Pressed(Key.M);
+#endif
+        if (IsGameActive && sunCheat)
         {
             SunCount += 99999;
             UpdateSun();
