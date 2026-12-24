@@ -94,7 +94,7 @@ MonoBehaviour:
   basePassiveCooldown: 25
   basePassiveDuration: 0
   baseSkillCooldown: 40
-  baseSkillDuration: 8
+  baseSkillDuration: 3
   channelDuration: 1
   baseSkillRadius: 2
   baseSkillDamageMultiplier: 0.15
