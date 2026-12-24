@@ -16,6 +16,14 @@ public class BubblePrison : MonoBehaviour
     private const float arcPeakHeight = 1.1f;
     private const float arcRiseEnd = 0.5f;
 
+    // the screen jolts when the bubble lands (Tommy, 2026-12-24: "a shake equal to the acorn's shield, for the waterlily's
+    // skill, when it lands"): ScreenShake.Bump, as far in game pixels and as long to settle as the acorn knight's shield hit
+    [Header("Screen Shake")]
+    [Tooltip("how far the view jolts, in game pixels, when the bubble lands")]
+    [SerializeField] private float landShakePixels = 4f;
+    [Tooltip("seconds the jolt takes to settle (0: a single frame)")]
+    [SerializeField] private float landShakeSeconds = 0.2f;
+
     // her skill (Tommy, 2026-12-22): the bubble grows over her head while she charges, from nothing to full size, scaled
     // (Charge, then SetGrowth as the cast goes on), and fires once it is full (Fire). it sits at her ground spot, its
     // drawn bubble lifted to her head, so its shadow grows on the ground under her and travels along the ground. gone
@@ -212,9 +220,11 @@ public class BubblePrison : MonoBehaviour
         anchor = new Vector3(0f, 0f, start.z);
         PlaceVisual();
 
-        // impact: traps what it lands on, no damage (Tommy, 2026-11-28: the impact damage is gone)
+        // impact: traps what it lands on, no damage (Tommy, 2026-11-28: the impact damage is gone), splashes and jolts the
+        // screen, whether it caught anything or not
         ImpactInsects();
         Splash();
+        ScreenShake.Bump(landShakePixels, landShakeSeconds);
 
         Destroy(gameObject);
     }
