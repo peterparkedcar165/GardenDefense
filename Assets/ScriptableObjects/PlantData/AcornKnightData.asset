@@ -23,6 +23,7 @@ MonoBehaviour:
   role: 0
   elementalType: 2
   damageType: 0
+  harmless: 0
   sunCost: 70
   placementLimit: 0
   tauntValue: 6
@@ -54,6 +55,7 @@ MonoBehaviour:
   baseDotResistance: 0
   baseHeatResistance: 0
   baseColdResistance: 0
+  heatImmune: 0
   baseRespiration: 0
   basePhysicalDamage: 0
   baseMagicDamage: 0
@@ -91,14 +93,15 @@ MonoBehaviour:
   projectileHeight: 1.2
   basePassiveCooldown: 0
   basePassiveDuration: 0.75
-  baseSkillCooldown: 100
-  baseSkillDuration: 20
+  baseSkillCooldown: 30
+  baseSkillDuration: 6
   channelDuration: 0
   baseSkillRadius: 1
   baseSkillDamageMultiplier: 0.5
-  baseSkillHealth: 300
+  baseSkillHealth: 150
   basePassiveDamage: 0
   baseSkillDamage: 0
+  autoCastMinScore: 1
   attackSound:
     clips:
     - clip: {fileID: 8300000, guid: 11bade6fc45c4bdb9a763c837e687ca2, type: 3}
@@ -128,7 +131,9 @@ MonoBehaviour:
   baseBashDamagePercent: 0.5
   path2BashDamagePercentPerLevel: 0.05
   counterStanceCooldownReduction: 0.2
-  defensiveEvasionBonus: 0.15
+  bucklerImpactRadius: 1.5
+  bucklerBounces: 5
+  bucklerBounceRange: 3
   baseRegenPercentPerSecond: 0.005
   boostedRegenPercentPerSecond: 0.02
   regenBoostDelay: 6
@@ -140,7 +145,7 @@ MonoBehaviour:
   path1AttackDamagePerLevel: 3
   path1AttackSpeedPerLevel: 0.05
   path1ArmorPerLevel: 4
-  path3SkillDurationPerLevel: 2
-  path3HealthPerLevel: 60
+  path3SkillDurationPerLevel: 1
+  path3HealthPerLevel: 20
   path3AttackSpeedBonusPerLevel: 0.05
   skillDurationMPMultiplier: 0.1
