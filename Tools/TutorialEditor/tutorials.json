@@ -229,7 +229,7 @@
      "note": ""
     },
     {
-     "text": "Click on me, that'll select me.\n\nThen, place me on any <b><color=#8B4513>Dirt Tile</color></b> on the map!",
+     "text": "Click on me (or press <b>{slot:Sunflower}</b>), that'll select me.\n\nThen, place me on any <b><color=#8B4513>Dirt Tile</color></b> on the map!",
      "wait": "PlaceSunflowerOnDirt",
      "note": "player is expected to select the sunflower and place her on any dirt tile, once done, proceed tutorial"
     },
@@ -293,7 +293,7 @@
      "note": ""
     },
     {
-     "text": "Click on me, that'll select me.\n\nThen, place me on any <b><color=#4FC3F7>Water</color></b> tile on the map!\n\nYup, I'm an <b><color=#4FC3F7>aquatic</color></b> plant so I can only be placed on <b><color=#4FC3F7>Water</color></b>.",
+     "text": "Click on me (or press <b>{slot:Waterlily}</b>), that'll select me.\n\nThen, place me on any <b><color=#4FC3F7>Water</color></b> tile on the map!\n\nYup, I'm an <b><color=#4FC3F7>aquatic</color></b> plant so I can only be placed on <b><color=#4FC3F7>Water</color></b>.",
      "wait": "PlaceWaterlilyOnWater",
      "note": "player is expected to select the waterlily and place her on any water tile, once done, proceed tutorial"
     },
@@ -343,6 +343,11 @@
      "text": "I just won't be able to hold a <color=orange><b>Guard Stance</b></color> while my buckler is on the floor, so I will be vulnerable. Just remember that...\n\n\nPlease.",
      "wait": "",
      "note": ""
+    },
+    {
+     "text": "(placeholder) See the <b>AUTO</b> button next to the <b>Sun</b> count? While it's on, we plants cast our skills by ourselves. You can still cast any skill yourself, anytime!",
+     "wait": "",
+     "note": "placeholder (2026-12-24, GD - Auto Cast Prompt): points at the Auto Cast button, left of the Sun count. Tommy writes the real line in the Tutorial Popup Editor"
     }
    ]
   },
@@ -604,8 +609,8 @@
    "speaker": false
   },
   {
-   "cls": "Cactus",
-   "name": "Cactus",
+   "cls": "Saguaro",
+   "name": "Saguaro",
    "element": "Poison",
    "color": "#800080",
    "unlock": 12,

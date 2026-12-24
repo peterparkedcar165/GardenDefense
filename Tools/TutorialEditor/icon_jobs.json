@@ -17,11 +17,11 @@
  },
  {
   "cls": "Waterlily",
-  "src": "Assets/Sprites/Plants/waterlily.png",
+  "src": "Assets/Sprites/Plants/Waterlily/waterlily_idle_12f.png",
   "x": 0,
   "y": 0,
-  "w": 1258,
-  "h": 1258
+  "w": 64,
+  "h": 64
  },
  {
   "cls": "Rhodiola",
@@ -49,19 +49,19 @@
  },
  {
   "cls": "BogIris",
-  "src": "Assets/Sprites/Plants/bogiris.png",
+  "src": "Assets/Sprites/Plants/bogiris/bogiris.png",
   "x": 0,
   "y": 0,
-  "w": 780,
-  "h": 780
+  "w": 64,
+  "h": 64
  },
  {
   "cls": "Dandelion",
-  "src": "Assets/Sprites/Plants/dandelion.png",
+  "src": "Assets/Sprites/Plants/dandelion/dandelion_idle.png",
   "x": 0,
   "y": 0,
-  "w": 800,
-  "h": 800
+  "w": 64,
+  "h": 64
  },
  {
   "cls": "Snowdrop",
@@ -81,27 +81,27 @@
  },
  {
   "cls": "AloeVera",
-  "src": "Assets/Sprites/Plants/aloevera.png",
+  "src": "Assets/Sprites/Plants/aloevera/aloe_vera.png",
   "x": 0,
   "y": 0,
-  "w": 960,
-  "h": 960
+  "w": 64,
+  "h": 64
  },
  {
-  "cls": "Cactus",
-  "src": "Assets/Sprites/Plants/cactus.png",
+  "cls": "Saguaro",
+  "src": "Assets/Sprites/Plants/saguaro/saguaro.png",
   "x": 0,
   "y": 0,
-  "w": 1024,
-  "h": 1024
+  "w": 64,
+  "h": 64
  },
  {
   "cls": "Holly",
-  "src": "Assets/Sprites/Plants/holly.png",
+  "src": "Assets/Sprites/Plants/holly/holly.png",
   "x": 0,
   "y": 0,
-  "w": 1024,
-  "h": 1024
+  "w": 64,
+  "h": 64
  },
  {
   "cls": "Zinnia",
