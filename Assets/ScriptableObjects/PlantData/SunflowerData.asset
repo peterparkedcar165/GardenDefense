@@ -14,14 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SunflowerData
   plantPrefab: {fileID: 7460911327647547872, guid: 530019c35e88f4345b4a1465a481b7ec, type: 3}
   icon: {fileID: -7978883999570900537, guid: 1e110a04f44af82408fc85aa82f0e30e, type: 3}
-  attackStyle: 0
   skillIcon: {fileID: 21300000, guid: 2022df879ae24c659d8e7a7c8c83c4ab, type: 3}
+  potLift: 0
+  attackStyle: 0
   plantName: Sunflower
   displayName: Sunflower
   voicePitchSemitones: 3
   role: 1
   elementalType: 0
   damageType: 1
+  harmless: 0
   sunCost: 100
   placementLimit: 0
   tauntValue: 3
@@ -53,6 +55,7 @@ MonoBehaviour:
   baseDotResistance: 0
   baseHeatResistance: 0
   baseColdResistance: 0
+  heatImmune: 0
   baseRespiration: 0
   basePhysicalDamage: 0
   baseMagicDamage: 0
@@ -90,11 +93,11 @@ MonoBehaviour:
   projectileHeight: 1.2
   basePassiveCooldown: 25
   basePassiveDuration: 0
-  baseSkillCooldown: 100
+  baseSkillCooldown: 40
   baseSkillDuration: 8
   channelDuration: 1
   baseSkillRadius: 2
-  baseSkillDamageMultiplier: 0.25
+  baseSkillDamageMultiplier: 0.15
   baseSkillHealth: 0
   basePassiveDamage: 0
   baseSkillDamage: 0
@@ -116,17 +119,17 @@ MonoBehaviour:
   skillSound:
     clips: []
   baseSunGenerated: 10
-  baseSunrayDPS: 75
+  baseSunrayDPS: 35
   baseCooldownReductionPerHit: 1
   path1AttackDamagePerLevel: 3
   path1AttackSpeedPerLevel: 0.03
   path2SunPerLevel: 3
   path2CooldownReductionPerLevel: 0.1
-  path3SunrayDPSPerLevel: 15
+  path3SunrayDPSPerLevel: 5
   path3SkillDurationPerLevel: 0.5
-  baseSunrayDiameter: 2
-  path3DiameterPerLevel: 0.2
-  path3VisualWidthPerLevel: 0.1
+  baseSunrayDiameter: 1.5
+  path3DiameterPerLevel: 0.1
+  path3VisualWidthPerLevel: 0.05
   sunraySpawnSound:
     clips:
     - clip: {fileID: 8300000, guid: 8c1d281c2537c854481083de9a319de7, type: 3}
