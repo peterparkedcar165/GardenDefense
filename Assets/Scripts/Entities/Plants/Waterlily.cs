@@ -343,13 +343,13 @@ public class Waterlily : Shooter
     }
 
     // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the best circle among the insects other plants can reach, so
-    // the trapped ones get hit, led to where they will be when the bubble lands (her charge to the release frame, then its
-    // flight: 4 tiles a second, a second at least, as BubblePrison flies). with no other plant there, her own reach counts.
+    // the trapped ones get hit, led to where they will be when the bubble lands (her charge, ChargeTime, then its flight:
+    // 4 tiles a second, a second at least, as BubblePrison flies). with no other plant there, her own reach counts.
     // 3 insects or an elite (WaterlilyData.autoCastMinScore 3)
     public override AutoCastPlan PlanAutoCast()
     {
         if (bubbleTrapPrefab == null) return default;
-        float release = Mathf.Max(0, WLData?.skillReleaseFrame ?? 17) * FrameTime;
+        float release = ChargeTime;
         Vector3 from = transform.position;
         System.Func<Insect, float> lead = insect => release + Mathf.Max(Vector2.Distance(from, insect.transform.position) / 4f, 1f);
         bool others = HasOtherPlant();
@@ -377,24 +377,38 @@ public class Waterlily : Shooter
         return false;
     }
 
-    // her skill (Tommy, 2026-12-11, gd_waterlily_pack): her cast clip plays and she channels until its release frame (no
-    // attacks), a freeze holding the cast where it is. since 2026-12-22 (Tommy) the Bubble Prison itself grows over her
-    // head while she charges, from nothing to full size, and fires at the aimed spot once it is full, on that frame
+    // her skill (Tommy, 2026-12-11, gd_waterlily_pack): her cast clip plays and she channels (no attacks), a freeze
+    // holding the cast where it is. since 2026-12-22 (Tommy) the Bubble Prison itself grows over her head while she
+    // charges, from nothing to full size, and fires at the aimed spot once it is full. since 2026-12-24 (Tommy) the charge
+    // lasts her data's Channel Duration (ChargeTime, 1 s), the clip sped or slowed so its release frame shows right then
     private void OnTargetConfirmed(Vector3 position)
     {
         if (bubbleTrapPrefab == null) return;
         skillCooldownTimer = skillCooldown;
         float clipLength = Mathf.Max(1, WLData?.skillClipFrames ?? 22) * FrameTime;
-        PlayBodyAnimation(BodySkillTrigger, clipLength, clipLength, interrupt: true);
+        float release = ChargeTime;
+        float releaseAtOwnSpeed = Mathf.Max(0, WLData?.skillReleaseFrame ?? 17) * FrameTime;
+        float playLength = releaseAtOwnSpeed > 0f ? clipLength * release / releaseAtOwnSpeed : clipLength;
+        PlayBodyAnimation(BodySkillTrigger, clipLength, playLength, interrupt: true);
         // and straight into the cast state, so it starts this frame whatever state she is in (Tommy, 2026-12-11: the cast
         // didn't show); the trigger's own Any State transition then has nothing left to do
         if (bodyAnimator != null && bodyAnimator.isInitialized && bodyAnimator.HasState(0, SkillStateHash))
             bodyAnimator.Play(SkillStateHash, 0, 0f);
         else
             Debug.LogWarning($"[Waterlily] no Skill state to play: animator {(bodyAnimator != null ? "set" : "missing")}, controller {(bodyAnimator != null && bodyAnimator.runtimeAnimatorController != null ? bodyAnimator.runtimeAnimatorController.name : "none")}", this);
-        float release = Mathf.Max(0, WLData?.skillReleaseFrame ?? 17) * FrameTime;
         ApplyEffect(new ChannelingEffect(this, release + 0.2f, 1, this));
         StartCoroutine(ChargePrison(position, release));
+    }
+
+    // how long she charges the bubble before it fires: her data's Channel Duration (Tommy, 2026-12-24), or with none set
+    // the cast clip's release frame at its own speed (17 frames, 1.7 s)
+    private float ChargeTime
+    {
+        get
+        {
+            float channel = data != null ? data.channelDuration : 0f;
+            return channel > 0f ? channel : Mathf.Max(0, WLData?.skillReleaseFrame ?? 17) * FrameTime;
+        }
     }
 
     // the bubble at her ground spot, drawn over her head (skillBubblePixel), growing with the time she has charged (only
