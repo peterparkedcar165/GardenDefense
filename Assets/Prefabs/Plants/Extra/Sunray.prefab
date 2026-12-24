@@ -4882,6 +4882,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1c38d086912801e45b3640f19ab44304, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sunray
+  shakePixels: 0.5
 --- !u!1 &5574478284886899954
 GameObject:
   m_ObjectHideFlags: 0

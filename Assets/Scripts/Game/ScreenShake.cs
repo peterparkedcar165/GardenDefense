@@ -4,22 +4,23 @@ using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 
 // screen shake (Tommy, 2026-12-24: "make it so that a method call shakes the screen. can be a one-tick thing, or a
-// longtime shake"). nothing calls it yet; call it from anywhere:
+// longtime shake"). call it from anywhere (the acorn knight's shield hits and the sunflower's sunray do):
 //   ScreenShake.Bump(pixels)               one jolt that springs back and settles in BumpSeconds (0.15 s)
 //   ScreenShake.Bump(pixels, 0)            the view jumps for a single frame only
 //   ScreenShake.Shake(pixels, seconds)     a shake that keeps going that long, easing out over its last part
 //   int shake = ScreenShake.Begin(pixels)  a shake that keeps going until ScreenShake.End(shake), then eases out
 //                                          (for something whose length isn't known when it starts, like a beam)
 //   ScreenShake.StopAll()                  ends every shake now
-// pixels is how far the view may move, in game pixels (64 to a unit), and it moves by whole game pixels. shakes at the
-// same time don't add up: the strongest one at each moment shows. it runs on real time, so the game speed doesn't change
-// it, and it waits while the game is paused (the view rests meanwhile). only the world shakes: the camera is moved after
-// everything else has moved it this frame but before the HUD is laid out (a HUD drawn through the camera follows it and
-// stays put on screen), and put back as soon as the frame is drawn, so the HUD, mouse clicks and the camera's own
-// panning (CameraFit) never see it. the view also closes in by the shake's
-// size while it shakes (about half a percent for 3 pixels), so a view that shows the map edge to edge never shows past
-// the map. it lives on each scene's main camera, added the first time it's needed. to try it in the editor or a
-// development build: Alt+K bumps, Alt+L shakes for 2 seconds
+// pixels is how far the view may move, in game pixels (64 to a unit), and it moves by whole game pixels, so the art
+// stays crisp. a shake set under 1 pixel still moves a whole pixel, only less of the time (0.5 about half as often as 1;
+// Tommy halved the sunray's 1 to 0.5, 2026-12-24). shakes at the same time don't add up: the strongest one at each
+// moment shows. it runs on real time, so the game speed doesn't change it, and it waits while the game is paused (the
+// view rests meanwhile). only the world shakes: the camera is moved after everything else has moved it this frame but
+// before the HUD is laid out (a HUD drawn through the camera follows it and stays put on screen), and put back as soon
+// as the frame is drawn, so the HUD, mouse clicks and the camera's own panning (CameraFit) never see it. the view also
+// closes in by the shake's size while it shakes (about half a percent for 3 pixels), so a view that shows the map edge
+// to edge never shows past the map. it lives on each scene's main camera, added the first time it's needed. to try it
+// in the editor or a development build: Alt+K bumps, Alt+L shakes for 2 seconds
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(10000)]
 public class ScreenShake : MonoBehaviour
@@ -150,8 +151,9 @@ public class ScreenShake : MonoBehaviour
 #endif
         if (waves.Count == 0 || cam == null || Time.timeScale <= 0f) return;
 
-        Vector2 offset = Vector2.zero;
-        float strongest = 0f;
+        // the strongest wave this frame: its size now, what it was set to, and its way (each axis between minus 1 and 1)
+        float strongest = 0f, strongestSet = 0f;
+        Vector2 way = Vector2.zero;
         float dt = Time.unscaledDeltaTime;
         for (int i = waves.Count - 1; i >= 0; i--)
         {
@@ -164,14 +166,14 @@ public class ScreenShake : MonoBehaviour
             }
 
             float size;
-            Vector2 at;
+            Vector2 unit;
             if (wave.bump)
             {
                 float done = oneFrame ? 0f : wave.elapsed / wave.seconds;
                 float left = 1f - done;
                 size = wave.pixels * left * left;
                 // out, back past the middle, and in again as it settles
-                at = wave.direction * (size * Mathf.Cos(done * 3f * Mathf.PI));
+                unit = wave.direction * Mathf.Cos(done * 3f * Mathf.PI);
             }
             else
             {
@@ -180,12 +182,13 @@ public class ScreenShake : MonoBehaviour
                 float x = Mathf.PerlinNoise(wave.seed, wave.elapsed * ShakeSpeed) * 2f - 1f;
                 float y = Mathf.PerlinNoise(wave.seed + 31.7f, wave.elapsed * ShakeSpeed) * 2f - 1f;
                 // perlin noise stays near its middle, so it is stretched to reach the full size now and then
-                at = new Vector2(Mathf.Clamp(x * 1.6f, -1f, 1f), Mathf.Clamp(y * 1.6f, -1f, 1f)) * size;
+                unit = new Vector2(Mathf.Clamp(x * 1.6f, -1f, 1f), Mathf.Clamp(y * 1.6f, -1f, 1f));
             }
             if (size > strongest)
             {
                 strongest = size;
-                offset = at;
+                strongestSet = wave.pixels;
+                way = unit;
             }
 
             if (oneFrame) waves.RemoveAt(i);
@@ -197,8 +200,11 @@ public class ScreenShake : MonoBehaviour
         }
 
         if (strongest <= 0f) return;
-        // whole game pixels. a frame that rounds to no move still closes in, so the view doesn't step in and out
-        offset = new Vector2(Mathf.Round(offset.x), Mathf.Round(offset.y));
+        // whole game pixels. one set under a pixel moves a whole one only where its way reaches past 1 minus half its size
+        // (PastEdge). a frame that comes to no move still closes in, so the view doesn't step in and out
+        Vector2 offset = strongestSet >= 1f
+            ? new Vector2(Mathf.Round(way.x * strongest), Mathf.Round(way.y * strongest))
+            : new Vector2(PastEdge(way.x, strongest), PastEdge(way.y, strongest));
 
         restPosition = transform.position;
         restSize = cam.orthographicSize;
@@ -209,6 +215,10 @@ public class ScreenShake : MonoBehaviour
         shakenSize = cam.orthographicSize;
         moved = true;
     }
+
+    // a whole pixel to v's side when v reaches past 1 minus half the size, none otherwise: at size 1 the same as rounding,
+    // smaller sizes move less often, and size 0 never
+    private static float PastEdge(float v, float size) => Mathf.Abs(v) > 1f - size * 0.5f ? Mathf.Sign(v) : 0f;
 
     private void OnCameraDrawn(ScriptableRenderContext context, Camera drawn)
     {

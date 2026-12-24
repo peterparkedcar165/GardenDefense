@@ -21,11 +21,12 @@ public class Sunray : MonoBehaviour
     private AudioSource activeLoop;
 
     // the screen shakes for as long as the beam is down (Tommy, 2026-12-24: "a strength 1 shake for the sunray skill, for
-    // the duration of it"): from when it appears until its time is up or its sunflower dies, then it eases out as the
-    // beam shrinks (ScreenShake.Begin and End). two beams at once (max level) still shake 1, the strongest shows
+    // the duration of it", then "reduce the strength of the sunflower shake to half": 0.5, a whole pixel about half as
+    // often as 1, see ScreenShake): from when it appears until its time is up or its sunflower dies, then it eases out as
+    // the beam shrinks (ScreenShake.Begin and End). two beams at once (max level) shake no harder, the strongest shows
     [Header("Screen Shake")]
-    [Tooltip("how far the view shakes, in game pixels, for as long as the beam is down")]
-    [SerializeField] private float shakePixels = 1f;
+    [Tooltip("how hard the view shakes, in game pixels, for as long as the beam is down (under 1: a pixel, less often)")]
+    [SerializeField] private float shakePixels = 0.5f;
     private int _shake;
 
     private static readonly DamageTag[] damageTags = new DamageTag[] { DamageTag.SkillDamage, DamageTag.AoE, DamageTag.DoT };
