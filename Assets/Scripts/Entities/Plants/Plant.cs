@@ -2545,6 +2545,11 @@ public abstract class Plant : Entity, IAttackable
         return IsWithinAttackRange(insect, dist) && IsValidNightTarget(insect, dist) && IsValidFlightTarget(insect);
     }
 
+    // within its attack range as its targeting measures it (the insect's Visibility counted), and nothing else: its sight,
+    // the dark and flyers are asked apart (AutoCastAim.SeenInRange)
+    public bool InAttackRange(Insect insect) =>
+        IsWithinAttackRange(insect, insect.SeenDistance(Vector3.Distance(transform.position, insect.transform.position)));
+
     // ---------- line of sight (Tommy, 2026-11-27) ----------
     // a plant that needs a clear line (straight and homing shooters, Stargazer, Kelp, Rhodiola: NeedsLineOfSight)
     // can't target an insect or an ally it can't see. flat, no heights (Tommy, 2026-11-28): from low ground the

@@ -348,6 +348,11 @@ public class AcornKnightShield : Minion
         }
     }
 
+    // every quarter second, every ground insect within its radius is taunted onto it for half a second. it takes an insect
+    // off the plant it is after (Tommy, 2026-12-24: an insect targeting a plant when the buckler comes down nearby turns
+    // on the buckler): a plant's own taunt gives way to this stronger one, and the hold a plant that keeps its attackers
+    // puts on them (Retained, PlantData.retainsAggro: the knight himself, saguaro, bog iris) is dropped once this taunt is
+    // on. an insect another buckler taunts, or a friendly is fighting (EngagedEffect), stays theirs
     private void UpdateTaunt()
     {
         tauntedInsects.RemoveWhere(i => i == null || i.gameObject == null);
@@ -359,14 +364,26 @@ public class AcornKnightShield : Minion
         {
             if (insect == null || !insect.IsAlive) continue;
             if (insect.isFlying) continue;
-            TauntEffect existing = insect.GetEffect<TauntEffect>();
-            if (existing != null && existing.taunter != (IAttackable)this) continue;
-            if (Vector3.Distance(transform.position, insect.transform.position) <= radius)
-            {
-                insect.ApplyEffect(new TauntEffect(insect, 0.5f, 1, owner, this) { tauntStrength = 3 });
-                tauntedInsects.Add(insect);
-            }
+            if (Vector3.Distance(transform.position, insect.transform.position) > radius) continue;
+            if (HeldByOther(insect)) continue;
+            TauntEffect taunt = new TauntEffect(insect, 0.5f, 1, owner, this) { tauntStrength = 3 };
+            insect.ApplyEffect(taunt);
+            // refused (a buckler still up in its landing bounce counts as high ground to a grounded insect): its plant keeps it
+            if (!insect.activeEffects.Contains(taunt)) continue;
+            insect.RemoveEffect<IronbarkAggroEffect>();
+            tauntedInsects.Add(insect);
         }
+    }
+
+    // taunted by something that isn't a plant and isn't this buckler: another buckler, or a friendly fighting it
+    private bool HeldByOther(Insect insect)
+    {
+        foreach (StatusEffect effect in insect.activeEffects)
+        {
+            if (effect is not TauntEffect held || ReferenceEquals(held.taunter, this)) continue;
+            if ((held.taunter as Object) != null && held.taunter is not Plant) return true;
+        }
+        return false;
     }
 
     public override void Kill()

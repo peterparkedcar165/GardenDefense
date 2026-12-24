@@ -602,9 +602,11 @@ public class AcornKnight : Aura
         SkillTargetingManager.instance.BeginTargeting(SkillThrowRange, OnTargetConfirmed, transform.position, SkillThrowRange, asLine: true, lineWidth: GetProjectileLineWidth(), lineStopsAtObstaclesFor: this);
     }
 
-    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the insect attacking a plant, else the strongest insect within
-    // his throw, the throw led to where it will be when the buckler gets there (its release frame, then its flight). a
-    // throw the first obstacle would stop short of it isn't made. its score is that insect's
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the insect attacking a plant, else the strongest, among the
+    // insects he sees within his attack range (Tommy, 2026-12-24: AutoCastAim.SeenInRange, so in his line of sight and lit
+    // in the dark; his manual throw still reaches SkillThrowRange). the throw is led to where it will be when the buckler
+    // gets there (its release frame, then its flight), and a throw the first obstacle would stop short of it isn't made.
+    // its score is that insect's
     public override AutoCastPlan PlanAutoCast()
     {
         if (_shieldOut || shieldProjectilePrefab == null) return default;
@@ -615,9 +617,8 @@ public class AcornKnight : Aura
         bool found = false, bestAttacking = false;
         foreach (Insect insect in Insect.allInsects)
         {
-            if (!AutoCastAim.Hittable(insect, this)) continue;
+            if (!AutoCastAim.SeenInRange(insect, this)) continue;
             float distance = Vector2.Distance(from, insect.transform.position);
-            if (distance > SkillThrowRange) continue;
             Vector3 at = insect.PredictPosition(release + distance / Mathf.Max(0.1f, ShieldThrowSpeed));
             if (Vector2.Distance(from, at) > SkillThrowRange || LineOfSight.Blocked(from, at, OnHighground, out _)) continue;
             bool attacking = insect.target is Plant;
