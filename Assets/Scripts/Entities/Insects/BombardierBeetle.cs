@@ -14,7 +14,9 @@ public class BombardierBeetle : Insect, IShooterInsect
     private float chargeTimer;
     private bool isPostFireDelay;
     private float postFireTimer;
-    private Plant lockedTarget;
+    private Entity lockedTarget;
+    // a taunt held it in place last frame, so it walks on once the taunt ends between shots
+    private bool heldByTaunt;
     private Vector3 lockedPosition;
 
     protected override void Awake()
@@ -36,16 +38,20 @@ public class BombardierBeetle : Insect, IShooterInsect
 
     private void TickAttack()
     {
-        // while an active Taunt's taunter is a living Plant, it takes absolute priority over the
-        // normal backline scan and forces the beetle to root in place, per IShooterInsect's
+        // while an active Taunt's taunter is a living plant or an acorn knight's buckler (Tommy, 2026-12-24), it takes
+        // absolute priority over the normal backline scan and forces the beetle to root in place, per IShooterInsect's
         // contract: forced to engage the taunter via its own shoot mechanism, never melee
-        Plant tauntTarget = GetTauntPlantTarget();
+        Entity tauntTarget = GetTauntTarget();
         bool isTaunted = tauntTarget != null;
 
         // taunted: stand completely still for as long as the taunt holds, not just during the
-        // charge/post-fire windows like the normal cycle allows
+        // charge/post-fire windows like the normal cycle allows. a taunt that ends while it waits
+        // between shots lets it walk on, as the end of its post fire delay would
         if (isTaunted && carriedBy == null)
             attackMovementPaused = true;
+        else if (heldByTaunt && carriedBy == null && !isCharging && !isPostFireDelay)
+            attackMovementPaused = false;
+        heldByTaunt = isTaunted;
 
         // stays rooted for a beat after firing before it starts walking again, then the attack
         // speed cooldown below plays out while it's free to move, until it's ready to stop again
@@ -77,7 +83,7 @@ public class BombardierBeetle : Insect, IShooterInsect
 
         // a taunt bypasses the backline scan (and its attackRange gate) entirely - being forced
         // to engage something specific shouldn't depend on it happening to be in scan range
-        Plant candidate = isTaunted ? tauntTarget : FindBacklineTarget();
+        Entity candidate = isTaunted ? tauntTarget : FindBacklineTarget();
         if (candidate == null) return; // stays "ready" and keeps rescanning every frame until one appears
 
         fireCooldownTimer = 0f;
@@ -146,7 +152,7 @@ public class BombardierBeetle : Insect, IShooterInsect
         postFireTimer = BData != null ? BData.postFireDelay : 0.35f;
     }
 
-    private void SpawnProjectile(Vector3 impactPosition, Plant primaryTarget)
+    private void SpawnProjectile(Vector3 impactPosition, Entity primaryTarget)
     {
         GameObject prefab = BData != null ? BData.projectilePrefab : null;
         if (prefab == null) return;

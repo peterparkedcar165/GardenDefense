@@ -7,7 +7,8 @@ using System.Collections.Generic;
 // at fire time, then resolves damage there regardless of whether the primary target is still
 // alive - this is the "shoots at the locked position/empty space" behavior from BombardierBeetle.
 // the dandelion's intercept can catch it in the air and lob it back at the beetle, splash and
-// Scorch and all (ReturnedShot)
+// Scorch and all (ReturnedShot). its primary target is a plant, or the acorn knight's buckler when that
+// is taunting the beetle (Tommy, 2026-12-24); the splash hits the plants around it either way
 public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
 {
     private static readonly DamageTag[] SingleTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget };
@@ -17,7 +18,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
     [SerializeField] private float arcPeakHeight = 1.5f;
 
     private Vector3 startPos, targetPos;
-    private Plant primaryTarget;
+    private Entity primaryTarget;
     private float primaryDamage, splashDamage, splashRadius, scorchChance, scorchDuration, scorchDPS, scorchHealthPercent, travelDuration;
     private DamageType damageType;
     private ElementalType elementalType;
@@ -35,7 +36,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
     // reused copy of the insect list for the returned burst, so a kill mid loop is safe
     private readonly List<Insect> insectSnapshot = new List<Insect>();
 
-    public void Initialize(Vector3 start, Vector3 target, Plant primaryTarget,
+    public void Initialize(Vector3 start, Vector3 target, Entity primaryTarget,
         float primaryDamage, float splashDamage, float splashRadius,
         float scorchChance, float scorchDuration, float scorchDPS, float scorchHealthPercent,
         DamageType damageType, ElementalType elementalType, Entity source, float projectileSpeed)
@@ -106,7 +107,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
 
     private void Impact()
     {
-        if (primaryTarget != null && primaryTarget.IsAlive)
+        if (Entity.IsLiving(primaryTarget))
             DealDamage(primaryTarget, primaryDamage, DamageTag.SingleTarget);
 
         foreach (Plant plant in new List<Plant>(Plant.allPlants))
@@ -117,16 +118,16 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
         }
     }
 
-    private void DealDamage(Plant plant, float damage, DamageTag rangeTag)
+    private void DealDamage(Entity hit, float damage, DamageTag rangeTag)
     {
         // the two tag sets are made once and shared (nothing writes into them)
         DamageTag[] tags = rangeTag == DamageTag.SingleTarget ? SingleTags
                          : rangeTag == DamageTag.AoE ? SplashTags
                          : new DamageTag[] { DamageTag.Attack, DamageTag.Projectile, rangeTag };
-        plant.Damage(damage, damageType, elementalType, source, false, tags);
+        hit.Damage(damage, damageType, elementalType, source, false, tags);
 
-        if (plant.IsAlive && Random.value < scorchChance)
-            plant.ApplyEffect(new ScorchEffect(plant, scorchDuration, 1, source, scorchDPS, scorchHealthPercent));
+        if (Entity.IsLiving(hit) && Random.value < scorchChance)
+            hit.ApplyEffect(new ScorchEffect(hit, scorchDuration, 1, source, scorchDPS, scorchHealthPercent));
     }
 
     // caught: it hangs while he aims it, then arcs back at the beetle (or his own target if the beetle died meanwhile:

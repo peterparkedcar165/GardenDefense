@@ -5,7 +5,8 @@ using UnityEngine;
 // root slides along the ground from the ant to the plant, the blob going from the abdomen's height to the plant's middle
 // above its shadow. on arrival, if the plant is still alive: the ant's damage (Poison Magic) and Corrosion (a share of its
 // armor cut at once on the first spray only, then a flat cut every second; CorrosionEffect). the dandelion's intercept can
-// catch it on the way and send it back at the ant, Corrosion and all (ReturnedShot)
+// catch it on the way and send it back at the ant, Corrosion and all (ReturnedShot). what it flies at is a plant, or the acorn
+// knight's buckler when that is taunting the ant (Tommy, 2026-12-24), hit the same way
 public class WoodAntProjectile : MonoBehaviour, IInterceptable
 {
     private static readonly DamageTag[] Tags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget };
@@ -16,7 +17,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
 
     private Vector3 start, end;
     private float launchHeight, travelTime, elapsed;
-    private Plant target;
+    private Entity target;
     private float damage, corrosionDuration, corrosionInitialShare, corrosionPerSecond;
     private DamageType damageType;
     private ElementalType elementalType;
@@ -37,7 +38,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         return drawn != null ? drawn.sprite : null;
     }
 
-    public void Initialize(Vector3 from, float fromHeight, Plant at, float damage, DamageType damageType, ElementalType elementalType,
+    public void Initialize(Vector3 from, float fromHeight, Entity at, float damage, DamageType damageType, ElementalType elementalType,
         Entity source, float speed, float corrosionDuration, float corrosionInitialShare, float corrosionPerSecond)
     {
         start = new Vector3(from.x, from.y, 0f);
@@ -107,9 +108,9 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
 
     private void Hit()
     {
-        if (target == null || !target.IsAlive) return;
+        if (!Entity.IsLiving(target)) return;
         target.Damage(damage, damageType, elementalType, source, false, Tags);
-        if (target != null && target.IsAlive && corrosionDuration > 0f)
+        if (Entity.IsLiving(target) && corrosionDuration > 0f)
             target.ApplyEffect(new CorrosionEffect(target, corrosionDuration, 1, source, corrosionInitialShare, corrosionPerSecond, false));
     }
 

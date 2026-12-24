@@ -5,8 +5,8 @@ using UnityEngine;
 // then sprays it at the plant: Poison Magic damage and Corrosion (WoodAntProjectile). it stays rooted a beat, then walks on,
 // or channels again once its attack speed allows if a plant is still in range. a stun, freeze, knock up or any other hard
 // crowd control while it channels cuts the spray off (proposal). like the Bombardier Beetle it never melees
-// (IShooterInsect): a taunt pulls its spray, an Oblivious one ignores plants. being Magic, its hits never put the Acorn
-// Knight in Guard Stance
+// (IShooterInsect): a taunt pulls its spray (a plant's, or an acorn knight's buckler's, Tommy 2026-12-24), an Oblivious one
+// ignores plants. being Magic, its hits never put the Acorn Knight in Guard Stance
 public class WoodAnt : Ant, IShooterInsect
 {
     private WoodAntData WData => data as WoodAntData;
@@ -15,7 +15,9 @@ public class WoodAnt : Ant, IShooterInsect
     private bool channeling;
     private float channelTimer;
     private float postFireTimer;
-    private Plant lockedTarget;
+    private Entity lockedTarget;
+    // a taunt held it in place last frame, so it walks on once the taunt ends between sprays
+    private bool heldByTaunt;
     // the acid blob on its abdomen while it channels, the spray's own sprite
     private Transform charge;
 
@@ -49,10 +51,13 @@ public class WoodAnt : Ant, IShooterInsect
             if (channeling) StopChannel();
             return;
         }
-        // a taunt's plant goes before any other, and holds it in place for as long as it lasts (IShooterInsect)
-        Plant tauntTarget = GetTauntPlantTarget();
+        // a taunt's plant or buckler goes before any other, and holds it in place for as long as it lasts (IShooterInsect).
+        // a taunt that ends while it waits between sprays lets it walk on, as its spray's end would
+        Entity tauntTarget = GetTauntTarget();
         bool taunted = tauntTarget != null;
         if (taunted && carriedBy == null) attackMovementPaused = true;
+        else if (heldByTaunt && carriedBy == null && !channeling && postFireTimer <= 0f) attackMovementPaused = false;
+        heldByTaunt = taunted;
 
         if (postFireTimer > 0f)
         {
@@ -81,7 +86,7 @@ public class WoodAnt : Ant, IShooterInsect
         cooldownTimer += Time.deltaTime;
         if (cooldownTimer < 1f / attackSpeed) return;
 
-        Plant candidate = taunted ? tauntTarget : HasEffect<ObliviousEffect>() ? null : NearestPlantInRange();
+        Entity candidate = taunted ? tauntTarget : HasEffect<ObliviousEffect>() ? null : NearestPlantInRange();
         if (candidate == null) return;   // stays ready and looks again every frame
 
         cooldownTimer = 0f;
@@ -108,11 +113,12 @@ public class WoodAnt : Ant, IShooterInsect
         return best;
     }
 
-    // the spray leaves the abdomen at the plant it locked on, or the nearest one still in range if that one died meanwhile
+    // the spray leaves the abdomen at the plant or buckler it locked on, or the nearest plant still in range if that one is
+    // gone meanwhile
     private void Fire()
     {
         channeling = false;
-        Plant target = lockedTarget != null && lockedTarget.IsAlive ? lockedTarget : NearestPlantInRange();
+        Entity target = Entity.IsLiving(lockedTarget) ? lockedTarget : NearestPlantInRange();
         lockedTarget = null;
         float launchHeight = charge != null ? charge.position.y - transform.position.y : 0.3f;
         Vector3 launch = charge != null ? new Vector3(charge.position.x, transform.position.y, 0f) : transform.position;
@@ -121,7 +127,7 @@ public class WoodAnt : Ant, IShooterInsect
         postFireTimer = WData != null ? WData.postFireDelay : 0.35f;
     }
 
-    private void Spray(Vector3 launch, float launchHeight, Plant target)
+    private void Spray(Vector3 launch, float launchHeight, Entity target)
     {
         GameObject prefab = WData != null ? WData.projectilePrefab : null;
         if (prefab == null) return;

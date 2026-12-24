@@ -603,10 +603,10 @@ public class AcornKnight : Aura
     }
 
     // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the insect attacking a plant, else the strongest, among the
-    // insects he sees within his attack range (Tommy, 2026-12-24: AutoCastAim.SeenInRange, so in his line of sight and lit
-    // in the dark; his manual throw still reaches SkillThrowRange). the throw is led to where it will be when the buckler
-    // gets there (its release frame, then its flight), and a throw the first obstacle would stop short of it isn't made.
-    // its score is that insect's
+    // insects he sees within his attack range (Tommy, 2026-12-24: AutoCastAim.SeenInRange, so in his line of sight, and in
+    // the dark by his sword's rule, no light needed; his manual throw still reaches SkillThrowRange). the throw is led to
+    // where it will be when the buckler gets there (its release frame, then its flight), and a throw the first obstacle
+    // would stop short of it isn't made. its score is that insect's
     public override AutoCastPlan PlanAutoCast()
     {
         if (_shieldOut || shieldProjectilePrefab == null) return default;

@@ -59,16 +59,12 @@ public static class AutoCastAim
 
     // an insect the plant sees within its own attack range (Tommy, 2026-12-24: first for the acorn knight's auto cast, kept
     // for other plants): one a skill can hit (Hittable), within the plant's attack range as its targeting measures it (the
-    // insect's Visibility counted), lit while the level is dark (asked of every plant, even a melee one whose attacks need
-    // no light), and in the plant's line of sight the way its attacks need one (Shooter and Melee plants: an obstacle or a
-    // cliff in between hides it; a flyer only when the low part of the line is blocked, Plant.InSight)
-    public static bool SeenInRange(Insect insect, Plant plant, bool hitsFlying = true)
-    {
-        if (plant == null || !Hittable(insect, plant, hitsFlying) || !plant.InAttackRange(insect)) return false;
-        DarknessManager dark = DarknessManager.instance;
-        if (dark != null && dark.isDark && !dark.IsIlluminated(insect.transform.position)) return false;
-        return plant.InSight(insect);
-    }
+    // insect's Visibility counted), seen in the dark the way the plant's attacks see (Tommy, 2026-12-24: the knight's auto
+    // throw follows his sword's night rule, so a melee plant needs no light) and in its line of sight the way its attacks
+    // need one (Shooter and Melee plants: an obstacle or a cliff in between hides it; a flyer only when the low part of the
+    // line is blocked). Plant.SeesInRange holds the range, night and sight part
+    public static bool SeenInRange(Insect insect, Plant plant, bool hitsFlying = true) =>
+        plant != null && Hittable(insect, plant, hitsFlying) && plant.SeesInRange(insect);
 
     // how much of its path it has walked, 0 to 1, from its waypoints (their own offsets aside)
     private static readonly Dictionary<Transform[], float> pathLengths = new Dictionary<Transform[], float>();

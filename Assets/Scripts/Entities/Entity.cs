@@ -383,6 +383,10 @@ public abstract class Entity : MonoBehaviour
     public float SeenDistance(float realDistance) =>
         visibility > 0f ? realDistance / visibility : float.PositiveInfinity;
 
+    // a plant or an insect still there and alive: Plant and Insect each have their own IsAlive, Entity has none (an
+    // insect's shot whose target is a plant or the acorn knight's buckler asks this)
+    public static bool IsLiving(Entity entity) => entity != null && entity is IAttackable attackable && attackable.IsAlive;
+
     public virtual void UpdateStats()
     {
         maxHealth = (baseMaxHealth + maxHealthAdder + (baseMaxHealth * maxHealthMultiplier)) * maxHealthTotalMultiplier;

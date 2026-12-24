@@ -280,7 +280,7 @@ public abstract class Insect : Entity, IAttackable
             // custom ranged attack cycle instead (see IShooterInsect). an insect with its own
             // bespoke targeting (Moth, Wasp, Harvestman, etc.) overrides `target` itself, which
             // takes precedence over this base getter entirely, so this only affects shooters that
-            // don't need anything fancier than "never melee, consult GetTauntPlantTarget() myself"
+            // don't need anything fancier than "never melee, consult GetTauntTarget() myself"
             if (this is IShooterInsect) return null;
 
             // friendlies (minions, hypnotized) fight enemy insects and ignore taunts (which aim at plants)
@@ -2018,11 +2018,17 @@ public abstract class Insect : Entity, IAttackable
     protected string CryotoleranceLine() =>
         "\n\n<b>Cryotolerance:</b> Immune to Freeze effect.";
 
-    // shared utility for any IShooterInsect's own attack cycle: since its `target` always returns
-    // null (see above), it must consult this itself to still respect Taunt - forced to engage the
-    // taunter (via its own shoot mechanism, never melee) instead of its normal target-scan
-    protected Plant GetTauntPlantTarget() =>
-        GetEffect<TauntEffect>()?.taunter is Plant p && p != null && p.IsAlive ? p : null;
+    // for an IShooterInsect's own attack cycle: its `target` is always null (see above), so it asks this to still respect a
+    // taunt, shooting the taunter with its own shot (never melee) in place of its usual pick for as long as the taunt holds.
+    // the taunter is a living plant, or an acorn knight's buckler (Tommy, 2026-12-24: a ranged insect the buckler's taunt
+    // reaches shoots the buckler, and so does every ranged insect made from now on). a friendly fighting it is neither
+    protected Entity GetTauntTarget()
+    {
+        IAttackable taunter = GetEffect<TauntEffect>()?.taunter;
+        if (taunter is Plant plant) return plant != null && plant.IsAlive ? plant : null;
+        if (taunter is AcornKnightShield buckler) return buckler != null && buckler.IsAlive ? buckler : null;
+        return null;
+    }
 
     // checks the TAUNTER's own location, not the effect's source - e.g. Acorn Sprout (source) can
     // sit on highground while the Acorn Bomb it spawned (taunter) is down on lowground right next
