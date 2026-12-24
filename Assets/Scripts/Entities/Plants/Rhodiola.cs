@@ -769,6 +769,14 @@ public class Rhodiola : Shooter
 
     // ---------- skill: revival (unchanged) ----------
 
+    // the screen jolts when her skill brings a plant back (Tommy, 2026-12-24: "equal to the acorn knight's but 1 strength
+    // lower"): ScreenShake.Bump once a cast, 3 game pixels settling in 0.2 s (the shield hit's 4 and 0.2)
+    [Header("Screen Shake")]
+    [Tooltip("how far the view jolts, in game pixels, when her skill brings a plant back")]
+    [SerializeField] private float reviveShakePixels = 3f;
+    [Tooltip("seconds the jolt takes to settle (0: a single frame)")]
+    [SerializeField] private float reviveShakeSeconds = 0.2f;
+
     public override void OnPath1Upgrade(int level)
     {
         // attack damage and attack range (back as her old path had it, Tommy 2026-11-27: no attack speed); its third
@@ -818,6 +826,7 @@ public class Rhodiola : Shooter
         // not again for the plants Verdant Resurgence brings back with it, nine at once would only be louder)
         RhodiolaReviveBeam.Play(tile.transform.position, Glint);
         if (RData != null) SfxPlayer.Play(RData.reviveSound, tile.transform.position);
+        ScreenShake.Bump(reviveShakePixels, reviveShakeSeconds);
         HealRevived(revived);
 
         if (SkillTreeManager.HasUnlock(this, RevivalAoeUnlock))
