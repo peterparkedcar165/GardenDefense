@@ -54,6 +54,8 @@ public class Minion : Insect
     protected void SetRangeCircle(float radius)
     {
         if (rangeCircle == null) return;
+        // drawn per pixel, crisp at any size (Tommy, 2026-12-24), as the plants' circles
+        RangeCircleLook.UseDisc(rangeCircle.GetComponentInChildren<SpriteRenderer>(true));
         rangeCircle.localScale = new Vector3(radius * 2f, radius * 2f, 1f);
         rangeCircle.gameObject.SetActive(false);
     }

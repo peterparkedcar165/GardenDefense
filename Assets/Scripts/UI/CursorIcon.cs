@@ -44,6 +44,10 @@ public class CursorIcon : MonoBehaviour
             rangePreviewCircle.gameObject.SetActive(false);
             rangePreviewSprite = rangePreviewCircle.GetComponentInChildren<SpriteRenderer>(true);
             if (rangePreviewSprite != null) rangePreviewAlpha = rangePreviewSprite.color.a;
+            // drawn per pixel, crisp at any range, and sorted on its own like a placed plant's, so its red part sits over its
+            // fill (Tommy, 2026-12-24)
+            RangeCircleLook.UseDisc(rangePreviewSprite);
+            Plant.SortOnItsOwn(rangePreviewCircle);
 
             // same gold recolor Plant.cs uses for its own placed-plant dark circle, so the
             // placement preview reads as the same "reduced range at night" indicator
@@ -52,6 +56,7 @@ public class CursorIcon : MonoBehaviour
             darkRangePreviewCircle = darkObj.transform;
             SpriteRenderer darkSr = darkRangePreviewCircle.GetComponentInChildren<SpriteRenderer>();
             if (darkSr != null) darkSr.color = new Color(1f, 0.85f, 0f, darkSr.color.a);
+            RangeCircleLook.UseDisc(darkSr);
             darkRangePreviewCircle.gameObject.SetActive(false);
         }
     }
@@ -281,8 +286,8 @@ public class CursorIcon : MonoBehaviour
         if (!cachedPlant.NeedsLineOfSight) { _previewShade.Hide(); return; }
         if (_previewFan == null || _previewRaysTile != tile || !_previewFan.Fits(tile.transform.position, tile.isHighground, range))
         {
-            // a circle as wide as the map takes a line every 4 pixels at its edge: still finer than its red picture's
-            // texels, and quick enough to follow the cursor
+            // a circle as wide as the map takes a line every 4 pixels at its edge (a pixel and a half 10 units out), quick
+            // enough to follow the cursor; the placed plant casts one every half pixel
             float raysPerPixel = range > Plant.WideRange ? 0.25f : 1f;
             _previewFan = LineOfSight.Cast(tile.transform.position, tile.isHighground, range + 0.5f, _previewFan, raysPerPixel);
             _previewRaysTile = tile;

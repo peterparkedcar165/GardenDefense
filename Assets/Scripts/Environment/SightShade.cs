@@ -1,39 +1,50 @@
 using UnityEngine;
 
-// the red part of a range circle: where its plant can't target, behind obstacles and cliffs (LineOfSight;
-// Tommy, 2026-11-27). a child of the circle, so it shows, hides and scales with it, drawn as a sprite like the circle
-// itself, with the circle's own material and sorting. it used to be a mesh, but the sprite shader takes its colour from
-// the sprite renderer, so on a mesh it often drew nothing (Tommy saw no red on placed plants). its picture is painted
-// from the rays, and only again when they or the range change
+// the red part of a range circle: where its plant can't target, behind obstacles and cliffs (LineOfSight; Tommy, 2026-11-27).
+// a child of the circle, so it shows, hides and scales with it, drawn on a sprite like the circle itself (a sprite shader on a
+// mesh often drew nothing: Tommy saw no red on placed plants). since 2026-12-24 (Tommy: a huge range's circle got pixelated)
+// it is no longer a picture painted 512 texels across however wide the circle: its shader (Resources/RangeCircle/SightShade)
+// decides every screen pixel on the game's pixel grid from the lines' reaches (RayFan), handed over in a small float texture
+// only when they're cast again, so it is as crisp as the art at any range and nothing is painted on the CPU
 public class SightShade : MonoBehaviour
 {
     // well over the circle itself (0.2), so the blocked part reads clearly (Tommy, 2026-11-27: 0.32, then 0.5, then this)
     private static readonly Color32 ShadeColor = new Color32(255, 38, 38, 179);
-    // texels across the circle: 256 keeps the edge smooth on ordinary ranges; a circle as wide as the map (the Leaf
-    // Ranger's, Tommy 2026-12-07) gets 512, so its red parts still have the shape of what hides them
-    private const int Size = 256, WideSize = 512;
-    private static int SizeFor(float range) => range > Plant.WideRange ? WideSize : Size;
+    // the lines' texture holds this many reaches a row (a map wide circle's 23000 lines take 6 rows)
+    private const int RaysWidth = 4096;
 
-    // per texel: its direction as a turn (0 to 1) and how far it is from the middle (circle space: the edge is at 0.5),
-    // and where it is in circle space (the middle at 0, the edge at 0.5), for painting from another spot; one set per
-    // size, shared by every shade of that size, like the paint buffer
-    private sealed class Tables
-    {
-        public float[] turn, dist, x, y;
-        public Color32[] paint;
-    }
-    private static readonly System.Collections.Generic.Dictionary<int, Tables> _tables = new System.Collections.Generic.Dictionary<int, Tables>();
+    private static readonly int RaysId = Shader.PropertyToID("_Rays");
+    private static readonly int RaysInfoId = Shader.PropertyToID("_RaysInfo");
+    private static readonly int FanId = Shader.PropertyToID("_Fan");
+    private static readonly int CircleId = Shader.PropertyToID("_Circle");
+    private static readonly int PixelsId = Shader.PropertyToID("_PixelsPerUnit");
+
+    // the one sprite every shade draws on: white, one unit across like the circle's own, which its transform scales to twice
+    // the range; and whether the reaches can be full floats (else half floats)
+    private static Sprite square;
+    private static int floatRays = -1;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() => _tables.Clear();
+    private static void ResetStatics()
+    {
+        square = null;
+        floatRays = -1;
+    }
 
     private SpriteRenderer _renderer;
-    private Texture2D _texture;
-    private Sprite _sprite;
-    private int _size;
+    private Material _material;
+    private Texture2D _rays;
+    private float[] _floats;
+    private ushort[] _halves;
+    // what it shows: the lines, their version, the circle's radius, and whether they start somewhere other than its middle
     private RayFan _fan;
     private int _version = -1;
     private float _range = -1f;
+    private bool _fromElsewhere;
+    private Vector2 _centre;
+    // the lines last handed to the shader
+    private RayFan _uploadedFan;
+    private int _uploadedVersion = -1;
     private int _blocked;
 
     // the circle's shade, made the first time it's needed
@@ -46,64 +57,80 @@ public class SightShade : MonoBehaviour
         go.transform.SetParent(circle, false);
         SightShade shade = go.GetComponent<SightShade>();
         shade._renderer = go.GetComponent<SpriteRenderer>();
-        shade.EnsureTexture(Size);
+        shade._renderer.sprite = Square;
+        shade._renderer.color = ShadeColor;
+        Shader shader = RangeCircleLook.SightShader;
+        if (shader != null)
+        {
+            shade._material = new Material(shader) { name = "Sight Shade" };
+            shade._material.SetFloat(PixelsId, LightMask.PixelsPerUnit);
+            shade._renderer.sharedMaterial = shade._material;
+        }
         SpriteRenderer circleSprite = circle.GetComponent<SpriteRenderer>();
         if (circleSprite == null) circleSprite = circle.GetComponentInChildren<SpriteRenderer>(true);
         if (circleSprite != null && circleSprite != shade._renderer)
         {
-            shade._renderer.sharedMaterial = circleSprite.sharedMaterial;
+            // just over the circle's own fill, inside the circle's sorting group (Plant.SortOnItsOwn)
             shade._renderer.sortingLayerID = circleSprite.sortingLayerID;
-            shade._renderer.sortingOrder = circleSprite.sortingOrder;
+            shade._renderer.sortingOrder = circleSprite.sortingOrder + 1;
         }
         shade._renderer.enabled = false;
         return shade;
     }
 
-    // its picture at this many texels across, made again when the size changes
-    private void EnsureTexture(int size)
+    private static Sprite Square
     {
-        if (_texture != null && _size == size) return;
-        if (_sprite != null) Destroy(_sprite);
-        if (_texture != null) Destroy(_texture);
-        _size = size;
-        _texture = new Texture2D(size, size, TextureFormat.RGBA32, false)
+        get
         {
-            name = "SightShade", filterMode = FilterMode.Bilinear, wrapMode = TextureWrapMode.Clamp
-        };
-        // one unit across, like the circle's own sprite, which its transform scales to twice the range
-        _sprite = Sprite.Create(_texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f), size, 0, SpriteMeshType.FullRect);
-        _renderer.sprite = _sprite;
+            if (square != null) return square;
+            Texture2D tex = new Texture2D(4, 4, TextureFormat.RGBA32, false)
+            {
+                name = "SightShade Square", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.DontSave
+            };
+            Color32[] white = new Color32[16];
+            for (int i = 0; i < white.Length; i++) white[i] = new Color32(255, 255, 255, 255);
+            tex.SetPixels32(white);
+            tex.Apply(false, true);
+            square = Sprite.Create(tex, new Rect(0, 0, 4, 4), new Vector2(0.5f, 0.5f), 4f, 0, SpriteMeshType.FullRect);
+            square.name = "SightShade Square";
+            square.hideFlags = HideFlags.DontSave;
+            return square;
+        }
     }
 
-    // the lines from the circle's middle (RayFan), or null for a plant that sees everything; version changes whenever
-    // they're cast again
+    // the lines from the circle's middle (RayFan), or null for a plant that sees everything; version changes whenever they're
+    // cast again
     public void Show(RayFan fan, int version, float range)
     {
-        if (fan == null) { Hide(); return; }
+        if (fan == null || _material == null) { Hide(); return; }
         if (!_fromElsewhere && ReferenceEquals(fan, _fan) && version == _version && Mathf.Approximately(range, _range)) return;
         _fan = fan;
         _version = version;
         _range = range;
         _fromElsewhere = false;
-        _renderer.enabled = Paint(fan, range);
+        Upload(fan, version);
+        _blocked = fan.HiddenWithin(range);
+        _renderer.enabled = _blocked > 0;
+        Place();
     }
 
-    // the circle seen from another spot (the fan's own middle, not the circle's): a plant that targets through this
-    // circle with its own eyes, a max level Snowdrop through his bond (Tommy, 2026-12-06). centre is the circle's middle
+    // the circle seen from another spot (the fan's own middle, not the circle's): a plant that targets through this circle with
+    // its own eyes, a max level Snowdrop through his bond (Tommy, 2026-12-06). centre is the circle's middle; the fan reaches
+    // past the whole circle (Plant.UpdateSightShade casts it so)
     public void ShowFrom(RayFan fan, int version, float range, Vector2 centre)
     {
-        if (fan == null) { Hide(); return; }
+        if (fan == null || _material == null) { Hide(); return; }
         if (_fromElsewhere && ReferenceEquals(fan, _fan) && version == _version && Mathf.Approximately(range, _range) && centre == _centre) return;
         _fan = fan;
         _version = version;
         _range = range;
         _centre = centre;
         _fromElsewhere = true;
-        _renderer.enabled = PaintFrom(fan, range, centre);
+        Upload(fan, version);
+        _blocked = fan.HiddenWithin(fan.Reach);
+        _renderer.enabled = _blocked > 0;
+        Place();
     }
-
-    private bool _fromElsewhere;
-    private Vector2 _centre;
 
     public void Hide()
     {
@@ -112,75 +139,63 @@ public class SightShade : MonoBehaviour
         _version = -1;
     }
 
-    // a texel is red when it's inside the circle and the fan's middle can't see the ground there. false if nothing's
-    // hidden
-    private bool PaintFrom(RayFan fan, float range, Vector2 centre)
+    // the lines' reaches into the texture, one a texel, row after row
+    private void Upload(RayFan fan, int version)
     {
-        EnsureTexture(SizeFor(range));
-        Tables tb = TablesFor(_size);
-        Color32[] paint = tb.paint;
-        float toWorld = 2f * range;
-        _blocked = 0;
-        for (int i = 0; i < paint.Length; i++)
+        if (ReferenceEquals(fan, _uploadedFan) && version == _uploadedVersion) return;
+        _uploadedFan = fan;
+        _uploadedVersion = version;
+        if (floatRays < 0) floatRays = SystemInfo.SupportsTextureFormat(TextureFormat.RFloat) ? 1 : 0;
+        int count = fan.Count;
+        int w = Mathf.Min(count, RaysWidth), h = (count + w - 1) / w, n = w * h;
+        if (_rays == null || _rays.width != w || _rays.height != h)
         {
-            bool hidden = tb.dist[i] <= 0.5f && !fan.Sees(centre + new Vector2(tb.x[i], tb.y[i]) * toWorld);
-            paint[i] = hidden ? ShadeColor : default;
-            if (hidden) _blocked++;
-        }
-        if (_blocked == 0) return false;
-        _texture.SetPixels32(paint);
-        _texture.Apply(false);
-        return true;
-    }
-
-    // a texel is red when it's inside the circle and further out than its line gets (RayFan). false if nothing's
-    // hidden
-    private bool Paint(RayFan fan, float range)
-    {
-        EnsureTexture(SizeFor(range));
-        Tables tb = TablesFor(_size);
-        Color32[] paint = tb.paint;
-        float toWorld = 2f * range;
-        _blocked = 0;
-        for (int i = 0; i < paint.Length; i++)
-        {
-            float d = tb.dist[i];
-            bool hidden = d <= 0.5f && !fan.Seen(fan.Index01(tb.turn[i]), d * toWorld);
-            paint[i] = hidden ? ShadeColor : default;
-            if (hidden) _blocked++;
-        }
-        if (_blocked == 0) return false;
-        _texture.SetPixels32(paint);
-        _texture.Apply(false);
-        return true;
-    }
-
-    private static Tables TablesFor(int size)
-    {
-        if (_tables.TryGetValue(size, out Tables tb)) return tb;
-        int n = size * size;
-        tb = new Tables { turn = new float[n], dist = new float[n], x = new float[n], y = new float[n], paint = new Color32[n] };
-        for (int y = 0; y < size; y++)
-        {
-            for (int x = 0; x < size; x++)
+            if (_rays != null) Destroy(_rays);
+            _rays = new Texture2D(w, h, floatRays == 1 ? TextureFormat.RFloat : TextureFormat.RHalf, false, true)
             {
-                float u = (x + 0.5f) / size - 0.5f, v = (y + 0.5f) / size - 0.5f;
-                int i = y * size + x;
-                tb.x[i] = u;
-                tb.y[i] = v;
-                tb.dist[i] = Mathf.Sqrt(u * u + v * v);
-                float turn = Mathf.Atan2(v, u) / (2f * Mathf.PI);
-                tb.turn[i] = turn < 0f ? turn + 1f : turn;
-            }
+                name = "SightShade Rays", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
+            };
         }
-        _tables[size] = tb;
-        return tb;
+        if (floatRays == 1)
+        {
+            if (_floats == null || _floats.Length != n) _floats = new float[n];
+            for (int i = 0; i < count; i++) _floats[i] = fan.FirstHidden(i);
+            for (int i = count; i < n; i++) _floats[i] = 0f;
+            _rays.SetPixelData(_floats, 0);
+        }
+        else
+        {
+            if (_halves == null || _halves.Length != n) _halves = new ushort[n];
+            for (int i = 0; i < count; i++) _halves[i] = Mathf.FloatToHalf(fan.FirstHidden(i));
+            for (int i = count; i < n; i++) _halves[i] = 0;
+            _rays.SetPixelData(_halves, 0);
+        }
+        _rays.Apply(false, false);
+        _material.SetTexture(RaysId, _rays);
+        _material.SetVector(RaysInfoId, new Vector4(w, h, count, 0f));
+    }
+
+    // where the circle and the lines are in the world, kept up while it shows (the placing preview's circle moves): the lines
+    // start from the circle's middle, or from their own when seen from elsewhere
+    private void Place()
+    {
+        if (_material == null || _fan == null) return;
+        Transform circle = transform.parent;
+        Vector2 middle = circle != null ? (Vector2)circle.position : (Vector2)transform.position;
+        Vector2 from = _fromElsewhere ? _fan.Origin : middle;
+        _material.SetVector(CircleId, new Vector4(middle.x, middle.y, _range, 0f));
+        _material.SetVector(FanId, new Vector4(from.x, from.y, _fan.Reach, 0f));
+    }
+
+    private void LateUpdate()
+    {
+        if (_renderer != null && _renderer.enabled) Place();
     }
 
     private void OnDestroy()
     {
-        if (_sprite != null) Destroy(_sprite);
-        if (_texture != null) Destroy(_texture);
+        if (_material != null) Destroy(_material);
+        if (_rays != null) Destroy(_rays);
     }
 
 #if UNITY_EDITOR
@@ -189,10 +204,10 @@ public class SightShade : MonoBehaviour
     {
         Transform circle = transform.parent;
         return $"red area: active {gameObject.activeInHierarchy}, renderer {(_renderer == null ? "missing" : _renderer.enabled ? "on" : "off")}, " +
-               $"{_blocked} red texels of {_size * _size}, built for range {_range:F2} version {_version}, " +
+               $"{_blocked} lines stopped short, {(_rays != null ? _rays.width + "x" + _rays.height : "no")} reach texture, " +
+               $"radius {_range:F2} version {_version}{(_fromElsewhere ? " seen from elsewhere" : "")}, " +
                $"layer {(_renderer != null ? _renderer.sortingLayerName + " " + _renderer.sortingOrder : "-")}, " +
-               $"material {(_renderer != null && _renderer.sharedMaterial != null ? _renderer.sharedMaterial.name : "none")}, " +
-               $"bounds {(_renderer != null ? _renderer.bounds.center.ToString("F2") + " " + _renderer.bounds.size.ToString("F2") : "-")}; " +
+               $"material {(_renderer != null && _renderer.sharedMaterial != null ? _renderer.sharedMaterial.name : "none")}; " +
                $"circle '{(circle != null ? circle.name : "-")}' active {(circle != null && circle.gameObject.activeInHierarchy)}, " +
                $"scale {(circle != null ? circle.lossyScale.ToString("F2") : "-")}";
     }

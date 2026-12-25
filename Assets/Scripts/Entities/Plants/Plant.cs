@@ -1237,6 +1237,8 @@ public abstract class Plant : Entity, IAttackable
             SortOnItsOwn(circleRadius);
             circleRadius.gameObject.SetActive(false);
             SpriteRenderer circleSprite = circleRadius.GetComponentInChildren<SpriteRenderer>(true);
+            // drawn per pixel, crisp at any range (Tommy, 2026-12-24); the dark circle and the target indicator are copies of it
+            RangeCircleLook.UseDisc(circleSprite);
             if (circleSprite != null)
             {
                 _circleOwnAlpha = circleSprite.color.a;
