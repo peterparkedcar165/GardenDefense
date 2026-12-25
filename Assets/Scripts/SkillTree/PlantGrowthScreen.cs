@@ -20,15 +20,20 @@ public class PlantGrowthScreen : MonoBehaviour
     private const float BarHeight = 306f, BarMargin = 44f, BarGap = 16f, BarShadow = 6f;
     private const float RowTop = 26f, RowHeight = 254f, RowPadTop = 14f, RowPadBottom = 6f, RowPadSide = 10f, RowFade = 40f;
     private const float SortMinWidth = 280f, MenuWidth = 300f, MenuPad = 12f, MenuRow = 44f, MenuGap = 2f;
-    // the world: the ground art (480 by 604 art px: sky 80, ten layers of 48, a base of 44) at 4 units a pixel
+    // the world: the mockup's ground (480 by 604 art px: sky 80, ten layers of 48, a base of 44) at 4 units an art pixel.
+    // its tiles are drawn at the game's 64 units a tile in the baked pngs (Tommy, 2026-12-24), the rest at 4 units a pixel
     private const float WorldPx = 4f;
     private const int ArtWidth = 480, ArtHeight = 604, Sky = 80, LayerHeight = 48, Layers = 10;
     private const float WorldWidth = ArtWidth * WorldPx, WorldHeight = ArtHeight * WorldPx;
-    // the swaying grass: 8 frames of the top 136 art rows, stacked in its sheet, at 7 a second
-    private const int GrassRows = 136, GrassFrames = 8;
+    // the swaying grass: 8 frames stacked in its sheet, each from world row 312 (the grass's top at 320 less its blades)
+    // down past Level 2's wavy top, at 7 a second
+    private const float GrassTop = 312f;
+    private const int GrassFrames = 8;
     private const float GrassFps = 7f;
-    // the plant stands on the grass, its bottom 8 under the grass's top (world y 328), centred across
-    private const float PlantFeetY = Sky * WorldPx + 8f;
+    // the plant at the game's size, 1 unit a pixel (Tommy, 2026-12-24: 64 by 64), standing on the grass with its bottom
+    // 2 under the grass's top (world y 322), centred across
+    private const float PlantPx = 1f;
+    private const float PlantFeetY = Sky * WorldPx + 2f;
     // the nodes and their rank text at 2 units an art pixel; staged roots grow down over this long
     private const float RootGrowTime = 0.45f;
     // the info card and the dock, over the world's right side
@@ -161,7 +166,7 @@ public class PlantGrowthScreen : MonoBehaviour
         if (grassTex != null)
         {
             grass = NewRaw("Grass", ground, grassTex);
-            PlantGrowthText.TopLeft(grass.rectTransform, 0f, 0f, WorldWidth, GrassRows * WorldPx);
+            PlantGrowthText.TopLeft(grass.rectTransform, 0f, GrassTop, WorldWidth, grassTex.height / (float)GrassFrames);
             ShowGrassFrame(0);
         }
 
@@ -558,10 +563,10 @@ public class PlantGrowthScreen : MonoBehaviour
         CentrePicked(animate);
         if (animate) worldGlide.GlideTo(0f); else worldGlide.JumpTo(0f);
 
-        // the plant stands on the grass at 4 units an art pixel, playing its idle
+        // the plant stands on the grass at 1 unit a pixel, playing its idle
         plantImage.enabled = true;
         plantImage.sprite = data.icon;
-        Vector2 size = data.icon != null ? data.icon.rect.size * WorldPx : new Vector2(256f, 256f);
+        Vector2 size = data.icon != null ? data.icon.rect.size * PlantPx : new Vector2(64f, 64f);
         plantImage.rectTransform.sizeDelta = size;
         PlantPortraitAnimator.ShowIdle(plantImage, data);
         popStart = animate ? Time.unscaledTime : -10f;
