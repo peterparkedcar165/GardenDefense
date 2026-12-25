@@ -189,5 +189,5 @@ MonoBehaviour:
   path3DamageTakenPerLevel: 0.05
   bubbleDamageTakenMP: 0.05
   bubbleDurationMP: 2
-  path3SkillDurationPerLevel: 1
+  path3SkillDurationPerLevel: 0.5
   path3RadiusPerLevel: 0.05
