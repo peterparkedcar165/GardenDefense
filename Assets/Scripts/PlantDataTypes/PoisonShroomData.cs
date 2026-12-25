@@ -17,11 +17,11 @@ public class PoisonShroomData : PlantData
     public float path1AttackSpeedPerLevel = 0.08f;
     public float path1AttackRangePerLevel = 0.1f;
 
-    [Header("Path 2 Scaling (Neurotoxin's extra damage)")]
-    [Tooltip("damage every Neurotoxin tick deals on top (Claude's number, proposal, 2026-12-25)")]
-    public float baseNeurotoxinExtraDamage = 3f;
-    [Tooltip("added to that extra damage per Passive level (Claude's number, proposal)")]
-    public float path2NeurotoxinExtraDamagePerLevel = 2f;
+    [Header("Path 2 Scaling (Neurotoxin's Current Health damage)")]
+    [Tooltip("share of the insect's CURRENT health every Neurotoxin tick deals on top (Claude's number, proposal, 2026-12-25: 1.5%, what his Toxin dealt at 5 stacks of Tommy's 0.3%)")]
+    public float baseNeurotoxinHealthShare = 0.015f;
+    [Tooltip("added to that share per Passive level (Claude's number, proposal: 0.5%, the same way)")]
+    public float path2NeurotoxinHealthSharePerLevel = 0.005f;
 
     [Header("Path 2 Max Level (Contagion)")]
     [Tooltip("how many of the nearest insects a dying insect's Neurotoxin spreads to (Tommy: 2)")]

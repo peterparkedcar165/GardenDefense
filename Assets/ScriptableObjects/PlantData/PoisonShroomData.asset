@@ -111,8 +111,8 @@ MonoBehaviour:
   path1AttackDamagePerLevel: 4
   path1AttackSpeedPerLevel: 0.08
   path1AttackRangePerLevel: 0.14
-  baseNeurotoxinExtraDamage: 3
-  path2NeurotoxinExtraDamagePerLevel: 2
+  baseNeurotoxinHealthShare: 0.015
+  path2NeurotoxinHealthSharePerLevel: 0.005
   contagionTargets: 2
   contagionRange: 1.5
   maxControlled: 3

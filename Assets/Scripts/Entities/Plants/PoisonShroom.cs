@@ -14,9 +14,10 @@ public class PoisonShroom : Shooter
     private float NeurotoxinDivisor => Mathf.Max(0.01f, PSData?.neurotoxinDamageDivisor ?? 6f);
     public float NeurotoxinTickDamage => attackDamage / NeurotoxinDivisor;
 
-    // his passive (Tommy, 2026-12-25: "Neurotoxin deals an extra ... Magic Damage every tick"; the numbers are Claude's,
-    // proposal): what every tick deals on top. its other half, his psychic sense, is at NeedsLineOfSight
-    public float NeurotoxinExtraDamage => ((PSData?.baseNeurotoxinExtraDamage ?? 3f) + (PSData?.path2NeurotoxinExtraDamagePerLevel ?? 2f) * effectivePath2Level) * (1f + passiveDamage);
+    // his passive (Tommy, 2026-12-25: "Neurotoxin deals an extra ... Magic Damage every tick", "it was supposed to be the Current
+    // Health damage"): the share of the insect's current health every tick deals on top. the numbers are Claude's, proposal: what
+    // his Toxin dealt at its 5 stacks. its other half, his psychic sense, is at NeedsLineOfSight
+    public float NeurotoxinHealthShare => ((PSData?.baseNeurotoxinHealthShare ?? 0.015f) + (PSData?.path2NeurotoxinHealthSharePerLevel ?? 0.005f) * effectivePath2Level) * (1f + passiveDamage);
 
     // CONTAGION, his Passive's max level (Tommy, 2026-12-25: "maxlevelbonus passive: the current contagion mechanic"; it was the
     // passive itself, and Confusion the max level): how far and to how many insects a dying insect's Neurotoxin spreads
@@ -53,7 +54,7 @@ public class PoisonShroom : Shooter
         // here bakes that virtual level straight into attackDamage/skillDuration/etc. - at level 0
         // (the common case with no adder) this reduces to exactly the plain base values these
         // lines used to assign directly. Path2Upgrade is a no-op for PoisonShroom (its Path2
-        // scaling reads effectivePath2Level live, NeurotoxinExtraDamage), so it's skipped here
+        // scaling reads effectivePath2Level live, NeurotoxinHealthShare), so it's skipped here
         OnPath1Upgrade(effectivePath1Level);
         OnPath3Upgrade(effectivePath3Level);
 
@@ -500,18 +501,18 @@ public class PoisonShroom : Shooter
     }
 
     public override string GetPassiveDescription() =>
-        $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\n<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinExtraDamage:0.#}</b></color> {PlantData.DamageTypeLabel(damageType)} every tick.";
+        $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\n<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinHealthShare * 100f:0.##}%</b></color> of the target's <color=red><b>Current Health</b></color> as {PlantData.DamageTypeLabel(damageType)} every tick.";
 
     public override string GetPath2Description(bool details = false)
     {
-        float extraBase = PSData?.baseNeurotoxinExtraDamage ?? 3f;
-        float extrapl   = PSData?.path2NeurotoxinExtraDamagePerLevel ?? 2f;
+        float shareBase = PSData?.baseNeurotoxinHealthShare ?? 0.015f;
+        float sharepl   = PSData?.path2NeurotoxinHealthSharePerLevel ?? 0.005f;
         string desc = details
-            ? $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\n<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>[({extraBase:0.#}) + ({extrapl:0.#}/Lvl.)]</b></color> {PlantData.DamageTypeLabel(damageType)} every tick."
+            ? $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\n<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> as {PlantData.DamageTypeLabel(damageType)} every tick."
             : GetPassiveDescription();
         string maxBonus = $"<color=purple><b>Contagion</b></color>: when an insect with <color=purple><b>Neurotoxin</b></color> dies, <color=purple><b>Neurotoxin</b></color> spreads to the <color=green><b>{ContagionTargets}</b></color> nearest insects within <color=green><b>{ContagionRange:0.##}</b></color> tiles.";
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
-               $"Increase <color=purple><b>Neurotoxin</b></color>'s extra damage by <color=green><b>{extrapl:0.#}</b></color> per level. [<color=green><b>+{extrapl * effectivePath2Level:0.#}</b></color>]\n\n" +
+               $"Increase <color=purple><b>Neurotoxin</b></color>'s <color=red><b>Current Health</b></color> damage by <color=green><b>{sharepl * 100f:0.##}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath2Level * 100f:0.##}%</b></color>]\n\n" +
                $"{Level5Section(path2Level, maxBonus)}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
