@@ -147,7 +147,7 @@ public class SkillTreeUI : MonoBehaviour
 
     void Update()
     {
-        if (Keyboard.current.escapeKey.wasPressedThisFrame && !TutorialManager.BlocksEscape)
+        if (Keyboard.current.escapeKey.wasPressedThisFrame && !TutorialManager.BlocksEscape && !ConfirmPopup.BlocksEscape)
         {
             if (OverLevel) BackToEndScreen();
             else OnBack();
@@ -449,8 +449,13 @@ public class SkillTreeUI : MonoBehaviour
         // the dock is the roots screen's now (PlantGrowthScreen)
     }
 
-    // hooked to the Undo plank - un-stages the newest pick not yet confirmed
-    public void OnUndo() => SkillTreeSession.UndoLast();
+    // hooked to the Undo plank - un-stages the newest pick not yet confirmed, of the plant shown (Tommy, 2026-12-24)
+    public void OnUndo()
+    {
+        PlantData shown = screen != null ? screen.Picked : null;
+        if (shown != null) SkillTreeSession.UndoLast(shown.plantName);
+        else SkillTreeSession.UndoLast();
+    }
 
     private static void HideScrollbar(Scrollbar bar)
     {

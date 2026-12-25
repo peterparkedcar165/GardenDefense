@@ -56,12 +56,9 @@ public class PlantGrowthScreen : MonoBehaviour
     private const float InfoStatsTop = 170f, InfoRow = 40f, InfoBottom = 40f;
     private static readonly Color StatStaged = new Color32(0x8F, 0xD2, 0x5C, 0xFF);
     private const float DockInset = 24f, DockPlankMin = 150f, DockPlankGap = 14f;
-    // the hint at the bottom of the ground, gone once it has scrolled this far
-    private const float HintGone = 40f;
 
     private static readonly Color Cream = new Color32(0xFF, 0xF1, 0xD6, 0xFF);
     private static readonly Color Gold = new Color32(0xFF, 0xD8, 0x4A, 0xFF);
-    private static readonly Color HintBox = new Color32(14, 18, 16, 184);
 
     private SkillTreeUI ui;
     private RectTransform root;
@@ -93,7 +90,6 @@ public class PlantGrowthScreen : MonoBehaviour
     private int lastPending = -1;
     private float growStart = -10f;
     private bool rootsDirty;
-    private CanvasGroup hint;
 
     // the info card and dock
     private Image infoWood, infoPlate;
@@ -196,7 +192,7 @@ public class PlantGrowthScreen : MonoBehaviour
         PlantGrowthText.Stretch(nodesLayer);
 
         BuildScrollbar(scroll);
-        BuildHint();
+        // no scroll hint at the bottom (Tommy, 2026-12-24: removed)
     }
 
     // a slim bar at the ground's right edge: dragging it scrolls the soil too
@@ -224,23 +220,6 @@ public class PlantGrowthScreen : MonoBehaviour
         bar.transition = Selectable.Transition.None;
         scroll.verticalScrollbar = bar;
         scroll.verticalScrollbarVisibility = ScrollRect.ScrollbarVisibility.Permanent;
-    }
-
-    private void BuildHint()
-    {
-        Image box = PlantGrowthText.NewImage("Hint", world, SkillTreeStyle.Instance.white, HintBox);
-        RectTransform b = box.rectTransform;
-        b.anchorMin = b.anchorMax = new Vector2(0.5f, 0f);
-        b.pivot = new Vector2(0.5f, 0f);
-        TextMeshProUGUI t = PlantGrowthText.New("Text", b, "Scroll down: the deeper the root, the higher the level", 20f, Cream);
-        float width = Mathf.Ceil(t.GetPreferredValues(t.text).x) + 38f;
-        b.sizeDelta = new Vector2(width, 44f);
-        b.anchoredPosition = new Vector2(0f, 26f);
-        t.rectTransform.anchorMin = t.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-        PlantGrowthText.CentreCaps(t, new Vector2(1f, 2f), width);
-        t.gameObject.AddComponent<PixelTextEffect>().Color = Color.black;
-        hint = box.gameObject.AddComponent<CanvasGroup>();
-        hint.blocksRaycasts = false;
     }
 
     private static RawImage NewRaw(string name, Transform parent, Texture texture)
@@ -329,7 +308,7 @@ public class PlantGrowthScreen : MonoBehaviour
         {
             bool isNew = save != null && !save.HasSeenPlantGrowth(data.plantName);
             int gained = save != null ? save.saveData.GetNewPlantSkillPoints(data.plantName) : 0;
-            cards.Add(PlantGrowthCard.Create(rowContent, data, isNew, gained, c => Pick(c.Data, true)));
+            cards.Add(PlantGrowthCard.Create(rowContent, data, isNew, gained, c => RequestPick(c.Data)));
         }
         PlaceCards();
     }
@@ -427,13 +406,38 @@ public class PlantGrowthScreen : MonoBehaviour
 
     // ---------- picking a plant ----------
 
+    // the plant shown
+    public PlantData Picked => picked;
+
     // the planks and the arrow keys go through the row's order, round from the end to the start
     private void Step(int by)
     {
         List<PlantData> order = plants;
         if (order.Count == 0) return;
         int i = Mathf.Max(0, order.IndexOf(picked));
-        Pick(order[(i + by + order.Count) % order.Count], true);
+        RequestPick(order[(i + by + order.Count) % order.Count]);
+    }
+
+    // another plant, once the one shown has no picks left unconfirmed (Tommy, 2026-12-24: the player must confirm before
+    // moving to another plant): with some, the popup asks to confirm them first (Confirm commits them as the Confirm plank
+    // does, then moves on; Cancel or escape stays)
+    private void RequestPick(PlantData data)
+    {
+        if (data == null || data == picked) return;
+        if (picked != null && SkillTreeSession.HasPendingFor(picked.plantName))
+        {
+            PlantData leaving = picked;
+            Canvas canvas = root != null ? root.GetComponentInParent<Canvas>() : null;
+            int order = canvas != null ? Mathf.Max(150, canvas.rootCanvas.sortingOrder + 10) : 150;
+            ConfirmPopup.Show($"Confirm {DisplayName(leaving)}'s new growth before switching plants?", "Confirm", () =>
+            {
+                if (this == null || picked != leaving) return;
+                ui.OnConfirm();
+                Pick(data, true);
+            }, order);
+            return;
+        }
+        Pick(data, true);
     }
 
     private void Pick(PlantData data, bool animate)
@@ -753,8 +757,9 @@ public class PlantGrowthScreen : MonoBehaviour
             int points = picked != null ? SkillTreeSession.DisplaySkillPoints(picked.plantName) : 0;
             dockPoints.text = $"Growth Points: <color=#{ColorUtility.ToHtmlStringRGB(Gold)}>{points}</color>";
         }
+        // Undo for the plant shown only (Tommy, 2026-12-24); Confirm for every staged pick, which are all its now
         bool any = SkillTreeSession.HasPending;
-        undo?.SetLocked(!any);
+        undo?.SetLocked(picked == null || !SkillTreeSession.HasPendingFor(picked.plantName));
         confirm?.SetLocked(!any);
         reset?.SetLocked(!any && !AnythingGrown());
     }
@@ -815,8 +820,8 @@ public class PlantGrowthScreen : MonoBehaviour
 
         Keyboard kb = Keyboard.current;
         bool settingsOpen = SettingsManager.instance != null && SettingsManager.instance.IsOpen;
-        if (!settingsOpen) RowWheel();
-        if (kb != null && !settingsOpen)
+        if (!settingsOpen && !ConfirmPopup.IsOpen) RowWheel();
+        if (kb != null && !settingsOpen && !ConfirmPopup.IsOpen)
         {
             if (kb.leftArrowKey.wasPressedThisFrame) Step(-1);
             if (kb.rightArrowKey.wasPressedThisFrame) Step(1);
@@ -844,11 +849,6 @@ public class PlantGrowthScreen : MonoBehaviour
             rootsDirty = false;
         }
 
-        if (hint != null)
-        {
-            float want = worldGlide != null && worldGlide.Offset >= HintGone ? 0f : 1f;
-            hint.alpha = Mathf.MoveTowards(hint.alpha, want, Time.unscaledDeltaTime / 0.4f);
-        }
     }
 
     private static float EaseOut(float t)

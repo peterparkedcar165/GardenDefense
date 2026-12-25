@@ -145,7 +145,28 @@ public static class SkillTreeSession
         return true;
     }
 
+    // the same, only among one plant's staged picks (Tommy, 2026-12-24: Undo works for the plant shown)
+    public static bool UndoLast(string plantName)
+    {
+        for (int i = pending.Count - 1; i >= 0; i--)
+        {
+            if (pending[i].plantName != plantName) continue;
+            pending.RemoveAt(i);
+            SkillTreeUI.instance?.RefreshAll();
+            return true;
+        }
+        return false;
+    }
+
     public static bool HasPending => pending.Count > 0;
+
+    // whether this plant has a pick staged and not confirmed
+    public static bool HasPendingFor(string plantName)
+    {
+        foreach (Pending p in pending)
+            if (p.plantName == plantName) return true;
+        return false;
+    }
 
     // drops every staged pick, nothing was spent on them yet so nothing needs a refund (the
     // skill tree screen calls this when it is left)

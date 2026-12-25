@@ -18,10 +18,11 @@ public class ConfirmPopup : MonoBehaviour
     // true while one is open and on the frame one closed, so the escape that closed it opens nothing else
     public static bool BlocksEscape => open != null || closedFrame == Time.frameCount;
 
-    public static void Show(string question, string yes, Action onYes)
+    // order: its canvas's sorting order, over the screen asking (Plant Growth over a level sits at 900)
+    public static void Show(string question, string yes, Action onYes, int order = 150)
     {
         if (open != null) open.Close();
-        RectTransform root = NewCanvas("Confirm Popup", 150, out RectTransform screen);
+        RectTransform root = NewCanvas("Confirm Popup", order, out RectTransform screen);
         ConfirmPopup popup = root.gameObject.AddComponent<ConfirmPopup>();
         popup.onYes = onYes;
         open = popup;
