@@ -22,8 +22,11 @@ public class PlantGrowthScreen : MonoBehaviour
     // the row shows 5 cards (Tommy, 2026-12-24), centred on the bar, the picked one in the middle. with more than 5 plants it loops
     // (Tommy: the last one shows left of the first), otherwise the ends are empty. it glides to a new pick with the soil's ease
     // (0.11 s); the wheel scrolls it sideways freely (SkillTreeStyle.rowScrollPerNotch, round and round when it loops; a sideways
-    // trackpad its own delta times 1.25), picking nothing. its edges fade over 28, a resting card's empty room in its slot (proposal)
+    // trackpad its own delta times 1.25), picking nothing; and it can be dragged and flung (Tommy, 2026-12-24): let go, it slides on,
+    // slowing as a ScrollRect does (its speed times 0.135 a second). its edges fade over 28, a resting card's empty room in its slot
+    // (proposal)
     private const float RowTop = 26f, RowHeight = 254f, RowPadTop = 14f, RowPadBottom = 6f, RowFade = 28f, RowTau = 0.11f, RowTrackpad = 1.25f;
+    private const float RowDeceleration = 0.135f, RowStopSpeed = 0.05f;
     private const int RowShown = 5;
     // the world: the mockup's ground (480 by 604 art px: sky 80, ten layers of 48, a base of 44) at 4 units an art pixel.
     // its tiles are drawn at 128 units a tile in the baked pngs, 2 a pixel like the plant (Tommy, 2026-12-24), the rest at 4 a pixel
@@ -68,6 +71,10 @@ public class PlantGrowthScreen : MonoBehaviour
     private RectTransform rowView, rowContent;
     // the plant index at the row's middle, gliding to rowTarget (not wrapped: a looping row keeps counting past its ends)
     private float rowAt, rowTarget;
+    // dragging it, and the slide after (plants a second)
+    private bool rowDragging;
+    private float rowVelocity, rowDragLast;
+    private Canvas rowCanvas;
     private Camera canvasCamera;
     private readonly List<PlantGrowthCard> cards = new List<PlantGrowthCard>();
 
@@ -302,7 +309,18 @@ public class PlantGrowthScreen : MonoBehaviour
         PlantGrowthText.Stretch(rowContent);
         Canvas canvas = root.GetComponentInParent<Canvas>();
         if (canvas != null) canvas = canvas.rootCanvas;
+        rowCanvas = canvas;
         canvasCamera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
+        DragRelay drag = rowView.gameObject.AddComponent<DragRelay>();
+        drag.onBegin = e => { rowDragging = true; rowVelocity = 0f; rowTarget = rowAt; rowDragLast = rowAt; };
+        drag.onDrag = e =>
+        {
+            float scale = rowCanvas != null && rowCanvas.scaleFactor > 0f ? rowCanvas.scaleFactor : 1f;
+            rowAt = ClampRow(rowAt - e.delta.x / scale / PlantGrowthCard.Slot);
+            rowTarget = rowAt;
+            PlaceCards();
+        };
+        drag.onEnd = e => rowDragging = false;
 
         SaveManager save = SaveManager.instance;
         foreach (PlantData data in plants)
@@ -372,6 +390,7 @@ public class PlantGrowthScreen : MonoBehaviour
         float d = index - rowTarget;
         if (RowLoops) d -= n * Mathf.Round(d / n);
         rowTarget += d;
+        rowVelocity = 0f;
         if (!glide) rowAt = rowTarget;
         PlaceCards();
         PlantGrowthCard pickedCard = CardOf(picked);
@@ -384,16 +403,19 @@ public class PlantGrowthScreen : MonoBehaviour
     private void RowWheel()
     {
         Mouse mouse = Mouse.current;
-        if (mouse == null || rowView == null) return;
-        Vector2 raw = mouse.scroll.ReadValue();
+        if (mouse == null || rowView == null || rowDragging) return;
+        Vector2 raw = WheelNotches.Read();
         if (raw == Vector2.zero) return;
         if (!RectTransformUtility.RectangleContainsScreenPoint(rowView, mouse.position.ReadValue(), canvasCamera)) return;
         float move = Mathf.Abs(raw.y) >= Mathf.Abs(raw.x)
-            ? -raw.y / 120f * SkillTreeStyle.Instance.rowScrollPerNotch
-            : raw.x / 120f * 100f * RowTrackpad;
-        rowTarget += move / PlantGrowthCard.Slot;
-        if (!RowLoops) rowTarget = Mathf.Clamp(rowTarget, 0f, Mathf.Max(0, plants.Count - 1));
+            ? -raw.y * SkillTreeStyle.Instance.rowScrollPerNotch
+            : raw.x * 100f * RowTrackpad;
+        if (rowVelocity != 0f) { rowVelocity = 0f; rowTarget = rowAt; }
+        rowTarget = ClampRow(rowTarget + move / PlantGrowthCard.Slot);
     }
+
+    // a straight row stops with its first or last plant in the middle; a looping one goes on round
+    private float ClampRow(float at) => RowLoops ? at : Mathf.Clamp(at, 0f, Mathf.Max(0, plants.Count - 1));
 
     private PlantGrowthCard CardOf(PlantData data)
     {
@@ -765,11 +787,25 @@ public class PlantGrowthScreen : MonoBehaviour
 
     private void Update()
     {
-        // the row glides to its pick
-        if (!Mathf.Approximately(rowAt, rowTarget))
+        // the row: dragged (its speed measured as it goes), sliding on after a fling, or gliding to its pick or the wheel's target
+        float rowDt = Mathf.Min(0.05f, Time.unscaledDeltaTime);
+        if (rowDragging)
         {
-            float dt = Mathf.Min(0.05f, Time.unscaledDeltaTime);
-            rowAt += (rowTarget - rowAt) * (1f - Mathf.Exp(-dt / RowTau));
+            if (rowDt > 0f) rowVelocity = Mathf.Lerp(rowVelocity, (rowAt - rowDragLast) / rowDt, rowDt * 10f);
+            rowDragLast = rowAt;
+        }
+        else if (rowVelocity != 0f)
+        {
+            float before = rowAt;
+            rowAt = ClampRow(rowAt + rowVelocity * rowDt);
+            rowVelocity *= Mathf.Pow(RowDeceleration, rowDt);
+            if (Mathf.Abs(rowVelocity) < RowStopSpeed || Mathf.Approximately(rowAt, before)) rowVelocity = 0f;
+            rowTarget = rowAt;
+            PlaceCards();
+        }
+        else if (!Mathf.Approximately(rowAt, rowTarget))
+        {
+            rowAt += (rowTarget - rowAt) * (1f - Mathf.Exp(-rowDt / RowTau));
             if (Mathf.Abs(rowTarget - rowAt) < 0.002f) rowAt = rowTarget;
             PlaceCards();
         }

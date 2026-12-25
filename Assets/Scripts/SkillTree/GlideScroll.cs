@@ -71,15 +71,16 @@ public class GlideScroll : MonoBehaviour, UnityEngine.EventSystems.IScrollHandle
 
     public void OnScroll(UnityEngine.EventSystems.PointerEventData eventData)
     {
-        Vector2 raw = UnityEngine.InputSystem.Mouse.current != null ? UnityEngine.InputSystem.Mouse.current.scroll.ReadValue() : Vector2.zero;
-        if (raw == Vector2.zero) raw = eventData.scrollDelta * 120f;
+        // in notches (WheelNotches: the Input System gives 1 a notch, not the 120 this used to divide by)
+        Vector2 raw = WheelNotches.Read();
+        if (raw == Vector2.zero) raw = eventData.scrollDelta;
         float move;
         if (horizontal)
-            move = Mathf.Abs(raw.y) >= Mathf.Abs(raw.x) ? -raw.y / 120f * notch : raw.x / 120f * 100f * trackpad;
+            move = Mathf.Abs(raw.y) >= Mathf.Abs(raw.x) ? -raw.y * notch : raw.x * 100f * trackpad;
         else
         {
             if (Mathf.Abs(raw.x) > Mathf.Abs(raw.y)) return;
-            move = -raw.y / 120f * notch;
+            move = -raw.y * notch;
         }
         if (!gliding) target = Offset;
         target = Mathf.Clamp(target + move, 0f, MaxOffset);
