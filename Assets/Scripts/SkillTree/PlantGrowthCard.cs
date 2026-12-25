@@ -21,6 +21,8 @@ public class PlantGrowthCard : MonoBehaviour, IPointerEnterHandler, IPointerExit
     private static readonly Color LevelText = new Color32(0xFF, 0xF1, 0xD6, 0xFF);
     private static readonly Color LevelShadow = new Color32(0x1A, 0x12, 0x08, 0xFF);
     private static readonly Color DotText = new Color32(0x1E, 0x4A, 0x14, 0xFF);
+    private const float DotSize = 48f;
+    private static readonly Vector2 DotCentre = new Vector2(-10f, -8f);
 
     public PlantData Data { get; private set; }
     public RectTransform Rect => (RectTransform)transform;
@@ -93,14 +95,15 @@ public class PlantGrowthCard : MonoBehaviour, IPointerEnterHandler, IPointerExit
         PlantGrowthText.CentreCaps(level, new Vector2(0f, -96f * Scale), 60f * Scale);
         level.gameObject.AddComponent<PixelTextEffect>().Color = LevelShadow;
 
-        // the points dot, its ring's box 8 out past the card's right edge and 10 over its top
+        // the points dot, its middle 10 in from the card's right edge and 8 under its top. bigger than the mockup's (Tommy,
+        // 2026-12-24: "make it bigger"): 48 across with its ring, the number at size 30
         dot = PlantGrowthText.NewImage("PointsDot", body, PlantGrowthArt.PointsDot(), Color.white);
         dot.rectTransform.anchorMin = dot.rectTransform.anchorMax = new Vector2(1f, 1f);
-        dot.rectTransform.sizeDelta = new Vector2(36f, 36f);
-        dot.rectTransform.anchoredPosition = new Vector2(8f - 18f, 10f - 18f);
-        dotText = PlantGrowthText.New("Points", dot.transform, "", 20f, DotText);
+        dot.rectTransform.sizeDelta = new Vector2(DotSize, DotSize);
+        dot.rectTransform.anchoredPosition = DotCentre;
+        dotText = PlantGrowthText.New("Points", dot.transform, "", 30f, DotText);
         dotText.rectTransform.anchorMin = dotText.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-        PlantGrowthText.CentreCaps(dotText, new Vector2(1f, 0f), 36f);
+        PlantGrowthText.CentreCaps(dotText, new Vector2(1f, 0f), DotSize);
 
         if (isNew)
         {
@@ -114,7 +117,7 @@ public class PlantGrowthCard : MonoBehaviour, IPointerEnterHandler, IPointerExit
             gainTag = InsectShowcase.AddBadge(body, "+" + gained, 20f);
             gainTag.anchorMin = gainTag.anchorMax = new Vector2(1f, 1f);
             gainTag.pivot = new Vector2(0.5f, 0f);
-            gainTag.anchoredPosition = new Vector2(8f - 18f, 10f + 2f);
+            gainTag.anchoredPosition = DotCentre + new Vector2(0f, DotSize * 0.5f + 2f);
         }
         dot.transform.SetAsLastSibling();
         if (gainTag != null) gainTag.SetAsLastSibling();

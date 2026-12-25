@@ -39,23 +39,7 @@ public class PlantGrowthScreen : MonoBehaviour
 
     private static readonly Color Cream = new Color32(0xFF, 0xF1, 0xD6, 0xFF);
     private static readonly Color Gold = new Color32(0xFF, 0xD8, 0x4A, 0xFF);
-    private static readonly Color LabelOutline = new Color(0f, 0f, 0f, 0.7f);
     private static readonly Color HintBox = new Color32(14, 18, 16, 184);
-
-    // the ten layers: name, horizon and depth (the game font has no en dash, so a plain one)
-    private static readonly string[,] Strata =
-    {
-        { "Grass", "Turf", "0-5 cm" },
-        { "Dirt", "A1 horizon", "5-15 cm" },
-        { "Topsoil", "A horizon", "15-30 cm" },
-        { "Subsoil", "B horizon", "30-50 cm" },
-        { "Clay", "Bt horizon", "50-75 cm" },
-        { "Silty loam", "BC horizon", "75-100 cm" },
-        { "Gravel", "C horizon", "1-1.3 m" },
-        { "Weathered rock", "C/R horizon", "1.3-1.6 m" },
-        { "Fractured bedrock", "R horizon", "1.6-2 m" },
-        { "Bedrock", "R horizon", "2 m +" },
-    };
 
     private enum SortKey { Unlock, Level, Points, Element, SunCost, Name }
     private static readonly string[] SortNames = { "Unlock order", "Level", "Growth Points", "Element", "Sun cost", "Name" };
@@ -82,7 +66,7 @@ public class PlantGrowthScreen : MonoBehaviour
     private float lastRowWidth = -1f;
 
     // the world
-    private RectTransform world, ground, nodesLayer, labelsLayer;
+    private RectTransform world, ground, nodesLayer;
     private GlideScroll worldGlide;
     private RawImage grass;
     private Texture2D grassTex, rootsTex;
@@ -164,7 +148,7 @@ public class PlantGrowthScreen : MonoBehaviour
         scroll.inertia = true;
         worldGlide = world.gameObject.AddComponent<GlideScroll>();
         worldGlide.horizontal = false;
-        worldGlide.notch = 100f;
+        worldGlide.notch = SkillTreeStyle.Instance.soilScrollPerNotch;
 
         // the soil, baked from the mockup's drawSoil (plain earth if the bake isn't there)
         Texture2D soilTex = Resources.Load<Texture2D>("PlantGrowth/Soil");
@@ -187,8 +171,7 @@ public class PlantGrowthScreen : MonoBehaviour
         RawImage roots = NewRaw("Roots", ground, rootsTex);
         PlantGrowthText.TopLeft(roots.rectTransform, 0f, 0f, WorldWidth, WorldHeight);
 
-        labelsLayer = PlantGrowthText.NewRect("Labels", ground);
-        PlantGrowthText.Stretch(labelsLayer);
+        // no layer labels on the left (Tommy, 2026-12-24: the level, the layer's name and its depth all taken out)
 
         // the picked plant, standing on the grass: in front of the grass, behind the nodes
         plantImage = PlantGrowthText.NewImage("Plant", ground, null, Color.white);
@@ -202,31 +185,6 @@ public class PlantGrowthScreen : MonoBehaviour
 
         BuildScrollbar(scroll);
         BuildHint();
-    }
-
-    // the layer labels, as many as the tree has steps (every tree has 10 today)
-    private void BuildLabels(int count)
-    {
-        for (int i = labelsLayer.childCount - 1; i >= 0; i--) Destroy(labelsLayer.GetChild(i).gameObject);
-        for (int k = 0; k < Mathf.Min(count, Layers); k++)
-        {
-            float top = (Sky + k * LayerHeight) * WorldPx + 18f;
-            Label($"Level {k + 1}", 30f, Gold, top + 16f, 1f);
-            Label(Strata[k, 0], 20f, Cream, top + 56f, 1f);
-            Label(Strata[k, 1] + PlantGrowthText.Dot + Strata[k, 2], 20f, Cream, top + 85f, 0.85f);
-        }
-        float bedrock = (Sky + Layers * LayerHeight) * WorldPx + 40f;
-        Label("Bedrock", 30f, Gold, bedrock + 16f, 1f);
-        Label("the roots can't go deeper", 20f, Cream, bedrock + 56f, 0.85f);
-    }
-
-    private void Label(string text, float size, Color color, float capTop, float alpha)
-    {
-        color.a = alpha;
-        TextMeshProUGUI t = PlantGrowthText.New("Label", labelsLayer, text, size, color);
-        t.rectTransform.anchorMin = t.rectTransform.anchorMax = new Vector2(0f, 1f);
-        PlantGrowthText.CapsTopLeft(t, 40f, -capTop, 700f);
-        PixelTextEffect.AddOutline(t, LabelOutline);
     }
 
     // a slim bar at the ground's right edge: dragging it scrolls the soil too
@@ -355,7 +313,7 @@ public class PlantGrowthScreen : MonoBehaviour
         scroll.inertia = true;
         rowGlide = rowView.gameObject.AddComponent<GlideScroll>();
         rowGlide.horizontal = true;
-        rowGlide.notch = 175f;
+        rowGlide.notch = SkillTreeStyle.Instance.rowScrollPerNotch;
         rowGlide.trackpad = 1.25f;
 
         SaveManager save = SaveManager.instance;
@@ -646,7 +604,6 @@ public class PlantGrowthScreen : MonoBehaviour
                 nodes.Add(button);
             }
         }
-        BuildLabels(steps);
     }
 
     // ---------- roots ----------

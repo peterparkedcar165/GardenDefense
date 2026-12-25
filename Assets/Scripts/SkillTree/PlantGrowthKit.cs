@@ -148,11 +148,12 @@ public static class PlantGrowthArt
         return made;
     }
 
-    // the points dot (art px): a 14 across disc in the dot's green and a 2 px dark ring round it, 18 across in all
+    // the points dot (art px): a 20 across disc in the dot's green and a 2 px dark ring round it, 24 across in all (Tommy,
+    // 2026-12-24: bigger than the mockup's 14)
     public static Sprite PointsDot()
     {
         if (pointsDot != null) return pointsDot;
-        const int size = 18;
+        const int size = 24;
         Color32 fill = new Color32(0x8F, 0xD2, 0x5C, 0xFF), ring = new Color32(0x1A, 0x12, 0x08, 0xFF), clear = new Color32(0, 0, 0, 0);
         Color32[] px = new Color32[size * size];
         for (int y = 0; y < size; y++)
@@ -160,7 +161,7 @@ public static class PlantGrowthArt
             {
                 float dx = x + 0.5f - size * 0.5f, dy = y + 0.5f - size * 0.5f;
                 float d = Mathf.Sqrt(dx * dx + dy * dy);
-                px[y * size + x] = d <= 7f ? fill : d <= 9f ? ring : clear;
+                px[y * size + x] = d <= 10f ? fill : d <= 12f ? ring : clear;
             }
         pointsDot = Make(px, size, size, "PointsDot");
         return pointsDot;

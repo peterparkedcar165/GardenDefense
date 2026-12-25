@@ -80,5 +80,11 @@ public class SkillTreeStyle : ScriptableObject
     [Tooltip("a link into a node still locked")]
     public Color linkDark = Hex("#4E5A50");
 
+    [Header("Plant Growth roots screen")]
+    [Tooltip("how far one wheel notch scrolls the ground up or down, canvas units (Tommy, 2026-12-24: faster, was 100)")]
+    public float soilScrollPerNotch = 200f;
+    [Tooltip("how far one wheel notch scrolls the plant row sideways, canvas units (a card is 184; Tommy, 2026-12-24: faster, was 175)")]
+    public float rowScrollPerNotch = 350f;
+
     public static Color Hex(string hex) => ColorUtility.TryParseHtmlString(hex, out Color c) ? c : Color.magenta;
 }
