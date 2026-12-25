@@ -59,6 +59,10 @@ public class LeafRangerProjectile : Projectile
         lastPos = transform.position;
     }
 
+    // it flies straight where it was aimed, ahead of its insect (Tommy, 2026-12-24: movement predicted rather than homing; the
+    // leaf ranger and each Leaping Arrows bounce aim with Insect.InterceptFor), its insect only lifting it to a flyer's height
+    protected override bool Homes => false;
+
     protected override bool ShotFromHigh => onHigh;
     protected override float RangeTravelled => travelled;
 
@@ -103,7 +107,7 @@ public class LeafRangerProjectile : Projectile
 
     // Ricochet (Plant Growth 10.2, Tommy 2026-12-08): instead of breaking on an obstacle or a cliff it glances off it, the
     // angle out equal to the angle in (mirrored round the surface's way out, read from the blocker's pixels around the
-    // spot). no hit: no damage, no Piercing used, no hit sounds, only its break sparks. it drops the insect it homed on
+    // spot). no hit: no damage, no Piercing used, no hit sounds, only its break sparks. it drops the insect it was aimed at
     // and keeps its speed and height, and goes on until its Piercing hits are used (no ricochet cap) or its whole path
     // reaches its range
     protected override void OnBlocked()
@@ -202,9 +206,12 @@ public class LeafRangerProjectile : Projectile
         }
         if (nearest == null) return false;
 
+        // straight at where the next insect will be when the arrow, now at its bounce speed, gets there
         trackedTarget = nearest.gameObject;
         trackedInsect = nearest;
-        direction = (nearest.GetAimPoint() - transform.position).normalized;
+        Vector3 lead = nearest.InterceptFor(transform.position, projectileSpeed * speedMultiplier) - transform.position;
+        lead.z = 0f;
+        direction = lead.sqrMagnitude > 0.000001f ? lead.normalized : (nearest.transform.position - transform.position).normalized;
         return true;
     }
 }

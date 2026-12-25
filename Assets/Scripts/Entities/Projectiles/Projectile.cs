@@ -246,6 +246,10 @@ public abstract class Projectile : MonoBehaviour
         if (source != null && source.data != null) SfxPlayer.Play(source.data.hitSound, transform.position);
         if (hit != null) PlaySound(hit);
     }
+    // false for a shot that flies straight where it was aimed (the leaf ranger's arrow, aimed ahead with Insect.InterceptFor): its
+    // tracked insect only lifts its visual to a flyer's height, and is let go once dead or behind it
+    protected virtual bool Homes => true;
+
     protected virtual void Move()
     {
         if (trackedTarget != null)
@@ -261,7 +265,9 @@ public abstract class Projectile : MonoBehaviour
                 Vector3 baseTargetPos = trackedInsect != null ? trackedInsect.transform.position : trackedTarget.transform.position;
                 Vector3 toTarget = baseTargetPos - transform.position;
                 if (Vector3.Dot(direction, toTarget) > 0)
-                    direction = toTarget.normalized;
+                {
+                    if (Homes) direction = toTarget.normalized;
+                }
                 else
                     { trackedTarget = null; trackedInsect = null; }
             }

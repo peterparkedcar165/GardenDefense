@@ -140,6 +140,17 @@ public class LeafRanger : Shooter
             ApplyEffect(new VerdantFervorEffect(this, passiveDuration, 1, this));
     }
 
+    // his arrows fly straight where the insect will be when they get there (Tommy, 2026-12-24: movement predicted rather than
+    // homing), along its path round its turns (Insect.InterceptFor), not the shooters' straight line guess
+    protected override Vector3 PredictTargetPosition(GameObject target)
+    {
+        Insect insect = target != null ? target.GetComponent<Insect>() : null;
+        if (insect == null) return target != null ? target.transform.position : transform.position;
+        Vector3 at = insect.InterceptFor(transform.position, projectileSpeed);
+        at.z = transform.position.z;
+        return at;
+    }
+
     protected override void Shoot(Vector3 target)
     {
         if (HasEffect<RapidFocusEffect>() && IsPath3Maxed)
