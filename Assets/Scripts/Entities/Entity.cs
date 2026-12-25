@@ -1526,6 +1526,8 @@ public abstract class Entity : MonoBehaviour
     private const float OutlineWidth = 0.05f;
     // how far out the copies lie right now, in the sprite's own space
     private float _outlineReach;
+    // the same while an outline shows, 0 when none does (LitHighlight keeps clear of it)
+    public float OutlineReach => _isHighlighted ? _outlineReach : 0f;
 
     private static Material _outlineMaterial;
     private static Material GetOutlineMaterial()

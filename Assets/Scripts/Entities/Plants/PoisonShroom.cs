@@ -169,6 +169,7 @@ public class PoisonShroom : Shooter
         if (insect == null || !insect.IsAlive) return;
         FlashEyes();
         MindAfterimage.Show(this, MainRenderer, OwnAfterimageGrowth, OwnAfterimageLength);
+        LitHighlight.Flash(this, MainRenderer, AttackPink, OwnAfterimageLength);
         StartCoroutine(HitAfterDelay(insect));
     }
 
@@ -176,6 +177,10 @@ public class PoisonShroom : Shooter
     // 1.2". its 0.8 seconds are twice the hit's delay, so it is at its biggest as the hit lands. the target's has a length of
     // its own (MindAfterimage.Length)
     private const float OwnAfterimageGrowth = 1.2f, OwnAfterimageLength = 0.8f;
+
+    // Tommy, 2026-12-25: "when the poison shroom attacks, please give it a slight pink highlight. (affected by light)": it comes
+    // and goes with his afterimage (LitHighlight). the pink of the Magic and On-Hit texts (Claude's pick)
+    private static readonly Color AttackPink = new Color32(0xFF, 0x80, 0xC0, 0xFF);
 
     // Tommy, 2026-12-25: "the attack will have a 0.4 delay before it can hit the target". his sound (data.attackSound,
     // psychic_soft, Tommy's) plays as he unleashes it, a swell that is loudest as the hit lands

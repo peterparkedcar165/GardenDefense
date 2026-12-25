@@ -95,15 +95,22 @@ public class MindAfterimage : MonoBehaviour
         Vector3 scale = at.lossyScale;
         Vector3 toFeet = at.rotation * Vector3.Scale(feet, scale);
 
-        // sorted where the body is (its own group's place, under tree tops), a hair further forward
+        SortInFront(sorter, body, InFront);
+        copy.transform.SetPositionAndRotation(at.position + toFeet * (1f - swell), at.rotation);
+        copy.transform.localScale = scale * swell;
+    }
+
+    // moves a sorting group to where a body is sorted (its own group's place, under tree tops), so much further forward: a
+    // hair, and what it holds lies over that body and still under whatever stands in front of it (LitHighlight as well)
+    public static void SortInFront(SortingGroup sorter, SpriteRenderer body, float by)
+    {
         SortingGroup group = body.GetComponentInParent<SortingGroup>();
         bool grouped = group != null && group.enabled;
         sorter.sortingLayerID = grouped ? group.sortingLayerID : body.sortingLayerID;
         sorter.sortingOrder = grouped ? group.sortingOrder : body.sortingOrder;
+        Vector3 at = body.transform.position;
         float sortY = grouped ? group.transform.position.y
-            : body.spriteSortPoint == SpriteSortPoint.Pivot ? at.position.y : body.bounds.center.y;
-        transform.position = new Vector3(at.position.x, sortY - InFront, at.position.z);
-        copy.transform.SetPositionAndRotation(at.position + toFeet * (1f - swell), at.rotation);
-        copy.transform.localScale = scale * swell;
+            : body.spriteSortPoint == SpriteSortPoint.Pivot ? at.y : body.bounds.center.y;
+        sorter.transform.position = new Vector3(at.x, sortY - by, at.z);
     }
 }
