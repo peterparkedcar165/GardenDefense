@@ -92,27 +92,31 @@ public class PoisonShroom : Shooter
         TickAim();
     }
 
-    // he floats (Tommy, 2026-12-25, with his new sprite: "the poison shroom will be floating, but not too high so it doesn't
-    // obstruct plants on the tile above"; then "higher", "the bobbing should be smooth rather than snapping"). his Visual
-    // rests 10 px over his tile's middle (the prefab, about where the other plants stand; his cap's top 2 px into the tile
-    // above), and bobs smoothly FloatPixels up and down over FloatPeriod seconds of game time. his shadow stays on the ground
-    // 21 px under his tile's middle (the prefab), a little smaller while he is up. each one starts somewhere in the bob, and
-    // it holds while he is stunned or frozen solid (Claude's picks)
+    // he floats (Tommy, 2026-12-25: "the poison shroom will be floating, but not too high so it doesn't obstruct plants on the
+    // tile above"; then higher twice, his shadow "about at 35% of the height of the tile" and he "a little bit" higher over it;
+    // "the bobbing should be smooth rather than snapping"). in the prefab his shadow lies 0.15 under his tile's middle, 35% up
+    // it, and his Visual rests 24 px over the middle (Claude's number): his tentacles hang about 10 px over the shadow, and his
+    // cap reaches 17 px into the tile above, no further than the feet of a plant there. he bobs smoothly FloatPixels up and
+    // down over FloatPeriod seconds of game time, his shadow a little smaller while he is up; each one starts somewhere in the
+    // bob, and it holds while he is stunned or frozen solid (Claude's picks)
     private const float FloatPixels = 2f, FloatPeriod = 2.4f, FloatPixelsPerUnit = 64f, ShadowShrinkPerPixel = 0.04f;
+    // about where the look of a plant that stands on its tile rests, over the tile's middle
+    private const float StandingHeight = 10f / 64f;
     private Transform _floatBody, _floatShadow;
-    private float _floatRestY, _floatClock, _floatPixels;
+    private float _floatHeight, _floatClock, _floatBob;
     private Vector3 _floatShadowScale;
 
-    // what follows him follows the bob (Entity.BodyLift): his body's lift off its rest height, and his Visual for what is
-    // stuck onto him
-    public override Vector3 BodyLift => new Vector3(0f, _floatPixels / FloatPixelsPerUnit, 0f);
+    // what follows him follows his body (Entity.BodyLift; Tommy: "all visuals that follow the poison shroom should actually
+    // follow it"): how much higher it floats than a standing plant's, bob and all, for what goes round it or flies to it
+    // (Calendula's wisps), and his Visual for what is stuck onto him
+    public override Vector3 BodyLift => new Vector3(0f, _floatHeight + _floatBob, 0f);
     public override Transform BodyTransform => _floatBody != null ? _floatBody : transform;
 
     private void SetUpFloat()
     {
         _floatBody = transform.Find("Visual");
         _floatShadow = transform.Find("Shadow");
-        if (_floatBody != null) _floatRestY = _floatBody.localPosition.y;
+        if (_floatBody != null) _floatHeight = _floatBody.localPosition.y - StandingHeight;
         if (_floatShadow != null) _floatShadowScale = _floatShadow.localScale;
         _floatClock = Random.value * FloatPeriod;
     }
@@ -122,10 +126,10 @@ public class PoisonShroom : Shooter
         if (_floatBody == null) return;
         if (!IsStunned && !IsFrozenSolid) _floatClock += Time.deltaTime;
         float pixels = Mathf.Sin(_floatClock * 2f * Mathf.PI / FloatPeriod) * FloatPixels;
-        _floatPixels = pixels;
-        Vector3 at = _floatBody.localPosition;
-        at.y = _floatRestY + pixels / FloatPixelsPerUnit;
-        _floatBody.localPosition = at;
+        // only the bob's own change is added, so anything else that moves his Visual (a pot's lift, SitInPot) stays
+        float bob = pixels / FloatPixelsPerUnit;
+        _floatBody.localPosition += new Vector3(0f, bob - _floatBob, 0f);
+        _floatBob = bob;
         if (_floatShadow != null)
         {
             float shrink = 1f - ShadowShrinkPerPixel * pixels;
