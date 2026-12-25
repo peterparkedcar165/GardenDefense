@@ -3,8 +3,9 @@ using TMPro;
 
 public class SunIndicator : TextIndicator
 {
-    // gap between the end of the text and the start of the icon; tune to taste
-    private const float IconGap = 0.2f;
+    // from the end of the text to the middle of the icon: half the icon (0.5 units since Tommy's 32 px sun, 2026-12-25; it was
+    // 0.375, with 0.2 here) and the same sliver between them as before; tune to taste
+    private const float IconGap = 0.2625f;
 
     // same launch speed as DamageIndicator
     protected override float MinVerticalSpeed => 1f;
