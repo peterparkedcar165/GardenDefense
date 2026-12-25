@@ -12,6 +12,13 @@ public class PlantData : ScriptableObject
     [Header("Display")]
     public Plant plantPrefab;
     public Sprite icon;
+    // a sprite for portraits only (Tommy, 2026-12-24: the Waterlily's, moved down so her bottom sits on the portrait's
+    // rim). when set, icon follows it instead of the Visual's sprite; the game still draws the prefab's own sprites.
+    // its pivot must stay on the same art pixel as the idle frames' pivot, so animated portraits (lined up by pivots)
+    // move with it
+    [Tooltip("optional portrait sprite: icon follows it instead of the prefab Visual's sprite. keep its pivot on the " +
+        "idle frames' pivot pixel so animated portraits line up")]
+    public Sprite portraitSprite;
     [Tooltip("the skill's icon in the plant info panel's skill frame, stretched to fill its 66 unit window " +
         "(33 art px; Acorn Knight's is 54 px). empty: the element's icon")]
     public Sprite skillIcon;
@@ -28,6 +35,11 @@ public class PlantData : ScriptableObject
     // runs whenever this asset's Inspector validates (editor-only, never called in a build)
     private void OnValidate()
     {
+        if (portraitSprite != null)
+        {
+            icon = portraitSprite;
+            return;
+        }
         if (plantPrefab == null) return;
         Transform visual = plantPrefab.transform.Find("Visual");
         SpriteRenderer sr = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
