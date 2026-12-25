@@ -6,8 +6,8 @@ using System.Collections.Generic;
 // pokemon", "when it deals the damage, there's an afterimage of the target that grows up and back down"), and his own
 // as he attacks ("add the same afterimage on the poison shroom himself the moment he attacks, but with a strength of
 // 1.2"): a copy of the sprite that swells to so many times its size and settles back over so many seconds of game time,
-// half of them up and half down. as Tommy set it: "make the strength be 1.75", "for the afterimage on the target, let's
-// make the total 0.4", "make the afterimages actually render in front of the actual entity" (they were behind it
+// half of them up and half down. as Tommy set it: "make the strength be 1.75", "for the target, make the duration of
+// the after image 0.6", "make the afterimages actually render in front of the actual entity" (they were behind it
 // before), "the pivot be at their feet, so nothing grows downwards", "the color should be the same as the insect aka
 // unchanged", "an opacity of 50%". it wears the frame its body shows, turned as it is, so once it has settled back it
 // lies exactly on it, looks the same and needs no fade. an object of its own, following the body, hidden while the body
@@ -16,7 +16,7 @@ using System.Collections.Generic;
 public class MindAfterimage : MonoBehaviour
 {
     private const float Growth = 1.75f;
-    private const float Length = 0.4f;
+    private const float Length = 0.6f;
     private const float Opacity = 0.5f;
     // how much further forward than its body it sorts: next to nothing, so it lies over that body and its outline alone, and
     // whatever stands in front of the body covers the afterimage as well
