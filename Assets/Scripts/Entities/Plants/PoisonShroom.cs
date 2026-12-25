@@ -180,13 +180,14 @@ public class PoisonShroom : Shooter
         Insect insect = picked != null ? picked.GetComponent<Insect>() : null;
         if (insect == null || !insect.IsAlive) return;
         FlashEyes();
-        MindAfterimage.Show(this, MainRenderer, OwnAfterimageGrowth);
+        MindAfterimage.Show(this, MainRenderer, OwnAfterimageGrowth, OwnAfterimageLength);
         StartCoroutine(HitAfterDelay(insect));
     }
 
     // Tommy, 2026-12-25: "add the same afterimage on the poison shroom himself the moment he attacks, but with a strength of
-    // 1.2". its 0.8 seconds are twice the hit's delay, so it is at its biggest as the hit lands
-    private const float OwnAfterimageGrowth = 1.2f;
+    // 1.2". its 0.8 seconds are twice the hit's delay, so it is at its biggest as the hit lands. the target's own is the
+    // shorter one, 0.4 (Tommy), so both have settled back at the same moment
+    private const float OwnAfterimageGrowth = 1.2f, OwnAfterimageLength = 0.8f;
 
     // Tommy, 2026-12-25: "the attack will have a 0.4 delay before it can hit the target". his sound (data.attackSound,
     // psychic_soft, Tommy's) plays as he unleashes it, a swell that is loudest as the hit lands
