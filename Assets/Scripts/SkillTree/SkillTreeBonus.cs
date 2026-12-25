@@ -69,6 +69,8 @@ public static class SkillTreeBonus
             case StatType.Path1LevelAdder:
             case StatType.DrainHealShareFlat:
             case StatType.GrassResistanceShredFlat:
+            // his attack is what puts Neurotoxin on, for its seconds (Tommy, 2026-12-25)
+            case StatType.NeurotoxinDurationFlat:
                 return 1;
             case StatType.SoakDurationFlat:
             case StatType.GoldenSapCapFlat:
@@ -78,7 +80,6 @@ public static class SkillTreeBonus
             case StatType.MaxSlowStacksFlat:
             case StatType.IlluminationRangeAdder:
             case StatType.SnowMarkPercentFlat:
-            case StatType.NeurotoxinDurationFlat:
             case StatType.Armor:
             case StatType.ArmorTotalMultiplier:
             case StatType.MaxHealth:
