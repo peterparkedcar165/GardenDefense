@@ -61,6 +61,73 @@ public class GerminateEffect : StatusEffect
 
     public override void OnTick(float deltaTime) { }
 
+    // the bloom (Tommy, 2026-12-25): his two green flowers (Sprites/Effects/GerminateFlowers on the GerminateParticle material,
+    // one of the two at random for each) burst from the middle, slowing evenly to a stop around the circle's edge (80 to 100% of
+    // the radius), then shrink to nothing as their opacity falls from 0.75 to 0. 40 flowers drawn at their own 32 px, over
+    // 0.6 s, the burst the first 45% of it (Claude's picks)
+    private const float BloomLifetime = 0.6f, BloomBurstShare = 0.45f, BloomFlowerSize = 0.5f, BloomOpacity = 0.75f;
+    private const int BloomFlowers = 40;
+
+    private static void ShapeBloom(ParticleSystem ps, float radius)
+    {
+        float burstTime = BloomLifetime * BloomBurstShare;
+        var main = ps.main;
+        main.startLifetime = BloomLifetime;
+        // a speed falling evenly to nothing over burstTime covers half of start speed x burstTime
+        main.startSpeed = new ParticleSystem.MinMaxCurve(2f * radius * 0.8f / burstTime, 2f * radius / burstTime);
+        main.startSize = BloomFlowerSize;
+        main.startColor = Color.white;
+        main.startRotation = 0f;
+
+        var emission = ps.emission;
+        emission.rateOverTime = 0f;
+        emission.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)BloomFlowers) });
+
+        // all from the middle
+        var shape = ps.shape;
+        shape.radius = 0.02f;
+        shape.radiusThickness = 1f;
+
+        var limit = ps.limitVelocityOverLifetime;
+        limit.enabled = false;
+
+        float fallRate = 1f / BloomBurstShare;
+        var velocity = ps.velocityOverLifetime;
+        velocity.enabled = true;
+        velocity.x = velocity.y = velocity.z = new ParticleSystem.MinMaxCurve(0f);
+        velocity.speedModifier = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(
+            new Keyframe(0f, 1f, -fallRate, -fallRate),
+            new Keyframe(BloomBurstShare, 0f, -fallRate, 0f),
+            new Keyframe(1f, 0f, 0f, 0f)));
+
+        float shrinkRate = 1f / (1f - BloomBurstShare);
+        var size = ps.sizeOverLifetime;
+        size.enabled = true;
+        size.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(
+            new Keyframe(0f, 1f, 0f, 0f),
+            new Keyframe(BloomBurstShare, 1f, 0f, -shrinkRate),
+            new Keyframe(1f, 0f, -shrinkRate, 0f)));
+
+        var colour = ps.colorOverLifetime;
+        colour.enabled = true;
+        Gradient fade = new Gradient();
+        fade.SetKeys(
+            new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
+            new[] { new GradientAlphaKey(BloomOpacity, 0f), new GradientAlphaKey(BloomOpacity, BloomBurstShare), new GradientAlphaKey(0f, 1f) });
+        colour.color = new ParticleSystem.MinMaxGradient(fade);
+
+        // one of the two flowers each, kept for its whole life (frame over time is a share of the sheet: a random constant)
+        var sheet = ps.textureSheetAnimation;
+        sheet.enabled = true;
+        sheet.mode = ParticleSystemAnimationMode.Grid;
+        sheet.numTilesX = 2;
+        sheet.numTilesY = 1;
+        sheet.animation = ParticleSystemAnimationType.WholeSheet;
+        sheet.frameOverTime = new ParticleSystem.MinMaxCurve(0f, 0.9999f);
+        sheet.startFrame = 0f;
+        sheet.cycleCount = 1;
+    }
+
     readonly DamageTag[] damageTags = new DamageTag[] { DamageTag.AoE, DamageTag.ElementalDebuff };
     public override void OnExpire()
     {
@@ -75,43 +142,7 @@ public class GerminateEffect : StatusEffect
         {
             GameObject burst = Object.Instantiate(bloomPrefab, target.transform.position, Quaternion.identity);
             ParticleSystem ps = burst.GetComponent<ParticleSystem>();
-            if (ps != null)
-            {
-                const float lifetime = 0.25f;
-
-                var main = ps.main;
-                main.startLifetime = lifetime;
-                main.startSpeed = new ParticleSystem.MinMaxCurve(
-                    aoeRadius * 0.7f / lifetime,
-                    aoeRadius        / lifetime);
-
-                var lvol = ps.limitVelocityOverLifetime;
-                lvol.enabled = true;
-                lvol.separateAxes = false;
-                lvol.dampen = 0.4f;
-                AnimationCurve limitCurve = new AnimationCurve(
-                    new Keyframe(0f,   1f, 0f, 0f),
-                    new Keyframe(0.5f, 1f, 0f, 0f),
-                    new Keyframe(1f,   0f, 0f, 0f)
-                );
-                lvol.limit = new ParticleSystem.MinMaxCurve(aoeRadius / lifetime, limitCurve);
-
-                var col = ps.colorOverLifetime;
-                col.enabled = true;
-                Gradient gradient = new Gradient();
-                gradient.SetKeys(
-                    new GradientColorKey[] {
-                        new GradientColorKey(Color.white, 0f),
-                        new GradientColorKey(Color.white, 1f)
-                    },
-                    new GradientAlphaKey[] {
-                        new GradientAlphaKey(1f, 0f),
-                        new GradientAlphaKey(1f, 0.5f),
-                        new GradientAlphaKey(0f, 1f)
-                    }
-                );
-                col.color = new ParticleSystem.MinMaxGradient(gradient);
-            }
+            if (ps != null) ShapeBloom(ps, aoeRadius);
         }
 
         float damage = ComputeDamage();
