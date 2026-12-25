@@ -95,13 +95,16 @@ public class GerminateBulb : MonoBehaviour
 
     private void LateUpdate() => Mirror();
 
+    // 75% opaque (Tommy, 2026-12-25)
+    private const float Opacity = 0.75f;
+
     // seen while the insect's sprite is (fog and darkness hide insects), at its fade
     private void Mirror()
     {
-        if (sr == null || body == null) return;
-        sr.enabled = body.enabled;
+        if (sr == null) return;
+        if (body != null) sr.enabled = body.enabled;
         Color c = sr.color;
-        c.a = body.color.a;
+        c.a = Opacity * (body != null ? body.color.a : 1f);
         sr.color = c;
     }
 }

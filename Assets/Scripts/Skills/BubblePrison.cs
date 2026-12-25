@@ -56,6 +56,7 @@ public class BubblePrison : MonoBehaviour
     // the ground to the trap radius, bubbles floating up over the trap area (they're bubbles: they float, they don't
     // fall like drops), and bubbles evenly round the big bubble's outline where it pops, showing its roundness
     private GameObject splashPrefab;
+    private SoundEffect landSound;
     private int splashRing = 150, splashFloat = 100, splashOutline = 80;
     private const float RingLifetime = 0.7f;
     private static Gradient _fade;
@@ -79,6 +80,7 @@ public class BubblePrison : MonoBehaviour
         WaterlilyData data = source != null ? source.data as WaterlilyData : null;
         visualRenderer = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
         if (source is Waterlily lily) splashPrefab = lily.SplashParticlePrefab;
+        if (data != null) landSound = data.prisonLandSound;
         if (data != null)
         {
             splashRing = Mathf.Max(0, data.prisonSplashRingParticles);
@@ -225,6 +227,8 @@ public class BubblePrison : MonoBehaviour
         // screen, whether it caught anything or not
         ImpactInsects();
         Splash();
+        // its splash sound (Tommy, 2026-12-25), kept with her data from the start so it plays even if she died while it flew
+        if (landSound != null) SfxPlayer.Play(landSound, transform.position);
         ScreenShake.Bump(landShakePixels, landShakeSeconds);
 
         Destroy(gameObject);

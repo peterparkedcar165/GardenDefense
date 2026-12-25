@@ -181,6 +181,13 @@ MonoBehaviour:
   prisonSplashRingParticles: 150
   prisonSplashFloatParticles: 100
   prisonSplashOutlineParticles: 80
+  prisonLandSound:
+    clips:
+    - clip: {fileID: 8300000, guid: 88c1dbd46ac64dd0abe442e717003397, type: 3}
+      volume: 0.3
+      minPitch: 0.95
+      maxPitch: 1.05
+      alwaysPlay: 0
   prisonTrappedExtraSize: 0.15
   prisonBubbleTransparency: 0.502
   path1AttackDamagePerLevel: 5

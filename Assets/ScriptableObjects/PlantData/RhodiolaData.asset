@@ -101,7 +101,7 @@ MonoBehaviour:
   attackSound:
     clips:
     - clip: {fileID: 8300000, guid: 506df28b42cb4980ae6fead703b975dd, type: 3}
-      volume: 0.2
+      volume: 0.15
       minPitch: 0.95
       maxPitch: 1.05
       alwaysPlay: 0
@@ -159,12 +159,12 @@ MonoBehaviour:
     begin: {fileID: 8300000, guid: 83967a53f07042a0a1be1389848141ca, type: 3}
     loop: {fileID: 8300000, guid: c5ec3a5e29dd4a2b91a45429174c0023, type: 3}
     end: {fileID: 8300000, guid: 38bde89e94d6411dbc780435dd3b9b71, type: 3}
-    volume: 0.2
+    volume: 0.1
     earlyShare: 0.4
   moteArriveSound:
     clips:
     - clip: {fileID: 8300000, guid: c1f4bc53b0ae4f45aa3c8c70ab5df42e, type: 3}
-      volume: 0.2
+      volume: 0.1
       minPitch: 0.95
       maxPitch: 1.05
       alwaysPlay: 0
