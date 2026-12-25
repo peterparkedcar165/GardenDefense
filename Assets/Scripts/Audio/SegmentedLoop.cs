@@ -4,8 +4,10 @@ using UnityEngine;
 // heals for long, sometimes it heals for just half a second"): its beginning, its loop for as long as it goes on, and its
 // ending. the loop is scheduled on the audio clock to start the sample the beginning ends (the parts are cut from one
 // recording, the loop's end crossfaded into its start), so there is no gap. stopping crossfades whatever is playing into the
-// ending; stopped while the beginning is still rising, the beginning just fades out (the ending starts loud). one per user,
-// made once and played again and again, routed through the game's sound effects mixer group like SfxPlayer's sounds
+// ending; stopped while the beginning is still rising, the beginning just fades out (the ending starts loud). it holds while
+// the game is paused (Tommy, 2026-12-24: the rhodiola's heal beam didn't stop looping on pause): every part pauses where it
+// is and goes on when the game resumes, the loop scheduled again to start as the beginning ends. one per user, made once and
+// played again and again, routed through the game's sound effects mixer group like SfxPlayer's sounds
 public class SegmentedLoop : MonoBehaviour
 {
     // how long whatever is playing takes to give way to the ending, and the beginning to fade out when stopped early
@@ -19,6 +21,10 @@ public class SegmentedLoop : MonoBehaviour
     private float fadeStart = -1f, fadeLength;
     private float beginFrom, loopFrom;
     private float endIn = -1f;
+    // held for the game's pause: since when, and how long the beginning still had to go before the loop when it was held
+    private bool held;
+    private float heldSince;
+    private double loopLeftAtHold = -1;
 
     public bool IsPlaying => playing;
 
@@ -99,6 +105,8 @@ public class SegmentedLoop : MonoBehaviour
     public void Silence()
     {
         playing = false;
+        held = false;
+        loopLeftAtHold = -1;
         fadeStart = -1f;
         endIn = -1f;
         begin.Stop();
@@ -108,6 +116,12 @@ public class SegmentedLoop : MonoBehaviour
 
     private void Update()
     {
+        bool gamePaused = Time.timeScale <= 0f;
+        if (gamePaused != held)
+        {
+            if (gamePaused) Hold(); else Release();
+        }
+        if (held) return;
         float now = Time.unscaledTime;
         if (endIn >= 0f && parts != null)
         {
@@ -125,6 +139,38 @@ public class SegmentedLoop : MonoBehaviour
             loop.Stop();
             fadeStart = -1f;
         }
+    }
+
+    // the game paused: every part stops where it is; a loop still waiting for the beginning to end is taken off the clock
+    private void Hold()
+    {
+        held = true;
+        heldSince = Time.unscaledTime;
+        double dsp = AudioSettings.dspTime;
+        loopLeftAtHold = playing && dsp < loopStartsAt ? loopStartsAt - dsp : -1;
+        if (loopLeftAtHold >= 0) loop.Stop();
+        begin.Pause();
+        loop.Pause();
+        end.Pause();
+    }
+
+    // the game goes on: every part from where it stopped, the waiting loop timed again to the beginning's end, and a fade
+    // in progress goes on from where it was
+    private void Release()
+    {
+        held = false;
+        float pausedFor = Time.unscaledTime - heldSince;
+        if (fadeStart >= 0f) fadeStart += pausedFor;
+        if (endIn >= 0f) endIn += pausedFor;
+        begin.UnPause();
+        loop.UnPause();
+        end.UnPause();
+        if (loopLeftAtHold >= 0 && playing)
+        {
+            loopStartsAt = AudioSettings.dspTime + loopLeftAtHold;
+            loop.PlayScheduled(loopStartsAt);
+        }
+        loopLeftAtHold = -1;
     }
 
     private void OnDisable() => Silence();
