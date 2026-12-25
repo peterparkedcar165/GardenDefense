@@ -941,72 +941,12 @@
    }
   },
   {
-   "id": "Begonia",
-   "name": "Begonia",
-   "element": "Water",
-   "locked": false,
+   "id": "PoisonShroom",
+   "name": "Poison Shroom",
+   "element": "Poison",
+   "locked": true,
    "isNew": false,
-   "unlock": "Unlocked by clearing Level 4",
-   "damage": "Physical",
-   "sun": "250",
-   "skillName": "Blessed Mist",
-   "desc": "The <color=#4FC3F7><b>Begonia</b></color> grows wet flowers that prime nearby insects with water, and sharpens nearby allies' precision and power, blessing them with the strength of water.",
-   "stats": [
-    {
-     "icon": "heart",
-     "label": "Health",
-     "value": "300"
-    },
-    {
-     "icon": "st_ad",
-     "label": "Attack Damage",
-     "value": "24"
-    },
-    {
-     "icon": "st_as",
-     "label": "Attack Speed",
-     "value": "0.3"
-    },
-    {
-     "icon": "st_rng",
-     "label": "Attack Range",
-     "value": "3"
-    },
-    {
-     "icon": "st_arm",
-     "label": "Armor",
-     "value": "0"
-    },
-    {
-     "icon": "st_mr",
-     "label": "Magic Armor",
-     "value": "0"
-    }
-   ],
-   "attack": {
-    "text": "Grows wet flowers around her, applying <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> primer to insects in contact with them and reducing its internal cooldown by <color=#00FF00><b>2.0s</b></color>. Insects in contact with her flowers have <color=#00FF00><b>12%</b></color> reduced <color=#00FF00><b><link=\"kw:Grass Resistance\">Grass Resistance</link></b></color>.",
-    "max": "When her <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> primer sets off a reaction, the reaction is credited to whoever applied the first primer, using that plant's stats instead of hers.",
-    "detail": "Grows wet flowers around her, applying <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> primer to insects in contact with them and reducing its internal cooldown by <color=#00FF00><b>[(2.0s) + (0.4s/Lvl.)]</b></color>. Insects in contact with her flowers have <color=#00FF00><b>[(12%) + (4%/Lvl.)]</b></color> reduced <color=#00FF00><b><link=\"kw:Grass Resistance\">Grass Resistance</link></b></color>.",
-    "detailMax": "When her <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> primer sets off a reaction, the reaction is credited to whoever applied the first primer, using that plant's stats instead of hers.",
-    "brief": "Grows wet flowers around her that put the <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> primer on insects and lower their <color=#00FF00><b><link=\"kw:Grass Resistance\">Grass Resistance</link></b></color>.",
-    "briefMax": "Reactions set off by her Water primer use the stats of the plant that applied the first primer."
-   },
-   "passive": {
-    "text": "The <color=#4FC3F7><b>Begonia</b></color> gains <color=#00FF00><b>16%</b></color> base <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color> and <color=#00FF00><b>8%</b></color> base <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color>.\n\nOther plants within her attack radius are granted <color=#4FC3F7><b><link=\"kw:Blooming Vapor\">Blooming Vapor</link></b></color>, increasing their <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color> by <color=#00FF00><b>14%</b></color> and <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color> by <color=#00FF00><b>7%</b></color> (85% of her own). Their <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> triggers detonate <color=#00FF00><b>0.5s</b></color> earlier.",
-    "max": "<color=#4FC3F7><b><link=\"kw:Blooming Vapor\">Blooming Vapor</link></b></color> allows <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> triggers to critically strike.",
-    "detail": "The <color=#4FC3F7><b>Begonia</b></color> gains <color=#00FF00><b>[(16%) + (4%/Lvl.) + <color=#FFB6C1>24% <link=\"kw:Magic Power\">Magic Power</link></color>]</b></color> base <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color> and <color=#00FF00><b>[(8%) + (2%/Lvl.) + <color=#FFB6C1>24% <link=\"kw:Magic Power\">Magic Power</link></color>]</b></color> base <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color>.\n\nOther plants within her attack radius are granted <color=#4FC3F7><b><link=\"kw:Blooming Vapor\">Blooming Vapor</link></b></color>, increasing their <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color> and <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color> by <color=#00FF00><b>[(85%) + (5%/Lvl.)]</b></color> of her own, and making their <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> triggers detonate <color=#00FF00><b>[(0.5s) + (0.1s/Lvl.)]</b></color> earlier.",
-    "detailMax": "<color=#4FC3F7><b><link=\"kw:Blooming Vapor\">Blooming Vapor</link></b></color> allows <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> triggers to critically strike.",
-    "brief": "Raises her own <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color> and <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color>, and blesses the plants near her with part of it. Their <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> goes off sooner.",
-    "briefMax": "Blessed plants' <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> can crit."
-   },
-   "skill": {
-    "text": "Plants within her attack range are granted <color=#4FC3F7><b><link=\"kw:Blessed Mist\">Blessed Mist</link></b></color> for <color=#00FF00><b>20s</b></color>, increasing <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> by <color=#00FF00><b>12%</b></color>. While active, dealing <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> or <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> damage reduces that insect's own primer cooldown for that element by <color=#00FF00><b>0.5s</b></color>.",
-    "max": "Blessed Mist plants' <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> effect has its radius increased by <color=#00FF00><b>50%</b></color>.",
-    "detail": "Plants within her attack range are granted <color=#4FC3F7><b><link=\"kw:Blessed Mist\">Blessed Mist</link></b></color> for <color=#00FF00><b>[(20) + (1/Lvl.)]</b></color> seconds, increasing <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> by <color=#00FF00><b>[(12%) + (6%/Lvl.) + <color=#FFB6C1>24% <link=\"kw:Magic Power\">Magic Power</link></color>]</b></color>. While active, dealing <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> or <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> damage reduces that insect's own primer cooldown for that element by <color=#00FF00><b>[(0.5s) + (0.1s/Lvl.)]</b></color>.",
-    "detailMax": "Blessed Mist plants' <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> effect has its radius increased by <color=#00FF00><b>50%</b></color>.",
-    "brief": "Makes the plants near her <color=#00FF00><b><link=\"kw:Blossom\">Blossom</link></b></color>: faster attacks, and their Water and Grass hits recharge primers faster.",
-    "briefMax": "Blessed Mist plants' <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> covers a bigger area."
-   }
+   "unlock": "Unlocked by clearing Level 4"
   },
   {
    "id": "Calendula",
@@ -1117,12 +1057,72 @@
    "unlock": "Unlocked by clearing Level 13"
   },
   {
-   "id": "PoisonShroom",
-   "name": "Poison Shroom",
-   "element": "Poison",
-   "locked": true,
+   "id": "Begonia",
+   "name": "Begonia",
+   "element": "Water",
+   "locked": false,
    "isNew": false,
-   "unlock": "Unlocked by clearing Level 14"
+   "unlock": "Unlocked by clearing Level 14",
+   "damage": "Physical",
+   "sun": "250",
+   "skillName": "Blessed Mist",
+   "desc": "The <color=#4FC3F7><b>Begonia</b></color> grows wet flowers that prime nearby insects with water, and sharpens nearby allies' precision and power, blessing them with the strength of water.",
+   "stats": [
+    {
+     "icon": "heart",
+     "label": "Health",
+     "value": "300"
+    },
+    {
+     "icon": "st_ad",
+     "label": "Attack Damage",
+     "value": "24"
+    },
+    {
+     "icon": "st_as",
+     "label": "Attack Speed",
+     "value": "0.3"
+    },
+    {
+     "icon": "st_rng",
+     "label": "Attack Range",
+     "value": "3"
+    },
+    {
+     "icon": "st_arm",
+     "label": "Armor",
+     "value": "0"
+    },
+    {
+     "icon": "st_mr",
+     "label": "Magic Armor",
+     "value": "0"
+    }
+   ],
+   "attack": {
+    "text": "Grows wet flowers around her, applying <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> primer to insects in contact with them and reducing its internal cooldown by <color=#00FF00><b>2.0s</b></color>. Insects in contact with her flowers have <color=#00FF00><b>12%</b></color> reduced <color=#00FF00><b><link=\"kw:Grass Resistance\">Grass Resistance</link></b></color>.",
+    "max": "When her <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> primer sets off a reaction, the reaction is credited to whoever applied the first primer, using that plant's stats instead of hers.",
+    "detail": "Grows wet flowers around her, applying <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> primer to insects in contact with them and reducing its internal cooldown by <color=#00FF00><b>[(2.0s) + (0.4s/Lvl.)]</b></color>. Insects in contact with her flowers have <color=#00FF00><b>[(12%) + (4%/Lvl.)]</b></color> reduced <color=#00FF00><b><link=\"kw:Grass Resistance\">Grass Resistance</link></b></color>.",
+    "detailMax": "When her <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> primer sets off a reaction, the reaction is credited to whoever applied the first primer, using that plant's stats instead of hers.",
+    "brief": "Grows wet flowers around her that put the <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> primer on insects and lower their <color=#00FF00><b><link=\"kw:Grass Resistance\">Grass Resistance</link></b></color>.",
+    "briefMax": "Reactions set off by her Water primer use the stats of the plant that applied the first primer."
+   },
+   "passive": {
+    "text": "The <color=#4FC3F7><b>Begonia</b></color> gains <color=#00FF00><b>16%</b></color> base <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color> and <color=#00FF00><b>8%</b></color> base <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color>.\n\nOther plants within her attack radius are granted <color=#4FC3F7><b><link=\"kw:Blooming Vapor\">Blooming Vapor</link></b></color>, increasing their <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color> by <color=#00FF00><b>14%</b></color> and <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color> by <color=#00FF00><b>7%</b></color> (85% of her own). Their <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> triggers detonate <color=#00FF00><b>0.5s</b></color> earlier.",
+    "max": "<color=#4FC3F7><b><link=\"kw:Blooming Vapor\">Blooming Vapor</link></b></color> allows <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> triggers to critically strike.",
+    "detail": "The <color=#4FC3F7><b>Begonia</b></color> gains <color=#00FF00><b>[(16%) + (4%/Lvl.) + <color=#FFB6C1>24% <link=\"kw:Magic Power\">Magic Power</link></color>]</b></color> base <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color> and <color=#00FF00><b>[(8%) + (2%/Lvl.) + <color=#FFB6C1>24% <link=\"kw:Magic Power\">Magic Power</link></color>]</b></color> base <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color>.\n\nOther plants within her attack radius are granted <color=#4FC3F7><b><link=\"kw:Blooming Vapor\">Blooming Vapor</link></b></color>, increasing their <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color> and <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color> by <color=#00FF00><b>[(85%) + (5%/Lvl.)]</b></color> of her own, and making their <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> triggers detonate <color=#00FF00><b>[(0.5s) + (0.1s/Lvl.)]</b></color> earlier.",
+    "detailMax": "<color=#4FC3F7><b><link=\"kw:Blooming Vapor\">Blooming Vapor</link></b></color> allows <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> triggers to critically strike.",
+    "brief": "Raises her own <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color> and <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color>, and blesses the plants near her with part of it. Their <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> goes off sooner.",
+    "briefMax": "Blessed plants' <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> can crit."
+   },
+   "skill": {
+    "text": "Plants within her attack range are granted <color=#4FC3F7><b><link=\"kw:Blessed Mist\">Blessed Mist</link></b></color> for <color=#00FF00><b>20s</b></color>, increasing <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> by <color=#00FF00><b>12%</b></color>. While active, dealing <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> or <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> damage reduces that insect's own primer cooldown for that element by <color=#00FF00><b>0.5s</b></color>.",
+    "max": "Blessed Mist plants' <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> effect has its radius increased by <color=#00FF00><b>50%</b></color>.",
+    "detail": "Plants within her attack range are granted <color=#4FC3F7><b><link=\"kw:Blessed Mist\">Blessed Mist</link></b></color> for <color=#00FF00><b>[(20) + (1/Lvl.)]</b></color> seconds, increasing <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> by <color=#00FF00><b>[(12%) + (6%/Lvl.) + <color=#FFB6C1>24% <link=\"kw:Magic Power\">Magic Power</link></color>]</b></color>. While active, dealing <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> or <color=#00FF00><b><link=\"kw:Grass\">Grass</link></b></color> damage reduces that insect's own primer cooldown for that element by <color=#00FF00><b>[(0.5s) + (0.1s/Lvl.)]</b></color>.",
+    "detailMax": "Blessed Mist plants' <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> effect has its radius increased by <color=#00FF00><b>50%</b></color>.",
+    "brief": "Makes the plants near her <color=#00FF00><b><link=\"kw:Blossom\">Blossom</link></b></color>: faster attacks, and their Water and Grass hits recharge primers faster.",
+    "briefMax": "Blessed Mist plants' <color=#00FF00><b><link=\"kw:Germinate\">Germinate</link></b></color> covers a bigger area."
+   }
   },
   {
    "id": "BirdOfParadise",
