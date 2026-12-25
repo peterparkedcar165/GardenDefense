@@ -144,7 +144,6 @@
     <Compile Include="Assets\Scripts\Environment\WaterTile.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\HardCC\KnockUpEffect.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\BirdOfParadiseData.cs" />
-    <Compile Include="Assets\Scripts\StatusEffect\DoTEffect\ToxinEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\AloeVera.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\WoodAntData.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\GhostFlicker.cs" />
@@ -174,6 +173,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\ArtificialSunEffect.cs" />
     <Compile Include="Assets\Scripts\UI\InsectShowcaseStyle.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\ScorpionData.cs" />
+    <Compile Include="Assets\Scripts\StatusEffect\DoTEffect\NeurotoxinEffect.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\DecayEffect.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\BogIrisData.cs" />
     <Compile Include="Assets\Scripts\UI\GameControlsStyle.cs" />
@@ -246,6 +246,7 @@
     <Compile Include="Assets\Scripts\PlantDataTypes\HollyData.cs" />
     <Compile Include="Assets\Scripts\Mulch\LongStemMulchData.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Carrot.cs" />
+    <Compile Include="Assets\Scripts\StatusEffect\LitHighlight.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\Lobber.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\CorrosionEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\WinterMoth.cs" />
