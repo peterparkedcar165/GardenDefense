@@ -1,9 +1,10 @@
 using UnityEngine;
 
 // the bulb on an insect with Germinate (Tommy, 2026-12-24, Downloads/gd_bulb_rotate): his rotating bulb, 11 frames at 130 ms,
-// stuck onto its sprite while Germinate lasts and gone when it ends, as the bloom goes off (GerminateEffect). drawn 28 by 28
-// game pixels (Resources/Effects/GerminateBulb: his 32 px frames resampled to 28 once, so it doesn't shimmer as the insect
-// moves), standing on its base at the middle of the insect's sprite, just in front of it, at its size whatever the insect's
+// stuck onto its sprite while Germinate lasts and gone when it ends, as the bloom goes off (GerminateEffect). drawn 20 by 20
+// game pixels with a light green outline (Tommy: Resources/Effects/GerminateBulb, his 32 px frames shrunk once to 16 by 18 by
+// majority colour, so it doesn't shimmer as the insect moves, then outlined 1 px in #A6EE8C), its middle on the insect's middle
+// (its aim point; a plant's visual centre) horizontally and vertically, just in front of it, at its size whatever the insect's
 // scale. it turns on game time (it holds while paused), and shows only while the insect's sprite does, at its fade
 public class GerminateBulb : MonoBehaviour
 {
@@ -56,8 +57,11 @@ public class GerminateBulb : MonoBehaviour
         GameObject go = new GameObject("GerminateBulb");
         go.layer = parent.gameObject.layer;
         go.transform.SetParent(parent, false);
-        // its base at the middle of the sprite as it is now, one world unit a unit (an insect's visual is scaled)
-        Vector3 at = body != null ? body.bounds.center : target.transform.position;
+        // its middle on the entity's middle (Tommy, 2026-12-24: centred horizontally and vertically), one world unit a unit (an
+        // insect's visual is scaled)
+        Vector3 at = target is Insect bug ? bug.GetAimPoint()
+            : target is Plant flower ? (Vector3)flower.VisualCenter
+            : body != null ? body.bounds.center : target.transform.position;
         go.transform.position = new Vector3(at.x, at.y, parent.position.z);
         Vector3 scale = parent.lossyScale;
         go.transform.localScale = new Vector3(1f / Mathf.Max(0.0001f, Mathf.Abs(scale.x)), 1f / Mathf.Max(0.0001f, Mathf.Abs(scale.y)), 1f);

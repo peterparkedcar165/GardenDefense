@@ -79,8 +79,8 @@ TextureImporter:
   spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
-  alignment: 9
-  spritePivot: {x: 0.5, y: 0.10714286}
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 64
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
@@ -135,10 +135,10 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 28
-        height: 28
-      alignment: 9
-      pivot: {x: 0.5, y: 0.10714286}
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -155,12 +155,12 @@ TextureImporter:
       name: GerminateBulb_1
       rect:
         serializedVersion: 2
-        x: 28
+        x: 20
         y: 0
-        width: 28
-        height: 28
-      alignment: 9
-      pivot: {x: 0.5, y: 0.10714286}
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -177,12 +177,12 @@ TextureImporter:
       name: GerminateBulb_2
       rect:
         serializedVersion: 2
-        x: 56
+        x: 40
         y: 0
-        width: 28
-        height: 28
-      alignment: 9
-      pivot: {x: 0.5, y: 0.10714286}
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -199,12 +199,12 @@ TextureImporter:
       name: GerminateBulb_3
       rect:
         serializedVersion: 2
-        x: 84
+        x: 60
         y: 0
-        width: 28
-        height: 28
-      alignment: 9
-      pivot: {x: 0.5, y: 0.10714286}
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -221,12 +221,12 @@ TextureImporter:
       name: GerminateBulb_4
       rect:
         serializedVersion: 2
-        x: 112
+        x: 80
         y: 0
-        width: 28
-        height: 28
-      alignment: 9
-      pivot: {x: 0.5, y: 0.10714286}
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -243,12 +243,12 @@ TextureImporter:
       name: GerminateBulb_5
       rect:
         serializedVersion: 2
-        x: 140
+        x: 100
         y: 0
-        width: 28
-        height: 28
-      alignment: 9
-      pivot: {x: 0.5, y: 0.10714286}
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -265,12 +265,12 @@ TextureImporter:
       name: GerminateBulb_6
       rect:
         serializedVersion: 2
-        x: 168
+        x: 120
         y: 0
-        width: 28
-        height: 28
-      alignment: 9
-      pivot: {x: 0.5, y: 0.10714286}
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -287,12 +287,12 @@ TextureImporter:
       name: GerminateBulb_7
       rect:
         serializedVersion: 2
-        x: 196
+        x: 140
         y: 0
-        width: 28
-        height: 28
-      alignment: 9
-      pivot: {x: 0.5, y: 0.10714286}
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -309,12 +309,12 @@ TextureImporter:
       name: GerminateBulb_8
       rect:
         serializedVersion: 2
-        x: 224
+        x: 160
         y: 0
-        width: 28
-        height: 28
-      alignment: 9
-      pivot: {x: 0.5, y: 0.10714286}
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -331,12 +331,12 @@ TextureImporter:
       name: GerminateBulb_9
       rect:
         serializedVersion: 2
-        x: 252
+        x: 180
         y: 0
-        width: 28
-        height: 28
-      alignment: 9
-      pivot: {x: 0.5, y: 0.10714286}
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -353,12 +353,12 @@ TextureImporter:
       name: GerminateBulb_10
       rect:
         serializedVersion: 2
-        x: 280
+        x: 200
         y: 0
-        width: 28
-        height: 28
-      alignment: 9
-      pivot: {x: 0.5, y: 0.10714286}
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
