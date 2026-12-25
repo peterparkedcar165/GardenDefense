@@ -2,7 +2,8 @@ using UnityEngine;
 
 // a sound in three parts for something that lasts as long as it lasts (Tommy, 2026-12-24: the rhodiola's heal, "sometimes it
 // heals for long, sometimes it heals for just half a second"): its beginning, its loop for as long as it goes on, and its
-// ending. the loop is scheduled on the audio clock to start the sample the beginning ends (the parts are cut from one
+// ending. a plain loop is one with no beginning and no ending: it fades out when it stops (the Poison effect's,
+// PoisonBubbleSound). the loop is scheduled on the audio clock to start the sample the beginning ends (the parts are cut from one
 // recording, the loop's end crossfaded into its start), so there is no gap. stopping crossfades whatever is playing into the
 // ending; stopped while the beginning is still rising, the beginning just fades out (the ending starts loud). it holds while
 // the game is paused (Tommy, 2026-12-24: the rhodiola's heal beam didn't stop looping on pause): every part pauses where it
@@ -57,12 +58,15 @@ public class SegmentedLoop : MonoBehaviour
     public void Play(SoundLoopParts sound)
     {
         if (sound == null || sound.loop == null) return;
+        // a plain loop wanted again while it is still fading out goes on from where it is, it doesn't start over
+        bool goesOn = !playing && sound.begin == null && fadeStart >= 0f && loop.isPlaying && loop.clip == sound.loop;
         parts = sound;
         playing = true;
         fadeStart = -1f;
         endIn = -1f;
         end.Stop();
         float volume = sound.volume;
+        if (goesOn) { loop.volume = volume; return; }
         double now = AudioSettings.dspTime + 0.02;
         begin.Stop();
         loop.Stop();
@@ -91,7 +95,8 @@ public class SegmentedLoop : MonoBehaviour
         if (early || parts == null || parts.end == null)
         {
             fadeLength = EarlyFade;
-            loop.Stop();
+            // still waiting for the beginning to end; a loop with no ending that is already going fades out instead
+            if (AudioSettings.dspTime < loopStartsAt) loop.Stop();
             return;
         }
         fadeLength = EndCrossfade;

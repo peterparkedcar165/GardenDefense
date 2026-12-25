@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5328378360940253228}
   - component: {fileID: 5725951692025181190}
   - component: {fileID: 2594193541548208212}
+  - component: {fileID: 6184203957715038264}
   m_Layer: 3
   m_Name: PoisonBubbles
   m_TagString: Untagged
@@ -4894,3 +4895,21 @@ ParticleSystemRenderer:
   m_MeshWeighting1: 1
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
+--- !u!114 &6184203957715038264
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7789395693487642422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e194ffc55074bb8ba3d2b474871e81f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PoisonBubbleSound
+  sound:
+    begin: {fileID: 0}
+    loop: {fileID: 8300000, guid: b57bc756a1524bee86fc7600ca550bab, type: 3}
+    end: {fileID: 0}
+    volume: 0.05
+    earlyShare: 0.4
