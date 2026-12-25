@@ -12,7 +12,7 @@ const zlib = require('zlib');
 const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 const { pathToFileURL } = require('url');
-const { tiles64 } = require('./tiles64');
+const { tiles, CELL } = require('./tiles');
 
 const PROJECT = path.resolve(__dirname, '..', '..');
 const DEFAULT_PAGE = path.resolve(PROJECT, '..', "Tommy's Life", '80 Artifacts', 'data', 'Plant Growth roots mockup (28eb4e16) index.html');
@@ -668,15 +668,15 @@ async function run() {
       return;
     }
   }
-  // the game's pngs have the tiles at 64 units a tile (tiles64.js); --mockup-size writes the page's own pixels instead
-  const t = opt.mockupSize ? null : tiles64(r, decodePng);
+  // the game's pngs have the tiles at the plant's size, 128 units a tile (tiles.js); --mockup-size writes the page's own pixels instead
+  const t = opt.mockupSize ? null : tiles(r, decodePng);
   const soil = t ? t.soil : r.soil, grass = t ? t.grass : r.grass, frameH = t ? t.frameH : r.frameH;
   for (const [name, img] of [['Soil', soil], ['Grass', grass]]) {
     const w = writeTexture(path.resolve(opt.out), name, img);
     console.log((w.written ? 'wrote ' : 'unchanged ') + w.file + '  ' + img.width + ' x ' + img.height + '  guid ' + w.guid);
   }
   console.log('grass frames: ' + FRAMES + ' of ' + frameH + ' rows, frame f at rows f*' + frameH + ' to f*' + frameH + '+' + (frameH - 1) +
-    (t ? ', its top row at world row ' + t.grassTop + '; worm pixels kept ' + t.wormPixels : ''));
+    (t ? ', its top row at world row ' + t.grassTop + '; tiles ' + CELL + ' units across; worm pixels kept ' + t.wormPixels : ''));
 }
 
 if (require.main === module) run().catch(e => { console.error(e.stack || String(e)); process.exit(1); });

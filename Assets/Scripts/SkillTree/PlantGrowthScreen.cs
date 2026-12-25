@@ -21,7 +21,7 @@ public class PlantGrowthScreen : MonoBehaviour
     private const float RowTop = 26f, RowHeight = 254f, RowPadTop = 14f, RowPadBottom = 6f, RowPadSide = 10f, RowFade = 40f;
     private const float SortMinWidth = 280f, MenuWidth = 300f, MenuPad = 12f, MenuRow = 44f, MenuGap = 2f;
     // the world: the mockup's ground (480 by 604 art px: sky 80, ten layers of 48, a base of 44) at 4 units an art pixel.
-    // its tiles are drawn at the game's 64 units a tile in the baked pngs (Tommy, 2026-12-24), the rest at 4 units a pixel
+    // its tiles are drawn at 128 units a tile in the baked pngs, 2 a pixel like the plant (Tommy, 2026-12-24), the rest at 4 a pixel
     private const float WorldPx = 4f;
     private const int ArtWidth = 480, ArtHeight = 604, Sky = 80, LayerHeight = 48, Layers = 10;
     private const float WorldWidth = ArtWidth * WorldPx, WorldHeight = ArtHeight * WorldPx;

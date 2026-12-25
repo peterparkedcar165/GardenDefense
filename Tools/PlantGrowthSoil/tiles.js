@@ -1,17 +1,19 @@
-// the ground at the game's own tile size (Tommy, 2026-12-24: "all the tiles used for the land/soil should be 64x64 per
-// tile"). the mockup draws its 480 art px wide ground with 64 px tiles and the screen shows it at 4 units a pixel, so a
-// tile came out 256 across. this step keeps the screen's layout (1920 by 2416 units, the same wavy layer edges, the
-// same depths) but draws the tiled layers again at 1 unit a pixel:
+// the ground's tiles at the plant's size (Tommy, 2026-12-24: first "64x64 per tile", then "128x128 now since we upped the
+// plant pixels to 128", the plant on the grass being drawn at 2 units a pixel like its card). the mockup draws its 480 art
+// px wide ground with 64 px tiles and the screen shows it at 4 units a pixel, so a tile came out 256 across. this step
+// keeps the screen's layout (1920 by 2416 units, the same wavy layer edges, the same depths) but draws the tiled layers
+// again at UNIT units a tile pixel (2: a tile 128 across):
 //   Soil.png  1920 x 2416: the mockup's exact soil, every pixel made 4 by 4 (sky, hills, the stone layers and the base
 //             keep the mockup's look), then the dirt, topsoil and subsoil layers (Levels 2 to 4) tiled again with the
-//             same 64 px dirt tiles at their own size, clipped to the same wavy edges, and the worms drawn back on top
-//   Grass.png 1920 x (8 frames of frameH): the Meadow grass (Level 1) tiled at 64 px, clipped to the layer's wavy bottom,
-//             with the mockup's grass blades along the top at 1 unit a pixel; frame f starts at row f * frameH, and the
-//             frame's top row is world row GRASS_TOP
+//             same 64 px dirt tiles, clipped to the same wavy edges, and the worms drawn back on top at UNIT a pixel
+//   Grass.png 1920 x (8 frames of frameH): the Meadow grass (Level 1) tiled the same way, clipped to the layer's wavy
+//             bottom, with the mockup's grass blades along the top at UNIT a pixel; frame f starts at row f * frameH, and
+//             the frame's top row is world row grassTop
 // which tile version goes where is picked once, from a fixed seed, never the same as its left or upper neighbour
 
-const SCALE = 4, TILE = 64, OUT_SEED = 64;
-// two rows over the tallest grass blade (the blades reach 4 rows up from the grass's top at world row 320)
+// SCALE: units a mockup art pixel (the screen's layout); UNIT: units a tile pixel; CELL: units a tile
+const SCALE = 4, TILE = 64, UNIT = 2, CELL = TILE * UNIT, OUT_SEED = 64;
+// room over the tallest grass blade (the blades reach 4 pixels, 8 units, up from the grass's top at world row 320)
 const GRASS_TOP_MARGIN = 8;
 const WORM_COLOURS = ['#c97a7a', '#a85e5e'];
 
@@ -60,14 +62,14 @@ function put(dst, di, src, si) {
   dst[di + 3] = Math.round(oa * 255);
 }
 
-function tiles64(r, decodePng) {
+function tiles(r, decodePng) {
   const { W, H, SKY, LH, bnd, soil, page } = r;
   const ground = JSON.parse(page.groundJson);
   const grassAtlas = decodePng(dataUrlBytes(ground.grass)), dirtAtlas = decodePng(dataUrlBytes(ground.dirt));
   if (grassAtlas.width !== 8 * TILE || grassAtlas.height !== 8 * TILE) throw new Error('the grass sheet is ' + grassAtlas.width + ' x ' + grassAtlas.height + ', not 8 by 8 tiles');
   if (dirtAtlas.width !== 4 * TILE || dirtAtlas.height !== 3 * TILE) throw new Error('the dirt atlas is ' + dirtAtlas.width + ' x ' + dirtAtlas.height + ', not 4 by 3 tiles');
-  const OW = W * SCALE, OH = H * SCALE, cols = OW / TILE;
-  if (OW % TILE) throw new Error('the ground is ' + OW + ' wide, not a whole number of tiles');
+  const OW = W * SCALE, OH = H * SCALE, cols = OW / CELL;
+  if (OW % CELL) throw new Error('the ground is ' + OW + ' wide, not a whole number of tiles');
   const rand = generator(OUT_SEED);
   const top = (k, px) => SKY + k * LH + bnd[k][px];
 
@@ -98,24 +100,25 @@ function tiles64(r, decodePng) {
     }
   }
 
-  // Levels 2 to 4 tiled at 64: rows of tiles from 16 over the layer's top (the mockup's 4 art px), clipped to its edges
+  // Levels 2 to 4 tiled again: rows of tiles from 16 over the layer's top (the mockup's 4 art px), clipped to its edges
   for (let k = 1; k <= 3; k++) {
     const y0 = (SKY + k * LH) * SCALE - 16;
     let bottom = 0;
     for (let px = 0; px < W; px++) bottom = Math.max(bottom, top(k + 1, px) * SCALE);
-    const grid = picks(Math.ceil((bottom - y0) / TILE), cols, 4, rand);
+    const grid = picks(Math.ceil((bottom - y0) / CELL), cols, 4, rand);
     for (let X = 0; X < OW; X++) {
       const px = Math.floor(X / SCALE);
       for (let Y = top(k, px) * SCALE; Y < top(k + 1, px) * SCALE; Y++) {
         const ty = Y - y0;
         if (ty < 0) throw new Error('layer ' + (k + 1) + ' starts above its first tile row');
-        const v = grid[Math.floor(ty / TILE)][Math.floor(X / TILE)];
-        const ai = (((k - 1) * TILE + (ty % TILE)) * dirtAtlas.width + v * TILE + (X % TILE)) * 4;
+        const v = grid[Math.floor(ty / CELL)][Math.floor(X / CELL)];
+        const tx = Math.floor((X % CELL) / UNIT), tyIn = Math.floor((ty % CELL) / UNIT);
+        const ai = (((k - 1) * TILE + tyIn) * dirtAtlas.width + v * TILE + tx) * 4;
         put(out, (Y * OW + X) * 4, dirtAtlas.data, ai);
       }
     }
   }
-  // each worm at 1 unit a pixel too, like the tiles it lies in, centred where the mockup's 4 times bigger one was
+  // each worm at UNIT a pixel too, like the tiles it lies in, centred where the mockup's bigger one was
   // (the worms are told apart by a gap of more than 20 art px between their pixels)
   const worms = [];
   for (const p of worm.slice().sort((a, b) => a[0] - b[0])) {
@@ -125,8 +128,11 @@ function tiles64(r, decodePng) {
   for (const w of worms) {
     const xs = w.map(p => p[0]), ys = w.map(p => p[1]);
     const minX = Math.min(...xs), minY = Math.min(...ys), wide = Math.max(...xs) - minX + 1, tall = Math.max(...ys) - minY + 1;
-    const ox = minX * SCALE + Math.floor((wide * SCALE - wide) / 2), oy = minY * SCALE + Math.floor((tall * SCALE - tall) / 2);
-    for (const [px, y, si] of w) out.set(soil.data.subarray(si, si + 4), ((oy + y - minY) * OW + ox + px - minX) * 4);
+    const ox = minX * SCALE + Math.floor((wide * SCALE - wide * UNIT) / 2), oy = minY * SCALE + Math.floor((tall * SCALE - tall * UNIT) / 2);
+    for (const [px, y, si] of w)
+      for (let j = 0; j < UNIT; j++)
+        for (let i = 0; i < UNIT; i++)
+          out.set(soil.data.subarray(si, si + 4), ((oy + (y - minY) * UNIT + j) * OW + ox + (px - minX) * UNIT + i) * 4);
   }
 
   // the grass: Level 1 from the grass's top (world row 320) down to Level 2's wavy top, the blades along its top
@@ -134,7 +140,7 @@ function tiles64(r, decodePng) {
   let grassBottom = 0;
   for (let px = 0; px < W; px++) grassBottom = Math.max(grassBottom, top(1, px) * SCALE);
   const frameH = Math.ceil((grassBottom - grassTop) / 8) * 8;
-  const variants = picks(Math.ceil((grassBottom - grassY) / TILE), cols, 8, rand);
+  const variants = picks(Math.ceil((grassBottom - grassY) / CELL), cols, 8, rand);
   const blade = ['#28781f', '#57931d', '#57931d'].map(hex), edge = hex('#1f6b28');
   const sheet = new Uint8Array(OW * frameH * 8 * 4);
   for (let f = 0; f < 8; f++) {
@@ -143,16 +149,16 @@ function tiles64(r, decodePng) {
     for (let X = 0; X < OW; X++) {
       const px = Math.floor(X / SCALE);
       for (let Y = grassY; Y < top(1, px) * SCALE; Y++) {
-        const ty = Y - grassY, v = variants[Math.floor(ty / TILE)][Math.floor(X / TILE)];
-        const ai = ((v * TILE + (ty % TILE)) * grassAtlas.width + f * TILE + (X % TILE)) * 4;
+        const ty = Y - grassY, v = variants[Math.floor(ty / CELL)][Math.floor(X / CELL)];
+        const tx = Math.floor((X % CELL) / UNIT), tyIn = Math.floor((ty % CELL) / UNIT);
+        const ai = ((v * TILE + tyIn) * grassAtlas.width + f * TILE + tx) * 4;
         put(sheet, at(X, Y), grassAtlas.data, ai);
       }
-      // the mockup's blades, one per pixel column: a dark edge row on the grass's top and one over it, then every
-      // column whose (x * 7 + 3) % 5 is under 3 grows a blade 2 to 4 tall over the top
-      sheet.set(edge, at(X, grassY - 1));
-      sheet.set(edge, at(X, grassY));
-      const t = (X * 7 + 3) % 5;
-      if (t < 3) for (let Y = grassY - 2 - t; Y < grassY; Y++) sheet.set(blade[t], at(X, Y));
+      // the mockup's blades, one per pixel column (UNIT units wide): a dark edge pixel row on the grass's top and one
+      // over it, then every column whose (x * 7 + 3) % 5 is under 3 grows a blade 2 to 4 pixels tall over the top
+      for (let Y = grassY - UNIT; Y < grassY + UNIT; Y++) sheet.set(edge, at(X, Y));
+      const q = Math.floor(X / UNIT), t = (q * 7 + 3) % 5;
+      if (t < 3) for (let Y = grassY - (2 + t) * UNIT; Y < grassY; Y++) sheet.set(blade[t], at(X, Y));
     }
   }
   return {
@@ -162,4 +168,4 @@ function tiles64(r, decodePng) {
   };
 }
 
-module.exports = { tiles64 };
+module.exports = { tiles, UNIT, CELL };
