@@ -23,6 +23,11 @@ public class Calendula : Aura
     // the look of the bolts her wisps shoot: Gloriosa's fiery wisp recoloured golden (Tommy's placeholder, goldenWisp.png),
     // which the wisps wore too until his wing flap
     [SerializeField] private Sprite goldenWispSprite;
+    // what the bolts look like now (Tommy, 2026-12-25: "the same sprite as the tansy's fireball projectile"): the Tansy
+    // fireball's frames (calendulaProjectile.png, its CalendulaProjectilesClip), played by CalendulaBolt; the golden wisp
+    // sprite above is only the fallback
+    [SerializeField] private Sprite[] wispBoltFrames;
+    public Sprite[] WispBoltFrames => wispBoltFrames;
     // her breath's flames: her old fire particle recoloured to her lantern's golds (goldenFireParticle.png, Tommy 2026-12-01)
     [SerializeField] private Sprite goldenFlameSprite;
 

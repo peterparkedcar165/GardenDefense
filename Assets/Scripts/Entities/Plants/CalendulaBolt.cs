@@ -3,10 +3,16 @@ using UnityEngine;
 // the Calendula's backfire bolt (Tommy, 2026-12-01): shot by one of her golden wisps at an insect that hit her (or the plant
 // her sent wisp guards) with direct Magic damage, it flies after that insect and deals Fire Magic counter damage when it
 // reaches it. it fizzles if the insect dies on the way, and goes with the Calendula. a wisp's normal attack (Petals' max
-// level) is the same bolt with the attack tags
+// level) is the same bolt with the attack tags. it looks like the Tansy's fireball (Tommy, 2026-12-25: "the same sprite as the
+// tansy's fireball projectile"): her Calendula.WispBoltFrames looping on the fireball clip's own timing, at the fireball
+// prefab's 0.6 scale, turned to face where it flies (the art faces left); with no frames, the old golden wisp sprite
 public class CalendulaBolt : MonoBehaviour
 {
     private const float BoltScale = 0.09f;
+    private const float FireballScale = 0.6f;
+    private const float FireballFacing = 180f;
+    // when each frame of the Tansy fireball's clip (CalendulaProjectilesClip) ends, the last the clip's own loop point
+    private static readonly float[] FrameEnds = { 0.11666667f, 0.23333333f, 0.38333333f, 0.5f, 0.51666665f };
     private const float HitDistance = 0.12f;
     // made once and shared by every bolt: nothing writes into them
     private static readonly DamageTag[] Tags = { DamageTag.Counter, DamageTag.PassiveDamage, DamageTag.Projectile, DamageTag.SingleTarget };
@@ -18,15 +24,20 @@ public class CalendulaBolt : MonoBehaviour
     private float damage;
     private float speed;
     private DamageTag[] tags = Tags;
+    private SpriteRenderer sr;
+    private Sprite[] frames;
+    private float clock;
 
     public static void Create(Calendula owner, Sprite look, Vector3 at, Insect target, float damage, float speed, int sortingLayer, int sortingOrder,
         DamageTag[] tags = null)
     {
         GameObject go = new GameObject("Backfire Bolt");
         go.transform.position = at;
-        go.transform.localScale = Vector3.one * BoltScale;
+        Sprite[] frames = owner != null ? owner.WispBoltFrames : null;
+        bool fireball = frames != null && frames.Length > 0 && frames[0] != null;
+        go.transform.localScale = Vector3.one * (fireball ? FireballScale : BoltScale);
         SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-        sr.sprite = look;
+        sr.sprite = fireball ? frames[0] : look;
         sr.sortingLayerID = sortingLayer;
         sr.sortingOrder = sortingOrder + 1;
         CalendulaBolt bolt = go.AddComponent<CalendulaBolt>();
@@ -35,6 +46,27 @@ public class CalendulaBolt : MonoBehaviour
         bolt.damage = damage;
         bolt.speed = speed;
         bolt.tags = tags ?? Tags;
+        bolt.sr = sr;
+        bolt.frames = fireball ? frames : null;
+        if (fireball) bolt.Face(target != null ? target.GetAimPoint() - at : Vector3.left);
+    }
+
+    // the fireball's frame for this point of its loop
+    private void Animate()
+    {
+        if (frames == null) return;
+        clock = (clock + Time.deltaTime) % FrameEnds[FrameEnds.Length - 1];
+        int i = 0;
+        while (i < FrameEnds.Length - 1 && clock >= FrameEnds[i]) i++;
+        Sprite frame = frames[Mathf.Min(i, frames.Length - 1)];
+        if (frame != null) sr.sprite = frame;
+    }
+
+    private void Face(Vector3 heading)
+    {
+        if (heading.sqrMagnitude < 0.000001f) return;
+        float angle = Mathf.Atan2(heading.y, heading.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(0f, 0f, angle - FireballFacing);
     }
 
     private void Update()
@@ -46,6 +78,11 @@ public class CalendulaBolt : MonoBehaviour
         }
         Vector3 goal = target.GetAimPoint();
         goal.z = transform.position.z;
+        if (frames != null)
+        {
+            Animate();
+            Face(goal - transform.position);
+        }
         transform.position = Vector3.MoveTowards(transform.position, goal, speed * Time.deltaTime);
         if (Vector3.Distance(transform.position, goal) > HitDistance) return;
         target.Damage(damage, DamageType.Magic, ElementalType.Fire, owner, true, tags);
