@@ -383,6 +383,11 @@ public class PoisonShroom : Shooter
     // shroom in game, please highlight its target in purple"), the purple his name is written in
     private static readonly Color TargetColour = new Color32(0xA0, 0x20, 0xF0, 0xFF);
 
+    // and as thick as his own white outline: as thin as the other plants' red one the purple hardly showed on the insects
+    // (Tommy, 2026-12-25, asked for it again: "make it so that when selecting the poison shroom, its target is highlighted in
+    // purple")
+    protected override bool BoldTargetHighlight => true;
+
     // cast by hand: a small circle to put on an insect within his attack range. while he aims it only the insect it would
     // take is outlined, in Mind Control's violet, a boss in red as it resists (Claude's pick)
     private const float PickRadius = 0.6f;

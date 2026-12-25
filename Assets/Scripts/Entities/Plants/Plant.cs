@@ -1061,6 +1061,9 @@ public abstract class Plant : Entity, IAttackable
 
     protected virtual Color GetTargetHighlightColor(Insect target) => Color.red;
 
+    // as thick as a plant's own outline however small the insect (Entity.SetBoldHighlight), for a colour that needs it
+    protected virtual bool BoldTargetHighlight => false;
+
     private Insect _highlightedTarget;
     private Transform _targetRangeIndicator;
 
@@ -1100,7 +1103,12 @@ public abstract class Plant : Entity, IAttackable
         }
         // every frame, not only as the target changes: its colour can change, and another plant's outline on the same insect
         // can end (one whose skill was aimed over it)
-        if (desired != null) desired.SetHighlight(GetTargetHighlightColor(desired));
+        if (desired != null)
+        {
+            Color colour = GetTargetHighlightColor(desired);
+            if (BoldTargetHighlight) desired.SetBoldHighlight(colour);
+            else desired.SetHighlight(colour);
+        }
 
         // keeps the indicator's size current even while the same target stays highlighted - e.g.
         // a Passive level bought mid-selection changes LeafRanger's bounce radius immediately

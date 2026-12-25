@@ -1525,9 +1525,11 @@ public abstract class Entity : MonoBehaviour
     // when neither is actually [SerializeField]
     private SpriteRenderer[] _highlightOutlineRenderers;
     private bool _isHighlighted;
+    public bool IsHighlighted => _isHighlighted;
     private const int OutlineCount = 8;
     private const float OutlineWidth = 0.05f;
-    public bool IsHighlighted => _isHighlighted;
+    // how far out the copies lie right now, in the sprite's own space
+    private float _outlineReach;
 
     private static Material _outlineMaterial;
     private static Material GetOutlineMaterial()
@@ -1553,6 +1555,7 @@ public abstract class Entity : MonoBehaviour
                 if (r != null) Destroy(r.gameObject);
             _highlightOutlineRenderers = null;
         }
+        _outlineReach = 0f;
         _cachedOutlineRenderer = null;
         _isHighlighted = false;
     }
@@ -1566,12 +1569,9 @@ public abstract class Entity : MonoBehaviour
         _highlightOutlineRenderers = new SpriteRenderer[OutlineCount];
         for (int i = 0; i < OutlineCount; i++)
         {
-            float angle = i * (360f / OutlineCount) * Mathf.Deg2Rad;
-            Vector3 offset = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * OutlineWidth;
-
             GameObject obj = new GameObject("Outline");
             obj.transform.SetParent(sr.transform);
-            obj.transform.localPosition = offset;
+            obj.transform.localPosition = Vector3.zero;
             obj.transform.localScale = Vector3.one;
             obj.transform.localRotation = Quaternion.identity;
             obj.layer = gameObject.layer;
@@ -1586,11 +1586,31 @@ public abstract class Entity : MonoBehaviour
         }
     }
 
-    public virtual void SetHighlight(Color color)
+    public virtual void SetHighlight(Color color) => ShowHighlight(color, OutlineWidth);
+
+    // the same outline, at least as thick in the world as a plant's however small the sprite is drawn. the outline lies in
+    // the sprite's own space, so SetHighlight's is thinner on a smaller one: half as thick on most insects
+    public void SetBoldHighlight(Color color)
+    {
+        SpriteRenderer sr = GetMainRenderer();
+        if (sr != null) ShowHighlight(color, OutlineWidth / Mathf.Clamp(Mathf.Abs(sr.transform.lossyScale.x), 0.01f, 1f));
+    }
+
+    private void ShowHighlight(Color color, float reach)
     {
         EnsureOutlineRenderers();
         if (_highlightOutlineRenderers == null) return;
         SpriteRenderer sr = GetMainRenderer();
+        if (_outlineReach != reach)
+        {
+            _outlineReach = reach;
+            for (int i = 0; i < OutlineCount; i++)
+            {
+                float angle = i * (360f / OutlineCount) * Mathf.Deg2Rad;
+                if (_highlightOutlineRenderers[i] != null)
+                    _highlightOutlineRenderers[i].transform.localPosition = new Vector3(Mathf.Cos(angle), Mathf.Sin(angle), 0f) * reach;
+            }
+        }
         foreach (SpriteRenderer outline in _highlightOutlineRenderers)
         {
             if (outline == null) continue;
