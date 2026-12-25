@@ -96,7 +96,8 @@ public class FloralGlowProjectile : MonoBehaviour
             return;
         }
 
-        Vector3 destination = _target.transform.position;
+        // to the plant's body, a floating one's bob included (Entity.BodyLift)
+        Vector3 destination = _target.transform.position + _target.BodyLift;
         Vector3 toDestination = destination - transform.position;
         if (toDestination.sqrMagnitude > 0.0001f)
         {

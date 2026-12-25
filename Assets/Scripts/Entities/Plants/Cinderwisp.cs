@@ -349,9 +349,11 @@ public class Cinderwisp : MonoBehaviour
             return;
         }
 
-        transform.position = Vector3.MoveTowards(transform.position, target.transform.position, _speed * Time.deltaTime);
+        // to the plant's body, a floating one's bob included (Entity.BodyLift)
+        Vector3 goal = target.transform.position + target.BodyLift;
+        transform.position = Vector3.MoveTowards(transform.position, goal, _speed * Time.deltaTime);
 
-        if (Vector3.Distance(transform.position, target.transform.position) < 0.3f)
+        if (Vector3.Distance(transform.position, goal) < 0.3f)
             Latch(target);
     }
 
@@ -359,7 +361,7 @@ public class Cinderwisp : MonoBehaviour
     {
         if (_latchedPlant == null || !_latchedPlant.IsAlive) { Unlatch(); return; }
 
-        transform.position = _latchedPlant.transform.position;
+        transform.position = _latchedPlant.transform.position + _latchedPlant.BodyLift;
         _latchTimer        += Time.deltaTime;
         _latchRefreshTimer -= Time.deltaTime;
 

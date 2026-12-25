@@ -292,7 +292,7 @@ public class TansyProjectile : MonoBehaviour
     {
         Vector3 destination = _returningHome
             ? _tansy.transform.position
-            : (_pendingCenter != null ? _pendingCenter.transform.position : transform.position);
+            : (_pendingCenter != null ? _pendingCenter.transform.position + _pendingCenter.BodyLift : transform.position);
 
         Vector3 toDestination = destination - transform.position;
         if (toDestination.sqrMagnitude > 0.0001f) _direction = toDestination.normalized;
@@ -379,7 +379,8 @@ public class TansyProjectile : MonoBehaviour
         // direction of travel) - analytic, so it stays clean even while the radius is also gliding
         _direction = new Vector3(-Mathf.Sin(_orbitAngle), Mathf.Cos(_orbitAngle), 0f);
 
-        transform.position = OrbitPosition(_center.transform.position);
+        // round the plant's body, rising and falling with a floating plant's bob (Entity.BodyLift)
+        transform.position = OrbitPosition(_center.transform.position + _center.BodyLift);
     }
 
     private Vector3 OrbitPosition(Vector3 center) =>

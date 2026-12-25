@@ -86,8 +86,13 @@ public class PoisonShroom : Shooter
     // it holds while he is stunned or frozen solid (Claude's picks)
     private const float FloatPixels = 2f, FloatPeriod = 2.4f, FloatPixelsPerUnit = 64f, ShadowShrinkPerPixel = 0.04f;
     private Transform _floatBody, _floatShadow;
-    private float _floatRestY, _floatClock;
+    private float _floatRestY, _floatClock, _floatPixels;
     private Vector3 _floatShadowScale;
+
+    // what follows him follows the bob (Entity.BodyLift): his body's lift off its rest height, and his Visual for what is
+    // stuck onto him
+    public override Vector3 BodyLift => new Vector3(0f, _floatPixels / FloatPixelsPerUnit, 0f);
+    public override Transform BodyTransform => _floatBody != null ? _floatBody : transform;
 
     private void SetUpFloat()
     {
@@ -103,6 +108,7 @@ public class PoisonShroom : Shooter
         if (_floatBody == null) return;
         if (!IsStunned && !IsFrozenSolid) _floatClock += Time.deltaTime;
         float pixels = Mathf.Sin(_floatClock * 2f * Mathf.PI / FloatPeriod) * FloatPixels;
+        _floatPixels = pixels;
         Vector3 at = _floatBody.localPosition;
         at.y = _floatRestY + pixels / FloatPixelsPerUnit;
         _floatBody.localPosition = at;

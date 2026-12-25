@@ -46,7 +46,7 @@ public class AirBubbleEffect : StatusEffect, IRespirationEffect
             _bubbleVisualPrefab = Resources.Load<GameObject>("AirBubbleVisual");
         if (_bubbleVisualPrefab != null && target != null)
         {
-            _bubbleVisual = Object.Instantiate(_bubbleVisualPrefab, target.transform);
+            _bubbleVisual = Object.Instantiate(_bubbleVisualPrefab, target.BodyTransform);
             _bubbleVisual.transform.localPosition = Vector3.zero;
         }
     }

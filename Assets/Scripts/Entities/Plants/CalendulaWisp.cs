@@ -156,9 +156,10 @@ public class CalendulaWisp : MonoBehaviour
         sprite.flipX = dx > 0f;
     }
 
+    // round the plant's body, so it rises and falls with a floating plant's bob (Entity.BodyLift; Tommy, 2026-12-25)
     private Vector3 OrbitPoint(Plant plant)
     {
-        return plant.transform.position + new Vector3(Mathf.Cos(angle) * OrbitRadius, OrbitHeight + Mathf.Sin(angle) * OrbitRadius * 0.4f + Bob, 0f);
+        return plant.transform.position + plant.BodyLift + new Vector3(Mathf.Cos(angle) * OrbitRadius, OrbitHeight + Mathf.Sin(angle) * OrbitRadius * 0.4f + Bob, 0f);
     }
 
     // its sorting group on the plant's layer and order, where its spot on the ground sorts: the plant's sort point (its sprite's
@@ -169,7 +170,8 @@ public class CalendulaWisp : MonoBehaviour
         if (sorter == null) return;
         SpriteRenderer body = plant != null ? plant.MainRenderer : null;
         Vector3 at = transform.position;
-        float sortY = at.y - OrbitHeight - Bob;
+        // a floating plant's lift is in both the wisp's height and the plant's sprite middle below, so it comes off once
+        float sortY = at.y - OrbitHeight - Bob - (plant != null ? plant.BodyLift.y : 0f);
         if (body != null)
         {
             SortingGroup group = body.GetComponentInParent<SortingGroup>();

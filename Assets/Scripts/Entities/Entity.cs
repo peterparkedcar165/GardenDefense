@@ -1101,6 +1101,13 @@ public abstract class Entity : MonoBehaviour
     // the same, for things outside that aim at the sprite (Rhodiola's heal ray)
     public Vector3 VisualCenter => GetVisualCenter();
 
+    // a floating plant lifts its body off the spot it stands on (the Poison Shroom's bob; Tommy, 2026-12-25: "all visuals
+    // that follow the poison shroom should actually follow it"). BodyLift is how far it is lifted right now, for a visual
+    // that follows the entity by its position (Calendula's wisps, Tansy's fireballs); BodyTransform is what carries the
+    // body, for a visual stuck onto it (a web, an air bubble). nothing and its own transform for everything that doesn't float
+    public virtual Vector3 BodyLift => Vector3.zero;
+    public virtual Transform BodyTransform => transform;
+
 // upon spawning, occurs before Start()
     protected virtual void Awake()
     {

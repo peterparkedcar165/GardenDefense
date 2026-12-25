@@ -107,7 +107,8 @@ public class DoTAggregator : MonoBehaviour
             // follow target at its assigned stack slot
             float targetOffset = GetTargetOffset();
             currentOffset = Mathf.Lerp(currentOffset, targetOffset, Time.deltaTime * offsetLerpSpeed);
-            transform.position = target.transform.position + Vector3.up * currentOffset;
+            // with the body of a floating plant as it bobs (Entity.BodyLift)
+            transform.position = target.transform.position + target.BodyLift + Vector3.up * currentOffset;
         }
         else
         {

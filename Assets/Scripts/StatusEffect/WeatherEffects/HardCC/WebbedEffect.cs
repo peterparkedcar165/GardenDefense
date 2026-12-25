@@ -19,7 +19,7 @@ public class WebbedEffect : StunEffect
             _webPrefab = Resources.Load<GameObject>("WebbedVisual");
         if (_webPrefab == null || target == null) return;
 
-        _webVisual = Object.Instantiate(_webPrefab, target.transform);
+        _webVisual = Object.Instantiate(_webPrefab, target.BodyTransform);
         _webVisual.transform.localPosition = Vector3.zero;
     }
 

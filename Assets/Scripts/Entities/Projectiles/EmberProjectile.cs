@@ -98,7 +98,7 @@ public class EmberProjectile : MonoBehaviour
         }
 
         Insect targetInsect = _target as Insect;
-        Vector3 targetPos = targetInsect != null ? targetInsect.GetAimPoint() : ((Entity)_target).transform.position;
+        Vector3 targetPos = targetInsect != null ? targetInsect.GetAimPoint() : ((Entity)_target).transform.position + ((Entity)_target).BodyLift;
         float targetHeight = targetInsect != null ? targetPos.y - targetInsect.transform.position.y : 0f;
         Vector3 stepFrom = transform.position;
         float heightFrom = _height;
