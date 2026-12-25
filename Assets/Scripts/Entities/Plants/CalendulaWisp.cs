@@ -148,6 +148,14 @@ public class CalendulaWisp : MonoBehaviour
         if (frame != null) sprite.sprite = frame;
     }
 
+    // it looks the way it heads (Tommy, 2026-12-24): the art faces left, so it flips while it moves right. round its circle it turns
+    // at the circle's left and right ends; a step too small to read (the turn itself) keeps the way it faced, and so does a fade
+    private void Face(float dx)
+    {
+        if (Mathf.Abs(dx) < 0.0005f) return;
+        sprite.flipX = dx > 0f;
+    }
+
     private Vector3 OrbitPoint(Plant plant)
     {
         return plant.transform.position + new Vector3(Mathf.Cos(angle) * OrbitRadius, OrbitHeight + Mathf.Sin(angle) * OrbitRadius * 0.4f + Bob, 0f);
@@ -197,6 +205,7 @@ public class CalendulaWisp : MonoBehaviour
 
         angle += OrbitSpeed * Time.deltaTime;
         Vector3 goal = OrbitPoint(anchor);
+        float startX = transform.position.x;
         if (travelling)
         {
             transform.position = Vector3.MoveTowards(transform.position, goal, travelSpeed * Time.deltaTime);
@@ -207,6 +216,7 @@ public class CalendulaWisp : MonoBehaviour
             }
         }
         else transform.position = goal;
+        Face(transform.position.x - startX);
         // drawn in front of the plant on the near half of its circle, behind it on the far half, and against the plants round
         // it by where it is
         Sort(anchor);
