@@ -20,5 +20,5 @@ MonoBehaviour:
   namePlate: {fileID: 21300000, guid: 73daa8bd2496467284bdadf4a98b5923, type: 3}
   namePlateTrim: {fileID: 21300000, guid: 86adf69740fd4a24b42ff939251ca3ce, type: 3}
   namePlateShade: 0.4
-  soilScrollPerNotch: 140
-  rowScrollPerNotch: 140
+  soilScrollPerNotch: 100
+  rowScrollPerNotch: 100
