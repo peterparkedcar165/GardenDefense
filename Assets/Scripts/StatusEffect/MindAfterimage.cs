@@ -16,7 +16,8 @@ using System.Collections.Generic;
 public class MindAfterimage : MonoBehaviour
 {
     private const float Growth = 1.75f;
-    private const float Length = 0.6f;
+    // the highlight of the insect he hits lasts as long (PoisonShroom.OnMindHit)
+    public const float Length = 0.6f;
     private const float Opacity = 0.5f;
     // how much further forward than its body it sorts: next to nothing, so it lies over that body and its outline alone, and
     // whatever stands in front of the body covers the afterimage as well

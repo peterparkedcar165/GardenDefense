@@ -1545,6 +1545,10 @@ public abstract class Entity : MonoBehaviour
         return _cachedOutlineRenderer;
     }
 
+    // the renderer it is drawn and faces with (a plant's and an insect's Visual), for what lies on its sprite (LitHighlight) and
+    // for portraits that show it as it is (PlantPortraitAnimator); on a plant's prefab, the one its idle plays on
+    public SpriteRenderer MainRenderer => GetMainRenderer();
+
     protected void ResetOutlineRenderers()
     {
         if (_highlightOutlineRenderers != null)

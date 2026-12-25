@@ -27,7 +27,10 @@ public static class PixelMask
     private static readonly Dictionary<Sprite, Edge> Edges = new Dictionary<Sprite, Edge>();
     private static readonly Dictionary<Texture2D, Color32[]> TexturePixels = new Dictionary<Texture2D, Color32[]>();
     private static readonly Dictionary<Sprite, Rect> Boxes = new Dictionary<Sprite, Rect>();
-    private static readonly Dictionary<(Sprite, int, int), Sprite> Rims = new Dictionary<(Sprite, int, int), Sprite>();
+    private static readonly Dictionary<(Sprite, int, int, int), Sprite> Rims = new Dictionary<(Sprite, int, int, int), Sprite>();
+    // the last sprite SpriteAlpha read: the afterimage and the highlight of an insect that is hit ask for the same one
+    private static Sprite lastRead;
+    private static byte[] lastAlpha;
 
     // the copied textures are only needed while a level builds its obstacles
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -38,11 +41,18 @@ public static class PixelMask
         TexturePixels.Clear();
         Boxes.Clear();
         Rims.Clear();
+        lastRead = null;
+        lastAlpha = null;
         UnityEngine.SceneManagement.SceneManager.sceneLoaded -= DropPixels;
         UnityEngine.SceneManagement.SceneManager.sceneLoaded += DropPixels;
     }
 
-    private static void DropPixels(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode) => TexturePixels.Clear();
+    private static void DropPixels(UnityEngine.SceneManagement.Scene scene, UnityEngine.SceneManagement.LoadSceneMode mode)
+    {
+        TexturePixels.Clear();
+        lastRead = null;
+        lastAlpha = null;
+    }
 
     // null for no sprite, a tightly packed or rotated one, or one with nothing solid in it
     public static Shape Of(Sprite sprite)
@@ -190,34 +200,27 @@ public static class PixelMask
         if (sprite == null) return new Rect();
         if (Boxes.TryGetValue(sprite, out Rect cached)) return cached;
         Rect box = new Rect(sprite.bounds.min, sprite.bounds.size);
-        bool readable = sprite.texture != null
-            && !(sprite.packed && (sprite.packingMode == SpritePackingMode.Tight || sprite.packingRotation != SpritePackingRotation.None));
-        if (readable)
+        byte[] alpha = SpriteAlpha(sprite, out RectInt region);
+        if (alpha != null)
         {
-            Rect r = sprite.packed ? sprite.textureRect : sprite.rect;
-            RectInt region = new RectInt(Mathf.RoundToInt(r.x), Mathf.RoundToInt(r.y), Mathf.RoundToInt(r.width), Mathf.RoundToInt(r.height));
-            byte[] alpha = RegionAlpha(sprite.texture, region);
-            if (alpha != null)
-            {
-                int minX = int.MaxValue, minY = int.MaxValue, maxX = -1, maxY = -1;
-                for (int y = 0; y < region.height; y++)
-                    for (int x = 0; x < region.width; x++)
-                    {
-                        if (alpha[y * region.width + x] < 128) continue;
-                        if (x < minX) minX = x;
-                        if (x > maxX) maxX = x;
-                        if (y < minY) minY = y;
-                        if (y > maxY) maxY = y;
-                    }
-                if (maxX >= 0)
+            int minX = int.MaxValue, minY = int.MaxValue, maxX = -1, maxY = -1;
+            for (int y = 0; y < region.height; y++)
+                for (int x = 0; x < region.width; x++)
                 {
-                    // a packed sprite's part of the atlas may start inside its own rect
-                    Vector2 offset = sprite.packed ? sprite.textureRectOffset : Vector2.zero;
-                    float ppu = sprite.pixelsPerUnit;
-                    box = Rect.MinMaxRect(
-                        (minX + offset.x - sprite.pivot.x) / ppu, (minY + offset.y - sprite.pivot.y) / ppu,
-                        (maxX + 1 + offset.x - sprite.pivot.x) / ppu, (maxY + 1 + offset.y - sprite.pivot.y) / ppu);
+                    if (alpha[y * region.width + x] < 128) continue;
+                    if (x < minX) minX = x;
+                    if (x > maxX) maxX = x;
+                    if (y < minY) minY = y;
+                    if (y > maxY) maxY = y;
                 }
+            if (maxX >= 0)
+            {
+                // a packed sprite's part of the atlas may start inside its own rect
+                Vector2 offset = sprite.packed ? sprite.textureRectOffset : Vector2.zero;
+                float ppu = sprite.pixelsPerUnit;
+                box = Rect.MinMaxRect(
+                    (minX + offset.x - sprite.pivot.x) / ppu, (minY + offset.y - sprite.pivot.y) / ppu,
+                    (maxX + 1 + offset.x - sprite.pivot.x) / ppu, (maxY + 1 + offset.y - sprite.pivot.y) / ppu);
             }
         }
         Boxes[sprite] = box;
@@ -225,55 +228,77 @@ public static class PixelMask
     }
 
     // a white rim, so many pixels wide, round a sprite's drawn pixels (at least half opaque), as a sprite that lies right on it:
-    // full strength on its inner side and weaker by the pixel further out (the Poison Shroom's highlight as he attacks,
-    // LitHighlight). gap: the pixels left free between the two. made once per sprite. null when its pixels can't be read
-    // (tightly packed or rotated)
-    public static Sprite Rim(Sprite sprite, int width, int gap = 0)
+    // full strength on its inner side and weaker by the pixel further out (the Poison Shroom's highlight as he attacks and the
+    // one of the insect he hits, LitHighlight). gap: the pixels left free between the two. grid: for art much finer than the rim
+    // is wide (the painted insects), so many of its pixels across make one of the rim's, width and gap counted in those, and the
+    // rim is smooth like that art. made once per sprite. null when its pixels can't be read (tightly packed or rotated)
+    public static Sprite Rim(Sprite sprite, int width, int gap = 0, int grid = 1)
     {
-        if (sprite == null || sprite.texture == null || width <= 0) return null;
-        if (Rims.TryGetValue((sprite, width, gap), out Sprite cached)) return cached;
-        Sprite rim = null;
-        if (!(sprite.packed && (sprite.packingMode == SpritePackingMode.Tight || sprite.packingRotation != SpritePackingRotation.None)))
-        {
-            Rect r = sprite.packed ? sprite.textureRect : sprite.rect;
-            RectInt region = new RectInt(Mathf.RoundToInt(r.x), Mathf.RoundToInt(r.y), Mathf.RoundToInt(r.width), Mathf.RoundToInt(r.height));
-            byte[] alpha = RegionAlpha(sprite.texture, region);
-            if (alpha != null) rim = BuildRim(sprite, region, alpha, width, gap);
-        }
-        Rims[(sprite, width, gap)] = rim;
+        if (sprite == null || width <= 0) return null;
+        grid = Mathf.Max(1, grid);
+        if (Rims.TryGetValue((sprite, width, gap, grid), out Sprite cached)) return cached;
+        byte[] alpha = SpriteAlpha(sprite, out RectInt region);
+        Sprite rim = alpha != null ? BuildRim(sprite, region, alpha, width, gap, grid) : null;
+        Rims[(sprite, width, gap, grid)] = rim;
         return rim;
     }
 
-    private static Sprite BuildRim(Sprite sprite, RectInt region, byte[] alpha, int width, int gap)
+    private static Sprite BuildRim(Sprite sprite, RectInt region, byte[] alpha, int width, int gap, int grid)
     {
-        bool Drawn(int x, int y) => x >= 0 && y >= 0 && x < region.width && y < region.height && alpha[y * region.width + x] >= 128;
-        int reach = gap + width, w = region.width + reach * 2, h = region.height + reach * 2;
+        // how much of each of the rim's pixels the sprite draws. a quarter of it is enough, so a thin leg isn't lost on a coarse
+        // grid
+        int across = (region.width + grid - 1) / grid, up = (region.height + grid - 1) / grid;
+        int[] drawn = new int[across * up];
+        for (int y = 0; y < region.height; y++)
+            for (int x = 0; x < region.width; x++)
+                if (alpha[y * region.width + x] >= 128) drawn[y / grid * across + x / grid]++;
+        bool Drawn(int x, int y) => x >= 0 && y >= 0 && x < across && y < up && drawn[y * across + x] * 4 >= grid * grid;
+
+        // an empty pixel all round it, so a smooth one fades out instead of being cut
+        int reach = gap + width, margin = reach + 1, w = across + margin * 2, h = up + margin * 2;
         // how many pixels off the nearest drawn one each pixel is, as far as reach: written round every drawn pixel at an edge
         int[] away = new int[w * h];
         for (int i = 0; i < away.Length; i++) away[i] = reach + 1;
-        for (int y = 0; y < region.height; y++)
-            for (int x = 0; x < region.width; x++)
+        for (int y = 0; y < up; y++)
+            for (int x = 0; x < across; x++)
             {
                 if (!Drawn(x, y)) continue;
-                away[(y + reach) * w + x + reach] = 0;
+                away[(y + margin) * w + x + margin] = 0;
                 if (Drawn(x - 1, y) && Drawn(x + 1, y) && Drawn(x, y - 1) && Drawn(x, y + 1)) continue;
                 for (int dy = -reach; dy <= reach; dy++)
                     for (int dx = -reach; dx <= reach; dx++)
                     {
-                        int i = (y + reach + dy) * w + x + reach + dx;
+                        int i = (y + margin + dy) * w + x + margin + dx;
                         away[i] = Mathf.Min(away[i], Mathf.CeilToInt(Mathf.Sqrt(dx * dx + dy * dy)));
                     }
             }
         Color32[] pixels = new Color32[w * h];
         for (int i = 0; i < pixels.Length; i++)
             pixels[i] = new Color32(255, 255, 255, (byte)(away[i] > gap && away[i] <= reach ? 255 * (reach + 1 - away[i]) / width : 0));
-        Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { name = sprite.name + " Rim", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+        Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { name = sprite.name + " Rim", filterMode = grid > 1 ? FilterMode.Bilinear : FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
         tex.SetPixels32(pixels);
         tex.Apply(false, true);
         // a packed sprite's part of the atlas may start inside its own rect
         Vector2 offset = sprite.packed ? sprite.textureRectOffset : Vector2.zero;
-        Vector2 pivot = new Vector2((sprite.pivot.x - offset.x + reach) / w, (sprite.pivot.y - offset.y + reach) / h);
-        return Sprite.Create(tex, new Rect(0, 0, w, h), pivot, sprite.pixelsPerUnit, 0, SpriteMeshType.FullRect);
+        Vector2 pivot = new Vector2(((sprite.pivot.x - offset.x) / grid + margin) / w, ((sprite.pivot.y - offset.y) / grid + margin) / h);
+        return Sprite.Create(tex, new Rect(0, 0, w, h), pivot, sprite.pixelsPerUnit / grid, 0, SpriteMeshType.FullRect);
+    }
+
+    // the alpha of a sprite's own part of its texture, and which part that is. null when its pixels can't be read (tightly packed
+    // or rotated)
+    private static byte[] SpriteAlpha(Sprite sprite, out RectInt region)
+    {
+        region = default;
+        if (sprite.texture == null) return null;
+        if (sprite.packed && (sprite.packingMode == SpritePackingMode.Tight || sprite.packingRotation != SpritePackingRotation.None)) return null;
+        Rect r = sprite.packed ? sprite.textureRect : sprite.rect;
+        region = new RectInt(Mathf.RoundToInt(r.x), Mathf.RoundToInt(r.y), Mathf.RoundToInt(r.width), Mathf.RoundToInt(r.height));
+        if (lastRead != sprite)
+        {
+            lastAlpha = RegionAlpha(sprite.texture, region);
+            lastRead = sprite;
+        }
+        return lastAlpha;
     }
 
     // the alpha of one part of a texture, row by row from the bottom left, read straight when it's readable, otherwise

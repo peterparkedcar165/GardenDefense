@@ -203,10 +203,11 @@ public class PoisonShroom : Shooter
 
     // the hit landed and the insect lives (Entity.HandleOnHitEffects): Neurotoxin, and the afterimage of the insect swelling and
     // settling back (MindAfterimage, Tommy: "when it deals the damage, there's an afterimage of the target that grows up and back
-    // down")
+    // down"). his pink highlight comes and goes with it (Tommy: "i want it on the targeted insect too when it gets attacked")
     public void OnMindHit(Insect insect)
     {
         MindAfterimage.Show(insect);
+        LitHighlight.Flash(insect, insect.MainRenderer, AttackPink, MindAfterimage.Length);
         insect.ApplyEffect(new NeurotoxinEffect(insect, NeurotoxinDuration, this));
     }
 
