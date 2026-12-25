@@ -53,1354 +53,1354 @@ MonoBehaviour:
   waves:
   - waveNumber: 1
     subWaves:
-    - subWaveDuration: 27.475
+    - subWaveDuration: 27.382
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
-        count: 7
-        timeBetweenSpawns: 1.9125
+        count: 8
+        timeBetweenSpawns: 1.626
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 16
-    - subWaveDuration: 27.475
+    - subWaveDuration: 25.756
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 7
-        timeBetweenSpawns: 1.9125
+        timeBetweenSpawns: 1.626
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 16
-    - subWaveDuration: 22.25
+    - subWaveDuration: 21.912
       spawns:
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 20
     trickleSpawns: []
   - waveNumber: 2
     subWaves:
-    - subWaveDuration: 36.075
+    - subWaveDuration: 34.612
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
-        count: 12
-        timeBetweenSpawns: 1.825
+        count: 13
+        timeBetweenSpawns: 1.551
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 16
-    - subWaveDuration: 20.65
+    - subWaveDuration: 20.102
       spawns:
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 3
+        timeBetweenSpawns: 2.55
         startDelay: 0
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 3
-        timeBetweenSpawns: 1.825
+        timeBetweenSpawns: 1.551
         startDelay: 1
       delayBeforeNext: 16
     - subWaveDuration: 16.5
       spawns:
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 1
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 16
     - subWaveDuration: 20.5
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 1
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 20
     trickleSpawns: []
   - waveNumber: 3
     subWaves:
-    - subWaveDuration: 13.225
+    - subWaveDuration: 12.704
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 3
-        timeBetweenSpawns: 1.7375
+        timeBetweenSpawns: 1.477
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.75
-    - subWaveDuration: 11.75
+    - subWaveDuration: 11.525
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.7375
+        timeBetweenSpawns: 1.477
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.75
-    - subWaveDuration: 26.1
+    - subWaveDuration: 24.038
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 5
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 12.35
-    - subWaveDuration: 18.75
+    - subWaveDuration: 17.398
       spawns:
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 5
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 0
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 3
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.75
     trickleSpawns: []
   - waveNumber: 4
     subWaves:
-    - subWaveDuration: 18
+    - subWaveDuration: 16.76
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 6
-        timeBetweenSpawns: 1.65
+        timeBetweenSpawns: 1.402
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 3
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.75
-    - subWaveDuration: 23.5
+    - subWaveDuration: 21.438
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 5
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.75
-    - subWaveDuration: 21
+    - subWaveDuration: 19.31
       spawns:
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 6
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 0
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.75
-    - subWaveDuration: 14.35
+    - subWaveDuration: 14.125
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 1
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 12.35
     trickleSpawns: []
   - waveNumber: 5
     subWaves:
-    - subWaveDuration: 14.6
+    - subWaveDuration: 13.924
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 3
-        timeBetweenSpawns: 1.5625
+        timeBetweenSpawns: 1.328
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 3
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.1
-    - subWaveDuration: 19.4125
+    - subWaveDuration: 17.866
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 4
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.1
-    - subWaveDuration: 12.225
+    - subWaveDuration: 11.756
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 3
-        timeBetweenSpawns: 1.5625
+        timeBetweenSpawns: 1.328
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.1
-    - subWaveDuration: 20.35
+    - subWaveDuration: 18.66
       spawns:
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 6
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 0
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.1
-    - subWaveDuration: 13.575
+    - subWaveDuration: 13.294
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 2
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 11.7
     trickleSpawns: []
   - waveNumber: 6
     subWaves:
-    - subWaveDuration: 12.9
+    - subWaveDuration: 12.562
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
-        count: 2
-        timeBetweenSpawns: 1.5
+        count: 3
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 8.45
-    - subWaveDuration: 15.325
+    - subWaveDuration: 14.294
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 3
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 8.45
-    - subWaveDuration: 9.95
+    - subWaveDuration: 9.725
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 8.45
-    - subWaveDuration: 13.05
+    - subWaveDuration: 12.825
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 1
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 11.05
-    - subWaveDuration: 9.95
+    - subWaveDuration: 9.725
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 8.45
-    - subWaveDuration: 21.95
+    - subWaveDuration: 19.922
       spawns:
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 7
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 0
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 3
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 8.45
-    - subWaveDuration: 11.8875
+    - subWaveDuration: 11.372
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 2
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 8.45
     trickleSpawns: []
   - waveNumber: 7
     subWaves:
-    - subWaveDuration: 12.25
+    - subWaveDuration: 11.912
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
-        count: 2
-        timeBetweenSpawns: 1.5
+        count: 3
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.8
-    - subWaveDuration: 9.3
+    - subWaveDuration: 9.075
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.8
-    - subWaveDuration: 18.1125
+    - subWaveDuration: 16.566
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 4
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.8
     - subWaveDuration: 8.3
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.8
-    - subWaveDuration: 12.4
+    - subWaveDuration: 12.175
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 2
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 10.4
-    - subWaveDuration: 12.25
+    - subWaveDuration: 11.912
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.8
-    - subWaveDuration: 11.2375
+    - subWaveDuration: 10.722
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 2
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.8
-    - subWaveDuration: 23.55
+    - subWaveDuration: 23.096
       spawns:
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
-        count: 8
-        timeBetweenSpawns: 2.25
+        count: 9
+        timeBetweenSpawns: 1.912
         startDelay: 0
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.8
     trickleSpawns: []
   - waveNumber: 8
     subWaves:
-    - subWaveDuration: 11.925
+    - subWaveDuration: 11.587
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
-        count: 2
-        timeBetweenSpawns: 1.5
+        count: 3
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.475
-    - subWaveDuration: 17.7875
+    - subWaveDuration: 16.241
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 4
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.475
-    - subWaveDuration: 9.475
+    - subWaveDuration: 9.25
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.475
     - subWaveDuration: 7.975
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.475
-    - subWaveDuration: 12.075
+    - subWaveDuration: 11.85
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 1
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 10.075
-    - subWaveDuration: 11.925
+    - subWaveDuration: 11.587
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.475
-    - subWaveDuration: 14.35
+    - subWaveDuration: 13.319
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 3
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.475
     - subWaveDuration: 7.975
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.475
-    - subWaveDuration: 23.225
+    - subWaveDuration: 22.771
       spawns:
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
-        count: 8
-        timeBetweenSpawns: 2.25
+        count: 9
+        timeBetweenSpawns: 1.912
         startDelay: 0
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 3
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.475
-    - subWaveDuration: 11.95
+    - subWaveDuration: 11.669
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 2
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 10.075
     trickleSpawns: []
   - waveNumber: 9
     subWaves:
-    - subWaveDuration: 12.65
+    - subWaveDuration: 11.974
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 3
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.15
-    - subWaveDuration: 14.025
+    - subWaveDuration: 12.994
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 3
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
-        count: 2
-        timeBetweenSpawns: 1.5
+        count: 3
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.15
     - subWaveDuration: 7.65
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.15
-    - subWaveDuration: 9.15
+    - subWaveDuration: 8.925
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.15
     - subWaveDuration: 10.25
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 1
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.75
-    - subWaveDuration: 11.6
+    - subWaveDuration: 11.262
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.15
-    - subWaveDuration: 10.5875
+    - subWaveDuration: 10.072
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 2
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.15
-    - subWaveDuration: 9.15
+    - subWaveDuration: 8.925
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.15
-    - subWaveDuration: 11.625
+    - subWaveDuration: 11.344
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 2
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.75
     - subWaveDuration: 7.65
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.15
-    - subWaveDuration: 27.4
+    - subWaveDuration: 26.27
       spawns:
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
-        count: 10
-        timeBetweenSpawns: 2.25
+        count: 11
+        timeBetweenSpawns: 1.912
         startDelay: 0
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 3
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.15
-    - subWaveDuration: 10.5875
+    - subWaveDuration: 10.072
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 2
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 7.15
     trickleSpawns: []
   - waveNumber: 10
     subWaves:
-    - subWaveDuration: 11.275
+    - subWaveDuration: 10.937
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
-        count: 2
-        timeBetweenSpawns: 1.5
+        count: 3
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.825
     - subWaveDuration: 7.325
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.825
-    - subWaveDuration: 17.1375
+    - subWaveDuration: 18.513
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
-        count: 4
-        timeBetweenSpawns: 3.4375
+        count: 5
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
-        count: 2
-        timeBetweenSpawns: 1.5
+        count: 3
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.825
-    - subWaveDuration: 8.325
+    - subWaveDuration: 8.1
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.825
-    - subWaveDuration: 11.425
+    - subWaveDuration: 11.2
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 1
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.425
-    - subWaveDuration: 11.275
+    - subWaveDuration: 10.937
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.825
-    - subWaveDuration: 13.7
+    - subWaveDuration: 12.669
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 3
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.825
-    - subWaveDuration: 8.325
+    - subWaveDuration: 8.1
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.825
-    - subWaveDuration: 8.825
+    - subWaveDuration: 8.6
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.825
-    - subWaveDuration: 11.3
+    - subWaveDuration: 11.019
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 2
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.425
-    - subWaveDuration: 11.275
+    - subWaveDuration: 10.937
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.825
-    - subWaveDuration: 29.325
+    - subWaveDuration: 27.857
       spawns:
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
-        count: 11
-        timeBetweenSpawns: 2.25
+        count: 12
+        timeBetweenSpawns: 1.912
         startDelay: 0
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 3
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.825
-    - subWaveDuration: 13.7
+    - subWaveDuration: 12.669
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 3
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.825
     trickleSpawns: []
   - waveNumber: 11
     subWaves:
-    - subWaveDuration: 10.95
+    - subWaveDuration: 10.612
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.5
-    - subWaveDuration: 13.375
+    - subWaveDuration: 15.266
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
-        count: 3
-        timeBetweenSpawns: 3.4375
+        count: 4
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.5
-    - subWaveDuration: 8
+    - subWaveDuration: 9.05
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
-        count: 2
-        timeBetweenSpawns: 1.5
+        count: 3
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.5
-    - subWaveDuration: 11.1
+    - subWaveDuration: 12.15
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 1
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
-        count: 2
-        timeBetweenSpawns: 1.5
+        count: 3
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.1
     - subWaveDuration: 7
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.5
-    - subWaveDuration: 10.95
+    - subWaveDuration: 10.612
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.5
-    - subWaveDuration: 13.375
+    - subWaveDuration: 12.344
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 3
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.5
-    - subWaveDuration: 8.5
+    - subWaveDuration: 8.275
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.5
-    - subWaveDuration: 10.975
+    - subWaveDuration: 10.694
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 2
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.1
-    - subWaveDuration: 8.5
+    - subWaveDuration: 8.275
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.5
-    - subWaveDuration: 9.9375
+    - subWaveDuration: 9.422
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 2
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.5
-    - subWaveDuration: 10.95
+    - subWaveDuration: 10.612
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.5
     - subWaveDuration: 7
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.5
     - subWaveDuration: 9.6
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 1
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 9.1
-    - subWaveDuration: 31.25
+    - subWaveDuration: 29.444
       spawns:
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
-        count: 12
-        timeBetweenSpawns: 2.25
+        count: 13
+        timeBetweenSpawns: 1.912
         startDelay: 0
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 3
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.5
-    - subWaveDuration: 9.9375
+    - subWaveDuration: 9.422
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 2
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.5
     trickleSpawns: []
   - waveNumber: 12
     subWaves:
-    - subWaveDuration: 10.625
+    - subWaveDuration: 10.287
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.175
-    - subWaveDuration: 13.05
+    - subWaveDuration: 14.941
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
+        count: 4
+        timeBetweenSpawns: 2.922
+        startDelay: 0
+      - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
+        count: 1
+        timeBetweenSpawns: 1.275
+        startDelay: 0.5
+      delayBeforeNext: 6.175
+    - subWaveDuration: 9.225
+      spawns:
+      - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
+        count: 1
+        timeBetweenSpawns: 1.275
+        startDelay: 0
+      - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 3
-        timeBetweenSpawns: 3.4375
-        startDelay: 0
-      - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
-        count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.175
-    - subWaveDuration: 8.175
+    - subWaveDuration: 8.725
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
-        count: 1
-        timeBetweenSpawns: 1.5
-        startDelay: 0
-      - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
-        count: 2
-        timeBetweenSpawns: 1.5
-        startDelay: 0.5
-      delayBeforeNext: 6.175
-    - subWaveDuration: 7.675
-      spawns:
-      - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
-        count: 2
-        timeBetweenSpawns: 1.5
+        count: 3
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.175
-    - subWaveDuration: 10.775
+    - subWaveDuration: 10.55
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 1
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 8.775
-    - subWaveDuration: 10.625
+    - subWaveDuration: 10.287
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.175
-    - subWaveDuration: 13.05
+    - subWaveDuration: 12.019
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 3
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.175
-    - subWaveDuration: 7.675
+    - subWaveDuration: 7.45
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.175
-    - subWaveDuration: 8.175
+    - subWaveDuration: 7.95
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.175
-    - subWaveDuration: 10.65
+    - subWaveDuration: 10.369
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 2
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 8.775
-    - subWaveDuration: 12.875
+    - subWaveDuration: 14.111
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 2
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
         count: 2
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
-        count: 3
-        timeBetweenSpawns: 2.25
+        count: 4
+        timeBetweenSpawns: 1.912
         startDelay: 2.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.175
-    - subWaveDuration: 13.05
+    - subWaveDuration: 12.019
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 3
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.175
     - subWaveDuration: 6.675
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.175
     - subWaveDuration: 9.275
       spawns:
       - insectData: {fileID: 11400000, guid: 647ab323b77b9d949b24c742142f1010, type: 2}
         count: 1
-        timeBetweenSpawns: 1.875
+        timeBetweenSpawns: 1.594
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 8.775
     - subWaveDuration: 6.675
       spawns:
       - insectData: {fileID: 11400000, guid: e7fa793e774810a40a739d7b44431ee9, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.175
-    - subWaveDuration: 33.175
+    - subWaveDuration: 31.031
       spawns:
       - insectData: {fileID: 11400000, guid: da71fc5f5fcce834ca4c45852a63857d, type: 2}
-        count: 13
-        timeBetweenSpawns: 2.25
+        count: 14
+        timeBetweenSpawns: 1.912
         startDelay: 0
       - insectData: {fileID: 11400000, guid: cb64f2111717488f9f0612c5f97c0f42, type: 2}
         count: 3
-        timeBetweenSpawns: 2.25
+        timeBetweenSpawns: 1.912
         startDelay: 1.2
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.175
-    - subWaveDuration: 9.6125
+    - subWaveDuration: 9.097
       spawns:
       - insectData: {fileID: 11400000, guid: 39cb5390faf0d7e468c1921ab3466cf2, type: 2}
         count: 2
-        timeBetweenSpawns: 3.4375
+        timeBetweenSpawns: 2.922
         startDelay: 0
       - insectData: {fileID: 11400000, guid: f28eb13ce556983449f50b1e69f47850, type: 2}
         count: 1
-        timeBetweenSpawns: 1.5
+        timeBetweenSpawns: 1.275
         startDelay: 0.5
       delayBeforeNext: 6.175
     trickleSpawns: []
