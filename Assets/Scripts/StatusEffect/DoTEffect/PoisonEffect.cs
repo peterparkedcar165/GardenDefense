@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PoisonedEffect : DoTEffect, IElementalAffinityEffect
 {
-    private ParticleSystem poisonParticles;
+    private PoisonBubbles bubbles;
     private static readonly DamageTag[] tickTags = { DamageTag.DoT, DamageTag.ElementalDebuff };
 
     private const float missingHealthPercent = 0.04f;
@@ -40,17 +40,24 @@ public class PoisonedEffect : DoTEffect, IElementalAffinityEffect
         base.OnApply();
         if (!spread) cachedElementalAffinity = source?.elementalAffinity ?? 0f;
         StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Poisoned", new Color(0.6f, 0.1f, 0.8f));
-        // the prefab is looked up once; a missing one just means no bubbles (Instantiate of null
-        // threw in the middle of ApplyEffect)
-        if (_bubblesPrefab == null) _bubblesPrefab = Resources.Load<GameObject>("PoisonBubbles");
-        if (_bubblesPrefab == null) return;
-        GameObject fx = Object.Instantiate(_bubblesPrefab, target.transform.position, Quaternion.identity);
-        fx.transform.SetParent(target.transform);
-        fx.transform.localPosition = Vector3.zero;
-        poisonParticles = fx.GetComponent<ParticleSystem>();
+        if (bubbles == null) bubbles = PoisonBubbles.Attach(target);
     }
 
-    private static GameObject _bubblesPrefab;
+    // poisoned again: the bubbles already there go on, and their sound with them
+    public override void OnReapply(StatusEffect previous)
+    {
+        base.OnReapply(previous);
+        if (!(previous is PoisonedEffect old)) return;
+        bubbles = old.bubbles;
+        old.bubbles = null;
+    }
+
+    // an echo seed copy gives off its own
+    protected override void OnCopiedForEcho()
+    {
+        base.OnCopiedForEcho();
+        bubbles = null;
+    }
 
     protected override void DealTick(float share)
     {
@@ -64,8 +71,8 @@ public class PoisonedEffect : DoTEffect, IElementalAffinityEffect
 
     public override void OnExpire()
     {
-        if (poisonParticles != null)
-            Object.Destroy(poisonParticles.gameObject);
+        if (bubbles != null) bubbles.End();
+        bubbles = null;
     }
 
     // Plague Bearer on its source: an insect dying while it has this passes part of what's left on
