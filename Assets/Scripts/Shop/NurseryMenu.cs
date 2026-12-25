@@ -40,12 +40,15 @@ public partial class NurseryMenu : MonoBehaviour
         if (instance == null) Build(owner);
         instance.gameObject.SetActive(true);
         instance.Refresh();
+        // its own music while it's open, the menu screens' track (Tommy, 2026-12-24); the main menu's back when it closes
+        LevelMusic.PlayMenuScreensTrack();
     }
 
     public void Close()
     {
         gameObject.SetActive(false);
         closedFrame = Time.frameCount;
+        LevelMusic.PlaySceneTrack();
     }
 
     // the nursery is a scene of its own to the player (Tommy, 2026-11-30): it opens and closes behind the scene fade,
