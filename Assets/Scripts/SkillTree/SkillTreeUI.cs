@@ -149,9 +149,7 @@ public class SkillTreeUI : MonoBehaviour
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame && !TutorialManager.BlocksEscape)
         {
-            // the sort menu closes first
-            if (screen != null && screen.MenuOpen) screen.CloseMenu();
-            else if (OverLevel) BackToEndScreen();
+            if (OverLevel) BackToEndScreen();
             else OnBack();
         }
 

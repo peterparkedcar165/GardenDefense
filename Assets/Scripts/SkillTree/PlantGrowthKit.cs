@@ -123,19 +123,7 @@ public static class PlantGrowthText
 // arrows (the mockup's 4 by 7), the points dot with its ring, and the open node's breathing glow
 public static class PlantGrowthArt
 {
-    private static Sprite arrowLeft, arrowRight, triangleDown, triangleUp, pointsDot, glow;
-
-    // the sort direction plank's triangles, 7 by 4 (the game font has a down one but no up one, so both are drawn here)
-    public static Sprite Triangle(bool up)
-    {
-        if (up ? triangleUp != null : triangleDown != null) return up ? triangleUp : triangleDown;
-        string[] rows = up
-            ? new[] { "...#...", "..###..", ".#####.", "#######" }
-            : new[] { "#######", ".#####.", "..###..", "...#..." };
-        Sprite made = FromRows(rows, up ? "TriangleUp" : "TriangleDown");
-        if (up) triangleUp = made; else triangleDown = made;
-        return made;
-    }
+    private static Sprite arrowLeft, arrowRight, pointsDot, glow;
 
     public static Sprite Arrow(bool right)
     {

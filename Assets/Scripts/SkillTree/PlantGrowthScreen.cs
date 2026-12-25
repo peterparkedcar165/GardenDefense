@@ -8,7 +8,7 @@ using TMPro;
 // the Plant Growth screen's new look (Tommy, 2026-12-24, GD - Plant Growth Roots Prompt; the mockup is the reference for every look and
 // number). the rules stay SkillTreeSession's and SkillTreeManager's, only where things sit changed. built in code over the SkillTree
 // scene's canvas by SkillTreeUI, which keeps the tooltip, Confirm, Reset, Undo, leaving and Escape.
-// at the top a wooden bar holds every plant on a card in one row (scrolled sideways, a Sort plank, no filter); the picked plant stands
+// at the top a wooden bar holds every plant on a card in one row (scrolled sideways, in unlock order, no sort or filter: Tommy took them out, 2026-12-24); the picked plant stands
 // on the ground in the middle in a side view, and its tree's steps go down through the layers of the ground, one step a layer, joined
 // by roots (PlantGrowthRoots): the deeper the root, the higher the level, down to bedrock. the ground (Resources/PlantGrowth/Soil and
 // its swaying grass, Grass) is baked from the mockup's own drawing, pixel for pixel (Tools/PlantGrowthSoil). the plant's card of
@@ -19,7 +19,6 @@ public class PlantGrowthScreen : MonoBehaviour
     // the top bar
     private const float BarHeight = 306f, BarMargin = 44f, BarGap = 16f, BarShadow = 6f;
     private const float RowTop = 26f, RowHeight = 254f, RowPadTop = 14f, RowPadBottom = 6f, RowPadSide = 10f, RowFade = 40f;
-    private const float SortMinWidth = 280f, MenuWidth = 300f, MenuPad = 12f, MenuRow = 44f, MenuGap = 2f;
     // the world: the mockup's ground (480 by 604 art px: sky 80, ten layers of 48, a base of 44) at 4 units an art pixel.
     // its tiles are drawn at 128 units a tile in the baked pngs, 2 a pixel like the plant (Tommy, 2026-12-24), the rest at 4 a pixel
     private const float WorldPx = 4f;
@@ -47,28 +46,16 @@ public class PlantGrowthScreen : MonoBehaviour
     private static readonly Color Gold = new Color32(0xFF, 0xD8, 0x4A, 0xFF);
     private static readonly Color HintBox = new Color32(14, 18, 16, 184);
 
-    private enum SortKey { Unlock, Level, Points, Element, SunCost, Name }
-    private static readonly string[] SortNames = { "Unlock order", "Level", "Growth Points", "Element", "Sun cost", "Name" };
-    private static readonly ElementalType[] ElementOrder =
-        { ElementalType.Fire, ElementalType.Water, ElementalType.Grass, ElementalType.Wind, ElementalType.Ice, ElementalType.Poison };
-    // the sort and its direction are remembered (proposal)
-    private const string SortPref = "PlantGrowth.Sort", SortUpPref = "PlantGrowth.SortUp";
-
     private SkillTreeUI ui;
     private RectTransform root;
     private GameObject nodePrefab;
     private readonly List<PlantData> plants = new List<PlantData>();
-    private SortKey sortKey;
-    private bool sortUp;
     private PlantData picked;
 
     // the bar
     private RectTransform rowView, rowContent;
     private GlideScroll rowGlide;
     private readonly List<PlantGrowthCard> cards = new List<PlantGrowthCard>();
-    private SmallPlank sortPlank, dirPlank;
-    private RectTransform menu, menuBlocker;
-    private readonly List<(TextMeshProUGUI text, Image tick)> menuRows = new List<(TextMeshProUGUI, Image)>();
     private float lastRowWidth = -1f;
 
     // the world
@@ -96,7 +83,6 @@ public class PlantGrowthScreen : MonoBehaviour
     private TextMeshProUGUI dockPoints;
     private SmallPlank undo, confirm, reset;
 
-    public bool MenuOpen => menu != null && menu.gameObject.activeSelf;
     public IEnumerable<PlantData> Plants => plants;
 
     public void Build(SkillTreeUI owner, RectTransform canvasRoot, GameObject nodeButtonPrefab, IEnumerable<PlantData> shown, int afterLevel, bool afterLevelLost)
@@ -106,17 +92,13 @@ public class PlantGrowthScreen : MonoBehaviour
         nodePrefab = nodeButtonPrefab;
         plants.Clear();
         plants.AddRange(shown);
-        sortKey = (SortKey)Mathf.Clamp(PlayerPrefs.GetInt(SortPref, 0), 0, SortNames.Length - 1);
-        sortUp = PlayerPrefs.GetInt(SortUpPref, 0) == 1;
 
         BuildWorld();
         BuildBar(afterLevel, afterLevelLost);
         BuildInfo();
         BuildDock();
-        BuildMenu();
 
-        List<PlantData> order = Sorted();
-        if (order.Count > 0) Pick(order[0], false);
+        if (plants.Count > 0) Pick(plants[0], false);
         else
         {
             infoWood.gameObject.SetActive(false);
@@ -278,7 +260,7 @@ public class PlantGrowthScreen : MonoBehaviour
         x = PlaceLeft(left, x) + BarGap;
         float rowLeft = x;
 
-        // from the right: Next Level or Restart after a level (proposal), the direction, Sort, then the right arrow
+        // from the right: Next Level or Restart after a level (proposal), then the right arrow
         float xr = BarMargin;
         if (afterLevel > 0)
         {
@@ -286,13 +268,8 @@ public class PlantGrowthScreen : MonoBehaviour
             if (lost) xr = PlaceRight(SmallPlank.Create(b, "Restart", g.start, () => ui.StartLevel(afterLevel)), xr) + BarGap;
             else if (GameManager.HasLevel(next)) xr = PlaceRight(SmallPlank.Create(b, "Next Level", g.start, () => ui.StartLevel(next)), xr) + BarGap;
         }
-        dirPlank = SmallPlank.CreateIcon(b, PlantGrowthArt.Triangle(sortUp), g.speed, ToggleDirection);
-        xr = PlaceRight(dirPlank, xr) + BarGap;
-        sortPlank = SmallPlank.Create(b, "Sort: " + SortNames[(int)sortKey], g.speed, ToggleMenu, SortMinWidth);
-        xr = PlaceRight(sortPlank, xr) + BarGap;
         SmallPlank right = SmallPlank.CreateIcon(b, PlantGrowthArt.Arrow(true), g.speed, () => Step(1));
         xr = PlaceRight(right, xr) + BarGap;
-        ShowDirection();
 
         // the plant row between them: scrolled sideways, its edges fading out over 40
         rowView = PlantGrowthText.NewRect("Row", b);
@@ -359,11 +336,11 @@ public class PlantGrowthScreen : MonoBehaviour
         return x + r.sizeDelta.x;
     }
 
-    // the cards left to right in the sorted order; a row narrower than its view sits in the middle and doesn't scroll
+    // the cards left to right in unlock order; a row narrower than its view sits in the middle and doesn't scroll
     private void LayoutRow()
     {
         if (rowContent == null) return;
-        List<PlantData> order = Sorted();
+        List<PlantData> order = plants;
         float cardWidth = PlantGrowthCard.Size.x;
         float shift = (RowPadTop - RowPadBottom) * 0.5f;
         for (int i = 0; i < order.Count; i++)
@@ -399,7 +376,7 @@ public class PlantGrowthScreen : MonoBehaviour
     private void CentrePicked(bool glide)
     {
         if (rowGlide == null || !rowView.GetComponent<ScrollRect>().horizontal) return;
-        int index = Sorted().IndexOf(picked);
+        int index = plants.IndexOf(picked);
         if (index < 0) return;
         float centre = RowPadSide + (index + 0.5f) * PlantGrowthCard.Size.x;
         float offset = centre - rowView.rect.width * 0.5f;
@@ -412,145 +389,12 @@ public class PlantGrowthScreen : MonoBehaviour
         return null;
     }
 
-    // ---------- sorting ----------
-
-    private List<PlantData> Sorted()
-    {
-        List<PlantData> list = new List<PlantData>(plants);
-        list.Sort((a, b) =>
-        {
-            int v = Compare(a, b);
-            if (v == 0) v = plants.IndexOf(a).CompareTo(plants.IndexOf(b));
-            return sortUp ? -v : v;
-        });
-        return list;
-    }
-
-    private int Compare(PlantData a, PlantData b)
-    {
-        switch (sortKey)
-        {
-            case SortKey.Level: return LevelOf(b).CompareTo(LevelOf(a));
-            case SortKey.Points: return SkillTreeSession.DisplaySkillPoints(b.plantName).CompareTo(SkillTreeSession.DisplaySkillPoints(a.plantName));
-            case SortKey.Element: return ElementRank(a.elementalType).CompareTo(ElementRank(b.elementalType));
-            case SortKey.SunCost: return SkillTreeManager.GetEffectiveSunCost(a).CompareTo(SkillTreeManager.GetEffectiveSunCost(b));
-            case SortKey.Name: return string.Compare(DisplayName(a), DisplayName(b), System.StringComparison.OrdinalIgnoreCase);
-            default: return 0;
-        }
-    }
-
-    private static int ElementRank(ElementalType e)
-    {
-        int i = System.Array.IndexOf(ElementOrder, e);
-        return i < 0 ? ElementOrder.Length : i;
-    }
-
-    private static int LevelOf(PlantData d) => SaveManager.instance != null ? SaveManager.instance.saveData.GetPlantLevel(d.plantName) : 1;
-    private static string DisplayName(PlantData d) => string.IsNullOrEmpty(d.displayName) ? d.plantName : d.displayName;
-
-    private void ToggleDirection()
-    {
-        sortUp = !sortUp;
-        PlayerPrefs.SetInt(SortUpPref, sortUp ? 1 : 0);
-        ShowDirection();
-        LayoutRow();
-        CentrePicked(true);
-    }
-
-    // down for the order as sorted, up for it reversed
-    private void ShowDirection()
-    {
-        if (dirPlank != null) dirPlank.SetIcon(PlantGrowthArt.Triangle(sortUp));
-    }
-
-    private void BuildMenu()
-    {
-        InsectShowcaseStyle kit = InsectShowcaseStyle.Instance;
-        SkillTreeStyle s = SkillTreeStyle.Instance;
-        // a click anywhere else closes it
-        Image blocker = PlantGrowthText.NewImage("MenuBlocker", root, null, new Color(0f, 0f, 0f, 0f));
-        blocker.raycastTarget = true;
-        menuBlocker = blocker.rectTransform;
-        PlantGrowthText.Stretch(menuBlocker);
-        blocker.gameObject.AddComponent<ClickRelay>().onClick = CloseMenu;
-
-        Image panel = PlantGrowthText.NewKit("SortMenu", root, kit.panelBase, s.board, Image.Type.Sliced);
-        panel.raycastTarget = true;
-        menu = panel.rectTransform;
-        if (kit.panelShine != null) PlantGrowthText.Stretch(PlantGrowthText.NewKit("Shine", menu, kit.panelShine, Color.white, Image.Type.Sliced).rectTransform);
-        float height = 2f * MenuPad + SortNames.Length * MenuRow + (SortNames.Length - 1) * MenuGap;
-        menu.anchorMin = menu.anchorMax = new Vector2(0f, 1f);
-        menu.pivot = new Vector2(1f, 1f);
-        menu.sizeDelta = new Vector2(MenuWidth, height);
-        for (int i = 0; i < SortNames.Length; i++)
-        {
-            int index = i;
-            Image row = PlantGrowthText.NewImage("Option " + SortNames[i], menu, s.white, new Color(1f, 1f, 1f, 0f));
-            row.raycastTarget = true;
-            PlantGrowthText.TopLeft(row.rectTransform, MenuPad, MenuPad + i * (MenuRow + MenuGap), MenuWidth - 2f * MenuPad, MenuRow);
-            TextMeshProUGUI text = PlantGrowthText.New("Text", row.rectTransform, SortNames[i], 20f, Cream);
-            text.rectTransform.anchorMin = text.rectTransform.anchorMax = new Vector2(0f, 0.5f);
-            PlantGrowthText.CapsTopLeft(text, 12f, PlantGrowthText.CapHeight(text) * 0.5f, MenuWidth);
-            text.gameObject.AddComponent<PixelTextEffect>().Color = new Color32(0x0E, 0x12, 0x10, 0xFF);
-            Image tick = PlantGrowthText.NewImage("Tick", row.rectTransform, kit.toggleTick, Gold);
-            if (kit.toggleTick != null) tick.rectTransform.sizeDelta = kit.toggleTick.rect.size * 2f;
-            tick.rectTransform.anchorMin = tick.rectTransform.anchorMax = new Vector2(0f, 0.5f);
-            tick.rectTransform.anchoredPosition = new Vector2(12f + Mathf.Ceil(text.GetPreferredValues(text.text).x) + 14f + tick.rectTransform.sizeDelta.x * 0.5f, 0f);
-            ClickRelay relay = row.gameObject.AddComponent<ClickRelay>();
-            relay.onClick = () => PickSort((SortKey)index);
-            relay.onHover = on => text.color = on ? new Color32(0xFF, 0xE3, 0x8A, 0xFF) : Cream;
-            menuRows.Add((text, tick));
-        }
-        ShowMenuTicks();
-        menu.gameObject.SetActive(false);
-        menuBlocker.gameObject.SetActive(false);
-    }
-
-    private void ShowMenuTicks()
-    {
-        for (int i = 0; i < menuRows.Count; i++) menuRows[i].tick.enabled = i == (int)sortKey;
-    }
-
-    private void ToggleMenu()
-    {
-        if (MenuOpen) { CloseMenu(); return; }
-        // under the Sort plank, its right edge at the direction plank's
-        Vector3[] corners = new Vector3[4];
-        dirPlank.Rect.GetWorldCorners(corners);
-        Vector2 rightEdge = root.InverseTransformPoint(corners[2]);
-        sortPlank.Rect.GetWorldCorners(corners);
-        Vector2 bottom = root.InverseTransformPoint(corners[0]);
-        Rect r = root.rect;
-        menu.anchoredPosition = new Vector2(rightEdge.x - r.xMin, bottom.y - r.yMax - 12f);
-        menuBlocker.gameObject.SetActive(true);
-        menu.gameObject.SetActive(true);
-        menuBlocker.SetAsLastSibling();
-        menu.SetAsLastSibling();
-    }
-
-    public void CloseMenu()
-    {
-        if (menu != null) menu.gameObject.SetActive(false);
-        if (menuBlocker != null) menuBlocker.gameObject.SetActive(false);
-    }
-
-    private void PickSort(SortKey key)
-    {
-        sortKey = key;
-        PlayerPrefs.SetInt(SortPref, (int)key);
-        sortPlank.SetText("Sort: " + SortNames[(int)key]);
-        ShowMenuTicks();
-        CloseMenu();
-        LayoutRow();
-        CentrePicked(true);
-    }
-
     // ---------- picking a plant ----------
 
-    // the planks and the arrow keys go through the sorted order, round from the end to the start
+    // the planks and the arrow keys go through the row's order, round from the end to the start
     private void Step(int by)
     {
-        List<PlantData> order = Sorted();
+        List<PlantData> order = plants;
         if (order.Count == 0) return;
         int i = Mathf.Max(0, order.IndexOf(picked));
         Pick(order[(i + by + order.Count) % order.Count], true);
@@ -702,6 +546,8 @@ public class PlantGrowthScreen : MonoBehaviour
         infoExp.gameObject.AddComponent<PixelTextEffect>().Color = new Color32(0x14, 0x14, 0x14, 0xFF);
     }
 
+    private static string DisplayName(PlantData d) => string.IsNullOrEmpty(d.displayName) ? d.plantName : d.displayName;
+
     private void RefreshInfo()
     {
         if (picked == null || infoWood == null) return;
@@ -812,7 +658,6 @@ public class PlantGrowthScreen : MonoBehaviour
         SaveData data = SaveManager.instance != null ? SaveManager.instance.saveData : null;
         foreach (PlantGrowthCard c in cards)
             c.Refresh(data != null ? data.GetPlantLevel(c.Data.plantName) : 1, SkillTreeSession.DisplaySkillPoints(c.Data.plantName));
-        if (sortKey == SortKey.Points || sortKey == SortKey.Level) LayoutRow();
         foreach (SkillNodeButton n in nodes) if (n != null) n.Refresh();
         if (picked != null)
         {
@@ -833,7 +678,7 @@ public class PlantGrowthScreen : MonoBehaviour
 
         Keyboard kb = Keyboard.current;
         bool settingsOpen = SettingsManager.instance != null && SettingsManager.instance.IsOpen;
-        if (kb != null && !settingsOpen && !MenuOpen)
+        if (kb != null && !settingsOpen)
         {
             if (kb.leftArrowKey.wasPressedThisFrame) Step(-1);
             if (kb.rightArrowKey.wasPressedThisFrame) Step(1);
