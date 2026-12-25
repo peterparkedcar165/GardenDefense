@@ -89,7 +89,6 @@ public class PoisonShroom : Shooter
         base.Update();
         Float();
         HoldIdle();
-        TickAim();
     }
 
     // after the animator has put up this frame's sprite, so the lit eyes never show over closed lids
@@ -352,30 +351,25 @@ public class PoisonShroom : Shooter
     // his skill's levels are read as he casts it (ControlledAttackBonus, ControlledHealthBonus)
     public override void OnPath3Upgrade(int level) { }
 
-    // cast by hand: a small circle to put on an insect within his attack range, the one it would take outlined (red for a
-    // boss, which resists)
+    // while he is selected the insect his mind goes for is outlined in purple (Tommy, 2026-12-25: "when selecting the poison
+    // shroom in game, please highlight its target in purple"), the purple his name is written in
+    private static readonly Color TargetColour = new Color32(0xA0, 0x20, 0xF0, 0xFF);
+
+    // cast by hand: a small circle to put on an insect within his attack range. while he aims it only the insect it would
+    // take is outlined, in Mind Control's violet, a boss in red as it resists (Claude's pick)
     private const float PickRadius = 0.6f;
     private static readonly Color PickColour = new Color32(0xB0, 0x7C, 0xFF, 0xFF);
 
     public override void ActivateSkill() =>
         SkillTargetingManager.instance.BeginTargeting(PickRadius, OnTargetConfirmed, transform.position, attackRange);
 
-    private Insect _aimed;
+    private bool AimingSkill => SkillTargetingManager.instance != null && SkillTargetingManager.instance.IsTargetingFor(this);
 
-    private void TickAim()
-    {
-        SkillTargetingManager aim = SkillTargetingManager.instance;
-        Insect over = aim != null && aim.IsTargetingFor(this) ? PickAt(aim.CurrentAim) : null;
-        if (_aimed != null && _aimed != over) _aimed.ClearHighlight();
-        _aimed = over;
-        if (over != null) over.SetHighlight(over.IsBoss ? Color.red : PickColour);
-    }
+    protected override Insect GetHighlightInsect() =>
+        AimingSkill ? PickAt(SkillTargetingManager.instance.CurrentAim) : base.GetHighlightInsect();
 
-    protected override void OnDestroy()
-    {
-        if (_aimed != null) _aimed.ClearHighlight();
-        base.OnDestroy();
-    }
+    protected override Color GetTargetHighlightColor(Insect target) =>
+        !AimingSkill ? TargetColour : target.IsBoss ? Color.red : PickColour;
 
     // an insect his mind can reach: a living enemy on the map, in his range (no line of sight, like his attack), not under
     // the ground or carried by another
