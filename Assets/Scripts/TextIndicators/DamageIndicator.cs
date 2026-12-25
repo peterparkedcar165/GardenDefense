@@ -9,6 +9,11 @@ public class DamageIndicator : TextIndicator
     // loaded once on first use instead of a resources lookup on every hit
     private static GameObject prefab;
 
+    // a crit's outline: the font's black outline, thicker (Tommy, 2026-12-24: "crit damages to also have a darker outline"; the
+    // font's own is 0.159, so a crit's is about twice as heavy, proposal), on one material every crit number shares
+    private const float CritOutlineWidth = 0.3f;
+    private static Material normalMaterial, critMaterial;
+
     public static void Spawn(Vector3 position, float damage, ElementalType elementalType, bool isCrit)
     {
         if (!SettingsManager.ShowDamageIndicators) return;
@@ -44,14 +49,22 @@ public class DamageIndicator : TextIndicator
         // size scales with damage, clamped to a 2.5-3.5 range (cap reached at 250 damage)
         tmpText.fontSize = Mathf.Clamp(2.5f + damage * 0.004f, 2.5f, 3.5f);
 
+        if (normalMaterial == null) normalMaterial = tmpText.fontSharedMaterial;
         if (isCrit)
         {
             tmpText.fontStyle = FontStyles.Bold | FontStyles.Italic;
             tmpText.fontSize *= 1.15f;
+            if (critMaterial == null && normalMaterial != null)
+            {
+                critMaterial = new Material(normalMaterial) { name = "Damage Number Crit" };
+                critMaterial.SetFloat(ShaderUtilities.ID_OutlineWidth, CritOutlineWidth);
+            }
+            if (critMaterial != null) tmpText.fontSharedMaterial = critMaterial;
         }
         else
         {
             tmpText.fontStyle = FontStyles.Normal;
+            if (normalMaterial != null) tmpText.fontSharedMaterial = normalMaterial;
         }
 
         tmpText.color = color;
