@@ -3,6 +3,9 @@ using System.Collections;
 
 public class Anemone : Shooter
 {
+    // no Twin Pod (Tommy, 2026-12-25: projectile attacks only): her triple shot picks its target again after a delay, so a second one would fly at the first insect
+    public override bool FiresTwinShots => false;
+
     private AnemoneData AData => data as AnemoneData;
 
     public float SplashRadius  { get; private set; }

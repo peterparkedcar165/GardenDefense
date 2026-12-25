@@ -4,6 +4,9 @@ using System.Collections.Generic;
 
 public class Carrot : Shooter
 {
+    // no Twin Pod (Tommy, 2026-12-25: projectile attacks only): its attack erupts from the ground, not a projectile
+    public override bool FiresTwinShots => false;
+
     // its eruption comes up under the target, no clear line needed (Tommy, 2026-11-27): a Lobber (PlantData.attackStyle)
 
     [SerializeField] private GameObject eruptionVisualPrefab; // spawned at the struck insect's position

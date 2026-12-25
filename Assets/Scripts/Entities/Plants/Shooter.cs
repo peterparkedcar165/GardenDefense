@@ -62,10 +62,21 @@ public abstract class Shooter : Plant
                 OnShoot();
                 OnFired?.Invoke(target);
                 if (data != null && !PlaysOwnAttackSound) SfxPlayer.Play(data.attackSound, transform.position);
+                TwinPodAfterAttack(target, FindTwinTarget, TwinShot);
             }
         }
 
     }
+
+    // a shooter's attack is a projectile; the ones whose attack is a beam or an instant hit say false (Plant.FiresTwinShots)
+    public override bool FiresTwinShots => true;
+
+    // a Twin Pod shot's target: its next pick by its own targeting (the insect it just shot is left out meanwhile)
+    protected virtual GameObject FindTwinTarget() => FindTarget();
+
+    // a Twin Pod shot: the same attack once more, at other. a plant whose attack can't start again while one is on its way
+    // (a wind up, a charge) fires its extra projectile itself instead
+    protected virtual void TwinShot(GameObject other) => Shoot(PredictTargetPosition(other));
 
     // true while something of the plant's own keeps it from attacking (the dandelion holding a projectile he caught)
     protected virtual bool AttackHeld => false;

@@ -2212,14 +2212,54 @@ public abstract class Plant : Entity, IAttackable
     // hook for plants that can validly target insects beyond their own circle (e.g. Carrot's
     // Soil Bond, which shares its bonded ally's range - a second circle centered on the ally,
     // not just a bigger one centered on Carrot). default: the standard single-circle check
-    protected virtual bool IsWithinAttackRange(Insect insect, float distance) => distance <= attackRange;
+    // an insect a Twin Pod shot leaves out is never in range while its target is picked
+    protected virtual bool IsWithinAttackRange(Insect insect, float distance) => distance <= attackRange && !TwinExcluded(insect);
 
     // forcedPriorityTarget short-circuit shared by every Find* method below - null for virtually
     // every plant, so this is a cheap no-op in the common case
     private GameObject ForcedPriorityTargetOrNull()
     {
         if (forcedPriorityTarget == null || !forcedPriorityTarget.IsAlive || forcedPriorityTarget.team == Team.Friendly) return null;
+        if (TwinExcluded(forcedPriorityTarget)) return null;
         return CanReachInsect(forcedPriorityTarget) ? forcedPriorityTarget.gameObject : null;
+    }
+
+    // TWIN POD (mulch, Tommy 2026-12-25): after its plant's every N attacks, the next attack also fires at another insect.
+    // only an attack that is a projectile, a Shooter's or a Lobber's (Tommy: "ONLY works for projectile attacks from
+    // shooters, and also works for lobbers"): the plants whose attack is a beam, an instant hit or a breath say false
+    public virtual bool FiresTwinShots => false;
+
+    // the insects left out while a Twin Pod shot's target is picked and fired at: the one the attack was made at, and any
+    // other Twin Pod's shot of the same attack
+    private readonly HashSet<Insect> _twinExcluded = new HashSet<Insect>();
+    protected bool TwinExcluded(Insect insect) => insect != null && _twinExcluded.Count > 0 && _twinExcluded.Contains(insect);
+
+    // after one of its attacks at first: each Twin Pod on it counts the attack, and each one charged fires it once more at
+    // pick's insect (the plant's next pick by its own targeting, first left out), by fire. a charge with no other insect
+    // in range waits for the next attack that has one. only attacks at insects count. the shot made here isn't counted
+    protected void TwinPodAfterAttack(GameObject first, System.Func<GameObject> pick, System.Action<GameObject> fire)
+    {
+        if (!FiresTwinShots || mulches == null || mulches.Count == 0) return;
+        Insect firstInsect = first != null ? first.GetComponent<Insect>() : null;
+        if (firstInsect == null) return;
+        _twinExcluded.Clear();
+        _twinExcluded.Add(firstInsect);
+        try
+        {
+            for (int i = 0; i < mulches.Count; i++)
+            {
+                if (mulches[i] is not TwinPodMulchEffect pod) continue;
+                if (!pod.Charged) { pod.CountAttack(); continue; }
+                GameObject other = pick();
+                Insect otherInsect = other != null ? other.GetComponent<Insect>() : null;
+                if (otherInsect == null || !otherInsect.IsAlive || _twinExcluded.Contains(otherInsect)) continue;
+                // still left out while it fires, so a shot that picks its target again inside picks the same one
+                fire(other);
+                pod.Spend();
+                _twinExcluded.Add(otherInsect);
+            }
+        }
+        finally { _twinExcluded.Clear(); }
     }
 
     protected GameObject FindNearest(System.Collections.Generic.List<Insect> insects)

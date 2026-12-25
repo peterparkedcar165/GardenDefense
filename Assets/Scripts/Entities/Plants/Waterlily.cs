@@ -235,6 +235,12 @@ public class Waterlily : Shooter
             if (primary != null) FaceAttackTarget(primary);
             FireBubble(primary, at, frameTime);
 
+            // Twin Pod: this attack's bubble once more, at the twin's insect
+            Insect twin = _twinTarget;
+            _twinTarget = null;
+            if (twin != null && twin.IsAlive && twin.gameObject != primary)
+                FireBubble(twin.gameObject, PredictTargetPosition(twin.gameObject), frameTime);
+
             // skill tree node 10.1: an extra bubble at the next-most-valid target under the same
             // targeting rule, excluding whichever insect the primary shot already picked
             if (SkillTreeManager.HasUnlock(this, ExtraTargetUnlock))
@@ -258,6 +264,11 @@ public class Waterlily : Shooter
         world.z = transform.position.z;
         return world;
     }
+
+    // Twin Pod (Tommy, 2026-12-25): her attack winds up before the bubble leaves, and a second wind up is refused, so the
+    // twin's insect is kept and its bubble fires with this attack's own (Shoot)
+    private Insect _twinTarget;
+    protected override void TwinShot(GameObject other) => _twinTarget = other != null ? other.GetComponent<Insect>() : null;
 
     // the insect FindSecondTarget leaves out, only set for the length of that call
     private Insect _excludedTarget;

@@ -3,6 +3,9 @@ using System.Collections.Generic;
 
 public class NeriumOleander : Shooter
 {
+    // no Twin Pod (Tommy, 2026-12-25: projectile attacks only): its petals can aim at a sprout first, so its pick is not always an insect
+    public override bool FiresTwinShots => false;
+
     public NeriumOleanderData OleanderData => data as NeriumOleanderData;
 
     [SerializeField] private GameObject sproutPrefab;

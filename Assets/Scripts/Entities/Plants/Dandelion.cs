@@ -11,6 +11,9 @@ using UnityEngine;
 // in it but a boss, which it slows (DandelionCyclone). numbers not set by Tommy are Claude's (proposal), on DandelionData
 public class Dandelion : Shooter
 {
+    // no Twin Pod (Tommy, 2026-12-25: projectile attacks only): his attack is a wand beam, not a projectile
+    public override bool FiresTwinShots => false;
+
     private DandelionData DData => data as DandelionData;
 
     // plant growth node unlock ids (Tommy, 2026-12-05, GD - Dandelion Plant Growth Prompt). the ids keep the names the nodes

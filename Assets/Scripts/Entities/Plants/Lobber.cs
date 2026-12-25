@@ -49,11 +49,19 @@ public abstract class Lobber : Plant
                 attackCooldownTimer = 0f;
                 Fire(target, GetLandingPosition(target));
                 if (data != null) SfxPlayer.Play(data.attackSound, transform.position);
+                // Twin Pod (Tommy, 2026-12-25: it works for lobbers too): only a lob at an insect counts, and the extra lob
+                // goes at the next insect its targeting picks (a heal lob at a plant isn't an attack)
+                TwinPodAfterAttack(target, FindInsectByTargeting, other => Fire(other, GetLandingPosition(other)));
             }
         }
     }
 
-    public virtual GameObject FindLobberTarget()
+    public override bool FiresTwinShots => true;
+
+    public virtual GameObject FindLobberTarget() => FindInsectByTargeting();
+
+    // the insect its targeting mode picks
+    protected GameObject FindInsectByTargeting()
     {
         switch (targeting)
         {

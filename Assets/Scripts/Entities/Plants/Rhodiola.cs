@@ -8,6 +8,9 @@ using UnityEngine.Serialization;
 // and spending the sap, shown by her heal ray (RhodiolaHealRay). skill: revives a fallen plant (unchanged)
 public class Rhodiola : Shooter
 {
+    // no Twin Pod (Tommy, 2026-12-25: projectile attacks only): her attack is a flick of instant damage, not a projectile
+    public override bool FiresTwinShots => false;
+
     // the mote of life energy (RhodiolaProjectile): its trail goes on her drain's orb
     [FormerlySerializedAs("healProjectilePrefab")]
     [SerializeField] private GameObject lifeMotePrefab;

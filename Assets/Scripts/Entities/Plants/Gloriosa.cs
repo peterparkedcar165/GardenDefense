@@ -3,6 +3,9 @@ using System.Collections.Generic;
 
 public class Gloriosa : Shooter
 {
+    // no Twin Pod (Tommy, 2026-12-25: projectile attacks only): her ember always flies at her current target, so it has no second one to fire at
+    public override bool FiresTwinShots => false;
+
     private GloriosaData GData => data as GloriosaData;
 
     [SerializeField] private GameObject emberPrefab;

@@ -3,6 +3,9 @@ using System.Collections.Generic;
 
 public class Snowdrop : Shooter
 {
+    // no Twin Pod (Tommy, 2026-12-25: projectile attacks only): his attack is an ice beam, not a projectile
+    public override bool FiresTwinShots => false;
+
     // permanent children of this prefab (dragged in, starts inactive) - toggled active/inactive
     // and driven every frame from Update, rather than instantiated/destroyed per shot. iceBeam2
     // only ever lights up once Path1 max is granting a second shot while the skill is active

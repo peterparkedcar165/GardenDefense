@@ -404,9 +404,29 @@ public class Sunflower : Shooter
     // same insect regardless of range. both the single-shot and max-level sequence pass the
     // target's last known position as a fallback, so a target that died mid-charge still fires
     // there instead of the attack silently doing nothing
+    // Twin Pod (Tommy, 2026-12-25): her attack charges before it fires, so it can't start again at once; instead each of
+    // this attack's petals fires once more at the twin's insect as it goes
+    private Insect _twinTarget;
+
+    // her pick without moving her locked target (FindTarget keeps it)
+    protected override GameObject FindTwinTarget() => base.FindTarget();
+
+    protected override void TwinShot(GameObject other) => _twinTarget = other != null ? other.GetComponent<Insect>() : null;
+
+    private void FireTwinPetal(Vector3 spawnPosition)
+    {
+        if (_twinTarget == null || !_twinTarget.IsAlive || projectilePrefab == null) return;
+        GameObject projectile = Instantiate(projectilePrefab, spawnPosition, Quaternion.identity);
+        SunflowerProjectile petal = projectile.GetComponent<SunflowerProjectile>();
+        if (petal == null) return;
+        petal.SetTarget(_twinTarget.gameObject);
+        petal.Initialize(_twinTarget.GetAimPoint(), attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
+    }
+
     private void FireProjectile(Insect lockedTarget, Vector3 spawnPosition, GameObject sourceCircle = null, Vector3? fallbackPosition = null)
     {
         if (sourceCircle != null) sourceCircle.SetActive(false);
+        FireTwinPetal(spawnPosition);
 
         bool targetAlive = lockedTarget != null && lockedTarget.IsAlive;
         if (!targetAlive && fallbackPosition == null) { NotifyAttackShotFired(); return; }
@@ -430,6 +450,7 @@ public class Sunflower : Shooter
         _pendingAttackShots--;
         if (_pendingAttackShots > 0) return;
         _attackInProgress = false;
+        _twinTarget = null;
     }
 
     // deterministically shaves cooldownReductionPerHit seconds off the sun timer per attack hit -
