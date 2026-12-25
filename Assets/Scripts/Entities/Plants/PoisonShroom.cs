@@ -46,6 +46,7 @@ public class PoisonShroom : Shooter
     {
         base.Awake();
         LoadData();
+        SetUpFloat();
 
         // LoadData already applied any skill tree path1LevelAdder/path3LevelAdder ("+1 Effective X
         // Point" nodes) and recomputed effectivePath1/3Level from them, so re-running these hooks
@@ -74,6 +75,41 @@ public class PoisonShroom : Shooter
     protected override void Update()
     {
         base.Update();
+        Float();
+    }
+
+    // she floats (Tommy, 2026-12-25, with her new sprite: "the poison shroom will be floating, but not too high so it doesn't
+    // obstruct plants on the tile above"). her Visual rests 5 px over her tile's middle (the prefab), her cap's top 3 px under
+    // the tile above, and bobs FloatPixels up and down in whole pixels over FloatPeriod seconds of game time, so even at its
+    // highest her cap stays inside her own tile. her shadow stays on the ground near the tile's bottom, a little smaller
+    // while she is up. each one starts somewhere in the bob, and it holds while she is stunned or frozen solid (Claude's picks)
+    private const float FloatPixels = 2f, FloatPeriod = 2.4f, FloatPixelsPerUnit = 64f, ShadowShrinkPerPixel = 0.04f;
+    private Transform _floatBody, _floatShadow;
+    private float _floatRestY, _floatClock;
+    private Vector3 _floatShadowScale;
+
+    private void SetUpFloat()
+    {
+        _floatBody = transform.Find("Visual");
+        _floatShadow = transform.Find("Shadow");
+        if (_floatBody != null) _floatRestY = _floatBody.localPosition.y;
+        if (_floatShadow != null) _floatShadowScale = _floatShadow.localScale;
+        _floatClock = Random.value * FloatPeriod;
+    }
+
+    private void Float()
+    {
+        if (_floatBody == null) return;
+        if (!IsStunned && !IsFrozenSolid) _floatClock += Time.deltaTime;
+        float pixels = Mathf.Round(Mathf.Sin(_floatClock * 2f * Mathf.PI / FloatPeriod) * FloatPixels);
+        Vector3 at = _floatBody.localPosition;
+        at.y = _floatRestY + pixels / FloatPixelsPerUnit;
+        _floatBody.localPosition = at;
+        if (_floatShadow != null)
+        {
+            float shrink = 1f - ShadowShrinkPerPixel * pixels;
+            _floatShadow.localScale = new Vector3(_floatShadowScale.x * shrink, _floatShadowScale.y * shrink, _floatShadowScale.z);
+        }
     }
 
     protected override void Shoot(Vector3 target)
