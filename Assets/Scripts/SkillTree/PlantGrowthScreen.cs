@@ -30,10 +30,11 @@ public class PlantGrowthScreen : MonoBehaviour
     private const float GrassTop = 312f;
     private const int GrassFrames = 8;
     private const float GrassFps = 7f;
-    // the plant at the game's size, 1 unit a pixel (Tommy, 2026-12-24: 64 by 64), standing on the grass with its bottom
-    // 2 under the grass's top (world y 322), centred across
-    private const float PlantPx = 1f;
-    private const float PlantFeetY = Sky * WorldPx + 2f;
+    // the plant as big as in its card's window above (Tommy, 2026-12-24): fitted into the 64 art px window at the card's 2
+    // units a pixel, aspect kept, so a 64 px plant is 128 across; standing on the grass with its bottom 4 under the
+    // grass's top (world y 324, its 2 bottom pixels), centred across
+    private static readonly Vector2 PlantBox = new Vector2(64f, 64f) * PlantGrowthCard.Scale;
+    private const float PlantFeetY = Sky * WorldPx + 4f;
     // the nodes and their rank text at 2 units an art pixel; staged roots grow down over this long
     private const float RootGrowTime = 0.45f;
     // the info card and the dock, over the world's right side
@@ -563,10 +564,12 @@ public class PlantGrowthScreen : MonoBehaviour
         CentrePicked(animate);
         if (animate) worldGlide.GlideTo(0f); else worldGlide.JumpTo(0f);
 
-        // the plant stands on the grass at 1 unit a pixel, playing its idle
+        // the plant stands on the grass as big as in its card, playing its idle
         plantImage.enabled = true;
         plantImage.sprite = data.icon;
-        Vector2 size = data.icon != null ? data.icon.rect.size * PlantPx : new Vector2(64f, 64f);
+        Vector2 size = PlantBox;
+        if (data.icon != null && data.icon.rect.width > 0f && data.icon.rect.height > 0f)
+            size = data.icon.rect.size * Mathf.Min(PlantBox.x / data.icon.rect.width, PlantBox.y / data.icon.rect.height);
         plantImage.rectTransform.sizeDelta = size;
         PlantPortraitAnimator.ShowIdle(plantImage, data);
         popStart = animate ? Time.unscaledTime : -10f;

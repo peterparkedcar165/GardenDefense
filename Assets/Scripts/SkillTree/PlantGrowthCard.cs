@@ -6,7 +6,7 @@ using TMPro;
 
 // one plant in the Plant Growth row (Tommy, 2026-12-24, GD - Plant Growth Roots Prompt): the game's plant card (PlantCardLook, as in
 // the loadout and Discoveries) at 2 canvas units an art pixel, 184 by 234: the wood in the element's panel colour, the trim untinted,
-// the plant's still icon in the window and its level in the cost slot. resting it is 80% big and half see through; hovered it springs
+// the plant's still icon in the window (its idle playing while picked, Tommy, 2026-12-24) and its level in the cost slot. resting it is 80% big and half see through; hovered it springs
 // to full size and full colour in 0.2 s, overshooting a little (the mockup's cubic-bezier(.34,1.56,.64,1)), on unscaled time; picked it
 // stays so with a 3 unit gold outline round the card's shape. the points dot at its top right shows the plant's unspent Growth Points
 // (hidden at 0), the NEW badge at its top left a plant this screen hasn't shown before, and a +N tag over the dot the points it earned
@@ -30,6 +30,7 @@ public class PlantGrowthCard : MonoBehaviour, IPointerEnterHandler, IPointerExit
     private RectTransform body;
     private CanvasGroup group;
     private GameObject outline;
+    private Image icon;
     private TextMeshProUGUI level;
     private Image dot;
     private TextMeshProUGUI dotText;
@@ -85,7 +86,7 @@ public class PlantGrowthCard : MonoBehaviour, IPointerEnterHandler, IPointerExit
         PlantCardLook.Fill(wood.rectTransform);
         PlantCardLook.Fill(trim.rectTransform);
 
-        Image icon = PlantGrowthText.NewImage("Plant", body, Data.icon, Color.white);
+        icon = PlantGrowthText.NewImage("Plant", body, Data.icon, Color.white);
         icon.preserveAspect = true;
         PlantCardLook.InWindow(icon.rectTransform);
 
@@ -137,6 +138,12 @@ public class PlantGrowthCard : MonoBehaviour, IPointerEnterHandler, IPointerExit
         if (picked == value) return;
         picked = value;
         if (outline != null) outline.SetActive(picked);
+        // the picked plant plays its idle in the window, the others stand still (Tommy, 2026-12-24)
+        if (icon != null)
+        {
+            if (picked) PlantPortraitAnimator.ShowIdle(icon, Data);
+            else PlantPortraitAnimator.Stop(icon);
+        }
         if (picked) transform.SetAsLastSibling();
         Apply(false);
     }
