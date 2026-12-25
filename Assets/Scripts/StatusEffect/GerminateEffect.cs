@@ -4,7 +4,8 @@ public class GerminateEffect : StatusEffect
 {
     public static GameObject bloomPrefab;
 
-    private const float BaseAoERadius = 2.5f;
+    // 2 (Tommy, 2026-12-25; it was 2.5), 3 with a maxed Begonia's Blessed Mist
+    private const float BaseAoERadius = 2f;
     private const int BaseMaxAoeTargets = 4;
     private readonly float aoeRadius;
     private readonly int maxAoeTargets;

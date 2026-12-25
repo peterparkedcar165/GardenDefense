@@ -9,7 +9,7 @@ public class PlagueBearerMulchData : MulchData
     public TierValue durationShare = new TierValue(0.25f, 0.5f, 1f);
     [Tooltip("how many of the nearest living insects get it")]
     public TierValue targets = new TierValue(1f, 2f, 3f);
-    [Tooltip("how far from the dying insect they can be, in the same units as Germinate's 2.5")]
+    [Tooltip("how far from the dying insect they can be, in the same units as Germinate's 2")]
     public TierValue radius = new TierValue(2f, 3f, 4f);
 
     public override MulchEffect CreateEffect(MulchItem item) => new PlagueBearerMulchEffect(this, item);

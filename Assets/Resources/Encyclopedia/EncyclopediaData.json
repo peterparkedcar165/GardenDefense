@@ -1402,7 +1402,7 @@
    "isNew": true,
    "a": "Grass",
    "b": "Water",
-   "desc": "Detonates in <color=#00FF00><b>2</b></color> seconds. Deals <color=#00FF00><b>[22 x (1 + 225% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#00FF00>Grass</color> <color=#A0522D>Physical</color> damage to the insect and up to <color=#00FF00><b>4</b></color> other insects within a <color=#00FF00><b>2.5</b></color> radius, nearest first. A <color=#FF8000>Fire</color> hit burns the seed away before it blooms. <color=#00FF00>Grass</color> and <color=#4FC3F7>Water</color> primers on that insect don't react again for <color=#00FF00><b>2</b></color> seconds.",
+   "desc": "Detonates in <color=#00FF00><b>2</b></color> seconds. Deals <color=#00FF00><b>[22 x (1 + 225% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#00FF00>Grass</color> <color=#A0522D>Physical</color> damage to the insect and up to <color=#00FF00><b>4</b></color> other insects within a <color=#00FF00><b>2</b></color> radius, nearest first. A <color=#FF8000>Fire</color> hit burns the seed away before it blooms. <color=#00FF00>Grass</color> and <color=#4FC3F7>Water</color> primers on that insect don't react again for <color=#00FF00><b>2</b></color> seconds.",
    "brief": "Plants a seed that blooms after a short delay, damaging insects around it.",
    "kind": "reaction"
   },
