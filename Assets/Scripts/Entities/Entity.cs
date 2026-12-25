@@ -86,6 +86,8 @@ public abstract class Entity : MonoBehaviour
     private SpriteRenderer _flashRenderer;
     private Material _originalMaterial;
     private Material _flashMaterial;
+    // its sprite's own material, not the hit flash's (a sprite stuck on it, Germinate's bulb, is lit as it is)
+    public Material NormalSpriteMaterial => _originalMaterial;
     private Coroutine _flashCoroutine;
 
     [Header("Base Stats")]

@@ -11,6 +11,8 @@ public class GerminateEffect : StatusEffect
     private readonly int maxAoeTargets;
     private float cachedelementalAffinity;
     private bool detonated;
+    // the bulb stuck on the insect while it lasts (Tommy, 2026-12-24: his rotating bulb), gone as it ends and the bloom goes off
+    private GerminateBulb bulb;
 
     // removed without blooming (a Fire hit burns it away, Entity.Damage)
     public void CancelBloom() => detonated = true;
@@ -46,13 +48,24 @@ public class GerminateEffect : StatusEffect
     public override void OnApply()
     {
         StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Germinate", new Color(0.3f, 1f, 0.2f));
+        bulb = GerminateBulb.Attach(target);
     }
+
+    private void RemoveBulb()
+    {
+        if (bulb != null) bulb.Remove();
+        bulb = null;
+    }
+
+    public override void OnTargetDied() => RemoveBulb();
 
     public override void OnTick(float deltaTime) { }
 
     readonly DamageTag[] damageTags = new DamageTag[] { DamageTag.AoE, DamageTag.ElementalDebuff };
     public override void OnExpire()
     {
+        // the bulb goes as it ends, whether it blooms or a Fire hit burns it away
+        RemoveBulb();
         // detonates once. a germination chain primer can set off a new germinate on this same
         // insect while this one is still expiring, and that replacement calls OnExpire again
         if (target == null || detonated) return;
