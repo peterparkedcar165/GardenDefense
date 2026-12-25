@@ -604,6 +604,9 @@ public class AcornKnight : Aura
     // independent of melee attackRange), the shield is fired straight at it and stops at the
     // first insect it touches (ShieldThrowProjectile has no piercing), or at the clamped point
     // itself (max range) if it hits nothing - either way it then falls to the ground there
+    // his skill sound plays on the throw's release frame (ReleaseShieldRoutine), not when the aim begins
+    protected override bool PlaysSkillSoundOnCast => true;
+
     public override void ActivateSkill()
     {
         if (!SkillReady || _shieldOut) return;
@@ -701,6 +704,9 @@ public class AcornKnight : Aura
         yield return WaitUnfrozen(Mathf.Max(0, shieldReleaseFrame) / Mathf.Max(0.01f, attackClipFrameRate));
         _throwRoutine = null;
 
+        // his skill sound as the buckler leaves his hand (Tommy, 2026-12-24: a shield thrown like a frisbee, cut to start at
+        // once), not when the skill is pressed and the aim begins, nor at the start of the throw's wind up
+        if (data != null) SfxPlayer.Play(data.skillSound, transform.position);
         GameObject obj = Instantiate(shieldProjectilePrefab, transform.position, Quaternion.identity);
         ShieldThrowProjectile proj = obj.GetComponent<ShieldThrowProjectile>();
         // Ricochet Buckler (skill tree 10b): it bounces on to more insects before it comes down

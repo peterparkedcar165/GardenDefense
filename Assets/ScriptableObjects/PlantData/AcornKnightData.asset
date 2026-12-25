@@ -117,7 +117,12 @@ MonoBehaviour:
       maxPitch: 1.5
       alwaysPlay: 0
   skillSound:
-    clips: []
+    clips:
+    - clip: {fileID: 8300000, guid: 7d089a01b5424697baa35f63c767570d, type: 3}
+      volume: 0.5
+      minPitch: 0.95
+      maxPitch: 1.05
+      alwaysPlay: 0
   coneFalloffPerTarget: 0.2
   downStrikeDamagePercent: 0.6
   upStrikeDamagePercent: 0.4
