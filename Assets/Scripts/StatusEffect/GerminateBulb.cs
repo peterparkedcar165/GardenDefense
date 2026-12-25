@@ -5,7 +5,8 @@ using UnityEngine;
 // game pixels with a light green outline (Tommy: Resources/Effects/GerminateBulb, his 32 px frames shrunk once to 16 by 18 by
 // majority colour, so it doesn't shimmer as the insect moves, then outlined 1 px in #A6EE8C), its middle on the insect's middle
 // (its aim point; a plant's visual centre) horizontally and vertically, just in front of it, at its size whatever the insect's
-// scale. it turns on game time (it holds while paused), and shows only while the insect's sprite does, at its fade
+// scale. it turns on game time (it holds while paused), and shows only while the insect's sprite does, at its fade. if the
+// insect dies with it on, it stays behind where the insect died and blooms there on time (Linger)
 public class GerminateBulb : MonoBehaviour
 {
     private const float FrameTime = 0.13f;
@@ -85,18 +86,60 @@ public class GerminateBulb : MonoBehaviour
         if (this != null) Destroy(gameObject);
     }
 
+    // left behind by an insect that died with it on (GerminateEffect.OnTargetDied): it stays where it was, at its size and
+    // still turning, and blooms when its time is up, on game time. without a bulb to show (no sheet) an unseen timer does it
+    private bool lingering;
+    private float lingerLeft;
+    private System.Action bloom;
+
+    public static void Linger(GerminateBulb bulb, Vector3 at, float seconds, System.Action bloom)
+    {
+        GerminateBulb seed = bulb;
+        if (seed == null)
+        {
+            seed = new GameObject("GerminateSeed").AddComponent<GerminateBulb>();
+            seed.transform.position = at;
+        }
+        else
+        {
+            seed.transform.SetParent(null, true);
+            seed.transform.rotation = Quaternion.identity;
+            seed.transform.localScale = Vector3.one;
+        }
+        // its own now: seen even where the insect was hidden (fog, darkness), no longer at the corpse's fade
+        seed.body = null;
+        if (seed.sr != null) seed.sr.enabled = true;
+        seed.lingering = true;
+        seed.lingerLeft = seconds;
+        seed.bloom = bloom;
+        seed.Mirror();
+    }
+
     private void Update()
     {
+        if (lingering)
+        {
+            lingerLeft -= Time.deltaTime;
+            if (lingerLeft <= 0f)
+            {
+                lingering = false;
+                System.Action go = bloom;
+                bloom = null;
+                Destroy(gameObject);
+                go?.Invoke();
+                return;
+            }
+        }
         Sprite[] f = Frames;
-        if (f == null || f.Length == 0) return;
+        if (sr == null || f == null || f.Length == 0) return;
         clock += Time.deltaTime;
         sr.sprite = f[(int)(clock / FrameTime) % f.Length];
     }
 
     private void LateUpdate() => Mirror();
 
-    // 75% opaque (Tommy, 2026-12-25)
-    private const float Opacity = 0.75f;
+    // 50% opaque (Tommy, 2026-12-25; it was 75%)
+    private const float Opacity = 0.5f;
 
     // seen while the insect's sprite is (fog and darkness hide insects), at its fade
     private void Mirror()
