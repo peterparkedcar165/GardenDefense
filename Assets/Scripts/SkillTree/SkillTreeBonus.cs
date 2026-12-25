@@ -109,8 +109,18 @@ public static class SkillTreeBonus
         foreach (SkillNodeEffect effect in node.effects)
         {
             string line = StatLine(effect.statType, effect.valuePerRank * rank);
-            if (line != null) yield return line;
+            if (line == null) continue;
+            // the nodes raise base stats (Tommy, 2026-12-24): those lines say so
+            if (PlantStatApplier.IsGrowthBase(effect.statType)) line = BaseWord(line);
+            yield return line;
         }
+    }
+
+    // "+2 Attack Damage" as "+2 Base Attack Damage": Base goes before the stat's name, after the number
+    private static string BaseWord(string line)
+    {
+        int end = line.LastIndexOf("</color>", System.StringComparison.Ordinal);
+        return end < 0 ? "Base " + line : line.Substring(0, end + 8) + " Base" + line.Substring(end + 8);
     }
 
     // the number as the stat reads it, signed, in the tooltips' bold green

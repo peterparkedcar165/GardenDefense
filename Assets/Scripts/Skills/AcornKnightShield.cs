@@ -129,7 +129,8 @@ public class AcornKnightShield : Minion
         // temporary bonus and any other adders/multipliers active at throw time). below max:
         // unchanged, a snapshot of the Knight's current (fully computed) Armor
         bool inheritsBaseArmor = source is AcornKnight maxedKnight && maxedKnight.IsPath3Maxed;
-        baseArmor = source != null ? (int)(inheritsBaseArmor ? source.baseArmor : source.armor) : 0;
+        // his base Armor with Plant Growth's in it (the nodes raise base stats, Tommy 2026-12-24)
+        baseArmor = source != null ? (int)(inheritsBaseArmor ? Mathf.RoundToInt(source.GrownArmor) : source.armor) : 0;
         baseMovementSpeed = 0f;
         baseFireResistance = -0.5f;
         isFlying = false;

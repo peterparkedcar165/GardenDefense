@@ -218,7 +218,7 @@ public class Calendula : Aura
     public override void UpdateStats()
     {
         // her light reaches her attack range, +5% a path 2 level (Tommy)
-        baseLightEmissionRange = (baseAttackRange + attackRangeAdder + (baseAttackRange * attackRangeMultiplier)) * LightShare;
+        baseLightEmissionRange = (GrownAttackRange + attackRangeAdder + (GrownAttackRange * attackRangeMultiplier)) * LightShare;
         // her wisps' Magic Armor is a bonus, not base (Tommy, 2026-12-01): kept in the adder, moved by the difference
         // whenever her path 2 level changes it. each of her own wisps gives it (two at Illuminate's max level)
         int wispArmor = WispMagicArmor * OwnWispCount;

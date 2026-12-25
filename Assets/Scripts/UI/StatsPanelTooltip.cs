@@ -207,23 +207,23 @@ public class StatsPanelTooltip : MonoBehaviour
         // 2026-11-22), with the same number formats as the icon row
         // each value is written in its format ("F0" and so on); Pct lines show it times 100 with a
         // percent sign; the int lines write the whole number as it is
-        ElemLine(HealCol, "Max Health:", e.maxHealth, e.baseMaxHealth, "F0");
-        Line("Attack Damage:", e.attackDamage, e.baseAttackDamage, "F0");
-        Line("Attack Speed:", e.attackSpeed, e.baseAttackSpeed, "F2");
-        Line("Attack Range:", e.attackRange, e.baseAttackRange, "F1");
+        ElemLine(HealCol, "Max Health:", e.maxHealth, e.GrownMaxHealth, "F0");
+        Line("Attack Damage:", e.attackDamage, e.GrownAttackDamage, "F0");
+        Line("Attack Speed:", e.attackSpeed, e.GrownAttackSpeed, "F2");
+        Line("Attack Range:", e.attackRange, e.GrownAttackRange, "F1");
         if (e is Insect mover)
             Line("Movement Speed:", mover.movementSpeed, mover.baseMovementSpeed, "F2");
         Blank();
-        ElemLine(Crit, "Crit Chance:", e.criticalChance, e.baseCriticalChance, "F1", Pct);
-        ElemLine(Crit, "Crit Damage:", e.criticalDamage, e.baseCriticalDamage, "F0", Pct);
+        ElemLine(Crit, "Crit Chance:", e.criticalChance, e.GrownCriticalChance, "F1", Pct);
+        ElemLine(Crit, "Crit Damage:", e.criticalDamage, e.GrownCriticalDamage, "F0", Pct);
         Blank();
         ElemLine(Magic, "Maximum Damage:", e.maximumDamage, e.baseMaximumDamage, "F0", Pct);
         ElemLine(Magic, "Minimum Damage:", e.minimumDamage, e.baseMinimumDamage, "F0", Pct);
         Blank();
-        ElemLine(Magic, "Magic Power:", e.magicPower, e.baseMagicPower, "F0");
+        ElemLine(Magic, "Magic Power:", e.magicPower, e.GrownMagicPower, "F0");
         Blank();
-        ElemIntLine(Physical, "Armor:", e.armor, e.baseArmor);
-        IntLine("<color=#FF69B4>Magic Armor:</color>", e.magicArmor, e.baseMagicArmor);
+        ElemIntLine(Physical, "Armor:", e.armor, Mathf.RoundToInt(e.GrownArmor));
+        IntLine("<color=#FF69B4>Magic Armor:</color>", e.magicArmor, Mathf.RoundToInt(e.GrownMagicArmor));
         Blank();
         ElemLine(Physical, "Armor Penetration:", e.armorPenFlat,    e.baseArmorPenFlat,    "F0");
         ElemLine(Physical, "Armor Shred:",       e.armorPenPercent, e.baseArmorPenPercent, "F0", Pct);

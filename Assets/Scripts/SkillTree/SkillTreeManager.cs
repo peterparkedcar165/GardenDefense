@@ -56,7 +56,7 @@ public static class SkillTreeManager
                 int rank = GetRank(plantName, node.id);
                 if (rank <= 0) continue;
                 foreach (SkillNodeEffect effect in node.effects)
-                    PlantStatApplier.Apply(plant, effect.statType, effect.valuePerRank * rank);
+                    PlantStatApplier.ApplyGrowth(plant, effect.statType, effect.valuePerRank * rank);
             }
     }
 

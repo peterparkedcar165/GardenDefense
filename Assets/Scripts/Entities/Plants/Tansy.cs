@@ -183,7 +183,7 @@ public class Tansy : Aura
 
     public override void UpdateStats()
     {
-        baseLightEmissionRange = baseAttackRange + attackRangeAdder + (baseAttackRange * attackRangeMultiplier);
+        baseLightEmissionRange = GrownAttackRange + attackRangeAdder + (GrownAttackRange * attackRangeMultiplier);
 
         base.UpdateStats();
     }

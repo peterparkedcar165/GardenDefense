@@ -26,7 +26,7 @@ public class Hellebore : Shooter
     private float CDRPerHit  => (HData?.passiveCDRPerHit ?? 0.5f) + effectivePath2Level * (HData?.path2CDRPerLevel ?? 0.1f);
 
     private float AuraShare => (HData?.auraShareBase ?? 0.5f) + effectivePath2Level * (HData?.path2AuraSharePerLevel ?? 0.05f);
-    private float AuraArmor => baseArmor * AuraShare;
+    private float AuraArmor => GrownArmor * AuraShare;
 
     private float SkillShieldBase => (HData?.shieldAmount ?? 120f) + effectivePath3Level * (HData?.path3ShieldPerLevel ?? 30f);
     private float SkillShieldMP   => (HData?.shieldMP ?? 0.5f) * magicPower;
@@ -206,7 +206,7 @@ public class Hellebore : Shooter
 
     public override string GetPassiveDescription() =>
         $"Each attack hit reduces skill cooldown by <color=green><b>{CDRPerHit:F1}s</b></color>. " +
-        $"{DisplayName} gains <color=#00CED1><b>{baseArmor}</b></color> Base Armor " +
+        $"{DisplayName} gains <color=#00CED1><b>{GrownArmor:F0}</b></color> Base Armor " +
         $"[<color=#FFB6C1><b>+{(HData?.selfArmorMP ?? 0.14f) * 100f:F0}% Magic Power</b></color>]. " +
         $"Plants within attack range (excluding herself) gain <color=#9B30D0><b>Hellebore's Protection</b></color>: " +
         $"increasing their Armor by <color=green><b>{AuraShare * 100f:F0}%</b></color> of {DisplayName}'s Armor " +

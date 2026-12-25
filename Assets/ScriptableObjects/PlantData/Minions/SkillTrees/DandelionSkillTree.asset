@@ -16,7 +16,7 @@ MonoBehaviour:
   - nodes:
     - id: node1_attackspeed
       nodeName: Quick Incantation
-      description: Increase <color=green><b>Attack Speed</b></color> by <color=green><b>0.03</b></color> per level.
+      description: Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>0.03</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
@@ -38,7 +38,7 @@ MonoBehaviour:
   - nodes:
     - id: node3_attackrange
       nodeName: Arcane Study
-      description: Increase <color=#FFB6C1><b>Magic Power</b></color> by <color=green><b>5</b></color> per level.
+      description: Increase <color=#FFB6C1><b>Base Magic Power</b></color> by <color=green><b>5</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:

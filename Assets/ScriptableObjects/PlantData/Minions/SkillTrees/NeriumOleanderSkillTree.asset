@@ -16,7 +16,7 @@ MonoBehaviour:
   - nodes:
     - id: node1_attackdamage
       nodeName: Toxic Barb
-      description: Increase <color=green><b>Attack Damage</b></color> by <color=green><b>4</b></color> per level.
+      description: Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>4</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
@@ -68,7 +68,7 @@ MonoBehaviour:
       modifiesSkill: 1
     - id: node5b_hardyroots
       nodeName: Hardy Roots
-      description: Increase <color=green><b>Max Health</b></color> by <color=green><b>15%</b></color>.
+      description: Increase <color=green><b>Base Max Health</b></color> by <color=green><b>15%</b></color>.
       maxRank: 1
       costPerRank: 2
       effects:
@@ -129,7 +129,7 @@ MonoBehaviour:
       modifiesSkill: 1
     - id: node10b_precisepetals
       nodeName: Precise Petals
-      description: Increase <color=green><b>Critical Chance</b></color> by <color=green><b>5%</b></color>.
+      description: Increase <color=green><b>Base Critical Chance</b></color> by <color=green><b>5%</b></color>.
       maxRank: 1
       costPerRank: 2
       effects:

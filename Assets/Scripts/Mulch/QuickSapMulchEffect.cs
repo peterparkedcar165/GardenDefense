@@ -37,8 +37,8 @@ public class QuickSapMulchEffect : MulchEffect
     public override string GetStatus()
     {
         if (Owner == null) return null;
-        float speedWithout = Owner.attackSpeed - Owner.baseAttackSpeed * speed * Owner.attackSpeedTotalMultiplier;
-        float raw = Owner.baseAttackDamage + Owner.attackDamageAdder + Owner.baseAttackDamage * Owner.attackDamageMultiplier;
+        float speedWithout = Owner.attackSpeed - Owner.GrownAttackSpeed * speed * Owner.attackSpeedTotalMultiplier;
+        float raw = Owner.GrownAttackDamage + Owner.attackDamageAdder + Owner.GrownAttackDamage * Owner.attackDamageMultiplier;
         float damageWithout = Mathf.Max(0f, raw * (Owner.attackDamageTotalMultiplier + penalty));
         return $"Attack Speed: {Owner.attackSpeed:0.00} ({speedWithout:0.00} without it)\n" +
             $"Attack Damage: {Owner.attackDamage:0} ({damageWithout:0} without it)";

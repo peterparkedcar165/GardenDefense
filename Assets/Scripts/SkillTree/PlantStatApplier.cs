@@ -4,6 +4,46 @@ using UnityEngine;
 // pushes a value into the matching adder or multiplier field on a plant
 public static class PlantStatApplier
 {
+    // a Plant Growth node's stat (Tommy, 2026-12-24: the nodes raise BASE stats): health, attack damage, attack speed, attack range,
+    // magic power, armor, magic armor and the crits go into the plant's grown base (Entity's growth fields), the same percent or
+    // flat amount they always gave, so every bonus and multiplier now works from it; any other stat as Apply
+    public static void ApplyGrowth(Plant plant, StatType statType, float value)
+    {
+        switch (statType)
+        {
+            case StatType.MaxHealth:          plant.growthMaxHealthPercent    += value; return;
+            case StatType.AttackDamage:       plant.growthAttackDamagePercent += value; return;
+            case StatType.AttackDamageFlat:   plant.growthAttackDamageFlat    += value; return;
+            case StatType.AttackSpeed:        plant.growthAttackSpeedPercent  += value; return;
+            case StatType.AttackSpeedFlat:    plant.growthAttackSpeedFlat     += value; return;
+            case StatType.AttackRange:        plant.growthAttackRangePercent  += value; return;
+            case StatType.AttackRangeFlat:    plant.growthAttackRangeFlat     += value; return;
+            case StatType.MagicPower:         plant.growthMagicPowerFlat      += value; return;
+            case StatType.Armor:
+            case StatType.PhysicalResistance: plant.growthArmorFlat           += value; return;
+            case StatType.MagicArmor:
+            case StatType.MagicResistance:    plant.growthMagicArmorFlat      += value; return;
+            case StatType.CriticalChance:     plant.growthCriticalChanceFlat  += value; return;
+            case StatType.CriticalDamage:     plant.growthCriticalDamageFlat  += value; return;
+        }
+        Apply(plant, statType, value);
+    }
+
+    // true for the stats a Plant Growth node puts in the base (ApplyGrowth), whose texts say Base
+    public static bool IsGrowthBase(StatType statType)
+    {
+        switch (statType)
+        {
+            case StatType.MaxHealth: case StatType.AttackDamage: case StatType.AttackDamageFlat: case StatType.AttackSpeed:
+            case StatType.AttackSpeedFlat: case StatType.AttackRange: case StatType.AttackRangeFlat: case StatType.MagicPower:
+            case StatType.Armor: case StatType.PhysicalResistance: case StatType.MagicArmor: case StatType.MagicResistance:
+            case StatType.CriticalChance: case StatType.CriticalDamage:
+                return true;
+            default:
+                return false;
+        }
+    }
+
     public static void Apply(Plant plant, StatType statType, float value)
     {
         switch (statType)

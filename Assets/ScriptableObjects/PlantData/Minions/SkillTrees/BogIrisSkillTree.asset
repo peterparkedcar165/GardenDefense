@@ -16,7 +16,7 @@ MonoBehaviour:
   - nodes:
     - id: node1_attackdamage
       nodeName: Torrent Bolt
-      description: Increase <color=green><b>Attack Damage</b></color> by <color=green><b>2</b></color> per level.
+      description: Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>2</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
@@ -38,7 +38,7 @@ MonoBehaviour:
   - nodes:
     - id: node3_maxhealth
       nodeName: Deepened Roots
-      description: Increase <color=green><b>Max Health</b></color> by <color=green><b>3%</b></color> per level.
+      description: Increase <color=green><b>Base Max Health</b></color> by <color=green><b>3%</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:

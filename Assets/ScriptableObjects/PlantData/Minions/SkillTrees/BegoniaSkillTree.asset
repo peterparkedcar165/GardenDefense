@@ -38,7 +38,7 @@ MonoBehaviour:
   - nodes:
     - id: node3_attackrange
       nodeName: Reaching Mist
-      description: Increase <color=green><b>Attack Range</b></color> by <color=green><b>0.1</b></color> per level.
+      description: Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>0.1</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:

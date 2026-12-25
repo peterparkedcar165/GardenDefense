@@ -26,7 +26,7 @@ public class LongStemMulchEffect : MulchEffect
     public override string GetStatus()
     {
         if (Owner == null) return null;
-        float without = Owner.attackRange - Owner.baseAttackRange * applied * Owner.attackRangeTotalMultiplier;
+        float without = Owner.attackRange - Owner.GrownAttackRange * applied * Owner.attackRangeTotalMultiplier;
         return $"Attack Range: {Owner.attackRange:0.0#} ({without:0.0#} without it)";
     }
 }

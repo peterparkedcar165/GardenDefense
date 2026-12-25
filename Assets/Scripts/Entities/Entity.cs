@@ -105,6 +105,23 @@ public abstract class Entity : MonoBehaviour
     // public float baseBonusEffectChance;
     public float baseFireDamage, baseWaterDamage, baseGrassDamage, baseWindDamage, basePoisonDamage, baseIceDamage;
     public float baseCriticalChance, baseCriticalDamage;
+
+    // Plant Growth's nodes raise a plant's base stats (Tommy, 2026-12-24: "all these plant growth nodes do increase BASE stats"):
+    // the base it sets itself (its data and its paths, set again whenever a path changes) times 1 + the percent, plus the flat
+    // amount, is its grown base, the base every bonus and multiplier works from. SkillTreeManager.ApplyTo fills these (through
+    // PlantStatApplier.ApplyGrowth); mulches, fertilizers, pots and buffs still add on top as before. an insect leaves them at 0
+    [System.NonSerialized] public float growthMaxHealthPercent, growthAttackDamagePercent, growthAttackSpeedPercent, growthAttackRangePercent;
+    [System.NonSerialized] public float growthAttackDamageFlat, growthAttackSpeedFlat, growthAttackRangeFlat, growthMagicPowerFlat;
+    [System.NonSerialized] public float growthArmorFlat, growthMagicArmorFlat, growthCriticalChanceFlat, growthCriticalDamageFlat;
+    public float GrownMaxHealth => baseMaxHealth * (1f + growthMaxHealthPercent);
+    public float GrownAttackDamage => baseAttackDamage * (1f + growthAttackDamagePercent) + growthAttackDamageFlat;
+    public float GrownAttackSpeed => baseAttackSpeed * (1f + growthAttackSpeedPercent) + growthAttackSpeedFlat;
+    public float GrownAttackRange => baseAttackRange * (1f + growthAttackRangePercent) + growthAttackRangeFlat;
+    public float GrownMagicPower => baseMagicPower + growthMagicPowerFlat;
+    public float GrownArmor => baseArmor + growthArmorFlat;
+    public float GrownMagicArmor => baseMagicArmor + growthMagicArmorFlat;
+    public float GrownCriticalChance => baseCriticalChance + growthCriticalChanceFlat;
+    public float GrownCriticalDamage => baseCriticalDamage + growthCriticalDamageFlat;
     // hidden from the stat panel on purpose (see StatsPanelTooltip, which lists stats by hand) -
     // stack additively with criticalChance itself rather than getting their own multiplier
     // pipeline, since nothing needs one yet (the Critical Rejuvenation and Critical Rot mulches)
@@ -389,15 +406,18 @@ public abstract class Entity : MonoBehaviour
 
     public virtual void UpdateStats()
     {
-        maxHealth = (baseMaxHealth + maxHealthAdder + (baseMaxHealth * maxHealthMultiplier)) * maxHealthTotalMultiplier;
-        attackDamage = Mathf.Max(0f, (baseAttackDamage + attackDamageAdder + (baseAttackDamage * attackDamageMultiplier)) * attackDamageTotalMultiplier);
-        magicPower = (baseMagicPower + magicPowerAdder + (baseMagicPower * magicPowerMultiplier)) * magicPowerTotalMultiplier;
-        attackSpeed = (baseAttackSpeed + attackSpeedAdder + (baseAttackSpeed * attackSpeedMultiplier)) * attackSpeedTotalMultiplier;
-        attackRange = (baseAttackRange + attackRangeAdder + (baseAttackRange * attackRangeMultiplier)) * attackRangeTotalMultiplier;
+        // every base here is the grown base (Plant Growth's nodes in it, see the growth fields)
+        float hp = GrownMaxHealth, ad = GrownAttackDamage, mp = GrownMagicPower, aspd = GrownAttackSpeed, range = GrownAttackRange;
+        maxHealth = (hp + maxHealthAdder + (hp * maxHealthMultiplier)) * maxHealthTotalMultiplier;
+        attackDamage = Mathf.Max(0f, (ad + attackDamageAdder + (ad * attackDamageMultiplier)) * attackDamageTotalMultiplier);
+        magicPower = (mp + magicPowerAdder + (mp * magicPowerMultiplier)) * magicPowerTotalMultiplier;
+        attackSpeed = (aspd + attackSpeedAdder + (aspd * attackSpeedMultiplier)) * attackSpeedTotalMultiplier;
+        attackRange = (range + attackRangeAdder + (range * attackRangeMultiplier)) * attackRangeTotalMultiplier;
         // melee attackers don't reach any farther than their own base range, no matter how much
         // bonus range they pick up (fertilizers, skill nodes, auras) - attackRangeTotalMultiplier
         // still applies below baseAttackRange though, so a plant's own range PENALTY (e.g. Acorn
-        // Knight's Guard Stance) still works normally, only increases past base get clamped off
+        // Knight's Guard Stance) still works normally, only increases past base get clamped off. the plant's own base, without
+        // Plant Growth's range: a melee plant's range bonuses do nothing (PlantData.attackStyle)
         if (IsMeleeAttacker)
             attackRange = Mathf.Min(attackRange, baseAttackRange);
         healingBonus = baseHealingBonus + healingBonusAdder + (baseHealingBonus * healingBonusMultiplier);
@@ -419,8 +439,9 @@ public abstract class Entity : MonoBehaviour
         iceDamage = baseIceDamage + iceDamageAdder + (baseIceDamage * iceDamageMultiplier);
         minimumDamage = baseMinimumDamage + minimumDamageAdder;
         maximumDamage = baseMaximumDamage + maximumDamageAdder;
-        criticalChance = (baseCriticalChance + criticalChanceAdder + (baseCriticalChance * criticalChanceMultiplier)) * criticalChanceTotalMultiplier;
-        criticalDamage = (baseCriticalDamage + criticalDamageAdder + (baseCriticalDamage * criticalDamageMultiplier)) * criticalDamageTotalMultiplier;
+        float cc = GrownCriticalChance, cd = GrownCriticalDamage;
+        criticalChance = (cc + criticalChanceAdder + (cc * criticalChanceMultiplier)) * criticalChanceTotalMultiplier;
+        criticalDamage = (cd + criticalDamageAdder + (cd * criticalDamageMultiplier)) * criticalDamageTotalMultiplier;
         criticalHealChance = baseCriticalHealChance + criticalHealChanceAdder;
         criticalDotChance = baseCriticalDotChance + criticalDotChanceAdder;
         criticalReactionChance = baseCriticalReactionChance + criticalReactionChanceAdder;
@@ -455,8 +476,9 @@ public abstract class Entity : MonoBehaviour
         evasion  = baseEvasion  + evasionAdder  + (baseEvasion  * evasionMultiplier);
         accuracy = baseAccuracy + accuracyAdder + (baseAccuracy * accuracyMultiplier);
         visibility = Mathf.Max(0f, baseVisibility + visibilityAdder + (baseVisibility * visibilityMultiplier));
-        armor      = (int)(((baseArmor      + armorAdder)      + (baseArmor      * armorMultiplier))      * armorTotalMultiplier);
-        magicArmor = (int)(((baseMagicArmor + magicArmorAdder) + (baseMagicArmor * magicArmorMultiplier)) * magicArmorTotalMultiplier);
+        float arm = GrownArmor, marm = GrownMagicArmor;
+        armor      = (int)(((arm  + armorAdder)      + (arm  * armorMultiplier))      * armorTotalMultiplier);
+        magicArmor = (int)(((marm + magicArmorAdder) + (marm * magicArmorMultiplier)) * magicArmorTotalMultiplier);
         physicalResistance = armor      / (ArmorCoefficient + armor);
         magicResistance    = magicArmor / (ArmorCoefficient + magicArmor) + magicResistanceAdder;
         armorPenFlat = (baseArmorPenFlat + armorPenFlatAdder + baseArmorPenFlat * armorPenFlatMultiplier) * armorPenFlatTotalMultiplier;

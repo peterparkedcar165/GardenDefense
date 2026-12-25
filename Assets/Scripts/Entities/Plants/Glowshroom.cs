@@ -221,7 +221,7 @@ public class Glowshroom : Shooter
 
     public override void UpdateStats()
     {
-        baseLightEmissionRange = (baseAttackRange + attackRangeAdder + (baseAttackRange * attackRangeMultiplier)) * 1.25f;
+        baseLightEmissionRange = (GrownAttackRange + attackRangeAdder + (GrownAttackRange * attackRangeMultiplier)) * 1.25f;
         base.UpdateStats();
 
         if (!_lightColored)

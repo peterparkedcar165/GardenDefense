@@ -16,7 +16,7 @@ MonoBehaviour:
   - nodes:
     - id: node1_attackrange
       nodeName: Reaching Roots
-      description: Increase <color=green><b>Attack Range</b></color> by <color=green><b>0.1</b></color> per level.
+      description: Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>0.1</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:

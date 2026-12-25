@@ -619,12 +619,12 @@ public class PlantGrowthScreen : MonoBehaviour
         }
     }
 
-    // the plant's base stats with its growth nodes (bought, or with the staged picks too), worked out the way Entity does: health
-    // and the attack stats base + flat + base x percent, armors base + flat (whole numbers)
-    private static float[] GrownStats(PlantData d, bool staged)
+    // the plant's grown base stats (Entity's GrownX: the nodes raise base stats, Tommy 2026-12-24), with no nodes, the bought ones,
+    // or those and the staged picks: health and the attack stats base x (1 + percent) + flat, armors base + flat (whole numbers)
+    private static float[] GrownStats(PlantData d, bool staged, bool noNodes = false)
     {
         PlantBaseStats b = d.plantPrefab != null ? d.plantPrefab.GetBaseStats() : default;
-        float G(StatType t) => GrowthSum(d, t, staged);
+        float G(StatType t) => noNodes ? 0f : GrowthSum(d, t, staged);
         return new[]
         {
             d.baseMaxHealth + d.baseMaxHealth * G(StatType.MaxHealth),
@@ -692,13 +692,14 @@ public class PlantGrowthScreen : MonoBehaviour
         expFill.rectTransform.sizeDelta = new Vector2(width, expFill.rectTransform.sizeDelta.y);
         expFill.enabled = width > 0f;
 
-        // the stats; one a staged pick changes shows its new number in green
-        float[] bought = GrownStats(picked, false), shown = GrownStats(picked, true);
+        // the stats with the staged picks in; one a node raises (bought or staged) green and bold (Tommy, 2026-12-24)
+        float[] plain = GrownStats(picked, false, true), shown = GrownStats(picked, true);
         for (int i = 0; i < infoStats.Count && i < shown.Length; i++)
         {
             var row = infoStats[i];
-            row.value.text = StatText(shown[i]);
-            row.value.color = Mathf.Abs(shown[i] - bought[i]) > 0.0001f ? StatStaged : Cream;
+            bool grown = Mathf.Abs(shown[i] - plain[i]) > 0.0001f;
+            row.value.text = grown ? "<b>" + StatText(shown[i]) + "</b>" : StatText(shown[i]);
+            row.value.color = grown ? StatStaged : Cream;
             row.labelShadow.Color = shadow;
             row.valueShadow.Color = shadow;
         }
