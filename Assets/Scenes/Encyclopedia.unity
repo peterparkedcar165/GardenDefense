@@ -3042,6 +3042,27 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5134265348210502796, guid: e46f7e083e7171947b0b687ac290aba1, type: 3}
   m_PrefabInstance: {fileID: 8712475010432879084}
   m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1122639950
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4419851789628059358, guid: d983f3e2e672a0d42990740cada21db1, type: 3}
+      propertyPath: m_Name
+      value: MusicPlayer
+      objectReference: {fileID: 0}
+    - target: {fileID: 6865798682381169647, guid: d983f3e2e672a0d42990740cada21db1, type: 3}
+      propertyPath: music
+      value: 
+      objectReference: {fileID: 8300000, guid: 46facae14d894a6da4429495536895c0, type: 3}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d983f3e2e672a0d42990740cada21db1, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3050,3 +3071,4 @@ SceneRoots:
   - {fileID: 1680353229}
   - {fileID: 823359450}
   - {fileID: 1881519953}
+  - {fileID: 1122639950}
