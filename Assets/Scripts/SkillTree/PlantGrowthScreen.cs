@@ -42,7 +42,11 @@ public class PlantGrowthScreen : MonoBehaviour
     // the nodes and their rank text at 2 units an art pixel; staged roots grow down over this long
     private const float RootGrowTime = 0.45f;
     // the info card and the dock, over the world's right side
-    private const float InfoRight = 40f, InfoTop = 342f, InfoWidth = 440f, InfoHeight = 238f;
+    // the info card (Tommy, 2026-12-24, laid out like his picture): the name plate, the level, the exp bar (36 tall so its words fit;
+    // was 26), then the base stats a row each, every other row on a darker strip; no details or friendship for now
+    private const float InfoRight = 40f, InfoTop = 342f, InfoWidth = 440f;
+    private const float InfoSide = 40f, InfoLevelCapTop = 82f, InfoBarTop = 108f, InfoBarHeight = 36f, InfoStatsTop = 162f, InfoRow = 40f, InfoBottom = 40f;
+    private static readonly Color StatStaged = new Color32(0x8F, 0xD2, 0x5C, 0xFF);
     private const float DockInset = 24f, DockPlankMin = 150f, DockPlankGap = 14f;
     // the hint at the bottom of the ground, gone once it has scrolled this far
     private const float HintGone = 40f;
@@ -81,8 +85,10 @@ public class PlantGrowthScreen : MonoBehaviour
     // the info card and dock
     private Image infoWood, infoPlate;
     private RectTransform infoPlateRect;
-    private TextMeshProUGUI infoName, infoMeta, infoLevel, infoExp;
-    private PixelTextEffect infoNameShadow, infoMetaShadow, infoLevelShadow;
+    private TextMeshProUGUI infoName, infoLevel, infoExp;
+    private PixelTextEffect infoNameShadow, infoLevelShadow;
+    private readonly List<(TextMeshProUGUI label, TextMeshProUGUI value, PixelTextEffect labelShadow, PixelTextEffect valueShadow)> infoStats =
+        new List<(TextMeshProUGUI, TextMeshProUGUI, PixelTextEffect, PixelTextEffect)>();
     private Image expFill;
     private float expFillWidth;
     private TextMeshProUGUI dockPoints;
@@ -501,7 +507,7 @@ public class PlantGrowthScreen : MonoBehaviour
         card.anchorMin = card.anchorMax = new Vector2(1f, 1f);
         card.pivot = new Vector2(1f, 1f);
         card.anchoredPosition = new Vector2(-InfoRight, -InfoTop);
-        card.sizeDelta = new Vector2(InfoWidth, InfoHeight);
+        card.sizeDelta = new Vector2(InfoWidth, InfoStatsTop + StatNames.Length * InfoRow + InfoBottom);
         if (s.woodPanelTrim != null) PlantGrowthText.Stretch(PlantGrowthText.NewKit("Trim", card, s.woodPanelTrim, Color.white, Image.Type.Tiled).rectTransform);
 
         // the name plate centred on the card's top edge, 10 over it, 58 tall
@@ -514,32 +520,104 @@ public class PlantGrowthScreen : MonoBehaviour
         infoName = PlantGrowthText.New("Name", infoPlateRect, "", 20f, Cream);
         infoNameShadow = infoName.gameObject.AddComponent<PixelTextEffect>();
 
-        // inside it, between the plate and the bottom band: the element and sun cost left, the level right, then the exp bar
-        const float side = 40f, metaCapTop = 98f, barTop = 130f, barHeight = 26f;
-        infoMeta = PlantGrowthText.New("Element", card, "", 20f, Cream);
-        infoMeta.rectTransform.anchorMin = infoMeta.rectTransform.anchorMax = new Vector2(0f, 1f);
-        PlantGrowthText.CapsTopLeft(infoMeta, side, -metaCapTop, InfoWidth - 2f * side);
-        infoMetaShadow = infoMeta.gameObject.AddComponent<PixelTextEffect>();
+        // under it: the level, then the exp bar
+        float inner = InfoWidth - 2f * InfoSide;
         infoLevel = PlantGrowthText.New("Level", card, "", 20f, Cream);
-        infoLevel.rectTransform.anchorMin = infoLevel.rectTransform.anchorMax = new Vector2(1f, 1f);
-        PlantGrowthText.CapsTopRight(infoLevel, -side, -metaCapTop, InfoWidth - 2f * side);
+        infoLevel.rectTransform.anchorMin = infoLevel.rectTransform.anchorMax = new Vector2(0f, 1f);
+        PlantGrowthText.CapsTopLeft(infoLevel, InfoSide, -InfoLevelCapTop, inner);
         infoLevelShadow = infoLevel.gameObject.AddComponent<PixelTextEffect>();
 
-        float barWidth = InfoWidth - 2f * side;
         Image bar = PlantGrowthText.NewKit("ExpBar", card, kit.barFrame, Color.white, Image.Type.Sliced);
-        PlantGrowthText.TopLeft(bar.rectTransform, side, barTop, barWidth, barHeight);
+        PlantGrowthText.TopLeft(bar.rectTransform, InfoSide, InfoBarTop, inner, InfoBarHeight);
         expFill = PlantGrowthText.NewImage("Fill", bar.rectTransform, kit.barFill, s.expFill);
         RectTransform fill = expFill.rectTransform;
         fill.anchorMin = fill.anchorMax = fill.pivot = new Vector2(0f, 0.5f);
-        expFillWidth = barWidth - 4f;
+        expFillWidth = inner - 4f;
         fill.anchoredPosition = new Vector2(2f, 0f);
-        fill.sizeDelta = new Vector2(expFillWidth, barHeight - 4f);
+        fill.sizeDelta = new Vector2(expFillWidth, InfoBarHeight - 4f);
         if (kit.barFillShine != null) PlantGrowthText.Stretch(PlantGrowthText.NewImage("Shine", fill, kit.barFillShine, Color.white).rectTransform);
         infoExp = PlantGrowthText.New("Exp", bar.rectTransform, "", 20f, Color.white);
         infoExp.rectTransform.anchorMin = infoExp.rectTransform.anchorMax = new Vector2(0.5f, 0.5f);
-        PlantGrowthText.CentreCaps(infoExp, Vector2.zero, barWidth);
+        PlantGrowthText.CentreCaps(infoExp, Vector2.zero, inner);
         infoExp.gameObject.AddComponent<PixelTextEffect>().Color = new Color32(0x14, 0x14, 0x14, 0xFF);
+
+        // the base stats: icon, name on the left, the number on the right
+        infoStats.Clear();
+        for (int i = 0; i < StatNames.Length; i++)
+        {
+            float top = InfoStatsTop + i * InfoRow;
+            RectTransform row = PlantGrowthText.NewRect("Stat " + StatNames[i], card);
+            PlantGrowthText.TopLeft(row, InfoSide, top, inner, InfoRow);
+            if (i % 2 == 1) PlantGrowthText.Stretch(PlantGrowthText.NewImage("Strip", row, null, new Color(0f, 0f, 0f, 0.16f)).rectTransform);
+            Image icon = PlantGrowthText.NewImage("Icon", row, StatIcon(i), Color.white);
+            icon.preserveAspect = true;
+            icon.rectTransform.anchorMin = icon.rectTransform.anchorMax = new Vector2(0f, 0.5f);
+            icon.rectTransform.pivot = new Vector2(0f, 0.5f);
+            icon.rectTransform.anchoredPosition = new Vector2(6f, 0f);
+            icon.rectTransform.sizeDelta = new Vector2(28f, 28f);
+            icon.enabled = icon.sprite != null;
+            float capTop = -(InfoRow - PlantGrowthText.CapHeight(infoLevel)) * 0.5f;
+            TextMeshProUGUI label = PlantGrowthText.New("Name", row, StatNames[i], 20f, Cream);
+            label.rectTransform.anchorMin = label.rectTransform.anchorMax = new Vector2(0f, 1f);
+            PlantGrowthText.CapsTopLeft(label, 44f, capTop, inner - 44f);
+            TextMeshProUGUI value = PlantGrowthText.New("Value", row, "", 20f, Cream);
+            value.rectTransform.anchorMin = value.rectTransform.anchorMax = new Vector2(1f, 1f);
+            PlantGrowthText.CapsTopRight(value, -10f, capTop, inner - 44f);
+            infoStats.Add((label, value, label.gameObject.AddComponent<PixelTextEffect>(), value.gameObject.AddComponent<PixelTextEffect>()));
+        }
     }
+
+    // the base stats the info card shows, as Discoveries shows them, with their icons
+    private static readonly string[] StatNames = { "Health", "Attack Damage", "Attack Speed", "Attack Range", "Armor", "Magic Armor" };
+
+    private static Sprite StatIcon(int i)
+    {
+        InsectShowcaseStyle k = InsectShowcaseStyle.Instance;
+        switch (i)
+        {
+            case 0: return k.health;
+            case 1: return k.attackDamage;
+            case 2: return k.attackSpeed;
+            case 3: return SkillTreeStyle.Instance.attackRange;
+            case 4: return k.armor;
+            default: return k.magicArmor;
+        }
+    }
+
+    // the plant's base stats with its growth nodes (bought, or with the staged picks too), worked out the way Entity does: health
+    // and the attack stats base + flat + base x percent, armors base + flat (whole numbers)
+    private static float[] GrownStats(PlantData d, bool staged)
+    {
+        PlantBaseStats b = d.plantPrefab != null ? d.plantPrefab.GetBaseStats() : default;
+        float G(StatType t) => GrowthSum(d, t, staged);
+        return new[]
+        {
+            d.baseMaxHealth + d.baseMaxHealth * G(StatType.MaxHealth),
+            Mathf.Max(0f, b.attackDamage + G(StatType.AttackDamageFlat) + b.attackDamage * G(StatType.AttackDamage)),
+            b.attackSpeed + G(StatType.AttackSpeedFlat) + b.attackSpeed * G(StatType.AttackSpeed),
+            b.attackRange + G(StatType.AttackRangeFlat) + b.attackRange * G(StatType.AttackRange),
+            (int)(d.baseArmor + G(StatType.Armor) + G(StatType.PhysicalResistance)),
+            (int)(d.baseMagicArmor + G(StatType.MagicArmor) + G(StatType.MagicResistance)),
+        };
+    }
+
+    // one stat's total over the plant's tree, every node's value a rank times its ranks
+    private static float GrowthSum(PlantData d, StatType type, bool staged)
+    {
+        if (d.skillTree == null) return 0f;
+        float total = 0f;
+        foreach (SkillTreeStep step in d.skillTree.steps)
+            foreach (SkillTreeNode node in step.nodes)
+            {
+                int rank = staged ? SkillTreeSession.GetDisplayRank(d.plantName, node.id) : SkillTreeManager.GetRank(d.plantName, node.id);
+                if (rank <= 0) continue;
+                foreach (SkillNodeEffect e in node.effects)
+                    if (e.statType == type) total += e.valuePerRank * rank;
+            }
+        return total;
+    }
+
+    private static string StatText(float v) => v.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture);
 
     private static string DisplayName(PlantData d) => string.IsNullOrEmpty(d.displayName) ? d.plantName : d.displayName;
 
@@ -557,7 +635,6 @@ public class PlantGrowthScreen : MonoBehaviour
         Color plateShadow = plate * 0.38f;
         plateShadow.a = 1f;
         infoNameShadow.Color = plateShadow;
-        infoMetaShadow.Color = shadow;
         infoLevelShadow.Color = shadow;
 
         // the plate as wide as the name with its ends clear (52 on the left, 60 on the right), never under 152; the name centred on its
@@ -568,8 +645,6 @@ public class PlantGrowthScreen : MonoBehaviour
         infoPlateRect.sizeDelta = new Vector2(plateWidth, 58f);
         PlantGrowthText.CentreCaps(infoName, new Vector2((34f + plateWidth - 44f) * 0.5f - plateWidth * 0.5f, -31f), plateWidth);
 
-        int cost = SkillTreeManager.GetEffectiveSunCost(picked);
-        infoMeta.text = picked.elementalType + PlantGrowthText.Dot + cost + " Sun";
         SaveData data = SaveManager.instance != null ? SaveManager.instance.saveData : null;
         int level = data != null ? data.GetPlantLevel(picked.plantName) : 1;
         int exp = data != null ? data.GetPlantExp(picked.plantName) : 0;
@@ -581,6 +656,17 @@ public class PlantGrowthScreen : MonoBehaviour
         float width = Mathf.Round(expFillWidth * share / 2f) * 2f;
         expFill.rectTransform.sizeDelta = new Vector2(width, expFill.rectTransform.sizeDelta.y);
         expFill.enabled = width > 0f;
+
+        // the stats; one a staged pick changes shows its new number in green
+        float[] bought = GrownStats(picked, false), shown = GrownStats(picked, true);
+        for (int i = 0; i < infoStats.Count && i < shown.Length; i++)
+        {
+            var row = infoStats[i];
+            row.value.text = StatText(shown[i]);
+            row.value.color = Mathf.Abs(shown[i] - bought[i]) > 0.0001f ? StatStaged : Cream;
+            row.labelShadow.Color = shadow;
+            row.valueShadow.Color = shadow;
+        }
     }
 
     // ---------- the dock ----------
