@@ -1525,6 +1525,7 @@ public abstract class Entity : MonoBehaviour
     private bool _isHighlighted;
     private const int OutlineCount = 8;
     private const float OutlineWidth = 0.05f;
+    public bool IsHighlighted => _isHighlighted;
 
     private static Material _outlineMaterial;
     private static Material GetOutlineMaterial()
