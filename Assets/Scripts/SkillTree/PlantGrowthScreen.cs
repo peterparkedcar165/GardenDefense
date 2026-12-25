@@ -19,11 +19,12 @@ public class PlantGrowthScreen : MonoBehaviour
 {
     // the top bar
     private const float BarHeight = 306f, BarMargin = 44f, BarGap = 16f, BarShadow = 6f;
-    // the row shows 5 cards (Tommy, 2026-12-24), centred on the bar, the picked one in the middle; 2 empty slots at each end let the
-    // first and last plants reach the middle too. its edges fade over 28, a resting card's empty room in its slot (proposal)
-    private const float RowTop = 26f, RowHeight = 254f, RowPadTop = 14f, RowPadBottom = 6f, RowFade = 28f;
+    // the row shows 5 cards (Tommy, 2026-12-24), centred on the bar, the picked one in the middle. with more than 5 plants it loops
+    // (Tommy: the last one shows left of the first), otherwise the ends are empty. it glides to a new pick with the soil's ease
+    // (0.11 s), and a wheel notch over it steps one plant like the arrows. its edges fade over 28, a resting card's empty room in its
+    // slot (proposal)
+    private const float RowTop = 26f, RowHeight = 254f, RowPadTop = 14f, RowPadBottom = 6f, RowFade = 28f, RowTau = 0.11f;
     private const int RowShown = 5;
-    private const float RowPadSide = 2f * PlantGrowthCard.Slot;
     // the world: the mockup's ground (480 by 604 art px: sky 80, ten layers of 48, a base of 44) at 4 units an art pixel.
     // its tiles are drawn at 128 units a tile in the baked pngs, 2 a pixel like the plant (Tommy, 2026-12-24), the rest at 4 a pixel
     private const float WorldPx = 4f;
@@ -42,10 +43,12 @@ public class PlantGrowthScreen : MonoBehaviour
     // the nodes and their rank text at 2 units an art pixel; staged roots grow down over this long
     private const float RootGrowTime = 0.45f;
     // the info card and the dock, over the world's right side
-    // the info card (Tommy, 2026-12-24, laid out like his picture): the name plate, the level, the exp bar (36 tall so its words fit;
-    // was 26), then the base stats a row each, every other row on a darker strip; no details or friendship for now
+    // the info card (Tommy, 2026-12-24, laid out like his picture): the name plate, the level (size 30, its L in line with the inside of
+    // the exp bar's frame, 4 in), the exp bar (36 tall so its words fit; was 26), then the base stats a row each, every other row on a
+    // darker strip; no details or friendship for now
     private const float InfoRight = 40f, InfoTop = 342f, InfoWidth = 440f;
-    private const float InfoSide = 40f, InfoLevelCapTop = 82f, InfoBarTop = 108f, InfoBarHeight = 36f, InfoStatsTop = 162f, InfoRow = 40f, InfoBottom = 40f;
+    private const float InfoSide = 40f, InfoLevelCapTop = 82f, InfoLevelSize = 30f, InfoLevelIn = 4f, InfoBarTop = 116f, InfoBarHeight = 36f;
+    private const float InfoStatsTop = 170f, InfoRow = 40f, InfoBottom = 40f;
     private static readonly Color StatStaged = new Color32(0x8F, 0xD2, 0x5C, 0xFF);
     private const float DockInset = 24f, DockPlankMin = 150f, DockPlankGap = 14f;
     // the hint at the bottom of the ground, gone once it has scrolled this far
@@ -63,9 +66,11 @@ public class PlantGrowthScreen : MonoBehaviour
 
     // the bar
     private RectTransform rowView, rowContent;
-    private GlideScroll rowGlide;
+    // the plant index at the row's middle, gliding to rowTarget (not wrapped: a looping row keeps counting past its ends)
+    private float rowAt, rowTarget;
+    private float rowWheel;
+    private Camera canvasCamera;
     private readonly List<PlantGrowthCard> cards = new List<PlantGrowthCard>();
-    private float lastRowWidth = -1f;
 
     // the world
     private RectTransform world, ground, nodesLayer;
@@ -278,7 +283,7 @@ public class PlantGrowthScreen : MonoBehaviour
             else if (GameManager.HasLevel(next)) PlaceRight(SmallPlank.Create(b, "Next Level", g.start, () => ui.StartLevel(next)), xr);
         }
 
-        // the plant row in the bar's middle, 5 cards wide, the arrows right beside it (proposal): scrolled sideways, its edges fading
+        // the plant row in the bar's middle, 5 cards wide, the arrows right beside it (proposal), its edges fading
         float rowWidth = RowShown * PlantGrowthCard.Slot;
         rowView = PlantGrowthText.NewRect("Row", b);
         rowView.anchorMin = rowView.anchorMax = new Vector2(0.5f, 1f);
@@ -295,20 +300,10 @@ public class PlantGrowthScreen : MonoBehaviour
         catcher.color = new Color(0f, 0f, 0f, 0f);
 
         rowContent = PlantGrowthText.NewRect("Cards", rowView);
-        rowContent.anchorMin = rowContent.anchorMax = new Vector2(0f, 0.5f);
-        rowContent.pivot = new Vector2(0f, 0.5f);
-        rowContent.sizeDelta = new Vector2(2f * RowPadSide + plants.Count * PlantGrowthCard.Slot, RowHeight);
-        ScrollRect scroll = rowView.gameObject.AddComponent<ScrollRect>();
-        scroll.content = rowContent;
-        scroll.viewport = rowView;
-        scroll.horizontal = true;
-        scroll.vertical = false;
-        scroll.movementType = ScrollRect.MovementType.Clamped;
-        scroll.inertia = true;
-        rowGlide = rowView.gameObject.AddComponent<GlideScroll>();
-        rowGlide.horizontal = true;
-        rowGlide.notch = SkillTreeStyle.Instance.rowScrollPerNotch;
-        rowGlide.trackpad = 1.25f;
+        PlantGrowthText.Stretch(rowContent);
+        Canvas canvas = root.GetComponentInParent<Canvas>();
+        if (canvas != null) canvas = canvas.rootCanvas;
+        canvasCamera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
 
         SaveManager save = SaveManager.instance;
         foreach (PlantData data in plants)
@@ -317,7 +312,7 @@ public class PlantGrowthScreen : MonoBehaviour
             int gained = save != null ? save.saveData.GetNewPlantSkillPoints(data.plantName) : 0;
             cards.Add(PlantGrowthCard.Create(rowContent, data, isNew, gained, c => Pick(c.Data, true)));
         }
-        LayoutRow();
+        PlaceCards();
     }
 
     private static void TopStrip(RectTransform r, float down)
@@ -347,41 +342,54 @@ public class PlantGrowthScreen : MonoBehaviour
         return x + r.sizeDelta.x;
     }
 
-    // the cards left to right in unlock order, a slot each, after 2 empty slots so the first can sit in the middle
-    private void LayoutRow()
+    // does the row loop: more plants than it shows
+    private bool RowLoops => plants.Count > RowShown;
+
+    // each card a slot from the row's middle per plant it is from rowAt, in unlock order; a looping row takes the shorter way round,
+    // so the plants past one end show beyond the other
+    private void PlaceCards()
     {
         if (rowContent == null) return;
-        List<PlantData> order = plants;
-        float cardWidth = PlantGrowthCard.Slot;
+        int n = plants.Count;
         float shift = (RowPadTop - RowPadBottom) * 0.5f;
-        for (int i = 0; i < order.Count; i++)
+        for (int i = 0; i < n; i++)
         {
-            PlantGrowthCard card = CardOf(order[i]);
+            PlantGrowthCard card = CardOf(plants[i]);
             if (card == null) continue;
+            float d = i - rowAt;
+            if (RowLoops) d -= n * Mathf.Round(d / n);
             RectTransform r = card.Rect;
-            r.anchorMin = r.anchorMax = new Vector2(0f, 0.5f);
-            r.pivot = new Vector2(0.5f, 0.5f);
-            r.anchoredPosition = new Vector2(RowPadSide + (i + 0.5f) * cardWidth, -shift);
+            r.anchorMin = r.anchorMax = r.pivot = new Vector2(0.5f, 0.5f);
+            r.anchoredPosition = new Vector2(Mathf.Round(d * PlantGrowthCard.Slot), -shift);
         }
-        float contentWidth = 2f * RowPadSide + order.Count * cardWidth;
-        rowContent.sizeDelta = new Vector2(contentWidth, RowHeight);
-        float viewWidth = rowView.rect.width;
-        rowContent.anchoredPosition = new Vector2(Mathf.Clamp(rowContent.anchoredPosition.x, -Mathf.Max(0f, contentWidth - viewWidth), 0f), 0f);
-        lastRowWidth = viewWidth;
-        // the picked card over its neighbours
+    }
+
+    // the row glides (or jumps) to put the picked plant in the middle, the shorter way round when it loops
+    private void CentrePicked(bool glide)
+    {
+        int index = plants.IndexOf(picked);
+        if (index < 0) return;
+        int n = plants.Count;
+        float d = index - rowTarget;
+        if (RowLoops) d -= n * Mathf.Round(d / n);
+        rowTarget += d;
+        if (!glide) rowAt = rowTarget;
+        PlaceCards();
         PlantGrowthCard pickedCard = CardOf(picked);
         if (pickedCard != null) pickedCard.transform.SetAsLastSibling();
     }
 
-    // the picked card's middle to the row's middle, gliding
-    private void CentrePicked(bool glide)
+    // a wheel notch over the row steps one plant, a sideways trackpad too (120 to a notch, as GlideScroll reads it)
+    private void RowWheel()
     {
-        if (rowGlide == null) return;
-        int index = plants.IndexOf(picked);
-        if (index < 0) return;
-        float centre = RowPadSide + (index + 0.5f) * PlantGrowthCard.Slot;
-        float offset = centre - rowView.rect.width * 0.5f;
-        if (glide) rowGlide.GlideTo(offset); else rowGlide.JumpTo(offset);
+        Mouse mouse = Mouse.current;
+        if (mouse == null || rowView == null) return;
+        Vector2 raw = mouse.scroll.ReadValue();
+        if (raw == Vector2.zero) return;
+        if (!RectTransformUtility.RectangleContainsScreenPoint(rowView, mouse.position.ReadValue(), canvasCamera)) { rowWheel = 0f; return; }
+        rowWheel += (Mathf.Abs(raw.y) >= Mathf.Abs(raw.x) ? -raw.y : raw.x) / 120f;
+        while (rowWheel >= 1f) { rowWheel -= 1f; Step(1); }
+        while (rowWheel <= -1f) { rowWheel += 1f; Step(-1); }
     }
 
     private PlantGrowthCard CardOf(PlantData data)
@@ -522,9 +530,9 @@ public class PlantGrowthScreen : MonoBehaviour
 
         // under it: the level, then the exp bar
         float inner = InfoWidth - 2f * InfoSide;
-        infoLevel = PlantGrowthText.New("Level", card, "", 20f, Cream);
+        infoLevel = PlantGrowthText.New("Level", card, "", InfoLevelSize, Cream);
         infoLevel.rectTransform.anchorMin = infoLevel.rectTransform.anchorMax = new Vector2(0f, 1f);
-        PlantGrowthText.CapsTopLeft(infoLevel, InfoSide, -InfoLevelCapTop, inner);
+        PlantGrowthText.CapsTopLeft(infoLevel, InfoSide + InfoLevelIn, -InfoLevelCapTop, inner - InfoLevelIn);
         infoLevelShadow = infoLevel.gameObject.AddComponent<PixelTextEffect>();
 
         Image bar = PlantGrowthText.NewKit("ExpBar", card, kit.barFrame, Color.white, Image.Type.Sliced);
@@ -556,8 +564,8 @@ public class PlantGrowthScreen : MonoBehaviour
             icon.rectTransform.anchoredPosition = new Vector2(6f, 0f);
             icon.rectTransform.sizeDelta = new Vector2(28f, 28f);
             icon.enabled = icon.sprite != null;
-            float capTop = -(InfoRow - PlantGrowthText.CapHeight(infoLevel)) * 0.5f;
             TextMeshProUGUI label = PlantGrowthText.New("Name", row, StatNames[i], 20f, Cream);
+            float capTop = -(InfoRow - PlantGrowthText.CapHeight(label)) * 0.5f;
             label.rectTransform.anchorMin = label.rectTransform.anchorMax = new Vector2(0f, 1f);
             PlantGrowthText.CapsTopLeft(label, 44f, capTop, inner - 44f);
             TextMeshProUGUI value = PlantGrowthText.New("Value", row, "", 20f, Cream);
@@ -754,11 +762,18 @@ public class PlantGrowthScreen : MonoBehaviour
 
     private void Update()
     {
-        // the row's width follows the screen's shape
-        if (rowView != null && !Mathf.Approximately(rowView.rect.width, lastRowWidth)) { LayoutRow(); CentrePicked(false); }
+        // the row glides to its pick
+        if (!Mathf.Approximately(rowAt, rowTarget))
+        {
+            float dt = Mathf.Min(0.05f, Time.unscaledDeltaTime);
+            rowAt += (rowTarget - rowAt) * (1f - Mathf.Exp(-dt / RowTau));
+            if (Mathf.Abs(rowTarget - rowAt) < 0.002f) rowAt = rowTarget;
+            PlaceCards();
+        }
 
         Keyboard kb = Keyboard.current;
         bool settingsOpen = SettingsManager.instance != null && SettingsManager.instance.IsOpen;
+        if (!settingsOpen) RowWheel();
         if (kb != null && !settingsOpen)
         {
             if (kb.leftArrowKey.wasPressedThisFrame) Step(-1);

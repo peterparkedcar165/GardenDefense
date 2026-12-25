@@ -5,7 +5,7 @@ using System.Text.RegularExpressions;
 // a pixel exact shadow or outline for a TextMeshPro text: copies of the text drawn behind it, one
 // art pixel off (a shadow: one copy straight below; an outline: eight copies all around). TMP's own
 // underlay and outline are soft, so they never land on whole pixels. the copies are made at runtime
-// as siblings just before the text (so they draw behind it) and follow its text, rect, colour alpha
+// as siblings just before the text (so they draw behind it) and follow its text, rect, alignment, colour alpha
 // and active state. colour tags in the text are left out of the copies so they keep one colour.
 // outline below: the outline plus one more pixel under it (the locked skill's price, round 6)
 public class PixelTextEffect : MonoBehaviour
@@ -134,7 +134,9 @@ public class PixelTextEffect : MonoBehaviour
     private void Sync(bool force)
     {
         if (source == null || copies == null) return;
-        if (copies[0] != null && copies[0].fontSize != source.fontSize) CopyStyle();
+        // a text centred or aligned again after this was added (Plant Growth's name plate, 2026-12-24) takes its copies along: they
+        // kept the old alignment and stood off to one side of it
+        if (copies[0] != null && (copies[0].fontSize != source.fontSize || copies[0].alignment != source.alignment)) CopyStyle();
         string text = source.text;
         if (force || text != lastText)
         {

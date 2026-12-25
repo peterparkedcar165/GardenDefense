@@ -83,8 +83,6 @@ public class SkillTreeStyle : ScriptableObject
     [Header("Plant Growth roots screen")]
     [Tooltip("how far one wheel notch scrolls the ground up or down, canvas units (Tommy, 2026-12-24: 5000, was 100, 200, then 800)")]
     public float soilScrollPerNotch = 5000f;
-    [Tooltip("how far one wheel notch scrolls the plant row sideways, canvas units (a card is 184; Tommy, 2026-12-24: 5000, was 175, 350, then 1000)")]
-    public float rowScrollPerNotch = 5000f;
 
     public static Color Hex(string hex) => ColorUtility.TryParseHtmlString(hex, out Color c) ? c : Color.magenta;
 }
