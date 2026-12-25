@@ -398,8 +398,9 @@ public class Waterlily : Shooter
             Debug.LogWarning($"[Waterlily] no Skill state to play: animator {(bodyAnimator != null ? "set" : "missing")}, controller {(bodyAnimator != null && bodyAnimator.runtimeAnimatorController != null ? bodyAnimator.runtimeAnimatorController.name : "none")}", this);
         ApplyEffect(new ChannelingEffect(this, release + 0.2f, 1, this));
         // her skill sound as the charge begins (Tommy, 2026-12-24: a water bubble forming, cut to the 1 s channel time), not
-        // when the skill is pressed and the aim begins
-        if (data != null) SfxPlayer.Play(data.skillSound, transform.position);
+        // when the skill is pressed and the aim begins; at a faster game speed the charge is over sooner, so the sound is
+        // pitched up by the speed (and lasts as long as the charge) (Tommy)
+        if (data != null) SfxPlayer.Play(data.skillSound, transform.position, Mathf.Clamp(Time.timeScale, 0.5f, 4f));
         StartCoroutine(ChargePrison(position, release));
     }
 

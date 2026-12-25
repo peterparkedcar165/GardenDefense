@@ -5,7 +5,10 @@ using UnityEngine;
 // through the same mixer group as GameManager's own one-shot UI sounds (GameVolume)
 public static class SfxPlayer
 {
-    public static void Play(SoundEffect sfx, Vector3 position)
+    public static void Play(SoundEffect sfx, Vector3 position) => Play(sfx, position, 1f);
+
+    // pitchScale: every clip's pitch times this (the waterlily's charge sound sped up with the game, Tommy 2026-12-24)
+    public static void Play(SoundEffect sfx, Vector3 position, float pitchScale)
     {
         if (sfx == null || sfx.clips == null) return;
         // every alwaysPlay clip, plus one random pick among the rest. clips with nothing assigned
@@ -15,10 +18,10 @@ public static class SfxPlayer
         foreach (SoundClip entry in sfx.clips)
         {
             if (entry == null || entry.clip == null) continue;
-            if (entry.alwaysPlay) PlayClip(entry, position);
+            if (entry.alwaysPlay) PlayClip(entry, position, pitchScale);
             else if (Random.Range(0, ++pool) == 0) pick = entry;
         }
-        if (pick != null) PlayClip(pick, position);
+        if (pick != null) PlayClip(pick, position, pitchScale);
     }
 
     // reused one shot sources instead of a new object per sound. a source is only picked again
@@ -55,14 +58,14 @@ public static class SfxPlayer
         return made;
     }
 
-    private static void PlayClip(SoundClip entry, Vector3 position)
+    private static void PlayClip(SoundClip entry, Vector3 position, float pitchScale = 1f)
     {
         if (entry == null || entry.clip == null) return;
 
         AudioSource source = GetFreeVoice();
         source.transform.position = position;
         source.clip = entry.clip;
-        source.pitch = Random.Range(entry.minPitch, entry.maxPitch);
+        source.pitch = Random.Range(entry.minPitch, entry.maxPitch) * pitchScale;
         source.volume = entry.volume;
         source.spatialBlend = 0f;
         source.outputAudioMixerGroup =

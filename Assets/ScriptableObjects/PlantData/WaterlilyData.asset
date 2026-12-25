@@ -120,7 +120,7 @@ MonoBehaviour:
   skillSound:
     clips:
     - clip: {fileID: 8300000, guid: b80a4a6a0ea94e0d8551370b36d7f56f, type: 3}
-      volume: 0.5
+      volume: 0.1
       minPitch: 1
       maxPitch: 1
       alwaysPlay: 0
