@@ -267,7 +267,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ShieldThrowProjectile
   audioSource: {fileID: 0}
-  hit: {fileID: 0}
+  hit: {fileID: 8300000, guid: 81e9b355bbda443ea149cda6ba70dee2, type: 3}
   minPitch: 0.9
   maxPitch: 1.1
   hitVolume: 0.5
