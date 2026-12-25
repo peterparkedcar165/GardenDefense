@@ -1,32 +1,23 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 
 // the afterimage of an insect the Poison Shroom's mind attack hits (Tommy, 2026-12-25: "similar to Confusion in pokemon",
-// "when it deals the damage, there's an afterimage of the target that grows up and back down"): a see through copy of its
-// sprite as it is at that moment, washed in psychic violet, swelling round its middle to Growth times its size and back
-// over Length seconds of game time, then gone. it stays on the insect as it walks, drawn just in front of it, hidden while
-// the insect is (fog, darkness), and is an object of its own, so an insect that dies under it doesn't take it along. the
-// colour, size, length and opacity are Claude's (proposal)
+// "when it deals the damage, there's an afterimage of the target that grows up and back down"): a copy of its sprite that
+// swells to Growth times its size and settles back over Length seconds of game time. as Tommy set it: "rendered behind the
+// actual target", "the pivot be at their feet, so nothing grows downwards", "the color should be the same as the insect aka
+// unchanged", "an opacity of 50%". it wears the frame the insect shows, turned as it is, so once it has settled back it is
+// exactly behind the insect and needs no fade. an object of its own, following the insect as it walks, hidden while the
+// insect is (fog, darkness) and gone with it. the size and the time are Claude's (proposal)
 public class MindAfterimage : MonoBehaviour
 {
     private const float Growth = 1.5f;
     private const float Length = 0.4f;
-    private const float Opacity = 0.65f;
-    // the last share of it, over which it fades out as it settles back on the insect
-    private const float FadeShare = 0.25f;
-    // how far the copy's own colours are washed toward the violet
-    private const float Wash = 0.55f;
-    private static readonly Color Violet = new Color32(0xB0, 0x7C, 0xFF, 0xFF);
-
-    // one material for every afterimage (the hit flash's shader holds a sprite at a colour), made when first needed
-    private static Material _wash;
-
-    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatics() => _wash = null;
+    private const float Opacity = 0.5f;
+    // how much further back than the insect it sorts: next to nothing, so only the insect itself comes in front of it
+    private const float Behind = 0.001f;
 
     private SpriteRenderer body, copy;
-    // the middle of the drawn insect, in its sprite's own units, which the copy swells round
-    private Vector3 middle;
-    private Vector3 bodyScale;
+    private SortingGroup sorter;
     private float age, growth;
 
     public static void Show(Insect insect, float growth = Growth)
@@ -38,56 +29,51 @@ public class MindAfterimage : MonoBehaviour
         MindAfterimage image = go.AddComponent<MindAfterimage>();
         image.body = body;
         image.growth = growth;
-        image.copy = go.AddComponent<SpriteRenderer>();
-        image.copy.sprite = body.sprite;
-        image.copy.flipX = body.flipX;
-        image.copy.flipY = body.flipY;
-        Material wash = WashMaterial();
-        image.copy.sharedMaterial = wash != null ? wash : body.sharedMaterial;
-        Vector2 drawn = PixelMask.DrawnBox(body.sprite).center;
-        image.middle = new Vector3(body.flipX ? -drawn.x : drawn.x, drawn.y, 0f);
-        image.bodyScale = body.transform.lossyScale;
-        image.transform.position = body.transform.position;
+        image.sorter = go.AddComponent<SortingGroup>();
+        GameObject drawn = new GameObject("Copy");
+        drawn.layer = go.layer;
+        drawn.transform.SetParent(go.transform, false);
+        image.copy = drawn.AddComponent<SpriteRenderer>();
+        // the insect's own look, not the red flash it wears as it is hit
+        image.copy.sharedMaterial = insect.NormalSpriteMaterial != null ? insect.NormalSpriteMaterial : body.sharedMaterial;
         image.Place();
-    }
-
-    private static Material WashMaterial()
-    {
-        if (_wash != null) return _wash;
-        Shader shader = Shader.Find("Custom/SpriteHitFlash");
-        if (shader == null) return null;
-        _wash = new Material(shader);
-        _wash.SetColor("_FlashColor", Violet);
-        _wash.SetFloat("_FlashAmount", Wash);
-        return _wash;
     }
 
     private void LateUpdate()
     {
         age += Time.deltaTime;
-        if (age >= Length) { Destroy(gameObject); return; }
+        if (body == null || age >= Length) { Destroy(gameObject); return; }
         Place();
     }
 
     private void Place()
     {
-        float u = Mathf.Clamp01(age / Length);
-        // up and back down, smoothly
-        float swell = 1f + (growth - 1f) * Mathf.Sin(u * Mathf.PI);
-        // the insect gone meanwhile: it ends where it last was
-        if (body != null)
-        {
-            bodyScale = body.transform.lossyScale;
-            transform.rotation = body.transform.rotation;
-            Vector3 offset = transform.rotation * Vector3.Scale(middle, bodyScale);
-            transform.position = body.transform.position + offset * (1f - swell);
-            copy.sortingLayerID = body.sortingLayerID;
-            copy.sortingOrder = body.sortingOrder + 1;
-            copy.enabled = body.enabled;
-            copy.forceRenderingOff = body.forceRenderingOff;
-        }
-        transform.localScale = bodyScale * swell;
-        float fade = u > 1f - FadeShare ? (1f - u) / FadeShare : 1f;
-        copy.color = new Color(1f, 1f, 1f, Opacity * fade);
+        Transform insect = body.transform;
+        copy.sprite = body.sprite;
+        copy.flipX = body.flipX;
+        copy.flipY = body.flipY;
+        Color colour = body.color;
+        colour.a *= Opacity;
+        copy.color = colour;
+        copy.enabled = body.enabled;
+        copy.forceRenderingOff = body.forceRenderingOff;
+
+        // up and back down, smoothly, round its feet: the middle of the bottom of what is drawn of it
+        float swell = 1f + (growth - 1f) * Mathf.Sin(Mathf.Clamp01(age / Length) * Mathf.PI);
+        Rect box = PixelMask.DrawnBox(body.sprite);
+        Vector3 feet = new Vector3(body.flipX ? -box.center.x : box.center.x, body.flipY ? -box.yMax : box.yMin, 0f);
+        Vector3 scale = insect.lossyScale;
+        Vector3 toFeet = insect.rotation * Vector3.Scale(feet, scale);
+
+        // sorted where the insect is (its own group's place, under tree tops), a hair further back
+        SortingGroup group = body.GetComponentInParent<SortingGroup>();
+        bool grouped = group != null && group.enabled;
+        sorter.sortingLayerID = grouped ? group.sortingLayerID : body.sortingLayerID;
+        sorter.sortingOrder = grouped ? group.sortingOrder : body.sortingOrder;
+        float sortY = grouped ? group.transform.position.y
+            : body.spriteSortPoint == SpriteSortPoint.Pivot ? insect.position.y : body.bounds.center.y;
+        transform.position = new Vector3(insect.position.x, sortY + Behind, insect.position.z);
+        copy.transform.SetPositionAndRotation(insect.position + toFeet * (1f - swell), insect.rotation);
+        copy.transform.localScale = scale * swell;
     }
 }
