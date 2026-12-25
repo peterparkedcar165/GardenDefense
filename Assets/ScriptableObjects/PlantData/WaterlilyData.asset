@@ -118,7 +118,12 @@ MonoBehaviour:
       maxPitch: 1.4
       alwaysPlay: 0
   skillSound:
-    clips: []
+    clips:
+    - clip: {fileID: 8300000, guid: b80a4a6a0ea94e0d8551370b36d7f56f, type: 3}
+      volume: 0.5
+      minPitch: 1
+      maxPitch: 1
+      alwaysPlay: 0
   baseAoERange: 1.5
   splashDamageRatio: 0.35
   splashMaxExtraTargets: 2

@@ -397,7 +397,27 @@ public class Waterlily : Shooter
         else
             Debug.LogWarning($"[Waterlily] no Skill state to play: animator {(bodyAnimator != null ? "set" : "missing")}, controller {(bodyAnimator != null && bodyAnimator.runtimeAnimatorController != null ? bodyAnimator.runtimeAnimatorController.name : "none")}", this);
         ApplyEffect(new ChannelingEffect(this, release + 0.2f, 1, this));
+        // her skill sound as the charge begins (Tommy, 2026-12-24: a water bubble forming, cut to the 1 s channel time), not
+        // when the skill is pressed and the aim begins
+        if (data != null) SfxPlayer.Play(data.skillSound, transform.position);
         StartCoroutine(ChargePrison(position, release));
+    }
+
+    // her skill sound plays as the charge begins (OnTargetConfirmed), not when the aim begins
+    protected override bool PlaysSkillSoundOnCast => true;
+
+    // her cast clip's white glow over her head (the SkillParticles child, its own renderer), which the charging bubble is
+    // drawn in front of
+    private SpriteRenderer _castGlow;
+    private SpriteRenderer CastGlow
+    {
+        get
+        {
+            if (_castGlow != null) return _castGlow;
+            foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>(true))
+                if (sr.gameObject.name == "SkillParticles") { _castGlow = sr; break; }
+            return _castGlow;
+        }
     }
 
     // how long she charges the bubble before it fires: her data's Channel Duration (Tommy, 2026-12-24), or with none set
@@ -420,6 +440,7 @@ public class Waterlily : Shooter
         if (bubble != null)
         {
             bubble.Charge(position, skillAoERadius, ArtPoint(WLData?.skillBubblePixel ?? new Vector2(64f, 32f)), this);
+            bubble.DrawOver(CastGlow);
         }
         for (float t = 0f; t < chargeTime;)
         {

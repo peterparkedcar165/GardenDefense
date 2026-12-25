@@ -39,6 +39,9 @@ public class BubblePrison : MonoBehaviour
     private Sprite[] holdFrames;
     private float frameTime = 0.1f;
     private SpriteRenderer visualRenderer;
+    // while it charges it is drawn just over her cast's white glow (DrawOver); its own order back once it fires
+    private int ownOrder, ownLayer;
+    private bool drawingOver;
     private Vector3 fullVisualScale, fullShadowScale;
 
     // the point of the drawn bubble that sits on its spot, towards its bottom (Tommy, 2026-12-22: not its middle;
@@ -119,11 +122,32 @@ public class BubblePrison : MonoBehaviour
         PlaceVisual();
     }
 
-    // full size: it flies to the target and traps what it lands on
+    // drawn just in front of this renderer while it charges (Tommy, 2026-12-24: her cast's white circle behind the bubble;
+    // they were on the same layer and order, so either could come out on top)
+    public void DrawOver(SpriteRenderer under)
+    {
+        if (visualRenderer == null || under == null) return;
+        if (!drawingOver)
+        {
+            ownLayer = visualRenderer.sortingLayerID;
+            ownOrder = visualRenderer.sortingOrder;
+            drawingOver = true;
+        }
+        visualRenderer.sortingLayerID = under.sortingLayerID;
+        visualRenderer.sortingOrder = under.sortingOrder + 1;
+    }
+
+    // full size: it flies to the target and traps what it lands on, sorted again as it always was among the insects
     public void Fire(float duration, float damageTakenBonus)
     {
         if (fired) return;
         fired = true;
+        if (drawingOver && visualRenderer != null)
+        {
+            visualRenderer.sortingLayerID = ownLayer;
+            visualRenderer.sortingOrder = ownOrder;
+            drawingOver = false;
+        }
         this.duration = duration;
         this.damageTakenBonus = damageTakenBonus;
         SetGrowth(1f);
