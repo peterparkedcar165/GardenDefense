@@ -21,9 +21,9 @@ public class PlantGrowthScreen : MonoBehaviour
     private const float BarHeight = 306f, BarMargin = 44f, BarGap = 16f, BarShadow = 6f;
     // the row shows 5 cards (Tommy, 2026-12-24), centred on the bar, the picked one in the middle. with more than 5 plants it loops
     // (Tommy: the last one shows left of the first), otherwise the ends are empty. it glides to a new pick with the soil's ease
-    // (0.11 s), and a wheel notch over it steps one plant like the arrows. its edges fade over 28, a resting card's empty room in its
-    // slot (proposal)
-    private const float RowTop = 26f, RowHeight = 254f, RowPadTop = 14f, RowPadBottom = 6f, RowFade = 28f, RowTau = 0.11f;
+    // (0.11 s); the wheel scrolls it sideways freely (SkillTreeStyle.rowScrollPerNotch, round and round when it loops; a sideways
+    // trackpad its own delta times 1.25), picking nothing. its edges fade over 28, a resting card's empty room in its slot (proposal)
+    private const float RowTop = 26f, RowHeight = 254f, RowPadTop = 14f, RowPadBottom = 6f, RowFade = 28f, RowTau = 0.11f, RowTrackpad = 1.25f;
     private const int RowShown = 5;
     // the world: the mockup's ground (480 by 604 art px: sky 80, ten layers of 48, a base of 44) at 4 units an art pixel.
     // its tiles are drawn at 128 units a tile in the baked pngs, 2 a pixel like the plant (Tommy, 2026-12-24), the rest at 4 a pixel
@@ -68,7 +68,6 @@ public class PlantGrowthScreen : MonoBehaviour
     private RectTransform rowView, rowContent;
     // the plant index at the row's middle, gliding to rowTarget (not wrapped: a looping row keeps counting past its ends)
     private float rowAt, rowTarget;
-    private float rowWheel;
     private Camera canvasCamera;
     private readonly List<PlantGrowthCard> cards = new List<PlantGrowthCard>();
 
@@ -379,17 +378,21 @@ public class PlantGrowthScreen : MonoBehaviour
         if (pickedCard != null) pickedCard.transform.SetAsLastSibling();
     }
 
-    // a wheel notch over the row steps one plant, a sideways trackpad too (120 to a notch, as GlideScroll reads it)
+    // the wheel over the row scrolls it sideways, picking nothing (Tommy, 2026-12-24: "still be able to scroll left and right"): a
+    // notch moves it rowScrollPerNotch units, a sideways trackpad its own delta times 1.25 (120 to a notch, as GlideScroll reads it).
+    // a looping row goes on round; a straight one stops with its first or last plant in the middle
     private void RowWheel()
     {
         Mouse mouse = Mouse.current;
         if (mouse == null || rowView == null) return;
         Vector2 raw = mouse.scroll.ReadValue();
         if (raw == Vector2.zero) return;
-        if (!RectTransformUtility.RectangleContainsScreenPoint(rowView, mouse.position.ReadValue(), canvasCamera)) { rowWheel = 0f; return; }
-        rowWheel += (Mathf.Abs(raw.y) >= Mathf.Abs(raw.x) ? -raw.y : raw.x) / 120f;
-        while (rowWheel >= 1f) { rowWheel -= 1f; Step(1); }
-        while (rowWheel <= -1f) { rowWheel += 1f; Step(-1); }
+        if (!RectTransformUtility.RectangleContainsScreenPoint(rowView, mouse.position.ReadValue(), canvasCamera)) return;
+        float move = Mathf.Abs(raw.y) >= Mathf.Abs(raw.x)
+            ? -raw.y / 120f * SkillTreeStyle.Instance.rowScrollPerNotch
+            : raw.x / 120f * 100f * RowTrackpad;
+        rowTarget += move / PlantGrowthCard.Slot;
+        if (!RowLoops) rowTarget = Mathf.Clamp(rowTarget, 0f, Mathf.Max(0, plants.Count - 1));
     }
 
     private PlantGrowthCard CardOf(PlantData data)
@@ -537,7 +540,7 @@ public class PlantGrowthScreen : MonoBehaviour
 
         Image bar = PlantGrowthText.NewKit("ExpBar", card, kit.barFrame, Color.white, Image.Type.Sliced);
         PlantGrowthText.TopLeft(bar.rectTransform, InfoSide, InfoBarTop, inner, InfoBarHeight);
-        expFill = PlantGrowthText.NewImage("Fill", bar.rectTransform, kit.barFill, s.expFill);
+        expFill = PlantGrowthText.NewImage("Fill", bar.rectTransform, kit.barFill, EndScreenKit.ExpBarFill);
         RectTransform fill = expFill.rectTransform;
         fill.anchorMin = fill.anchorMax = fill.pivot = new Vector2(0f, 0.5f);
         expFillWidth = inner - 4f;

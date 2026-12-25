@@ -12,6 +12,8 @@ public static class EndScreenKit
     public static Color Ink => Hex("#160E08");
     public static Color Gold => Hex("#FFD84A");
     public static Color ExpGreen => Hex("#00FF00");
+    // the plants' exp bars' fill: the end screens' and Plant Growth's (Tommy, 2026-12-24: "the same color as the exp bar in the end game screen")
+    public static Color ExpBarFill => Hex("#5ED45E");
     public static Color Penalty => Hex("#FF5050");
     public static Color PanelWood => Hex("#945B3D");
     public static Color PlateWood => Hex("#3C2518");

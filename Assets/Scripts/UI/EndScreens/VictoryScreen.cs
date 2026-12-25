@@ -393,7 +393,7 @@ public class VictoryScreen : MonoBehaviour
         c.levelUpRest = c.levelUp.anchoredPosition;
 
         c.levelText = LabelAt(column, "Level " + r.oldLevel, 20f, Cream, col / 2f, 184f, col);
-        c.bar = new KitBar(column, col, 30f, Hex("#5ED45E"), 15f);
+        c.bar = new KitBar(column, col, 30f, ExpBarFill, 15f);
         TopLeft(c.bar.root, 0f, 218f, col, 30f);
         c.total = LabelAt(column, "+0 EXP", 20f, ExpGreen, col / 2f, 256f, col);
 
