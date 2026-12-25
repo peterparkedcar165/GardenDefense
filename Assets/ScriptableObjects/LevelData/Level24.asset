@@ -17,7 +17,7 @@ MonoBehaviour:
   - type: 4
     intensity: 1
   temperature: 4
-  maxWaves: 50
+  maxWaves: 53
   startSunCount: 1250
   startHealth: 200
   maxUpgradeLevel: 5
