@@ -498,18 +498,15 @@ public class PoisonShroom : Shooter
                ShiftHint(details);
     }
 
-    private string SenseLine() =>
-        $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\n";
-
     public override string GetPassiveDescription() =>
-        $"{SenseLine()}<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinExtraDamage:0.#}</b></color> {PlantData.DamageTypeLabel(damageType)} every tick.";
+        $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\n<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinExtraDamage:0.#}</b></color> {PlantData.DamageTypeLabel(damageType)} every tick.";
 
     public override string GetPath2Description(bool details = false)
     {
         float extraBase = PSData?.baseNeurotoxinExtraDamage ?? 3f;
         float extrapl   = PSData?.path2NeurotoxinExtraDamagePerLevel ?? 2f;
         string desc = details
-            ? $"{SenseLine()}<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>[({extraBase:0.#}) + ({extrapl:0.#}/Lvl.)]</b></color> {PlantData.DamageTypeLabel(damageType)} every tick."
+            ? $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\n<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>[({extraBase:0.#}) + ({extrapl:0.#}/Lvl.)]</b></color> {PlantData.DamageTypeLabel(damageType)} every tick."
             : GetPassiveDescription();
         string maxBonus = $"<color=purple><b>Contagion</b></color>: when an insect with <color=purple><b>Neurotoxin</b></color> dies, <color=purple><b>Neurotoxin</b></color> spreads to the <color=green><b>{ContagionTargets}</b></color> nearest insects within <color=green><b>{ContagionRange:0.##}</b></color> tiles.";
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
