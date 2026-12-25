@@ -199,7 +199,7 @@ public class SkillTreeUI : MonoBehaviour
     public void ShowTooltip(string text, ElementalType element = ElementalType.Neutral) => ShowTooltip(null, text, element);
 
     // beside a node instead of at the cursor (Tommy, 2026-12-24, GD - Plant Growth Roots Prompt): 20 to its right, or to its left
-    // once that would start past x 1440 (three quarters across), its top kept between y 322 and 840 (proposal)
+    // once that would start past x 1440 (three quarters across), its top kept between 16 under the bar (y 246) and 840 (proposal)
     public void ShowTooltipBeside(RectTransform anchor, string title, string text, ElementalType element)
     {
         tooltipAnchor = anchor;
@@ -221,7 +221,7 @@ public class SkillTreeUI : MonoBehaviour
         float width = panelRect.rect.width;
         float x = right + 20f;
         if (x > area.width * 0.75f) x = left - 20f - width;
-        float y = Mathf.Clamp(top, 322f, 840f);
+        float y = Mathf.Clamp(top, PlantGrowthScreen.BarHeight + 16f, 840f);
         panelRect.pivot = new Vector2(0f, 1f);
         panelRect.position = root.TransformPoint(new Vector3(area.xMin + x, area.yMax - y, 0f));
         ClampToScreen(panelRect);

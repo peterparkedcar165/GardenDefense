@@ -10,7 +10,7 @@ using TMPro;
 // in the element's colour with its gold brackets. each card takes a slot 184 wide in the row. resting it is 80% big and half see
 // through; hovered it springs to full size and full colour in 0.2 s, overshooting a little (the mockup's cubic-bezier(.34,1.56,.64,1)),
 // on unscaled time; picked it stays so with a 3 unit gold outline round the frame. the points dot at its top right shows the plant's unspent Growth Points
-// (hidden at 0), the NEW badge at its top left a plant this screen hasn't shown before, and a +N tag over the dot the points it earned
+// (hidden at 0), the NEW badge at its top left a plant this screen hasn't shown before, and a +N tag left of the dot the points it earned
 // since (proposal)
 public class PlantGrowthCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
@@ -112,9 +112,10 @@ public class PlantGrowthCard : MonoBehaviour, IPointerEnterHandler, IPointerExit
         if (gained > 0)
         {
             gainTag = InsectShowcase.AddBadge(body, "+" + gained, 20f);
+            // left of the dot, level with it (it sat over the dot until the bar got lower, 2026-12-24, and would leave the screen there)
             gainTag.anchorMin = gainTag.anchorMax = new Vector2(1f, 1f);
-            gainTag.pivot = new Vector2(0.5f, 0f);
-            gainTag.anchoredPosition = DotCentre + new Vector2(0f, DotSize * 0.5f + 2f);
+            gainTag.pivot = new Vector2(1f, 0.5f);
+            gainTag.anchoredPosition = DotCentre + new Vector2(-(DotSize * 0.5f + 2f), 0f);
         }
         dot.transform.SetAsLastSibling();
         if (gainTag != null) gainTag.SetAsLastSibling();

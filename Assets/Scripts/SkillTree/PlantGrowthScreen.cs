@@ -18,14 +18,16 @@ using TMPro;
 public class PlantGrowthScreen : MonoBehaviour
 {
     // the top bar
-    private const float BarHeight = 306f, BarMargin = 44f, BarGap = 16f, BarShadow = 6f;
+    // the bar 230 tall (Tommy, 2026-12-24: lower; was 306); the plant row fills its height
+    public const float BarHeight = 230f;
+    private const float BarMargin = 44f, BarGap = 16f, BarShadow = 6f;
     // the row shows 5 cards (Tommy, 2026-12-24), centred on the bar, the picked one in the middle. with more than 5 plants it loops
     // (Tommy: the last one shows left of the first), otherwise the ends are empty. it glides to a new pick with the soil's ease
     // (0.11 s); the wheel scrolls it sideways freely (SkillTreeStyle.rowScrollPerNotch, round and round when it loops; a sideways
     // trackpad its own delta times 1.25), picking nothing; and it can be dragged and flung (Tommy, 2026-12-24): let go, it slides on,
     // slowing as a ScrollRect does (its speed times 0.135 a second). its edges fade over 28, a resting card's empty room in its slot
     // (proposal)
-    private const float RowTop = 26f, RowHeight = 254f, RowPadTop = 14f, RowPadBottom = 6f, RowFade = 28f, RowTau = 0.11f, RowTrackpad = 1.25f;
+    private const float RowTop = 0f, RowHeight = BarHeight, RowPadTop = 14f, RowPadBottom = 6f, RowFade = 28f, RowTau = 0.11f, RowTrackpad = 1.25f;
     private const float RowDeceleration = 0.135f, RowStopSpeed = 0.05f;
     private const int RowShown = 5;
     // the world: the mockup's ground (480 by 604 art px: sky 80, ten layers of 48, a base of 44) at 4 units an art pixel.
@@ -49,7 +51,7 @@ public class PlantGrowthScreen : MonoBehaviour
     // the info card (Tommy, 2026-12-24, laid out like his picture): the name plate, the level (size 30, its L in line with the inside of
     // the exp bar's frame, 4 in), the exp bar (36 tall so its words fit; was 26), then the base stats a row each, every other row on a
     // darker strip; no details or friendship for now
-    private const float InfoRight = 40f, InfoTop = 342f, InfoWidth = 440f;
+    private const float InfoRight = 40f, InfoTop = BarHeight + 36f, InfoWidth = 440f;
     private const float InfoSide = 40f, InfoLevelCapTop = 82f, InfoLevelSize = 30f, InfoLevelIn = 4f, InfoBarTop = 116f, InfoBarHeight = 36f;
     private const float InfoStatsTop = 170f, InfoRow = 40f, InfoBottom = 40f;
     private static readonly Color StatStaged = new Color32(0x8F, 0xD2, 0x5C, 0xFF);
