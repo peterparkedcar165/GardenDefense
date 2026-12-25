@@ -78,7 +78,7 @@ public static class SkillTreeBonus
             case StatType.MaxSlowStacksFlat:
             case StatType.IlluminationRangeAdder:
             case StatType.SnowMarkPercentFlat:
-            case StatType.ToxinDurationFlat:
+            case StatType.NeurotoxinDurationFlat:
             case StatType.Armor:
             case StatType.ArmorTotalMultiplier:
             case StatType.MaxHealth:
@@ -154,7 +154,7 @@ public static class SkillTreeBonus
             case StatType.MaxSlowStacksFlat: return Num(v) + " Soaked Stack Cap";
             case StatType.IlluminationRangeAdder: return Num(v) + " Illumination Range";
             case StatType.SnowMarkPercentFlat: return Pct(v) + " Snow Mark Max Health Damage";
-            case StatType.ToxinDurationFlat: return Num(v, "s") + " Toxin Duration";
+            case StatType.NeurotoxinDurationFlat: return Num(v, "s") + " Neurotoxin Duration";
             case StatType.Armor: return Num(v) + " Armor";
             case StatType.ArmorTotalMultiplier: return Pct(v) + " Total Armor";
             case StatType.MaxHealth: return Pct(v) + " Max Health";

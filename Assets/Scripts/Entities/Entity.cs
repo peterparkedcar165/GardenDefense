@@ -187,13 +187,10 @@ public abstract class Entity : MonoBehaviour
         // so their overall on-hit output doesn't scale with attack speed the way base damage does
         float effectiveness = data.effectivenessOverride ?? data.source.onHitEffectiveness;
 
-        // Poison Shroom: his Neurotoxin landed (a miss never gets here), a stack of Toxin and the afterimage. not his Toxin's
-        // own ticks, and not the hits of an insect under his Mind Control, which are his too but a minion's
+        // Poison Shroom: his attack landed (a miss never gets here), Neurotoxin and the afterimage. not his Neurotoxin's own
+        // ticks, and not the hits of an insect under his Mind Control, which are his too but a minion's
         if (data.source is PoisonShroom shroom && !IsAttackTick(data.tags) && !HasTag(data.tags, DamageTag.MinionAttack))
-        {
             shroom.OnMindHit(insect);
-            if (!insect.IsAlive) return;   // the Toxin's first tick finished it
-        }
 
         // Bird of Paradise: Talon Focus stack gain plus its per-stack on-hit bonus damage (and,
         // at Path1 max with full stacks, the percent-current-health finisher). not gated to any
@@ -212,8 +209,8 @@ public abstract class Entity : MonoBehaviour
         bool isMelee = System.Array.Exists(data.tags, t => t == DamageTag.Melee);
         bool isSingleTargetProjectile = System.Array.Exists(data.tags, t => t == DamageTag.Projectile || t == DamageTag.Beam)
             && System.Array.Exists(data.tags, t => t == DamageTag.SingleTarget);
-        // the Poison Shroom's Neurotoxin, a hit in the mind with no projectile, is one too (Tommy, 2026-12-25), and so is a
-        // damage over time tick that counts as an attack (his Toxin at max Attack level)
+        // the Poison Shroom's attack, a hit in the mind with no projectile, is one too (Tommy, 2026-12-25), and so is a
+        // damage over time tick that counts as an attack (his Neurotoxin at max Attack level)
         bool isMindHit = data.source is PoisonShroom && HasTag(data.tags, DamageTag.SingleTarget);
         if (!isMelee && !isSingleTargetProjectile && !isMindHit && !IsAttackTick(data.tags)) return;
 
@@ -962,7 +959,7 @@ public abstract class Entity : MonoBehaviour
         if (this is Insect damagedInsect) damagedInsect.lastSource = source;
         // lifesteal only drinks from attacks, never from damage over time, skills or splash procs
         // without the attack tag (Tommy, 2026-11-21), but a tick that counts as an attack is one (the Poison
-        // Shroom's Toxin at max Attack level, Tommy 2026-12-25: it fires on hit effects, Lifesap among them)
+        // Shroom's Neurotoxin at max Attack level, Tommy 2026-12-25: it fires on hit effects, Lifesap among them)
         if (source.lifesteal > 0f && System.Array.Exists(damageTag, t => t == DamageTag.Attack)
             && (!System.Array.Exists(damageTag, t => t == DamageTag.DoT) || IsAttackTick(damageTag)))
             source.Heal(finalDamage * source.lifesteal, null, LifestealHealTags);
@@ -1071,7 +1068,7 @@ public abstract class Entity : MonoBehaviour
     }
 
     // a damage over time tick that counts as an attack (Attack and DoT both): it fires on hit effects like an attack, but
-    // nothing that counts attacks (Echo Seed, Twin Pod) counts it, and it never adds Toxin stacks (Tommy, 2026-12-25)
+    // nothing that counts attacks (Echo Seed, Twin Pod) counts it, and it never puts Neurotoxin on (Tommy, 2026-12-25)
     public static bool IsAttackTick(DamageTag[] tags) => HasTag(tags, DamageTag.Attack) && HasTag(tags, DamageTag.DoT);
 
 // method for death

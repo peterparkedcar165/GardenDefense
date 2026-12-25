@@ -1621,10 +1621,6 @@ public abstract class Insect : Entity, IAttackable
             currentWaypointIndex--;
     }
 
-    // the Poison Shroom's Confusion can take this insect again from this moment on (Time.time; Tommy, 2026-12-25: once per
-    // insect every 8 s, whichever shroom's it is)
-    [System.NonSerialized] public float confusedAgainAt;
-
     // friendlies that retreat walk back toward the previous waypoint, looking for a fight. once
     // they pass waypoint 0 they head for the spawn point they came from, and despawn on arrival
     private void MoveBackward()

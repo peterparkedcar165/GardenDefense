@@ -118,15 +118,15 @@ public class PoisonField : MonoBehaviour
         {
             tickTimer -= tickInterval;
             float tickDamage = damagePerSecond * tickInterval;
-            bool applyToxin = shroom != null && shroom.IsPath3Maxed;
+            bool applyNeurotoxin = shroom != null && shroom.IsPath3Maxed;
             for (int i = affectedInsects.Count - 1; i >= 0; i--)
             {
                 if (affectedInsects[i] == null) continue;
 
                 affectedInsects[i].Damage(tickDamage, source.damageType, source.elementalType, source, false, damageTags);
-                // his Skill's max level: a stack of Toxin a tick
-                if (applyToxin)
-                    affectedInsects[i].ApplyEffect(new ToxinEffect(affectedInsects[i], shroom.ToxinDuration, 1, source));
+                // his Skill's max level: Neurotoxin every tick
+                if (applyNeurotoxin)
+                    affectedInsects[i].ApplyEffect(new NeurotoxinEffect(affectedInsects[i], shroom.NeurotoxinDuration, shroom));
 
                 // Lingering Toxins: on top of the duration freeze above, every damage tick also
                 // extends each frozen debuff's remaining time by 10% of its original duration

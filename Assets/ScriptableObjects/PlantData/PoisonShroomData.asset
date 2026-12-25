@@ -28,7 +28,7 @@ MonoBehaviour:
   skillTree: {fileID: 11400000, guid: cbe70921f14af7542941ad69f4ad25c9, type: 2}
   fertilizerPossibleStats: 0f0000002d00000021000000
   baseMaxHealth: 300
-  baseAttackDamage: 14
+  baseAttackDamage: 40
   baseMagicPower: 0
   baseAttackSpeed: 0.6
   baseAttackRange: 2.5
@@ -106,19 +106,15 @@ MonoBehaviour:
   skillSound:
     clips: []
   attackHitDelay: 0.4
-  baseToxinDuration: 6
-  maxToxinStacks: 5
-  path1AttackDamagePerLevel: 2
+  baseNeurotoxinDuration: 6
+  neurotoxinDamageDivisor: 6
+  path1AttackDamagePerLevel: 4
   path1AttackSpeedPerLevel: 0.08
   path1AttackRangePerLevel: 0.14
-  basePercentHealthPerStack: 0.003
-  path2PercentHealthPerStackPerLevel: 0.001
+  baseNeurotoxinExtraDamage: 3
+  path2NeurotoxinExtraDamagePerLevel: 2
   contagionTargets: 2
-  baseContagionRange: 1.5
-  path2ContagionRangePerLevel: 0.25
-  confusionDuration: 1.5
-  confusionCooldown: 8
-  confusionBossSlow: 0.5
+  contagionRange: 1.5
   maxControlled: 3
   path3ControlledAttackPerLevel: 0.1
   path3ControlledHealthPerLevel: 0.1

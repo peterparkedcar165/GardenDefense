@@ -10,15 +10,13 @@ public class PoisonShroomProjectile : Projectile
         base.Initialize(target, projectileDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, source);
     }
 
-    // deals no direct damage (the hit is there for its on hit effects); all damage comes from the stack of Toxin it adds
-    // (Tommy, 2026-12-25: Toxin stacks; his max Attack level used to splash spores onto the 2 nearest insects, now his
-    // Toxin ticks count as attacks instead, ToxinEffect)
+    // unused since his attack is no projectile any more (Tommy, 2026-12-25, PoisonShroom.Shoot): his hit and the Neurotoxin
+    // it puts on, by a shot
     protected override void OnHit(Insect insect)
     {
-        insect.Damage(0f, damageType, elementalType, source, true, HitTags);
-
         PoisonShroom shroom = source as PoisonShroom;
+        insect.Damage(shroom != null ? shroom.attackDamage : 0f, damageType, elementalType, source, true, HitTags);
         if (shroom == null || insect == null || !insect.IsAlive) return;
-        insect.ApplyEffect(new ToxinEffect(insect, shroom.ToxinDuration, 1, source));
+        insect.ApplyEffect(new NeurotoxinEffect(insect, shroom.NeurotoxinDuration, shroom));
     }
 }

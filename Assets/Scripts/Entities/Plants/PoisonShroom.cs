@@ -6,41 +6,22 @@ public class PoisonShroom : Shooter
 {
     private PoisonShroomData PSData => data as PoisonShroomData;
 
-    // TOXIN (Tommy, 2026-12-25, GD - Poison Shroom Toxin and Twin Pod Prompt: Toxic Spore renamed Toxin, and it stacks):
-    // each hit adds a stack, up to the cap, every new stack starting the duration again (ToxinEffect). its duration is
-    // the attack's now (it was the passive's, longer per Passive level): the data's plus the Plant Growth node's flat seconds
-    // (toxinDurationAdder, PlantStatApplier.ToxinDurationFlat)
-    public float toxinDurationAdder;
-    public float ToxinDuration => (PSData?.baseToxinDuration ?? 6f) + toxinDurationAdder;
-    public int MaxToxinStacks => Mathf.Max(1, PSData?.maxToxinStacks ?? 5);
+    // NEUROTOXIN, what his attack puts on an insect (Tommy, 2026-12-25, NeurotoxinEffect): it lasts the data's seconds plus the
+    // Plant Growth node's (neurotoxinDurationAdder, PlantStatApplier.NeurotoxinDurationFlat), and a tick deals his Attack Damage
+    // divided by 6 however long that is
+    public float neurotoxinDurationAdder;
+    public float NeurotoxinDuration => (PSData?.baseNeurotoxinDuration ?? 6f) + neurotoxinDurationAdder;
+    private float NeurotoxinDivisor => Mathf.Max(0.01f, PSData?.neurotoxinDamageDivisor ?? 6f);
+    public float NeurotoxinTickDamage => attackDamage / NeurotoxinDivisor;
 
-    // CONTAGION (his passive, Tommy 2026-12-25): the share of the insect's current health a Toxin stack deals a second,
-    // and how far and to how many insects a dying insect's stacks jump (SpreadContagion)
-    public float PercentHealthPerStack => (PSData?.basePercentHealthPerStack ?? 0.003f) + (PSData?.path2PercentHealthPerStackPerLevel ?? 0.001f) * effectivePath2Level;
-    public float ContagionRange => (PSData?.baseContagionRange ?? 1.5f) + (PSData?.path2ContagionRangePerLevel ?? 0.25f) * effectivePath2Level;
+    // his passive (Tommy, 2026-12-25: "Neurotoxin deals an extra ... Magic Damage every tick"; the numbers are Claude's,
+    // proposal): what every tick deals on top
+    public float NeurotoxinExtraDamage => ((PSData?.baseNeurotoxinExtraDamage ?? 3f) + (PSData?.path2NeurotoxinExtraDamagePerLevel ?? 2f) * effectivePath2Level) * (1f + passiveDamage);
+
+    // CONTAGION, his Passive's max level (Tommy, 2026-12-25: "maxlevelbonus passive: the current contagion mechanic"; it was the
+    // passive itself, and Confusion the max level): how far and to how many insects a dying insect's Neurotoxin spreads
+    public float ContagionRange => PSData?.contagionRange ?? 1.5f;
     public int ContagionTargets => Mathf.Max(0, PSData?.contagionTargets ?? 2);
-
-    // CONFUSION (his Passive's max level, Tommy 2026-12-25, GD - Poison Shroom Neurotoxin Prompt; it was Damage Over Time
-    // can crit, which the Critical Rot mulch gives): an insect at the Toxin cap walks back along its path for a moment, once
-    // every ConfusionCooldown seconds; a boss is slowed instead (ToxinEffect.OnApply asks, ConfusedEffect does it)
-    public float ConfusionDuration => PSData?.confusionDuration ?? 1.5f;
-    public float ConfusionCooldown => PSData?.confusionCooldown ?? 8f;
-    public float ConfusionBossSlow => PSData?.confusionBossSlow ?? 0.5f;
-
-    public void TryConfuse(Insect insect)
-    {
-        if (!IsPath2Maxed || insect == null || !insect.IsAlive || insect.team == Team.Friendly) return;
-        if (Time.time < insect.confusedAgainAt) return;
-        insect.confusedAgainAt = Time.time + ConfusionCooldown;
-        if (insect.IsBoss)
-            insect.ApplyEffect(new SlowEffect(insect, ConfusionDuration, 1, this)
-            {
-                elementalType = ElementalType.Poison,
-                slowness = ConfusionBossSlow + MulchManager.SlowBonusFrom(this),
-            });
-        else
-            insect.ApplyEffect(new ConfusedEffect(insect, ConfusionDuration, this));
-    }
 
     // MIND CONTROL, his skill (Tommy, 2026-12-25, GD - Poison Shroom Mind Control Prompt; it was the poison field, whose
     // PoisonField, PoisonBlob and prefabs nothing uses any more): how many insects can be his at once (the prompt's 3,
@@ -51,7 +32,7 @@ public class PoisonShroom : Shooter
 
     // reused by FindTarget on every call (cleared first) so targeting makes no garbage; only
     // read during that call, never handed out or kept
-    private readonly List<Insect> _freshScratch = new List<Insect>();
+    private readonly List<Insect> _freshScratch = new List<Insect>(), _allScratch = new List<Insect>();
 
     // skill tree node unlock ids. the first two changed the poison field, so they do nothing since Mind Control replaced it
     // (2026-12-25), until Tommy picks what they become
@@ -72,7 +53,7 @@ public class PoisonShroom : Shooter
         // here bakes that virtual level straight into attackDamage/skillDuration/etc. - at level 0
         // (the common case with no adder) this reduces to exactly the plain base values these
         // lines used to assign directly. Path2Upgrade is a no-op for PoisonShroom (its Path2
-        // scaling reads effectivePath2Level live in UpdateStats instead), so it's skipped here
+        // scaling reads effectivePath2Level live, NeurotoxinExtraDamage), so it's skipped here
         OnPath1Upgrade(effectivePath1Level);
         OnPath3Upgrade(effectivePath3Level);
 
@@ -161,11 +142,10 @@ public class PoisonShroom : Shooter
         }
     }
 
-    // NEUROTOXIN, his attack (Tommy, 2026-12-25, GD - Poison Shroom Neurotoxin Prompt: "poisons the mind of the target",
+    // HIS ATTACK (Tommy, 2026-12-25: "Attacks the mind of a targeted insect, dealing X Magic Damage and applying Neurotoxin",
     // "similar to Confusion in pokemon, the psychic move. its a non-projectile"): the hit lands on the insect HitDelay after
-    // he unleashes it, with nothing flying to it and nothing in the way of it (he needs no line of sight), a 0 damage attack
-    // that is there for its on hit effects (Floral Glow and Ablaze fire on it, Entity.HandleOnHitEffects). if it doesn't
-    // miss, OnMindHit
+    // he unleashes it, with nothing flying to it and nothing in the way of it (he needs no line of sight). it deals his Attack
+    // Damage and fires on hit effects (Floral Glow and Ablaze, Entity.HandleOnHitEffects). if it doesn't miss, OnMindHit
     private static readonly DamageTag[] MindTags = { DamageTag.Attack, DamageTag.SingleTarget };
 
     // his mind goes round obstacles (Tommy); he stays a Shooter for his targeting and his tag in Discoveries
@@ -205,15 +185,16 @@ public class PoisonShroom : Shooter
             insect = again != null ? again.GetComponent<Insect>() : null;
         }
         if (insect == null || !insect.IsAlive) yield break;
-        insect.Damage(0f, damageType, elementalType, this, true, MindTags);
+        insect.Damage(attackDamage, damageType, elementalType, this, true, MindTags);
     }
 
-    // the hit landed (Entity.HandleOnHitEffects): a stack of Toxin, and the afterimage of the insect swelling and settling
-    // back (MindAfterimage, Tommy: "when it deals the damage, there's an afterimage of the target that grows up and back down")
+    // the hit landed and the insect lives (Entity.HandleOnHitEffects): Neurotoxin, and the afterimage of the insect swelling and
+    // settling back (MindAfterimage, Tommy: "when it deals the damage, there's an afterimage of the target that grows up and back
+    // down")
     public void OnMindHit(Insect insect)
     {
         MindAfterimage.Show(insect);
-        insect.ApplyEffect(new ToxinEffect(insect, ToxinDuration, 1, this));
+        insect.ApplyEffect(new NeurotoxinEffect(insect, NeurotoxinDuration, this));
     }
 
     // his eyes light up as he does it (the prompt's, placeholder art: eyeFlashSprite, only his eye pixels, brighter), over
@@ -254,10 +235,9 @@ public class PoisonShroom : Shooter
         _eyes.color = new Color(1f, 1f, 1f, lit);
     }
 
-    // whom his mind goes for, now that Toxin stacks (Claude's pick, proposal, 2026-12-25; his spores used to spread to
-    // insects without one): his forced target first; then an insect whose Toxin from him is about to run out (within
-    // RefreshMargin), so its stacks aren't lost; then, by his targeting mode, one still below the stack cap; and when every
-    // insect in range is capped, the one whose Toxin has the least time left
+    // whom his mind goes for (Claude's pick, proposal, 2026-12-25; before Toxin stacked he spread his spores the same way): his
+    // forced target first; then an insect without his Neurotoxin, so it gets round the crowd; when they all have it, any of
+    // them. his targeting mode picks among them
     protected override GameObject FindTarget()
     {
         if (forcedPriorityTarget != null && forcedPriorityTarget.IsAlive)
@@ -266,50 +246,37 @@ public class PoisonShroom : Shooter
             if (forced != null && forced == forcedPriorityTarget.gameObject) return forced;
         }
 
-        List<Insect> building = _freshScratch;
-        building.Clear();
-        Insect expiring = null, leastTimeInsect = null;
-        float expiringTime = float.MaxValue, leastTime = float.MaxValue;
-        float margin = RefreshMargin;
-        int cap = MaxToxinStacks;
-
+        List<Insect> fresh = _freshScratch, all = _allScratch;
+        fresh.Clear();
+        all.Clear();
         foreach (Insect insect in Insect.allInsects)
         {
             if (insect == null || !insect.IsAlive || insect.carriedBy != null) continue;
             float distance = insect.SeenDistance(Vector3.Distance(transform.position, insect.transform.position));
             if (!IsWithinAttackRange(insect, distance) || !IsValidNightTarget(insect, distance) || !InSight(insect)) continue;
-
-            // what will be left of its Toxin as a hit unleashed now lands; one that runs out before then can't be saved
-            ToxinEffect own = FindOwnToxin(insect);
-            float left = own != null ? own.duration - HitDelay : 0f;
-            if (left <= 0f || own.Stacks < cap) building.Add(insect);
-            if (left <= 0f) continue;
-            if (left <= margin && left < expiringTime) { expiringTime = left; expiring = insect; }
-            if (own.Stacks >= cap && left < leastTime) { leastTime = left; leastTimeInsect = insect; }
+            all.Add(insect);
+            // one that runs out before a hit unleashed now lands is as good as none
+            NeurotoxinEffect own = FindOwnNeurotoxin(insect);
+            if (own == null || own.duration <= HitDelay) fresh.Add(insect);
         }
-
-        if (expiring != null) return expiring.gameObject;
-        if (building.Count > 0) return PickByTargeting(building);
-        return leastTimeInsect != null ? leastTimeInsect.gameObject : null;
+        if (all.Count == 0) return null;
+        return PickByTargeting(fresh.Count > 0 ? fresh : all);
     }
 
-    // a Toxin with less than this left gets its refresh first: one attack's wait and a little more
-    private float RefreshMargin => attackCooldown + 0.5f;
-
-    public ToxinEffect FindOwnToxin(Insect insect)
+    private NeurotoxinEffect FindOwnNeurotoxin(Insect insect)
     {
         foreach (StatusEffect e in insect.activeEffects)
-            if (e is ToxinEffect toxin && toxin.source == this) return toxin;
+            if (e is NeurotoxinEffect neurotoxin && neurotoxin.source == this) return neurotoxin;
         return null;
     }
 
-    // Contagion: an insect with his Toxin died (ToxinEffect.OnTargetDied). its stacks jump to the nearest insects within
-    // his contagion range of it, each gaining that many (up to the cap) with a fresh duration as the spore puff carrying
-    // them lands (ContagionPuff, placeholder art)
-    public void SpreadContagion(Insect dying, int stacks)
+    // Contagion, at his max Passive level: an insect with his Neurotoxin died (NeurotoxinEffect.OnTargetDied). it spreads to the
+    // nearest insects within his contagion range of it, each getting it for its full duration as the spore puff carrying it
+    // lands (ContagionPuff, placeholder art)
+    public void SpreadContagion(Insect dying)
     {
         int count = ContagionTargets;
-        if (dying == null || stacks <= 0 || count <= 0) return;
+        if (!IsPath2Maxed || dying == null || count <= 0) return;
         Vector3 from = dying.transform.position;
         float range = ContagionRange;
         List<(Insect insect, float distance)> near = UnityEngine.Pool.ListPool<(Insect, float)>.Get();
@@ -329,7 +296,7 @@ public class PoisonShroom : Shooter
                 ContagionPuff.Launch(start, receiver, () =>
                 {
                     if (this == null || receiver == null || !receiver.IsAlive) return;
-                    receiver.ApplyEffect(new ToxinEffect(receiver, ToxinDuration, stacks, this));
+                    receiver.ApplyEffect(new NeurotoxinEffect(receiver, NeurotoxinDuration, this));
                 });
             }
         }
@@ -354,7 +321,7 @@ public class PoisonShroom : Shooter
 
     public override void OnPath1Upgrade(int level)
     {
-        baseAttackDamage = data.baseAttackDamage + level * (PSData?.path1AttackDamagePerLevel ?? 8f);
+        baseAttackDamage = data.baseAttackDamage + level * (PSData?.path1AttackDamagePerLevel ?? 4f);
         baseAttackSpeed  = data.baseAttackSpeed  + level * (PSData?.path1AttackSpeedPerLevel  ?? 0.08f);
         baseAttackRange  = data.baseAttackRange  + level * (PSData?.path1AttackRangePerLevel  ?? 0.1f);
     }
@@ -363,8 +330,8 @@ public class PoisonShroom : Shooter
 
     public override void UpdateStats()
     {
-        // Executioner's Bloom trades Total Attack Damage for bonus Toxin damage against
-        // low-health insects (applied only in ToxinEffect).
+        // Executioner's Bloom trades Total Attack Damage for bonus Neurotoxin damage against
+        // low-health insects (applied only in NeurotoxinEffect).
         // attackDamageTotalMultiplier is an input to base.UpdateStats()'s formula, so it's
         // toggled around the call like AcornKnight's defensive-stance speed penalty, rather than post-multiplying
         // the already-computed attackDamage
@@ -496,43 +463,41 @@ public class PoisonShroom : Shooter
     public override string GetDescription() =>
         $"The {GetName()} poisons the minds of insects from afar.";
 
-    // the texts (Tommy, 2026-12-25: the prompt's drafts by Claude; he may rewrite them in the Plant Tooltip Editor)
+    // the attack's and the passive's texts are Tommy's words (2026-12-25), the rest Claude's drafts (he may rewrite them in the
+    // Plant Tooltip Editor)
     public override string GetAttackDescription() =>
-        $"<color=purple><b>Neurotoxin</b></color>: poisons the mind of his target, inflicting a stack of <color=purple><b>Toxin</b></color>, up to <color=green><b>{MaxToxinStacks}</b></color> stacks. <color=purple><b>Toxin</b></color> deals <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} per stack every second for <color=green><b>{ToxinDuration:F1}</b></color> seconds. His attacks ignore obstacles.";
+        $"Attacks the mind of a targeted insect, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} and applying <color=purple><b>Neurotoxin</b></color> for <color=green><b>{NeurotoxinDuration:0.#}</b></color> seconds, which deals <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinTickDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} per second.";
 
     public override string GetPath1Description(bool details = false)
     {
-        float adpl    = PSData?.path1AttackDamagePerLevel ?? 8f;
+        float adpl    = PSData?.path1AttackDamagePerLevel ?? 4f;
         float aspl    = PSData?.path1AttackSpeedPerLevel ?? 0.08f;
         float rangepl = PSData?.path1AttackRangePerLevel ?? 0.1f;
         string desc = details
-            ? $"<color=purple><b>Neurotoxin</b></color>: poisons the mind of his target, inflicting a stack of <color=purple><b>Toxin</b></color>, up to <color=green><b>{MaxToxinStacks}</b></color> stacks. <color=purple><b>Toxin</b></color> deals <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} per stack every second for <color=green><b>{ToxinDuration:F1}</b></color> seconds. His attacks ignore obstacles."
+            ? $"Attacks the mind of a targeted insect, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} and applying <color=purple><b>Neurotoxin</b></color> for <color=green><b>{NeurotoxinDuration:0.#}</b></color> seconds, which deals <color={PlantData.ElementalColor(elementalType)}><b>[Attack Damage / {NeurotoxinDivisor:0.#}]</b></color> {PlantData.DamageTypeLabel(damageType)} per second."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]\n\n" +
-               $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:F1}</b></color> per level. [<color=green><b>+{rangepl * effectivePath1Level:F1}</b></color>]\n\n" +
-               $"{Level5Section(path1Level, $"<color=purple><b>Toxin</b></color>'s damage counts as <color=green><b>Attack</b></color> and applies <color=#FF80C0><b>On-Hit</b></color> effects.")}\n\n" +
+               $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:0.##}</b></color> per level. [<color=green><b>+{rangepl * effectivePath1Level:0.##}</b></color>]\n\n" +
+               $"{Level5Section(path1Level, $"<color=purple><b>Neurotoxin</b></color>'s damage counts as <color=green><b>Attack</b></color> and applies <color=#FF80C0><b>On-Hit</b></color> effects.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }
 
     public override string GetPassiveDescription() =>
-        $"<color=purple><b>Contagion</b></color>: when an insect with <color=purple><b>Toxin</b></color> dies, its stacks spread to the <color=green><b>{ContagionTargets}</b></color> nearest insects within <color=green><b>{ContagionRange:F2}</b></color> tiles. <color=purple><b>Toxin</b></color> also deals <color=green><b>{PercentHealthPerStack * 100f:F1}%</b></color> of the target's current health per stack every second.";
+        $"<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinExtraDamage:0.#}</b></color> {PlantData.DamageTypeLabel(damageType)} every tick.";
 
     public override string GetPath2Description(bool details = false)
     {
-        float pctBase   = PSData?.basePercentHealthPerStack ?? 0.003f;
-        float pctpl     = PSData?.path2PercentHealthPerStackPerLevel ?? 0.001f;
-        float rangeBase = PSData?.baseContagionRange ?? 1.5f;
-        float rangepl   = PSData?.path2ContagionRangePerLevel ?? 0.25f;
+        float extraBase = PSData?.baseNeurotoxinExtraDamage ?? 3f;
+        float extrapl   = PSData?.path2NeurotoxinExtraDamagePerLevel ?? 2f;
         string desc = details
-            ? $"<color=purple><b>Contagion</b></color>: when an insect with <color=purple><b>Toxin</b></color> dies, its stacks spread to the <color=green><b>{ContagionTargets}</b></color> nearest insects within <color=green><b>[({rangeBase:F2}) + ({rangepl:F2}/Lvl.)]</b></color> tiles. <color=purple><b>Toxin</b></color> also deals <color=green><b>[({pctBase * 100f:F1}%) + ({pctpl * 100f:F1}%/Lvl.)]</b></color> of the target's current health per stack every second."
+            ? $"<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>[({extraBase:0.#}) + ({extrapl:0.#}/Lvl.)]</b></color> {PlantData.DamageTypeLabel(damageType)} every tick."
             : GetPassiveDescription();
-        string maxBonus = $"Insects poisoned to <color=green><b>{MaxToxinStacks}</b></color> stacks of <color=purple><b>Toxin</b></color> are <color=#B07CFF><b>Confused</b></color> for <color=green><b>{ConfusionDuration:0.#}</b></color> seconds, walking back along their path. Once per insect every <color=green><b>{ConfusionCooldown:0.#}</b></color> seconds. Bosses are instead slowed by <color=green><b>{ConfusionBossSlow * 100f:F0}%</b></color>.";
+        string maxBonus = $"<color=purple><b>Contagion</b></color>: when an insect with <color=purple><b>Neurotoxin</b></color> dies, <color=purple><b>Neurotoxin</b></color> spreads to the <color=green><b>{ContagionTargets}</b></color> nearest insects within <color=green><b>{ContagionRange:0.##}</b></color> tiles.";
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
-               $"Increase <color=purple><b>Toxin</b></color>'s current health damage by <color=green><b>{pctpl * 100f:F1}%</b></color> per stack per level. [<color=green><b>+{pctpl * effectivePath2Level * 100f:F1}%</b></color>]\n\n" +
-               $"Increase <color=purple><b>Contagion</b></color>'s range by <color=green><b>{rangepl:F2}</b></color> tiles per level. [<color=green><b>+{rangepl * effectivePath2Level:F2}</b></color>]\n\n" +
+               $"Increase <color=purple><b>Neurotoxin</b></color>'s extra damage by <color=green><b>{extrapl:0.#}</b></color> per level. [<color=green><b>+{extrapl * effectivePath2Level:0.#}</b></color>]\n\n" +
                $"{Level5Section(path2Level, maxBonus)}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
@@ -549,7 +514,7 @@ public class PoisonShroom : Shooter
                $"Increase the controlled insect's <color=green><b>Attack Damage</b></color> by <color=green><b>{adpl * 100f:F0}%</b></color> per level. [<color=green><b>+{adpl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
                $"Increase the controlled insect's <color=red><b>Max Health</b></color> by <color=green><b>{hppl * 100f:F0}%</b></color> per level. [<color=green><b>+{hppl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, "The controlled insect's attacks inflict <color=purple><b>Toxin</b></color>.")}\n\n" +
+               $"{Level5Section(path3Level, "The controlled insect's attacks inflict <color=purple><b>Neurotoxin</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }

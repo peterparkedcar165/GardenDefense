@@ -3,9 +3,9 @@ using UnityEngine;
 // the Poison Shroom's Mind Control on an insect (Tommy, 2026-12-25, GD - Poison Shroom Mind Control Prompt): his for good, it
 // walks back along its path and fights other insects. built on the retired Ghost Fungus's hypnosis (HypnotizedEffect,
 // Insect.ApplyHypnosis: the kill's rewards are paid as it turns, and it is out of the wave from then on), with what differs:
-// it keeps its health, its Toxin and its other effects, it waits at the path's start instead of leaving
+// it keeps its health, its Neurotoxin and its other effects, it waits at the path's start instead of leaving
 // (Insect.holdsAtPathStart), it has the skill level's Attack Damage and Max Health on top (its health grows by what its Max
-// Health gains, Entity.Update), and at the skill's max level its hits put his Toxin on what they hit (OnHit). its damage
+// Health gains, Entity.Update), and at the skill's max level its hits put his Neurotoxin on what they hit (OnHit). its damage
 // counts as his. a violet tint marks it (placeholder art)
 public class MindControlledEffect : HypnotizedEffect
 {
@@ -46,13 +46,13 @@ public class MindControlledEffect : HypnotizedEffect
             StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), IndicatorLabel, IndicatorColor);
     }
 
-    // one of its hits landed: at the skill's max level, a stack of his Toxin, as if he had hit it himself (so its Confusion
-    // and its Contagion come with it)
+    // one of its hits landed: at the skill's max level, his Neurotoxin, as if he had hit it himself (so its Contagion comes
+    // with it)
     private void OnHit(Insect victim)
     {
         if (victim == null || !victim.IsAlive || victim.team == Team.Friendly) return;
         if (shroom == null || !shroom.IsAlive || !shroom.IsPath3Maxed) return;
-        victim.ApplyEffect(new ToxinEffect(victim, shroom.ToxinDuration, 1, shroom));
+        victim.ApplyEffect(new NeurotoxinEffect(victim, shroom.NeurotoxinDuration, shroom));
     }
 
     // an insect hit another: does nothing unless the one that hit is under Mind Control. from its bite (Insect.ReceiveAttack)

@@ -5,7 +5,8 @@ using UnityEngine;
 // attack meanwhile, then goes on forward. a hard crowd control, so everything that waits for one to end waits for this one
 // too, and Tenacity shortens it; the walk back is the Bubble Prison's (Insect.PullBackTowardPreviousWaypoint), and its look
 // turns by itself with the way it moves. another hard crowd control, a bubble or being off the ground holds it still
-// meanwhile. a small swirl turns over its head (ConfusedSwirl, placeholder art)
+// meanwhile. a small swirl turns over its head (ConfusedSwirl, placeholder art). nothing puts it on any more: Contagion took
+// that bonus over later the same day, with the Poison Shroom's new attack
 public class ConfusedEffect : HardCrowdControl
 {
     private static readonly EffectTag[] ConfusedTags = { EffectTag.CrowdControl };

@@ -1,9 +1,9 @@
 using UnityEngine;
 
-// the little green spore puff Contagion sends from a dying insect to each insect its Toxin stacks jump to (Tommy,
+// the little green spore puff Contagion sends from a dying insect to each insect its Neurotoxin spreads to (Tommy,
 // 2026-12-25: "a small green spore puff flies to each", placeholder art): a soft dot made in code, flying in a low arc to
-// the insect's middle over Flight seconds of game time, following it as it walks, and handing the stacks over as it lands
-// (onArrive). gone without handing anything over if that insect dies on the way
+// the insect's middle over Flight seconds of game time, following it as it walks, and handing the Neurotoxin over as it
+// lands (onArrive). gone without handing anything over if that insect dies on the way
 public class ContagionPuff : MonoBehaviour
 {
     private const float Flight = 0.3f;
