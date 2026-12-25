@@ -187,6 +187,11 @@ public abstract class Entity : MonoBehaviour
         // so their overall on-hit output doesn't scale with attack speed the way base damage does
         float effectiveness = data.effectivenessOverride ?? data.source.onHitEffectiveness;
 
+        // Poison Shroom: his Neurotoxin landed (a miss never gets here), a stack of Toxin and the afterimage. not his Toxin's
+        // own ticks, and not the hits of an insect under his Mind Control, which are his too but a minion's
+        if (data.source is PoisonShroom shroom && !IsAttackTick(data.tags) && !HasTag(data.tags, DamageTag.MinionAttack))
+            shroom.OnMindHit(insect);
+
         // Bird of Paradise: Talon Focus stack gain plus its per-stack on-hit bonus damage (and,
         // at Path1 max with full stacks, the percent-current-health finisher). not gated to any
         // particular attack tag combination, unlike Floral Glow/Ablaze below
@@ -204,8 +209,10 @@ public abstract class Entity : MonoBehaviour
         bool isMelee = System.Array.Exists(data.tags, t => t == DamageTag.Melee);
         bool isSingleTargetProjectile = System.Array.Exists(data.tags, t => t == DamageTag.Projectile || t == DamageTag.Beam)
             && System.Array.Exists(data.tags, t => t == DamageTag.SingleTarget);
-        // a damage over time tick that counts as an attack (the Poison Shroom's Toxin at max Attack level, Tommy 2026-12-25)
-        if (!isMelee && !isSingleTargetProjectile && !IsAttackTick(data.tags)) return;
+        // the Poison Shroom's Neurotoxin, a hit in the mind with no projectile, is one too (Tommy, 2026-12-25), and so is a
+        // damage over time tick that counts as an attack (his Toxin at max Attack level)
+        bool isMindHit = data.source is PoisonShroom && HasTag(data.tags, DamageTag.SingleTarget);
+        if (!isMelee && !isSingleTargetProjectile && !isMindHit && !IsAttackTick(data.tags)) return;
 
         FloralGlowEffect floralGlow = data.source.GetEffect<FloralGlowEffect>();
         if (floralGlow != null)

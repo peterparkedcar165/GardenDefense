@@ -7,7 +7,7 @@ public class PoisonShroom : Shooter
     public float PoisonBaseDPS => PSData?.basePoisonDPS ?? 0f;
 
     // TOXIN (Tommy, 2026-12-25, GD - Poison Shroom Toxin and Twin Pod Prompt: Toxic Spore renamed Toxin, and it stacks):
-    // each spore adds a stack, up to the cap, every new stack starting the duration again (ToxinEffect). its duration is
+    // each hit adds a stack, up to the cap, every new stack starting the duration again (ToxinEffect). its duration is
     // the attack's now (it was the passive's, longer per Passive level): the data's plus the Plant Growth node's flat seconds
     // (toxinDurationAdder, PlantStatApplier.ToxinDurationFlat)
     public float toxinDurationAdder;
@@ -20,16 +20,30 @@ public class PoisonShroom : Shooter
     public float ContagionRange => (PSData?.baseContagionRange ?? 1.5f) + (PSData?.path2ContagionRangePerLevel ?? 0.25f) * effectivePath2Level;
     public int ContagionTargets => Mathf.Max(0, PSData?.contagionTargets ?? 2);
 
-    // his Passive's max level: Damage Over Time can crit, and DoT Critical Chance +15% (it raised Critical Chance, which
-    // his ticks only add to; now the DoT one, as the Codebase State flagged)
-    private const float Path2DotCritChance = 0.15f;
+    // CONFUSION (his Passive's max level, Tommy 2026-12-25, GD - Poison Shroom Neurotoxin Prompt; it was Damage Over Time
+    // can crit, which the Critical Rot mulch gives): an insect at the Toxin cap walks back along its path for a moment, once
+    // every ConfusionCooldown seconds; a boss is slowed instead (ToxinEffect.OnApply asks, ConfusedEffect does it)
+    public float ConfusionDuration => PSData?.confusionDuration ?? 1.5f;
+    public float ConfusionCooldown => PSData?.confusionCooldown ?? 8f;
+    public float ConfusionBossSlow => PSData?.confusionBossSlow ?? 0.5f;
+
+    public void TryConfuse(Insect insect)
+    {
+        if (!IsPath2Maxed || insect == null || !insect.IsAlive || insect.team == Team.Friendly) return;
+        if (Time.time < insect.confusedAgainAt) return;
+        insect.confusedAgainAt = Time.time + ConfusionCooldown;
+        if (insect.IsBoss)
+            insect.ApplyEffect(new SlowEffect(insect, ConfusionDuration, 1, this)
+            {
+                elementalType = ElementalType.Poison,
+                slowness = ConfusionBossSlow + MulchManager.SlowBonusFrom(this),
+            });
+        else
+            insect.ApplyEffect(new ConfusedEffect(insect, ConfusionDuration, this));
+    }
 
     public float activeRadius;
     [SerializeField] private GameObject poisonBlobPrefab;
-
-    // tracks whether this instance currently owns the DotCanCrit source and the DoT Critical Chance granted by a maxed
-    // Path2, so UpdateStats (which runs every frame) adds/removes them exactly once on each state change
-    private bool _dotCanCritFromPath2;
 
     // reused by FindTarget on every call (cleared first) so targeting makes no garbage; only
     // read during that call, never handed out or kept
@@ -66,16 +80,11 @@ public class PoisonShroom : Shooter
         }
     }
 
-    protected override void OnDestroy()
-    {
-        base.OnDestroy();
-        if (_dotCanCritFromPath2) RemoveDotCanCrit();
-    }
-
     protected override void Update()
     {
         base.Update();
         Float();
+        TickEyes();
     }
 
     // he floats (Tommy, 2026-12-25, with his new sprite: "the poison shroom will be floating, but not too high so it doesn't
@@ -119,18 +128,72 @@ public class PoisonShroom : Shooter
         }
     }
 
+    // NEUROTOXIN, his attack (Tommy, 2026-12-25, GD - Poison Shroom Neurotoxin Prompt: "poisons the mind of the target",
+    // "similar to Confusion in pokemon, the psychic move. its a non-projectile"): the hit lands on the insect at once, with
+    // nothing flying to it and nothing in the way of it (he needs no line of sight), a 0 damage attack that is there for its
+    // on hit effects (Floral Glow and Ablaze fire on it, Entity.HandleOnHitEffects). if it doesn't miss, OnMindHit
+    private static readonly DamageTag[] MindTags = { DamageTag.Attack, DamageTag.SingleTarget };
+
+    // his mind goes round obstacles (Tommy); he stays a Shooter for his targeting and his tag in Discoveries
+    public override bool NeedsLineOfSight => false;
+
+    // no Twin Pod any more: it only works for projectile attacks (Tommy, 2026-12-25)
+    public override bool FiresTwinShots => false;
+
     protected override void Shoot(Vector3 target)
     {
-        GameObject projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
-        PoisonShroomProjectile puff = projectile.GetComponent<PoisonShroomProjectile>();
-        if (puff != null)
-        {
-            puff.SetTarget(FindTarget());
-            puff.Initialize(target, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
-        }
+        GameObject picked = FindTarget();
+        Insect insect = picked != null ? picked.GetComponent<Insect>() : null;
+        if (insect == null || !insect.IsAlive) return;
+        FlashEyes();
+        insect.Damage(0f, damageType, elementalType, this, true, MindTags);
     }
 
-    // whom his spores go for, now that Toxin stacks (Claude's pick, proposal, 2026-12-25; his spores used to spread to
+    // the hit landed (Entity.HandleOnHitEffects): a stack of Toxin, and the afterimage of the insect swelling and settling
+    // back (MindAfterimage, Tommy: "when it deals the damage, there's an afterimage of the target that grows up and back down")
+    public void OnMindHit(Insect insect)
+    {
+        MindAfterimage.Show(insect);
+        insect.ApplyEffect(new ToxinEffect(insect, ToxinDuration, 1, this));
+    }
+
+    // his eyes light up as he does it (the prompt's, placeholder art: eyeFlashSprite, only his eye pixels, brighter), over
+    // his sprite, turned with it
+    private const float EyeFlashTime = 0.3f;
+    [SerializeField] private Sprite eyeFlashSprite;
+    private SpriteRenderer _eyes;
+    private float _eyeFlashLeft;
+
+    private void FlashEyes()
+    {
+        if (eyeFlashSprite == null || _floatBody == null) return;
+        if (_eyes == null)
+        {
+            GameObject go = new GameObject("Eye Flash");
+            go.layer = _floatBody.gameObject.layer;
+            go.transform.SetParent(_floatBody, false);
+            _eyes = go.AddComponent<SpriteRenderer>();
+            _eyes.sprite = eyeFlashSprite;
+        }
+        _eyeFlashLeft = EyeFlashTime;
+        TickEyes();
+    }
+
+    private void TickEyes()
+    {
+        if (_eyes == null) return;
+        _eyeFlashLeft = Mathf.Max(0f, _eyeFlashLeft - Time.deltaTime);
+        SpriteRenderer body = MainRenderer;
+        _eyes.enabled = _eyeFlashLeft > 0f && body != null && body.enabled;
+        if (!_eyes.enabled) return;
+        _eyes.flipX = body.flipX;
+        _eyes.sortingLayerID = body.sortingLayerID;
+        _eyes.sortingOrder = body.sortingOrder + 1;
+        float lit = Mathf.Sin(Mathf.Clamp01(_eyeFlashLeft / EyeFlashTime) * Mathf.PI);
+        _eyes.color = new Color(1f, 1f, 1f, lit);
+    }
+
+    // whom his mind goes for, now that Toxin stacks (Claude's pick, proposal, 2026-12-25; his spores used to spread to
     // insects without one): his forced target first; then an insect whose Toxin from him is about to run out (within
     // RefreshMargin), so its stacks aren't lost; then, by his targeting mode, one still below the stack cap; and when every
     // insect in range is capped, the one whose Toxin has the least time left
@@ -167,7 +230,7 @@ public class PoisonShroom : Shooter
         return leastTimeInsect != null ? leastTimeInsect.gameObject : null;
     }
 
-    // a Toxin with less than this left gets its refresh first: one attack's wait plus about a spore's flight
+    // a Toxin with less than this left gets its refresh first: one attack's wait and a little more
     private float RefreshMargin => attackCooldown + 0.5f;
 
     public ToxinEffect FindOwnToxin(Insect insect)
@@ -246,17 +309,6 @@ public class PoisonShroom : Shooter
         float damagePenalty = executionersBloom ? -0.25f : 0f;
         attackDamageTotalMultiplier += damagePenalty;
 
-        // Path2 max bonus: can deal Critical Damage with DoT effects, plus DoT Critical Chance. DotCanCrit is a
-        // ref counted toggle (other sources could grant it too) and the chance an adder (Critical Rot adds to it too), so
-        // both are only changed on an actual state change rather than every frame, before the stats are worked out
-        bool maxed = IsPath2Maxed;
-        if (maxed != _dotCanCritFromPath2)
-        {
-            if (maxed) { AddDotCanCrit(); criticalDotChanceAdder += Path2DotCritChance; }
-            else { RemoveDotCanCrit(); criticalDotChanceAdder -= Path2DotCritChance; }
-            _dotCanCritFromPath2 = maxed;
-        }
-
         base.UpdateStats();
 
         attackDamageTotalMultiplier -= damagePenalty;
@@ -321,11 +373,11 @@ public class PoisonShroom : Shooter
     public override string GetName() => TitleName("purple");
 
     public override string GetDescription() =>
-        $"The {GetName()} fires toxic spores that poison the target over time.";
+        $"The {GetName()} poisons the minds of insects from afar.";
 
     // the texts (Tommy, 2026-12-25: the prompt's drafts by Claude; he may rewrite them in the Plant Tooltip Editor)
     public override string GetAttackDescription() =>
-        $"Fires a spore at its target that inflicts a stack of <color=purple><b>Toxin</b></color>, up to <color=green><b>{MaxToxinStacks}</b></color> stacks. <color=purple><b>Toxin</b></color> deals <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} per stack every second for <color=green><b>{ToxinDuration:F1}</b></color> seconds; every new stack refreshes the duration.";
+        $"<color=purple><b>Neurotoxin</b></color>: poisons the mind of his target, inflicting a stack of <color=purple><b>Toxin</b></color>, up to <color=green><b>{MaxToxinStacks}</b></color> stacks. <color=purple><b>Toxin</b></color> deals <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} per stack every second for <color=green><b>{ToxinDuration:F1}</b></color> seconds. His attacks ignore obstacles.";
 
     public override string GetPath1Description(bool details = false)
     {
@@ -333,7 +385,7 @@ public class PoisonShroom : Shooter
         float aspl    = PSData?.path1AttackSpeedPerLevel ?? 0.08f;
         float rangepl = PSData?.path1AttackRangePerLevel ?? 0.1f;
         string desc = details
-            ? $"Fires a spore at its target that inflicts a stack of <color=purple><b>Toxin</b></color>, up to <color=green><b>{MaxToxinStacks}</b></color> stacks. <color=purple><b>Toxin</b></color> deals <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} per stack every second for <color=green><b>{ToxinDuration:F1}</b></color> seconds; every new stack refreshes the duration."
+            ? $"<color=purple><b>Neurotoxin</b></color>: poisons the mind of his target, inflicting a stack of <color=purple><b>Toxin</b></color>, up to <color=green><b>{MaxToxinStacks}</b></color> stacks. <color=purple><b>Toxin</b></color> deals <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} per stack every second for <color=green><b>{ToxinDuration:F1}</b></color> seconds. His attacks ignore obstacles."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
@@ -356,7 +408,7 @@ public class PoisonShroom : Shooter
         string desc = details
             ? $"<color=purple><b>Contagion</b></color>: when an insect with <color=purple><b>Toxin</b></color> dies, its stacks spread to the <color=green><b>{ContagionTargets}</b></color> nearest insects within <color=green><b>[({rangeBase:F2}) + ({rangepl:F2}/Lvl.)]</b></color> tiles. <color=purple><b>Toxin</b></color> also deals <color=green><b>[({pctBase * 100f:F1}%) + ({pctpl * 100f:F1}%/Lvl.)]</b></color> of the target's current health per stack every second."
             : GetPassiveDescription();
-        string maxBonus = $"The {GetName()} is able to deal <color=green><b>Critical Damage</b></color> with <color=#9400D3><b>Damage Over Time</b></color> effects. Increase <color=green><b>DoT Critical Chance</b></color> by <color=green><b>{Path2DotCritChance * 100f:F0}%</b></color>.";
+        string maxBonus = $"Insects poisoned to <color=green><b>{MaxToxinStacks}</b></color> stacks of <color=purple><b>Toxin</b></color> are <color=#B07CFF><b>Confused</b></color> for <color=green><b>{ConfusionDuration:0.#}</b></color> seconds, walking back along their path. Once per insect every <color=green><b>{ConfusionCooldown:0.#}</b></color> seconds. Bosses are instead slowed by <color=green><b>{ConfusionBossSlow * 100f:F0}%</b></color>.";
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=purple><b>Toxin</b></color>'s current health damage by <color=green><b>{pctpl * 100f:F1}%</b></color> per stack per level. [<color=green><b>+{pctpl * effectivePath2Level * 100f:F1}%</b></color>]\n\n" +
                $"Increase <color=purple><b>Contagion</b></color>'s range by <color=green><b>{rangepl:F2}</b></color> tiles per level. [<color=green><b>+{rangepl * effectivePath2Level:F2}</b></color>]\n\n" +

@@ -106,5 +106,8 @@ MonoBehaviour:
   contagionTargets: 2
   baseContagionRange: 1.5
   path2ContagionRangePerLevel: 0.25
+  confusionDuration: 1.5
+  confusionCooldown: 8
+  confusionBossSlow: 0.5
   path3SkillDurationPerLevel: 3
   path3RadiusPerLevel: 0.3

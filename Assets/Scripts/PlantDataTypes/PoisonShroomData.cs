@@ -26,6 +26,14 @@ public class PoisonShroomData : PlantData
     [Tooltip("added to that range per Passive level (Claude's number, proposal)")]
     public float path2ContagionRangePerLevel = 0.25f;
 
+    [Header("Path 2 Max Level (Confusion)")]
+    [Tooltip("seconds an insect at the Toxin cap is Confused, walking back along its path (Tommy, 2026-12-25: 1.5)")]
+    public float confusionDuration = 1.5f;
+    [Tooltip("seconds before the same insect can be Confused again (Tommy: 8)")]
+    public float confusionCooldown = 8f;
+    [Tooltip("a boss isn't Confused but slowed by this much for as long (the prompt's, proposal: 50%)")]
+    public float confusionBossSlow = 0.5f;
+
     [Header("Path 3 Scaling")]
     public float path3SkillDurationPerLevel = 1f;
     public float path3RadiusPerLevel = 0.2f;

@@ -787,7 +787,8 @@ public abstract class Insect : Entity, IAttackable
         int state = 0;
         if (_bodyAnimator != null && !isDying && !ShowingAttackPose)
         {
-            bool walking = _stillTime < StillDelay && carriedBy == null && !HasEffect<HardCrowdControl>();
+            // a Confused insect is walking, back along its path, though that is a hard crowd control
+            bool walking = _stillTime < StillDelay && carriedBy == null && (!HasEffect<HardCrowdControl>() || ConfusedEffect.Walking(this));
             state = !walking ? IdleState : _hasWalk ? WalkState : 0;
         }
         if (state != _bodyState)
@@ -1605,12 +1606,16 @@ public abstract class Insect : Entity, IAttackable
             targetPos = _spawnPosition;   // no earlier waypoint left: head for the spawn point
         }
 
-        Vector3 dir = (targetPos - transform.position).normalized;
-        transform.position += dir * speed * Time.deltaTime;
+        // never past it, so it doesn't jump back and forth over the spawn point once it is there
+        transform.position = Vector3.MoveTowards(transform.position, targetPos, speed * Time.deltaTime);
 
         if (currentWaypointIndex > 0 && Vector3.Distance(transform.position, targetPos) < 0.1f)
             currentWaypointIndex--;
     }
+
+    // the Poison Shroom's Confusion can take this insect again from this moment on (Time.time; Tommy, 2026-12-25: once per
+    // insect every 8 s, whichever shroom's it is)
+    [System.NonSerialized] public float confusedAgainAt;
 
     // friendlies that retreat walk back toward the previous waypoint, looking for a fight. once
     // they pass waypoint 0 they head for the spawn point they came from, and despawn on arrival

@@ -1,11 +1,11 @@
 using UnityEngine;
 
 // the Poison Shroom's Toxin (Tommy, 2026-12-25: Toxic Spore renamed Toxin, and it stacks; GD - Poison Shroom Toxin and
-// Twin Pod Prompt). each spore hit adds a stack, up to PoisonShroomData.maxToxinStacks (5), and every new stack starts the
+// Twin Pod Prompt). each Neurotoxin hit adds a stack, up to PoisonShroomData.maxToxinStacks (5), and every new stack starts the
 // duration again (baseToxinDuration, 6 s, Claude's number). one tick a second: Attack Damage x stacks plus his passive's
 // share of the insect's current Health per stack, as one Poison Magic hit (one damage number). at his max Attack level a
 // tick counts as an attack (Attack and DoT tags, Entity.IsAttackTick): it fires on hit effects, but never adds stacks
-// (only his spores, his field and Contagion do) and nothing that counts attacks counts it. when the insect dies with it,
+// (only his Neurotoxin, his Mind Controlled insects' hits and Contagion do) and nothing that counts attacks counts it. when the insect dies with it,
 // Contagion passes its stacks on (PoisonShroom.SpreadContagion). one per Poison Shroom on an insect (source stackable),
 // shown with its stack count as its level. not tagged ElementalDebuff, so its ticks can still put a Poison primer on
 public class ToxinEffect : DoTEffect
@@ -61,6 +61,9 @@ public class ToxinEffect : DoTEffect
     {
         base.OnApply();
         if (!isContinuation) DealTick(1f);
+        // his Passive's max level: at the stack cap the insect is Confused (PoisonShroom.TryConfuse, once every 8 s)
+        if (Stacks >= maxStacks && TargetStanding && source != null && source is PoisonShroom shroom && target is Insect insect)
+            shroom.TryConfuse(insect);
     }
 
     // Contagion: its stacks jump on when the insect dies (his passive)
