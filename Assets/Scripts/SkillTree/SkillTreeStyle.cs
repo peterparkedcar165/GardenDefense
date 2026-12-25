@@ -85,8 +85,8 @@ public class SkillTreeStyle : ScriptableObject
         "until then the wheel was read as 120 a notch while the Input System gives 1, so his 100, 200, 800 and 5000 moved 120 times less")]
     public float soilScrollPerNotch = 320f;
     [Tooltip("how far one wheel notch scrolls the plant row sideways, canvas units; it scrolls round and round when the row loops (a card's slot is 184; " +
-        "Tommy, 2026-12-24: the wheel scrolls it again; 920, a row of 5, proposal: his 5000 was for the straight row and would spin a loop nearly twice a notch)")]
-    public float rowScrollPerNotch = 920f;
+        "Tommy, 2026-12-24: 320, the same as the ground; 920 before, a row of 5)")]
+    public float rowScrollPerNotch = 320f;
 
     public static Color Hex(string hex) => ColorUtility.TryParseHtmlString(hex, out Color c) ? c : Color.magenta;
 }

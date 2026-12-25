@@ -21,4 +21,4 @@ MonoBehaviour:
   namePlateTrim: {fileID: 21300000, guid: 86adf69740fd4a24b42ff939251ca3ce, type: 3}
   namePlateShade: 0.4
   soilScrollPerNotch: 320
-  rowScrollPerNotch: 920
+  rowScrollPerNotch: 320
