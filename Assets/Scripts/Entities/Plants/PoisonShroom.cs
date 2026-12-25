@@ -15,7 +15,7 @@ public class PoisonShroom : Shooter
     public float NeurotoxinTickDamage => attackDamage / NeurotoxinDivisor;
 
     // his passive (Tommy, 2026-12-25: "Neurotoxin deals an extra ... Magic Damage every tick"; the numbers are Claude's,
-    // proposal): what every tick deals on top
+    // proposal): what every tick deals on top. its other half, his psychic sense, is at NeedsLineOfSight
     public float NeurotoxinExtraDamage => ((PSData?.baseNeurotoxinExtraDamage ?? 3f) + (PSData?.path2NeurotoxinExtraDamagePerLevel ?? 2f) * effectivePath2Level) * (1f + passiveDamage);
 
     // CONTAGION, his Passive's max level (Tommy, 2026-12-25: "maxlevelbonus passive: the current contagion mechanic"; it was the
@@ -148,8 +148,16 @@ public class PoisonShroom : Shooter
     // Damage and fires on hit effects (Floral Glow and Ablaze, Entity.HandleOnHitEffects). if it doesn't miss, OnMindHit
     private static readonly DamageTag[] MindTags = { DamageTag.Attack, DamageTag.SingleTarget };
 
-    // his mind goes round obstacles (Tommy); he stays a Shooter for his targeting and his tag in Discoveries
+    // PSYCHIC SENSE, the other half of his passive (Tommy, 2026-12-25: "detects the presence of foes through his psychic powers,
+    // allowing him to attack past obstacles", "this makes it so that he can target anybody within his attack range"): he needs
+    // no line of sight, and the dark takes nothing off his range ("make it so that he also doesnt get the reduced attack range
+    // in darkness", which his texts leave out on purpose: "not going to mention it"), so the circle that shows the halved range
+    // is off too. Mind Control reaches as far (InMindsReach). only an insect under the ground is out of reach, no hit of his
+    // gets down there. he stays a Shooter for his targeting and his tag in Discoveries
     public override bool NeedsLineOfSight => false;
+    public override bool ShowDarkCircle => false;
+    public override bool IsValidNightTarget(Insect insect, float distance) =>
+        !cannotTargetInsects && (!insect.isBurrowed || DetectsBurrowed);
 
     // no Twin Pod any more: it only works for projectile attacks (Tommy, 2026-12-25)
     public override bool FiresTwinShots => false;
@@ -457,7 +465,7 @@ public class PoisonShroom : Shooter
 
     public override string GetName() => TitleName("purple");
     public override string GetPath1Name() => "Neurotoxin";
-    public override string GetPath2Name() => "Contagion";
+    public override string GetPath2Name() => "Psychic Sense";
     public override string GetPath3Name() => "Mind Control";
 
     public override string GetDescription() =>
@@ -485,15 +493,18 @@ public class PoisonShroom : Shooter
                ShiftHint(details);
     }
 
+    private string SenseLine() =>
+        $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\n";
+
     public override string GetPassiveDescription() =>
-        $"<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinExtraDamage:0.#}</b></color> {PlantData.DamageTypeLabel(damageType)} every tick.";
+        $"{SenseLine()}<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinExtraDamage:0.#}</b></color> {PlantData.DamageTypeLabel(damageType)} every tick.";
 
     public override string GetPath2Description(bool details = false)
     {
         float extraBase = PSData?.baseNeurotoxinExtraDamage ?? 3f;
         float extrapl   = PSData?.path2NeurotoxinExtraDamagePerLevel ?? 2f;
         string desc = details
-            ? $"<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>[({extraBase:0.#}) + ({extrapl:0.#}/Lvl.)]</b></color> {PlantData.DamageTypeLabel(damageType)} every tick."
+            ? $"{SenseLine()}<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>[({extraBase:0.#}) + ({extrapl:0.#}/Lvl.)]</b></color> {PlantData.DamageTypeLabel(damageType)} every tick."
             : GetPassiveDescription();
         string maxBonus = $"<color=purple><b>Contagion</b></color>: when an insect with <color=purple><b>Neurotoxin</b></color> dies, <color=purple><b>Neurotoxin</b></color> spreads to the <color=green><b>{ContagionTargets}</b></color> nearest insects within <color=green><b>{ContagionRange:0.##}</b></color> tiles.";
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
