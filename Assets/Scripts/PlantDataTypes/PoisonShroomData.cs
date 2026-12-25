@@ -3,6 +3,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "PoisonShroomData", menuName = "Scriptable Objects/PlantData/PoisonShroom")]
 public class PoisonShroomData : PlantData
 {
+    [Tooltip("seconds between him unleashing his attack, with its sound (attackSound), and it hitting the target (Tommy, 2026-12-25: 0.4)")]
+    public float attackHitDelay = 0.4f;
     [Tooltip("seconds Toxin lasts, started again by every new stack (Claude's number, proposal, 2026-12-25; Toxic Spore lasted 3)")]
     public float baseToxinDuration = 6f;
     [Tooltip("most Toxin stacks one insect carries from one Poison Shroom (Tommy, 2026-12-25: 5)")]

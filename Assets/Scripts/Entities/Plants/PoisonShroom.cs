@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using System.Collections.Generic;
 
 public class PoisonShroom : Shooter
@@ -161,9 +162,10 @@ public class PoisonShroom : Shooter
     }
 
     // NEUROTOXIN, his attack (Tommy, 2026-12-25, GD - Poison Shroom Neurotoxin Prompt: "poisons the mind of the target",
-    // "similar to Confusion in pokemon, the psychic move. its a non-projectile"): the hit lands on the insect at once, with
-    // nothing flying to it and nothing in the way of it (he needs no line of sight), a 0 damage attack that is there for its
-    // on hit effects (Floral Glow and Ablaze fire on it, Entity.HandleOnHitEffects). if it doesn't miss, OnMindHit
+    // "similar to Confusion in pokemon, the psychic move. its a non-projectile"): the hit lands on the insect HitDelay after
+    // he unleashes it, with nothing flying to it and nothing in the way of it (he needs no line of sight), a 0 damage attack
+    // that is there for its on hit effects (Floral Glow and Ablaze fire on it, Entity.HandleOnHitEffects). if it doesn't
+    // miss, OnMindHit
     private static readonly DamageTag[] MindTags = { DamageTag.Attack, DamageTag.SingleTarget };
 
     // his mind goes round obstacles (Tommy); he stays a Shooter for his targeting and his tag in Discoveries
@@ -178,6 +180,25 @@ public class PoisonShroom : Shooter
         Insect insect = picked != null ? picked.GetComponent<Insect>() : null;
         if (insect == null || !insect.IsAlive) return;
         FlashEyes();
+        StartCoroutine(HitAfterDelay(insect));
+    }
+
+    // Tommy, 2026-12-25: "the attack will have a 0.4 delay before it can hit the target". his sound (data.attackSound,
+    // psychic_soft, Tommy's) plays as he unleashes it, a swell that is loudest as the hit lands
+    private float HitDelay => Mathf.Max(0f, PSData?.attackHitDelay ?? 0.4f);
+
+    // once unleashed it lands on its insect wherever that one went meanwhile, his being stunned doesn't stop it either. if
+    // that insect died, turned friendly, burrowed or was picked up since, it lands on whoever his targeting picks now
+    private IEnumerator HitAfterDelay(Insect insect)
+    {
+        if (HitDelay > 0f) yield return WaitUnfrozen(HitDelay);
+        if (!IsAlive) yield break;
+        if (insect == null || !insect.IsAlive || insect.team == Team.Friendly || insect.isBurrowed || insect.carriedBy != null)
+        {
+            GameObject again = FindTarget();
+            insect = again != null ? again.GetComponent<Insect>() : null;
+        }
+        if (insect == null || !insect.IsAlive) yield break;
         insect.Damage(0f, damageType, elementalType, this, true, MindTags);
     }
 
@@ -248,15 +269,17 @@ public class PoisonShroom : Shooter
 
         foreach (Insect insect in Insect.allInsects)
         {
-            if (insect == null || !insect.IsAlive) continue;
+            if (insect == null || !insect.IsAlive || insect.carriedBy != null) continue;
             float distance = insect.SeenDistance(Vector3.Distance(transform.position, insect.transform.position));
             if (!IsWithinAttackRange(insect, distance) || !IsValidNightTarget(insect, distance) || !InSight(insect)) continue;
 
+            // what will be left of its Toxin as a hit unleashed now lands; one that runs out before then can't be saved
             ToxinEffect own = FindOwnToxin(insect);
-            if (own == null || own.Stacks < cap) building.Add(insect);
-            if (own == null) continue;
-            if (own.duration <= margin && own.duration < expiringTime) { expiringTime = own.duration; expiring = insect; }
-            if (own.Stacks >= cap && own.duration < leastTime) { leastTime = own.duration; leastTimeInsect = insect; }
+            float left = own != null ? own.duration - HitDelay : 0f;
+            if (left <= 0f || own.Stacks < cap) building.Add(insect);
+            if (left <= 0f) continue;
+            if (left <= margin && left < expiringTime) { expiringTime = left; expiring = insect; }
+            if (own.Stacks >= cap && left < leastTime) { leastTime = left; leastTimeInsect = insect; }
         }
 
         if (expiring != null) return expiring.gameObject;
@@ -364,6 +387,9 @@ public class PoisonShroom : Shooter
         SkillTargetingManager.instance.BeginTargeting(PickRadius, OnTargetConfirmed, transform.position, attackRange);
 
     private bool AimingSkill => SkillTargetingManager.instance != null && SkillTargetingManager.instance.IsTargetingFor(this);
+
+    // while he aims it shows even if another plant was selected meanwhile
+    protected override bool ShowsTargetHighlight => base.ShowsTargetHighlight || AimingSkill;
 
     protected override Insect GetHighlightInsect() =>
         AimingSkill ? PickAt(SkillTargetingManager.instance.CurrentAim) : base.GetHighlightInsect();

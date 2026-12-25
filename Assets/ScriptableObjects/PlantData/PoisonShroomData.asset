@@ -90,11 +90,17 @@ MonoBehaviour:
   baseSkillDamage: 0
   autoCastMinScore: 1
   attackSound:
-    clips: []
+    clips:
+    - clip: {fileID: 8300000, guid: 1cef83887c204be7a95428bcb86955dd, type: 3}
+      volume: 0.2
+      minPitch: 0.95
+      maxPitch: 1.05
+      alwaysPlay: 0
   impactSound:
     clips: []
   skillSound:
     clips: []
+  attackHitDelay: 0.4
   baseToxinDuration: 6
   maxToxinStacks: 5
   path1AttackDamagePerLevel: 2

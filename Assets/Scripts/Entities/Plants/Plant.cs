@@ -1049,8 +1049,10 @@ public abstract class Plant : Entity, IAttackable
     protected virtual float GetTargetRangeIndicatorRadius(Insect target) => -1f;
 
     // the insect outlined while this plant is selected, the one it would attack now, and the outline's colour: red, the
-    // Poison Shroom's purple (Tommy, 2026-12-25). both are asked every frame, so a plant that aims its skill at one insect
-    // can outline that one instead while it aims (his Mind Control)
+    // Poison Shroom's purple (Tommy, 2026-12-25). all asked every frame, so a plant that aims its skill at one insect can
+    // outline that one instead for as long as it aims (his Mind Control)
+    protected virtual bool ShowsTargetHighlight => _isSelected;
+
     protected virtual Insect GetHighlightInsect()
     {
         GameObject target = GetHighlightTarget();
@@ -1060,7 +1062,6 @@ public abstract class Plant : Entity, IAttackable
     protected virtual Color GetTargetHighlightColor(Insect target) => Color.red;
 
     private Insect _highlightedTarget;
-    private Color _targetHighlightColor;
     private Transform _targetRangeIndicator;
 
     private void UpdateTargetHighlight()
@@ -1068,25 +1069,16 @@ public abstract class Plant : Entity, IAttackable
         if (!UsesTargeting) return;
 
         Insect desired = null;
-        if (_isSelected)
+        if (ShowsTargetHighlight)
         {
             Insect candidate = GetHighlightInsect();
             if (candidate != null && candidate.IsAlive) desired = candidate;
         }
-        Color color = desired != null ? GetTargetHighlightColor(desired) : _targetHighlightColor;
 
-        if (_highlightedTarget == desired)
-        {
-            // the same insect, in another colour
-            if (desired != null && color != _targetHighlightColor) desired.SetHighlight(color);
-            _targetHighlightColor = color;
-        }
-        else
+        if (_highlightedTarget != desired)
         {
             if (_highlightedTarget != null) _highlightedTarget.ClearHighlight();
-            if (desired != null) desired.SetHighlight(color);
             _highlightedTarget = desired;
-            _targetHighlightColor = color;
 
             if (_targetRangeIndicator != null)
             {
@@ -1106,6 +1098,9 @@ public abstract class Plant : Entity, IAttackable
                 _targetRangeIndicator.gameObject.SetActive(true);
             }
         }
+        // every frame, not only as the target changes: its colour can change, and another plant's outline on the same insect
+        // can end (one whose skill was aimed over it)
+        if (desired != null) desired.SetHighlight(GetTargetHighlightColor(desired));
 
         // keeps the indicator's size current even while the same target stays highlighted - e.g.
         // a Passive level bought mid-selection changes LeafRanger's bounce radius immediately
