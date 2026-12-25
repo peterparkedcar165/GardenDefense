@@ -1305,15 +1305,15 @@
    "role": "DPS",
    "deprecated": false,
    "nameTemplate": "{TitleName(\"purple\")}",
-   "overview": "The {GetName()} fires toxic spores that poison the target over time.",
+   "overview": "The {GetName()} poisons the minds of insects from afar.",
    "blockGetters": [],
    "sections": [
     {
      "key": "attack",
      "title": "Attack",
      "method": "GetPath1Description",
-     "overview": "Fires a spore at its target that inflicts a stack of <color=purple><b>Toxin</b></color>, up to <color=green><b>{MaxToxinStacks}</b></color> stacks. <color=purple><b>Toxin</b></color> deals <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} per stack every second for <color=green><b>{ToxinDuration:F1}</b></color> seconds; every new stack refreshes the duration.",
-     "details": "Fires a spore at its target that inflicts a stack of <color=purple><b>Toxin</b></color>, up to <color=green><b>{MaxToxinStacks}</b></color> stacks. <color=purple><b>Toxin</b></color> deals <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} per stack every second for <color=green><b>{ToxinDuration:F1}</b></color> seconds; every new stack refreshes the duration.",
+     "overview": "<color=purple><b>Neurotoxin</b></color>: poisons the mind of his target, inflicting a stack of <color=purple><b>Toxin</b></color>, up to <color=green><b>{MaxToxinStacks}</b></color> stacks. <color=purple><b>Toxin</b></color> deals <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} per stack every second for <color=green><b>{ToxinDuration:F1}</b></color> seconds. His attacks ignore obstacles.",
+     "details": "<color=purple><b>Neurotoxin</b></color>: poisons the mind of his target, inflicting a stack of <color=purple><b>Toxin</b></color>, up to <color=green><b>{MaxToxinStacks}</b></color> stacks. <color=purple><b>Toxin</b></color> deals <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} per stack every second for <color=green><b>{ToxinDuration:F1}</b></color> seconds. His attacks ignore obstacles.",
      "upgrades": [
       "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]",
       "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]",
@@ -1334,7 +1334,7 @@
       "Increase <color=purple><b>Toxin</b></color>'s current health damage by <color=green><b>{pctpl * 100f:F1}%</b></color> per stack per level. [<color=green><b>+{pctpl * effectivePath2Level * 100f:F1}%</b></color>]",
       "Increase <color=purple><b>Contagion</b></color>'s range by <color=green><b>{rangepl:F2}</b></color> tiles per level. [<color=green><b>+{rangepl * effectivePath2Level:F2}</b></color>]"
      ],
-     "maxBonus": "The {GetName()} is able to deal <color=green><b>Critical Damage</b></color> with <color=#9400D3><b>Damage Over Time</b></color> effects. Increase <color=green><b>DoT Critical Chance</b></color> by <color=green><b>{Path2DotCritChance * 100f:F0}%</b></color>.",
+     "maxBonus": "Insects poisoned to <color=green><b>{MaxToxinStacks}</b></color> stacks of <color=purple><b>Toxin</b></color> are <color=#B07CFF><b>Confused</b></color> for <color=green><b>{ConfusionDuration:0.#}</b></color> seconds, walking back along their path. Once per insect every <color=green><b>{ConfusionCooldown:0.#}</b></color> seconds. Bosses are instead slowed by <color=green><b>{ConfusionBossSlow * 100f:F0}%</b></color>.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetPassiveDescription"
@@ -1343,13 +1343,13 @@
      "key": "skill",
      "title": "Skill",
      "method": "GetPath3Description",
-     "overview": "Hurls a toxic blob towards a targeted area, creating a poison field with a <color=green><b>{activeRadius:F1}</b></color> radius that lasts <color=green><b>{skillDuration:F0}</b></color> seconds. Insects inside take <color={PlantData.ElementalColor(elementalType)}><b>{PoisonBaseDPS:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} per second, and all debuffs on them are frozen in time.",
-     "details": "Hurls a toxic blob towards a targeted area, creating a poison field with a <color=green><b>[({data.baseSkillRadius:F1}) + ({radiuspl:F1}/Lvl.)]</b></color> radius that lasts <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds. Insects inside take <color={PlantData.ElementalColor(elementalType)}><b>{PoisonBaseDPS:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * 100f:F0}% Magic Power</b></color>] {PlantData.DamageTypeLabel(damageType)} per second, and all debuffs on them are frozen in time.",
+     "overview": "<color=#B07CFF><b>Mind Control</b></color>: takes over the mind of an insect in range, turning it into an ally for good. It walks back along its path and attacks other insects. Bosses resist. Up to <color=green><b>{MaxControlled}</b></color> at once.",
+     "details": null,
      "upgrades": [
-      "Increase field duration by <color=green><b>{durpl:F0}</b></color> second per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]",
-      "Increase field radius by <color=green><b>{radiuspl:F1}</b></color> per level. [<color=green><b>+{radiuspl * effectivePath3Level:F1}</b></color>]"
+      "Increase the controlled insect's <color=green><b>Attack Damage</b></color> by <color=green><b>{adpl * 100f:F0}%</b></color> per level. [<color=green><b>+{adpl * effectivePath3Level * 100f:F0}%</b></color>]",
+      "Increase the controlled insect's <color=red><b>Max Health</b></color> by <color=green><b>{hppl * 100f:F0}%</b></color> per level. [<color=green><b>+{hppl * effectivePath3Level * 100f:F0}%</b></color>]"
      ],
-     "maxBonus": "Each tick of damage from the field inflicts a stack of <color=purple><b>Toxin</b></color>.",
+     "maxBonus": "The controlled insect's attacks inflict <color=purple><b>Toxin</b></color>.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetSkillDesription"
