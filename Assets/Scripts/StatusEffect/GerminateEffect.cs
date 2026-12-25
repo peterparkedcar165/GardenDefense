@@ -74,12 +74,13 @@ public class GerminateEffect : StatusEffect
     // the bloom (Tommy, 2026-12-25): his two green flowers (Sprites/Effects/GerminateFlowers on the GerminateParticle material,
     // one of the two at random for each) burst from the middle, each at its own size (50 to 100% of their 32 px), turn and
     // speed (50 to 100% of the top speed), slowing evenly to a stop, so they come to rest from halfway out to the circle's edge.
-    // the top speed is half what it was, so the burst takes twice as long (0.54 s) for the fastest still to reach the edge; the
-    // damage rides them out (GerminateBloom). their opacity starts at 0.5 and falls to 0 from halfway through the burst (Claude's
-    // pick), and once the burst is over they shrink to nothing over 0.33 s. 40 flowers
-    public const float BloomBurstSeconds = 0.54f;
+    // the top speed is a quarter of the first one (Tommy, 2026-12-25: halved, then "still too fast", halved again), so the burst
+    // takes four times as long (1.08 s) for the fastest still to reach the edge; the damage rides them out (GerminateBloom).
+    // their opacity starts at 0.5 and falls to 0 from halfway through the burst (Claude's pick), and once the burst is over they
+    // shrink to nothing over 0.33 s. 80 flowers (Tommy: "add more particles"; it was 40, how many more is Claude's pick)
+    public const float BloomBurstSeconds = 1.08f;
     private const float BloomShrinkSeconds = 0.33f, BloomFadeFrom = 0.5f, BloomFlowerSize = 0.5f, BloomOpacity = 0.5f;
-    private const int BloomFlowers = 40;
+    private const int BloomFlowers = 80;
 
     private static void ShapeBloom(ParticleSystem ps, float radius)
     {
