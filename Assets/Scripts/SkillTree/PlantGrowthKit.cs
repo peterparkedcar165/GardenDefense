@@ -120,10 +120,36 @@ public static class PlantGrowthText
 }
 
 // the little pictures the Plant Growth screen draws itself, made once (Tommy, 2026-12-24, GD - Plant Growth Roots Prompt): the plank
-// arrows (the mockup's 4 by 7), the points dot with its ring, and the open node's breathing glow
+// arrows (the mockup's 4 by 7), the close button's X, the points dot with its ring, and the open node's breathing glow
 public static class PlantGrowthArt
 {
-    private static Sprite arrowLeft, arrowRight, pointsDot, glow;
+    private static Sprite arrowLeft, arrowRight, crossFill, crossEdge, pointsDot, glow;
+
+    // the close button's X (Tommy, 2026-12-24: "a big X instead of Back"), 13 by 13: two strokes 3 px thick across 11 px (the fill),
+    // and the same grown by a pixel all round (the edge, drawn under the fill)
+    public static Sprite Cross(bool edge)
+    {
+        if (edge ? crossEdge != null : crossFill != null) return edge ? crossEdge : crossFill;
+        const int n = 13;
+        bool Stroke(int x, int y) => x >= 1 && x <= 11 && y >= 1 && y <= 11 && (Mathf.Abs(x - y) <= 1 || Mathf.Abs(x + y - 12) <= 1);
+        string[] rows = new string[n];
+        for (int y = 0; y < n; y++)
+        {
+            char[] line = new char[n];
+            for (int x = 0; x < n; x++)
+            {
+                bool on = Stroke(x, y);
+                if (edge)
+                    for (int dy = -1; dy <= 1 && !on; dy++)
+                        for (int dx = -1; dx <= 1 && !on; dx++) on = Stroke(x + dx, y + dy);
+                line[x] = on ? '#' : '.';
+            }
+            rows[y] = new string(line);
+        }
+        Sprite made = FromRows(rows, edge ? "CrossEdge" : "CrossFill");
+        if (edge) crossEdge = made; else crossFill = made;
+        return made;
+    }
 
     public static Sprite Arrow(bool right)
     {

@@ -4,22 +4,23 @@ using UnityEngine.UI;
 using UnityEngine.EventSystems;
 using TMPro;
 
-// one plant in the Plant Growth row (Tommy, 2026-12-24, GD - Plant Growth Roots Prompt): the game's plant card (PlantCardLook, as in
-// the loadout and Discoveries) at 2 canvas units an art pixel, 184 by 234: the wood in the element's panel colour, the trim untinted,
-// the plant's still icon in the window (its idle playing while picked, Tommy, 2026-12-24) and its level in the cost slot. resting it is 80% big and half see through; hovered it springs
-// to full size and full colour in 0.2 s, overshooting a little (the mockup's cubic-bezier(.34,1.56,.64,1)), on unscaled time; picked it
-// stays so with a 3 unit gold outline round the card's shape. the points dot at its top right shows the plant's unspent Growth Points
+// one plant in the Plant Growth row (Tommy, 2026-12-24, GD - Plant Growth Roots Prompt): the square portrait (PortraitFrameLook, as on
+// the plant info panel and the loadout tooltip; Tommy, 2026-12-24: "the square one", no level) at 2 canvas units an art pixel, 160 by
+// 160: the backdrop in the element's backdrop colour, the plant's still icon in the 128 opening (its idle playing while picked), the band
+// in the element's colour with its gold brackets. each card takes a slot 184 wide in the row. resting it is 80% big and half see
+// through; hovered it springs to full size and full colour in 0.2 s, overshooting a little (the mockup's cubic-bezier(.34,1.56,.64,1)),
+// on unscaled time; picked it stays so with a 3 unit gold outline round the frame. the points dot at its top right shows the plant's unspent Growth Points
 // (hidden at 0), the NEW badge at its top left a plant this screen hasn't shown before, and a +N tag over the dot the points it earned
 // since (proposal)
 public class PlantGrowthCard : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler
 {
-    public const float Scale = 2f;
-    public static readonly Vector2 Size = new Vector2(PlantCardLook.ArtWidth * Scale, PlantCardLook.ArtHeight * Scale);
+    public const float Scale = PortraitFrameLook.Px;
+    public static readonly Vector2 Size = new Vector2(PortraitFrameLook.Size, PortraitFrameLook.Size);
+    // the room one card takes in the row: the frame and 12 each side (a resting card, 128 across, has 28 each side)
+    public const float Slot = PortraitFrameLook.Size + 24f;
     private const float RestScale = 0.8f, RestAlpha = 0.5f, SpringTime = 0.2f, FadeTime = 0.15f;
     private const float Outline = 3f;
     private static readonly Color Gold = new Color32(0xFF, 0xE3, 0x8A, 0xFF);
-    private static readonly Color LevelText = new Color32(0xFF, 0xF1, 0xD6, 0xFF);
-    private static readonly Color LevelShadow = new Color32(0x1A, 0x12, 0x08, 0xFF);
     private static readonly Color DotText = new Color32(0x1E, 0x4A, 0x14, 0xFF);
     private const float DotSize = 48f;
     private static readonly Vector2 DotCentre = new Vector2(-10f, -8f);
@@ -31,7 +32,6 @@ public class PlantGrowthCard : MonoBehaviour, IPointerEnterHandler, IPointerExit
     private CanvasGroup group;
     private GameObject outline;
     private Image icon;
-    private TextMeshProUGUI level;
     private Image dot;
     private TextMeshProUGUI dotText;
     private RectTransform gainTag;
@@ -68,33 +68,29 @@ public class PlantGrowthCard : MonoBehaviour, IPointerEnterHandler, IPointerExit
         group = body.gameObject.AddComponent<CanvasGroup>();
         group.blocksRaycasts = false;
 
-        // the gold outline: the card's base four times, 3 units off to each side, behind the wood
+        // the gold outline: the frame's band four times, 3 units off to each side, behind the portrait
         outline = PlantGrowthText.NewRect("Outline", body).gameObject;
         PlantGrowthText.Stretch((RectTransform)outline.transform);
         Vector2[] offsets = { new Vector2(Outline, 0f), new Vector2(-Outline, 0f), new Vector2(0f, Outline), new Vector2(0f, -Outline) };
         foreach (Vector2 o in offsets)
         {
-            Image copy = PlantGrowthText.NewImage("Edge", outline.transform, look.plantCardBase, Gold);
+            Image copy = PlantGrowthText.NewImage("Edge", outline.transform, look.portraitFrameBand, Gold);
             PlantGrowthText.Stretch(copy.rectTransform);
             copy.rectTransform.anchoredPosition = o;
         }
         outline.SetActive(false);
 
-        Image wood = PlantGrowthText.NewImage("Wood", body, null, PlantCardLook.Wood(Data));
-        Image trim = PlantGrowthText.NewImage("Trim", body, null, Color.white);
-        PlantCardLook.SetSprites(wood, trim);
-        PlantCardLook.Fill(wood.rectTransform);
-        PlantCardLook.Fill(trim.rectTransform);
-
-        icon = PlantGrowthText.NewImage("Plant", body, Data.icon, Color.white);
+        // the backdrop in the opening, the plant on it standing on its bottom edge, the frame over them
+        Rect opening = PortraitFrameLook.Opening;
+        Image backdrop = PlantGrowthText.NewImage("Backdrop", body, null, PlantData.ElementBackdropColor(Data.elementalType));
+        PortraitFrameLook.MakeBackdrop(backdrop);
+        PortraitFrameLook.TopLeft(backdrop.rectTransform, opening.x, opening.y, opening.width, opening.height);
+        icon = PlantGrowthText.NewImage("Plant", backdrop.transform, Data.icon, Color.white);
         icon.preserveAspect = true;
-        PlantCardLook.InWindow(icon.rectTransform);
-
-        // the level in the cost slot (art px 16 to 76 across, 89 to 103 down), its capitals centred there
-        level = PlantGrowthText.New("Level", body, "", PlantCardLook.CostFontSizeAt(Scale), LevelText);
-        level.rectTransform.anchorMin = level.rectTransform.anchorMax = new Vector2(0.5f, 1f);
-        PlantGrowthText.CentreCaps(level, new Vector2(0f, -96f * Scale), 60f * Scale);
-        level.gameObject.AddComponent<PixelTextEffect>().Color = LevelShadow;
+        PlantGrowthText.Stretch(icon.rectTransform);
+        Image frame = PlantGrowthText.NewImage("Frame", body, null, PlantData.ElementColor(Data.elementalType));
+        PortraitFrameLook.MakeFrame(frame);
+        PlantGrowthText.Stretch(frame.rectTransform);
 
         // the points dot, its middle 10 in from the card's right edge and 8 under its top. bigger than the mockup's (Tommy,
         // 2026-12-24: "make it bigger"): 48 across with its ring, the number at size 30
@@ -125,10 +121,9 @@ public class PlantGrowthCard : MonoBehaviour, IPointerEnterHandler, IPointerExit
         Apply(true);
     }
 
-    // the level and the points as they are now
-    public void Refresh(int plantLevel, int points)
+    // the points as they are now
+    public void Refresh(int points)
     {
-        if (level != null) level.text = "Lv " + plantLevel;
         if (dot != null) dot.gameObject.SetActive(points > 0);
         if (dotText != null) dotText.text = points.ToString();
     }

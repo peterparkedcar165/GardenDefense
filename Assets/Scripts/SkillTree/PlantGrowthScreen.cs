@@ -8,17 +8,22 @@ using TMPro;
 // the Plant Growth screen's new look (Tommy, 2026-12-24, GD - Plant Growth Roots Prompt; the mockup is the reference for every look and
 // number). the rules stay SkillTreeSession's and SkillTreeManager's, only where things sit changed. built in code over the SkillTree
 // scene's canvas by SkillTreeUI, which keeps the tooltip, Confirm, Reset, Undo, leaving and Escape.
-// at the top a wooden bar holds every plant on a card in one row (scrolled sideways, in unlock order, no sort or filter: Tommy took them out, 2026-12-24); the picked plant stands
+// at the top a wooden bar holds every plant's square portrait in a row 5 wide, the picked one in the middle (unlock order, no sort or
+// filter, the big X at the top right: Tommy, 2026-12-24); the picked plant stands
 // on the ground in the middle in a side view, and its tree's steps go down through the layers of the ground, one step a layer, joined
 // by roots (PlantGrowthRoots): the deeper the root, the higher the level, down to bedrock. the ground (Resources/PlantGrowth/Soil and
-// its swaying grass, Grass) is baked from the mockup's own drawing, pixel for pixel (Tools/PlantGrowthSoil). the plant's card of
+// its swaying grass, Grass) is baked from the mockup's own drawing, its tiles at 128 a tile (Tools/PlantGrowthSoil). the plant's card of
 // facts sits at the top right over the ground and the Growth Points dock at the bottom right. the world is drawn at 4 canvas units an
 // art pixel and the rest at 2, every number in canvas units at 1920 by 1080
 public class PlantGrowthScreen : MonoBehaviour
 {
     // the top bar
     private const float BarHeight = 306f, BarMargin = 44f, BarGap = 16f, BarShadow = 6f;
-    private const float RowTop = 26f, RowHeight = 254f, RowPadTop = 14f, RowPadBottom = 6f, RowPadSide = 10f, RowFade = 40f;
+    // the row shows 5 cards (Tommy, 2026-12-24), centred on the bar, the picked one in the middle; 2 empty slots at each end let the
+    // first and last plants reach the middle too. its edges fade over 28, a resting card's empty room in its slot (proposal)
+    private const float RowTop = 26f, RowHeight = 254f, RowPadTop = 14f, RowPadBottom = 6f, RowFade = 28f;
+    private const int RowShown = 5;
+    private const float RowPadSide = 2f * PlantGrowthCard.Slot;
     // the world: the mockup's ground (480 by 604 art px: sky 80, ten layers of 48, a base of 44) at 4 units an art pixel.
     // its tiles are drawn at 128 units a tile in the baked pngs, 2 a pixel like the plant (Tommy, 2026-12-24), the rest at 4 a pixel
     private const float WorldPx = 4f;
@@ -252,32 +257,32 @@ public class PlantGrowthScreen : MonoBehaviour
         if (s.woodPanelTrim != null) PlantGrowthText.Stretch(PlantGrowthText.NewKit("Trim", bar.rectTransform, s.woodPanelTrim, Color.white, Image.Type.Tiled).rectTransform);
         RectTransform b = bar.rectTransform;
 
-        // from the left: Back (Main Menu after a level), then the left arrow
-        SmallPlank back = SmallPlank.Create(b, afterLevel > 0 ? "Main Menu" : "Back", g.danger, () => ui.OnBack());
-        SmallPlank left = SmallPlank.CreateIcon(b, PlantGrowthArt.Arrow(false), g.speed, () => Step(-1));
-        float x = BarMargin;
-        x = PlaceLeft(back, x) + BarGap;
-        x = PlaceLeft(left, x) + BarGap;
-        float rowLeft = x;
-
-        // from the right: Next Level or Restart after a level (proposal), then the right arrow
-        float xr = BarMargin;
+        // from the right: the big X that leaves (Tommy, 2026-12-24: Back moved to the top right as a big X; Main Menu after a level),
+        // then Next Level or Restart after a level (proposal)
+        BigXButton close = BigXButton.Create(b, g.danger, () => ui.OnBack());
+        RectTransform cr = close.Rect;
+        cr.anchorMin = cr.anchorMax = new Vector2(1f, 1f);
+        cr.pivot = new Vector2(1f, 0.5f);
+        cr.anchoredPosition = new Vector2(-BarMargin, -BarHeight * 0.5f);
+        float xr = BarMargin + cr.sizeDelta.x + BarGap;
         if (afterLevel > 0)
         {
             int next = afterLevel + 1;
-            if (lost) xr = PlaceRight(SmallPlank.Create(b, "Restart", g.start, () => ui.StartLevel(afterLevel)), xr) + BarGap;
-            else if (GameManager.HasLevel(next)) xr = PlaceRight(SmallPlank.Create(b, "Next Level", g.start, () => ui.StartLevel(next)), xr) + BarGap;
+            if (lost) PlaceRight(SmallPlank.Create(b, "Restart", g.start, () => ui.StartLevel(afterLevel)), xr);
+            else if (GameManager.HasLevel(next)) PlaceRight(SmallPlank.Create(b, "Next Level", g.start, () => ui.StartLevel(next)), xr);
         }
-        SmallPlank right = SmallPlank.CreateIcon(b, PlantGrowthArt.Arrow(true), g.speed, () => Step(1));
-        xr = PlaceRight(right, xr) + BarGap;
 
-        // the plant row between them: scrolled sideways, its edges fading out over 40
+        // the plant row in the bar's middle, 5 cards wide, the arrows right beside it (proposal): scrolled sideways, its edges fading
+        float rowWidth = RowShown * PlantGrowthCard.Slot;
         rowView = PlantGrowthText.NewRect("Row", b);
-        rowView.anchorMin = new Vector2(0f, 1f);
-        rowView.anchorMax = new Vector2(1f, 1f);
+        rowView.anchorMin = rowView.anchorMax = new Vector2(0.5f, 1f);
         rowView.pivot = new Vector2(0.5f, 1f);
-        rowView.offsetMin = new Vector2(rowLeft, -(RowTop + RowHeight));
-        rowView.offsetMax = new Vector2(-xr, -RowTop);
+        rowView.anchoredPosition = new Vector2(0f, -RowTop);
+        rowView.sizeDelta = new Vector2(rowWidth, RowHeight);
+        SmallPlank left = SmallPlank.CreateIcon(b, PlantGrowthArt.Arrow(false), g.speed, () => Step(-1));
+        SmallPlank right = SmallPlank.CreateIcon(b, PlantGrowthArt.Arrow(true), g.speed, () => Step(1));
+        BesideRow(left, -(rowWidth * 0.5f + BarGap), 1f);
+        BesideRow(right, rowWidth * 0.5f + BarGap, 0f);
         RectMask2D mask = rowView.gameObject.AddComponent<RectMask2D>();
         mask.softness = new Vector2Int((int)RowFade, 0);
         Image catcher = rowView.gameObject.AddComponent<Image>();
@@ -286,7 +291,7 @@ public class PlantGrowthScreen : MonoBehaviour
         rowContent = PlantGrowthText.NewRect("Cards", rowView);
         rowContent.anchorMin = rowContent.anchorMax = new Vector2(0f, 0.5f);
         rowContent.pivot = new Vector2(0f, 0.5f);
-        rowContent.sizeDelta = new Vector2(2f * RowPadSide + plants.Count * PlantGrowthCard.Size.x, RowHeight);
+        rowContent.sizeDelta = new Vector2(2f * RowPadSide + plants.Count * PlantGrowthCard.Slot, RowHeight);
         ScrollRect scroll = rowView.gameObject.AddComponent<ScrollRect>();
         scroll.content = rowContent;
         scroll.viewport = rowView;
@@ -318,13 +323,13 @@ public class PlantGrowthScreen : MonoBehaviour
         r.offsetMax = new Vector2(0f, -down);
     }
 
-    private static float PlaceLeft(SmallPlank plank, float x)
+    // a plank x from the bar's middle, its edge there (pivot 1: its right edge, 0: its left), level with the row's middle
+    private static void BesideRow(SmallPlank plank, float x, float pivotX)
     {
         RectTransform r = plank.Rect;
-        r.anchorMin = r.anchorMax = new Vector2(0f, 1f);
-        r.pivot = new Vector2(0f, 0.5f);
+        r.anchorMin = r.anchorMax = new Vector2(0.5f, 1f);
+        r.pivot = new Vector2(pivotX, 0.5f);
         r.anchoredPosition = new Vector2(x, -BarHeight * 0.5f);
-        return x + r.sizeDelta.x;
     }
 
     private static float PlaceRight(SmallPlank plank, float x)
@@ -336,12 +341,12 @@ public class PlantGrowthScreen : MonoBehaviour
         return x + r.sizeDelta.x;
     }
 
-    // the cards left to right in unlock order; a row narrower than its view sits in the middle and doesn't scroll
+    // the cards left to right in unlock order, a slot each, after 2 empty slots so the first can sit in the middle
     private void LayoutRow()
     {
         if (rowContent == null) return;
         List<PlantData> order = plants;
-        float cardWidth = PlantGrowthCard.Size.x;
+        float cardWidth = PlantGrowthCard.Slot;
         float shift = (RowPadTop - RowPadBottom) * 0.5f;
         for (int i = 0; i < order.Count; i++)
         {
@@ -355,17 +360,7 @@ public class PlantGrowthScreen : MonoBehaviour
         float contentWidth = 2f * RowPadSide + order.Count * cardWidth;
         rowContent.sizeDelta = new Vector2(contentWidth, RowHeight);
         float viewWidth = rowView.rect.width;
-        ScrollRect scroll = rowView.GetComponent<ScrollRect>();
-        if (viewWidth > 0f && contentWidth <= viewWidth)
-        {
-            scroll.horizontal = false;
-            rowContent.anchoredPosition = new Vector2((viewWidth - contentWidth) * 0.5f, 0f);
-        }
-        else
-        {
-            scroll.horizontal = true;
-            rowContent.anchoredPosition = new Vector2(Mathf.Clamp(rowContent.anchoredPosition.x, -Mathf.Max(0f, contentWidth - viewWidth), 0f), 0f);
-        }
+        rowContent.anchoredPosition = new Vector2(Mathf.Clamp(rowContent.anchoredPosition.x, -Mathf.Max(0f, contentWidth - viewWidth), 0f), 0f);
         lastRowWidth = viewWidth;
         // the picked card over its neighbours
         PlantGrowthCard pickedCard = CardOf(picked);
@@ -375,10 +370,10 @@ public class PlantGrowthScreen : MonoBehaviour
     // the picked card's middle to the row's middle, gliding
     private void CentrePicked(bool glide)
     {
-        if (rowGlide == null || !rowView.GetComponent<ScrollRect>().horizontal) return;
+        if (rowGlide == null) return;
         int index = plants.IndexOf(picked);
         if (index < 0) return;
-        float centre = RowPadSide + (index + 0.5f) * PlantGrowthCard.Size.x;
+        float centre = RowPadSide + (index + 0.5f) * PlantGrowthCard.Slot;
         float offset = centre - rowView.rect.width * 0.5f;
         if (glide) rowGlide.GlideTo(offset); else rowGlide.JumpTo(offset);
     }
@@ -657,7 +652,7 @@ public class PlantGrowthScreen : MonoBehaviour
     {
         SaveData data = SaveManager.instance != null ? SaveManager.instance.saveData : null;
         foreach (PlantGrowthCard c in cards)
-            c.Refresh(data != null ? data.GetPlantLevel(c.Data.plantName) : 1, SkillTreeSession.DisplaySkillPoints(c.Data.plantName));
+            c.Refresh(SkillTreeSession.DisplaySkillPoints(c.Data.plantName));
         foreach (SkillNodeButton n in nodes) if (n != null) n.Refresh();
         if (picked != null)
         {
