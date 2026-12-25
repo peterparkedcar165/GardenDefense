@@ -1525,7 +1525,6 @@ public abstract class Entity : MonoBehaviour
     // when neither is actually [SerializeField]
     private SpriteRenderer[] _highlightOutlineRenderers;
     private bool _isHighlighted;
-    public bool IsHighlighted => _isHighlighted;
     private const int OutlineCount = 8;
     private const float OutlineWidth = 0.05f;
     // how far out the copies lie right now, in the sprite's own space
