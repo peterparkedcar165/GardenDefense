@@ -38,10 +38,21 @@ public class BombardierBeetle : Insect, IShooterInsect
 
     private void TickAttack()
     {
+        // a turned one (hypnotized, or under Mind Control) bombs the insects in its range, never the plants (Tommy,
+        // 2026-12-25; it used to go on bombing them). a bomb it was charging at a plant as it turned is dropped
+        bool friend = team == Team.Friendly;
+        if (friend && isCharging && lockedTarget is not Insect)
+        {
+            isCharging = false;
+            lockedTarget = null;
+            fireCooldownTimer = 0f;
+            attackMovementPaused = false;
+        }
+
         // while an active Taunt's taunter is a living plant or an acorn knight's buckler (Tommy, 2026-12-24), it takes
         // absolute priority over the normal backline scan and forces the beetle to root in place, per IShooterInsect's
         // contract: forced to engage the taunter via its own shoot mechanism, never melee
-        Entity tauntTarget = GetTauntTarget();
+        Entity tauntTarget = friend ? null : GetTauntTarget();
         bool isTaunted = tauntTarget != null;
 
         // taunted: stand completely still for as long as the taunt holds, not just during the
@@ -83,7 +94,7 @@ public class BombardierBeetle : Insect, IShooterInsect
 
         // a taunt bypasses the backline scan (and its attackRange gate) entirely - being forced
         // to engage something specific shouldn't depend on it happening to be in scan range
-        Entity candidate = isTaunted ? tauntTarget : FindBacklineTarget();
+        Entity candidate = friend ? FoeInAttackRange() : isTaunted ? tauntTarget : FindBacklineTarget();
         if (candidate == null) return; // stays "ready" and keeps rescanning every frame until one appears
 
         fireCooldownTimer = 0f;
@@ -143,6 +154,12 @@ public class BombardierBeetle : Insect, IShooterInsect
     private void FireProjectile()
     {
         isCharging = false;
+        // an insect walks on while it charges: the bomb goes where that one will be as it comes down
+        if (team == Team.Friendly && lockedTarget is Insect foe && IsLiving(foe))
+        {
+            float flight = Vector3.Distance(transform.position, foe.transform.position) / Mathf.Max(0.1f, BData != null ? BData.projectileSpeed : 4f);
+            lockedPosition = foe.PredictPosition(flight);
+        }
         SpawnProjectile(lockedPosition, lockedTarget);
         lockedTarget = null;
 

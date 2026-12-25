@@ -45,15 +45,19 @@ public class WoodAnt : Ant, IShooterInsect
 
     private void TickAttack()
     {
-        // a hypnotized (friendly) one sprays no plants
-        if (team == Team.Friendly)
+        // a turned one (hypnotized, or under Mind Control) sprays the insects in its range, never a plant (Tommy,
+        // 2026-12-25; it used to stop spraying). a spray it was charging at a plant as it turned is dropped
+        bool friend = team == Team.Friendly;
+        if (friend && channeling && lockedTarget is not Insect)
         {
-            if (channeling) StopChannel();
-            return;
+            StopChannel();
+            lockedTarget = null;
+            cooldownTimer = 0f;
+            attackMovementPaused = false;
         }
         // a taunt's plant or buckler goes before any other, and holds it in place for as long as it lasts (IShooterInsect).
         // a taunt that ends while it waits between sprays lets it walk on, as its spray's end would
-        Entity tauntTarget = GetTauntTarget();
+        Entity tauntTarget = friend ? null : GetTauntTarget();
         bool taunted = tauntTarget != null;
         if (taunted && carriedBy == null) attackMovementPaused = true;
         else if (heldByTaunt && carriedBy == null && !channeling && postFireTimer <= 0f) attackMovementPaused = false;
@@ -86,7 +90,8 @@ public class WoodAnt : Ant, IShooterInsect
         cooldownTimer += Time.deltaTime;
         if (cooldownTimer < 1f / attackSpeed) return;
 
-        Entity candidate = taunted ? tauntTarget : HasEffect<ObliviousEffect>() ? null : NearestPlantInRange();
+        Entity candidate = friend ? FoeInAttackRange()
+            : taunted ? tauntTarget : HasEffect<ObliviousEffect>() ? null : NearestPlantInRange();
         if (candidate == null) return;   // stays ready and looks again every frame
 
         cooldownTimer = 0f;
@@ -118,7 +123,7 @@ public class WoodAnt : Ant, IShooterInsect
     private void Fire()
     {
         channeling = false;
-        Entity target = Entity.IsLiving(lockedTarget) ? lockedTarget : NearestPlantInRange();
+        Entity target = Entity.IsLiving(lockedTarget) ? lockedTarget : team == Team.Friendly ? FoeInAttackRange() : NearestPlantInRange();
         lockedTarget = null;
         float launchHeight = charge != null ? charge.position.y - transform.position.y : 0.3f;
         Vector3 launch = charge != null ? new Vector3(charge.position.x, transform.position.y, 0f) : transform.position;

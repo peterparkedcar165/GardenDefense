@@ -401,8 +401,6 @@ MonoBehaviour:
   basePiercing: 0
   piercing: 0
   piercingAdder: 0
-  activeRadius: 2
-  poisonBlobPrefab: {fileID: 4440832496553096763, guid: 85ec510f97397134f992a25f57f3ee2c, type: 3}
   eyeFlashSprite: {fileID: 21300000, guid: 360af2f9741a481d951d7d5aca248768, type: 3}
 --- !u!58 &2239396661144763570
 CircleCollider2D:

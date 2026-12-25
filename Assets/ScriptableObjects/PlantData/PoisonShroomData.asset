@@ -81,21 +81,20 @@ MonoBehaviour:
   basePassiveCooldown: 0
   basePassiveDuration: 0
   baseSkillCooldown: 120
-  baseSkillDuration: 9
+  baseSkillDuration: 0
   channelDuration: 0
-  baseSkillRadius: 2
-  baseSkillDamageMultiplier: 0.11
+  baseSkillRadius: 0
+  baseSkillDamageMultiplier: 0
   baseSkillHealth: 0
   basePassiveDamage: 0
   baseSkillDamage: 0
-  autoCastMinScore: 3
+  autoCastMinScore: 1
   attackSound:
     clips: []
   impactSound:
     clips: []
   skillSound:
     clips: []
-  basePoisonDPS: 8
   baseToxinDuration: 6
   maxToxinStacks: 5
   path1AttackDamagePerLevel: 2
@@ -109,5 +108,6 @@ MonoBehaviour:
   confusionDuration: 1.5
   confusionCooldown: 8
   confusionBossSlow: 0.5
-  path3SkillDurationPerLevel: 3
-  path3RadiusPerLevel: 0.3
+  maxControlled: 3
+  path3ControlledAttackPerLevel: 0.1
+  path3ControlledHealthPerLevel: 0.1

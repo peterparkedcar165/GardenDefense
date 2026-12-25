@@ -4,7 +4,6 @@ using System.Collections.Generic;
 public class PoisonShroom : Shooter
 {
     private PoisonShroomData PSData => data as PoisonShroomData;
-    public float PoisonBaseDPS => PSData?.basePoisonDPS ?? 0f;
 
     // TOXIN (Tommy, 2026-12-25, GD - Poison Shroom Toxin and Twin Pod Prompt: Toxic Spore renamed Toxin, and it stacks):
     // each hit adds a stack, up to the cap, every new stack starting the duration again (ToxinEffect). its duration is
@@ -42,14 +41,19 @@ public class PoisonShroom : Shooter
             insect.ApplyEffect(new ConfusedEffect(insect, ConfusionDuration, this));
     }
 
-    public float activeRadius;
-    [SerializeField] private GameObject poisonBlobPrefab;
+    // MIND CONTROL, his skill (Tommy, 2026-12-25, GD - Poison Shroom Mind Control Prompt; it was the poison field, whose
+    // PoisonField, PoisonBlob and prefabs nothing uses any more): how many insects can be his at once (the prompt's 3,
+    // proposal), and what each Skill level adds to the one he takes (proposal)
+    public int MaxControlled => Mathf.Max(1, PSData?.maxControlled ?? 3);
+    public float ControlledAttackBonus => (PSData?.path3ControlledAttackPerLevel ?? 0.1f) * effectivePath3Level;
+    public float ControlledHealthBonus => (PSData?.path3ControlledHealthPerLevel ?? 0.1f) * effectivePath3Level;
 
     // reused by FindTarget on every call (cleared first) so targeting makes no garbage; only
     // read during that call, never handed out or kept
     private readonly List<Insect> _freshScratch = new List<Insect>();
 
-    // skill tree node unlock ids
+    // skill tree node unlock ids. the first two changed the poison field, so they do nothing since Mind Control replaced it
+    // (2026-12-25), until Tommy picks what they become
     public const string LingeringToxinsUnlock   = "poison_field_lingering";
     public const string DelayedBloomUnlock      = "poison_field_delayed_bloom";
     public const string InstantSkillUnlock      = "poison_instant_skill";
@@ -69,7 +73,7 @@ public class PoisonShroom : Shooter
         // lines used to assign directly. Path2Upgrade is a no-op for PoisonShroom (its Path2
         // scaling reads effectivePath2Level live in UpdateStats instead), so it's skipped here
         OnPath1Upgrade(effectivePath1Level);
-        OnPath3Upgrade(effectivePath3Level); // also sets activeRadius from data.baseSkillRadius
+        OnPath3Upgrade(effectivePath3Level);
 
         // free skill readiness on placement - deliberately bypasses UnlockPath3() (which spends
         // sun and adds to totalSunSpent) so this can't be abused for an inflated uproot refund
@@ -85,6 +89,7 @@ public class PoisonShroom : Shooter
         base.Update();
         Float();
         TickEyes();
+        TickAim();
     }
 
     // he floats (Tommy, 2026-12-25, with his new sprite: "the poison shroom will be floating, but not too high so it doesn't
@@ -301,7 +306,7 @@ public class PoisonShroom : Shooter
     public override void UpdateStats()
     {
         // Executioner's Bloom trades Total Attack Damage for bonus Toxin damage against
-        // low-health insects (applied only in ToxinEffect, not the Poison Field skill).
+        // low-health insects (applied only in ToxinEffect).
         // attackDamageTotalMultiplier is an input to base.UpdateStats()'s formula, so it's
         // toggled around the call like AcornKnight's defensive-stance speed penalty, rather than post-multiplying
         // the already-computed attackDamage
@@ -314,63 +319,118 @@ public class PoisonShroom : Shooter
         attackDamageTotalMultiplier -= damagePenalty;
     }
 
-    public override void OnPath3Upgrade(int level)
+    // his skill's levels are read as he casts it (ControlledAttackBonus, ControlledHealthBonus)
+    public override void OnPath3Upgrade(int level) { }
+
+    // cast by hand: a small circle to put on an insect within his attack range, the one it would take outlined (red for a
+    // boss, which resists)
+    private const float PickRadius = 0.6f;
+    private static readonly Color PickColour = new Color32(0xB0, 0x7C, 0xFF, 0xFF);
+
+    public override void ActivateSkill() =>
+        SkillTargetingManager.instance.BeginTargeting(PickRadius, OnTargetConfirmed, transform.position, attackRange);
+
+    private Insect _aimed;
+
+    private void TickAim()
     {
-        baseSkillDuration = data.baseSkillDuration + (PSData?.path3SkillDurationPerLevel ?? 1f) * level;
-        activeRadius      = data.baseSkillRadius   + (PSData?.path3RadiusPerLevel        ?? 0.2f) * level;
+        SkillTargetingManager aim = SkillTargetingManager.instance;
+        Insect over = aim != null && aim.IsTargetingFor(this) ? PickAt(aim.CurrentAim) : null;
+        if (_aimed != null && _aimed != over) _aimed.ClearHighlight();
+        _aimed = over;
+        if (over != null) over.SetHighlight(over.IsBoss ? Color.red : PickColour);
     }
 
-    public override void ActivateSkill()
+    protected override void OnDestroy()
     {
-        SkillTargetingManager.instance.BeginTargeting(activeRadius, OnTargetConfirmed);
+        if (_aimed != null) _aimed.ClearHighlight();
+        base.OnDestroy();
     }
 
-    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the best circle anywhere on the field, insects already
-    // debuffed counting double (any negative effect on them: his spores' poison, a slow, a stun; a primer alone doesn't
-    // count), led to where they will be when the blob lands (4 tiles a second, a second at least, as PoisonBlob flies).
-    // 3 (PoisonShroomData.autoCastMinScore 3)
-    public override AutoCastPlan PlanAutoCast()
+    // an insect his mind can reach: a living enemy on the map, in his range (no line of sight, like his attack), not under
+    // the ground or carried by another
+    private bool InMindsReach(Insect insect) =>
+        insect != null && insect.IsAlive && insect.team != Team.Friendly && !insect.isBurrowed && insect.carriedBy == null
+        && CanReachInsect(insect) && Tile.At(insect.transform.position) != null;
+
+    // the one nearest the aim, by its feet or its body, or none
+    private Insect PickAt(Vector3 at)
     {
-        if (poisonBlobPrefab == null) return default;
-        Vector3 from = transform.position;
-        if (!AutoCastAim.BestCircle(this, from, 0f, activeRadius,
-                insect => Mathf.Max(Vector2.Distance(from, insect.transform.position) / 4f, 1f),
-                insect => Debuffed(insect) ? 2f : 1f, out Vector3 at, out float score))
-            return default;
-        return AutoCastPlan.At(at, score, () => OnTargetConfirmed(at));
+        Insect best = null;
+        float bestDistance = PickRadius;
+        foreach (Insect insect in Insect.allInsects)
+        {
+            if (!InMindsReach(insect)) continue;
+            float distance = Mathf.Min(Vector2.Distance(at, insect.transform.position), Vector2.Distance(at, insect.GetAimPoint()));
+            if (distance > bestDistance) continue;
+            bestDistance = distance;
+            best = insect;
+        }
+        return best;
     }
 
-    private static bool Debuffed(Insect insect)
-    {
-        foreach (StatusEffect effect in insect.activeEffects)
-            if (effect != null && effect.effectType == StatusEffect.Type.negative) return true;
-        return false;
-    }
-
+    // nothing there, or a boss: said over the spot, and the skill stays ready
     private void OnTargetConfirmed(Vector3 position)
     {
-        if (poisonBlobPrefab == null) return;
+        Insect insect = PickAt(position);
+        if (insect == null)
+            StatusIndicator.Spawn(position, "No insect here", new Color(0.55f, 0.6f, 0.75f));
+        else if (insect.IsBoss)
+            StatusIndicator.Spawn(insect.GetAimPoint(), "Bosses resist Mind Control", new Color(1f, 0.45f, 0.4f));
+        else
+            MindControl(insect);
+    }
+
+    // auto cast (Tommy, 2026-12-25: "auto cast picks the strongest insect in range"): the one with the most Max Health, bosses
+    // left out, as soon as there is one (PoisonShroomData.autoCastMinScore 1)
+    public override AutoCastPlan PlanAutoCast()
+    {
+        Insect best = null;
+        foreach (Insect insect in Insect.allInsects)
+            if (InMindsReach(insect) && !insect.IsBoss && (best == null || insect.maxHealth > best.maxHealth)) best = insect;
+        return best != null ? AutoCastPlan.At(best.transform.position, AutoCastAim.Score(best), () => MindControl(best)) : default;
+    }
+
+    // his for good (MindControlledEffect): a ripple flies from his eyes to it, and its afterimage swells bigger than an
+    // attack's
+    private void MindControl(Insect insect)
+    {
+        if (!InMindsReach(insect) || insect.IsBoss) return;
         skillCooldownTimer = skillCooldown;
-        float fieldDPS      = PoisonBaseDPS + skillDamageMultiplier * magicPower;
-        float fieldRadius   = activeRadius;
-        float fieldDuration = skillDuration;
+        MakeRoom();
+        FlashEyes();
+        SpriteRenderer body = MainRenderer;
+        MindRipple.Send(VisualCenter, insect, body != null ? body.sortingLayerID : 0, body != null ? body.sortingOrder + 2 : 0);
+        MindAfterimage.Show(insect, 1.9f);
+        insect.ApplyEffect(new MindControlledEffect(insect, this, ControlledAttackBonus, ControlledHealthBonus));
+    }
 
-        // Delayed Bloom: starts 25% smaller, then blooms outward to 1.5x that starting size
-        // over the first 60% of its lifetime (see PoisonField.Update), holding there afterward -
-        // lasts 4s longer to make up for the slow start
-        if (SkillTreeManager.HasUnlock(this, DelayedBloomUnlock))
+    // at the cap, the one turned first dies to make room (the prompt's proposal). counted over the whole field, so a revived
+    // Poison Shroom still counts the ones he took before
+    private void MakeRoom()
+    {
+        while (true)
         {
-            fieldRadius   *= 0.75f;
-            fieldDuration += 4f;
+            Insect oldest = null;
+            int order = int.MaxValue, count = 0;
+            foreach (Insect friend in Insect.friendlyInsects)
+            {
+                MindControlledEffect hold = friend != null && friend.IsAlive ? friend.GetEffect<MindControlledEffect>() : null;
+                if (hold == null || !hold.Counted) continue;
+                count++;
+                if (hold.Order >= order) continue;
+                order = hold.Order;
+                oldest = friend;
+            }
+            if (oldest == null || count < MaxControlled) return;
+            oldest.Kill();
         }
-
-        GameObject obj = Instantiate(poisonBlobPrefab, transform.position, Quaternion.identity);
-        PoisonBlob blob = obj.GetComponent<PoisonBlob>();
-        if (blob != null)
-            blob.Initialize(position, fieldRadius, fieldDuration, this, fieldDPS);
     }
 
     public override string GetName() => TitleName("purple");
+    public override string GetPath1Name() => "Neurotoxin";
+    public override string GetPath2Name() => "Contagion";
+    public override string GetPath3Name() => "Mind Control";
 
     public override string GetDescription() =>
         $"The {GetName()} poisons the minds of insects from afar.";
@@ -418,20 +478,17 @@ public class PoisonShroom : Shooter
     }
 
     public override string GetSkillDesription() =>
-        $"Hurls a toxic blob towards a targeted area, creating a poison field with a <color=green><b>{activeRadius:F1}</b></color> radius that lasts <color=green><b>{skillDuration:F0}</b></color> seconds. Insects inside take <color={PlantData.ElementalColor(elementalType)}><b>{PoisonBaseDPS:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} per second, and all debuffs on them are frozen in time.";
+        $"<color=#B07CFF><b>Mind Control</b></color>: takes over the mind of an insect in range, turning it into an ally for good. It walks back along its path and attacks other insects. Bosses resist. Up to <color=green><b>{MaxControlled}</b></color> at once.";
 
     public override string GetPath3Description(bool details = false)
     {
-        float durpl    = PSData?.path3SkillDurationPerLevel ?? 1f;
-        float radiuspl = PSData?.path3RadiusPerLevel        ?? 0.2f;
-        string desc = details
-            ? $"Hurls a toxic blob towards a targeted area, creating a poison field with a <color=green><b>[({data.baseSkillRadius:F1}) + ({radiuspl:F1}/Lvl.)]</b></color> radius that lasts <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds. Insects inside take <color={PlantData.ElementalColor(elementalType)}><b>{PoisonBaseDPS:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * 100f:F0}% Magic Power</b></color>] {PlantData.DamageTypeLabel(damageType)} per second, and all debuffs on them are frozen in time."
-            : GetSkillDesription();
-        return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
-               $"Increase field duration by <color=green><b>{durpl:F0}</b></color> second per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]\n\n" +
-               $"Increase field radius by <color=green><b>{radiuspl:F1}</b></color> per level. [<color=green><b>+{radiuspl * effectivePath3Level:F1}</b></color>]\n\n" +
+        float adpl = PSData?.path3ControlledAttackPerLevel ?? 0.1f;
+        float hppl = PSData?.path3ControlledHealthPerLevel ?? 0.1f;
+        return $"Skill:\n\n{GetSkillDesription()}\n\n{UpgradesBreak}" +
+               $"Increase the controlled insect's <color=green><b>Attack Damage</b></color> by <color=green><b>{adpl * 100f:F0}%</b></color> per level. [<color=green><b>+{adpl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
+               $"Increase the controlled insect's <color=red><b>Max Health</b></color> by <color=green><b>{hppl * 100f:F0}%</b></color> per level. [<color=green><b>+{hppl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, "Each tick of damage from the field inflicts a stack of <color=purple><b>Toxin</b></color>.")}\n\n" +
+               $"{Level5Section(path3Level, "The controlled insect's attacks inflict <color=purple><b>Toxin</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }

@@ -190,7 +190,10 @@ public abstract class Entity : MonoBehaviour
         // Poison Shroom: his Neurotoxin landed (a miss never gets here), a stack of Toxin and the afterimage. not his Toxin's
         // own ticks, and not the hits of an insect under his Mind Control, which are his too but a minion's
         if (data.source is PoisonShroom shroom && !IsAttackTick(data.tags) && !HasTag(data.tags, DamageTag.MinionAttack))
+        {
             shroom.OnMindHit(insect);
+            if (!insect.IsAlive) return;   // the Toxin's first tick finished it
+        }
 
         // Bird of Paradise: Talon Focus stack gain plus its per-stack on-hit bonus damage (and,
         // at Path1 max with full stacks, the percent-current-health finisher). not gated to any

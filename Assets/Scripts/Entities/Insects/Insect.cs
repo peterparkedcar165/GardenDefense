@@ -1496,10 +1496,13 @@ public abstract class Insect : Entity, IAttackable
     // the hypnotize transition (PvZ hypno style), triggered by HypnotizedEffect.OnApply. it counts
     // as a kill (sun/exp/death events) but keeps the body alive as a full-health friendly that
     // retreats. to hypnotize an insect, apply a HypnotizedEffect (or a subclass) , don't call this
-    // directly. harmless / no-op on an already friendly insect
-    public void ApplyHypnosis(Entity source)
+    // directly. harmless / no-op on an already friendly insect. keepsState (the Poison Shroom's Mind Control, 2026-12-25): it
+    // turns as it is, with the health and the effects it has, not healed and cleansed
+    public void ApplyHypnosis(Entity source, bool keepsState = false)
     {
         if (team == Team.Friendly) return;
+        // what it carries was an enemy's, not turned with it
+        if (this is ICarrierInsect carrier) carrier.DropCarriedInsect();
         if (source is Plant p) RegisterAttacker(p);
         GrantKillParticipation(source);
         RaiseEntityDied(new EntityEventData { target = this, source = source, position = transform.position });
@@ -1508,12 +1511,17 @@ public abstract class Insect : Entity, IAttackable
         if (SaveManager.instance != null) SaveManager.instance.saveData.currency += CurrencyReward(source);
 
         RemoveEffect<TauntEffect>();   // drop any taunt/engagement it had as an enemy
-        RemoveAllDebuffs();
+        if (keepsState) RemoveEffect<ConfusedEffect>();   // it walks back on its own now
+        else RemoveAllDebuffs();
         SetTeam(Team.Friendly);
         movingBackward = true;
-        health = maxHealth;            // turned insects come back at full health
+        if (!keepsState) health = maxHealth;            // turned insects come back at full health
         UpdateHealthBar();
     }
+
+    // under Mind Control (MindControlledEffect): it stops at the path's start and fights what comes in there, instead of
+    // walking off the map and leaving (the prompt's proposal)
+    [System.NonSerialized] public bool holdsAtPathStart;
 
     protected Insect _engagedEnemy;   // the enemy a friendly is locked onto (target stickiness)
     private Insect _engagedByFriendly; // the friendly insect currently attacking this enemy (stops it in place)
@@ -1635,6 +1643,21 @@ public abstract class Insect : Entity, IAttackable
             targetPos = _spawnPosition;   // before the first waypoint: head back to the spawn
         }
 
+        if (holdsAtPathStart)
+        {
+            // past its first waypoint with a spawn point on the map (a turned Queen Ant's young, born along the path): it
+            // waits right there, it has no way off the map to walk back along
+            if (currentWaypointIndex == 0 && Tile.At(targetPos) != null) return;
+            // only where it heads off the map, not where a flyer crosses a gap in it
+            if (Tile.At(targetPos) == null)
+            {
+                // a fight drew it off the map: back onto the path first
+                if (Tile.At(transform.position) == null) targetPos = PathStart();
+                // the last of its path that is on the map: it waits here
+                else if (Tile.At(Vector3.MoveTowards(transform.position, targetPos, GetMoveSpeed() * Time.deltaTime)) == null) return;
+            }
+        }
+
         Vector3 dir = (targetPos - transform.position).normalized;
         transform.position += dir * GetMoveSpeed() * Time.deltaTime;
 
@@ -1644,6 +1667,7 @@ public abstract class Insect : Entity, IAttackable
             {
                 currentWaypointIndex--;
             }
+            else if (holdsAtPathStart) {}   // it waits there (above)
             else if (reversesAtSpawn)
             {
                 movingBackward    = false;
@@ -1656,6 +1680,24 @@ public abstract class Insect : Entity, IAttackable
             }
         }
     }
+
+    // the first point of its path that is on the map
+    private Vector3 PathStart()
+    {
+        for (int i = 0; i < waypoints.Length; i++)
+            if (waypoints[i] != null && Tile.At(WaypointTarget(i)) != null) return WaypointTarget(i);
+        return transform.position;
+    }
+
+    // the enemy insect a turned shooter shoots: one it can reach within its attack range, kept until it dies or leaves it (the
+    // Wood Ant and the Bombardier Beetle, which have no `target` of their own; the others bite what `target` gives them)
+    protected Insect FoeInAttackRange()
+    {
+        _inShootingRange ??= e => !e.isBurrowed && e.carriedBy == null && Vector3.Distance(transform.position, e.transform.position) <= attackRange;
+        return StickyEnemy(_inShootingRange);
+    }
+
+    private System.Func<Insect, bool> _inShootingRange;
 
     // walks forward along the path as a friendly (after reversing at spawn). despawns on reaching the end
     private void MoveForwardAsFriendly()
@@ -1914,6 +1956,7 @@ public abstract class Insect : Entity, IAttackable
             ApplyEffect(new AttackSpeedSlowEffect(this, attacker.attackSlowDuration, 1, src, attacker.attackSlowPercent));
         if (attacker.team == Team.Friendly && team != Team.Friendly)
             _engagedByFriendly = attacker;
+        MindControlledEffect.Hit(attacker, this);
         return true;
     }
     public bool IsAlive => health > 0 && !isDying;

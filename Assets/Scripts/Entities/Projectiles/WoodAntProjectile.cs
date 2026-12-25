@@ -10,6 +10,8 @@ using UnityEngine;
 public class WoodAntProjectile : MonoBehaviour, IInterceptable
 {
     private static readonly DamageTag[] Tags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget };
+    // a turned ant's spray at another insect: a minion's attack, credited to the plant that turned it (Tommy, 2026-12-25)
+    private static readonly DamageTag[] MinionTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.MinionAttack };
     // how high the blob ends, at the plant's middle
     private const float TargetHeight = 0.25f;
 
@@ -23,6 +25,9 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     private ElementalType elementalType;
     private Entity source;
     private bool flying;
+    // shot by a turned ant at an insect: it follows it as it walks, ends at its body, and the dandelion leaves it alone
+    private bool friendly;
+    private float endHeight = TargetHeight;
 
     // caught by the dandelion: on its way back at the ant
     private ReturnedShot returned;
@@ -49,6 +54,8 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         this.damageType = damageType;
         this.elementalType = elementalType;
         this.source = source;
+        friendly = source is Insect sender && sender.team == Team.Friendly;
+        endHeight = friendly && at is Insect foe ? Mathf.Max(TargetHeight, foe.GetAimPoint().y - foe.transform.position.y) : TargetHeight;
         this.speed = Mathf.Max(0.01f, speed);
         this.corrosionDuration = corrosionDuration;
         this.corrosionInitialShare = corrosionInitialShare;
@@ -66,7 +73,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     public Vector3 GroundPosition => transform.position;
     public Vector3 DrawnPosition => visual != null ? visual.position : transform.position;
     public SpriteRenderer Drawn => visual != null ? visual.GetComponent<SpriteRenderer>() : null;
-    public bool CanBeCaught => flying && returned == null;
+    public bool CanBeCaught => flying && returned == null && !friendly;
     public float DistanceToTarget => Vector2.Distance(transform.position, end);
     public Insect Sender => source as Insect;
 
@@ -89,6 +96,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
             return;
         }
         elapsed += Time.deltaTime;
+        if (friendly && Entity.IsLiving(target)) end = new Vector3(target.transform.position.x, target.transform.position.y, 0f);
         float t = Mathf.Clamp01(elapsed / travelTime);
         Place(t);
         if (t < 1f) return;
@@ -102,16 +110,18 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         transform.position = Vector3.Lerp(start, end, t);
         if (visual == null) return;
         Vector3 local = visual.localPosition;
-        local.y = Mathf.Lerp(launchHeight, TargetHeight, t);
+        local.y = Mathf.Lerp(launchHeight, endHeight, t);
         visual.localPosition = local;
     }
 
     private void Hit()
     {
         if (!Entity.IsLiving(target)) return;
-        target.Damage(damage, damageType, elementalType, source, false, Tags);
+        Entity credit = friendly && source is Insect ant && ant.attackSourceOverride != null ? ant.attackSourceOverride : source;
+        target.Damage(damage, damageType, elementalType, credit, false, friendly ? MinionTags : Tags);
         if (Entity.IsLiving(target) && corrosionDuration > 0f)
-            target.ApplyEffect(new CorrosionEffect(target, corrosionDuration, 1, source, corrosionInitialShare, corrosionPerSecond, false));
+            target.ApplyEffect(new CorrosionEffect(target, corrosionDuration, 1, credit, corrosionInitialShare, corrosionPerSecond, false));
+        if (friendly) MindControlledEffect.Hit(source, target);
     }
 
     // back at its own speed, the blob easing to the middle of the one it is sent at (the ant, or his own target if the ant

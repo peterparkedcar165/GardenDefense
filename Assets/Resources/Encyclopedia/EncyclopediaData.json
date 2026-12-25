@@ -2877,7 +2877,48 @@
      "kind": "plants",
      "id": "PoisonShroom",
      "name": "Poison Shroom",
-     "detail": "his spore hits, a stack each: <color=#00FF00><b>14</b></color> (his <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color>) per stack when it first lands and every second after, plus <color=#00FF00><b>0.3%</b></color> of the insect's current <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> per stack per second (+0.1% per Passive level), for <color=#00FF00><b>6s</b></color>, at most <color=#00FF00><b>5</b></color> stacks; Contagion (his Passive): when the insect dies, its stacks jump to the <color=#00FF00><b>2</b></color> nearest insects within <color=#00FF00><b>1.5</b></color> tiles (+0.25 per Passive level); at max Attack level its ticks count as attacks and apply <b>On-Hit</b> effects; at max Passive level its ticks can <color=#FFD700><b><link=\"kw:critically strike\">critically strike</link></b></color>; at max Skill level his Poison Field adds a stack every tick; with Executioner's Bloom (Plant Growth), <color=#00FF00><b>+66%</b></color> damage to insects under <color=#00FF00><b>33%</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>"
+     "detail": "his Neurotoxin, a stack each hit: <color=#00FF00><b>14</b></color> (his <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color>) per stack when it first lands and every second after, plus <color=#00FF00><b>0.3%</b></color> of the insect's current <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> per stack per second (+0.1% per Passive level), for <color=#00FF00><b>6s</b></color>, at most <color=#00FF00><b>5</b></color> stacks; Contagion (his Passive): when the insect dies, its stacks jump to the <color=#00FF00><b>2</b></color> nearest insects within <color=#00FF00><b>1.5</b></color> tiles (+0.25 per Passive level); at max Attack level its ticks count as attacks and apply <b>On-Hit</b> effects; at max Passive level an insect at <color=#00FF00><b>5</b></color> stacks is Confused; at max Skill level the insects under his Mind Control add a stack with each hit; with Executioner's Bloom (Plant Growth), <color=#00FF00><b>+66%</b></color> damage to insects under <color=#00FF00><b>33%</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Confused",
+   "name": "Confused",
+   "color": "#B07CFF",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff",
+    "Crowd Control"
+   ],
+   "desc": "Turns round and walks back along its path at its own speed, and can't attack.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "PoisonShroom",
+     "name": "Poison Shroom",
+     "detail": "at max Passive level, an insect at <color=#00FF00><b>5</b></color> stacks of Toxin: <color=#00FF00><b>1.5s</b></color>, once per insect every <color=#00FF00><b>8s</b></color>. Bosses are slowed by <color=#00FF00><b>50%</b></color> instead"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "MindControlled",
+   "name": "Mind Controlled",
+   "color": "#B07CFF",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "An ally for good. It walks back along its path, attacks other insects with its own attack, and waits at the start of the path. Plants leave it alone.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "PoisonShroom",
+     "name": "Poison Shroom",
+     "detail": "his <b>Mind Control</b>, on an insect in his range, bosses excepted; up to <color=#00FF00><b>3</b></color> at once, one more and the first one taken dies; <color=#00FF00><b>+10%</b></color> <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> and Max <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> per Skill level; at max Skill level its hits inflict Toxin"
     }
    ],
    "more": 0
@@ -3954,12 +3995,6 @@
      "detail": ""
     },
     {
-     "kind": "plants",
-     "id": "PoisonShroom",
-     "name": "Poison Shroom",
-     "detail": ""
-    },
-    {
      "kind": "insects",
      "id": "WoodAnt",
      "name": "Wood Ant",
@@ -4166,12 +4201,6 @@
      "id": "Zinnia",
      "name": "Zinnia",
      "detail": ""
-    },
-    {
-     "kind": "plants",
-     "id": "PoisonShroom",
-     "name": "Poison Shroom",
-     "detail": "Poison Field"
     },
     {
      "kind": "plants",
@@ -4508,12 +4537,6 @@
     },
     {
      "kind": "plants",
-     "id": "PoisonShroom",
-     "name": "Poison Shroom",
-     "detail": "Poison Field"
-    },
-    {
-     "kind": "plants",
      "id": "Stargazer",
      "name": "Stargazer",
      "detail": "Fire Wave"
@@ -4581,7 +4604,7 @@
      "kind": "plants",
      "id": "PoisonShroom",
      "name": "Poison Shroom",
-     "detail": "Toxin, Poison Field"
+     "detail": "Toxin"
     },
     {
      "kind": "plants",
@@ -5325,6 +5348,18 @@
     },
     {
      "kind": "effects",
+     "id": "Confused",
+     "name": "Confused",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "MindControlled",
+     "name": "Mind Controlled",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
      "id": "TalonMark",
      "name": "Talon Mark",
      "detail": ""
@@ -5606,6 +5641,12 @@
      "kind": "effects",
      "id": "Freeze",
      "name": "Freeze",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Confused",
+     "name": "Confused",
      "detail": ""
     }
    ],
@@ -6518,7 +6559,7 @@
     "Plants"
    ],
    "desc": "Extra crit chance for its damage over time.",
-   "how": "A tick of damage over time that can crit rolls <color=#FFD700><b><link=\"kw:Crit Chance\">Crit Chance</link></b></color> plus DoT Critical Chance: with the usual <color=#00FF00><b>5%</b></color> and <color=#00FF00><b>+10%</b></color>, each tick crits <color=#00FF00><b>15%</b></color> of the time, dealing <color=#FFD700><b><link=\"kw:Crit Damage\">Crit Damage</link></b></color>. The Sunflower's <b><link=\"kw:Sunray\">Sunray</link></b> can always crit. <b><link=\"kw:Burn\">Burn</link></b>, <b><link=\"kw:Poisoned\">Poisoned</link></b>, <b><link=\"kw:Frostbite\">Frostbite</link></b> and Toxin only can once something lets that plant's damage over time crit, like the <b>Critical Rot</b> mulch, which also gives <color=#00FF00><b>+10%</b></color> to <color=#00FF00><b>+40%</b></color> DoT Critical Chance, or the Poison Shroom's maxed Passive.",
+   "how": "A tick of damage over time that can crit rolls <color=#FFD700><b><link=\"kw:Crit Chance\">Crit Chance</link></b></color> plus DoT Critical Chance: with the usual <color=#00FF00><b>5%</b></color> and <color=#00FF00><b>+10%</b></color>, each tick crits <color=#00FF00><b>15%</b></color> of the time, dealing <color=#FFD700><b><link=\"kw:Crit Damage\">Crit Damage</link></b></color>. The Sunflower's <b><link=\"kw:Sunray\">Sunray</link></b> can always crit. <b><link=\"kw:Burn\">Burn</link></b>, <b><link=\"kw:Poisoned\">Poisoned</link></b>, <b><link=\"kw:Frostbite\">Frostbite</link></b> and Toxin only can once something lets that plant's damage over time crit, like the <b>Critical Rot</b> mulch, which also gives <color=#00FF00><b>+10%</b></color> to <color=#00FF00><b>+40%</b></color> DoT Critical Chance.",
    "tag": "DoT"
   },
   {

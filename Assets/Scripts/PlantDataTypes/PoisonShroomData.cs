@@ -3,7 +3,6 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "PoisonShroomData", menuName = "Scriptable Objects/PlantData/PoisonShroom")]
 public class PoisonShroomData : PlantData
 {
-    public float basePoisonDPS;
     [Tooltip("seconds Toxin lasts, started again by every new stack (Claude's number, proposal, 2026-12-25; Toxic Spore lasted 3)")]
     public float baseToxinDuration = 6f;
     [Tooltip("most Toxin stacks one insect carries from one Poison Shroom (Tommy, 2026-12-25: 5)")]
@@ -34,7 +33,11 @@ public class PoisonShroomData : PlantData
     [Tooltip("a boss isn't Confused but slowed by this much for as long (the prompt's, proposal: 50%)")]
     public float confusionBossSlow = 0.5f;
 
-    [Header("Path 3 Scaling")]
-    public float path3SkillDurationPerLevel = 1f;
-    public float path3RadiusPerLevel = 0.2f;
+    [Header("Path 3 (Mind Control)")]
+    [Tooltip("how many insects can be under his Mind Control at once; one more and the one turned first dies (the prompt's, proposal)")]
+    public int maxControlled = 3;
+    [Tooltip("Attack Damage the insect he turns gets per Skill level (Claude's number, proposal: 10%)")]
+    public float path3ControlledAttackPerLevel = 0.1f;
+    [Tooltip("Max Health the insect he turns gets per Skill level (Claude's number, proposal: 10%)")]
+    public float path3ControlledHealthPerLevel = 0.1f;
 }

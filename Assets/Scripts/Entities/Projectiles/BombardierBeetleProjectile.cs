@@ -13,6 +13,9 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
 {
     private static readonly DamageTag[] SingleTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget };
     private static readonly DamageTag[] SplashTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.AoE };
+    // a turned beetle's bomb on insects: a minion's attack, credited to the plant that turned it (Tommy, 2026-12-25)
+    private static readonly DamageTag[] MinionSingleTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.MinionAttack };
+    private static readonly DamageTag[] MinionSplashTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.AoE, DamageTag.MinionAttack };
 
     [SerializeField] private Transform visual;
     [SerializeField] private float arcPeakHeight = 1.5f;
@@ -23,6 +26,8 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
     private DamageType damageType;
     private ElementalType elementalType;
     private Entity source;
+    // thrown by a turned beetle: it bursts on insects, not plants, and the dandelion leaves it alone
+    private bool friendly;
 
     // in the air on its way to the plants, until it lands or is caught
     private bool flying;
@@ -54,6 +59,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
         this.damageType = damageType;
         this.elementalType = elementalType;
         this.source = source;
+        friendly = source is Insect sender && sender.team == Team.Friendly;
         speed = Mathf.Max(0.01f, projectileSpeed);
         travelDuration = Vector3.Distance(start, target) / speed;
 
@@ -68,7 +74,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
     public Vector3 GroundPosition => transform.position;
     public Vector3 DrawnPosition => visual != null ? visual.position : transform.position;
     public SpriteRenderer Drawn => visual != null ? visual.GetComponent<SpriteRenderer>() : null;
-    public bool CanBeCaught => flying && returned == null;
+    public bool CanBeCaught => flying && returned == null && !friendly;
     public float DistanceToTarget => Vector2.Distance(transform.position, targetPos);
     public Insect Sender => source as Insect;
 
@@ -110,6 +116,19 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
         if (Entity.IsLiving(primaryTarget))
             DealDamage(primaryTarget, primaryDamage, DamageTag.SingleTarget);
 
+        if (friendly)
+        {
+            insectSnapshot.Clear();
+            insectSnapshot.AddRange(Insect.allInsects);
+            foreach (Insect insect in insectSnapshot)
+            {
+                if (insect == null || !insect.IsAlive || insect == primaryTarget || insect.team == Team.Friendly) continue;
+                if (Vector2.Distance(insect.transform.position, targetPos) > splashRadius) continue;
+                DealDamage(insect, splashDamage, DamageTag.AoE);
+            }
+            return;
+        }
+
         foreach (Plant plant in new List<Plant>(Plant.allPlants))
         {
             if (plant == null || !plant.IsAlive || plant == primaryTarget) continue;
@@ -124,10 +143,17 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
         DamageTag[] tags = rangeTag == DamageTag.SingleTarget ? SingleTags
                          : rangeTag == DamageTag.AoE ? SplashTags
                          : new DamageTag[] { DamageTag.Attack, DamageTag.Projectile, rangeTag };
-        hit.Damage(damage, damageType, elementalType, source, false, tags);
+        Entity credit = source;
+        if (friendly)
+        {
+            tags = rangeTag == DamageTag.SingleTarget ? MinionSingleTags : MinionSplashTags;
+            if (source is Insect beetle && beetle.attackSourceOverride != null) credit = beetle.attackSourceOverride;
+        }
+        hit.Damage(damage, damageType, elementalType, credit, false, tags);
 
         if (Entity.IsLiving(hit) && Random.value < scorchChance)
-            hit.ApplyEffect(new ScorchEffect(hit, scorchDuration, 1, source, scorchDPS, scorchHealthPercent));
+            hit.ApplyEffect(new ScorchEffect(hit, scorchDuration, 1, credit, scorchDPS, scorchHealthPercent));
+        if (friendly) MindControlledEffect.Hit(source, hit);
     }
 
     // caught: it hangs while he aims it, then arcs back at the beetle (or his own target if the beetle died meanwhile:
