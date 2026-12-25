@@ -155,3 +155,10 @@ MonoBehaviour:
       minPitch: 0.95
       maxPitch: 1.05
       alwaysPlay: 0
+  moteArriveSound:
+    clips:
+    - clip: {fileID: 8300000, guid: c1f4bc53b0ae4f45aa3c8c70ab5df42e, type: 3}
+      volume: 0.4
+      minPitch: 0.95
+      maxPitch: 1.05
+      alwaysPlay: 0

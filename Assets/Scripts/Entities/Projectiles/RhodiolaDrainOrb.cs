@@ -221,6 +221,10 @@ public class RhodiolaDrainOrb : MonoBehaviour
         if (_t >= 1f) _landWait += dt;
         if (_t >= 1f && (((Vector2)(tip - _end)).sqrMagnitude <= LandGap * LandGap || _landWait >= MaxLandWait))
         {
+            // its landing sound when it reaches a living plant (Tommy, 2026-12-24: healing glitter): her staff, or the plant a
+            // Spreading Regrowth mote heals; a mote whose plant is gone bursts where it was, silent
+            bool reached = _hasTarget ? _target != null && _target.IsAlive : _owner != null && _owner.IsAlive;
+            if (reached && _owner != null && _owner.data is RhodiolaData numbers) SfxPlayer.Play(numbers.moteArriveSound, transform.position);
             _onArrive?.Invoke();
             Burst();
             ReleaseGlitter();

@@ -98,4 +98,8 @@ public class RhodiolaData : PlantData
     [Header("Audio: Revive")]
     [Tooltip("played once when her skill brings a plant back, at its tile, with the light coming down (Tommy, 2026-11-29: Healing_Full). once per cast, also when Verdant Resurgence brings back more around it. her skillSound still plays when the skill is triggered")]
     public SoundEffect reviveSound;
+
+    [Header("Audio: Life Mote")]
+    [Tooltip("played when her drained life mote lands: back at her staff, or on the plant a Spreading Regrowth mote flies to (Tommy, 2026-12-24: healing glitter). not when the plant it flew to is gone")]
+    public SoundEffect moteArriveSound;
 }
