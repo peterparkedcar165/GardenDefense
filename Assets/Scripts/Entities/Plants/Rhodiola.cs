@@ -150,6 +150,7 @@ public class Rhodiola : Shooter
         _castTarget = null;
         _rayBegun = false;
         if (_healRay != null) _healRay.Hide();
+        if (_healSound != null) _healSound.Silence();
         if (_bloomRay != null) _bloomRay.Hide();
         _bloomTo = null;
         _bloomFrom = null;
@@ -480,6 +481,8 @@ public class Rhodiola : Shooter
                 {
                     _rayBegun = true;
                     if (HealRay != null) HealRay.Begin(_channelTarget);
+                    // its sound with the beam (Tommy, 2026-12-24): the beginning, the loop while she heals, the ending at the stop
+                    if (RData != null) HealSound.Play(RData.healBeamSound);
                 }
                 _channelTickTimer += Time.deltaTime;
                 float interval = ChannelTickInterval;
@@ -638,11 +641,16 @@ public class Rhodiola : Shooter
             _channelRecoverUntil = Mathf.Max(Time.time, _channelStartedAt + HealStartSeconds) + HealEndSeconds;
         }
         if (_rayBegun && _healRay != null) _healRay.Stop();
+        if (_rayBegun && _healSound != null) _healSound.Stop();
         _rayBegun = false;
         EndBloom();
         _channelTarget = null;
         _channelCheckTimer = 0f;
     }
+
+    // the heal beam's sound, in three parts (SegmentedLoop): made the first time she heals
+    private SegmentedLoop _healSound;
+    private SegmentedLoop HealSound => _healSound != null ? _healSound : _healSound = SegmentedLoop.On(transform);
 
     // her heal ray (RhodiolaHealRay, Tommy 2026-11-27): a spiral at the point of the crystal on her staff and a beam
     // from there to the ally, while she channels. made the first time she needs it

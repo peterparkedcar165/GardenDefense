@@ -102,4 +102,8 @@ public class RhodiolaData : PlantData
     [Header("Audio: Life Mote")]
     [Tooltip("played when her drained life mote lands: back at her staff, or on the plant a Spreading Regrowth mote flies to (Tommy, 2026-12-24: healing glitter). not when the plant it flew to is gone")]
     public SoundEffect moteArriveSound;
+
+    [Header("Audio: Heal Beam")]
+    [Tooltip("while her beam heals another plant (Tommy, 2026-12-24: soft magic healing beam loop, cut in three): the beginning as the beam appears, the loop for as long as she heals, the ending when she stops (SegmentedLoop)")]
+    public SoundLoopParts healBeamSound;
 }
