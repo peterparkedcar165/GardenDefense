@@ -569,6 +569,7 @@
     <Compile Include="Assets\Scripts\UI\TallPanelLook.cs" />
     <Compile Include="Assets\Scripts\UI\StatusEffectPanel.cs" />
     <Compile Include="Assets\Scripts\Mulch\MulchItem.cs" />
+    <Compile Include="Assets\Scripts\StatusEffect\PoisonBubbles.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\FloralGlowEffect.cs" />
     <Compile Include="Assets\Scripts\UI\PixelButton.cs" />
     <Compile Include="Assets\Scripts\InsectDataTypes\BombardierBeetleData.cs" />
