@@ -124,7 +124,7 @@ public class PoisonField : MonoBehaviour
                 if (affectedInsects[i] == null) continue;
 
                 affectedInsects[i].Damage(tickDamage, source.damageType, source.elementalType, source, false, damageTags);
-                // her Skill's max level: a stack of Toxin a tick
+                // his Skill's max level: a stack of Toxin a tick
                 if (applyToxin)
                     affectedInsects[i].ApplyEffect(new ToxinEffect(affectedInsects[i], shroom.ToxinDuration, 1, source));
 

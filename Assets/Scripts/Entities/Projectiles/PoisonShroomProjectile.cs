@@ -11,7 +11,7 @@ public class PoisonShroomProjectile : Projectile
     }
 
     // deals no direct damage (the hit is there for its on hit effects); all damage comes from the stack of Toxin it adds
-    // (Tommy, 2026-12-25: Toxin stacks; her max Attack level used to splash spores onto the 2 nearest insects, now her
+    // (Tommy, 2026-12-25: Toxin stacks; his max Attack level used to splash spores onto the 2 nearest insects, now his
     // Toxin ticks count as attacks instead, ToxinEffect)
     protected override void OnHit(Insect insect)
     {

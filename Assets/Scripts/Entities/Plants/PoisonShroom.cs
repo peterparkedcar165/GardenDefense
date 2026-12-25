@@ -14,14 +14,14 @@ public class PoisonShroom : Shooter
     public float ToxinDuration => (PSData?.baseToxinDuration ?? 6f) + toxinDurationAdder;
     public int MaxToxinStacks => Mathf.Max(1, PSData?.maxToxinStacks ?? 5);
 
-    // CONTAGION (her passive, Tommy 2026-12-25): the share of the insect's current health a Toxin stack deals a second,
+    // CONTAGION (his passive, Tommy 2026-12-25): the share of the insect's current health a Toxin stack deals a second,
     // and how far and to how many insects a dying insect's stacks jump (SpreadContagion)
     public float PercentHealthPerStack => (PSData?.basePercentHealthPerStack ?? 0.003f) + (PSData?.path2PercentHealthPerStackPerLevel ?? 0.001f) * effectivePath2Level;
     public float ContagionRange => (PSData?.baseContagionRange ?? 1.5f) + (PSData?.path2ContagionRangePerLevel ?? 0.25f) * effectivePath2Level;
     public int ContagionTargets => Mathf.Max(0, PSData?.contagionTargets ?? 2);
 
-    // her Passive's max level: Damage Over Time can crit, and DoT Critical Chance +15% (it raised Critical Chance, which
-    // her ticks only add to; now the DoT one, as the Codebase State flagged)
+    // his Passive's max level: Damage Over Time can crit, and DoT Critical Chance +15% (it raised Critical Chance, which
+    // his ticks only add to; now the DoT one, as the Codebase State flagged)
     private const float Path2DotCritChance = 0.15f;
 
     public float activeRadius;
@@ -78,11 +78,12 @@ public class PoisonShroom : Shooter
         Float();
     }
 
-    // she floats (Tommy, 2026-12-25, with her new sprite: "the poison shroom will be floating, but not too high so it doesn't
-    // obstruct plants on the tile above"). her Visual rests 5 px over her tile's middle (the prefab), her cap's top 3 px under
-    // the tile above, and bobs FloatPixels up and down in whole pixels over FloatPeriod seconds of game time, so even at its
-    // highest her cap stays inside her own tile. her shadow stays on the ground near the tile's bottom, a little smaller
-    // while she is up. each one starts somewhere in the bob, and it holds while she is stunned or frozen solid (Claude's picks)
+    // he floats (Tommy, 2026-12-25, with his new sprite: "the poison shroom will be floating, but not too high so it doesn't
+    // obstruct plants on the tile above"; then "higher", "the bobbing should be smooth rather than snapping"). his Visual
+    // rests 10 px over his tile's middle (the prefab, about where the other plants stand; his cap's top 2 px into the tile
+    // above), and bobs smoothly FloatPixels up and down over FloatPeriod seconds of game time. his shadow stays on the ground
+    // 21 px under his tile's middle (the prefab), a little smaller while he is up. each one starts somewhere in the bob, and
+    // it holds while he is stunned or frozen solid (Claude's picks)
     private const float FloatPixels = 2f, FloatPeriod = 2.4f, FloatPixelsPerUnit = 64f, ShadowShrinkPerPixel = 0.04f;
     private Transform _floatBody, _floatShadow;
     private float _floatRestY, _floatClock;
@@ -101,7 +102,7 @@ public class PoisonShroom : Shooter
     {
         if (_floatBody == null) return;
         if (!IsStunned && !IsFrozenSolid) _floatClock += Time.deltaTime;
-        float pixels = Mathf.Round(Mathf.Sin(_floatClock * 2f * Mathf.PI / FloatPeriod) * FloatPixels);
+        float pixels = Mathf.Sin(_floatClock * 2f * Mathf.PI / FloatPeriod) * FloatPixels;
         Vector3 at = _floatBody.localPosition;
         at.y = _floatRestY + pixels / FloatPixelsPerUnit;
         _floatBody.localPosition = at;
@@ -123,9 +124,9 @@ public class PoisonShroom : Shooter
         }
     }
 
-    // whom her spores go for, now that Toxin stacks (Claude's pick, proposal, 2026-12-25; her spores used to spread to
-    // insects without one): her forced target first; then an insect whose Toxin from her is about to run out (within
-    // RefreshMargin), so its stacks aren't lost; then, by her targeting mode, one still below the stack cap; and when every
+    // whom his spores go for, now that Toxin stacks (Claude's pick, proposal, 2026-12-25; his spores used to spread to
+    // insects without one): his forced target first; then an insect whose Toxin from him is about to run out (within
+    // RefreshMargin), so its stacks aren't lost; then, by his targeting mode, one still below the stack cap; and when every
     // insect in range is capped, the one whose Toxin has the least time left
     protected override GameObject FindTarget()
     {
@@ -170,8 +171,8 @@ public class PoisonShroom : Shooter
         return null;
     }
 
-    // Contagion: an insect with her Toxin died (ToxinEffect.OnTargetDied). its stacks jump to the nearest insects within
-    // her contagion range of it, each gaining that many (up to the cap) with a fresh duration as the spore puff carrying
+    // Contagion: an insect with his Toxin died (ToxinEffect.OnTargetDied). its stacks jump to the nearest insects within
+    // his contagion range of it, each gaining that many (up to the cap) with a fresh duration as the spore puff carrying
     // them lands (ContagionPuff, placeholder art)
     public void SpreadContagion(Insect dying, int stacks)
     {
@@ -267,7 +268,7 @@ public class PoisonShroom : Shooter
     }
 
     // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the best circle anywhere on the field, insects already
-    // debuffed counting double (any negative effect on them: her spores' poison, a slow, a stun; a primer alone doesn't
+    // debuffed counting double (any negative effect on them: his spores' poison, a slow, a stun; a primer alone doesn't
     // count), led to where they will be when the blob lands (4 tiles a second, a second at least, as PoisonBlob flies).
     // 3 (PoisonShroomData.autoCastMinScore 3)
     public override AutoCastPlan PlanAutoCast()

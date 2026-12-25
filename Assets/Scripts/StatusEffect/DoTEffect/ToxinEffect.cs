@@ -2,10 +2,10 @@ using UnityEngine;
 
 // the Poison Shroom's Toxin (Tommy, 2026-12-25: Toxic Spore renamed Toxin, and it stacks; GD - Poison Shroom Toxin and
 // Twin Pod Prompt). each spore hit adds a stack, up to PoisonShroomData.maxToxinStacks (5), and every new stack starts the
-// duration again (baseToxinDuration, 6 s, Claude's number). one tick a second: Attack Damage x stacks plus her passive's
-// share of the insect's current Health per stack, as one Poison Magic hit (one damage number). at her max Attack level a
+// duration again (baseToxinDuration, 6 s, Claude's number). one tick a second: Attack Damage x stacks plus his passive's
+// share of the insect's current Health per stack, as one Poison Magic hit (one damage number). at his max Attack level a
 // tick counts as an attack (Attack and DoT tags, Entity.IsAttackTick): it fires on hit effects, but never adds stacks
-// (only her spores, her field and Contagion do) and nothing that counts attacks counts it. when the insect dies with it,
+// (only his spores, his field and Contagion do) and nothing that counts attacks counts it. when the insect dies with it,
 // Contagion passes its stacks on (PoisonShroom.SpreadContagion). one per Poison Shroom on an insect (source stackable),
 // shown with its stack count as its level. not tagged ElementalDebuff, so its ticks can still put a Poison primer on
 public class ToxinEffect : DoTEffect
@@ -63,7 +63,7 @@ public class ToxinEffect : DoTEffect
         if (!isContinuation) DealTick(1f);
     }
 
-    // Contagion: its stacks jump on when the insect dies (her passive)
+    // Contagion: its stacks jump on when the insect dies (his passive)
     public override void OnTargetDied()
     {
         if (source == null || !(source is PoisonShroom shroom) || !shroom.IsAlive) return;
@@ -82,7 +82,7 @@ public class ToxinEffect : DoTEffect
         float perStack = damagePerStackPerTick + target.health * percentHealthPerStack * ticks.baseInterval;
         float finalDamage = perStack * Stacks * (execute ? 1.66f : 1f) * share;
 
-        // her max Attack level: the tick counts as an attack (Tommy, 2026-12-25)
+        // his max Attack level: the tick counts as an attack (Tommy, 2026-12-25)
         bool asAttack = source != null && source is PoisonShroom shroom && shroom.IsPath1Maxed;
         DamageTag[] tags = asAttack ? AttackTickTags : TickTags;
         if (source != null)
