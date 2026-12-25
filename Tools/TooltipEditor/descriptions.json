@@ -1328,10 +1328,10 @@
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\\n\\n<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinExtraDamage:0.#}</b></color> {PlantData.DamageTypeLabel(damageType)} every tick.",
-     "details": "The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\\n\\n<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>[({extraBase:0.#}) + ({extrapl:0.#}/Lvl.)]</b></color> {PlantData.DamageTypeLabel(damageType)} every tick.",
+     "overview": "The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\\n\\n<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinHealthShare * 100f:0.##}%</b></color> of the target's <color=red><b>Current Health</b></color> as {PlantData.DamageTypeLabel(damageType)} every tick.",
+     "details": "The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\\n\\n<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> as {PlantData.DamageTypeLabel(damageType)} every tick.",
      "upgrades": [
-      "Increase <color=purple><b>Neurotoxin</b></color>'s extra damage by <color=green><b>{extrapl:0.#}</b></color> per level. [<color=green><b>+{extrapl * effectivePath2Level:0.#}</b></color>]"
+      "Increase <color=purple><b>Neurotoxin</b></color>'s <color=red><b>Current Health</b></color> damage by <color=green><b>{sharepl * 100f:0.##}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath2Level * 100f:0.##}%</b></color>]"
      ],
      "maxBonus": "<color=purple><b>Contagion</b></color>: when an insect with <color=purple><b>Neurotoxin</b></color> dies, <color=purple><b>Neurotoxin</b></color> spreads to the <color=green><b>{ContagionTargets}</b></color> nearest insects within <color=green><b>{ContagionRange:0.##}</b></color> tiles.",
      "maxBonusDetails": null,
