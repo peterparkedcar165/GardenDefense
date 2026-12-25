@@ -49,6 +49,21 @@ public class PixelTextEffect : MonoBehaviour
         }
     }
 
+    // an outline round a text made in code (Tommy, 2026-12-24: the Plant Growth soil's layer labels): the mode is read once the
+    // copies are made, so the component goes on while the text's object is off and is set before it wakes
+    public static PixelTextEffect AddOutline(TMP_Text text, Color color, float pixel = 2f)
+    {
+        GameObject go = text.gameObject;
+        bool wasActive = go.activeSelf;
+        go.SetActive(false);
+        PixelTextEffect effect = go.AddComponent<PixelTextEffect>();
+        effect.mode = Mode.Outline;
+        effect.color = color;
+        effect.pixel = pixel;
+        go.SetActive(wasActive);
+        return effect;
+    }
+
     private void Awake()
     {
         source = GetComponent<TMP_Text>();

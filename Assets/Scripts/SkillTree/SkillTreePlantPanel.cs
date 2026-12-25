@@ -54,6 +54,10 @@ public class SkillTreePlantPanel : MonoBehaviour
 
     public string PlantName => plantData != null ? plantData.plantName : null;
 
+    // the shared node prefab, which the roots screen builds its nodes from (Tommy, 2026-12-24, GD - Plant Growth Roots Prompt):
+    // the rows themselves aren't made any more
+    public GameObject NodeButtonPrefab => nodeButtonPrefab;
+
     private void Start()
     {
         if (!ShouldShow())

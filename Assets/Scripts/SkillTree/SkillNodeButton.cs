@@ -24,14 +24,14 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
     [SerializeField] private Image background;
     [SerializeField] private TMP_Text rankText;
 
-    // the whole node, frame included, 64 by 64 canvas units (Tommy, 2026-12-08; it was 92 with the frame's 46 art px at 2
-    // each), so its art is drawn at NodeSize / FrameSize canvas units an art pixel
-    public const float NodeSize = 64f;
+    // the whole node, frame included: its 46 art px at 2 canvas units each on the roots screen (Tommy, 2026-12-24, GD - Plant
+    // Growth Roots Prompt: the nodes at 2 units an art pixel; it was 64 in the old rows), so its art is drawn at NodeSize /
+    // FrameSize canvas units an art pixel
+    public const float NodeSize = 92f;
     private const float Px = NodeSize / FrameSize;
-    // the rank under it, 15% smaller with the rest of the plant's panel (SkillTreePlantPanel.Scale): its size, and its
-    // capitals start this far under the frame (canvas units)
-    private const float RankSize = 20f * SkillTreePlantPanel.Scale;
-    private const float RankGap = 4f * SkillTreePlantPanel.Scale;
+    // the rank under it: its size, and its capitals start this far under the frame (canvas units)
+    private const float RankSize = 20f;
+    private const float RankGap = 4f;
     // art pixels: the skill frame (Tommy's gold and wood one, 2026-11-25; its dark window is 33), the
     // coloured window drawn in it, the biggest an icon is drawn (at a whole number scale), the locked
     // cover's vines (their own 40)
@@ -57,6 +57,18 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
     private Image iconImage;
     private Color iconTint = Color.white;
     private bool hovering;
+
+    // the roots screen's states beyond the old ones (Tommy, 2026-12-24, GD - Plant Growth Roots Prompt): a node that can be staged
+    // right now breathes, a soft green glow round its frame up to 95% on a 1.6 s loop; the fork's node the other branch was chosen
+    // over is drawn grey, greyscale at 55% brightness (Resources/PlantGrowth/UIGrayscale)
+    private static readonly Color GlowColor = new Color32(0x8F, 0xD2, 0x5C, 0xFF);
+    private const float GlowPeak = 0.95f, GlowLoop = 1.6f;
+    private Image glow;
+    private bool open;
+    private Image[] parts;
+    private bool greyed;
+    private static Material greyMaterial;
+    private static bool greyLooked;
 
     // called by SkillTreePlantPanel right after Instantiate, with the exact slot this instance
     // represents in the plant's tree
@@ -131,7 +143,45 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
 
         if (lockCover != null) lockCover.SetActive(locked);
         if (iconImage != null) iconImage.color = iconTint * (locked ? PlantSlotLook.LockedTint : Color.white);
+
+        open = !locked && SkillTreeSession.CanStage(tree, plantName, stepIndex, node);
+        if (glow != null)
+        {
+            glow.enabled = open;
+            if (!open) SetGlow(0f);
+        }
+        SkillTreeStep step = tree.steps[stepIndex];
+        SetGrey(step.nodes.Count > 1 && SkillTreeSession.IsExclusiveLockedDisplay(step, plantName, node));
         ApplyHover();
+    }
+
+    private void Update()
+    {
+        if (!open || glow == null) return;
+        float t = Time.unscaledTime / GlowLoop;
+        SetGlow(GlowPeak * (0.5f - 0.5f * Mathf.Cos(t * Mathf.PI * 2f)));
+    }
+
+    private void SetGlow(float alpha)
+    {
+        if (glow == null) return;
+        Color c = GlowColor;
+        c.a = alpha;
+        glow.color = c;
+    }
+
+    private void SetGrey(bool value)
+    {
+        if (greyed == value || parts == null) return;
+        greyed = value;
+        if (!greyLooked)
+        {
+            greyLooked = true;
+            Shader shader = Resources.Load<Shader>("PlantGrowth/UIGrayscale");
+            if (shader != null) greyMaterial = new Material(shader) { name = "PlantGrowthGrey" };
+        }
+        foreach (Image part in parts)
+            if (part != null && part != glow) part.material = greyed ? greyMaterial : null;
     }
 
     // the frame, window, icon, rank and lock cover, made once on the prefab's own objects: the
@@ -228,6 +278,17 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
                 padlock = p.GetComponent<Image>();
             }
             lockCover = cover;
+        }
+
+        // the breathing glow, behind everything of the node, and the parts the grey goes on
+        if (wrapper != null)
+        {
+            RectTransform g = NewImage("Glow", wrapper, PlantGrowthArt.Glow(), GlowColor);
+            g.sizeDelta = new Vector2(56f * Px, 56f * Px);
+            g.SetAsFirstSibling();
+            glow = g.GetComponent<Image>();
+            SetGlow(0f);
+            parts = wrapper.GetComponentsInChildren<Image>(true);
         }
     }
 
@@ -371,7 +432,8 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
             sb.Append('\n').Append(LevelsText(levelsBefore, open)).Append(" in ").Append(string.Join(" or ", names));
         }
 
-        ui?.ShowTooltip(title, sb.ToString().TrimEnd(), plant.elementalType);
+        // beside the node, not following the cursor (Tommy, 2026-12-24, GD - Plant Growth Roots Prompt)
+        ui?.ShowTooltipBeside(Wrapper, title, sb.ToString().TrimEnd(), plant.elementalType);
     }
 
     // a count of points, bold, green when it's there and red when it isn't

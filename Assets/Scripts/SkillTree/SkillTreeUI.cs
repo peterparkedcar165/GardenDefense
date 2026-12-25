@@ -45,6 +45,13 @@ public class SkillTreeUI : MonoBehaviour
     // over the end screen (500), under the scene fade (1000)
     private const int OverLevelOrder = 900;
 
+    // the roots screen (Tommy, 2026-12-24, GD - Plant Growth Roots Prompt): the plant row, the ground with the picked plant's
+    // roots and nodes, the info card and the Growth Points dock, built in code over this scene's canvas (PlantGrowthScreen); the
+    // old rows (SkillTreePlantPanel) and their dock aren't made any more
+    private PlantGrowthScreen screen;
+    // the node the tooltip sits beside, while one is hovered
+    private RectTransform tooltipAnchor;
+
     void Awake()
     {
         instance = this;
@@ -52,10 +59,47 @@ public class SkillTreeUI : MonoBehaviour
         OverLevelClosed = null;
         if (OverLevel) SitOverLevel();
         SkinScreen();
-        if (AfterLevel > 0) BuildAfterLevelButtons(AfterLevel, AfterLevelLost);
+        BuildScreen(AfterLevel, AfterLevelLost);
         AfterLevel = 0;
         AfterLevelLost = false;
-        SpawnPanels();
+    }
+
+    // the plants it shows: unlocked and seen (a level started since the unlock), with a tree, in the registry's order
+    private List<PlantData> ShownPlants()
+    {
+        List<PlantData> list = new List<PlantData>();
+        SaveManager save = SaveManager.instance;
+        if (save == null) return list;
+        foreach (PlantData d in TreePlants)
+            if (save.saveData.unlockedPlants.Contains(d.plantName) && save.HasSeenPlant(d.plantName)) list.Add(d);
+        return list;
+    }
+
+    private void BuildScreen(int afterLevel, bool lost)
+    {
+        Canvas canvas = panelsContainer != null ? panelsContainer.GetComponentInParent<Canvas>(true) : GetComponentInParent<Canvas>();
+        if (canvas == null) return;
+        RectTransform root = (RectTransform)canvas.rootCanvas.transform;
+
+        // the old scroll view of rows and the old dock go
+        ScrollRect oldRows = panelsContainer != null ? panelsContainer.GetComponentInParent<ScrollRect>(true) : null;
+        if (oldRows != null) oldRows.gameObject.SetActive(false);
+        if (pointsText != null && pointsText.transform.parent != null && pointsText.transform.parent != root)
+            pointsText.transform.parent.gameObject.SetActive(false);
+
+        GameObject nodePrefab = panelPrefab != null ? panelPrefab.NodeButtonPrefab : null;
+        if (nodePrefab == null) Debug.LogWarning("Plant Growth: no node prefab (SkillTreeUI's panel prefab holds it)");
+        List<PlantData> plants = ShownPlants();
+        foreach (PlantData d in plants) if (!shownPlants.Contains(d.plantName)) shownPlants.Add(d.plantName);
+        screen = gameObject.AddComponent<PlantGrowthScreen>();
+        screen.Build(this, root, nodePrefab, plants, afterLevel, lost);
+
+        // the tooltip over everything, placed from the screen's top left
+        if (tooltipPanel != null)
+        {
+            tooltipPanel.transform.SetParent(root, true);
+            tooltipPanel.transform.SetAsLastSibling();
+        }
     }
 
     // picks staged but never confirmed are dropped when the screen is left, as OnBack warns,
@@ -95,25 +139,6 @@ public class SkillTreeUI : MonoBehaviour
         }
     }
 
-    private void SpawnPanels()
-    {
-        if (plantRegistry == null || panelPrefab == null || panelsContainer == null) return;
-        // each row is as tall as its card now (SkillTreePlantPanel), so the rows only need a gap between them
-        VerticalLayoutGroup rows = panelsContainer.GetComponent<VerticalLayoutGroup>();
-        if (rows != null)
-        {
-            rows.spacing = SkillTreePlantPanel.RowGap;
-            // every row in the middle of the screen; each card and node chain is centred on its row (SkillTreePlantPanel)
-            rows.childAlignment = TextAnchor.UpperCenter;
-        }
-        foreach (PlantData data in plantRegistry.plants)
-        {
-            if (data == null || data.skillTree == null) continue;
-            SkillTreePlantPanel panel = Instantiate(panelPrefab, panelsContainer);
-            panel.Bind(data);
-        }
-    }
-
     void Start()
     {
         HideTooltip();
@@ -124,12 +149,17 @@ public class SkillTreeUI : MonoBehaviour
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame && !TutorialManager.BlocksEscape)
         {
-            if (OverLevel) BackToEndScreen();
+            // the sort menu closes first
+            if (screen != null && screen.MenuOpen) screen.CloseMenu();
+            else if (OverLevel) BackToEndScreen();
             else OnBack();
         }
 
         if (tooltipPanel != null && tooltipPanel.activeSelf)
-            PositionTooltipAtCursor();
+        {
+            if (tooltipAnchor != null) PositionTooltipBeside();
+            else PositionTooltipAtCursor();
+        }
     }
 
     // called by each SkillTreePlantPanel once it decides it should be shown, so RefreshAll can
@@ -146,7 +176,7 @@ public class SkillTreeUI : MonoBehaviour
         // plant's balance, and a +N tag for what it earned since the last visit
         foreach (SkillTreePlantPanel panel in panels)
             if (panel != null) panel.Refresh();
-        RefreshUndo();
+        screen?.Refresh();
     }
 
     // hooked to the Confirm button - commits every staged pick this visit into the real save
@@ -169,6 +199,35 @@ public class SkillTreeUI : MonoBehaviour
     // doesn't use them either, and they fight anything that also tries to position the panel
     // (like following the cursor) or sits inside another layout-controlled container
     public void ShowTooltip(string text, ElementalType element = ElementalType.Neutral) => ShowTooltip(null, text, element);
+
+    // beside a node instead of at the cursor (Tommy, 2026-12-24, GD - Plant Growth Roots Prompt): 20 to its right, or to its left
+    // once that would start past x 1440 (three quarters across), its top kept between y 322 and 840 (proposal)
+    public void ShowTooltipBeside(RectTransform anchor, string title, string text, ElementalType element)
+    {
+        tooltipAnchor = anchor;
+        ShowTooltip(title, text, element);
+    }
+
+    private void PositionTooltipBeside()
+    {
+        RectTransform panelRect = TooltipRect;
+        RectTransform root = panelRect != null ? panelRect.parent as RectTransform : null;
+        if (root == null || tooltipAnchor == null) return;
+        tooltipAnchor.GetWorldCorners(tooltipCorners);
+        Vector2 nodeMin = root.InverseTransformPoint(tooltipCorners[0]);
+        Vector2 nodeMax = root.InverseTransformPoint(tooltipCorners[2]);
+        Rect area = root.rect;
+        float half = SkillNodeButton.NodeSize * 0.5f;
+        Vector2 centre = (nodeMin + nodeMax) * 0.5f;
+        float left = centre.x - half - area.xMin, right = centre.x + half - area.xMin, top = area.yMax - (centre.y + half);
+        float width = panelRect.rect.width;
+        float x = right + 20f;
+        if (x > area.width * 0.75f) x = left - 20f - width;
+        float y = Mathf.Clamp(top, 322f, 840f);
+        panelRect.pivot = new Vector2(0f, 1f);
+        panelRect.position = root.TransformPoint(new Vector3(area.xMin + x, area.yMax - y, 0f));
+        ClampToScreen(panelRect);
+    }
 
     // the title (bold, Tommy 2026-11-24) on its own line with the kit's seam under it, then the text;
     // every piece hangs from the panel's top edge, so the pivot PositionTooltipAtCursor picks each
@@ -216,7 +275,8 @@ public class SkillTreeUI : MonoBehaviour
         panelRect.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, Mathf.Min(y, maxHeight));
 
         Canvas.ForceUpdateCanvases();
-        PositionTooltipAtCursor();
+        if (tooltipAnchor != null) PositionTooltipBeside();
+        else PositionTooltipAtCursor();
     }
 
     // canvas units: the tooltip's space above the title and below the text, and at its sides (more inside
@@ -388,144 +448,15 @@ public class SkillTreeUI : MonoBehaviour
             }
         }
 
-        SkinDock();
+        // the dock is the roots screen's now (PlantGrowthScreen)
     }
-
-    // Unspent Points over Undo, Confirm and Reset in the plant info panel's description box (Tommy, 2026-11-27): the inset
-    // box in the dock colour with his section frame over its edge (SectionFrameLook), in the screen's bottom right corner
-    // (on the root canvas, so on any screen shape), all of it 1.5 times the screen's other sizes (3 canvas units an art
-    // pixel, the pixels still square): bigger planks and bigger words, the points line too
-    private const float DockScale = 1.5f;
-    private const float DockMargin = 12f;
-    private const float DockPlankGap = 8f;
-    private const float DockPlankMinWidth = 160f;
-
-    private void SkinDock()
-    {
-        if (pointsText == null) return;
-        InsectShowcaseStyle kit = InsectShowcaseStyle.Instance;
-        SkillTreeStyle s = SkillTreeStyle.Instance;
-        Transform parent = pointsText.transform.parent;
-        RectTransform confirm = parent.Find("ConfirmButton") as RectTransform;
-        RectTransform reset = parent.Find("ResetButton") as RectTransform;
-
-        // the old Growth Points total only finds the dock's buttons now; it's hidden (Tommy, 2026-11-29)
-        pointsText.gameObject.SetActive(false);
-
-        if (confirm == null || reset == null) return;
-
-        // the group, anchored to the screen's bottom right corner on the root canvas, just over the scroll view
-        Canvas canvas = parent.GetComponentInParent<Canvas>();
-        RectTransform screen = canvas != null ? (RectTransform)canvas.rootCanvas.transform : (RectTransform)parent;
-        GameObject groupObject = new GameObject("UnspentPointsDock", typeof(RectTransform));
-        groupObject.layer = parent.gameObject.layer;
-        RectTransform group = (RectTransform)groupObject.transform;
-        group.SetParent(screen, false);
-        if (parent.parent == screen) group.SetSiblingIndex(parent.GetSiblingIndex() + 1);
-        group.anchorMin = group.anchorMax = group.pivot = new Vector2(1f, 0f);
-        group.anchoredPosition = new Vector2(-DockMargin, DockMargin);
-        group.localScale = new Vector3(DockScale, DockScale, 1f);
-
-        // the box: the description sections' inset box in the dock colour, the section frame over its edge
-        RectTransform box = NewImage("Box", group, kit.insetBox, s.dock, true);
-        Stretch(box);
-        if (SectionFrameLook.Available) SectionFrameLook.Add(box.GetComponent<Image>());
-
-        // the planks in a row, all as wide as the widest (the old buttons' 160 at least): Undo, Confirm, Reset. Undo has
-        // no button in the scene: a plank of its own in the game controls' blue, faded while there's nothing to undo
-        PlankButton undo = PlankButton.Create(group, "Undo", GameControlsStyle.Instance.speed, kit.font, OnUndo);
-        float plankWidth = Mathf.Max(DockPlankMinWidth, undo.NaturalWidth);
-        foreach (RectTransform b in new[] { confirm, reset })
-        {
-            b.SetParent(group, false);
-            b.sizeDelta = new Vector2(plankWidth, PlankHeight);
-        }
-        Plank(confirm, GameControlsStyle.Instance.start);
-        Plank(reset, s.resetPlank);
-        foreach (RectTransform b in new[] { confirm, reset })
-        {
-            PlankButton p = b.GetComponentInChildren<PlankButton>(true);
-            if (p != null) plankWidth = Mathf.Max(plankWidth, p.Rect.sizeDelta.x);
-        }
-        plankWidth = Mathf.Ceil(plankWidth / Px) * Px;
-
-        float pad = SectionFrameLook.Inset;
-        float width = 2f * pad + 3f * plankWidth + 2f * DockPlankGap;
-        float height = 2f * pad + PlankHeight;
-        group.sizeDelta = new Vector2(width, height);
-
-        RectTransform[] row = { undo.Rect, confirm, reset };
-        for (int i = 0; i < row.Length; i++)
-        {
-            RectTransform r = row[i];
-            r.anchorMin = r.anchorMax = Vector2.zero;
-            r.pivot = new Vector2(0.5f, 0.5f);
-            r.anchoredPosition = new Vector2(pad + plankWidth * 0.5f + i * (plankWidth + DockPlankGap), pad + PlankHeight * 0.5f);
-            r.sizeDelta = new Vector2(plankWidth, PlankHeight);
-        }
-        // the planks inside the scene's buttons follow their width
-        foreach (RectTransform b in new[] { confirm, reset })
-        {
-            PlankButton p = b.GetComponentInChildren<PlankButton>(true);
-            if (p != null) p.Rect.sizeDelta = new Vector2(plankWidth, p.Rect.sizeDelta.y);
-        }
-
-        undoGroup = undo.gameObject.AddComponent<CanvasGroup>();
-        RefreshUndo();
-    }
-
-    private CanvasGroup undoGroup;
 
     // hooked to the Undo plank - un-stages the newest pick not yet confirmed
     public void OnUndo() => SkillTreeSession.UndoLast();
 
-    private void RefreshUndo()
-    {
-        if (undoGroup == null) return;
-        bool any = SkillTreeSession.HasPending;
-        undoGroup.alpha = any ? 1f : 0.45f;
-        undoGroup.interactable = any;
-        undoGroup.blocksRaycasts = any;
-    }
-
-    // canvas units: the buttons' height (GameControlsStyle.buttonHeight art px)
-    private static float PlankHeight => GameControlsStyle.Instance.buttonHeight * Px;
-
-    // a button's footprint once it is a plank: its own centre and width, the plank's height
-    private static Rect Bounds(RectTransform r, float height) =>
-        new Rect(r.anchoredPosition.x - r.sizeDelta.x * 0.5f, r.anchoredPosition.y - height * 0.5f, r.sizeDelta.x, height);
-
-    // the button's old look hides and a plank with the same word sits in its place, as wide as it was,
-    // clicking the same button (so Confirm and Reset keep their wiring)
-    private static void Plank(RectTransform buttonRect, GameControlsStyle.ButtonColors colors)
-    {
-        Button button = buttonRect.GetComponent<Button>();
-        if (button == null || buttonRect.GetComponentInChildren<PlankButton>(true) != null) return;
-        Image face = buttonRect.GetComponent<Image>();
-        TMP_Text word = buttonRect.GetComponentInChildren<TMP_Text>(true);
-        string text = word != null && !string.IsNullOrEmpty(word.text) ? word.text : buttonRect.name;
-        if (face != null) face.enabled = false;
-        if (word != null) word.gameObject.SetActive(false);
-        PlankButton plank = PlankButton.Create(buttonRect, text, colors, InsectShowcaseStyle.Instance.font, () => button.onClick.Invoke());
-        RectTransform r = plank.Rect;
-        r.anchorMin = r.anchorMax = r.pivot = new Vector2(0.5f, 0.5f);
-        r.anchoredPosition = Vector2.zero;
-        r.sizeDelta = new Vector2(Mathf.Max(r.sizeDelta.x, Mathf.Round(buttonRect.sizeDelta.x / Px) * Px), r.sizeDelta.y);
-    }
-
     private static void HideScrollbar(Scrollbar bar)
     {
         if (bar != null) bar.gameObject.SetActive(false);
-    }
-
-    private static void SkinScrollbar(Scrollbar bar)
-    {
-        if (bar == null) return;
-        InsectShowcaseStyle kit = InsectShowcaseStyle.Instance;
-        SkillTreeStyle s = SkillTreeStyle.Instance;
-        bar.transition = Selectable.Transition.None;
-        SetKit(bar.GetComponent<Image>(), kit.stripSunken, s.scrollTrack, true);
-        if (bar.handleRect != null) SetKit(bar.handleRect.GetComponent<Image>(), s.white, s.scrollHandle, false);
     }
 
     private static RectTransform NewImage(string name, Transform parent, Sprite sprite, Color color, bool sliced)
@@ -561,43 +492,8 @@ public class SkillTreeUI : MonoBehaviour
 
     public void HideTooltip()
     {
+        tooltipAnchor = null;
         if (tooltipPanel != null) tooltipPanel.SetActive(false);
-    }
-
-    // Main Menu (yellow) at the top left and Next Level (blue) at the top right, 330 by 60, their tops at 46
-    private void BuildAfterLevelButtons(int level, bool lost)
-    {
-        // this screen's own canvas, the one its plant panels are on: any canvas could be one that lives on across scenes
-        // (settings, the loadout, the fade), which would keep the buttons after Plant Growth is left (Tommy, 2026-11-29)
-        Canvas canvas = panelsContainer != null ? panelsContainer.GetComponentInParent<Canvas>() : null;
-        if (canvas == null)
-            foreach (Canvas c in FindObjectsByType<Canvas>(FindObjectsSortMode.None))
-                if (c.isRootCanvas && c.gameObject.scene == gameObject.scene) { canvas = c; break; }
-        if (canvas == null) return;
-        RectTransform root = (RectTransform)canvas.rootCanvas.transform;
-        PlankButton menu = EncyclopediaUI.Plank(root, "Main Menu", EndScreenKit.YellowFace, EncyclopediaUI.Hex("#4A2814"),
-            EndScreenKit.ButtonWidth / 1.5f, 1.5f, OnBack);
-        Corner(menu.Rect, 0f, 40f);
-        // after a loss: Restart, the lost level again from its loadout, as Victory's Restart
-        if (lost)
-        {
-            PlankButton again = EncyclopediaUI.Plank(root, "Restart", EndScreenKit.GreenFace, EncyclopediaUI.Hex("#1D3D12"),
-                EndScreenKit.ButtonWidth / 1.5f, 1.5f, () => StartLevel(level));
-            Corner(again.Rect, 1f, -40f);
-            return;
-        }
-        int next = level + 1;
-        if (!GameManager.HasLevel(next)) return;
-        PlankButton go = EncyclopediaUI.Plank(root, "Next Level", EndScreenKit.BlueFace, EncyclopediaUI.Hex("#12305A"),
-            EndScreenKit.ButtonWidth / 1.5f, 1.5f, () => StartLevel(next));
-        Corner(go.Rect, 1f, -40f);
-    }
-
-    private static void Corner(RectTransform r, float side, float x)
-    {
-        r.anchorMin = r.anchorMax = r.pivot = new Vector2(side, 1f);
-        r.anchoredPosition = new Vector2(x, -46f);
-        r.sizeDelta = new Vector2(EndScreenKit.ButtonWidth / 1.5f, EndScreenKit.ButtonHeight / 1.5f);
     }
 
     // over the level: drawn over its end screen and under the scene fade, this scene's camera after the level's (so it looks
@@ -639,7 +535,7 @@ public class SkillTreeUI : MonoBehaviour
 
     // the same as Victory's Next Level: the level after the won one (or the lost one again), from its loadout. over the
     // level it leaves the level as Victory does (GameManager, which also starts time again)
-    private void StartLevel(int level)
+    public void StartLevel(int level)
     {
         if (SceneTransition.IsTransitioning) return;
         if (OverLevel && GameManager.instance != null)
