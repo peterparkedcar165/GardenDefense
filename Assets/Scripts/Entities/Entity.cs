@@ -951,8 +951,10 @@ public abstract class Entity : MonoBehaviour
         RefreshCombatState();
         source.RefreshCombatState();
         TriggerHitFlash();
+        // the plant's own hits only: an insect fighting for it (the Poison Shroom's Mind Control) bites in its name, not with
+        // its attack's sound
         if (source is Plant impactPlant && impactPlant.data != null && System.Array.Exists(damageTag, t => t == DamageTag.Attack)
-            && !System.Array.Exists(damageTag, t => t == DamageTag.SilentHit))
+            && !System.Array.Exists(damageTag, t => t == DamageTag.SilentHit || t == DamageTag.MinionAttack))
             SfxPlayer.Play(impactPlant.data.hitSound, transform.position);
         if (this is Insect soundInsect && soundInsect.data != null && !System.Array.Exists(damageTag, t => t == DamageTag.DoT))
             SfxPlayer.Play(soundInsect.data.hitSound, transform.position);
