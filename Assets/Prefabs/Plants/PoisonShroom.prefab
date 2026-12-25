@@ -48,6 +48,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 46f550e62ebea9b4dbe5c81ce08d2cf9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PoisonShroom
+  bodyAnimator: {fileID: 7177921360848009665}
   baseMaxHealth: 0
   baseAttackDamage: 0
   baseMagicPower: 0
@@ -402,6 +403,10 @@ MonoBehaviour:
   piercing: 0
   piercingAdder: 0
   eyeFlashSprite: {fileID: 21300000, guid: 360af2f9741a481d951d7d5aca248768, type: 3}
+  blinkFrames:
+  - {fileID: -2973561029419199866, guid: 7a89516ea07542bcac719ec111d2dc33, type: 3}
+  - {fileID: 3835664066022461890, guid: 7a89516ea07542bcac719ec111d2dc33, type: 3}
+  - {fileID: -8309018515651781433, guid: 7a89516ea07542bcac719ec111d2dc33, type: 3}
 --- !u!58 &2239396661144763570
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -539,6 +544,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8508544854293733208}
   - component: {fileID: 8732762023155050746}
+  - component: {fileID: 7177921360848009665}
   m_Layer: 3
   m_Name: Visual
   m_TagString: Untagged
@@ -561,6 +567,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1839221878583724804}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &7177921360848009665
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2897296917419264110}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: da67802da2f1421695aa5f40632745b9, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!212 &8732762023155050746
 SpriteRenderer:
   serializedVersion: 2
@@ -610,7 +638,7 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: c39f8af90b2d4aa18879ef180d1be26b, type: 3}
+  m_Sprite: {fileID: -5002336229283731954, guid: 7a89516ea07542bcac719ec111d2dc33, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

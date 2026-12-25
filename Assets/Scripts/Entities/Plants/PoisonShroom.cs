@@ -88,8 +88,32 @@ public class PoisonShroom : Shooter
     {
         base.Update();
         Float();
-        TickEyes();
+        HoldIdle();
         TickAim();
+    }
+
+    // after the animator has put up this frame's sprite, so the lit eyes never show over closed lids
+    private void LateUpdate() => TickEyes();
+
+    // HIS IDLE (Tommy, 2026-12-25, GD - Poison Shroom Idle Animation Prompt): poisonshroom_idle.png, 16 frames at 150 ms. his
+    // tentacles' movement plays twice in it and he blinks once, nothing else on him moves. the clip only changes his sprite;
+    // his float stays in Float. a loop is as long as his bob, and each one starts it where its own bob starts, so several of
+    // him don't blink together
+    private static readonly int IdleState = Animator.StringToHash("Idle");
+
+    protected override void Start()
+    {
+        base.Start();
+        if (bodyAnimator != null) bodyAnimator.Play(IdleState, 0, Mathf.Repeat(_floatClock / FloatPeriod, 1f));
+    }
+
+    // it holds its frame while his float holds, stunned. Frozen Solid stops it and sets it going again by itself
+    // (FrozenSolidEffect), so it is left alone then
+    private void HoldIdle()
+    {
+        if (bodyAnimator == null || IsFrozenSolid) return;
+        float speed = IsStunned ? 0f : 1f;
+        if (bodyAnimator.speed != speed) bodyAnimator.speed = speed;
     }
 
     // he floats (Tommy, 2026-12-25: "the poison shroom will be floating, but not too high so it doesn't obstruct plants on the
@@ -167,9 +191,10 @@ public class PoisonShroom : Shooter
     }
 
     // his eyes light up as he does it (the prompt's, placeholder art: eyeFlashSprite, only his eye pixels, brighter), over
-    // his sprite, turned with it
+    // his sprite, turned with it. drawn for open eyes, so not on the frames of his idle he blinks on (blinkFrames, 8 to 10)
     private const float EyeFlashTime = 0.3f;
     [SerializeField] private Sprite eyeFlashSprite;
+    [SerializeField] private Sprite[] blinkFrames;
     private SpriteRenderer _eyes;
     private float _eyeFlashLeft;
 
@@ -193,7 +218,8 @@ public class PoisonShroom : Shooter
         if (_eyes == null) return;
         _eyeFlashLeft = Mathf.Max(0f, _eyeFlashLeft - Time.deltaTime);
         SpriteRenderer body = MainRenderer;
-        _eyes.enabled = _eyeFlashLeft > 0f && body != null && body.enabled;
+        _eyes.enabled = _eyeFlashLeft > 0f && body != null && body.enabled
+            && (blinkFrames == null || System.Array.IndexOf(blinkFrames, body.sprite) < 0);
         if (!_eyes.enabled) return;
         _eyes.flipX = body.flipX;
         _eyes.sortingLayerID = body.sortingLayerID;
