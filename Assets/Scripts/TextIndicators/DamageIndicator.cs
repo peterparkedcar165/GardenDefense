@@ -9,9 +9,9 @@ public class DamageIndicator : TextIndicator
     // loaded once on first use instead of a resources lookup on every hit
     private static GameObject prefab;
 
-    // a crit's outline: the font's black outline, thicker (Tommy, 2026-12-24: "crit damages to also have a darker outline"; the
-    // font's own is 0.159, so a crit's is about twice as heavy, proposal), on one material every crit number shares
-    private const float CritOutlineWidth = 0.3f;
+    // a crit's outline: the font's black outline, thicker (Tommy, 2026-12-24: "crit damages to also have a darker outline"; 0.5,
+    // was 0.3; the font's own is 0.159), on one material every crit number shares
+    private const float CritOutlineWidth = 0.5f;
     private static Material normalMaterial, critMaterial;
 
     public static void Spawn(Vector3 position, float damage, ElementalType elementalType, bool isCrit)
