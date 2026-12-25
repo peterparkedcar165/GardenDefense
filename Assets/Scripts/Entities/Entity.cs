@@ -204,7 +204,8 @@ public abstract class Entity : MonoBehaviour
         bool isMelee = System.Array.Exists(data.tags, t => t == DamageTag.Melee);
         bool isSingleTargetProjectile = System.Array.Exists(data.tags, t => t == DamageTag.Projectile || t == DamageTag.Beam)
             && System.Array.Exists(data.tags, t => t == DamageTag.SingleTarget);
-        if (!isMelee && !isSingleTargetProjectile) return;
+        // a damage over time tick that counts as an attack (the Poison Shroom's Toxin at max Attack level, Tommy 2026-12-25)
+        if (!isMelee && !isSingleTargetProjectile && !IsAttackTick(data.tags)) return;
 
         FloralGlowEffect floralGlow = data.source.GetEffect<FloralGlowEffect>();
         if (floralGlow != null)
@@ -637,8 +638,10 @@ public abstract class Entity : MonoBehaviour
 
         // melee attacks roll their miss check upstream in ReceiveAttack (so the counter
         // can be gated on the same result); here we only handle non-melee attacks
+        // a damage over time tick that counts as an attack never misses
         if (System.Array.Exists(damageTag, t => t == DamageTag.Attack)
-            && !System.Array.Exists(damageTag, t => t == DamageTag.Melee))
+            && !System.Array.Exists(damageTag, t => t == DamageTag.Melee)
+            && !System.Array.Exists(damageTag, t => t == DamageTag.DoT))
         {
             float missChance = Mathf.Clamp01(evasion - source.accuracy);
             if (UnityEngine.Random.value < missChance)
@@ -946,9 +949,10 @@ public abstract class Entity : MonoBehaviour
         source.totalDamageDealt += finalDamage; // FOR DEBUG
         if (this is Insect damagedInsect) damagedInsect.lastSource = source;
         // lifesteal only drinks from attacks, never from damage over time, skills or splash procs
-        // without the attack tag (Tommy, 2026-11-21)
+        // without the attack tag (Tommy, 2026-11-21), but a tick that counts as an attack is one (the Poison
+        // Shroom's Toxin at max Attack level, Tommy 2026-12-25: it fires on hit effects, Lifesap among them)
         if (source.lifesteal > 0f && System.Array.Exists(damageTag, t => t == DamageTag.Attack)
-            && !System.Array.Exists(damageTag, t => t == DamageTag.DoT))
+            && (!System.Array.Exists(damageTag, t => t == DamageTag.DoT) || IsAttackTick(damageTag)))
             source.Heal(finalDamage * source.lifesteal, null, LifestealHealTags);
 
         // damage indicator
@@ -1053,6 +1057,10 @@ public abstract class Entity : MonoBehaviour
             if (t == tag) return true;
         return false;
     }
+
+    // a damage over time tick that counts as an attack (Attack and DoT both): it fires on hit effects like an attack, but
+    // nothing that counts attacks (Echo Seed, Twin Pod) counts it, and it never adds Toxin stacks (Tommy, 2026-12-25)
+    public static bool IsAttackTick(DamageTag[] tags) => HasTag(tags, DamageTag.Attack) && HasTag(tags, DamageTag.DoT);
 
 // method for death
     // set the first time this entity's death runs: it is only destroyed at the end of the frame, and a

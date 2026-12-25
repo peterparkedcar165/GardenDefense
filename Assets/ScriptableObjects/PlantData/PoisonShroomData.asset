@@ -96,13 +96,15 @@ MonoBehaviour:
   skillSound:
     clips: []
   basePoisonDPS: 8
-  baseToxicSporeDuration: 3
+  baseToxinDuration: 6
+  maxToxinStacks: 5
   path1AttackDamagePerLevel: 2
   path1AttackSpeedPerLevel: 0.08
   path1AttackRangePerLevel: 0.14
-  path1MaxSplashTargets: 3
-  path2ToxicSporeDurationPerLevel: 0.6
-  basePercentHealthDPS: 0.005
-  path2PercentHealthDPSPerLevel: 0.002
+  basePercentHealthPerStack: 0.003
+  path2PercentHealthPerStackPerLevel: 0.001
+  contagionTargets: 2
+  baseContagionRange: 1.5
+  path2ContagionRangePerLevel: 0.25
   path3SkillDurationPerLevel: 3
   path3RadiusPerLevel: 0.3

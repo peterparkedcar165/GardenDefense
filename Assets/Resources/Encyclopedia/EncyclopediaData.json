@@ -2862,8 +2862,8 @@
    "more": 0
   },
   {
-   "id": "ToxicSpore",
-   "name": "Toxic Spore",
+   "id": "Toxin",
+   "name": "Toxin",
    "color": "#A020F0",
    "isNew": false,
    "type": "Debuff",
@@ -2871,13 +2871,13 @@
     "Debuff",
     "Damage Over Time"
    ],
-   "desc": "Deals <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage every second, plus a share of the insect's current <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>. Each Poison Shroom keeps her own on an insect.",
+   "desc": "Stacks up to <color=#00FF00><b>5</b></color> times, and every new stack starts its duration again. Each second it deals <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage for every stack, plus a share of the insect's current <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> per stack. When the insect dies, its stacks jump to the insects nearest it (Contagion). Each Poison Shroom keeps her own on an insect.",
    "sources": [
     {
      "kind": "plants",
      "id": "PoisonShroom",
      "name": "Poison Shroom",
-     "detail": "her spore hits: <color=#00FF00><b>14</b></color> (her <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color>) when it lands and every second after, plus <color=#00FF00><b>0.5%</b></color> of the insect's current <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> per second, for <color=#00FF00><b>3s</b></color> (+0.6s and +0.2% per Passive level); at max Attack level her hits also spread it to the <color=#00FF00><b>3</b></color> nearest insects within <color=#00FF00><b>1</b></color>; at max Passive level its ticks can <color=#FFD700><b><link=\"kw:critically strike\">critically strike</link></b></color>; at max Skill level her Poison Field gives it to insects inside; with Executioner's Bloom (Plant Growth), <color=#00FF00><b>+66%</b></color> damage to insects under <color=#00FF00><b>33%</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>"
+     "detail": "her spore hits, a stack each: <color=#00FF00><b>14</b></color> (her <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color>) per stack when it first lands and every second after, plus <color=#00FF00><b>0.3%</b></color> of the insect's current <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> per stack per second (+0.1% per Passive level), for <color=#00FF00><b>6s</b></color>, at most <color=#00FF00><b>5</b></color> stacks; Contagion (her Passive): when the insect dies, its stacks jump to the <color=#00FF00><b>2</b></color> nearest insects within <color=#00FF00><b>1.5</b></color> tiles (+0.25 per Passive level); at max Attack level its ticks count as attacks and apply <b>On-Hit</b> effects; at max Passive level its ticks can <color=#FFD700><b><link=\"kw:critically strike\">critically strike</link></b></color>; at max Skill level her Poison Field adds a stack every tick; with Executioner's Bloom (Plant Growth), <color=#00FF00><b>+66%</b></color> damage to insects under <color=#00FF00><b>33%</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>"
     }
    ],
    "more": 0
@@ -4581,7 +4581,7 @@
      "kind": "plants",
      "id": "PoisonShroom",
      "name": "Poison Shroom",
-     "detail": "Toxic Spore, Poison Field"
+     "detail": "Toxin, Poison Field"
     },
     {
      "kind": "plants",
@@ -5319,8 +5319,8 @@
     },
     {
      "kind": "effects",
-     "id": "ToxicSpore",
-     "name": "Toxic Spore",
+     "id": "Toxin",
+     "name": "Toxin",
      "detail": ""
     },
     {
@@ -6518,7 +6518,7 @@
     "Plants"
    ],
    "desc": "Extra crit chance for its damage over time.",
-   "how": "A tick of damage over time that can crit rolls <color=#FFD700><b><link=\"kw:Crit Chance\">Crit Chance</link></b></color> plus DoT Critical Chance: with the usual <color=#00FF00><b>5%</b></color> and <color=#00FF00><b>+10%</b></color>, each tick crits <color=#00FF00><b>15%</b></color> of the time, dealing <color=#FFD700><b><link=\"kw:Crit Damage\">Crit Damage</link></b></color>. The Sunflower's <b><link=\"kw:Sunray\">Sunray</link></b> can always crit. <b><link=\"kw:Burn\">Burn</link></b>, <b><link=\"kw:Poisoned\">Poisoned</link></b>, <b><link=\"kw:Frostbite\">Frostbite</link></b> and Toxic Spore only can once something lets that plant's damage over time crit, like the <b>Critical Rot</b> mulch, which also gives <color=#00FF00><b>+10%</b></color> to <color=#00FF00><b>+40%</b></color> DoT Critical Chance, or the Poison Shroom's maxed Passive.",
+   "how": "A tick of damage over time that can crit rolls <color=#FFD700><b><link=\"kw:Crit Chance\">Crit Chance</link></b></color> plus DoT Critical Chance: with the usual <color=#00FF00><b>5%</b></color> and <color=#00FF00><b>+10%</b></color>, each tick crits <color=#00FF00><b>15%</b></color> of the time, dealing <color=#FFD700><b><link=\"kw:Crit Damage\">Crit Damage</link></b></color>. The Sunflower's <b><link=\"kw:Sunray\">Sunray</link></b> can always crit. <b><link=\"kw:Burn\">Burn</link></b>, <b><link=\"kw:Poisoned\">Poisoned</link></b>, <b><link=\"kw:Frostbite\">Frostbite</link></b> and Toxin only can once something lets that plant's damage over time crit, like the <b>Critical Rot</b> mulch, which also gives <color=#00FF00><b>+10%</b></color> to <color=#00FF00><b>+40%</b></color> DoT Critical Chance, or the Poison Shroom's maxed Passive.",
    "tag": "DoT"
   },
   {

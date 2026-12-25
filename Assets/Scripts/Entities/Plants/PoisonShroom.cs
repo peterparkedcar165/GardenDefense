@@ -5,18 +5,30 @@ public class PoisonShroom : Shooter
 {
     private PoisonShroomData PSData => data as PoisonShroomData;
     public float PoisonBaseDPS => PSData?.basePoisonDPS ?? 0f;
-    // duration scaling now lives on Path2 (passive), not Path1 (attack) - toxicSporeDurationAdder
-    // is a flat bonus from the skill tree (see PlantStatApplier.ToxicSporeDurationFlat)
-    public float toxicSporeDurationAdder;
-    public float ToxicSporeDuration => ((PSData?.baseToxicSporeDuration ?? 3f) + (PSData?.path2ToxicSporeDurationPerLevel ?? 0.4f) * effectivePath2Level + toxicSporeDurationAdder) * (1 + passiveDuration);
-    // fraction of the target's current health Toxic Spore deals as bonus damage per second
-    public float PercentHealthDPS => (PSData?.basePercentHealthDPS ?? 0.012f) + (PSData?.path2PercentHealthDPSPerLevel ?? 0.004f) * effectivePath2Level;
+
+    // TOXIN (Tommy, 2026-12-25, GD - Poison Shroom Toxin and Twin Pod Prompt: Toxic Spore renamed Toxin, and it stacks):
+    // each spore adds a stack, up to the cap, every new stack starting the duration again (ToxinEffect). its duration is
+    // the attack's now (it was the passive's, longer per Passive level): the data's plus the Plant Growth node's flat seconds
+    // (toxinDurationAdder, PlantStatApplier.ToxinDurationFlat)
+    public float toxinDurationAdder;
+    public float ToxinDuration => (PSData?.baseToxinDuration ?? 6f) + toxinDurationAdder;
+    public int MaxToxinStacks => Mathf.Max(1, PSData?.maxToxinStacks ?? 5);
+
+    // CONTAGION (her passive, Tommy 2026-12-25): the share of the insect's current health a Toxin stack deals a second,
+    // and how far and to how many insects a dying insect's stacks jump (SpreadContagion)
+    public float PercentHealthPerStack => (PSData?.basePercentHealthPerStack ?? 0.003f) + (PSData?.path2PercentHealthPerStackPerLevel ?? 0.001f) * effectivePath2Level;
+    public float ContagionRange => (PSData?.baseContagionRange ?? 1.5f) + (PSData?.path2ContagionRangePerLevel ?? 0.25f) * effectivePath2Level;
+    public int ContagionTargets => Mathf.Max(0, PSData?.contagionTargets ?? 2);
+
+    // her Passive's max level: Damage Over Time can crit, and DoT Critical Chance +15% (it raised Critical Chance, which
+    // her ticks only add to; now the DoT one, as the Codebase State flagged)
+    private const float Path2DotCritChance = 0.15f;
 
     public float activeRadius;
     [SerializeField] private GameObject poisonBlobPrefab;
 
-    // tracks whether this instance currently owns the DotCanCrit source granted by a maxed Path2,
-    // so UpdateStats (which runs every frame) adds/removes it exactly once on each state change
+    // tracks whether this instance currently owns the DotCanCrit source and the DoT Critical Chance granted by a maxed
+    // Path2, so UpdateStats (which runs every frame) adds/removes them exactly once on each state change
     private bool _dotCanCritFromPath2;
 
     // reused by FindTarget on every call (cleared first) so targeting makes no garbage; only
@@ -75,49 +87,87 @@ public class PoisonShroom : Shooter
         }
     }
 
-    // avoids insects already carrying this Poison Shroom's own Toxic Spores, so its seeds
-    // spread across the crowd instead of piling onto one target. if everything in range is
-    // already infected, it re-applies to whichever has the least time left, refreshing it
-    // right as it would otherwise fall off
+    // whom her spores go for, now that Toxin stacks (Claude's pick, proposal, 2026-12-25; her spores used to spread to
+    // insects without one): her forced target first; then an insect whose Toxin from her is about to run out (within
+    // RefreshMargin), so its stacks aren't lost; then, by her targeting mode, one still below the stack cap; and when every
+    // insect in range is capped, the one whose Toxin has the least time left
     protected override GameObject FindTarget()
     {
-        List<Insect> fresh = _freshScratch;
-        fresh.Clear();
-        Insect leastTimeInsect = null;
-        float leastTime = float.MaxValue;
+        if (forcedPriorityTarget != null && forcedPriorityTarget.IsAlive)
+        {
+            GameObject forced = base.FindTarget();
+            if (forced != null && forced == forcedPriorityTarget.gameObject) return forced;
+        }
+
+        List<Insect> building = _freshScratch;
+        building.Clear();
+        Insect expiring = null, leastTimeInsect = null;
+        float expiringTime = float.MaxValue, leastTime = float.MaxValue;
+        float margin = RefreshMargin;
+        int cap = MaxToxinStacks;
 
         foreach (Insect insect in Insect.allInsects)
         {
             if (insect == null || !insect.IsAlive) continue;
             float distance = insect.SeenDistance(Vector3.Distance(transform.position, insect.transform.position));
-            if (distance > attackRange || !IsValidNightTarget(insect, distance) || !InSight(insect)) continue;
+            if (!IsWithinAttackRange(insect, distance) || !IsValidNightTarget(insect, distance) || !InSight(insect)) continue;
 
-            ToxicSporeEffect ownSpore = FindOwnToxicSpore(insect);
-            if (ownSpore == null)
-            {
-                fresh.Add(insect);
-            }
-            else if (ownSpore.duration < leastTime)
-            {
-                leastTime = ownSpore.duration;
-                leastTimeInsect = insect;
-            }
+            ToxinEffect own = FindOwnToxin(insect);
+            if (own == null || own.Stacks < cap) building.Add(insect);
+            if (own == null) continue;
+            if (own.duration <= margin && own.duration < expiringTime) { expiringTime = own.duration; expiring = insect; }
+            if (own.Stacks >= cap && own.duration < leastTime) { leastTime = own.duration; leastTimeInsect = insect; }
         }
 
-        if (fresh.Count > 0) return PickByTargeting(fresh);
-        if (leastTimeInsect != null) return leastTimeInsect.gameObject;
-        // nothing passed the range and night checks above, and the normal search uses those same
-        // checks (plus more), so all it could still return is her forced target. without one it
-        // would only scan every insect again to find nothing (the usual idle state)
-        if (forcedPriorityTarget == null) return null;
-        return base.FindTarget();
+        if (expiring != null) return expiring.gameObject;
+        if (building.Count > 0) return PickByTargeting(building);
+        return leastTimeInsect != null ? leastTimeInsect.gameObject : null;
     }
 
-    private ToxicSporeEffect FindOwnToxicSpore(Insect insect)
+    // a Toxin with less than this left gets its refresh first: one attack's wait plus about a spore's flight
+    private float RefreshMargin => attackCooldown + 0.5f;
+
+    public ToxinEffect FindOwnToxin(Insect insect)
     {
         foreach (StatusEffect e in insect.activeEffects)
-            if (e is ToxicSporeEffect spore && spore.source == this) return spore;
+            if (e is ToxinEffect toxin && toxin.source == this) return toxin;
         return null;
+    }
+
+    // Contagion: an insect with her Toxin died (ToxinEffect.OnTargetDied). its stacks jump to the nearest insects within
+    // her contagion range of it, each gaining that many (up to the cap) with a fresh duration as the spore puff carrying
+    // them lands (ContagionPuff, placeholder art)
+    public void SpreadContagion(Insect dying, int stacks)
+    {
+        int count = ContagionTargets;
+        if (dying == null || stacks <= 0 || count <= 0) return;
+        Vector3 from = dying.transform.position;
+        float range = ContagionRange;
+        List<(Insect insect, float distance)> near = UnityEngine.Pool.ListPool<(Insect, float)>.Get();
+        try
+        {
+            foreach (Insect insect in Insect.allInsects)
+            {
+                if (insect == null || insect == dying || !insect.IsAlive || insect.team == Team.Friendly) continue;
+                float distance = Vector3.Distance(from, insect.transform.position);
+                if (distance <= range) near.Add((insect, distance));
+            }
+            near.Sort((a, b) => a.distance.CompareTo(b.distance));
+            Vector3 start = dying.GetAimPoint();
+            for (int i = 0; i < near.Count && i < count; i++)
+            {
+                Insect receiver = near[i].insect;
+                ContagionPuff.Launch(start, receiver, () =>
+                {
+                    if (this == null || receiver == null || !receiver.IsAlive) return;
+                    receiver.ApplyEffect(new ToxinEffect(receiver, ToxinDuration, stacks, this));
+                });
+            }
+        }
+        finally
+        {
+            UnityEngine.Pool.ListPool<(Insect, float)>.Release(near);
+        }
     }
 
     private GameObject PickByTargeting(List<Insect> candidates)
@@ -144,8 +194,8 @@ public class PoisonShroom : Shooter
 
     public override void UpdateStats()
     {
-        // Executioner's Bloom trades Total Attack Damage for bonus Toxic Spore damage against
-        // low-health insects (applied only in ToxicSporeEffect, not the Poison Field skill).
+        // Executioner's Bloom trades Total Attack Damage for bonus Toxin damage against
+        // low-health insects (applied only in ToxinEffect, not the Poison Field skill).
         // attackDamageTotalMultiplier is an input to base.UpdateStats()'s formula, so it's
         // toggled around the call like AcornKnight's defensive-stance speed penalty, rather than post-multiplying
         // the already-computed attackDamage
@@ -153,23 +203,20 @@ public class PoisonShroom : Shooter
         float damagePenalty = executionersBloom ? -0.25f : 0f;
         attackDamageTotalMultiplier += damagePenalty;
 
+        // Path2 max bonus: can deal Critical Damage with DoT effects, plus DoT Critical Chance. DotCanCrit is a
+        // ref counted toggle (other sources could grant it too) and the chance an adder (Critical Rot adds to it too), so
+        // both are only changed on an actual state change rather than every frame, before the stats are worked out
+        bool maxed = IsPath2Maxed;
+        if (maxed != _dotCanCritFromPath2)
+        {
+            if (maxed) { AddDotCanCrit(); criticalDotChanceAdder += Path2DotCritChance; }
+            else { RemoveDotCanCrit(); criticalDotChanceAdder -= Path2DotCritChance; }
+            _dotCanCritFromPath2 = maxed;
+        }
+
         base.UpdateStats();
 
         attackDamageTotalMultiplier -= damagePenalty;
-
-        // Path2 max bonus: can deal Critical Damage with DoT effects, plus bonus Critical Chance.
-        // DotCanCrit is a ref-counted toggle (other sources could grant it too), so it's only
-        // added/removed on an actual state change rather than every frame
-        if (IsPath2Maxed)
-        {
-            if (!_dotCanCritFromPath2) { AddDotCanCrit(); _dotCanCritFromPath2 = true; }
-            criticalChance += 0.15f;
-        }
-        else if (_dotCanCritFromPath2)
-        {
-            RemoveDotCanCrit();
-            _dotCanCritFromPath2 = false;
-        }
     }
 
     public override void OnPath3Upgrade(int level)
@@ -233,8 +280,9 @@ public class PoisonShroom : Shooter
     public override string GetDescription() =>
         $"The {GetName()} fires toxic spores that poison the target over time.";
 
+    // the texts (Tommy, 2026-12-25: the prompt's drafts by Claude; he may rewrite them in the Plant Tooltip Editor)
     public override string GetAttackDescription() =>
-        $"Fires <color=purple><b>Toxic Spores</b></color> at the target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} per second for <color=green><b>{ToxicSporeDuration:F1}</b></color> seconds.";
+        $"Fires a spore at its target that inflicts a stack of <color=purple><b>Toxin</b></color>, up to <color=green><b>{MaxToxinStacks}</b></color> stacks. <color=purple><b>Toxin</b></color> deals <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} per stack every second for <color=green><b>{ToxinDuration:F1}</b></color> seconds; every new stack refreshes the duration.";
 
     public override string GetPath1Description(bool details = false)
     {
@@ -242,32 +290,33 @@ public class PoisonShroom : Shooter
         float aspl    = PSData?.path1AttackSpeedPerLevel ?? 0.08f;
         float rangepl = PSData?.path1AttackRangePerLevel ?? 0.1f;
         string desc = details
-            ? $"Fires <color=purple><b>Toxic Spores</b></color> at the target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} per second for <color=green><b>{ToxicSporeDuration:F1}</b></color> seconds."
+            ? $"Fires a spore at its target that inflicts a stack of <color=purple><b>Toxin</b></color>, up to <color=green><b>{MaxToxinStacks}</b></color> stacks. <color=purple><b>Toxin</b></color> deals <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} per stack every second for <color=green><b>{ToxinDuration:F1}</b></color> seconds; every new stack refreshes the duration."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:F1}</b></color> per level. [<color=green><b>+{rangepl * effectivePath1Level:F1}</b></color>]\n\n" +
-               $"{Level5Section(path1Level, $"Attacks splash onto the <color=green><b>{(PSData?.path1MaxSplashTargets ?? 2)}</b></color> nearest insects within a <color=green><b>1</b></color> radius, applying <color=purple><b>Toxic Spores</b></color>. Affects up to <color=green><b>{(PSData?.path1MaxSplashTargets ?? 2) + 1}</b></color> insects total, including the main target.")}\n\n" +
+               $"{Level5Section(path1Level, $"<color=purple><b>Toxin</b></color>'s damage counts as <color=green><b>Attack</b></color> and applies <color=#FF80C0><b>On-Hit</b></color> effects.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }
 
     public override string GetPassiveDescription() =>
-        $"While active, <color=purple><b>Toxic Spore</b></color> deals an additional <color=green><b>{PercentHealthDPS * 100f:F1}%</b></color> of the target's current health per second.";
+        $"<color=purple><b>Contagion</b></color>: when an insect with <color=purple><b>Toxin</b></color> dies, its stacks spread to the <color=green><b>{ContagionTargets}</b></color> nearest insects within <color=green><b>{ContagionRange:F2}</b></color> tiles. <color=purple><b>Toxin</b></color> also deals <color=green><b>{PercentHealthPerStack * 100f:F1}%</b></color> of the target's current health per stack every second.";
 
     public override string GetPath2Description(bool details = false)
     {
-        float durpl  = PSData?.path2ToxicSporeDurationPerLevel ?? 0.4f;
-        float pctBase = PSData?.basePercentHealthDPS ?? 0.012f;
-        float pctpl   = PSData?.path2PercentHealthDPSPerLevel  ?? 0.004f;
+        float pctBase   = PSData?.basePercentHealthPerStack ?? 0.003f;
+        float pctpl     = PSData?.path2PercentHealthPerStackPerLevel ?? 0.001f;
+        float rangeBase = PSData?.baseContagionRange ?? 1.5f;
+        float rangepl   = PSData?.path2ContagionRangePerLevel ?? 0.25f;
         string desc = details
-            ? $"While active, <color=purple><b>Toxic Spore</b></color> deals an additional <color=green><b>[({pctBase * 100f:F1}%) + ({pctpl * 100f:F1}%/Lvl.)]</b></color> of the target's current health per second."
+            ? $"<color=purple><b>Contagion</b></color>: when an insect with <color=purple><b>Toxin</b></color> dies, its stacks spread to the <color=green><b>{ContagionTargets}</b></color> nearest insects within <color=green><b>[({rangeBase:F2}) + ({rangepl:F2}/Lvl.)]</b></color> tiles. <color=purple><b>Toxin</b></color> also deals <color=green><b>[({pctBase * 100f:F1}%) + ({pctpl * 100f:F1}%/Lvl.)]</b></color> of the target's current health per stack every second."
             : GetPassiveDescription();
-        string maxBonus = $"The {GetName()} is able to deal <color=green><b>Critical Damage</b></color> with <color=#9400D3><b>Damage Over Time</b></color> effects. Increase <color=green><b>Critical Chance</b></color> by <color=green><b>15%</b></color>.";
+        string maxBonus = $"The {GetName()} is able to deal <color=green><b>Critical Damage</b></color> with <color=#9400D3><b>Damage Over Time</b></color> effects. Increase <color=green><b>DoT Critical Chance</b></color> by <color=green><b>{Path2DotCritChance * 100f:F0}%</b></color>.";
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
-               $"Increase <color=purple><b>Toxic Spore</b></color>'s current health damage by <color=green><b>{pctpl * 100f:F1}%</b></color> per level. [<color=green><b>+{pctpl * effectivePath2Level * 100f:F1}%</b></color>]\n\n" +
-               $"Increase <color=purple><b>Toxic Spore</b></color> duration by <color=green><b>{durpl:F1}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath2Level:F1}</b></color>]\n\n" +
+               $"Increase <color=purple><b>Toxin</b></color>'s current health damage by <color=green><b>{pctpl * 100f:F1}%</b></color> per stack per level. [<color=green><b>+{pctpl * effectivePath2Level * 100f:F1}%</b></color>]\n\n" +
+               $"Increase <color=purple><b>Contagion</b></color>'s range by <color=green><b>{rangepl:F2}</b></color> tiles per level. [<color=green><b>+{rangepl * effectivePath2Level:F2}</b></color>]\n\n" +
                $"{Level5Section(path2Level, maxBonus)}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
@@ -287,7 +336,7 @@ public class PoisonShroom : Shooter
                $"Increase field duration by <color=green><b>{durpl:F0}</b></color> second per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]\n\n" +
                $"Increase field radius by <color=green><b>{radiuspl:F1}</b></color> per level. [<color=green><b>+{radiuspl * effectivePath3Level:F1}</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, "Each tick of damage from the field inflicts <color=purple><b>Toxic Spore</b></color>.")}\n\n" +
+               $"{Level5Section(path3Level, "Each tick of damage from the field inflicts a stack of <color=purple><b>Toxin</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }

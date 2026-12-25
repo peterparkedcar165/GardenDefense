@@ -98,10 +98,10 @@ public enum StatType
     // (cast in PlantStatApplier, same pattern as Piercing/Shooter) since MaxSlowStacks isn't a
     // generic Entity/Plant field
     MaxSlowStacksFlat,
-    // PoisonShroom-specific: flat seconds added to Toxic Spore duration per rank, on top of her
-    // own path2ToxicSporeDurationPerLevel scaling - plant-specific since Toxic Spore duration
+    // PoisonShroom-specific: flat seconds added to Toxin duration per rank (Toxic Spore until 2026-12-25; the name
+    // changed, its place in the list didn't, so saved trees keep it) - plant-specific since Toxin duration
     // isn't a generic Entity/Plant field
-    ToxicSporeDurationFlat,
+    ToxinDurationFlat,
     // flat projectile speed, same idea as AttackRangeFlat above - feeds Entity.projectileSpeedAdder.
     // added for Rhodiola's reworked attack tree (Shooter-based healer)
     ProjectileSpeedFlat,
@@ -115,7 +115,7 @@ public enum StatType
     // duration itself. League of Legends' Ability Haste is the reference point for this stat
     SkillChargeRate,
     // Snowdrop-specific: flat addition to SnowMarkPercent (the % Max Health portion of his Snow
-    // Mark bonus damage), same pattern as MaxSlowStacksFlat/ToxicSporeDurationFlat above - plant-
+    // Mark bonus damage), same pattern as MaxSlowStacksFlat/ToxinDurationFlat above - plant-
     // specific since SnowMarkPercent isn't a generic Entity/Plant field
     SnowMarkPercentFlat,
     // Aloe Vera-specific: flat addition to each water droplet's heal (healAmount), same

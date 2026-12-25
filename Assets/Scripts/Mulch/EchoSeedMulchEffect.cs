@@ -90,6 +90,8 @@ public class EchoSeedMulchEffect : MulchEffect
     private void HandleHit(EntityEventData hit)
     {
         if (!OwnerAlive || hit.source != Owner || hit.target is not Insect) return;
+        // a damage over time tick that counts as an attack (Toxin) is never counted (Tommy, 2026-12-25)
+        if (Entity.IsAttackTick(hit.tags)) return;
         int frame = Time.frameCount;
         int group = Owner.GroupedHitId;
         if (group > 0)
