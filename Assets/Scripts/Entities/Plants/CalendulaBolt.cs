@@ -4,12 +4,14 @@ using UnityEngine;
 // her sent wisp guards) with direct Magic damage, it flies after that insect and deals Fire Magic counter damage when it
 // reaches it. it fizzles if the insect dies on the way, and goes with the Calendula. a wisp's normal attack (Petals' max
 // level) is the same bolt with the attack tags. it looks like the Tansy's fireball (Tommy, 2026-12-25: "the same sprite as the
-// tansy's fireball projectile"): her Calendula.WispBoltFrames looping on the fireball clip's own timing, at the fireball
-// prefab's 0.6 scale, turned to face where it flies (the art faces left); with no frames, the old golden wisp sprite
+// tansy's fireball projectile"): her Calendula.WispBoltFrames looping on the fireball clip's own timing, turned to face where
+// it flies (the art faces left); with no frames, the old golden wisp sprite. about 75% of a wisp's size (Tommy: "way smaller,
+// like about 75% of the sizes for the wisps themselves"): 0.3 scale draws its 16 by 10 art about 19 by 12 game pixels, a wisp
+// being about 23 by 18 (the Tansy's own fireball is at 0.6)
 public class CalendulaBolt : MonoBehaviour
 {
     private const float BoltScale = 0.09f;
-    private const float FireballScale = 0.6f;
+    private const float FireballScale = 0.3f;
     private const float FireballFacing = 180f;
     // when each frame of the Tansy fireball's clip (CalendulaProjectilesClip) ends, the last the clip's own loop point
     private static readonly float[] FrameEnds = { 0.11666667f, 0.23333333f, 0.38333333f, 0.5f, 0.51666665f };
