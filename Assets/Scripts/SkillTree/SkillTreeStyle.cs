@@ -81,12 +81,12 @@ public class SkillTreeStyle : ScriptableObject
     public Color linkDark = Hex("#4E5A50");
 
     [Header("Plant Growth roots screen")]
-    [Tooltip("how far one wheel notch scrolls the ground up or down, canvas units (Tommy, 2026-12-24: 180; 320 and 800 before). " +
+    [Tooltip("how far one wheel notch scrolls the ground up or down, canvas units (Tommy, 2026-12-24: 140; 180, 320 and 800 before). " +
         "until then the wheel was read as 120 a notch while the Input System gives 1, so his 100, 200, 800 and 5000 moved 120 times less")]
-    public float soilScrollPerNotch = 180f;
+    public float soilScrollPerNotch = 140f;
     [Tooltip("how far one wheel notch scrolls the plant row sideways, canvas units; it scrolls round and round when the row loops (a card's slot is 184; " +
-        "Tommy, 2026-12-24: 180, the same as the ground; 320 and 920 before)")]
-    public float rowScrollPerNotch = 180f;
+        "Tommy, 2026-12-24: 140, the same as the ground; 180, 320 and 920 before)")]
+    public float rowScrollPerNotch = 140f;
 
     public static Color Hex(string hex) => ColorUtility.TryParseHtmlString(hex, out Color c) ? c : Color.magenta;
 }
