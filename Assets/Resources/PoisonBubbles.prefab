@@ -4944,7 +4944,7 @@ MonoBehaviour:
     begin: {fileID: 0}
     loop: {fileID: 8300000, guid: b57bc756a1524bee86fc7600ca550bab, type: 3}
     end: {fileID: 0}
-    volume: 0.05
+    volume: 0.025
     earlyShare: 0.4
 --- !u!114 &3685748875510316025
 MonoBehaviour:
