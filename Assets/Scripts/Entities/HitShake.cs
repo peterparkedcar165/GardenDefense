@@ -11,11 +11,12 @@ using System.Collections.Generic;
 [DefaultExecutionOrder(-10000)]
 public class HitShake : MonoBehaviour
 {
-    // Tommy's numbers: how many pixels it goes each way, 64 to a tile whatever the art, and for how many seconds. Speed is how
-    // fast it swings, in radians a second
-    private const float HitPixels = 2f, HitTime = 0.24f;
-    private const float TickPixels = 1f, TickTime = 0.12f;
-    private const float Speed = 70f, PixelsPerTile = 64f;
+    // Tommy's numbers: how many pixels it goes each way, 64 to a tile whatever the art, and for how many seconds. half of the
+    // 2 and 1 it began with (Tommy, 2026-12-26: "reduce the shaking on the entity hit by half, for both dot and other hits").
+    // it moves in steps of half a pixel, or a tick's would round away. Speed is how fast it swings, in radians a second
+    private const float HitPixels = 1f, HitTime = 0.24f;
+    private const float TickPixels = 0.5f, TickTime = 0.12f;
+    private const float Speed = 70f, PixelsPerTile = 64f, Step = 0.5f;
 
     // how far each shaking body is moved right now, for what follows a body but stays still (the health bar, PlantWidget)
     private static readonly Dictionary<Transform, float> shifts = new Dictionary<Transform, float>();
@@ -57,7 +58,7 @@ public class HitShake : MonoBehaviour
     {
         TakeOff();
         if (age >= length) { enabled = false; return; }
-        float pixels = Mathf.Round(Mathf.Sin(age * Speed) * far);
+        float pixels = Mathf.Round(Mathf.Sin(age * Speed) * far / Step) * Step;
         age += Time.unscaledDeltaTime;
         if (pixels != 0f) PutOn(pixels / PixelsPerTile);
     }
