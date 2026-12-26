@@ -210,6 +210,11 @@ public abstract class Insect : Entity, IAttackable
     // the plants that hurt it or put an effect on it, each an assist when it dies to another (PlantStats)
     public int Wave => spawnWave > 0 ? spawnWave : (GameManager.instance != null ? GameManager.instance.currentWave : 0);
     public bool movingBackward = false;                 // friendlies that retreat to find a fight
+    // the insects on its side, for the ones that help those around them. a friendly one (Mind Controlled) helps the garden's,
+    // and its plants too (Tommy, 2026-12-26: "queen ant would have to heal her own allies so this includes babies and plants",
+    // "scout ants will benefit the friendly insects, and plants, except for plants it will increase attack speed", "glowworm
+    // will heal plants and friendly insects"; they went on helping the enemy)
+    protected List<Insect> OwnSide => team == Team.Friendly ? friendlyInsects : allInsects;
     protected virtual bool ChasesTarget => true;        // false = hold position, let the target come
     protected virtual bool ScalesWithWave => true;      // false = health is not scaled by wave number
     private const float EngageHold = 0.4f;              // engagement is refreshed each frame while in range

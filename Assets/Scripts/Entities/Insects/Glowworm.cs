@@ -1,7 +1,8 @@
 using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
-// slow cave healer. stops in place to cast a single-target heal at the most injured insect nearby.
+// slow cave healer. stops in place to cast a single-target heal at the most injured insect nearby, or once it is Mind
+// Controlled at the most injured of the garden's insects and plants (Tommy, 2026-12-26, Insect.OwnSide).
 // set aggressivity to Low in InsectData so it never attacks plants
 public class Glowworm : Insect
 {
@@ -10,7 +11,7 @@ public class Glowworm : Insect
     private float   _healTimer;
     private float   _castTimer;
     private bool    _isCasting;
-    private Insect  _currentTarget;
+    private Entity  _currentTarget;
     private Light2D _light;
 
     protected override void Awake()
@@ -23,7 +24,7 @@ public class Glowworm : Insect
     // it had no description before (Tommy, 2026-11-24: every insect has an ability). the numbers are
     // the ones FinishCast and UpdateStats use
     public override string GetAbilityDescription() =>
-        $"Every <b>{(GData?.healCooldown ?? 3f):0.#}</b> seconds, stops for <b>{(GData?.castDuration ?? 1.5f):0.#}</b> seconds to heal the most injured insect " +
+        $"Every <b>{(GData?.healCooldown ?? 3f):0.#}</b> seconds, stops for <b>{(GData?.castDuration ?? 1.5f):0.#}</b> seconds to heal the most injured {(team == Team.Friendly ? "allied insect or plant" : "insect")} " +
         $"within a <b>{(GData?.healRange ?? 4f):0.#}</b>-radius for <color=green><b>{(GData?.healAmount ?? 20f):F0}</b></color> + " +
         $"<color=green><b>{(GData?.healPercent ?? 0.1f) * 100f:0.#}%</b></color> max health, and grants it <color=#99FF1A><b>Regenerative Glow</b></color>: " +
         $"<color=green><b>{(GData?.regenerationHealing ?? 8f):F0}</b></color> + <color=green><b>{(GData?.regenerationPercent ?? 0.01f) * 100f:0.#}%</b></color> " +
@@ -92,22 +93,29 @@ public class Glowworm : Insect
         }
     }
 
-    // returns the injured insect with the lowest health percentage within heal range, or null
-    private Insect FindMostInjuredInRange()
+    // returns the injured one on its side with the lowest health percentage within heal range, or null
+    private Entity FindMostInjuredInRange()
     {
         float  range    = GData?.healRange ?? 4f;
-        Insect best     = null;
+        Entity best     = null;
         float  bestFrac = 1f;   // only consider < 1 (injured)
 
-        foreach (Insect insect in Insect.allInsects)
+        void Consider(Entity ally)
         {
-            if (insect == null || !insect.IsAlive) continue;
-            if (Vector3.Distance(transform.position, insect.transform.position) > range) continue;
-            float frac = insect.health / insect.maxHealth;
-            if (frac < bestFrac) { bestFrac = frac; best = insect; }
+            if (!Living(ally)) return;
+            if (Vector3.Distance(transform.position, ally.transform.position) > range) return;
+            float frac = ally.health / ally.maxHealth;
+            if (frac < bestFrac) { bestFrac = frac; best = ally; }
         }
+
+        foreach (Insect insect in OwnSide) Consider(insect);
+        if (team == Team.Friendly)
+            foreach (Plant plant in Plant.allPlants) Consider(plant);
         return best;
     }
+
+    // a plant and an insect each have their own IsAlive
+    private static bool Living(Entity ally) => ally != null && ally is IAttackable living && living.IsAlive;
 
     private void BeginCast()
     {
@@ -120,7 +128,9 @@ public class Glowworm : Insect
         _isCasting = false;
         _healTimer = GData?.healCooldown ?? 3f;
 
-        if (!IsAlive || _currentTarget == null || !_currentTarget.IsAlive)
+        // one of the two changed sides during the cast: no heal for the other side
+        bool parted = _currentTarget is Insect other && other != null && other.team != team;
+        if (!IsAlive || !Living(_currentTarget) || parted)
         {
             _currentTarget = null;
             return;

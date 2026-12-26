@@ -1,5 +1,6 @@
 // Queen Ant's own aura buff (see QueenAnt.ApplyQueensAura) - same regen-over-time base as any other
-// RegenerationEffect, plus a flat Armor/Magic Armor grant on top while it's up
+// RegenerationEffect, plus a flat Armor/Magic Armor grant on top while it's up. on ants, or on the garden's insects and plants
+// from a Mind Controlled one
 public class QueensAuraEffect : RegenerationEffect
 {
     private readonly float armorBonus;
@@ -19,20 +20,21 @@ public class QueensAuraEffect : RegenerationEffect
     // reapplied every scan tick to every ant in range
     public override void OnApply()
     {
-        if (target is Insect insect)
-        {
-            insect.armorAdder += armorBonus;
-            insect.magicArmorAdder += armorBonus;
-        }
+        target.armorAdder += armorBonus;
+        target.magicArmorAdder += armorBonus;
     }
 
     public override void OnExpire()
     {
-        if (target is Insect insect)
-        {
-            insect.armorAdder -= armorBonus;
-            insect.magicArmorAdder -= armorBonus;
-        }
+        target.armorAdder -= armorBonus;
+        target.magicArmorAdder -= armorBonus;
+    }
+
+    // still in range: it runs on, with a share of the max health its target has by now (a plant's grows with its upgrades)
+    public void Refresh(float newDuration, float newHealingPerSecond)
+    {
+        duration = newDuration;
+        healingPerSecond = newHealingPerSecond;
     }
 
     public override string GetName() => "<color=#FFD700>Queen's Aura</color>";

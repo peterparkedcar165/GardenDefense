@@ -532,7 +532,7 @@
    "key": "Scout's Encouragement",
    "title": "Scout's Encouragement",
    "color": "#8B4513",
-   "body": "Raises <color=#00FF00><b>Movement Speed</b></color> while near a Scout Ant."
+   "body": "Raises <color=#00FF00><b>Movement Speed</b></color> while near a Scout Ant. Plants near a mind controlled one get <color=#00FF00><b>Attack Speed</b></color> instead."
   },
   {
    "key": "Fruit Fly Swarm",
@@ -1535,7 +1535,7 @@
      "kind": "insects",
      "id": "QueenAnt",
      "name": "Queen Ant",
-     "detail": "other ants within <color=#00FF00><b>3</b></color> of her: <color=#00FF00><b>3%</b></color> <color=#FF0000><b><link=\"kw:Max Health\">Max Health</link></b></color> per second, <color=#00CED1><b>+15 <link=\"kw:Armor\">Armor</link></b></color> and <color=#FF69B4><b>+15 <link=\"kw:Magic Armor\">Magic Armor</link></b></color>"
+     "detail": "other ants within <color=#00FF00><b>3</b></color> of her: <color=#00FF00><b>3%</b></color> <color=#FF0000><b><link=\"kw:Max Health\">Max Health</link></b></color> per second, <color=#00CED1><b>+15 <link=\"kw:Armor\">Armor</link></b></color> and <color=#FF69B4><b>+15 <link=\"kw:Magic Armor\">Magic Armor</link></b></color>; while she is mind controlled, allied insects and plants instead"
     }
    ],
    "more": 0
@@ -1611,13 +1611,13 @@
    "tags": [
     "Buff"
    ],
-   "desc": "Raises <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> while near a Scout Ant.",
+   "desc": "Raises <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> while near a Scout Ant. Plants near a mind controlled one get <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> instead.",
    "sources": [
     {
      "kind": "insects",
      "id": "ScoutAnt",
      "name": "Scout Ant",
-     "detail": "other insects within <color=#00FF00><b>3</b></color> of it: <color=#00FF00><b>+0.4</b></color> <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color>"
+     "detail": "other insects within <color=#00FF00><b>3</b></color> of it: <color=#00FF00><b>+0.4</b></color> <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color>; while it is mind controlled, allied insects instead, and plants get <color=#00FF00><b>+20%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>"
     }
    ],
    "more": 0
@@ -2257,13 +2257,13 @@
     "Buff",
     "Regenerative"
    ],
-   "desc": "Heals every second: a flat amount plus a share of the insect's <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>. The insect glows in the dark while it lasts.",
+   "desc": "Heals every second: a flat amount plus a share of its target's <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>. The target glows in the dark while it lasts.",
    "sources": [
     {
      "kind": "insects",
      "id": "Glowworm",
      "name": "Glowworm",
-     "detail": "the most hurt insect within <color=#00FF00><b>4</b></color> of it (itself included), after each <color=#00FF00><b>8s</b></color> wait and a <color=#00FF00><b>1s</b></color> cast: <color=#00FF00><b>8</b></color> + <color=#00FF00><b>3%</b></color> <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color> per second for <color=#00FF00><b>12s</b></color>, with a <color=#00FF00><b>1.5</b></color> radius glow; glows from different Glowworms stack"
+     "detail": "the most hurt insect within <color=#00FF00><b>4</b></color> of it (itself included; while it is mind controlled, the most hurt allied insect or plant), after each <color=#00FF00><b>8s</b></color> wait and a <color=#00FF00><b>1s</b></color> cast: <color=#00FF00><b>8</b></color> + <color=#00FF00><b>3%</b></color> <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color> per second for <color=#00FF00><b>12s</b></color>, with a <color=#00FF00><b>1.5</b></color> radius glow; glows from different Glowworms stack"
     }
    ],
    "more": 0
@@ -2891,13 +2891,13 @@
    "tags": [
     "Debuff"
    ],
-   "desc": "An ally for good. It walks back along its path, attacks other insects with its own attack, and waits at the start of the path. It no longer carries other insects. Plants leave it alone.",
+   "desc": "An ally for good. It walks back along its path, attacks other insects with its own attack, and waits at the start of the path. It no longer carries other insects. If it heals or strengthens others around it, allied insects and plants get that now. Plants leave it alone.",
    "sources": [
     {
      "kind": "plants",
      "id": "PoisonShroom",
      "name": "Poison Shroom",
-     "detail": "his <b>Mind Control</b>, on an insect in his range; bosses resist, and elites do until his Skill is at max level; with <color=#00FF00><b>3</b></color> insects under Mind Control he can't take another; <color=#00FF00><b>+10%</b></color> <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> and Max <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> per Skill level; at max Skill level its hits inflict Neurotoxin; with Hive Mind (Plant Growth), the nearest insect in a <color=#00FF00><b>1.25</b></color>-radius is taken over too; with Mind Over Matter (Plant Growth), it is healed to full <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> and gains <color=#00FF00><b>50%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>"
+     "detail": "his <b>Mind Control</b>, on an insect in his range; bosses resist, and elites do until his Skill is at max level; with <color=#00FF00><b>3</b></color> insects under Mind Control he can't take another (a controlled Queen Ant's babies are controlled too, and don't count); <color=#00FF00><b>+10%</b></color> <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> and Max <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> per Skill level; at max Skill level its hits inflict Neurotoxin; with Hive Mind (Plant Growth), the nearest insect in a <color=#00FF00><b>1.25</b></color>-radius is taken over too; with Mind Over Matter (Plant Growth), it is healed to full <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> and gains <color=#00FF00><b>50%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>"
     }
    ],
    "more": 0

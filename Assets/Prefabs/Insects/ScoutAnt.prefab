@@ -347,6 +347,7 @@ MonoBehaviour:
   sunDrop: 0
   expDrop: 0
   visual: {fileID: 0}
+  plantAttackSpeedBonus: 0.2
 --- !u!1 &8730736382855170824
 GameObject:
   m_ObjectHideFlags: 0

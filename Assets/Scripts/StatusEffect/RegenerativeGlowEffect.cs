@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.Rendering.Universal;
 
 // heal-over-time buff applied by the Glowworm. inherits the regen tick from RegenerationEffect
-// and also attaches the same yellowish-green light the Glowworm emits to the buffed insect.
+// and also attaches the same yellowish-green light the Glowworm emits to the buffed insect (or plant, from a Mind Controlled one).
 // if the target is already a Glowworm, the light is skipped to avoid a double glow
 public class RegenerativeGlowEffect : RegenerationEffect
 {
