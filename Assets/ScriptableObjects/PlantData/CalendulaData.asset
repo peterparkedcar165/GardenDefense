@@ -131,7 +131,7 @@ MonoBehaviour:
   path1AttackSpeedPerLevel: 0.02
   path1ConeAnglePerLevel: 3
   baseLightShare: 1
-  baseWispDefense: 12
+  baseWispDefense: 6
   baseBoltDamage: 36
   backfireDelay: 0.5
   boltSpeed: 9
@@ -141,7 +141,7 @@ MonoBehaviour:
   wispEmberPixels: 2
   path2AttackRangePerLevel: 0.1
   path2LightSharePerLevel: 0.05
-  path2WispDefensePerLevel: 6
+  path2WispDefensePerLevel: 3
   path2BoltDamagePerLevel: 9
   maxLevelFireDamageBonus: 0.12
   path3SkillDurationPerLevel: 2

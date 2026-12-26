@@ -35,7 +35,7 @@ public class Holly : Aura
         (HData?.snowWardLingerDuration ?? 1f) * (SkillTreeManager.HasUnlock(this, ResilientFrostUnlock) ? 2f : 1f);
     private string SnowWardLingerText => $"{SnowWardLingerDuration:F0} second{(SnowWardLingerDuration == 1f ? "" : "s")}";
     // Path2 max: Snow Ward also grants this much Damage Resistance to whatever it's holding
-    private float SnowWardDamageResistance => IsPath2Maxed ? (HData?.path2MaxDamageResistance ?? 0.15f) : 0f;
+    private float SnowWardDamageResistance => IsPath2Maxed ? (HData?.path2MaxDamageResistance ?? 0.1f) : 0f;
 
     // skillDamageAdder is generic (fed by the Reinforced Blizzard skill tree node) - Blizzard's
     // damage is otherwise a fully bespoke computed value, so this is the only thing that makes
@@ -260,7 +260,7 @@ public class Holly : Aura
                $"Increase <color=#00CED1><b>Shield</b></color> ramp by <color=green><b>{ramppl:F1}</b></color>/s per level. [<color=green><b>+{ramppl * effectivePath2Level:F1}</b></color>]\n\n" +
                $"Increase <color=#00CED1><b>Shield</b></color> cap by <color=green><b>{maxpl:F0}</b></color> per level. [<color=green><b>+{maxpl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"Increase cooling by <color=green><b>{coolpl:F1}</b></color>/s per level. [<color=green><b>+{coolpl * effectivePath2Level:F1}</b></color>]\n\n" +
-               $"{Level5Section(path2Level, $"<color=#00FFFF><b>Snow Ward</b></color> also grants <color=#00CED1><b>{(HData?.path2MaxDamageResistance ?? 0.15f) * 100f:F0}% Damage Resistance</b></color>.")}\n\n" +
+               $"{Level5Section(path2Level, $"<color=#00FFFF><b>Snow Ward</b></color> also grants <color=#00CED1><b>{(HData?.path2MaxDamageResistance ?? 0.1f) * 100f:F0}% Damage Resistance</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }

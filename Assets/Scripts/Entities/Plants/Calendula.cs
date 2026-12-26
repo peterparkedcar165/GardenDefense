@@ -63,7 +63,7 @@ public class Calendula : Aura
     // her light's radius as a share of her attack range
     private float LightShare => (CData?.baseLightShare ?? 1f) + (CData?.path2LightSharePerLevel ?? 0.05f) * effectivePath2Level;
     // the Defense her wisp gives her, and the plant her sent wisp guards
-    public int WispDefense => Mathf.RoundToInt((CData?.baseWispDefense ?? 12f) + (CData?.path2WispDefensePerLevel ?? 6f) * effectivePath2Level);
+    public int WispDefense => Mathf.RoundToInt((CData?.baseWispDefense ?? 6f) + (CData?.path2WispDefensePerLevel ?? 3f) * effectivePath2Level);
     // the backfire bolt's damage
     public float BoltDamage => (CData?.baseBoltDamage ?? 36f) + (CData?.path2BoltDamagePerLevel ?? 9f) * effectivePath2Level;
     private float BackfireDelay => CData?.backfireDelay ?? 0.5f;
@@ -1031,10 +1031,10 @@ public class Calendula : Aura
 
     public override string GetPassiveDescription() =>
         $"Illuminates the surrounding area allowing plants to gain vision on insects. Her <color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>{LightShare * 100f:F0}%</b></color> of her <color=green><b>Attack Range</b></color>.\n\n" +
-        $"The {GetName()} is watched over by one of her <color=#FFD700><b>Golden Wisps</b></color>, which grants her <color=green><b>+{WispDefense}</b></color> <color=#00CED1><b>Defense</b></color>. Whenever the {GetName()} receives direct <color=#FFB6C1><b>Magic Damage</b></color>, the wisp retaliates, dealing <color=green><b>{BoltDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)}.";
+        $"The {GetName()} is watched over by one of her <color=#FFD700><b>Golden Wisps</b></color>, which grants her <color=green><b>+{WispDefense}</b></color> <color=#00CED1><b>Defense</b></color>. Whenever a ranged insect hits the {GetName()}, the wisp retaliates, dealing <color={PlantData.ElementalColor(elementalType)}><b>{BoltDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)}.";
 
     public override string GetSkillDesription() =>
-        $"Summon and command a <color=#FFD700><b>Golden Wisp</b></color> to come to the aid of a plant, granting <color=orange><b>Floral Glow</b></color> for <color=green><b>{skillDuration:F0}s</b></color>. While benefitting from <color=orange><b>Floral Glow</b></color>, the plant gains <color=green><b>{GuardAttackSpeedBonus * 100f:F0}%</b></color> <color=green><b>Attack Speed</b></color>, the same amount of <color=#FF69B4><b>Magic Armor</b></color> as one <color=#FFD700><b>Golden Wisp</b></color> grants the {GetName()}, and its single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * FloralGlowDamageScaling:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageLabel(elementalType)} <color=#FF80C0><b>On-Hit</b></color>.\n\n" +
+        $"Summon and command a <color=#FFD700><b>Golden Wisp</b></color> to come to the aid of a plant, granting <color=orange><b>Floral Glow</b></color> for <color=green><b>{skillDuration:F0}s</b></color>. While benefitting from <color=orange><b>Floral Glow</b></color>, the plant gains <color=green><b>{GuardAttackSpeedBonus * 100f:F0}%</b></color> <color=green><b>Attack Speed</b></color>, the same amount of <color=#00CED1><b>Defense</b></color> as one <color=#FFD700><b>Golden Wisp</b></color> grants the {GetName()}, and its single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * FloralGlowDamageScaling:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageLabel(elementalType)} <color=#FF80C0><b>On-Hit</b></color>.\n\n" +
         $"Plants watched over by a <color=#FFD700><b>Golden Wisp</b></color> emit the same light as the {GetName()}.";
 
     // Petals' max level (Tommy, 2026-12-02): "Golden Wisp now also unleashes normal attacks. Dealing [50% Attack Damage]
@@ -1064,13 +1064,13 @@ public class Calendula : Aura
     {
         float rangepl = CData?.path2AttackRangePerLevel    ?? 0.2f;
         float lightpl = CData?.path2LightSharePerLevel     ?? 0.05f;
-        float defpl   = CData?.path2WispDefensePerLevel ?? 6f;
+        float defpl   = CData?.path2WispDefensePerLevel ?? 3f;
         float boltpl  = CData?.path2BoltDamagePerLevel     ?? 9f;
         // tommy's wording (2026-12-02)
         string p2Bonus = $"The {GetName()} gains an additional <color=#FFD700><b>Golden Wisp</b></color> warding her, effectively benefitting her from the bonuses of two <color=#FFD700><b>Wisps</b></color>.";
         string desc = details
             ? $"Illuminates the surrounding area allowing plants to gain vision on insects. Her <color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>[({(CData?.baseLightShare ?? 1f) * 100f:F0}%) + ({lightpl * 100f:F0}%/Lvl.)]</b></color> of her <color=green><b>Attack Range</b></color>.\n\n" +
-              $"The {GetName()} is watched over by one of her <color=#FFD700><b>Golden Wisps</b></color>, which grants her <color=green><b>+[({CData?.baseWispDefense ?? 12f:F0}) + ({defpl:F0}/Lvl.)]</b></color> <color=#00CED1><b>Defense</b></color>. Whenever the {GetName()} receives direct <color=#FFB6C1><b>Magic Damage</b></color>, the wisp retaliates, dealing <color=green><b>[({CData?.baseBoltDamage ?? 36f:F0}) + ({boltpl:F0}/Lvl.)]</b></color> {PlantData.DamageLabel(elementalType)}."
+              $"The {GetName()} is watched over by one of her <color=#FFD700><b>Golden Wisps</b></color>, which grants her <color=green><b>+[({CData?.baseWispDefense ?? 6f:F0}) + ({defpl:F0}/Lvl.)]</b></color> <color=#00CED1><b>Defense</b></color>. Whenever a ranged insect hits the {GetName()}, the wisp retaliates, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({CData?.baseBoltDamage ?? 36f:F0}) + ({boltpl:F0}/Lvl.)]</b></color> {PlantData.DamageLabel(elementalType)}."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:0.##}</b></color> per level. [<color=green><b>+{rangepl * effectivePath2Level:0.##}</b></color>]\n\n" +
@@ -1089,7 +1089,7 @@ public class Calendula : Aura
         float dmgScalingPerLevel = CData?.floralGlowDamageScalingPerLevel ?? 0.05f;
         float aspl = CData?.path3GuardAttackSpeedPerLevel ?? 0.05f;
         string desc = details
-            ? $"Summon and command a <color=#FFD700><b>Golden Wisp</b></color> to come to the aid of a plant, granting <color=orange><b>Floral Glow</b></color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds. While benefitting from <color=orange><b>Floral Glow</b></color>, the plant gains <color=green><b>[({(CData?.guardBaseAttackSpeedBonus ?? 0.1f) * 100f:F0}%) + ({aspl * 100f:F0}%/Lvl.)]</b></color> <color=green><b>Attack Speed</b></color>, the same amount of <color=#FF69B4><b>Magic Armor</b></color> as one <color=#FFD700><b>Golden Wisp</b></color> grants the {GetName()}, and its single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>[({dmgScalingBase * 100f:F0}%) + ({dmgScalingPerLevel * 100f:F0}%/Lvl.) Attack Damage + </b></color><color=#FFB6C1><b>{skillDamageMultiplier * 100f:F0}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageLabel(elementalType)} <color=#FF80C0><b>On-Hit</b></color>.\n\n" +
+            ? $"Summon and command a <color=#FFD700><b>Golden Wisp</b></color> to come to the aid of a plant, granting <color=orange><b>Floral Glow</b></color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds. While benefitting from <color=orange><b>Floral Glow</b></color>, the plant gains <color=green><b>[({(CData?.guardBaseAttackSpeedBonus ?? 0.1f) * 100f:F0}%) + ({aspl * 100f:F0}%/Lvl.)]</b></color> <color=green><b>Attack Speed</b></color>, the same amount of <color=#00CED1><b>Defense</b></color> as one <color=#FFD700><b>Golden Wisp</b></color> grants the {GetName()}, and its single target attacks deal an additional <color={PlantData.ElementalColor(elementalType)}><b>[({dmgScalingBase * 100f:F0}%) + ({dmgScalingPerLevel * 100f:F0}%/Lvl.) Attack Damage + </b></color><color=#FFB6C1><b>{skillDamageMultiplier * 100f:F0}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageLabel(elementalType)} <color=#FF80C0><b>On-Hit</b></color>.\n\n" +
               $"Plants watched over by a <color=#FFD700><b>Golden Wisp</b></color> emit the same light as the {GetName()}, and benefit from its retaliation as well."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +

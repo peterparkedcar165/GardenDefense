@@ -105,7 +105,7 @@ MonoBehaviour:
   path2ShieldMaxPerLevel: 10
   shieldTickInterval: 0.5
   snowWardLingerDuration: 1
-  path2MaxDamageResistance: 0.15
+  path2MaxDamageResistance: 0.1
   shieldRampMagicPowerScaling: 0.1
   shieldMaxMagicPowerScaling: 0.5
   baseCoolingPerSecond: 0.9

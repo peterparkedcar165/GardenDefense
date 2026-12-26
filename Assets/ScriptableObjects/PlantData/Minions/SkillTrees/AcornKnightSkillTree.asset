@@ -60,15 +60,15 @@ MonoBehaviour:
   - nodes:
     - id: node5a_counterstance
       nodeName: Vengeful Guard
-      description: While in <color=orange><b>Guard Stance</b></color>, taking <color=green><b>Physical</b></color> damage reduces <color=green><b>Attack Cooldown</b></color> by <color=green><b>0.2</b></color> seconds.
+      description: While in <color=orange><b>Guard Stance</b></color>, being hit by an insect reduces <color=green><b>Attack Cooldown</b></color> by <color=green><b>0.2</b></color> seconds.
       maxRank: 1
       costPerRank: 2
       effects: []
       unlockId: acorn_counter_stance
       bonusIn: 2
     - id: node5b_evasiveguard
-      nodeName: Magical Buckler
-      description: The <b><color=green>Acorn Knight</color></b> now also enters <color=orange><b>Guard Stance</b></color> when targeted by <color=#FFB6C1><b>Magic</b></color> attackers, and gains the same amount of <color=#00CED1><b>Armor</b></color> as <color=#FF69B4><b>Magic Armor</b></color> when he is in <color=orange><b>Guard Stance</b></color>.
+      nodeName: Elemental Guard
+      description: While in <color=orange><b>Guard Stance</b></color>, the <b><color=green>Acorn Knight</color></b> also gains <color=green><b>6%</b></color>, plus <color=green><b>3%</b></color> per Passive level, <color=orange><b>Fire</b></color>, <color=#4FC3F7><b>Water</b></color>, <color=green><b>Grass</b></color>, <color=purple><b>Poison</b></color>, <color=#00FFFF><b>Ice</b></color> and <color=#B2EBF2><b>Wind</b></color> Resistance.
       maxRank: 1
       costPerRank: 2
       effects: []

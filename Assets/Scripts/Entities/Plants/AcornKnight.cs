@@ -104,10 +104,11 @@ public class AcornKnight : Aura
     private const float RegenTickInterval = 1f;
 
     // skill tree node unlock ids. 5b, 10a and 10b were Evasive Guard, Cleaving Strikes and Relentless
-    // Bash until Tommy's 2026-11-30 rework (their node ids stay, so a save's points carry over)
+    // Bash until Tommy's 2026-11-30 rework (their node ids stay, so a save's points carry over). 5b was Magical Buckler
+    // then, Elemental Guard since 2026-12-26 (Tommy): its unlock id stays too
     public const string InstantSkillUnlock    = "acorn_instant_skill";
     public const string CounterStanceUnlock   = "acorn_counter_stance";
-    public const string MagicalBucklerUnlock  = "acorn_magical_buckler";
+    public const string ElementalGuardUnlock  = "acorn_magical_buckler";
     public const string CrashingBucklerUnlock = "acorn_crashing_buckler";
     public const string RicochetBucklerUnlock = "acorn_ricochet_buckler";
 
@@ -131,6 +132,11 @@ public class AcornKnight : Aura
         (AcornData?.defensiveAttackSpeedPenalty ?? 0.75f) - DefensiveAttackSpeedPenaltyReductionPerLevel * effectivePath2Level);
     public float DefensiveAttackRangePenalty => AcornData?.defensiveAttackRangePenalty ?? 0.25f;
 
+    // skill tree node 5b (Elemental Guard, Tommy 2026-12-26): the resistance to every element but Physical Guard Stance also
+    // gives him, by his effective passive level (6% and 3% a level: 21% at 5)
+    public float ElementalGuardResistance =>
+        (AcornData?.elementalGuardBase ?? 0.06f) + (AcornData?.elementalGuardPerLevel ?? 0.03f) * effectivePath2Level;
+
     // Path1's own Defense bonus (not Path2's Guard Stance bonus, which is already unavailable while
     // the shield is out) - lost entirely for as long as the shield is out
     public float AttackPathDefenseBonus => (AcornData?.path1DefensePerLevel ?? 4) * effectivePath1Level;
@@ -149,7 +155,7 @@ public class AcornKnight : Aura
     public float BoostedRegenPercent => AcornData?.boostedRegenPercentPerSecond ?? 0.03f;
     public float RegenBoostDelay => AcornData?.regenBoostDelay ?? 6f;
 
-    // skill tree node 5a (Vengeful Guard): taking Physical damage while in Guard Stance refunds
+    // skill tree node 5a (Vengeful Guard): an insect's hit while he is in Guard Stance refunds
     // a slice of Attack Cooldown, rewarding tanking hits instead of just sitting on the bonus defense
     public float CounterStanceCooldownReduction => AcornData?.counterStanceCooldownReduction ?? 0.2f;
     // skill tree node 10a (Crashing Buckler): how far from where the Buckler meets the ground its
@@ -279,8 +285,8 @@ public class AcornKnight : Aura
             if (_reequipTimer <= 0f) _shieldOut = false;
         }
 
-        // the guard stays up as long as at least one insect is currently targeting the Knight in
-        // melee, and only starts counting down the exit delay once none are
+        // the guard stays up as long as at least one insect is currently targeting the Knight, a ranged one too, and only
+        // starts counting down the exit delay once none are
         bool anyTargeting = false;
         foreach (Insect insect in Insect.allInsects)
         {
@@ -317,9 +323,13 @@ public class AcornKnight : Aura
 
     // an insect "engages in targeting" the Knight when its own live target resolves to this
     // plant (Insect.target already accounts for taunts, aggressivity and range), whatever element it deals (Claude's
-    // proposal, 2026-12-26; only the physical attackers raised his guard while hits had a type)
-    private bool IsTargetingMe(Insect insect) =>
-        insect != null && insect.IsAlive && insect.target == (IAttackable)this;
+    // proposal, 2026-12-26; only the physical attackers raised his guard while hits had a type). a ranged insect has no
+    // target of that kind: it does while it charges a shot at him and until that shot lands
+    private bool IsTargetingMe(Insect insect)
+    {
+        if (insect == null || !insect.IsAlive) return false;
+        return insect is IShooterInsect shooter ? shooter.ShotTarget == this : insect.target == (IAttackable)this;
+    }
 
     private void SetFacing(Vector2 towards)
     {
@@ -571,6 +581,16 @@ public class AcornKnight : Aura
         if (defensive)
         {
             defense += Mathf.RoundToInt(GuardDefense);
+            if (SkillTreeManager.HasUnlock(this, ElementalGuardUnlock))
+            {
+                float guarded = ElementalGuardResistance;
+                fireResistance   += guarded;
+                waterResistance  += guarded;
+                grassResistance  += guarded;
+                poisonResistance += guarded;
+                iceResistance    += guarded;
+                windResistance   += guarded;
+            }
         }
 
         skillDuration += SkillDurationMP;
@@ -795,12 +815,12 @@ public class AcornKnight : Aura
         $"A young gritty and determined acornling, the {GetName()} uses his sword to slash his foes, his shield to take cover when he detects danger and to hinder insects within the path.";
 
     public override string GetAttackDescription() =>
-        $"Whenever {GetName()} is not being targeted by a <color=#A0522D><b>Physical</b></color> damaging insect, he holds an <color=orange><b>Attack Stance</b></color>.\n\n" +
+        $"Whenever {GetName()} is not being targeted by an insect, he holds an <color=orange><b>Attack Stance</b></color>.\n\n" +
         $"<color=orange><b>Attack Stance</b></color>: {GetName()} swings his sword down, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * DownStrikeDamagePercent:F0}</b></color> {PlantData.DamageLabel(elementalType)}, then back up, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * UpStrikeDamagePercent:F0}</b></color> {PlantData.DamageLabel(elementalType)}, to all insects in range on the side his target is on.";
 
     public override string GetPassiveDescription() =>
         $"{GetName()} heals himself for <color=green><b>{BaseRegenPercent * 100f:F0}%</b></color> <color=red><b>Health</b></color> per second. After not being damaged for <color=green><b>{RegenBoostDelay:F0}s</b></color>, the healing increases to <color=green><b>{BoostedRegenPercent * 100f:F0}%</b></color> per second.\n\n" +
-        $"If {GetName()} is being targeted by a <color=#A0522D><b>Physical</b></color> damaging insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>+{GuardDefense:F0} Armor</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\n\n" +
+        $"If {GetName()} is being targeted by an insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>+{GuardDefense:F0} Armor</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\n\n" +
         $"While in <color=orange><b>Guard Stance</b></color>, his attacks become an omnidirectional <color=green><b>Buckler Bash</b></color> dealing <color={PlantData.ElementalColor(elementalType)}><b>{defense * BashDamagePercent:F0}</b></color> {PlantData.DamageLabel(elementalType)}.\n\n" +
         PlantData.RetainAggroLine();
 
@@ -814,7 +834,7 @@ public class AcornKnight : Aura
         float aspl = AcornData?.path1AttackSpeedPerLevel  ?? 0.05f;
         int   defensepl = AcornData?.path1DefensePerLevel     ?? 4;
         string desc = details
-            ? $"Whenever {GetName()} is not being targeted by a <color=#A0522D><b>Physical</b></color> damaging insect, he holds an <color=orange><b>Attack Stance</b></color>.\n\n" +
+            ? $"Whenever {GetName()} is not being targeted by an insect, he holds an <color=orange><b>Attack Stance</b></color>.\n\n" +
               $"<color=orange><b>Attack Stance</b></color>: {GetName()} swings his sword down, dealing <color={PlantData.ElementalColor(elementalType)}><b>[{DownStrikeDamagePercent * 100f:F0}% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)}, then back up, dealing <color={PlantData.ElementalColor(elementalType)}><b>[{UpStrikeDamagePercent * 100f:F0}% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)}, to all insects in range on the side his target is on, with <color=green><b>{ConeFalloffPerTarget * 100f:F0}%</b></color> falloff per extra insect hit down to a <color=green><b>{SwingMinDamageMultiplier * 100f:F0}%</b></color> minimum."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
@@ -832,7 +852,7 @@ public class AcornKnight : Aura
         float bashDmgPl = AcornData?.path2BashDamagePercentPerLevel ?? 0.05f;
         string desc = details
             ? $"{GetName()} heals himself for <color=green><b>{BaseRegenPercent * 100f:F0}%</b></color> <color=red><b>Health</b></color> per second. After not being damaged for <color=green><b>{RegenBoostDelay:F0}s</b></color>, the healing increases to <color=green><b>{BoostedRegenPercent * 100f:F0}%</b></color> per second.\n\n" +
-              $"If {GetName()} is being targeted by a <color=#A0522D><b>Physical</b></color> damaging insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>[({AcornData?.baseGuardDefense ?? 20f:F0}) + ({defensepl:F0}/Lvl.)] Armor</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\n\n" +
+              $"If {GetName()} is being targeted by an insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>[({AcornData?.baseGuardDefense ?? 20f:F0}) + ({defensepl:F0}/Lvl.)] Armor</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\n\n" +
               $"While in <color=orange><b>Guard Stance</b></color>, his attacks become an omnidirectional <color=green><b>Buckler Bash</b></color> dealing <color={PlantData.ElementalColor(elementalType)}><b>[({(AcornData?.baseBashDamagePercent ?? 0.5f) * 100f:F0}%) + ({bashDmgPl * 100f:F0}%/Lvl.) Armor]</b></color> {PlantData.DamageLabel(elementalType)}.\n\n" +
               PlantData.RetainAggroLine()
             : GetPassiveDescription();

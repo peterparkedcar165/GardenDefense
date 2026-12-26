@@ -133,6 +133,8 @@ MonoBehaviour:
   baseBashDamagePercent: 0.5
   path2BashDamagePercentPerLevel: 0.05
   counterStanceCooldownReduction: 0.2
+  elementalGuardBase: 0.06
+  elementalGuardPerLevel: 0.03
   bucklerImpactRadius: 1.5
   bucklerBounces: 5
   bucklerBounceRange: 3

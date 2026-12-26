@@ -12,4 +12,8 @@
 // once it ends between shots (WoodAnt and BombardierBeetle keep a heldByTaunt flag for this)
 public interface IShooterInsect
 {
+    // who it is shooting at: from the moment it starts charging a shot until that shot lands or is caught, null the rest of
+    // the time. its `target` is always null, so what asks which insects are after a plant (the acorn knight's Guard Stance,
+    // 2026-12-26) asks this
+    Entity ShotTarget { get; }
 }

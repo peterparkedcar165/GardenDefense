@@ -1,12 +1,13 @@
 using UnityEngine;
 
-// the Wood Ant (Tommy, 2026-11-30, GD - Wood Ant Prompt): a ranged acid sprayer, the Acorn Knight's counter. it walks its
+// the Wood Ant (Tommy, 2026-11-30, GD - Wood Ant Prompt): a ranged acid sprayer. it walks its
 // path, and when a plant is in range it stops and channels, an acid blob growing on its abdomen for WoodAntData.channelTime,
-// then sprays it at the plant: Poison Magic damage and Corrosion (WoodAntProjectile). it stays rooted a beat, then walks on,
+// then sprays it at the plant: Poison damage and Corrosion (WoodAntProjectile). it stays rooted a beat, then walks on,
 // or channels again once its attack speed allows if a plant is still in range. a stun, freeze, knock up or any other hard
 // crowd control while it channels cuts the spray off (proposal). like the Bombardier Beetle it never melees
 // (IShooterInsect): a taunt pulls its spray (a plant's, or an acorn knight's buckler's, Tommy 2026-12-24), an Oblivious one
-// ignores plants. being Magic, its hits never put the Acorn Knight in Guard Stance
+// ignores plants. the acorn knight guards against it like against any insect since hits have no damage type (2026-12-26;
+// it was made as his counter, its Magic hits never putting him in Guard Stance)
 public class WoodAnt : Ant, IShooterInsect
 {
     private WoodAntData WData => data as WoodAntData;
@@ -16,6 +17,9 @@ public class WoodAnt : Ant, IShooterInsect
     private float channelTimer;
     private float postFireTimer;
     private Entity lockedTarget;
+    // its last spray, gone once it has landed
+    private WoodAntProjectile lastSpray;
+    public Entity ShotTarget => channeling ? lockedTarget : lastSpray != null ? lastSpray.FlyingAt : null;
     // a taunt held it in place last frame, so it walks on once the taunt ends between sprays
     private bool heldByTaunt;
     // the acid blob on its abdomen while it channels, the spray's own sprite
@@ -143,6 +147,7 @@ public class WoodAnt : Ant, IShooterInsect
             Destroy(made);
             return;
         }
+        lastSpray = spray;
         WoodAntData d = WData;
         spray.Initialize(launch, launchHeight, target, attackDamage, attackElementalType, this,
             d != null ? d.projectileSpeed : 6f,

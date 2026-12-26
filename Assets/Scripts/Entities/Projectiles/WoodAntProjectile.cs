@@ -3,7 +3,7 @@ using UnityEngine;
 // the Wood Ant's acid spray (Tommy, 2026-11-30, GD - Wood Ant Prompt; the Poison Shroom's projectile sprite, Tommy): a
 // freestanding projectile like the Bombardier Beetle's (the Projectile base class is plant only), but straight, no lob. its
 // root slides along the ground from the ant to the plant, the blob going from the abdomen's height to the plant's middle
-// above its shadow. on arrival, if the plant is still alive: the ant's damage (Poison Magic) and Corrosion (a share of its
+// above its shadow. on arrival, if the plant is still alive: the ant's damage (Poison) and Corrosion (a share of its
 // defense cut at once on the first spray only, then a flat cut every second; CorrosionEffect). the dandelion's intercept can
 // catch it on the way and send it back at the ant, Corrosion and all (ReturnedShot). what it flies at is a plant, or the acorn
 // knight's buckler when that is taunting the ant (Tommy, 2026-12-24), hit the same way
@@ -74,6 +74,8 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     public bool CanBeCaught => flying && returned == null && !friendly;
     public float DistanceToTarget => Vector2.Distance(transform.position, end);
     public Insect Sender => source as Insect;
+    // what it is on its way to, null once it has landed or the dandelion caught it
+    public Entity FlyingAt => flying && returned == null ? target : null;
 
     public void Catch(ReturnedShot shot)
     {

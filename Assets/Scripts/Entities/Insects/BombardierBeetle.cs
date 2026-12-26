@@ -15,6 +15,9 @@ public class BombardierBeetle : Insect, IShooterInsect
     private bool isPostFireDelay;
     private float postFireTimer;
     private Entity lockedTarget;
+    // its last bomb, gone once it has landed
+    private BombardierBeetleProjectile lastBomb;
+    public Entity ShotTarget => isCharging ? lockedTarget : lastBomb != null ? lastBomb.FlyingAt : null;
     // a taunt held it in place last frame, so it walks on once the taunt ends between shots
     private bool heldByTaunt;
     private Vector3 lockedPosition;
@@ -182,6 +185,7 @@ public class BombardierBeetle : Insect, IShooterInsect
         GameObject obj = Instantiate(prefab, launchPosition, Quaternion.identity);
         BombardierBeetleProjectile proj = obj.GetComponent<BombardierBeetleProjectile>();
         if (proj == null) return;
+        lastBomb = proj;
 
         float splashPercent       = BData != null ? BData.splashDamagePercent  : 0.5f;
         float splashRadius        = BData != null ? BData.splashRadius        : 1f;

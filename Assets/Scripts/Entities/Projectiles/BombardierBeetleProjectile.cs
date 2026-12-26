@@ -75,6 +75,8 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
     public bool CanBeCaught => flying && returned == null && !friendly;
     public float DistanceToTarget => Vector2.Distance(transform.position, targetPos);
     public Insect Sender => source as Insect;
+    // the one it was thrown at (not those its splash catches), null once it has landed or the dandelion caught it
+    public Entity FlyingAt => flying && returned == null ? primaryTarget : null;
 
     public void Catch(ReturnedShot shot)
     {
