@@ -1312,8 +1312,8 @@
      "key": "attack",
      "title": "Attack",
      "method": "GetPath1Description",
-     "overview": "Attacks the mind of a targeted insect, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} and applying <color=purple><b>Neurotoxin</b></color> for <color=green><b>{NeurotoxinDuration:0.#}</b></color> seconds, which deals <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinTickDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} per second.",
-     "details": "Attacks the mind of a targeted insect, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} and applying <color=purple><b>Neurotoxin</b></color> for <color=green><b>{NeurotoxinDuration:0.#}</b></color> seconds, which deals <color={PlantData.ElementalColor(elementalType)}><b>[Attack Damage / {NeurotoxinDivisor:0.#}]</b></color> {PlantData.DamageTypeLabel(damageType)} per second.",
+     "overview": "Attacks the mind of a targeted insect using psychic powers, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.",
+     "details": "Attacks the mind of a targeted insect using psychic powers, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}.",
      "upgrades": [
       "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]",
       "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]",
@@ -1328,9 +1328,10 @@
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\\n\\n<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinHealthShare * 100f:0.##}%</b></color> of the target's <color=red><b>Current Health</b></color> as {PlantData.DamageTypeLabel(damageType)} every tick.",
-     "details": "The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\\n\\n<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> as {PlantData.DamageTypeLabel(damageType)} every tick.",
+     "overview": "The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\\n\\nAttacks inflict <color=purple><b>Neurotoxin</b></color>, dealing <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinBaseDamage:F0}</b></color> [<color=#FFB6C1><b>+{NeurotoxinMagicPowerDamage:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinHealthShare * 100f:0.##}%</b></color> of the target's <color=red><b>Current Health</b></color> per second.",
+     "details": "The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\\n\\nAttacks inflict <color=purple><b>Neurotoxin</b></color>, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({PSData?.baseNeurotoxinDamage ?? 16f:F0}) + ({dmgpl:F0}/Lvl.) + </b></color><color=#FFB6C1><b>{NeurotoxinMagicPowerScaling * 100f:0.#}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> per second.",
      "upgrades": [
+      "Increase <color=purple><b>Neurotoxin</b></color>'s damage by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath2Level:F0}</b></color>]",
       "Increase <color=purple><b>Neurotoxin</b></color>'s <color=red><b>Current Health</b></color> damage by <color=green><b>{sharepl * 100f:0.##}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath2Level * 100f:0.##}%</b></color>]"
      ],
      "maxBonus": "<color=purple><b>Contagion</b></color>: when an insect with <color=purple><b>Neurotoxin</b></color> dies, <color=purple><b>Neurotoxin</b></color> spreads to the nearest insect within <color=green><b>{ContagionRange:0.##}</b></color> tiles.",
@@ -1342,13 +1343,13 @@
      "key": "skill",
      "title": "Skill",
      "method": "GetPath3Description",
-     "overview": "<color=#B07CFF><b>Mind Control</b></color>: takes over the mind of an insect in range, turning it into an ally for good. It walks back along its path and attacks other insects. Bosses resist. Up to <color=green><b>{MaxControlled}</b></color> at once.",
+     "overview": "Take over an insect's mind. For the remainder of its lifetime, it walks backwards along the path and fights for the garden.",
      "details": null,
      "upgrades": [
       "Increase the controlled insect's <color=green><b>Attack Damage</b></color> by <color=green><b>{adpl * 100f:F0}%</b></color> per level. [<color=green><b>+{adpl * effectivePath3Level * 100f:F0}%</b></color>]",
       "Increase the controlled insect's <color=red><b>Max Health</b></color> by <color=green><b>{hppl * 100f:F0}%</b></color> per level. [<color=green><b>+{hppl * effectivePath3Level * 100f:F0}%</b></color>]"
      ],
-     "maxBonus": "The controlled insect's attacks inflict <color=purple><b>Neurotoxin</b></color>.",
+     "maxBonus": "The controlled insect's attacks inflict <color=purple><b>Neurotoxin</b></color>.\\n\\nElite insects can be mind controlled.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetSkillDesription"
