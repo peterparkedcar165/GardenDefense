@@ -24,8 +24,8 @@ public class PoisonShroomData : PlantData
     public float path2NeurotoxinHealthSharePerLevel = 0.005f;
 
     [Header("Path 2 Max Level (Contagion)")]
-    [Tooltip("how many of the nearest insects a dying insect's Neurotoxin spreads to (Tommy: 2)")]
-    public int contagionTargets = 2;
+    [Tooltip("how many of the nearest insects a dying insect's Neurotoxin spreads to (Tommy, 2026-12-26: 1; his max Passive text says the nearest insect, so change it too if this goes up)")]
+    public int contagionTargets = 1;
     [Tooltip("how far from the dying insect they can be, in tiles (Tommy: 1.5)")]
     [FormerlySerializedAs("baseContagionRange")]
     public float contagionRange = 1.5f;

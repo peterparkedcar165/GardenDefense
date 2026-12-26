@@ -22,7 +22,7 @@ public class PoisonShroom : Shooter
     // CONTAGION, his Passive's max level (Tommy, 2026-12-25: "maxlevelbonus passive: the current contagion mechanic"; it was the
     // passive itself, and Confusion the max level): how far and to how many insects a dying insect's Neurotoxin spreads
     public float ContagionRange => PSData?.contagionRange ?? 1.5f;
-    public int ContagionTargets => Mathf.Max(0, PSData?.contagionTargets ?? 2);
+    public int ContagionTargets => Mathf.Max(0, PSData?.contagionTargets ?? 1);
 
     // MIND CONTROL, his skill (Tommy, 2026-12-25, GD - Poison Shroom Mind Control Prompt; it was the poison field, whose
     // PoisonField, PoisonBlob and prefabs nothing uses any more): how many insects can be his at once (the prompt's 3,
@@ -510,7 +510,7 @@ public class PoisonShroom : Shooter
         string desc = details
             ? $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\n<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> as {PlantData.DamageTypeLabel(damageType)} every tick."
             : GetPassiveDescription();
-        string maxBonus = $"<color=purple><b>Contagion</b></color>: when an insect with <color=purple><b>Neurotoxin</b></color> dies, <color=purple><b>Neurotoxin</b></color> spreads to the <color=green><b>{ContagionTargets}</b></color> nearest insects within <color=green><b>{ContagionRange:0.##}</b></color> tiles.";
+        string maxBonus = $"<color=purple><b>Contagion</b></color>: when an insect with <color=purple><b>Neurotoxin</b></color> dies, <color=purple><b>Neurotoxin</b></color> spreads to the nearest insect within <color=green><b>{ContagionRange:0.##}</b></color> tiles.";
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=purple><b>Neurotoxin</b></color>'s <color=red><b>Current Health</b></color> damage by <color=green><b>{sharepl * 100f:0.##}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath2Level * 100f:0.##}%</b></color>]\n\n" +
                $"{Level5Section(path2Level, maxBonus)}\n\n" +
