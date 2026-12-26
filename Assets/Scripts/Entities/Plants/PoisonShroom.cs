@@ -15,9 +15,9 @@ public class PoisonShroom : Shooter
     public float NeurotoxinTickDamage => attackDamage / NeurotoxinDivisor;
 
     // his passive (Tommy, 2026-12-25: "Neurotoxin deals an extra ... Magic Damage every tick", "it was supposed to be the Current
-    // Health damage"): the share of the insect's current health every tick deals on top. the numbers are Claude's, proposal: what
-    // his Toxin dealt at its 5 stacks. its other half, his psychic sense, is at NeedsLineOfSight
-    public float NeurotoxinHealthShare => ((PSData?.baseNeurotoxinHealthShare ?? 0.015f) + (PSData?.path2NeurotoxinHealthSharePerLevel ?? 0.005f) * effectivePath2Level) * (1f + passiveDamage);
+    // Health damage"): the share of the insect's current health every tick deals on top. the numbers are Tommy's, 2026-12-26.
+    // its other half, his psychic sense, is at NeedsLineOfSight
+    public float NeurotoxinHealthShare => ((PSData?.baseNeurotoxinHealthShare ?? 0.012f) + (PSData?.path2NeurotoxinHealthSharePerLevel ?? 0.004f) * effectivePath2Level) * (1f + passiveDamage);
 
     // CONTAGION, his Passive's max level (Tommy, 2026-12-25: "maxlevelbonus passive: the current contagion mechanic"; it was the
     // passive itself, and Confusion the max level): how far and to how many insects a dying insect's Neurotoxin spreads
@@ -337,7 +337,7 @@ public class PoisonShroom : Shooter
     public override void OnPath1Upgrade(int level)
     {
         baseAttackDamage = data.baseAttackDamage + level * (PSData?.path1AttackDamagePerLevel ?? 4f);
-        baseAttackSpeed  = data.baseAttackSpeed  + level * (PSData?.path1AttackSpeedPerLevel  ?? 0.08f);
+        baseAttackSpeed  = data.baseAttackSpeed  + level * (PSData?.path1AttackSpeedPerLevel  ?? 0.06f);
         baseAttackRange  = data.baseAttackRange  + level * (PSData?.path1AttackRangePerLevel  ?? 0.1f);
     }
 
@@ -486,7 +486,7 @@ public class PoisonShroom : Shooter
     public override string GetPath1Description(bool details = false)
     {
         float adpl    = PSData?.path1AttackDamagePerLevel ?? 4f;
-        float aspl    = PSData?.path1AttackSpeedPerLevel ?? 0.08f;
+        float aspl    = PSData?.path1AttackSpeedPerLevel ?? 0.06f;
         float rangepl = PSData?.path1AttackRangePerLevel ?? 0.1f;
         string desc = details
             ? $"Attacks the mind of a targeted insect, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} and applying <color=purple><b>Neurotoxin</b></color> for <color=green><b>{NeurotoxinDuration:0.#}</b></color> seconds, which deals <color={PlantData.ElementalColor(elementalType)}><b>[Attack Damage / {NeurotoxinDivisor:0.#}]</b></color> {PlantData.DamageTypeLabel(damageType)} per second."
@@ -505,8 +505,8 @@ public class PoisonShroom : Shooter
 
     public override string GetPath2Description(bool details = false)
     {
-        float shareBase = PSData?.baseNeurotoxinHealthShare ?? 0.015f;
-        float sharepl   = PSData?.path2NeurotoxinHealthSharePerLevel ?? 0.005f;
+        float shareBase = PSData?.baseNeurotoxinHealthShare ?? 0.012f;
+        float sharepl   = PSData?.path2NeurotoxinHealthSharePerLevel ?? 0.004f;
         string desc = details
             ? $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\n<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> as {PlantData.DamageTypeLabel(damageType)} every tick."
             : GetPassiveDescription();
