@@ -582,7 +582,8 @@ public class PlantWidget : MonoBehaviour
         // right on the owner, its height a whole number of pixels above it: not snapped to the pixel grid (Tommy,
         // 2026-12-22: the bars and the primer icon over them move along with the insect instead of a pixel at a time)
         Vector3 pos = owner.position;
-        Vector3 placed = new Vector3(pos.x, pos.y + heightPixels / ppu, pos.z);
+        // and still while its owner shakes from a hit (HitShake)
+        Vector3 placed = new Vector3(pos.x - HitShake.ShiftOf(owner), pos.y + heightPixels / ppu, pos.z);
         if (transform.position != placed) transform.position = placed;
 
         if (iconShown) PlaceTopIcon();

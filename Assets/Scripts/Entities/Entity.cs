@@ -574,7 +574,7 @@ public abstract class Entity : MonoBehaviour
         // the plant's Stats window: only the health it lost, by damage type (PlantStats)
         if (this is Plant hurtPlant && hurtPlant.Stats != null) hurtPlant.Stats.Took(healthBefore - health, damageType);
         RefreshCombatState();
-        TriggerHitFlash();
+        TriggerHitFlash(System.Array.Exists(damageTag, t => t == DamageTag.DoT));
         if (this is Insect soundInsect && soundInsect.data != null && !System.Array.Exists(damageTag, t => t == DamageTag.DoT))
             SfxPlayer.Play(soundInsect.data.hitSound, transform.position);
         UpdateHealthBar();
@@ -947,7 +947,7 @@ public abstract class Entity : MonoBehaviour
         if (this is Plant hurt && hurt.Stats != null) hurt.Stats.Took(removed, damageType);
         RefreshCombatState();
         source.RefreshCombatState();
-        TriggerHitFlash();
+        TriggerHitFlash(System.Array.Exists(damageTag, t => t == DamageTag.DoT));
         // the plant's own hits only: an insect fighting for it (the Poison Shroom's Mind Control) bites in its name, not with
         // its attack's sound
         if (source is Plant impactPlant && impactPlant.data != null && System.Array.Exists(damageTag, t => t == DamageTag.Attack)
@@ -1485,13 +1485,15 @@ public abstract class Entity : MonoBehaviour
         }
     }
 
-    private void TriggerHitFlash()
+    // the red tint, and the shake that goes with it (HitShake), a smaller one for a tick of damage over time
+    private void TriggerHitFlash(bool tick)
     {
         if (_flashRenderer == null)
             _flashRenderer = GetComponentInChildren<SpriteRenderer>();
         if (_flashRenderer == null || !EnsureHitFlashMaterial()) return;
         if (_flashCoroutine != null) StopCoroutine(_flashCoroutine);
         _flashCoroutine = StartCoroutine(HitFlash());
+        HitShake.Hit(this, tick);
     }
 
     private IEnumerator HitFlash()
@@ -1523,6 +1525,7 @@ public abstract class Entity : MonoBehaviour
     private SpriteRenderer[] _highlightOutlineRenderers;
     private bool _isHighlighted;
     private const int OutlineCount = 8;
+    public const string OutlineName = "Outline";
     private const float OutlineWidth = 0.05f;
     // how far out the copies lie right now, in the sprite's own space
     private float _outlineReach;
@@ -1571,7 +1574,7 @@ public abstract class Entity : MonoBehaviour
         _highlightOutlineRenderers = new SpriteRenderer[OutlineCount];
         for (int i = 0; i < OutlineCount; i++)
         {
-            GameObject obj = new GameObject("Outline");
+            GameObject obj = new GameObject(OutlineName);
             obj.transform.SetParent(sr.transform);
             obj.transform.localPosition = Vector3.zero;
             obj.transform.localScale = Vector3.one;
