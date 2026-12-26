@@ -18,7 +18,9 @@ public class MindControlledEffect : HypnotizedEffect
     private readonly PoisonShroom shroom;
     private readonly float attackBonus, healthBonus;
     private readonly bool overMatter;
-    // the young of a controlled Queen Ant are born his too, but only she counts toward the limit (PoisonShroom.Controlled)
+    // the young of a controlled Queen Ant are born his too (QueenAnt.SpawnRandomAnt, Clone), but only she counts toward the
+    // limit (Tommy, 2026-12-26: "any babies it produces should also be mind controlled, but these babies do not count
+    // towards the limit"; PoisonShroom.Controlled)
     public readonly bool Counted;
 
     public MindControlledEffect(Entity target, PoisonShroom shroom, float attackBonus, float healthBonus, bool overMatter, bool counted = true)
@@ -88,10 +90,12 @@ public class MindControlledEffect : HypnotizedEffect
         base.OnExpire();
     }
 
-    // keeps the sprite's own opacity (a burrowing or fading insect's)
+    // keeps the sprite's own opacity (a burrowing or fading insect's). a controlled Queen Ant's newborn gets the effect before
+    // it has found its Visual (Insect.Start), so it is looked up here: without the tint it looked like any enemy ant
     private static void Colour(Insect insect, Color colour)
     {
-        SpriteRenderer body = insect.visual != null ? insect.visual.GetComponent<SpriteRenderer>() : null;
+        Transform drawn = insect.visual != null ? insect.visual : insect.transform.Find("Visual");
+        SpriteRenderer body = drawn != null ? drawn.GetComponent<SpriteRenderer>() : null;
         if (body == null) return;
         colour.a = body.color.a;
         body.color = colour;
