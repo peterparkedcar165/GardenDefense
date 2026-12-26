@@ -38,12 +38,12 @@ MonoBehaviour:
   - nodes:
     - id: node3_toxicsporeduration
       nodeName: Festering Spores
-      description: Increase <color=purple><b>Neurotoxin</b></color> duration by <color=green><b>1</b></color> second per level.
+      description: Reduce <color=purple><b>Neurotoxin</b></color> tick interval by <color=green><b>0.05</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
       - statType: 70
-        valuePerRank: 1
+        valuePerRank: 0.05
       unlockId:
     ranksToUnlockNext: 3
   - nodes:
@@ -59,21 +59,21 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node5a_fieldlingering
-      nodeName: Lingering Toxins
-      description: Every damage tick, the <color=purple><b>Poison Field</b></color> extends each frozen debuff's remaining duration by <color=green><b>10%</b></color> of its original time, on top of freezing it.
+      nodeName: Crowd Control
+      description: Attacks now also hit the <color=green><b>two</b></color> nearest insects in a <color=green><b>1.25</b></color>-radius.
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: poison_field_lingering
-      modifiesSkill: 1
+      unlockId: poison_crowd_control
+      bonusIn: 1
     - id: node5b_delayedbloom
-      nodeName: Delayed Bloom
-      description: The <color=purple><b>Poison Field</b></color> starts <color=green><b>25%</b></color> smaller, then blooms outward to <color=green><b>1.5x</b></color> that size over the first <color=green><b>60%</b></color> of its lifetime before holding. Increase <color=green><b>Skill Duration</b></color> by <color=green><b>4</b></color> seconds.
+      nodeName: Mind Torture
+      description: <color=purple><b>Neurotoxin</b></color> duration now stacks.
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: poison_field_delayed_bloom
-      modifiesSkill: 1
+      unlockId: poison_mind_torture
+      bonusIn: 2
     ranksToUnlockNext: 1
   - nodes:
     - id: node7_instantskill
@@ -119,19 +119,19 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node10a_toxiccatalyst
-      nodeName: Toxic Catalyst
-      description: Each damage tick from <color=purple><b>Neurotoxin</b></color> reduces the target's <color=purple><b>Poison</b></color> internal cooldown by <color=green><b>1</b></color> second.
+      nodeName: Hive Mind
+      description: <color=#B07CFF><b>Mind Control</b></color> now also takes over the nearest insect in a <color=green><b>1.25</b></color>-radius.
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: poison_toxic_catalyst
-      bonusIn: 2
+      unlockId: poison_hive_mind
+      modifiesSkill: 1
     - id: node10b_executionersbloom
-      nodeName: Executioner's Bloom
-      description: <color=purple><b>Neurotoxin</b></color> deals <color=green><b>66%</b></color> increased damage to insects below <color=green><b>33%</b></color> health. <color=green><b>Attack Damage</b></color> reduced by <color=green><b>25%</b></color>.
+      nodeName: Mind Over Matter
+      description: The controlled insect is healed to full <color=red><b>Health</b></color> and gains <color=green><b>50% Attack Speed</b></color>.
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: poison_executioners_bloom
-      bonusIn: 2
+      unlockId: poison_mind_over_matter
+      modifiesSkill: 1
     ranksToUnlockNext: 1

@@ -1500,8 +1500,9 @@ public abstract class Insect : Entity, IAttackable
     // as a kill (sun/exp/death events) but keeps the body alive as a full-health friendly that
     // retreats. to hypnotize an insect, apply a HypnotizedEffect (or a subclass) , don't call this
     // directly. harmless / no-op on an already friendly insect. keepsState (the Poison Shroom's Mind Control, 2026-12-25): it
-    // turns as it is, with the health and the effects it has, not healed and cleansed
-    public void ApplyHypnosis(Entity source, bool keepsState = false)
+    // turns as it is, with the health and the effects it has, not healed and cleansed; fullHealth heals it all the same (his
+    // Plant Growth choice Mind Over Matter)
+    public void ApplyHypnosis(Entity source, bool keepsState = false, bool fullHealth = false)
     {
         if (team == Team.Friendly) return;
         // what it carries was an enemy's, not turned with it
@@ -1518,7 +1519,7 @@ public abstract class Insect : Entity, IAttackable
         else RemoveAllDebuffs();
         SetTeam(Team.Friendly);
         movingBackward = true;
-        if (!keepsState) health = maxHealth;            // turned insects come back at full health
+        if (!keepsState || fullHealth) health = maxHealth;            // turned insects come back at full health
         UpdateHealthBar();
     }
 

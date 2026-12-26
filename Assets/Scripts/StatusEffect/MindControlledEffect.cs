@@ -11,17 +11,23 @@ public class MindControlledEffect : HypnotizedEffect
 {
     private static readonly Color Tint = new Color(0.80f, 0.64f, 1f);
 
+    // MIND OVER MATTER, a Plant Growth choice of the skill (Claude's proposal, 2026-12-26; Tommy: "10.2 something with skill"):
+    // healed to full Health as it turns, and this much Attack Speed
+    private const float OverMatterAttackSpeed = 0.5f;
+
     private readonly PoisonShroom shroom;
     private readonly float attackBonus, healthBonus;
+    private readonly bool overMatter;
     // the young of a controlled Queen Ant are born his too, but only she counts toward the limit (PoisonShroom.Controlled)
     public readonly bool Counted;
 
-    public MindControlledEffect(Entity target, PoisonShroom shroom, float attackBonus, float healthBonus, bool counted = true)
+    public MindControlledEffect(Entity target, PoisonShroom shroom, float attackBonus, float healthBonus, bool overMatter, bool counted = true)
         : base(target, shroom)
     {
         this.shroom = shroom;
         this.attackBonus = attackBonus;
         this.healthBonus = healthBonus;
+        this.overMatter = overMatter;
         Counted = counted;
         elementalType = ElementalType.Poison;
     }
@@ -32,10 +38,18 @@ public class MindControlledEffect : HypnotizedEffect
     public override void OnApply()
     {
         if (target is not Insect insect) return;
-        insect.ApplyHypnosis(source, true);
+        bool heals = overMatter && Counted;
+        float missing = insect.maxHealth - insect.health;
+        insect.ApplyHypnosis(source, true, heals);
+        if (heals && missing >= 1f)
+        {
+            HealIndicator.Spawn(insect.GetAimPoint(), missing);
+            HealParticleEffect.Spawn(insect, insect.GetAimPoint(), missing);
+        }
         insect.holdsAtPathStart = true;
         insect.attackDamageMultiplier += attackBonus;
         insect.maxHealthMultiplier += healthBonus;
+        if (overMatter) insect.attackSpeedMultiplier += OverMatterAttackSpeed;
         insect.attackSourceOverride = shroom;
         Colour(insect, Tint);
         if (Counted)
@@ -67,6 +81,7 @@ public class MindControlledEffect : HypnotizedEffect
             insect.holdsAtPathStart = false;
             insect.attackDamageMultiplier -= attackBonus;
             insect.maxHealthMultiplier -= healthBonus;
+            if (overMatter) insect.attackSpeedMultiplier -= OverMatterAttackSpeed;
             insect.attackSourceOverride = null;
             Colour(insect, Color.white);
         }
@@ -83,7 +98,7 @@ public class MindControlledEffect : HypnotizedEffect
     }
 
     public override HypnotizedEffect Clone(Entity newTarget) =>
-        new MindControlledEffect(newTarget, shroom, attackBonus, healthBonus, false);
+        new MindControlledEffect(newTarget, shroom, attackBonus, healthBonus, overMatter, false);
 
     public override string GetName() => "<color=#B07CFF>Mind Controlled</color>";
     public override string GetDescription() => "An ally for good: walks back along its path and attacks other insects.";

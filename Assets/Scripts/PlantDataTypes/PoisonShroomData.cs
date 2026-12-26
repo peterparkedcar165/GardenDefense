@@ -6,7 +6,7 @@ public class PoisonShroomData : PlantData
 {
     [Tooltip("seconds between him unleashing his attack, with its sound (attackSound), and it hitting the target (Tommy, 2026-12-25: 0.4)")]
     public float attackHitDelay = 0.4f;
-    [Tooltip("seconds Neurotoxin lasts, started over by every hit (Tommy, 2026-12-25: 6)")]
+    [Tooltip("seconds Neurotoxin lasts, started over by every hit, or added on with the Plant Growth choice Mind Torture (Tommy, 2026-12-25: 6)")]
     [FormerlySerializedAs("baseToxinDuration")]
     public float baseNeurotoxinDuration = 6f;
 
@@ -16,7 +16,7 @@ public class PoisonShroomData : PlantData
     public float path1AttackRangePerLevel = 0.1f;
 
     [Header("Path 2 Scaling (Neurotoxin)")]
-    [Tooltip("Magic Damage of a Neurotoxin tick, one a second, whatever his Attack Damage (Tommy, 2026-12-26: 16)")]
+    [Tooltip("Magic Damage of a Neurotoxin tick, one a second (quicker with Plant Growth), whatever his Attack Damage (Tommy, 2026-12-26: 16)")]
     public float baseNeurotoxinDamage = 16f;
     [Tooltip("added to it per Passive level (Tommy, 2026-12-26: 8)")]
     public float path2NeurotoxinDamagePerLevel = 8f;

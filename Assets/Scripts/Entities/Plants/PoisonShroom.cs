@@ -7,13 +7,15 @@ public class PoisonShroom : Shooter
     private PoisonShroomData PSData => data as PoisonShroomData;
 
     // NEUROTOXIN, his passive since 2026-12-26 (Tommy: "Attacks inflict Neurotoxin"; it was the attack's until then), what his
-    // attack puts on an insect (NeurotoxinEffect): it lasts the data's seconds plus the Plant Growth node's
-    // (neurotoxinDurationAdder, PlantStatApplier.NeurotoxinDurationFlat). the passive's other half, his psychic sense, is at
-    // NeedsLineOfSight
-    public float neurotoxinDurationAdder;
-    public float NeurotoxinDuration => (PSData?.baseNeurotoxinDuration ?? 6f) + neurotoxinDurationAdder;
+    // attack puts on an insect (NeurotoxinEffect). it ticks once a second, and quicker with the Plant Growth node (Tommy,
+    // 2026-12-26: "Reduce Neurotoxin tick interval by 0.05 per level", neurotoxinTickReduction,
+    // PlantStatApplier.NeurotoxinTickIntervalFlat; until then the node made it last longer): more ticks, each as big. the
+    // passive's other half, his psychic sense, is at NeedsLineOfSight
+    public float neurotoxinTickReduction;
+    public float NeurotoxinDuration => PSData?.baseNeurotoxinDuration ?? 6f;
+    public float NeurotoxinTickInterval => Mathf.Max(0.1f, 1f - neurotoxinTickReduction);
 
-    // a tick's flat part, one a second however long it lasts (Tommy, 2026-12-26: "the neurotoxin damage will no longer be based on
+    // a tick's flat part (Tommy, 2026-12-26: "the neurotoxin damage will no longer be based on
     // the attack damage, but it's going to be a flat amount, which also scales with magic power. starts at 16 per tick, + 8 per
     // level"), and what his Magic Power adds to it (15% of it, Claude's number, proposal). Passive Damage raises all of a tick
     private float NeurotoxinBaseDamage => ((PSData?.baseNeurotoxinDamage ?? 16f) + (PSData?.path2NeurotoxinDamagePerLevel ?? 8f) * effectivePath2Level) * (1f + passiveDamage);
@@ -41,13 +43,15 @@ public class PoisonShroom : Shooter
     // read during that call, never handed out or kept
     private readonly List<Insect> _freshScratch = new List<Insect>(), _allScratch = new List<Insect>();
 
-    // skill tree node unlock ids. the first two changed the poison field, so they do nothing since Mind Control replaced it
-    // (2026-12-25), until Tommy picks what they become
-    public const string LingeringToxinsUnlock   = "poison_field_lingering";
-    public const string DelayedBloomUnlock      = "poison_field_delayed_bloom";
-    public const string InstantSkillUnlock      = "poison_instant_skill";
-    public const string ToxicCatalystUnlock     = "poison_toxic_catalyst";
-    public const string ExecutionersBloomUnlock = "poison_executioners_bloom";
+    // skill tree node unlock ids. since 2026-12-26 5.1 and 5.2 are Tommy's Crowd Control (Shoot) and Mind Torture
+    // (NeurotoxinEffect.stacks), in place of two nodes of the poison field, which did nothing since Mind Control replaced it.
+    // 10.1 and 10.2 are Claude's proposals (Tommy: "10.1 something with skill", "10.2 something with skill"), Hive Mind
+    // (MindControl) and Mind Over Matter (MindControlledEffect), where Toxic Catalyst and Executioner's Bloom were
+    public const string CrowdControlUnlock   = "poison_crowd_control";
+    public const string MindTortureUnlock    = "poison_mind_torture";
+    public const string InstantSkillUnlock   = "poison_instant_skill";
+    public const string HiveMindUnlock       = "poison_hive_mind";
+    public const string MindOverMatterUnlock = "poison_mind_over_matter";
 
     protected override void Awake()
     {
@@ -154,6 +158,14 @@ public class PoisonShroom : Shooter
     // he unleashes it, with nothing flying to it and nothing in the way of it (he needs no line of sight). it deals his Attack
     // Damage and fires on hit effects (Floral Glow and Ablaze, Entity.HandleOnHitEffects). if it doesn't miss, OnMindHit
     private static readonly DamageTag[] MindTags = { DamageTag.Attack, DamageTag.SingleTarget };
+    // of an insect hit along with another (Crowd Control): the same hit, his impact sound not once more
+    private static readonly DamageTag[] CrowdTags = { DamageTag.Attack, DamageTag.SingleTarget, DamageTag.SilentHit };
+
+    // CROWD CONTROL, a Plant Growth choice (Tommy, 2026-12-26: "Attacks now also hit the two nearest insects in a 1.25-radius"):
+    // the two nearest his target as he unleashes it, a ring closing on each. they are hit as hard as it and in the same
+    // moment, with all that a hit of his brings (on hit effects, Neurotoxin, the afterimage)
+    private const int CrowdTargets = 2;
+    private const float CrowdRadius = 1.25f;
 
     // PSYCHIC SENSE, the other half of his passive (Tommy, 2026-12-25: "detects the presence of foes through his psychic powers,
     // allowing him to attack past obstacles", "this makes it so that he can target anybody within his attack range"): he needs
@@ -180,7 +192,30 @@ public class PoisonShroom : Shooter
         // a psychic ring opens on him, and one closes on the insect just as the hit lands (Tommy, 2026-12-26, MindRing)
         MindRing.Open(this, ringSprite);
         MindRing.Close(this, insect, ringSprite, HitDelay);
-        StartCoroutine(HitAfterDelay(insect));
+        List<Insect> crowd = null;
+        if (SkillTreeManager.HasUnlock(this, CrowdControlUnlock))
+        {
+            crowd = NearestTo(insect, CrowdTargets, CrowdRadius, Exposed);
+            foreach (Insect other in crowd) MindRing.Close(this, other, ringSprite, HitDelay);
+        }
+        StartCoroutine(HitAfterDelay(insect, crowd));
+    }
+
+    // an insect his mind can still get at: a living enemy, not under the ground nor carried by another
+    private static bool Exposed(Insect insect) =>
+        insect != null && insect.IsAlive && insect.team != Team.Friendly && !insect.isBurrowed && insect.carriedBy == null;
+
+    // the insects nearest another one, the nearest first: at most count of them, within radius tiles of it
+    private static List<Insect> NearestTo(Insect middle, int count, float radius, System.Predicate<Insect> valid)
+    {
+        List<Insect> near = new List<Insect>();
+        Vector3 from = middle.transform.position;
+        foreach (Insect insect in Insect.allInsects)
+            if (insect != null && insect != middle && Vector3.Distance(from, insect.transform.position) <= radius && valid(insect))
+                near.Add(insect);
+        near.Sort((a, b) => Vector3.Distance(from, a.transform.position).CompareTo(Vector3.Distance(from, b.transform.position)));
+        if (near.Count > count) near.RemoveRange(count, near.Count - count);
+        return near;
     }
 
     // Tommy, 2026-12-25: "add the same afterimage on the poison shroom himself the moment he attacks, but with a strength of
@@ -197,18 +232,26 @@ public class PoisonShroom : Shooter
     private float HitDelay => Mathf.Max(0f, PSData?.attackHitDelay ?? 0.4f);
 
     // once unleashed it lands on its insect wherever that one went meanwhile, his being stunned doesn't stop it either. if
-    // that insect died, turned friendly, burrowed or was picked up since, it lands on whoever his targeting picks now
-    private IEnumerator HitAfterDelay(Insect insect)
+    // that insect died, turned friendly, burrowed or was picked up since, it lands on whoever his targeting picks now. those
+    // of the crowd (Crowd Control, null without it) it can't get at any more are left out, and none is hit twice
+    private IEnumerator HitAfterDelay(Insect insect, List<Insect> crowd)
     {
         if (HitDelay > 0f) yield return WaitUnfrozen(HitDelay);
         if (!IsAlive) yield break;
-        if (insect == null || !insect.IsAlive || insect.team == Team.Friendly || insect.isBurrowed || insect.carriedBy != null)
+        if (!Exposed(insect))
         {
             GameObject again = FindTarget();
             insect = again != null ? again.GetComponent<Insect>() : null;
         }
-        if (insect == null || !insect.IsAlive) yield break;
-        insect.Damage(attackDamage, damageType, elementalType, this, true, MindTags);
+        bool landed = insect != null && insect.IsAlive;
+        if (landed) insect.Damage(attackDamage, damageType, elementalType, this, true, MindTags);
+        if (crowd == null) yield break;
+        foreach (Insect other in crowd)
+        {
+            if (other == insect || !Exposed(other)) continue;
+            other.Damage(attackDamage, damageType, elementalType, this, true, landed ? CrowdTags : MindTags);
+            landed = true;
+        }
     }
 
     // the hit landed and the insect lives (Entity.HandleOnHitEffects): Neurotoxin, and the afterimage of the insect swelling and
@@ -303,33 +346,13 @@ public class PoisonShroom : Shooter
     {
         int count = ContagionTargets;
         if (!IsPath2Maxed || dying == null || count <= 0) return;
-        Vector3 from = dying.transform.position;
-        float range = ContagionRange;
-        List<(Insect insect, float distance)> near = UnityEngine.Pool.ListPool<(Insect, float)>.Get();
-        try
-        {
-            foreach (Insect insect in Insect.allInsects)
+        Vector3 start = dying.GetAimPoint();
+        foreach (Insect receiver in NearestTo(dying, count, ContagionRange, insect => insect.IsAlive && insect.team != Team.Friendly))
+            ContagionPuff.Launch(start, receiver, () =>
             {
-                if (insect == null || insect == dying || !insect.IsAlive || insect.team == Team.Friendly) continue;
-                float distance = Vector3.Distance(from, insect.transform.position);
-                if (distance <= range) near.Add((insect, distance));
-            }
-            near.Sort((a, b) => a.distance.CompareTo(b.distance));
-            Vector3 start = dying.GetAimPoint();
-            for (int i = 0; i < near.Count && i < count; i++)
-            {
-                Insect receiver = near[i].insect;
-                ContagionPuff.Launch(start, receiver, () =>
-                {
-                    if (this == null || receiver == null || !receiver.IsAlive) return;
-                    receiver.ApplyEffect(new NeurotoxinEffect(receiver, NeurotoxinDuration, this));
-                });
-            }
-        }
-        finally
-        {
-            UnityEngine.Pool.ListPool<(Insect, float)>.Release(near);
-        }
+                if (this == null || receiver == null || !receiver.IsAlive) return;
+                receiver.ApplyEffect(new NeurotoxinEffect(receiver, NeurotoxinDuration, this));
+            });
     }
 
     private GameObject PickByTargeting(List<Insect> candidates)
@@ -353,22 +376,6 @@ public class PoisonShroom : Shooter
     }
 
     public override void OnPath2Upgrade(int level) { }
-
-    public override void UpdateStats()
-    {
-        // Executioner's Bloom trades Total Attack Damage for bonus Neurotoxin damage against
-        // low-health insects (applied only in NeurotoxinEffect).
-        // attackDamageTotalMultiplier is an input to base.UpdateStats()'s formula, so it's
-        // toggled around the call like AcornKnight's defensive-stance speed penalty, rather than post-multiplying
-        // the already-computed attackDamage
-        bool executionersBloom = SkillTreeManager.HasUnlock(this, ExecutionersBloomUnlock);
-        float damagePenalty = executionersBloom ? -0.25f : 0f;
-        attackDamageTotalMultiplier += damagePenalty;
-
-        base.UpdateStats();
-
-        attackDamageTotalMultiplier -= damagePenalty;
-    }
 
     // his skill's levels are read as he casts it (ControlledAttackBonus, ControlledHealthBonus)
     public override void OnPath3Upgrade(int level) { }
@@ -413,18 +420,19 @@ public class PoisonShroom : Shooter
 
     // the insects his rings are closing on (TakeOver). they are as good as taken, so another Poison Shroom's count too
     private readonly List<Insect> _taking = new List<Insect>();
-
-    // held back at the limit: the skill's button is covered and the circle over him doesn't glow (Plant.SkillHeld)
-    public override bool SkillHeld
+    private static int Taken
     {
         get
         {
             int count = Controlled;
             foreach (Plant plant in allPlants)
                 if (plant is PoisonShroom other && other.IsAlive) count += other._taking.Count;
-            return count >= MaxControlled;
+            return count;
         }
     }
+
+    // held back at the limit: the skill's button is covered and the circle over him doesn't glow (Plant.SkillHeld)
+    public override bool SkillHeld => Taken >= MaxControlled;
 
     private static bool IsBeingTaken(Insect insect)
     {
@@ -451,8 +459,7 @@ public class PoisonShroom : Shooter
     // an insect his mind can reach: a living enemy on the map, in his range (no line of sight, like his attack), not under
     // the ground or carried by another
     private bool InMindsReach(Insect insect) =>
-        insect != null && insect.IsAlive && insect.team != Team.Friendly && !insect.isBurrowed && insect.carriedBy == null
-        && CanReachInsect(insect) && Tile.At(insect.transform.position) != null;
+        Exposed(insect) && CanReachInsect(insect) && Tile.At(insect.transform.position) != null;
 
     // the one nearest the aim, by its feet or its body, or none
     private Insect PickAt(Vector3 at)
@@ -513,37 +520,66 @@ public class PoisonShroom : Shooter
         if (!InMindsReach(insect) || Resists(insect) || SkillHeld) return;
         skillCooldownTimer = skillCooldown;
         FlashEyes();
-        StartCoroutine(TakeOver(insect));
+        List<Insect> insects = new List<Insect> { insect };
+        // HIVE MIND, a Plant Growth choice (Claude's proposal, 2026-12-26): the nearest insect around it too, as far as Crowd
+        // Control reaches, if there is room for it under the limit. one that resists, that is being taken already, or that
+        // couldn't fight for him (without Attack Damage, as for auto cast) is passed over
+        if (SkillTreeManager.HasUnlock(this, HiveMindUnlock) && Taken + 1 < MaxControlled)
+            insects.AddRange(NearestTo(insect, 1, CrowdRadius, other => Exposed(other) && other.attackDamage > 0f
+                && !Resists(other) && !IsBeingTaken(other) && Tile.At(other.transform.position) != null));
+        StartCoroutine(TakeOver(insects));
     }
 
-    // until the last ring closes the insect goes on as before, and he can attack meanwhile. if it dies, goes under the ground,
-    // is carried off or becomes a friend first, the rings stop and the skill is ready again; leaving his range doesn't save it.
-    // if he dies or is dug up it is over too, and his rings go with him (all the prompt's proposals)
-    private IEnumerator TakeOver(Insect insect)
+    // until the last ring closes an insect goes on as before, and he can attack meanwhile. if it dies, goes under the ground,
+    // is carried off or becomes a friend first, its rings stop, and with none left (Hive Mind takes two) the skill is ready
+    // again; leaving his range doesn't save it. if he dies or is dug up it is over too, and his rings go with him (all the
+    // prompt's proposals)
+    private IEnumerator TakeOver(List<Insect> insects)
     {
-        _taking.Add(insect);
-        List<MindRing> rings = new List<MindRing>();
+        _taking.AddRange(insects);
+        List<MindRing> own = new List<MindRing>();
         for (int i = 0; i < MindRing.SkillRings; i++)
+            own.Add(MindRing.Open(this, ringSprite, i * MindRing.SkillStagger));
+        // each insect's, in the order of the insects
+        List<List<MindRing>> closing = new List<List<MindRing>>();
+        foreach (Insect insect in insects)
         {
-            rings.Add(MindRing.Open(this, ringSprite, i * MindRing.SkillStagger));
-            rings.Add(MindRing.Close(this, insect, ringSprite, MindRing.CloseLength, i * MindRing.SkillStagger));
+            List<MindRing> rings = new List<MindRing>();
+            for (int i = 0; i < MindRing.SkillRings; i++)
+                rings.Add(MindRing.Close(this, insect, ringSprite, MindRing.CloseLength, i * MindRing.SkillStagger));
+            closing.Add(rings);
         }
         for (float t = 0f; t < MindRing.SkillLength;)
         {
             yield return null;
-            if (!IsAlive) { _taking.Remove(insect); yield break; }
-            if (insect == null || !insect.IsAlive || insect.team == Team.Friendly || insect.isBurrowed || insect.carriedBy != null)
+            if (!IsAlive)
             {
-                MindRing.Stop(rings);
-                _taking.Remove(insect);
+                foreach (Insect insect in insects) _taking.Remove(insect);
+                yield break;
+            }
+            for (int i = insects.Count - 1; i >= 0; i--)
+            {
+                if (Exposed(insects[i])) continue;
+                MindRing.Stop(closing[i]);
+                closing.RemoveAt(i);
+                _taking.Remove(insects[i]);
+                insects.RemoveAt(i);
+            }
+            if (insects.Count == 0)
+            {
+                MindRing.Stop(own);
                 skillCooldownTimer = 0f;
                 yield break;
             }
             if (!IsFrozenSolid) t += Time.deltaTime;
         }
         // his for good (MindControlledEffect)
-        _taking.Remove(insect);
-        insect.ApplyEffect(new MindControlledEffect(insect, this, ControlledAttackBonus, ControlledHealthBonus));
+        bool overMatter = SkillTreeManager.HasUnlock(this, MindOverMatterUnlock);
+        foreach (Insect insect in insects)
+        {
+            _taking.Remove(insect);
+            insect.ApplyEffect(new MindControlledEffect(insect, this, ControlledAttackBonus, ControlledHealthBonus, overMatter));
+        }
     }
 
     public override string GetName() => TitleName("purple");
@@ -575,8 +611,11 @@ public class PoisonShroom : Shooter
                ShiftHint(details);
     }
 
+    // Tommy's "per second" while it ticks once a second, how often it does with the Plant Growth node that makes it quicker
+    private string NeurotoxinPace => NeurotoxinTickInterval > 0.995f ? "per second" : $"every <color=green><b>{NeurotoxinTickInterval:0.##}</b></color> seconds";
+
     public override string GetPassiveDescription() =>
-        $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\nAttacks inflict <color=purple><b>Neurotoxin</b></color>, dealing <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinBaseDamage:F0}</b></color> [<color=#FFB6C1><b>+{NeurotoxinMagicPowerDamage:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinHealthShare * 100f:0.##}%</b></color> of the target's <color=red><b>Current Health</b></color> per second.";
+        $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\nAttacks inflict <color=purple><b>Neurotoxin</b></color> for <color=green><b>{NeurotoxinDuration:0.##}</b></color> seconds, dealing <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinBaseDamage:F0}</b></color> [<color=#FFB6C1><b>+{NeurotoxinMagicPowerDamage:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinHealthShare * 100f:0.##}%</b></color> of the target's <color=red><b>Current Health</b></color> {NeurotoxinPace}.";
 
     public override string GetPath2Description(bool details = false)
     {
@@ -584,7 +623,7 @@ public class PoisonShroom : Shooter
         float shareBase = PSData?.baseNeurotoxinHealthShare ?? 0.012f;
         float sharepl   = PSData?.path2NeurotoxinHealthSharePerLevel ?? 0.004f;
         string desc = details
-            ? $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\nAttacks inflict <color=purple><b>Neurotoxin</b></color>, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({PSData?.baseNeurotoxinDamage ?? 16f:F0}) + ({dmgpl:F0}/Lvl.) + </b></color><color=#FFB6C1><b>{NeurotoxinMagicPowerScaling * 100f:0.#}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> per second."
+            ? $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\nAttacks inflict <color=purple><b>Neurotoxin</b></color> for <color=green><b>{NeurotoxinDuration:0.##}</b></color> seconds, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({PSData?.baseNeurotoxinDamage ?? 16f:F0}) + ({dmgpl:F0}/Lvl.) + </b></color><color=#FFB6C1><b>{NeurotoxinMagicPowerScaling * 100f:0.#}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> {NeurotoxinPace}."
             : GetPassiveDescription();
         string maxBonus = $"<color=purple><b>Contagion</b></color>: when an insect with <color=purple><b>Neurotoxin</b></color> dies, <color=purple><b>Neurotoxin</b></color> spreads to the nearest insect within <color=green><b>{ContagionRange:0.##}</b></color> tiles.";
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +

@@ -21,6 +21,11 @@ public class PoisonField : MonoBehaviour
     // has left every one of them, so leaving one of two overlapping fields no longer unfreezes it
     private static readonly Dictionary<Insect, int> fieldsHolding = new Dictionary<Insect, int>();
 
+    // the two Plant Growth nodes that changed it. since 2026-12-26 they are others (PoisonShroom.CrowdControlUnlock and
+    // MindTortureUnlock), so nothing unlocks these any more
+    private const string LingeringToxinsUnlock = "poison_field_lingering";
+    private const string DelayedBloomUnlock    = "poison_field_delayed_bloom";
+
     // the source as a poison shroom and its lingering toxins unlock, read once in Initialize
     private PoisonShroom shroom;
     private bool lingeringToxins;
@@ -49,8 +54,8 @@ public class PoisonField : MonoBehaviour
         totalDuration = duration;
 
         shroom = source as PoisonShroom;
-        delayedBloom = shroom != null && SkillTreeManager.HasUnlock(shroom, PoisonShroom.DelayedBloomUnlock);
-        lingeringToxins = shroom != null && SkillTreeManager.HasUnlock(shroom, PoisonShroom.LingeringToxinsUnlock);
+        delayedBloom = shroom != null && SkillTreeManager.HasUnlock(shroom, DelayedBloomUnlock);
+        lingeringToxins = shroom != null && SkillTreeManager.HasUnlock(shroom, LingeringToxinsUnlock);
         if (delayedBloom)
         {
             startRadius = radius;
