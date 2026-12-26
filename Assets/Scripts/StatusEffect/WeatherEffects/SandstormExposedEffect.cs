@@ -20,7 +20,7 @@ public class SandstormExposedEffect : StatusEffect
     private bool wasImmune;
     private float damageTickTimer;
 
-    private static readonly DamageTag[] sandstormDamageTags = { DamageTag.Weather, DamageTag.DoT };
+    private static readonly DamageTag[] sandstormDamageTags = { DamageTag.Weather, DamageTag.DoT, DamageTag.True };
 
     public SandstormExposedEffect(Entity target, Entity source, int intensity)
         : base(target, float.MaxValue, intensity, source)

@@ -8,7 +8,7 @@ public class MosquitoBiteEffect : StatusEffect
 {
     // shared by every instance and every tick: nothing writes into them
     private static readonly EffectTag[] DotEffectTags = { EffectTag.DoT };
-    private static readonly DamageTag[] TickTags = { DamageTag.DoT };
+    private static readonly DamageTag[] TickTags = { DamageTag.DoT, DamageTag.True };
 
     private readonly float damagePerSecond;
     private readonly float healingReductionPercent;

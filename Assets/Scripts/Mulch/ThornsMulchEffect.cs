@@ -2,7 +2,7 @@
 // physical, not damage over time) hurts that insect back with true neutral damage, sourced to the plant
 public class ThornsMulchEffect : MulchEffect
 {
-    private static readonly DamageTag[] ThornTags = { DamageTag.PassiveDamage };
+    private static readonly DamageTag[] ThornTags = { DamageTag.PassiveDamage, DamageTag.True };
 
     private readonly ThornsMulchData typedData;
     private bool listening;

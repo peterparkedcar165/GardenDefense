@@ -46,7 +46,10 @@ public enum DamageTag
     Redirected,
     // a beam's hit (the Snowdrop's Ice Beam): with Attack and SingleTarget it counts like a single target projectile's
     // for Floral Glow and Ablaze (Tommy, 2026-12-06: the Ice Beam is an attack)
-    Beam
+    Beam,
+    // true damage (Tommy, 2026-12-26: a mark on the hit, not a type of its own): no armor or armor penetration works on it,
+    // the element's resistance still does
+    True
     // IgnoresPhysicalResistance,
     // IgnoresMagicResistance,
     // IgnoresIceResistance,
@@ -544,7 +547,8 @@ public abstract class Entity : MonoBehaviour
             break;
         }
 
-        switch (damageType)
+        if (HasTag(damageTag, DamageTag.True)) modifiedDamage = damageDealt;
+        else switch (damageType)
         {
             case DamageType.Physical:
             modifiedDamage = damageDealt * Mathf.Max(0f, 1 - physicalResistance);
@@ -665,6 +669,8 @@ public abstract class Entity : MonoBehaviour
 
         float modifiedDamage, elementalMultiplier, finalDamage, dotMultiplier, passiveDamageMult, skillDamageMult, coordinatedDamageMult, counterDamageMult, onHitMult;
         bool isCrit = false;
+        // a true hit's own reaction hits (Brittle's, a thaw's) are true as well
+        DamageTag[] reactionTags = HasTag(damageTag, DamageTag.True) ? TrueReactionHitTags : ReactionHitTags;
 
         // elemental effect procs/elementalEffectChance disabled - Primers proc deterministically
         // on cooldown now instead of this roll
@@ -677,7 +683,7 @@ public abstract class Entity : MonoBehaviour
             BrittleEffect brittle = GetEffect<BrittleEffect>();
             float brittleDamage = brittle.bonusDamage;
             NextHitShieldMultiplier = 3f;
-            try { Damage(brittleDamage, damageType, ElementalType.Grass, source, false, ReactionHitTags); }
+            try { Damage(brittleDamage, damageType, ElementalType.Grass, source, false, reactionTags); }
             finally { NextHitShieldMultiplier = 1f; }
             // Botanical Alchemy: every bonus hit pays the plant that applied the Brittle
             MulchManager.ReactionEvent(brittle, brittle.source, transform.position);
@@ -699,7 +705,7 @@ public abstract class Entity : MonoBehaviour
             else
             {
                 RemoveEffect<FreezeEffect>();
-                Damage(damageDealt * 1.5f * source.elementalAffinity, damageType, ElementalType.Fire, source, false, ReactionHitTags);
+                Damage(damageDealt * 1.5f * source.elementalAffinity, damageType, ElementalType.Fire, source, false, reactionTags);
             }
         }
 
@@ -822,7 +828,8 @@ public abstract class Entity : MonoBehaviour
             break;
         }
 
-        switch (damageType)
+        if (HasTag(damageTag, DamageTag.True)) modifiedDamage = damageDealt;
+        else switch (damageType)
         {
             case DamageType.Physical:
             {
@@ -1773,6 +1780,7 @@ public abstract class Entity : MonoBehaviour
     public List<StatusEffect> activeEffects = new List<StatusEffect>();
 
     private static readonly DamageTag[] ReactionHitTags = { DamageTag.ElementalDebuff };
+    private static readonly DamageTag[] TrueReactionHitTags = { DamageTag.ElementalDebuff, DamageTag.True };
 
     // a copy of activeEffects to walk while the effects called may add or remove others, borrowed
     // from a shared pool: every hit and every new debuff made a new list. Damage can run again inside

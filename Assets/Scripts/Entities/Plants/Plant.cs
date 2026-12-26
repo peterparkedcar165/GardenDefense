@@ -1473,7 +1473,7 @@ public abstract class Plant : Entity, IAttackable
                 airDamageTimer = 0f;
                 airDamageTicks++;
                 float dmg = maxHealth * 0.03f * 2f + maxHealth * TemperatureDamageRampPerTick * (airDamageTicks - 1);
-                Damage(dmg, DamageType.True, ElementalType.Wind, temperatureDamageTags);
+                Damage(dmg, DamageType.True, ElementalType.Wind, airDamageTags);
                 DamageIndicator.Spawn(GetIndicatorPosition(), dmg, ElementalType.Wind, false);
             }
         }
@@ -1485,7 +1485,7 @@ public abstract class Plant : Entity, IAttackable
     }
 
     // running out of Air's damage (UpdateAir): 6% Max Health every 2 s, 2% more each tick
-    private static readonly DamageTag[] temperatureDamageTags = { DamageTag.Weather };
+    private static readonly DamageTag[] airDamageTags = { DamageTag.Weather, DamageTag.True };
     private const float TemperatureDamageRampPerTick = 0.02f;  // +2% max health damage per tick
 
     private void UpdateTemperature()

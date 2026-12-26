@@ -9,7 +9,7 @@ public class FrostbittenEffect : ClimateEffect
     public const float DamageAtEdge = 0.01f, DamageAtFull = 0.08f;
     private const float TickInterval = 1f;
 
-    private static readonly DamageTag[] DamageTags = { DamageTag.Weather, DamageTag.DoT };
+    private static readonly DamageTag[] DamageTags = { DamageTag.Weather, DamageTag.DoT, DamageTag.True };
     private static readonly EffectTag[] Tags = { EffectTag.DoT };
 
     private float speedScale = 1f;   // the share of Attack Speed left, as applied

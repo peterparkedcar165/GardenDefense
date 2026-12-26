@@ -56,7 +56,9 @@ public class Saguaro : Aura
     private static readonly DamageTag[] SwingTags = { DamageTag.AoE, DamageTag.Attack, DamageTag.Melee, DamageTag.Counter };
     private static readonly DamageTag[] ArmorHitTags = { DamageTag.OnHit };
     private static readonly DamageTag[] RetaliationTags = { DamageTag.PassiveDamage, DamageTag.Counter };
-    private static readonly DamageTag[] RedirectTags = { DamageTag.Redirected };
+    // what he takes for the plant next to him: true damage, or at max passive level physical damage his own armor reduces
+    private static readonly DamageTag[] RedirectTags = { DamageTag.Redirected, DamageTag.True };
+    private static readonly DamageTag[] MaxRedirectTags = { DamageTag.Redirected };
     private static readonly DamageTag[] HomeRunTags = { DamageTag.SkillDamage, DamageTag.AoE, DamageTag.Melee };
     // max skill level (Tommy): the slam and the swing count as attacks, so their on hit effects go off
     private static readonly DamageTag[] HomeRunAttackTags = { DamageTag.SkillDamage, DamageTag.AoE, DamageTag.Melee, DamageTag.Attack };
@@ -235,7 +237,7 @@ public class Saguaro : Aura
             Vector3 d = saguaro.transform.position - at;
             if (Mathf.Abs(d.x) > NeighbourReach || Mathf.Abs(d.y) > NeighbourReach) continue;
             DamageType type = saguaro.IsPath2Maxed ? DamageType.Physical : DamageType.True;
-            saguaro.Damage(damage, type, ElementalType.Neutral, source, false, RedirectTags);
+            saguaro.Damage(damage, type, ElementalType.Neutral, source, false, saguaro.IsPath2Maxed ? MaxRedirectTags : RedirectTags);
             return true;
         }
         return false;
