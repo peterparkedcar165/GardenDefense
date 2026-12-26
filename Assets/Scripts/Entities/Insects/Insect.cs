@@ -1194,13 +1194,6 @@ public abstract class Insect : Entity, IAttackable
         {
             if (_pathTileHits[i].TryGetComponent(out Tile tile) && tile.tileType == TileType.Path) { onPath = true; break; }
         }
-        // a plant's tile has its collider off, and the Poison Shroom can stand on the path (Tommy, 2026-12-26: "any unobstructed
-        // tile"): walking past him isn't leaving it
-        if (!onPath && !isFlying)
-        {
-            Tile under = Tile.At(transform.position);
-            onPath = under != null && under.isOccupied && under.tileType == TileType.Path;
-        }
 
         if (onPath && !_debugOnPath)
         {
