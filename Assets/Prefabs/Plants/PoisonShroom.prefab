@@ -403,6 +403,7 @@ MonoBehaviour:
   piercing: 0
   piercingAdder: 0
   eyeFlashSprite: {fileID: 21300000, guid: 360af2f9741a481d951d7d5aca248768, type: 3}
+  ringSprite: {fileID: 21300000, guid: 4002c7ee34f44e87b0c43f371eda9ee7, type: 3}
   blinkFrames:
   - {fileID: -2973561029419199866, guid: 7a89516ea07542bcac719ec111d2dc33, type: 3}
   - {fileID: 3835664066022461890, guid: 7a89516ea07542bcac719ec111d2dc33, type: 3}

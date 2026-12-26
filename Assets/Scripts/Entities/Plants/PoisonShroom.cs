@@ -171,6 +171,9 @@ public class PoisonShroom : Shooter
         FlashEyes();
         MindAfterimage.Show(this, MainRenderer, OwnAfterimageGrowth, OwnAfterimageLength);
         LitHighlight.Flash(this, MainRenderer, AttackPink, OwnAfterimageLength);
+        // a psychic ring opens on him, and one closes on the insect just as the hit lands (Tommy, 2026-12-26, MindRing)
+        MindRing.Open(this, ringSprite);
+        MindRing.Close(this, insect, ringSprite, HitDelay);
         StartCoroutine(HitAfterDelay(insect));
     }
 
@@ -216,6 +219,8 @@ public class PoisonShroom : Shooter
     // his sprite, turned with it. drawn for open eyes, so not on the frames of his idle he blinks on (blinkFrames, 8 to 10)
     private const float EyeFlashTime = 0.3f;
     [SerializeField] private Sprite eyeFlashSprite;
+    // the ring of his attack and of Mind Control (Tommy's art, MindRing)
+    [SerializeField] private Sprite ringSprite;
     [SerializeField] private Sprite[] blinkFrames;
     private SpriteRenderer _eyes;
     private float _eyeFlashLeft;
@@ -434,17 +439,42 @@ public class PoisonShroom : Shooter
         return best != null ? AutoCastPlan.At(best.transform.position, AutoCastAim.Score(best), () => MindControl(best)) : default;
     }
 
-    // his for good (MindControlledEffect): a ripple flies from his eyes to it, and its afterimage swells bigger than an
-    // attack's
+    // Mind Control (Tommy, 2026-12-26: "casting the skill uses three rings for both the poison shroom and the insect, and on the
+    // last ring hit is when the skill actually hits", "the mind control should not have the after image on the insect"): the
+    // cooldown starts here (the prompt's proposal), and the insect is his once its last ring has closed
     private void MindControl(Insect insect)
     {
         if (!InMindsReach(insect) || insect.IsBoss) return;
         skillCooldownTimer = skillCooldown;
-        MakeRoom();
         FlashEyes();
-        SpriteRenderer body = MainRenderer;
-        MindRipple.Send(VisualCenter, insect, body != null ? body.sortingLayerID : 0, body != null ? body.sortingOrder + 2 : 0);
-        MindAfterimage.Show(insect, 1.9f);
+        StartCoroutine(TakeOver(insect));
+    }
+
+    // until the last ring closes the insect goes on as before, and he can attack meanwhile. if it dies, goes under the ground,
+    // is carried off or becomes a friend first, the rings stop and the skill is ready again; leaving his range doesn't save it.
+    // if he dies or is dug up it is over too, and his rings go with him (all the prompt's proposals)
+    private IEnumerator TakeOver(Insect insect)
+    {
+        List<MindRing> rings = new List<MindRing>();
+        for (int i = 0; i < MindRing.SkillRings; i++)
+        {
+            rings.Add(MindRing.Open(this, ringSprite, i * MindRing.SkillStagger));
+            rings.Add(MindRing.Close(this, insect, ringSprite, MindRing.CloseLength, i * MindRing.SkillStagger));
+        }
+        for (float t = 0f; t < MindRing.SkillLength;)
+        {
+            yield return null;
+            if (!IsAlive) yield break;
+            if (insect == null || !insect.IsAlive || insect.team == Team.Friendly || insect.isBurrowed || insect.carriedBy != null)
+            {
+                MindRing.Stop(rings);
+                skillCooldownTimer = 0f;
+                yield break;
+            }
+            if (!IsFrozenSolid) t += Time.deltaTime;
+        }
+        // his for good (MindControlledEffect)
+        MakeRoom();
         insect.ApplyEffect(new MindControlledEffect(insect, this, ControlledAttackBonus, ControlledHealthBonus));
     }
 
