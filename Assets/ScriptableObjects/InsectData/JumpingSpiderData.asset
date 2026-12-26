@@ -43,7 +43,6 @@ MonoBehaviour:
   basePhysicalResistance: 0
   baseGroundResistance: 0
   baseDotResistance: 0
-  flatPhysicalDamageReduction: 0
   threatValue: 1.6
   threatType: 0
   baseEvasion: 0

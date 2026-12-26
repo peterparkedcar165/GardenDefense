@@ -4,7 +4,7 @@ using UnityEngine;
 public class SnailData : InsectData
 {
     [Header("Snail")]
-    // takes 60% off a hit on its own (defense / (150 + defense) = 0.6 at 225)
-    public float defenseBonusWhileShielded = 225f;
+    // on top of its base 23 while it has a shield: 57% off a hit (198 / (150 + 198)). 175 is Tommy's (2026-12-26)
+    public float defenseBonusWhileShielded = 175f;
     public float moveSpeedBonusWhileUnshielded = 0.5f;
 }

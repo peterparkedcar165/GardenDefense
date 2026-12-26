@@ -50,7 +50,6 @@ public class InsectData : ScriptableObject
     public float baseWindResistance;
     public float basePhysicalResistance;
     public float baseDotResistance;
-    public float flatPhysicalDamageReduction;
 
 
     [Header("Threat")]

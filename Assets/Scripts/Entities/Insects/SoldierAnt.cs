@@ -34,42 +34,7 @@ public class SoldierAnt : Ant
     // has no path blockers, so this only shows in the description for now
     public override float eatMultiplier => 1.5f;
 
+    // it took 8 less from every physical hit until 2026-12-26: 50% Physical Resistance in its data instead (Claude's proposal)
     public override string GetAbilityDescription() =>
-        $"Takes <b>{(data != null ? data.flatPhysicalDamageReduction : 0f):F0}</b> reduced damage from <color=#A0522D><b>Physical Attacks</b></color>, " +
-        $"and deals <b>{eatMultiplier:F1}x</b> damage to path blockers.";
-
-    public override void Damage(float damageDealt, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null) // sourced
-    {
-        float reducedDamage;
-        // passive of the soldier ant, reduces physical damage taken by a flat amount
-        if (elementalType == ElementalType.Physical)
-        {
-            reducedDamage = Mathf.Max(0, damageDealt - FlatPhysicalReduction);
-        }
-        else // any other element ignores the reduction
-        {
-            reducedDamage = damageDealt;
-        }
-
-        base.Damage(reducedDamage, elementalType, source, canCrit, damageTag, forceCrit, onHitEffectivenessOverride); // calls up to parent for damage reduction
-    }
-
-    public override void Damage(float damageDealt, ElementalType elementalType, DamageTag[] damageTag) // non-sourced
-    {
-        float reducedDamage;
-        // passive of the soldier ant, reduces physical damage taken by a flat amount
-        if (elementalType == ElementalType.Physical)
-        {
-            reducedDamage = Mathf.Max(0, damageDealt - FlatPhysicalReduction);
-        }
-        else // any other element ignores the reduction
-        {
-            reducedDamage = damageDealt;
-        }
-
-        base.Damage(reducedDamage, elementalType, damageTag); // calls up to parent for damage reduction
-    }
-
-    // no data (LoadData allows that) means no reduction, instead of an error on every hit
-    private float FlatPhysicalReduction => data != null ? data.flatPhysicalDamageReduction : 0f;
+        $"Deals <b>{eatMultiplier:F1}x</b> damage to path blockers.";
 }

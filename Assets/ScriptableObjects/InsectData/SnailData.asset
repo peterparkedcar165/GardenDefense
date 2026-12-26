@@ -34,15 +34,14 @@ MonoBehaviour:
   startingShield: 1000
   baseTenacity: 0.5
   baseDamageResistance: 0
-  baseFireResistance: -0.25
-  baseWaterResistance: 0.5
-  basePoisonResistance: -0.25
-  baseIceResistance: -0.25
+  baseFireResistance: -0.75
+  baseWaterResistance: 0.25
+  basePoisonResistance: -0.75
+  baseIceResistance: -0.75
   baseGrassResistance: 0
   baseWindResistance: 0
   basePhysicalResistance: 0
   baseDotResistance: 0
-  flatPhysicalDamageReduction: 0
   threatValue: 1.7
   threatType: 1
   carryPriority: 3
@@ -64,5 +63,5 @@ MonoBehaviour:
   baseHealingReceived: 0
   hitSound:
     clips: []
-  defenseBonusWhileShielded: 225
+  defenseBonusWhileShielded: 175
   moveSpeedBonusWhileUnshielded: 0.5

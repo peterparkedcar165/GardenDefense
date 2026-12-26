@@ -41,7 +41,6 @@ MonoBehaviour:
   baseWindResistance: 0.3
   basePhysicalResistance: 0
   baseDotResistance: 0
-  flatPhysicalDamageReduction: 0
   threatValue: 4
   threatType: 1
   carryPriority: 0
