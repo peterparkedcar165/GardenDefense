@@ -163,6 +163,7 @@ public class GerminateEffect : StatusEffect
     // takes it at once, every other insect when the flowers reach it, capped at maxAoeTargets, the first reached (the nearest)
     private void Bloom(Vector3 origin, Insect carrier)
     {
+        PlayBloomSound(origin);
         GameObject burst = null;
         if (bloomPrefab != null)
         {
@@ -171,5 +172,24 @@ public class GerminateEffect : StatusEffect
             if (ps != null) ShapeBloom(ps, aoeRadius);
         }
         GerminateBloom.Begin(burst, origin, aoeRadius, BloomBurstSeconds, ComputeDamage(), source, carrier, maxAoeTargets, damageTags);
+    }
+
+    // the bloom's sound (Tommy, 2026-12-26: his germinate.wav, volume 0.15; pitch 0.95 to 1.05, Claude's pick), as long as the
+    // burst. once a frame at most, so a few going off together are no louder than one. loaded the first time it's needed, like
+    // the water splash (WaterZone), so no scene or prefab holds it
+    private static SoundEffect bloomSound;
+    private static int bloomSoundFrame = -1;
+
+    private static void PlayBloomSound(Vector3 at)
+    {
+        if (bloomSoundFrame == Time.frameCount) return;
+        if (bloomSound == null)
+        {
+            AudioClip clip = Resources.Load<AudioClip>("Sounds/Effects/germinate");
+            if (clip == null) return;
+            bloomSound = new SoundEffect { clips = new[] { new SoundClip { clip = clip, volume = 0.15f, minPitch = 0.95f, maxPitch = 1.05f } } };
+        }
+        bloomSoundFrame = Time.frameCount;
+        SfxPlayer.Play(bloomSound, at);
     }
 }
