@@ -127,6 +127,7 @@
     <Compile Include="Assets\Scripts\UI\CursorManager.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\VerdantFervorEffect.cs" />
     <Compile Include="Assets\Scripts\Mulch\SeasonedOakMulchEffect.cs" />
+    <Compile Include="Assets\Scripts\StatusEffect\MindRing.cs" />
     <Compile Include="Assets\Scripts\Environment\RayFan.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\CalendulasLightEffect.cs" />
     <Compile Include="Assets\Scripts\Mulch\CriticalRejuvenationMulchEffect.cs" />
@@ -157,7 +158,6 @@
     <Compile Include="Assets\Scripts\Mulch\DroughtMulchEffect.cs" />
     <Compile Include="Assets\Scripts\Mulch\MulchIcon.cs" />
     <Compile Include="Assets\Scripts\Entities\Plants\CalendulaBolt.cs" />
-    <Compile Include="Assets\Scripts\StatusEffect\MindRipple.cs" />
     <Compile Include="Assets\Scripts\UI\WavePreviewPanel.cs" />
     <Compile Include="Assets\Scripts\Mulch\CriticalRejuvenationMulchData.cs" />
     <Compile Include="Assets\Scripts\UI\DustPuff.cs" />
@@ -508,6 +508,7 @@
     <Compile Include="Assets\Scripts\Entities\Projectiles\WaterlilyProjectile.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\Termite.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\AquaticSniperEffect.cs" />
+    <Compile Include="Assets\Scripts\Entities\HitShake.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\Scorpion.cs" />
     <Compile Include="Assets\Scripts\UI\PlantSlotButton.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\SnowWardEffect.cs" />
