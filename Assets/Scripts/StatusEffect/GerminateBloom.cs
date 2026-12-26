@@ -79,9 +79,9 @@ public class GerminateBloom : MonoBehaviour
         // Botanical Alchemy: every insect the bloom damages pays the plant that applied it, at most the cap for this one bloom
         MulchManager.PayReaction(source, insect.transform.position, ref payouts);
         if (source != null)
-            insect.Damage(damage, DamageType.Physical, ElementalType.Grass, source, canCrit, tags);
+            insect.Damage(damage, ElementalType.Grass, source, canCrit, tags);
         else
-            insect.Damage(damage, DamageType.Physical, ElementalType.Grass, tags);
+            insect.Damage(damage, ElementalType.Grass, tags);
     }
 
     private void Finish()

@@ -20,7 +20,7 @@ public class StatusEffect
         Regenerative
     }
     public Type effectType;
-    public ElementalType elementalType = ElementalType.Neutral;
+    public ElementalType elementalType = ElementalType.Physical;
     public bool visible = true;
     public int level;
     public Entity target, source;

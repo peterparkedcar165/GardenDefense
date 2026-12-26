@@ -14,7 +14,6 @@ public class EmberProjectile : MonoBehaviour
     private float         _temperatureAmount;
     private float         _auraRadius;
     private float         _damage;
-    private DamageType    _damageType;
     private ElementalType _elementalType;
     private bool          _isBounce;
     private int           _bouncesRemaining;
@@ -41,7 +40,7 @@ public class EmberProjectile : MonoBehaviour
     public void Initialize(Gloriosa source, IAttackable target,
                            float speed, float healAmount, float temperatureAmount,
                            float auraRadius, float damage,
-                           DamageType damageType, ElementalType elementalType)
+                           ElementalType elementalType)
     {
         _source            = source;
         _target            = target;
@@ -50,7 +49,6 @@ public class EmberProjectile : MonoBehaviour
         _temperatureAmount = temperatureAmount;
         _auraRadius        = auraRadius;
         _damage            = damage;
-        _damageType        = damageType;
         _elementalType     = elementalType;
 
         // TryGetComponent: in the editor a missing component comes back as a fake null that ?.
@@ -149,7 +147,7 @@ public class EmberProjectile : MonoBehaviour
             }
             else
             {
-                insect.Damage(_damage, _damageType, _elementalType, _source, true, _damageTags);
+                insect.Damage(_damage, _elementalType, _source, true, _damageTags);
             }
         }
 

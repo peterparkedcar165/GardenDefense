@@ -18,7 +18,6 @@ public class CarrotFurrow : MonoBehaviour
     // for the rest of the plow if it is sold or dies, so the furrow never calls into a
     // destroyed carrot
     private bool path3Maxed;
-    private DamageType sourceDamageType;
     private ElementalType sourceElementalType;
     private float visualJitter, visualFadeIn, visualHold, visualFadeOut;
 
@@ -91,7 +90,6 @@ public class CarrotFurrow : MonoBehaviour
     {
         if (source == null) return;
         path3Maxed          = source.IsPath3Maxed;
-        sourceDamageType    = source.damageType;
         sourceElementalType = source.elementalType;
         visualJitter        = source.VisualPositionJitter;
         visualFadeIn        = source.VisualFadeIn;
@@ -168,9 +166,9 @@ public class CarrotFurrow : MonoBehaviour
     private void HitInsect(Insect insect, float amount, Carrot liveSource)
     {
         if (liveSource != null)
-            insect.Damage(amount, sourceDamageType, sourceElementalType, liveSource, true, furrowTags);
+            insect.Damage(amount, sourceElementalType, liveSource, true, furrowTags);
         else
-            insect.Damage(amount, sourceDamageType, sourceElementalType, furrowTags);
+            insect.Damage(amount, sourceElementalType, furrowTags);
     }
 
     private void SpawnSquareVisual(Vector3 position, float segmentScale)

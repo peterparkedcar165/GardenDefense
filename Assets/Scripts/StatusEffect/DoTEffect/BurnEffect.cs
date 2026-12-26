@@ -145,9 +145,9 @@ public class BurnEffect : DoTEffect, IElementalAffinityEffect
         float tick = damagePerSecond * ticks.baseInterval * flammable * share;
         float before = target.health;
         if (source != null)
-            target.Damage(tick, DamageType.Magic, ElementalType.Fire, source, source.DotCanCrit || source.ElementalReactionCanCrit, tickTags);
+            target.Damage(tick, ElementalType.Fire, source, source.DotCanCrit || source.ElementalReactionCanCrit, tickTags);
         else
-            target.Damage(tick, DamageType.Magic, ElementalType.Fire, tickTags);
+            target.Damage(tick, ElementalType.Fire, tickTags);
         // Inflammable's share of what this Burn dealt: the ticks it added
         if (ticks.tickSpeedBonus > 0f)
             MulchManager.NotifyFasterBurn(source, Mathf.Max(0f, before - Mathf.Max(0f, target.health)) * ticks.tickSpeedBonus / (1f + ticks.tickSpeedBonus));

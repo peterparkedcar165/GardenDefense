@@ -46,7 +46,7 @@ public class AblazeEffect : StatusEffect
         yield return BonusDelay;
         if (insect == null || !insect.IsAlive) yield break;
         float totalBonus = flatBonusDamage + maxHealthPercent * insect.maxHealth;
-        insect.Damage(totalBonus, DamageType.Magic, ElementalType.Fire, target, false, bonusDamageTags, false, effectiveness);
+        insect.Damage(totalBonus, ElementalType.Fire, target, false, bonusDamageTags, false, effectiveness);
     }
 
     public override void OnTick(float deltaTime) { }

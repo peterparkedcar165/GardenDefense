@@ -21,8 +21,8 @@ public class NeriumOleanderData : PlantData
 
     [Header("Path 2 Scaling")]
     public float path2WardDurationPerLevel = 2f;
-    // Path2 max level bonus: Ward also grants this much flat Magic Resistance per debuff locked
-    public float path2MaxMagicResistancePerLock = 0.05f;
+    // Path2 max level bonus: Ward also grants this much Defense per debuff locked
+    public float path2MaxDefensePerLock = 5f;
 
     [Header("Path 3 Scaling")]
     public float path3SproutDurationPerLevel = 3f;

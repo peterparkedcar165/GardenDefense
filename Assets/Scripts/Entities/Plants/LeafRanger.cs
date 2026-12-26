@@ -18,7 +18,7 @@ public class LeafRanger : Shooter
     // projectile speed from the first bounce onward, as a % of the arrow's original speed
     private float BounceSpeedMultiplier => LRData?.bounceSpeedMultiplier ?? 0.66f;
 
-    // Attack max level bonus, Long Shot (Tommy, 2026-12-08; it was +30 Armor Penetration): more damage for every tile the
+    // Attack max level bonus, Long Shot (Tommy, 2026-12-08; it was +30 Defense Penetration): more damage for every tile the
     // arrow has travelled (its whole path, bounces and ricochets too), up to a cap
     private float LongShotPerTile => LRData?.longShotPerTile ?? 0.03f;
     private float LongShotCap => LRData?.longShotCap ?? 0.6f;
@@ -104,7 +104,7 @@ public class LeafRanger : Shooter
             + (LRData?.baseCritChanceBonus ?? 0.1f)
             + (LRData?.path2CritChancePerLevel ?? 0.05f) * effectivePath2Level;
 
-        // the attack's max level bonus is Long Shot now (on the arrow), no longer +30 Armor Penetration (Tommy, 2026-12-08)
+        // the attack's max level bonus is Long Shot now (on the arrow), no longer +30 Defense Penetration (Tommy, 2026-12-08)
         base.UpdateStats();
     }
 
@@ -187,7 +187,7 @@ public class LeafRanger : Shooter
         if (arrow != null)
         {
             arrow.SetTarget(targetObj);
-            arrow.Initialize(targetPos, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
+            arrow.Initialize(targetPos, attackDamage, projectileSpeed, maxRange, piercing, elementalType, this);
             arrow.SetUp(LeapingArrows, BounceRadius, BounceSpeedMultiplier, SkillTreeManager.HasUnlock(this, RicochetUnlock),
                 IsPath1Maxed ? LongShotPerTile : 0f, LongShotCap);
         }
@@ -224,14 +224,14 @@ public class LeafRanger : Shooter
     public override string GetPath3Name() => "Skill";
 
     public override string GetAttackDescription() =>
-        $"Shoots slow but precise and fierce arrows at his target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.";
+        $"Shoots slow but precise and fierce arrows at his target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)}.";
 
     public override string GetPath1Description(bool details = false)
     {
         float adpl = LRData?.path1AttackDamagePerLevel ?? 5f;
         float aspl = LRData?.path1AttackSpeedPerLevel  ?? 0.05f;
         string desc = details
-            ? $"Shoots slow but precise and fierce arrows at his target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}."
+            ? $"Shoots slow but precise and fierce arrows at his target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)}."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +

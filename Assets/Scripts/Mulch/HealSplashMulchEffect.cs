@@ -66,7 +66,7 @@ public class HealSplashMulchEffect : MulchEffect
                 Insect insect = insects[i];
                 if (insect == null || !insect.IsAlive) continue;
                 if ((insect.transform.position - center).sqrMagnitude > radiusSqr) continue;
-                dealt += DealDamage(insect, damage, Owner.damageType, Owner.elementalType, Owner, SplashTags);
+                dealt += DealDamage(insect, damage, Owner.elementalType, Owner, SplashTags);
             }
         }
         finally

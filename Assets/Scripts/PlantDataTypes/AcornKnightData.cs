@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "AcornKnightData", menuName = "Scriptable Objects/PlantData/AcornKnight")]
 public class AcornKnightData : PlantData
@@ -14,8 +15,8 @@ public class AcornKnightData : PlantData
     public float upStrikeDamagePercent = 0.4f;
 
     [Header("Guard Stance And Bash")]
-    public float baseDefensiveArmor = 20f;
-    public float path2DefensiveArmorPerLevel = 6f;
+    [FormerlySerializedAs("baseDefensiveArmor")] public float baseGuardDefense = 20f;
+    [FormerlySerializedAs("path2DefensiveArmorPerLevel")] public float path2GuardDefensePerLevel = 6f;
     public float defensiveAttackSpeedPenalty = 0.75f;
     // each Path2 (passive) level takes this much off the Attack Speed penalty (not the range one)
     public float path2DefensiveAttackSpeedPenaltyReductionPerLevel = 0.03f;
@@ -25,7 +26,7 @@ public class AcornKnightData : PlantData
     // how long Shield Bash stuns each insect it hits - Path2 max only (see Level5Section), flat,
     // no per-level scaling, independent of the skill's shield-throw stun
     public float bashStunDuration = 0.15f;
-    // Shield Bash's damage is this percent of Armor (for the closest insect hit), separate from
+    // Shield Bash's damage is this percent of Defense (for the closest insect hit), separate from
     // the per extra insect falloff (coneFalloffPerTarget) that still applies on top for every insect
     // beyond that one. 50% plus 5% per Path 2 level (Tommy, 2026-11-22; was 10% a level)
     public float baseBashDamagePercent = 0.5f;
@@ -60,7 +61,7 @@ public class AcornKnightData : PlantData
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 8f;
     public float path1AttackSpeedPerLevel = 0.05f;
-    public int path1ArmorPerLevel = 4;
+    [FormerlySerializedAs("path1ArmorPerLevel")] public int path1DefensePerLevel = 4;
 
     [Header("Path 3 Scaling")]
     public float path3SkillDurationPerLevel = 2f;

@@ -196,7 +196,7 @@ public class SkillTreeUI : MonoBehaviour
     // using ContentSizeFitter/VerticalLayoutGroup - the in-level tooltip this is meant to match
     // doesn't use them either, and they fight anything that also tries to position the panel
     // (like following the cursor) or sits inside another layout-controlled container
-    public void ShowTooltip(string text, ElementalType element = ElementalType.Neutral) => ShowTooltip(null, text, element);
+    public void ShowTooltip(string text, ElementalType element = ElementalType.Physical) => ShowTooltip(null, text, element);
 
     // beside a node instead of at the cursor (Tommy, 2026-12-24, GD - Plant Growth Roots Prompt): 20 to its right, or to its left
     // once that would start past x 1440 (three quarters across), its top kept between 16 under the bar (y 246) and 840 (proposal)
@@ -406,12 +406,12 @@ public class SkillTreeUI : MonoBehaviour
             // Tommy's flower frame (2026-11-26), drawn as is, its inside in the hovered plant's element colour
             if (tooltipImage != null && TooltipFrameLook.Available)
             {
-                TooltipFrameLook.Apply(tooltipImage, PlantData.ElementPanelColor(ElementalType.Neutral));
+                TooltipFrameLook.Apply(tooltipImage, PlantData.ElementPanelColor(ElementalType.Physical));
                 tooltipImage.raycastTarget = false;
             }
             else if (tooltipImage != null)
             {
-                SetKit(tooltipImage, kit.panelBase, PlantData.ElementPanelColor(ElementalType.Neutral), true);
+                SetKit(tooltipImage, kit.panelBase, PlantData.ElementPanelColor(ElementalType.Physical), true);
                 tooltipImage.raycastTarget = false;
                 RectTransform shine = NewImage("Shine", tooltipPanel.transform, kit.panelShine, Color.white, true);
                 Stretch(shine);

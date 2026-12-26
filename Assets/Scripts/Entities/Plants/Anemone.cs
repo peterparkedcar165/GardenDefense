@@ -62,7 +62,7 @@ public class Anemone : Shooter
         AnemoneProjectile projectile = proj.GetComponent<AnemoneProjectile>();
         if (projectile == null) return;
         projectile.SetTarget(primaryTarget);
-        projectile.Initialize(target, attackDamage / ProjectileCount, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
+        projectile.Initialize(target, attackDamage / ProjectileCount, projectileSpeed, maxRange, piercing, elementalType, this);
     }
 
     public override void OnPath1Upgrade(int level)
@@ -129,7 +129,7 @@ public class Anemone : Shooter
         $"The {GetName()} commands the winds to erode and consume her foes, then pulls them into a devastating vortex.";
 
     public override string GetAttackDescription() =>
-        $"Launches <color=green><b>{ProjectileCount}</b></color> wind balls at the target, each dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage / ProjectileCount:F0}</b></color> [<color={PlantData.ElementalColor(elementalType)}><b>{100f / ProjectileCount:F0}%</b></color>] {PlantData.DamageTypeLabel(damageType)}, and <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage / ProjectileCount * 0.5f:F0}</b></color> to surrounding insects within a <color=green><b>{SplashRadius:F1}</b></color> radius.";
+        $"Launches <color=green><b>{ProjectileCount}</b></color> wind balls at the target, each dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage / ProjectileCount:F0}</b></color> [<color={PlantData.ElementalColor(elementalType)}><b>{100f / ProjectileCount:F0}%</b></color>] {PlantData.DamageLabel(elementalType)}, and <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage / ProjectileCount * 0.5f:F0}</b></color> to surrounding insects within a <color=green><b>{SplashRadius:F1}</b></color> radius.";
 
     public override string GetPassiveDescription() =>
         $"Dealing Wind Damage applies <color=green><b>{InitialErosionStacks}</b></color> stacks of <color=#E0E0E0><b>Wind Erosion</b></color> for <color=green><b>{ErosionDuration * ErosionProcChance:F1}s</b></color>, reducing <color=#00CED1><b>Armor</b></color> and <color=#9370DB><b>Magic Resist</b></color> by <color=red><b>{(int)ErosionReductionPerStack}</b></color> per stack. If the target is already afflicted with <color=#E0E0E0><b>Wind Erosion</b></color>, adds <color=green><b>1</b></color> stack instead.";
@@ -146,7 +146,7 @@ public class Anemone : Shooter
         float aspl = AData?.path1AttackSpeedPerLevel ?? 0.05f;
         float rpl  = AData?.path1AttackRangePerLevel ?? 0.2f;
         string desc = details
-            ? $"Launches <color=green><b>{ProjectileCount}</b></color> wind balls at the target, each dealing <color={PlantData.ElementalColor(elementalType)}><b>[{100f / ProjectileCount:F0}% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}, and half that to surrounding insects within a <color=green><b>{SplashRadius:F1}</b></color> radius."
+            ? $"Launches <color=green><b>{ProjectileCount}</b></color> wind balls at the target, each dealing <color={PlantData.ElementalColor(elementalType)}><b>[{100f / ProjectileCount:F0}% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)}, and half that to surrounding insects within a <color=green><b>{SplashRadius:F1}</b></color> radius."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]\n\n" +

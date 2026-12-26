@@ -17,7 +17,7 @@ public class BirdOfParadise : Aura
     public override bool UsesTargeting => true;
 
     public float TalonFocusASPerStack     => (BOPData?.baseTalonFocusASPerStack ?? 0.04f) + (BOPData?.path1TalonFocusASPerStackPerLevel ?? 0.02f) * effectivePath1Level;
-    public float ArmorShredPerStack       => BOPData?.maxLevelArmorShredPerStack ?? 0.02f;
+    public float DefenseShredPerStack       => BOPData?.maxLevelDefenseShredPerStack ?? 0.02f;
     public float MaxStacksAttackSpeedBonus => BOPData?.maxStacksAttackSpeedBonus ?? 0.15f;
     // flat cap at every level - reachable through sustained hits regardless of Path1 level, but
     // the max-stacks bonuses (missing-health finisher, +Total AS) still require Path1 max
@@ -66,7 +66,7 @@ public class BirdOfParadise : Aura
         if (primaryInsect == null || !primaryInsect.IsAlive) return;
         FaceAttackTarget(primary);
 
-        primaryInsect.Damage(attackDamage, damageType, elementalType, this, true, attackTags);
+        primaryInsect.Damage(attackDamage, elementalType, this, true, attackTags);
 
         HashSet<Insect> hit = new HashSet<Insect> { primaryInsect };
 
@@ -77,7 +77,7 @@ public class BirdOfParadise : Aura
             Insect nearPrimary = FindNearestWithinRadius(primaryInsect.transform.position, PermanentExtraTargetRadius, hit);
             if (nearPrimary != null)
             {
-                nearPrimary.Damage(attackDamage, damageType, elementalType, this, true, cleaveTags);
+                nearPrimary.Damage(attackDamage, elementalType, this, true, cleaveTags);
                 hit.Add(nearPrimary);
             }
         }
@@ -88,7 +88,7 @@ public class BirdOfParadise : Aura
         {
             foreach (Insect insect in FindNearestExtra(hit, 2))
             {
-                insect.Damage(attackDamage, damageType, elementalType, this, true, cleaveTags);
+                insect.Damage(attackDamage, elementalType, this, true, cleaveTags);
                 hit.Add(insect);
             }
         }
@@ -179,13 +179,13 @@ public class BirdOfParadise : Aura
 
         float bonusDamage = PassiveDamagePerStack * preHitStacks;
         if (bonusDamage > 0f)
-            insect.Damage(bonusDamage, damageType, elementalType, this, false, passiveBonusTags, false, effectiveness);
+            insect.Damage(bonusDamage, elementalType, this, false, passiveBonusTags, false, effectiveness);
 
         if (IsPath1Maxed && preHitStacks >= TalonFocusCap)
         {
             float missingHealthDamage = insect.MissingHealth * (BOPData?.maxStacksHealthPercentDamage ?? 0.05f);
             if (missingHealthDamage > 0f)
-                insect.Damage(missingHealthDamage, damageType, elementalType, this, false, onHitBonusTags, false, effectiveness);
+                insect.Damage(missingHealthDamage, elementalType, this, false, onHitBonusTags, false, effectiveness);
         }
 
         if (focus == null)
@@ -222,10 +222,10 @@ public class BirdOfParadise : Aura
         $"The {GetName()} focuses its talons on a single foe, striking faster and harder with every hit until even the mightiest insects begin to crumble.";
 
     public override string GetAttackDescription() =>
-        $"Attacks a single target dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}, gaining a stack of <color=#B2EBF2><b>Talon Focus</b></color>, increasing <color=green><b>Attack Speed</b></color> by <color=green><b>{TalonFocusASPerStack * 100f:F0}%</b></color> per stack, up to <color=green><b>{TalonFocusCap}</b></color> stacks.";
+        $"Attacks a single target dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)}, gaining a stack of <color=#B2EBF2><b>Talon Focus</b></color>, increasing <color=green><b>Attack Speed</b></color> by <color=green><b>{TalonFocusASPerStack * 100f:F0}%</b></color> per stack, up to <color=green><b>{TalonFocusCap}</b></color> stacks.";
 
     public override string GetPassiveDescription() =>
-        $"Each stack of <color=#B2EBF2><b>Talon Focus</b></color> deals an additional <color=green><b>{PassiveDamagePerStack:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} on hit.";
+        $"Each stack of <color=#B2EBF2><b>Talon Focus</b></color> deals an additional <color=green><b>{PassiveDamagePerStack:F0}</b></color> {PlantData.DamageLabel(elementalType)} on hit.";
 
     public override string GetSkillDesription() =>
         $"Grants self <color=#B2EBF2><b>Three Talon Strike</b></color> for <color=green><b>{skillDuration:F0}s</b></color>, increasing Total Attack Speed by <color=green><b>{SkillAttackSpeedBonus * 100f:F0}%</b></color> and allowing attacks to hit <color=green><b>2</b></color> additional nearest enemies for the exact same effect.";
@@ -240,7 +240,7 @@ public class BirdOfParadise : Aura
         float rpl  = BOPData?.path1AttackRangePerLevel ?? 0.2f;
         float aspl = BOPData?.path1TalonFocusASPerStackPerLevel ?? 0.02f;
         string desc = details
-            ? $"Attacks a single target dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}, gaining a stack of <color=#B2EBF2><b>Talon Focus</b></color>, increasing <color=green><b>Attack Speed</b></color> by <color=green><b>[({(BOPData?.baseTalonFocusASPerStack ?? 0.04f) * 100f:F0}%) + ({aspl * 100f:F0}%/Lvl.)]</b></color> per stack, up to <color=green><b>{TalonFocusCap}</b></color> stacks."
+            ? $"Attacks a single target dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)}, gaining a stack of <color=#B2EBF2><b>Talon Focus</b></color>, increasing <color=green><b>Attack Speed</b></color> by <color=green><b>[({(BOPData?.baseTalonFocusASPerStack ?? 0.04f) * 100f:F0}%) + ({aspl * 100f:F0}%/Lvl.)]</b></color> per stack, up to <color=green><b>{TalonFocusCap}</b></color> stacks."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
@@ -255,11 +255,11 @@ public class BirdOfParadise : Aura
     {
         float dmgpl = BOPData?.path2PassiveDamagePerStackPerLevel ?? 1f;
         string desc = details
-            ? $"Each stack of <color=#B2EBF2><b>Talon Focus</b></color> deals an additional <color=green><b>[({BOPData?.basePassiveDamagePerStack ?? 3f:F0}) + ({dmgpl:F0}/Lvl.)]</b></color> {PlantData.DamageTypeLabel(damageType)} on hit."
+            ? $"Each stack of <color=#B2EBF2><b>Talon Focus</b></color> deals an additional <color=green><b>[({BOPData?.basePassiveDamagePerStack ?? 3f:F0}) + ({dmgpl:F0}/Lvl.)]</b></color> {PlantData.DamageLabel(elementalType)} on hit."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase bonus damage per stack by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath2Level:F0}</b></color>]\n\n" +
-               $"{Level5Section(path2Level, $"<color=#B2EBF2><b>Talon Focus</b></color> also grants <color=green><b>{ArmorShredPerStack * 100f:F0}%</b></color> Armor Shred per stack. Every <color=green><b>{ExtraProcEveryNHits}</b></color> attack hits against the same target, apply the on-hit effect an additional time.")}\n\n" +
+               $"{Level5Section(path2Level, $"<color=#B2EBF2><b>Talon Focus</b></color> also grants <color=green><b>{DefenseShredPerStack * 100f:F0}%</b></color> Armor Shred per stack. Every <color=green><b>{ExtraProcEveryNHits}</b></color> attack hits against the same target, apply the on-hit effect an additional time.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }

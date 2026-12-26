@@ -27,7 +27,7 @@ public class StatusEffectPanel : MonoBehaviour
     private void Awake()
     {
         // Tommy's flower frame (2026-11-26), its inside in the shown plant's element colour (Show)
-        TooltipFrameLook.Apply(GetComponent<UnityEngine.UI.Image>(), PlantData.ElementPanelColor(ElementalType.Neutral));
+        TooltipFrameLook.Apply(GetComponent<UnityEngine.UI.Image>(), PlantData.ElementPanelColor(ElementalType.Physical));
         gameObject.SetActive(false);
     }
 

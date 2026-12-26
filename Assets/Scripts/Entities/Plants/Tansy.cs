@@ -492,7 +492,7 @@ public class Tansy : Aura
     public override string GetPath3Name() => "Floral Glow";
 
     public override string GetAttackDescription()
-        => $"Two orbiting petal projectiles, evenly spaced, each deal <color={PlantData.ElementalColor(elementalType)}><b>{EffectiveAttackDamage():F0}</b></color> {PlantData.DamageTypeLabel(damageType)} to any insect they pass through.";
+        => $"Two orbiting petal projectiles, evenly spaced, each deal <color={PlantData.ElementalColor(elementalType)}><b>{EffectiveAttackDamage():F0}</b></color> {PlantData.DamageLabel(elementalType)} to any insect they pass through.";
 
     public override string GetPassiveDescription() =>
         $"Illuminate the surrounding area allowing plants to see insects.\n\n" +
@@ -502,14 +502,14 @@ public class Tansy : Aura
         $"Each insect an orbiting petal (<color=orange><b>Attack</b></color> or <color=orange><b>Skill</b></color>) hits reduces its damage by <color=green><b>10%</b></color>, down to a minimum of <color=green><b>50%</b></color> - resetting back to full the moment it completes a lap.";
 
     public override string GetSkillDesription() =>
-        $"Target a plant anywhere on the field to grant <color=orange>Floral Glow</color> for <color=green><b>{skillDuration:F0}s</b></color>, summoning an orbiting petal projectile around it that deals <color={PlantData.ElementalColor(elementalType)}><b>{EffectiveSkillDamageCoordinated():F0}</b></color> {PlantData.DamageTypeLabel(damageType)}, sourced from the {GetName()}, to anything it passes through. Emits light equal to <b><color=orange>Tansy</color></b>'s <color=green><b>Base Illumination Range</b></color>.";
+        $"Target a plant anywhere on the field to grant <color=orange>Floral Glow</color> for <color=green><b>{skillDuration:F0}s</b></color>, summoning an orbiting petal projectile around it that deals <color={PlantData.ElementalColor(elementalType)}><b>{EffectiveSkillDamageCoordinated():F0}</b></color> {PlantData.DamageLabel(elementalType)}, sourced from the {GetName()}, to anything it passes through. Emits light equal to <b><color=orange>Tansy</color></b>'s <color=green><b>Base Illumination Range</b></color>.";
 
     public override string GetPath1Description(bool details = false)
     {
         float adpl    = TData?.path1AttackDamagePerLevel ?? 5f;
         float rangepl = TData?.path1AttackRangePerLevel  ?? 0.1f;
         string desc = details
-            ? $"Two orbiting petal projectiles, evenly spaced, each deal <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} to any insect they pass through. Their orbit radius is a fixed, togglable value from <color=green><b>1</b></color> up to <color=green><b>{MaxOrbitRadius}</b></color> (Attack Range, rounded down), completing <color=green><b>[100% Attack Speed]</b></color> revolutions per second regardless of radius - a wider radius means a faster-moving projectile covering more ground per lap, not slower revolutions."
+            ? $"Two orbiting petal projectiles, evenly spaced, each deal <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)} to any insect they pass through. Their orbit radius is a fixed, togglable value from <color=green><b>1</b></color> up to <color=green><b>{MaxOrbitRadius}</b></color> (Attack Range, rounded down), completing <color=green><b>[100% Attack Speed]</b></color> revolutions per second regardless of radius - a wider radius means a faster-moving projectile covering more ground per lap, not slower revolutions."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
@@ -537,7 +537,7 @@ public class Tansy : Aura
         float durpl = TData?.path3SkillDurationPerLevel ?? 2f;
         float dmgpl = TData?.floralGlowDamagePerLevel ?? 5f;
         string desc = details
-            ? $"Target a plant anywhere on the field to grant <color=orange>Floral Glow</color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds, summoning an orbiting petal projectile around it that deals <color={PlantData.ElementalColor(elementalType)}><b>[({TData?.floralGlowBaseDamage ?? 20f:F0}) + ({dmgpl:F0}/Lvl.)]</b></color> {PlantData.DamageTypeLabel(damageType)}, sourced from the {GetName()}, to anything it passes through - its orbit speed is driven by the <b>bearer's</b> Attack Speed instead of <b><color=orange>Tansy</color></b>'s. Emits light equal to <b><color=orange>Tansy</color></b>'s <color=green><b>Base Illumination Range</b></color>."
+            ? $"Target a plant anywhere on the field to grant <color=orange>Floral Glow</color> for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds, summoning an orbiting petal projectile around it that deals <color={PlantData.ElementalColor(elementalType)}><b>[({TData?.floralGlowBaseDamage ?? 20f:F0}) + ({dmgpl:F0}/Lvl.)]</b></color> {PlantData.DamageLabel(elementalType)}, sourced from the {GetName()}, to anything it passes through - its orbit speed is driven by the <b>bearer's</b> Attack Speed instead of <b><color=orange>Tansy</color></b>'s. Emits light equal to <b><color=orange>Tansy</color></b>'s <color=green><b>Base Illumination Range</b></color>."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase duration by <color=green><b>{durpl:F0}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]\n\n" +

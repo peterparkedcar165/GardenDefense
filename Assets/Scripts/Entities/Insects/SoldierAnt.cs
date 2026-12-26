@@ -38,36 +38,36 @@ public class SoldierAnt : Ant
         $"Takes <b>{(data != null ? data.flatPhysicalDamageReduction : 0f):F0}</b> reduced damage from <color=#A0522D><b>Physical Attacks</b></color>, " +
         $"and deals <b>{eatMultiplier:F1}x</b> damage to path blockers.";
 
-    public override void Damage(float damageDealt, DamageType damageType, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null) // sourced
+    public override void Damage(float damageDealt, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null) // sourced
     {
         float reducedDamage;
         // passive of the soldier ant, reduces physical damage taken by a flat amount
-        if (damageType == DamageType.Physical)
+        if (elementalType == ElementalType.Physical)
         {
             reducedDamage = Mathf.Max(0, damageDealt - FlatPhysicalReduction);
         }
-        else // if its magic or true, ignores the reduction
+        else // any other element ignores the reduction
         {
             reducedDamage = damageDealt;
         }
 
-        base.Damage(reducedDamage, damageType, elementalType, source, canCrit, damageTag, forceCrit, onHitEffectivenessOverride); // calls up to parent for damage reduction
+        base.Damage(reducedDamage, elementalType, source, canCrit, damageTag, forceCrit, onHitEffectivenessOverride); // calls up to parent for damage reduction
     }
 
-    public override void Damage(float damageDealt, DamageType damageType, ElementalType elementalType, DamageTag[] damageTag) // non-sourced
+    public override void Damage(float damageDealt, ElementalType elementalType, DamageTag[] damageTag) // non-sourced
     {
         float reducedDamage;
         // passive of the soldier ant, reduces physical damage taken by a flat amount
-        if (damageType == DamageType.Physical)
+        if (elementalType == ElementalType.Physical)
         {
             reducedDamage = Mathf.Max(0, damageDealt - FlatPhysicalReduction);
         }
-        else // if its magic or true, ignores the reduction
+        else // any other element ignores the reduction
         {
             reducedDamage = damageDealt;
         }
 
-        base.Damage(reducedDamage, damageType, elementalType, damageTag); // calls up to parent for damage reduction
+        base.Damage(reducedDamage, elementalType, damageTag); // calls up to parent for damage reduction
     }
 
     // no data (LoadData allows that) means no reduction, instead of an error on every hit

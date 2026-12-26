@@ -36,7 +36,6 @@ public class FungalHypnosisEffect : HypnotizedEffect
         insect.UpdateStats();
         insect.health = insect.maxHealth;   // top up to the boosted maximum
 
-        insect.attackDamageType     = DamageType.Physical;
         insect.attackSourceOverride = plant;
         if (_reversesAtSpawn) insect.reversesAtSpawn = true;
     }

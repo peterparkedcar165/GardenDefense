@@ -65,10 +65,10 @@ public class SandstormExposedEffect : StatusEffect
         damageTickTimer -= DamageTickInterval;
 
         float dmg = damagePerHit;
-        target.Damage(dmg, DamageType.True, ElementalType.Neutral, sandstormDamageTags);
+        target.Damage(dmg, ElementalType.Physical, sandstormDamageTags);
         // the no-source Damage() overload doesn't spawn one on its own (unlike the sourced
         // overload) - same manual spawn other weather/environmental damage (e.g. temperature) uses
-        DamageIndicator.Spawn(target.transform.position + Vector3.up * 0.25f, dmg, ElementalType.Neutral, false);
+        DamageIndicator.Spawn(target.transform.position + Vector3.up * 0.25f, dmg, ElementalType.Physical, false);
     }
 
     public override string GetName() => "<color=#E8D9A8>[Weather]: Sandstorm</color>";

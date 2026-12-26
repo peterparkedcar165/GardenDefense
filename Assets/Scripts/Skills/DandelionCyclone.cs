@@ -326,7 +326,7 @@ public class DandelionCyclone : MonoBehaviour
     // a Windshear somewhere: the first on an insect inside it gives it that element (Elemental Vortex)
     private void OnWindshear(Insect insect, ElementalType used)
     {
-        if (ended || vortexElement.HasValue || insect == null || used == ElementalType.Wind || used == ElementalType.Neutral) return;
+        if (ended || vortexElement.HasValue || insect == null || used == ElementalType.Wind || used == ElementalType.Physical) return;
         bool inside = carried.Contains(insect) || (insect.transform.position - transform.position).sqrMagnitude <= radius * radius;
         if (!inside) return;
         vortexElement = used;
@@ -492,7 +492,7 @@ public class DandelionCyclone : MonoBehaviour
         float kept = insect.windInternalCooldown;
         if (primerWithoutCooldown) insect.windInternalCooldown = 0f;
         ElementalType element = vortexElement ?? source.elementalType;
-        insect.Damage(damage, source.damageType, element, source, false, Tags);
+        insect.Damage(damage, element, source, false, Tags);
         if (element != ElementalType.Wind && insect != null && insect.IsAlive) insect.ApplyWindTouch(source);
         if (primerWithoutCooldown && insect != null) insect.windInternalCooldown = kept;
     }

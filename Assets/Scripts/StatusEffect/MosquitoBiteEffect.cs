@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // applied by Mosquito's bite to the plant it attacks - deals flat True damage per second
-// (bypassing armor/magic armor entirely) and reduces the plant's incoming healing while
+// (bypassing defense/magic armor entirely) and reduces the plant's incoming healing while
 // active. Mosquito's own self-heal (Bloodsucker) is a separate effect applied directly on
 // the Mosquito alongside this one in Mosquito.Attack, not managed from here
 public class MosquitoBiteEffect : StatusEffect
@@ -44,7 +44,7 @@ public class MosquitoBiteEffect : StatusEffect
     }
 
     private void DealTick(float share) =>
-        target.Damage(damagePerSecond * ticks.baseInterval * share, DamageType.True, ElementalType.Grass, source, source.DotCanCrit,
+        target.Damage(damagePerSecond * ticks.baseInterval * share, ElementalType.Grass, source, source.DotCanCrit,
             TickTags);
 
     public override void OnExpire()

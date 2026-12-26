@@ -45,8 +45,8 @@ public class CalendulaData : PlantData
     [Header("Passive: light and the golden wisp")]
     [Tooltip("her light's radius as a share of her attack range, before the path 2 levels")]
     public float baseLightShare = 1f;
-    [Tooltip("the Magic Armor her wisp gives her (and the plant her sent wisp guards)")]
-    public float baseWispMagicArmor = 12f;
+    [Tooltip("the Defense her wisp gives her (and the plant her sent wisp guards)")]
+    public float baseWispDefense = 12f;
     [Tooltip("the backfire bolt's damage, Fire Magic counter damage at the insect that hit with direct Magic damage")]
     public float baseBoltDamage = 36f;
     [Tooltip("seconds between the hit and the bolt")]
@@ -66,7 +66,7 @@ public class CalendulaData : PlantData
     [Header("Path 2 Scaling")]
     public float path2AttackRangePerLevel = 0.2f;
     public float path2LightSharePerLevel = 0.05f;
-    public float path2WispMagicArmorPerLevel = 6f;
+    public float path2WispDefensePerLevel = 6f;
     public float path2BoltDamagePerLevel = 9f;
     [Tooltip("unused since 2026-12-02 (Illuminate's max level is a second golden wisp now, Tommy): it was the Fire Damage Calendula's Ember gave plants in her light")]
     public float maxLevelFireDamageBonus = 0.06f;

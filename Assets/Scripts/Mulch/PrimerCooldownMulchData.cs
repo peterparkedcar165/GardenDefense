@@ -19,7 +19,7 @@ public class PrimerCooldownMulchData : MulchData
         HashSet<ElementalType> elements = new HashSet<ElementalType>();
         if (loadout != null)
             foreach (PlantData plant in loadout)
-                if (plant != null && plant.elementalType != ElementalType.Neutral) elements.Add(plant.elementalType);
+                if (plant != null && plant.elementalType != ElementalType.Physical) elements.Add(plant.elementalType);
         return elements.Count > 1;
     }
 

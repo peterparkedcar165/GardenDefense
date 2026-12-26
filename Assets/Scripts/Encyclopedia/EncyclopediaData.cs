@@ -60,7 +60,8 @@ public class EncyPlant : EncyEntry
 {
     public string element;
     public bool locked;
-    public string damage;
+    // it deals no damage (PlantData.harmless), which its page says
+    [NonSerialized] public bool harmless;
     public string sun;
     public string unlock;
     public string skillName;
@@ -89,7 +90,7 @@ public class EncyInsect : EncyEntry
     public string aggro;
     public string desc;
     public string ability;
-    // health, speed, armor, magic armor, attack damage, attack speed
+    // health, speed, defense, attack damage, attack speed
     public List<string> stats = new List<string>();
     public List<EncyResist> res = new List<EncyResist>();
 }

@@ -21,7 +21,7 @@ public class Blizzard : MonoBehaviour
     private float auraShieldMax;
     private float auraCoolingPerSecond;
     private float auraTickInterval;
-    private float auraMagicResistanceBonus;
+    private float auraDamageResistance;
     private float auraLingerDuration;
 
     private float tickTimer;
@@ -44,7 +44,7 @@ public class Blizzard : MonoBehaviour
     public void Initialize(Vector2 origin, Vector2 direction, float width, float duration, float maxRange,
         float damagePerSecond, float tickInterval, Holly source,
         float auraRampPerSecond, float auraShieldMax, float auraCoolingPerSecond, float auraTickInterval,
-        float auraMagicResistanceBonus, float auraLingerDuration)
+        float auraDamageResistance, float auraLingerDuration)
     {
         this.origin           = origin;
         this.direction        = direction.normalized;
@@ -58,7 +58,7 @@ public class Blizzard : MonoBehaviour
         this.auraShieldMax            = auraShieldMax;
         this.auraCoolingPerSecond     = auraCoolingPerSecond;
         this.auraTickInterval         = auraTickInterval;
-        this.auraMagicResistanceBonus = auraMagicResistanceBonus;
+        this.auraDamageResistance     = auraDamageResistance;
         this.auraLingerDuration       = auraLingerDuration;
 
         // line of sight (Tommy, 2026-11-27): the beam stops at the first obstacle in its way (from low ground any
@@ -103,7 +103,7 @@ public class Blizzard : MonoBehaviour
                 Insect insect = insectSnapshot[i];
                 if (insect == null || !insect.IsAlive) continue;
                 if (!IsInBeam(insect.transform.position)) continue;
-                insect.Damage(damagePerSecond * tickInterval, source.damageType, source.elementalType, source, false, blizzardDamageTags);
+                insect.Damage(damagePerSecond * tickInterval, source.elementalType, source, false, blizzardDamageTags);
             }
         }
 
@@ -117,7 +117,7 @@ public class Blizzard : MonoBehaviour
             Plant plant = plantSnapshot[i];
             if (plant == null || !plant.IsAlive) continue;
             if (!IsInBeam(plant.transform.position)) continue;
-            Holly.ApplySnowWard(plant, source, auraLingerDuration, auraRampPerSecond, auraShieldMax, auraCoolingPerSecond, auraTickInterval, auraMagicResistanceBonus);
+            Holly.ApplySnowWard(plant, source, auraLingerDuration, auraRampPerSecond, auraShieldMax, auraCoolingPerSecond, auraTickInterval, auraDamageResistance);
         }
 
         if (visualRenderer != null)

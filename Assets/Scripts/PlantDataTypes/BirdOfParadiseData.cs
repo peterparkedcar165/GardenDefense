@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "BirdOfParadiseData", menuName = "Scriptable Objects/PlantData/BirdOfParadise")]
 public class BirdOfParadiseData : PlantData
@@ -18,8 +19,8 @@ public class BirdOfParadiseData : PlantData
     [Header("Path 2 Scaling (Passive)")]
     public float basePassiveDamagePerStack = 3f;
     public float path2PassiveDamagePerStackPerLevel = 1f;
-    [Tooltip("Path2 max: Armor Shred granted per Talon Focus stack")]
-    public float maxLevelArmorShredPerStack = 0.02f;
+    [Tooltip("Path2 max: Defense Shred granted per Talon Focus stack")]
+    [FormerlySerializedAs("maxLevelArmorShredPerStack")] public float maxLevelDefenseShredPerStack = 0.02f;
     [Tooltip("Path2 max: every this many attack hits against the same target, the on-hit effect is applied an additional time after a short delay")]
     public int maxLevelExtraProcEveryNHits = 3;
     public float maxLevelExtraProcDelay = 0.15f;

@@ -106,7 +106,7 @@ public class MorningGlory : Shooter
             blade.speedDamageScale = SpeedDamageScale;
             // pass raw attack damage; the projectile computes attackDamage + scale * ITS OWN speed
             // on hit, so a mid-flight projectile-speed change is reflected in the damage
-            blade.Initialize(target, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
+            blade.Initialize(target, attackDamage, projectileSpeed, maxRange, piercing, elementalType, this);
         }
     }
 

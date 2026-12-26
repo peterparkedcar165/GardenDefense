@@ -29,7 +29,7 @@ public class EncyclopediaScreen : MonoBehaviour
     private static readonly Dictionary<string, string> PanelHex = new Dictionary<string, string>
     {
         { "Fire", "#B86E00" }, { "Water", "#2A6DB0" }, { "Ice", "#1F9FBF" }, { "Wind", "#4F9484" },
-        { "Grass", "#3A8A2E" }, { "Poison", "#7A3592" }, { "Insect", "#7A3B2A" }, { "Neutral", "#6B6B6B" },
+        { "Grass", "#3A8A2E" }, { "Poison", "#7A3592" }, { "Insect", "#7A3B2A" }, { "Physical", "#6B6B6B" },
     };
     private static readonly Dictionary<string, string> ElementHex = new Dictionary<string, string>
     {
@@ -39,7 +39,7 @@ public class EncyclopediaScreen : MonoBehaviour
     private static readonly Dictionary<string, string> TextHex = new Dictionary<string, string>
     {
         { "Fire", "#FF8000" }, { "Water", "#4FC3F7" }, { "Ice", "#00FFFF" }, { "Wind", "#B2EBF2" }, { "Grass", "#00FF00" }, { "Poison", "#A020F0" },
-        { "Any", "#C8C8C8" },
+        { "Physical", "#FFFFFF" }, { "Any", "#C8C8C8" },
     };
     private static readonly Dictionary<string, string> CategoryHex = new Dictionary<string, string>
     {
@@ -51,12 +51,12 @@ public class EncyclopediaScreen : MonoBehaviour
         { "Core", "#7A4A2A" }, { "Attacks", "#8A3A30" }, { "Defense", "#2E6A6A" }, { "Penetration", "#6A4A2A" },
         { "Elemental Damage", "#3A7A2E" }, { "Healing", "#8A3A50" }, { "Damage Bonuses", "#4A5A7A" }, { "Mulch Drops", "#8A6A2A" },
     };
-    private static readonly string[] StatElements = { "Grass", "Fire", "Water", "Wind", "Ice", "Poison" };
+    private static readonly string[] StatElements = { "Grass", "Fire", "Water", "Wind", "Ice", "Poison", "Physical" };
     // the base stat chips' Stats pages (round 2, proposal): an insect's Speed is Movement Speed
     private static readonly Dictionary<string, string> StatOfChip = new Dictionary<string, string>
     {
         { "Health", "MaxHealth" }, { "Attack Damage", "AttackDamage" }, { "Attack Speed", "AttackSpeed" }, { "Attack Range", "AttackRange" },
-        { "Armor", "Armor" }, { "Magic Armor", "MagicArmor" }, { "Speed", "MovementSpeed" },
+        { "Defense", "Defense" }, { "Speed", "MovementSpeed" },
     };
     private static readonly string[] TierNames = { "Common", "Rare", "Epic" };
     private static readonly string[] TierHex = { "#4DFF33", "#3380FF", "#FF4DCC" };
@@ -527,8 +527,7 @@ public class EncyclopediaScreen : MonoBehaviour
             case "heart": return s.health;
             case "st_ad": return s.attackDamage;
             case "st_as": return s.attackSpeed;
-            case "st_arm": return s.armor;
-            case "st_mr": return s.magicArmor;
+            case "st_def": return s.defense;
             case "st_ms": return s.movementSpeed;
             case "st_rng": return SkillTreeStyle.Instance.attackRange;
         }
@@ -1254,24 +1253,6 @@ public class EncyclopediaScreen : MonoBehaviour
         if (statId != null) pointer.onClick = () => { HideTip(); Jump("stats", statId); };
     }
 
-    // a chip that shows a glossary word's tooltip while hovered, and opens nothing (Tommy, 2026-12-01: a plant's Physical or
-    // Magic chip shows Physical Damage's or Magic Damage's tooltip)
-    private void GlossTip(RectTransform chip, string key)
-    {
-        EncyGloss g = data.Gloss(key);
-        if (g == null) return;
-        Image strip = chip.GetComponent<Image>();
-        if (strip == null)
-        {
-            strip = chip.gameObject.AddComponent<Image>();
-            strip.color = new Color(0f, 0f, 0f, 0f);
-        }
-        strip.raycastTarget = true;
-        EncyclopediaPointer pointer = chip.gameObject.AddComponent<EncyclopediaPointer>();
-        pointer.onEnter = () => ShowKeyword(g.title, Hex(g.color), g.body, ScreenRect(chip));
-        pointer.onExit = HideTip;
-    }
-
     // a plant tag chip (Tommy, 2026-12-01: "add tooltips to Melee, Shooter, Lobber and Aura"): hovered, it lights up and
     // shows the tag's name in its colour over what it means, as a stat chip does, with the line saying it opens its page;
     // clicked, it opens the tag's page
@@ -1410,16 +1391,9 @@ public class EncyclopediaScreen : MonoBehaviour
             RectTransform element = Chip(row, panel);
             Icon(element, "Element", ElementSprite(e.element), 30f, 30f);
             Text(element, e.element, 20f, Hex(Txt(e.element)), sh);
-            // its damage type, which shows Physical Damage's or Magic Damage's tooltip when hovered (GlossTip); a harmless
-            // plant's (Begonia's) shows Harmless in grey, with no tooltip (Tommy, 2026-12-01)
-            RectTransform damageChip = Chip(row, panel);
-            if (e.damage == "Harmless") Text(damageChip, "<color=" + PlantData.HarmlessColor + ">Harmless</color>", 20f, Cream, sh);
-            else
-            {
-                bool physical = e.damage == "Physical";
-                Text(damageChip, physical ? "<color=#A0522D>Physical</color>" : "<color=#FFB6C1>Magic</color>", 20f, Cream, sh);
-                GlossTip(damageChip, physical ? "Physical Damage" : "Magic Damage");
-            }
+            // a harmless plant (Begonia) says so in grey (Tommy, 2026-12-01). every plant had its damage type there until
+            // 2026-12-26; its hits have only its element now
+            if (e.harmless) ChipText(row, panel, "Harmless", Hex(PlantData.HarmlessColor), sh);
             // its plant tag (Shooter, Lobber, Melee, Aura): its meaning when hovered, its page when clicked (TagTip)
             EncyTag plantTag = plantData.TryGetValue(e.id, out PlantData tagged)
                 ? data.tags.Find(x => x.id == EncyclopediaFill.PlantTagId(tagged.attackStyle)) : null;
@@ -1515,13 +1489,12 @@ public class EncyclopediaScreen : MonoBehaviour
         Top(w, Hex("#6B6B6B"), win => Portrait(win, "plants", e.id, 128f, true), row =>
         {
             ChipText(row, panel, "Unknown Element", grey, sh);
-            ChipText(row, panel, "Unknown Damage Type", grey, sh);
             RectTransform sun = Chip(row, panel);
             Icon(sun, "Sun", Sun, 24f, 24f);
             Text(sun, "???", 20f, grey, sh);
             if (!string.IsNullOrEmpty(e.unlock)) ChipText(row, panel, e.unlock, Hex("#C9D6C2"), sh);
         }, "?", panel, sh);
-        (string, string)[] stats = { ("heart", "Health"), ("st_ad", "Attack Damage"), ("st_as", "Attack Speed"), ("st_rng", "Attack Range"), ("st_arm", "Armor"), ("st_mr", "Magic Armor") };
+        (string, string)[] stats = { ("heart", "Health"), ("st_ad", "Attack Damage"), ("st_as", "Attack Speed"), ("st_rng", "Attack Range"), ("st_def", "Defense") };
         StatGrid(w, stats.Select(s => (s.Item1, s.Item2, "?", "#C8C8C8")), panel);
         AbilityBox(w, "attack", "Attack", e, null, null, panel, sh, true);
         AbilityBox(w, "passive", "Passive", e, null, null, panel, sh, true);
@@ -1539,8 +1512,8 @@ public class EncyclopediaScreen : MonoBehaviour
         string S(int i) => i < e.stats.Count ? e.stats[i] : "?";
         (string, string, string)[] stats =
         {
-            ("heart", "Health", S(0)), ("st_arm", "Armor", S(2)), ("st_ad", "Attack Damage", S(4)),
-            ("st_ms", "Speed", S(1)), ("st_mr", "Magic Armor", S(3)), ("st_as", "Attack Speed", S(5)),
+            ("heart", "Health", S(0)), ("st_def", "Defense", S(2)), ("st_ad", "Attack Damage", S(3)),
+            ("st_ms", "Speed", S(1)), ("st_as", "Attack Speed", S(4)),
         };
         StatGrid(w, stats.Select(s => (s.Item1, s.Item2, s.Item3, "#00FF00")), panel);
         RectTransform ability = Box(w, panel, Pad);
@@ -1553,6 +1526,7 @@ public class EncyclopediaScreen : MonoBehaviour
         foreach (EncyResist r in e.res)
         {
             RectTransform line = Row(list, 10f);
+            // Physical has no icon (Tommy, 2026-12-26): its place stays empty, so the names stay level
             Icon(line, r.element, ElementSprite(r.element), 30f, 30f);
             Text(line, "<color=" + Txt(r.element) + ">" + r.element + " Resistance</color>: <color=" + (r.value > 0f ? "#00FF00" : "#FF4040") + ">"
                 + r.text + "%</color>" + (r.value < 0f ? " (weak)" : ""), 20f, Cream, sh);
@@ -1750,7 +1724,7 @@ public class EncyclopediaScreen : MonoBehaviour
     // cooldown and reactions
     private static readonly Dictionary<string, string> LinkAliases = new Dictionary<string, string>
     {
-        { "Health", "Max Health" }, { "Total Attack Damage", "Attack Damage" }, { "Base Armor", "Armor" },
+        { "Health", "Max Health" }, { "Total Attack Damage", "Attack Damage" }, { "Base Defense", "Defense" },
         { "critically strike", "Crit Chance" }, { "Critical Strike", "Crit Chance" }, { "Slowing", "Slow" },
         { "Elemental Primer", "@Elemental Primers" }, { "Elemental Primers", "@Elemental Primers" }, { "Internal Cooldown", "@Elemental Primers" },
         { "Elemental Reaction", "@Elemental Reactions" }, { "Elemental Reactions", "@Elemental Reactions" },

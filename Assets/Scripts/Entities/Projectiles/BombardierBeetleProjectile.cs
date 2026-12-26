@@ -23,7 +23,6 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
     private Vector3 startPos, targetPos;
     private Entity primaryTarget;
     private float primaryDamage, splashDamage, splashRadius, scorchChance, scorchDuration, scorchDPS, scorchHealthPercent, travelDuration;
-    private DamageType damageType;
     private ElementalType elementalType;
     private Entity source;
     // thrown by a turned beetle: it bursts on insects, not plants, and the dandelion leaves it alone
@@ -44,7 +43,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
     public void Initialize(Vector3 start, Vector3 target, Entity primaryTarget,
         float primaryDamage, float splashDamage, float splashRadius,
         float scorchChance, float scorchDuration, float scorchDPS, float scorchHealthPercent,
-        DamageType damageType, ElementalType elementalType, Entity source, float projectileSpeed)
+        ElementalType elementalType, Entity source, float projectileSpeed)
     {
         startPos = start;
         targetPos = target;
@@ -56,7 +55,6 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
         this.scorchDuration = scorchDuration;
         this.scorchDPS = scorchDPS;
         this.scorchHealthPercent = scorchHealthPercent;
-        this.damageType = damageType;
         this.elementalType = elementalType;
         this.source = source;
         friendly = source is Insect sender && sender.team == Team.Friendly;
@@ -149,7 +147,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
             tags = rangeTag == DamageTag.SingleTarget ? MinionSingleTags : MinionSplashTags;
             if (source is Insect beetle && beetle.attackSourceOverride != null) credit = beetle.attackSourceOverride;
         }
-        hit.Damage(damage, damageType, elementalType, credit, false, tags);
+        hit.Damage(damage, elementalType, credit, false, tags);
 
         if (Entity.IsLiving(hit) && Random.value < scorchChance)
             hit.ApplyEffect(new ScorchEffect(hit, scorchDuration, 1, credit, scorchDPS, scorchHealthPercent));
@@ -222,7 +220,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
         Entity owner = returned.by;
         if (primary != null && primary.IsAlive)
         {
-            returned.Hit(primary, primaryDamage, damageType, elementalType, false);
+            returned.Hit(primary, primaryDamage, elementalType, false);
             ScorchInsect(primary, owner);
         }
 
@@ -232,7 +230,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
         {
             if (insect == null || !insect.IsAlive || insect == primary || insect.team == Team.Friendly) continue;
             if (Vector2.Distance(insect.transform.position, at) > splashRadius) continue;
-            returned.Hit(insect, splashDamage, damageType, elementalType, true);
+            returned.Hit(insect, splashDamage, elementalType, true);
             ScorchInsect(insect, owner);
         }
 

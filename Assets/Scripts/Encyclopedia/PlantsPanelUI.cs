@@ -12,7 +12,7 @@ public class PlantsPanelUI : MonoBehaviour
     [SerializeField] private GameObject detailPanel;
     [SerializeField] private TMP_Text detailName;
     [SerializeField] private TMP_Text detailSunCost;
-    [SerializeField] private TMP_Text detailDamageType;
+    [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("detailDamageType")] private TMP_Text detailDamage;
     [SerializeField] private TMP_Text detailElementalType;
     [SerializeField] private TMP_Text detailElementalTypeDescription;
     [SerializeField] private TMP_Text detailAttackTitle;
@@ -86,7 +86,7 @@ public class PlantsPanelUI : MonoBehaviour
         Plant prefab = data.plantPrefab;
         if (detailName)                    detailName.text                    = $"<color={ElementalColor(data.elementalType)}>{data.displayName}</color>";
         if (detailSunCost)                 detailSunCost.text                 = $"<color=yellow>{data.sunCost} Sun</color>";
-        if (detailDamageType)              detailDamageType.text              = data.harmless ? $"<color={PlantData.HarmlessColor}>Harmless</color>" : ColoredDamage(data.damageType);
+        if (detailDamage)                  detailDamage.text                  = data.harmless ? $"<color={PlantData.HarmlessColor}>Harmless</color>" : PlantData.DamageLabel(data.elementalType);
         if (detailElementalType)           detailElementalType.text           = $"Elemental Type: {ColoredElemental(data.elementalType)}";
         if (detailElementalTypeDescription) detailElementalTypeDescription.text = prefab != null ? prefab.GetElementDescription() : "";
         // the in-game texts with a just placed plant's numbers, every path at level 0 (Tommy, 2026-11-24)
@@ -128,15 +128,6 @@ public class PlantsPanelUI : MonoBehaviour
 
     private static string ColoredElemental(ElementalType type)
     {
-        string color = ElementalColor(type);
-        string name  = type == ElementalType.Neutral ? "Neutral" : type.ToString();
-        return $"<color={color}>{name}</color>";
+        return $"<color={ElementalColor(type)}>{type}</color>";
     }
-
-    private static string ColoredDamage(DamageType type) => type switch
-    {
-        DamageType.Physical => "<color=#A0522D>Physical Damage</color>",
-        DamageType.Magic    => "<color=#FFB6C1>Magic Damage</color>",
-        _                   => type.ToString()
-    };
 }

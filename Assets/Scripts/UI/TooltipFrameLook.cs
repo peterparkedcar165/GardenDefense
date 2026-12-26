@@ -83,5 +83,5 @@ public static class TooltipFrameLook
 
     // the info panel's colour for what it shows: a plant's element, an insect's neutral grey (as the panel)
     public static Color InteriorFor(Entity entity) =>
-        PlantData.ElementPanelColor(entity is Plant plant ? plant.elementalType : ElementalType.Neutral);
+        PlantData.ElementPanelColor(entity is Plant plant ? plant.elementalType : ElementalType.Physical);
 }

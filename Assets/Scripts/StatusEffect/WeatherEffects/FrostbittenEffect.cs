@@ -40,7 +40,7 @@ public class FrostbittenEffect : ClimateEffect
         if (tickTimer < TickInterval) return;
         tickTimer -= TickInterval;
         float dmg = target.maxHealth * DamageShare;
-        target.Damage(dmg, DamageType.True, ElementalType.Ice, DamageTags);
+        target.Damage(dmg, ElementalType.Ice, DamageTags);
         // the no source Damage() doesn't show a number on its own (as Sandstorm's)
         DamageIndicator.Spawn(target.transform.position + Vector3.up * 0.25f, dmg, ElementalType.Ice, false);
     }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "BogIrisData", menuName = "Scriptable Objects/PlantData/BogIris")]
 public class BogIrisData : PlantData
@@ -8,7 +9,7 @@ public class BogIrisData : PlantData
     public float baseKnockUpHeight;
     public float baseGeyserDamage;
     public float waterweightDuration = 8f;
-    public float waterweightArmorShred = 20f;
+    [FormerlySerializedAs("waterweightArmorShred")] public float waterweightDefenseShred = 20f;
     public float waterweightFallDamageResistanceShred = 0.15f;
 
     [Header("Path 1 Scaling")]

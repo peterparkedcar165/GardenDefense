@@ -70,7 +70,7 @@ public class Kelp : Aura
         if (primaryInsect == null || !primaryInsect.IsAlive) return;
         FaceAttackTarget(primary);
 
-        primaryInsect.Damage(attackDamage, damageType, elementalType, this, true,
+        primaryInsect.Damage(attackDamage, elementalType, this, true,
             new DamageTag[] { DamageTag.Attack, DamageTag.Melee, DamageTag.SingleTarget });
 
         if (IsPath1Maxed)
@@ -79,7 +79,7 @@ public class Kelp : Aura
             {
                 if (insect == null || insect == primaryInsect || !insect.IsAlive) continue;
                 if (Vector3.Distance(primaryInsect.transform.position, insect.transform.position) > AttackSplashRadius) continue;
-                insect.Damage(attackDamage, damageType, elementalType, this, true,
+                insect.Damage(attackDamage, elementalType, this, true,
                     new DamageTag[] { DamageTag.Attack, DamageTag.Melee, DamageTag.AoE });
             }
         }
@@ -219,7 +219,7 @@ public class Kelp : Aura
         $"The {GetName()} whips insects with her fronds and keeps the garden breathing, releasing Oxygen-rich bubbles that also generate Sun.";
 
     public override string GetAttackDescription() =>
-        $"Whips the target insect, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.";
+        $"Whips the target insect, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)}.";
 
     public override string GetPassiveDescription() =>
         $"Hitting a target releases air bubbles, granting plants within range <color=green><b>{OxygenReplenishPerHit:F1}</b></color> <color=#4FC3F7><b>Oxygen</b></color>. For every <color=green><b>{OxygenRequirementPerSun:F0}</b></color> <color=#4FC3F7><b>Oxygen</b></color> provided, Kelp produces <color=yellow><b>{SunPerThreshold}</b></color> <color=yellow>Sun</color>.";
@@ -236,7 +236,7 @@ public class Kelp : Aura
         float adpl = KData?.path1AttackDamagePerLevel ?? 5f;
         float rpl  = KData?.path1AttackRangePerLevel  ?? 0.2f;
         string desc = details
-            ? $"Whips the target insect, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}."
+            ? $"Whips the target insect, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)}."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +

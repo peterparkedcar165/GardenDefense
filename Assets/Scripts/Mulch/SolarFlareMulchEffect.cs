@@ -52,7 +52,7 @@ public class SolarFlareMulchEffect : MulchEffect
                 Insect insect = snapshot[i];
                 if (insect == null || !insect.IsAlive) continue;
                 if ((insect.transform.position - center).sqrMagnitude > radiusSqr) continue;
-                dealt += DealDamage(insect, damage, typedData.damageType, element, Owner, tags);
+                dealt += DealDamage(insect, damage, element, Owner, tags);
             }
         }
         finally

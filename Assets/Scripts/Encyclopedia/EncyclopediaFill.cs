@@ -7,8 +7,8 @@ using System.Text.RegularExpressions;
 using UnityEngine;
 
 // the game's own data in Discoveries (Tommy, 2026-11-30: "let's make the discoveries fully functional"; 2026-12-02: "every
-// information in the Discoveries page should match the actual element/object's"): a plant's element, sun cost, damage type,
-// stats and unlock from its PlantData and the registry, its description, ability texts and skill name from a copy of its
+// information in the Discoveries page should match the actual element/object's"): a plant's element, sun cost, stats and
+// unlock from its PlantData and the registry, its description, ability texts and skill name from a copy of its
 // prefab (PlantPreview, made only when its page is opened), every insect's numbers and texts from its InsectData and
 // prefab, every mulch and fertilizer from MulchRegistry. these win over the mockup's copies, which went stale. the made
 // texts go through the mockup's own passes (Pass), so they look like its: stat names in their colours, Stun words bold,
@@ -22,11 +22,11 @@ public static class EncyclopediaFill
         { "Grass Damage", "#00FF00" }, { "Piercing", "#00FF00" }, { "Movement Speed", "#00FF00" },
         { "Fire Damage", "#FF8000" }, { "Heat Resistance", "#FF8000" }, { "Illumination Range", "#FF8000" }, { "Ice Damage", "#00FFFF" },
         { "Cold Resistance", "#00FFFF" }, { "Water Damage", "#4FC3F7" }, { "Poison Damage", "#A020F0" }, { "Wind Damage", "#B2EBF2" },
-        { "Magic Damage", "#FFB6C1" }, { "Magic Resistance", "#FFB6C1" }, { "Magic Power", "#FFB6C1" }, { "Magic Penetration", "#FFB6C1" },
-        { "Physical Damage", "#A0522D" }, { "Physical Resistance", "#A0522D" }, { "Armor Penetration", "#A0522D" }, { "Armor Shred", "#A0522D" },
+        { "Physical Damage", "#FFFFFF" }, { "Physical Resistance", "#FFFFFF" }, { "Magic Power", "#FFB6C1" },
+        { "Defense Penetration", "#00CED1" }, { "Defense Shred", "#00CED1" }, { "Damage Resistance", "#00CED1" },
         { "Critical Chance", "#FFD700" }, { "Critical Damage", "#FFD700" }, { "Coordinated Damage", "#6495ED" }, { "Healing Bonus", "#FF6B81" },
         { "Healing Received", "#FF6B81" }, { "Max Health", "#FF6B81" }, { "Health", "#FF0000" },
-        { "Magic Armor", "#FF69B4" }, { "Armor", "#00CED1" }, { "Sun Yield", "#FFD700" }, { "Grass Resistance", "#00FF00" },
+        { "Defense", "#00CED1" }, { "Sun Yield", "#FFD700" }, { "Grass Resistance", "#00FF00" },
         { "Fire Resistance", "#FF8000" }, { "Water Resistance", "#4FC3F7" }, { "Ice Resistance", "#00FFFF" },
         { "Wind Resistance", "#B2EBF2" }, { "Poison Resistance", "#A020F0" },
     };
@@ -35,7 +35,7 @@ public static class EncyclopediaFill
     private static readonly Regex TagSplit = new Regex("(<[^>]+>)", RegexOptions.CultureInvariant);
     private static readonly Regex AnyTag = new Regex("<[^>]+>", RegexOptions.CultureInvariant);
 
-    // an element's text colour (the screen's TextHex), white for Neutral
+    // an element's text colour (the screen's TextHex), white for Physical
     private static string ElementText(ElementalType element) => element switch
     {
         ElementalType.Fire => "#FF8000",
@@ -118,7 +118,7 @@ public static class EncyclopediaFill
         }
     }
 
-    // a plant's element, sun cost, damage type and stats: what its card and the top of its page show, always from its
+    // a plant's element, sun cost and stats, and whether it is harmless: what its card and the top of its page show, always from its
     // PlantData, locked or not (Tommy, 2026-12-01: the Calendula's changed numbers didn't show; the mockup's copies of
     // these went stale for the six plants it had them for, so the game's data now wins over them; "all plants and all
     // insects should use stats from their insectdata and plantdata"). its texts wait for its page (PlantTexts)
@@ -131,7 +131,7 @@ public static class EncyclopediaFill
         plant.element = data.elementalType.ToString();
         if (!string.IsNullOrEmpty(data.displayName)) plant.name = data.displayName;
         plant.sun = data.sunCost.ToString(CultureInfo.InvariantCulture);
-        plant.damage = data.ShownDamageType;
+        plant.harmless = data.harmless;
         PlantBaseStats stats = data.plantPrefab != null ? data.plantPrefab.GetBaseStats() : default;
         plant.stats = new List<EncyStat>
         {
@@ -139,8 +139,7 @@ public static class EncyclopediaFill
             new EncyStat { icon = "st_ad", label = "Attack Damage", value = Num(stats.attackDamage) },
             new EncyStat { icon = "st_as", label = "Attack Speed", value = Num(stats.attackSpeed) },
             new EncyStat { icon = "st_rng", label = "Attack Range", value = Num(stats.attackRange) },
-            new EncyStat { icon = "st_arm", label = "Armor", value = Num(data.baseArmor) },
-            new EncyStat { icon = "st_mr", label = "Magic Armor", value = Num(data.baseMagicArmor) },
+            new EncyStat { icon = "st_def", label = "Defense", value = Num(data.baseDefense) },
         };
     }
 
@@ -293,17 +292,18 @@ public static class EncyclopediaFill
         if (!string.IsNullOrEmpty(data.displayName)) insect.name = data.displayName;
         if (prefab != null) insect.flying = prefab is FlyingInsect;
         insect.aggro = Insect.AggressivityName(data.aggressivity);
-        // health, speed, armor, magic armor, attack damage, attack speed
+        // health, speed, defense, attack damage, attack speed
         insect.stats = new List<string>
         {
-            Num(data.baseMaxHealth), Num(data.baseMovementSpeed), Num(data.baseArmor),
-            Num(data.baseMagicArmor), Num(data.baseAttackDamage), Num(data.baseAttackSpeed),
+            Num(data.baseMaxHealth), Num(data.baseMovementSpeed), Num(data.baseDefense),
+            Num(data.baseAttackDamage), Num(data.baseAttackSpeed),
         };
         insect.res = new List<EncyResist>();
         (string element, float value)[] resistances =
         {
             ("Grass", data.baseGrassResistance), ("Fire", data.baseFireResistance), ("Water", data.baseWaterResistance),
             ("Wind", data.baseWindResistance), ("Ice", data.baseIceResistance), ("Poison", data.basePoisonResistance),
+            ("Physical", data.basePhysicalResistance),
         };
         foreach ((string element, float value) in resistances)
         {

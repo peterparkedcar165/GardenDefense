@@ -18,10 +18,8 @@ public class AcornKnightShield : Minion
     // skill tree node unlock ids, kept identical to the old bomb's so existing skillPurchases
     // on the shared tree asset still resolve to a working node
     private const string GrassDotUnlock = "acorn_bomb_grass_dot";
-    private const string MagicArmorUnlock = "acorn_bomb_magic_armor";
     private const float GrassDotTickInterval = 1f;
-    private const float GrassDotArmorPercent = 0.25f;
-    private const int MagicArmorBonus = 100;
+    private const float GrassDotDefensePercent = 0.25f;
     private bool _hasGrassDot;
     private float _grassDotTimer;
     private static readonly DamageTag[] grassDotTags = { DamageTag.SkillDamage, DamageTag.AoE };
@@ -125,19 +123,17 @@ public class AcornKnightShield : Minion
         owner = source;
         lifetime = lifespan;
         baseMaxHealth = maxHp;
-        // max level (Path3): inherits the Knight's own BASE Armor (ignores Guard Stance's
+        // max level (Path3): inherits the Knight's own BASE Defense (ignores Guard Stance's
         // temporary bonus and any other adders/multipliers active at throw time). below max:
-        // unchanged, a snapshot of the Knight's current (fully computed) Armor
-        bool inheritsBaseArmor = source is AcornKnight maxedKnight && maxedKnight.IsPath3Maxed;
-        // his base Armor with Plant Growth's in it (the nodes raise base stats, Tommy 2026-12-24)
-        baseArmor = source != null ? (int)(inheritsBaseArmor ? Mathf.RoundToInt(source.GrownArmor) : source.armor) : 0;
+        // unchanged, a snapshot of the Knight's current (fully computed) Defense
+        bool inheritsBaseDefense = source is AcornKnight maxedKnight && maxedKnight.IsPath3Maxed;
+        // his base Defense with Plant Growth's in it (the nodes raise base stats, Tommy 2026-12-24)
+        baseDefense = source != null ? (int)(inheritsBaseDefense ? Mathf.RoundToInt(source.GrownDefense) : source.defense) : 0;
         baseMovementSpeed = 0f;
         baseFireResistance = -0.5f;
         isFlying = false;
 
         _hasGrassDot = SkillTreeManager.HasUnlock(source, GrassDotUnlock);
-        if (SkillTreeManager.HasUnlock(source, MagicArmorUnlock))
-            baseMagicArmor = MagicArmorBonus;
 
         visual = transform.Find("Visual");
         if (visual != null)
@@ -338,14 +334,14 @@ public class AcornKnightShield : Minion
         if (_grassDotTimer > 0f) return;
         _grassDotTimer = GrassDotTickInterval;
 
-        float tickDamage = armor * GrassDotArmorPercent;
+        float tickDamage = defense * GrassDotDefensePercent;
         _grassDotSnapshot.Clear();
         _grassDotSnapshot.AddRange(Insect.allInsects);
         foreach (Insect insect in _grassDotSnapshot)
         {
             if (insect == null || !insect.IsAlive) continue;
             if (Vector3.Distance(transform.position, insect.transform.position) <= radius)
-                insect.Damage(tickDamage, DamageType.Physical, ElementalType.Grass, owner, false, grassDotTags);
+                insect.Damage(tickDamage, ElementalType.Grass, owner, false, grassDotTags);
         }
     }
 

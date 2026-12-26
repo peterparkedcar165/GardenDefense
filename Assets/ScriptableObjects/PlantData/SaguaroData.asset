@@ -21,7 +21,6 @@ MonoBehaviour:
   voicePitchSemitones: -20
   role: 0
   elementalType: 3
-  damageType: 0
   sunCost: 125
   placementLimit: 0
   tauntValue: 6
@@ -36,30 +35,28 @@ MonoBehaviour:
   baseAttackSpeed: 0.12
   baseAttackRange: 2
   baseAttackChargeTime: 0
-  baseArmor: 42
-  baseMagicArmor: 0
+  baseDefense: 42
   baseOnHitEffectiveness: 1
   baseHealingBonus: 0
   baseHealingReceived: 0
   startingShield: 0
   baseTenacity: 0
+  baseDamageResistance: 0
   baseFireResistance: 0
   baseWaterResistance: 0
   basePoisonResistance: 0
   baseIceResistance: 0
   baseGrassResistance: 0
   baseWindResistance: 0
+  basePhysicalResistance: 0
   baseDotResistance: 0
   baseHeatResistance: 0
   baseColdResistance: 0
   heatImmune: 1
   baseRespiration: 0
   basePhysicalDamage: 0
-  baseMagicDamage: 0
-  baseArmorPenFlat: 0
-  baseArmorPenPercent: 0
-  baseMagicPenFlat: 0
-  baseMagicPenPercent: 0
+  baseDefensePenFlat: 0
+  baseDefensePenPercent: 0
   baseLifesteal: 0
   baseBonusEffectChance: 0
   baseCriticalChance: 0.05
@@ -104,24 +101,24 @@ MonoBehaviour:
     clips: []
   skillSound:
     clips: []
-  baseArmorScalingPercent: 0.35
+  baseDefenseScalingPercent: 0.35
   swingStunDuration: 0.1
-  path1ArmorScalingPerLevel: 0.05
-  path1ArmorPerLevel: 8
-  path1MaxArmorHitPercent: 0.15
+  path1DefenseScalingPerLevel: 0.05
+  path1DefensePerLevel: 8
+  path1MaxDefenseHitPercent: 0.15
   path1MaxShieldPercent: 0.1
   path1MaxShieldCapPercent: 0.35
   tauntInterval: 4
   tauntDuration: 2
   tauntMinHealth: 0.25
   cooldownCutOnHit: 0.1
-  baseRetaliationArmorPercent: 0.2
+  baseRetaliationDefensePercent: 0.2
   path2HealthPerLevel: 70
   path2RetaliationPerLevel: 0.04
   slamDamagePercent: 1
-  slamArmorPercent: 0.5
+  slamDefensePercent: 0.5
   swingDamagePercent: 1.5
-  swingArmorPercent: 0.75
+  swingDefensePercent: 0.75
   knockUpAirTime: 1.5
   swingDelay: 0.8
   batAirTime: 1.2

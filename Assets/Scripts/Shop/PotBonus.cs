@@ -55,10 +55,10 @@ public class PotBonus : MonoBehaviour
         switch (look.stat)
         {
             case PotBonusKind.AttackSpeed: PlantStatApplier.Apply(plant, StatType.AttackSpeed, v); break;
+            case PotBonusKind.DamageResistance: PlantStatApplier.Apply(plant, StatType.DamageResistance, v); break;
             case PotBonusKind.SkillCooldown: PlantStatApplier.Apply(plant, StatType.SkillCooldown, v); break;
             case PotBonusKind.AttackRange: PlantStatApplier.Apply(plant, StatType.AttackRange, v); break;
-            // no stat for these: the plant's own fields, which nothing recomputes (effects add and take back the same way)
-            case PotBonusKind.DamageTaken: plant.damageTakenBonus -= v; break;
+            // no stat for it: the plant's own field, which nothing recomputes (effects add and take back the same way)
             case PotBonusKind.Exp: plant.expBoost += v; break;
         }
     }

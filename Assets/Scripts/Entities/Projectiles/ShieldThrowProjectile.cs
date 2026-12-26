@@ -26,7 +26,7 @@ public class ShieldThrowProjectile : Projectile
     // flying to an insect instead of along its line, and whether that is the one it comes down at
     private bool homing, landing;
 
-    public void Initialize(Vector3 landPosition, float damage, DamageType damageType, ElementalType elementalType, float speed, Plant source,
+    public void Initialize(Vector3 landPosition, float damage, ElementalType elementalType, float speed, Plant source,
         System.Action<Insect> onHit, System.Action<Vector3, Insect> onLanded, int bounces = 0, float bounceRange = 0f)
     {
         this.landPosition = landPosition;
@@ -38,7 +38,6 @@ public class ShieldThrowProjectile : Projectile
         projectileDamage = damage;
         projectileSpeed = speed;
         piercing = 0;
-        this.damageType = damageType;
         this.elementalType = elementalType;
         maxRange = Vector3.Distance(transform.position, landPosition);
         this.source = source;
@@ -99,7 +98,7 @@ public class ShieldThrowProjectile : Projectile
     // one insect struck: the throw's damage here, the Knight's stun through onHit
     private void Strike(Insect insect)
     {
-        insect.Damage(projectileDamage, damageType, elementalType, source, true, HitTags);
+        insect.Damage(projectileDamage, elementalType, source, true, HitTags);
         PlaySound(hit);
         struck.Add(insect);
         onHit?.Invoke(insect);
@@ -201,7 +200,7 @@ public class ShieldThrowProjectile : Projectile
 
         if (hitInsect != null && !alreadyStruck)
         {
-            hitInsect.Damage(projectileDamage, damageType, elementalType, source, true, HitTags);
+            hitInsect.Damage(projectileDamage, elementalType, source, true, HitTags);
             PlaySound(hit);
             onHit?.Invoke(hitInsect);
         }

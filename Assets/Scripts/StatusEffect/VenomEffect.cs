@@ -40,7 +40,7 @@ public class VenomEffect : StatusEffect
     }
 
     private void DealTick(Plant plant, float share) =>
-        plant.Damage(damagePerSecond * ticks.baseInterval * share, DamageType.Magic, ElementalType.Poison, source, source.DotCanCrit,
+        plant.Damage(damagePerSecond * ticks.baseInterval * share, ElementalType.Poison, source, source.DotCanCrit,
             TickTags);
 
     public override string GetName() => "<color=purple>Venom</color>";

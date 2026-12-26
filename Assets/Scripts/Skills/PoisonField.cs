@@ -128,7 +128,7 @@ public class PoisonField : MonoBehaviour
             {
                 if (affectedInsects[i] == null) continue;
 
-                affectedInsects[i].Damage(tickDamage, source.damageType, source.elementalType, source, false, damageTags);
+                affectedInsects[i].Damage(tickDamage, source.elementalType, source, false, damageTags);
                 // his Skill's max level: Neurotoxin every tick
                 if (applyNeurotoxin)
                     affectedInsects[i].ApplyEffect(new NeurotoxinEffect(affectedInsects[i], shroom.NeurotoxinDuration, shroom));

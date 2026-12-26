@@ -60,7 +60,7 @@ public class HelleboreProtectionEffect : ShieldEffect
         if (strongest != this) return;
 
         float dmg = reflectBase + (hellebore != null ? hellebore.magicPower * reflectMP : 0f);
-        damageSource.Damage(dmg, DamageType.Magic, ElementalType.Poison, hellebore, false, _reflectTags);
+        damageSource.Damage(dmg, ElementalType.Poison, hellebore, false, _reflectTags);
     }
 
     // intercepts negative effects and mirrors them back as venom

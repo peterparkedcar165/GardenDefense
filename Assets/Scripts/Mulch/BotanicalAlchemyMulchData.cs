@@ -4,7 +4,7 @@ using UnityEngine;
 // Botanical Alchemy (Tommy, 2026-11-23): elemental reactions this plant sets off make it Sun, when
 // they land and each time they take effect; primers alone never pay. MulchManager.ReactionEvent and
 // PayReaction do the paying, called where each reaction lands or works: Entity.ApplyEffect (landing),
-// the Burn, Poisoned and Frostbite ticks, Corrosion's armor drops, Sludge used up (DoTEffect.OnApply,
+// the Burn, Poisoned and Frostbite ticks, Corrosion's defense drops, Sludge used up (DoTEffect.OnApply,
 // SludgeEffect), Brittle's bonus hits and crits on a Fractured insect (Entity.Damage), every insect
 // Germinate's bloom hits, and both hits of Windshear on the insect it reacts on (WindPrimer)
 [CreateAssetMenu(fileName = "BotanicalAlchemyMulch", menuName = "Scriptable Objects/Mulch/Botanical Alchemy")]
@@ -38,7 +38,7 @@ public class BotanicalAlchemyMulchData : MulchData
         HashSet<ElementalType> elements = new HashSet<ElementalType>();
         if (loadout != null)
             foreach (PlantData plant in loadout)
-                if (plant != null && plant.elementalType != ElementalType.Neutral) elements.Add(plant.elementalType);
+                if (plant != null && plant.elementalType != ElementalType.Physical) elements.Add(plant.elementalType);
         return elements.Count >= 2;
     }
 

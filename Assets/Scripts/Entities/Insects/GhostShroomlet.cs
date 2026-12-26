@@ -62,7 +62,6 @@ public class GhostShroomlet : Minion
         baseAttackSpeed     = attackSpeed;
         baseAttackRange     = attackRange;
         baseMovementSpeed   = moveSpeed;        // without this it can't actually chase or return
-        attackDamageType    = DamageType.Physical;
         attackElementalType = ElementalType.Ice;
         lifetime            = Mathf.Infinity;   // persists; the fungus handles respawns
 
@@ -129,7 +128,7 @@ public class GhostShroomlet : Minion
         {
             if (insect == null || !insect.IsAlive || insect.team == Team.Friendly) continue;
             if (Vector3.Distance(transform.position, insect.transform.position) <= ExplosionRadius)
-                insect.Damage(dmg, DamageType.Physical, ElementalType.Ice, _fungus, false, new DamageTag[] { DamageTag.AoE });
+                insect.Damage(dmg, ElementalType.Ice, _fungus, false, new DamageTag[] { DamageTag.AoE });
         }
     }
 

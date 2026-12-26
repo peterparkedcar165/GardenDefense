@@ -21,7 +21,6 @@ MonoBehaviour:
   cultivar: 2
   role: 2
   elementalType: 0
-  damageType: 1
   sunCost: 95
   tauntValue: 3
   skillTree: {fileID: 11400000, guid: ac164a1bd5edeb2ef6f5a2dc8526a9bd, type: 2}
@@ -30,30 +29,28 @@ MonoBehaviour:
   baseMagicPower: 0
   baseAttackSpeed: 0.3
   baseAttackRange: 1.25
-  baseArmor: 0
-  baseMagicArmor: 0
+  baseDefense: 0
   baseElementalEffectChance: 0.1
   baseOnHitEffectiveness: 1
   baseHealingBonus: 0
   baseHealingReceived: 0
   startingShield: 0
   baseTenacity: 0
+  baseDamageResistance: 0
   baseFireResistance: 0
   baseWaterResistance: 0
   basePoisonResistance: 0
   baseIceResistance: 0
   baseGrassResistance: 0
   baseWindResistance: 0
+  basePhysicalResistance: 0
   baseGroundResistance: 0
   baseDotResistance: 0
   baseHeatResistance: 0
   baseColdResistance: 0
   basePhysicalDamage: 0
-  baseMagicDamage: 0
-  baseArmorPenFlat: 0
-  baseArmorPenPercent: 0
-  baseMagicPenFlat: 0
-  baseMagicPenPercent: 0
+  baseDefensePenFlat: 0
+  baseDefensePenPercent: 0
   baseLifesteal: 0
   baseBonusEffectChance: 0
   baseCriticalChance: 0.05

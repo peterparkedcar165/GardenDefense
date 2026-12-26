@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "HelleboreData", menuName = "Scriptable Objects/PlantData/Hellebore")]
 public class HelleboreData : PlantData
@@ -8,10 +9,10 @@ public class HelleboreData : PlantData
     public float path1MagicPowerPerLevel  = 5f;
     public float path1AttackRangePerLevel = 0.2f;
 
-    [Header("Passive - Self Armor")]
-    public int   selfArmorBase      = 14;
-    public int   selfArmorPerLevel  = 5;
-    public float selfArmorMP        = 0.14f;
+    [Header("Passive - Self Defense")]
+    [FormerlySerializedAs("selfArmorBase")] public int   selfDefenseBase      = 14;
+    [FormerlySerializedAs("selfArmorPerLevel")] public int   selfDefensePerLevel  = 5;
+    [FormerlySerializedAs("selfArmorMP")] public float selfDefenseMP        = 0.14f;
     public float passiveCDRPerHit   = 0.5f;
 
     [Header("Path 2 - Passive")]

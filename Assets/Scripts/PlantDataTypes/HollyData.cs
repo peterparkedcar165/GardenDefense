@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "HollyData", menuName = "Scriptable Objects/PlantData/Holly")]
 public class HollyData : PlantData
@@ -11,8 +12,8 @@ public class HollyData : PlantData
     public float shieldTickInterval = 0.5f;
     // how long Snow Ward lingers once a plant stops being refreshed by it (leaves the wind/blizzard)
     public float snowWardLingerDuration = 1f;
-    // Path2 max level bonus: Snow Ward also grants this much flat Magic Resistance
-    public float path2MaxMagicResistanceBonus = 0.15f;
+    // Path2 max level bonus: Snow Ward also grants this much Damage Resistance
+    public float path2MaxDamageResistance = 0.15f;
     // Magic Power scaling: flat bonus per point of Holly's own Magic Power, same convention as
     // AloeVera's heal scaling (direct coefficient, not a per-100 normalization)
     public float shieldRampMagicPowerScaling = 0.1f;
@@ -35,6 +36,6 @@ public class HollyData : PlantData
 
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 3f;
-    public int path1MagicArmorPerLevel = 4;
+    [FormerlySerializedAs("path1MagicArmorPerLevel")] public int path1DefensePerLevel = 4;
     public float path1AttackRangePerLevel = 0.2f;
 }

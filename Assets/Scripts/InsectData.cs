@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 // how the wind takes an insect (Tommy, 2026-12-04, for the dandelion's cyclone): light ones are carried off, medium ones
 // pulled in, heavy ones only slowed. flyers are carried whatever their weight, and elites count as heavy (Insect.Weight).
@@ -27,29 +28,27 @@ public class InsectData : ScriptableObject
     public float baseAttackRange;
     public float baseMovementSpeed;
     public float baseTargetingRange;
-    public int baseArmor;
-    public int baseMagicArmor;
+    [FormerlySerializedAs("baseArmor")] public int baseDefense;
 
     [Header("Offensive")]
-    public DamageType attackDamageType = DamageType.Physical;
-    public ElementalType attackElementalType = ElementalType.Neutral;
+    public ElementalType attackElementalType = ElementalType.Physical;
     public float baseLifesteal;
     public float basePhysicalDamage;
-    public float baseMagicDamage;
-    public int baseArmorPenFlat;
-    public float baseArmorPenPercent;
-    public int baseMagicPenFlat;
-    public float baseMagicPenPercent;
+    [FormerlySerializedAs("baseArmorPenFlat")] public int baseDefensePenFlat;
+    [FormerlySerializedAs("baseArmorPenPercent")] public float baseDefensePenPercent;
 
     [Header("Resistances")]
     public float startingShield;
     public float baseTenacity;
+    [Tooltip("a share less damage from every hit, whatever its element, true damage too: 0.1 = 10% less")]
+    public float baseDamageResistance;
     public float baseFireResistance;
     public float baseWaterResistance;
     public float basePoisonResistance;
     public float baseIceResistance;
     public float baseGrassResistance;
     public float baseWindResistance;
+    public float basePhysicalResistance;
     public float baseDotResistance;
     public float flatPhysicalDamageReduction;
 

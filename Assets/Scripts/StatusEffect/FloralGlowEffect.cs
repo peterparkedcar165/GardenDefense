@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // Floral Glow on the plant the Calendula's sent wisps guard (Tommy, 2026-12-01, GD - Calendula Rework Prompt): her light
-// and her wisps' Magic Armor (one share a guarding wisp, two at Floral Glow's max level, Tommy 2026-12-02), both kept in
+// and her wisps' Defense (one share a guarding wisp, two at Floral Glow's max level, Tommy 2026-12-02), both kept in
 // step with her live path 2 level, her backfire (Calendula listens for the hits), Attack Speed (her guard bonus), and the
 // fire on its attacks, as Floral Glow always had
 public class FloralGlowEffect : StatusEffect
@@ -11,7 +11,7 @@ public class FloralGlowEffect : StatusEffect
     // what this guard has given the plant so far, so a change of hers moves it by the difference and the end takes back
     // exactly that
     private float _lightGiven;
-    private float _magicArmorGiven;
+    private float _defenseGiven;
     private float _attackSpeedGiven;
 
     public FloralGlowEffect(Entity target, float duration, int level, Entity source, Calendula calendula)
@@ -47,7 +47,7 @@ public class FloralGlowEffect : StatusEffect
 
     public override void OnTick(float deltaTime) => KeepInStep(target as Plant);
 
-    // her light and her wisps' Magic Armor as they are now
+    // her light and her wisps' Defense as they are now
     private void KeepInStep(Plant plant)
     {
         if (plant == null || calendula == null) return;
@@ -57,11 +57,11 @@ public class FloralGlowEffect : StatusEffect
             plant.lightEmissionRangeAdder += light - _lightGiven;
             _lightGiven = light;
         }
-        float magicArmor = calendula.GuardWispMagicArmor;
-        if (!Mathf.Approximately(magicArmor, _magicArmorGiven))
+        float defense = calendula.GuardWispDefense;
+        if (!Mathf.Approximately(defense, _defenseGiven))
         {
-            plant.magicArmorAdder += magicArmor - _magicArmorGiven;
-            _magicArmorGiven = magicArmor;
+            plant.defenseAdder += defense - _defenseGiven;
+            _defenseGiven = defense;
         }
     }
 
@@ -70,9 +70,9 @@ public class FloralGlowEffect : StatusEffect
         Plant plant = target as Plant;
         if (plant == null) return;
         plant.lightEmissionRangeAdder -= _lightGiven;
-        plant.magicArmorAdder -= _magicArmorGiven;
+        plant.defenseAdder -= _defenseGiven;
         plant.attackSpeedMultiplier -= _attackSpeedGiven;
-        _lightGiven = _magicArmorGiven = _attackSpeedGiven = 0f;
+        _lightGiven = _defenseGiven = _attackSpeedGiven = 0f;
         plant.UpdateStats();
         if (calendula != null) calendula.OnGuardEnded(plant);
     }
@@ -91,7 +91,7 @@ public class FloralGlowEffect : StatusEffect
         // Igniting Glow is the only thing that lets this hit apply a Fire Primer like any other
         // Fire damage would - without it, NoPrimer suppresses that generic behavior entirely
         DamageTag[] tags = calendula.IgnitingGlowActive ? TagsWithPrimer : TagsNoPrimer;
-        insect.Damage(hitDamage, DamageType.Magic, ElementalType.Fire, calendula, false, tags, false, effectiveness);
+        insect.Damage(hitDamage, ElementalType.Fire, calendula, false, tags, false, effectiveness);
     }
 
     // made once and shared by every hit: nothing writes into them
@@ -112,7 +112,7 @@ public class FloralGlowEffect : StatusEffect
             desc += $"\n\nApplies a <color=orange><b>Fire</b></color> Primer.";
         if (calendula != null)
         {
-            desc += $"\n\nHer golden wisps give <color=green><b>+{calendula.GuardWispMagicArmor:F0}</b></color> bonus <color=#FF69B4><b>Magic Armor</b></color> and her light, and backfires at insects that hit with <color=#FFB6C1><b>Magic</b></color> damage.";
+            desc += $"\n\nHer golden wisps give <color=green><b>+{calendula.GuardWispDefense:F0}</b></color> bonus <color=#00CED1><b>Defense</b></color> and her light, and backfires at ranged insects that hit it.";
             desc += $"\n\nIncreases <color=green><b>Attack Speed</b></color> by <color=green><b>{_attackSpeedGiven * 100f:F0}%</b></color>.";
         }
         return desc;

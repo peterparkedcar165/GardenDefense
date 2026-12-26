@@ -12,6 +12,6 @@ public class ThornsMulchData : MulchData
     {
         MulchTier r = item.rarity;
         return $"Taking <b><color={PhysicalColor}>Physical</color> <color={MeleeColor}>Melee Damage</color></b> returns " +
-            $"{Green(damage.Get(r).ToString("0"))} <b><color={TrueColor}>True</color> <color={PlantData.ElementalColor(ElementalType.Neutral)}>Neutral Damage</color></b>.";
+            $"{Green(damage.Get(r).ToString("0"))} <b><color={TrueColor}>True</color> <color={PlantData.ElementalColor(ElementalType.Physical)}>Neutral Damage</color></b>.";
     }
 }

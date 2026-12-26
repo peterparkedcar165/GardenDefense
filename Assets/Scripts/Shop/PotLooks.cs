@@ -4,10 +4,10 @@ using UnityEngine;
 
 public enum PotKind { FlowerPot, WaterPot }
 
-// what a pot look gives the plant standing in it. AttackSpeed, SkillCooldown and AttackRange go through the stats plants
-// already have (PlantStatApplier); DamageTaken, Exp and HealPerSecond had no stat and use the plant's own fields
-// (damageTakenBonus, expBoost) or a heal from the pot (PotBonus)
-public enum PotBonusKind { None, AttackSpeed, DamageTaken, Exp, SkillCooldown, HealPerSecond, AttackRange }
+// what a pot look gives the plant standing in it. AttackSpeed, DamageResistance, SkillCooldown and AttackRange go through
+// the stats plants already have (PlantStatApplier); Exp and HealPerSecond have no stat and use the plant's own field
+// (expBoost) or a heal from the pot (PotBonus). stored by number: DamageResistance was DamageTaken until 2026-12-26
+public enum PotBonusKind { None, AttackSpeed, DamageResistance, Exp, SkillCooldown, HealPerSecond, AttackRange }
 
 [Serializable]
 public class PotLook
@@ -30,7 +30,7 @@ public class PotLook
         return stat switch
         {
             PotBonusKind.AttackSpeed => $"+{percent}% Attack Speed",
-            PotBonusKind.DamageTaken => $"Takes {percent}% Less Damage",
+            PotBonusKind.DamageResistance => $"+{percent}% Damage Resistance",
             PotBonusKind.Exp => $"+{percent}% EXP",
             PotBonusKind.SkillCooldown => $"Skill Cooldowns {percent}% Faster",
             PotBonusKind.HealPerSecond => $"Heals {percent}% Of Its Max Health Every Second",

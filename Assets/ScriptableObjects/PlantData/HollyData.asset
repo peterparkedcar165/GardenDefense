@@ -21,7 +21,6 @@ MonoBehaviour:
   voicePitchSemitones: 10
   role: 2
   elementalType: 4
-  damageType: 1
   sunCost: 105
   placementLimit: 0
   tauntValue: 6
@@ -34,30 +33,28 @@ MonoBehaviour:
   baseAttackSpeed: 1.5
   baseAttackRange: 2
   baseAttackChargeTime: 0
-  baseArmor: 16
-  baseMagicArmor: 32
+  baseDefense: 16
   baseOnHitEffectiveness: 1
   baseHealingBonus: 0
   baseHealingReceived: 0
   startingShield: 0
   baseTenacity: 0
+  baseDamageResistance: 0
   baseFireResistance: 0
   baseWaterResistance: 0
   basePoisonResistance: 0
   baseIceResistance: 0
   baseGrassResistance: 0
   baseWindResistance: 0
+  basePhysicalResistance: 0
   baseDotResistance: 0
   baseHeatResistance: 0
   baseColdResistance: 0
   heatImmune: 1
   baseRespiration: 0
   basePhysicalDamage: 0
-  baseMagicDamage: 0
-  baseArmorPenFlat: 0
-  baseArmorPenPercent: 0
-  baseMagicPenFlat: 0
-  baseMagicPenPercent: 0
+  baseDefensePenFlat: 0
+  baseDefensePenPercent: 0
   baseLifesteal: 0
   baseBonusEffectChance: 0
   baseCriticalChance: 0.05
@@ -108,7 +105,7 @@ MonoBehaviour:
   path2ShieldMaxPerLevel: 10
   shieldTickInterval: 0.5
   snowWardLingerDuration: 1
-  path2MaxMagicResistanceBonus: 0.15
+  path2MaxDamageResistance: 0.15
   shieldRampMagicPowerScaling: 0.1
   shieldMaxMagicPowerScaling: 0.5
   baseCoolingPerSecond: 0.9
@@ -123,5 +120,5 @@ MonoBehaviour:
   path3BlizzardLengthPerLevel: 2
   path3BlizzardWidthPerLevel: 0.15
   path1AttackDamagePerLevel: 1
-  path1MagicArmorPerLevel: 6
+  path1DefensePerLevel: 6
   path1AttackRangePerLevel: 0.1

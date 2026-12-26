@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 using TMPro;
 
 // every sprite, colour and size of the loadout screen's insect panel (InsectShowcase), from Tommy's
@@ -68,8 +69,7 @@ public class InsectShowcaseStyle : ScriptableObject
     [Header("Stat icons (Sprites/UI/icons, 16 by 16)")]
     public Sprite health;
     public Sprite movementSpeed;
-    public Sprite armor;
-    public Sprite magicArmor;
+    [FormerlySerializedAs("armor")] public Sprite defense;
     public Sprite attackDamage;
     public Sprite attackSpeed;
 
@@ -159,6 +159,7 @@ public class InsectShowcaseStyle : ScriptableObject
         ElementalType.Poison => poisonText,
         ElementalType.Ice => iceText,
         ElementalType.Wind => windText,
+        ElementalType.Physical => Color.white,
         _ => text
     };
 

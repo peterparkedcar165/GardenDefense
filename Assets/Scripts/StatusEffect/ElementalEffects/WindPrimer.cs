@@ -103,7 +103,7 @@ public class WindPrimer : ElementalDebuff
     {
         if (target == null || !target.IsAlive) return;
         MulchManager.PayReaction(source, target.transform.position, ref payouts);
-        target.Damage(damage, DamageType.Magic, element, source, source?.ElementalReactionCanCrit ?? false, WindshearTags);
+        target.Damage(damage, element, source, source?.ElementalReactionCanCrit ?? false, WindshearTags);
     }
 
 }

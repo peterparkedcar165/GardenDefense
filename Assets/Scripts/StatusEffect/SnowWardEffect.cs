@@ -23,11 +23,10 @@ public class SnowWardEffect : ShieldEffect
     public float shieldMax;
     public float coolingPerSecond;
     public float tickInterval;
-    // Holly's Path2 max level bonus (flat Magic Resistance, e.g. 0.15 = 15%) - applied/removed via
-    // OnApply/OnExpire through the dedicated magicResistanceAdder knob (Magic Resistance is
-    // otherwise purely derived from Magic Armor, so it has no multiplier/other adder of its own),
-    // and adjusted live through RefreshPresence if it changes (e.g. Path2 gets maxed mid-hold)
-    public float magicResistanceBonus;
+    // Holly's Path2 max level bonus: Damage Resistance, e.g. 0.1 = 10% less damage from every hit (Tommy, 2026-12-26; it was
+    // Magic Resistance) - applied/removed via OnApply/OnExpire through damageResistanceAdder, and adjusted live through
+    // RefreshPresence if it changes (e.g. Path2 gets maxed mid-hold)
+    public float damageResistanceBonus;
 
     // the stat used to decide which holly's ward owns a plant when two overlap - the cap/potential
     // of the shield, not its current ramped amount
@@ -36,26 +35,26 @@ public class SnowWardEffect : ShieldEffect
     private float _tickTimer;
 
     public SnowWardEffect(Entity target, float duration, int level, Entity source,
-        float rampPerSecond, float shieldMax, float coolingPerSecond, float tickInterval, float magicResistanceBonus)
+        float rampPerSecond, float shieldMax, float coolingPerSecond, float tickInterval, float damageResistanceBonus)
         : base(target, duration, level, source, 0f)
     {
         this.rampPerSecond = rampPerSecond;
         this.shieldMax = shieldMax;
         this.coolingPerSecond = coolingPerSecond;
         this.tickInterval = Mathf.Max(0.05f, tickInterval);
-        this.magicResistanceBonus = magicResistanceBonus;
+        this.damageResistanceBonus = damageResistanceBonus;
         elementalType = ElementalType.Ice;
     }
 
     public override void OnApply()
     {
         base.OnApply();
-        target.magicResistanceAdder += magicResistanceBonus;
+        target.damageResistanceAdder += damageResistanceBonus;
     }
 
     public override void OnExpire()
     {
-        target.magicResistanceAdder -= magicResistanceBonus;
+        target.damageResistanceAdder -= damageResistanceBonus;
         base.OnExpire();
     }
 
@@ -63,17 +62,17 @@ public class SnowWardEffect : ShieldEffect
     // going through ApplyEffect again - keeps this exact instance alive (resetting its duration)
     // and updates its strength to whichever call is currently driving it, without ever resetting
     // the ramped amount back down
-    public void RefreshPresence(float newDuration, float newRampPerSecond, float newShieldMax, float newCoolingPerSecond, float newTickInterval, float newMagicResistanceBonus)
+    public void RefreshPresence(float newDuration, float newRampPerSecond, float newShieldMax, float newCoolingPerSecond, float newTickInterval, float newDamageResistanceBonus)
     {
         duration = newDuration;
         rampPerSecond = newRampPerSecond;
         shieldMax = newShieldMax;
         coolingPerSecond = newCoolingPerSecond;
         tickInterval = Mathf.Max(0.05f, newTickInterval);
-        if (newMagicResistanceBonus != magicResistanceBonus)
+        if (newDamageResistanceBonus != damageResistanceBonus)
         {
-            target.magicResistanceAdder += newMagicResistanceBonus - magicResistanceBonus;
-            magicResistanceBonus = newMagicResistanceBonus;
+            target.damageResistanceAdder += newDamageResistanceBonus - damageResistanceBonus;
+            damageResistanceBonus = newDamageResistanceBonus;
         }
     }
 
@@ -95,7 +94,7 @@ public class SnowWardEffect : ShieldEffect
 
     protected override string GetShieldDetails() =>
         $"Shielded, cooled by <color=#00FFFF><b>{coolingPerSecond:F1}</b></color>/s, and immune to <color=#E8D9A8><b>Sandstorm</b></color>." +
-        (magicResistanceBonus > 0f ? $" Grants <color=#FF69B4><b>+{magicResistanceBonus * 100f:F0}% Magic Resistance</b></color>." : "");
+        (damageResistanceBonus > 0f ? $" Grants <color=#00CED1><b>+{damageResistanceBonus * 100f:F0}% Damage Resistance</b></color>." : "");
 
     public override string GetName() => "<color=#00FFFF><b>Snow Ward</b></color>";
 }

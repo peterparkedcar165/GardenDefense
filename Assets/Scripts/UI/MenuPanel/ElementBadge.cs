@@ -25,7 +25,7 @@ public static class ElementBadge
 
     private static Image Set(Image icon, ElementalType element)
     {
-        Sprite sprite = element == ElementalType.Neutral ? null : InsectShowcaseStyle.Instance.ElementIcon(element);
+        Sprite sprite = element == ElementalType.Physical ? null : InsectShowcaseStyle.Instance.ElementIcon(element);
         icon.sprite = sprite;
         icon.enabled = sprite != null;
         icon.transform.SetAsLastSibling();

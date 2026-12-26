@@ -23,7 +23,6 @@ public class AloeVeraProjectile : MonoBehaviour
     private float tempReduction;
     private float missingHealthShare;
     private float damage;
-    private DamageType damageType;
     private ElementalType elementalType;
     private AloeVera source;
     // what it was lobbed at, for the puddle
@@ -43,7 +42,7 @@ public class AloeVeraProjectile : MonoBehaviour
     // lobbed from where it is now to landing, coming down flightTime seconds later
     public void Initialize(Entity target, Vector3 landing, float flightTime,
                            float damage, float aoERadius, float healAmount, float tempReduction,
-                           DamageType damageType, ElementalType elementalType, AloeVera source, float missingHealthShare,
+                           ElementalType elementalType, AloeVera source, float missingHealthShare,
                            float endHeight = 0f)
     {
         this.target = target;
@@ -55,7 +54,6 @@ public class AloeVeraProjectile : MonoBehaviour
         this.healAmount = healAmount;
         this.tempReduction = tempReduction;
         this.missingHealthShare = missingHealthShare;
-        this.damageType = damageType;
         this.elementalType = elementalType;
         this.source = source;
         // a short lob goes lower than a long one (proposal: 0.6 of the distance, at least 0.8, at most arcPeakHeight)
@@ -135,8 +133,8 @@ public class AloeVeraProjectile : MonoBehaviour
             if (insect == null || !insect.IsAlive || insect.isBurrowed) continue;
             if (Vector3.Distance(transform.position, insect.transform.position) <= aoERadius)
             {
-                if (sourceAlive) insect.Damage(damage, damageType, elementalType, source, true, BurstTags);
-                else insect.Damage(damage, damageType, elementalType, BurstTags);
+                if (sourceAlive) insect.Damage(damage, elementalType, source, true, BurstTags);
+                else insect.Damage(damage, elementalType, BurstTags);
             }
         }
 

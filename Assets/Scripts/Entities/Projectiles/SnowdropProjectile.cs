@@ -6,7 +6,7 @@ public class SnowdropProjectile : Projectile
 
     protected override void OnHit(Insect insect)
     {
-        insect.Damage(projectileDamage, damageType, elementalType, source, true, attackTags);
+        insect.Damage(projectileDamage, elementalType, source, true, attackTags);
 
         if (!insect.IsAlive) return;
         (source as Snowdrop)?.OnIceAttackHit(insect);

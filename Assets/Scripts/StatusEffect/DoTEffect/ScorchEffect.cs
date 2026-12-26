@@ -148,9 +148,9 @@ public class ScorchEffect : DoTEffect
     {
         float tick = (damagePerSecond + target.maxHealth * healthPercentPerSecond) * ticks.baseInterval * share;
         if (source != null)
-            target.Damage(tick, DamageType.Magic, ElementalType.Fire, source, source.DotCanCrit || source.ElementalReactionCanCrit, tickTags);
+            target.Damage(tick, ElementalType.Fire, source, source.DotCanCrit || source.ElementalReactionCanCrit, tickTags);
         else
-            target.Damage(tick, DamageType.Magic, ElementalType.Fire, tickTags);
+            target.Damage(tick, ElementalType.Fire, tickTags);
 
         // hidden: while the level's ambient temperature is Hot or Cold, Scorch also nudges
         // the plant's own temperature up by 1 per tick - not mentioned in any tooltip

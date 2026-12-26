@@ -104,12 +104,12 @@ public class OldCarrotFurrow : MonoBehaviour
 
             _hit.Add(insect);
 
-            insect.Damage(damage * segmentScale, source.damageType, source.elementalType, source, true, furrowTags);
+            insect.Damage(damage * segmentScale, source.elementalType, source, true, furrowTags);
             if (!insect.IsAlive) continue;
 
             if (source.IsPath3Maxed)
             {
-                insect.Damage(insect.maxHealth * MaxHealthDamagePercent * segmentScale, source.damageType, source.elementalType, source, true, furrowTags);
+                insect.Damage(insect.maxHealth * MaxHealthDamagePercent * segmentScale, source.elementalType, source, true, furrowTags);
                 if (!insect.IsAlive) continue;
             }
 

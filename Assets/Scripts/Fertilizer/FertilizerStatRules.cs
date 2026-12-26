@@ -24,14 +24,9 @@ public static class FertilizerStatRules
         StatType.SkillDamage,
     };
 
-    // Physical-dealing plant present -> armor pen/shred; Magic-dealing plant present -> magic
-    // pen/shred. keyed by PlantData.damageType, not element - a plant's damage type (Physical/
-    // Magic/True) is orthogonal to its elemental type
-    private static readonly Dictionary<DamageType, StatType[]> DamageTypeStats = new Dictionary<DamageType, StatType[]>
-    {
-        { DamageType.Physical, new[] { StatType.ArmorPenetration, StatType.ArmorShred } },
-        { DamageType.Magic,    new[] { StatType.MagicPenetration, StatType.MagicArmorShred } },
-    };
+    // a plant that deals damage present -> these two, for the plants that deal damage. every hit but a true one meets the
+    // insect's Defense (they were split between physical and magic plants until 2026-12-26)
+    private static readonly StatType[] DamageDealerStats = { StatType.DefensePenetration, StatType.DefenseShred };
 
     // elementalAffinity itself is unlocked separately (2+ distinct elements present), not tied
     // to any single element, so it's not in this per-element map
@@ -60,8 +55,8 @@ public static class FertilizerStatRules
 
     private static readonly StatType[] DotStats = { StatType.DoTDamage, StatType.DoTDuration };
 
-    // FallDamage/Armor/MagicArmor aren't unlocked by the player's own loadout alone - they react
-    // to what's actually spawning in the current level (flying insects, aggressive insects, magic
+    // FallDamage/Defense aren't unlocked by the player's own loadout alone - they react
+    // to what's actually spawning in the current level (flying insects, aggressive or ranged
     // insects), read from ProceduralLevel.CurrentConfig since FertilizerStatRules is static and
     // has no scene reference of its own. plantName set matches BogIris/Carrot/Anemone, whose kits
     // make FallDamage useful even with no flying insects around
@@ -114,10 +109,12 @@ public static class FertilizerStatRules
         return false;
     }
 
-    private static bool HasMagicInsectInLevel()
+    // the ranged insects reach plants wherever they stand (they were the ones that dealt magic damage, and unlocked Magic
+    // Armor here)
+    private static bool HasRangedInsectInLevel()
     {
         foreach (InsectData data in GetLevelInsectPool())
-            if (data.attackDamageType == DamageType.Magic)
+            if (data.insectPrefab != null && data.insectPrefab.GetComponent<IShooterInsect>() != null)
                 return true;
         return false;
     }
@@ -130,7 +127,7 @@ public static class FertilizerStatRules
     // it's inherently a whole-loadout payoff (2+ distinct elements present), not something a
     // single plant can meaningfully "have" on its own.
     //
-    // elemental/damage-type conditional stats are deliberately NOT excluded here: a plant
+    // elemental and damage dealer stats are deliberately NOT excluded here: a plant
     // can legitimately want one of those from a category it doesn't itself belong to (e.g.
     // Calendula picking up BuffGivenDuration) - that's exactly what
     // the per-plant list is for, so the picker leaves them selectable
@@ -162,7 +159,7 @@ public static class FertilizerStatRules
     {
         public bool appliesToAll;
         public ElementalType? requiredElement;
-        public DamageType? requiredDamageType;
+        public bool requiresDamage; // any plant that deals damage (not PlantData.harmless)
         public HashSet<string> requiredPlantNames; // by PlantData.plantName, for per-plant opt-ins
         // AttackRange's scope: unlocked generically by any non-melee plant being present, but
         // still shouldn't ever land on a melee plant even then (see Entity.IsMeleeAttacker) -
@@ -176,7 +173,7 @@ public static class FertilizerStatRules
             if (excludeMelee && plant.IsMeleeAttacker) return false;
             if (appliesToAll) return true;
             if (requiredElement.HasValue && plant.elementalType == requiredElement.Value) return true;
-            if (requiredDamageType.HasValue && plant.damageType == requiredDamageType.Value) return true;
+            if (requiresDamage && plant.data != null && !plant.data.harmless) return true;
             if (requiredPlantNames != null && plant.data != null && requiredPlantNames.Contains(plant.data.plantName)) return true;
             return false;
         }
@@ -188,7 +185,7 @@ public static class FertilizerStatRules
             if (appliesToAll) return true;
             if (data == null) return false;
             if (requiredElement.HasValue && data.elementalType == requiredElement.Value) return true;
-            if (requiredDamageType.HasValue && data.damageType == requiredDamageType.Value) return true;
+            if (requiresDamage && !data.harmless) return true;
             if (requiredPlantNames != null && requiredPlantNames.Contains(data.plantName)) return true;
             return false;
         }
@@ -213,9 +210,9 @@ public static class FertilizerStatRules
             if (ElementalDamageStat.TryGetValue(plant.elementalType, out StatType elementalStat))
                 MergeInto(result, elementalStat, new StatScope { requiredElement = plant.elementalType });
 
-            if (DamageTypeStats.TryGetValue(plant.damageType, out StatType[] damageTypeStats))
-                foreach (StatType stat in damageTypeStats)
-                    MergeInto(result, stat, new StatScope { requiredDamageType = plant.damageType });
+            if (!plant.harmless)
+                foreach (StatType stat in DamageDealerStats)
+                    MergeInto(result, stat, new StatScope { requiresDamage = true });
 
             if (plant.fertilizerPossibleStats != null)
                 foreach (StatType stat in plant.fertilizerPossibleStats)
@@ -230,8 +227,7 @@ public static class FertilizerStatRules
             foreach (StatType stat in DotStats) MergeInto(result, stat, StatScope.All);
 
         if (hasFallDamagePlant || HasFlyingInsectInLevel()) MergeInto(result, StatType.FallDamage, StatScope.All);
-        if (HasHighAggressivityInsectInLevel()) MergeInto(result, StatType.Armor, StatScope.All);
-        if (HasMagicInsectInLevel()) MergeInto(result, StatType.MagicArmor, StatScope.All);
+        if (HasHighAggressivityInsectInLevel() || HasRangedInsectInLevel()) MergeInto(result, StatType.Defense, StatScope.All);
         if (hasRangedPlant) MergeInto(result, StatType.AttackRange, new StatScope { appliesToAll = true, excludeMelee = true });
 
         return result;
@@ -239,7 +235,7 @@ public static class FertilizerStatRules
 
     // combines a newly-found unlock reason into whatever's already recorded for this stat,
     // rather than overwriting it - a stat can be unlocked by more than one reason at once (e.g.
-    // Armor via a high aggressivity insect AND via a plant's own fertilizerPossibleStats
+    // Defense via a high aggressivity insect AND via a plant's own fertilizerPossibleStats
     // opt-in), and both conditions need to keep matching afterward
     private static void MergeInto(Dictionary<StatType, StatScope> result, StatType stat, StatScope addition)
     {
@@ -263,7 +259,7 @@ public static class FertilizerStatRules
 
         existing.excludeMelee = excludeMelee;
         if (existing.requiredElement == null) existing.requiredElement = addition.requiredElement;
-        if (existing.requiredDamageType == null) existing.requiredDamageType = addition.requiredDamageType;
+        existing.requiresDamage |= addition.requiresDamage;
         if (addition.requiredPlantNames != null)
         {
             if (existing.requiredPlantNames == null) existing.requiredPlantNames = new HashSet<string>();
@@ -314,9 +310,8 @@ public static class FertilizerStatRules
             case StatType.IlluminationRangeMultiplier:  return (0.08f, 0.12f);
             case StatType.CounterDamage:                return (0.03f, 0.04f);
             case StatType.PhysicalDamage:               return (0.03f, 0.04f);
-            case StatType.MagicDamage:                  return (0.03f, 0.04f);
             case StatType.PhysicalResistance:           return (0.02f, 0.03f);
-            case StatType.MagicResistance:              return (0.02f, 0.03f);
+            case StatType.DamageResistance:             return (0.02f, 0.03f);
             case StatType.MagicPower:                   return (12f,  16f);
             case StatType.DebuffGivenDuration:          return (0.03f, 0.05f);
             case StatType.BuffGivenDuration:            return (0.03f, 0.05f);
@@ -324,12 +319,9 @@ public static class FertilizerStatRules
             case StatType.DebuffReceivedDuration:       return (0.03f, 0.05f);
             case StatType.MinionDamage:                 return (0.03f, 0.04f);
             case StatType.FallDamage:                   return (0.03f, 0.04f);
-            case StatType.Armor:                        return (6f,  8f);
-            case StatType.MagicArmor:                   return (6f,  8f);
-            case StatType.ArmorPenetration:             return (4f,  7f);
-            case StatType.MagicPenetration:             return (4f,  7f);
-            case StatType.ArmorShred:                   return (0.02f, 0.03f);
-            case StatType.MagicArmorShred:              return (0.02f, 0.03f);
+            case StatType.Defense:                      return (6f,  8f);
+            case StatType.DefensePenetration:           return (4f,  7f);
+            case StatType.DefenseShred:                 return (0.02f, 0.03f);
             case StatType.SunGenerationCooldownMultiplier: return (-0.05f, -0.03f);
             case StatType.HeatResistance:                return (0.02f, 0.03f);
             case StatType.ColdResistance:                return (0.02f, 0.03f);
@@ -338,16 +330,14 @@ public static class FertilizerStatRules
         }
     }
 
-    // flat whole number stats (not percentages): a rolled 6.83 armor would look wrong
+    // flat whole number stats (not percentages): a rolled 6.83 defense would look wrong
     public static bool IsIntegerStat(StatType statType)
     {
         switch (statType)
         {
             case StatType.MagicPower:
-            case StatType.Armor:
-            case StatType.MagicArmor:
-            case StatType.ArmorPenetration:
-            case StatType.MagicPenetration:
+            case StatType.Defense:
+            case StatType.DefensePenetration:
                 return true;
             default:
                 return false;

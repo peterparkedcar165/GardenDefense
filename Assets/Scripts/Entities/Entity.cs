@@ -1,14 +1,7 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 using System.Collections;
 using System.Collections.Generic;
-
-public enum DamageType
-{
-    Physical,
-    Magic,
-    True,
-    Environmental
-}
 
 public enum DamageTag
 {
@@ -47,11 +40,10 @@ public enum DamageTag
     // a beam's hit (the Snowdrop's Ice Beam): with Attack and SingleTarget it counts like a single target projectile's
     // for Floral Glow and Ablaze (Tommy, 2026-12-06: the Ice Beam is an attack)
     Beam,
-    // true damage (Tommy, 2026-12-26: a mark on the hit, not a type of its own): no armor or armor penetration works on it,
-    // the element's resistance still does
+    // true damage (Tommy, 2026-12-26: a mark on the hit, not a type of its own): Defense and Defense Penetration don't work
+    // on it, Damage Resistance and the element's resistance still do
     True
     // IgnoresPhysicalResistance,
-    // IgnoresMagicResistance,
     // IgnoresIceResistance,
     // IgnoresGrassResistance,
     // IgnoresFireResistance,
@@ -59,9 +51,12 @@ public enum DamageTag
     // IgnoresWindResistance
 }
 
+// every hit has one (Tommy, 2026-12-26: there is no physical or magic damage type any more). Physical is the seventh, Neutral
+// until then, in the same place: assets store these by number. it puts no primer on and sets no reaction off, and among
+// plants' damage only special sources like Thorns deal it, never a plant's own kit
 public enum ElementalType
 {
-    Fire, Water, Grass, Poison, Ice, Wind, Neutral
+    Fire, Water, Grass, Poison, Ice, Wind, Physical
 }
 
 public struct EntityEventData
@@ -71,7 +66,6 @@ public struct EntityEventData
     public Vector3 position;
     public float damage;
     public float amount;
-    public DamageType damageType;
     public ElementalType elementalType;
     public DamageTag[] tags;
     // overrides source.onHitEffectiveness for this specific event (e.g. a weaker proc from splash/AoE damage)
@@ -95,11 +89,14 @@ public abstract class Entity : MonoBehaviour
 
     [Header("Base Stats")]
     public float baseMaxHealth, baseAttackDamage, baseMagicPower, baseAttackSpeed, baseAttackRange, baseHealingBonus, baseHealingReceived;
-    public int baseArmor, baseMagicArmor;
-    public int baseArmorPenFlat, baseMagicPenFlat;
-    public float baseArmorPenPercent, baseMagicPenPercent;
-    public float baseFireResistance, baseWaterResistance, baseGrassResistance, baseWindResistance, basePoisonResistance, baseIceResistance;
-    public float basePhysicalDamage, baseMagicDamage, baseFallDamage;
+    // Defense takes a share off every hit but a true one (Tommy, 2026-12-26: Armor until then, Magic Armor is gone)
+    [FormerlySerializedAs("baseArmor")] public int baseDefense;
+    [FormerlySerializedAs("baseArmorPenFlat")] public int baseDefensePenFlat;
+    [FormerlySerializedAs("baseArmorPenPercent")] public float baseDefensePenPercent;
+    // a share less damage from every hit, whatever its element, true ones too (Tommy, 2026-12-26)
+    public float baseDamageResistance;
+    public float baseFireResistance, baseWaterResistance, baseGrassResistance, baseWindResistance, basePoisonResistance, baseIceResistance, basePhysicalResistance;
+    public float basePhysicalDamage, baseFallDamage;
     // disabled: had zero effect on proc frequency since the Primer swap (Primers proc
     // deterministically on cooldown, not this roll) and no writer/reader anywhere touches it now
     // public float baseElementalEffectChance;
@@ -117,14 +114,13 @@ public abstract class Entity : MonoBehaviour
     // PlantStatApplier.ApplyGrowth); mulches, fertilizers, pots and buffs still add on top as before. an insect leaves them at 0
     [System.NonSerialized] public float growthMaxHealthPercent, growthAttackDamagePercent, growthAttackSpeedPercent, growthAttackRangePercent;
     [System.NonSerialized] public float growthAttackDamageFlat, growthAttackSpeedFlat, growthAttackRangeFlat, growthMagicPowerFlat;
-    [System.NonSerialized] public float growthArmorFlat, growthMagicArmorFlat, growthCriticalChanceFlat, growthCriticalDamageFlat;
+    [System.NonSerialized] public float growthDefenseFlat, growthCriticalChanceFlat, growthCriticalDamageFlat;
     public float GrownMaxHealth => baseMaxHealth * (1f + growthMaxHealthPercent);
     public float GrownAttackDamage => baseAttackDamage * (1f + growthAttackDamagePercent) + growthAttackDamageFlat;
     public float GrownAttackSpeed => baseAttackSpeed * (1f + growthAttackSpeedPercent) + growthAttackSpeedFlat;
     public float GrownAttackRange => baseAttackRange * (1f + growthAttackRangePercent) + growthAttackRangeFlat;
     public float GrownMagicPower => baseMagicPower + growthMagicPowerFlat;
-    public float GrownArmor => baseArmor + growthArmorFlat;
-    public float GrownMagicArmor => baseMagicArmor + growthMagicArmorFlat;
+    public float GrownDefense => baseDefense + growthDefenseFlat;
     public float GrownCriticalChance => baseCriticalChance + growthCriticalChanceFlat;
     public float GrownCriticalDamage => baseCriticalDamage + growthCriticalDamageFlat;
     // hidden from the stat panel on purpose (see StatsPanelTooltip, which lists stats by hand) -
@@ -229,19 +225,14 @@ public abstract class Entity : MonoBehaviour
     [Header("Stats")]
     public float maxHealth, health, attackDamage, magicPower, attackSpeed, attackCooldown, attackCooldownTimer, attackRange, healingBonus, healingReceived;
     public float MissingHealth => maxHealth - health;
-    public float physicalResistance, magicResistance;
-    // magicResistance has no base/multiplier of its own (it's purely derived from magicArmor
-    // below) - this is the one knob a status effect can use to grant flat bonus Magic Resistance
-    // without touching Magic Armor itself
-    public float magicResistanceAdder;
-    // armor value that yields exactly 50% damage reduction (resistance = armor / (ArmorCoefficient + armor))
-    // shared by both physical and magic mitigation, was 100
-    protected const float ArmorCoefficient = 150f;
+    // the Defense that takes half of a hit off: the share it takes is defense / (150 + defense). was 100
+    private const float DefenseCoefficient = 150f;
 
-    public int armor, magicArmor;
-    public float armorPenFlat, magicPenFlat, armorPenPercent, magicPenPercent;
-    public float fireResistance, waterResistance, grassResistance, windResistance, poisonResistance, iceResistance;
-    public float physicalDamage, magicDamage, fallDamage;
+    public int defense;
+    public float defensePenFlat, defensePenPercent;
+    public float damageResistance;
+    public float fireResistance, waterResistance, grassResistance, windResistance, poisonResistance, iceResistance, physicalResistance;
+    public float physicalDamage, fallDamage;
     // public float elementalEffectChance; (disabled, see baseElementalEffectChance)
     // public float bonusEffectChance; (disabled, see baseBonusEffectChance)
     public float fireDamage, waterDamage, grassDamage, windDamage, poisonDamage, iceDamage;
@@ -258,7 +249,8 @@ public abstract class Entity : MonoBehaviour
     public float tenacity;
     public float debuffGivenDuration, buffGivenDuration, buffReceivedDuration, debuffReceivedDuration;
     // extra damage this entity takes from every source, e.g. 0.08 = +8%. never recomputed by
-    // UpdateStats, effects add it in OnApply and take the same amount back in OnExpire (Bubble Prison)
+    // UpdateStats, effects add it in OnApply and take the same amount back in OnExpire (Bubble Prison).
+    // debuffs only: what makes it take less is damageResistance (Tommy, 2026-12-26)
     public float damageTakenBonus;
 
     // the increased damage taken from being trapped in water (bubble prison). if more than one
@@ -318,10 +310,12 @@ public abstract class Entity : MonoBehaviour
 
     [Header("Stat Adders")]
     public float maxHealthAdder, attackDamageAdder, magicPowerAdder, attackSpeedAdder, attackRangeAdder, healingBonusAdder, healingReceivedAdder;
-    public float armorAdder, magicArmorAdder;
-    public float armorPenFlatAdder, magicPenFlatAdder, armorPenPercentAdder, magicPenPercentAdder;
-    public float fireResistanceAdder, waterResistanceAdder, grassResistanceAdder, windResistanceAdder, poisonResistanceAdder, iceResistanceAdder;
-    public float physicalDamageAdder, magicDamageAdder, fallDamageAdder;
+    public float defenseAdder;
+    public float defensePenFlatAdder, defensePenPercentAdder;
+    // every source of Damage Resistance adds its share here, so they add up
+    public float damageResistanceAdder;
+    public float fireResistanceAdder, waterResistanceAdder, grassResistanceAdder, windResistanceAdder, poisonResistanceAdder, iceResistanceAdder, physicalResistanceAdder;
+    public float physicalDamageAdder, fallDamageAdder;
     // public float elementalEffectChanceAdder; (disabled, see baseElementalEffectChance)
     // public float bonusEffectChanceAdder; (disabled, see baseBonusEffectChance)
     public float fireDamageAdder, waterDamageAdder, grassDamageAdder, windDamageAdder, poisonDamageAdder, iceDamageAdder;
@@ -351,10 +345,10 @@ public abstract class Entity : MonoBehaviour
 
     [Header("Stat Multipliers")]
     public float maxHealthMultiplier, attackDamageMultiplier, magicPowerMultiplier, attackSpeedMultiplier, attackRangeMultiplier, healingBonusMultiplier, healingReceivedMultiplier;
-    public float armorMultiplier, magicArmorMultiplier;
-    public float armorPenFlatMultiplier, magicPenFlatMultiplier, armorPenPercentMultiplier, magicPenPercentMultiplier;
-    public float fireResistanceMultiplier, waterResistanceMultiplier, grassResistanceMultiplier, windResistanceMultiplier, poisonResistanceMultiplier, iceResistanceMultiplier;
-    public float physicalDamageMultiplier, magicDamageMultiplier;
+    public float defenseMultiplier;
+    public float defensePenFlatMultiplier, defensePenPercentMultiplier;
+    public float fireResistanceMultiplier, waterResistanceMultiplier, grassResistanceMultiplier, windResistanceMultiplier, poisonResistanceMultiplier, iceResistanceMultiplier, physicalResistanceMultiplier;
+    public float physicalDamageMultiplier;
     // public float elementalEffectChanceMultiplier; (disabled, see baseElementalEffectChance)
     // public float bonusEffectChanceMultiplier; (disabled, see baseBonusEffectChance)
     public float fireDamageMultiplier, waterDamageMultiplier, grassDamageMultiplier, windDamageMultiplier, poisonDamageMultiplier, iceDamageMultiplier;
@@ -375,8 +369,8 @@ public abstract class Entity : MonoBehaviour
     public float maxHealthTotalMultiplier = 1f, attackDamageTotalMultiplier = 1f, magicPowerTotalMultiplier = 1f;
     public float attackSpeedTotalMultiplier = 1f, attackRangeTotalMultiplier = 1f;
     public float criticalChanceTotalMultiplier = 1f, criticalDamageTotalMultiplier = 1f;
-    public float armorTotalMultiplier = 1f, magicArmorTotalMultiplier = 1f;
-    public float armorPenFlatTotalMultiplier = 1f, magicPenFlatTotalMultiplier = 1f;
+    public float defenseTotalMultiplier = 1f;
+    public float defensePenFlatTotalMultiplier = 1f;
 
     [Header("Internal Cooldowns")]
     // how long each per-element Primer timer takes to clear before that element can primer the
@@ -441,8 +435,9 @@ public abstract class Entity : MonoBehaviour
         windResistance = baseWindResistance + windResistanceAdder + (baseWindResistance * windResistanceMultiplier);
         poisonResistance = basePoisonResistance + poisonResistanceAdder + (basePoisonResistance * poisonResistanceMultiplier);
         iceResistance = baseIceResistance + iceResistanceAdder + (baseIceResistance * iceResistanceMultiplier);
+        physicalResistance = basePhysicalResistance + physicalResistanceAdder + (basePhysicalResistance * physicalResistanceMultiplier);
+        damageResistance = baseDamageResistance + damageResistanceAdder;
         physicalDamage = basePhysicalDamage + physicalDamageAdder + (basePhysicalDamage * physicalDamageMultiplier);
-        magicDamage = baseMagicDamage + magicDamageAdder + (baseMagicDamage * magicDamageMultiplier);
         fallDamage = baseFallDamage + fallDamageAdder;
         fireDamage = baseFireDamage + fireDamageAdder + (baseFireDamage * fireDamageMultiplier);
         waterDamage = baseWaterDamage + waterDamageAdder + (baseWaterDamage * waterDamageMultiplier);
@@ -489,15 +484,10 @@ public abstract class Entity : MonoBehaviour
         evasion  = baseEvasion  + evasionAdder  + (baseEvasion  * evasionMultiplier);
         accuracy = baseAccuracy + accuracyAdder + (baseAccuracy * accuracyMultiplier);
         visibility = Mathf.Max(0f, baseVisibility + visibilityAdder + (baseVisibility * visibilityMultiplier));
-        float arm = GrownArmor, marm = GrownMagicArmor;
-        armor      = (int)(((arm  + armorAdder)      + (arm  * armorMultiplier))      * armorTotalMultiplier);
-        magicArmor = (int)(((marm + magicArmorAdder) + (marm * magicArmorMultiplier)) * magicArmorTotalMultiplier);
-        physicalResistance = armor      / (ArmorCoefficient + armor);
-        magicResistance    = magicArmor / (ArmorCoefficient + magicArmor) + magicResistanceAdder;
-        armorPenFlat = (baseArmorPenFlat + armorPenFlatAdder + baseArmorPenFlat * armorPenFlatMultiplier) * armorPenFlatTotalMultiplier;
-        magicPenFlat = (baseMagicPenFlat + magicPenFlatAdder + baseMagicPenFlat * magicPenFlatMultiplier) * magicPenFlatTotalMultiplier;
-        armorPenPercent = baseArmorPenPercent  + armorPenPercentAdder  + (baseArmorPenPercent * armorPenPercentMultiplier);
-        magicPenPercent = baseMagicPenPercent  + magicPenPercentAdder  + (baseMagicPenPercent * magicPenPercentMultiplier);
+        float def = GrownDefense;
+        defense = (int)((def + defenseAdder + (def * defenseMultiplier)) * defenseTotalMultiplier);
+        defensePenFlat = (baseDefensePenFlat + defensePenFlatAdder + baseDefensePenFlat * defensePenFlatMultiplier) * defensePenFlatTotalMultiplier;
+        defensePenPercent = baseDefensePenPercent + defensePenPercentAdder + (baseDefensePenPercent * defensePenPercentMultiplier);
         internalCooldown = Mathf.Max(0f, baseInternalCooldown + internalCooldownAdder + (baseInternalCooldown * internalCooldownMultiplier));
         UpdateHealthBar();
     }
@@ -509,7 +499,58 @@ public abstract class Entity : MonoBehaviour
     public float ElementInternalCooldown(float adder, float multiplier) =>
         Mathf.Max(0f, internalCooldown + adder + (internalCooldown * multiplier));
 
-    public virtual void Damage(float damageDealt, DamageType damageType, ElementalType elementalType, DamageTag[] damageTag)
+    // the parts of a hit's damage that depend on who takes it (Tommy, 2026-12-26). both Damage() below and the Most Damage
+    // targeting (Plant.HitDamageShare) work them out here
+
+    // the share of a hit that gets past its Defense: the hitter's Defense Penetration cuts the Defense first, the percent then
+    // the flat part, never under minus 99. a true hit goes through all of it. source null: a hit nobody dealt (the weather, a fall)
+    public float PastDefense(Entity source, bool trueDamage)
+    {
+        if (trueDamage) return 1f;
+        float left = source == null ? defense : defense * (1f - source.defensePenPercent) - source.defensePenFlat;
+        left = Mathf.Max(-99f, left);
+        return 1f - left / (DefenseCoefficient + left);
+    }
+
+    // its resistance to an element, 0.25 = a quarter less, below 0 = more
+    public float ResistanceTo(ElementalType element)
+    {
+        switch (element)
+        {
+            case ElementalType.Fire:     return fireResistance;
+            case ElementalType.Water:    return waterResistance;
+            case ElementalType.Grass:    return grassResistance;
+            case ElementalType.Poison:   return poisonResistance;
+            case ElementalType.Ice:      return iceResistance;
+            case ElementalType.Wind:     return windResistance;
+            case ElementalType.Physical: return physicalResistance;
+            default:                     return 0f;
+        }
+    }
+
+    // the share of an element's hit its resistance lets through
+    public float PastResistance(ElementalType element) => Mathf.Max(0f, 1f - ResistanceTo(element));
+
+    // the share of every hit it takes in the end: less for its Damage Resistance, more for the debuffs in damageTakenBonus
+    public float DamageTakenShare => Mathf.Max(0f, 1f - damageResistance) * Mathf.Max(0f, 1f + damageTakenBonus);
+
+    // how much more damage it deals with an element, 0.1 = +10%
+    public float ElementDamage(ElementalType element)
+    {
+        switch (element)
+        {
+            case ElementalType.Fire:     return fireDamage;
+            case ElementalType.Water:    return waterDamage;
+            case ElementalType.Grass:    return grassDamage;
+            case ElementalType.Poison:   return poisonDamage;
+            case ElementalType.Ice:      return iceDamage;
+            case ElementalType.Wind:     return windDamage;
+            case ElementalType.Physical: return physicalDamage;
+            default:                     return 0f;
+        }
+    }
+
+    public virtual void Damage(float damageDealt, ElementalType elementalType, DamageTag[] damageTag)
     {
         // burrowed insects can't be hit by anything new that doesn't explicitly carry
         // CanHitBurrowed (e.g. a splash/AoE attack that happens to overlap one incidentally) -
@@ -521,62 +562,16 @@ public abstract class Entity : MonoBehaviour
             && !System.Array.Exists(damageTag, t => t == DamageTag.DoT))
             return;
 
-        float modifiedDamage, elementalMultiplier, finalDamage, dotMultiplier;
-        switch (elementalType)
-        {
-            case ElementalType.Fire:
-            elementalMultiplier = Mathf.Max(0f, 1 - fireResistance);
-            break;
-            case ElementalType.Water:
-            elementalMultiplier = Mathf.Max(0f, 1 - waterResistance);
-            break;
-            case ElementalType.Ice:
-            elementalMultiplier = Mathf.Max(0f, 1 - iceResistance);
-            break;
-            case ElementalType.Wind:
-            elementalMultiplier = Mathf.Max(0f, 1 - windResistance);
-            break;
-            case ElementalType.Grass:
-            elementalMultiplier = Mathf.Max(0f, 1 - grassResistance);
-            break;
-            case ElementalType.Poison:
-            elementalMultiplier = Mathf.Max(0f, 1 - poisonResistance);
-            break;
-            default:
-            elementalMultiplier = 1;
-            break;
-        }
-
-        if (HasTag(damageTag, DamageTag.True)) modifiedDamage = damageDealt;
-        else switch (damageType)
-        {
-            case DamageType.Physical:
-            modifiedDamage = damageDealt * Mathf.Max(0f, 1 - physicalResistance);
-            break;
-            case DamageType.Magic:
-            modifiedDamage = damageDealt * Mathf.Max(0f, 1 - magicResistance);
-            break;
-            default:
-            modifiedDamage = damageDealt;
-            break;
-        }
-
-        if (System.Array.Exists(damageTag, t => t == DamageTag.DoT))
-        {
-            dotMultiplier = Mathf.Max(0f, 1 - dotResistance);
-        } else
-        {
-            dotMultiplier = 1;
-        }
-        
-        finalDamage = Mathf.Round(modifiedDamage * elementalMultiplier * dotMultiplier * Mathf.Max(0f, 1f + damageTakenBonus));
+        float modifiedDamage = damageDealt * PastDefense(null, HasTag(damageTag, DamageTag.True));
+        float dotMultiplier = HasTag(damageTag, DamageTag.DoT) ? Mathf.Max(0f, 1f - dotResistance) : 1f;
+        float finalDamage = Mathf.Round(modifiedDamage * PastResistance(elementalType) * dotMultiplier * DamageTakenShare);
         bool bypassShield = System.Array.Exists(damageTag, t => t == DamageTag.BypassShield);
         float healthBefore = health;
-        float passed = (!bypassShield && HasShield()) ? DrainShields(finalDamage, 0f, null, damageType) : finalDamage;
+        float passed = (!bypassShield && HasShield()) ? DrainShields(finalDamage, 0f) : finalDamage;
         health -= passed;
         health = Mathf.Max(0f, health);
-        // the plant's Stats window: only the health it lost, by damage type (PlantStats)
-        if (this is Plant hurtPlant && hurtPlant.Stats != null) hurtPlant.Stats.Took(healthBefore - health, damageType);
+        // the plant's Stats window: only the health it lost (PlantStats)
+        if (this is Plant hurtPlant && hurtPlant.Stats != null) hurtPlant.Stats.damageTaken += healthBefore - health;
         RefreshCombatState();
         TriggerHitFlash(System.Array.Exists(damageTag, t => t == DamageTag.DoT));
         if (this is Insect soundInsect && soundInsect.data != null && !System.Array.Exists(damageTag, t => t == DamageTag.DoT))
@@ -587,10 +582,10 @@ public abstract class Entity : MonoBehaviour
         finally { ReturnEffectSnapshot(hitSnapshot, hitCount); }
 
         // amount carries the raw PRE-mitigation damage (the method's own input, before
-        // armor/resistance reduce it to finalDamage) - unused by heal-side listeners (which
+        // defense and resistance reduce it to finalDamage) - unused by heal-side listeners (which
         // reuse this same struct for OnHeal), so safe to repurpose here for anything that needs
         // to know what a hit would have dealt before defenses, e.g. a damage-reflection effect
-        var evtData = new EntityEventData { target = this, position = transform.position, damage = finalDamage, amount = damageDealt, damageType = damageType, elementalType = elementalType, tags = damageTag };
+        var evtData = new EntityEventData { target = this, position = transform.position, damage = finalDamage, amount = damageDealt, elementalType = elementalType, tags = damageTag };
         if (System.Array.Exists(damageTag, t => t == DamageTag.Attack))
             OnHit?.Invoke(evtData);
         OnEntityHit?.Invoke(evtData);
@@ -623,7 +618,7 @@ public abstract class Entity : MonoBehaviour
     // its maker sets it just before the hit and puts it back to 1 after
     [System.NonSerialized] public float NextHitShieldMultiplier = 1f;
 
-    public virtual void Damage(float damageDealt, DamageType damageType, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null) // damage with source
+    public virtual void Damage(float damageDealt, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null) // damage with source
     {
         // taken now, so a hit made inside this one (Brittle's bonus hit) doesn't get it too
         float shieldHitMultiplier = NextHitShieldMultiplier;
@@ -636,7 +631,7 @@ public abstract class Entity : MonoBehaviour
 
         if (source == null)
         {
-            Damage(damageDealt, damageType, elementalType, damageTag);
+            Damage(damageDealt, elementalType, damageTag);
             return;
         }
 
@@ -669,8 +664,9 @@ public abstract class Entity : MonoBehaviour
 
         float modifiedDamage, elementalMultiplier, finalDamage, dotMultiplier, passiveDamageMult, skillDamageMult, coordinatedDamageMult, counterDamageMult, onHitMult;
         bool isCrit = false;
+        bool trueDamage = HasTag(damageTag, DamageTag.True);
         // a true hit's own reaction hits (Brittle's, a thaw's) are true as well
-        DamageTag[] reactionTags = HasTag(damageTag, DamageTag.True) ? TrueReactionHitTags : ReactionHitTags;
+        DamageTag[] reactionTags = trueDamage ? TrueReactionHitTags : ReactionHitTags;
 
         // elemental effect procs/elementalEffectChance disabled - Primers proc deterministically
         // on cooldown now instead of this roll
@@ -683,7 +679,7 @@ public abstract class Entity : MonoBehaviour
             BrittleEffect brittle = GetEffect<BrittleEffect>();
             float brittleDamage = brittle.bonusDamage;
             NextHitShieldMultiplier = 3f;
-            try { Damage(brittleDamage, damageType, ElementalType.Grass, source, false, reactionTags); }
+            try { Damage(brittleDamage, ElementalType.Grass, source, false, reactionTags); }
             finally { NextHitShieldMultiplier = 1f; }
             // Botanical Alchemy: every bonus hit pays the plant that applied the Brittle
             MulchManager.ReactionEvent(brittle, brittle.source, transform.position);
@@ -705,7 +701,7 @@ public abstract class Entity : MonoBehaviour
             else
             {
                 RemoveEffect<FreezeEffect>();
-                Damage(damageDealt * 1.5f * source.elementalAffinity, damageType, ElementalType.Fire, source, false, reactionTags);
+                Damage(damageDealt * 1.5f * source.elementalAffinity, ElementalType.Fire, source, false, reactionTags);
             }
         }
 
@@ -715,7 +711,7 @@ public abstract class Entity : MonoBehaviour
         // by the elemental affinity of whichever plant originally applied the Windshear primer (not the
         // plant landing this detonating hit). one subclass per element, so multiple Windsheared debuffs
         // can be active on the same target at once
-        if (this.HasEffect<WindshearEffect>() && elementalType != ElementalType.Wind && elementalType != ElementalType.Neutral
+        if (this.HasEffect<WindshearEffect>() && elementalType != ElementalType.Wind && elementalType != ElementalType.Physical
             && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff))
         {
             Entity windshearSource = GetEffect<WindshearEffect>().source;
@@ -734,10 +730,13 @@ public abstract class Entity : MonoBehaviour
         }
         */
 
+        // worked out before the primer below, so a reaction it sets off doesn't change this hit's own share
+        elementalMultiplier = PastResistance(elementalType) * (1f + source.ElementDamage(elementalType));
+
+        // the primers and what else a hit's element does. Physical does nothing here, as Neutral did
         switch (elementalType)
         {
             case ElementalType.Fire:
-            elementalMultiplier = Mathf.Max(0f, 1 - fireResistance) * (1 + source.fireDamage);
             if (this is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff)
                 && !System.Array.Exists(damageTag, t => t == DamageTag.NoPrimer) && fireInternalCooldown <= 0)
                 {
@@ -757,7 +756,6 @@ public abstract class Entity : MonoBehaviour
             break;
 
             case ElementalType.Water:
-            elementalMultiplier = Mathf.Max(0f, 1 - waterResistance) * (1 + source.waterDamage);
             if (this is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff))
                 {
                     if (waterInternalCooldown <= 0)
@@ -776,7 +774,6 @@ public abstract class Entity : MonoBehaviour
             break;
 
             case ElementalType.Ice:
-            elementalMultiplier = Mathf.Max(0f, 1 - iceResistance) * (1 + source.iceDamage);
             if (this is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff)
                 && !System.Array.Exists(damageTag, t => t == DamageTag.NoPrimer) && iceInternalCooldown <= 0)
                 {
@@ -787,7 +784,6 @@ public abstract class Entity : MonoBehaviour
             break;
 
             case ElementalType.Wind:
-            elementalMultiplier = Mathf.Max(0f, 1 - windResistance) * (1 + source.windDamage);
             if (this is Insect windInsect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff))
                 {
                     ApplyWindTouch(source);
@@ -798,7 +794,6 @@ public abstract class Entity : MonoBehaviour
             break;
 
             case ElementalType.Grass:
-            elementalMultiplier = Mathf.Max(0f, 1 - grassResistance) * (1 + source.grassDamage);
             if (this is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff) && grassInternalCooldown <= 0)
                 {
                     grassInternalCooldown = MulchManager.PrimerCooldown(ElementInternalCooldown(grassInternalCooldownAdder, grassInternalCooldownMultiplier), source);
@@ -814,7 +809,6 @@ public abstract class Entity : MonoBehaviour
             break;
 
             case ElementalType.Poison:
-            elementalMultiplier = Mathf.Max(0f, 1 - poisonResistance) * (1 + source.poisonDamage);
             if (this is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff) && poisonInternalCooldown <= 0)
                 {
                     poisonInternalCooldown = MulchManager.PrimerCooldown(ElementInternalCooldown(poisonInternalCooldownAdder, poisonInternalCooldownMultiplier), source);
@@ -822,31 +816,9 @@ public abstract class Entity : MonoBehaviour
                 }
 
             break;
-
-            default:
-            elementalMultiplier = 1;
-            break;
         }
 
-        if (HasTag(damageTag, DamageTag.True)) modifiedDamage = damageDealt;
-        else switch (damageType)
-        {
-            case DamageType.Physical:
-            {
-                float effArmor = Mathf.Max(-99f, armor * (1f - source.armorPenPercent) - source.armorPenFlat);
-                modifiedDamage = damageDealt * (1f - effArmor / (ArmorCoefficient + effArmor));
-                break;
-            }
-            case DamageType.Magic:
-            {
-                float effMagicArmor = Mathf.Max(-99f, magicArmor * (1f - source.magicPenPercent) - source.magicPenFlat);
-                modifiedDamage = damageDealt * (1f - effMagicArmor / (ArmorCoefficient + effMagicArmor));
-                break;
-            }
-            default:
-            modifiedDamage = damageDealt;
-            break;
-        }
+        modifiedDamage = damageDealt * PastDefense(source, trueDamage);
 
         if (System.Array.Exists(damageTag, t => t == DamageTag.DoT))
         {
@@ -901,7 +873,7 @@ public abstract class Entity : MonoBehaviour
         }
 
         finalDamage = modifiedDamage * elementalMultiplier * dotMultiplier * passiveDamageMult * skillDamageMult * coordinatedDamageMult * counterDamageMult * onHitMult
-            * Mathf.Max(0f, 1f + damageTakenBonus);
+            * DamageTakenShare;
 
         // damage variance roll, dot ticks stay flat so aggregated numbers remain stable
         // min always wins, when min surpasses max every roll lands on min. redirected damage was rolled already
@@ -936,22 +908,23 @@ public abstract class Entity : MonoBehaviour
 
         finalDamage = Mathf.Round(finalDamage);
 
-        // the saguaro's passive (Tommy, 2026-12-03): an insect's physical damage on a plant next to him, after this
-        // plant's own armor, is his to take instead, and this plant takes nothing
-        if (this is Plant guarded && source is Insect && damageType == DamageType.Physical
-            && !System.Array.Exists(damageTag, t => t == DamageTag.Redirected)
+        // the saguaro's passive (Tommy, 2026-12-03): an insect's melee hit on a plant next to him, after this plant's own
+        // Defense, is his to take instead, and this plant takes nothing. any element, never damage over time (2026-12-26;
+        // it was physical damage of any kind)
+        if (this is Plant guarded && source is Insect && HasTag(damageTag, DamageTag.Melee) && !HasTag(damageTag, DamageTag.DoT)
+            && !HasTag(damageTag, DamageTag.Redirected)
             && Saguaro.TryTakeFor(guarded, finalDamage, source))
             return;
 
         bool bypassShield = System.Array.Exists(damageTag, t => t == DamageTag.BypassShield) || source.bypassShields;
         float healthBefore = health;
-        float passed = (!bypassShield && HasShield()) ? DrainShields(finalDamage, source.shieldBonusDamage, source, damageType, shieldHitMultiplier) : finalDamage;
+        float passed = (!bypassShield && HasShield()) ? DrainShields(finalDamage, source.shieldBonusDamage, source, shieldHitMultiplier) : finalDamage;
         health -= passed;
         health = Mathf.Max(0f, health);
         // the Stats window (PlantStats): only the health actually removed counts, overkill counts nothing
         float removed = healthBefore - health;
         if (source is Plant dealer && dealer.Stats != null) dealer.Stats.Dealt(removed, damageTag, isCrit);
-        if (this is Plant hurt && hurt.Stats != null) hurt.Stats.Took(removed, damageType);
+        if (this is Plant hurt && hurt.Stats != null) hurt.Stats.damageTaken += removed;
         RefreshCombatState();
         source.RefreshCombatState();
         TriggerHitFlash(System.Array.Exists(damageTag, t => t == DamageTag.DoT));
@@ -983,9 +956,9 @@ public abstract class Entity : MonoBehaviour
         finally { ReturnEffectSnapshot(hitSnapshot, hitCount); }
 
         // amount carries the raw PRE-mitigation damage (damageDealt as it stood right before
-        // armor/resistance reduced it to finalDamage) - see the non-sourced overload above for
+        // defense/resistance reduced it to finalDamage) - see the non-sourced overload above for
         // the full rationale
-        var evtData = new EntityEventData { target = this, source = source, position = transform.position, damage = finalDamage, amount = damageDealt, damageType = damageType, elementalType = elementalType, tags = damageTag, isCrit = isCrit };
+        var evtData = new EntityEventData { target = this, source = source, position = transform.position, damage = finalDamage, amount = damageDealt, elementalType = elementalType, tags = damageTag, isCrit = isCrit };
         if (System.Array.Exists(damageTag, t => t == DamageTag.Attack))
             OnHit?.Invoke(evtData);
         OnEntityHit?.Invoke(evtData);
@@ -1011,9 +984,9 @@ public abstract class Entity : MonoBehaviour
             {
                 DamageTag[] invertTags = { DamageTag.PassiveDamage };
                 if (decay.source != null)
-                    Damage(invertDmg, DamageType.Magic, ElementalType.Poison, decay.source, false, invertTags);
+                    Damage(invertDmg, ElementalType.Poison, decay.source, false, invertTags);
                 else
-                    Damage(invertDmg, DamageType.Magic, ElementalType.Poison, invertTags);
+                    Damage(invertDmg, ElementalType.Poison, invertTags);
             }
             return;
         }
@@ -1720,7 +1693,7 @@ public abstract class Entity : MonoBehaviour
 
     // hitMultiplier: this one hit's own extra against shields (NextHitShieldMultiplier); what a shield takes is the damage
     // times the multiplier, and what reaches health is the part of the plain damage the shield didn't use
-    private float DrainShields(float damage, float attackerShieldBonus, Entity source = null, DamageType damageType = DamageType.Physical, float hitMultiplier = 1f)
+    private float DrainShields(float damage, float attackerShieldBonus, Entity source = null, float hitMultiplier = 1f)
     {
         float multiplier = (1f + attackerShieldBonus) * Mathf.Max(0f, hitMultiplier) * (1f - shieldToughness);
         float remaining  = damage;
@@ -1729,7 +1702,7 @@ public abstract class Entity : MonoBehaviour
         for (int i = 0; i < activeEffects.Count; i++)
         {
             if (!(activeEffects[i] is ShieldEffect shield) || shield.IsInfinite || shield is SnowWardEffect) continue;
-            remaining = DrainSingleShield(shield, i, remaining, multiplier, source, damageType);
+            remaining = DrainSingleShield(shield, i, remaining, multiplier, source);
             if (activeEffects.Count <= i || activeEffects[i] != shield) i--;
             if (remaining <= 0f) return 0f;
         }
@@ -1738,7 +1711,7 @@ public abstract class Entity : MonoBehaviour
         for (int i = 0; i < activeEffects.Count; i++)
         {
             if (!(activeEffects[i] is ShieldEffect shield) || !shield.IsInfinite || shield is SnowWardEffect) continue;
-            remaining = DrainSingleShield(shield, i, remaining, multiplier, source, damageType);
+            remaining = DrainSingleShield(shield, i, remaining, multiplier, source);
             if (activeEffects.Count <= i || activeEffects[i] != shield) i--;
             if (remaining <= 0f) return 0f;
         }
@@ -1747,7 +1720,7 @@ public abstract class Entity : MonoBehaviour
         for (int i = 0; i < activeEffects.Count; i++)
         {
             if (!(activeEffects[i] is SnowWardEffect shield)) continue;
-            remaining = DrainSingleShield(shield, i, remaining, multiplier, source, damageType);
+            remaining = DrainSingleShield(shield, i, remaining, multiplier, source);
             if (activeEffects.Count <= i || activeEffects[i] != shield) i--;
             if (remaining <= 0f) return 0f;
         }
@@ -1755,14 +1728,14 @@ public abstract class Entity : MonoBehaviour
         return remaining;
     }
 
-    private float DrainSingleShield(ShieldEffect shield, int index, float remaining, float multiplier, Entity source, DamageType damageType)
+    private float DrainSingleShield(ShieldEffect shield, int index, float remaining, float multiplier, Entity source)
     {
         float origToDeplete = multiplier > 0f ? shield.amount / multiplier : float.MaxValue;
         // the Stats window's Damage Blocked (Tommy, 2026-11-30): what a shield takes counts for the plant that gave it
         if (shield.source is Plant shieldGiver && shieldGiver.Stats != null) shieldGiver.Stats.damageBlocked += Mathf.Min(remaining, origToDeplete);
         if (remaining >= origToDeplete)
         {
-            shield.OnAbsorbHit(source, damageType);
+            shield.OnAbsorbHit(source);
             remaining -= origToDeplete;
             OnShieldBreak(shield);
             shield.OnExpire();
@@ -1771,7 +1744,7 @@ public abstract class Entity : MonoBehaviour
             return remaining;
         }
         shield.amount -= remaining * multiplier;
-        shield.OnAbsorbHit(source, damageType);
+        shield.OnAbsorbHit(source);
         return 0f;
     }
 

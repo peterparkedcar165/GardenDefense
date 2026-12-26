@@ -78,9 +78,9 @@ public class NeurotoxinEffect : DoTEffect
         bool asAttack = source != null && source is PoisonShroom shroom && shroom.IsPath1Maxed;
         DamageTag[] tags = asAttack ? AttackTickTags : TickTags;
         if (source != null)
-            target.Damage(finalDamage, DamageType.Magic, ElementalType.Poison, source, source.DotCanCrit || source.ElementalReactionCanCrit, tags);
+            target.Damage(finalDamage, ElementalType.Poison, source, source.DotCanCrit || source.ElementalReactionCanCrit, tags);
         else
-            target.Damage(finalDamage, DamageType.Magic, ElementalType.Poison, tags);
+            target.Damage(finalDamage, ElementalType.Poison, tags);
     }
 
     public override string GetName() => "<color=purple>Neurotoxin</color>";

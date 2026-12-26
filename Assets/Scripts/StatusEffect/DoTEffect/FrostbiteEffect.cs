@@ -46,9 +46,9 @@ public class FrostbiteEffect : DoTEffect
     {
         float tick = damagePerSecond * ticks.baseInterval * share;
         if (source != null)
-            target.Damage(tick, DamageType.Physical, ElementalType.Ice, source, source.DotCanCrit || source.ElementalReactionCanCrit, tickTags);
+            target.Damage(tick, ElementalType.Ice, source, source.DotCanCrit || source.ElementalReactionCanCrit, tickTags);
         else
-            target.Damage(tick, DamageType.Physical, ElementalType.Ice, tickTags);
+            target.Damage(tick, ElementalType.Ice, tickTags);
         if (IsWholeTick(share)) MulchManager.ReactionEvent(this, source, target.transform.position);
     }
 

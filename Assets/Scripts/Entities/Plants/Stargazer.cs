@@ -152,7 +152,6 @@ public class Stargazer : Aura
         public Insect insect;
         public float landsAt;
         public float damage;
-        public DamageType damageType;
         public ElementalType elementalType;
     }
     private readonly List<PendingConeHit> _pendingHits = new List<PendingConeHit>();
@@ -174,7 +173,6 @@ public class Stargazer : Aura
         // that snapshotted distance, using attackHitDelayTime (separate from fireConeTravelTime,
         // which only paces the continuous visual particle stream)
         float snapshotDamage = attackDamage;
-        DamageType snapshotDamageType = damageType;
         ElementalType snapshotElementalType = elementalType;
         List<Insect> insects = _attackInsects;
         insects.Clear();
@@ -197,14 +195,13 @@ public class Stargazer : Aura
                     insect = insect,
                     landsAt = Time.time + delay,
                     damage = snapshotDamage,
-                    damageType = snapshotDamageType,
                     elementalType = snapshotElementalType
                 });
             }
             else
             {
                 // no delay lands at once, as the coroutine did before its first wait
-                insect.Damage(snapshotDamage, snapshotDamageType, snapshotElementalType, this, true, ConeTags);
+                insect.Damage(snapshotDamage, snapshotElementalType, this, true, ConeTags);
             }
         }
         insects.Clear();
@@ -221,7 +218,7 @@ public class Stargazer : Aura
             PendingConeHit hit = _pendingHits[read];
             if (now < hit.landsAt) { _pendingHits[write++] = hit; continue; }
             if (hit.insect == null || !hit.insect.IsAlive) continue;
-            hit.insect.Damage(hit.damage, hit.damageType, hit.elementalType, this, true, ConeTags);
+            hit.insect.Damage(hit.damage, hit.elementalType, this, true, ConeTags);
         }
         // keeps anything added while these hits were landing
         for (int read = count; read < _pendingHits.Count; read++)

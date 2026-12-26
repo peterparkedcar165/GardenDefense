@@ -2,7 +2,7 @@
 // currently within her illumination radius, so it never lapses while they stay lit
 public class GuidingLightEffect : StatusEffect
 {
-    private const float armorShred = 20f;
+    private const float defenseShred = 20f;
 
     public GuidingLightEffect(Entity target, float duration, int level, Entity source)
         : base(target, duration, level, source)
@@ -14,18 +14,16 @@ public class GuidingLightEffect : StatusEffect
     public override void OnApply()
     {
         Insect insect = (Insect)target;
-        insect.armorAdder -= armorShred;
-        insect.magicArmorAdder -= armorShred;
+        insect.defenseAdder -= defenseShred;
     }
 
     public override void OnExpire()
     {
         Insect insect = (Insect)target;
-        insect.armorAdder += armorShred;
-        insect.magicArmorAdder += armorShred;
+        insect.defenseAdder += defenseShred;
     }
 
     public override string GetName() => "<color=orange>Guiding Light</color>";
     public override string GetDescription() =>
-        $"Armor and Magic Armor reduced by <color=red><b>{armorShred:F0}</b></color> while illuminated.";
+        $"<color=#00CED1><b>Defense</b></color> reduced by <color=red><b>{defenseShred:F0}</b></color> while illuminated.";
 }

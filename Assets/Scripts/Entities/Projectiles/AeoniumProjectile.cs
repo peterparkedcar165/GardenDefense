@@ -3,7 +3,7 @@ public class AeoniumProjectile : Projectile
 {
     protected override void OnHit(Insect insect)
     {
-        insect.Damage(projectileDamage, damageType, elementalType, source, true,
+        insect.Damage(projectileDamage, elementalType, source, true,
             new DamageTag[] { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget });
     }
 }

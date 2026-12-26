@@ -18,7 +18,6 @@ MonoBehaviour:
   displayName: Morning Glory
   cultivar: 4
   elementalType: 5
-  damageType: 0
   sunCost: 110
   tauntValue: 3
   baseMaxHealth: 200
@@ -26,25 +25,23 @@ MonoBehaviour:
   baseMagicPower: 0
   baseAttackSpeed: 0.7
   baseAttackRange: 3.5
-  baseArmor: 0
-  baseMagicArmor: 0
+  baseDefense: 0
   baseHealingBonus: 0
   baseHealingReceived: 0
   startingShield: 0
   baseTenacity: 0
+  baseDamageResistance: 0
   baseFireResistance: 0
   baseWaterResistance: 0
   basePoisonResistance: 0
   baseIceResistance: 0
   baseNatureResistance: 0
   baseWindResistance: 0
+  basePhysicalResistance: 0
   baseDotResistance: 0
   basePhysicalDamage: 0
-  baseMagicDamage: 0
-  baseArmorPenFlat: 0
-  baseArmorPenPercent: 0
-  baseMagicPenFlat: 0
-  baseMagicPenPercent: 0
+  baseDefensePenFlat: 0
+  baseDefensePenPercent: 0
   baseLifesteal: 0
   baseBonusEffectChance: 0
   baseCriticalChance: 0.05

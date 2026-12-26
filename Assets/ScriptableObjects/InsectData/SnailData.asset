@@ -25,25 +25,22 @@ MonoBehaviour:
   baseAttackRange: 0.3
   baseMovementSpeed: 0.3
   baseTargetingRange: 1
-  baseArmor: 23
-  baseMagicArmor: -15
-  attackDamageType: 0
+  baseDefense: 23
   attackElementalType: 6
   baseLifesteal: 0
   basePhysicalDamage: 0
-  baseMagicDamage: 0
-  baseArmorPenFlat: 0
-  baseArmorPenPercent: 0
-  baseMagicPenFlat: 0
-  baseMagicPenPercent: 0
+  baseDefensePenFlat: 0
+  baseDefensePenPercent: 0
   startingShield: 1000
   baseTenacity: 0.5
+  baseDamageResistance: 0
   baseFireResistance: -0.25
   baseWaterResistance: 0.5
   basePoisonResistance: -0.25
   baseIceResistance: -0.25
   baseGrassResistance: 0
   baseWindResistance: 0
+  basePhysicalResistance: 0
   baseDotResistance: 0
   flatPhysicalDamageReduction: 0
   threatValue: 1.7
@@ -67,5 +64,5 @@ MonoBehaviour:
   baseHealingReceived: 0
   hitSound:
     clips: []
-  armorBonusWhileShielded: 225
+  defenseBonusWhileShielded: 225
   moveSpeedBonusWhileUnshielded: 0.5

@@ -221,8 +221,8 @@ public class Dandelion : Shooter
         DandelionBeam beam = DandelionBeam.Play(wand, aim, GetMainRenderer(), DData?.beamSeedSprite);
         PlayBeamGlints(wand, DData?.wandGlints ?? 6, DData?.wandGlintSpread ?? 0.06f);
         PlayBeamGlints(aim, DData?.targetGlints ?? 10, DData?.targetGlintSpread ?? 0.15f);
-        insect.Damage(attackDamage, damageType, elementalType, this, true, HitTags);
-        StartCoroutine(ChainRoutine(insect, beam, aim, attackDamage, damageType, elementalType, IsPath1Maxed ? ChainAttackTags : ChainTags));
+        insect.Damage(attackDamage, elementalType, this, true, HitTags);
+        StartCoroutine(ChainRoutine(insect, beam, aim, attackDamage, elementalType, IsPath1Maxed ? ChainAttackTags : ChainTags));
         SpendCounterspell();
     }
 
@@ -328,7 +328,7 @@ public class Dandelion : Shooter
     public void ChainFrom(Insect from)
     {
         if (from == null || _dealingChainHit) return;
-        StartCoroutine(ChainRoutine(from, null, from.GetAimPoint(), attackDamage, damageType, elementalType,
+        StartCoroutine(ChainRoutine(from, null, from.GetAimPoint(), attackDamage, elementalType,
             IsPath1Maxed ? ChainAttackTags : ChainTags));
     }
 
@@ -337,7 +337,7 @@ public class Dandelion : Shooter
     // beam leaves the moment the last beam has shot out all the way (DandelionBeam.Landed), from that beam's tip, so one's
     // end touches the next one's start (Tommy, 2026-12-04). lastBeam: the beam that hit from, null if none did (a returned
     // projectile); tip: where that beam ended, or from's middle
-    private IEnumerator ChainRoutine(Insect from, DandelionBeam lastBeam, Vector3 tip, float damage, DamageType type,
+    private IEnumerator ChainRoutine(Insect from, DandelionBeam lastBeam, Vector3 tip, float damage,
         ElementalType element, DamageTag[] tags)
     {
         int chains = Chains;
@@ -368,7 +368,7 @@ public class Dandelion : Shooter
             flying = next.isFlying;
             // nothing the chain hit sets off (its on hit effects) can start more chains (Tommy, 2026-12-05)
             _dealingChainHit = true;
-            try { next.Damage(damage * share, type, element, this, true, tags); }
+            try { next.Damage(damage * share, element, this, true, tags); }
             finally { _dealingChainHit = false; }
         }
     }
@@ -768,7 +768,7 @@ public class Dandelion : Shooter
     // Tommy's text (2026-12-04, the tooltip editor); held shift shows the damage as its share of Attack Damage.
     // the damage type label alone, no element: the number's color shows it (Tommy)
     private string AttackText(bool details) =>
-        $"The {GetName()} casts a magical beam from his wand, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {PlantData.DamageTypeLabel(damageType)} to the first target hit.";
+        $"The {GetName()} casts a magical beam from his wand, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {PlantData.DamageLabel(elementalType)} to the first target hit.";
 
     public override string GetPath1Description(bool details = false)
     {
@@ -826,7 +826,7 @@ public class Dandelion : Shooter
         string damage = details
             ? Wind($"{CycloneBaseDamage:F0}") + $" <color=#FFB6C1><b>[+{CycloneMpPercent * 100f:F0}% Magic Power]</b></color>"
             : Wind($"{CycloneDamagePerSecond:F0}");
-        return $"Summons a cyclone at the targeted location, which pulls in insects and deals {damage} {PlantData.DamageTypeLabel(damageType)} per second. The cyclone then moves backwards along the path for {Num($"{CycloneDuration:0.##}")} seconds.\n\n" +
+        return $"Summons a cyclone at the targeted location, which pulls in insects and deals {damage} {PlantData.DamageLabel(elementalType)} per second. The cyclone then moves backwards along the path for {Num($"{CycloneDuration:0.##}")} seconds.\n\n" +
                $"Bosses are instead Slowed by {Num($"{CycloneSlow * 100f:F0}%")}.";
     }
 

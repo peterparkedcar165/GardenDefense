@@ -260,7 +260,7 @@ public class Sunray : MonoBehaviour
                 // falloff, 10% less per other insect down to 50%, is gone)
                 foreach (Insect insect in inRange)
                 {
-                    insect.Damage(damagePerSecond * tickInterval, source.damageType, source.elementalType, source, true, damageTags);
+                    insect.Damage(damagePerSecond * tickInterval, source.elementalType, source, true, damageTags);
                     if (_ambientSunProc && source is Sunflower ambientSunflower)
                         ambientSunflower.TryReduceSunTimerSmall();
                     if (_refreshOnKill && !insect.IsAlive)

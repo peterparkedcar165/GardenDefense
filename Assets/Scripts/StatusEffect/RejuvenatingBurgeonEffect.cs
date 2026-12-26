@@ -2,26 +2,26 @@ using UnityEngine;
 
 public class RejuvenatingBurgeonEffect : RegenerationEffect
 {
-    // armor the plant holds for as long as the burgeon lasts, taken back when it ends or refreshes
-    private readonly float armorBonus;
+    // defense the plant holds for as long as the burgeon lasts, taken back when it ends or refreshes
+    private readonly float defenseBonus;
 
-    public RejuvenatingBurgeonEffect(Entity target, float duration, int level, Entity source, float healPerTick, float tickInterval, float armorBonus = 0f)
+    public RejuvenatingBurgeonEffect(Entity target, float duration, int level, Entity source, float healPerTick, float tickInterval, float defenseBonus = 0f)
         : base(target, duration, level, source,
                healingPerSecond: healPerTick,
                tickInterval: tickInterval)
     {
         elementalType = ElementalType.Grass;
-        this.armorBonus = armorBonus;
+        this.defenseBonus = defenseBonus;
     }
 
     public override void OnApply()
     {
-        target.armorAdder += armorBonus;
+        target.defenseAdder += defenseBonus;
     }
 
     public override void OnExpire()
     {
-        target.armorAdder -= armorBonus;
+        target.defenseAdder -= defenseBonus;
     }
 
     protected override void HealTick(float share)
@@ -38,5 +38,5 @@ public class RejuvenatingBurgeonEffect : RegenerationEffect
     public override string GetName()        => "<color=green><b>Rejuvenating Burgeon</b></color>";
     public override string GetDescription() =>
         $"Recovering <color=green><b>{Mathf.RoundToInt(healingPerSecond)}</b></color> health every <color=green><b>{TickInterval:0.##}s</b></color>." +
-        (armorBonus > 0f ? $" Grants <color=#00CED1><b>+{armorBonus:F0} Armor</b></color>." : "");
+        (defenseBonus > 0f ? $" Grants <color=#00CED1><b>+{defenseBonus:F0} Armor</b></color>." : "");
 }

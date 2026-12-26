@@ -54,10 +54,9 @@ public class PlantData : ScriptableObject
     public float voicePitchSemitones;
     public PlantRole role;
     public ElementalType elementalType;
-    public DamageType damageType;
-    // players see a harmless plant's damage type as Harmless, in grey (Tommy, 2026-12-01: Begonia, who deals no attack
-    // damage); its damageType above still decides everything in play
-    [Tooltip("players see this plant's damage type as Harmless, in grey; its damage type above still decides everything in play")]
+    // players see Harmless, in grey, on a plant that deals no attack damage (Tommy, 2026-12-01: Begonia); it changes nothing
+    // in play
+    [Tooltip("players see this plant as Harmless, in grey: it deals no attack damage. changes nothing in play")]
     public bool harmless;
     public int sunCost;
     // max number of this plant that can be alive on the field at once. 0 = unlimited
@@ -104,8 +103,7 @@ public class PlantData : ScriptableObject
     // seconds of windup before an attack actually lands/fires, at this plant's base Attack Speed -
     // see Plant.AttackChargeTime and Plant.BeginAnimatedAttackCharge
     public float baseAttackChargeTime;
-    public int baseArmor;
-    public int baseMagicArmor;
+    [FormerlySerializedAs("baseArmor")] public int baseDefense;
     // public float baseElementalEffectChance = 0.1f; (disabled, see Entity.cs)
     public float baseOnHitEffectiveness = 1f;
 
@@ -116,12 +114,15 @@ public class PlantData : ScriptableObject
     [Header("Resistances")]
     public float startingShield;
     public float baseTenacity;
+    [Tooltip("a share less damage from every hit, whatever its element, true damage too: 0.1 = 10% less")]
+    public float baseDamageResistance;
     public float baseFireResistance;
     public float baseWaterResistance;
     public float basePoisonResistance;
     public float baseIceResistance;
     public float baseGrassResistance;
     public float baseWindResistance;
+    public float basePhysicalResistance;
     public float baseDotResistance;
     public float baseHeatResistance;   // slows temperature rise in Hot weather, not the Overheated penalty itself
     public float baseColdResistance;   // slows temperature drop in Cold weather, not the Frostbitten penalty itself
@@ -131,11 +132,8 @@ public class PlantData : ScriptableObject
 
     [Header("Offensive")]
     public float basePhysicalDamage;
-    public float baseMagicDamage;
-    public int baseArmorPenFlat;
-    public float baseArmorPenPercent;
-    public int baseMagicPenFlat;
-    public float baseMagicPenPercent;
+    [FormerlySerializedAs("baseArmorPenFlat")] public int baseDefensePenFlat;
+    [FormerlySerializedAs("baseArmorPenPercent")] public float baseDefensePenPercent;
     public float baseLifesteal;
     [Tooltip("the share of an insect's targeting range this plant can be seen in, 1 = 100%. 0.5: an insect with a 6 targeting range only sees it within 3")]
     public float baseVisibility = 1f;
@@ -266,19 +264,15 @@ public class PlantData : ScriptableObject
         return new Color32((byte)(c.r * 38 / 100), (byte)(c.g * 38 / 100), (byte)(c.b * 38 / 100), 0xFF);
     }
 
-    // the grey a harmless plant's damage type shows in (the shade is Claude's, proposal)
+    // the grey the word Harmless shows in on a plant that deals no damage (the shade is Claude's, proposal)
     public const string HarmlessColor = "#A9A9A9";
 
-    // the damage type players see on this plant's cards and pages: Harmless, or its own (Physical, Magic)
-    public string ShownDamageType => harmless ? "Harmless" : damageType.ToString();
+    // the words after a damage number: its element and Damage, in the element's colour (Tommy, 2026-12-26: "X Magic Damage"
+    // becomes "X Fire Damage"). Physical is white
+    public static string DamageLabel(ElementalType element) => $"<color={ElementalColor(element)}><b>{element} Damage</b></color>";
 
-    public static string DamageTypeLabel(DamageType t) => t switch
-    {
-        DamageType.Magic    => "<color=#FFB6C1><b>Magic Damage</b></color>",
-        DamageType.Physical => "<color=#A0522D><b>Physical Damage</b></color>",
-        DamageType.True     => "<color=white><b>True Damage</b></color>",
-        _                   => $"<b>{t} Damage</b>"
-    };
+    // the same for true damage, whatever its element: Defense doesn't reduce it (DamageTag.True)
+    public const string TrueDamageLabel = "<color=white><b>True Damage</b></color>";
 
     // passive line shared by every plant with retainsAggro
     public static string RetainAggroLine() =>

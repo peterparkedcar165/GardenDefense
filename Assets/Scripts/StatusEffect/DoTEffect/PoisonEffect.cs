@@ -63,9 +63,9 @@ public class PoisonedEffect : DoTEffect, IElementalAffinityEffect
     {
         float damage = PerTickOn(target, cachedElementalAffinity, ticks.baseInterval) * share;
         if (source != null)
-            target.Damage(damage, DamageType.Magic, ElementalType.Poison, source, source.DotCanCrit || source.ElementalReactionCanCrit, tickTags);
+            target.Damage(damage, ElementalType.Poison, source, source.DotCanCrit || source.ElementalReactionCanCrit, tickTags);
         else
-            target.Damage(damage, DamageType.Magic, ElementalType.Poison, tickTags);
+            target.Damage(damage, ElementalType.Poison, tickTags);
         if (IsWholeTick(share)) MulchManager.ReactionEvent(this, source, target.transform.position);
     }
 

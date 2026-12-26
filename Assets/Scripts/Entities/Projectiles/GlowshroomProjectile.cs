@@ -9,9 +9,9 @@ public class GlowshroomProjectile : Projectile
     private Glowshroom _mushroom;
 
     public void Initialize(Vector3 target, float damage, float speed, float maxRange, int piercing,
-                           DamageType damageType, ElementalType elementalType, Glowshroom source)
+                           ElementalType elementalType, Glowshroom source)
     {
-        base.Initialize(target, damage, speed, maxRange, piercing, damageType, elementalType, source);
+        base.Initialize(target, damage, speed, maxRange, piercing, elementalType, source);
         _mushroom     = source;
 
         Light2D light = gameObject.AddComponent<Light2D>();
@@ -24,7 +24,7 @@ public class GlowshroomProjectile : Projectile
 
     protected override void OnHit(Insect insect)
     {
-        insect.Damage(projectileDamage, damageType, elementalType, source, false,
+        insect.Damage(projectileDamage, elementalType, source, false,
             HitTags);
         _mushroom?.OnBoltHit(transform.position, insect);
     }

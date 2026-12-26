@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 
 // the saguaro's kit (Tommy, 2026-12-03, his saguaro rework prompt): club swing, the passive that takes his
 // neighbours' physical damage, and home run. numbers not set by Tommy are Claude's (proposal)
@@ -6,17 +7,17 @@ using UnityEngine;
 public class SaguaroData : PlantData
 {
     [Header("Club Swing")]
-    // every hit deals attack damage plus this share of his armor
-    public float baseArmorScalingPercent = 0.35f;
+    // every hit deals attack damage plus this share of his defense
+    [FormerlySerializedAs("baseArmorScalingPercent")] public float baseDefenseScalingPercent = 0.35f;
     // each hit stuns this long (Tommy: 0.1 s)
     public float swingStunDuration = 0.1f;
 
     [Header("Path 1 Scaling")]
-    public float path1ArmorScalingPerLevel = 0.05f;
-    public float path1ArmorPerLevel = 8f;
-    // level 5 (Tommy): an extra hit of this share of his armor, and this share of what his attacks deal as a shield on
+    [FormerlySerializedAs("path1ArmorScalingPerLevel")] public float path1DefenseScalingPerLevel = 0.05f;
+    [FormerlySerializedAs("path1ArmorPerLevel")] public float path1DefensePerLevel = 8f;
+    // level 5 (Tommy): an extra hit of this share of his defense, and this share of what his attacks deal as a shield on
     // himself, up to this share of his max health
-    public float path1MaxArmorHitPercent = 0.15f;
+    [FormerlySerializedAs("path1MaxArmorHitPercent")] public float path1MaxDefenseHitPercent = 0.15f;
     public float path1MaxShieldPercent = 0.1f;
     public float path1MaxShieldCapPercent = 0.35f;
 
@@ -28,19 +29,19 @@ public class SaguaroData : PlantData
     public float tauntMinHealth = 0.25f;
     // taking physical damage cuts this much off his attack cooldown (Tommy: 0.1 s)
     public float cooldownCutOnHit = 0.1f;
-    // and hits back at whoever dealt it for this share of his armor as poison damage (proposal)
-    public float baseRetaliationArmorPercent = 0.2f;
+    // and hits back at whoever dealt it for this share of his defense as poison damage (proposal)
+    [FormerlySerializedAs("baseRetaliationArmorPercent")] public float baseRetaliationDefensePercent = 0.2f;
 
     [Header("Path 2 Scaling")]
     public float path2HealthPerLevel = 70f;
     public float path2RetaliationPerLevel = 0.04f;
 
     [Header("Home Run")]
-    // the slam, then the swing: shares of attack damage and of armor (proposal)
+    // the slam, then the swing: shares of attack damage and of defense (proposal)
     public float slamDamagePercent = 1f;
-    public float slamArmorPercent = 0.5f;
+    [FormerlySerializedAs("slamArmorPercent")] public float slamDefensePercent = 0.5f;
     public float swingDamagePercent = 1.5f;
-    public float swingArmorPercent = 0.75f;
+    [FormerlySerializedAs("swingArmorPercent")] public float swingDefensePercent = 0.75f;
     // seconds an insect stays up after the slam (Tommy, 2026-12-04: 1.5 s, was 2); the launch speed
     // is worked out from it (Saguaro.KnockUpForce), and tenacity shortens it. it lands hard: fall damage and its stun
     public float knockUpAirTime = 1.5f;

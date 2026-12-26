@@ -420,7 +420,7 @@ public class Sunflower : Shooter
         SunflowerProjectile petal = projectile.GetComponent<SunflowerProjectile>();
         if (petal == null) return;
         petal.SetTarget(_twinTarget.gameObject);
-        petal.Initialize(_twinTarget.GetAimPoint(), attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
+        petal.Initialize(_twinTarget.GetAimPoint(), attackDamage, projectileSpeed, maxRange, piercing, elementalType, this);
     }
 
     private void FireProjectile(Insect lockedTarget, Vector3 spawnPosition, GameObject sourceCircle = null, Vector3? fallbackPosition = null)
@@ -437,7 +437,7 @@ public class Sunflower : Shooter
         {
             Vector3 aimPoint = targetAlive ? lockedTarget.GetAimPoint() : fallbackPosition.Value;
             if (targetAlive) petal.SetTarget(lockedTarget.gameObject);
-            petal.Initialize(aimPoint, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
+            petal.Initialize(aimPoint, attackDamage, projectileSpeed, maxRange, piercing, elementalType, this);
         }
         if (data != null) SfxPlayer.Play(data.attackSound, spawnPosition);
         NotifyAttackShotFired();
@@ -596,12 +596,12 @@ public class Sunflower : Shooter
         $"A fragile but striking flower, the {GetName()} burns down her foes by shooting fire bolts, and helps the garden by generating precious <color=yellow>Sun</color>. She summons a powerful beam of firelight that crashes down and disintegrates insects.";
 
     public override string GetAttackDescription() =>
-        $"The <color=orange><b>{DisplayName}</b></color> charges up a solar-powered energy orb then shoots it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.";
+        $"The <color=orange><b>{DisplayName}</b></color> charges up a solar-powered energy orb then shoots it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)}.";
 
     public override string GetSkillDesription()
     {
         float dpspl = SFData?.path3SunrayDPSPerLevel ?? 15f;
-        return $"Conjures a large burst of solar energy and unleashes it, calling down a scorching beam from above dealing <color={PlantData.ElementalColor(elementalType)}><b>{(SFData?.baseSunrayDPS ?? 0f) + dpspl * effectivePath3Level:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} per second to insects within the designated area for <color=green><b>{skillDuration}</b></color> seconds.";
+        return $"Conjures a large burst of solar energy and unleashes it, calling down a scorching beam from above dealing <color={PlantData.ElementalColor(elementalType)}><b>{(SFData?.baseSunrayDPS ?? 0f) + dpspl * effectivePath3Level:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageLabel(elementalType)} per second to insects within the designated area for <color=green><b>{skillDuration}</b></color> seconds.";
     }
 
     public override string GetPassiveDescription() =>
@@ -613,7 +613,7 @@ public class Sunflower : Shooter
         float aspl = SFData?.path1AttackSpeedPerLevel  ?? 0.05f;
         int projectileCount = SkillTreeManager.HasUnlock(this, ExtraProjectileUnlock) ? 4 : 3;
         string desc = details
-            ? $"The <color=orange><b>{DisplayName}</b></color> charges up a solar-powered energy orb then shoots it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}."
+            ? $"The <color=orange><b>{DisplayName}</b></color> charges up a solar-powered energy orb then shoots it towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)}."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
@@ -645,7 +645,7 @@ public class Sunflower : Shooter
         float durpl    = SFData?.path3SkillDurationPerLevel ?? 0.5f;
         float diameterpl = SFData?.path3DiameterPerLevel   ?? 0.1f;
         string desc = details
-            ? $"Conjures a large burst of solar energy and unleashes it, calling down a scorching beam from above dealing <color={PlantData.ElementalColor(elementalType)}><b>[({SFData?.baseSunrayDPS ?? 0f:F0}) + ({dpspl:F0}/Lvl.) + </b></color><color=#FFB6C1><b>{skillDamageMultiplier * 100f:F0}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageTypeLabel(damageType)} per second to insects within a <color=green><b>[({SFData?.baseSunrayDiameter ?? 2f:F2}) + ({diameterpl:F2}/Lvl.)]</b></color> tile wide area for <color=green><b>[({data.baseSkillDuration:F1}) + ({durpl:F1}/Lvl.)]</b></color> seconds."
+            ? $"Conjures a large burst of solar energy and unleashes it, calling down a scorching beam from above dealing <color={PlantData.ElementalColor(elementalType)}><b>[({SFData?.baseSunrayDPS ?? 0f:F0}) + ({dpspl:F0}/Lvl.) + </b></color><color=#FFB6C1><b>{skillDamageMultiplier * 100f:F0}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageLabel(elementalType)} per second to insects within a <color=green><b>[({SFData?.baseSunrayDiameter ?? 2f:F2}) + ({diameterpl:F2}/Lvl.)]</b></color> tile wide area for <color=green><b>[({data.baseSkillDuration:F1}) + ({durpl:F1}/Lvl.)]</b></color> seconds."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase damage by <color=green><b>{dpspl:F0}</b></color> per level. [<color=green><b>+{dpspl * effectivePath3Level:F0}</b></color>]\n\n" +

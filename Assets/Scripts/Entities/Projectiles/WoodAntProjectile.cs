@@ -4,7 +4,7 @@ using UnityEngine;
 // freestanding projectile like the Bombardier Beetle's (the Projectile base class is plant only), but straight, no lob. its
 // root slides along the ground from the ant to the plant, the blob going from the abdomen's height to the plant's middle
 // above its shadow. on arrival, if the plant is still alive: the ant's damage (Poison Magic) and Corrosion (a share of its
-// armor cut at once on the first spray only, then a flat cut every second; CorrosionEffect). the dandelion's intercept can
+// defense cut at once on the first spray only, then a flat cut every second; CorrosionEffect). the dandelion's intercept can
 // catch it on the way and send it back at the ant, Corrosion and all (ReturnedShot). what it flies at is a plant, or the acorn
 // knight's buckler when that is taunting the ant (Tommy, 2026-12-24), hit the same way
 public class WoodAntProjectile : MonoBehaviour, IInterceptable
@@ -21,7 +21,6 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     private float launchHeight, travelTime, elapsed;
     private Entity target;
     private float damage, corrosionDuration, corrosionInitialShare, corrosionPerSecond;
-    private DamageType damageType;
     private ElementalType elementalType;
     private Entity source;
     private bool flying;
@@ -43,7 +42,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         return drawn != null ? drawn.sprite : null;
     }
 
-    public void Initialize(Vector3 from, float fromHeight, Entity at, float damage, DamageType damageType, ElementalType elementalType,
+    public void Initialize(Vector3 from, float fromHeight, Entity at, float damage, ElementalType elementalType,
         Entity source, float speed, float corrosionDuration, float corrosionInitialShare, float corrosionPerSecond)
     {
         start = new Vector3(from.x, from.y, 0f);
@@ -51,7 +50,6 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         launchHeight = fromHeight;
         target = at;
         this.damage = damage;
-        this.damageType = damageType;
         this.elementalType = elementalType;
         this.source = source;
         friendly = source is Insect sender && sender.team == Team.Friendly;
@@ -118,7 +116,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     {
         if (!Entity.IsLiving(target)) return;
         Entity credit = friendly && source is Insect ant && ant.attackSourceOverride != null ? ant.attackSourceOverride : source;
-        target.Damage(damage, damageType, elementalType, credit, false, friendly ? MinionTags : Tags);
+        target.Damage(damage, elementalType, credit, false, friendly ? MinionTags : Tags);
         if (Entity.IsLiving(target) && corrosionDuration > 0f)
             target.ApplyEffect(new CorrosionEffect(target, corrosionDuration, 1, credit, corrosionInitialShare, corrosionPerSecond, false));
         if (friendly) MindControlledEffect.Hit(source, target);
@@ -177,7 +175,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
 
     private void HitBack(Insect insect)
     {
-        returned.Hit(insect, damage, damageType, elementalType, false);
+        returned.Hit(insect, damage, elementalType, false);
         if (insect != null && insect.IsAlive && corrosionDuration > 0f && returned.by != null)
             insect.ApplyEffect(new CorrosionEffect(insect, corrosionDuration, 1, returned.by, corrosionInitialShare, corrosionPerSecond, false));
         returned.ChainFrom(insect);

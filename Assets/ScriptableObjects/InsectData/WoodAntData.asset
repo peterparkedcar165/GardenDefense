@@ -26,25 +26,22 @@ MonoBehaviour:
   baseAttackRange: 2.5
   baseMovementSpeed: 0.5
   baseTargetingRange: 2.5
-  baseArmor: 8
-  baseMagicArmor: 40
-  attackDamageType: 1
+  baseDefense: 8
   attackElementalType: 3
   baseLifesteal: 0
   basePhysicalDamage: 0
-  baseMagicDamage: 0
-  baseArmorPenFlat: 0
-  baseArmorPenPercent: 0
-  baseMagicPenFlat: 0
-  baseMagicPenPercent: 0
+  baseDefensePenFlat: 0
+  baseDefensePenPercent: 0
   startingShield: 0
   baseTenacity: -0.5
+  baseDamageResistance: 0
   baseFireResistance: -0.25
   baseWaterResistance: 0
   basePoisonResistance: 0
   baseIceResistance: -0.25
   baseGrassResistance: 0
   baseWindResistance: 0
+  basePhysicalResistance: 0
   baseDotResistance: 0
   flatPhysicalDamageReduction: 0
   threatValue: 1.2
@@ -72,5 +69,5 @@ MonoBehaviour:
   channelTime: 2.5
   postFireDelay: 0.35
   corrosionDuration: 8
-  corrosionInitialArmorShare: 0.25
-  corrosionArmorPerSecond: 1
+  corrosionInitialDefenseShare: 0.25
+  corrosionDefensePerSecond: 1

@@ -1,11 +1,12 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 // 4 generic icon+number slots in the tooltip panel - which stat (and which icon) occupies each
 // slot depends on what's selected:
-//   plant:  Attack Damage, Attack Speed, Attack Range, Armor
-//   insect: Attack Damage, Movement Speed, Armor, Magic Armor
+//   plant:  Attack Damage, Attack Speed, Attack Range, Defense
+//   insect: Attack Damage, Movement Speed, Defense, Attack Speed (Magic Armor until 2026-12-26; Attack Speed is Claude's pick)
 // sibling to StatsPanelCore under StatsPanels, same selection-polling pattern as
 // StatsPanelTooltip. the icon sprites are swapped here (not static) since slot 2/3/4 show a
 // different stat - and so a different icon - depending on entity type
@@ -18,9 +19,8 @@ public class QuickStatRow : MonoBehaviour
     [SerializeField] private Sprite attackDamageIcon;
     [SerializeField] private Sprite attackSpeedIcon;
     [SerializeField] private Sprite attackRangeIcon;
-    [SerializeField] private Sprite armorIcon;
+    [SerializeField, FormerlySerializedAs("armorIcon")] private Sprite defenseIcon;
     [SerializeField] private Sprite movementSpeedIcon;
-    [SerializeField] private Sprite magicArmorIcon;
 
     private void Update()
     {
@@ -49,15 +49,15 @@ public class QuickStatRow : MonoBehaviour
         {
             SetSlot(0, stat1Icon, stat1Text, attackDamageIcon, entity.attackDamage, "F0");
             SetSlot(1, stat2Icon, stat2Text, movementSpeedIcon, insect.movementSpeed, "F2");
-            SetSlot(2, stat3Icon, stat3Text, armorIcon, entity.armor);
-            SetSlot(3, stat4Icon, stat4Text, magicArmorIcon, entity.magicArmor);
+            SetSlot(2, stat3Icon, stat3Text, defenseIcon, entity.defense);
+            SetSlot(3, stat4Icon, stat4Text, attackSpeedIcon, entity.attackSpeed, "F2");
         }
         else
         {
             SetSlot(0, stat1Icon, stat1Text, attackDamageIcon, entity.attackDamage, "F0");
             SetSlot(1, stat2Icon, stat2Text, attackSpeedIcon, entity.attackSpeed, "F2");
             SetSlot(2, stat3Icon, stat3Text, attackRangeIcon, entity.attackRange, "F1");
-            SetSlot(3, stat4Icon, stat4Text, armorIcon, entity.armor);
+            SetSlot(3, stat4Icon, stat4Text, defenseIcon, entity.defense);
         }
     }
 

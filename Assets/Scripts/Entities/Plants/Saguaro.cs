@@ -17,12 +17,12 @@ public class Saguaro : Aura
     public const string RetaliatorySpikesUnlock = "saguaro_retaliatory_spikes";
     public const string InstantSkillUnlock = "saguaro_instant_skill";
 
-    // club swing: attack damage plus a share of his armor, the share growing per attack level
-    private float ArmorScalingPercent => (SagData?.baseArmorScalingPercent ?? 0.35f) + (SagData?.path1ArmorScalingPerLevel ?? 0.05f) * effectivePath1Level;
-    private float SwingDamage => attackDamage + armor * ArmorScalingPercent;
+    // club swing: attack damage plus a share of his defense, the share growing per attack level
+    private float DefenseScalingPercent => (SagData?.baseDefenseScalingPercent ?? 0.35f) + (SagData?.path1DefenseScalingPerLevel ?? 0.05f) * effectivePath1Level;
+    private float SwingDamage => attackDamage + defense * DefenseScalingPercent;
     private float SwingStun => SagData?.swingStunDuration ?? 0.1f;
     // max attack level
-    private float MaxArmorHitPercent => SagData?.path1MaxArmorHitPercent ?? 0.15f;
+    private float MaxDefenseHitPercent => SagData?.path1MaxDefenseHitPercent ?? 0.15f;
     private float MaxShieldPercent => SagData?.path1MaxShieldPercent ?? 0.1f;
     private float MaxShieldCapPercent => SagData?.path1MaxShieldCapPercent ?? 0.35f;
 
@@ -31,18 +31,18 @@ public class Saguaro : Aura
     private float TauntDuration => SagData?.tauntDuration ?? 2f;
     private float TauntMinHealth => SagData?.tauntMinHealth ?? 0.25f;
     private float CooldownCutOnHit => SagData?.cooldownCutOnHit ?? 0.1f;
-    private float RetaliationArmorPercent => (SagData?.baseRetaliationArmorPercent ?? 0.2f) + (SagData?.path2RetaliationPerLevel ?? 0.04f) * effectivePath2Level;
-    private float RetaliationDamage => armor * RetaliationArmorPercent;
+    private float RetaliationDefensePercent => (SagData?.baseRetaliationDefensePercent ?? 0.2f) + (SagData?.path2RetaliationPerLevel ?? 0.04f) * effectivePath2Level;
+    private float RetaliationDamage => defense * RetaliationDefensePercent;
     private float _tauntTimer;
 
     // home run: both hits' share of attack damage grows per skill level, and so does the knockback
     private float HomeRunBonus => (SagData?.path3DamagePerLevel ?? 0.1f) * effectivePath3Level;
     private float SlamAdPercent => (SagData?.slamDamagePercent ?? 1f) + HomeRunBonus;
-    private float SlamArmorPercent => SagData?.slamArmorPercent ?? 0.5f;
+    private float SlamDefensePercent => SagData?.slamDefensePercent ?? 0.5f;
     private float BatAdPercent => (SagData?.swingDamagePercent ?? 1.5f) + HomeRunBonus;
-    private float BatArmorPercent => SagData?.swingArmorPercent ?? 0.75f;
-    private float SlamDamage => attackDamage * SlamAdPercent + armor * SlamArmorPercent;
-    private float BatDamage => attackDamage * BatAdPercent + armor * BatArmorPercent;
+    private float BatDefensePercent => SagData?.swingDefensePercent ?? 0.75f;
+    private float SlamDamage => attackDamage * SlamAdPercent + defense * SlamDefensePercent;
+    private float BatDamage => attackDamage * BatAdPercent + defense * BatDefensePercent;
     private float KnockbackTiles => (SagData?.knockbackTiles ?? 12f) + (SagData?.path3KnockbackPerLevel ?? 0.25f) * effectivePath3Level;
     // the launch speed that keeps an insect up KnockUpAirTime seconds (up and down again under Insect.gravity)
     private float KnockUpAirTime => SagData?.knockUpAirTime ?? 1.5f;
@@ -54,9 +54,9 @@ public class Saguaro : Aura
 
     // shared by every hit, nothing writes into them
     private static readonly DamageTag[] SwingTags = { DamageTag.AoE, DamageTag.Attack, DamageTag.Melee, DamageTag.Counter };
-    private static readonly DamageTag[] ArmorHitTags = { DamageTag.OnHit };
+    private static readonly DamageTag[] DefenseHitTags = { DamageTag.OnHit };
     private static readonly DamageTag[] RetaliationTags = { DamageTag.PassiveDamage, DamageTag.Counter };
-    // what he takes for the plant next to him: true damage, or at max passive level physical damage his own armor reduces
+    // what he takes for the plant next to him: true damage, or at max passive level physical damage his own defense reduces
     private static readonly DamageTag[] RedirectTags = { DamageTag.Redirected, DamageTag.True };
     private static readonly DamageTag[] MaxRedirectTags = { DamageTag.Redirected };
     private static readonly DamageTag[] HomeRunTags = { DamageTag.SkillDamage, DamageTag.AoE, DamageTag.Melee };
@@ -132,9 +132,9 @@ public class Saguaro : Aura
     // attack
 
     // club swing (Tommy): like the acorn knight, he hits every insect in his attack range on his target's side (straight
-    // above or below him counts as either side), each for attack damage plus a share of his armor, stunning it. at max
-    // attack level each hit also deals a share of his armor as physical damage, and a share of all he dealt becomes
-    // saguaro armor on himself
+    // above or below him counts as either side), each for attack damage plus a share of his defense, stunning it. at max
+    // attack level each hit also deals a share of his defense as physical damage, and a share of all he dealt becomes
+    // saguaro defense on himself
     private void ClubSwing(Insect target)
     {
         Attack();
@@ -150,7 +150,7 @@ public class Saguaro : Aura
             if (insect == null || !insect.IsAlive) continue;
             dealt += Hit(insect, SwingDamage, SwingTags);
             if (insect.IsAlive) insect.ApplyEffect(new StunEffect(insect, SwingStun, 1, this));
-            if (IsPath1Maxed && insect.IsAlive) dealt += Hit(insect, armor * MaxArmorHitPercent, ArmorHitTags);
+            if (IsPath1Maxed && insect.IsAlive) dealt += Hit(insect, defense * MaxDefenseHitPercent, DefenseHitTags);
         }
         if (IsPath1Maxed) GainSaguaroArmor(dealt * MaxShieldPercent);
     }
@@ -176,15 +176,15 @@ public class Saguaro : Aura
         return hits;
     }
 
-    // one hit, and the health it actually took off the insect (after its armor; a shield it has takes none)
+    // one hit, and the health it actually took off the insect (after its defense; a shield it has takes none)
     private float Hit(Insect insect, float amount, DamageTag[] tags)
     {
         float before = insect.health;
-        insect.Damage(amount, damageType, elementalType, this, false, tags);
+        insect.Damage(amount, elementalType, this, false, tags);
         return Mathf.Max(0f, before - (insect != null ? insect.health : 0f));
     }
 
-    // tops up his one saguaro armor, never past its cap (a share of his max health)
+    // tops up his one saguaro defense, never past its cap (a share of his max health)
     private void GainSaguaroArmor(float raw)
     {
         if (raw <= 0f || !IsAlive) return;
@@ -222,9 +222,10 @@ public class Saguaro : Aura
     // a plant next to him is one on the 8 tiles around his (proposal; tiles are a unit apart)
     private const float NeighbourReach = 1.1f;
 
-    // the passive (Tommy, 2026-12-03): an insect's physical damage on a plant next to a saguaro is his to take, after
-    // that plant's own armor (Entity.Damage calls this with what the plant would have lost). he takes it as true damage,
-    // at max passive level as physical damage his own armor reduces too. the plant's own shield isn't used, his is.
+    // the passive (Tommy, 2026-12-03): an insect's melee hit on a plant next to a saguaro is his to take, any element, never
+    // damage over time (Tommy, 2026-12-26: only the melee ones; it was every physical hit), after that plant's own defense
+    // (Entity.Damage calls this with what the plant would have lost). he takes it as true damage, at max passive level as
+    // physical damage his own defense reduces too. the plant's own shield isn't used, his is.
     // with two saguaros by the plant the first placed takes it, and saguaros don't take each other's (proposal)
     public static bool TryTakeFor(Plant plant, float damage, Entity source)
     {
@@ -236,27 +237,26 @@ public class Saguaro : Aura
             if (saguaro == null || !saguaro.IsAlive || saguaro.occupiedTile == null) continue;
             Vector3 d = saguaro.transform.position - at;
             if (Mathf.Abs(d.x) > NeighbourReach || Mathf.Abs(d.y) > NeighbourReach) continue;
-            DamageType type = saguaro.IsPath2Maxed ? DamageType.Physical : DamageType.True;
-            saguaro.Damage(damage, type, ElementalType.Neutral, source, false, saguaro.IsPath2Maxed ? MaxRedirectTags : RedirectTags);
+            saguaro.Damage(damage, ElementalType.Physical, source, false, saguaro.IsPath2Maxed ? MaxRedirectTags : RedirectTags);
             return true;
         }
         return false;
     }
 
-    // taking physical damage cuts his attack cooldown and hits back at whoever dealt it, ranged insects too, for a share
-    // of his armor as poison damage (Tommy; the share is Claude's, proposal). the true damage he takes for a neighbour
-    // doesn't count; at max passive level, when it's physical, it does. Barbed Retort and Retaliatory Spikes (growth
-    // nodes) add Punctured
+    // an insect's own hit on him, ranged insects' too, cuts his attack cooldown and is hit back for a share of his defense as
+    // poison damage (Tommy; the share is Claude's, proposal). damage over time doesn't count, nor the true damage he takes
+    // for a neighbour; at max passive level, when that is physical, it does (any insect's hit is Claude's proposal,
+    // 2026-12-26; it was any physical damage). Barbed Retort and Retaliatory Spikes (growth nodes) add Punctured
     private void HandleSelfDamaged(EntityEventData data)
     {
-        if (data.target != this || !IsAlive || data.damageType != DamageType.Physical) return;
+        if (data.target != this || !IsAlive || !IsInsectHit(data) || HasTag(data.tags, DamageTag.True)) return;
         attackCooldownTimer += CooldownCutOnHit;
 
         if (_retaliating || !(data.source is Insect attacker) || attacker == null || !attacker.IsAlive) return;
         _retaliating = true;
         try
         {
-            attacker.Damage(RetaliationDamage, damageType, elementalType, this, false, RetaliationTags);
+            attacker.Damage(RetaliationDamage, elementalType, this, false, RetaliationTags);
             if (attacker.IsAlive && SkillTreeManager.HasUnlock(this, RetaliatorySpikesUnlock))
                 attacker.ApplyEffect(new PuncturedEffect(attacker, passiveDuration, 1, this));
             bool melee = data.tags != null && System.Array.Exists(data.tags, t => t == DamageTag.Melee);
@@ -350,7 +350,7 @@ public class Saguaro : Aura
         foreach (Insect insect in struck)
         {
             if (insect == null || !insect.IsAlive) continue;
-            insect.Damage(SlamDamage, damageType, elementalType, this, false, tags);
+            insect.Damage(SlamDamage, elementalType, this, false, tags);
             // knocked up even when the slam killed it, its body flying before it fades (Tommy, 2026-12-11)
             if (insect != null && CanBeBatted(insect))
                 insect.ApplyEffect(new KnockUpEffect(insect, 30f, 1, this, KnockUpForce));
@@ -365,7 +365,7 @@ public class Saguaro : Aura
         {
             if (insect == null || !insect.IsAlive) continue;
             Vector3 from = insect.transform.position;
-            insect.Damage(BatDamage, damageType, elementalType, this, false, tags);
+            insect.Damage(BatDamage, elementalType, this, false, tags);
             // batted away even when the swing killed it: the body flies to its tile, then fades (Tommy, 2026-12-11)
             if (insect == null || !CanBeBatted(insect)) continue;
             insect.ApplyEffect(new KnockUpEffect(insect, 30f, 1, this, BatLaunch(insect)));
@@ -497,7 +497,7 @@ public class Saguaro : Aura
     // his attack range never changes (Tommy: fixed range)
     public override void OnPath1Upgrade(int level)
     {
-        baseArmor = data.baseArmor + Mathf.RoundToInt((SagData?.path1ArmorPerLevel ?? 8f) * level);
+        baseDefense = data.baseDefense + Mathf.RoundToInt((SagData?.path1DefensePerLevel ?? 8f) * level);
         baseAttackRange = data.baseAttackRange;
     }
 
@@ -517,40 +517,40 @@ public class Saguaro : Aura
         "A big honcho with a club. He takes the hits meant for his neighbours and bats insects out of the garden.";
 
     public override string GetAttackDescription() =>
-        $"Swings his club at every insect on his target's side within his attack range, dealing <color=purple><b>{SwingDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#FFD700><b>Stunning</b></color> them for <color=green><b>{SwingStun:0.##}s</b></color>.";
+        $"Swings his club at every insect on his target's side within his attack range, dealing <color=purple><b>{SwingDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)} and <color=#FFD700><b>Stunning</b></color> them for <color=green><b>{SwingStun:0.##}s</b></color>.";
 
     public override string GetPassiveDescription() => PassiveText(false);
 
-    // detailed: the hit back as its share of his armor instead of the number
+    // detailed: the hit back as its share of his defense instead of the number
     private string PassiveText(bool details) =>
         $"Every <color=green><b>{TauntInterval:0.##}s</b></color>, while above <color=green><b>{TauntMinHealth * 100f:F0}%</b></color> health, he <color=green><b>Taunts</b></color> insects within his attack range for <color=green><b>{TauntDuration:0.##}s</b></color>.\n\n" +
-        $"{PlantData.DamageTypeLabel(DamageType.Physical)} dealt to plants next to him is given to him: the plant's <color=#00CED1><b>Armor</b></color> reduces it first, then he takes what's left as {PlantData.DamageTypeLabel(IsPath2Maxed ? DamageType.Physical : DamageType.True)}.\n\n" +
-        $"Taking {PlantData.DamageTypeLabel(DamageType.Physical)} cuts <color=green><b>{CooldownCutOnHit:0.##}s</b></color> off his attack cooldown and hits the attacker back for " +
-        (details ? $"<color=purple><b>[{RetaliationArmorPercent * 100f:F0}% Armor]</b></color>" : $"<color=purple><b>{RetaliationDamage:F0}</b></color>") +
-        $" {PlantData.DamageTypeLabel(damageType)}.\n\n" +
+        $"Damage from insects' melee attacks on plants next to him is given to him: the plant's <color=#00CED1><b>Defense</b></color> reduces it first, then he takes what's left as {(IsPath2Maxed ? PlantData.DamageLabel(ElementalType.Physical) : PlantData.TrueDamageLabel)}.\n\n" +
+        $"An insect's hit on him cuts <color=green><b>{CooldownCutOnHit:0.##}s</b></color> off his attack cooldown and is hit back for " +
+        (details ? $"<color=purple><b>[{RetaliationDefensePercent * 100f:F0}% Armor]</b></color>" : $"<color=purple><b>{RetaliationDamage:F0}</b></color>") +
+        $" {PlantData.DamageLabel(elementalType)}.\n\n" +
         PlantData.RetainAggroLine();
 
     public override string GetSkillDesription() =>
-        $"Targets a direction: the half of his attack range that way. He slams the ground, dealing <color=purple><b>{SlamDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it for <color=green><b>{KnockUpAirTime:0.##}s</b></color>, " +
-        $"then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them while airborne for <color=purple><b>{BatDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them up again and <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the aimed direction, like a batted ball. " +
+        $"Targets a direction: the half of his attack range that way. He slams the ground, dealing <color=purple><b>{SlamDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it for <color=green><b>{KnockUpAirTime:0.##}s</b></color>, " +
+        $"then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them while airborne for <color=purple><b>{BatDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)}, knocking them up again and <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the aimed direction, like a batted ball. " +
         "Flying insects are hit but not knocked away. He can't attack until the swing is done.";
 
     private string DetailedSkill() =>
-        $"Targets a direction: the half of his attack range that way. He slams the ground, dealing <color=purple><b>[{SlamAdPercent * 100f:F0}% Attack Damage + {SlamArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it for <color=green><b>{KnockUpAirTime:0.##}s</b></color>, " +
-        $"then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them while airborne for <color=purple><b>[{BatAdPercent * 100f:F0}% Attack Damage + {BatArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}, knocking them up again and <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the aimed direction, like a batted ball. " +
+        $"Targets a direction: the half of his attack range that way. He slams the ground, dealing <color=purple><b>[{SlamAdPercent * 100f:F0}% Attack Damage + {SlamDefensePercent * 100f:F0}% Armor]</b></color> {PlantData.DamageLabel(elementalType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it for <color=green><b>{KnockUpAirTime:0.##}s</b></color>, " +
+        $"then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them while airborne for <color=purple><b>[{BatAdPercent * 100f:F0}% Attack Damage + {BatDefensePercent * 100f:F0}% Armor]</b></color> {PlantData.DamageLabel(elementalType)}, knocking them up again and <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the aimed direction, like a batted ball. " +
         "Flying insects are hit but not knocked away. He can't attack until the swing is done.";
 
     public override string GetPath1Description(bool details = false)
     {
-        float armorpl   = SagData?.path1ArmorPerLevel        ?? 8f;
-        float scalingpl = SagData?.path1ArmorScalingPerLevel ?? 0.05f;
+        float defensepl   = SagData?.path1DefensePerLevel        ?? 8f;
+        float scalingpl = SagData?.path1DefenseScalingPerLevel ?? 0.05f;
         string desc = details
-            ? $"Swings his club at every insect on his target's side within his attack range, dealing <color=purple><b>[100% Attack Damage + {ArmorScalingPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)} and <color=#FFD700><b>Stunning</b></color> them for <color=green><b>{SwingStun:0.##}s</b></color>."
+            ? $"Swings his club at every insect on his target's side within his attack range, dealing <color=purple><b>[100% Attack Damage + {DefenseScalingPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageLabel(elementalType)} and <color=#FFD700><b>Stunning</b></color> them for <color=green><b>{SwingStun:0.##}s</b></color>."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
-               $"Increase <color=#00CED1><b>Base Armor</b></color> by <color=#00CED1><b>{armorpl:F0}</b></color> per level. [<color=#00CED1><b>+{armorpl * effectivePath1Level:F0}</b></color>]\n\n" +
+               $"Increase <color=#00CED1><b>Base Armor</b></color> by <color=#00CED1><b>{defensepl:F0}</b></color> per level. [<color=#00CED1><b>+{defensepl * effectivePath1Level:F0}</b></color>]\n\n" +
                $"Increase <color=#00CED1><b>Armor</b></color> scaling by <color=green><b>{scalingpl * 100f:F0}%</b></color> per level. [<color=green><b>+{scalingpl * effectivePath1Level * 100f:F0}%</b></color>]\n\n" +
-               $"{Level5Section(path1Level, $"Attacks deal an extra <color=#00CED1><b>{MaxArmorHitPercent * 100f:F0}%</b></color> of his <color=#00CED1><b>Armor</b></color> as {PlantData.DamageTypeLabel(DamageType.Physical)} on hit, and <color=green><b>{MaxShieldPercent * 100f:F0}%</b></color> of the damage his attacks deal becomes a <color=#00CED1><b>Shield</b></color> on himself, up to <color=green><b>{MaxShieldCapPercent * 100f:F0}%</b></color> of his <color=green><b>Max Health</b></color>.")}\n\n" +
+               $"{Level5Section(path1Level, $"Attacks deal an extra <color=#00CED1><b>{MaxDefenseHitPercent * 100f:F0}%</b></color> of his <color=#00CED1><b>Armor</b></color> as {PlantData.DamageLabel(ElementalType.Physical)} on hit, and <color=green><b>{MaxShieldPercent * 100f:F0}%</b></color> of the damage his attacks deal becomes a <color=#00CED1><b>Shield</b></color> on himself, up to <color=green><b>{MaxShieldCapPercent * 100f:F0}%</b></color> of his <color=green><b>Max Health</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }
@@ -562,7 +562,7 @@ public class Saguaro : Aura
         return $"Passive:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{hppl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"Increase the hit back's <color=#00CED1><b>Armor</b></color> scaling by <color=green><b>{retpl * 100f:F0}%</b></color> per level. [<color=green><b>+{retpl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
-               $"{Level5Section(path2Level, $"The damage he takes for his neighbours becomes {PlantData.DamageTypeLabel(DamageType.Physical)}, reduced by his own <color=#00CED1><b>Armor</b></color> too.")}\n\n" +
+               $"{Level5Section(path2Level, $"The damage he takes for his neighbours becomes {PlantData.DamageLabel(ElementalType.Physical)}, reduced by his own <color=#00CED1><b>Armor</b></color> too.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }

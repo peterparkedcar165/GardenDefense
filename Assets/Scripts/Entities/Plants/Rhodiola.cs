@@ -111,10 +111,10 @@ public class Rhodiola : Shooter
     public float BurgeonHealPerSecond => (RData?.burgeonHealPerSecond ?? 12f) + (RData?.path2BurgeonHealPerLevel ?? 2f) * effectivePath2Level;
     public float BurgeonDuration      => RData?.baseBurgeonDuration  ?? 4f;
     public float BurgeonTickInterval  => RData?.burgeonTickInterval   ?? 0.5f;
-    // burgeon armor scales straight with her magic power: 100 magic power doubles it (Tommy, 2026-11-27: it was her grass damage)
-    public float BurgeonArmorBase     => (RData?.burgeonBaseArmor ?? 16f) + (RData?.path2BurgeonArmorPerLevel ?? 8f) * effectivePath2Level;
-    public float BurgeonArmorMP       => BurgeonArmorBase * magicPower / 100f;
-    public float BurgeonArmor         => BurgeonArmorBase + BurgeonArmorMP;
+    // burgeon defense scales straight with her magic power: 100 magic power doubles it (Tommy, 2026-11-27: it was her grass damage)
+    public float BurgeonDefenseBase     => (RData?.burgeonBaseDefense ?? 16f) + (RData?.path2BurgeonDefensePerLevel ?? 8f) * effectivePath2Level;
+    public float BurgeonDefenseMP       => BurgeonDefenseBase * magicPower / 100f;
+    public float BurgeonDefense         => BurgeonDefenseBase + BurgeonDefenseMP;
 
     public float RevivalBaseHeal     => RData?.revivalBaseHeal     ?? 100f;
     public float RevivalHealPerLevel => RData?.revivalHealPerLevel ?? 20f;
@@ -313,7 +313,7 @@ public class Rhodiola : Shooter
         _attackLandingOn = insect;
         try
         {
-            insect.Damage(attackDamage, damageType, elementalType, this, true,
+            insect.Damage(attackDamage, elementalType, this, true,
                 new DamageTag[] { DamageTag.Attack, DamageTag.SingleTarget });
         }
         finally { _attackLandingOn = null; }
@@ -322,7 +322,7 @@ public class Rhodiola : Shooter
 
     // her attack's on hit effect (Tommy, 2026-11-27), from Entity's on hit dispatcher: the drained life comes out of
     // the insect she hit, Tommy's orb arcing to the tip of her staff (RhodiolaDrainOrb). it carries a share of what the
-    // hit really did, after the insect's armor, resistances and any crit. only her attack sends one, a hit that kills
+    // hit really did, after the insect's defense, resistances and any crit. only her attack sends one, a hit that kills
     // still does, and an Echo Seed makes the same attack send a second (RepeatOnHitEffects)
     private Insect _attackLandingOn;
     private float _lastDrainHeal;
@@ -421,7 +421,7 @@ public class Rhodiola : Shooter
     private void ApplyBurgeon(Entity entity)
     {
         entity.ApplyEffect(new RejuvenatingBurgeonEffect(entity, BurgeonDuration, 1, this,
-            BurgeonHealPerSecond * BurgeonTickInterval, BurgeonTickInterval, BurgeonArmor));
+            BurgeonHealPerSecond * BurgeonTickInterval, BurgeonTickInterval, BurgeonDefense));
     }
 
     // ---------- passive: the channel ----------
@@ -900,12 +900,12 @@ public class Rhodiola : Shooter
 
     // Tommy's tooltips (2026-11-27)
     public override string GetAttackDescription() =>
-        $"Instantly damages an insect, dealing <color=green><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}, and retrieving their life essence <color=#FF80C0><b>On-Hit</b></color>, healing herself for <color=green><b>{DrainHealShare * 100f:F0}%</b></color> of the damage dealt.\n\n" +
+        $"Instantly damages an insect, dealing <color=green><b>{attackDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)}, and retrieving their life essence <color=#FF80C0><b>On-Hit</b></color>, healing herself for <color=green><b>{DrainHealShare * 100f:F0}%</b></color> of the damage dealt.\n\n" +
         $"As long as the {GetName()} has at least <color=#FFD700><b>{SapCap * SapToChannel:F0}</b></color> {GoldenSapLabel} available, she may interrupt her attacks to heal a nearby plant below <color=green><b>{LowHealthThreshold * 100f:F0}%</b></color> <color=red><b>Health</b></color>.\n\n" +
         $"While targeting a plant for healing, she spends her {GoldenSapLabel} to heal a plant for <color=green><b>{ChannelHealPerSecond - ChannelHealMP:F0}</b></color> [<color=#FFB6C1><b>+{ChannelHealMP:F0}</b></color>] health per second. If another plant falls below <color=green><b>{CriticalHealthShare * 100f:F0}%</b></color> <color=red><b>Health</b></color>, she switches to it.";
 
     public override string GetPassiveDescription() =>
-        $"Whenever the {GetName()} would get healed from her attacks, she fills up her {GoldenSapLabel} by <color=#FFD700><b>{SapConversion * 100f:F0}%</b></color> of the healing, and grants herself {BurgeonLabel}, regenerating <color=green><b>{BurgeonHealPerSecond:F0}</b></color> health per second for <color=green><b>{BurgeonDuration:F0}</b></color> seconds and granting <color=#00CED1><b>+{BurgeonArmorBase:F0}</b></color> [<color=#FFB6C1><b>+{BurgeonArmorMP:F0}</b></color>] <color=#00CED1><b>Armor</b></color>.\n\n" +
+        $"Whenever the {GetName()} would get healed from her attacks, she fills up her {GoldenSapLabel} by <color=#FFD700><b>{SapConversion * 100f:F0}%</b></color> of the healing, and grants herself {BurgeonLabel}, regenerating <color=green><b>{BurgeonHealPerSecond:F0}</b></color> health per second for <color=green><b>{BurgeonDuration:F0}</b></color> seconds and granting <color=#00CED1><b>+{BurgeonDefenseBase:F0}</b></color> [<color=#FFB6C1><b>+{BurgeonDefenseMP:F0}</b></color>] <color=#00CED1><b>Armor</b></color>.\n\n" +
         $"If the {GetName()} heals a plant while she is blessed by {BurgeonLabel}, she applies the buff at equal strength onto that plant.";
 
     public override string GetSkillDesription() =>
@@ -922,7 +922,7 @@ public class Rhodiola : Shooter
         float rangepl = RData?.path1AttackRangePerLevel   ?? 0.3f;
         float effpl   = RData?.path1SapEfficiencyPerLevel ?? 0.1f;
         string desc = details
-            ? $"Instantly damages an insect, dealing <color=green><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}, and retrieving their life essence <color=#FF80C0><b>On-Hit</b></color>, healing herself for <color=green><b>{DrainHealShare * 100f:F0}%</b></color> of the damage dealt.\n\n" +
+            ? $"Instantly damages an insect, dealing <color=green><b>[100% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)}, and retrieving their life essence <color=#FF80C0><b>On-Hit</b></color>, healing herself for <color=green><b>{DrainHealShare * 100f:F0}%</b></color> of the damage dealt.\n\n" +
               $"As long as the {GetName()} has at least <color=#FFD700><b>{SapToChannel * 100f:F0}%</b></color> {GoldenSapLabel} available, she may interrupt her attacks to heal a nearby plant below <color=green><b>{LowHealthThreshold * 100f:F0}%</b></color> <color=red><b>Health</b></color>.\n\n" +
               $"While targeting a plant for healing, she spends her {GoldenSapLabel} to heal a plant for <color=green><b>[{RData?.channelHealPerSecond ?? 40f:F0}]</b></color> [<color=#FFB6C1><b>+{(RData?.channelHealMPScaling ?? 0.05f) * 100f:F0}% Magic Power</b></color>] health per second. If another plant falls below <color=green><b>{CriticalHealthShare * 100f:F0}%</b></color> <color=red><b>Health</b></color>, she switches to it."
             : GetAttackDescription();
@@ -940,16 +940,16 @@ public class Rhodiola : Shooter
         float cappl   = RData?.path2GoldenSapCapPerLevel  ?? 20f;
         float convpl  = RData?.path2SapConversionPerLevel ?? 0.1f;
         float burgpl  = RData?.path2BurgeonHealPerLevel   ?? 2f;
-        float armorpl = RData?.path2BurgeonArmorPerLevel  ?? 8f;
+        float defensepl = RData?.path2BurgeonDefensePerLevel  ?? 8f;
         string desc = details
-            ? $"Whenever the {GetName()} would get healed from her attacks, she fills up her {GoldenSapLabel} by <color=#FFD700><b>[({(RData?.sapConversion ?? 1f) * 100f:F0}%) + ({convpl * 100f:F0}%/Lvl.)]</b></color> of the healing, and grants herself {BurgeonLabel}, regenerating <color=green><b>[({RData?.burgeonHealPerSecond ?? 12f:F0}) + ({burgpl:F0}/Lvl.)]</b></color> health per second for <color=green><b>{BurgeonDuration:F0}</b></color> seconds and granting <color=#00CED1><b>[({RData?.burgeonBaseArmor ?? 16f:F0}) + ({armorpl:F0}/Lvl.)] Armor</b></color>, multiplied by <color=#FFB6C1><b>(100% + 1% per Magic Power)</b></color>.\n\n" +
+            ? $"Whenever the {GetName()} would get healed from her attacks, she fills up her {GoldenSapLabel} by <color=#FFD700><b>[({(RData?.sapConversion ?? 1f) * 100f:F0}%) + ({convpl * 100f:F0}%/Lvl.)]</b></color> of the healing, and grants herself {BurgeonLabel}, regenerating <color=green><b>[({RData?.burgeonHealPerSecond ?? 12f:F0}) + ({burgpl:F0}/Lvl.)]</b></color> health per second for <color=green><b>{BurgeonDuration:F0}</b></color> seconds and granting <color=#00CED1><b>[({RData?.burgeonBaseDefense ?? 16f:F0}) + ({defensepl:F0}/Lvl.)] Armor</b></color>, multiplied by <color=#FFB6C1><b>(100% + 1% per Magic Power)</b></color>.\n\n" +
               $"If the {GetName()} heals a plant while she is blessed by {BurgeonLabel}, she applies the buff at equal strength onto that plant."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase {GoldenSapLabel} capacity by <color=#FFD700><b>{cappl:F0}</b></color> per level. [<color=#FFD700><b>+{cappl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"Increase <color=green><b>Attack</b></color> to {GoldenSapLabel} conversion ratio by <color=#FFD700><b>{convpl * 100f:F0}%</b></color> per level. [<color=#FFD700><b>+{convpl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
                $"Increase {BurgeonLabel} healing by <color=green><b>{burgpl:F0}</b></color> per second per level. [<color=green><b>+{burgpl * effectivePath2Level:F0}</b></color>]\n\n" +
-               $"Increase {BurgeonLabel} armor by <color=#00CED1><b>{armorpl:F0}</b></color> per level. [<color=#00CED1><b>+{armorpl * effectivePath2Level:F0}</b></color>]\n\n" +
+               $"Increase {BurgeonLabel} armor by <color=#00CED1><b>{defensepl:F0}</b></color> per level. [<color=#00CED1><b>+{defensepl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"{Level5Section(path2Level, $"{BurgeonLabel} applied onto plants including herself also fills up {GoldenSapLabel} at the same rate (<color=#FFD700><b>{SapConversion * 100f:F0}%</b></color>).")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);

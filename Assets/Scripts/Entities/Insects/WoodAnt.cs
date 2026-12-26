@@ -144,11 +144,11 @@ public class WoodAnt : Ant, IShooterInsect
             return;
         }
         WoodAntData d = WData;
-        spray.Initialize(launch, launchHeight, target, attackDamage, attackDamageType, attackElementalType, this,
+        spray.Initialize(launch, launchHeight, target, attackDamage, attackElementalType, this,
             d != null ? d.projectileSpeed : 6f,
             d != null ? d.corrosionDuration : 8f,
-            d != null ? d.corrosionInitialArmorShare : 0.25f,
-            d != null ? d.corrosionArmorPerSecond : 1f);
+            d != null ? d.corrosionInitialDefenseShare : 0.25f,
+            d != null ? d.corrosionDefensePerSecond : 1f);
     }
 
     // the blob grows from a fifth of the spray's size to all of it over the channel, pulsing faster as the spray nears, so
@@ -193,8 +193,8 @@ public class WoodAnt : Ant, IShooterInsect
         WoodAntData d = WData;
         float channel = d != null ? d.channelTime : 2.5f;
         float duration = d != null ? d.corrosionDuration : 8f;
-        float initialShare = d != null ? d.corrosionInitialArmorShare : 0.25f;
-        float perSecond = d != null ? d.corrosionArmorPerSecond : 1f;
+        float initialShare = d != null ? d.corrosionInitialDefenseShare : 0.25f;
+        float perSecond = d != null ? d.corrosionDefensePerSecond : 1f;
         return $"Stops and channels for <color=green><b>{channel:0.#}</b></color> seconds, then sprays acid at a plant in range, dealing " +
             $"<color=#A020F0><b>Poison</b></color> <color=#FFB6C1>Magic</color> Damage and applying <color=#A020F0><b>Corrosion</b></color> " +
             $"for <color=green><b>{duration:0.#}</b></color> seconds: <color=#00CED1><b>-{initialShare * 100f:0.#}% Armor</b></color> at once, then " +

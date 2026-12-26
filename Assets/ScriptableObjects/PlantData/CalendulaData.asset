@@ -22,7 +22,6 @@ MonoBehaviour:
   voicePitchSemitones: 6
   role: 2
   elementalType: 0
-  damageType: 1
   harmless: 0
   sunCost: 100
   placementLimit: 0
@@ -39,29 +38,27 @@ MonoBehaviour:
   baseAttackSpeed: 0.3
   baseAttackRange: 2
   baseAttackChargeTime: 0
-  baseArmor: 0
-  baseMagicArmor: 0
+  baseDefense: 0
   baseOnHitEffectiveness: 0.35
   baseHealingBonus: 0
   baseHealingReceived: 0
   startingShield: 0
   baseTenacity: 0
+  baseDamageResistance: 0
   baseFireResistance: 0
   baseWaterResistance: 0
   basePoisonResistance: 0
   baseIceResistance: 0
   baseGrassResistance: 0
   baseWindResistance: 0
+  basePhysicalResistance: 0
   baseDotResistance: 0
   baseHeatResistance: 0
   baseColdResistance: 0
   baseRespiration: 0
   basePhysicalDamage: 0
-  baseMagicDamage: 0
-  baseArmorPenFlat: 0
-  baseArmorPenPercent: 0
-  baseMagicPenFlat: 0
-  baseMagicPenPercent: 0
+  baseDefensePenFlat: 0
+  baseDefensePenPercent: 0
   baseLifesteal: 0
   baseVisibility: 1
   baseCriticalChance: 0.05
@@ -134,7 +131,7 @@ MonoBehaviour:
   path1AttackSpeedPerLevel: 0.02
   path1ConeAnglePerLevel: 3
   baseLightShare: 1
-  baseWispMagicArmor: 12
+  baseWispDefense: 12
   baseBoltDamage: 36
   backfireDelay: 0.5
   boltSpeed: 9
@@ -144,7 +141,7 @@ MonoBehaviour:
   wispEmberPixels: 2
   path2AttackRangePerLevel: 0.1
   path2LightSharePerLevel: 0.05
-  path2WispMagicArmorPerLevel: 6
+  path2WispDefensePerLevel: 6
   path2BoltDamagePerLevel: 9
   maxLevelFireDamageBonus: 0.12
   path3SkillDurationPerLevel: 2

@@ -26,8 +26,7 @@ MonoBehaviour:
   sectionFrameLighten: 0.45
   health: {fileID: 21300000, guid: 2e5c34c595777264697481725ca30bff, type: 3}
   movementSpeed: {fileID: 21300000, guid: 90221d272059a444cb5784d20eaa771b, type: 3}
-  armor: {fileID: 21300000, guid: b5cc6c67ad3bcfc4dabb5e6db7b43bd2, type: 3}
-  magicArmor: {fileID: 21300000, guid: 068d7ce183d889f4492b47868a97da73, type: 3}
+  defense: {fileID: 21300000, guid: b5cc6c67ad3bcfc4dabb5e6db7b43bd2, type: 3}
   attackDamage: {fileID: 21300000, guid: 2049cc5c6b0c0684f9f6498fc3f08a59, type: 3}
   attackSpeed: {fileID: 21300000, guid: c276cbaeaf016584ca8d21620d50e33f, type: 3}
   fire: {fileID: 21300000, guid: 6ce95a409bfba6f4997cfb36c7187687, type: 3}

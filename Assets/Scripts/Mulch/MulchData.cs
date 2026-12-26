@@ -14,7 +14,7 @@ public enum MulchSymbol
 {
     None,
     Heal,        // the plus: healing and regeneration
-    Defense,     // the shield: armor, shields and hitting back
+    Defense,     // the shield: defense, shields and hitting back
     Attack,      // the lightning: attack speed, range and area
     Affliction,  // the spiral: slows, primers, debuffs and damage over time
     Sun,         // the sun: making sun
@@ -110,7 +110,7 @@ public abstract class MulchData : ScriptableObject
 
     // the tooltip keyword colours (Tommy, 2026-11-21)
     protected const string HealthColor = "red";
-    protected const string ArmorColor = "#00CED1";
+    protected const string DefenseColor = "#00CED1";
     protected const string ShieldColor = "grey";
     protected const string CritColor = "#FFD700";
     protected const string CounterColor = "#CD7F32";

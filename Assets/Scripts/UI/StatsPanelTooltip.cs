@@ -21,7 +21,8 @@ public class StatsPanelTooltip : MonoBehaviour
     private const string Poison   = "<color=purple>";
     private const string Wind     = "<color=#B2EBF2>";
     private const string Magic    = "<color=#FFB6C1>";
-    private const string Physical = "<color=#A0522D>";
+    private const string DefenseCol = "<color=#00CED1>";
+    private const string White    = "<color=white>";
     private const string Crit     = "<color=#FFD700>";
     private const string HealCol  = "<color=#FF6B81>";
     private const string DropCol  = "<color=#C9A227>";
@@ -69,7 +70,7 @@ public class StatsPanelTooltip : MonoBehaviour
         // counted as wrapped, and the panel came out taller than the stats (Tommy, 2026-11-22)
         if (statsText != null) statsText.textWrappingMode = TextWrappingModes.NoWrap;
         // Tommy's flower frame (2026-11-26), its inside in the shown plant's element colour (Update)
-        TooltipFrameLook.Apply(GetComponent<UnityEngine.UI.Image>(), PlantData.ElementPanelColor(ElementalType.Neutral));
+        TooltipFrameLook.Apply(GetComponent<UnityEngine.UI.Image>(), PlantData.ElementPanelColor(ElementalType.Physical));
     }
 
     private string Col(float current, float baseValue, string formatted)
@@ -222,13 +223,11 @@ public class StatsPanelTooltip : MonoBehaviour
         Blank();
         ElemLine(Magic, "Magic Power:", e.magicPower, e.GrownMagicPower, "F0");
         Blank();
-        ElemIntLine(Physical, "Armor:", e.armor, Mathf.RoundToInt(e.GrownArmor));
-        IntLine("<color=#FF69B4>Magic Armor:</color>", e.magicArmor, Mathf.RoundToInt(e.GrownMagicArmor));
+        ElemIntLine(DefenseCol, "Defense:", e.defense, Mathf.RoundToInt(e.GrownDefense));
+        ElemLine(DefenseCol, "Damage Resistance:", e.damageResistance, e.baseDamageResistance, "F0", Pct);
         Blank();
-        ElemLine(Physical, "Armor Penetration:", e.armorPenFlat,    e.baseArmorPenFlat,    "F0");
-        ElemLine(Physical, "Armor Shred:",       e.armorPenPercent, e.baseArmorPenPercent, "F0", Pct);
-        ElemLine(Magic,    "Magic Penetration:", e.magicPenFlat,    e.baseMagicPenFlat,    "F0");
-        ElemLine(Magic,    "Magic Armor Shred:", e.magicPenPercent, e.baseMagicPenPercent, "F0", Pct);
+        ElemLine(DefenseCol, "Defense Penetration:", e.defensePenFlat,    e.baseDefensePenFlat,    "F0");
+        ElemLine(DefenseCol, "Defense Shred:",       e.defensePenPercent, e.baseDefensePenPercent, "F0", Pct);
         if (e is Shooter shooter)
             ElemIntLine(Grass, "Piercing:", shooter.piercing, shooter.basePiercing);
         Blank();
@@ -245,16 +244,17 @@ public class StatsPanelTooltip : MonoBehaviour
             DropLine(RareDropLabel, dropper.rareItemDropRate);
         }
         Blank();
-        if (e is Insect)
-        {
-            ElemLine(Fire,   "Fire Resistance:",   e.fireResistance,   e.baseFireResistance,   "F0", Pct);
-            ElemLine(Water,  "Water Resistance:",  e.waterResistance,  e.baseWaterResistance,  "F0", Pct);
-            ElemLine(Grass,  "Grass Resistance:",  e.grassResistance,  e.baseGrassResistance,  "F0", Pct);
-            ElemLine(Ice,    "Ice Resistance:",    e.iceResistance,    e.baseIceResistance,    "F0", Pct);
-            ElemLine(Poison, "Poison Resistance:", e.poisonResistance, e.basePoisonResistance, "F0", Pct);
-            ElemLine(Wind,   "Wind Resistance:",   e.windResistance,   e.baseWindResistance,   "F0", Pct);
-        }
-        else
+        // every resistance of an insect's; of a plant's only the ones it has at the moment (plants start with none, the Acorn
+        // Knight's Elemental Guard gives some)
+        bool all = e is Insect;
+        ResistLine(all, Fire,   "Fire Resistance:",   e.fireResistance,   e.baseFireResistance);
+        ResistLine(all, Water,  "Water Resistance:",  e.waterResistance,  e.baseWaterResistance);
+        ResistLine(all, Grass,  "Grass Resistance:",  e.grassResistance,  e.baseGrassResistance);
+        ResistLine(all, Ice,    "Ice Resistance:",    e.iceResistance,    e.baseIceResistance);
+        ResistLine(all, Poison, "Poison Resistance:", e.poisonResistance, e.basePoisonResistance);
+        ResistLine(all, Wind,   "Wind Resistance:",   e.windResistance,   e.baseWindResistance);
+        ResistLine(all, White,  "Physical Resistance:", e.physicalResistance, e.basePhysicalResistance);
+        if (!all)
         {
             ElemLine(Grass,  "Elemental Affinity:", e.elementalAffinity, e.baseelementalAffinity, "F0", Pct);
             ElemLine(Fire,   "Fire Damage:",   e.fireDamage,   e.baseFireDamage,   "F0", Pct);
@@ -306,10 +306,9 @@ public class StatsPanelTooltip : MonoBehaviour
         AddRow($"{colorTag}{label}{End}", current, baseVal, Format(current, format, percent));
     }
 
-    private void IntLine(string label, int current, int baseVal)
+    private void ResistLine(bool always, string colorTag, string label, float current, float baseVal)
     {
-        if (Collect(current, baseVal)) return;
-        AddRow(label, current, baseVal, current.ToString());
+        if (always || current != 0f || baseVal != 0f) ElemLine(colorTag, label, current, baseVal, "F0", Pct);
     }
 
     private void ElemIntLine(string colorTag, string label, int current, int baseVal)

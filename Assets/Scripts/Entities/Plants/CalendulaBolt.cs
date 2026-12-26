@@ -87,7 +87,7 @@ public class CalendulaBolt : MonoBehaviour
         }
         transform.position = Vector3.MoveTowards(transform.position, goal, speed * Time.deltaTime);
         if (Vector3.Distance(transform.position, goal) > HitDistance) return;
-        target.Damage(damage, DamageType.Magic, ElementalType.Fire, owner, true, tags);
+        target.Damage(damage, ElementalType.Fire, owner, true, tags);
         Destroy(gameObject);
     }
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Serialization;
 using System.Collections;
 
 public class QueenAnt : Ant
@@ -11,14 +12,14 @@ public class QueenAnt : Ant
     private bool isSpawning;
 
     // Queen's Aura: same aura shape as Scout Ant's own (3-radius), but regenerates 3% of max
-    // health per second and grants flat Armor/Magic Armor instead of Movement Speed - and only
+    // health per second and grants flat Defense instead of Movement Speed - and only
     // to fellow ants (any Ant subclass) other than Queen Ants themselves. scans much faster than
     // Scout Ant's own 0.5s (0.1s) so the buff catches ants passing through the radius quickly.
     // only one instance per target regardless of how many Queen Ants are in range - see
     // QueensAuraEffect's own sourceStackable = false. Mind Controlled she gives it to her new allies: every friendly
     // insect but Queen Ants, and the plants (Tommy, 2026-12-26, Insect.OwnSide)
     [SerializeField] private float auraRadius = 3f;
-    [SerializeField] private float auraArmorBonus = 15f;
+    [SerializeField, FormerlySerializedAs("auraArmorBonus")] private float auraDefenseBonus = 15f;
     private const float AuraHealPercent = 0.03f;
     private float auraScanTimer = 0f;
     private const float AuraScanInterval = 0.1f;
@@ -43,7 +44,7 @@ public class QueenAnt : Ant
         return $"Every <b>{spawnInterval:F0}</b> seconds, gives birth to <b>{antsPerSpawn}</b> ants, randomly chosen between {list}.\n\n" +
                $"Grants <color=#FFD700><b>Queen's Aura</b></color> to {(team == Team.Friendly ? "allied insects and plants" : "other ants")} within a <color=green><b>{auraRadius:F0}</b></color>-radius, " +
                $"regenerating <color=green><b>{AuraHealPercent * 100f:F0}%</b></color> <color=red><b>Max Health</b></color> per second and granting " +
-               $"<color=green><b>+{auraArmorBonus:F0}</b></color> <color=#00CED1><b>Armor</b></color> and <color=#FF69B4><b>Magic Armor</b></color>.";
+               $"<color=green><b>+{auraDefenseBonus:F0}</b></color> <color=#00CED1><b>Defense</b></color>.";
     }
 
     protected override void Awake()
@@ -97,7 +98,7 @@ public class QueenAnt : Ant
         if (existing != null)
             existing.Refresh(AuraBuffDuration, healing);
         else
-            ally.ApplyEffect(new QueensAuraEffect(ally, AuraBuffDuration, 1, this, healing, auraArmorBonus));
+            ally.ApplyEffect(new QueensAuraEffect(ally, AuraBuffDuration, 1, this, healing, auraDefenseBonus));
     }
 
     protected override void Move()

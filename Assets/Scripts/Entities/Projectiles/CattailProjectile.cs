@@ -15,7 +15,7 @@ public class CattailProjectile : Projectile
             dmg *= 1f + dist * 0.015f;
         }
 
-        insect.Damage(dmg, damageType, elementalType, source, true,
+        insect.Damage(dmg, elementalType, source, true,
             new DamageTag[] { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget });
 
         PlaySound(hit);

@@ -22,7 +22,6 @@ MonoBehaviour:
     common: 2
     rare: 4
     epic: 8
-  damageType: 1
   useSourceElement: 1
   fixedElement: 6
   appliesPrimer: 1

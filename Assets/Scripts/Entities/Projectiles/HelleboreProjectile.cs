@@ -8,8 +8,8 @@ public class HelleboreProjectile : Projectile
         Hellebore hellebore = source as Hellebore;
         float dmg = projectileDamage;
         if (hellebore != null && hellebore.IsPath1Maxed)
-            dmg += hellebore.armor * 0.28f;
-        insect.Damage(dmg, damageType, elementalType, source, true,
+            dmg += hellebore.defense * 0.28f;
+        insect.Damage(dmg, elementalType, source, true,
             HitTags);
         hellebore?.OnProjectileHit();
         PlaySound(hit);

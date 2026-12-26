@@ -218,7 +218,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         // the text clear of it (LayoutTooltip's TooltipPadding is the same 20 above and below)
         if (tooltipPanel != null && TooltipFrameLook.Available)
         {
-            TooltipFrameLook.Apply(tooltipPanel.GetComponent<Image>(), PlantData.ElementPanelColor(ElementalType.Neutral));
+            TooltipFrameLook.Apply(tooltipPanel.GetComponent<Image>(), PlantData.ElementPanelColor(ElementalType.Physical));
             if (tooltipText != null)
             {
                 RectTransform text = tooltipText.rectTransform;
@@ -381,7 +381,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         HideActionButtons();
 
         panel.SetActive(true);
-        ApplyElement(ElementalType.Neutral);
+        ApplyElement(ElementalType.Physical);
 
         // the name line holds one line only: the description is in the portrait's tooltip
         entityNameText.text = insect.GetName();
@@ -1379,7 +1379,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         if (over != null)
             Line($"<color={Hot}><b>Overheated</b></color>, {Deg(over.DegreesPast, Hot)} past comfort: " +
                  $"<color=#FF6B81>Max Health</color> <color={Bad}><b>-{over.MaxHealthCut * 100f:0.#}%</b></color> (its Health with it, given back as it cools), " +
-                 $"<color=#00CED1>Armor</color> and <color=#FF69B4>Magic Armor</color> <color={Bad}><b>-{over.ArmorCut:0.#}</b></color>.");
+                 $"<color=#00CED1>Armor</color> and <color=#FF69B4>Magic Armor</color> <color={Bad}><b>-{over.DefenseCut:0.#}</b></color>.");
         FrostbittenEffect frost = p.GetEffect<FrostbittenEffect>();
         if (frost != null)
             Line($"<color={Cold}><b>Frostbitten</b></color>, {Deg(frost.DegreesPast, Cold)} past comfort: " +
