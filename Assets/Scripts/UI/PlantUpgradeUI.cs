@@ -1070,7 +1070,7 @@ public class PlantUpgradeUI : EntityInfoPanel
 
         // not unlocked: the vines overlay dims it instead (RefreshLockedSkill)
         float cover = !unlocked ? 0f
-            : silenced || p.IsChanneling ? 1f
+            : silenced || p.IsChanneling || p.SkillHeld ? 1f
             : cooling && p.skillCooldown > 0f ? Mathf.Clamp01(p.skillCooldownTimer / p.skillCooldown)
             : cooling ? 1f : 0f;
         if (skillCooldownOverlay != null)

@@ -6,17 +6,23 @@ public class PoisonShroom : Shooter
 {
     private PoisonShroomData PSData => data as PoisonShroomData;
 
-    // NEUROTOXIN, what his attack puts on an insect (Tommy, 2026-12-25, NeurotoxinEffect): it lasts the data's seconds plus the
-    // Plant Growth node's (neurotoxinDurationAdder, PlantStatApplier.NeurotoxinDurationFlat), and a tick deals his Attack Damage
-    // divided by 6 however long that is
+    // NEUROTOXIN, his passive since 2026-12-26 (Tommy: "Attacks inflict Neurotoxin"; it was the attack's until then), what his
+    // attack puts on an insect (NeurotoxinEffect): it lasts the data's seconds plus the Plant Growth node's
+    // (neurotoxinDurationAdder, PlantStatApplier.NeurotoxinDurationFlat). the passive's other half, his psychic sense, is at
+    // NeedsLineOfSight
     public float neurotoxinDurationAdder;
     public float NeurotoxinDuration => (PSData?.baseNeurotoxinDuration ?? 6f) + neurotoxinDurationAdder;
-    private float NeurotoxinDivisor => Mathf.Max(0.01f, PSData?.neurotoxinDamageDivisor ?? 6f);
-    public float NeurotoxinTickDamage => attackDamage / NeurotoxinDivisor;
 
-    // his passive (Tommy, 2026-12-25: "Neurotoxin deals an extra ... Magic Damage every tick", "it was supposed to be the Current
-    // Health damage"): the share of the insect's current health every tick deals on top. the numbers are Tommy's, 2026-12-26.
-    // its other half, his psychic sense, is at NeedsLineOfSight
+    // a tick's flat part, one a second however long it lasts (Tommy, 2026-12-26: "the neurotoxin damage will no longer be based on
+    // the attack damage, but it's going to be a flat amount, which also scales with magic power. starts at 16 per tick, + 8 per
+    // level"), and what his Magic Power adds to it (15% of it, Claude's number, proposal). Passive Damage raises all of a tick
+    private float NeurotoxinBaseDamage => ((PSData?.baseNeurotoxinDamage ?? 16f) + (PSData?.path2NeurotoxinDamagePerLevel ?? 8f) * effectivePath2Level) * (1f + passiveDamage);
+    private float NeurotoxinMagicPowerScaling => PSData?.neurotoxinMagicPowerScaling ?? 0.15f;
+    private float NeurotoxinMagicPowerDamage => magicPower * NeurotoxinMagicPowerScaling * (1f + passiveDamage);
+    public float NeurotoxinTickDamage => NeurotoxinBaseDamage + NeurotoxinMagicPowerDamage;
+
+    // and the share of the insect's current health a tick deals on top (Tommy, 2026-12-25: "it was supposed to be the Current
+    // Health damage"; the numbers are his, 2026-12-26)
     public float NeurotoxinHealthShare => ((PSData?.baseNeurotoxinHealthShare ?? 0.012f) + (PSData?.path2NeurotoxinHealthSharePerLevel ?? 0.004f) * effectivePath2Level) * (1f + passiveDamage);
 
     // CONTAGION, his Passive's max level (Tommy, 2026-12-25: "maxlevelbonus passive: the current contagion mechanic"; it was the
@@ -25,8 +31,8 @@ public class PoisonShroom : Shooter
     public int ContagionTargets => Mathf.Max(0, PSData?.contagionTargets ?? 1);
 
     // MIND CONTROL, his skill (Tommy, 2026-12-25, GD - Poison Shroom Mind Control Prompt; it was the poison field, whose
-    // PoisonField, PoisonBlob and prefabs nothing uses any more): how many insects can be his at once (the prompt's 3,
-    // proposal), and what each Skill level adds to the one he takes (proposal)
+    // PoisonField, PoisonBlob and prefabs nothing uses any more): how many insects can be under it at once (Tommy, 2026-12-26:
+    // 3, SkillHeld), and what each Skill level adds to the one he takes (proposal)
     public int MaxControlled => Mathf.Max(1, PSData?.maxControlled ?? 3);
     public float ControlledAttackBonus => (PSData?.path3ControlledAttackPerLevel ?? 0.1f) * effectivePath3Level;
     public float ControlledHealthBonus => (PSData?.path3ControlledHealthPerLevel ?? 0.1f) * effectivePath3Level;
@@ -53,8 +59,8 @@ public class PoisonShroom : Shooter
         // Point" nodes) and recomputed effectivePath1/3Level from them, so re-running these hooks
         // here bakes that virtual level straight into attackDamage/skillDuration/etc. - at level 0
         // (the common case with no adder) this reduces to exactly the plain base values these
-        // lines used to assign directly. Path2Upgrade is a no-op for PoisonShroom (its Path2
-        // scaling reads effectivePath2Level live, NeurotoxinHealthShare), so it's skipped here
+        // lines used to assign directly. Path2Upgrade is a no-op for PoisonShroom (its Path2 scaling
+        // reads effectivePath2Level live, NeurotoxinTickDamage and NeurotoxinHealthShare), so it's skipped here
         OnPath1Upgrade(effectivePath1Level);
         OnPath3Upgrade(effectivePath3Level);
 
@@ -143,8 +149,8 @@ public class PoisonShroom : Shooter
         }
     }
 
-    // HIS ATTACK (Tommy, 2026-12-25: "Attacks the mind of a targeted insect, dealing X Magic Damage and applying Neurotoxin",
-    // "similar to Confusion in pokemon, the psychic move. its a non-projectile"): the hit lands on the insect HitDelay after
+    // HIS ATTACK (Tommy, 2026-12-26: "Attacks the mind of a targeted insect using psychic powers, dealing X Magic Damage";
+    // 2026-12-25: "similar to Confusion in pokemon, the psychic move. its a non-projectile"): the hit lands on the insect HitDelay after
     // he unleashes it, with nothing flying to it and nothing in the way of it (he needs no line of sight). it deals his Attack
     // Damage and fires on hit effects (Floral Glow and Ablaze, Entity.HandleOnHitEffects). if it doesn't miss, OnMindHit
     private static readonly DamageTag[] MindTags = { DamageTag.Attack, DamageTag.SingleTarget };
@@ -377,12 +383,59 @@ public class PoisonShroom : Shooter
     protected override bool BoldTargetHighlight => true;
 
     // cast by hand: a small circle to put on an insect within his attack range. while he aims it only the insect it would
-    // take is outlined, in Mind Control's violet, a boss in red as it resists (Claude's pick)
+    // take is outlined, in Mind Control's violet, one that resists in red (Claude's pick)
     private const float PickRadius = 0.6f;
     private static readonly Color PickColour = new Color32(0xB0, 0x7C, 0xFF, 0xFF);
 
-    public override void ActivateSkill() =>
+    public override void ActivateSkill()
+    {
+        if (!SkillReady) return;
         SkillTargetingManager.instance.BeginTargeting(PickRadius, OnTargetConfirmed, transform.position, attackRange);
+    }
+
+    // THE LIMIT (Tommy, 2026-12-26: "the skill must not go off if 3 insects are already being mind controlled"; until then one
+    // more could be taken and the first one turned died for it): the insects under Mind Control right now, whichever Poison
+    // Shroom took them, one that died or was dug up since too. a controlled Queen Ant's young don't count
+    // (MindControlledEffect.Counted)
+    public static int Controlled
+    {
+        get
+        {
+            int count = 0;
+            foreach (Insect friend in Insect.friendlyInsects)
+            {
+                MindControlledEffect hold = friend != null && friend.IsAlive ? friend.GetEffect<MindControlledEffect>() : null;
+                if (hold != null && hold.Counted) count++;
+            }
+            return count;
+        }
+    }
+
+    // the insects his rings are closing on (TakeOver). they are as good as taken, so another Poison Shroom's count too
+    private readonly List<Insect> _taking = new List<Insect>();
+
+    // held back at the limit: the skill's button is covered and the circle over him doesn't glow (Plant.SkillHeld)
+    public override bool SkillHeld
+    {
+        get
+        {
+            int count = Controlled;
+            foreach (Plant plant in allPlants)
+                if (plant is PoisonShroom other && other.IsAlive) count += other._taking.Count;
+            return count >= MaxControlled;
+        }
+    }
+
+    private static bool IsBeingTaken(Insect insect)
+    {
+        foreach (Plant plant in allPlants)
+            if (plant is PoisonShroom other && other.IsAlive && other._taking.Contains(insect)) return true;
+        return false;
+    }
+
+    // whom his mind can't take: a boss never (the prompt's), an elite only once his Skill is maxed (Tommy, 2026-12-26:
+    // "maxlevelbonus, Elite insects can be mind controlled"; any elite could be taken until then)
+    private bool Resists(Insect insect) => insect.IsBoss || (insect.CountsAsElite && !IsPath3Maxed);
 
     private bool AimingSkill => SkillTargetingManager.instance != null && SkillTargetingManager.instance.IsTargetingFor(this);
 
@@ -393,7 +446,7 @@ public class PoisonShroom : Shooter
         AimingSkill ? PickAt(SkillTargetingManager.instance.CurrentAim) : base.GetHighlightInsect();
 
     protected override Color GetTargetHighlightColor(Insect target) =>
-        !AimingSkill ? TargetColour : target.IsBoss ? Color.red : PickColour;
+        !AimingSkill ? TargetColour : Resists(target) ? Color.red : PickColour;
 
     // an insect his mind can reach: a living enemy on the map, in his range (no line of sight, like his attack), not under
     // the ground or carried by another
@@ -417,25 +470,38 @@ public class PoisonShroom : Shooter
         return best;
     }
 
-    // nothing there, or a boss: said over the spot, and the skill stays ready
+    // nothing there, one that resists, or the limit reached while he aimed (another Poison Shroom took one): said over the
+    // spot, and the skill stays ready
     private void OnTargetConfirmed(Vector3 position)
     {
+        Color refused = new Color(1f, 0.45f, 0.4f);
         Insect insect = PickAt(position);
         if (insect == null)
             StatusIndicator.Spawn(position, "No insect here", new Color(0.55f, 0.6f, 0.75f));
-        else if (insect.IsBoss)
-            StatusIndicator.Spawn(insect.GetAimPoint(), "Bosses resist Mind Control", new Color(1f, 0.45f, 0.4f));
+        else if (SkillHeld)
+            StatusIndicator.Spawn(insect.GetAimPoint(), $"Already controlling {MaxControlled}", refused);
+        else if (Resists(insect))
+            StatusIndicator.Spawn(insect.GetAimPoint(), insect.IsBoss ? "Bosses resist Mind Control" : "Elites resist Mind Control", refused);
         else
             MindControl(insect);
     }
 
-    // auto cast (Tommy, 2026-12-25: "auto cast picks the strongest insect in range"): the one with the most Max Health, bosses
-    // left out, as soon as there is one (PoisonShroomData.autoCastMinScore 1)
+    // auto cast (Tommy, 2026-12-26: "in auto mode, skill must prioritize strongest insects, in terms of max health and attack
+    // damage"): the one whose Max Health times Attack Damage is the most (how the two make one number is Claude's pick), as soon
+    // as there is one (PoisonShroomData.autoCastMinScore 1). one that resists is left out, one without any Attack Damage (the
+    // Glowworm), as it couldn't fight, and one another Poison Shroom is taking already
     public override AutoCastPlan PlanAutoCast()
     {
         Insect best = null;
+        float most = 0f;
         foreach (Insect insect in Insect.allInsects)
-            if (InMindsReach(insect) && !insect.IsBoss && (best == null || insect.maxHealth > best.maxHealth)) best = insect;
+        {
+            if (!InMindsReach(insect) || Resists(insect) || IsBeingTaken(insect)) continue;
+            float strength = insect.maxHealth * insect.attackDamage;
+            if (strength <= most) continue;
+            most = strength;
+            best = insect;
+        }
         return best != null ? AutoCastPlan.At(best.transform.position, AutoCastAim.Score(best), () => MindControl(best)) : default;
     }
 
@@ -444,7 +510,7 @@ public class PoisonShroom : Shooter
     // cooldown starts here (the prompt's proposal), and the insect is his once its last ring has closed
     private void MindControl(Insect insect)
     {
-        if (!InMindsReach(insect) || insect.IsBoss) return;
+        if (!InMindsReach(insect) || Resists(insect) || SkillHeld) return;
         skillCooldownTimer = skillCooldown;
         FlashEyes();
         StartCoroutine(TakeOver(insect));
@@ -455,6 +521,7 @@ public class PoisonShroom : Shooter
     // if he dies or is dug up it is over too, and his rings go with him (all the prompt's proposals)
     private IEnumerator TakeOver(Insect insect)
     {
+        _taking.Add(insect);
         List<MindRing> rings = new List<MindRing>();
         for (int i = 0; i < MindRing.SkillRings; i++)
         {
@@ -464,54 +531,32 @@ public class PoisonShroom : Shooter
         for (float t = 0f; t < MindRing.SkillLength;)
         {
             yield return null;
-            if (!IsAlive) yield break;
+            if (!IsAlive) { _taking.Remove(insect); yield break; }
             if (insect == null || !insect.IsAlive || insect.team == Team.Friendly || insect.isBurrowed || insect.carriedBy != null)
             {
                 MindRing.Stop(rings);
+                _taking.Remove(insect);
                 skillCooldownTimer = 0f;
                 yield break;
             }
             if (!IsFrozenSolid) t += Time.deltaTime;
         }
         // his for good (MindControlledEffect)
-        MakeRoom();
+        _taking.Remove(insect);
         insect.ApplyEffect(new MindControlledEffect(insect, this, ControlledAttackBonus, ControlledHealthBonus));
     }
 
-    // at the cap, the one turned first dies to make room (the prompt's proposal). counted over the whole field, so a revived
-    // Poison Shroom still counts the ones he took before
-    private void MakeRoom()
-    {
-        while (true)
-        {
-            Insect oldest = null;
-            int order = int.MaxValue, count = 0;
-            foreach (Insect friend in Insect.friendlyInsects)
-            {
-                MindControlledEffect hold = friend != null && friend.IsAlive ? friend.GetEffect<MindControlledEffect>() : null;
-                if (hold == null || !hold.Counted) continue;
-                count++;
-                if (hold.Order >= order) continue;
-                order = hold.Order;
-                oldest = friend;
-            }
-            if (oldest == null || count < MaxControlled) return;
-            oldest.Kill();
-        }
-    }
-
     public override string GetName() => TitleName("purple");
-    public override string GetPath1Name() => "Neurotoxin";
     public override string GetPath2Name() => "Psychic Sense";
     public override string GetPath3Name() => "Mind Control";
 
     public override string GetDescription() =>
         $"The {GetName()} poisons the minds of insects from afar.";
 
-    // the attack's and the passive's texts are Tommy's words (2026-12-25), the rest Claude's drafts (he may rewrite them in the
-    // Plant Tooltip Editor)
+    // the attack's, the passive's and the skill's texts are Tommy's words (2026-12-26), the upgrades' Claude's drafts (he may
+    // rewrite them in the Plant Tooltip Editor)
     public override string GetAttackDescription() =>
-        $"Attacks the mind of a targeted insect, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} and applying <color=purple><b>Neurotoxin</b></color> for <color=green><b>{NeurotoxinDuration:0.#}</b></color> seconds, which deals <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinTickDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} per second.";
+        $"Attacks the mind of a targeted insect using psychic powers, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.";
 
     public override string GetPath1Description(bool details = false)
     {
@@ -519,7 +564,7 @@ public class PoisonShroom : Shooter
         float aspl    = PSData?.path1AttackSpeedPerLevel ?? 0.06f;
         float rangepl = PSData?.path1AttackRangePerLevel ?? 0.1f;
         string desc = details
-            ? $"Attacks the mind of a targeted insect, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} and applying <color=purple><b>Neurotoxin</b></color> for <color=green><b>{NeurotoxinDuration:0.#}</b></color> seconds, which deals <color={PlantData.ElementalColor(elementalType)}><b>[Attack Damage / {NeurotoxinDivisor:0.#}]</b></color> {PlantData.DamageTypeLabel(damageType)} per second."
+            ? $"Attacks the mind of a targeted insect using psychic powers, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
@@ -531,17 +576,19 @@ public class PoisonShroom : Shooter
     }
 
     public override string GetPassiveDescription() =>
-        $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\n<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinHealthShare * 100f:0.##}%</b></color> of the target's <color=red><b>Current Health</b></color> as {PlantData.DamageTypeLabel(damageType)} every tick.";
+        $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\nAttacks inflict <color=purple><b>Neurotoxin</b></color>, dealing <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinBaseDamage:F0}</b></color> [<color=#FFB6C1><b>+{NeurotoxinMagicPowerDamage:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinHealthShare * 100f:0.##}%</b></color> of the target's <color=red><b>Current Health</b></color> per second.";
 
     public override string GetPath2Description(bool details = false)
     {
+        float dmgpl     = PSData?.path2NeurotoxinDamagePerLevel ?? 8f;
         float shareBase = PSData?.baseNeurotoxinHealthShare ?? 0.012f;
         float sharepl   = PSData?.path2NeurotoxinHealthSharePerLevel ?? 0.004f;
         string desc = details
-            ? $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\n<color=purple><b>Neurotoxin</b></color> deals an extra <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> as {PlantData.DamageTypeLabel(damageType)} every tick."
+            ? $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\nAttacks inflict <color=purple><b>Neurotoxin</b></color>, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({PSData?.baseNeurotoxinDamage ?? 16f:F0}) + ({dmgpl:F0}/Lvl.) + </b></color><color=#FFB6C1><b>{NeurotoxinMagicPowerScaling * 100f:0.#}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> per second."
             : GetPassiveDescription();
         string maxBonus = $"<color=purple><b>Contagion</b></color>: when an insect with <color=purple><b>Neurotoxin</b></color> dies, <color=purple><b>Neurotoxin</b></color> spreads to the nearest insect within <color=green><b>{ContagionRange:0.##}</b></color> tiles.";
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
+               $"Increase <color=purple><b>Neurotoxin</b></color>'s damage by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"Increase <color=purple><b>Neurotoxin</b></color>'s <color=red><b>Current Health</b></color> damage by <color=green><b>{sharepl * 100f:0.##}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath2Level * 100f:0.##}%</b></color>]\n\n" +
                $"{Level5Section(path2Level, maxBonus)}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
@@ -549,17 +596,26 @@ public class PoisonShroom : Shooter
     }
 
     public override string GetSkillDesription() =>
-        $"<color=#B07CFF><b>Mind Control</b></color>: takes over the mind of an insect in range, turning it into an ally for good. It walks back along its path and attacks other insects. Bosses resist. Up to <color=green><b>{MaxControlled}</b></color> at once.";
+        "Take over an insect's mind. For the remainder of its lifetime, it walks backwards along the path and fights for the garden.";
+
+    // "also show in the skill tooltip how many insects are mind controlled" (Tommy, 2026-12-26): of how many can be, red at the
+    // limit, when the skill can't be cast. only in the game, not on the loadout screen or in Discoveries (PlantPreview)
+    private string ControlledLine()
+    {
+        if (BuildingPreview) return "";
+        int count = Controlled;
+        return $"<color=#B07CFF><b>Mind Controlled</b></color> insects: <color={(count < MaxControlled ? "green" : "red")}><b>{count}/{MaxControlled}</b></color>\n\n";
+    }
 
     public override string GetPath3Description(bool details = false)
     {
         float adpl = PSData?.path3ControlledAttackPerLevel ?? 0.1f;
         float hppl = PSData?.path3ControlledHealthPerLevel ?? 0.1f;
-        return $"Skill:\n\n{GetSkillDesription()}\n\n{UpgradesBreak}" +
+        return $"Skill:\n\n{GetSkillDesription()}\n\n{ControlledLine()}{UpgradesBreak}" +
                $"Increase the controlled insect's <color=green><b>Attack Damage</b></color> by <color=green><b>{adpl * 100f:F0}%</b></color> per level. [<color=green><b>+{adpl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
                $"Increase the controlled insect's <color=red><b>Max Health</b></color> by <color=green><b>{hppl * 100f:F0}%</b></color> per level. [<color=green><b>+{hppl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, "The controlled insect's attacks inflict <color=purple><b>Neurotoxin</b></color>.")}\n\n" +
+               $"{Level5Section(path3Level, "The controlled insect's attacks inflict <color=purple><b>Neurotoxin</b></color>.\n\nElite insects can be mind controlled.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }

@@ -10,13 +10,10 @@ using UnityEngine;
 public class MindControlledEffect : HypnotizedEffect
 {
     private static readonly Color Tint = new Color(0.80f, 0.64f, 1f);
-    private static int _turned;
 
     private readonly PoisonShroom shroom;
     private readonly float attackBonus, healthBonus;
-    // when it was turned, for the cap: the first one turned is the first to go (PoisonShroom.MakeRoom)
-    public readonly int Order;
-    // the young of a controlled Queen Ant are born his too, but only she counts toward the cap
+    // the young of a controlled Queen Ant are born his too, but only she counts toward the limit (PoisonShroom.Controlled)
     public readonly bool Counted;
 
     public MindControlledEffect(Entity target, PoisonShroom shroom, float attackBonus, float healthBonus, bool counted = true)
@@ -26,7 +23,6 @@ public class MindControlledEffect : HypnotizedEffect
         this.attackBonus = attackBonus;
         this.healthBonus = healthBonus;
         Counted = counted;
-        Order = ++_turned;
         elementalType = ElementalType.Poison;
     }
 

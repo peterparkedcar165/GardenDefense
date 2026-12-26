@@ -202,6 +202,9 @@ public abstract class Insect : Entity, IAttackable
     // how the wind takes it (InsectData.weight); an elite is always heavy (Tommy, 2026-12-04). the dandelion's cyclone no
     // longer reads it (it gathers every insect but a boss since 2026-12-05)
     public InsectWeight Weight => isElite ? InsectWeight.Heavy : data != null ? data.weight : InsectWeight.Medium;
+    // an elite: from an elite group, or one by its own data (InsectData.threatType Elite, the word on its card; none today).
+    // the poison shroom's mind control only takes one at his max skill level (Tommy, 2026-12-26)
+    public bool CountsAsElite => isElite || (data != null && data.threatType == ThreatType.Elite);
     // a boss (InsectData.threatType Boss): the dandelion's cyclone only slows it
     public bool IsBoss => data != null && data.threatType == ThreatType.Boss;
     // the plants that hurt it or put an effect on it, each an assist when it dies to another (PlantStats)

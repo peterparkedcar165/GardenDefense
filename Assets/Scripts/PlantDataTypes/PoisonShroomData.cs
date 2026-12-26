@@ -9,15 +9,19 @@ public class PoisonShroomData : PlantData
     [Tooltip("seconds Neurotoxin lasts, started over by every hit (Tommy, 2026-12-25: 6)")]
     [FormerlySerializedAs("baseToxinDuration")]
     public float baseNeurotoxinDuration = 6f;
-    [Tooltip("a Neurotoxin tick, one a second, deals his Attack Damage divided by this, whatever the duration (Tommy, 2026-12-25: 6)")]
-    public float neurotoxinDamageDivisor = 6f;
 
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 6f;
     public float path1AttackSpeedPerLevel = 0.06f;
     public float path1AttackRangePerLevel = 0.1f;
 
-    [Header("Path 2 Scaling (Neurotoxin's Current Health damage)")]
+    [Header("Path 2 Scaling (Neurotoxin)")]
+    [Tooltip("Magic Damage of a Neurotoxin tick, one a second, whatever his Attack Damage (Tommy, 2026-12-26: 16)")]
+    public float baseNeurotoxinDamage = 16f;
+    [Tooltip("added to it per Passive level (Tommy, 2026-12-26: 8)")]
+    public float path2NeurotoxinDamagePerLevel = 8f;
+    [Tooltip("share of his Magic Power a tick deals on top (Tommy, 2026-12-26: it scales with magic power; 15% is Claude's number, proposal, the same as the Sunflower's Sunray and the Dandelion's Cyclone)")]
+    public float neurotoxinMagicPowerScaling = 0.15f;
     [Tooltip("share of the insect's CURRENT health every Neurotoxin tick deals on top (Tommy, 2026-12-26: 1.2%)")]
     public float baseNeurotoxinHealthShare = 0.012f;
     [Tooltip("added to that share per Passive level (Tommy, 2026-12-26: 0.4%)")]
@@ -31,7 +35,7 @@ public class PoisonShroomData : PlantData
     public float contagionRange = 1.5f;
 
     [Header("Path 3 (Mind Control)")]
-    [Tooltip("how many insects can be under his Mind Control at once; one more and the one turned first dies (the prompt's, proposal)")]
+    [Tooltip("how many insects can be under Mind Control at once, every Poison Shroom's counted together; with that many the skill can't be cast (Tommy, 2026-12-26: 3)")]
     public int maxControlled = 3;
     [Tooltip("Attack Damage the insect he turns gets per Skill level (Claude's number, proposal: 10%)")]
     public float path3ControlledAttackPerLevel = 0.1f;

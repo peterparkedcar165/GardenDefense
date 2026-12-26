@@ -739,7 +739,11 @@ public abstract class Plant : Entity, IAttackable
     public float baseSkillRadius, skillRadius, skillRadiusAdder, skillRadiusMultiplier;
     public float baseSkillDamageMultiplier, skillDamageMultiplier, skillDamageMultiplierAdder;
     public float baseSkillHealth, skillHealth;
-    public virtual bool SkillReady => path3Unlocked && skillCooldownTimer <= 0 && !IsSilenced && !IsChanneling;
+    public virtual bool SkillReady => path3Unlocked && skillCooldownTimer <= 0 && !IsSilenced && !IsChanneling && !SkillHeld;
+    // a plant's own rule that keeps its skill from being cast though it has cooled down (the Poison Shroom with as many insects
+    // under Mind Control as he can have, Tommy, 2026-12-26): its button is covered as if silenced, the widget's circle doesn't
+    // glow, auto cast waits
+    public virtual bool SkillHeld => false;
 
     // call whenever something reduces this plant's Skill Cooldown by a fixed amount outside of
     // its normal per-frame tick (the Symbiosis/Wither family
@@ -936,7 +940,7 @@ public abstract class Plant : Entity, IAttackable
         else { UpdateAttackBar(focused); UpdatePassiveBar(focused); }
 
         float charge = skillCooldown > 0f ? Mathf.Clamp01(1f - skillCooldownTimer / skillCooldown) : 1f;
-        _widget.SetSkill(path3Unlocked, charge, skillCooldownTimer <= 0f);
+        _widget.SetSkill(path3Unlocked, charge, skillCooldownTimer <= 0f && !SkillHeld);
 
         PlantWidgetStyle style = PlantWidget.Style;
         bool hurt = health < maxHealth || TotalShield > 0f;

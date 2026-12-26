@@ -1,11 +1,12 @@
 using UnityEngine;
 
-// the Poison Shroom's Neurotoxin (Tommy, 2026-12-25: his attack is "dealing X Magic Damage and applying Neurotoxin for 6
-// seconds, which deals X Magic Damage per second"; it was Toxin, which stacked, until then). one tick a second, the first
-// one a second after the hit that put it on, which has just dealt its own damage. a tick deals his Attack Damage divided
-// by 6 however long it lasts ("should the neurotoxin duration be increase, the damage per tick remains the same, but
-// overall damage will increase"), plus his passive's share of the insect's current health, as one Poison Magic hit (one
-// damage number). it doesn't stack: hit again, its duration starts over and it ticks on where it was. at his max Attack
+// the Poison Shroom's Neurotoxin, his passive (Tommy, 2026-12-26: "Attacks inflict Neurotoxin, dealing X Magic Damage plus"
+// a share of the target's current health "per second"; it was Toxin, which stacked, until 2026-12-25). one tick a second,
+// the first one a second after the hit that put it on, which has just dealt its own damage. a tick deals a flat amount
+// from his Passive level and his Magic Power, his Attack Damage no longer counts (it was a sixth of that until 2026-12-26),
+// the same however long it lasts ("should the neurotoxin duration be increase, the damage per tick remains the same, but
+// overall damage will increase"), plus the share of the insect's current health, as one Poison Magic hit (one damage
+// number). it doesn't stack: hit again, its duration starts over and it ticks on where it was. at his max Attack
 // level a tick counts as an attack (Attack and DoT tags, Entity.IsAttackTick): it fires on hit effects, but never puts
 // Neurotoxin on (only his attack, his Mind Controlled insects' hits and Contagion do) and nothing that counts attacks
 // counts it. at his max Passive level it jumps on when the insect dies with it (Contagion, PoisonShroom.SpreadContagion).
