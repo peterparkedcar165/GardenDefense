@@ -2,7 +2,7 @@
 from the skill tree assets, each plant's PlantData and the PlantRegistry, and its pixel portraits from their icon sprites.
 python -I Tools/PlantGrowthNodes/refresh.py <the live index.html> <a folder to write to>
 writes index.html and icons/<plant>.png there and prints every difference; painted portraits are left as they are, the
-page's own words (its date in the foot) and a node's "note" are by hand"""
+page's own words (its date in the foot, each stat's name in STAT) and a node's "note" are by hand"""
 import glob, json, os, re, struct, sys, zlib
 
 page, out = sys.argv[1], sys.argv[2]
@@ -131,4 +131,7 @@ for p in data:
 data.sort(key=lambda p: p['unlock'])
 body = json.dumps(data, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 open(out + '/index.html', 'w', encoding='utf-8', newline='').write(src[:block.start(2)] + body + src[block.end(2):])
+named = set(re.findall(r'(\w+):\[', re.search(r'const STAT = \{(.*?)\n\};', src, re.S).group(1)))
+for stat in sorted({e['stat'] for p in data for s in p['steps'] for n in s for e in n['effects']} - named):
+    print('NO NAME for', stat, 'in the page\'s STAT table, it would show as its code name: add it by hand')
 print('written', len(data), 'plants, portraits', sorted(os.listdir(out + '/icons')))
