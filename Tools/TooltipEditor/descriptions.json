@@ -1328,8 +1328,8 @@
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\\n\\nAttacks inflict <color=purple><b>Neurotoxin</b></color>, dealing <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinBaseDamage:F0}</b></color> [<color=#FFB6C1><b>+{NeurotoxinMagicPowerDamage:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinHealthShare * 100f:0.##}%</b></color> of the target's <color=red><b>Current Health</b></color> per second.",
-     "details": "The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\\n\\nAttacks inflict <color=purple><b>Neurotoxin</b></color>, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({PSData?.baseNeurotoxinDamage ?? 16f:F0}) + ({dmgpl:F0}/Lvl.) + </b></color><color=#FFB6C1><b>{NeurotoxinMagicPowerScaling * 100f:0.#}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> per second.",
+     "overview": "The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\\n\\nAttacks inflict <color=purple><b>Neurotoxin</b></color> for <color=green><b>{NeurotoxinDuration:0.##}</b></color> seconds, dealing <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinBaseDamage:F0}</b></color> [<color=#FFB6C1><b>+{NeurotoxinMagicPowerDamage:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinHealthShare * 100f:0.##}%</b></color> of the target's <color=red><b>Current Health</b></color> {NeurotoxinPace}.\\n\\nThe {GetName()} can be placed on any unobstructed tile.",
+     "details": "The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\\n\\nAttacks inflict <color=purple><b>Neurotoxin</b></color> for <color=green><b>{NeurotoxinDuration:0.##}</b></color> seconds, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({PSData?.baseNeurotoxinDamage ?? 16f:F0}) + ({dmgpl:F0}/Lvl.) + </b></color><color=#FFB6C1><b>{NeurotoxinMagicPowerScaling * 100f:0.#}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> {NeurotoxinPace}.\\n\\nThe {GetName()} can be placed on any unobstructed tile.",
      "upgrades": [
       "Increase <color=purple><b>Neurotoxin</b></color>'s damage by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath2Level:F0}</b></color>]",
       "Increase <color=purple><b>Neurotoxin</b></color>'s <color=red><b>Current Health</b></color> damage by <color=green><b>{sharepl * 100f:0.##}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath2Level * 100f:0.##}%</b></color>]"
@@ -1354,7 +1354,10 @@
      "extra": [],
      "overviewFrom": "GetSkillDesription"
     }
-   ]
+   ],
+   "props": {
+    "NeurotoxinPace": "per second"
+   }
   },
   {
    "id": "Rhodiola",
