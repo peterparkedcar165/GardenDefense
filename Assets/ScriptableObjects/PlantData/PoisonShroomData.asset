@@ -25,7 +25,7 @@ MonoBehaviour:
   elementalType: 3
   damageType: 1
   harmless: 0
-  sunCost: 225
+  sunCost: 200
   placementLimit: 0
   tauntValue: 3
   retainsAggro: 0
@@ -35,7 +35,7 @@ MonoBehaviour:
   skillTree: {fileID: 11400000, guid: cbe70921f14af7542941ad69f4ad25c9, type: 2}
   fertilizerPossibleStats: 0f0000002d00000021000000
   baseMaxHealth: 300
-  baseAttackDamage: 40
+  baseAttackDamage: 44
   baseMagicPower: 0
   baseAttackSpeed: 0.3
   baseAttackRange: 2.5
@@ -94,7 +94,7 @@ MonoBehaviour:
   projectileHeight: 1.2
   basePassiveCooldown: 0
   basePassiveDuration: 0
-  baseSkillCooldown: 120
+  baseSkillCooldown: 40
   baseSkillDuration: 0
   channelDuration: 0
   baseSkillRadius: 0
@@ -122,7 +122,7 @@ MonoBehaviour:
   attackHitDelay: 0.4
   baseNeurotoxinDuration: 6
   neurotoxinDamageDivisor: 6
-  path1AttackDamagePerLevel: 4
+  path1AttackDamagePerLevel: 6
   path1AttackSpeedPerLevel: 0.06
   path1AttackRangePerLevel: 0.14
   baseNeurotoxinHealthShare: 0.012
