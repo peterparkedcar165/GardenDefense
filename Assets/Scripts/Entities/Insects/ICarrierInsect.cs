@@ -4,7 +4,8 @@
 // gravity, and exclude it from single-target selection while still leaving it vulnerable to
 // AoE/splash damage. Insect.Kill()/Kill(Entity) already call DropCarriedInsect() on death for
 // any insect implementing this, so a future carrier type only needs to implement TryCarry and
-// keep the carried insect's carriedBy field in sync with pickup/drop
+// keep the carried insect's carriedBy field in sync with pickup/drop. a friendly carrier (under the
+// Poison Shroom's Mind Control) carries nothing, so TryCarry refuses then (Tommy, 2026-12-26)
 public interface ICarrierInsect
 {
     Insect CarriedInsect { get; }

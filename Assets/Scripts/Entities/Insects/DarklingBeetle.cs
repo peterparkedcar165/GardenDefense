@@ -41,6 +41,10 @@ public class DarklingBeetle : Insect, ICarrierInsect
         if (carriedInsect != null && !carriedInsect.IsAlive)
             DropCarriedInsect();
 
+        // one on the garden's side carries nothing any more (Tommy, 2026-12-26: "a carrier insect can no longer carry if its mind
+        // controlled (there's no point)"). what it carried was dropped as it turned (Insect.ApplyHypnosis)
+        if (team == Team.Friendly) return;
+
         if (carriedInsect != null || _isPickingUp || Time.time < _pickupsHeldUntil) return;
 
         pickupCheckTimer -= Time.deltaTime;
@@ -86,8 +90,10 @@ public class DarklingBeetle : Insect, ICarrierInsect
         _isPickingUp = false;
     }
 
+    // false too if either of them turned friendly while it was picking the other up
     public bool TryCarry(Insect target)
     {
+        if (team == Team.Friendly || (target != null && target.team == Team.Friendly)) return false;
         if (target == null || !target.IsAlive || carriedInsect != null || target.carriedBy != null) return false;
         carriedInsect = target;
         target.carriedBy = this;

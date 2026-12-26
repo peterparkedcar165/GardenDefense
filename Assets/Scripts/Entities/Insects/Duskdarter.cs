@@ -56,6 +56,10 @@ public class Duskdarter : FlyingInsect, ICarrierInsect
         if (carriedInsect != null && !carriedInsect.IsAlive)
             carriedInsect = null;
 
+        // one on the garden's side carries nothing any more (Tommy, 2026-12-26: "a carrier insect can no longer carry if its mind
+        // controlled (there's no point)"). what it carried was dropped as it turned (Insect.ApplyHypnosis)
+        if (team == Team.Friendly) return;
+
         // only begins looking for a pickup while actually flying (e.g. not while grounded by a
         // hard CC, or already mid-landing-for-pickup)
         if (carriedInsect != null || _isPickingUp || !isFlying || Time.time < _pickupsHeldUntil) return;
@@ -141,9 +145,11 @@ public class Duskdarter : FlyingInsect, ICarrierInsect
     }
 
     // public so a wave spawner can also call this right after spawning both insects, to have a
-    // Duskdarter start a level already carrying a specific passenger
+    // Duskdarter start a level already carrying a specific passenger. false too if either of them
+    // turned friendly while it was picking the other up
     public bool TryCarry(Insect target)
     {
+        if (team == Team.Friendly || (target != null && target.team == Team.Friendly)) return false;
         if (target == null || !target.IsAlive || carriedInsect != null || target.carriedBy != null) return false;
         carriedInsect = target;
         target.carriedBy = this;
