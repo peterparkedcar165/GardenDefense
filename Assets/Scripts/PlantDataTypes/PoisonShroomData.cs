@@ -13,7 +13,7 @@ public class PoisonShroomData : PlantData
     public float neurotoxinDamageDivisor = 6f;
 
     [Header("Path 1 Scaling")]
-    public float path1AttackDamagePerLevel = 4f;
+    public float path1AttackDamagePerLevel = 6f;
     public float path1AttackSpeedPerLevel = 0.06f;
     public float path1AttackRangePerLevel = 0.1f;
 
