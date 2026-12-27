@@ -157,8 +157,8 @@ public class PlantUpgradeUI : EntityInfoPanel
     [SerializeField] private TMP_Text transplantCooldownText;
 
     [Header("Bond")]
-    // visible only for plants with a bond (Carrot, Snowdrop). it was the per plant auto cast button until auto cast became
-    // the one Auto Cast button left of the Sun count (Tommy, 2026-12-24)
+    // visible only for plants with a bond (Carrot, Snowdrop) and as the Calendula's Lock (Tommy, 2026-12-26). it was the per
+    // plant auto cast button until auto cast became the one Auto Cast button left of the Sun count (Tommy, 2026-12-24)
     [FormerlySerializedAs("autoCastButton")]
     [SerializeField] private Button bondButton;
     [FormerlySerializedAs("autoCastButtonText")]
@@ -190,6 +190,7 @@ public class PlantUpgradeUI : EntityInfoPanel
     private int shownSkillSeconds = ShownNoPrice;
     private int shownTransplant = ShownNoPrice;
     private int shownBond = ShownNoPrice;
+    private string shownBondWord;
     // the comfort marks' images, looked up once
     private Image comfortMinImage, comfortMaxImage;
 
@@ -229,6 +230,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         UseSmallUpgradeButtons();
         UsePortraitFrame();
         BuildStatsButton();
+        WatchBondButton();
         // the settings' Text size Large on the panel's texts; the tooltip sizes its own (TooltipFontSize)
         if (panel != null)
             LargeTextScaler.Attach(panel, t => tooltipPanel != null && t.transform.IsChildOf(tooltipPanel.transform));
@@ -1124,14 +1126,51 @@ public class PlantUpgradeUI : EntityInfoPanel
 
     private void RefreshBondButton()
     {
-        if (bondButton == null || !selectedPlant.UsesBond) return;
-        bool targeting = SkillTargetingManager.instance.IsPlantTargeting;
+        if (bondButton == null) return;
+        // the Calendula's Lock comes with her skill, which can be unlocked while her panel is open
+        bool used = selectedPlant.UsesBond;
+        if (bondButton.gameObject.activeSelf != used)
+        {
+            bondButton.gameObject.SetActive(used);
+            StackSideButtons();
+        }
+        if (!used) return;
+        if (bondHovered) ShowBondTooltip();
         if (bondButtonText == null) return;
-        // 2 picking, 1 on, 0 off; built again only when that changes
-        int state = targeting ? 2 : selectedPlant.IsBonded ? 1 : 0;
-        if (state == shownBond) return;
+        // 2 picking, 1 on, 0 off; built again only when that or the plant's word for it changes
+        int state = selectedPlant.IsPickingBond ? 2 : selectedPlant.IsBonded ? 1 : 0;
+        string word = selectedPlant.BondWord;
+        if (state == shownBond && word == shownBondWord) return;
         shownBond = state;
-        bondButtonText.text = targeting ? "Pick one" : $"Bond: {(selectedPlant.IsBonded ? "On" : "Off")}";
+        shownBondWord = word;
+        bondButtonText.text = state == 2 ? "Pick one" : $"{word}: {(state == 1 ? "On" : "Off")}";
+    }
+
+    // the button's tooltip, for a plant that has one (Plant.TryGetBondTooltip: the Calendula's Lock). kept up to date while
+    // the pointer is on it, as a click changes what it says
+    private bool bondHovered, bondTipShown;
+    private readonly string[] bondTipSections = new string[1];
+
+    private void WatchBondButton()
+    {
+        if (bondButton == null) return;
+        UIHoverRelay hover = bondButton.gameObject.AddComponent<UIHoverRelay>();
+        hover.onEnter = () => { bondHovered = true; ShowBondTooltip(); };
+        hover.onExit = () =>
+        {
+            bondHovered = false;
+            if (bondTipShown) HideTooltip();
+            bondTipShown = false;
+        };
+    }
+
+    private void ShowBondTooltip()
+    {
+        if (selectedPlant == null || !selectedPlant.TryGetBondTooltip(out string title, out string text, out string clicks)) return;
+        bondTipSections[0] = text;
+        ShowSectionedTooltip(title, bondTipSections, clicks);
+        MoveTooltipLeftOf((RectTransform)bondButton.transform);
+        bondTipShown = true;
     }
 
     private static string FlyingLabel(Plant plant) => plant.prioritizeFlying ? "Flyers" : "Default";
@@ -1566,6 +1605,24 @@ public class PlantUpgradeUI : EntityInfoPanel
         Transform parent = tipRect.parent != null ? tipRect.parent : root;
         Vector3 move = parent.InverseTransformVector(root.TransformVector(new Vector3(0f, shift, 0f)));
         tipRect.anchoredPosition += new Vector2(0f, move.y);
+    }
+
+    // the shown tooltip moved left until it is clear of this. the side buttons lie where it is shown: over the button it is
+    // about, it would take the pointer from it and blink. the next tooltip laid out starts from its own spot again
+    private void MoveTooltipLeftOf(RectTransform of)
+    {
+        Canvas canvas = tooltipPanel.GetComponentInParent<Canvas>();
+        if (canvas == null) return;
+        RectTransform root = (RectTransform)canvas.rootCanvas.transform;
+        RectTransform tipRect = (RectTransform)tooltipPanel.transform;
+        tipRect.GetWorldCorners(tooltipCorners);
+        float right = root.InverseTransformPoint(tooltipCorners[2]).x;
+        of.GetWorldCorners(tooltipCorners);
+        float edge = root.InverseTransformPoint(tooltipCorners[0]).x - SideButtonGap * Px;
+        if (right <= edge + 0.1f) return;
+        Transform parent = tipRect.parent != null ? tipRect.parent : root;
+        Vector3 move = parent.InverseTransformVector(root.TransformVector(new Vector3(edge - right, 0f, 0f)));
+        tipRect.anchoredPosition += new Vector2(move.x, 0f);
     }
 
     // the hover tooltip's panel, for a panel shown beside it (the wave preview)

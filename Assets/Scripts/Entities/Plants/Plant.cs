@@ -20,11 +20,16 @@ public enum PlantRole { Tank, DPS, Support }
 // a plant's bond (Carrot's Soil Bond, Snowdrop's Snow Bond), captured on death and restored on revival. the partner is
 // kept by its tile, so the bond keeps working even if that plant itself dies and gets revived later, since it's resolved
 // live from the tile rather than pinned to the old (destroyed) instance. it was the per plant auto cast state until auto
-// cast became one button for every plant (Tommy, 2026-12-24); the bonds are all that is left of it
+// cast became one button for every plant (Tommy, 2026-12-24); the bonds are all that is left of it, and the Calendula's
+// lock since 2026-12-26
 [System.Serializable]
 public struct BondState
 {
     public Tile partnerTile;
+    // the plant itself and the prefab it was placed from, for a lock that stays with its plant (the Calendula's). only
+    // held while playing, never written into a scene's tiles
+    [System.NonSerialized] public Plant partner;
+    [System.NonSerialized] public GameObject partnerPrefab;
 }
 
 [System.Serializable]
@@ -627,10 +632,20 @@ public abstract class Plant : Entity, IAttackable
     public virtual void RelocateMinionFormation(Vector3 worldPoint) { }
 
     // plants with a bond (Carrot, Snowdrop): the info panel's Bond button picks the partner, a second click breaks it.
-    // a bond, not the skill, so it stays its own button now that auto cast is one button for every plant (Tommy, 2026-12-24)
+    // a bond, not the skill, so it stays its own button now that auto cast is one button for every plant (Tommy, 2026-12-24).
+    // the Calendula's lock is the same button with its own word and a tooltip (Tommy, 2026-12-26)
     public virtual bool UsesBond => false;
     public virtual bool IsBonded => false;
     public virtual void ToggleBond() { }
+    public virtual string BondWord => "Bond";
+    // the player is picking the partner right now (the button reads "Pick one")
+    public virtual bool IsPickingBond => SkillTargetingManager.instance != null && SkillTargetingManager.instance.IsPlantTargeting;
+    // what the button's tooltip says, false for none
+    public virtual bool TryGetBondTooltip(out string title, out string text, out string clicks)
+    {
+        title = text = clicks = null;
+        return false;
+    }
 
     // ---------- auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt) ----------
 

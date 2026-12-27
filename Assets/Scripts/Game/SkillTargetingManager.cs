@@ -153,6 +153,8 @@ public class SkillTargetingManager : MonoBehaviour
     private bool cancelledPlantThisFrame = false;
     public bool WasPlantCancelledThisFrame => cancelledPlantThisFrame;
     public Plant PlantTargetingSource { get; private set; }
+    // the plant being picked goes to this method: tells a plant's two picks apart (the Calendula's skill and her lock)
+    public bool IsPickingPlantFor(Action<Plant> confirm) => isPlantTargeting && onPlantConfirm == confirm;
 
     private bool isDeadTileTargeting = false;
     private Action<Tile> onDeadTileConfirm;

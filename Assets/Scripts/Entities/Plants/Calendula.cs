@@ -322,6 +322,8 @@ public class Calendula : Aura
         TrackAttackTarget();
         UpdateCharge();
         UpdateHandFlame();
+        UpdateLock();
+        UpdateLockHighlight();
     }
 
     protected override void OnDestroy()
@@ -333,6 +335,7 @@ public class Calendula : Aura
         VanishSentWisps();
         ClearSparks();
         if (_handFlame != null) Destroy(_handFlame.gameObject);
+        if (_lockHighlighted != null) _lockHighlighted.ClearHighlight();
     }
 
     // ---------- attack: the blow ----------
@@ -858,9 +861,18 @@ public class Calendula : Aura
 
     // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the strongest single target attacker (a Shooter or Melee plant)
     // that is attacking now, picked again each cast: an insect within its reach, the most attack damage times attack speed.
-    // not herself (her own wisps guard her already) nor a plant another Calendula glows on. its score is 1
+    // not herself (her own wisps guard her already) nor a plant another Calendula glows on. its score is 1. locked on a
+    // plant (below) she only casts there: while an insect is within its reach or attacking it, and not while it still
+    // glows, by her or by another Calendula (Claude's picks)
     public override AutoCastPlan PlanAutoCast()
     {
+        Plant locked = LivingLock;
+        if (locked != null)
+        {
+            bool wants = locked.GetEffect<FloralGlowEffect>() == null
+                && (AutoCastAim.BestReachable(locked, out _) != null || AutoCastAim.UnderAttack(locked));
+            return AutoCastPlan.At(locked.transform.position, wants ? 1f : 0f, () => CastFloralGlow(locked, effectivePath3Level + 1));
+        }
         Plant best = AutoCastAim.BestAlly(StrikerStrength, out _);
         if (best == null) return default;
         return AutoCastPlan.At(best.transform.position, 1f, () => CastFloralGlow(best, effectivePath3Level + 1));
@@ -947,6 +959,115 @@ public class Calendula : Aura
         if (plant != _guarded) return;
         _guarded = null;
         VanishSentWisps();
+    }
+
+    // ---------- the skill's lock ----------
+
+    // Tommy, 2026-12-26: "calendula should have a lock on mechanic for the skill so that when playing on Auto, the player can
+    // choose which plant the calendula will focus on". the Lock button beside her panel (the Bond button, Plant.UsesBond),
+    // there once her skill is unlocked: a click and then a plant locks her on it, another click lets it go. only auto cast
+    // reads it (PlanAutoCast), a cast by hand goes where the player says. any plant her skill can go to can be locked.
+    // the lock stays with its plant: it moves with a transplant, waits on the tile of a fallen one until it is revived (she
+    // picks for herself meanwhile) and ends when the plant is uprooted or another kind stands in its place. it outlives
+    // her own death too, like a bond (all Claude's picks)
+    private Plant _locked;
+    // where it stands or fell, null without a lock, and the prefab it was placed from, to know it again once revived
+    private Tile _lockedTile;
+    private GameObject _lockedPrefab;
+    private Plant _lockHighlighted;
+
+    private Plant LivingLock => _locked != null && _locked.IsAlive ? _locked : null;
+
+    public override bool UsesBond => SkillUnlocked;
+    public override bool IsBonded => _lockedTile != null;
+    public override string BondWord => "Lock";
+    // her skill picks a plant too, so only the lock's own pick counts
+    public override bool IsPickingBond =>
+        base.IsPickingBond && SkillTargetingManager.instance.IsPickingPlantFor(OnLockTargetConfirmed);
+
+    public override void ToggleBond()
+    {
+        if (IsBonded) LockOn(null);
+        else SkillTargetingManager.instance.BeginPlantTargeting(OnLockTargetConfirmed, this);
+    }
+
+    private void OnLockTargetConfirmed(Plant targetPlant)
+    {
+        if (targetPlant != null) LockOn(targetPlant);
+    }
+
+    private void LockOn(Plant plant)
+    {
+        _locked = plant;
+        _lockedTile = plant != null ? plant.occupiedTile : null;
+        _lockedPrefab = plant != null ? plant.selfPrefab : null;
+    }
+
+    private void UpdateLock()
+    {
+        if (_lockedTile == null) return;
+        if (_locked != null)
+        {
+            if (_locked.occupiedTile != null) _lockedTile = _locked.occupiedTile;
+            return;
+        }
+        // it fell and still lies there: wait for it
+        if (_lockedTile.HasDeadPlant && _lockedTile.deadPlant.prefab == _lockedPrefab) return;
+        // revived, it is a new plant on the same tile. anything else there, or nothing, and the lock is over
+        Plant there = Plant.GetPlantOnTile(_lockedTile);
+        LockOn(there != null && there.selfPrefab == _lockedPrefab ? there : null);
+    }
+
+    // while she is selected the plant she is locked on is outlined in yellow, as her old auto cast target was
+    private void UpdateLockHighlight()
+    {
+        Plant desired = IsSelected ? LivingLock : null;
+        if (_lockHighlighted != null && _lockHighlighted != desired) _lockHighlighted.ClearHighlight();
+        if (desired != null) desired.SetHighlight(Color.yellow);
+        _lockHighlighted = desired;
+    }
+
+    public override BondState CaptureBondState() =>
+        new BondState { partnerTile = _lockedTile, partner = _locked, partnerPrefab = _lockedPrefab };
+
+    // what became of the plant while she was gone is sorted out by the next UpdateLock
+    public override void RestoreBondState(BondState state)
+    {
+        _lockedTile = state.partnerTile;
+        _locked = state.partner;
+        _lockedPrefab = state.partnerPrefab;
+    }
+
+    public override bool TryGetBondTooltip(out string title, out string text, out string clicks)
+    {
+        const string Auto = "<b>Auto Cast</b>", Glow = "<color=orange><b>Floral Glow</b></color>";
+        string how;
+        if (IsPickingBond)
+        {
+            title = "Lock: Pick one";
+            text = $"Click the plant the {GetName()} should keep {Glow} for.";
+            how = "Right click to cancel";
+        }
+        else if (IsBonded)
+        {
+            Plant kind = _locked != null ? _locked : _lockedPrefab != null ? _lockedPrefab.GetComponent<Plant>() : null;
+            string name = $"<b>{(kind != null ? kind.DisplayName : "plant")}</b>";
+            title = "Lock: On";
+            text = _locked == this
+                ? $"With {Auto} on, the {GetName()} keeps {Glow} for herself, and casts it once she is in a fight."
+                : $"With {Auto} on, the {GetName()} sends {Glow} only to the {name}, once it is in a fight.";
+            if (_locked == null) text += $"\n\nThe {name} has fallen. Until it is revived, the {GetName()} picks a plant herself.";
+            how = "Left click to let go";
+        }
+        else
+        {
+            title = "Lock: Off";
+            text = $"With {Auto} on, the {GetName()} sends {Glow} to the strongest attacker in the fight. " +
+                   "Lock her on a plant and she keeps it for that one.";
+            how = "Left click, then click a plant";
+        }
+        clicks = $"<color=grey>[{how}]</color>";
+        return true;
     }
 
     // ---------- Petals' max level: the wisps attack ----------
