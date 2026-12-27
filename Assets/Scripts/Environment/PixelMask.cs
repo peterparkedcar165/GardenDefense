@@ -28,6 +28,7 @@ public static class PixelMask
     private static readonly Dictionary<Texture2D, Color32[]> TexturePixels = new Dictionary<Texture2D, Color32[]>();
     private static readonly Dictionary<Sprite, Rect> Boxes = new Dictionary<Sprite, Rect>();
     private static readonly Dictionary<(Sprite, int, int, int), Sprite> Rims = new Dictionary<(Sprite, int, int, int), Sprite>();
+    private static readonly Dictionary<Sprite, Spread> Spreads = new Dictionary<Sprite, Spread>();
     // the last sprite SpriteAlpha read: the afterimage and the highlight of an insect that is hit ask for the same one
     private static Sprite lastRead;
     private static byte[] lastAlpha;
@@ -41,6 +42,7 @@ public static class PixelMask
         TexturePixels.Clear();
         Boxes.Clear();
         Rims.Clear();
+        Spreads.Clear();
         lastRead = null;
         lastAlpha = null;
         UnityEngine.SceneManagement.SceneManager.sceneLoaded -= DropPixels;
@@ -227,6 +229,65 @@ public static class PixelMask
         return box;
     }
 
+    // where a sprite draws something (at least half opaque), or any other frame of its sheet does, about a pixel of the map fine:
+    // all that a body covers from the first frame of its animation to the last. the stars in the water keep clear of it, so an idle
+    // doesn't make them blink (WaterStars; Tommy, 2026-12-27)
+    public class Spread
+    {
+        public Rect frame;     // the sprite's whole rect, in sprite units around its pivot
+        public int across, up;
+        public bool[] drawn;   // row by row from the bottom left
+
+        public bool Drawn(Vector2 p)
+        {
+            int x = Mathf.FloorToInt((p.x - frame.xMin) / frame.width * across), y = Mathf.FloorToInt((p.y - frame.yMin) / frame.height * up);
+            return x >= 0 && y >= 0 && x < across && y < up && drawn[y * across + x];
+        }
+    }
+
+    // scale: how big the sprite is drawn. null when its pixels can't be read (tightly packed or rotated). a sheet whose frames don't
+    // lie on a grid of the sprite's own size counts as that one frame. made once per sprite, read once per sheet
+    public static Spread SpreadOf(Sprite sprite, float scale)
+    {
+        if (sprite == null || sprite.texture == null) return null;
+        if (Spreads.TryGetValue(sprite, out Spread cached)) return cached;
+        foreach (KeyValuePair<Sprite, Spread> known in Spreads)
+            if (known.Value != null && known.Key != null && known.Key.texture == sprite.texture && known.Key.rect.size == sprite.rect.size && known.Key.pivot == sprite.pivot)
+                return Spreads[sprite] = known.Value;
+        return Spreads[sprite] = BuildSpread(sprite, scale);
+    }
+
+    private static Spread BuildSpread(Sprite sprite, float scale)
+    {
+        Texture2D sheet = sprite.texture;
+        Rect r = sprite.rect;
+        int w = Mathf.RoundToInt(r.width), h = Mathf.RoundToInt(r.height);
+        if (w <= 0 || h <= 0) return null;
+        Spread spread = new Spread { frame = new Rect(-sprite.pivot / sprite.pixelsPerUnit, r.size / sprite.pixelsPerUnit) };
+        bool grid = !sprite.packed && sheet.width % w == 0 && sheet.height % h == 0 && Mathf.RoundToInt(r.x) % w == 0 && Mathf.RoundToInt(r.y) % h == 0;
+        if (!grid)
+        {
+            byte[] alpha = SpriteAlpha(sprite, out RectInt region);
+            if (alpha == null || sprite.packed) return null;
+            spread.across = region.width;
+            spread.up = region.height;
+            spread.drawn = new bool[alpha.Length];
+            for (int i = 0; i < alpha.Length; i++) spread.drawn[i] = alpha[i] >= 128;
+            return spread;
+        }
+        // art finer than the map is copied smaller, a pixel of the map to a pixel
+        float size = Mathf.Min(1f, scale * 64f / sprite.pixelsPerUnit);
+        spread.across = Mathf.Max(1, Mathf.RoundToInt(w * size));
+        spread.up = Mathf.Max(1, Mathf.RoundToInt(h * size));
+        int columns = sheet.width / w, rows = sheet.height / h, wide = spread.across * columns;
+        Color32[] pixels = FromCard(sheet, wide, spread.up * rows);
+        if (pixels == null) return null;
+        spread.drawn = new bool[spread.across * spread.up];
+        for (int i = 0; i < pixels.Length; i++)
+            if (pixels[i].a >= 128) spread.drawn[i / wide % spread.up * spread.across + i % wide % spread.across] = true;
+        return spread;
+    }
+
     // a white rim, so many pixels wide, round a sprite's drawn pixels (at least half opaque), as a sprite that lies right on it:
     // full strength on its inner side and weaker by the pixel further out (the Poison Shroom's highlight as he attacks and the
     // one of the insect he hits, LitHighlight). gap: the pixels left free between the two. grid: for art much finer than the rim
@@ -343,20 +404,7 @@ public static class PixelMask
         Color32[] result = null;
         try
         {
-            if (tex.isReadable) result = tex.GetPixels32();
-            else
-            {
-                RenderTexture rt = RenderTexture.GetTemporary(tex.width, tex.height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
-                RenderTexture previous = RenderTexture.active;
-                Graphics.Blit(tex, rt);
-                RenderTexture.active = rt;
-                Texture2D copy = new Texture2D(tex.width, tex.height, TextureFormat.RGBA32, false, true);
-                copy.ReadPixels(new Rect(0, 0, tex.width, tex.height), 0, 0, false);
-                RenderTexture.active = previous;
-                RenderTexture.ReleaseTemporary(rt);
-                result = copy.GetPixels32();
-                Object.Destroy(copy);
-            }
+            result = tex.isReadable ? tex.GetPixels32() : FromCard(tex, tex.width, tex.height);
         }
         catch (System.Exception e)
         {
@@ -364,6 +412,31 @@ public static class PixelMask
         }
         TexturePixels[tex] = result;
         return result;
+    }
+
+    // a whole texture copied off the graphics card, as so many pixels across and up, row by row from the bottom left. null when it
+    // can't be read
+    public static Color32[] FromCard(Texture2D tex, int width, int height)
+    {
+        try
+        {
+            RenderTexture rt = RenderTexture.GetTemporary(width, height, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.Linear);
+            RenderTexture previous = RenderTexture.active;
+            Graphics.Blit(tex, rt);
+            RenderTexture.active = rt;
+            Texture2D copy = new Texture2D(width, height, TextureFormat.RGBA32, false, true);
+            copy.ReadPixels(new Rect(0, 0, width, height), 0, 0, false);
+            RenderTexture.active = previous;
+            RenderTexture.ReleaseTemporary(rt);
+            Color32[] pixels = copy.GetPixels32();
+            Object.Destroy(copy);
+            return pixels;
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogWarning($"[PixelMask] couldn't read the pixels of {tex.name}: {e.Message}");
+            return null;
+        }
     }
 
     // empty pixels the outside can't reach become solid

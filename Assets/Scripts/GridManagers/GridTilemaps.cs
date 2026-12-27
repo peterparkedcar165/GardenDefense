@@ -71,6 +71,9 @@ public static class GridTilemaps
         groundUnder = ground;
     }
 
+    // another map of the level by its name (Water, Collider, LowCollider, Trees), null before its grid manager has made its tiles
+    public static Tilemap LevelMap(string name) => Sibling(levelGround != null ? levelGround : levelCollider != null ? levelCollider : levelLowCollider, name);
+
     private static bool CellOf(Tile tile, out Vector3Int cell)
     {
         cell = default;
@@ -99,6 +102,8 @@ public static class GridTilemaps
         if (!IsRock(tile) || !CellOf(tile, out Vector3Int cell)) return false;
         if (Has(levelCollider, cell)) levelCollider.SetTile(cell, null);
         if (Has(levelLowCollider, cell)) levelLowCollider.SetTile(cell, null);
+        // it is no longer mirrored in the water
+        WaterReflections.ObstaclesChanged();
         ObstacleZone zone = tile.GetComponentInChildren<ObstacleZone>();
         if (zone != null)
         {

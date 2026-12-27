@@ -35,6 +35,8 @@ public class Sunflower : Shooter
     // just mirrors whichever side of her it's currently sitting on
     [SerializeField] private Transform bookTransform;
     [SerializeField] private SpriteRenderer bookSpriteRenderer;
+    // it is in her reflection too
+    public override SpriteRenderer HeldRenderer => bookSpriteRenderer;
     [SerializeField] private float bookBobAmplitude = 0.05f;
     [SerializeField] private float bookBobSpeed = 2f;
     // how quickly the book catches up to its target side when she flips facing - a flat Lerp

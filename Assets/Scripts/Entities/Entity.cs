@@ -87,6 +87,8 @@ public abstract class Entity : MonoBehaviour
     private Material _tintMaterial;
     // its sprite's own material, not the hit flash's nor a tint (a sprite stuck on it, Germinate's bulb, is lit as it is)
     public Material NormalSpriteMaterial => _originalMaterial;
+    // the tint it wears right now, null for none (its reflection in the water wears it too)
+    public Material SpriteTint => _tintMaterial;
     private Coroutine _flashCoroutine;
 
     [Header("Base Stats")]
@@ -1119,6 +1121,11 @@ public abstract class Entity : MonoBehaviour
     // body, for a visual stuck onto it (a web, an air bubble). nothing and its own transform for everything that doesn't float
     public virtual Vector3 BodyLift => Vector3.zero;
     public virtual Transform BodyTransform => transform;
+
+    // its reflection in the water (WaterReflections; Tommy, 2026-12-27): how far over its own place the line lies that it turns
+    // over, null for right where the lowest pixel drawn of it is, and a second sprite that is part of it (the Sunflower's book)
+    public virtual float? GroundLine => null;
+    public virtual SpriteRenderer HeldRenderer => null;
 
 // upon spawning, occurs before Start()
     protected virtual void Awake()

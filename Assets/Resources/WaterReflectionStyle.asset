@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c582bf239004e47ba5875fbe411c90a, type: 3}
+  m_Name: WaterReflectionStyle
+  m_EditorClassIdentifier: Assembly-CSharp::WaterReflectionStyle
+  on: 1
+  surfaceShader: {fileID: 4800000, guid: 224835bf77064ad48f231693a68ba5b9, type: 3}
+  reflectionShader: {fileID: 4800000, guid: 25a214f7b9104283991d9d3e64a48343, type: 3}
+  starShader: {fileID: 4800000, guid: e0e830f78f6b446eb31fc815d419e0cf, type: 3}
+  clearShader: {fileID: 4800000, guid: 43ede619cb934f1f944dea556e27acbb, type: 3}
+  water:
+    main: {r: 0.17254902, g: 0.6509804, b: 0.69803923, a: 1}
+    second: {r: 0.11764706, g: 0.5019608, b: 0.61960787, a: 1}
+    third: {r: 0.078431375, g: 0.4392157, b: 0.5882353, a: 1}
+    reach: 3
+  caveWater:
+    main: {r: 0.32156864, g: 0.8235294, b: 1, a: 1}
+    second: {r: 0.25490198, g: 0.69803923, b: 0.8901961, a: 1}
+    third: {r: 0.25490198, g: 0.69803923, b: 0.8901961, a: 1}
+    reach: 14
+  strength: 0.5
+  waterInThem: 0.28
+  steps: {x: 1, y: 0.85, z: 0.65, w: 0.4}
+  fadePixels: 66
+  tallFadePixels: 128
+  obstacleAlpha: 200
+  plantRise: 2
+  neverMirrored:
+  - {fileID: -141464243, guid: 7c36d290250865849be4d2c525506652, type: 3}
+  - {fileID: 912652347, guid: 7c36d290250865849be4d2c525506652, type: 3}
+  - {fileID: -20532561, guid: 7c36d290250865849be4d2c525506652, type: 3}
+  - {fileID: 679536011, guid: 7c36d290250865849be4d2c525506652, type: 3}
+  - {fileID: -2064840766, guid: 7c36d290250865849be4d2c525506652, type: 3}
+  - {fileID: -1295805738, guid: 7c36d290250865849be4d2c525506652, type: 3}
+  - {fileID: 1260414536, guid: 7c36d290250865849be4d2c525506652, type: 3}
+  - {fileID: -580742761, guid: 7c36d290250865849be4d2c525506652, type: 3}
+  clouds: 0.3
+  stars: 8
+  starsInMiddle: 4
+  starColour: {r: 0.8117647, g: 0.8784314, b: 1, a: 1}
+  brightStarColour: {r: 1, g: 1, b: 1, a: 1}
+  shortestTwinkle: 3
+  longestTwinkle: 9
+  starDistance: 4
+  starHideSeconds: 0.25

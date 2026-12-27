@@ -95,6 +95,8 @@ public class ProceduralLevel : SpawnManager
         CloudShadows.Create(config);
         // god rays while Sunny weather is active (Tommy, 2026-12-03)
         SunRays.Create(config);
+        // what stands by the water mirrored in it, and the sky (Tommy, 2026-12-27)
+        WaterReflections.Create(config);
         FertilizerSelectionUI.instance?.Configure(config.fertilizers);
         FertilizerManager.instance?.ResetForLevel();
         MulchManager.instance?.ResetForLevel();

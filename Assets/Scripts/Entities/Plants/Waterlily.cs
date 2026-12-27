@@ -420,6 +420,10 @@ public class Waterlily : Shooter
 
     // her cast clip's white glow over her head (the SkillParticles child, its own renderer), which the charging bubble is
     // drawn in front of
+    // her reflection starts at her base, pixel 46 from the top of her 64 (Tommy, 2026-12-27, GD - Water Reflections Prompt): the
+    // front of her pad lies in the water lower than that
+    public override float? GroundLine => -14f / 64f;
+
     private SpriteRenderer _castGlow;
     private SpriteRenderer CastGlow
     {
