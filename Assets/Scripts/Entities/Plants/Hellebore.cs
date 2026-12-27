@@ -25,7 +25,9 @@ public class Hellebore : Shooter
 
     private float CDRPerHit  => (HData?.passiveCDRPerHit ?? 0.5f) + effectivePath2Level * (HData?.path2CDRPerLevel ?? 0.1f);
 
-    private float AuraShare => (HData?.auraShareBase ?? 0.5f) + effectivePath2Level * (HData?.path2AuraSharePerLevel ?? 0.05f);
+    // at max passive level half as much again (Claude's proposal, 2026-12-26; that half was Magic Armor)
+    private float AuraShare => ((HData?.auraShareBase ?? 0.5f) + effectivePath2Level * (HData?.path2AuraSharePerLevel ?? 0.05f))
+        * (IsPath2Maxed ? 1.5f : 1f);
     private float AuraDefense => GrownDefense * AuraShare;
 
     private float SkillShieldBase => (HData?.shieldAmount ?? 120f) + effectivePath3Level * (HData?.path3ShieldPerLevel ?? 30f);
@@ -107,8 +109,7 @@ public class Hellebore : Shooter
     // this Hellebore is still alive and in range, and expires itself if not
     private void ApplyAuraToAllInRange()
     {
-        // at max passive level half as much again (Claude's proposal, 2026-12-26; that half was Magic Armor)
-        float defenseBonus = AuraDefense * (IsPath2Maxed ? 1.5f : 1f);
+        float defenseBonus = AuraDefense;
         foreach (Plant plant in Plant.allPlants)
         {
             if (plant == null || !plant.IsAlive || plant == this) continue;
@@ -209,7 +210,7 @@ public class Hellebore : Shooter
         $"{DisplayName} gains <color=#00CED1><b>{GrownDefense:F0}</b></color> Base Defense " +
         $"[<color=#FFB6C1><b>+{(HData?.selfDefenseMP ?? 0.14f) * 100f:F0}% Magic Power</b></color>]. " +
         $"Plants within attack range (excluding herself) gain <color=#9B30D0><b>Hellebore's Protection</b></color>: " +
-        $"increasing their Defense by <color=green><b>{AuraShare * 100f:F0}%</b></color> of {DisplayName}'s Defense " +
+        $"increasing their Defense by <color=green><b>{AuraShare * 100f:0.#}%</b></color> of {DisplayName}'s Defense " +
         $"(<color=#00CED1><b>{(int)AuraDefense}</b></color>).";
 
     public override string GetSkillDesription() =>

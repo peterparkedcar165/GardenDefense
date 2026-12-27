@@ -40,9 +40,10 @@ public class FrostbittenEffect : ClimateEffect
         if (tickTimer < TickInterval) return;
         tickTimer -= TickInterval;
         float dmg = target.maxHealth * DamageShare;
+        float taken = target.SourcelessDamage(dmg, ElementalType.Ice, DamageTags);
         target.Damage(dmg, ElementalType.Ice, DamageTags);
         // the no source Damage() doesn't show a number on its own (as Sandstorm's)
-        DamageIndicator.Spawn(target.transform.position + Vector3.up * 0.25f, dmg, ElementalType.Ice, false);
+        DamageIndicator.Spawn(target.transform.position + Vector3.up * 0.25f, taken, ElementalType.Ice, false);
     }
 
     public override string GetName() => "<color=#00FFFF><b>Frostbitten</b></color>";

@@ -1422,7 +1422,7 @@
    "isNew": false,
    "a": "Ice",
    "b": "Poison",
-   "desc": "Deal <color=#00BFFF><b>[(1% of its <link=\"kw:Max Health\">Max Health</link> + 6) x (1 + 33% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#00FFFF><b><link=\"kw:Ice Damage\">Ice Damage</link></b></color> per second for <color=#00FF00><b>6</b></color> seconds. Reduces <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> by <color=#00FF00><b>[10% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>.",
+   "desc": "Deal <color=#00FFFF><b>[(1% of its <link=\"kw:Max Health\">Max Health</link> + 6) x (1 + 33% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#00FFFF><b><link=\"kw:Ice Damage\">Ice Damage</link></b></color> per second for <color=#00FF00><b>6</b></color> seconds. Reduces <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> by <color=#00FF00><b>[10% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>.",
    "brief": "Deals damage over time based on the insect's <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>.",
    "kind": "reaction"
   },
@@ -1432,7 +1432,7 @@
    "isNew": false,
    "a": "Wind",
    "b": "Any",
-   "desc": "Reacts with an existing primer, dealing <color=#E0E0E0><b>[42 x (1 + 140% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#B2EBF2><b><link=\"kw:Wind Damage\">Wind Damage</link></b></color>, then the same again as damage of the consumed primer's element, to the insect it reacts on.",
+   "desc": "Reacts with an existing primer, dealing <color=#B2EBF2><b>[42 x (1 + 140% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> <color=#B2EBF2><b><link=\"kw:Wind Damage\">Wind Damage</link></b></color>, then the same again as damage of the consumed primer's element, to the insect it reacts on.",
    "brief": "Two quick bursts, one of Wind and one of the consumed primer's element, hit the insect it reacts on.",
    "kind": "reaction"
   }
@@ -3365,7 +3365,7 @@
      "kind": "elements",
      "id": "R_Frostbite",
      "name": "Frostbite reaction",
-     "detail": "<color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> + <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color>: <color=#00BFFF><b>[(1% of its <link=\"kw:Max Health\">Max Health</link> + 6) x (1 + 33% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> per second for <color=#00FF00><b>6s</b></color>; <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> <color=#FF0000><b>-[10% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>"
+     "detail": "<color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> + <color=#A020F0><b><link=\"kw:Poison\">Poison</link></b></color>: <color=#00FFFF><b>[(1% of its <link=\"kw:Max Health\">Max Health</link> + 6) x (1 + 33% <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color> per second for <color=#00FF00><b>6s</b></color>; <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> <color=#FF0000><b>-[10% x (1 + <link=\"kw:Elemental Affinity\">Elemental Affinity</link>)]</b></color>"
     }
    ],
    "more": 0

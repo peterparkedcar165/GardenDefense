@@ -1469,8 +1469,9 @@ public abstract class Plant : Entity, IAttackable
                 airDamageTimer = 0f;
                 airDamageTicks++;
                 float dmg = maxHealth * 0.03f * 2f + maxHealth * TemperatureDamageRampPerTick * (airDamageTicks - 1);
+                float taken = SourcelessDamage(dmg, ElementalType.Wind, airDamageTags);
                 Damage(dmg, ElementalType.Wind, airDamageTags);
-                DamageIndicator.Spawn(GetIndicatorPosition(), dmg, ElementalType.Wind, false);
+                DamageIndicator.Spawn(GetIndicatorPosition(), taken, ElementalType.Wind, false);
             }
         }
         else

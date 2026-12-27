@@ -18,7 +18,7 @@ public class MeltFertilizerData : FertilizerData
     public override FertilizerEffect CreateEffect() => new MeltFertilizerEffect(this);
 
     public override string GetDescription() =>
-        $"Dealing Fire Damage to a Frozen target reduces the Freeze duration by " +
+        $"Dealing {PlantData.DamageLabel(ElementalType.Fire)} to a Frozen target reduces the Freeze duration by " +
         $"<b><color=green>{freezeDurationReduction:F1}s</color></b> per hit, but each hit deals " +
         $"<b><color=green>{damageMultiplier * 100f:F0}%</color></b> damage.";
 }

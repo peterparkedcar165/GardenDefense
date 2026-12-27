@@ -54,9 +54,9 @@ public class PlantData : ScriptableObject
     public float voicePitchSemitones;
     public PlantRole role;
     public ElementalType elementalType;
-    // players see Harmless, in grey, on a plant that deals no attack damage (Tommy, 2026-12-01: Begonia); it changes nothing
-    // in play
-    [Tooltip("players see this plant as Harmless, in grey: it deals no attack damage. changes nothing in play")]
+    // players see Harmless, in grey, on a plant that deals no attack damage (Tommy, 2026-12-01: Begonia). in play it only keeps
+    // the wild mulch's Defense Penetration and Defense Shred off it (FertilizerStatRules)
+    [Tooltip("players see this plant as Harmless, in grey: it deals no attack damage. in play it only keeps wild mulch Defense Penetration and Defense Shred off it")]
     public bool harmless;
     public int sunCost;
     // max number of this plant that can be alive on the field at once. 0 = unlimited

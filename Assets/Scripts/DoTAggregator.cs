@@ -169,7 +169,7 @@ public class DoTAggregator : MonoBehaviour
             ElementalType.Ice     => new Color(0f, 1f, 1f),
             ElementalType.Poison  => new Color(0.6f, 0.1f, 0.8f),
             ElementalType.Wind    => new Color(0.85f, 1f, 0.85f),
-            _                     => new Color(0.9f, 0.9f, 0.9f),
+            _                     => Color.white, // physical
         };
     }
 }

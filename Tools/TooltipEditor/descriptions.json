@@ -31,8 +31,8 @@
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "{GetName()} heals himself for <color=green><b>{BaseRegenPercent * 100f:F0}%</b></color> <color=red><b>Health</b></color> per second. After not being damaged for <color=green><b>{RegenBoostDelay:F0}s</b></color>, the healing increases to <color=green><b>{BoostedRegenPercent * 100f:F0}%</b></color> per second.\\n\\nIf {GetName()} is being targeted by an insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>+{GuardDefense:F0} Defense</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\\n\\nWhile in <color=orange><b>Guard Stance</b></color>, his attacks become an omnidirectional <color=green><b>Buckler Bash</b></color> dealing <color={PlantData.ElementalColor(elementalType)}><b>{defense * BashDamagePercent:F0}</b></color> {PlantData.DamageLabel(elementalType)}.\\n\\n{PlantData.RetainAggroLine()}",
-     "details": "{GetName()} heals himself for <color=green><b>{BaseRegenPercent * 100f:F0}%</b></color> <color=red><b>Health</b></color> per second. After not being damaged for <color=green><b>{RegenBoostDelay:F0}s</b></color>, the healing increases to <color=green><b>{BoostedRegenPercent * 100f:F0}%</b></color> per second.\\n\\nIf {GetName()} is being targeted by an insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>[({AcornData?.baseGuardDefense ?? 20f:F0}) + ({defensepl:F0}/Lvl.)] Defense</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\\n\\nWhile in <color=orange><b>Guard Stance</b></color>, his attacks become an omnidirectional <color=green><b>Buckler Bash</b></color> dealing <color={PlantData.ElementalColor(elementalType)}><b>[({(AcornData?.baseBashDamagePercent ?? 0.5f) * 100f:F0}%) + ({bashDmgPl * 100f:F0}%/Lvl.) Defense]</b></color> {PlantData.DamageLabel(elementalType)}.\\n\\n{PlantData.RetainAggroLine()}",
+     "overview": "{GetName()} heals himself for <color=green><b>{BaseRegenPercent * 100f:0.#}%</b></color> <color=red><b>Health</b></color> per second. After not being damaged for <color=green><b>{RegenBoostDelay:F0}s</b></color>, the healing increases to <color=green><b>{BoostedRegenPercent * 100f:F0}%</b></color> per second.\\n\\nIf {GetName()} is being targeted by an insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>+{GuardDefense:F0} Defense</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\\n\\nWhile in <color=orange><b>Guard Stance</b></color>, his attacks become an omnidirectional <color=green><b>Buckler Bash</b></color> dealing <color={PlantData.ElementalColor(elementalType)}><b>{defense * BashDamagePercent:F0}</b></color> {PlantData.DamageLabel(elementalType)}.\\n\\n{PlantData.RetainAggroLine()}",
+     "details": "{GetName()} heals himself for <color=green><b>{BaseRegenPercent * 100f:0.#}%</b></color> <color=red><b>Health</b></color> per second. After not being damaged for <color=green><b>{RegenBoostDelay:F0}s</b></color>, the healing increases to <color=green><b>{BoostedRegenPercent * 100f:F0}%</b></color> per second.\\n\\nIf {GetName()} is being targeted by an insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>[({AcornData?.baseGuardDefense ?? 20f:F0}) + ({defensepl:F0}/Lvl.)] Defense</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\\n\\nWhile in <color=orange><b>Guard Stance</b></color>, his attacks become an omnidirectional <color=green><b>Buckler Bash</b></color> dealing <color={PlantData.ElementalColor(elementalType)}><b>[({(AcornData?.baseBashDamagePercent ?? 0.5f) * 100f:F0}%) + ({bashDmgPl * 100f:F0}%/Lvl.) Defense]</b></color> {PlantData.DamageLabel(elementalType)}.\\n\\n{PlantData.RetainAggroLine()}",
      "upgrades": [
       "Increase guard <color=#00CED1><b>Defense</b></color> by <color=green><b>{defensepl:F0}</b></color> per level. [<color=green><b>+{defensepl * effectivePath2Level:F0}</b></color>]",
       "Increase <color=green><b>Buckler Bash</b></color> Defense scaling by <color=green><b>{bashDmgPl * 100f:F0}%</b></color> per level. [<color=green><b>+{bashDmgPl * effectivePath2Level * 100f:F0}%</b></color>]",
@@ -209,8 +209,8 @@
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "Dealing Wind Damage applies <color=green><b>{InitialErosionStacks}</b></color> stacks of <color=#E0E0E0><b>Wind Erosion</b></color> for <color=green><b>{ErosionDuration * ErosionProcChance:F1}s</b></color>, reducing <color=#00CED1><b>Defense</b></color> by <color=red><b>{(int)ErosionReductionPerStack}</b></color> per stack. If the target is already afflicted with <color=#E0E0E0><b>Wind Erosion</b></color>, adds <color=green><b>1</b></color> stack instead.",
-     "details": "Dealing Wind Damage applies <color=green><b>[({baseStacks}) + ({spl}/Lvl.)]</b></color> stacks of <color=#E0E0E0><b>Wind Erosion</b></color> for <color=green><b>{ErosionDuration * ErosionProcChance:F1}</b></color> seconds, reducing <color=#00CED1><b>Defense</b></color> by <color=red><b>{(int)baseRed}</b></color> per stack. If the target is already afflicted with <color=#E0E0E0><b>Wind Erosion</b></color>, adds <color=green><b>1</b></color> stack instead.",
+     "overview": "Dealing {PlantData.DamageLabel(ElementalType.Wind)} applies <color=green><b>{InitialErosionStacks}</b></color> stacks of <color=#E0E0E0><b>Wind Erosion</b></color> for <color=green><b>{ErosionDuration * ErosionProcChance:F1}s</b></color>, reducing <color=#00CED1><b>Defense</b></color> by <color=red><b>{(int)ErosionReductionPerStack}</b></color> per stack. If the target is already afflicted with <color=#E0E0E0><b>Wind Erosion</b></color>, adds <color=green><b>1</b></color> stack instead.",
+     "details": "Dealing {PlantData.DamageLabel(ElementalType.Wind)} applies <color=green><b>[({baseStacks}) + ({spl}/Lvl.)]</b></color> stacks of <color=#E0E0E0><b>Wind Erosion</b></color> for <color=green><b>{ErosionDuration * ErosionProcChance:F1}</b></color> seconds, reducing <color=#00CED1><b>Defense</b></color> by <color=red><b>{(int)baseRed}</b></color> per stack. If the target is already afflicted with <color=#E0E0E0><b>Wind Erosion</b></color>, adds <color=green><b>1</b></color> stack instead.",
      "upgrades": [
       "Increase initial <color=#E0E0E0>Wind Erosion</color> application by <color=green><b>{spl}</b></color> per level. [<color=green><b>+{spl * effectivePath2Level}</b></color>]",
       "Increase <color=#E0E0E0>Wind Erosion</color> application duration by <color=green><b>{procpl * 100f:F0}%</b></color> per level. [<color=green><b>+{procpl * effectivePath2Level * 100f:F0}%</b></color>]",
@@ -391,10 +391,10 @@
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "Every <color=green><b>{SunInterval:F1}</b></color> seconds, generates <color=green><b>{BaseSunGenerated}</b></color> <color=yellow>Sun</color>.\\n\\nWhen damaged, she <b><color=#4FC3F7>closes</color></b>, regenerating <color=red><b>{RegenPercentPerSecond * 100f:F0}%</b></color> Max Health per second (doubled to <color=red><b>{RegenPercentPerSecond * 200f:F0}%</b></color> when out of combat).\\n\\nWhen healthy, she <b><color=#4FC3F7>opens</color></b>, generating <color=green><b>{OpenBonusSun}</b></color> additional <color=yellow>Sun</color> per production.\\n\\nAttacks reduce the <color=yellow>Sun</color> generation timer by <color=green><b>{ReduceChance:F2}</b></color> seconds on hit.\\n\\n{PlantData.RetainAggroLine()}",
-     "details": "Every <color=green><b>{SunInterval:F1}</b></color> seconds, generates <color=green><b>{BaseSunGenerated}</b></color> <color=yellow>Sun</color>.\\n\\nWhen damaged, she <b><color=#4FC3F7>closes</color></b>, regenerating <color=red><b>[({(BogData?.baseRegenPercent ?? 0.02f) * 100f:F0}%) + ({regenpl * 100f:F0}%/Lvl.)]</b></color> Max Health per second (doubled when out of combat).\\n\\nWhen healthy, she <b><color=#4FC3F7>opens</color></b>, generating <color=green><b>[({BogData?.baseOpenBonusSun ?? 2}) + ({sunpl}/Lvl.)]</b></color> additional <color=yellow>Sun</color> per production.\\n\\nAttacks reduce the <color=yellow>Sun</color> generation timer by <color=green><b>[({(BogData?.baseReduceChance ?? 0.35f):F2}) + ({reducepl:F2}/Lvl.)]</b></color> seconds on hit.\\n\\n{PlantData.RetainAggroLine()}",
+     "overview": "Every <color=green><b>{SunInterval:F1}</b></color> seconds, generates <color=green><b>{BaseSunGenerated}</b></color> <color=yellow>Sun</color>.\\n\\nWhen damaged, she <b><color=#4FC3F7>closes</color></b>, regenerating <color=red><b>{RegenPercentPerSecond * 100f:0.#}%</b></color> Max Health per second (doubled to <color=red><b>{RegenPercentPerSecond * 200f:0.#}%</b></color> when out of combat).\\n\\nWhen healthy, she <b><color=#4FC3F7>opens</color></b>, generating <color=green><b>{OpenBonusSun}</b></color> additional <color=yellow>Sun</color> per production.\\n\\nAttacks reduce the <color=yellow>Sun</color> generation timer by <color=green><b>{ReduceChance:F2}</b></color> seconds on hit.\\n\\n{PlantData.RetainAggroLine()}",
+     "details": "Every <color=green><b>{SunInterval:F1}</b></color> seconds, generates <color=green><b>{BaseSunGenerated}</b></color> <color=yellow>Sun</color>.\\n\\nWhen damaged, she <b><color=#4FC3F7>closes</color></b>, regenerating <color=red><b>[({(BogData?.baseRegenPercent ?? 0.02f) * 100f:0.#}%) + ({regenpl * 100f:0.#}%/Lvl.)]</b></color> Max Health per second (doubled when out of combat).\\n\\nWhen healthy, she <b><color=#4FC3F7>opens</color></b>, generating <color=green><b>[({BogData?.baseOpenBonusSun ?? 2}) + ({sunpl}/Lvl.)]</b></color> additional <color=yellow>Sun</color> per production.\\n\\nAttacks reduce the <color=yellow>Sun</color> generation timer by <color=green><b>[({(BogData?.baseReduceChance ?? 0.35f):F2}) + ({reducepl:F2}/Lvl.)]</b></color> seconds on hit.\\n\\n{PlantData.RetainAggroLine()}",
      "upgrades": [
-      "Increase regeneration by <color=red><b>{regenpl * 100f:F0}%</b></color> per level. [<color=red><b>+{regenpl * effectivePath2Level * 100f:F0}%</b></color>]",
+      "Increase regeneration by <color=red><b>{regenpl * 100f:0.#}%</b></color> per level. [<color=red><b>+{regenpl * effectivePath2Level * 100f:0.#}%</b></color>]",
       "Increase open-state Sun production by <color=green><b>{sunpl}</b></color> per level. [<color=green><b>+{sunpl * effectivePath2Level}</b></color>]",
       "Increase the Sun timer reduction per hit by <color=green><b>{reducepl:F2}s</b></color> per level. [<color=green><b>+{reducepl * effectivePath2Level:F2}s</b></color>]",
       "Increase <color=green><b>Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{hppl * effectivePath2Level:F0}</b></color>]"
@@ -756,7 +756,7 @@
      "title": "Passive",
      "method": "GetPath2Description",
      "overview": "Targets injured plants before insects. Embers heal plants for <color=green><b>{HealAmountBase:F0}</b></color> [<color=#FFB6C1><b>+{HealAmountMP:F0}</b></color>] health and increase temperature by <color=orange><b>{TemperatureAmountBase:F1}</b></color> [<color=#FFB6C1><b>+{TemperatureAmountMP:F1}</b></color>] until comfort. Plants within <color=green><b>{GData?.auraRadius ?? 1.5f:F1}</b></color> radius receive half the effect.",
-     "details": "Targets injured plants before insects. Embers heal plants for <color=green><b>[({GData?.healAmount ?? 25f:F0}) + ({healpl:F0}/Lvl.) + <color=#FFB6C1>{healMP * 100f:F0}% Magic Power</color>]</b></color> health and increase temperature by <color=orange><b>[({GData?.temperatureAmount ?? 2f:F1}) + ({temppl:F1}/Lvl.) + <color=#FFB6C1>{tempMP * 100f:F0}% Magic Power</color>]</b></color> until comfort. Plants within <color=green><b>{GData?.auraRadius ?? 1.5f:F1}</b></color> radius receive half the effect.",
+     "details": "Targets injured plants before insects. Embers heal plants for <color=green><b>[({GData?.healAmount ?? 25f:F0}) + ({healpl:F0}/Lvl.) + <color=#FFB6C1>{healMP * 100f:F0}% Magic Power</color>]</b></color> health and increase temperature by <color=orange><b>[({GData?.temperatureAmount ?? 2f:F1}) + ({temppl:F1}/Lvl.) + <color=#FFB6C1>{tempMP * 100f:0.#}% Magic Power</color>]</b></color> until comfort. Plants within <color=green><b>{GData?.auraRadius ?? 1.5f:F1}</b></color> radius receive half the effect.",
      "upgrades": [
       "Increase <color=green><b>Base Healing</b></color> by <color=green><b>{healpl:F0}</b></color> per level. [<color=green><b>+{healpl * effectivePath2Level:F0}</b></color>]",
       "Increase temperature regulation by <color=green><b>{temppl:F1}</b></color> per level. [<color=green><b>+{temppl * effectivePath2Level:F1}</b></color>]"
@@ -876,8 +876,8 @@
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "Each attack hit reduces skill cooldown by <color=green><b>{CDRPerHit:F1}s</b></color>. {DisplayName} gains <color=#00CED1><b>{GrownDefense:F0}</b></color> Base Defense [<color=#FFB6C1><b>+{(HData?.selfDefenseMP ?? 0.14f) * 100f:F0}% Magic Power</b></color>]. Plants within attack range (excluding herself) gain <color=#9B30D0><b>Hellebore's Protection</b></color>: increasing their Defense by <color=green><b>{AuraShare * 100f:F0}%</b></color> of {DisplayName}'s Defense (<color=#00CED1><b>{(int)AuraDefense}</b></color>).",
-     "details": "Each attack hit reduces skill cooldown by <color=green><b>[({HData?.passiveCDRPerHit ?? 0.5f:F1}) + ({cdrpl:F1}/Lvl.)]</b></color> seconds. {DisplayName} gains <color=#00CED1><b>[({HData?.selfDefenseBase ?? 14}) + ({defensepl}/Lvl.)]</b></color> Base Defense [<color=#FFB6C1><b>+{defenseMP * 100f:F0}% Magic Power</b></color>]. Plants within attack range (excluding herself) gain <color=#9B30D0><b>Hellebore's Protection</b></color>: increasing their Defense by <color=green><b>[({HData?.auraShareBase ?? 0.5f:F0}%) + ({auraShpl * 100f:F0}%/Lvl.)]</b></color> of {DisplayName}'s Defense.",
+     "overview": "Each attack hit reduces skill cooldown by <color=green><b>{CDRPerHit:F1}s</b></color>. {DisplayName} gains <color=#00CED1><b>{GrownDefense:F0}</b></color> Base Defense [<color=#FFB6C1><b>+{(HData?.selfDefenseMP ?? 0.14f) * 100f:F0}% Magic Power</b></color>]. Plants within attack range (excluding herself) gain <color=#9B30D0><b>Hellebore's Protection</b></color>: increasing their Defense by <color=green><b>{AuraShare * 100f:0.#}%</b></color> of {DisplayName}'s Defense (<color=#00CED1><b>{(int)AuraDefense}</b></color>).",
+     "details": "Each attack hit reduces skill cooldown by <color=green><b>[({HData?.passiveCDRPerHit ?? 0.5f:F1}) + ({cdrpl:F1}/Lvl.)]</b></color> seconds. {DisplayName} gains <color=#00CED1><b>[({HData?.selfDefenseBase ?? 14}) + ({defensepl}/Lvl.)]</b></color> Base Defense [<color=#FFB6C1><b>+{defenseMP * 100f:F0}% Magic Power</b></color>]. Plants within attack range (excluding herself) gain <color=#9B30D0><b>Hellebore's Protection</b></color>: increasing their Defense by <color=green><b>[({(HData?.auraShareBase ?? 0.5f) * 100f:F0}%) + ({auraShpl * 100f:F0}%/Lvl.)]</b></color> of {DisplayName}'s Defense.",
      "upgrades": [
       "Increase Cooldown Reduction per hit by <color=green><b>{cdrpl:F1}</b></color> seconds per level. [<color=green><b>+{cdrpl * effectivePath2Level:F1}</b></color>]",
       "Increase <color=#00CED1><b>Base Defense</b></color> by <color=green><b>{defensepl}</b></color> per level. [<color=#00CED1><b>+{defensepl * effectivePath2Level}</b></color>]",
@@ -1550,7 +1550,7 @@
      "title": "Passive",
      "method": "GetPath2Description",
      "overview": "Dealing <color=orange><b>Fire Damage</b></color> applies <color=green><b>{StacksPerHit}</b></color> stack{(StacksPerHit == 1 ? \"\" : \"s\")} of <color=#FF6B1A>Flammable</color> to the target for <color=green><b>{FlammableDuration:F1}s</b></color>, increasing the <color=orange>Burn</color> damage it takes by <color=green><b>{FlammableBonusPerStack * 100f:F0}%</b></color> per stack. <color=orange>Burn</color> effects caused by the {GetName()} last <color=green><b>{BurnDurationBonus * 100f:F0}%</b></color> longer.",
-     "details": "Dealing <color=orange><b>Fire Damage</b></color> applies <color=green><b>[({SData?.baseStacksPerHit ?? 1}) + ({spl}/Lvl.)]</b></color> stack{(StacksPerHit == 1 ? \"\" : \"s\")} of <color=#FF6B1A>Flammable</color> to the target for <color=green><b>[({passiveDuration:F1}) + ({ppl * 100f:F0}%/Lvl.)]</b></color> seconds, increasing the <color=orange>Burn</color> damage it takes by <color=green><b>{FlammableBonusPerStack * 100f:F0}%</b></color> per stack. <color=orange>Burn</color> effects caused by the {GetName()} last <color=green><b>[({SData?.baseBurnDurationBonus ?? 0.5f:F0}%) + ({bdpl * 100f:F0}%/Lvl.)]</b></color> longer.",
+     "details": "Dealing <color=orange><b>Fire Damage</b></color> applies <color=green><b>[({SData?.baseStacksPerHit ?? 1}) + ({spl}/Lvl.)]</b></color> stack{(StacksPerHit == 1 ? \"\" : \"s\")} of <color=#FF6B1A>Flammable</color> to the target for <color=green><b>[({passiveDuration:F1}) + ({ppl * 100f:F0}%/Lvl.)]</b></color> seconds, increasing the <color=orange>Burn</color> damage it takes by <color=green><b>{FlammableBonusPerStack * 100f:F0}%</b></color> per stack. <color=orange>Burn</color> effects caused by the {GetName()} last <color=green><b>[({(SData?.baseBurnDurationBonus ?? 0.5f) * 100f:F0}%) + ({bdpl * 100f:F0}%/Lvl.)]</b></color> longer.",
      "upgrades": [
       "Increase <color=#FF6B1A>Flammable</color> application duration by <color=green><b>{ppl * 100f:F0}%</b></color> per level. [<color=green><b>+{ppl * effectivePath2Level * 100f:F0}%</b></color>]",
       "Increase <color=#FF6B1A>Flammable</color> stacks applied per hit by <color=green><b>{spl}</b></color> per level. [<color=green><b>+{Mathf.RoundToInt(spl * effectivePath2Level)}</b></color>]",
@@ -1618,7 +1618,7 @@
       "Increase <color=yellow><b>Sun Generated</b></color> by <color=green><b>{sunpl}</b></color> per level. [<color=green><b>+{sunpl * effectivePath2Level}</b></color>]",
       "Increase <color=green><b>cooldown reduction on hit</b></color> by <color=green><b>{cdrpl:F2}s</b></color> per level. [<color=green><b>+{cdrpl * effectivePath2Level:F2}s</b></color>]"
      ],
-     "maxBonus": "Dealing <color=red><b>Fire Damage</b></color> inflicts <color=#FFD700><b>Sun Mark</b></color> for <color=green><b>{SunMarkDuration:F0}s</b></color>, increasing the <color=yellow><b>Sun</b></color> yield of the target by <color=green><b>27%</b></color>.",
+     "maxBonus": "Dealing <color=orange><b>Fire Damage</b></color> inflicts <color=#FFD700><b>Sun Mark</b></color> for <color=green><b>{SunMarkDuration:F0}s</b></color>, increasing the <color=yellow><b>Sun</b></color> yield of the target by <color=green><b>27%</b></color>.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetPassiveDescription"
@@ -1671,11 +1671,11 @@
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "Illuminate the surrounding area allowing plants to see insects.\\n\\n<color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>Attack Range</b></color>.\\n\\nThe radius of the orbital may be toggled from <color=green><b>1</b></color> to <color=green><b>{MaxOrbitRadius}</b></color>.\\n\\nFor each integer of radius above 1, increase <color=orange><b>Attack</b></color> and <color=orange><b>Skill</b></color> damage by <color=green><b>{DistanceBonusDamagePerRadius * 100f:F0}%</b></color>.\\n\\nEach insect an orbiting petal (<color=orange><b>Attack</b></color> or <color=orange><b>Skill</b></color>) hits reduces its damage by <color=green><b>10%</b></color>, down to a minimum of <color=green><b>50%</b></color> - resetting back to full the moment it completes a lap.",
+     "overview": "Illuminate the surrounding area allowing plants to see insects.\\n\\n<color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>Attack Range</b></color>.\\n\\nThe radius of the orbital may be toggled from <color=green><b>1</b></color> to <color=green><b>{MaxOrbitRadius}</b></color>.\\n\\nFor each integer of radius above 1, increase <color=orange><b>Attack</b></color> and <color=orange><b>Skill</b></color> damage by <color=green><b>{DistanceBonusDamagePerRadius * 100f:0.#}%</b></color>.\\n\\nEach insect an orbiting petal (<color=orange><b>Attack</b></color> or <color=orange><b>Skill</b></color>) hits reduces its damage by <color=green><b>10%</b></color>, down to a minimum of <color=green><b>50%</b></color> - resetting back to full the moment it completes a lap.",
      "details": null,
      "upgrades": [
       "Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:F1}</b></color> per level. [<color=green><b>+{rangepl * effectivePath2Level:F1}</b></color>]",
-      "Increase <color=green><b>Distance Bonus Damage</b></color> by <color=green><b>{distpl * 100f:F0}%</b></color> per level. [<color=green><b>+{distpl * effectivePath2Level * 100f:F0}%</b></color>]"
+      "Increase <color=green><b>Distance Bonus Damage</b></color> by <color=green><b>{distpl * 100f:0.#}%</b></color> per level. [<color=green><b>+{distpl * effectivePath2Level * 100f:0.#}%</b></color>]"
      ],
      "maxBonus": "Plants within illumination range gain <color=orange><b>Tansy's Light</b></color>, increasing <color=green><b>Attack Speed</b></color> by <color=green><b>15%</b></color>.",
      "maxBonusDetails": null,
@@ -1774,8 +1774,8 @@
      "key": "attack",
      "title": "Attack",
      "method": "GetPath1Description",
-     "overview": "Releases fiery sparks dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)} to all insects in range. Nearby plants instead take no damage and are marked with <color=orange><b>Ablaze</b></color>, causing their next projectile attack to deal <color=orange><b>{AblazeBonusDamage:F0}</b></color> + <color=orange><b>{AblazeMaxHealthPercent * 100f:F0}%</b></color> of the target's Max Health as bonus {PlantData.DamageLabel(elementalType)}.",
-     "details": "Releases fiery sparks dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)} to all insects in range. Nearby plants instead take no damage and are marked with <color=orange><b>Ablaze</b></color>, causing their next projectile attack to deal <color=orange><b>[({ZData?.baseDetonationFlat ?? 15f:F0}) + ({(ZData?.baseDetonationMultiplier ?? 0.6f) * 100f:F0}% <color=#FFB6C1>Magic Power</color>)]</b></color> + <color=orange><b>[({(ZData?.baseAblazeMaxHealthPercent ?? 0.03f) * 100f:F0}%) + ({ablazepl * 100f:F0}%/Lvl.)]</b></color> of the target's Max Health as bonus {PlantData.DamageLabel(elementalType)}.",
+     "overview": "Releases fiery sparks dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)} to all insects in range. Nearby plants instead take no damage and are marked with <color=orange><b>Ablaze</b></color>, causing their next projectile attack to deal <color=orange><b>{AblazeBonusDamage:F0}</b></color> + <color=orange><b>{AblazeMaxHealthPercent * 100f:0.#}%</b></color> of the target's Max Health as bonus {PlantData.DamageLabel(elementalType)}.",
+     "details": "Releases fiery sparks dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)} to all insects in range. Nearby plants instead take no damage and are marked with <color=orange><b>Ablaze</b></color>, causing their next projectile attack to deal <color=orange><b>[({ZData?.baseDetonationFlat ?? 15f:F0}) + ({(ZData?.baseDetonationMultiplier ?? 0.6f) * 100f:F0}% <color=#FFB6C1>Magic Power</color>)]</b></color> + <color=orange><b>[({(ZData?.baseAblazeMaxHealthPercent ?? 0.03f) * 100f:F0}%) + ({ablazepl * 100f:0.#}%/Lvl.)]</b></color> of the target's Max Health as bonus {PlantData.DamageLabel(elementalType)}.",
      "upgrades": [
       "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]",
       "Increase <color=green><b>Attack Range</b></color> by <color=green><b>{arpl:F2}</b></color> per level. [<color=green><b>+{arpl * effectivePath1Level:F2}</b></color>]",
@@ -1825,7 +1825,7 @@
    "group": "Elements",
    "value": "orange",
    "name": "Fire",
-   "uses": 84
+   "uses": 85
   },
   {
    "group": "Elements",
@@ -1885,7 +1885,7 @@
    "group": "Used in plant tooltips",
    "value": "red",
    "name": "Max Health",
-   "uses": 34
+   "uses": 33
   },
   {
    "group": "Used in plant tooltips",
@@ -2051,12 +2051,6 @@
   },
   {
    "group": "Used elsewhere in the game",
-   "value": "#4488FF",
-   "name": "Water Damage",
-   "uses": 3
-  },
-  {
-   "group": "Used elsewhere in the game",
    "value": "#FFD27F",
    "name": "\").Append(status).Append(\"",
    "uses": 3
@@ -2113,12 +2107,6 @@
    "group": "Used elsewhere in the game",
    "value": "#FF8000",
    "name": "Heat Resistance",
-   "uses": 2
-  },
-  {
-   "group": "Used elsewhere in the game",
-   "value": "#88DDFF",
-   "name": "Ice Damage",
    "uses": 2
   },
   {

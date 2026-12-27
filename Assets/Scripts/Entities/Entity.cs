@@ -534,6 +534,15 @@ public abstract class Entity : MonoBehaviour
     // the share of every hit it takes in the end: less for its Damage Resistance, more for the debuffs in damageTakenBonus
     public float DamageTakenShare => Mathf.Max(0f, 1f - damageResistance) * Mathf.Max(0f, 1f + damageTakenBonus);
 
+    // what a hit nobody dealt (the weather, a fall, running out of air) takes off in the end. the no source Damage() below
+    // takes this much, and those that show their own number over the target show it too, not the number before resistances
+    public float SourcelessDamage(float damageDealt, ElementalType elementalType, DamageTag[] damageTag)
+    {
+        float dotMultiplier = HasTag(damageTag, DamageTag.DoT) ? Mathf.Max(0f, 1f - dotResistance) : 1f;
+        return Mathf.Round(damageDealt * PastDefense(null, HasTag(damageTag, DamageTag.True)) * PastResistance(elementalType)
+            * dotMultiplier * DamageTakenShare);
+    }
+
     // how much more damage it deals with an element, 0.1 = +10%
     public float ElementDamage(ElementalType element)
     {
@@ -562,9 +571,7 @@ public abstract class Entity : MonoBehaviour
             && !System.Array.Exists(damageTag, t => t == DamageTag.DoT))
             return;
 
-        float modifiedDamage = damageDealt * PastDefense(null, HasTag(damageTag, DamageTag.True));
-        float dotMultiplier = HasTag(damageTag, DamageTag.DoT) ? Mathf.Max(0f, 1f - dotResistance) : 1f;
-        float finalDamage = Mathf.Round(modifiedDamage * PastResistance(elementalType) * dotMultiplier * DamageTakenShare);
+        float finalDamage = SourcelessDamage(damageDealt, elementalType, damageTag);
         bool bypassShield = System.Array.Exists(damageTag, t => t == DamageTag.BypassShield);
         float healthBefore = health;
         float passed = (!bypassShield && HasShield()) ? DrainShields(finalDamage, 0f) : finalDamage;

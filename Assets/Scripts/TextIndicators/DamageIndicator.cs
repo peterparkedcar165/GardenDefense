@@ -43,7 +43,7 @@ public class DamageIndicator : TextIndicator
             case ElementalType.Ice:     color = new Color(0f, 1f, 1f);      break;
             case ElementalType.Poison:  color = new Color(0.6f, 0.1f, 0.8f); break;
             case ElementalType.Wind:    color = new Color(0.85f, 1f, 0.85f); break;
-            default:                    color = new Color(0.9f, 0.9f, 0.9f); break;
+            default:                    color = Color.white; break; // physical: white, as its name in the texts (Tommy, 2026-12-26)
         }
 
         // size scales with damage, clamped to a 2.5-3.5 range (cap reached at 250 damage)
