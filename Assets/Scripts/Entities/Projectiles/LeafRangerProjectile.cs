@@ -51,9 +51,9 @@ public class LeafRangerProjectile : Projectile
         this.longShotCap = longShotCap;
     }
 
-    public override void Initialize(Vector3 target, float projectileDamage, float projectileSpeed, float maxRange, int piercing, ElementalType elementalType, Shooter source)
+    public override void Initialize(Vector3 target, float projectileDamage, float projectileSpeed, float maxRange, int piercing, DamageType damageType, ElementalType elementalType, Shooter source)
     {
-        base.Initialize(target, projectileDamage, projectileSpeed, maxRange, piercing, elementalType, source);
+        base.Initialize(target, projectileDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, source);
         onHigh = source != null && source.OnHighground;
         travelled = 0f;
         lastPos = transform.position;
@@ -144,7 +144,7 @@ public class LeafRangerProjectile : Projectile
         float damage = projectileDamage;
         // Long Shot: its whole path so far, a tile a world unit
         if (longShotPerTile > 0f) damage *= 1f + Mathf.Min(longShotCap, longShotPerTile * travelled);
-        insect.Damage(damage, elementalType, source, true, HitTags);
+        insect.Damage(damage, damageType, elementalType, source, true, HitTags);
         PlaySound(hit);
         // from now on it counts as on the ground of the insect it hit (Tommy, 2026-12-08: all his arrows)
         onHigh = LineOfSight.HighAt(insect.transform.position);

@@ -33,8 +33,7 @@ public class LoadoutSelectionUI : MonoBehaviour
     [SerializeField] private TMP_Text tooltipSkillDescription;
     [SerializeField] private TMP_Text tooltipElementalType;
     [SerializeField] private TMP_Text tooltipElementalBonus;
-    // the word Harmless in the chip after the element's (it was the damage type until 2026-12-26)
-    [SerializeField, UnityEngine.Serialization.FormerlySerializedAs("tooltipDamageType")] private TMP_Text tooltipHarmless;
+    [SerializeField] private TMP_Text tooltipDamageType;
     [SerializeField] private TMP_Text tooltipStats;
 
     private List<string> selectedLoadout = new List<string>();
@@ -1173,9 +1172,8 @@ public class LoadoutSelectionUI : MonoBehaviour
             tooltipElementalType.text = ColoredElemental(data.elementalType);
         if (tooltipElementalBonus != null)
             tooltipElementalBonus.text = prefab != null ? prefab.GetElementDescription() : "";
-        if (tooltipHarmless != null)
-            tooltipHarmless.text = data.harmless ? $"<color={PlantData.HarmlessColor}>Harmless</color>" : "";
-        if (harmlessChip != null) harmlessChip.SetActive(data.harmless);
+        if (tooltipDamageType != null)
+            tooltipDamageType.text = data.harmless ? $"<color={PlantData.HarmlessColor}>Harmless</color>" : ColoredDamage(data.damageType);
         if (tooltipElementWord != null)
             tooltipElementWord.text = ColoredElemental(data.elementalType);
         if (tooltipElementIcon != null)
@@ -1259,28 +1257,26 @@ public class LoadoutSelectionUI : MonoBehaviour
             if (chip != null) chip.color = panelColor;
     }
 
-    // the element under the name (Tommy, 2026-12-02: on a good background): a chip, the kit's dark inset box (the section
-    // boxes' look, without their frame) tinted with the plant's element colour, with the element's icon and name. a plant
-    // that deals no damage has a second one saying Harmless. every plant had its damage type there until 2026-12-26; a hit
-    // has only its element now. the prefab's own text moves into the second chip; the element's is a copy of it, so both
-    // read alike
+    // the element and the damage type under the name (Tommy, 2026-12-02: the damage type with the element as well, on a
+    // good background): two chips side by side, each the kit's dark inset box (the section boxes' look, without their
+    // frame) tinted with the plant's element colour, the element's with its icon. the damage type's own text moves into
+    // the second chip; the element's is a copy of it, so both read alike
     private readonly List<Image> typeChips = new List<Image>();
     private TMP_Text tooltipElementWord;
     private Image tooltipElementIcon;
-    private GameObject harmlessChip;
     private const float TypeChipIconSize = 28f;
 
     private void BuildTypeChips()
     {
-        if (tooltipHarmless == null || typeChips.Count > 0) return;
-        Transform column = tooltipHarmless.transform.parent;
+        if (tooltipDamageType == null || typeChips.Count > 0) return;
+        Transform column = tooltipDamageType.transform.parent;
         if (column == null) return;
 
         GameObject rowGO = new GameObject("TypeChips", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
-        rowGO.layer = tooltipHarmless.gameObject.layer;
+        rowGO.layer = tooltipDamageType.gameObject.layer;
         RectTransform row = (RectTransform)rowGO.transform;
         row.SetParent(column, false);
-        row.SetSiblingIndex(tooltipHarmless.transform.GetSiblingIndex());
+        row.SetSiblingIndex(tooltipDamageType.transform.GetSiblingIndex());
         HorizontalLayoutGroup chips = rowGO.GetComponent<HorizontalLayoutGroup>();
         chips.spacing = 8f;
         chips.childAlignment = TextAnchor.MiddleLeft;
@@ -1297,14 +1293,13 @@ public class LoadoutSelectionUI : MonoBehaviour
         LayoutElement iconSize = iconGO.GetComponent<LayoutElement>();
         iconSize.minWidth = iconSize.preferredWidth = TypeChipIconSize;
         iconSize.minHeight = iconSize.preferredHeight = TypeChipIconSize;
-        tooltipElementWord = Instantiate(tooltipHarmless, elementChip);
+        tooltipElementWord = Instantiate(tooltipDamageType, elementChip);
         tooltipElementWord.name = "ElementalType";
         ChipText(tooltipElementWord);
 
-        RectTransform second = TypeChip(row);
-        tooltipHarmless.transform.SetParent(second, false);
-        ChipText(tooltipHarmless);
-        harmlessChip = second.gameObject;
+        RectTransform damageChip = TypeChip(row);
+        tooltipDamageType.transform.SetParent(damageChip, false);
+        ChipText(tooltipDamageType);
     }
 
     private RectTransform TypeChip(RectTransform row)
@@ -1567,7 +1562,7 @@ public class LoadoutSelectionUI : MonoBehaviour
     // the plant tooltip is the screen's height; its sections sit at the top. when they're too long for
     // it, every text under the line gets the same smaller share of its own font size, the biggest that
     // fits (Tommy, 2026-11-24, as the level's tooltip does: PlantUpgradeUI.LayoutTooltip); the portrait,
-    // name and chips above the line never shrink (Tommy, 2026-11-26)
+    // name and damage type above the line never shrink (Tommy, 2026-11-26)
     private TMP_Text[] tooltipTexts;
     private float[] tooltipBaseSizes;
     private const float TooltipMinScale = 0.35f;
@@ -1578,7 +1573,7 @@ public class LoadoutSelectionUI : MonoBehaviour
         RectTransform tip = (RectTransform)tooltipPanel.transform;
         if (tooltipTexts == null)
         {
-            // everything above the line (the portrait's row: the name and the chips) keeps its size
+            // everything above the line (the portrait's row: the name and the damage type) keeps its size
             // (Tommy, 2026-11-26); only the texts under it shrink to fit
             Transform fixedRow = tooltipIconRow != null ? tooltipIconRow : tooltipIcon != null ? tooltipIcon.transform.parent : null;
             var scaled = new List<TMP_Text>();
@@ -1623,7 +1618,17 @@ public class LoadoutSelectionUI : MonoBehaviour
             ElementalType.Wind    => "<color=#B2EBF2>Wind</color>",
             ElementalType.Grass  => "<color=green>Grass</color>",
             ElementalType.Poison  => "<color=purple>Poison</color>",
-            _                     => "<color=white>Physical</color>"
+            _                     => "<color=white>Neutral</color>"
+        };
+    }
+
+    private static string ColoredDamage(DamageType type)
+    {
+        return type switch
+        {
+            DamageType.Physical => "<color=#A0522D>Physical</color>",
+            DamageType.Magic    => "<color=#FFB6C1>Magic</color>",
+            _                   => type.ToString()
         };
     }
 

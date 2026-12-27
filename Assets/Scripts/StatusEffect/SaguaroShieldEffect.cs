@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Saguaro Armor: the shield his club swing builds on himself at max attack level (Tommy, 2026-12-03: 10% of the damage
+// saguaro armor: the shield his club swing builds on himself at max attack level (Tommy, 2026-12-03: 10% of the damage
 // his attacks deal, up to 35% of his max health). one shield that every hit tops up to its cap, lasting until it
 // breaks (proposal)
 public class SaguaroShieldEffect : ShieldEffect

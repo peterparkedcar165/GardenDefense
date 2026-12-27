@@ -24,7 +24,7 @@ public class PoisonedEffect : DoTEffect, IElementalAffinityEffect
 
     public override string GetName() => "<color=purple>Poisoned</color>";
     public override string GetDescription() =>
-        $"Deal <color=purple><b>{PerTickOn(target, cachedElementalAffinity) / ticks.baseInterval * (1f + ticks.tickSpeedBonus):F0}</b></color> {PlantData.DamageLabel(ElementalType.Poison)} per second.";
+        $"Deal <color=purple><b>{PerTickOn(target, cachedElementalAffinity) / ticks.baseInterval * (1f + ticks.tickSpeedBonus):F0}</b></color> <color=purple>Poison</color> <color=#FFB6C1>Magic</color> damage per second.";
 
     // one tick on t, "4% missing health + 4" scaled by elemental affinity (Tommy, 2026-11-23): the
     // flat part is fixed when it lands (the affinity is read then), the missing health part is read
@@ -63,9 +63,9 @@ public class PoisonedEffect : DoTEffect, IElementalAffinityEffect
     {
         float damage = PerTickOn(target, cachedElementalAffinity, ticks.baseInterval) * share;
         if (source != null)
-            target.Damage(damage, ElementalType.Poison, source, source.DotCanCrit || source.ElementalReactionCanCrit, tickTags);
+            target.Damage(damage, DamageType.Magic, ElementalType.Poison, source, source.DotCanCrit || source.ElementalReactionCanCrit, tickTags);
         else
-            target.Damage(damage, ElementalType.Poison, tickTags);
+            target.Damage(damage, DamageType.Magic, ElementalType.Poison, tickTags);
         if (IsWholeTick(share)) MulchManager.ReactionEvent(this, source, target.transform.position);
     }
 

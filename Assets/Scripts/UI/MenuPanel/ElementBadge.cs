@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 // an element's icon in a corner (Tommy left it to Claude, 2026-11-29; GD - Settings Menu Prompt, always on, no setting):
 // the skill frame and the element fertilizers' cards show the element's icon beside its colour, since Fire and Grass, and
-// Water and Poison, look alike to many colour-blind players. Physical shows none. none on plants' portraits and plant cards
+// Water and Poison, look alike to many colour-blind players. neutral shows none. none on plants' portraits and plant cards
 // (Tommy, 2026-11-30)
 public static class ElementBadge
 {
@@ -25,7 +25,7 @@ public static class ElementBadge
 
     private static Image Set(Image icon, ElementalType element)
     {
-        Sprite sprite = element == ElementalType.Physical ? null : InsectShowcaseStyle.Instance.ElementIcon(element);
+        Sprite sprite = element == ElementalType.Neutral ? null : InsectShowcaseStyle.Instance.ElementIcon(element);
         icon.sprite = sprite;
         icon.enabled = sprite != null;
         icon.transform.SetAsLastSibling();

@@ -5,7 +5,7 @@ using UnityEngine;
 public static class PlantStatApplier
 {
     // a Plant Growth node's stat (Tommy, 2026-12-24: the nodes raise BASE stats): health, attack damage, attack speed, attack range,
-    // magic power, defense and the crits go into the plant's grown base (Entity's growth fields), the same percent or
+    // magic power, armor, magic armor and the crits go into the plant's grown base (Entity's growth fields), the same percent or
     // flat amount they always gave, so every bonus and multiplier now works from it; any other stat as Apply
     public static void ApplyGrowth(Plant plant, StatType statType, float value)
     {
@@ -19,7 +19,10 @@ public static class PlantStatApplier
             case StatType.AttackRange:        plant.growthAttackRangePercent  += value; return;
             case StatType.AttackRangeFlat:    plant.growthAttackRangeFlat     += value; return;
             case StatType.MagicPower:         plant.growthMagicPowerFlat      += value; return;
-            case StatType.Defense:            plant.growthDefenseFlat         += value; return;
+            case StatType.Armor:
+            case StatType.PhysicalResistance: plant.growthArmorFlat           += value; return;
+            case StatType.MagicArmor:
+            case StatType.MagicResistance:    plant.growthMagicArmorFlat      += value; return;
             case StatType.CriticalChance:     plant.growthCriticalChanceFlat  += value; return;
             case StatType.CriticalDamage:     plant.growthCriticalDamageFlat  += value; return;
         }
@@ -33,7 +36,8 @@ public static class PlantStatApplier
         {
             case StatType.MaxHealth: case StatType.AttackDamage: case StatType.AttackDamageFlat: case StatType.AttackSpeed:
             case StatType.AttackSpeedFlat: case StatType.AttackRange: case StatType.AttackRangeFlat: case StatType.MagicPower:
-            case StatType.Defense: case StatType.CriticalChance: case StatType.CriticalDamage:
+            case StatType.Armor: case StatType.PhysicalResistance: case StatType.MagicArmor: case StatType.MagicResistance:
+            case StatType.CriticalChance: case StatType.CriticalDamage:
                 return true;
             default:
                 return false;
@@ -75,8 +79,9 @@ public static class PlantStatApplier
             case StatType.IlluminationRangeMultiplier:  plant.lightEmissionRangeMultiplier += value; break;
             case StatType.CounterDamage:                plant.counterDamageAdder           += value; break;
             case StatType.PhysicalDamage:               plant.physicalDamageAdder          += value; break;
-            case StatType.PhysicalResistance:           plant.physicalResistanceAdder      += value; break;
-            case StatType.DamageResistance:             plant.damageResistanceAdder        += value; break;
+            case StatType.MagicDamage:                  plant.magicDamageAdder             += value; break;
+            case StatType.PhysicalResistance:           plant.armorAdder      += value; break;
+            case StatType.MagicResistance:              plant.magicArmorAdder += value; break;
             case StatType.MagicPower:                   plant.magicPowerAdder              += value; break;
             case StatType.DebuffGivenDuration:          plant.debuffGivenDurationAdder     += value; break;
             case StatType.BuffGivenDuration:            plant.buffGivenDurationAdder       += value; break;
@@ -84,9 +89,12 @@ public static class PlantStatApplier
             case StatType.DebuffReceivedDuration:       plant.debuffReceivedDurationAdder  += value; break;
             case StatType.MinionDamage:                 plant.minionDamageAdder            += value; break;
             case StatType.FallDamage:                   plant.fallDamageAdder              += value; break;
-            case StatType.Defense:                      plant.defenseAdder                 += value; break;
-            case StatType.DefensePenetration:           plant.defensePenFlatAdder          += value; break;
-            case StatType.DefenseShred:                 plant.defensePenPercentAdder       += value; break;
+            case StatType.Armor:                        plant.armorAdder                   += value; break;
+            case StatType.MagicArmor:                   plant.magicArmorAdder              += value; break;
+            case StatType.ArmorPenetration:             plant.armorPenFlatAdder            += value; break;
+            case StatType.MagicPenetration:             plant.magicPenFlatAdder            += value; break;
+            case StatType.ArmorShred:                   plant.armorPenPercentAdder         += value; break;
+            case StatType.MagicArmorShred:              plant.magicPenPercentAdder         += value; break;
             case StatType.DoTDuration:                  plant.dotDurationAdder             += value; break;
             case StatType.RegenerationDuration:         plant.regenerationDurationAdder    += value; break;
             case StatType.ShieldDuration:               plant.shieldDurationAdder          += value; break;
@@ -119,7 +127,7 @@ public static class PlantStatApplier
             case StatType.NeurotoxinTickIntervalFlat:      if (plant is PoisonShroom ps) ps.neurotoxinTickReduction += value; break;
             case StatType.ProjectileSpeedFlat:             plant.projectileSpeedAdder          += value; break;
             case StatType.AttackDamageTotalMultiplier:     plant.attackDamageTotalMultiplier  += value; break;
-            case StatType.DefenseTotalMultiplier:          plant.defenseTotalMultiplier       += value; break;
+            case StatType.ArmorTotalMultiplier:             plant.armorTotalMultiplier          += value; break;
             case StatType.SkillChargeRate:                  plant.skillChargeRateAdder          += value; break;
             case StatType.SnowMarkPercentFlat:               if (plant is Snowdrop sd) sd.snowMarkPercentAdder += value; break;
             case StatType.HealAmountFlat:                     if (plant is AloeVera av) av.healAmountAdder += value; break;

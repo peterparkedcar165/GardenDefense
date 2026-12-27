@@ -106,7 +106,7 @@ public class AnemoneVortex : MonoBehaviour
             }
 
             if (!doTick) continue;
-            insect.Damage(damagePerTick, source.elementalType, source, false, vortexTags);
+            insect.Damage(damagePerTick, source.damageType, source.elementalType, source, false, vortexTags);
         }
     }
 
@@ -125,7 +125,7 @@ public class AnemoneVortex : MonoBehaviour
                 if (insect == null || !insect.IsAlive) continue;
                 if ((insect.transform.position - transform.position).sqrMagnitude > detonationRadiusSqr) continue;
 
-                insect.Damage(detonationDamage, source.elementalType, source, true, detonationTags);
+                insect.Damage(detonationDamage, source.damageType, source.elementalType, source, true, detonationTags);
 
                 Vector2 away = ((Vector2)insect.transform.position - (Vector2)transform.position).normalized;
                 if (away.sqrMagnitude < 0.001f) away = Vector2.right;

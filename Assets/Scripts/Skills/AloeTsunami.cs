@@ -34,6 +34,7 @@ public class AloeTsunami : MonoBehaviour
     private float puddleDuration;
     private bool barrier;
     private bool cleansing;
+    private DamageType damageType;
     private ElementalType elementalType;
 
     private float travelled;
@@ -66,6 +67,7 @@ public class AloeTsunami : MonoBehaviour
         wave.puddleDuration = source.TsunamiPuddleDuration;
         wave.barrier = source.IsPath3Maxed;
         wave.cleansing = SkillTreeManager.HasUnlock(source, AloeVera.CleansingTideUnlock);
+        wave.damageType = source.damageType;
         wave.elementalType = source.elementalType;
         // she is behind the wave, not in it
         wave.reached.Add(source);
@@ -116,8 +118,8 @@ public class AloeTsunami : MonoBehaviour
             if (!Swept(insect.transform.position)) continue;
             reached.Add(insect);
             HitSound(insect.transform.position);
-            if (sourceAlive) insect.Damage(damage, elementalType, source, false, WaveTags);
-            else insect.Damage(damage, elementalType, WaveTags);
+            if (sourceAlive) insect.Damage(damage, damageType, elementalType, source, false, WaveTags);
+            else insect.Damage(damage, damageType, elementalType, WaveTags);
             if (insect == null) continue;
             if (insect.isFlying || insect.carriedBy != null || insect.tenacity >= 1f) continue;
             float tenacityScale = Mathf.Sqrt(Mathf.Max(0f, 1f - insect.tenacity));

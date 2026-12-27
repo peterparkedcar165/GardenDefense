@@ -297,7 +297,7 @@ public class Carrot : Shooter
         foreach (Insect insect in extras)
         {
             bool wasBurrowed = insect.isBurrowed;
-            insect.Damage(attackDamage, elementalType, this, false, eruptTags, crit);
+            insect.Damage(attackDamage, damageType, elementalType, this, false, eruptTags, crit);
             // knocked up even when the eruption killed it, its body flying before it fades (Tommy, 2026-12-11)
             if (insect == null) continue;
 
@@ -452,13 +452,13 @@ public class Carrot : Shooter
 
     public override string GetAttackDescription() =>
         $"Attacks are also considered to be <b>Coordinated Attacks</b>.\n\n" +
-        $"Erupts a chunk of earth beneath its target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)} to it and any insects within <color=green><b>{EruptionRadius:F1}</b></color> of it.";
+        $"Erupts a chunk of earth beneath its target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} to it and any insects within <color=green><b>{EruptionRadius:F1}</b></color> of it.";
 
     public override string GetPassiveDescription() =>
         $"Select a tile to form a <color=#B87333><b>Soil Bond</b></color> with the plant there. The bonded plant shares its targeting range with the {GetName()}. Every time the plant hits an attack, it reduces time before the {GetName()}'s next attack by <color=green><b>{CountdownBonus:F2}</b></color> seconds. In return, the bonded plant gains Attack Range equal to <color=green><b>{SoilBondEffect.RangeBonusFraction * 100f:F0}%</b></color> of the {GetName()}'s own.";
 
     public override string GetSkillDesription() =>
-        $"Aim in a direction. A line of <color=green><b>{CarrotCount}</b></color> carrots erupt from the ground, dealing <color={PlantData.ElementalColor(elementalType)}><b>{SkillDamageFlat:F0}</b></color> [<color=#FFB6C1><b>+{SkillDamageMP:F0}</b></color>] {PlantData.DamageLabel(elementalType)} and knocking insects aside.";
+        $"Aim in a direction. A line of <color=green><b>{CarrotCount}</b></color> carrots erupt from the ground, dealing <color={PlantData.ElementalColor(elementalType)}><b>{SkillDamageFlat:F0}</b></color> [<color=#FFB6C1><b>+{SkillDamageMP:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} and knocking insects aside.";
 
     public override string GetPath1Name() => "Upheaval";
     public override string GetPath2Name() => "Soil Bond";
@@ -471,7 +471,7 @@ public class Carrot : Shooter
         float rpl   = GData?.path1RadiusPerLevel ?? 0.15f;
         string desc = details
             ? $"Attacks are also considered to be <b>Coordinated Attacks</b>.\n\n" +
-              $"Erupts a chunk of earth beneath its target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)} to it and any insects within <color=green><b>[({GData?.baseEruptionRadius ?? 1f:F1}) + ({rpl:F2}/Lvl.)]</b></color> of it."
+              $"Erupts a chunk of earth beneath its target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} to it and any insects within <color=green><b>[({GData?.baseEruptionRadius ?? 1f:F1}) + ({rpl:F2}/Lvl.)]</b></color> of it."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
@@ -501,7 +501,7 @@ public class Carrot : Shooter
     {
         string desc = details
             ? $"Aim in a direction. A line of <color=green><b>[({GData?.carrotCountBase ?? 3}) + ({GData?.carrotsPerLevel ?? 1}/Lvl.)]</b></color> carrots erupt from the ground, " +
-              $"dealing <color={PlantData.ElementalColor(elementalType)}><b>[({GData?.skillBaseDamage ?? 40f:F0}) + ({GData?.path3SkillDamagePerLevel ?? 8f:F0}/Lvl.) + <color=#FFB6C1>{skillDamageMultiplier * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageLabel(elementalType)} and knocking insects aside."
+              $"dealing <color={PlantData.ElementalColor(elementalType)}><b>[({GData?.skillBaseDamage ?? 40f:F0}) + ({GData?.path3SkillDamagePerLevel ?? 8f:F0}/Lvl.) + <color=#FFB6C1>{skillDamageMultiplier * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} and knocking insects aside."
             : GetSkillDesription();
         float wpl = GData?.path3WidthPerLevel ?? 0.1f;
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
@@ -509,7 +509,7 @@ public class Carrot : Shooter
                $"Increase <color=green><b>Base Damage</b></color> by <color=green><b>{GData?.path3SkillDamagePerLevel ?? 8f:F0}</b></color> per level. [<color=green><b>+{(GData?.path3SkillDamagePerLevel ?? 8f) * effectivePath3Level:F0}</b></color>]\n\n" +
                $"Increase carrot width by <color=green><b>{wpl * 100f:F0}%</b></color> per level. [<color=green><b>+{wpl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, $"The eruption deals an extra <color={PlantData.ElementalColor(elementalType)}><b>{CarrotFurrow.MaxHealthDamagePercent * 100f:F0}%</b></color> Max Health {PlantData.DamageLabel(elementalType)} to insects.\n\nEach carrot further down the line deals <color=green><b>{CarrotFurrow.MaxLevelGrowthPerSegment * 100f:F0}%</b></color> more damage and grows <color=green><b>{CarrotFurrow.MaxLevelGrowthPerSegment * 100f:F0}%</b></color> larger than the one before it, compounding down the line.\n\nA secondary line of carrots emerges from the bonded plant.")}\n\n" +
+               $"{Level5Section(path3Level, $"The eruption deals an extra <color=green><b>{CarrotFurrow.MaxHealthDamagePercent * 100f:F0}%</b></color> Max Health {PlantData.DamageTypeLabel(damageType)} to insects.\n\nEach carrot further down the line deals <color=green><b>{CarrotFurrow.MaxLevelGrowthPerSegment * 100f:F0}%</b></color> more damage and grows <color=green><b>{CarrotFurrow.MaxLevelGrowthPerSegment * 100f:F0}%</b></color> larger than the one before it, compounding down the line.\n\nA secondary line of carrots emerges from the bonded plant.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }

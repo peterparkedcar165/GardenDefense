@@ -13,16 +13,18 @@ public class WindErosionEffect : StatusEffect
     public override string GetName() => "<color=#B2EBF2>Wind Erosion</color>";
 
     public override string GetDescription() =>
-        $"<color=#00CED1>Defense</color> reduced by <color=red><b>{(int)(reductionPerStack * level)}</b></color>.";
+        $"<color=#00CED1>Armor</color> and <color=#9370DB>Magic Resist</color> reduced by <color=red><b>{(int)(reductionPerStack * level)}</b></color>.";
 
     public override void OnApply()
     {
-        target.defenseAdder -= reductionPerStack * level;
+        target.armorAdder -= reductionPerStack * level;
+        target.magicArmorAdder -= reductionPerStack * level;
     }
 
     public override void OnExpire()
     {
-        target.defenseAdder += reductionPerStack * level;
+        target.armorAdder += reductionPerStack * level;
+        target.magicArmorAdder += reductionPerStack * level;
     }
 
     public override void OnTick(float deltaTime) { }

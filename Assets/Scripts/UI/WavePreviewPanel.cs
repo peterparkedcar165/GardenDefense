@@ -43,7 +43,7 @@ public class WavePreviewPanel : MonoBehaviour
         panel.name = "Panel";
         Image back = panel.gameObject.AddComponent<Image>();
         back.raycastTarget = false;
-        TooltipFrameLook.Apply(back, PlantData.ElementPanelColor(ElementalType.Physical));
+        TooltipFrameLook.Apply(back, PlantData.ElementPanelColor(ElementalType.Neutral));
         ContentSizeFitter fit = panel.gameObject.AddComponent<ContentSizeFitter>();
         fit.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
         fit.verticalFit = ContentSizeFitter.FitMode.PreferredSize;

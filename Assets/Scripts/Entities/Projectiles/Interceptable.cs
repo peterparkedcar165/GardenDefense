@@ -86,14 +86,14 @@ public class ReturnedShot
     private Insect _aim;
 
     // one hit of it on an insect: its own damage, type and element. splash: the bomb's burst round the one it hit
-    public void Hit(Insect insect, float damage, ElementalType elementalType, bool splash)
+    public void Hit(Insect insect, float damage, DamageType damageType, ElementalType elementalType, bool splash)
     {
         if (insect == null || !insect.IsAlive) return;
         DamageTag[] tags = splash ? (isAttack ? SplashAttackTags : SplashTags) : (isAttack ? SingleAttackTags : SingleTags);
         float dealt = damage * multiplier;
         // it can always crit (Tommy, 2026-12-04)
-        if (by != null) insect.Damage(dealt, elementalType, by, true, tags);
-        else insect.Damage(dealt, elementalType, tags);
+        if (by != null) insect.Damage(dealt, damageType, elementalType, by, true, tags);
+        else insect.Damage(dealt, damageType, elementalType, tags);
     }
 
     // where it ends, hit or not: the puff of wind glints he makes when he catches one (Tommy, 2026-12-04). the insects'

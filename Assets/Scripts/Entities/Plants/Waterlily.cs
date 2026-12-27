@@ -107,7 +107,7 @@ public class Waterlily : Shooter
 
         foreach (Insect splashedInsect in splashTargets)
         {
-            splashedInsect.Damage(splashDamage, elementalType, this, true, splashTags);
+            splashedInsect.Damage(splashDamage, damageType, elementalType, this, true, splashTags);
             ApplyStackingSoak(splashedInsect);
         }
     }
@@ -324,7 +324,7 @@ public class Waterlily : Shooter
         if (bubble != null)
         {
             bubble.SetTarget(targetObj);
-            bubble.Initialize(targetPos, attackDamage, projectileSpeed, maxRange, piercing, elementalType, this);
+            bubble.Initialize(targetPos, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
             bubble.Appear(frameTime);
         }
     }
@@ -477,7 +477,7 @@ public class Waterlily : Shooter
         $"The {GetName()} shoots her targets with little bubbles that soak surrounding insects. She can also imprison her foes with her larger bubble, leaving them exposed to her allies.";
 
     public override string GetAttackDescription() =>
-        $"Blow little bubbles towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)}.";
+        $"Blow little bubbles towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.";
 
     public override string GetSkillDesription() =>
         $"Blow a large bubble onto a targetted area, trapping insects within the bubble and keeping them airborne for <color=green><b>{skillDuration:F1}</b></color> [<color=#FFB6C1><b>+{BubbleDurationMP:F1}</b></color>] seconds within a <color=green><b>{skillAoERadius:F1}</b></color> radius.\n\n" +
@@ -487,7 +487,7 @@ public class Waterlily : Shooter
         $"Dealing damage with attacks and splash damage inflicts a stacking <color=#4FC3F7><b>Soaked</b></color> for <color=green><b>{SoakDurationBase:F1}s</b></color> [<color=#FFB6C1><b>+{SoakDurationMP:F1}s</b></color>], slowing by <color=green><b>{SoakedEffect.baseSoakSlowness * 100f:F0}%</b></color> + <color=green><b>{SoakedEffect.soakSlownessPerLevel * 100f:F0}%</b></color> per stack, up to <color=#4FC3F7><b>{MaxSoakStacks}</b></color> stacks. <color=#4FC3F7><b>Soaked</b></color> insects are grounded.";
 
     private string SplashLine() =>
-        $"Attacks deal <color={PlantData.ElementalColor(elementalType)}><b>{splashDamage:F1}</b></color> {PlantData.DamageLabel(elementalType)} to the <color=green><b>{SplashTargets}</b></color> nearest insects around the target within a <color=green><b>{AoERange:F2}</b></color> radius.";
+        $"Attacks deal <color={PlantData.ElementalColor(elementalType)}><b>{splashDamage:F1}</b></color> {PlantData.DamageTypeLabel(damageType)} to the <color=green><b>{SplashTargets}</b></color> nearest insects around the target within a <color=green><b>{AoERange:F2}</b></color> radius.";
 
     public override string GetPassiveDescription() =>
         $"{SplashLine()}\n\n{SoakLine()}";
@@ -499,8 +499,8 @@ public class Waterlily : Shooter
         float aspl      = WLData?.path1AttackSpeedPerLevel ?? 0.03f;
         int   targetspl = WLData?.path1SplashTargetsPerLevel ?? 1;
         string desc = details
-            ? $"Blows little bubbles towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)}, and splashing to the <color=green><b>[({WLData?.splashMaxExtraTargets ?? 2}) + ({targetspl}/Lvl.)]</b></color> nearest insects around the target <color=#FF80C0><b>On-Hit</b></color>."
-            : $"Blows little bubbles towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)}, and splashing to the <color=green><b>{SplashTargets}</b></color> nearest insects around the target <color=#FF80C0><b>On-Hit</b></color>.";
+            ? $"Blows little bubbles towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}, and splashing to the <color=green><b>[({WLData?.splashMaxExtraTargets ?? 2}) + ({targetspl}/Lvl.)]</b></color> nearest insects around the target <color=#FF80C0><b>On-Hit</b></color>."
+            : $"Blows little bubbles towards her target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}, and splashing to the <color=green><b>{SplashTargets}</b></color> nearest insects around the target <color=#FF80C0><b>On-Hit</b></color>.";
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath1Level:F0}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]\n\n" +
@@ -516,7 +516,7 @@ public class Waterlily : Shooter
         float soakpl = WLData?.path2SoakDurationPerLevel ?? 0.5f;
         float aoepl  = WLData?.path2AoERangePerLevel     ?? 0.05f;
         string desc = details
-            ? $"Attacks deal <color={PlantData.ElementalColor(elementalType)}><b>[{SplashDamageRatio * 100f:F0}% <color=green><b>Attack Damage</b></color>]</b></color> {PlantData.DamageLabel(elementalType)} to the <color=green><b>{SplashTargets}</b></color> nearest insects around the target within a <color=green><b>[({WLData?.baseAoERange ?? 0.75f:F2}) + ({aoepl:F2}/Lvl.)]</b></color> radius.\n\n" +
+            ? $"Attacks deal <color={PlantData.ElementalColor(elementalType)}><b>[{SplashDamageRatio * 100f:F0}% <color=green><b>Attack Damage</b></color>]</b></color> {PlantData.DamageTypeLabel(damageType)} to the <color=green><b>{SplashTargets}</b></color> nearest insects around the target within a <color=green><b>[({WLData?.baseAoERange ?? 0.75f:F2}) + ({aoepl:F2}/Lvl.)]</b></color> radius.\n\n" +
               $"Dealing damage with attacks and splash damage inflicts a stacking <color=#4FC3F7><b>Soaked</b></color> for <color=green><b>[({WLData?.baseSoakDuration ?? 4f:F1}) + ({soakpl:F1}/Lvl.)]</b></color> [<color=#FFB6C1><b>+{(WLData?.soakDurationMP ?? 1f):F1}s per 100 Magic Power</b></color>] seconds, slowing by <color=green><b>{SoakedEffect.baseSoakSlowness * 100f:F0}%</b></color> + <color=green><b>{SoakedEffect.soakSlownessPerLevel * 100f:F0}%</b></color> per stack, up to <color=#4FC3F7><b>{MaxSoakStacks}</b></color> stacks. <color=#4FC3F7><b>Soaked</b></color> insects are grounded."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +

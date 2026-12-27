@@ -415,7 +415,7 @@ public class TansyProjectile : MonoBehaviour
         _pierceHitsSinceReset++;
         float damage = baseDamage * pierceMultiplier;
         DamageTag[] tags = _isSkillMode ? _skillDamageTags : _attackDamageTags;
-        insect.Damage(damage, _tansy.elementalType, _tansy, true, tags);
+        insect.Damage(damage, _tansy.damageType, _tansy.elementalType, _tansy, true, tags);
 
         // Entity.Damage() only auto-plays the impact sound for DamageTag.Attack hits, and the skill
         // is deliberately tagged SkillDamage instead (so it doesn't also pull in unrelated Attack-tag

@@ -20,6 +20,7 @@ public abstract class Projectile : MonoBehaviour
     [Header("Combat")]
     public float projectileDamage, projectileSpeed, maxRange;
     public int piercing;
+    public DamageType damageType;
     public ElementalType elementalType;
     protected Vector3 direction;
     protected Vector3 spawnPosition;
@@ -83,12 +84,13 @@ public abstract class Projectile : MonoBehaviour
     protected virtual bool UseAutomaticInsectHits => true;
 
     // spawns the projectile, and assigns basic stats to it
-    public virtual void Initialize(Vector3 target, float projectileDamage, float projectileSpeed, float maxRange, int piercing, ElementalType elementalType, Shooter source)
+    public virtual void Initialize(Vector3 target, float projectileDamage, float projectileSpeed, float maxRange, int piercing, DamageType damageType, ElementalType elementalType, Shooter source)
     {
         direction = (target - transform.position).normalized;
         this.projectileDamage = projectileDamage;
         this.projectileSpeed = projectileSpeed;
         this.piercing = piercing;
+        this.damageType = damageType;
         this.maxRange = maxRange;
         this.elementalType = elementalType;
         this.source = source;

@@ -198,7 +198,7 @@ public class BombardierBeetle : Insect, IShooterInsect
         proj.Initialize(launchPosition, impactPosition, primaryTarget,
             attackDamage, attackDamage * splashPercent, splashRadius,
             scorchChance, scorchDuration, scorchDPS, scorchHealthPercent,
-            attackElementalType, this, projSpeed);
+            attackDamageType, attackElementalType, this, projSpeed);
     }
 
     public override string GetAbilityDescription() =>

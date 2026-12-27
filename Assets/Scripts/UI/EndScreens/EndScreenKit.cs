@@ -179,7 +179,7 @@ public static class EndScreenKit
     // 10 letters, then smaller until it fits the slot)
     public static RectTransform PlantCard(RectTransform parent, PlantData plant)
     {
-        ElementalType element = plant != null ? plant.elementalType : ElementalType.Physical;
+        ElementalType element = plant != null ? plant.elementalType : ElementalType.Neutral;
         RectTransform card = Card(parent, PlantData.ElementPanelColor(element), out RectTransform window, out RectTransform slot);
         Sprite icon = plant != null ? plant.icon : null;
         Image picture = Img(window, "Plant", icon, Color.white);

@@ -25,8 +25,8 @@ public class Holly : Aura
     // other outgoing shield in the game - plus a flat Magic Power bonus each, inside the
     // Heals & Shield Bonus multiplier same as every other source
     private float ShieldRampPerSecond => ((HData?.baseShieldRampPerSecond ?? 4f) + (HData?.path2ShieldRampPerLevel ?? 2f) * effectivePath2Level + magicPower * (HData?.shieldRampMagicPowerScaling ?? 0.1f)) * (1f + healingBonus);
-    // Shield cap scales 100% with Holly's own Defense - 100 Defense grants +100 Shield cap
-    private float ShieldMaxCap        => ((HData?.baseShieldMax ?? 40f)          + (HData?.path2ShieldMaxPerLevel ?? 20f) * effectivePath2Level + defense + magicPower * (HData?.shieldMaxMagicPowerScaling ?? 0.5f)) * (1f + healingBonus);
+    // Shield cap scales 100% with Holly's own Magic Armor - 100 Magic Armor grants +100 Shield cap
+    private float ShieldMaxCap        => ((HData?.baseShieldMax ?? 40f)          + (HData?.path2ShieldMaxPerLevel ?? 20f) * effectivePath2Level + magicArmor + magicPower * (HData?.shieldMaxMagicPowerScaling ?? 0.5f)) * (1f + healingBonus);
     private float CoolingPerSecond    => (HData?.baseCoolingPerSecond ?? 1f)    + (HData?.path2CoolingPerLevel ?? 0.2f) * effectivePath2Level;
     private float ShieldTickInterval  => HData?.shieldTickInterval ?? 0.5f;
     // how long Snow Ward lingers once it stops being refreshed (leaves the wind/blizzard) -
@@ -34,8 +34,8 @@ public class Holly : Aura
     private float SnowWardLingerDuration =>
         (HData?.snowWardLingerDuration ?? 1f) * (SkillTreeManager.HasUnlock(this, ResilientFrostUnlock) ? 2f : 1f);
     private string SnowWardLingerText => $"{SnowWardLingerDuration:F0} second{(SnowWardLingerDuration == 1f ? "" : "s")}";
-    // Path2 max: Snow Ward also grants this much Damage Resistance to whatever it's holding
-    private float SnowWardDamageResistance => IsPath2Maxed ? (HData?.path2MaxDamageResistance ?? 0.1f) : 0f;
+    // Path2 max: Snow Ward also grants this much flat Magic Resistance to whatever it's holding
+    private float SnowWardMagicResistanceBonus => IsPath2Maxed ? (HData?.path2MaxMagicResistanceBonus ?? 0.15f) : 0f;
 
     // skillDamageAdder is generic (fed by the Reinforced Blizzard skill tree node) - Blizzard's
     // damage is otherwise a fully bespoke computed value, so this is the only thing that makes
@@ -89,7 +89,7 @@ public class Holly : Aura
         {
             _auraTickTimer -= AuraTickInterval;
             foreach (Plant plant in GetPlantsInRange())
-                ApplySnowWard(plant, this, SnowWardLingerDuration, ShieldRampPerSecond, ShieldMaxCap, CoolingPerSecond, ShieldTickInterval, SnowWardDamageResistance);
+                ApplySnowWard(plant, this, SnowWardLingerDuration, ShieldRampPerSecond, ShieldMaxCap, CoolingPerSecond, ShieldTickInterval, SnowWardMagicResistanceBonus);
         }
     }
 
@@ -112,7 +112,7 @@ public class Holly : Aura
     // update it") is resolved here by cap (Power), never by Entity.ApplyEffect's generic same-type
     // shield comparison - see SnowWardEffect's own header comment for why that generic check is
     // the wrong tool for a shield that ramps up instead of landing at full strength immediately
-    public static void ApplySnowWard(Plant plant, Holly source, float duration, float rampPerSecond, float shieldMax, float coolingPerSecond, float tickInterval, float damageResistanceBonus)
+    public static void ApplySnowWard(Plant plant, Holly source, float duration, float rampPerSecond, float shieldMax, float coolingPerSecond, float tickInterval, float magicResistanceBonus)
     {
         if (plant == null || !plant.IsAlive || source == null) return;
 
@@ -121,26 +121,22 @@ public class Holly : Aura
         {
             if (existing.source == source)
             {
-                existing.RefreshPresence(duration, rampPerSecond, shieldMax, coolingPerSecond, tickInterval, damageResistanceBonus);
+                existing.RefreshPresence(duration, rampPerSecond, shieldMax, coolingPerSecond, tickInterval, magicResistanceBonus);
                 return;
             }
             if (existing.Power >= shieldMax) return;
             plant.RemoveEffect<SnowWardEffect>();
         }
 
-        plant.ApplyEffect(new SnowWardEffect(plant, duration, 1, source, rampPerSecond, shieldMax, coolingPerSecond, tickInterval, damageResistanceBonus));
+        plant.ApplyEffect(new SnowWardEffect(plant, duration, 1, source, rampPerSecond, shieldMax, coolingPerSecond, tickInterval, magicResistanceBonus));
     }
-
-    // max attack level: the share of her Defense each attack hit deals on top (Claude's proposal, 2026-12-26; it was the same
-    // share of her Magic Armor)
-    private const float MaxAttackDefenseShare = 0.15f;
 
     protected override void Attack()
     {
         base.Attack();
-        float defenseDamage = IsPath1Maxed ? defense * MaxAttackDefenseShare : 0f;
+        float magicArmorBonus = IsPath1Maxed ? magicArmor * 0.15f : 0f;
         foreach (Insect insect in GetInsectsInRange())
-            insect.Damage(attackDamage + defenseDamage, elementalType, this, false, new DamageTag[] { DamageTag.AoE, DamageTag.Attack });
+            insect.Damage(attackDamage + magicArmorBonus, damageType, elementalType, this, false, new DamageTag[] { DamageTag.AoE, DamageTag.Attack });
     }
 
     public override void ActivateSkill()
@@ -197,13 +193,13 @@ public class Holly : Aura
         blizzard?.Initialize(transform.position, dir, BlizzardWidth, skillDuration, skillRadius,
             BlizzardDamagePerSecond, BlizzardTickInterval, this,
             ShieldRampPerSecond * BlizzardPowerMultiplier, ShieldMaxCap,
-            CoolingPerSecond * BlizzardPowerMultiplier, ShieldTickInterval, SnowWardDamageResistance, SnowWardLingerDuration);
+            CoolingPerSecond * BlizzardPowerMultiplier, ShieldTickInterval, SnowWardMagicResistanceBonus, SnowWardLingerDuration);
     }
 
     public override void OnPath1Upgrade(int level)
     {
         baseAttackDamage = data.baseAttackDamage + (HData?.path1AttackDamagePerLevel ?? 3f) * level;
-        baseDefense      = data.baseDefense      + (HData?.path1DefensePerLevel      ?? 4) * level;
+        baseMagicArmor   = data.baseMagicArmor   + (HData?.path1MagicArmorPerLevel   ?? 4) * level;
         baseAttackRange  = data.baseAttackRange  + (HData?.path1AttackRangePerLevel  ?? 0.2f) * level;
     }
 
@@ -217,7 +213,7 @@ public class Holly : Aura
     public override string GetDescription() =>
         $"The {GetName()} is a resilient ice bulwark who shields the plants around her from harm and the elements.";
     public override string GetAttackDescription() =>
-        $"Conjures a spiraling cold wind around herself, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)} to all insects within range.";
+        $"Conjures a spiraling cold wind around herself, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} to all insects within range.";
 
     public override string GetPassiveDescription() =>
         $"Plants within the spiraling wind are blessed with <color=#00FFFF><b>Snow Ward</b></color>, granting a rampant <color=#00CED1><b>Shield</b></color> of <color=green><b>{(int)ShieldRampPerSecond}</b></color>/s [<color=#FFB6C1><b>+{ShieldRampMPBonus:F0}</b></color>], up to <color=#00CED1><b>{ShieldMaxCap:F0}</b></color> [<color=#FFB6C1><b>+{ShieldMaxMPBonus:F0}</b></color>], " +
@@ -225,22 +221,22 @@ public class Holly : Aura
         $"The effect lingers for <color=green><b>{SnowWardLingerText}</b></color>. <color=#00CED1><b>Shield</b></color> ramp and cap scale with {GetName()}'s <color=#FF6B81><b>Heals & Shield Bonus</b></color>." +
         CannotStackNote;
     public override string GetSkillDesription() =>
-        $"Conjures a blizzard blowing toward a targeted location for <color=green><b>{skillDuration:F0}s</b></color>, dealing <color={PlantData.ElementalColor(elementalType)}><b>{BlizzardDamagePerSecond:F0}</b></color> [<color=#FFB6C1><b>+{BlizzardDamageMPBonus:F0}</b></color>] {PlantData.DamageLabel(elementalType)} per second to insects within it, " +
+        $"Conjures a blizzard blowing toward a targeted location for <color=green><b>{skillDuration:F0}s</b></color>, dealing <color=green><b>{BlizzardDamagePerSecond:F0}</b></color> [<color=#FFB6C1><b>+{BlizzardDamageMPBonus:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} per second to insects within it, " +
         $"and afflicting plants within it with <color=#00FFFF><b>Snow Ward</b></color>, granting <color=#00CED1><b>Shield</b></color> of <color=green><b>{(int)(ShieldRampPerSecond * BlizzardPowerMultiplier)}</b></color>/s and cooling of <color=green><b>{(CoolingPerSecond * BlizzardPowerMultiplier):F1}</b></color>/s.";
 
     public override string GetPath1Description(bool details = false)
     {
         float adpl = HData?.path1AttackDamagePerLevel ?? 3f;
-        float arpl = HData?.path1DefensePerLevel ?? 4;
+        float arpl = HData?.path1MagicArmorPerLevel ?? 4;
         float rgpl = HData?.path1AttackRangePerLevel ?? 0.2f;
         string desc = details
-            ? $"Conjures a spiraling cold wind around herself, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)} to all insects within range."
+            ? $"Conjures a spiraling cold wind around herself, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} to all insects within range."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
-               $"Increase <color=#00CED1><b>Base Defense</b></color> by <color=green><b>{arpl:F0}</b></color> per level. [<color=green><b>+{arpl * effectivePath1Level:F0}</b></color>]\n\n" +
+               $"Increase <color=#FF69B4><b>Base Magic Armor</b></color> by <color=green><b>{arpl:F0}</b></color> per level. [<color=green><b>+{arpl * effectivePath1Level:F0}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rgpl:F1}</b></color> per level. [<color=green><b>+{rgpl * effectivePath1Level:F1}</b></color>]\n\n" +
-               $"{Level5Section(path1Level, details ? $"Attacks deal increased damage equal to <color=green><b>{MaxAttackDefenseShare * 100f:F0}%</b></color> of {GetName()}'s <color=#00CED1><b>Defense</b></color>." : $"Attacks deal <color=#00CED1><b>+{defense * MaxAttackDefenseShare:F0}</b></color> increased damage.")}\n\n" +
+               $"{Level5Section(path1Level, details ? $"Attacks deal increased damage equal to <color=green><b>15%</b></color> of {GetName()}'s <color=#FF69B4><b>Magic Armor</b></color>." : $"Attacks deal <color=#FF69B4><b>+{magicArmor * 0.15f:F0}</b></color> increased damage.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }
@@ -260,7 +256,7 @@ public class Holly : Aura
                $"Increase <color=#00CED1><b>Shield</b></color> ramp by <color=green><b>{ramppl:F1}</b></color>/s per level. [<color=green><b>+{ramppl * effectivePath2Level:F1}</b></color>]\n\n" +
                $"Increase <color=#00CED1><b>Shield</b></color> cap by <color=green><b>{maxpl:F0}</b></color> per level. [<color=green><b>+{maxpl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"Increase cooling by <color=green><b>{coolpl:F1}</b></color>/s per level. [<color=green><b>+{coolpl * effectivePath2Level:F1}</b></color>]\n\n" +
-               $"{Level5Section(path2Level, $"<color=#00FFFF><b>Snow Ward</b></color> also grants <color=#00CED1><b>{(HData?.path2MaxDamageResistance ?? 0.1f) * 100f:F0}% Damage Resistance</b></color>.")}\n\n" +
+               $"{Level5Section(path2Level, $"<color=#00FFFF><b>Snow Ward</b></color> also grants <color=#FF69B4><b>{(HData?.path2MaxMagicResistanceBonus ?? 0.15f) * 100f:F0}% Magic Resistance</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }
@@ -273,7 +269,7 @@ public class Holly : Aura
         float lenpl = HData?.path3BlizzardLengthPerLevel ?? 0.5f;
         float widpl = HData?.path3BlizzardWidthPerLevel ?? 0.1f;
         string desc = details
-            ? $"Conjures a blizzard blowing toward a targeted location for <color=green><b>{skillDuration:F0}s</b></color>, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({HData?.baseBlizzardDamagePerSecond ?? 20f:F0}) + ({dmgpl:F0}/Lvl.) + <color=#FFB6C1>{(HData?.blizzardDamageMagicPowerScaling ?? 0.5f) * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageLabel(elementalType)} per second to insects within it, " +
+            ? $"Conjures a blizzard blowing toward a targeted location for <color=green><b>{skillDuration:F0}s</b></color>, dealing <color=green><b>[({HData?.baseBlizzardDamagePerSecond ?? 20f:F0}) + ({dmgpl:F0}/Lvl.) + <color=#FFB6C1>{(HData?.blizzardDamageMagicPowerScaling ?? 0.5f) * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} per second to insects within it, " +
               $"and afflicting plants within it with the same <color=#00FFFF><b>Snow Ward</b></color> as her Passive, with its <color=#00CED1><b>Shield</b></color> regenerating at <color=green><b>[({HData?.baseBlizzardPowerMultiplier ?? 1.5f:F1}x) + ({powpl:F1}/Lvl.)]</b></color> the rate (its cap is unaffected)."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +

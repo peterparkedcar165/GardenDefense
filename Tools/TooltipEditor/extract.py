@@ -275,13 +275,13 @@ class TextRenderer:
                 out.append(t if t is not None else '{' + op + '}')
         return ''.join(out)
 
-# ---------------------------------------------------------------- plant data (element)
+# ---------------------------------------------------------------- plant data (element, damage type)
 def enum_names(enum):
     s = open(os.path.join(PROJ, r"Assets\Scripts\Entities\Entity.cs"), encoding='utf-8-sig').read()
     body = re.search(r'enum\s+' + enum + r'\s*\{([^}]*)\}', s).group(1)
     body = re.sub(r'//[^\n]*', '', body)
     return [x.split('=')[0].strip() for x in body.split(',') if x.strip()]
-ELEMENTS = enum_names('ElementalType')
+ELEMENTS = enum_names('ElementalType'); DAMAGE = enum_names('DamageType')
 
 guid_to_prefab = {}
 for meta in glob.glob(os.path.join(PROJ, r"Assets\Prefabs\Plants\*.prefab.meta")):
@@ -297,7 +297,7 @@ for a in glob.glob(os.path.join(DATA, '*.asset')):
         return m.group(1).strip() if m else default
     data_by_prefab[guid_to_prefab[pm.group(1)]] = {
         'displayName': f('displayName', ''), 'element': ELEMENTS[int(f('elementalType', '0'))],
-        'role': ['Tank', 'DPS', 'Support'][int(f('role', '0'))] if f('role') else '',
+        'damageType': DAMAGE[int(f('damageType', '0'))], 'role': ['Tank', 'DPS', 'Support'][int(f('role', '0'))] if f('role') else '',
         'asset': os.path.basename(a)}
 
 DEPRECATED = {'Cattail', 'MorningGlory', 'GhostFungus', 'Aeonium'}
@@ -404,19 +404,20 @@ for path in sorted(glob.glob(os.path.join(PLANTS, '*.cs'))):
                 m = re.search(r'^  ' + k + r': (.*)$', t, re.M)
                 return m.group(1).strip() if m else default
             info = {'displayName': f('displayName', ''), 'element': ELEMENTS[int(f('elementalType', '0'))],
-                    'role': ['Tank', 'DPS', 'Support'][int(f('role', '0'))] if f('role') else ''}
+                    'damageType': DAMAGE[int(f('damageType', '0'))], 'role': ['Tank', 'DPS', 'Support'][int(f('role', '0'))] if f('role') else ''}
     plants.append({'id': cls, 'name': info.get('displayName') or cls, 'file': os.path.relpath(path, PROJ).replace('\\', '/'),
-                   'element': info.get('element', ''), 'role': info.get('role', ''),
+                   'element': info.get('element', ''), 'damageType': info.get('damageType', ''), 'role': info.get('role', ''),
                    'deprecated': cls in DEPRECATED, 'nameTemplate': getters.get('GetName', cls),
                    'overview': getters.get('GetDescription'), 'blockGetters': sorted(block_getters), 'sections': sections})
 
 # ---------------------------------------------------------------- palette: every color the game's text uses
-# fixed group first (the elements, from PlantData.ElementalColor; white is Physical's and True Damage's),
+# fixed groups first (elements and damage types, from PlantData.ElementalColor/DamageTypeLabel),
 # then every other <color=...> in the plant tooltips, then the rest of the scripts. each color is
-# named after the text it most often colors, so "#00CED1" shows as "Defense"
+# named after the text it most often colors, so "#00CED1" shows as "Armor"
 from collections import Counter, defaultdict
 FIXED = [
-    ('Elements', [('orange', 'Fire'), ('#4FC3F7', 'Water'), ('green', 'Grass'), ('#B2EBF2', 'Wind'), ('purple', 'Poison'), ('#00FFFF', 'Ice'), ('white', 'Physical')]),
+    ('Elements', [('orange', 'Fire'), ('#4FC3F7', 'Water'), ('green', 'Grass'), ('#B2EBF2', 'Wind'), ('purple', 'Poison'), ('#00FFFF', 'Ice')]),
+    ('Damage types', [('#A0522D', 'Physical'), ('#FFB6C1', 'Magic'), ('white', 'True')]),
 ]
 def color_uses(text, counts, casing, context):
     for m in re.finditer(r'<color=([^>{]+)>(.*?)</color>', text, re.S):

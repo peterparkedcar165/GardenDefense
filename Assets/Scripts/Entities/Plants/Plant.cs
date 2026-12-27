@@ -263,7 +263,7 @@ public abstract class Plant : Entity, IAttackable
     [System.NonSerialized] public bool cannotTargetInsects;
 
     // mulch state that belongs to this one plant and has to survive its death and revival (seasoned
-    // oak's defense climb). copied into DeadPlantRecord on death and back onto the revived plant
+    // oak's armor climb). copied into DeadPlantRecord on death and back onto the revived plant
     public readonly Dictionary<string, float> mulchCarry = new Dictionary<string, float>();
 
     // equipped loot mulches, in slot order, at most MulchRegistry.plantSlots (see MulchManager)
@@ -704,6 +704,7 @@ public abstract class Plant : Entity, IAttackable
     // computed once in LoadData after those effects are applied
     public int sunCost, baseSunCost, sunCostReductionAdder, totalSunSpent = 0;
     [System.NonSerialized] public ElementalType elementalType;
+    [System.NonSerialized] public DamageType damageType;
     public int exp = 0;
     public float expBoost;
     public float activeCooldown;
@@ -823,22 +824,24 @@ public abstract class Plant : Entity, IAttackable
         baseHealingBonus       = data.baseHealingBonus;
         baseHealingReceived    = data.baseHealingReceived;
         baseTenacity           = data.baseTenacity;
-        baseDefense            = data.baseDefense;
-        baseDamageResistance   = data.baseDamageResistance;
+        baseArmor      = data.baseArmor;
+        baseMagicArmor = data.baseMagicArmor;
         baseFireResistance     = data.baseFireResistance;
         baseWaterResistance    = data.baseWaterResistance;
         basePoisonResistance   = data.basePoisonResistance;
         baseIceResistance      = data.baseIceResistance;
         baseGrassResistance   = data.baseGrassResistance;
         baseWindResistance     = data.baseWindResistance;
-        basePhysicalResistance = data.basePhysicalResistance;
         baseDotResistance      = data.baseDotResistance;
         baseHeatResistance     = data.baseHeatResistance;
         baseColdResistance     = data.baseColdResistance;
         baseRespiration        = data.baseRespiration;
         basePhysicalDamage     = data.basePhysicalDamage;
-        baseDefensePenFlat     = data.baseDefensePenFlat;
-        baseDefensePenPercent  = data.baseDefensePenPercent;
+        baseMagicDamage        = data.baseMagicDamage;
+        baseArmorPenFlat       = data.baseArmorPenFlat;
+        baseArmorPenPercent    = data.baseArmorPenPercent;
+        baseMagicPenFlat       = data.baseMagicPenFlat;
+        baseMagicPenPercent    = data.baseMagicPenPercent;
         baseLifesteal          = data.baseLifesteal;
         baseVisibility         = data.baseVisibility;
         baseOnHitEffectiveness = data.baseOnHitEffectiveness;
@@ -868,6 +871,7 @@ public abstract class Plant : Entity, IAttackable
         baseSkillDamageMultiplier     = data.baseSkillDamageMultiplier;
         baseSkillHealth               = data.baseSkillHealth;
         elementalType                 = data.elementalType;
+        damageType                    = data.damageType;
         if (elementalType == ElementalType.Fire) heatResistanceAdder += 0.25f; // 25% resistance to heat-driven warming (Tommy, 2026-12-10; was 50%)
         if (elementalType == ElementalType.Ice)  coldResistanceAdder += 0.5f; // 50% resistance to cold-driven cooling, not full immunity
         // comfort by element (Tommy, 2026-12-10, GD - Temperature Rework Prompt): 5 to 20, Fire 5 to 30, Ice -5 to 20; a
@@ -1500,8 +1504,8 @@ public abstract class Plant : Entity, IAttackable
                 airDamageTimer = 0f;
                 airDamageTicks++;
                 float dmg = maxHealth * 0.03f * 2f + maxHealth * TemperatureDamageRampPerTick * (airDamageTicks - 1);
-                float taken = SourcelessDamage(dmg, ElementalType.Wind, airDamageTags);
-                Damage(dmg, ElementalType.Wind, airDamageTags);
+                float taken = SourcelessDamage(dmg, DamageType.True, ElementalType.Wind, temperatureDamageTags);
+                Damage(dmg, DamageType.True, ElementalType.Wind, temperatureDamageTags);
                 DamageIndicator.Spawn(GetIndicatorPosition(), taken, ElementalType.Wind, false);
             }
         }
@@ -1513,7 +1517,7 @@ public abstract class Plant : Entity, IAttackable
     }
 
     // running out of Air's damage (UpdateAir): 6% Max Health every 2 s, 2% more each tick
-    private static readonly DamageTag[] airDamageTags = { DamageTag.Weather, DamageTag.True };
+    private static readonly DamageTag[] temperatureDamageTags = { DamageTag.Weather };
     private const float TemperatureDamageRampPerTick = 0.02f;  // +2% max health damage per tick
 
     private void UpdateTemperature()
@@ -2168,7 +2172,7 @@ public abstract class Plant : Entity, IAttackable
             StatusIndicator.Spawn(GetIndicatorPosition(), "Miss", new Color(0.55f, 0.6f, 0.75f));
             return false;
         }
-        Damage(damage, attacker.attackElementalType, attacker, false, MeleeHitTags);
+        Damage(damage, attacker.attackDamageType, attacker.attackElementalType, attacker, false, MeleeHitTags);
         OnHitByInsect(attacker);
         return true;
     }
@@ -2480,8 +2484,8 @@ public abstract class Plant : Entity, IAttackable
     }
 
     // the targeting modes every plant shares (Tommy, 2026-11-28).
-    // Most Damage: the insect one of its hits would hurt most (HitDamageShare: an Acorn Knight goes for a Worker
-    // Ant over a Soldier Ant, with its Defense and its Grass Resistance). Low Health and High Health: the least and the most health left. Reaction: one its
+    // Most Damage: the insect one of its hits would hurt most (HitDamageShare: a physical Acorn Knight goes for a Worker
+    // Ant over an armored Soldier Ant). Low Health and High Health: the least and the most health left. Reaction: one its
     // hit would set off an elemental reaction on (CanReactOn). each plant's own targeting switch picks the older modes
     // itself and hands the rest to FindBySharedTargeting; a tie goes to the one furthest along the path, so with every
     // insect reacting, or none, Reaction picks as First does
@@ -2548,26 +2552,48 @@ public abstract class Plant : Entity, IAttackable
         }
     }
 
-    // an insect's own hit, melee or ranged: anything it deals that isn't damage over time
-    protected static bool IsInsectHit(EntityEventData e) => e.source is Insect && !HasTag(e.tags, DamageTag.DoT);
-
     // how much of one of its attack hits would reach an insect, as a share of its attack damage: the parts of
-    // Entity.Damage that differ from insect to insect. its Defense after this plant's Defense Penetration, its resistance to
-    // this plant's element, its Damage Resistance and any extra damage it takes, its chance to dodge this plant's accuracy,
-    // and the crit chance and crit damage it takes more of
+    // Entity.Damage that differ from insect to insect. its armor or magic armor after this plant's penetration (true
+    // damage goes through), its resistance to this plant's element, any extra damage it takes, its chance to dodge this
+    // plant's accuracy, and the crit chance and crit damage it takes more of
     public float HitDamageShare(Insect insect)
     {
-        float share = insect.PastDefense(this, false) * insect.PastResistance(elementalType) * insect.DamageTakenShare;
+        float share = Mathf.Max(0f, 1f + insect.damageTakenBonus);
+        if (damageType == DamageType.Physical)
+        {
+            float a = Mathf.Max(-99f, insect.armor * (1f - armorPenPercent) - armorPenFlat);
+            share *= 1f - a / (ArmorCoefficient + a);
+        }
+        else if (damageType == DamageType.Magic)
+        {
+            float a = Mathf.Max(-99f, insect.magicArmor * (1f - magicPenPercent) - magicPenFlat);
+            share *= 1f - a / (ArmorCoefficient + a);
+        }
+        share *= ElementShare(insect, elementalType);
         share *= 1f - Mathf.Clamp01(insect.evasion - accuracy);
         float crit = Mathf.Clamp01(criticalChance + insect.bonusCritChanceReceived);
         share *= 1f + crit * (criticalDamage * (1f + insect.bonusCritDamageReceived) - 1f);
         return share;
     }
 
+    private static float ElementShare(Insect insect, ElementalType element)
+    {
+        switch (element)
+        {
+            case ElementalType.Fire:   return Mathf.Max(0f, 1f - insect.fireResistance);
+            case ElementalType.Water:  return Mathf.Max(0f, 1f - insect.waterResistance);
+            case ElementalType.Ice:    return Mathf.Max(0f, 1f - insect.iceResistance);
+            case ElementalType.Wind:   return Mathf.Max(0f, 1f - insect.windResistance);
+            case ElementalType.Grass:  return Mathf.Max(0f, 1f - insect.grassResistance);
+            case ElementalType.Poison: return Mathf.Max(0f, 1f - insect.poisonResistance);
+            default:                   return 1f;
+        }
+    }
+
     // would one of its hits set off an elemental reaction on an insect: the insect carries the primer of another element
     // this plant's element reacts with (fire, water, ice, grass and poison each react with the four others, wind with
     // any of them: ElementalEffects), and this plant's own primer can land on it now (the insect's cooldown for this
-    // element has run out). a physical plant never reacts
+    // element has run out). a neutral plant never reacts
     public bool CanReactOn(Insect insect)
     {
         switch (elementalType)

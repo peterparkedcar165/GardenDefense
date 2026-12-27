@@ -55,9 +55,9 @@ public class WaterlilyProjectile : Projectile
     private float _appearLeft, _animTimer;
     private SpriteRenderer _visualRenderer;
 
-    public override void Initialize(Vector3 target, float projectileDamage, float projectileSpeed, float maxRange, int piercing, ElementalType elementalType, Shooter source)
+    public override void Initialize(Vector3 target, float projectileDamage, float projectileSpeed, float maxRange, int piercing, DamageType damageType, ElementalType elementalType, Shooter source)
     {
-        base.Initialize(target, projectileDamage, projectileSpeed, maxRange, piercing, elementalType, source);
+        base.Initialize(target, projectileDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, source);
         bubble1 = transform.Find("Bubble1");
         bubble2 = transform.Find("Bubble2");
         bubble3 = transform.Find("Bubble3");
@@ -165,7 +165,7 @@ public class WaterlilyProjectile : Projectile
     protected override void OnHit(Insect insect) // to change for every plant
     {
 
-        insect.Damage(projectileDamage, elementalType, source, true, HitTags);
+        insect.Damage(projectileDamage, damageType, elementalType, source, true, HitTags);
 
         if (source is Waterlily waterlily)
             waterlily.ApplyStackingSoak(insect);

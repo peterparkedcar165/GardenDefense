@@ -38,7 +38,7 @@ MonoBehaviour:
   - nodes:
     - id: node3_armor
       nodeName: Tough Hide
-      description: Increase <color=#00CED1><b>Base Defense</b></color> by <color=#00CED1><b>10</b></color> per level.
+      description: Increase <color=#00CED1><b>Base Armor</b></color> by <color=#00CED1><b>10</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
@@ -60,7 +60,7 @@ MonoBehaviour:
   - nodes:
     - id: node5a_barbedretort
       nodeName: Barbed Retort
-      description: Taking <color=green>Melee</color> damage also applies <color=purple><b>1</b></color> <color=purple><b>Punctured</b></color> stack to the attacker.
+      description: Taking <color=green>Melee</color> <color=#A0522D>Physical Damage</color> also applies <color=purple><b>1</b></color> <color=purple><b>Punctured</b></color> stack to the attacker.
       maxRank: 1
       costPerRank: 2
       effects: []

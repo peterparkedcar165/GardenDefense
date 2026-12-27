@@ -3,7 +3,7 @@ using UnityEngine;
 
 // its plant climbs on its own clock, kept in Plant.mulchCarry so a death and a revival that brings
 // the mulch back carries it over (DeadPlantRecord copies it). only a living plant's clock runs. the
-// defense itself is a defenseAdder delta, checked every frame. the climb shows in the mulch's tooltip
+// armor itself is an armorAdder delta, checked every frame. the climb shows in the mulch's tooltip
 // (GetStatus; Tommy, 2026-11-22: it was a status effect on the plant before)
 public class SeasonedOakMulchEffect : MulchEffect
 {
@@ -11,7 +11,7 @@ public class SeasonedOakMulchEffect : MulchEffect
     private const string TimerKey = "seasonedOak.timer";
 
     private readonly SeasonedOakMulchData typedData;
-    private float appliedDefense;
+    private float appliedArmor;
     private Coroutine routine;
 
     public SeasonedOakMulchEffect(SeasonedOakMulchData data, MulchItem item) : base(item)
@@ -28,22 +28,22 @@ public class SeasonedOakMulchEffect : MulchEffect
     public override void Deactivate()
     {
         StopOnOwner(ref routine);
-        if (Owner != null) Owner.defenseAdder -= appliedDefense;
-        appliedDefense = 0f;
+        if (Owner != null) Owner.armorAdder -= appliedArmor;
+        appliedArmor = 0f;
     }
 
-    // the defense bonus now, and the next step while it's still climbing
+    // the armor bonus now, and the next step while it's still climbing
     public override string GetStatus()
     {
         if (Owner == null) return null;
         float gained = Owner.mulchCarry.TryGetValue(GainedKey, out float savedGain) ? savedGain : 0f;
-        float defense = typedData.DefenseWithGain(Rarity, gained);
-        float max = typedData.maxDefense.Get(Rarity);
-        string now = defense < 0f ? $"{defense:0.#}" : $"+{defense:0.#}";
-        if (defense >= max) return $"Defense bonus: {now}, fully seasoned";
+        float armor = typedData.ArmorWithGain(Rarity, gained);
+        float max = typedData.maxArmor.Get(Rarity);
+        string now = armor < 0f ? $"{armor:0.#}" : $"+{armor:0.#}";
+        if (armor >= max) return $"Armor bonus: {now}, fully seasoned";
         float timer = Owner.mulchCarry.TryGetValue(TimerKey, out float savedTimer) ? savedTimer : 0f;
         float next = Mathf.Max(0f, typedData.stepInterval - timer);
-        return $"Defense bonus: {now}\n+{typedData.defensePerStep.Get(Rarity):0.#} in {next:0}s, up to +{max:0.#}";
+        return $"Armor bonus: {now}\n+{typedData.armorPerStep.Get(Rarity):0.#} in {next:0}s, up to +{max:0.#}";
     }
 
     private IEnumerator Run()
@@ -55,13 +55,13 @@ public class SeasonedOakMulchEffect : MulchEffect
         }
     }
 
-    // the defense gained so far is what's kept (Tommy, 2026-11-21): a merge to a higher rarity carries
+    // the armor gained so far is what's kept (Tommy, 2026-11-21): a merge to a higher rarity carries
     // on from it at the new step and up to the new cap, instead of recounting the steps
     private void Step(float deltaTime)
     {
         if (!OwnerAlive) return;
         float maxGain = typedData.MaxGain(Rarity);
-        float perStep = typedData.defensePerStep.Get(Rarity);
+        float perStep = typedData.armorPerStep.Get(Rarity);
         float gained = Owner.mulchCarry.TryGetValue(GainedKey, out float savedGain) ? savedGain : 0f;
         if (gained < maxGain && typedData.stepInterval > 0f && perStep > 0f)
         {
@@ -75,11 +75,11 @@ public class SeasonedOakMulchEffect : MulchEffect
             Owner.mulchCarry[TimerKey] = gained < maxGain ? timer : 0f;
         }
 
-        float wanted = typedData.DefenseWithGain(Rarity, gained);
-        if (!Mathf.Approximately(appliedDefense, wanted))
+        float wanted = typedData.ArmorWithGain(Rarity, gained);
+        if (!Mathf.Approximately(appliedArmor, wanted))
         {
-            Owner.defenseAdder += wanted - appliedDefense;
-            appliedDefense = wanted;
+            Owner.armorAdder += wanted - appliedArmor;
+            appliedArmor = wanted;
         }
     }
 

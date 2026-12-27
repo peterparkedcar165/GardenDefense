@@ -74,9 +74,9 @@ public class BubblePrisonEffect : Airborne
         if (target == null || target.health <= 0f) return;
         float amount = target.maxHealth * DrownPercentMaxHealthPerSecond * _drownTicks.baseInterval * share;
         if (source is Plant sourcePlant)
-            target.Damage(amount, sourcePlant.elementalType, source, sourcePlant.DotCanCrit, drownTags);
+            target.Damage(amount, sourcePlant.damageType, sourcePlant.elementalType, source, sourcePlant.DotCanCrit, drownTags);
         else
-            target.Damage(amount, elementalType, drownTags);
+            target.Damage(amount, DamageType.Physical, elementalType, drownTags);
     }
 
     // a new bubble on the same insect keeps the old one's place in the tick

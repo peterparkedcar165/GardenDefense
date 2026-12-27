@@ -8,7 +8,7 @@ public class MorningGloryProjectile : Projectile
     {
         // attackDamage + scale * the projectile's OWN speed (so a mid-flight speed change
         // is reflected) rather than the plant's current speed
-        insect.Damage(projectileDamage + speedDamageScale * projectileSpeed, elementalType, source, true,
+        insect.Damage(projectileDamage + speedDamageScale * projectileSpeed, damageType, elementalType, source, true,
             new DamageTag[] { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget });
     }
 }

@@ -32,8 +32,8 @@ public class LevelConfig : ScriptableObject
     public float restDuration = 12f;
 
     [Header("insect scaling")]
-    [Tooltip("the per-wave health scaling stops at this multiplier; 0 or less = no cap. the +1 Defense " +
-        "per wave stops at the same wave")]
+    [Tooltip("the per-wave health scaling stops at this multiplier; 0 or less = no cap. the +1 armor and " +
+        "magic armor per wave stops at the same wave")]
     public float maxHealthMultiplier = 3f;
 
     [Header("hand-authored waves")]

@@ -12,7 +12,7 @@ public class AnemoneProjectile : Projectile
 
     protected override void OnHit(Insect insect)
     {
-        insect.Damage(projectileDamage, elementalType, source, true, HitTags);
+        insect.Damage(projectileDamage, damageType, elementalType, source, true, HitTags);
 
         Anemone anemone = source as Anemone;
         if (anemone == null) return;
@@ -43,7 +43,7 @@ public class AnemoneProjectile : Projectile
             }
 
             for (int i = 0; i < splashTargets.Count; i++)
-                splashTargets[i].insect.Damage(splashDmg, elementalType, source, true, SplashTags);
+                splashTargets[i].insect.Damage(splashDmg, damageType, elementalType, source, true, SplashTags);
         }
         finally
         {

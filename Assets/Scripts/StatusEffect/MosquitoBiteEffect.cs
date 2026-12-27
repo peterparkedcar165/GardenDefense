@@ -1,14 +1,14 @@
 using UnityEngine;
 
 // applied by Mosquito's bite to the plant it attacks - deals flat True damage per second
-// (bypassing defense entirely) and reduces the plant's incoming healing while
+// (bypassing armor/magic armor entirely) and reduces the plant's incoming healing while
 // active. Mosquito's own self-heal (Bloodsucker) is a separate effect applied directly on
 // the Mosquito alongside this one in Mosquito.Attack, not managed from here
 public class MosquitoBiteEffect : StatusEffect
 {
     // shared by every instance and every tick: nothing writes into them
     private static readonly EffectTag[] DotEffectTags = { EffectTag.DoT };
-    private static readonly DamageTag[] TickTags = { DamageTag.DoT, DamageTag.True };
+    private static readonly DamageTag[] TickTags = { DamageTag.DoT };
 
     private readonly float damagePerSecond;
     private readonly float healingReductionPercent;
@@ -44,7 +44,7 @@ public class MosquitoBiteEffect : StatusEffect
     }
 
     private void DealTick(float share) =>
-        target.Damage(damagePerSecond * ticks.baseInterval * share, ElementalType.Grass, source, source.DotCanCrit,
+        target.Damage(damagePerSecond * ticks.baseInterval * share, DamageType.True, ElementalType.Grass, source, source.DotCanCrit,
             TickTags);
 
     public override void OnExpire()
@@ -54,5 +54,5 @@ public class MosquitoBiteEffect : StatusEffect
 
     public override string GetName() => "<color=#8B0000>Mosquito Bite</color>";
     public override string GetDescription() =>
-        $"Deals <color=green><b>{damagePerSecond:F0}</b></color> <color=#6B8E23>Grass</color> {PlantData.TrueDamageLabel} per second and reduces incoming healing by <color=red><b>{healingReductionPercent * 100f:F0}%</b></color>.";
+        $"Deals <color=green><b>{damagePerSecond:F0}</b></color> <color=#6B8E23>Grass</color> True damage per second and reduces incoming healing by <color=red><b>{healingReductionPercent * 100f:F0}%</b></color>.";
 }

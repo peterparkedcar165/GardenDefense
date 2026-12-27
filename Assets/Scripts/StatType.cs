@@ -31,13 +31,9 @@ public enum StatType
     IlluminationRangeAdder,
     IlluminationRangeMultiplier,
     CounterDamage,
-    // the Physical element's damage bonus (Claude's proposal, 2026-12-26), as FireDamage is Fire's
     PhysicalDamage,
-    // unused: there is no magic damage any more (Tommy, 2026-12-26). kept in place, with the other Magic ones below, so every
-    // member after them keeps its number. Magic Power is not one of them
     MagicDamage,
     PhysicalResistance,
-    // unused, see MagicDamage
     MagicResistance,
     MagicPower,
     DebuffGivenDuration,
@@ -46,15 +42,11 @@ public enum StatType
     DebuffReceivedDuration,
     MinionDamage,
     FallDamage,
-    // Armor until 2026-12-26, with the penetration and the shred: the same place, only the names changed
-    Defense,
-    // unused, see MagicDamage
+    Armor,
     MagicArmor,
-    DefensePenetration,
-    // unused, see MagicDamage
+    ArmorPenetration,
     MagicPenetration,
-    DefenseShred,
-    // unused, see MagicDamage
+    ArmorShred,
     MagicArmorShred,
     DoTDuration,
     RegenerationDuration,
@@ -113,11 +105,11 @@ public enum StatType
     // flat projectile speed, same idea as AttackRangeFlat above - feeds Entity.projectileSpeedAdder.
     // added for Rhodiola's reworked attack tree (Shooter-based healer)
     ProjectileSpeedFlat,
-    // percentage of TOTAL (fully computed) Attack Damage/Defense, applied last via
-    // Entity.attackDamageTotalMultiplier/defenseTotalMultiplier - distinct from the existing
-    // AttackDamage/Defense entries above, which only scale the base stat before adders
+    // percentage of TOTAL (fully computed) Attack Damage/Armor, applied last via
+    // Entity.attackDamageTotalMultiplier/armorTotalMultiplier - distinct from the existing
+    // AttackDamage/Armor entries above, which only scale the base stat before adders
     AttackDamageTotalMultiplier,
-    DefenseTotalMultiplier,
+    ArmorTotalMultiplier,
     // feeds Plant.skillChargeRateAdder - a rate multiplier on how fast skillCooldownTimer counts
     // down (1 = normal speed, +0.1 = 10% faster), not a flat/percentage reduction to the cooldown
     // duration itself. League of Legends' Ability Haste is the reference point for this stat
@@ -145,8 +137,5 @@ public enum StatType
     SoakDurationFlat,
     DrainHealShareFlat,
     GoldenSapCapFlat,
-    GrassResistanceShredFlat,
-    // Entity.damageResistanceAdder (Tommy, 2026-12-26): a share less damage from every hit, whatever its element, true damage
-    // too, 0.1 = 10% less. appended to keep every ordinal above stable
-    DamageResistance
+    GrassResistanceShredFlat
 }

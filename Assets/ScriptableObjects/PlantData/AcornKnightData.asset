@@ -22,6 +22,7 @@ MonoBehaviour:
   voicePitchSemitones: 1
   role: 0
   elementalType: 2
+  damageType: 0
   harmless: 0
   sunCost: 70
   placementLimit: 0
@@ -38,28 +39,30 @@ MonoBehaviour:
   baseAttackSpeed: 1
   baseAttackRange: 1.5
   baseAttackChargeTime: 0
-  baseDefense: 36
+  baseArmor: 36
+  baseMagicArmor: 0
   baseOnHitEffectiveness: 1
   baseHealingBonus: 0
   baseHealingReceived: 0
   startingShield: 0
   baseTenacity: 0
-  baseDamageResistance: 0
   baseFireResistance: 0
   baseWaterResistance: 0
   basePoisonResistance: 0
   baseIceResistance: 0
   baseGrassResistance: 0
   baseWindResistance: 0
-  basePhysicalResistance: 0
   baseDotResistance: 0
   baseHeatResistance: 0
   baseColdResistance: 0
   heatImmune: 0
   baseRespiration: 0
   basePhysicalDamage: 0
-  baseDefensePenFlat: 0
-  baseDefensePenPercent: 0
+  baseMagicDamage: 0
+  baseArmorPenFlat: 0
+  baseArmorPenPercent: 0
+  baseMagicPenFlat: 0
+  baseMagicPenPercent: 0
   baseLifesteal: 0
   baseVisibility: 1
   baseCriticalChance: 0.05
@@ -123,8 +126,8 @@ MonoBehaviour:
   coneFalloffPerTarget: 0.2
   downStrikeDamagePercent: 0.6
   upStrikeDamagePercent: 0.4
-  baseGuardDefense: 20
-  path2GuardDefensePerLevel: 7
+  baseDefensiveArmor: 20
+  path2DefensiveArmorPerLevel: 7
   defensiveAttackSpeedPenalty: 0.5
   path2DefensiveAttackSpeedPenaltyReductionPerLevel: 0.05
   defensiveAttackRangePenalty: 0.15
@@ -133,8 +136,6 @@ MonoBehaviour:
   baseBashDamagePercent: 0.5
   path2BashDamagePercentPerLevel: 0.05
   counterStanceCooldownReduction: 0.2
-  elementalGuardBase: 0.06
-  elementalGuardPerLevel: 0.03
   bucklerImpactRadius: 1.5
   bucklerBounces: 5
   bucklerBounceRange: 3
@@ -148,7 +149,7 @@ MonoBehaviour:
   shieldReequipDelay: 1
   path1AttackDamagePerLevel: 3
   path1AttackSpeedPerLevel: 0.05
-  path1DefensePerLevel: 4
+  path1ArmorPerLevel: 4
   path3SkillDurationPerLevel: 1
   path3HealthPerLevel: 20
   path3AttackSpeedBonusPerLevel: 0.05

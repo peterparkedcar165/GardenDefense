@@ -175,7 +175,7 @@ public class OldCarrot : Shooter
         }
         proj.SetTarget(target);
         proj.Initialize(target.transform.position, PsionicDamage, projectileSpeed, maxRange,
-            piercing, elementalType, this);
+            piercing, damageType, elementalType, this);
     }
 
     public override BondState CaptureBondState() => new BondState { partnerTile = boundTile };
@@ -233,7 +233,7 @@ public class OldCarrot : Shooter
         OldCarrotProjectile proj = obj.GetComponent<OldCarrotProjectile>();
         if (proj == null) return;
         proj.SetTarget(FindTarget());
-        proj.Initialize(target, attackDamage, projectileSpeed, maxRange, piercing, elementalType, this);
+        proj.Initialize(target, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
     }
 
     public override void ActivateSkill()
@@ -330,14 +330,14 @@ public class OldCarrot : Shooter
         $"The {GetName()} is an elderly root sage who commands the earth itself, hurling stone at its enemies and forging psionic links with its allies.";
 
     public override string GetAttackDescription() =>
-        $"Conjure a homing oldCarrot projectile that seeks out insects and continuously pierces through the same target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)} per hit. The projectile can hit <color=green><b>{1 + piercing}</b></color> times.";
+        $"Conjure a homing oldCarrot projectile that seeks out insects and continuously pierces through the same target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} per hit. The projectile can hit <color=green><b>{1 + piercing}</b></color> times.";
 
     public override string GetPassiveDescription() =>
-        $"Target a <color=green><b>Shooter</b></color> plant to form a <color=#B266FF><b>Psionic Bond</b></color>. When the targeted ally shoots, the {GetName()} unleashes a coordinated <color=#B266FF><b>Psionic OldCarrot</b></color>, behaving identically to the Attack, but dealing <color={PlantData.ElementalColor(elementalType)}><b>{PsionicDamageFlat:F0}</b></color> [<color=#FFB6C1><b>+{PsionicDamageMP:F0}</b></color>] {PlantData.DamageLabel(elementalType)} per hit.\n\n" +
+        $"Target a <color=green><b>Shooter</b></color> plant to form a <color=#B266FF><b>Psionic Bond</b></color>. When the targeted ally shoots, the {GetName()} unleashes a coordinated <color=#B266FF><b>Psionic OldCarrot</b></color>, behaving identically to the Attack, but dealing <color={PlantData.ElementalColor(elementalType)}><b>{PsionicDamageFlat:F0}</b></color> [<color=#FFB6C1><b>+{PsionicDamageMP:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} per hit.\n\n" +
         $"Cooldown: <color=green><b>{PsionicCooldown:F1}</b></color> seconds.";
 
     public override string GetSkillDesription() =>
-        $"Aim in a direction. A line of <color=green><b>{OldCarrotCount}</b></color> oldCarrots erupt from the ground, dealing <color={PlantData.ElementalColor(elementalType)}><b>{SkillDamageFlat:F0}</b></color> [<color=#FFB6C1><b>+{SkillDamageMP:F0}</b></color>] {PlantData.DamageLabel(elementalType)} and knocking insects aside.";
+        $"Aim in a direction. A line of <color=green><b>{OldCarrotCount}</b></color> oldCarrots erupt from the ground, dealing <color={PlantData.ElementalColor(elementalType)}><b>{SkillDamageFlat:F0}</b></color> [<color=#FFB6C1><b>+{SkillDamageMP:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} and knocking insects aside.";
 
     public override string GetPath1Name() => "Upheaval";
     public override string GetPath2Name() => "Attunement";
@@ -349,7 +349,7 @@ public class OldCarrot : Shooter
         float rngpl = GData?.path1AttackRangePerLevel ?? 0.2f;
         int   ppl   = GData?.path1PiercingPerLevel ?? 1;
         string desc = details
-            ? $"Conjure a homing oldCarrot projectile that seeks out insects and continuously pierces through the same target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)} per hit. The projectile can hit <color=green><b>[(1) + Piercing]</b></color> times."
+            ? $"Conjure a homing oldCarrot projectile that seeks out insects and continuously pierces through the same target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} per hit. The projectile can hit <color=green><b>[(1) + Piercing]</b></color> times."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
@@ -366,7 +366,7 @@ public class OldCarrot : Shooter
         float dmgpl = GData?.psionicDamagePerLevel ?? 20f;
         string desc = details
             ? $"Target a <color=green><b>Shooter</b></color> plant to form a <color=#B266FF><b>Psionic Bond</b></color>. When the targeted ally shoots, the {GetName()} unleashes a coordinated <color=#B266FF><b>Psionic OldCarrot</b></color>, behaving identically to the Attack, but " +
-              $"dealing <color={PlantData.ElementalColor(elementalType)}><b>[({GData?.psionicDamageBase ?? 30f:F0}) + ({dmgpl:F0}/Lvl.) + <color=#FFB6C1>{(GData?.psionicDamageMPScaling ?? 0.5f) * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageLabel(elementalType)} per hit.\n\n" +
+              $"dealing <color={PlantData.ElementalColor(elementalType)}><b>[({GData?.psionicDamageBase ?? 30f:F0}) + ({dmgpl:F0}/Lvl.) + <color=#FFB6C1>{(GData?.psionicDamageMPScaling ?? 0.5f) * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} per hit.\n\n" +
               $"Cooldown: <color=green><b>[({GData?.psionicCooldownBase ?? 3f:F1}) - ({cdpl:F1}/Lvl.)]</b></color> seconds."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
@@ -381,7 +381,7 @@ public class OldCarrot : Shooter
     {
         string desc = details
             ? $"Aim in a direction. A line of <color=green><b>[({GData?.oldCarrotCountBase ?? 3}) + ({GData?.oldCarrotsPerLevel ?? 1}/Lvl.)]</b></color> oldCarrots erupt from the ground, " +
-              $"dealing <color={PlantData.ElementalColor(elementalType)}><b>[({GData?.skillBaseDamage ?? 40f:F0}) + ({GData?.path3SkillDamagePerLevel ?? 8f:F0}/Lvl.) + <color=#FFB6C1>{skillDamageMultiplier * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageLabel(elementalType)} and knocking insects aside."
+              $"dealing <color={PlantData.ElementalColor(elementalType)}><b>[({GData?.skillBaseDamage ?? 40f:F0}) + ({GData?.path3SkillDamagePerLevel ?? 8f:F0}/Lvl.) + <color=#FFB6C1>{skillDamageMultiplier * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} and knocking insects aside."
             : GetSkillDesription();
         float wpl = GData?.path3WidthPerLevel ?? 0.1f;
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
@@ -389,7 +389,7 @@ public class OldCarrot : Shooter
                $"Increase <color=green><b>Base Damage</b></color> by <color=green><b>{GData?.path3SkillDamagePerLevel ?? 8f:F0}</b></color> per level. [<color=green><b>+{(GData?.path3SkillDamagePerLevel ?? 8f) * effectivePath3Level:F0}</b></color>]\n\n" +
                $"Increase oldCarrot width by <color=green><b>{wpl * 100f:F0}%</b></color> per level. [<color=green><b>+{wpl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, $"The eruption deals an extra <color={PlantData.ElementalColor(elementalType)}><b>{OldCarrotFurrow.MaxHealthDamagePercent * 100f:F0}%</b></color> Max Health {PlantData.DamageLabel(elementalType)} to insects.\n\nEach oldCarrot further down the line deals <color=green><b>{OldCarrotFurrow.MaxLevelGrowthPerSegment * 100f:F0}%</b></color> more damage and grows <color=green><b>{OldCarrotFurrow.MaxLevelGrowthPerSegment * 100f:F0}%</b></color> larger than the one before it, compounding down the line.")}\n\n" +
+               $"{Level5Section(path3Level, $"The eruption deals an extra <color=green><b>{OldCarrotFurrow.MaxHealthDamagePercent * 100f:F0}%</b></color> Max Health {PlantData.DamageTypeLabel(damageType)} to insects.\n\nEach oldCarrot further down the line deals <color=green><b>{OldCarrotFurrow.MaxLevelGrowthPerSegment * 100f:F0}%</b></color> more damage and grows <color=green><b>{OldCarrotFurrow.MaxLevelGrowthPerSegment * 100f:F0}%</b></color> larger than the one before it, compounding down the line.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }

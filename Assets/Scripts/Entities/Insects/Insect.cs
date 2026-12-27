@@ -53,16 +53,16 @@ public abstract class Insect : Entity, IAttackable
         carriedBy != null && carriedBy.ShieldsCarriedPassenger &&
         !System.Array.Exists(damageTag, t => t == DamageTag.DoT);
 
-    public override void Damage(float damageDealt, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null)
+    public override void Damage(float damageDealt, DamageType damageType, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null)
     {
         if (IsShieldedFromDamage(damageTag)) return;
-        base.Damage(damageDealt, elementalType, source, canCrit, damageTag, forceCrit, onHitEffectivenessOverride);
+        base.Damage(damageDealt, damageType, elementalType, source, canCrit, damageTag, forceCrit, onHitEffectivenessOverride);
     }
 
-    public override void Damage(float damageDealt, ElementalType elementalType, DamageTag[] damageTag)
+    public override void Damage(float damageDealt, DamageType damageType, ElementalType elementalType, DamageTag[] damageTag)
     {
         if (IsShieldedFromDamage(damageTag)) return;
-        base.Damage(damageDealt, elementalType, damageTag);
+        base.Damage(damageDealt, damageType, elementalType, damageTag);
     }
     // generic movement freeze, e.g. Duskdarter pausing both itself and its about-to-be-carried
     // passenger during the pickup sequence. only blocks Move(); attacking is unaffected.
@@ -413,7 +413,8 @@ public abstract class Insect : Entity, IAttackable
     public float currencyDropAdder;
     public float currencyDropMultiplier;
     public int expDrop;
-    public ElementalType attackElementalType = ElementalType.Physical;
+    public DamageType attackDamageType = DamageType.Physical;
+    public ElementalType attackElementalType = ElementalType.Neutral;
 
     // Fungal Hypnosis hooks: when a hypnotized insect attacks, credit the damage to this entity
     // (the plant) instead of itself, and slow the victim's attack speed
@@ -596,9 +597,10 @@ public abstract class Insect : Entity, IAttackable
         {
             int waveNumber = Wave;
             baseMaxHealth   *= WaveHealthMultiplier(waveNumber);
-            // the defense bonus stops growing at the wave the health plateau starts (wave 15 with a 3x cap)
-            int defenseWave = Mathf.Min(waveNumber, PlateauWave());
-            defenseAdder += defenseWave - 1;
+            // the armor bonus stops growing at the wave the health plateau starts (wave 15 with a 3x cap)
+            int armorWave = Mathf.Min(waveNumber, PlateauWave());
+            armorAdder      += (armorWave - 1) * Random.Range(1, 2);
+            magicArmorAdder += (armorWave - 1) * Random.Range(1, 2);
         }
         UpdateStats();
         health = maxHealth;
@@ -843,11 +845,11 @@ public abstract class Insect : Entity, IAttackable
                     if (src != null)
                     {
                         fallDmg *= (1f + src.fallDamage) * (1f - fallDamageResistance);
-                        Damage(fallDmg, ElementalType.Physical, src, false, new DamageTag[0]);
+                        Damage(fallDmg, DamageType.Physical, ElementalType.Neutral, src, false, new DamageTag[0]);
                         ApplyEffect(new StunEffect(this, 2f, 1, src));
                     }
                     else
-                        Damage(fallDmg, ElementalType.Physical, new DamageTag[0]);
+                        Damage(fallDmg, DamageType.Physical, ElementalType.Neutral, new DamageTag[0]);
                 }
                 verticalVelocity = 0f;
             }
@@ -1999,7 +2001,7 @@ public abstract class Insect : Entity, IAttackable
         Entity src = attacker.attackSourceOverride != null ? attacker.attackSourceOverride : attacker;
         // friendlies (minions and hypnotized insects) tag their hits as a minion attack
         DamageTag[] tags = attacker.team == Team.Friendly ? MinionMeleeHitTags : MeleeHitTags;
-        Damage(damage, attacker.attackElementalType, src, false, tags);
+        Damage(damage, attacker.attackDamageType, attacker.attackElementalType, src, false, tags);
         // Damage lifesteals to 'src'; when the credit is overridden (fungal hypnosis) the attacking
         // insect still heals itself off its own lifesteal (e.g. a hypnotized mosquito)
         if (src != attacker && attacker.lifesteal > 0f && attacker.IsAlive)
@@ -2028,18 +2030,20 @@ public abstract class Insect : Entity, IAttackable
         targetingRange         = data.baseTargetingRange;
         baseLifesteal          = data.baseLifesteal;
         basePhysicalDamage     = data.basePhysicalDamage;
-        baseDefensePenFlat     = data.baseDefensePenFlat;
-        baseDefensePenPercent  = data.baseDefensePenPercent;
+        baseMagicDamage        = data.baseMagicDamage;
+        baseArmorPenFlat       = data.baseArmorPenFlat;
+        baseArmorPenPercent    = data.baseArmorPenPercent;
+        baseMagicPenFlat       = data.baseMagicPenFlat;
+        baseMagicPenPercent    = data.baseMagicPenPercent;
         baseTenacity           = data.baseTenacity;
-        baseDefense            = data.baseDefense;
-        baseDamageResistance   = data.baseDamageResistance;
+        baseArmor      = data.baseArmor;
+        baseMagicArmor = data.baseMagicArmor;
         baseFireResistance     = data.baseFireResistance;
         baseWaterResistance    = data.baseWaterResistance;
         baseGrassResistance   = data.baseGrassResistance;
         baseWindResistance     = data.baseWindResistance;
         basePoisonResistance   = data.basePoisonResistance;
         baseIceResistance      = data.baseIceResistance;
-        basePhysicalResistance = data.basePhysicalResistance;
         baseDotResistance      = data.baseDotResistance;
         sunDrop                = data.sunDrop;
         sunDropAdder           = data.sunDropAdder;
@@ -2049,6 +2053,7 @@ public abstract class Insect : Entity, IAttackable
         currencyDropMultiplier = data.currencyDropMultiplier;
         aggressivity           = data.aggressivity;
         carryPriority          = data.carryPriority;
+        attackDamageType       = data.attackDamageType;
         attackElementalType    = data.attackElementalType;
         baseLightEmissionRange = data.baseLightEmissionRange;
         baseHealingBonus       = data.baseHealingBonus;

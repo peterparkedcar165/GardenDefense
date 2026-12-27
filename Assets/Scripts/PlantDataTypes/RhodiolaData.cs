@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "RhodiolaData", menuName = "Scriptable Objects/PlantData/Rhodiola")]
 public class RhodiolaData : PlantData
@@ -8,7 +7,7 @@ public class RhodiolaData : PlantData
     // and a channel that spends the sap healing a plant. numbers marked proposal are Claude's, the rest
     // are Tommy's
     [Header("Attack: Drain")]
-    [Tooltip("share of the damage her hit really dealt (after the insect's Defense and resistances) that heals her when the orb reaches her staff, e.g. 0.5 = 50% (Tommy)")]
+    [Tooltip("share of the damage her hit really dealt (after the insect's armor and resistances) that heals her when the orb reaches her staff, e.g. 0.5 = 50% (Tommy)")]
     public float drainHealShare = 0.5f;
     [Tooltip("first the orb rises straight up off the insect this far, units, slowing to a float at the top (Tommy, 2026-11-29: it rises, then flies; proposal 0.4)")]
     public float drainRiseHeight = 0.4f;
@@ -77,9 +76,9 @@ public class RhodiolaData : PlantData
     public float path2BurgeonHealPerLevel = 2f;
     public float baseBurgeonDuration  = 4f;
     public float burgeonTickInterval  = 0.5f;
-    [Tooltip("Defense a plant holds while Rejuvenating Burgeon is on it, before her Magic Power multiplies it (100 Magic Power doubles it; Tommy 2026-11-27, it was her Grass Damage)")]
-    [FormerlySerializedAs("burgeonBaseArmor")] public float burgeonBaseDefense = 16f;
-    [FormerlySerializedAs("path2BurgeonArmorPerLevel")] public float path2BurgeonDefensePerLevel = 8f;
+    [Tooltip("armor a plant holds while Rejuvenating Burgeon is on it, before her Magic Power multiplies it (100 Magic Power doubles it; Tommy 2026-11-27, it was her Grass Damage)")]
+    public float burgeonBaseArmor = 16f;
+    public float path2BurgeonArmorPerLevel = 8f;
 
     [Header("Path 3 Scaling")]
     [Tooltip("her skill's heal on the revived plant (Tommy, 2026-11-27: 100); past its max health it becomes Verdant Guard")]

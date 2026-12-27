@@ -1,9 +1,9 @@
-// Aeonium's energy ball , a grass orb that damages the first insect it hits
+// Aeonium's energy ball , Grass-magic orb that damages the first insect it hits
 public class AeoniumProjectile : Projectile
 {
     protected override void OnHit(Insect insect)
     {
-        insect.Damage(projectileDamage, elementalType, source, true,
+        insect.Damage(projectileDamage, damageType, elementalType, source, true,
             new DamageTag[] { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget });
     }
 }

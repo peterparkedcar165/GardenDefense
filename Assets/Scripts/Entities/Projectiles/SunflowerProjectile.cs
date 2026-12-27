@@ -5,9 +5,9 @@ public class SunflowerProjectile : Projectile
     // made once and shared by every hit: nothing writes into it
     private static readonly DamageTag[] HitTags = { DamageTag.SingleTarget, DamageTag.Attack, DamageTag.Projectile };
 
-    public override void Initialize(Vector3 target, float projectileDamage, float projectileSpeed, float maxRange, int piercing, ElementalType elementalType, Shooter source)
+    public override void Initialize(Vector3 target, float projectileDamage, float projectileSpeed, float maxRange, int piercing, DamageType damageType, ElementalType elementalType, Shooter source)
     {
-        base.Initialize(target, projectileDamage, projectileSpeed, maxRange, piercing, elementalType, source);
+        base.Initialize(target, projectileDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, source);
     }
 
     protected override void Update()
@@ -19,7 +19,7 @@ public class SunflowerProjectile : Projectile
     protected override void OnHit(Insect insect) // to change for every plant
     {
 
-        insect.Damage(projectileDamage, elementalType, source, true, HitTags);
+        insect.Damage(projectileDamage, damageType, elementalType, source, true, HitTags);
         
         Sunflower sunflower = source as Sunflower;
 

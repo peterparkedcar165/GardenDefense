@@ -10,7 +10,7 @@ public class DecayEffect : StatusEffect
     }
 
     public override string GetName() => "<color=purple>Decay</color>";
-    public override string GetDescription() => $"Healing received is converted into {PlantData.DamageLabel(ElementalType.Poison)}.";
+    public override string GetDescription() => "Healing received is converted into <color=purple>Poison</color> <color=#FFB6C1>Magic</color> damage.";
 
     public override void OnApply()
     {

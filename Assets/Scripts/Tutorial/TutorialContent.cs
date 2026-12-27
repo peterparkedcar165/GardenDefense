@@ -54,10 +54,10 @@ public static class TutorialContent
 
     public static readonly TutorialPage[] Level1SoldierAntAppears = // player is not expected to do anything, but simply read the tutorial and click to proceed, but the game is paused and non-unpausable while this tutorial holds active
     {
-        new TutorialPage("So this is a <b>Soldier Ant</b>. It's a tougher variant of an ant that's like suuuuuper duuuuper bulky and takes reduced damage from <color=white><b>Physical</b></color> AND <b><color=green>Grass</color></b> attacks!\n\nI'm not really the best plant to fight this ant."),
+        new TutorialPage("So this is a <b>Soldier Ant</b>. It's a tougher variant of an ant that's like suuuuuper duuuuper bulky and takes reduced damage from <color=#A0522D><b>Physical</b></color> AND <b><color=green>Grass</color></b> attacks!\n\nI'm not really the best plant to fight this ant."),
         new TutorialPage("They're also mildly <b><color=#A0522D>aggressive</color></b>, meaning that they walk off the path to attack us!"),
         new TutorialPage("Here's where I shine! So, you know how every plant has a passive?\n\nYeah, well mine allows me to raise my buckler, entering a <color=orange><b>Guard Stance</b></color> whenever I sense that an insect sees me as their target!"),
-        new TutorialPage("While I'm holding up my buckler, I have increased <b><color=#00CED1>Defense</color></b>, and my attacks change to a <b>Buckler Bash</b>, which doesn't benefit from my <b><color=green>Attack Damage</color></b>, but rather my <b><color=#00CED1>Defense</color></b>!"),
+        new TutorialPage("While I'm holding up my buckler, I have increased <b><color=#00CED1>Armor</color></b>, and my attacks change to a <b>Buckler Bash</b>, which doesn't benefit from my <b><color=green>Attack Damage</color></b>, but rather my <b><color=#00CED1>Armor</color></b>!"),
         new TutorialPage("So, when the <b>Soldier Ant</b> attacks a plant, he hits once, then continues on its way.\nAnother cool thing about my <b>passive</b> is that insects that target me won't leave after hitting me. I'm able to hold their attention while other plants tear them down!"),
     };
 
@@ -69,7 +69,7 @@ public static class TutorialContent
         new TutorialPage("Hiya! I'm the <b><color=orange>Sunflower</color></b>. I'm happy to meet you!"),
         new TutorialPage("Click on me (or press <b>{slot:Sunflower}</b>), that'll select me.\n\nThen, place me on any <b><color=#8B4513>Dirt Tile</color></b> on the map!", TutorialEvents.PlaceSunflowerOnDirt), // player is expected to select the sunflower and place her on any dirt tile, once done, proceed tutorial
         new TutorialPage("See, unlike the <b><color=green>Acorn Knight</color></b>, I'm a <b><color=orange>Fire</color></b> plant, so I can't be placed on <b><color=green>Grass Tiles</color></b>.\n\nWe <b><color=orange>Fire</color></b> plants do however benefit from a <b><color=orange>Sunny Weather</color></b>. So, we get an extra <b>Passive</b> point whenever we're exposed to the <b><color=orange>sun</color></b>!"),
-        new TutorialPage("I can help you defend the garden in many ways!\n\nMy fireballs deal <color=orange><b>Fire Damage</b></color>, so I'm really the perfect solution to the tough <b>Soldier Ants</b>!"),
+        new TutorialPage("I can help you defend the garden in many ways!\n\nMy fireballs deal <color=orange><b>Fire</b></color> <color=#FFB6C1><b>Magic Damage</b></color>, so I'm really the perfect solution to the tough <b>Soldier Ants</b>!"),
         new TutorialPage("As for my <b>passive</b>, I produce <b><color=orange>Sun</color></b> as time passes, so you'll be able to place and upgrade more plants as long as I'm on the field!\n\nLanding shots with my fireballs also <b>reduces</b> the cooldown on my <b><color=orange>sun</color></b> generation!"),
         new TutorialPage("And finally my skill allows me to gather fire energy and shoot down a <color=orange><b>Sunray</b></color>, a beam that deals continuous <color=orange><b>Fire</b></color> damage!"), // player can click on the panel to close the tutorial.
     };
@@ -79,7 +79,7 @@ public static class TutorialContent
     public static readonly TutorialPage[] Level2Primers =
     {
         new TutorialPage("Notice the elemental icon above that insect? That means it's being <b>primed</b> with an <b>Elemental Debuff</b>!\n\nIf another elemental attack lands on it while primed, it triggers an <b>Elemental Reaction</b>!"),
-        new TutorialPage("In our case, whenever <b><color=green>Grass</color></b> comes in contact with <color=orange><b>Fire</b></color>, it starts a <color=orange><b>Burn</b></color> effect on the target, dealing <color=orange><b>Fire Damage</b></color> over time!"), // player can click on the panel to close the tutorial.
+        new TutorialPage("In our case, whenever <b><color=green>Grass</color></b> comes in contact with <color=orange><b>Fire</b></color>, it starts a <color=orange><b>Burn</b></color> effect on the target, dealing <color=#FFB6C1><b>Magic</b></color> <color=orange><b>Fire</b></color> damage over time!"), // player can click on the panel to close the tutorial.
     };
 
     // triggers the moment the player enters level 3's setup phase (the initial pre-level
@@ -89,7 +89,7 @@ public static class TutorialContent
     {
         new TutorialPage("Hi! I'm <b><color=#3399FF>Waterlily</color></b>, soooo nice to meet you!"),
         new TutorialPage("Click on me (or press <b>{slot:Waterlily}</b>), that'll select me.\n\nThen, place me on any <b><color=#4FC3F7>Water</color></b> tile on the map!\n\nYup, I'm an <b><color=#4FC3F7>aquatic</color></b> plant so I can only be placed on <b><color=#4FC3F7>Water</color></b>.", TutorialEvents.PlaceWaterlilyOnWater), // player is expected to select the waterlily and place her on any water tile, once done, proceed tutorial
-        new TutorialPage("I shoot slow-moving bubbles that deal <color=#4FC3F7><b>Water Damage</b></color> to insects in an area around the impact!"),
+        new TutorialPage("I shoot slow-moving bubbles that deal <color=#4FC3F7><b>Water</b></color> <b><color=#FFB6C1>Magic Damage</color></b> to insects in an area around the impact!"),
         new TutorialPage("My <b>passive</b> makes it so that my attacks inflict <b><color=#4FC3F7>Soaked</color></b> on insects, which <b><color=#87CEEB>Slows</color></b> them down but also <b>grounds</b> flying insects!"),
         new TutorialPage("My skill lets me shoot a huge bubble that deals damage and traps insects in place while keeping them airborne!"), // player can click on the panel to close the tutorial.
     };
@@ -112,7 +112,7 @@ public static class TutorialContent
     public static readonly TutorialPage[] Level3WaterPrimer =
     {
         new TutorialPage("Just like the other plants, my attacks also apply a <b><color=#4FC3F7>Water</color></b> <b>primer</b> to react with the other elements!"),
-        new TutorialPage("Whenever <b><color=#4FC3F7>Water</color></b> reacts with <b><color=green>Grass</color></b>, it <b><color=green>Germinates</color></b> for a few seconds, then blooms, dealing <b><color=green>Grass Damage</color></b> in an area.\n\nWhenever it reacts with <b><color=orange>Fire</color></b>, it <b><color=#4FC3F7>Steams</color></b>, reducing <b><color=orange>Fire Resistance</color></b>, <b><color=#4FC3F7>Water Resistance</color></b>, and <b><color=#FF6B81>Healing Received</color></b> on the affected insect."),
+        new TutorialPage("Whenever <b><color=#4FC3F7>Water</color></b> reacts with <b><color=green>Grass</color></b>, it <b><color=green>Germinates</color></b> for a few seconds, then blooms, dealing <b><color=green>Grass</color></b> <b><color=#A0522D>Physical Damage</color></b> in an area.\n\nWhenever it reacts with <b><color=orange>Fire</color></b>, it <b><color=#4FC3F7>Steams</color></b>, reducing <b><color=orange>Fire Resistance</color></b>, <b><color=#4FC3F7>Water Resistance</color></b>, and <b><color=#FF6B81>Healing Received</color></b> on the affected insect."),
     };
 }
 // need tutorial for when soldier ant appears
@@ -122,6 +122,7 @@ public static class TutorialContent
 // level 2, sunflower
 // weather
 // fire element
+// magic damage
 // sun producing
 // elemental primers, elemental reactions
 

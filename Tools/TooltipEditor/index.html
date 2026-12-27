@@ -402,16 +402,14 @@ function nameItems(plant) {
   }
   return out;
 }
-// PlantData.DamageLabel: a hit named by its element, in the element's color. DamageTypeLabel is how it was written
-// before 2026-12-26, an edit from then still reads
-const damageLabel = el => parseTemplate("<color=" + (ELEMENT_COLORS[el] || "white") + "><b>" + (el || "Physical") + " Damage</b></color>");
+const DAMAGE_LABEL = { Magic: '<color=#FFB6C1><b>Magic Damage</b></color>', Physical: '<color=#A0522D><b>Physical Damage</b></color>',
+  True: '<color=white><b>True Damage</b></color>' };
 function chipContent(expr, plant) {
   if (showCode()) return null;
   if (expr === "GetName()") return nameItems(plant);
-  if (expr === "PlantData.DamageLabel(elementalType)" || expr === "PlantData.DamageTypeLabel(damageType)") return damageLabel(plant.element);
-  const dealt = /^PlantData\.DamageLabel\(ElementalType\.(\w+)\)$/.exec(expr);
-  if (dealt) return damageLabel(dealt[1]);
-  if (expr === "PlantData.TrueDamageLabel") return parseTemplate("<color=white><b>True Damage</b></color>");
+  // PlantData.DamageLabel is how it was written on 2026-12-26 and 27, an edit from then still reads
+  if (expr === "PlantData.DamageTypeLabel(damageType)" || expr === "PlantData.DamageLabel(elementalType)")
+    return parseTemplate(DAMAGE_LABEL[plant.damageType] || "<b>" + plant.damageType + " Damage</b>");
   if (plant.props && Object.prototype.hasOwnProperty.call(plant.props, expr)) return parseTemplate(plant.props[expr]);
   if (expr === "PlantData.RetainAggroLine()")
     return parseTemplate("While over <color=green><b>25%</b></color> Health, insects that initiate an Attack on this plant will retain aggro.");
@@ -766,7 +764,7 @@ function showPlant(id, scrollKey, keepScroll) {
   const head = document.createElement("div"); head.className = "plant-head";
   const h2 = document.createElement("h2"); renderInto(h2, nameItems(plant), plant, true);
   const meta = document.createElement("div"); meta.className = "meta";
-  for (const t of [plant.element, plant.role, plant.deprecated && "Deprecated", plant.isNewPlant && "New plant"].filter(Boolean)) {
+  for (const t of [plant.element, plant.damageType && plant.damageType + " damage", plant.role, plant.deprecated && "Deprecated", plant.isNewPlant && "New plant"].filter(Boolean)) {
     const s = document.createElement("span"); s.className = "tag"; s.textContent = t; meta.append(s);
   }
   head.append(h2, meta); c.append(head);
@@ -894,7 +892,7 @@ function buildSwatches() {
   const quick = $("swatches"); quick.textContent = "";
   const auto = swatchButton("{" + ELEMENT_EXPR + "}", "Element color: follows each plant's element", "sw element");
   quick.append(auto);
-  for (const c of palette.filter(c => c.group === "Elements"))
+  for (const c of palette.filter(c => c.group === "Elements" || c.group === "Damage types"))
     quick.append(swatchButton(c.value, c.name + " (" + c.value + ")"));
   const box = $("colorGroups"); box.textContent = "";
   const groups = [];
@@ -926,10 +924,9 @@ function buildTokenMenu(plant) {
   sel.length = 1;
   const seen = new Map();
   const add = (expr, label) => { if (!seen.has(expr)) seen.set(expr, label || humanize(expr)); };
-  add("GetName()", "Plant name"); add("PlantData.DamageLabel(elementalType)", "Damage label, the plant's element");
-  add("PlantData.TrueDamageLabel", "True Damage label");
+  add("GetName()", "Plant name"); add("PlantData.DamageTypeLabel(damageType)", "Damage type label");
   add("attackDamage:F0", "Attack Damage"); add("attackSpeed:F2", "Attack Speed"); add("attackRange:F2", "Attack Range");
-  add("magicPower:F0", "Magic Power"); add("defense:F0", "Defense"); add("skillDuration:F1", "Skill Duration");
+  add("magicPower:F0", "Magic Power"); add("armor:F0", "Armor"); add("skillDuration:F1", "Skill Duration");
   for (const f of fields.values()) for (const it of f.items) if (it.t === "h") add(it.expr);
   for (const [expr, label] of seen) { const o = document.createElement("option"); o.value = expr; o.textContent = label; sel.append(o); }
   // the name button shows this plant's name as the game draws it
@@ -990,7 +987,7 @@ function openChanges() {
   const list = [...edits.entries()].sort((a, b) => a[0].localeCompare(b[0]));
   if (!list.length) { const p = document.createElement("p"); p.className = "empty"; p.textContent = "No changes yet. Edit any tooltip and it shows up here."; body.append(p); }
   for (const [key, e] of list) {
-    const plant = plantById(e.plant) || { id: e.plant, name: e.plant, element: "" };
+    const plant = plantById(e.plant) || { id: e.plant, name: e.plant, element: "", damageType: "" };
     const row = document.createElement("div"); row.className = "change";
     const where = document.createElement("div"); where.className = "where";
     where.textContent = plant.name;
@@ -1039,7 +1036,8 @@ function openNewPlant() {
   const body = document.createElement("div"); body.className = "body";
   const form = document.createElement("form"); form.className = "form";
   form.innerHTML = '<label for="np-name">Name<input id="np-name" required maxlength="40" placeholder="Foxglove"></label>' +
-    '<label for="np-el">Element<select id="np-el">' + Object.keys(ELEMENT_COLORS).map(e => "<option>" + e + "</option>").join("") + "</select></label>" +
+    '<label for="np-el">Element<select id="np-el">' + Object.keys(ELEMENT_COLORS).map(e => "<option>" + e + "</option>").join("") + "<option>Neutral</option></select></label>" +
+    '<label for="np-dmg">Damage type<select id="np-dmg"><option>Physical</option><option>Magic</option><option>True</option></select></label>' +
     '<label for="np-role">Role<select id="np-role"><option>DPS</option><option>Tank</option><option>Support</option></select></label>' +
     '<button class="btn primary" type="submit">Create</button>';
   form.addEventListener("submit", async ev => {
@@ -1047,7 +1045,7 @@ function openNewPlant() {
     const name = $("np-name").value.trim();
     const id = name.replace(/[^A-Za-z0-9]/g, "") || "Plant";
     if (plantById(id)) { toast("A plant with that name already exists"); return; }
-    const body = { id, name, element: $("np-el").value, role: $("np-role").value, createdAt: Date.now() };
+    const body = { id, name, element: $("np-el").value, damageType: $("np-dmg").value, role: $("np-role").value, createdAt: Date.now() };
     newPlants.set(id, decorateNew(body));
     if (db) { try { await db.doc("plants/" + id).set(body); } catch (e) { setSaveState("New plant not saved", true); } }
     d.hidden = true; showPlant(id);

@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// the Cattail's high-pressure water dart: single-target water hit (Water damage primes Wet
+// the Cattail's high-pressure water dart: single-target physical water hit (Water damage primes Wet
 // automatically via the damage flow) that grounds the target if it was flying
 public class CattailProjectile : Projectile
 {
@@ -15,7 +15,7 @@ public class CattailProjectile : Projectile
             dmg *= 1f + dist * 0.015f;
         }
 
-        insect.Damage(dmg, elementalType, source, true,
+        insect.Damage(dmg, damageType, elementalType, source, true,
             new DamageTag[] { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget });
 
         PlaySound(hit);

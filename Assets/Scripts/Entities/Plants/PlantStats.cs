@@ -19,8 +19,9 @@ public class PlantStats
     public int crits;
     public int kills, assists;
 
-    // defensive: the health it lost to hits. one number since a hit has no physical or magic type any more (2026-12-26)
-    public float damageTaken;
+    // defensive: health lost, by damage type (true and environmental damage count only in the total)
+    public float physicalTaken, magicTaken, otherTaken;
+    public float DamageTakenTotal => physicalTaken + magicTaken + otherTaken;
 
     // supportive: healing, the damage the shields this plant gave took (on any plant), sun made (not from kills),
     // primers put on insects and reactions set off
@@ -70,6 +71,15 @@ public class PlantStats
         else if (Entity.HasTag(tags, DamageTag.Attack) || Entity.HasTag(tags, DamageTag.MinionAttack)) damageAttack += removed;
         else damagePassive += removed;
         if (crit) crits++;
+    }
+
+    // health this plant lost to a hit
+    public void Took(float removed, DamageType type)
+    {
+        if (removed <= 0f) return;
+        if (type == DamageType.Physical) physicalTaken += removed;
+        else if (type == DamageType.Magic) magicTaken += removed;
+        else otherTaken += removed;
     }
 
     // an insect died or was turned (Insect.GrantKillParticipation): the plant that landed it gets the kill, every other

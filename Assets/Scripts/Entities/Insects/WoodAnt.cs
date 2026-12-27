@@ -1,13 +1,12 @@
 using UnityEngine;
 
-// the Wood Ant (Tommy, 2026-11-30, GD - Wood Ant Prompt): a ranged acid sprayer. it walks its
+// the Wood Ant (Tommy, 2026-11-30, GD - Wood Ant Prompt): a ranged acid sprayer, the Acorn Knight's counter. it walks its
 // path, and when a plant is in range it stops and channels, an acid blob growing on its abdomen for WoodAntData.channelTime,
-// then sprays it at the plant: Poison damage and Corrosion (WoodAntProjectile). it stays rooted a beat, then walks on,
+// then sprays it at the plant: Poison Magic damage and Corrosion (WoodAntProjectile). it stays rooted a beat, then walks on,
 // or channels again once its attack speed allows if a plant is still in range. a stun, freeze, knock up or any other hard
 // crowd control while it channels cuts the spray off (proposal). like the Bombardier Beetle it never melees
 // (IShooterInsect): a taunt pulls its spray (a plant's, or an acorn knight's buckler's, Tommy 2026-12-24), an Oblivious one
-// ignores plants. the acorn knight guards against it like against any insect since hits have no damage type (2026-12-26;
-// it was made as his counter, its Magic hits never putting him in Guard Stance)
+// ignores plants. being Magic, its hits never put the Acorn Knight in Guard Stance, unless he has Magical Buckler
 public class WoodAnt : Ant, IShooterInsect
 {
     private WoodAntData WData => data as WoodAntData;
@@ -149,11 +148,11 @@ public class WoodAnt : Ant, IShooterInsect
         }
         lastSpray = spray;
         WoodAntData d = WData;
-        spray.Initialize(launch, launchHeight, target, attackDamage, attackElementalType, this,
+        spray.Initialize(launch, launchHeight, target, attackDamage, attackDamageType, attackElementalType, this,
             d != null ? d.projectileSpeed : 6f,
             d != null ? d.corrosionDuration : 8f,
-            d != null ? d.corrosionInitialDefenseShare : 0.25f,
-            d != null ? d.corrosionDefensePerSecond : 1f);
+            d != null ? d.corrosionInitialArmorShare : 0.25f,
+            d != null ? d.corrosionArmorPerSecond : 1f);
     }
 
     // the blob grows from a fifth of the spray's size to all of it over the channel, pulsing faster as the spray nears, so
@@ -199,12 +198,12 @@ public class WoodAnt : Ant, IShooterInsect
         WoodAntData d = WData;
         float channel = d != null ? d.channelTime : 2.5f;
         float duration = d != null ? d.corrosionDuration : 8f;
-        float initialShare = d != null ? d.corrosionInitialDefenseShare : 0.25f;
-        float perSecond = d != null ? d.corrosionDefensePerSecond : 1f;
+        float initialShare = d != null ? d.corrosionInitialArmorShare : 0.25f;
+        float perSecond = d != null ? d.corrosionArmorPerSecond : 1f;
         return $"Stops and channels for <color=green><b>{channel:0.#}</b></color> seconds, then sprays acid at a plant in range, dealing " +
-            $"{PlantData.DamageLabel(d != null ? d.attackElementalType : ElementalType.Poison)} and applying <color=#A020F0><b>Corrosion</b></color> " +
-            $"for <color=green><b>{duration:0.#}</b></color> seconds: <color=#00CED1><b>-{initialShare * 100f:0.#}% Defense</b></color> at once, then " +
-            $"<color=#00CED1><b>-{perSecond:0.#} Defense</b></color> every second. Another spray refreshes it and keeps the Defense lost so far.\n\n" +
+            $"<color=#A020F0><b>Poison</b></color> <color=#FFB6C1>Magic</color> Damage and applying <color=#A020F0><b>Corrosion</b></color> " +
+            $"for <color=green><b>{duration:0.#}</b></color> seconds: <color=#00CED1><b>-{initialShare * 100f:0.#}% Armor</b></color> at once, then " +
+            $"<color=#00CED1><b>-{perSecond:0.#} Armor</b></color> every second. Another spray refreshes it and keeps the Armor lost so far.\n\n" +
             $"A stun, a freeze or a knock up while it channels cancels the spray.";
     }
 }

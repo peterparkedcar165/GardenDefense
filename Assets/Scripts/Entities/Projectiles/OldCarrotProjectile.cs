@@ -17,7 +17,7 @@ public class OldCarrotProjectile : DashHomingProjectile
         if (oldCarrot != null && oldCarrot.IsPath1Maxed)
             damage *= oldCarrot.ApplyPsionicMark(insect);
 
-        insect.Damage(damage, elementalType, source, true,
+        insect.Damage(damage, damageType, elementalType, source, true,
             HitTags);
     }
 }

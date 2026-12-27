@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WoodAntData
   displayName: Wood Ant
   nameColor: {r: 0.6, g: 0.35, b: 0.75, a: 1}
-  description: "A slow ant that sprays acid from afar, with increased <color=purple><b>Poison</b></color>
-    Resistance, weak to <color=orange><b>Fire</b></color> and <color=#00FFFF><b>Ice</b></color>."
+  description: "A slow ant that sprays acid from afar, with increased <color=#FF69B4><b>Magic Armor</b></color>,
+    weak to <color=orange><b>Fire</b></color> and <color=#00FFFF><b>Ice</b></color>."
   sprite: {fileID: 21300000, guid: 629cbf3af8c4498f82f6825134d0f6eb, type: 3}
   insectPrefab: {fileID: 2279086888993795066, guid: 5f57359772fd400e803f7b306ac85cde, type: 3}
   widgetHeightOffset: 0
@@ -26,23 +26,27 @@ MonoBehaviour:
   baseAttackRange: 2.5
   baseMovementSpeed: 0.5
   baseTargetingRange: 2.5
-  baseDefense: 8
+  baseArmor: 8
+  baseMagicArmor: 40
+  attackDamageType: 1
   attackElementalType: 3
   baseLifesteal: 0
   basePhysicalDamage: 0
-  baseDefensePenFlat: 0
-  baseDefensePenPercent: 0
+  baseMagicDamage: 0
+  baseArmorPenFlat: 0
+  baseArmorPenPercent: 0
+  baseMagicPenFlat: 0
+  baseMagicPenPercent: 0
   startingShield: 0
   baseTenacity: -0.5
-  baseDamageResistance: 0
   baseFireResistance: -0.25
   baseWaterResistance: 0
-  basePoisonResistance: 0.25
+  basePoisonResistance: 0
   baseIceResistance: -0.25
   baseGrassResistance: 0
   baseWindResistance: 0
-  basePhysicalResistance: 0
   baseDotResistance: 0
+  flatPhysicalDamageReduction: 0
   threatValue: 1.2
   threatType: 0
   carryPriority: 1
@@ -68,5 +72,5 @@ MonoBehaviour:
   channelTime: 2.5
   postFireDelay: 0.35
   corrosionDuration: 8
-  corrosionInitialDefenseShare: 0.25
-  corrosionDefensePerSecond: 1
+  corrosionInitialArmorShare: 0.25
+  corrosionArmorPerSecond: 1

@@ -3,7 +3,7 @@ using UnityEngine;
 // same shape/logic as BurnEffect (water weather quartering the duration, source.burnDurationBonus
 // extension, particles/light) minus the parts that only ever make sense for a plant-sourced
 // effect landing on an insect: no elemental affinity scaling and no Flammable amplification,
-// since Scorch's source is always an insect and its target is always a plant. flat Fire
+// since Scorch's source is always an insect and its target is always a plant. flat Fire Magic
 // damage plus a percent-max-health component per second (both tunable per-source, e.g. from
 // BombardierBeetleData), 8s duration, 1s tick interval
 public class ScorchEffect : DoTEffect
@@ -47,7 +47,7 @@ public class ScorchEffect : DoTEffect
 
     public override string GetName() => "<color=#FF4500>Scorch</color>";
     public override string GetDescription() =>
-        $"Deal <color=orange><b>{damagePerTick:F0}</b></color> {PlantData.DamageLabel(ElementalType.Fire)} " +
+        $"Deal <color=#FF4500><b>{damagePerTick:F0}</b></color> <color=#FF4500>Fire</color> <color=#FFB6C1>Magic</color> damage " +
         $"and <color=red><b>{healthPercentPerSecond * 100f:F0}%</b></color> Max Health per second.";
 
     public override void OnApply()
@@ -148,9 +148,9 @@ public class ScorchEffect : DoTEffect
     {
         float tick = (damagePerSecond + target.maxHealth * healthPercentPerSecond) * ticks.baseInterval * share;
         if (source != null)
-            target.Damage(tick, ElementalType.Fire, source, source.DotCanCrit || source.ElementalReactionCanCrit, tickTags);
+            target.Damage(tick, DamageType.Magic, ElementalType.Fire, source, source.DotCanCrit || source.ElementalReactionCanCrit, tickTags);
         else
-            target.Damage(tick, ElementalType.Fire, tickTags);
+            target.Damage(tick, DamageType.Magic, ElementalType.Fire, tickTags);
 
         // hidden: while the level's ambient temperature is Hot or Cold, Scorch also nudges
         // the plant's own temperature up by 1 per tick - not mentioned in any tooltip

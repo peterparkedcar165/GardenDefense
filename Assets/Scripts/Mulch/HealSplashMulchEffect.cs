@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // whenever its plant heals another plant (not itself, and not a regeneration tick), insects near
-// the healed plant take a share of the healing as damage, in the healer's own
+// the healed plant take a share of the healing as damage, in the healer's own damage type and
 // element. the damage lands 0.1 s after the heal, like other on hit effects
 public class HealSplashMulchEffect : MulchEffect
 {
@@ -66,7 +66,7 @@ public class HealSplashMulchEffect : MulchEffect
                 Insect insect = insects[i];
                 if (insect == null || !insect.IsAlive) continue;
                 if ((insect.transform.position - center).sqrMagnitude > radiusSqr) continue;
-                dealt += DealDamage(insect, damage, Owner.elementalType, Owner, SplashTags);
+                dealt += DealDamage(insect, damage, Owner.damageType, Owner.elementalType, Owner, SplashTags);
             }
         }
         finally

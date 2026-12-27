@@ -239,7 +239,7 @@ public class PoisonShroom : Shooter
     private const float OwnAfterimageGrowth = 1.2f, OwnAfterimageLength = 0.8f;
 
     // Tommy, 2026-12-25: "when the poison shroom attacks, please give it a slight pink highlight. (affected by light)": it comes
-    // and goes with his afterimage (LitHighlight). the pink of the On-Hit texts (Claude's pick)
+    // and goes with his afterimage (LitHighlight). the pink of the Magic and On-Hit texts (Claude's pick)
     private static readonly Color AttackPink = new Color32(0xFF, 0x80, 0xC0, 0xFF);
 
     // Tommy, 2026-12-25: "the attack will have a 0.4 delay before it can hit the target". his sound (data.attackSound,
@@ -259,12 +259,12 @@ public class PoisonShroom : Shooter
             insect = again != null ? again.GetComponent<Insect>() : null;
         }
         bool landed = insect != null && insect.IsAlive;
-        if (landed) insect.Damage(attackDamage, elementalType, this, true, MindTags);
+        if (landed) insect.Damage(attackDamage, damageType, elementalType, this, true, MindTags);
         if (crowd == null) yield break;
         foreach (Insect other in crowd)
         {
             if (other == insect || !Exposed(other)) continue;
-            other.Damage(attackDamage, elementalType, this, true, landed ? CrowdTags : MindTags);
+            other.Damage(attackDamage, damageType, elementalType, this, true, landed ? CrowdTags : MindTags);
             landed = true;
         }
     }
@@ -621,7 +621,7 @@ public class PoisonShroom : Shooter
     // the attack's, the passive's and the skill's texts are Tommy's words (2026-12-26), the upgrades' Claude's drafts (he may
     // rewrite them in the Plant Tooltip Editor)
     public override string GetAttackDescription() =>
-        $"Attacks the mind of a targeted insect using psychic powers, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)}.";
+        $"Attacks the mind of a targeted insect using psychic powers, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.";
 
     public override string GetPath1Description(bool details = false)
     {
@@ -629,7 +629,7 @@ public class PoisonShroom : Shooter
         float aspl    = PSData?.path1AttackSpeedPerLevel ?? 0.06f;
         float rangepl = PSData?.path1AttackRangePerLevel ?? 0.1f;
         string desc = details
-            ? $"Attacks the mind of a targeted insect using psychic powers, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)}."
+            ? $"Attacks the mind of a targeted insect using psychic powers, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
@@ -644,7 +644,7 @@ public class PoisonShroom : Shooter
     private string NeurotoxinPace => NeurotoxinTickInterval > 0.995f ? "per second" : $"every <color=green><b>{NeurotoxinTickInterval:0.##}</b></color> seconds";
 
     public override string GetPassiveDescription() =>
-        $"The {GetName()} can be placed on any unobstructed tile, and detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\nAttacks inflict <color=purple><b>Neurotoxin</b></color> <color=#FF80C0><b>On-Hit</b></color> for <color=green><b>{NeurotoxinDuration:0.##}</b></color> seconds, dealing <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinBaseDamage:F0}</b></color> [<color=#FFB6C1><b>+{NeurotoxinMagicPowerDamage:F0}</b></color>] {PlantData.DamageLabel(elementalType)} plus <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinHealthShare * 100f:0.##}%</b></color> of the target's <color=red><b>Current Health</b></color> {NeurotoxinPace}.\n\nWhen an insect affected with <color=purple><b>Neurotoxin</b></color> dies, it spreads to the nearest insect within a <color=green><b>{ContagionRange:0.##}</b></color> radius.";
+        $"The {GetName()} can be placed on any unobstructed tile, and detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\nAttacks inflict <color=purple><b>Neurotoxin</b></color> <color=#FF80C0><b>On-Hit</b></color> for <color=green><b>{NeurotoxinDuration:0.##}</b></color> seconds, dealing <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinBaseDamage:F0}</b></color> [<color=#FFB6C1><b>+{NeurotoxinMagicPowerDamage:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinHealthShare * 100f:0.##}%</b></color> of the target's <color=red><b>Current Health</b></color> {NeurotoxinPace}.\n\nWhen an insect affected with <color=purple><b>Neurotoxin</b></color> dies, it spreads to the nearest insect within a <color=green><b>{ContagionRange:0.##}</b></color> radius.";
 
     public override string GetPath2Description(bool details = false)
     {
@@ -652,7 +652,7 @@ public class PoisonShroom : Shooter
         float shareBase = PSData?.baseNeurotoxinHealthShare ?? 0.012f;
         float sharepl   = PSData?.path2NeurotoxinHealthSharePerLevel ?? 0.004f;
         string desc = details
-            ? $"The {GetName()} can be placed on any unobstructed tile, and detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\nAttacks inflict <color=purple><b>Neurotoxin</b></color> <color=#FF80C0><b>On-Hit</b></color> for <color=green><b>{NeurotoxinDuration:0.##}</b></color> seconds, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({PSData?.baseNeurotoxinDamage ?? 24f:F0}) + ({dmgpl:F0}/Lvl.) + </b></color><color=#FFB6C1><b>{NeurotoxinMagicPowerScaling * 100f:0.#}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageLabel(elementalType)} plus <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> {NeurotoxinPace}.\n\nWhen an insect affected with <color=purple><b>Neurotoxin</b></color> dies, it spreads to the nearest insect within a <color=green><b>{ContagionRange:0.##}</b></color> radius."
+            ? $"The {GetName()} can be placed on any unobstructed tile, and detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\nAttacks inflict <color=purple><b>Neurotoxin</b></color> <color=#FF80C0><b>On-Hit</b></color> for <color=green><b>{NeurotoxinDuration:0.##}</b></color> seconds, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({PSData?.baseNeurotoxinDamage ?? 24f:F0}) + ({dmgpl:F0}/Lvl.) + </b></color><color=#FFB6C1><b>{NeurotoxinMagicPowerScaling * 100f:0.#}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> {NeurotoxinPace}.\n\nWhen an insect affected with <color=purple><b>Neurotoxin</b></color> dies, it spreads to the nearest insect within a <color=green><b>{ContagionRange:0.##}</b></color> radius."
             : GetPassiveDescription();
         string maxBonus = $"Reduce base <color={PlantData.ElementalColor(elementalType)}><b>Poison</b></color> primer internal cooldown inflicted by the {GetName()} to <color=green><b>{MaxPassivePrimerCooldown:0.##}</b></color> seconds.";
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +

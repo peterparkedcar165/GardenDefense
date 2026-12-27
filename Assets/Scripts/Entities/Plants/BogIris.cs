@@ -21,7 +21,7 @@ public class BogIris : Shooter
 
     private BogIrisData BogData => data as BogIrisData;
 
-    private const float ClosedDefenseBonus = 30f; // Path2 max, while closed
+    private const float ClosedArmorBonus = 30f; // Path2 max, while closed
 
     // skill tree node unlock ids
     public const string BoggedBarrierUnlock   = "bogiris_bogged_barrier";
@@ -220,7 +220,7 @@ public class BogIris : Shooter
         if (bogProj != null)
         {
             bogProj.SetTarget(FindTarget());
-            bogProj.Initialize(target, attackDamage + HealthScalingDamage, projectileSpeed, maxRange, piercing, elementalType, this);
+            bogProj.Initialize(target, attackDamage + HealthScalingDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
         }
     }
 
@@ -263,7 +263,7 @@ public class BogIris : Shooter
                 if (insect == null || !insect.IsAlive) continue;
                 if (Vector3.Distance(position, insect.transform.position) <= GeyserRadius)
                     insect.ApplyEffect(new WaterweightEffect(insect, BogData?.waterweightDuration ?? 8f, 1, this,
-                        BogData?.waterweightDefenseShred ?? 20f, BogData?.waterweightFallDamageResistanceShred ?? 0.15f));
+                        BogData?.waterweightArmorShred ?? 20f, BogData?.waterweightFallDamageResistanceShred ?? 0.15f));
             }
         }
     }
@@ -279,7 +279,7 @@ public class BogIris : Shooter
         float rainChargeBonus = RainSkillChargeBonus;
         skillChargeRateAdder += rainChargeBonus;
 
-        // sunYieldMultiplier is never reset by base.UpdateStats() (unlike defense, which is
+        // sunYieldMultiplier is never reset by base.UpdateStats() (unlike armor, which is
         // recomputed fresh from scratch every frame) - adding to it directly here would
         // permanently accumulate every single frame instead of just this one. add before
         // base.UpdateStats() and subtract right after
@@ -294,7 +294,7 @@ public class BogIris : Shooter
         maxHealth += PassiveMaxHealthBonus;
         if (IsPath2Maxed && !_isOpen)
         {
-            defense += (int)ClosedDefenseBonus;
+            armor += (int)ClosedArmorBonus;
         }
     }
 
@@ -313,14 +313,14 @@ public class BogIris : Shooter
         $"The {GetName()} is self-sufficient, providing herself with regeneration as well as generating sun for the garden.";
 
     public override string GetAttackDescription() =>
-        $"Fires a water bolt at a single target dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage + HealthScalingDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)}.";
+        $"Fires a water bolt at a single target dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage + HealthScalingDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.";
 
     public override string GetPath1Description(bool details = false)
     {
         float hppl = BogData?.path1HealthScalingPerLevel ?? 0.02f;
         float aspl = BogData?.path1AttackSpeedPerLevel    ?? 0.05f;
         string desc = details
-            ? $"Fires a water bolt at a single target dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> [<color=green><b>+{HealthDamageScalingPercent * 100f:F0}% Max Health</b></color>] {PlantData.DamageLabel(elementalType)}."
+            ? $"Fires a water bolt at a single target dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> [<color=green><b>+{HealthDamageScalingPercent * 100f:F0}% Max Health</b></color>] {PlantData.DamageTypeLabel(damageType)}."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Max Health</b></color> damage scaling by <color=green><b>{hppl * 100f:F0}%</b></color> per level. [<color=green><b>+{hppl * effectivePath1Level * 100f:F0}%</b></color>]\n\n" +
@@ -356,7 +356,7 @@ public class BogIris : Shooter
                $"Increase open-state Sun production by <color=green><b>{sunpl}</b></color> per level. [<color=green><b>+{sunpl * effectivePath2Level}</b></color>]\n\n" +
                $"Increase the Sun timer reduction per hit by <color=green><b>{reducepl:F2}s</b></color> per level. [<color=green><b>+{reducepl * effectivePath2Level:F2}s</b></color>]\n\n" +
                $"Increase <color=green><b>Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{hppl * effectivePath2Level:F0}</b></color>]\n\n" +
-               $"{Level5Section(path2Level, $"Remove the out-of-combat condition from the regeneration (always doubled). Increase Defense by <color=green><b>{ClosedDefenseBonus:F0}</b></color> when in <b><color=#4FC3F7>closed</color></b> state.")}\n\n" +
+               $"{Level5Section(path2Level, $"Remove the out-of-combat condition from the regeneration (always doubled). Increase Armor by <color=green><b>{ClosedArmorBonus:F0}</b></color> when in <b><color=#4FC3F7>closed</color></b> state.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }
@@ -364,7 +364,7 @@ public class BogIris : Shooter
     public override string GetSkillDesription()
     {
         float dmgpl    = BogData?.path3GeyserDamagePerLevel  ?? 15f;
-        return $"Target a location. After a brief delay, a geyser erupts, dealing <color={PlantData.ElementalColor(elementalType)}><b>{(BogData?.baseGeyserDamage ?? 0f) + dmgpl * effectivePath3Level:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageLabel(elementalType)} and knocking all insects airborne by <color=green><b>{KnockUpHeight:F0}</b></color> units.";
+        return $"Target a location. After a brief delay, a geyser erupts, dealing <color={PlantData.ElementalColor(elementalType)}><b>{(BogData?.baseGeyserDamage ?? 0f) + dmgpl * effectivePath3Level:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} and knocking all insects airborne by <color=green><b>{KnockUpHeight:F0}</b></color> units.";
     }
 
     public override string GetPath3Description(bool details = false)
@@ -373,14 +373,14 @@ public class BogIris : Shooter
         float knockpl  = BogData?.path3KnockUpPerLevel        ?? 1f;
         float radiuspl = BogData?.path3GeyserRadiusPerLevel   ?? 0.15f;
         string desc = details
-            ? $"Target a location. After a brief delay, a geyser erupts, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({BogData?.baseGeyserDamage:F0}) + ({dmgpl:F0}/Lvl.) + <color=#FFB6C1>{skillDamageMultiplier * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageLabel(elementalType)} and knocking all insects airborne by <color=green><b>[({BogData?.baseKnockUpHeight:F0}) + ({knockpl:F0}/Lvl.)]</b></color> units within radius <color=green><b>[({data.baseSkillRadius:F2}) + ({radiuspl:F2}/Lvl.)]</b></color>."
+            ? $"Target a location. After a brief delay, a geyser erupts, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({BogData?.baseGeyserDamage:F0}) + ({dmgpl:F0}/Lvl.) + <color=#FFB6C1>{skillDamageMultiplier * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} and knocking all insects airborne by <color=green><b>[({BogData?.baseKnockUpHeight:F0}) + ({knockpl:F0}/Lvl.)]</b></color> units within radius <color=green><b>[({data.baseSkillRadius:F2}) + ({radiuspl:F2}/Lvl.)]</b></color>."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase the flat component of geyser damage by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath3Level:F0}</b></color>]\n\n" +
                $"Increase the knock-up height by <color=green><b>{knockpl:F0}</b></color> per level. [<color=green><b>+{knockpl * effectivePath3Level:F0}</b></color>]\n\n" +
                $"Increase the radius of the geyser by <color=green><b>{radiuspl:F2}</b></color> per level. [<color=green><b>+{radiuspl * effectivePath3Level:F2}</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, $"Successful <color=#4FC3F7><b>Geyser</b></color> hits inflict <color=#4FC3F7><b>Waterweight</b></color> for <color=green><b>{BogData?.waterweightDuration ?? 8f:F0}</b></color> seconds, reducing <color=#00CED1><b>Defense</b></color> by <color=red><b>{BogData?.waterweightDefenseShred ?? 20f:F0}</b></color> and <color=#A0522D><b>Fall Damage Resistance</b></color> by <color=red><b>{(BogData?.waterweightFallDamageResistanceShred ?? 0.15f) * 100f:F0}%</b></color>.")}\n\n" +
+               $"{Level5Section(path3Level, $"Successful <color=#4FC3F7><b>Geyser</b></color> hits inflict <color=#4FC3F7><b>Waterweight</b></color> for <color=green><b>{BogData?.waterweightDuration ?? 8f:F0}</b></color> seconds, reducing <color=#00CED1><b>Armor</b></color> by <color=red><b>{BogData?.waterweightArmorShred ?? 20f:F0}</b></color> and <color=#A0522D><b>Fall Damage Resistance</b></color> by <color=red><b>{(BogData?.waterweightFallDamageResistanceShred ?? 0.15f) * 100f:F0}%</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }

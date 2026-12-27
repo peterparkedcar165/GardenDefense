@@ -56,11 +56,11 @@ public abstract class MulchEffect
 
     // damage through the normal path, returning what it took off the target's health, for the
     // running totals
-    protected static float DealDamage(Entity target, float amount, ElementalType element, Entity source, DamageTag[] tags)
+    protected static float DealDamage(Entity target, float amount, DamageType type, ElementalType element, Entity source, DamageTag[] tags)
     {
         if (target == null) return 0f;
         float before = target.health;
-        target.Damage(amount, element, source, false, tags);
+        target.Damage(amount, type, element, source, false, tags);
         return Mathf.Max(0f, before - Mathf.Max(0f, target.health));
     }
 

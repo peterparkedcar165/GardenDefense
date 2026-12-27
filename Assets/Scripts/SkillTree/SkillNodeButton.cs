@@ -343,9 +343,9 @@ public class SkillNodeButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
             case StatType.AttackRange:
             case StatType.AttackRangeFlat:
                 return SkillTreeStyle.Instance.attackRange;
-            case StatType.Defense:
-            case StatType.DefenseTotalMultiplier:
-                return kit.defense;
+            case StatType.Armor:
+            case StatType.ArmorTotalMultiplier:
+                return kit.armor;
             case StatType.MaxHealth:
             case StatType.HealingBonus:
             case StatType.HealAmountFlat:

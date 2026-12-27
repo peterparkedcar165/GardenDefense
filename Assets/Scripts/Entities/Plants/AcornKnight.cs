@@ -90,8 +90,8 @@ public class AcornKnight : Aura
     private bool _shieldOut;
     private float _reequipTimer;
     private float shieldHealth, shieldRadius;
-    // skill damage is a flat percent of Defense, no level scaling at all
-    private const float SkillDamageDefensePercent = 1.5f;
+    // skill damage is a flat percent of Armor, no level scaling at all
+    private const float SkillDamageArmorPercent = 1.5f;
     private AcornKnightShield _activeShield;
     // the last throw's damage, which a Crashing Buckler's landing deals again
     private float _throwDamage;
@@ -104,11 +104,10 @@ public class AcornKnight : Aura
     private const float RegenTickInterval = 1f;
 
     // skill tree node unlock ids. 5b, 10a and 10b were Evasive Guard, Cleaving Strikes and Relentless
-    // Bash until Tommy's 2026-11-30 rework (their node ids stay, so a save's points carry over). 5b was Magical Buckler
-    // then, Elemental Guard since 2026-12-26 (Tommy): its unlock id stays too
+    // Bash until Tommy's 2026-11-30 rework (their node ids stay, so a save's points carry over)
     public const string InstantSkillUnlock    = "acorn_instant_skill";
     public const string CounterStanceUnlock   = "acorn_counter_stance";
-    public const string ElementalGuardUnlock  = "acorn_magical_buckler";
+    public const string MagicalBucklerUnlock  = "acorn_magical_buckler";
     public const string CrashingBucklerUnlock = "acorn_crashing_buckler";
     public const string RicochetBucklerUnlock = "acorn_ricochet_buckler";
 
@@ -123,28 +122,22 @@ public class AcornKnight : Aura
         (AcornData?.baseSkillAttackSpeedBonus ?? 0.2f) + (AcornData?.path3AttackSpeedBonusPerLevel ?? 0.05f) * effectivePath3Level;
     public float ShieldReequipDelay     => AcornData?.shieldReequipDelay     ?? 1f;
 
-    // the Defense Guard Stance gives him
-    public float GuardDefense =>
-        (AcornData?.baseGuardDefense ?? 20f) + (AcornData?.path2GuardDefensePerLevel ?? 6f) * effectivePath2Level;
+    public float DefensiveArmor =>
+        (AcornData?.baseDefensiveArmor ?? 20f) + (AcornData?.path2DefensiveArmorPerLevel ?? 6f) * effectivePath2Level;
     // Guard Stance's Attack Speed penalty, lowered by every Path2 level (never below 0)
     public float DefensiveAttackSpeedPenaltyReductionPerLevel => AcornData?.path2DefensiveAttackSpeedPenaltyReductionPerLevel ?? 0.03f;
     public float DefensiveAttackSpeedPenalty => Mathf.Max(0f,
         (AcornData?.defensiveAttackSpeedPenalty ?? 0.75f) - DefensiveAttackSpeedPenaltyReductionPerLevel * effectivePath2Level);
     public float DefensiveAttackRangePenalty => AcornData?.defensiveAttackRangePenalty ?? 0.25f;
 
-    // skill tree node 5b (Elemental Guard, Tommy 2026-12-26): the resistance to every element but Physical Guard Stance also
-    // gives him, by his effective passive level (6% and 3% a level: 21% at 5)
-    public float ElementalGuardResistance =>
-        (AcornData?.elementalGuardBase ?? 0.06f) + (AcornData?.elementalGuardPerLevel ?? 0.03f) * effectivePath2Level;
-
-    // Path1's own Defense bonus (not Path2's Guard Stance bonus, which is already unavailable while
+    // Path1's own Armor bonus (not Path2's Guard Stance bonus, which is already unavailable while
     // the shield is out) - lost entirely for as long as the shield is out
-    public float AttackPathDefenseBonus => (AcornData?.path1DefensePerLevel ?? 4) * effectivePath1Level;
+    public float AttackPathArmorBonus => (AcornData?.path1ArmorPerLevel ?? 4) * effectivePath1Level;
 
     // how long Shield Bash stuns every insect it hits. max level (Path2) only, see Level5Section in
     // GetPath2Description. flat, no per-level scaling, since it doesn't exist below max at all
     public float BashStunDuration => AcornData?.bashStunDuration ?? 0.15f;
-    // Shield Bash's own damage is this percent of Defense (for the first/closest insect hit this
+    // Shield Bash's own damage is this percent of Armor (for the first/closest insect hit this
     // cast) - the separate 10%-per-extra-insect falloff (see Bash()) still applies on top of this
     public float BashDamagePercent =>
         (AcornData?.baseBashDamagePercent ?? 0.5f) + (AcornData?.path2BashDamagePercentPerLevel ?? 0.05f) * effectivePath2Level;
@@ -155,8 +148,8 @@ public class AcornKnight : Aura
     public float BoostedRegenPercent => AcornData?.boostedRegenPercentPerSecond ?? 0.03f;
     public float RegenBoostDelay => AcornData?.regenBoostDelay ?? 6f;
 
-    // skill tree node 5a (Vengeful Guard): an insect's hit while he is in Guard Stance refunds
-    // a slice of Attack Cooldown, rewarding tanking hits instead of just sitting on the bonus defense
+    // skill tree node 5a (Vengeful Guard): taking Physical damage while in Guard Stance refunds
+    // a slice of Attack Cooldown, rewarding tanking hits instead of just sitting on the bonus armor
     public float CounterStanceCooldownReduction => AcornData?.counterStanceCooldownReduction ?? 0.2f;
     // skill tree node 10a (Crashing Buckler): how far from where the Buckler meets the ground its
     // landing strikes
@@ -215,9 +208,8 @@ public class AcornKnight : Aura
         if (data.target != this) return;
         _noDamageTimer = 0f;
 
-        // Vengeful Guard (skill tree 5a): an insect's own hit, melee or ranged, never damage over time (Claude's proposal,
-        // 2026-12-26; it was any physical hit while hits had a type)
-        if (IsDefensiveStance && IsInsectHit(data) && SkillTreeManager.HasUnlock(this, CounterStanceUnlock))
+
+        if (IsDefensiveStance && data.damageType == DamageType.Physical && SkillTreeManager.HasUnlock(this, CounterStanceUnlock))
             attackCooldownTimer = Mathf.Max(0f, attackCooldownTimer - CounterStanceCooldownReduction);
     }
 
@@ -285,12 +277,13 @@ public class AcornKnight : Aura
             if (_reequipTimer <= 0f) _shieldOut = false;
         }
 
-        // the guard stays up as long as at least one insect is currently targeting the Knight, a ranged one too, and only
-        // starts counting down the exit delay once none are
+        // the guard stays up as long as at least one insect is currently targeting the Knight in
+        // melee, and only starts counting down the exit delay once none are
         bool anyTargeting = false;
+        bool magical = SkillTreeManager.HasUnlock(this, MagicalBucklerUnlock);
         foreach (Insect insect in Insect.allInsects)
         {
-            if (!IsTargetingMe(insect)) continue;
+            if (!IsTargetingMe(insect, magical)) continue;
             anyTargeting = true;
             break;
         }
@@ -322,12 +315,15 @@ public class AcornKnight : Aura
     }
 
     // an insect "engages in targeting" the Knight when its own live target resolves to this
-    // plant (Insect.target already accounts for taunts, aggressivity and range), whatever element it deals (Claude's
-    // proposal, 2026-12-26; only the physical attackers raised his guard while hits had a type). a ranged insect has no
-    // target of that kind: it does while it charges a shot at him and until that shot lands
-    private bool IsTargetingMe(Insect insect)
+    // plant (Insect.target already accounts for taunts, aggressivity and range) and it would
+    // deal Physical damage, or Magic damage once he has Magical Buckler (skill tree 5b, Tommy
+    // 2026-11-30). other attackers never trigger the guard, regardless of range. the Magic ones are the ranged insects (Wood
+    // Ant, Bombardier Beetle), which have no target of that kind, so Magical Buckler did nothing against them until
+    // 2026-12-26: one counts while it charges a shot at him and until that shot lands
+    private bool IsTargetingMe(Insect insect, bool magical)
     {
         if (insect == null || !insect.IsAlive) return false;
+        if (insect.attackDamageType != DamageType.Physical && !(magical && insect.attackDamageType == DamageType.Magic)) return false;
         return insect is IShooterInsect shooter ? shooter.ShotTarget == this : insect.target == (IAttackable)this;
     }
 
@@ -495,7 +491,7 @@ public class AcornKnight : Aura
                 Insect insect = hits[i];
                 if (insect == null || !insect.IsAlive) continue;
                 float falloff = Mathf.Max(SwingMinDamageMultiplier, 1f - ConeFalloffPerTarget * i);
-                insect.Damage(attackDamage * damageShare * falloff, elementalType, this, false, SwordHitTags);
+                insect.Damage(attackDamage * damageShare * falloff, damageType, elementalType, this, false, SwordHitTags);
             }
         }
         finally { onHitEffectiveness = fullOnHit; }
@@ -503,7 +499,7 @@ public class AcornKnight : Aura
 
     // omnidirectional: every insect in reach all around the Knight, the target first, then the
     // rest closest to it first. same falloff as the sword, down to its own floor, scaling off
-    // Defense instead of Attack Damage and tagged as counter damage. at Path2 max only, every
+    // Armor instead of Attack Damage and tagged as counter damage. at Path2 max only, every
     // insect hit also gets stunned for BashStunDuration
     private void Bash(Insect target)
     {
@@ -514,7 +510,7 @@ public class AcornKnight : Aura
             Insect insect = hits[i];
             if (insect == null || !insect.IsAlive) continue;
             float falloff = Mathf.Max(BashMinDamageMultiplier, 1f - ConeFalloffPerTarget * i);
-            insect.Damage(defense * BashDamagePercent * falloff, elementalType, this, false, BashHitTags);
+            insect.Damage(armor * BashDamagePercent * falloff, damageType, elementalType, this, false, BashHitTags);
 
             if (insect.IsAlive && IsPath2Maxed)
                 insect.ApplyEffect(new StunEffect(insect, BashStunDuration, 1, this));
@@ -564,46 +560,39 @@ public class AcornKnight : Aura
         if (_shieldOut) speedBonus += SkillAttackSpeedBonus;
 
         float rangeMultiplierDelta = defensive ? -DefensiveAttackRangePenalty : 0f;
-        // goes through defenseAdder (bumped around base.UpdateStats(), same convention as every
+        // goes through armorAdder (bumped around base.UpdateStats(), same convention as every
         // other temporary stat change here) rather than subtracting from the already-computed
-        // defense directly, so it composes correctly with defense from other sources instead of
+        // armor directly, so it composes correctly with armor from other sources instead of
         // clobbering them
-        float defenseAdderDelta = _shieldOut ? -AttackPathDefenseBonus : 0f;
+        float armorAdderDelta = _shieldOut ? -AttackPathArmorBonus : 0f;
 
         attackSpeedTotalMultiplier += speedBonus;
         attackRangeTotalMultiplier += rangeMultiplierDelta;
-        defenseAdder += defenseAdderDelta;
+        armorAdder += armorAdderDelta;
         base.UpdateStats();
         attackSpeedTotalMultiplier -= speedBonus;
         attackRangeTotalMultiplier -= rangeMultiplierDelta;
-        defenseAdder -= defenseAdderDelta;
+        armorAdder -= armorAdderDelta;
 
         if (defensive)
         {
-            defense += Mathf.RoundToInt(GuardDefense);
-            if (SkillTreeManager.HasUnlock(this, ElementalGuardUnlock))
-            {
-                float guarded = ElementalGuardResistance;
-                fireResistance   += guarded;
-                waterResistance  += guarded;
-                grassResistance  += guarded;
-                poisonResistance += guarded;
-                iceResistance    += guarded;
-                windResistance   += guarded;
-            }
+            armor += Mathf.RoundToInt(DefensiveArmor);
+            // Magical Buckler (skill tree 5b, Tommy 2026-11-30): Guard Stance's Armor again as Magic Armor
+            if (SkillTreeManager.HasUnlock(this, MagicalBucklerUnlock))
+                magicArmor += Mathf.RoundToInt(DefensiveArmor);
         }
 
         skillDuration += SkillDurationMP;
 
         if (IsPath1Maxed)
-            attackDamage += defense * 0.33f;
+            attackDamage += armor * 0.33f;
     }
 
     public override void OnPath1Upgrade(int level)
     {
         baseAttackDamage = data.baseAttackDamage + level * (AcornData?.path1AttackDamagePerLevel ?? 8f);
         baseAttackSpeed  = data.baseAttackSpeed  + level * (AcornData?.path1AttackSpeedPerLevel  ?? 0.05f);
-        baseDefense      = data.baseDefense      + level * (AcornData?.path1DefensePerLevel      ?? 4);
+        baseArmor        = data.baseArmor        + level * (AcornData?.path1ArmorPerLevel        ?? 4);
     }
 
     public override void OnPath3Upgrade(int level)
@@ -684,11 +673,11 @@ public class AcornKnight : Aura
             ? (Vector2)transform.position + toTarget.normalized * SkillThrowRange
             : (Vector2)position;
 
-        // flat percent of current Defense, no level scaling - captured right now before _shieldOut
-        // flips true below, since Guard Stance's defense bonus (if currently up) drops out of defense
+        // flat percent of current Armor, no level scaling - captured right now before _shieldOut
+        // flips true below, since Guard Stance's armor bonus (if currently up) drops out of armor
         // the instant the shield is out, so reading it after that point would silently undercut
         // the throw's own damage
-        float damage = defense * SkillDamageDefensePercent;
+        float damage = armor * SkillDamageArmorPercent;
         _throwDamage = damage;
 
         SetFacing(landPos);
@@ -727,7 +716,7 @@ public class AcornKnight : Aura
         ShieldThrowProjectile proj = obj.GetComponent<ShieldThrowProjectile>();
         // Ricochet Buckler (skill tree 10b): it bounces on to more insects before it comes down
         int bounces = SkillTreeManager.HasUnlock(this, RicochetBucklerUnlock) ? BucklerBounces : 0;
-        if (proj != null) proj.Initialize(landPos, damage, elementalType, ShieldThrowSpeed, this, OnShieldHit, OnShieldLanded, bounces, BucklerBounceRange);
+        if (proj != null) proj.Initialize(landPos, damage, damageType, elementalType, ShieldThrowSpeed, this, OnShieldHit, OnShieldLanded, bounces, BucklerBounceRange);
         else _shieldOut = false;
     }
 
@@ -779,7 +768,7 @@ public class AcornKnight : Aura
         {
             if (insect == null || !insect.IsAlive || insect.team == Team.Friendly) continue;
             if (Vector2.Distance(at, insect.transform.position) > BucklerImpactRadius) continue;
-            insect.Damage(_throwDamage, elementalType, this, false, ImpactTags);
+            insect.Damage(_throwDamage, damageType, elementalType, this, false, ImpactTags);
             if (insect.IsAlive) insect.ApplyEffect(new StunEffect(insect, ShieldStunDuration, 1, this));
         }
     }
@@ -815,50 +804,50 @@ public class AcornKnight : Aura
         $"A young gritty and determined acornling, the {GetName()} uses his sword to slash his foes, his shield to take cover when he detects danger and to hinder insects within the path.";
 
     public override string GetAttackDescription() =>
-        $"Whenever {GetName()} is not being targeted by an insect, he holds an <color=orange><b>Attack Stance</b></color>.\n\n" +
-        $"<color=orange><b>Attack Stance</b></color>: {GetName()} swings his sword down, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * DownStrikeDamagePercent:F0}</b></color> {PlantData.DamageLabel(elementalType)}, then back up, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * UpStrikeDamagePercent:F0}</b></color> {PlantData.DamageLabel(elementalType)}, to all insects in range on the side his target is on.";
+        $"Whenever {GetName()} is not being targeted by a <color=#A0522D><b>Physical</b></color> damaging insect, he holds an <color=orange><b>Attack Stance</b></color>.\n\n" +
+        $"<color=orange><b>Attack Stance</b></color>: {GetName()} swings his sword down, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * DownStrikeDamagePercent:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}, then back up, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * UpStrikeDamagePercent:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}, to all insects in range on the side his target is on.";
 
     public override string GetPassiveDescription() =>
         $"{GetName()} heals himself for <color=green><b>{BaseRegenPercent * 100f:0.#}%</b></color> <color=red><b>Health</b></color> per second. After not being damaged for <color=green><b>{RegenBoostDelay:F0}s</b></color>, the healing increases to <color=green><b>{BoostedRegenPercent * 100f:F0}%</b></color> per second.\n\n" +
-        $"If {GetName()} is being targeted by an insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>+{GuardDefense:F0} Defense</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\n\n" +
-        $"While in <color=orange><b>Guard Stance</b></color>, his attacks become an omnidirectional <color=green><b>Buckler Bash</b></color> dealing <color={PlantData.ElementalColor(elementalType)}><b>{defense * BashDamagePercent:F0}</b></color> {PlantData.DamageLabel(elementalType)}.\n\n" +
+        $"If {GetName()} is being targeted by a <color=#A0522D><b>Physical</b></color> damaging insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>+{DefensiveArmor:F0} Armor</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\n\n" +
+        $"While in <color=orange><b>Guard Stance</b></color>, his attacks become an omnidirectional <color=green><b>Buckler Bash</b></color> dealing <color={PlantData.ElementalColor(elementalType)}><b>{armor * BashDamagePercent:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.\n\n" +
         PlantData.RetainAggroLine();
 
     public override string GetSkillDesription() =>
-        $"The {GetName()} throws his buckler, stopping at the first insect hit and dealing <color={PlantData.ElementalColor(elementalType)}><b>{defense * SkillDamageDefensePercent:F0}</b></color> {PlantData.DamageLabel(elementalType)} and <b>Stunning</b> it for <color=green><b>{ShieldStunDuration:F1}s</b></color>. The <color=green><b>Buckler</b></color> then sits at the hit location for <color=green><b>{skillDuration:F1}</b></color> [<color=#FFB6C1><b>+{SkillDurationMP:F1}</b></color>] seconds, blocking and <b>Taunting</b> insects, with <color=green><b>{shieldHealth:F0}</b></color> health.\n\n" +
-        $"While the buckler is out, {GetName()} cannot guard, loses <color=#00CED1><b>{AttackPathDefenseBonus:F0} Defense</b></color>, and gains <color=green><b>+{SkillAttackSpeedBonus * 100f:F0}%</b></color> <color=green><b>Attack Speed</b></color>.";
+        $"The {GetName()} throws his buckler, stopping at the first insect hit and dealing <color={PlantData.ElementalColor(elementalType)}><b>{armor * SkillDamageArmorPercent:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} and <b>Stunning</b> it for <color=green><b>{ShieldStunDuration:F1}s</b></color>. The <color=green><b>Buckler</b></color> then sits at the hit location for <color=green><b>{skillDuration:F1}</b></color> [<color=#FFB6C1><b>+{SkillDurationMP:F1}</b></color>] seconds, blocking and <b>Taunting</b> insects, with <color=green><b>{shieldHealth:F0}</b></color> health.\n\n" +
+        $"While the buckler is out, {GetName()} cannot guard, loses <color=#00CED1><b>{AttackPathArmorBonus:F0} Armor</b></color>, and gains <color=green><b>+{SkillAttackSpeedBonus * 100f:F0}%</b></color> <color=green><b>Attack Speed</b></color>.";
 
     public override string GetPath1Description(bool details = false)
     {
         float adpl = AcornData?.path1AttackDamagePerLevel ?? 8f;
         float aspl = AcornData?.path1AttackSpeedPerLevel  ?? 0.05f;
-        int   defensepl = AcornData?.path1DefensePerLevel     ?? 4;
+        int   armorpl = AcornData?.path1ArmorPerLevel     ?? 4;
         string desc = details
-            ? $"Whenever {GetName()} is not being targeted by an insect, he holds an <color=orange><b>Attack Stance</b></color>.\n\n" +
-              $"<color=orange><b>Attack Stance</b></color>: {GetName()} swings his sword down, dealing <color={PlantData.ElementalColor(elementalType)}><b>[{DownStrikeDamagePercent * 100f:F0}% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)}, then back up, dealing <color={PlantData.ElementalColor(elementalType)}><b>[{UpStrikeDamagePercent * 100f:F0}% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)}, to all insects in range on the side his target is on, with <color=green><b>{ConeFalloffPerTarget * 100f:F0}%</b></color> falloff per extra insect hit down to a <color=green><b>{SwingMinDamageMultiplier * 100f:F0}%</b></color> minimum."
+            ? $"Whenever {GetName()} is not being targeted by a <color=#A0522D><b>Physical</b></color> damaging insect, he holds an <color=orange><b>Attack Stance</b></color>.\n\n" +
+              $"<color=orange><b>Attack Stance</b></color>: {GetName()} swings his sword down, dealing <color={PlantData.ElementalColor(elementalType)}><b>[{DownStrikeDamagePercent * 100f:F0}% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}, then back up, dealing <color={PlantData.ElementalColor(elementalType)}><b>[{UpStrikeDamagePercent * 100f:F0}% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}, to all insects in range on the side his target is on, with <color=green><b>{ConeFalloffPerTarget * 100f:F0}%</b></color> falloff per extra insect hit down to a <color=green><b>{SwingMinDamageMultiplier * 100f:F0}%</b></color> minimum."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]\n\n" +
-               $"Increase <color=#00CED1><b>Defense</b></color> by <color=green><b>{defensepl}</b></color> per level. [<color=green><b>+{defensepl * effectivePath1Level}</b></color>]\n\n" +
-               $"{Level5Section(path1Level, details ? "Increase Attack Damage by <color=green><b>33%</b></color> of <color=#00CED1><b>Defense</b></color>." : $"Increase Attack Damage by <color=#00CED1><b>{defense * 0.33f:F0}</b></color>.")}\n\n" +
+               $"Increase <color=#00CED1><b>Armor</b></color> by <color=green><b>{armorpl}</b></color> per level. [<color=green><b>+{armorpl * effectivePath1Level}</b></color>]\n\n" +
+               $"{Level5Section(path1Level, details ? "Increase Attack Damage by <color=green><b>33%</b></color> of <color=#00CED1><b>Armor</b></color>." : $"Increase Attack Damage by <color=#00CED1><b>{armor * 0.33f:F0}</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }
 
     public override string GetPath2Description(bool details = false)
     {
-        float defensepl = AcornData?.path2GuardDefensePerLevel ?? 6f;
+        float armorpl = AcornData?.path2DefensiveArmorPerLevel ?? 6f;
         float bashDmgPl = AcornData?.path2BashDamagePercentPerLevel ?? 0.05f;
         string desc = details
             ? $"{GetName()} heals himself for <color=green><b>{BaseRegenPercent * 100f:0.#}%</b></color> <color=red><b>Health</b></color> per second. After not being damaged for <color=green><b>{RegenBoostDelay:F0}s</b></color>, the healing increases to <color=green><b>{BoostedRegenPercent * 100f:F0}%</b></color> per second.\n\n" +
-              $"If {GetName()} is being targeted by an insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>[({AcornData?.baseGuardDefense ?? 20f:F0}) + ({defensepl:F0}/Lvl.)] Defense</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\n\n" +
-              $"While in <color=orange><b>Guard Stance</b></color>, his attacks become an omnidirectional <color=green><b>Buckler Bash</b></color> dealing <color={PlantData.ElementalColor(elementalType)}><b>[({(AcornData?.baseBashDamagePercent ?? 0.5f) * 100f:F0}%) + ({bashDmgPl * 100f:F0}%/Lvl.) Defense]</b></color> {PlantData.DamageLabel(elementalType)}.\n\n" +
+              $"If {GetName()} is being targeted by a <color=#A0522D><b>Physical</b></color> damaging insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>[({AcornData?.baseDefensiveArmor ?? 20f:F0}) + ({armorpl:F0}/Lvl.)] Armor</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\n\n" +
+              $"While in <color=orange><b>Guard Stance</b></color>, his attacks become an omnidirectional <color=green><b>Buckler Bash</b></color> dealing <color={PlantData.ElementalColor(elementalType)}><b>[({(AcornData?.baseBashDamagePercent ?? 0.5f) * 100f:F0}%) + ({bashDmgPl * 100f:F0}%/Lvl.) Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}.\n\n" +
               PlantData.RetainAggroLine()
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
-               $"Increase guard <color=#00CED1><b>Defense</b></color> by <color=green><b>{defensepl:F0}</b></color> per level. [<color=green><b>+{defensepl * effectivePath2Level:F0}</b></color>]\n\n" +
-               $"Increase <color=green><b>Buckler Bash</b></color> Defense scaling by <color=green><b>{bashDmgPl * 100f:F0}%</b></color> per level. [<color=green><b>+{bashDmgPl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
+               $"Increase guard <color=#00CED1><b>Armor</b></color> by <color=green><b>{armorpl:F0}</b></color> per level. [<color=green><b>+{armorpl * effectivePath2Level:F0}</b></color>]\n\n" +
+               $"Increase <color=green><b>Buckler Bash</b></color> Armor scaling by <color=green><b>{bashDmgPl * 100f:F0}%</b></color> per level. [<color=green><b>+{bashDmgPl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
                $"Decrease <color=orange><b>Guard Stance</b></color>'s <color=green><b>Attack Speed</b></color> penalty by <color=green><b>{DefensiveAttackSpeedPenaltyReductionPerLevel * 100f:F0}%</b></color> per level. [<color=green><b>-{DefensiveAttackSpeedPenaltyReductionPerLevel * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
                $"{Level5Section(path2Level, $"<color=green><b>Buckler Bash</b></color> inflicts a <color=green><b>{BashStunDuration:F2}</b></color> second <b>Stun</b> on insects hit.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
@@ -871,12 +860,12 @@ public class AcornKnight : Aura
         float hppl      = AcornData?.path3HealthPerLevel        ?? 50f;
         float durMP     = AcornData?.skillDurationMPMultiplier  ?? 0.10f;
         string skillMaxBonus = details
-            ? $"Whenever the <color=green><b>Buckler</b></color> is healed, its lifetime is extended by 2% of the healing amount, in seconds.\n\nThe <color=green><b>Buckler</b></color> inherits the {DisplayName}'s <color=#00CED1><b>Base Defense</b></color>."
-            : $"Whenever the <color=green><b>Buckler</b></color> is healed, its lifetime is extended by 2% of the healing amount, in seconds.\n\nThe <color=green><b>Buckler</b></color> gains <color=#00CED1><b>{baseDefense:F0} Base Defense</b></color>.";
+            ? $"Whenever the <color=green><b>Buckler</b></color> is healed, its lifetime is extended by 2% of the healing amount, in seconds.\n\nThe <color=green><b>Buckler</b></color> inherits the {DisplayName}'s <color=#00CED1><b>Base Armor</b></color>."
+            : $"Whenever the <color=green><b>Buckler</b></color> is healed, its lifetime is extended by 2% of the healing amount, in seconds.\n\nThe <color=green><b>Buckler</b></color> gains <color=#00CED1><b>{baseArmor:F0} Base Armor</b></color>.";
         float aspl = AcornData?.path3AttackSpeedBonusPerLevel ?? 0.05f;
         string desc = details
-            ? $"The {GetName()} throws his buckler, stopping at the first insect hit and dealing <color={PlantData.ElementalColor(elementalType)}><b>[{SkillDamageDefensePercent * 100f:F0}% Defense]</b></color> {PlantData.DamageLabel(elementalType)}, <b>Stunning</b> it for <color=green><b>{ShieldStunDuration:F1}s</b></color>. The <color=green><b>Buckler</b></color> then sits at the hit location for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> [<color=#FFB6C1><b>+{durMP * 100f:F0}% Magic Power</b></color>] seconds, blocking and <b>Taunting</b> insects who stop at it. The <color=green><b>Buckler</b></color> has <color=green><b>[({data.baseSkillHealth:F0}) + ({hppl:F0}/Lvl.)]</b></color> health.\n\n" +
-              $"While the buckler is out, {GetName()} cannot guard, loses <color=#00CED1><b>{AttackPathDefenseBonus:F0} Defense</b></color>, and gains <color=green><b>[({(AcornData?.baseSkillAttackSpeedBonus ?? 0.2f) * 100f:F0}%) + ({aspl * 100f:F0}%/Lvl.)]</b></color> <color=green><b>Attack Speed</b></color>."
+            ? $"The {GetName()} throws his buckler, stopping at the first insect hit and dealing <color={PlantData.ElementalColor(elementalType)}><b>[{SkillDamageArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}, <b>Stunning</b> it for <color=green><b>{ShieldStunDuration:F1}s</b></color>. The <color=green><b>Buckler</b></color> then sits at the hit location for <color=green><b>[({data.baseSkillDuration:F0}) + ({durpl:F0}/Lvl.)]</b></color> [<color=#FFB6C1><b>+{durMP * 100f:F0}% Magic Power</b></color>] seconds, blocking and <b>Taunting</b> insects who stop at it. The <color=green><b>Buckler</b></color> has <color=green><b>[({data.baseSkillHealth:F0}) + ({hppl:F0}/Lvl.)]</b></color> health.\n\n" +
+              $"While the buckler is out, {GetName()} cannot guard, loses <color=#00CED1><b>{AttackPathArmorBonus:F0} Armor</b></color>, and gains <color=green><b>[({(AcornData?.baseSkillAttackSpeedBonus ?? 0.2f) * 100f:F0}%) + ({aspl * 100f:F0}%/Lvl.)]</b></color> <color=green><b>Attack Speed</b></color>."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Buckler</b></color> lifetime by <color=green><b>{durpl:F0}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]\n\n" +

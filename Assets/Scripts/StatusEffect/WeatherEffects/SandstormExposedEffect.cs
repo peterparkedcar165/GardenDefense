@@ -20,7 +20,7 @@ public class SandstormExposedEffect : StatusEffect
     private bool wasImmune;
     private float damageTickTimer;
 
-    private static readonly DamageTag[] sandstormDamageTags = { DamageTag.Weather, DamageTag.DoT, DamageTag.True };
+    private static readonly DamageTag[] sandstormDamageTags = { DamageTag.Weather, DamageTag.DoT };
 
     public SandstormExposedEffect(Entity target, Entity source, int intensity)
         : base(target, float.MaxValue, intensity, source)
@@ -65,14 +65,14 @@ public class SandstormExposedEffect : StatusEffect
         damageTickTimer -= DamageTickInterval;
 
         float dmg = damagePerHit;
-        float taken = target.SourcelessDamage(dmg, ElementalType.Physical, sandstormDamageTags);
-        target.Damage(dmg, ElementalType.Physical, sandstormDamageTags);
+        float taken = target.SourcelessDamage(dmg, DamageType.True, ElementalType.Neutral, sandstormDamageTags);
+        target.Damage(dmg, DamageType.True, ElementalType.Neutral, sandstormDamageTags);
         // the no-source Damage() overload doesn't spawn one on its own (unlike the sourced
         // overload) - same manual spawn other weather/environmental damage (e.g. temperature) uses
-        DamageIndicator.Spawn(target.transform.position + Vector3.up * 0.25f, taken, ElementalType.Physical, false);
+        DamageIndicator.Spawn(target.transform.position + Vector3.up * 0.25f, taken, ElementalType.Neutral, false);
     }
 
     public override string GetName() => "<color=#E8D9A8>[Weather]: Sandstorm</color>";
     public override string GetDescription() =>
-        $"Reduce <color=red><b>Accuracy</b></color> by <color=red><b>{basePenalty * 100f:F0}%</b></color> and deal <color=red><b>{damagePerHit:F0}</b></color> {PlantData.TrueDamageLabel} every <color=red><b>{DamageTickInterval:F0}</b></color> seconds.";
+        $"Reduce <color=red><b>Accuracy</b></color> by <color=red><b>{basePenalty * 100f:F0}%</b></color> and deal <color=red><b>{damagePerHit:F0}</b></color> damage every <color=red><b>{DamageTickInterval:F0}</b></color> seconds.";
 }

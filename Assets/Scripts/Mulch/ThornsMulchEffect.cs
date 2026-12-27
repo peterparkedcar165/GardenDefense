@@ -1,8 +1,8 @@
-// an insect's melee attack landing on its plant (Entity.OnEntityHit, Attack and Melee tagged, not damage over time) hurts
-// that insect back with true Physical damage, sourced to the plant
+// an insect's physical melee attack landing on its plant (Entity.OnEntityHit, Attack and Melee tagged,
+// physical, not damage over time) hurts that insect back with true neutral damage, sourced to the plant
 public class ThornsMulchEffect : MulchEffect
 {
-    private static readonly DamageTag[] ThornTags = { DamageTag.PassiveDamage, DamageTag.True };
+    private static readonly DamageTag[] ThornTags = { DamageTag.PassiveDamage };
 
     private readonly ThornsMulchData typedData;
     private bool listening;
@@ -34,10 +34,10 @@ public class ThornsMulchEffect : MulchEffect
     {
         if (!OwnerAlive || hit.target != Owner || hit.source is not Insect attacker || !attacker.IsAlive) return;
         if (attacker.team == Team.Friendly) return;
-        // only melee attacks (Tommy, 2026-11-21), whatever their element (Claude's proposal, 2026-12-26; only the physical
-        // ones while hits had a type): a ranged hit doesn't prick the attacker
+        // only physical melee attacks (Tommy, 2026-11-21): a magic bite or a ranged hit doesn't
+        // prick the attacker
         if (!Entity.HasTag(hit.tags, DamageTag.Attack) || !Entity.HasTag(hit.tags, DamageTag.Melee)
-            || Entity.HasTag(hit.tags, DamageTag.DoT)) return;
-        dealt += DealDamage(attacker, V(typedData.damage), ElementalType.Physical, Owner, ThornTags);
+            || Entity.HasTag(hit.tags, DamageTag.DoT) || hit.damageType != DamageType.Physical) return;
+        dealt += DealDamage(attacker, V(typedData.damage), DamageType.True, ElementalType.Neutral, Owner, ThornTags);
     }
 }

@@ -607,7 +607,7 @@ public class PlantGrowthScreen : MonoBehaviour
     }
 
     // the base stats the info card shows, as Discoveries shows them, with their icons
-    private static readonly string[] StatNames = { "Health", "Attack Damage", "Attack Speed", "Attack Range", "Defense" };
+    private static readonly string[] StatNames = { "Health", "Attack Damage", "Attack Speed", "Attack Range", "Armor", "Magic Armor" };
 
     private static Sprite StatIcon(int i)
     {
@@ -618,12 +618,13 @@ public class PlantGrowthScreen : MonoBehaviour
             case 1: return k.attackDamage;
             case 2: return k.attackSpeed;
             case 3: return SkillTreeStyle.Instance.attackRange;
-            default: return k.defense;
+            case 4: return k.armor;
+            default: return k.magicArmor;
         }
     }
 
     // the plant's grown base stats (Entity's GrownX: the nodes raise base stats, Tommy 2026-12-24), with no nodes, the bought ones,
-    // or those and the staged picks: health and the attack stats base x (1 + percent) + flat, defense base + flat (a whole number)
+    // or those and the staged picks: health and the attack stats base x (1 + percent) + flat, armors base + flat (whole numbers)
     private static float[] GrownStats(PlantData d, bool staged, bool noNodes = false)
     {
         PlantBaseStats b = d.plantPrefab != null ? d.plantPrefab.GetBaseStats() : default;
@@ -634,7 +635,8 @@ public class PlantGrowthScreen : MonoBehaviour
             Mathf.Max(0f, b.attackDamage + G(StatType.AttackDamageFlat) + b.attackDamage * G(StatType.AttackDamage)),
             b.attackSpeed + G(StatType.AttackSpeedFlat) + b.attackSpeed * G(StatType.AttackSpeed),
             b.attackRange + G(StatType.AttackRangeFlat) + b.attackRange * G(StatType.AttackRange),
-            (int)(d.baseDefense + G(StatType.Defense)),
+            (int)(d.baseArmor + G(StatType.Armor) + G(StatType.PhysicalResistance)),
+            (int)(d.baseMagicArmor + G(StatType.MagicArmor) + G(StatType.MagicResistance)),
         };
     }
 

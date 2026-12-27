@@ -9,7 +9,7 @@ public class FrostbittenEffect : ClimateEffect
     public const float DamageAtEdge = 0.01f, DamageAtFull = 0.08f;
     private const float TickInterval = 1f;
 
-    private static readonly DamageTag[] DamageTags = { DamageTag.Weather, DamageTag.DoT, DamageTag.True };
+    private static readonly DamageTag[] DamageTags = { DamageTag.Weather, DamageTag.DoT };
     private static readonly EffectTag[] Tags = { EffectTag.DoT };
 
     private float speedScale = 1f;   // the share of Attack Speed left, as applied
@@ -40,8 +40,8 @@ public class FrostbittenEffect : ClimateEffect
         if (tickTimer < TickInterval) return;
         tickTimer -= TickInterval;
         float dmg = target.maxHealth * DamageShare;
-        float taken = target.SourcelessDamage(dmg, ElementalType.Ice, DamageTags);
-        target.Damage(dmg, ElementalType.Ice, DamageTags);
+        float taken = target.SourcelessDamage(dmg, DamageType.True, ElementalType.Ice, DamageTags);
+        target.Damage(dmg, DamageType.True, ElementalType.Ice, DamageTags);
         // the no source Damage() doesn't show a number on its own (as Sandstorm's)
         DamageIndicator.Spawn(target.transform.position + Vector3.up * 0.25f, taken, ElementalType.Ice, false);
     }
@@ -51,6 +51,6 @@ public class FrostbittenEffect : ClimateEffect
         $"<color=#00FFFF><b>{degreesPast:F1}°</b></color> past comfort. {ComfortText()}" +
         $"Reduce <color=green><b>Attack Speed</b></color> by <color=red><b>{(1f - speedScale) * 100f:F1}%</b></color> and take " +
         $"<color=red><b>{DamageShare * 100f:F1}%</b></color> of <color=#FF6B81><b>Max Health</b></color> as <color=#00FFFF><b>Ice</b></color> " +
-        $"{PlantData.TrueDamageLabel} every second. <color=#888888>{AttackSpeedPerDegree * 100f:F1}% Attack Speed per degree, at most {AttackSpeedPerDegree * FullAt * 100f:F0}%; " +
+        $"True Damage every second. <color=#888888>{AttackSpeedPerDegree * 100f:F1}% Attack Speed per degree, at most {AttackSpeedPerDegree * FullAt * 100f:F0}%; " +
         $"damage {DamageAtEdge * 100f:F0}% just past comfort to {DamageAtFull * 100f:F0}% at {FullAt:F0}° past.</color>";
 }

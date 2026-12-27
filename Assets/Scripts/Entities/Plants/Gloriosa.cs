@@ -149,7 +149,7 @@ public class Gloriosa : Shooter
             data?.baseProjectileSpeed ?? 5f,
             healAmount, temperatureAmount,
             GData?.auraRadius ?? 1.5f,
-            attackDamage, elementalType);
+            attackDamage, damageType, elementalType);
         if (IsPath1Maxed) ember.SetBouncesRemaining(piercing);
     }
 
@@ -173,7 +173,7 @@ public class Gloriosa : Shooter
             data?.baseProjectileSpeed ?? 5f,
             healAmount, temperatureAmount,
             GData?.auraRadius ?? 1.5f,
-            attackDamage, elementalType);
+            attackDamage, damageType, elementalType);
         e.SetBouncesRemaining(bouncesRemaining);
         e.MarkAsBounce();
         e.SetHitHistory(hitHistory);
@@ -279,7 +279,7 @@ public class Gloriosa : Shooter
 
     public override string GetAttackDescription() =>
         $"Sends embers of soothing fire towards its target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> " +
-        $"{PlantData.DamageLabel(elementalType)}.";
+        $"{PlantData.DamageTypeLabel(damageType)}.";
 
     public override string GetPassiveDescription() =>
         $"Targets injured plants before insects. Embers heal plants for " +
@@ -309,7 +309,7 @@ public class Gloriosa : Shooter
         float speedpl = GData?.path1AttackSpeedPerLevel ?? 0.1f;
         float rangepl = GData?.path1AttackRangePerLevel ?? 0.15f;
         string desc = details
-            ? $"Sends embers of soothing fire towards its target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)}."
+            ? $"Sends embers of soothing fire towards its target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{speedpl:F2}</b></color> per level. [<color=green><b>+{speedpl * effectivePath1Level:F2}</b></color>]\n\n" +

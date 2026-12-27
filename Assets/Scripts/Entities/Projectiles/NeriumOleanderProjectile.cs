@@ -38,7 +38,7 @@ public class NeriumOleanderProjectile : Projectile
         float effectiveDamage = projectileDamage * Mathf.Max(0f, 1f - bouncesHit * bounceDamageReduction);
         bouncesHit++;
 
-        insect.Damage(effectiveDamage, elementalType, source, true,
+        insect.Damage(effectiveDamage, damageType, elementalType, source, true,
             HitTags);
 
         if (source is NeriumOleander oleander && oleander.IsPath1Maxed)

@@ -38,8 +38,10 @@ public static class FertilizerFormat
                 return $"{sign}{value:F1}s";
             case StatType.Piercing:
             case StatType.MagicPower:
-            case StatType.Defense:
-            case StatType.DefensePenetration:
+            case StatType.Armor:
+            case StatType.MagicArmor:
+            case StatType.ArmorPenetration:
+            case StatType.MagicPenetration:
             case StatType.AttackDamageFlat:
             case StatType.Path1LevelAdder:
             case StatType.Path2LevelAdder:
@@ -88,8 +90,9 @@ public static class FertilizerFormat
             case StatType.IlluminationRangeMultiplier:  return "Illumination Range";
             case StatType.CounterDamage:                return "Counter Damage";
             case StatType.PhysicalDamage:               return "Physical Damage";
+            case StatType.MagicDamage:                  return "Magic Damage";
             case StatType.PhysicalResistance:           return "Physical Resistance";
-            case StatType.DamageResistance:             return "Damage Resistance";
+            case StatType.MagicResistance:              return "Magic Resistance";
             case StatType.MagicPower:                   return "Magic Power";
             case StatType.DebuffGivenDuration:          return "Debuff Given Duration";
             case StatType.BuffGivenDuration:            return "Buff Given Duration";
@@ -97,9 +100,12 @@ public static class FertilizerFormat
             case StatType.DebuffReceivedDuration:       return "Debuff Received Duration";
             case StatType.MinionDamage:                 return "Minion Damage";
             case StatType.FallDamage:                   return "Fall Damage";
-            case StatType.Defense:                      return "Defense";
-            case StatType.DefensePenetration:           return "Defense Penetration";
-            case StatType.DefenseShred:                 return "Defense Shred";
+            case StatType.Armor:                        return "Armor";
+            case StatType.MagicArmor:                   return "Magic Armor";
+            case StatType.ArmorPenetration:             return "Armor Penetration";
+            case StatType.MagicPenetration:             return "Magic Penetration";
+            case StatType.ArmorShred:                       return "Armor Shred";
+            case StatType.MagicArmorShred:                  return "Magic Armor Shred";
             case StatType.DoTDuration:                      return "DoT Duration";
             case StatType.RegenerationDuration:             return "Regeneration Duration";
             case StatType.ShieldDuration:                   return "Shield Duration";
@@ -124,7 +130,7 @@ public static class FertilizerFormat
     // same palette StatsPanelTooltip.cs uses for these stats' own tooltip lines, so a fertilizer
     // roll's stat name reads as the same "kind" of stat at a glance. stats with no clear
     // counterpart there (pure utility/duration stats not tied to any element or category) fall
-    // back to plain white rather than an arbitrary invented color. Physical's is white too (Tommy, 2026-12-26)
+    // back to plain white rather than an arbitrary invented color
     private const string White = "white";
     private const string Fire     = "orange";
     private const string Water    = "#4FC3F7";
@@ -133,10 +139,12 @@ public static class FertilizerFormat
     private const string Poison   = "purple";
     private const string Wind     = "#B2EBF2";
     private const string Magic    = "#FFB6C1";
+    private const string Physical = "#A0522D";
     private const string Crit     = "#FFD700";
     private const string Heal     = "#FF6B81";
     private const string Sun      = "#FFD700";
-    private const string DefenseCol = "#00CED1";
+    private const string ArmorCol = "#00CED1";
+    private const string MagicArmorCol = "#FF69B4";
     private const string Coordinated = "#6495ED";
 
     public static string GetStatColor(StatType statType)
@@ -166,7 +174,11 @@ public static class FertilizerFormat
                 return Wind;
             case StatType.MinimumDamage:
             case StatType.MaximumDamage:
+            case StatType.MagicDamage:
+            case StatType.MagicResistance:
             case StatType.MagicPower:
+            case StatType.MagicPenetration:
+            case StatType.MagicArmorShred:
                 return Magic;
             case StatType.CriticalChance:
             case StatType.CriticalDamage:
@@ -181,12 +193,15 @@ public static class FertilizerFormat
             case StatType.IlluminationRangeAdder:
             case StatType.IlluminationRangeMultiplier:
                 return Fire;
-            // Damage Resistance shares Defense's colour (Claude's pick)
-            case StatType.Defense:
-            case StatType.DefensePenetration:
-            case StatType.DefenseShred:
-            case StatType.DamageResistance:
-                return DefenseCol;
+            case StatType.PhysicalDamage:
+            case StatType.PhysicalResistance:
+            case StatType.ArmorPenetration:
+            case StatType.ArmorShred:
+                return Physical;
+            case StatType.Armor:
+                return ArmorCol;
+            case StatType.MagicArmor:
+                return MagicArmorCol;
             case StatType.SunGenerationCooldownMultiplier:
             case StatType.SunYield:
             case StatType.CurrencyYield:

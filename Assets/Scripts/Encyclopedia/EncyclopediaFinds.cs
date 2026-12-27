@@ -20,7 +20,7 @@ public static class EncyclopediaFinds
         if (data != null) Mark("fertilizers:" + data.name);
     }
 
-    // every hit on an insect: its element is found (Physical has no page of its own). the keys are fixed strings, so a hit makes no garbage
+    // every hit on an insect: its element (Neutral is none) is found. the keys are fixed strings, so a hit makes no garbage
     public static void ElementHit(ElementalType element)
     {
         string key = ElementKey(element);

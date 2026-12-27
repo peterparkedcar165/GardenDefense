@@ -42,7 +42,7 @@ public class GerminateEffect : StatusEffect
     public override string GetName() => "<color=green>Germinate</color>";
     public override string GetDescription()
     {
-        return $"Detonates in <color=green><b>{duration:F1}s</b></color>. Deals <color=green><b>{ComputeDamage():F0}</b></color> {PlantData.DamageLabel(ElementalType.Grass)} to nearby insects.";
+        return $"Detonates in <color=green><b>{duration:F1}s</b></color>. Deals <color=green><b>{ComputeDamage():F0}</b></color> <color=green>Grass</color> Physical damage to nearby insects.";
     }
 
     public override void OnApply()

@@ -30,6 +30,6 @@ public class Scorpion : Insect
     }
 
     public override string GetAbilityDescription() =>
-        $"Attacks apply Venom, dealing <color=purple><b>{(SData?.venomDPS ?? venomDPS):F0}</b></color> " +
-        $"{PlantData.DamageLabel(ElementalType.Poison)} per second for <b>{(SData?.venomDuration ?? venomDuration):F0}</b> seconds.";
+        $"Attacks apply Venom, dealing <color=green><b>{(SData?.venomDPS ?? venomDPS):F0}</b></color> " +
+        $"<color=#FFB6C1>Magic</color> Damage per second for <b>{(SData?.venomDuration ?? venomDuration):F0}</b> seconds.";
 }

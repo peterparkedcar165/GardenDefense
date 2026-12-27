@@ -1,5 +1,4 @@
 using UnityEngine;
-using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "AcornKnightData", menuName = "Scriptable Objects/PlantData/AcornKnight")]
 public class AcornKnightData : PlantData
@@ -15,29 +14,25 @@ public class AcornKnightData : PlantData
     public float upStrikeDamagePercent = 0.4f;
 
     [Header("Guard Stance And Bash")]
-    [FormerlySerializedAs("baseDefensiveArmor")] public float baseGuardDefense = 20f;
-    [FormerlySerializedAs("path2DefensiveArmorPerLevel")] public float path2GuardDefensePerLevel = 6f;
+    public float baseDefensiveArmor = 20f;
+    public float path2DefensiveArmorPerLevel = 6f;
     public float defensiveAttackSpeedPenalty = 0.75f;
     // each Path2 (passive) level takes this much off the Attack Speed penalty (not the range one)
     public float path2DefensiveAttackSpeedPenaltyReductionPerLevel = 0.03f;
     public float defensiveAttackRangePenalty = 0.25f;
-    // grace period after no insect is targeting the Knight, before the guard drops
+    // grace period after no insect is targeting the Knight in melee, before the guard drops
     public float stanceExitDelay = 1f;
     // how long Shield Bash stuns each insect it hits - Path2 max only (see Level5Section), flat,
     // no per-level scaling, independent of the skill's shield-throw stun
     public float bashStunDuration = 0.15f;
-    // Shield Bash's damage is this percent of Defense (for the closest insect hit), separate from
+    // Shield Bash's damage is this percent of Armor (for the closest insect hit), separate from
     // the per extra insect falloff (coneFalloffPerTarget) that still applies on top for every insect
     // beyond that one. 50% plus 5% per Path 2 level (Tommy, 2026-11-22; was 10% a level)
     public float baseBashDamagePercent = 0.5f;
     public float path2BashDamagePercentPerLevel = 0.05f;
-    // skill tree node 5a (Vengeful Guard): Attack Cooldown refunded per insect hit taken while
+    // skill tree node 5a (Vengeful Guard): Attack Cooldown refunded per Physical hit taken while
     // in Guard Stance
     public float counterStanceCooldownReduction = 0.2f;
-    // skill tree node 5b (Elemental Guard, Tommy 2026-12-26): Guard Stance also gives him this much Fire, Water, Grass,
-    // Poison, Ice and Wind Resistance, not Physical, and this much more a passive level (bonus levels too): 21% at 5
-    public float elementalGuardBase = 0.06f;
-    public float elementalGuardPerLevel = 0.03f;
     // skill tree node 10a (Crashing Buckler, Tommy 2026-11-30): when the Buckler meets the ground it
     // strikes again, its throw's damage and Stun, to every insect this far from it (the radius is
     // Claude's, proposal)
@@ -65,7 +60,7 @@ public class AcornKnightData : PlantData
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 8f;
     public float path1AttackSpeedPerLevel = 0.05f;
-    [FormerlySerializedAs("path1ArmorPerLevel")] public int path1DefensePerLevel = 4;
+    public int path1ArmorPerLevel = 4;
 
     [Header("Path 3 Scaling")]
     public float path3SkillDurationPerLevel = 2f;

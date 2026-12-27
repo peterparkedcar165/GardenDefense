@@ -24,9 +24,10 @@ public class OleandicWardEffect : StatusEffect
     // the shared over time timing (OverTimeTicker): a regen tick every second
     private readonly OverTimeTicker regenTicks = new OverTimeTicker(1f);
 
-    // Path2 max level bonus: Defense per debuff locked (Claude's proposal, 2026-12-26; it was 5% Magic Resistance a lock)
-    private float _defenseBonus = 0f;
-    private float DefensePerLock => (source as NeriumOleander)?.OleanderData?.path2MaxDefensePerLock ?? 5f;
+    // Path2 max level bonus: +Magic Resistance per debuff locked, synced the same way Toxin
+    // synced its Magic Armor reduction per buff captured
+    private float _magicResistanceBonus = 0f;
+    private float MagicResistancePerLock => (source as NeriumOleander)?.OleanderData?.path2MaxMagicResistancePerLock ?? 0.05f;
 
     public OleandicWardEffect(Entity target, float duration, int level, Entity source,
                                float weakHealAmount, float regenPerLockPerSecond)
@@ -44,7 +45,7 @@ public class OleandicWardEffect : StatusEffect
     {
         target.Heal(weakHealAmount, source);
         CleanseRandomDebuff();
-        SyncDefenseBonus();
+        SyncMagicResistanceBonus();
     }
 
     // called every aura tick while the ally stays in range (same shape as
@@ -68,18 +69,18 @@ public class OleandicWardEffect : StatusEffect
         immuneTypes.Add(t);
         immuneNames.Add(name);
         SpawnLockIndicator(name);
-        SyncDefenseBonus();
+        SyncMagicResistanceBonus();
         return true;
     }
 
-    private void SyncDefenseBonus()
+    private void SyncMagicResistanceBonus()
     {
         if (!(source is NeriumOleander oleander) || !oleander.IsPath2Maxed) return;
-        float expected = immuneTypes.Count * DefensePerLock;
-        float delta = expected - _defenseBonus;
+        float expected = immuneTypes.Count * MagicResistancePerLock;
+        float delta = expected - _magicResistanceBonus;
         if (delta <= 0f) return;
-        target.defenseAdder += delta;
-        _defenseBonus += delta;
+        target.magicResistanceAdder += delta;
+        _magicResistanceBonus += delta;
     }
 
     private void CleanseRandomDebuff()
@@ -125,10 +126,10 @@ public class OleandicWardEffect : StatusEffect
 
     public override void OnExpire()
     {
-        if (_defenseBonus > 0f)
+        if (_magicResistanceBonus > 0f)
         {
-            target.defenseAdder -= _defenseBonus;
-            _defenseBonus = 0f;
+            target.magicResistanceAdder -= _magicResistanceBonus;
+            _magicResistanceBonus = 0f;
         }
     }
 
@@ -140,7 +141,7 @@ public class OleandicWardEffect : StatusEffect
         sb.AppendLine($"Regenerates <color=green><b>{regenPerLockPerSecond * immuneTypes.Count:F0}</b></color> Health per second.");
 
         if (source is NeriumOleander oleander && oleander.IsPath2Maxed && immuneTypes.Count > 0)
-            sb.AppendLine($"Increase <color=#00CED1><b>Defense</b></color> by <color=#00CED1><b>{_defenseBonus:F0}</b></color>.");
+            sb.AppendLine($"Increase <color=#FF69B4><b>Magic Resistance</b></color> by <color=#FF69B4><b>{_magicResistanceBonus * 100f:F0}%</b></color>.");
 
         if (immuneNames.Count == 0)
         {

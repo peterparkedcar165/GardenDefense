@@ -246,10 +246,10 @@ const TMP_NAMES = { red: "#FF0000", lightblue: "#ADD8E6", blue: "#0000FF", grey:
 // keywords the game's tutorials and tooltips already colour (bold, in this colour)
 const KEYWORDS = [
   ["Grass", "green"], ["Fire", "orange"], ["Water", "#4FC3F7"], ["Ice", "#00FFFF"], ["Poison", "purple"], ["Wind", "#B2EBF2"],
-  ["Dirt", "#8B4513"], ["Sun", "#FFD700"], ["Physical", "white"], ["Defense", "#00CED1"], ["Magic Power", "#FFB6C1"], ["Slow", "#87CEEB"], ["Steam", "#1E90FF"],
+  ["Dirt", "#8B4513"], ["Sun", "#FFD700"], ["Physical", "#A0522D"], ["Magic", "#FFB6C1"], ["Slow", "#87CEEB"], ["Steam", "#1E90FF"],
 ];
 // the rich text colour a plant's name gets in tutorials, by element (as the existing pages write them)
-const NAME_COLOR = { Grass: "green", Fire: "orange", Water: "#3399FF", Ice: "#00FFFF", Poison: "purple", Wind: "#B2EBF2", Physical: "white" };
+const NAME_COLOR = { Grass: "green", Fire: "orange", Water: "#3399FF", Ice: "#00FFFF", Poison: "purple", Wind: "#B2EBF2", Neutral: "white" };
 const CROP = { x: 0, y: 760, w: 700, h: 320 };
 
 let DATA = null, db = null;
@@ -262,7 +262,7 @@ const clone = o => JSON.parse(JSON.stringify(o));
 
 // ---------- data helpers ----------
 const baseTut = key => DATA.tutorials.find(t => t.key === key);
-const plant = cls => DATA.plants.find(p => p.cls === cls) || { cls, name: cls, element: "Physical", color: "#FFFFFF", speaker: false };
+const plant = cls => DATA.plants.find(p => p.cls === cls) || { cls, name: cls, element: "Neutral", color: "#FFFFFF", speaker: false };
 const eventInfo = name => DATA.events.find(e => e.name === name);
 function humanKey(key) {
   return key.replace(/^Level\d+/, "").replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, c => c.toUpperCase()).replace(/ ([A-Z])([a-z])/g, (m, a, b) => " " + a.toLowerCase() + b) || key;

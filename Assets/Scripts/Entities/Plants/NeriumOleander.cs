@@ -334,7 +334,7 @@ public class NeriumOleander : Shooter
         if (petal != null)
         {
             petal.SetTarget(FindTarget());
-            petal.Initialize(target, attackDamage, projectileSpeed, maxRange, 0, elementalType, this);
+            petal.Initialize(target, attackDamage, projectileSpeed, maxRange, 0, damageType, elementalType, this);
             // Venom Chain (skill tree): +1 bounce whenever her own Oleander Sprout is standing
             int venomChainBonus = (currentSprout != null && SkillTreeManager.HasUnlock(this, VenomChainUnlock)) ? 1 : 0;
             petal.SetBounceData(1 + piercing + venomChainBonus, BounceSearchRadius, OleanderData?.bounceDamageReduction ?? 0.1f);
@@ -377,7 +377,7 @@ public class NeriumOleander : Shooter
         $"The {GetName()} fires toxic petals that bounce between insects, while nearby allies are granted <color=#2ECC71>Oleandic Ward</color>, which strips and locks out their debuffs - a dedicated answer to debuffer insects.";
 
     public override string GetAttackDescription() =>
-        $"Fires a toxic petal at the target dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)}. The petal bounces to <color=green><b>{1 + piercing}</b></color> additional target(s). The petal deals <color=green><b>{(OleanderData?.bounceDamageReduction ?? 0.1f) * 100f:F0}%</b></color> reduced damage per bounce.";
+        $"Fires a toxic petal at the target dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}. The petal bounces to <color=green><b>{1 + piercing}</b></color> additional target(s). The petal deals <color=green><b>{(OleanderData?.bounceDamageReduction ?? 0.1f) * 100f:F0}%</b></color> reduced damage per bounce.";
 
     public override string GetPath1Description(bool details = false)
     {
@@ -385,7 +385,7 @@ public class NeriumOleander : Shooter
         float arpl = OleanderData?.path1AttackRangePerLevel   ?? 0.5f;
         int   bpl  = OleanderData?.path1BouncePerLevel        ?? 1;
         string desc = details
-            ? $"Fires a toxic petal at the target dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageLabel(elementalType)}. The petal bounces to <color=green><b>[(1) + Piercing]</b></color> additional target(s). The petal deals <color=green><b>{(OleanderData?.bounceDamageReduction ?? 0.1f) * 100f:F0}%</b></color> reduced damage per bounce."
+            ? $"Fires a toxic petal at the target dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}. The petal bounces to <color=green><b>[(1) + Piercing]</b></color> additional target(s). The petal deals <color=green><b>{(OleanderData?.bounceDamageReduction ?? 0.1f) * 100f:F0}%</b></color> reduced damage per bounce."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
@@ -411,7 +411,7 @@ public class NeriumOleander : Shooter
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase duration by <color=green><b>{durpl:F0}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath2Level:F0}</b></color>]\n\n" +
-               $"{Level5Section(path2Level, $"For each debuff locked, also grant <color=#00CED1><b>{OleanderData?.path2MaxDefensePerLock ?? 5f:F0} Defense</b></color>.")}\n\n" +
+               $"{Level5Section(path2Level, $"For each debuff locked, also grant <color=#FF69B4><b>{(OleanderData?.path2MaxMagicResistancePerLock ?? 0.05f) * 100f:F0}% Magic Resistance</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }

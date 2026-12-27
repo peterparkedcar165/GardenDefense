@@ -119,7 +119,9 @@ public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
         instance.Line(a, "Cumulative EXP Gained", s => Whole(PlantStats.KindExp(s.plantName)));
 
         instance.Group(b, "Damage Taken");
-        instance.Line(b, "Damage Taken", s => Whole(s.damageTaken));
+        instance.Line(b, "Physical Damage Taken", s => Whole(s.physicalTaken));
+        instance.Line(b, "Magic Damage Taken", s => Whole(s.magicTaken));
+        instance.Line(b, "Total Damage Taken", s => Whole(s.DamageTakenTotal));
         instance.Group(b, "Healing and Shielding");
         instance.Line(b, "Healing Done", s => Whole(s.healingDone));
         instance.Line(b, "Healing Received", s => Whole(s.healingReceived));

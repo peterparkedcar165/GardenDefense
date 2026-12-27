@@ -93,8 +93,8 @@ def replace(code, a, b, new):
 
 def apply_edit(code, e, section_info):
     sec, part = e['section'], e['part']
-    # an edit from before 2026-12-26 names the damage by type, the code names it by element now
-    e['text'] = (e.get('text') or '').replace('PlantData.DamageTypeLabel(damageType)', 'PlantData.DamageLabel(elementalType)')
+    # an edit written on 2026-12-26 or 27 names the damage by its element, the code names it by type again
+    e['text'] = (e.get('text') or '').replace('PlantData.DamageLabel(elementalType)', 'PlantData.DamageTypeLabel(damageType)')
     if e.get('isNew') or e.get('deleted'):
         raise SystemExit('new or deleted pieces need a hand placement: ' + str((e['plant'], sec, part, e['index'])))
     text = e['text']

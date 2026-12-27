@@ -210,7 +210,7 @@ public class AloeVera : Lobber
         if (proj == null) return;
         proj.arcPeakHeight = projectileHeight;
         proj.Initialize(aimed, landing, flight, attackDamage, aoERadius, healAmount, tempReduction,
-                        elementalType, this, IsPath2Maxed ? MissingHealthHeal : 0f, endHeight);
+                        damageType, elementalType, this, IsPath2Maxed ? MissingHealthHeal : 0f, endHeight);
     }
 
     private const int PredictionPasses = 4;
@@ -404,7 +404,7 @@ public class AloeVera : Lobber
             ? $"<color=green><b>[({AVData?.baseHealAmount ?? 32f:F0}) + ({HealPerLevel:F0}/Lvl.) + <color=#FFB6C1>{HealMagicPowerScaling * 100f:0.#}% Magic Power</color> + <color=#FFB6C1>{HealMaxHealthScaling * 100f:0.#}% Max Health</color>]</b></color>"
             : $"<color=green><b>{healAmount:F0}</b></color> [<color=#FFB6C1><b>+{HealBonus:F0}</b></color>]";
         return $"Lobs a water droplet to where her target will be when it lands, bursting within <color=green><b>{aoERadius:0.#}</b></color> radius. " +
-               $"Insects in it, flying ones too, take {damage} {PlantData.DamageLabel(elementalType)}, and plants and friendly minions in it are healed for {heal} Health, plants also cooling by <color=#4FC3F7><b>{tempReduction:0.#}</b></color> degrees, down to <color=green><b>10</b></color>. " +
+               $"Insects in it, flying ones too, take {damage} {PlantData.DamageTypeLabel(damageType)}, and plants and friendly minions in it are healed for {heal} Health, plants also cooling by <color=#4FC3F7><b>{tempReduction:0.#}</b></color> degrees, down to <color=green><b>10</b></color>. " +
                $"A flying insect it lands right on is <color=#8B4513><b>Grounded</b></color> for <color=green><b>{AVData?.directHitGroundDuration ?? 3f:0.#}s</b></color>. " +
                "She heals the injured ally with the lowest Health in range before she engages insects.";
     }
@@ -461,7 +461,7 @@ public class AloeVera : Lobber
             ? $"<color=green><b>[({TsunamiBaseHeal:F0}) + ({TsunamiHealPerLevel:F0}/Lvl.) + <color=#FFB6C1>{TsunamiHealMaxHealthScaling * 100f:F0}% Max Health</color>]</b></color>"
             : $"<color=green><b>{TsunamiHeal:F0}</b></color>";
         return $"Targets a direction. A wave of aloe water <color=green><b>{TsunamiWidth:0.#}</b></color> tiles wide crashes forward <color=green><b>{TsunamiLength:0.#}</b></color> tiles. " +
-               $"Insects it reaches take {damage} {PlantData.DamageLabel(elementalType)} and are knocked back <color=green><b>{TsunamiKnockback:0.#}</b></color> tiles; flying insects are hit but not knocked back. " +
+               $"Insects it reaches take {damage} {PlantData.DamageTypeLabel(damageType)} and are knocked back <color=green><b>{TsunamiKnockback:0.#}</b></color> tiles; flying insects are hit but not knocked back. " +
                $"Plants it reaches are healed for {heal} Health and get a puddle under them, <color=green><b>{TsunamiPuddleRadius * 2f:0.#}</b></color> tiles across for <color=green><b>{TsunamiPuddleDuration:0.#}s</b></color>, that doesn't count toward her puddle limit.";
     }
 

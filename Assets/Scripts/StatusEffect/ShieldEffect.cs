@@ -4,8 +4,8 @@ public abstract class ShieldEffect : StatusEffect
     public readonly float originalAmount;
     public virtual bool IsInfinite => false;
 
-    // what any shield costs a snail in movement speed (the Snail's text reads it). the Defense its shell gives is its own
-    // (Snail.UpdateStats)
+    // what any shield gives a snail on top of its own shielded armor (the Snail's text reads these)
+    public const float SnailShellArmor = 150f;
     public const float SnailShellSpeedLoss = 0.2f;
 
     protected ShieldEffect(Entity target, float duration, int level, Entity source, float amount)
@@ -33,12 +33,16 @@ public abstract class ShieldEffect : StatusEffect
 
     public override void OnApply()
     {
-        // a shelled snail is slower. only the first shield applies it, so additional shields (of any type) don't stack
+        // a shelled snail trades speed for armor. only the first shield applies it,
+        // so additional shields (of any type) don't stack the bonus
         if (target is Snail && ShieldCount() == 1)
+        {
+            target.armorAdder += SnailShellArmor;
             ((Insect)target).movementSpeedAdder -= SnailShellSpeedLoss;
+        }
     }
 
-    public virtual void OnAbsorbHit(Entity attacker) { }
+    public virtual void OnAbsorbHit(Entity attacker, DamageType damageType) { }
 
     public override void OnTick(float deltaTime) { }
 
@@ -46,7 +50,10 @@ public abstract class ShieldEffect : StatusEffect
     {
         // revert only when the last shield is gone (this one is still counted here)
         if (target is Snail && ShieldCount() <= 1)
+        {
+            target.armorAdder -= SnailShellArmor;
             ((Insect)target).movementSpeedAdder += SnailShellSpeedLoss;
+        }
     }
 
     private int ShieldCount()

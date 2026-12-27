@@ -120,12 +120,12 @@ public class IceBeam : MonoBehaviour
 
     // damages whatever the beam is touching right now (as of the most recent UpdateBeam call) -
     // called once per actual attack, not every frame
-    public void DealDamage(float damage, ElementalType elementalType, Snowdrop source)
+    public void DealDamage(float damage, DamageType damageType, ElementalType elementalType, Snowdrop source)
     {
         foreach (Insect insect in _currentHits)
         {
             if (insect == null || !insect.IsAlive) continue;
-            insect.Damage(damage, elementalType, source, true, attackTags);
+            insect.Damage(damage, damageType, elementalType, source, true, attackTags);
             if (insect.IsAlive) source.OnIceAttackHit(insect);
         }
     }

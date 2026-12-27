@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text;
 
 // a mulch of random stats, from the old fertilizer stat pool (FertilizerStatRules: stats every
-// plant can use, plus ones the loadout's elements and the level's insects unlock). rolls its stats when
+// plant can use, plus ones the loadout's elements and damage types unlock). rolls its stats when
 // it drops (Tommy, 2026-11-20: the old stat fertilizers became this). any two wild mulches of the
 // same rarity merge into one of the next rarity that keeps both stat sets, each upgraded to the
 // new rarity (Tommy, 2026-11-21)

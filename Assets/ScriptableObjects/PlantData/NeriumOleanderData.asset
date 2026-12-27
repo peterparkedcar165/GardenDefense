@@ -20,6 +20,7 @@ MonoBehaviour:
   voicePitchSemitones: 5
   role: 2
   elementalType: 3
+  damageType: 0
   sunCost: 85
   placementLimit: 0
   tauntValue: 1
@@ -31,27 +32,29 @@ MonoBehaviour:
   baseMagicPower: 0
   baseAttackSpeed: 0.6
   baseAttackRange: 3
-  baseDefense: 0
+  baseArmor: 0
+  baseMagicArmor: 0
   baseOnHitEffectiveness: 1
   baseHealingBonus: 0
   baseHealingReceived: 0
   startingShield: 0
   baseTenacity: 0
-  baseDamageResistance: 0
   baseFireResistance: 0
   baseWaterResistance: 0
   basePoisonResistance: 0
   baseIceResistance: 0
   baseGrassResistance: 0
   baseWindResistance: 0
-  basePhysicalResistance: 0
   baseDotResistance: 0
   baseHeatResistance: 0
   baseColdResistance: 0
   baseRespiration: 0
   basePhysicalDamage: 0
-  baseDefensePenFlat: 0
-  baseDefensePenPercent: 0
+  baseMagicDamage: 0
+  baseArmorPenFlat: 0
+  baseArmorPenPercent: 0
+  baseMagicPenFlat: 0
+  baseMagicPenPercent: 0
   baseLifesteal: 0
   baseBonusEffectChance: 0
   baseCriticalChance: 0.05
@@ -102,7 +105,7 @@ MonoBehaviour:
   path1BouncePerLevel: 1
   path1MaxPoisonExtendPerHit: 1
   path2WardDurationPerLevel: 1
-  path2MaxDefensePerLock: 5
+  path2MaxMagicResistancePerLock: 0.05
   path3SproutDurationPerLevel: 3
   path3CurseReductionPerLevel: 0.01
   path3MaxBounceBonus: 3

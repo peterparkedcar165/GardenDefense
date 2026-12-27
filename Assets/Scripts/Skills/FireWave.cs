@@ -12,6 +12,7 @@ public class FireWave : MonoBehaviour
     private Plant source;
     // the source's damage and element, kept so the wave can finish its sweep if the stargazer
     // is sold or dies while it is still flying
+    private DamageType sourceDamageType;
     private ElementalType sourceElementalType;
     private Vector2 startPos;
     private readonly HashSet<Insect> _hit = new HashSet<Insect>();
@@ -46,6 +47,7 @@ public class FireWave : MonoBehaviour
         _returnsAfterEnd     = returnsAfterEnd;
         if (source != null)
         {
+            sourceDamageType    = source.damageType;
             sourceElementalType = source.elementalType;
         }
 
@@ -105,8 +107,9 @@ public class FireWave : MonoBehaviour
                 float dmg = insect.HasEffect<BurnEffect>() ? damage * burnMultiplier : damage;
                 if (source != null)
                 {
+                    sourceDamageType    = source.damageType;
                     sourceElementalType = source.elementalType;
-                    insect.Damage(dmg, sourceElementalType, source, true, waveTags);
+                    insect.Damage(dmg, sourceDamageType, sourceElementalType, source, true, waveTags);
                     Stargazer stargazer = source as Stargazer;
                     if (stargazer != null)
                     {
@@ -118,7 +121,7 @@ public class FireWave : MonoBehaviour
                 {
                     // the stargazer is gone: the wave still hits, with no source to credit or
                     // call back into
-                    insect.Damage(dmg, sourceElementalType, waveTags);
+                    insect.Damage(dmg, sourceDamageType, sourceElementalType, waveTags);
                 }
                 _hit.Add(insect);
             }

@@ -429,17 +429,18 @@ public class InsectShowcase : MonoBehaviour
         SectionFrameLook.Add(box);
         y += by + 4f;
 
-        // stats: health, defense and attack damage over movement speed and attack speed, those two as wide as the boxes
-        // under them (Claude's pick, 2026-12-26: Magic Armor's cell went with it. it was three columns of two, Tommy)
+        // stats, three columns read top then bottom: health over speed, armor over magic armor,
+        // attack damage over attack speed (Tommy)
+        float cellW = Mathf.Floor((inner - 2f * 3f) / 3f);
         float cellH = StatIcon + 4f;
-        StatCell(0, 3, 0, style.health, $"{data.baseMaxHealth:0}");
-        StatCell(1, 3, 0, style.defense, $"{data.baseDefense:0}");
-        StatCell(2, 3, 0, style.attackDamage, $"{data.baseAttackDamage:0}");
-        StatCell(0, 2, 1, style.movementSpeed, $"{data.baseMovementSpeed:0.##}");
-        StatCell(1, 2, 1, style.attackSpeed, $"{data.baseAttackSpeed:0.##}");
-        void StatCell(int col, int cols, int row, Sprite icon, string value)
+        StatCell(0, 0, style.health, $"{data.baseMaxHealth:0}");
+        StatCell(0, 1, style.movementSpeed, $"{data.baseMovementSpeed:0.##}");
+        StatCell(1, 0, style.armor, $"{data.baseArmor:0}");
+        StatCell(1, 1, style.magicArmor, $"{data.baseMagicArmor:0}");
+        StatCell(2, 0, style.attackDamage, $"{data.baseAttackDamage:0}");
+        StatCell(2, 1, style.attackSpeed, $"{data.baseAttackSpeed:0.##}");
+        void StatCell(int col, int row, Sprite icon, string value)
         {
-            float cellW = Mathf.Floor((inner - (cols - 1) * 3f) / cols);
             Image cell = NewImage("Stat", cardTip, style.stripSunken, style.panel, true);
             TopLeft(cell.rectTransform, Pad + col * (cellW + 3f), y + row * (cellH + 3f), cellW, cellH);
             Image image = NewImage("Icon", cell.rectTransform, icon, Color.white, false);
@@ -450,14 +451,12 @@ public class InsectShowcase : MonoBehaviour
 
         // weaknesses and resistances (Tommy, 2026-11-24): two boxes side by side, each just the icons of
         // the elements the insect takes more damage from (below 0) or less (above 0), in his order fire,
-        // water, grass, poison, ice, wind, then Physical, which has no icon: its name in white (Tommy, 2026-12-26);
-        // None when there are none. no percentages
+        // water, grass, poison, ice, wind; None when there are none. no percentages
         var elements = new (ElementalType element, float value)[]
         {
             (ElementalType.Fire, data.baseFireResistance), (ElementalType.Water, data.baseWaterResistance),
             (ElementalType.Grass, data.baseGrassResistance), (ElementalType.Poison, data.basePoisonResistance),
             (ElementalType.Ice, data.baseIceResistance), (ElementalType.Wind, data.baseWindResistance),
-            (ElementalType.Physical, data.basePhysicalResistance),
         };
         var weaknesses = new List<ElementalType>();
         var resistances = new List<ElementalType>();
@@ -501,12 +500,9 @@ public class InsectShowcase : MonoBehaviour
                     }
                     else
                     {
-                        // no icon for it: its name in its colour, level with the icons
-                        string name = element.ToString();
-                        float nameW = Mathf.Ceil(MeasureWidth(name, style.textSize) / Px);
-                        if (ex > BoxPad && ex + nameW > halfW - BoxPad) { ex = BoxPad; ey += ElementIcon + 2f; }
-                        AddText(r, name, ex, ey + Mathf.Floor((ElementIcon - lh) / 2f), nameW, style.ElementText(element), style.textSize, false);
-                        ex += nameW + 3f;
+                        // no icon for it: its name in its colour, on a line of its own
+                        AddText(r, element.ToString(), ex, ey, halfW - BoxPad - ex, style.ElementText(element), style.textSize, false);
+                        ex = halfW;
                     }
                 }
                 ey += Mathf.Max(ElementIcon, lh);

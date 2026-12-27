@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // the dandelion, an apprentice wizard of the wind (Tommy, 2026-12-04, GD - Dandelion Wizard Prompt; he/him). his attack is
-// an instant beam of Wind from his wand (Tommy: still projectile damage, and still a shooter, so it needs a clear line
+// an instant beam of Wind Magic from his wand (Tommy: still projectile damage, and still a shooter, so it needs a clear line
 // to its target) that chains on to 1 + Attack level more insects within 2 tiles, each chain a beam too and 10% weaker,
 // added up (DandelionBeam is how it looks). his passive, Intercept, catches an insect's projectile in his attack range once
 // it's within 1 tile of its target, whoever it's aimed at, and sends it back at its shooter as his own (Interceptable,
@@ -221,8 +221,8 @@ public class Dandelion : Shooter
         DandelionBeam beam = DandelionBeam.Play(wand, aim, GetMainRenderer(), DData?.beamSeedSprite);
         PlayBeamGlints(wand, DData?.wandGlints ?? 6, DData?.wandGlintSpread ?? 0.06f);
         PlayBeamGlints(aim, DData?.targetGlints ?? 10, DData?.targetGlintSpread ?? 0.15f);
-        insect.Damage(attackDamage, elementalType, this, true, HitTags);
-        StartCoroutine(ChainRoutine(insect, beam, aim, attackDamage, elementalType, IsPath1Maxed ? ChainAttackTags : ChainTags));
+        insect.Damage(attackDamage, damageType, elementalType, this, true, HitTags);
+        StartCoroutine(ChainRoutine(insect, beam, aim, attackDamage, damageType, elementalType, IsPath1Maxed ? ChainAttackTags : ChainTags));
         SpendCounterspell();
     }
 
@@ -323,12 +323,12 @@ public class Dandelion : Shooter
 
     // his usual chains from an insect a projectile he sent back hit, once it's an Attack at his passive's level 5 (Tommy,
     // 2026-12-05: its max level bonus): the projectile's own hit is only on that insect, in its own element; the chains are
-    // his, Wind damage from his attack damage with the usual chain tags, as after his wand bolt. a chain hit never starts more
+    // his, Wind Magic from his attack damage with the usual chain tags, as after his wand bolt. a chain hit never starts more
     // chains: chains only start from the wand bolt's hit and here
     public void ChainFrom(Insect from)
     {
         if (from == null || _dealingChainHit) return;
-        StartCoroutine(ChainRoutine(from, null, from.GetAimPoint(), attackDamage, elementalType,
+        StartCoroutine(ChainRoutine(from, null, from.GetAimPoint(), attackDamage, damageType, elementalType,
             IsPath1Maxed ? ChainAttackTags : ChainTags));
     }
 
@@ -337,7 +337,7 @@ public class Dandelion : Shooter
     // beam leaves the moment the last beam has shot out all the way (DandelionBeam.Landed), from that beam's tip, so one's
     // end touches the next one's start (Tommy, 2026-12-04). lastBeam: the beam that hit from, null if none did (a returned
     // projectile); tip: where that beam ended, or from's middle
-    private IEnumerator ChainRoutine(Insect from, DandelionBeam lastBeam, Vector3 tip, float damage,
+    private IEnumerator ChainRoutine(Insect from, DandelionBeam lastBeam, Vector3 tip, float damage, DamageType type,
         ElementalType element, DamageTag[] tags)
     {
         int chains = Chains;
@@ -368,7 +368,7 @@ public class Dandelion : Shooter
             flying = next.isFlying;
             // nothing the chain hit sets off (its on hit effects) can start more chains (Tommy, 2026-12-05)
             _dealingChainHit = true;
-            try { next.Damage(damage * share, element, this, true, tags); }
+            try { next.Damage(damage * share, type, element, this, true, tags); }
             finally { _dealingChainHit = false; }
         }
     }
@@ -766,9 +766,9 @@ public class Dandelion : Shooter
     public override string GetAttackDescription() => AttackText(false);
 
     // Tommy's text (2026-12-04, the tooltip editor); held shift shows the damage as its share of Attack Damage.
-    // the damage's label names its element (Tommy, 2026-12-26; the number's color alone showed it before)
+    // the damage type label alone, no element: the number's color shows it (Tommy)
     private string AttackText(bool details) =>
-        $"The {GetName()} casts a magical beam from his wand, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {PlantData.DamageLabel(elementalType)} to the first target hit.";
+        $"The {GetName()} casts a magical beam from his wand, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {PlantData.DamageTypeLabel(damageType)} to the first target hit.";
 
     public override string GetPath1Description(bool details = false)
     {
@@ -826,7 +826,7 @@ public class Dandelion : Shooter
         string damage = details
             ? Wind($"{CycloneBaseDamage:F0}") + $" <color=#FFB6C1><b>[+{CycloneMpPercent * 100f:F0}% Magic Power]</b></color>"
             : Wind($"{CycloneDamagePerSecond:F0}");
-        return $"Summons a cyclone at the targeted location, which pulls in insects and deals {damage} {PlantData.DamageLabel(elementalType)} per second. The cyclone then moves backwards along the path for {Num($"{CycloneDuration:0.##}")} seconds.\n\n" +
+        return $"Summons a cyclone at the targeted location, which pulls in insects and deals {damage} {PlantData.DamageTypeLabel(damageType)} per second. The cyclone then moves backwards along the path for {Num($"{CycloneDuration:0.##}")} seconds.\n\n" +
                $"Bosses are instead Slowed by {Num($"{CycloneSlow * 100f:F0}%")}.";
     }
 

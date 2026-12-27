@@ -15,13 +15,13 @@ public class PrimerCooldownMulchData : MulchData
     public override MulchEffect CreateEffect(MulchItem item) => new PrimerCooldownMulchEffect(this, item);
 
     // a reaction needs two elements (Tommy, 2026-11-29): it only drops when the plants brought into the level hold more
-    // than one element (Physical doesn't count, it puts no primer on)
+    // than one element (neutral doesn't count, it puts no primer on)
     public override bool IsUseful(List<PlantData> loadout)
     {
         HashSet<ElementalType> elements = new HashSet<ElementalType>();
         if (loadout != null)
             foreach (PlantData plant in loadout)
-                if (plant != null && plant.elementalType != ElementalType.Physical) elements.Add(plant.elementalType);
+                if (plant != null && plant.elementalType != ElementalType.Neutral) elements.Add(plant.elementalType);
         return elements.Count > 1;
     }
 

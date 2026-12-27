@@ -7,7 +7,7 @@ public class BegoniaProjectile : Projectile
 
     protected override void OnHit(Insect insect)
     {
-        insect.Damage(projectileDamage, elementalType, source, true,
+        insect.Damage(projectileDamage, damageType, elementalType, source, true,
             HitTags);
     }
 }

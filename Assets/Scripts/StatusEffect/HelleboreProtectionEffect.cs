@@ -60,7 +60,7 @@ public class HelleboreProtectionEffect : ShieldEffect
         if (strongest != this) return;
 
         float dmg = reflectBase + (hellebore != null ? hellebore.magicPower * reflectMP : 0f);
-        damageSource.Damage(dmg, ElementalType.Poison, hellebore, false, _reflectTags);
+        damageSource.Damage(dmg, DamageType.Magic, ElementalType.Poison, hellebore, false, _reflectTags);
     }
 
     // intercepts negative effects and mirrors them back as venom
@@ -77,7 +77,7 @@ public class HelleboreProtectionEffect : ShieldEffect
         return true;
     }
 
-    protected override string GetShieldDetails() => $"Attackers receive <color=purple><b>{_cachedReflectDamage:F0}</b></color> {PlantData.DamageLabel(ElementalType.Poison)} per hit. Negative effects are reflected.";
+    protected override string GetShieldDetails() => $"Attackers receive <color=purple><b>{_cachedReflectDamage:F0}</b></color> <color=purple>Poison</color> <color=#FFB6C1>Magic</color> damage per hit. Negative effects are reflected.";
 
     public override string GetName() => "<color=purple>Thorned Guard</color>";
 }

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 // summoned by the Ghost Fungus. it holds at a fixed point and only pursues enemies that are
 // within the FUNGUS' attack range (a leash). when no such enemy exists it walks back to its hold
-// point. deals ice damage, inherits the fungus' stats, and persists (the fungus respawns it).
+// point. deals ice physical damage, inherits the fungus' stats, and persists (the fungus respawns it).
 // the hover/select range circle is handled generically by Minion (rangeCircle + owner)
 public class GhostShroomlet : Minion
 {
@@ -62,6 +62,7 @@ public class GhostShroomlet : Minion
         baseAttackSpeed     = attackSpeed;
         baseAttackRange     = attackRange;
         baseMovementSpeed   = moveSpeed;        // without this it can't actually chase or return
+        attackDamageType    = DamageType.Physical;
         attackElementalType = ElementalType.Ice;
         lifetime            = Mathf.Infinity;   // persists; the fungus handles respawns
 
@@ -128,7 +129,7 @@ public class GhostShroomlet : Minion
         {
             if (insect == null || !insect.IsAlive || insect.team == Team.Friendly) continue;
             if (Vector3.Distance(transform.position, insect.transform.position) <= ExplosionRadius)
-                insect.Damage(dmg, ElementalType.Ice, _fungus, false, new DamageTag[] { DamageTag.AoE });
+                insect.Damage(dmg, DamageType.Physical, ElementalType.Ice, _fungus, false, new DamageTag[] { DamageTag.AoE });
         }
     }
 
