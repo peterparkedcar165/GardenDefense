@@ -140,9 +140,9 @@ for meta in glob.glob(os.path.join(A, '**', '*.meta'), recursive=True):
         continue
     if g:
         guid_path[g.group(1)] = meta[:-5]
-ELEMENTS = ['Fire', 'Water', 'Grass', 'Poison', 'Ice', 'Wind', 'Neutral']
+ELEMENTS = ['Fire', 'Water', 'Grass', 'Poison', 'Ice', 'Wind', 'Physical']
 # PlantData.ElementalColor, as Unity's ColorUtility reads those names (html colours)
-ELEMENT_COLOR = {'Fire': '#FFA500', 'Water': '#4FC3F7', 'Grass': '#008000', 'Wind': '#B2EBF2', 'Poison': '#800080', 'Ice': '#00FFFF', 'Neutral': '#FFFFFF'}
+ELEMENT_COLOR = {'Fire': '#FFA500', 'Water': '#4FC3F7', 'Grass': '#008000', 'Wind': '#B2EBF2', 'Poison': '#800080', 'Ice': '#00FFFF', 'Physical': '#FFFFFF'}
 reg = read(os.path.join(A, 'Resources', 'PlantRegistry.asset'))
 plants, jobs = [], []
 for n, g in enumerate(re.findall(r'guid: (\w+)', reg.split('plants:')[1]), 1):

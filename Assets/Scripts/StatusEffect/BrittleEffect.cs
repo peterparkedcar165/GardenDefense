@@ -19,7 +19,7 @@ public class BrittleEffect : StatusEffect
 
     public override string GetName() => "<color=#00FFFF>Brittle</color>";
     public override string GetDescription() =>
-        $"Inflict <color=green><b>{bonusDamage:F0}</b></color> additional damage upon being hurt. " +
+        $"Inflict <color=green><b>{bonusDamage:F0}</b></color> additional {PlantData.DamageLabel(ElementalType.Grass)} upon being hurt. " +
         $"Reduce <color=#00CED1><b>Shield Toughness</b></color> by <color=red><b>{shieldToughnessReduction * 100:F0}%</b></color>. " +
         $"(11 × (1 + <color=green><b>{cachedelementalAffinity * 100:F0}% Elemental Affinity</b></color>))";
 

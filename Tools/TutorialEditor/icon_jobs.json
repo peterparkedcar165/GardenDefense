@@ -17,7 +17,7 @@
  },
  {
   "cls": "Waterlily",
-  "src": "Assets/Sprites/Plants/Waterlily/waterlily_idle_12f.png",
+  "src": "Assets/Sprites/Plants/Waterlily/waterlily_portrait.png",
   "x": 0,
   "y": 0,
   "w": 64,
@@ -32,8 +32,8 @@
   "h": 64
  },
  {
-  "cls": "Begonia",
-  "src": "Assets/Sprites/Plants/begonia/begonia_idle.png",
+  "cls": "PoisonShroom",
+  "src": "Assets/Sprites/Plants/poisonshroom/poisonshroom_idle.png",
   "x": 0,
   "y": 0,
   "w": 64,
@@ -112,12 +112,12 @@
   "h": 1024
  },
  {
-  "cls": "PoisonShroom",
-  "src": "Assets/Sprites/Plants/poisonshroom.png",
-  "x": 255,
-  "y": 255,
-  "w": 529,
-  "h": 506
+  "cls": "Begonia",
+  "src": "Assets/Sprites/Plants/begonia/begonia_idle.png",
+  "x": 0,
+  "y": 0,
+  "w": 64,
+  "h": 64
  },
  {
   "cls": "BirdOfParadise",

@@ -1,8 +1,8 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 
-// the saguaro's kit (Tommy, 2026-12-03, his saguaro rework prompt): club swing, the passive that takes his
-// neighbours' physical damage, and home run. numbers not set by Tommy are Claude's (proposal)
+// the saguaro's kit (Tommy, 2026-12-03, his saguaro rework prompt): club swing, the passive that takes the
+// melee hits on his neighbours, and home run. numbers not set by Tommy are Claude's (proposal)
 [CreateAssetMenu(fileName = "SaguaroData", menuName = "Scriptable Objects/PlantData/Saguaro")]
 public class SaguaroData : PlantData
 {
@@ -27,7 +27,7 @@ public class SaguaroData : PlantData
     public float tauntInterval = 4f;
     public float tauntDuration = 2f;
     public float tauntMinHealth = 0.25f;
-    // taking physical damage cuts this much off his attack cooldown (Tommy: 0.1 s)
+    // an insect's hit cuts this much off his attack cooldown (Tommy: 0.1 s)
     public float cooldownCutOnHit = 0.1f;
     // and hits back at whoever dealt it for this share of his defense as poison damage (proposal)
     [FormerlySerializedAs("baseRetaliationArmorPercent")] public float baseRetaliationDefensePercent = 0.2f;

@@ -1724,7 +1724,7 @@ public class EncyclopediaScreen : MonoBehaviour
     // cooldown and reactions
     private static readonly Dictionary<string, string> LinkAliases = new Dictionary<string, string>
     {
-        { "Health", "Max Health" }, { "Total Attack Damage", "Attack Damage" }, { "Base Defense", "Defense" },
+        { "Health", "Max Health" }, { "Total Attack Damage", "Attack Damage" }, { "Base Defense", "Defense" }, { "melee attack", "Melee Damage" },
         { "critically strike", "Crit Chance" }, { "Critical Strike", "Crit Chance" }, { "Slowing", "Slow" },
         { "Elemental Primer", "@Elemental Primers" }, { "Elemental Primers", "@Elemental Primers" }, { "Internal Cooldown", "@Elemental Primers" },
         { "Elemental Reaction", "@Elemental Reactions" }, { "Elemental Reactions", "@Elemental Reactions" },
@@ -1761,8 +1761,8 @@ public class EncyclopediaScreen : MonoBehaviour
         }
     }
 
-    // the page a word opens: by its alias, its own name or its glossary title; null for a word with no page (a number, a
-    // damage type, Sun)
+    // the page a word opens: by its alias, its own name or its glossary title; null for a word with no page (a number,
+    // True Damage, Sun)
     private (string tab, string id)? PageOf(string word)
     {
         if (string.IsNullOrEmpty(word)) return null;
@@ -1778,7 +1778,7 @@ public class EncyclopediaScreen : MonoBehaviour
     private bool IsHere((string tab, string id) page) => page.tab == tab && page.id == Sel(tab);
 
     // a bold word that names a page becomes a link to it (Tommy, 2026-11-30: "all bolded text or keywords link to their
-    // page"); glossary words are links already, and numbers, damage types, words with no page and the page's own name
+    // page"); glossary words are links already, and numbers, words with no page and the page's own name
     // (drawn while its page is) stay as they are
     private string Linkify(string s)
     {

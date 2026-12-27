@@ -116,8 +116,8 @@ public class FertilizerCard : MonoBehaviour
     }
 
     private const float IconSize = 128f;
-    // a neutral fertilizer's card colour (proposal): an earthy brown next to the element colours
-    private static readonly Color NeutralCardColor = new Color32(0x7A, 0x52, 0x30, 0xFF);
+    // the card colour of a fertilizer with no element of its own, Physical in its asset (proposal): an earthy brown next to the element colours
+    private static readonly Color PlainCardColor = new Color32(0x7A, 0x52, 0x30, 0xFF);
     private bool skinned;
 
     // the card in Tommy's panel kit (2026-11-24, like the loadout screen's panels): panel_base and its
@@ -131,7 +131,7 @@ public class FertilizerCard : MonoBehaviour
         if (bodyImage == null) return;
         skinned = true;
         InsectShowcaseStyle s = InsectShowcaseStyle.Instance;
-        Color color = data.elementalType == ElementalType.Physical ? NeutralCardColor : PlantData.ElementPanelColor(data.elementalType);
+        Color color = data.elementalType == ElementalType.Physical ? PlainCardColor : PlantData.ElementPanelColor(data.elementalType);
         // an element's card shows its icon too, not only its colour (ElementBadge, Tommy 2026-11-30)
         if (body is RectTransform bodyRect) ElementBadge.TopLeft(bodyRect, data.elementalType, 24f, 10f);
         if (s.seedPacketBase != null) { SkinAsPacket(body, bodyImage, color, s); return; }

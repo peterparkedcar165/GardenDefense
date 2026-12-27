@@ -2448,8 +2448,8 @@ public abstract class Plant : Entity, IAttackable
     }
 
     // the targeting modes every plant shares (Tommy, 2026-11-28).
-    // Most Damage: the insect one of its hits would hurt most (HitDamageShare: a physical Acorn Knight goes for a Worker
-    // Ant over an armored Soldier Ant). Low Health and High Health: the least and the most health left. Reaction: one its
+    // Most Damage: the insect one of its hits would hurt most (HitDamageShare: an Acorn Knight goes for a Worker
+    // Ant over a Soldier Ant, with its Defense and its Grass Resistance). Low Health and High Health: the least and the most health left. Reaction: one its
     // hit would set off an elemental reaction on (CanReactOn). each plant's own targeting switch picks the older modes
     // itself and hands the rest to FindBySharedTargeting; a tie goes to the one furthest along the path, so with every
     // insect reacting, or none, Reaction picks as First does
@@ -2535,7 +2535,7 @@ public abstract class Plant : Entity, IAttackable
     // would one of its hits set off an elemental reaction on an insect: the insect carries the primer of another element
     // this plant's element reacts with (fire, water, ice, grass and poison each react with the four others, wind with
     // any of them: ElementalEffects), and this plant's own primer can land on it now (the insect's cooldown for this
-    // element has run out). a neutral plant never reacts
+    // element has run out). a physical plant never reacts
     public bool CanReactOn(Insect insect)
     {
         switch (elementalType)

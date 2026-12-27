@@ -160,7 +160,7 @@ public class TutorialPopupUI : MonoBehaviour, IPointerClickHandler
         RefreshPage();
     }
 
-    // the name colours of the element texts (Tommy's table); neutral is cream
+    // the name colours of the element texts (Tommy's table); Physical is cream
     private static Color NameColor(ElementalType element)
     {
         string hex = element switch

@@ -16,7 +16,7 @@ public class PoisonShroomData : PlantData
     public float path1AttackRangePerLevel = 0.1f;
 
     [Header("Path 2 Scaling (Neurotoxin)")]
-    [Tooltip("Magic Damage of a Neurotoxin tick, one a second (quicker with Plant Growth), whatever his Attack Damage (Tommy, 2026-12-26: 16)")]
+    [Tooltip("Poison Damage of a Neurotoxin tick, one a second (quicker with Plant Growth), whatever his Attack Damage (Tommy, 2026-12-26: 16)")]
     public float baseNeurotoxinDamage = 16f;
     [Tooltip("added to it per Passive level (Tommy, 2026-12-26: 8)")]
     public float path2NeurotoxinDamagePerLevel = 8f;

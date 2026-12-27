@@ -73,5 +73,5 @@ public class SandstormExposedEffect : StatusEffect
 
     public override string GetName() => "<color=#E8D9A8>[Weather]: Sandstorm</color>";
     public override string GetDescription() =>
-        $"Reduce <color=red><b>Accuracy</b></color> by <color=red><b>{basePenalty * 100f:F0}%</b></color> and deal <color=red><b>{damagePerHit:F0}</b></color> damage every <color=red><b>{DamageTickInterval:F0}</b></color> seconds.";
+        $"Reduce <color=red><b>Accuracy</b></color> by <color=red><b>{basePenalty * 100f:F0}%</b></color> and deal <color=red><b>{damagePerHit:F0}</b></color> {PlantData.TrueDamageLabel} every <color=red><b>{DamageTickInterval:F0}</b></color> seconds.";
 }

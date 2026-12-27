@@ -128,6 +128,6 @@ public class DarklingBeetle : Insect, ICarrierInsect
     }
 
     public override string GetAbilityDescription() =>
-        "Has drastically increased Armor, and slightly increased Magic Armor.\n\n" +
+        "Has drastically increased Defense.\n\n" +
         "May carry an insect and keep it from harm as it travels towards its destination.";
 }

@@ -231,7 +231,7 @@ public class PlantData : ScriptableObject
     };
 
     // the element colour above as a Color, for tinting greyscale art (the plant bar's bevel portrait
-    // frame). Neutral is white, which leaves the art untinted
+    // frame). Physical is white, which leaves the art untinted
     public static Color ElementColor(ElementalType t) =>
         ColorUtility.TryParseHtmlString(ElementalColor(t), out Color color) ? color : Color.white;
 
@@ -244,7 +244,7 @@ public class PlantData : ScriptableObject
     }
 
     // the plant info panel's colour (Downloads\gd_plant_info_panel): its panel, insets and strips.
-    // fire is tommy's orange, the other five came with the pack as proposals, neutral (insects) is a
+    // fire is tommy's orange, the other five came with the pack as proposals, Physical (insects) is a
     // proposal too
     public static Color ElementPanelColor(ElementalType t) => t switch
     {

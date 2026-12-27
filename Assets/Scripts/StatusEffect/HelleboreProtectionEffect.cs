@@ -77,7 +77,7 @@ public class HelleboreProtectionEffect : ShieldEffect
         return true;
     }
 
-    protected override string GetShieldDetails() => $"Attackers receive <color=purple><b>{_cachedReflectDamage:F0}</b></color> <color=purple>Poison</color> <color=#FFB6C1>Magic</color> damage per hit. Negative effects are reflected.";
+    protected override string GetShieldDetails() => $"Attackers receive <color=purple><b>{_cachedReflectDamage:F0}</b></color> {PlantData.DamageLabel(ElementalType.Poison)} per hit. Negative effects are reflected.";
 
     public override string GetName() => "<color=purple>Thorned Guard</color>";
 }

@@ -210,7 +210,7 @@ public class Tansy : Aura
 
         bool borrowedLight = SkillTreeManager.HasUnlock(this, BorrowedLightUnlock);
 
-        // Guiding Light: periodically shreds Armor/Magic Armor on every insect currently
+        // Guiding Light: periodically shreds Defense on every insect currently
         // illuminated, refreshed often enough that it never lapses while they stay in range.
         // Borrowed Light extends the same shred to insects illuminated by a Floral Glow target
         if (SkillTreeManager.HasUnlock(this, GuidingLightUnlock))

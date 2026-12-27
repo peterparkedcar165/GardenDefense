@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 // summoned by the Ghost Fungus. it holds at a fixed point and only pursues enemies that are
 // within the FUNGUS' attack range (a leash). when no such enemy exists it walks back to its hold
-// point. deals ice physical damage, inherits the fungus' stats, and persists (the fungus respawns it).
+// point. deals ice damage, inherits the fungus' stats, and persists (the fungus respawns it).
 // the hover/select range circle is handled generically by Minion (rangeCircle + owner)
 public class GhostShroomlet : Minion
 {

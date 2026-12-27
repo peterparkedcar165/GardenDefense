@@ -1,7 +1,7 @@
 using UnityEngine;
 
-// the Calendula's backfire bolt (Tommy, 2026-12-01): shot by one of her golden wisps at an insect that hit her (or the plant
-// her sent wisp guards) with direct Magic damage, it flies after that insect and deals Fire Magic counter damage when it
+// the Calendula's backfire bolt (Tommy, 2026-12-01): shot by one of her golden wisps at a ranged insect that hit her (or the
+// plant her sent wisp guards), it flies after that insect and deals Fire counter damage when it
 // reaches it. it fizzles if the insect dies on the way, and goes with the Calendula. a wisp's normal attack (Petals' max
 // level) is the same bolt with the attack tags. it looks like the Tansy's fireball (Tommy, 2026-12-25: "the same sprite as the
 // tansy's fireball projectile"): her Calendula.WispBoltFrames looping on the fireball clip's own timing, turned to face where

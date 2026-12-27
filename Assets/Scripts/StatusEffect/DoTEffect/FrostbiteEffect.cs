@@ -26,7 +26,7 @@ public class FrostbiteEffect : DoTEffect
         float hp = cachedMaxHealth > 0 ? cachedMaxHealth : (target?.maxHealth ?? 0f);
         float ep = cachedelementalAffinity;
         float total = (healthPerSecond * hp + flatPerSecond) * (1f + 0.33f * ep) * (1f + ticks.tickSpeedBonus);
-        return $"Deal <color=#00BFFF><b>{total:F0}</b></color> <color=#00BFFF>Ice</color> Physical damage per second. " +
+        return $"Deal <color=#00FFFF><b>{total:F0}</b></color> {PlantData.DamageLabel(ElementalType.Ice)} per second. " +
                $"Reduces Movement Speed by <color=green>{movementSlow * 100f:F0}%</color>.";
     }
 

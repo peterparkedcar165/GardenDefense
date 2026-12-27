@@ -445,7 +445,7 @@ public class WeatherManager : MonoBehaviour
             case WeatherType.Rain:      return $"Rainfall empowers the <color=#4FC3F7>Water</color> damage of all plants by <color=green><b>{bonus}%</b></color> while weakening their <color=orange>Fire</color> damage by <color=red><b>{bonus}%</b></color>, and raises the Passive level of <color=#4FC3F7>Water</color> plants by <color=green><b>1</b></color>.";
             case WeatherType.Windy:     return "Strong winds sweep across the battlefield.";
             case WeatherType.Snow:      return $"Snowfall empowers the <color=#00FFFF>Ice</color> damage of all plants by <color=green><b>{bonus}%</b></color>.";
-            case WeatherType.Sandstorm: return $"A harsh sandstorm reduces the <color=green><b>Accuracy</b></color> of all plants by <color=red><b>{10 * intensity}%</b></color> and deals <color=red><b>{4 + 4 * intensity}</b></color> damage every <color=red><b>{SandstormExposedEffect.DamageTickInterval:F0}</b></color> seconds.";
+            case WeatherType.Sandstorm: return $"A harsh sandstorm reduces the <color=green><b>Accuracy</b></color> of all plants by <color=red><b>{10 * intensity}%</b></color> and deals <color=red><b>{4 + 4 * intensity}</b></color> {PlantData.TrueDamageLabel} every <color=red><b>{SandstormExposedEffect.DamageTickInterval:F0}</b></color> seconds.";
             case WeatherType.Underwater: return $"Plants are <color=#1B6CA8><b>Submerged</b></color>: their <color=green><b>Air</b></color> depletes over time unless mitigated by <color=green><b>Respiration</b></color>. Non-<color=#4FC3F7>Water</color> plants have their Projectile Speed halved, <color=orange>Fire</color> damage is reduced by <color=red><b>50%</b></color>, and <color=#4FC3F7>Water</color> damage is increased by <color=green><b>20%</b></color>.";
             default:                    return "";
         }
@@ -469,7 +469,7 @@ public class WeatherManager : MonoBehaviour
         switch (type)
         {
             // Tommy, 2026-12-10 (GD - Temperature Rework Prompt): heat weakens, cold slows and hurts, both by how far past comfort
-            case TemperatureType.Hot:    return "The heat raises plant temperature 1 degree a second. Past its comfort a plant is Overheated: it loses 2.5% Max Health (its Health with it) and 1.75 Armor and Magic Armor per degree, at most 50% and 35. Heat deals no damage. Plants on or next to water are Hydrated: +50% Heat Resistance.";
+            case TemperatureType.Hot:    return "The heat raises plant temperature 1 degree a second. Past its comfort a plant is Overheated: it loses 2.5% Max Health (its Health with it) and 1.75 Defense per degree, at most 50% and 35. Heat deals no damage. Plants on or next to water are Hydrated: +50% Heat Resistance.";
             case TemperatureType.Warm:   return "Pleasantly warm. No significant effect on plants.";
             case TemperatureType.Normal: return "Conditions normal. Plants are neither heated nor cooled, so they stay in their comfort range.";
             case TemperatureType.Chill:  return "Pleasantly cool. No significant effect on plants.";

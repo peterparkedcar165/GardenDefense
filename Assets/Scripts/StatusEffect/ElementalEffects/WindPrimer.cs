@@ -2,7 +2,7 @@
 using UnityEngine;
 
 // Windshear hits only the insect it reacts on, no explosion (Tommy, 2026-12-04, GD - Windshear Single Target Prompt): two
-// bursts, Wind then the used up primer's element, each 42 x (1 + 1.4 x elemental affinity) Magic (Tommy, 2026-12-05; 32 x
+// bursts, Wind then the used up primer's element, each 42 x (1 + 1.4 x elemental affinity) (Tommy, 2026-12-05; 32 x
 // (1 + 1.2 x) before; at first 52 x (1 + 0.6 x elemental affinity) to every insect within 1.5 tiles)
 public class WindPrimer : ElementalDebuff
 {
@@ -26,7 +26,7 @@ public class WindPrimer : ElementalDebuff
     public override string GetDescription()
     {
         float halfDamage = BurstDamage(source);
-        return $"Reacts with an existing primer, dealing <color=#E0E0E0><b>{halfDamage:F0}</b></color> Wind + <color=#E0E0E0><b>{halfDamage:F0}</b></color> elemental Magic damage to this insect. ({BurstBase:F0} × (1 + {BurstAffinityScaling:0.##}× <color=#FFD700>{(source != null ? source.elementalAffinity : 0f) * 100:F0}% Elemental Affinity</color>))";
+        return $"Reacts with an existing primer, dealing <color=#B2EBF2><b>{halfDamage:F0}</b></color> {PlantData.DamageLabel(ElementalType.Wind)} and <b>{halfDamage:F0}</b> damage of the primer's element to this insect. ({BurstBase:F0} × (1 + {BurstAffinityScaling:0.##}× <color=#FFD700>{(source != null ? source.elementalAffinity : 0f) * 100:F0}% Elemental Affinity</color>))";
     }
 
     protected override void OnPrimerApply()

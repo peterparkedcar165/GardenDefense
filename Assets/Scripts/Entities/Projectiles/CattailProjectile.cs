@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// the Cattail's high-pressure water dart: single-target physical water hit (Water damage primes Wet
+// the Cattail's high-pressure water dart: single-target water hit (Water damage primes Wet
 // automatically via the damage flow) that grounds the target if it was flying
 public class CattailProjectile : Projectile
 {

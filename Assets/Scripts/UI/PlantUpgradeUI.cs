@@ -1297,7 +1297,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         TARGETING.Strongest => "the highest max health",
         TARGETING.Fastest   => "the fastest right now (slows count)",
         TARGETING.Slowest   => "the slowest right now (slows count)",
-        TARGETING.MostDamage    => "the one its hits hurt most (armor, resistances, dodging)",
+        TARGETING.MostDamage    => "the one its hits hurt most (Defense, resistances, dodging)",
         TARGETING.LowestHealth  => "the least health left",
         TARGETING.HighestHealth => "the most health left",
         TARGETING.Reaction      => "one its hit would set off an elemental reaction on, else the first",
@@ -1379,7 +1379,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         if (over != null)
             Line($"<color={Hot}><b>Overheated</b></color>, {Deg(over.DegreesPast, Hot)} past comfort: " +
                  $"<color=#FF6B81>Max Health</color> <color={Bad}><b>-{over.MaxHealthCut * 100f:0.#}%</b></color> (its Health with it, given back as it cools), " +
-                 $"<color=#00CED1>Armor</color> and <color=#FF69B4>Magic Armor</color> <color={Bad}><b>-{over.DefenseCut:0.#}</b></color>.");
+                 $"<color=#00CED1>Defense</color> <color={Bad}><b>-{over.DefenseCut:0.#}</b></color>.");
         FrostbittenEffect frost = p.GetEffect<FrostbittenEffect>();
         if (frost != null)
             Line($"<color={Cold}><b>Frostbitten</b></color>, {Deg(frost.DegreesPast, Cold)} past comfort: " +

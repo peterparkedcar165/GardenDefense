@@ -42,7 +42,7 @@ public class BurnEffect : DoTEffect, IElementalAffinityEffect
         float flammable = target?.GetEffect<FlammableEffect>()?.BurnMultiplier ?? 1f;
         // a faster tick speed (Inflammable) deals more per second
         float total = (healthPerSecond * hp + flatPerSecond) * (1f + 0.33f * ep) * flammable * (1f + ticks.tickSpeedBonus);
-        return $"Deal <color=orange><b>{total:F0}</b></color> <color=orange>Fire</color> <color=#FFB6C1>Magic</color> damage per second.";
+        return $"Deal <color=orange><b>{total:F0}</b></color> {PlantData.DamageLabel(ElementalType.Fire)} per second.";
     }
 
     public override void OnApply()

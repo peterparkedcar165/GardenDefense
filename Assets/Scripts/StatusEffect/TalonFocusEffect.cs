@@ -72,7 +72,7 @@ public class TalonFocusEffect : StatusEffect
     {
         string desc = $"Increase <color=green><b>Attack Speed</b></color> by <color=green><b>{appliedASBonus * 100f:F0}%</b></color>.";
         if (appliedDefenseShred > 0f)
-            desc += $" Increase <color=green><b>Armor Shred</b></color> by <color=green><b>{appliedDefenseShred * 100f:F0}%</b></color>.";
+            desc += $" Increase <color=green><b>Defense Shred</b></color> by <color=green><b>{appliedDefenseShred * 100f:F0}%</b></color>.";
         if (maxStacksBonusActive)
             desc += $" Increase <color=green><b>Total Attack Speed</b></color> by <color=green><b>{(bird?.MaxStacksAttackSpeedBonus ?? 0f) * 100f:F0}%</b></color>.";
         return desc;

@@ -3,7 +3,7 @@ using UnityEngine;
 
 // its plant climbs on its own clock, kept in Plant.mulchCarry so a death and a revival that brings
 // the mulch back carries it over (DeadPlantRecord copies it). only a living plant's clock runs. the
-// defense itself is an armorAdder delta, checked every frame. the climb shows in the mulch's tooltip
+// defense itself is a defenseAdder delta, checked every frame. the climb shows in the mulch's tooltip
 // (GetStatus; Tommy, 2026-11-22: it was a status effect on the plant before)
 public class SeasonedOakMulchEffect : MulchEffect
 {
@@ -40,10 +40,10 @@ public class SeasonedOakMulchEffect : MulchEffect
         float defense = typedData.DefenseWithGain(Rarity, gained);
         float max = typedData.maxDefense.Get(Rarity);
         string now = defense < 0f ? $"{defense:0.#}" : $"+{defense:0.#}";
-        if (defense >= max) return $"Armor bonus: {now}, fully seasoned";
+        if (defense >= max) return $"Defense bonus: {now}, fully seasoned";
         float timer = Owner.mulchCarry.TryGetValue(TimerKey, out float savedTimer) ? savedTimer : 0f;
         float next = Mathf.Max(0f, typedData.stepInterval - timer);
-        return $"Armor bonus: {now}\n+{typedData.defensePerStep.Get(Rarity):0.#} in {next:0}s, up to +{max:0.#}";
+        return $"Defense bonus: {now}\n+{typedData.defensePerStep.Get(Rarity):0.#} in {next:0}s, up to +{max:0.#}";
     }
 
     private IEnumerator Run()

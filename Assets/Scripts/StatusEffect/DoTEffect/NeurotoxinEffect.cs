@@ -6,7 +6,7 @@ using UnityEngine;
 // that put it on, which has just dealt its own damage. a tick deals a flat amount from his Passive level and his Magic Power,
 // his Attack Damage no longer counts (it was a sixth of that until 2026-12-26), the same however long it lasts and however
 // quick the ticks are ("should the neurotoxin duration be increase, the damage per tick remains the same, but overall damage
-// will increase"), plus the share of the insect's current health, as one Poison Magic hit (one damage number). it doesn't
+// will increase"), plus the share of the insect's current health, as one Poison hit (one damage number). it doesn't
 // stack: hit again, its duration starts over and it ticks on where it was. with Mind Torture, a Plant Growth choice of the
 // passive, its duration adds up instead (stacks). at his max Attack
 // level a tick counts as an attack (Attack and DoT tags, Entity.IsAttackTick): it fires on hit effects, but never puts
@@ -85,5 +85,5 @@ public class NeurotoxinEffect : DoTEffect
 
     public override string GetName() => "<color=purple>Neurotoxin</color>";
     public override string GetDescription() =>
-        $"Deals <color=green><b>{damagePerTick:F0}</b></color> <color=purple>Poison</color> <color=#FFB6C1>Magic</color> damage, plus <color=green><b>{healthShare * 100f:0.##}%</b></color> of current health, every <color=green><b>{TickInterval:0.##}s</b></color>.";
+        $"Deals <color=purple><b>{damagePerTick:F0}</b></color> {PlantData.DamageLabel(ElementalType.Poison)}, plus <color=green><b>{healthShare * 100f:0.##}%</b></color> of current health, every <color=green><b>{TickInterval:0.##}s</b></color>.";
 }

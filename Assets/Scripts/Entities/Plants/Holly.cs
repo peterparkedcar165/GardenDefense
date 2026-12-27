@@ -225,7 +225,7 @@ public class Holly : Aura
         $"The effect lingers for <color=green><b>{SnowWardLingerText}</b></color>. <color=#00CED1><b>Shield</b></color> ramp and cap scale with {GetName()}'s <color=#FF6B81><b>Heals & Shield Bonus</b></color>." +
         CannotStackNote;
     public override string GetSkillDesription() =>
-        $"Conjures a blizzard blowing toward a targeted location for <color=green><b>{skillDuration:F0}s</b></color>, dealing <color=green><b>{BlizzardDamagePerSecond:F0}</b></color> [<color=#FFB6C1><b>+{BlizzardDamageMPBonus:F0}</b></color>] {PlantData.DamageLabel(elementalType)} per second to insects within it, " +
+        $"Conjures a blizzard blowing toward a targeted location for <color=green><b>{skillDuration:F0}s</b></color>, dealing <color={PlantData.ElementalColor(elementalType)}><b>{BlizzardDamagePerSecond:F0}</b></color> [<color=#FFB6C1><b>+{BlizzardDamageMPBonus:F0}</b></color>] {PlantData.DamageLabel(elementalType)} per second to insects within it, " +
         $"and afflicting plants within it with <color=#00FFFF><b>Snow Ward</b></color>, granting <color=#00CED1><b>Shield</b></color> of <color=green><b>{(int)(ShieldRampPerSecond * BlizzardPowerMultiplier)}</b></color>/s and cooling of <color=green><b>{(CoolingPerSecond * BlizzardPowerMultiplier):F1}</b></color>/s.";
 
     public override string GetPath1Description(bool details = false)
@@ -273,7 +273,7 @@ public class Holly : Aura
         float lenpl = HData?.path3BlizzardLengthPerLevel ?? 0.5f;
         float widpl = HData?.path3BlizzardWidthPerLevel ?? 0.1f;
         string desc = details
-            ? $"Conjures a blizzard blowing toward a targeted location for <color=green><b>{skillDuration:F0}s</b></color>, dealing <color=green><b>[({HData?.baseBlizzardDamagePerSecond ?? 20f:F0}) + ({dmgpl:F0}/Lvl.) + <color=#FFB6C1>{(HData?.blizzardDamageMagicPowerScaling ?? 0.5f) * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageLabel(elementalType)} per second to insects within it, " +
+            ? $"Conjures a blizzard blowing toward a targeted location for <color=green><b>{skillDuration:F0}s</b></color>, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({HData?.baseBlizzardDamagePerSecond ?? 20f:F0}) + ({dmgpl:F0}/Lvl.) + <color=#FFB6C1>{(HData?.blizzardDamageMagicPowerScaling ?? 0.5f) * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageLabel(elementalType)} per second to insects within it, " +
               $"and afflicting plants within it with the same <color=#00FFFF><b>Snow Ward</b></color> as her Passive, with its <color=#00CED1><b>Shield</b></color> regenerating at <color=green><b>[({HData?.baseBlizzardPowerMultiplier ?? 1.5f:F1}x) + ({powpl:F1}/Lvl.)]</b></color> the rate (its cap is unaffected)."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +

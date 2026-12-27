@@ -9,13 +9,13 @@ using System.Collections.Generic;
 public abstract class FertilizerData : ScriptableObject
 {
     [Tooltip("rich text, e.g. '<b><color=orange>Rekindling</color></b>': every fertilizer name is " +
-        "bold and coloured to its elementalType (PlantData.ElementalColor), even when that's just Neutral")]
+        "bold and coloured to its elementalType (PlantData.ElementalColor), even when that's just Physical")]
     public string fertilizerName;
     [TextArea] public string description;
     [Tooltip("the old single sprite icon, only shown while the mulch registry has no paper bag (MulchIcon)")]
     public Sprite icon;
     [Tooltip("which kind of fertilizer it is, the symbol on its paper bag icon, with the mulches' categories (Tommy, " +
-        "2026-11-24): Heal, Defense (armor, shields, hitting back), Attack (attack speed, range, area, damage), Affliction " +
+        "2026-11-24): Heal, Defense (the Defense stat, shields, hitting back), Attack (attack speed, range, area, damage), Affliction " +
         "(slows, primers, debuffs, damage over time), Sun (making sun), Time (payoffs later in the level). None: no symbol. " +
         "each kind of fertilizer starts with its own (DefaultSymbol)")]
     public MulchSymbol symbol;

@@ -4,7 +4,7 @@ using UnityEngine;
 // the dandelion's cyclone (Tommy, 2026-12-04, his apprentice wizard kit). it forms where the player cast it while he charges
 // it, already sweeping insects up and hurting them (Tommy); then, off the path, it goes straight to the nearest point of a
 // path, and back along the path from there, towards the entrance, at a constant speed (DandelionData.cycloneSpeed), for its time.
-// insects in it take Wind Magic damage (which puts his Wind primer on them, as any Wind hit does). it gathers every insect
+// insects in it take Wind damage (which puts his Wind primer on them, as any Wind hit does). it gathers every insect
 // but a boss (Tommy, 2026-12-05): each is carried along inside it (airborne, an immobilize: flyers grounded); a boss is only
 // slowed (it went by weight before: light ones and flyers carried, medium ones pulled in, heavy ones and elites slowed).
 // when it ends, the ones it carried come down on a valid
@@ -43,7 +43,7 @@ public class DandelionCyclone : MonoBehaviour
     // heavy ones, then for a moment pulled bosses in
     private float scale = 1f;
     // plant growth 10.2 Elemental Vortex (Tommy, 2026-12-05): the first Windshear that goes off on an insect inside it gives
-    // it the element that Windshear used up, for the rest of its life: its damage is that element (still Magic, same
+    // it the element that Windshear used up, for the rest of its life: its damage is that element (same
     // numbers), which puts that element's primer on the insects it hits (each primer's own rules and internal cooldowns),
     // it keeps its Wind touch, so it goes on setting off Windshear, and it's tinted that element's colour
     private bool elementalVortex;
@@ -483,7 +483,7 @@ public class DandelionCyclone : MonoBehaviour
         insect.PullBackTowardPreviousWaypoint(pullSpeed * strength);
     }
 
-    // its damage, Wind Magic. at max Skill level its Wind primer skips the insect's Wind internal cooldown and leaves it as
+    // its damage, Wind. at max Skill level its Wind primer skips the insect's Wind internal cooldown and leaves it as
     // it was, so other plants' Wind hits still wait on it
     // with Elemental Vortex's element: that element's damage, then the Wind touch its Wind hit would have given (Windshear
     // with any other primer there)

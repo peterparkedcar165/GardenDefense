@@ -2,7 +2,7 @@
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering.Universal;
 
-// a ghostly summoner-shooter. it fires ice physical bolts, conjures Ghost Shroomlets that hold
+// a ghostly summoner-shooter. it fires ice bolts, conjures Ghost Shroomlets that hold
 // and engage enemies, and its skill turns an insect with Fungal Hypnosis. emits a faint light
 public class GhostFungus : Shooter
 {

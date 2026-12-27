@@ -905,7 +905,7 @@ public class Rhodiola : Shooter
         $"While targeting a plant for healing, she spends her {GoldenSapLabel} to heal a plant for <color=green><b>{ChannelHealPerSecond - ChannelHealMP:F0}</b></color> [<color=#FFB6C1><b>+{ChannelHealMP:F0}</b></color>] health per second. If another plant falls below <color=green><b>{CriticalHealthShare * 100f:F0}%</b></color> <color=red><b>Health</b></color>, she switches to it.";
 
     public override string GetPassiveDescription() =>
-        $"Whenever the {GetName()} would get healed from her attacks, she fills up her {GoldenSapLabel} by <color=#FFD700><b>{SapConversion * 100f:F0}%</b></color> of the healing, and grants herself {BurgeonLabel}, regenerating <color=green><b>{BurgeonHealPerSecond:F0}</b></color> health per second for <color=green><b>{BurgeonDuration:F0}</b></color> seconds and granting <color=#00CED1><b>+{BurgeonDefenseBase:F0}</b></color> [<color=#FFB6C1><b>+{BurgeonDefenseMP:F0}</b></color>] <color=#00CED1><b>Armor</b></color>.\n\n" +
+        $"Whenever the {GetName()} would get healed from her attacks, she fills up her {GoldenSapLabel} by <color=#FFD700><b>{SapConversion * 100f:F0}%</b></color> of the healing, and grants herself {BurgeonLabel}, regenerating <color=green><b>{BurgeonHealPerSecond:F0}</b></color> health per second for <color=green><b>{BurgeonDuration:F0}</b></color> seconds and granting <color=#00CED1><b>+{BurgeonDefenseBase:F0}</b></color> [<color=#FFB6C1><b>+{BurgeonDefenseMP:F0}</b></color>] <color=#00CED1><b>Defense</b></color>.\n\n" +
         $"If the {GetName()} heals a plant while she is blessed by {BurgeonLabel}, she applies the buff at equal strength onto that plant.";
 
     public override string GetSkillDesription() =>
@@ -942,14 +942,14 @@ public class Rhodiola : Shooter
         float burgpl  = RData?.path2BurgeonHealPerLevel   ?? 2f;
         float defensepl = RData?.path2BurgeonDefensePerLevel  ?? 8f;
         string desc = details
-            ? $"Whenever the {GetName()} would get healed from her attacks, she fills up her {GoldenSapLabel} by <color=#FFD700><b>[({(RData?.sapConversion ?? 1f) * 100f:F0}%) + ({convpl * 100f:F0}%/Lvl.)]</b></color> of the healing, and grants herself {BurgeonLabel}, regenerating <color=green><b>[({RData?.burgeonHealPerSecond ?? 12f:F0}) + ({burgpl:F0}/Lvl.)]</b></color> health per second for <color=green><b>{BurgeonDuration:F0}</b></color> seconds and granting <color=#00CED1><b>[({RData?.burgeonBaseDefense ?? 16f:F0}) + ({defensepl:F0}/Lvl.)] Armor</b></color>, multiplied by <color=#FFB6C1><b>(100% + 1% per Magic Power)</b></color>.\n\n" +
+            ? $"Whenever the {GetName()} would get healed from her attacks, she fills up her {GoldenSapLabel} by <color=#FFD700><b>[({(RData?.sapConversion ?? 1f) * 100f:F0}%) + ({convpl * 100f:F0}%/Lvl.)]</b></color> of the healing, and grants herself {BurgeonLabel}, regenerating <color=green><b>[({RData?.burgeonHealPerSecond ?? 12f:F0}) + ({burgpl:F0}/Lvl.)]</b></color> health per second for <color=green><b>{BurgeonDuration:F0}</b></color> seconds and granting <color=#00CED1><b>[({RData?.burgeonBaseDefense ?? 16f:F0}) + ({defensepl:F0}/Lvl.)] Defense</b></color>, multiplied by <color=#FFB6C1><b>(100% + 1% per Magic Power)</b></color>.\n\n" +
               $"If the {GetName()} heals a plant while she is blessed by {BurgeonLabel}, she applies the buff at equal strength onto that plant."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase {GoldenSapLabel} capacity by <color=#FFD700><b>{cappl:F0}</b></color> per level. [<color=#FFD700><b>+{cappl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"Increase <color=green><b>Attack</b></color> to {GoldenSapLabel} conversion ratio by <color=#FFD700><b>{convpl * 100f:F0}%</b></color> per level. [<color=#FFD700><b>+{convpl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
                $"Increase {BurgeonLabel} healing by <color=green><b>{burgpl:F0}</b></color> per second per level. [<color=green><b>+{burgpl * effectivePath2Level:F0}</b></color>]\n\n" +
-               $"Increase {BurgeonLabel} armor by <color=#00CED1><b>{defensepl:F0}</b></color> per level. [<color=#00CED1><b>+{defensepl * effectivePath2Level:F0}</b></color>]\n\n" +
+               $"Increase {BurgeonLabel} Defense by <color=#00CED1><b>{defensepl:F0}</b></color> per level. [<color=#00CED1><b>+{defensepl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"{Level5Section(path2Level, $"{BurgeonLabel} applied onto plants including herself also fills up {GoldenSapLabel} at the same rate (<color=#FFD700><b>{SapConversion * 100f:F0}%</b></color>).")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);

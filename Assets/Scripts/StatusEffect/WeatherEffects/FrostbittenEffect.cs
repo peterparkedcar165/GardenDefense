@@ -50,6 +50,6 @@ public class FrostbittenEffect : ClimateEffect
         $"<color=#00FFFF><b>{degreesPast:F1}°</b></color> past comfort. {ComfortText()}" +
         $"Reduce <color=green><b>Attack Speed</b></color> by <color=red><b>{(1f - speedScale) * 100f:F1}%</b></color> and take " +
         $"<color=red><b>{DamageShare * 100f:F1}%</b></color> of <color=#FF6B81><b>Max Health</b></color> as <color=#00FFFF><b>Ice</b></color> " +
-        $"True Damage every second. <color=#888888>{AttackSpeedPerDegree * 100f:F1}% Attack Speed per degree, at most {AttackSpeedPerDegree * FullAt * 100f:F0}%; " +
+        $"{PlantData.TrueDamageLabel} every second. <color=#888888>{AttackSpeedPerDegree * 100f:F1}% Attack Speed per degree, at most {AttackSpeedPerDegree * FullAt * 100f:F0}%; " +
         $"damage {DamageAtEdge * 100f:F0}% just past comfort to {DamageAtFull * 100f:F0}% at {FullAt:F0}° past.</color>";
 }

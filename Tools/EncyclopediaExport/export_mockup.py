@@ -23,16 +23,17 @@ PROJECT = os.path.normpath(os.path.join(HERE, '..', '..'))
 ASSETS = os.path.join(PROJECT, 'Assets')
 OUT_DIR = os.path.join(ASSETS, 'Resources', 'Encyclopedia')
 
-# the mockup's stat colours (its STATC), longest names first when matching
+# the mockup's stat colours (its STATC), longest names first when matching. Defense and the elements since 2026-12-26,
+# as EncyclopediaFill.StatHex has them: the mockup itself still says Armor, Magic Armor and Magic Damage
 STATC = {'Attack Damage': '#00FF00', 'Attack Speed': '#00FF00', 'Attack Range': '#00FF00', 'Elemental Affinity': '#00FF00',
          'Grass Damage': '#00FF00', 'Piercing': '#00FF00', 'Movement Speed': '#00FF00',
          'Fire Damage': '#FF8000', 'Heat Resistance': '#FF8000', 'Illumination Range': '#FF8000', 'Ice Damage': '#00FFFF',
          'Cold Resistance': '#00FFFF', 'Water Damage': '#4FC3F7', 'Poison Damage': '#A020F0', 'Wind Damage': '#B2EBF2',
-         'Magic Damage': '#FFB6C1', 'Magic Resistance': '#FFB6C1', 'Magic Power': '#FFB6C1', 'Magic Penetration': '#FFB6C1',
-         'Physical Damage': '#A0522D', 'Physical Resistance': '#A0522D', 'Armor Penetration': '#A0522D', 'Armor Shred': '#A0522D',
+         'Physical Damage': '#FFFFFF', 'Physical Resistance': '#FFFFFF', 'Magic Power': '#FFB6C1',
+         'Defense Penetration': '#00CED1', 'Defense Shred': '#00CED1', 'Damage Resistance': '#00CED1',
          'Critical Chance': '#FFD700', 'Critical Damage': '#FFD700', 'Coordinated Damage': '#6495ED', 'Healing Bonus': '#FF6B81',
          'Healing Received': '#FF6B81', 'Max Health': '#FF6B81', 'Health': '#FF0000',
-         'Magic Armor': '#FF69B4', 'Armor': '#00CED1', 'Sun Yield': '#FFD700', 'Grass Resistance': '#00FF00',
+         'Defense': '#00CED1', 'Sun Yield': '#FFD700', 'Grass Resistance': '#00FF00',
          'Fire Resistance': '#FF8000', 'Water Resistance': '#4FC3F7', 'Ice Resistance': '#00FFFF',
          'Wind Resistance': '#B2EBF2', 'Poison Resistance': '#A020F0'}
 # the mockup's patterns use javascript's ascii \b and \w

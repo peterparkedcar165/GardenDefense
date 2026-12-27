@@ -224,7 +224,7 @@ public class PoisonShroom : Shooter
     private const float OwnAfterimageGrowth = 1.2f, OwnAfterimageLength = 0.8f;
 
     // Tommy, 2026-12-25: "when the poison shroom attacks, please give it a slight pink highlight. (affected by light)": it comes
-    // and goes with his afterimage (LitHighlight). the pink of the Magic and On-Hit texts (Claude's pick)
+    // and goes with his afterimage (LitHighlight). the pink of the On-Hit texts (Claude's pick)
     private static readonly Color AttackPink = new Color32(0xFF, 0x80, 0xC0, 0xFF);
 
     // Tommy, 2026-12-25: "the attack will have a 0.4 delay before it can hit the target". his sound (data.attackSound,

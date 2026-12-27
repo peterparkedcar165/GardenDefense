@@ -1567,7 +1567,7 @@ public class LoadoutSelectionUI : MonoBehaviour
     // the plant tooltip is the screen's height; its sections sit at the top. when they're too long for
     // it, every text under the line gets the same smaller share of its own font size, the biggest that
     // fits (Tommy, 2026-11-24, as the level's tooltip does: PlantUpgradeUI.LayoutTooltip); the portrait,
-    // name and damage type above the line never shrink (Tommy, 2026-11-26)
+    // name and chips above the line never shrink (Tommy, 2026-11-26)
     private TMP_Text[] tooltipTexts;
     private float[] tooltipBaseSizes;
     private const float TooltipMinScale = 0.35f;
@@ -1578,7 +1578,7 @@ public class LoadoutSelectionUI : MonoBehaviour
         RectTransform tip = (RectTransform)tooltipPanel.transform;
         if (tooltipTexts == null)
         {
-            // everything above the line (the portrait's row: the name and the damage type) keeps its size
+            // everything above the line (the portrait's row: the name and the chips) keeps its size
             // (Tommy, 2026-11-26); only the texts under it shrink to fit
             Transform fixedRow = tooltipIconRow != null ? tooltipIconRow : tooltipIcon != null ? tooltipIcon.transform.parent : null;
             var scaled = new List<TMP_Text>();

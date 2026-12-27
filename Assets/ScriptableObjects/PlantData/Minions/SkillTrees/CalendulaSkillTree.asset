@@ -60,7 +60,7 @@ MonoBehaviour:
   - nodes:
     - id: node5a_guidinglight
       nodeName: Guiding Light
-      description: Insects within <b><color=orange>Calendula</color></b>'s illumination have their <color=#00CED1><b>Armor</b></color> and <color=#FF69B4><b>Magic Armor</b></color> reduced by <color=green><b>20</b></color>.
+      description: Insects within <b><color=orange>Calendula</color></b>'s illumination have their <color=#00CED1><b>Defense</b></color> reduced by <color=green><b>20</b></color>.
       maxRank: 1
       costPerRank: 2
       effects: []

@@ -25,7 +25,7 @@ public class BotanicalAlchemyMulchData : MulchData
         return $"Each time the plant applies an {Kw("Elemental Reaction", ReactionColor)}, and each time one it applied takes effect, " +
             $"it produces {Green(sunPerEvent.GetInt(r).ToString())} {SunLabel}. Primers alone never do.\n\n" +
             $"{Kw("Burn", FireColor)}, {Kw("Poisoned", PoisonColor)} and {Kw("Frostbite", IceColor)} pay on every tick, " +
-            $"{Kw("Corrosion", CorrosionColor)} on every armor drop, {Kw("Brittle", IceColor)} on every bonus hit, " +
+            $"{Kw("Corrosion", CorrosionColor)} on every Defense drop, {Kw("Brittle", IceColor)} on every bonus hit, " +
             $"{Kw("Fracture", IceColor)} on every critical hit taken, {Kw("Sludge", PoisonColor)} when it is used up, " +
             $"{Kw("Germinate", GrassColor)} and {Kw("Windshear", WindColor)} on every insect they hit; " +
             $"{Kw("Freeze", IceColor)} and {Kw("Steam", SteamColor)} only when applied.\n\n" +

@@ -2,7 +2,7 @@ using UnityEngine;
 
 // the Ghost Fungus skill's hypnosis. it is a permanent HypnotizedEffect (turns the insect friendly
 // forever) plus: bonus health and attack damage, reduced movement speed, and its melee attacks
-// become ice physical credited to the plant
+// deal ice damage credited to the plant
 public class FungalHypnosisEffect : HypnotizedEffect
 {
     private readonly Plant plant;

@@ -206,10 +206,10 @@ public class Hellebore : Shooter
 
     public override string GetPassiveDescription() =>
         $"Each attack hit reduces skill cooldown by <color=green><b>{CDRPerHit:F1}s</b></color>. " +
-        $"{DisplayName} gains <color=#00CED1><b>{GrownDefense:F0}</b></color> Base Armor " +
+        $"{DisplayName} gains <color=#00CED1><b>{GrownDefense:F0}</b></color> Base Defense " +
         $"[<color=#FFB6C1><b>+{(HData?.selfDefenseMP ?? 0.14f) * 100f:F0}% Magic Power</b></color>]. " +
         $"Plants within attack range (excluding herself) gain <color=#9B30D0><b>Hellebore's Protection</b></color>: " +
-        $"increasing their Armor by <color=green><b>{AuraShare * 100f:F0}%</b></color> of {DisplayName}'s Armor " +
+        $"increasing their Defense by <color=green><b>{AuraShare * 100f:F0}%</b></color> of {DisplayName}'s Defense " +
         $"(<color=#00CED1><b>{(int)AuraDefense}</b></color>).";
 
     public override string GetSkillDesription() =>
@@ -217,7 +217,7 @@ public class Hellebore : Shooter
         $"a shield of <color=green><b>{SkillShieldBase:F0}</b></color> [<color=#FFB6C1><b>+{SkillShieldMP:F0}</b></color>] health for <color=green><b>{SkillDur:F0}s</b></color>. " +
         $"While shielded, attackers receive <color=purple><b>{ReflectBase:F0}</b></color> " +
         $"[<color=#FFB6C1><b>+{magicPower * ReflectMP:F0}</b></color>] " +
-        $"<color=#FFB6C1>Magic</color> damage per hit. " +
+        $"{PlantData.DamageLabel(ElementalType.Poison)} per hit. " +
         $"Negative effects are reflected back to the attacker. The protection fades when the shield breaks.";
 
     public override string GetPath1Name() => "Thorns";
@@ -236,7 +236,7 @@ public class Hellebore : Shooter
                $"Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]\n\n" +
                $"Increase <color=#FFB6C1><b>Base Magic Power</b></color> by <color=green><b>{mppl:F0}</b></color> per level. [<color=#FFB6C1><b>+{mppl * effectivePath1Level:F0}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rgpl:F1}</b></color> per level. [<color=green><b>+{rgpl * effectivePath1Level:F1}</b></color>]\n\n" +
-               $"{Level5Section(path1Level, $"Attacks deal additional damage equal to <color=green><b>28%</b></color> of Hellebore's <color=#00CED1><b>Armor</b></color>.")}\n\n" +
+               $"{Level5Section(path1Level, $"Attacks deal additional damage equal to <color=green><b>28%</b></color> of Hellebore's <color=#00CED1><b>Defense</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }
@@ -249,13 +249,13 @@ public class Hellebore : Shooter
         float defenseMP  = HData?.selfDefenseMP            ?? 0.14f;
         string desc = details
             ? $"Each attack hit reduces skill cooldown by <color=green><b>[({HData?.passiveCDRPerHit ?? 0.5f:F1}) + ({cdrpl:F1}/Lvl.)]</b></color> seconds. " +
-              $"{DisplayName} gains <color=#00CED1><b>[({HData?.selfDefenseBase ?? 14}) + ({defensepl}/Lvl.)]</b></color> Base Armor [<color=#FFB6C1><b>+{defenseMP * 100f:F0}% Magic Power</b></color>]. " +
+              $"{DisplayName} gains <color=#00CED1><b>[({HData?.selfDefenseBase ?? 14}) + ({defensepl}/Lvl.)]</b></color> Base Defense [<color=#FFB6C1><b>+{defenseMP * 100f:F0}% Magic Power</b></color>]. " +
               $"Plants within attack range (excluding herself) gain <color=#9B30D0><b>Hellebore's Protection</b></color>: " +
-              $"increasing their Armor by <color=green><b>[({HData?.auraShareBase ?? 0.5f:F0}%) + ({auraShpl * 100f:F0}%/Lvl.)]</b></color> of {DisplayName}'s Armor."
+              $"increasing their Defense by <color=green><b>[({HData?.auraShareBase ?? 0.5f:F0}%) + ({auraShpl * 100f:F0}%/Lvl.)]</b></color> of {DisplayName}'s Defense."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase Cooldown Reduction per hit by <color=green><b>{cdrpl:F1}</b></color> seconds per level. [<color=green><b>+{cdrpl * effectivePath2Level:F1}</b></color>]\n\n" +
-               $"Increase <color=#00CED1><b>Base Armor</b></color> by <color=green><b>{defensepl}</b></color> per level. [<color=#00CED1><b>+{defensepl * effectivePath2Level}</b></color>]\n\n" +
+               $"Increase <color=#00CED1><b>Base Defense</b></color> by <color=green><b>{defensepl}</b></color> per level. [<color=#00CED1><b>+{defensepl * effectivePath2Level}</b></color>]\n\n" +
                $"Increase aura share by <color=green><b>{auraShpl * 100f:F0}%</b></color> per level. [<color=green><b>+{auraShpl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
                $"{Level5Section(path2Level, $"Plants within aura range gain <color=green><b>50%</b></color> more <color=#00CED1><b>Defense</b></color> from it.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
@@ -275,7 +275,7 @@ public class Hellebore : Shooter
               $"for <color=green><b>[({HData?.shieldDuration ?? 12f:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds. " +
               $"While shielded, attackers receive <color=purple><b>[({HData?.reflectPoisonBase ?? 15f:F0}) + ({reflpl:F0}/Lvl.)]</b></color> " +
               $"[<color=#FFB6C1><b>+{reflMP * 100f:F0}% Magic Power</b></color>] " +
-              $"<color=#FFB6C1>Magic</color> damage per hit. " +
+              $"{PlantData.DamageLabel(ElementalType.Poison)} per hit. " +
               $"Negative effects are reflected back to the attacker. The protection fades when the shield breaks."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +

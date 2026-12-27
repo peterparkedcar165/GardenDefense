@@ -18,7 +18,7 @@ public class SeasonedOakMulchData : MulchData
     public override string GetDescription(MulchItem item)
     {
         MulchTier r = item.rarity;
-        string defense = Kw("Armor", DefenseColor);
+        string defense = Kw("Defense", DefenseColor);
         float start = startDefense.Get(r);
         string opening = start < 0f ? $"Reduce {defense} by {Red((-start).ToString("0.#"))}, but gain"
             : start > 0f ? $"Increase {defense} by {Green(start.ToString("0.#"))}, and gain"

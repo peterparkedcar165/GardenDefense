@@ -24,7 +24,7 @@ public enum MulchSymbol
 public abstract class MulchData : ScriptableObject
 {
     [Tooltip("rich text, e.g. '<b><color=green>Thorns</color></b>': every mulch name is bold and " +
-        "coloured to its elementalType (PlantData.ElementalColor), even when that's just Neutral")]
+        "coloured to its elementalType (PlantData.ElementalColor), even when that's just Physical")]
     public string mulchName;
     [TextArea] public string description;
     [Tooltip("which kind of mulch it is, drawn as the symbol on its icon's label (the sprites are on MulchRegistry). " +
@@ -115,7 +115,6 @@ public abstract class MulchData : ScriptableObject
     protected const string CritColor = "#FFD700";
     protected const string CounterColor = "#CD7F32";
     protected const string LifestealColor = "#FF6B81";
-    protected const string PhysicalColor = "#A0522D";
     protected const string IceColor = "#00FFFF";
     protected const string PoisonColor = "purple";
     // the element colours (PlantData.ElementalColor) and the reaction names' own colours from their
@@ -131,7 +130,6 @@ public abstract class MulchData : ScriptableObject
     // no colour existed for these yet (proposal)
     protected const string MeleeColor = "#E9967A";
     protected const string OnHitColor = "#FF80C0";
-    protected const string TrueColor = "#D3D3D3";
 
     // a rarity's name in its colour
     public static string RarityLabel(MulchTier rarity) =>

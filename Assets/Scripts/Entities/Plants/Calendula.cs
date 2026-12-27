@@ -5,8 +5,8 @@ using System.Collections.Generic;
 // the Calendula, her kit reworked by Tommy (2026-12-01, GD - Calendula Rework Prompt). attack: she gathers flame in her hand
 // and blows it forward, every insect in a cone aimed at her target (75 degrees, +5 a path 1 level, as long as her attack
 // range) taking full damage. passive: her light reaches her attack range (+5% a path 2 level) and a golden wisp circles her,
-// giving her Magic Armor and shooting a bolt back at any insect that hits her with direct Magic damage. skill (Floral
-// Glow): she sends a second wisp to guard a plant, which gets her light, her wisp's Magic Armor, her backfire, the fire on
+// giving her Defense and shooting a bolt back at any ranged insect that hits her. skill (Floral
+// Glow): she sends a second wisp to guard a plant, which gets her light, her wisp's Defense, her backfire, the fire on
 // its attacks and Attack Speed. her burst and her targeting see walls: a Shooter (PlantData.attackStyle). max levels (Tommy,
 // 2026-12-02): Petals, every golden wisp also attacks; Illuminate, a second wisp of her own; Floral Glow, a second wisp sent
 public class Calendula : Aura
@@ -250,7 +250,7 @@ public class Calendula : Aura
 
         bool borrowedLight = SkillTreeManager.HasUnlock(this, BorrowedLightUnlock);
 
-        // Guiding Light: periodically shreds Armor/Magic Armor on every insect currently
+        // Guiding Light: periodically shreds Defense on every insect currently
         // illuminated, refreshed often enough that it never lapses while they stay in range.
         // Borrowed Light extends the same shred to insects illuminated by a Floral Glow target
         if (SkillTreeManager.HasUnlock(this, GuidingLightUnlock))
@@ -952,8 +952,8 @@ public class Calendula : Aura
     // ---------- Petals' max level: the wisps attack ----------
 
     // every golden wisp also unleashes normal attacks (Tommy, 2026-12-02): her own ones and the one she sent, each as often
-    // as she attacks (wispAttackSpeedShare of her Attack Speed), a bolt of wispAttackDamageShare of her Attack Damage, Fire
-    // Magic, an attack and coordinated damage. her own wisps shoot at her target; the sent one at the insect nearest the
+    // as she attacks (wispAttackSpeedShare of her Attack Speed), a bolt of wispAttackDamageShare of her Attack Damage, Fire,
+    // an attack and coordinated damage. her own wisps shoot at her target; the sent one at the insect nearest the
     // plant it guards, within her attack range of that plant (Claude's pick, proposal)
     private void UpdateWispAttacks()
     {

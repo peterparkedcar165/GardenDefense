@@ -28,5 +28,5 @@ public class WaterweightEffect : StatusEffect
     public override void OnTick(float deltaTime) { }
 
     public override string GetName() => "<color=#4FC3F7>Waterweight</color>";
-    public override string GetDescription() => $"<color=#00CED1><b>Armor</b></color> reduced by <color=red><b>{defenseShred:F0}</b></color>. <color=#A0522D><b>Fall Damage Resistance</b></color> reduced by <color=red><b>{fallDamageResistanceShred * 100f:F0}%</b></color>.";
+    public override string GetDescription() => $"<color=#00CED1><b>Defense</b></color> reduced by <color=red><b>{defenseShred:F0}</b></color>. <color=#A0522D><b>Fall Damage Resistance</b></color> reduced by <color=red><b>{fallDamageResistanceShred * 100f:F0}%</b></color>.";
 }

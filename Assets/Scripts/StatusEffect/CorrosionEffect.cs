@@ -10,7 +10,7 @@ using UnityEngine;
 // total is carried across via OnReapply so the existing defense reduction is preserved rather than
 // reset - the old instance's OnExpire reverts its own share, then the new instance's OnApply
 // immediately re-applies the inherited total before continuing to tick from there. tracked as a
-// double (not the armorAdder float directly) so many small fractional ticks over a long duration
+// double (not the defenseAdder float directly) so many small fractional ticks over a long duration
 // don't drift/round away, and the exact accumulated amount can always be restored precisely.
 //
 // the Wood Ant's spray puts it on plants too (Tommy, 2026-11-30, GD - Wood Ant Prompt): with an initial cut, a share of the
@@ -31,7 +31,7 @@ public class CorrosionEffect : StatusEffect
 
     public override bool IsReaction => reaction;
 
-    // initialArmorShare: the share of the target's defense cut at once (0.25 = 25%). ratePerSecond 0 or less: the reaction's
+    // initialDefenseShare: the share of the target's defense cut at once (0.25 = 25%). ratePerSecond 0 or less: the reaction's
     // rate. reaction false: the Wood Ant's spray
     public CorrosionEffect(Entity target, float duration, int level, Entity source, float initialDefenseShare = 0f,
         float ratePerSecond = 0f, bool reaction = true) : base(target, duration, level, source)
@@ -50,8 +50,8 @@ public class CorrosionEffect : StatusEffect
     public override string GetName() => "<color=purple>Corrosion</color>";
     // with the defense it has taken so far (Tommy: plants show the current reduction)
     public override string GetDescription() =>
-        $"Reduces Armor by <color=green><b>{RatePerSecond:0.#}</b></color> every second." +
-        (totalDefenseReduction > 0d ? $" Armor reduced by <color=red><b>{totalDefenseReduction:0.#}</b></color> so far." : "");
+        $"Reduces Defense by <color=green><b>{RatePerSecond:0.#}</b></color> every second." +
+        (totalDefenseReduction > 0d ? $" Defense reduced by <color=red><b>{totalDefenseReduction:0.#}</b></color> so far." : "");
 
     public override void OnReapply(StatusEffect previous)
     {

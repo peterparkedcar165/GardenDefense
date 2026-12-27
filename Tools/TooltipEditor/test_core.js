@@ -38,7 +38,7 @@ const t = data.plants.find(p => p.id === 'AcornKnight').sections[0].upgrades[0];
 const items = parseTemplate(t);
 for (let k = 0; k < 8; k++) items[k] = { ...items[k], st: { ...items[k].st, c: 'orange', b: true } };
 console.log('edited ->', serialize(items));
-console.log('humanize samples:', ['adpl * effectivePath1Level:F0', '(AcornData?.baseBashDamagePercent ?? 0.5f) * 100f:F0', 'armor * BashDamagePercent:F0'].map(humanize));
+console.log('humanize samples:', ['adpl * effectivePath1Level:F0', '(AcornData?.baseBashDamagePercent ?? 0.5f) * 100f:F0', 'defense * BashDamagePercent:F0'].map(humanize));
 // escaping round trip of awkward characters
 const odd = 'He said \\"hi\\" {{braces}} 50% <size=85%>small</size>\\n<sprite=3>';
 console.log('odd:', serialize(parseTemplate(odd)) === odd ? 'exact' : serialize(parseTemplate(odd)));

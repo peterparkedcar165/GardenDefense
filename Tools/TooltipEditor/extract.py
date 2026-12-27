@@ -275,15 +275,13 @@ class TextRenderer:
                 out.append(t if t is not None else '{' + op + '}')
         return ''.join(out)
 
-# ---------------------------------------------------------------- plant data (element, damage type)
-ELEMENTS = ['Fire', 'Water', 'Grass', 'Wind', 'Poison', 'Ice', 'Neutral']
-DAMAGE = ['Physical', 'Magic', 'True', 'Environmental']
+# ---------------------------------------------------------------- plant data (element)
 def enum_names(enum):
     s = open(os.path.join(PROJ, r"Assets\Scripts\Entities\Entity.cs"), encoding='utf-8-sig').read()
     body = re.search(r'enum\s+' + enum + r'\s*\{([^}]*)\}', s).group(1)
     body = re.sub(r'//[^\n]*', '', body)
     return [x.split('=')[0].strip() for x in body.split(',') if x.strip()]
-ELEMENTS = enum_names('ElementalType'); DAMAGE = enum_names('DamageType')
+ELEMENTS = enum_names('ElementalType')
 
 guid_to_prefab = {}
 for meta in glob.glob(os.path.join(PROJ, r"Assets\Prefabs\Plants\*.prefab.meta")):
@@ -299,7 +297,7 @@ for a in glob.glob(os.path.join(DATA, '*.asset')):
         return m.group(1).strip() if m else default
     data_by_prefab[guid_to_prefab[pm.group(1)]] = {
         'displayName': f('displayName', ''), 'element': ELEMENTS[int(f('elementalType', '0'))],
-        'damageType': DAMAGE[int(f('damageType', '0'))], 'role': ['Tank', 'DPS', 'Support'][int(f('role', '0'))] if f('role') else '',
+        'role': ['Tank', 'DPS', 'Support'][int(f('role', '0'))] if f('role') else '',
         'asset': os.path.basename(a)}
 
 DEPRECATED = {'Cattail', 'MorningGlory', 'GhostFungus', 'Aeonium'}
@@ -406,20 +404,19 @@ for path in sorted(glob.glob(os.path.join(PLANTS, '*.cs'))):
                 m = re.search(r'^  ' + k + r': (.*)$', t, re.M)
                 return m.group(1).strip() if m else default
             info = {'displayName': f('displayName', ''), 'element': ELEMENTS[int(f('elementalType', '0'))],
-                    'damageType': DAMAGE[int(f('damageType', '0'))], 'role': ['Tank', 'DPS', 'Support'][int(f('role', '0'))] if f('role') else ''}
+                    'role': ['Tank', 'DPS', 'Support'][int(f('role', '0'))] if f('role') else ''}
     plants.append({'id': cls, 'name': info.get('displayName') or cls, 'file': os.path.relpath(path, PROJ).replace('\\', '/'),
-                   'element': info.get('element', ''), 'damageType': info.get('damageType', ''), 'role': info.get('role', ''),
+                   'element': info.get('element', ''), 'role': info.get('role', ''),
                    'deprecated': cls in DEPRECATED, 'nameTemplate': getters.get('GetName', cls),
                    'overview': getters.get('GetDescription'), 'blockGetters': sorted(block_getters), 'sections': sections})
 
 # ---------------------------------------------------------------- palette: every color the game's text uses
-# fixed groups first (elements and damage types, from PlantData.ElementalColor/DamageTypeLabel),
+# fixed group first (the elements, from PlantData.ElementalColor; white is Physical's and True Damage's),
 # then every other <color=...> in the plant tooltips, then the rest of the scripts. each color is
-# named after the text it most often colors, so "#00CED1" shows as "Armor"
+# named after the text it most often colors, so "#00CED1" shows as "Defense"
 from collections import Counter, defaultdict
 FIXED = [
-    ('Elements', [('orange', 'Fire'), ('#4FC3F7', 'Water'), ('green', 'Grass'), ('#B2EBF2', 'Wind'), ('purple', 'Poison'), ('#00FFFF', 'Ice')]),
-    ('Damage types', [('#A0522D', 'Physical'), ('#FFB6C1', 'Magic'), ('white', 'True')]),
+    ('Elements', [('orange', 'Fire'), ('#4FC3F7', 'Water'), ('green', 'Grass'), ('#B2EBF2', 'Wind'), ('purple', 'Poison'), ('#00FFFF', 'Ice'), ('white', 'Physical')]),
 ]
 def color_uses(text, counts, casing, context):
     for m in re.finditer(r'<color=([^>{]+)>(.*?)</color>', text, re.S):
@@ -462,7 +459,15 @@ for group, counts in (('Used in plant tooltips', tip_counts), ('Used elsewhere i
         taken.add(key)
         palette.append({'group': group, 'value': casing[key].most_common(1)[0][0], 'name': best_name(key), 'uses': n})
 
-json.dump({'plants': plants, 'palette': palette}, open(os.path.join(HERE, 'descriptions.json'), 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
+# "props" are by hand: the words the page shows for a {hole} it can't read by itself. kept as long as the plant's texts use it
+before = os.path.join(HERE, 'descriptions.json')
+by_hand = {p['id']: p['props'] for p in json.load(open(before, encoding='utf-8'))['plants'] if 'props' in p} if os.path.exists(before) else {}
+for p in plants:
+    used = json.dumps(p, ensure_ascii=False)
+    props = {k: v for k, v in by_hand.get(p['id'], {}).items() if '{' + k in used}
+    if props: p['props'] = props
+    if len(props) < len(by_hand.get(p['id'], {})): print('no longer used, dropped:', p['id'], sorted(set(by_hand[p['id']]) - set(props)))
+json.dump({'plants': plants, 'palette': palette}, open(before, 'w', encoding='utf-8', newline='\n'), indent=1, ensure_ascii=False)
 print('palette:', len(palette), 'colors')
 print(len(plants), 'plants;', sum(len(s['upgrades']) for p in plants for s in p['sections']), 'upgrade lines')
 missing = [(p['id'], s['key']) for p in plants for s in p['sections'] if not s['overview']]
@@ -470,3 +475,34 @@ print('sections without overview:', missing)
 print('extras:', [(p['id'], s['key'], s['extra']) for p in plants for s in p['sections'] if s['extra']])
 print('no data asset:', [p['id'] for p in plants if not p['element']])
 print('problems:', problems)
+
+# ---------------------------------------------------------------- growth.json: every plant's SkillTree asset, its nodes' names and texts
+def yaml_field(block, key, default=''):
+    m = re.search(r'\n\s+' + key + r': (.*(?:\n          .*)*)', block)
+    if not m: return default
+    v = re.sub(r'\n\s+', ' ', m.group(1)).strip()
+    if len(v) > 1 and v[0] == v[-1] == "'": return v[1:-1].replace("''", "'")
+    if len(v) > 1 and v[0] == v[-1] == '"': return json.loads(v)
+    return v
+tree_of = {re.search(r'guid: (\w+)', open(m, encoding='utf-8').read()).group(1): m[:-len('.meta')]
+           for m in glob.glob(os.path.join(DATA, '**', '*SkillTree.asset.meta'), recursive=True)}
+growth = {}
+for p in plants:
+    # the data asset in this folder, or the one named after the class where the plants have a folder of their own
+    assets = [data_by_prefab.get(p['id'], {}).get('asset', '')] + [p['id'] + 'Data.asset']
+    paths = [a for n in assets if n for a in glob.glob(os.path.join(DATA, '**', n), recursive=True)]
+    guid = next((m.group(1) for a in paths for m in [re.search(r'\n  skillTree: \{fileID: \d+, guid: (\w+)', open(a, encoding='utf-8', errors='replace').read())] if m), None)
+    if guid not in tree_of: continue
+    raw, steps = open(tree_of[guid], encoding='utf-8').read().replace('\r\n', '\n'), []
+    for step in re.split(r'\n  - ', raw[raw.index('\n  steps:'):])[1:]:
+        nodes = []
+        for node in re.split(r'\n    - id: ', step)[1:]:
+            node_id, rest = node.split('\n', 1)
+            rest = '\n' + rest
+            nodes.append({'id': node_id.strip(), 'name': yaml_field(rest, 'nodeName'), 'description': yaml_field(rest, 'description'),
+                          'maxRank': int(yaml_field(rest, 'maxRank', '1')), 'cost': int(yaml_field(rest, 'costPerRank', '1')),
+                          'bonusIn': int(yaml_field(rest, 'bonusIn', '0')), 'modifiesSkill': yaml_field(rest, 'modifiesSkill', '0') == '1'})
+        steps.append({'ranksToUnlockNext': int(re.search(r'ranksToUnlockNext: (\d+)', step).group(1)), 'nodes': nodes})
+    growth[p['id']] = {'asset': os.path.relpath(tree_of[guid], PROJ).replace('\\', '/'), 'steps': steps}
+json.dump({'plants': growth}, open(os.path.join(HERE, 'growth.json'), 'w', encoding='utf-8', newline='\n'), ensure_ascii=False)
+print('growth trees:', len(growth), 'nodes:', sum(len(s['nodes']) for g in growth.values() for s in g['steps']))

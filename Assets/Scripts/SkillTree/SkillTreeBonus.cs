@@ -156,8 +156,8 @@ public static class SkillTreeBonus
             case StatType.IlluminationRangeAdder: return Num(v) + " Illumination Range";
             case StatType.SnowMarkPercentFlat: return Pct(v) + " Snow Mark Max Health Damage";
             case StatType.NeurotoxinTickIntervalFlat: return Num(-v, "s") + " Neurotoxin Tick Interval";
-            case StatType.Defense: return Num(v) + " Armor";
-            case StatType.DefenseTotalMultiplier: return Pct(v) + " Total Armor";
+            case StatType.Defense: return Num(v) + " Defense";
+            case StatType.DefenseTotalMultiplier: return Pct(v) + " Total Defense";
             case StatType.MaxHealth: return Pct(v) + " Max Health";
             case StatType.SkillCooldownFlat: return Num(-v, "s") + " Skill Cooldown";
             case StatType.SkillDurationAdder: return Num(v, "s") + " Skill Duration";

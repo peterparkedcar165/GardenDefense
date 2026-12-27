@@ -9,7 +9,7 @@ public class AquaticSniperEffect : ChannelingEffect
         _attackSpeedBonus = attackSpeedBonus;
         _critChanceBonus  = critChanceBonus;
         effectType        = Type.positive;
-        elementalType     = ElementalType.Water;   // override ChannelingEffect's neutral
+        elementalType     = ElementalType.Water;   // override ChannelingEffect's physical
     }
 
     public override void OnApply()

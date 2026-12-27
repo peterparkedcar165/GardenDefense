@@ -22,7 +22,7 @@ public class AblazeEffect : StatusEffect
 
     public override string GetName() => "<color=orange><b>Ablaze</b></color>";
     public override string GetDescription() =>
-        $"This plant's next attack deals an additional <color=orange><b>{flatBonusDamage:F0}</b></color> + <color=orange><b>{maxHealthPercent * 100f:F0}%</b></color> of the target's Max Health as <color=orange>Fire</color> <color=#FFB6C1>Magic</color> damage.";
+        $"This plant's next attack deals an additional <color=orange><b>{flatBonusDamage:F0}</b></color> + <color=orange><b>{maxHealthPercent * 100f:F0}%</b></color> of the target's Max Health as {PlantData.DamageLabel(ElementalType.Fire)}.";
 
     public override void OnApply()
     {

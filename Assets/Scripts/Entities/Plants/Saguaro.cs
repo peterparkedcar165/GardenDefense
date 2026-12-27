@@ -3,7 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 
 // the saguaro, a big honcho with a club. his kit is Tommy's (2026-12-03, his saguaro rework prompt): the club swing,
-// a passive that takes his neighbours' physical damage and hits back, and home run. numbers Tommy didn't set are
+// a passive that takes the melee hits on his neighbours and hits back, and home run. numbers Tommy didn't set are
 // Claude's (proposal), all in SaguaroData
 public class Saguaro : Aura
 {
@@ -133,7 +133,7 @@ public class Saguaro : Aura
 
     // club swing (Tommy): like the acorn knight, he hits every insect in his attack range on his target's side (straight
     // above or below him counts as either side), each for attack damage plus a share of his defense, stunning it. at max
-    // attack level each hit also deals a share of his defense as physical damage, and a share of all he dealt becomes
+    // attack level each hit also deals a share of his defense as poison damage, and a share of all he dealt becomes
     // saguaro defense on himself
     private void ClubSwing(Insect target)
     {
@@ -526,7 +526,7 @@ public class Saguaro : Aura
         $"Every <color=green><b>{TauntInterval:0.##}s</b></color>, while above <color=green><b>{TauntMinHealth * 100f:F0}%</b></color> health, he <color=green><b>Taunts</b></color> insects within his attack range for <color=green><b>{TauntDuration:0.##}s</b></color>.\n\n" +
         $"Damage from insects' melee attacks on plants next to him is given to him: the plant's <color=#00CED1><b>Defense</b></color> reduces it first, then he takes what's left as {(IsPath2Maxed ? PlantData.DamageLabel(ElementalType.Physical) : PlantData.TrueDamageLabel)}.\n\n" +
         $"An insect's hit on him cuts <color=green><b>{CooldownCutOnHit:0.##}s</b></color> off his attack cooldown and is hit back for " +
-        (details ? $"<color=purple><b>[{RetaliationDefensePercent * 100f:F0}% Armor]</b></color>" : $"<color=purple><b>{RetaliationDamage:F0}</b></color>") +
+        (details ? $"<color=purple><b>[{RetaliationDefensePercent * 100f:F0}% Defense]</b></color>" : $"<color=purple><b>{RetaliationDamage:F0}</b></color>") +
         $" {PlantData.DamageLabel(elementalType)}.\n\n" +
         PlantData.RetainAggroLine();
 
@@ -536,8 +536,8 @@ public class Saguaro : Aura
         "Flying insects are hit but not knocked away. He can't attack until the swing is done.";
 
     private string DetailedSkill() =>
-        $"Targets a direction: the half of his attack range that way. He slams the ground, dealing <color=purple><b>[{SlamAdPercent * 100f:F0}% Attack Damage + {SlamDefensePercent * 100f:F0}% Armor]</b></color> {PlantData.DamageLabel(elementalType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it for <color=green><b>{KnockUpAirTime:0.##}s</b></color>, " +
-        $"then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them while airborne for <color=purple><b>[{BatAdPercent * 100f:F0}% Attack Damage + {BatDefensePercent * 100f:F0}% Armor]</b></color> {PlantData.DamageLabel(elementalType)}, knocking them up again and <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the aimed direction, like a batted ball. " +
+        $"Targets a direction: the half of his attack range that way. He slams the ground, dealing <color=purple><b>[{SlamAdPercent * 100f:F0}% Attack Damage + {SlamDefensePercent * 100f:F0}% Defense]</b></color> {PlantData.DamageLabel(elementalType)} and <color=#4FC3F7><b>Knocking Up</b></color> the insects in it for <color=green><b>{KnockUpAirTime:0.##}s</b></color>, " +
+        $"then, <color=green><b>{SwingDelay:0.##}s</b></color> later, smashes them while airborne for <color=purple><b>[{BatAdPercent * 100f:F0}% Attack Damage + {BatDefensePercent * 100f:F0}% Defense]</b></color> {PlantData.DamageLabel(elementalType)}, knocking them up again and <color=green><b>{KnockbackTiles:0.##}</b></color> tiles away in the aimed direction, like a batted ball. " +
         "Flying insects are hit but not knocked away. He can't attack until the swing is done.";
 
     public override string GetPath1Description(bool details = false)
@@ -545,12 +545,12 @@ public class Saguaro : Aura
         float defensepl   = SagData?.path1DefensePerLevel        ?? 8f;
         float scalingpl = SagData?.path1DefenseScalingPerLevel ?? 0.05f;
         string desc = details
-            ? $"Swings his club at every insect on his target's side within his attack range, dealing <color=purple><b>[100% Attack Damage + {DefenseScalingPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageLabel(elementalType)} and <color=#FFD700><b>Stunning</b></color> them for <color=green><b>{SwingStun:0.##}s</b></color>."
+            ? $"Swings his club at every insect on his target's side within his attack range, dealing <color=purple><b>[100% Attack Damage + {DefenseScalingPercent * 100f:F0}% Defense]</b></color> {PlantData.DamageLabel(elementalType)} and <color=#FFD700><b>Stunning</b></color> them for <color=green><b>{SwingStun:0.##}s</b></color>."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
-               $"Increase <color=#00CED1><b>Base Armor</b></color> by <color=#00CED1><b>{defensepl:F0}</b></color> per level. [<color=#00CED1><b>+{defensepl * effectivePath1Level:F0}</b></color>]\n\n" +
-               $"Increase <color=#00CED1><b>Armor</b></color> scaling by <color=green><b>{scalingpl * 100f:F0}%</b></color> per level. [<color=green><b>+{scalingpl * effectivePath1Level * 100f:F0}%</b></color>]\n\n" +
-               $"{Level5Section(path1Level, $"Attacks deal an extra <color=#00CED1><b>{MaxDefenseHitPercent * 100f:F0}%</b></color> of his <color=#00CED1><b>Armor</b></color> as {PlantData.DamageLabel(ElementalType.Physical)} on hit, and <color=green><b>{MaxShieldPercent * 100f:F0}%</b></color> of the damage his attacks deal becomes a <color=#00CED1><b>Shield</b></color> on himself, up to <color=green><b>{MaxShieldCapPercent * 100f:F0}%</b></color> of his <color=green><b>Max Health</b></color>.")}\n\n" +
+               $"Increase <color=#00CED1><b>Base Defense</b></color> by <color=#00CED1><b>{defensepl:F0}</b></color> per level. [<color=#00CED1><b>+{defensepl * effectivePath1Level:F0}</b></color>]\n\n" +
+               $"Increase <color=#00CED1><b>Defense</b></color> scaling by <color=green><b>{scalingpl * 100f:F0}%</b></color> per level. [<color=green><b>+{scalingpl * effectivePath1Level * 100f:F0}%</b></color>]\n\n" +
+               $"{Level5Section(path1Level, $"Attacks deal an extra <color=purple><b>{MaxDefenseHitPercent * 100f:F0}%</b></color> of his <color=#00CED1><b>Defense</b></color> as {PlantData.DamageLabel(elementalType)} on hit, and <color=green><b>{MaxShieldPercent * 100f:F0}%</b></color> of the damage his attacks deal becomes a <color=#00CED1><b>Shield</b></color> on himself, up to <color=green><b>{MaxShieldCapPercent * 100f:F0}%</b></color> of his <color=green><b>Max Health</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }
@@ -561,8 +561,8 @@ public class Saguaro : Aura
         float retpl = SagData?.path2RetaliationPerLevel ?? 0.04f;
         return $"Passive:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{hppl * effectivePath2Level:F0}</b></color>]\n\n" +
-               $"Increase the hit back's <color=#00CED1><b>Armor</b></color> scaling by <color=green><b>{retpl * 100f:F0}%</b></color> per level. [<color=green><b>+{retpl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
-               $"{Level5Section(path2Level, $"The damage he takes for his neighbours becomes {PlantData.DamageLabel(ElementalType.Physical)}, reduced by his own <color=#00CED1><b>Armor</b></color> too.")}\n\n" +
+               $"Increase the hit back's <color=#00CED1><b>Defense</b></color> scaling by <color=green><b>{retpl * 100f:F0}%</b></color> per level. [<color=green><b>+{retpl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
+               $"{Level5Section(path2Level, $"The damage he takes for his neighbours becomes {PlantData.DamageLabel(ElementalType.Physical)}, reduced by his own <color=#00CED1><b>Defense</b></color> too.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }

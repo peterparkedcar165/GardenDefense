@@ -44,5 +44,5 @@ public class VenomEffect : StatusEffect
             TickTags);
 
     public override string GetName() => "<color=purple>Venom</color>";
-    public override string GetDescription() => $"Inflicts <color=green><b>{damagePerSecond:F0}</b></color> <color=purple>Poison</color> <color=#FFB6C1>Magic</color> damage per second.";
+    public override string GetDescription() => $"Inflicts <color=purple><b>{damagePerSecond:F0}</b></color> {PlantData.DamageLabel(ElementalType.Poison)} per second.";
 }

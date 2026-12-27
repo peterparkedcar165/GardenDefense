@@ -192,7 +192,7 @@ public class PlantInfoPanelStyle : ScriptableObject
         {
             foreach (SkillFrame f in skillFrames)
                 if (f.element == element) return f;
-            // neutral and anything without its own frame borrows the first one
+            // Physical and anything without its own frame borrows the first one
             if (skillFrames.Length > 0) return skillFrames[0];
         }
         return default;

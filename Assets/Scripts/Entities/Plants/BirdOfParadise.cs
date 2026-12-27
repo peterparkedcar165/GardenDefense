@@ -225,7 +225,7 @@ public class BirdOfParadise : Aura
         $"Attacks a single target dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageLabel(elementalType)}, gaining a stack of <color=#B2EBF2><b>Talon Focus</b></color>, increasing <color=green><b>Attack Speed</b></color> by <color=green><b>{TalonFocusASPerStack * 100f:F0}%</b></color> per stack, up to <color=green><b>{TalonFocusCap}</b></color> stacks.";
 
     public override string GetPassiveDescription() =>
-        $"Each stack of <color=#B2EBF2><b>Talon Focus</b></color> deals an additional <color=green><b>{PassiveDamagePerStack:F0}</b></color> {PlantData.DamageLabel(elementalType)} on hit.";
+        $"Each stack of <color=#B2EBF2><b>Talon Focus</b></color> deals an additional <color={PlantData.ElementalColor(elementalType)}><b>{PassiveDamagePerStack:F0}</b></color> {PlantData.DamageLabel(elementalType)} on hit.";
 
     public override string GetSkillDesription() =>
         $"Grants self <color=#B2EBF2><b>Three Talon Strike</b></color> for <color=green><b>{skillDuration:F0}s</b></color>, increasing Total Attack Speed by <color=green><b>{SkillAttackSpeedBonus * 100f:F0}%</b></color> and allowing attacks to hit <color=green><b>2</b></color> additional nearest enemies for the exact same effect.";
@@ -255,11 +255,11 @@ public class BirdOfParadise : Aura
     {
         float dmgpl = BOPData?.path2PassiveDamagePerStackPerLevel ?? 1f;
         string desc = details
-            ? $"Each stack of <color=#B2EBF2><b>Talon Focus</b></color> deals an additional <color=green><b>[({BOPData?.basePassiveDamagePerStack ?? 3f:F0}) + ({dmgpl:F0}/Lvl.)]</b></color> {PlantData.DamageLabel(elementalType)} on hit."
+            ? $"Each stack of <color=#B2EBF2><b>Talon Focus</b></color> deals an additional <color={PlantData.ElementalColor(elementalType)}><b>[({BOPData?.basePassiveDamagePerStack ?? 3f:F0}) + ({dmgpl:F0}/Lvl.)]</b></color> {PlantData.DamageLabel(elementalType)} on hit."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase bonus damage per stack by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath2Level:F0}</b></color>]\n\n" +
-               $"{Level5Section(path2Level, $"<color=#B2EBF2><b>Talon Focus</b></color> also grants <color=green><b>{DefenseShredPerStack * 100f:F0}%</b></color> Armor Shred per stack. Every <color=green><b>{ExtraProcEveryNHits}</b></color> attack hits against the same target, apply the on-hit effect an additional time.")}\n\n" +
+               $"{Level5Section(path2Level, $"<color=#B2EBF2><b>Talon Focus</b></color> also grants <color=#00CED1><b>{DefenseShredPerStack * 100f:F0}% Defense Shred</b></color> per stack. Every <color=green><b>{ExtraProcEveryNHits}</b></color> attack hits against the same target, apply the on-hit effect an additional time.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }

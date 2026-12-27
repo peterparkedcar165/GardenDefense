@@ -107,7 +107,7 @@ public class FloralGlowEffect : StatusEffect
     public override string GetDescription()
     {
         // no Coordinated Damage named here (Tommy, 2026-12-01); the hit is still tagged and scaled as one
-        string desc = $"Attacks inflict an extra <color=green><b>{CoordinatedDamage:F0}</b></color> <color=orange><b>Fire</b></color> <color=#FFB6C1><b>Magic</b></color> damage hit from the <color=orange><b>Calendula</b></color>.";
+        string desc = $"Attacks inflict an extra <color=orange><b>{CoordinatedDamage:F0}</b></color> {PlantData.DamageLabel(ElementalType.Fire)} hit from the <color=orange><b>Calendula</b></color>.";
         if (calendula != null && calendula.IgnitingGlowActive)
             desc += $"\n\nApplies a <color=orange><b>Fire</b></color> Primer.";
         if (calendula != null)

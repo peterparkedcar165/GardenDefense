@@ -38,5 +38,5 @@ public class RejuvenatingBurgeonEffect : RegenerationEffect
     public override string GetName()        => "<color=green><b>Rejuvenating Burgeon</b></color>";
     public override string GetDescription() =>
         $"Recovering <color=green><b>{Mathf.RoundToInt(healingPerSecond)}</b></color> health every <color=green><b>{TickInterval:0.##}s</b></color>." +
-        (defenseBonus > 0f ? $" Grants <color=#00CED1><b>+{defenseBonus:F0} Armor</b></color>." : "");
+        (defenseBonus > 0f ? $" Grants <color=#00CED1><b>+{defenseBonus:F0} Defense</b></color>." : "");
 }

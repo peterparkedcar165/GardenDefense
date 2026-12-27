@@ -2,7 +2,7 @@ using UnityEngine;
 using System.Collections.Generic;
 
 // Holly's skill: a beam that extends from her toward the targeted point and lingers there,
-// dealing Physical damage per second to insects within it and afflicting plants within it with
+// dealing Ice damage per second to insects within it and afflicting plants within it with
 // her Snow Ward (shield/cooling/Sandstorm immunity, all handled by the effect itself) at a
 // boosted power. recreated from the old Snowdrop-era Blizzard (deleted in 2b7c04c) - the
 // chill/slow side of that version is gone entirely, and plants get SnowWardEffect (routed

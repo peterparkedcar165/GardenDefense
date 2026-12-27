@@ -38,7 +38,7 @@ MonoBehaviour:
   - nodes:
     - id: node3_armor
       nodeName: Hardened Shell
-      description: Increase <color=#00CED1><b>Base Armor</b></color> by <color=green><b>6</b></color> per level.
+      description: Increase <color=#00CED1><b>Base Defense</b></color> by <color=green><b>6</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
