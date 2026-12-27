@@ -19,5 +19,5 @@ public class SnowExposedEffect : StatusEffect
 
     public override string GetName() => "<color=#00FFFF>[Weather]: Snow</color>";
     public override string GetDescription() =>
-        $"Increase <color=#88DDFF><b>Ice Damage</b></color> by <color=#88DDFF><b>{bonus * 100f:F0}%</b></color>.";
+        $"Increase <color=#00FFFF><b>Ice Damage</b></color> by <color=#00FFFF><b>{bonus * 100f:F0}%</b></color>.";
 }

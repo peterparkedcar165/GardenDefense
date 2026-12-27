@@ -29,5 +29,5 @@ public class RainExposedEffect : StatusEffect
 
     public override string GetName() => "<color=#4FC3F7>[Weather]: Rain</color>";
     public override string GetDescription() =>
-        $"Increase <color=#4488FF><b>Water Damage</b></color> by <color=#4488FF><b>{bonus * 100f:F0}%</b></color>, and reduce <color=orange><b>Fire Damage</b></color> by <color=red><b>{bonus * 100f:F0}%</b></color>.";
+        $"Increase <color=#4FC3F7><b>Water Damage</b></color> by <color=#4FC3F7><b>{bonus * 100f:F0}%</b></color>, and reduce <color=orange><b>Fire Damage</b></color> by <color=red><b>{bonus * 100f:F0}%</b></color>.";
 }
