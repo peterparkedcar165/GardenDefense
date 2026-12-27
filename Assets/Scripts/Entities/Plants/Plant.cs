@@ -485,12 +485,14 @@ public abstract class Plant : Entity, IAttackable
             PlantStats.All.Remove(plant.Stats);
             plant.Stats = record.stats;
         }
-        plant.effectivePath1Level = record.path1Level;
-        plant.effectivePath2Level = record.path2Level;
-        plant.effectivePath3Level = record.path3Level;
-        plant.OnPath1Upgrade(record.path1Level);
-        plant.OnPath2Upgrade(record.path2Level);
-        plant.OnPath3Upgrade(record.path3Level);
+        // what its levels give, the bonus ones too: Plant Growth's, its tile's and the weather's. until 2026-12-27 it came back
+        // with what only the bought ones give and got the rest at its next upgrade, one at max level never (Tommy: "please
+        // fix"). a growth mulch's levels come back with the mulch (RestoreMulches)
+        plant.JoinWeather();
+        plant.RecomputeEffectivePathLevels();
+        plant.OnPath1Upgrade(plant.effectivePath1Level);
+        plant.OnPath2Upgrade(plant.effectivePath2Level);
+        plant.OnPath3Upgrade(plant.effectivePath3Level);
         plant.UpdateStats();
 
         plant.health = 1f;
@@ -1261,12 +1263,7 @@ public abstract class Plant : Entity, IAttackable
         if (_widget != null)
             _widget.FollowSpriteTop(GetMainRenderer(), data != null ? data.widgetHeightOffset : 0);
 
-        // subscribe to weather changes and apply all currently active weather effects
-        WeatherManager.OnWeatherAdded   += HandleWeatherAdded;
-        WeatherManager.OnWeatherRemoved += HandleWeatherRemoved;
-        if (WeatherManager.instance != null)
-            foreach (WeatherEntry entry in WeatherManager.instance.GetActiveWeather())
-                ApplyWeatherEffect(entry.type, entry.intensity);
+        JoinWeather();
 
         if (ShowRangeCircle && circleRadius != null)
         {
@@ -1293,6 +1290,21 @@ public abstract class Plant : Entity, IAttackable
             if (sr != null) sr.color = new Color(1f, 0.85f, 0f, sr.color.a);
             darkCircleRadius.gameObject.SetActive(false);
         }
+    }
+
+    // subscribe to weather changes and apply all currently active weather effects: as it starts, or already as it is revived, so
+    // the bonus Passive level the weather gives counts as its levels are put back on it (RevivePlant)
+    private bool _inWeather;
+
+    private void JoinWeather()
+    {
+        if (_inWeather) return;
+        _inWeather = true;
+        WeatherManager.OnWeatherAdded   += HandleWeatherAdded;
+        WeatherManager.OnWeatherRemoved += HandleWeatherRemoved;
+        if (WeatherManager.instance == null) return;
+        foreach (WeatherEntry entry in WeatherManager.instance.GetActiveWeather())
+            ApplyWeatherEffect(entry.type, entry.intensity);
     }
 
     private void HandleWeatherAdded(WeatherType type, int intensity)
