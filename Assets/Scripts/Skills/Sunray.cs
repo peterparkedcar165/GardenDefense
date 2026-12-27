@@ -57,10 +57,9 @@ public class Sunray : MonoBehaviour
     // Tommy's animated beam (2026-11-26, Downloads/gd_sunray_beam: Resources/SunrayBeam, 32 frames of 64 px,
     // the light flowing down, a seamless loop, played at 144 fps). the Visual used to stretch one 16 px sprite 2 by
     // 40 times; now it undoes the root's stretch (so the pixels stay square) and tiles the frame up the
-    // beam's whole height instead. the frames are imported at 20 px a tile, so their 20 px of light are
-    // exactly as wide as the old beam (its 16 px at 32 a tile, times the root's 2: 1 tile), and the beam just
-    // as tall (20 tiles); both still grow with the skill's radius (Initialize scales the root). the
-    // frames step on game time, so the beam pauses with the game
+    // beam's whole height instead (FitBeamHeight). the frames are imported at 20 px a tile, so their 20 px of light are
+    // exactly as wide as the old beam (its 16 px at 32 a tile, times the root's 2: 1 tile); it grows wider with the
+    // skill's radius (Initialize scales the root). the frames step on game time, so the beam pauses with the game
     // Tommy: 144 (the sheet was made for 30, so the light flows about 5 times as fast, a loop every 0.22 s;
     // a screen slower than 144 Hz shows only some of the frames)
     private const float BeamFps = 144f;
@@ -72,6 +71,12 @@ public class Sunray : MonoBehaviour
     private bool beamScaleReported;
     private float beamTime;
     private int beamFrame = -1;
+    // how tall the beam stands, in tiles, however wide it is (Tommy, 2026-12-26: "increase the height of the sunray's sprite, i
+    // know we have it repeat multiple times but make it more, such that it can fit the entire height of the screen, and even
+    // further"). it was 20 for a beam a tile wide and shrank with the width, so today's thinner ones were 10 to 15. 40 is twice
+    // the tallest view there is (20 in the cave and snow levels, 17 or less in the others; Claude's number), so its top is off
+    // the screen wherever its foot is
+    private const float BeamHeight = 40f;
 
     private void SetUpBeam()
     {
@@ -84,8 +89,6 @@ public class Sunray : MonoBehaviour
         Transform visual = transform.Find("Visual");
         SpriteRenderer sr = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
         if (sr == null) return;
-        // the old beam's size in the root's own units, before its stretch
-        Vector2 oldSize = sr.sprite != null ? (Vector2)sr.sprite.bounds.size : new Vector2(0.5f, 0.5f);
         Vector3 stretch = transform.localScale;
         if (Mathf.Approximately(stretch.x, 0f) || Mathf.Approximately(stretch.y, 0f)) return;
         beamScale = new Vector3(1f / stretch.x, 1f / stretch.y, 1f);
@@ -93,9 +96,20 @@ public class Sunray : MonoBehaviour
         sr.sprite = beamFrames[0];
         sr.drawMode = SpriteDrawMode.Tiled;
         sr.tileMode = SpriteTileMode.Continuous;
-        sr.size = new Vector2(beamFrames[0].bounds.size.x, oldSize.y * stretch.y);
+        // it stands at its foot, so it comes down in front of the plants behind it. it sorted by its middle until 2026-12-26, so
+        // the plants up to 5 or 7 tiles behind its foot were drawn over it, and as tall as it is now all of them would be
+        sr.spriteSortPoint = SpriteSortPoint.Pivot;
         beam = sr;
         beamFrame = 0;
+        FitBeamHeight(1f);
+    }
+
+    // whole frames stacked up from the beam's foot to BeamHeight, drawn at this many times their size
+    private void FitBeamHeight(float scale)
+    {
+        if (beam == null || scale <= 0f) return;
+        Vector2 frame = beamFrames[0].bounds.size;
+        beam.size = new Vector2(frame.x, Mathf.Ceil(BeamHeight / (frame.y * scale)) * frame.y);
     }
 
     // what the beam was built at, in world units (Tommy, 2026-11-26: a 3 tile beam at diameter 2; to find why)
@@ -163,6 +177,7 @@ public class Sunray : MonoBehaviour
         targetScale *= visualScaleMultiplier;
         transform.localScale = targetScale;
         KeepBeamScale("spawn");
+        FitBeamHeight(visualScaleMultiplier);
         LogSize(aoeRadius, visualScaleMultiplier);
 
         // the particle system's own scaling mode is Local (ignores parent/hierarchy scale), so

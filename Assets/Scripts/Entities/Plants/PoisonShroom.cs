@@ -256,7 +256,10 @@ public class PoisonShroom : Shooter
 
     // the hit landed and the insect lives (Entity.HandleOnHitEffects): Neurotoxin, and the afterimage of the insect swelling and
     // settling back (MindAfterimage, Tommy: "when it deals the damage, there's an afterimage of the target that grows up and back
-    // down"). his pink highlight comes and goes with it (Tommy: "i want it on the targeted insect too when it gets attacked")
+    // down"). his pink highlight comes and goes with it (Tommy: "i want it on the targeted insect too when it gets attacked").
+    // Neurotoxin is an on hit effect (Tommy, 2026-12-26: "it should be an on hit thing, so essentially echo seed would proc it
+    // twice, which is unneeded unless that one plant growth node is unlocked"): an Echo Seed puts it on a second time, which
+    // only starts its time over, but adds it once more with Mind Torture (NeurotoxinEffect.OnCopiedForEcho)
     public void OnMindHit(Insect insect)
     {
         MindAfterimage.Show(insect);
@@ -615,7 +618,7 @@ public class PoisonShroom : Shooter
     private string NeurotoxinPace => NeurotoxinTickInterval > 0.995f ? "per second" : $"every <color=green><b>{NeurotoxinTickInterval:0.##}</b></color> seconds";
 
     public override string GetPassiveDescription() =>
-        $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\nAttacks inflict <color=purple><b>Neurotoxin</b></color> for <color=green><b>{NeurotoxinDuration:0.##}</b></color> seconds, dealing <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinBaseDamage:F0}</b></color> [<color=#FFB6C1><b>+{NeurotoxinMagicPowerDamage:F0}</b></color>] {PlantData.DamageLabel(elementalType)} plus <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinHealthShare * 100f:0.##}%</b></color> of the target's <color=red><b>Current Health</b></color> {NeurotoxinPace}.\n\nThe {GetName()} can be placed on any unobstructed tile.";
+        $"The {GetName()} can be placed on any unobstructed tile, and detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\nAttacks inflict <color=purple><b>Neurotoxin</b></color> <color=#FF80C0><b>On-Hit</b></color> for <color=green><b>{NeurotoxinDuration:0.##}</b></color> seconds, dealing <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinBaseDamage:F0}</b></color> [<color=#FFB6C1><b>+{NeurotoxinMagicPowerDamage:F0}</b></color>] {PlantData.DamageLabel(elementalType)} plus <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinHealthShare * 100f:0.##}%</b></color> of the target's <color=red><b>Current Health</b></color> {NeurotoxinPace}.";
 
     public override string GetPath2Description(bool details = false)
     {
@@ -623,7 +626,7 @@ public class PoisonShroom : Shooter
         float shareBase = PSData?.baseNeurotoxinHealthShare ?? 0.012f;
         float sharepl   = PSData?.path2NeurotoxinHealthSharePerLevel ?? 0.004f;
         string desc = details
-            ? $"The {GetName()} detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\nAttacks inflict <color=purple><b>Neurotoxin</b></color> for <color=green><b>{NeurotoxinDuration:0.##}</b></color> seconds, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({PSData?.baseNeurotoxinDamage ?? 16f:F0}) + ({dmgpl:F0}/Lvl.) + </b></color><color=#FFB6C1><b>{NeurotoxinMagicPowerScaling * 100f:0.#}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageLabel(elementalType)} plus <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> {NeurotoxinPace}.\n\nThe {GetName()} can be placed on any unobstructed tile."
+            ? $"The {GetName()} can be placed on any unobstructed tile, and detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\nAttacks inflict <color=purple><b>Neurotoxin</b></color> <color=#FF80C0><b>On-Hit</b></color> for <color=green><b>{NeurotoxinDuration:0.##}</b></color> seconds, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({PSData?.baseNeurotoxinDamage ?? 16f:F0}) + ({dmgpl:F0}/Lvl.) + </b></color><color=#FFB6C1><b>{NeurotoxinMagicPowerScaling * 100f:0.#}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageLabel(elementalType)} plus <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> {NeurotoxinPace}."
             : GetPassiveDescription();
         string maxBonus = $"<color=purple><b>Contagion</b></color>: when an insect with <color=purple><b>Neurotoxin</b></color> dies, <color=purple><b>Neurotoxin</b></color> spreads to the nearest insect within <color=green><b>{ContagionRange:0.##}</b></color> tiles.";
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +

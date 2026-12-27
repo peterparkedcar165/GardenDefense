@@ -6,10 +6,23 @@ using UnityEngine;
 // it keeps its health, its Neurotoxin and its other effects, it waits at the path's start instead of leaving
 // (Insect.holdsAtPathStart), it has the skill level's Attack Damage and Max Health on top (its health grows by what its Max
 // Health gains, Entity.Update), and at the skill's max level its hits put his Neurotoxin on what they hit (OnHit). its damage
-// counts as his. a violet tint marks it (placeholder art)
+// counts as his. it is tinted a little purple (Tint)
 public class MindControlledEffect : HypnotizedEffect
 {
-    private static readonly Color Tint = new Color(0.80f, 0.64f, 1f);
+    // Tommy, 2026-12-26: "mindcontrolled insects should have their tint a lil bit purple". the violet it had until then was the
+    // sprite renderer's own colour, which can only darken: it hardly showed on brown and black ants, and took the Fruit Fly's
+    // and the Mosquito's own colour away. now a material that pulls the sprite's colours toward purple before the lights fall
+    // on it (SpriteLitTint): the purple and how strong it is are set on Resources/MindControlTint (Claude's numbers)
+    private static Material _tint;
+    private static Material Tint
+    {
+        get
+        {
+            if (_tint == null) _tint = Resources.Load<Material>("MindControlTint");
+            // rather no tint than a shader that can't run
+            return _tint != null && _tint.shader != null && _tint.shader.isSupported ? _tint : null;
+        }
+    }
 
     // MIND OVER MATTER, a Plant Growth choice of the skill (Claude's proposal, 2026-12-26; Tommy: "10.2 something with skill"):
     // healed to full Health as it turns, and this much Attack Speed
@@ -53,7 +66,7 @@ public class MindControlledEffect : HypnotizedEffect
         insect.maxHealthMultiplier += healthBonus;
         if (overMatter) insect.attackSpeedMultiplier += OverMatterAttackSpeed;
         insect.attackSourceOverride = shroom;
-        Colour(insect, Tint);
+        insect.SetSpriteTint(Tint);
         if (Counted)
             StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), IndicatorLabel, IndicatorColor);
     }
@@ -85,20 +98,9 @@ public class MindControlledEffect : HypnotizedEffect
             insect.maxHealthMultiplier -= healthBonus;
             if (overMatter) insect.attackSpeedMultiplier -= OverMatterAttackSpeed;
             insect.attackSourceOverride = null;
-            Colour(insect, Color.white);
+            insect.SetSpriteTint(null);
         }
         base.OnExpire();
-    }
-
-    // keeps the sprite's own opacity (a burrowing or fading insect's). a controlled Queen Ant's newborn gets the effect before
-    // it has found its Visual (Insect.Start), so it is looked up here: without the tint it looked like any enemy ant
-    private static void Colour(Insect insect, Color colour)
-    {
-        Transform drawn = insect.visual != null ? insect.visual : insect.transform.Find("Visual");
-        SpriteRenderer body = drawn != null ? drawn.GetComponent<SpriteRenderer>() : null;
-        if (body == null) return;
-        colour.a = body.color.a;
-        body.color = colour;
     }
 
     public override HypnotizedEffect Clone(Entity newTarget) =>

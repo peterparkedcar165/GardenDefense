@@ -171,7 +171,8 @@ public class WoodAnt : Ant, IShooterInsect
             SpriteRenderer body = visual.GetComponent<SpriteRenderer>();
             if (body != null)
             {
-                drawn.sharedMaterial = body.sharedMaterial;
+                // the ant's own one, not the flash of a hit nor the purple of Mind Control
+                drawn.sharedMaterial = NormalSpriteMaterial != null ? NormalSpriteMaterial : body.sharedMaterial;
                 drawn.sortingLayerID = body.sortingLayerID;
                 drawn.sortingOrder = body.sortingOrder + 1;
             }

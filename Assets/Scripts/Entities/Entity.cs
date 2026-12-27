@@ -83,7 +83,9 @@ public abstract class Entity : MonoBehaviour
     private SpriteRenderer _flashRenderer;
     private Material _originalMaterial;
     private Material _flashMaterial;
-    // its sprite's own material, not the hit flash's (a sprite stuck on it, Germinate's bulb, is lit as it is)
+    // worn instead of its own one while something tints it (SetSpriteTint)
+    private Material _tintMaterial;
+    // its sprite's own material, not the hit flash's nor a tint (a sprite stuck on it, Germinate's bulb, is lit as it is)
     public Material NormalSpriteMaterial => _originalMaterial;
     private Coroutine _flashCoroutine;
 
@@ -1143,6 +1145,29 @@ public abstract class Entity : MonoBehaviour
         _flashMaterial = null;
     }
 
+    // a tint over its whole sprite, lit like the sprite itself: a material of the shader SpriteLitTint (Mind Control's purple).
+    // null takes it off again. works from Awake on, before Start has run
+    public void SetSpriteTint(Material tint)
+    {
+        if (_flashRenderer == null || _originalMaterial == null) return;
+        _tintMaterial = tint;
+        // a flash that runs right now puts it on when it ends
+        if (_flashCoroutine == null) _flashRenderer.sharedMaterial = tint != null ? tint : _originalMaterial;
+    }
+
+    private static readonly int TintColorId = Shader.PropertyToID("_TintColor");
+    private static readonly int TintAmountId = Shader.PropertyToID("_TintAmount");
+    private static readonly int TintLiftId = Shader.PropertyToID("_TintLift");
+
+    // the red flash wears the sprite's tint too, or it would be its own colour again for as long as each hit's flash takes
+    private void TintFlash()
+    {
+        _flashMaterial.SetFloat(TintAmountId, _tintMaterial != null ? _tintMaterial.GetFloat(TintAmountId) : 0f);
+        if (_tintMaterial == null) return;
+        _flashMaterial.SetColor(TintColorId, _tintMaterial.GetColor(TintColorId));
+        _flashMaterial.SetFloat(TintLiftId, _tintMaterial.GetFloat(TintLiftId));
+    }
+
     protected virtual void Start()
     {
         if (startingShield > 0f)
@@ -1486,6 +1511,7 @@ public abstract class Entity : MonoBehaviour
     private IEnumerator HitFlash()
     {
         _flashMaterial.SetFloat("_FlashAmount", 0.15f);
+        TintFlash();
         _flashRenderer.material = _flashMaterial;
 
         float elapsed = 0f;
@@ -1496,7 +1522,7 @@ public abstract class Entity : MonoBehaviour
             yield return null;
         }
 
-        _flashRenderer.material = _originalMaterial;
+        _flashRenderer.material = _tintMaterial != null ? _tintMaterial : _originalMaterial;
         _flashCoroutine = null;
     }
 
