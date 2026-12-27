@@ -1318,8 +1318,8 @@
      "key": "skill",
      "title": "Skill",
      "method": "GetPath3Description",
-     "overview": "Take over an insect's mind. For the remainder of its lifetime, it walks backwards along the path and fights for the garden.",
-     "details": null,
+     "overview": "Take over an insect's mind, granting it <color=green><b>+{ControlledHealthBonus * 100f:F0}%</b></color> <color=red><b>Max Health</b></color>. For the remainder of its lifetime, it walks backwards along the path and fights for the garden.",
+     "details": "Take over an insect's mind, granting it <color=green><b>[({(PSData?.baseControlledHealthBonus ?? 0.5f) * 100f:F0}%) + ({hppl * 100f:F0}%/Lvl.)]</b></color> <color=red><b>Max Health</b></color>. For the remainder of its lifetime, it walks backwards along the path and fights for the garden.",
      "upgrades": [
       "Increase the controlled insect's <color=green><b>Attack Damage</b></color> by <color=green><b>{adpl * 100f:F0}%</b></color> per level. [<color=green><b>+{adpl * effectivePath3Level * 100f:F0}%</b></color>]",
       "Increase the controlled insect's <color=red><b>Max Health</b></color> by <color=green><b>{hppl * 100f:F0}%</b></color> per level. [<color=green><b>+{hppl * effectivePath3Level * 100f:F0}%</b></color>]",
