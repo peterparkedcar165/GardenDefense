@@ -32,7 +32,7 @@ MonoBehaviour:
         requiredUnlockId: 
         requiredMaxedPath: 0
       - plant: {fileID: 11400000, guid: 09b2bc1040250e142ae01848263b0ab0, type: 2}
-        requiredUnlockId: 
+        requiredUnlockId: poison_mind_torture
         requiredMaxedPath: 0
       - plant: {fileID: 11400000, guid: e795825c77c9ced43be2da09a4e18c50, type: 2}
         requiredUnlockId: 

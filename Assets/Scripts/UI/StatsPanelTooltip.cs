@@ -228,7 +228,8 @@ public class StatsPanelTooltip : MonoBehaviour
         Blank();
         ElemLine(DefenseCol, "Defense Penetration:", e.defensePenFlat,    e.baseDefensePenFlat,    "F0");
         ElemLine(DefenseCol, "Defense Shred:",       e.defensePenPercent, e.baseDefensePenPercent, "F0", Pct);
-        if (e is Shooter shooter)
+        // an Aura fires nothing that could pierce (the Poison Shroom, a Shooter only in code)
+        if (e is Shooter shooter && (shooter.data == null || shooter.data.attackStyle != AttackStyle.Aura))
             ElemIntLine(Grass, "Piercing:", shooter.piercing, shooter.basePiercing);
         Blank();
         Line("Evasion:", e.evasion, e.baseEvasion, "F1", Pct);

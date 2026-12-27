@@ -2,9 +2,10 @@ using UnityEngine;
 using UnityEngine.Serialization;
 
 // how a plant attacks (Tommy, 2026-11-30: "let's just categorize them"), shown as its plant tag: a Shooter's shots and a
-// Melee plant's blows need a clear line, so obstacles in the way block them; a Lobber's arc goes over them and an Aura hits
-// everything around it (Plant.NeedsLineOfSight). Melee plants are also the ones whose range bonuses do nothing
-// (Entity.IsMeleeAttacker). Aura is Claude's (proposal): Begonia, Holly and Zinnia hit all around themselves
+// Melee plant's blows need a clear line, so obstacles in the way block them; a Lobber's arc goes over them and an Aura gets at
+// what is around it with nothing they could block (Plant.NeedsLineOfSight). Melee plants are also the ones whose range bonuses
+// do nothing (Entity.IsMeleeAttacker). Aura was Claude's, for Begonia, Holly, Tansy and Zinnia, who hit all around themselves;
+// since 2026-12-27 the Poison Shroom is one too, one insect at a time (Tommy; Plant.AttacksOneTarget)
 public enum AttackStyle { Shooter, Lobber, Melee, Aura }
 
 public class PlantData : ScriptableObject

@@ -2643,6 +2643,11 @@ public abstract class Plant : Entity, IAttackable
     // a melee plant (its range bonuses do nothing, it can't normally target flyers) is one whose category is Melee
     public override bool IsMeleeAttacker => data != null ? data.attackStyle == AttackStyle.Melee : base.IsMeleeAttacker;
 
+    // its attack goes for one insect at a time: a Shooter's and a Melee plant's. an Aura's hits all around it, the Poison
+    // Shroom's aside. the Calendula's auto cast looks for the strongest of these
+    public virtual bool AttacksOneTarget =>
+        data != null && (data.attackStyle == AttackStyle.Shooter || data.attackStyle == AttackStyle.Melee);
+
     // its lines out from where it stands (RayFan, Tommy 2026-11-28): its sight and the red part of its range circle
     // read these same ones, from the same middle. cast when first needed, and again when it moves, its ground changes,
     // its range grows past them or the blockers change

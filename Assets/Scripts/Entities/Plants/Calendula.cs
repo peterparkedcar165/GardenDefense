@@ -859,7 +859,7 @@ public class Calendula : Aura
         CastFloralGlow(targetPlant, effectivePath3Level + 1);
     }
 
-    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the strongest single target attacker (a Shooter or Melee plant)
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the strongest single target attacker (Plant.AttacksOneTarget)
     // that is attacking now, picked again each cast: an insect within its reach, the most attack damage times attack speed.
     // not herself (her own wisps guard her already) nor a plant another Calendula glows on. its score is 1. locked on a
     // plant (below) she only casts there: while an insect is within its reach or attacking it, and not while it still
@@ -881,7 +881,7 @@ public class Calendula : Aura
     private float StrikerStrength(Plant plant)
     {
         if (plant == this || HasForeignFloralGlow(plant) || plant.data == null) return 0f;
-        if (plant.data.attackStyle != AttackStyle.Shooter && plant.data.attackStyle != AttackStyle.Melee) return 0f;
+        if (!plant.AttacksOneTarget) return 0f;
         if (AutoCastAim.BestReachable(plant, out _) == null) return 0f;
         return Mathf.Max(0.01f, plant.attackDamage * plant.attackSpeed);
     }

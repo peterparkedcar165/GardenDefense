@@ -186,7 +186,7 @@ public static class EncyclopediaFill
         (AttackStyle.Shooter, "#F4C26B", "Fires at its target in a straight line. An obstacle between them blocks the shot, so a Shooter only targets insects it can see."),
         (AttackStyle.Lobber, "#9CD3F2", "Lobs its attack in an arc, or brings it down from above or up from below, so obstacles in the way never block it."),
         (AttackStyle.Melee, "#F28B82", "Hits insects up close. An obstacle in the way blocks it, it can't reach flying insects, and bonuses to its range do nothing."),
-        (AttackStyle.Aura, "#C7A6F5", "Hits every insect around it at once, obstacles or not."),
+        (AttackStyle.Aura, "#C7A6F5", "Reaches the insects around it without firing a shot, so obstacles never block it. Most Aura plants hit every insect around them at once."),
     };
 
     public static string PlantTagId(AttackStyle style) => "PT_" + style;

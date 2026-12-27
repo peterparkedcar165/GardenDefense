@@ -181,7 +181,8 @@ public class PoisonShroom : Shooter
     // no line of sight, and the dark takes nothing off his range ("make it so that he also doesnt get the reduced attack range
     // in darkness", which his texts leave out on purpose: "not going to mention it"), so the circle that shows the halved range
     // is off too. Mind Control reaches as far (InMindsReach). only an insect under the ground is out of reach, no hit of his
-    // gets down there. he stays a Shooter for his targeting and his tag in Discoveries
+    // gets down there. his plant tag is Aura (PlantData.attackStyle; Tommy, 2026-12-27: "poison shroom should no longer be a
+    // Shooter but rather, an Aura"). in code he stays a Shooter, for its attack timer and its targeting modes
     public override bool NeedsLineOfSight => false;
     public override bool ShowDarkCircle => false;
     public override bool IsValidNightTarget(Insect insect, float distance) =>
@@ -189,6 +190,9 @@ public class PoisonShroom : Shooter
 
     // no Twin Pod any more: it only works for projectile attacks (Tommy, 2026-12-25)
     public override bool FiresTwinShots => false;
+
+    // an Aura that goes for one insect at a time, so a Calendula's auto cast still picks him
+    public override bool AttacksOneTarget => true;
 
     protected override void Shoot(Vector3 target)
     {
@@ -268,7 +272,8 @@ public class PoisonShroom : Shooter
     // down"). his pink highlight comes and goes with it (Tommy: "i want it on the targeted insect too when it gets attacked").
     // Neurotoxin is an on hit effect (Tommy, 2026-12-26: "it should be an on hit thing, so essentially echo seed would proc it
     // twice, which is unneeded unless that one plant growth node is unlocked"): an Echo Seed puts it on a second time, which
-    // only starts its time over, but adds it once more with Mind Torture (NeurotoxinEffect.OnCopiedForEcho)
+    // only starts its time over, but adds it once more with Mind Torture (NeurotoxinEffect.OnCopiedForEcho). so Echo Seed drops
+    // for him only once that node is bought (Tommy, 2026-12-27; the condition on EchoSeedMulchData.asset)
     public void OnMindHit(Insect insect)
     {
         MindAfterimage.Show(insect);
@@ -656,8 +661,9 @@ public class PoisonShroom : Shooter
                ShiftHint(details);
     }
 
+    // the Max Health it gets, the 50% it starts with in it (Tommy, 2026-12-27; until then only the share per level was told)
     public override string GetSkillDesription() =>
-        "Take over an insect's mind. For the remainder of its lifetime, it walks backwards along the path and fights for the garden.";
+        $"Take over an insect's mind, granting it <color=green><b>+{ControlledHealthBonus * 100f:F0}%</b></color> <color=red><b>Max Health</b></color>. For the remainder of its lifetime, it walks backwards along the path and fights for the garden.";
 
     // "also show in the skill tooltip how many insects are mind controlled" (Tommy, 2026-12-26): of how many can be, red at the
     // limit, when the skill can't be cast. only in the game, not on the loadout screen or in Discoveries (PlantPreview)
@@ -673,7 +679,10 @@ public class PoisonShroom : Shooter
         float adpl = PSData?.path3ControlledAttackPerLevel ?? 0.1f;
         float hppl = PSData?.path3ControlledHealthPerLevel ?? 0.25f;
         float cdrpl = PSData?.path3CooldownReductionPerLevel ?? 2f;
-        return $"Skill:\n\n{GetSkillDesription()}\n\n{ControlledLine()}{UpgradesBreak}" +
+        string desc = details
+            ? $"Take over an insect's mind, granting it <color=green><b>[({(PSData?.baseControlledHealthBonus ?? 0.5f) * 100f:F0}%) + ({hppl * 100f:F0}%/Lvl.)]</b></color> <color=red><b>Max Health</b></color>. For the remainder of its lifetime, it walks backwards along the path and fights for the garden."
+            : GetSkillDesription();
+        return $"Skill:\n\n{desc}\n\n{ControlledLine()}{UpgradesBreak}" +
                $"Increase the controlled insect's <color=green><b>Attack Damage</b></color> by <color=green><b>{adpl * 100f:F0}%</b></color> per level. [<color=green><b>+{adpl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
                $"Increase the controlled insect's <color=red><b>Max Health</b></color> by <color=green><b>{hppl * 100f:F0}%</b></color> per level. [<color=green><b>+{hppl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
                $"Reduce <color=green><b>Base Skill Cooldown</b></color> by <color=green><b>{cdrpl:0.#}s</b></color> per level. [<color=green><b>-{cdrpl * effectivePath3Level:0.#}s</b></color>]\n\n" +
