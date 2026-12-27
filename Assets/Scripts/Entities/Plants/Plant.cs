@@ -271,13 +271,17 @@ public abstract class Plant : Entity, IAttackable
 
     // what this plant's own mulches add, each put in by its MulchEffect and taken back out when it
     // stops. its own sun production is multiplied by 1 + mulchSunProductionBonus (drought), slows
-    // it applies get mulchSlowBonus (hinder), primers it applies start their cooldown
-    // mulchPrimerCooldownReduction seconds shorter (reaction adept), and regeneration it receives
+    // it applies get mulchSlowBonus (hinder), primers it applies start their cooldown shorter by
+    // mulchPrimerCooldownReduction, a share of it (reaction adept), and regeneration it receives
     // heals it 1 + mulchRegenerationBonus as much (rejuvenator)
     [System.NonSerialized] public float mulchSunProductionBonus;
     [System.NonSerialized] public float mulchSlowBonus;
     [System.NonSerialized] public float mulchPrimerCooldownReduction;
     [System.NonSerialized] public float mulchRegenerationBonus;
+
+    // the base internal cooldown of the primers of an element this plant puts on insects, usual being the insect's own, 10
+    // seconds (the Poison Shroom's Poison is shorter at his max Passive level, Entity.PrimerCooldownFrom)
+    public virtual float PrimerBaseCooldown(ElementalType element, float usual) => usual;
 
     // drop stats, in percents. mulchDropRate is added to the base drop chance of every kill this plant
     // takes part in, killing or assisting (1 = one more percent, so 2% becomes 3%; Tommy, 2026-11-21: was

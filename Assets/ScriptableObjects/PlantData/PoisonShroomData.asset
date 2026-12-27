@@ -128,6 +128,9 @@ MonoBehaviour:
   path2NeurotoxinHealthSharePerLevel: 0.004
   contagionTargets: 1
   contagionRange: 1.5
+  maxPassivePrimerCooldown: 4
   maxControlled: 3
   path3ControlledAttackPerLevel: 0.1
-  path3ControlledHealthPerLevel: 0.1
+  baseControlledHealthBonus: 0.5
+  path3ControlledHealthPerLevel: 0.25
+  path3CooldownReductionPerLevel: 2

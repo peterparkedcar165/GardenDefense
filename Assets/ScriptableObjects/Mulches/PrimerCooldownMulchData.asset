@@ -19,6 +19,6 @@ MonoBehaviour:
   elementalType: 6
   dropWeight: 1
   cooldownReduction:
-    common: 2
-    rare: 4
-    epic: 8
+    common: 0.2
+    rare: 0.4
+    epic: 0.8

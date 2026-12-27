@@ -11,7 +11,7 @@ using UnityEngine;
 // passive, its duration adds up instead (stacks). at his max Attack
 // level a tick counts as an attack (Attack and DoT tags, Entity.IsAttackTick): it fires on hit effects, but never puts
 // Neurotoxin on (only his attack, his Mind Controlled insects' hits and Contagion do) and nothing that counts attacks
-// counts it. at his max Passive level it jumps on when the insect dies with it (Contagion, PoisonShroom.SpreadContagion).
+// counts it. it jumps on when the insect dies with it (Contagion, PoisonShroom.SpreadContagion).
 // one per Poison Shroom on an insect (source stackable). not tagged ElementalDebuff, so its ticks can still put a Poison
 // primer on
 public class NeurotoxinEffect : DoTEffect
@@ -62,7 +62,7 @@ public class NeurotoxinEffect : DoTEffect
         if (stacks && brought > 0f) duration = brought;
     }
 
-    // Contagion (his Passive's max level): it jumps on when the insect dies
+    // Contagion: it jumps on when the insect dies
     public override void OnTargetDied()
     {
         if (source != null && source is PoisonShroom shroom && shroom.IsAlive && target is Insect dying) shroom.SpreadContagion(dying);

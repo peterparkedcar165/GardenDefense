@@ -1,4 +1,4 @@
-// Plant.mulchPrimerCooldownReduction: Entity.Damage takes it off an insect's element cooldown
+// Plant.mulchPrimerCooldownReduction: Entity.Damage takes that share off an insect's element cooldown
 // whenever this plant is the one landing the primer (MulchManager.PrimerCooldown)
 public class PrimerCooldownMulchEffect : MulchEffect
 {

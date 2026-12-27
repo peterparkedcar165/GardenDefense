@@ -501,6 +501,20 @@ public abstract class Entity : MonoBehaviour
     public float ElementInternalCooldown(float adder, float multiplier) =>
         Mathf.Max(0f, internalCooldown + adder + (internalCooldown * multiplier));
 
+    // the cooldown an element starts on this entity as source puts its primer on it: the one above, worked out from the plant's
+    // own base where it has one (Plant.PrimerBaseCooldown), then its Reaction Adept's share off it
+    private float PrimerCooldownFrom(Entity source, ElementalType element, float adder, float multiplier)
+    {
+        float cooldown = ElementInternalCooldown(adder, multiplier);
+        float ownBase = source is Plant plant ? plant.PrimerBaseCooldown(element, baseInternalCooldown) : baseInternalCooldown;
+        if (ownBase != baseInternalCooldown)
+        {
+            float shared = Mathf.Max(0f, ownBase + internalCooldownAdder + ownBase * internalCooldownMultiplier);
+            cooldown = Mathf.Max(0f, shared + adder + shared * multiplier);
+        }
+        return MulchManager.PrimerCooldown(cooldown, source);
+    }
+
     // the parts of a hit's damage that depend on who takes it (Tommy, 2026-12-26). both Damage() below and the Most Damage
     // targeting (Plant.HitDamageShare) work them out here
 
@@ -618,7 +632,7 @@ public abstract class Entity : MonoBehaviour
         if (!(windInsect.HasEffect<FirePrimer>() || windInsect.HasEffect<IcePrimer>() ||
               windInsect.HasEffect<WaterPrimer>() || windInsect.HasEffect<PoisonPrimer>() ||
               windInsect.HasEffect<GrassPrimer>())) return;
-        windInternalCooldown = MulchManager.PrimerCooldown(ElementInternalCooldown(windInternalCooldownAdder, windInternalCooldownMultiplier), source);
+        windInternalCooldown = PrimerCooldownFrom(source, ElementalType.Wind, windInternalCooldownAdder, windInternalCooldownMultiplier);
         ApplyEffect(new WindPrimer(this, 0.5f, 1, source));
     }
 
@@ -749,7 +763,7 @@ public abstract class Entity : MonoBehaviour
             if (this is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff)
                 && !System.Array.Exists(damageTag, t => t == DamageTag.NoPrimer) && fireInternalCooldown <= 0)
                 {
-                    fireInternalCooldown = MulchManager.PrimerCooldown(ElementInternalCooldown(fireInternalCooldownAdder, fireInternalCooldownMultiplier), source);
+                    fireInternalCooldown = PrimerCooldownFrom(source, ElementalType.Fire, fireInternalCooldownAdder, fireInternalCooldownMultiplier);
                     ApplyEffect(new FirePrimer(this, elementalDebuffDuration, 1, source));
                 }
 
@@ -769,7 +783,7 @@ public abstract class Entity : MonoBehaviour
                 {
                     if (waterInternalCooldown <= 0)
                     {
-                        waterInternalCooldown = MulchManager.PrimerCooldown(ElementInternalCooldown(waterInternalCooldownAdder, waterInternalCooldownMultiplier), source);
+                        waterInternalCooldown = PrimerCooldownFrom(source, ElementalType.Water, waterInternalCooldownAdder, waterInternalCooldownMultiplier);
                         ApplyEffect(new WaterPrimer(this, elementalDebuffDuration, 1, source));
                     }
                 }
@@ -786,7 +800,7 @@ public abstract class Entity : MonoBehaviour
             if (this is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff)
                 && !System.Array.Exists(damageTag, t => t == DamageTag.NoPrimer) && iceInternalCooldown <= 0)
                 {
-                    iceInternalCooldown = MulchManager.PrimerCooldown(ElementInternalCooldown(iceInternalCooldownAdder, iceInternalCooldownMultiplier), source);
+                    iceInternalCooldown = PrimerCooldownFrom(source, ElementalType.Ice, iceInternalCooldownAdder, iceInternalCooldownMultiplier);
                     ApplyEffect(new IcePrimer(this, elementalDebuffDuration, 1, source));
                 }
 
@@ -805,7 +819,7 @@ public abstract class Entity : MonoBehaviour
             case ElementalType.Grass:
             if (this is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff) && grassInternalCooldown <= 0)
                 {
-                    grassInternalCooldown = MulchManager.PrimerCooldown(ElementInternalCooldown(grassInternalCooldownAdder, grassInternalCooldownMultiplier), source);
+                    grassInternalCooldown = PrimerCooldownFrom(source, ElementalType.Grass, grassInternalCooldownAdder, grassInternalCooldownMultiplier);
                     ApplyEffect(new GrassPrimer(this, elementalDebuffDuration, 1, source));
                 }
 
@@ -820,7 +834,7 @@ public abstract class Entity : MonoBehaviour
             case ElementalType.Poison:
             if (this is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff) && poisonInternalCooldown <= 0)
                 {
-                    poisonInternalCooldown = MulchManager.PrimerCooldown(ElementInternalCooldown(poisonInternalCooldownAdder, poisonInternalCooldownMultiplier), source);
+                    poisonInternalCooldown = PrimerCooldownFrom(source, ElementalType.Poison, poisonInternalCooldownAdder, poisonInternalCooldownMultiplier);
                     ApplyEffect(new PoisonPrimer(this, elementalDebuffDuration, 1, source));
                 }
 

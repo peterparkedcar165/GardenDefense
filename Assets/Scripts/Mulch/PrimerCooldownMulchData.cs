@@ -2,13 +2,15 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Reaction Adept (class and asset names kept from when it was Primer Cooldown Reduction): primers
-// this plant lands start the insect's element cooldown some seconds shorter (Tommy, 2026-11-21: a
-// flat cut in seconds, it was a percentage)
+// this plant lands start the insect's element cooldown a share of it shorter (Tommy, 2026-12-27: a
+// percentage again, it was a flat cut in seconds since 2026-11-21, which left nothing of a cooldown
+// that is short already). 20%, 40% and 80% are Claude's pick: off the usual 10 seconds, exactly the
+// 2, 4 and 8 it took until then
 [CreateAssetMenu(fileName = "PrimerCooldownMulch", menuName = "Scriptable Objects/Mulch/Reaction Adept")]
 public class PrimerCooldownMulchData : MulchData
 {
-    [Tooltip("seconds taken off the element cooldown an insect gets when this plant puts a primer on it. never below zero")]
-    public TierValue cooldownReduction = new TierValue(2f, 4f, 8f);
+    [Tooltip("the share taken off the element cooldown an insect gets when this plant puts a primer on it: 0.2 = 20%")]
+    public TierValue cooldownReduction = new TierValue(0.2f, 0.4f, 0.8f);
 
     public override MulchEffect CreateEffect(MulchItem item) => new PrimerCooldownMulchEffect(this, item);
 
@@ -28,6 +30,6 @@ public class PrimerCooldownMulchData : MulchData
     public override string GetDescription(MulchItem item)
     {
         MulchTier r = item.rarity;
-        return $"Reduce the cooldown of your elemental primer on insects by {Green(cooldownReduction.Get(r).ToString("0.#"))} seconds.";
+        return $"Reduce the cooldown of your elemental primer on insects by {Green(Pct(cooldownReduction.Get(r)))}.";
     }
 }

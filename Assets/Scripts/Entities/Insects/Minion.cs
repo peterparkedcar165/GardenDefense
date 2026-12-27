@@ -24,6 +24,9 @@ public class Minion : Insect
 
     protected override bool ChasesTarget => false;   // holds position, lets enemies come to it
     protected override bool ScalesWithWave => false;  // minion health does not scale with the wave
+    // only the enemy it fights: three is for insects that turned (Tommy, 2026-12-27), and the acorn knight's buckler taunts
+    // everything around it anyway
+    protected override int MaxHeld => 1;
 
     protected override void Awake()
     {

@@ -416,12 +416,13 @@ public class MulchManager : MonoBehaviour
                 if (effect is SlowBonusMulchEffect hinder) hinder.CountSlow();
         return plant.mulchSlowBonus;
     }
-    // reaction adept: a primer this plant lands starts the insect's element cooldown that many
-    // seconds shorter, never below zero
+    // reaction adept: a primer this plant lands starts the insect's element cooldown that share of it shorter, its copies' shares
+    // added up (Tommy, 2026-12-27: "it seems that this interferes with the internal cooldown reduction mulch, can we change that
+    // to make it % instead?": it took seconds off, which left nothing of the Poison Shroom's 4 second one)
     public static float PrimerCooldown(float cooldown, Entity source)
     {
         if (source is not Plant plant) return cooldown;
-        float reduced = Mathf.Max(0f, cooldown - plant.mulchPrimerCooldownReduction);
+        float reduced = cooldown * (1f - Mathf.Clamp01(plant.mulchPrimerCooldownReduction));
         // the seconds it cut, shared between its reaction adept copies for their tooltips
         float cut = cooldown - reduced;
         if (cut > 0f && plant.mulchPrimerCooldownReduction > 0f)

@@ -4,7 +4,7 @@ using UnityEngine;
 // walks back along its path and fights other insects. built on the retired Ghost Fungus's hypnosis (HypnotizedEffect,
 // Insect.ApplyHypnosis: the kill's rewards are paid as it turns, and it is out of the wave from then on), with what differs:
 // it keeps its health, its Neurotoxin and its other effects, it waits at the path's start instead of leaving
-// (Insect.holdsAtPathStart), it has the skill level's Attack Damage and Max Health on top (its health grows by what its Max
+// (Insect.holdsAtPathStart), it has the skill's Attack Damage and Max Health on top (its health grows by what its Max
 // Health gains, Entity.Update), and at the skill's max level its hits put his Neurotoxin on what they hit (OnHit). its damage
 // counts as his. it is tinted a little purple (Tint)
 public class MindControlledEffect : HypnotizedEffect
@@ -107,5 +107,10 @@ public class MindControlledEffect : HypnotizedEffect
         new MindControlledEffect(newTarget, shroom, attackBonus, healthBonus, overMatter, false);
 
     public override string GetName() => "<color=#B07CFF>Mind Controlled</color>";
-    public override string GetDescription() => "An ally for good: walks back along its path and attacks other insects.";
+    // Tommy, 2026-12-27: "Mind Controlled status effect should mention +% Attack Damage and +%Max Health"
+    public override string GetDescription() =>
+        "An ally for good: walks back along its path and attacks other insects, with " +
+        $"<color=green><b>+{attackBonus * 100f:F0}%</b></color> <color=green><b>Attack Damage</b></color>" +
+        (overMatter ? $", <color=green><b>+{OverMatterAttackSpeed * 100f:F0}%</b></color> <color=green><b>Attack Speed</b></color>" : "") +
+        $" and <color=green><b>+{healthBonus * 100f:F0}%</b></color> <color=red><b>Max Health</b></color>.";
 }

@@ -1568,9 +1568,13 @@ public abstract class Insect : Entity, IAttackable
         return nearest;
     }
 
-    // a friendly locks its single current target into combat (stops it advancing and makes it
-    // fight back). block capacity is one enemy: other enemies in range are not held and walk on.
-    // many friendlies can still gang the same enemy, but only one of them "holds" the engagement
+    // how many enemies one friendly holds at once, the one it fights among them (Tommy, 2026-12-27: "one friendly insect that is
+    // attacking for the garden can hold up to 3 adversaries instead of only 1"). a summon holds just the one (Minion)
+    protected virtual int MaxHeld => 3;
+
+    // a friendly locks the enemy it fights into combat (stops it advancing and makes it fight back), and with it the nearest
+    // others in its engage range, up to MaxHeld: any more of them walk on. it still attacks one at a time. many friendlies can
+    // gang the same enemy, but only one of them "holds" the engagement
     private void RefreshEngagement()
     {
         if (team != Team.Friendly) return;
@@ -1578,13 +1582,58 @@ public abstract class Insect : Entity, IAttackable
         if (enemy == null || !enemy.IsAlive) return;
         if (Vector3.Distance(transform.position, enemy.transform.position) > EngageRange) return;
 
+        // a shooter it fights doesn't count, nothing holds one (CanHoldToo)
+        int held = Hold(enemy) && enemy is not IShooterInsect ? 1 : 0;
+        if (MaxHeld <= 1) return;
+        // the others it has already stay held
+        foreach (Insect other in allInsects)
+        {
+            if (held >= MaxHeld) return;
+            if (other != enemy && CanHoldToo(other) && Holds(other) && Hold(other)) held++;
+        }
+        // then the nearest ones nobody has
+        while (held < MaxHeld)
+        {
+            Insect nearest = null;
+            float nearestDist = Mathf.Infinity;
+            foreach (Insect other in allInsects)
+            {
+                if (other == enemy || !CanHoldToo(other) || Holds(other)) continue;
+                float d = Vector3.Distance(transform.position, other.transform.position);
+                if (d < nearestDist) { nearestDist = d; nearest = other; }
+            }
+            if (nearest == null || !Hold(nearest)) return;
+            held++;
+        }
+    }
+
+    private bool Holds(Insect enemy) => ReferenceEquals(enemy.GetEffect<EngagedEffect>()?.taunter, this);
+
+    // puts its hold on an enemy or keeps it up; false when another living friendly has it already (it still attacks that one
+    // if it is its target) or the hold didn't take
+    private bool Hold(Insect enemy)
+    {
         EngagedEffect existing = enemy.GetEffect<EngagedEffect>();
         if (existing != null && existing.taunter != null && existing.taunter.IsAlive)
         {
-            if (ReferenceEquals(existing.taunter, this)) existing.duration = EngageHold; // refresh mine
-            return; // already held by a living friendly; I still attack it via my target
+            if (!ReferenceEquals(existing.taunter, this)) return false;
+            existing.duration = EngageHold; // refresh mine
+            return true;
         }
-        enemy.ApplyEffect(new EngagedEffect(enemy, EngageHold, 1, this, this));
+        EngagedEffect hold = new EngagedEffect(enemy, EngageHold, 1, this, this);
+        enemy.ApplyEffect(hold);
+        return enemy.activeEffects.Contains(hold);
+    }
+
+    // an enemy it can hold besides the one it fights: in its engage range, one it could hit, above the ground, on its own legs,
+    // and no one else's (a taunting plant's or buckler's, another friendly's). a shooter is never held, it has no `target` to
+    // stop for
+    private bool CanHoldToo(Insect other)
+    {
+        if (other == null || !other.IsAlive || other is IShooterInsect || other.isBurrowed || other.carriedBy != null) return false;
+        if (!CanReach(this, other) || Vector3.Distance(transform.position, other.transform.position) > EngageRange) return false;
+        IAttackable holder = other.GetEffect<TauntEffect>()?.taunter;
+        return (holder as UnityEngine.Object) == null || !holder.IsAlive || ReferenceEquals(holder, this);
     }
 
     // set by FungalHypnosisEffect when the Ghost Fungus is path3 maxed
@@ -2111,9 +2160,11 @@ public abstract class Insect : Entity, IAttackable
     // ordinary attacks, just applied in the opposite direction (highground taunter -> grounded
     // target). flying insects are exempt entirely, and a grounded insect that happens to also be
     // standing on highground (isOnGround is false while elevated, same convention CanReachPlant
-    // relies on) is exempt too
+    // relies on) is exempt too. so is one a flying friendly holds from the air: it stops, though it can't hit back (as it did
+    // before 2026-12-27 for the one the flyer had hit, _engagedByFriendly)
     private bool IsTauntBlockedByHighground(TauntEffect taunt)
     {
+        if (taunt is EngagedEffect && taunt.taunter is Insect { isFlying: true } && this is not IShooterInsect) return false;
         if (!IsOnHighground(taunt.taunter)) return false;
         if (isFlying || IsLobber) return false;
         if (!isOnGround) return false;

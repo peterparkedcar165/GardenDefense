@@ -1,5 +1,6 @@
 // applied to an enemy insect by a friendly combatant (minion or hypnotized insect) that is
-// fighting it. it is a TauntEffect, so the enemy's existing target logic forces it to attack
+// fighting it or holds it besides the one it fights (Insect.RefreshEngagement). it is a
+// TauntEffect, so the enemy's existing target logic forces it to attack
 // the engager and stop advancing, until the effect expires (the friendly stops refreshing it)
 public class EngagedEffect : TauntEffect
 {

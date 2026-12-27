@@ -2817,7 +2817,7 @@
      "kind": "plants",
      "id": "PoisonShroom",
      "name": "Poison Shroom",
-     "detail": "his passive: his attacks put Neurotoxin on the insect for <color=#00FF00><b>6s</b></color>. Every second it deals <color=#00FF00><b>16</b></color> (+8 per Passive level, +15% of his <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color>), plus <color=#00FF00><b>1.2%</b></color> (+0.4% per Passive level) of the insect's current <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>; at max Attack level its ticks count as attacks and apply <b>On-Hit</b> effects; at max Passive level, when the insect dies it spreads to the nearest insect within <color=#00FF00><b>1.5</b></color> tiles (Contagion); at max Skill level the insects under his Mind Control inflict it too; with Mind Torture (Plant Growth), its duration stacks instead of starting again"
+     "detail": "his passive: his attacks put Neurotoxin on the insect for <color=#00FF00><b>6s</b></color>. Every second it deals <color=#00FF00><b>24</b></color> (+12 per Passive level, +15% of his <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color>), plus <color=#00FF00><b>1.2%</b></color> (+0.4% per Passive level) of the insect's current <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>; at max Attack level its ticks count as attacks and apply <b>On-Hit</b> effects; when the insect dies, it spreads to the nearest insect within <color=#00FF00><b>1.5</b></color> tiles; at max Skill level the insects under his Mind Control inflict it too; with Mind Torture (Plant Growth), its duration stacks instead of starting again"
     }
    ],
    "more": 0
@@ -2831,13 +2831,13 @@
    "tags": [
     "Debuff"
    ],
-   "desc": "An ally for good. It walks back along its path, attacks other insects with its own attack, and waits at the start of the path. It no longer carries other insects. If it heals or strengthens others around it, allied insects and plants get that now. Plants leave it alone.",
+   "desc": "An ally for good. It walks back along its path, attacks other insects with its own attack, holding up to <color=#00FF00><b>3</b></color> of them in place at a time, and waits at the start of the path. It no longer carries other insects. If it heals or strengthens others around it, allied insects and plants get that now. Plants leave it alone.",
    "sources": [
     {
      "kind": "plants",
      "id": "PoisonShroom",
      "name": "Poison Shroom",
-     "detail": "his <b>Mind Control</b>, on an insect in his range; bosses resist, and elites do until his Skill is at max level; with <color=#00FF00><b>3</b></color> insects under Mind Control he can't take another (a controlled Queen Ant's babies are controlled too, and don't count); <color=#00FF00><b>+10%</b></color> <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> and Max <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> per Skill level; at max Skill level its hits inflict Neurotoxin; with Hive Mind (Plant Growth), the nearest insect in a <color=#00FF00><b>1.25</b></color>-radius is taken over too; with Mind Over Matter (Plant Growth), it is healed to full <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> and gains <color=#00FF00><b>50%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>"
+     "detail": "his <b>Mind Control</b>, on an insect in his range; bosses resist, and elites do until his Skill is at max level; with <color=#00FF00><b>3</b></color> insects under Mind Control he can't take another (a controlled Queen Ant's babies are controlled too, and don't count); <color=#00FF00><b>+50%</b></color> Max <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>, and <color=#00FF00><b>+10%</b></color> <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> and <color=#00FF00><b>+25%</b></color> Max <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> per Skill level; at max Skill level its hits inflict Neurotoxin; with Hive Mind (Plant Growth), the nearest insect in a <color=#00FF00><b>1.25</b></color>-radius is taken over too, if it is in his range; with Mind Over Matter (Plant Growth), it is healed to full <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> and gains <color=#00FF00><b>50%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>"
     }
    ],
    "more": 0
@@ -3495,7 +3495,7 @@
      "kind": "plants",
      "id": "PoisonShroom",
      "name": "Poison Shroom",
-     "detail": "Poison hits"
+     "detail": "Poison hits; at max Passive level, the base internal cooldown of his primer is <color=#00FF00><b>4</b></color> seconds"
     },
     {
      "kind": "plants",
