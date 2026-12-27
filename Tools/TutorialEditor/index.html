@@ -136,13 +136,14 @@ main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
 /* the popup itself, in canvas units (1920 by 1080), numbers from Canvas.prefab's TutorialPopup */
 .pp { position: absolute; }
-.pp .fill { position: absolute; background: #fff; }
+/* the middle, the text and the arrow in the game's colours (the vine frame look, 2026-11-29); the frames here are still the old ones */
+.pp .fill { position: absolute; background: #2e2e2e; }
 .pp .frame { position: absolute; inset: 0; border-style: solid; border-width: 25px; border-image-slice: 4 fill; border-image-width: 25px; border-image-repeat: stretch; image-rendering: pixelated; pointer-events: none; }
 .pp-box { left: 11.5px; width: 656.5px; bottom: 0; height: 151.66px; cursor: pointer; }
 .pp-box .fill { left: 16.97px; right: 19.17px; top: 16.97px; bottom: 19.17px; }
-.pp-text { position: absolute; left: 31.27px; right: 25.74px; top: 27.41px; bottom: 31.05px; font: 16px/1.2 var(--f-game); color: #000; overflow: visible; overflow-wrap: break-word; white-space: normal; }
+.pp-text { position: absolute; left: 31.27px; right: 25.74px; top: 27.41px; bottom: 31.05px; font: 16px/1.2 var(--f-game); color: #fff1d6; overflow: visible; overflow-wrap: break-word; white-space: normal; }
 .pp-text .lines { display: block; white-space: pre-wrap; }
-.pp-hint { position: absolute; right: 25.74px; bottom: 24.7px; width: 12.64px; height: 14.06px; font: 700 22px/14px var(--f-game); color: #000; text-align: center; animation: blink 1s steps(1) infinite; }
+.pp-hint { position: absolute; right: 25.74px; bottom: 24.7px; width: 12.64px; height: 14.06px; font: 700 22px/14px var(--f-game); color: #ffd84a; text-align: center; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .pp-hint { animation: none; } }
 .pp-portrait { left: 11.5px; width: 140px; bottom: 151.66px; height: 140px; }
@@ -151,7 +152,7 @@ main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .pp-name { left: 551.79px; width: 116.21px; bottom: 151.66px; height: 75.72px; }
 .pp-name .fill { left: 17.19px; right: 15.69px; top: 11.16px; bottom: 11.76px; }
 .pp-name .label { position: absolute; left: 32px; width: 52.21px; top: 25.86px; height: 24.01px; display: flex; align-items: center; justify-content: center;
-  white-space: nowrap; font-family: var(--f-game); font-weight: 700; color: #1a1a1a; }
+  white-space: nowrap; font-family: var(--f-game); font-weight: 700; color: #fff1d6; }
 .overflow-line { position: absolute; left: 0; right: 0; border-top: 3px dashed #e0302099; pointer-events: none; }
 
 .note-line { font-size: 12.5px; color: var(--muted); }
