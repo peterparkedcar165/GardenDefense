@@ -134,7 +134,7 @@ public class Saguaro : Aura
     // club swing (Tommy): like the acorn knight, he hits every insect in his attack range on his target's side (straight
     // above or below him counts as either side), each for attack damage plus a share of his defense, stunning it. at max
     // attack level each hit also deals a share of his defense as poison damage, and a share of all he dealt becomes
-    // saguaro defense on himself
+    // Saguaro Armor on himself
     private void ClubSwing(Insect target)
     {
         Attack();
@@ -184,7 +184,7 @@ public class Saguaro : Aura
         return Mathf.Max(0f, before - (insect != null ? insect.health : 0f));
     }
 
-    // tops up his one saguaro defense, never past its cap (a share of his max health)
+    // tops up his one Saguaro Armor, never past its cap (a share of his max health)
     private void GainSaguaroArmor(float raw)
     {
         if (raw <= 0f || !IsAlive) return;
