@@ -251,7 +251,7 @@ public class Hellebore : Shooter
             ? $"Each attack hit reduces skill cooldown by <color=green><b>[({HData?.passiveCDRPerHit ?? 0.5f:F1}) + ({cdrpl:F1}/Lvl.)]</b></color> seconds. " +
               $"{DisplayName} gains <color=#00CED1><b>[({HData?.selfDefenseBase ?? 14}) + ({defensepl}/Lvl.)]</b></color> Base Defense [<color=#FFB6C1><b>+{defenseMP * 100f:F0}% Magic Power</b></color>]. " +
               $"Plants within attack range (excluding herself) gain <color=#9B30D0><b>Hellebore's Protection</b></color>: " +
-              $"increasing their Defense by <color=green><b>[({HData?.auraShareBase ?? 0.5f:F0}%) + ({auraShpl * 100f:F0}%/Lvl.)]</b></color> of {DisplayName}'s Defense."
+              $"increasing their Defense by <color=green><b>[({(HData?.auraShareBase ?? 0.5f) * 100f:F0}%) + ({auraShpl * 100f:F0}%/Lvl.)]</b></color> of {DisplayName}'s Defense."
             : GetPassiveDescription();
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase Cooldown Reduction per hit by <color=green><b>{cdrpl:F1}</b></color> seconds per level. [<color=green><b>+{cdrpl * effectivePath2Level:F1}</b></color>]\n\n" +

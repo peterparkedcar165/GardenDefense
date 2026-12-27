@@ -498,7 +498,7 @@ public class Tansy : Aura
         $"Illuminate the surrounding area allowing plants to see insects.\n\n" +
         $"<color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>Attack Range</b></color>.\n\n" +
         $"The radius of the orbital may be toggled from <color=green><b>1</b></color> to <color=green><b>{MaxOrbitRadius}</b></color>.\n\n" +
-        $"For each integer of radius above 1, increase <color=orange><b>Attack</b></color> and <color=orange><b>Skill</b></color> damage by <color=green><b>{DistanceBonusDamagePerRadius * 100f:F0}%</b></color>.\n\n" +
+        $"For each integer of radius above 1, increase <color=orange><b>Attack</b></color> and <color=orange><b>Skill</b></color> damage by <color=green><b>{DistanceBonusDamagePerRadius * 100f:0.#}%</b></color>.\n\n" +
         $"Each insect an orbiting petal (<color=orange><b>Attack</b></color> or <color=orange><b>Skill</b></color>) hits reduces its damage by <color=green><b>10%</b></color>, down to a minimum of <color=green><b>50%</b></color> - resetting back to full the moment it completes a lap.";
 
     public override string GetSkillDesription() =>
@@ -526,7 +526,7 @@ public class Tansy : Aura
         string p2Bonus = "Plants within illumination range gain <color=orange><b>Tansy's Light</b></color>, increasing <color=green><b>Attack Speed</b></color> by <color=green><b>15%</b></color>.";
         return $"Passive:\n\n{GetPassiveDescription()}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:F1}</b></color> per level. [<color=green><b>+{rangepl * effectivePath2Level:F1}</b></color>]\n\n" +
-               $"Increase <color=green><b>Distance Bonus Damage</b></color> by <color=green><b>{distpl * 100f:F0}%</b></color> per level. [<color=green><b>+{distpl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
+               $"Increase <color=green><b>Distance Bonus Damage</b></color> by <color=green><b>{distpl * 100f:0.#}%</b></color> per level. [<color=green><b>+{distpl * effectivePath2Level * 100f:0.#}%</b></color>]\n\n" +
                $"{Level5Section(path2Level, p2Bonus)}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
