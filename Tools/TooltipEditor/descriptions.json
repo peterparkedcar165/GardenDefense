@@ -1347,7 +1347,7 @@
       "Increase the controlled insect's <color=red><b>Max Health</b></color> by <color=green><b>{hppl * 100f:F0}%</b></color> per level. [<color=green><b>+{hppl * effectivePath3Level * 100f:F0}%</b></color>]",
       "Reduce <color=green><b>Base Skill Cooldown</b></color> by <color=green><b>{cdrpl:0.#}s</b></color> per level. [<color=green><b>-{cdrpl * effectivePath3Level:0.#}s</b></color>]"
      ],
-     "maxBonus": "The controlled insect's attacks inflict <color=purple><b>Neurotoxin</b></color>.\\n\\nElite insects can be mind controlled.",
+     "maxBonus": "The controlled insect's attacks also apply the {GetName()}'s <color=#FF80C0><b>On-Hit</b></color> effects.\\n\\nElite insects can be mind controlled.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetSkillDesription"
@@ -1881,7 +1881,7 @@
    "group": "Elements",
    "value": "purple",
    "name": "Poison",
-   "uses": 23
+   "uses": 22
   },
   {
    "group": "Elements",
@@ -1935,7 +1935,7 @@
    "group": "Used in plant tooltips",
    "value": "#FF80C0",
    "name": "On-Hit",
-   "uses": 16
+   "uses": 17
   },
   {
    "group": "Used in plant tooltips",
