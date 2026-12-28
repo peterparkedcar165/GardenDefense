@@ -43,6 +43,7 @@ MonoBehaviour:
   - {fileID: -1295805738, guid: 7c36d290250865849be4d2c525506652, type: 3}
   - {fileID: 1260414536, guid: 7c36d290250865849be4d2c525506652, type: 3}
   - {fileID: -580742761, guid: 7c36d290250865849be4d2c525506652, type: 3}
+  plantShadow: 0.5
   clouds: 0.3
   stars: 8
   starsInMiddle: 4

@@ -4,7 +4,7 @@ using UnityEngine;
 // soft ripples, sky on, no moon during night time, but perhaps stars", then "let's keep it still"). the numbers are those of the
 // page he picked it on, at Medium, Still and Sky on; one pixel is a 64th of a tile. WaterReflections reads it. lives at
 // Resources/WaterReflectionStyle.asset; every number changes live while playing, but for how many stars there are and which
-// tiles are never mirrored (those are read as the level starts)
+// tiles are never mirrored (those are read as the level starts), and a plant's shadow (read as a plant gets its tile)
 [CreateAssetMenu(fileName = "WaterReflectionStyle", menuName = "Scriptable Objects/Water Reflection Style")]
 public class WaterReflectionStyle : ScriptableObject
 {
@@ -72,6 +72,11 @@ public class WaterReflectionStyle : ScriptableObject
     [Range(0f, 10f)] public float plantRise = 2f;
     [Tooltip("tiles on an obstacle map that aren't mirrored: cliffs, and the pole of a lamp whose light is a tile of its own")]
     public Sprite[] neverMirrored = new Sprite[0];
+
+    [Header("The shadow of a plant that stands on water")]
+    [Tooltip("its round ground shadow, as a share of what it has on the ground: the water shows its reflection in the same place " +
+        "(Tommy, 2026-12-28: half as strong). read as a plant is planted, moved or revived")]
+    [Range(0f, 1f)] public float plantShadow = 0.5f;
 
     [Header("Clouds (day and desert levels; their shapes, number and drift are the cloud shadows', CloudShadowStyle)")]
     [Range(0f, 1f)] public float clouds = 0.3f;

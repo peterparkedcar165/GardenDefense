@@ -139,6 +139,28 @@ public abstract class Plant : Entity, IAttackable
         appliedPotLift = lift;
     }
 
+    // on a water tile a plant's round ground shadow is only half as strong, since the water shows its reflection in the same place
+    // (Tommy, 2026-12-28: "half as strong"; WaterReflectionStyle.plantShadow). anywhere else it is as its prefab has it, in a Water
+    // Pot too: nothing is mirrored in a pot (Claude's pick). only how see through it is changes, never its size, which the Poison
+    // Shroom's float sets and his reflection reads. called wherever a plant gets its tile, next to SitInPot
+    private SpriteRenderer groundShadow;
+    private float groundShadowAlpha;
+
+    public void SetGroundShadow()
+    {
+        if (groundShadow == null)
+        {
+            Transform found = transform.Find("Shadow");
+            groundShadow = found != null ? found.GetComponent<SpriteRenderer>() : null;
+            if (groundShadow == null) return;
+            groundShadowAlpha = groundShadow.color.a;
+        }
+        bool onWater = occupiedTile != null && occupiedTile.tileType == TileType.Water;
+        Color shade = groundShadow.color;
+        shade.a = groundShadowAlpha * (onWater ? WaterReflectionStyle.Instance.plantShadow : 1f);
+        groundShadow.color = shade;
+    }
+
     // anything else standing under tree tops (a flower or water pot), drawn behind the trees the same way. order: its
     // place among the things behind the trees (a pot goes under its plant)
     public static void SortBehindTrees(GameObject thing, int order = UnderTreesOrder)
@@ -507,6 +529,7 @@ public abstract class Plant : Entity, IAttackable
         plant.ApplyHighgroundBonus(tile.isHighground);
         plant.SortUnderTrees();
         plant.SitInPot();
+        plant.SetGroundShadow();
         if (restoreMulches) MulchManager.RestoreMulches(record, plant);
 
         tile.isOccupied = true;
@@ -1718,6 +1741,7 @@ public abstract class Plant : Entity, IAttackable
         ApplyHighgroundBonus(destination.isHighground);
         SortUnderTrees();
         SitInPot();
+        SetGroundShadow();
 
         transplantCooldownTimer = TransplantFertilizerEffect.CooldownSeconds;
     }
