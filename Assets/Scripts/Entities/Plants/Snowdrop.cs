@@ -192,7 +192,8 @@ public class Snowdrop : Shooter
     // his body (Tommy's art, 2026-12-28, GD - Snowdrop Animations Prompt). his idle plays on its own; every other move is shown frame
     // by frame from here, so a snowball leaves on the very frame his hand lets go and his beam starts when his body says so. it
     // all waits while he is Frozen Solid. his body stands still as he throws (Tommy, 2026-12-28: "remove that bump"): the fire
-    // loop's frames are lined up on it by their pivots, and his fire end, a stretch and a squash, isn't played
+    // loop's sheet has it in the same place in every frame (GD - Snowdrop Attack Recoil Prompt), and his fire end, a stretch and a
+    // squash, isn't played
     private enum Move { Idle, FireStart, FireLoop, ChargeStart, BeamStart, BeamLoop, SkillEnd, Bind, BeamRaise }
     private static readonly int[] MoveFrames = { 6, 4, 16, 4, 9, 24, 3, 28, 3 };
     private static readonly int[] MoveStates =
