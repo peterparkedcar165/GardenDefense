@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7224c866ffb64c4a9424400aef74e746, type: 3}
+  m_Name: FriendFoeOutlineStyle
+  m_EditorClassIdentifier: Assembly-CSharp::FriendFoeOutlineStyle
+  on: 1
+  shader: {fileID: 4800000, guid: 08cbfbf998ab46538480086314076e15, type: 3}
+  friend: {r: 0.56078431, g: 0.89019608, b: 0.41960784, a: 1}
+  foe: {r: 1, g: 0.18823529, b: 0.18823529, a: 1}
+  friendColourBlind: {r: 0.3372549, g: 0.70588235, b: 0.91372549, a: 1}
+  foeColourBlind: {r: 0.83529412, g: 0.36862745, b: 0, a: 1}
+  thickness: 1
+  strength: 0.6
+  bodyAlpha: 200

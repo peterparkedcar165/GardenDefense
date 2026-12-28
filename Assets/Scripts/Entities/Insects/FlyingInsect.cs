@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class FlyingInsect : Insect
@@ -7,6 +8,12 @@ public abstract class FlyingInsect : Insect
 
     // its flying sprite, facing left like the ground one (both mirrored to face right, Insect.ShowFacing)
     [SerializeField] private Sprite spriteFlyLeft;
+
+    public override void AddSprites(List<Sprite> to)
+    {
+        base.AddSprites(to);
+        to.Add(spriteFlyLeft);
+    }
 
     public float flightSpeed; // flight speed is ALWAYS 2x of movementSpeed
     public float flightHeight;

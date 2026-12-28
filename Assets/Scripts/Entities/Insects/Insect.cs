@@ -278,6 +278,14 @@ public abstract class Insect : Entity, IAttackable
     private const float StillDelay = 0.1f;
 
     protected override SpriteRenderer GetMainRenderer() => _spriteRenderer != null ? _spriteRenderer : base.GetMainRenderer();
+
+    // the sprites of its own that it can show, its prefab's as well: what is made of them once can be ready before one of them
+    // walks in (FriendFoeOutlines)
+    public virtual void AddSprites(List<Sprite> to)
+    {
+        to.Add(spriteLeft);
+        to.Add(spriteAttackLeft);
+    }
     private Vector3 _prevPosition;
     // where its road starts: the spawn point it came from, or for one born along the road (a Queen Ant's young, a swarm's
     // companions) its parent's. friendlies walk back here and destroy themselves (MoveBackward)

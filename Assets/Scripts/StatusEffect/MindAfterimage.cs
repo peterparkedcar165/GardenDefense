@@ -101,17 +101,26 @@ public class MindAfterimage : MonoBehaviour
         copy.transform.localScale = scale * swell;
     }
 
-    // moves a sorting group to where a body is sorted (its own group's place, under tree tops), so much further forward: a
-    // hair, and what it holds lies over that body and still under whatever stands in front of it (LitHighlight as well)
+    // moves a sorting group to where a body is sorted, so much further forward: a hair, and what it holds lies over that body
+    // and still under whatever stands in front of it (LitHighlight as well)
     public static void SortInFront(SortingGroup sorter, SpriteRenderer body, float by)
+    {
+        float sortY = SortedAt(body, out int layer, out int order);
+        sorter.sortingLayerID = layer;
+        sorter.sortingOrder = order;
+        Vector3 at = body.transform.position;
+        sorter.transform.position = new Vector3(at.x, sortY - by, at.z);
+    }
+
+    // where a body is sorted: its layer, its order and how far up (its own group's, under tree tops). FriendFoeOutlines puts its
+    // line a hair behind that
+    public static float SortedAt(SpriteRenderer body, out int layer, out int order)
     {
         SortingGroup group = body.GetComponentInParent<SortingGroup>();
         bool grouped = group != null && group.enabled;
-        sorter.sortingLayerID = grouped ? group.sortingLayerID : body.sortingLayerID;
-        sorter.sortingOrder = grouped ? group.sortingOrder : body.sortingOrder;
-        Vector3 at = body.transform.position;
-        float sortY = grouped ? group.transform.position.y
-            : body.spriteSortPoint == SpriteSortPoint.Pivot ? at.y : body.bounds.center.y;
-        sorter.transform.position = new Vector3(at.x, sortY - by, at.z);
+        layer = grouped ? group.sortingLayerID : body.sortingLayerID;
+        order = grouped ? group.sortingOrder : body.sortingOrder;
+        return grouped ? group.transform.position.y
+            : body.spriteSortPoint == SpriteSortPoint.Pivot ? body.transform.position.y : body.bounds.center.y;
     }
 }

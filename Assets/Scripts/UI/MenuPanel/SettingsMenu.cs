@@ -289,17 +289,20 @@ public class SettingsMenu : MonoBehaviour
         GameSettings.Changed -= RefreshPreview;
     }
 
-    // accessibility (Tommy left it to Claude, 2026-11-29): colour-blind friendly health bars, the text size and calmer
-    // flashing, then a preview of the bars and the element colours with their icons that follows the toggles as they
-    // change. the health bar marks at 50% and 25% are gone (Tommy, 2026-11-30: remove them)
+    // accessibility (Tommy left it to Claude, 2026-11-29): colour-blind friendly health bars and outlines, the thin outlines
+    // themselves (a proposal of GD - Friend and Foe Outlines Prompt, 2026-12-28), the text size and calmer flashing, then a preview
+    // of the bars and the element colours with their icons that follows the toggles as they change. the health bar marks at 50% and
+    // 25% are gone (Tommy, 2026-11-30: remove them). the page is full at large text: a longer text or another row needs room
     private static readonly string[] TextSizes = { "Normal", "Large" };
     private readonly List<(Image fill, float share)> previewBars = new List<(Image, float)>();
 
     private void BuildAccessibility(RectTransform page)
     {
         MenuPanel.Row(page, "Colour-blind friendly colours",
-            "Health bars go blue, yellow and orange instead of green, yellow and red. Clear for all three kinds of colour blindness.", out RectTransform c);
+            "Health bars and outlines go blue and orange, not green and red.", out RectTransform c);
         MenuToggle.Create(c, GameSettings.ColourBlind, GameSettings.SetColourBlind);
+        MenuPanel.Row(page, "Friend and foe outlines", "Green round plants, red round insects.", out c);
+        MenuToggle.Create(c, GameSettings.FriendFoeOutlines, GameSettings.SetFriendFoeOutlines);
         MenuPanel.Row(page, "Text size", "Large draws the game font 3 times its size instead of 2, so it stays sharp.", out c);
         MenuSelector.Create(c, TextSizes, GameSettings.LargeText ? 1 : 0, i => GameSettings.SetLargeText(i == 1));
         MenuPanel.Row(page, "Reduce flashing", "Calms pulsing pips, glitter and level up pops.", out c);
@@ -345,7 +348,7 @@ public class SettingsMenu : MonoBehaviour
             if (icon.sprite == null) icon.enabled = false;
         }
 
-        Para(strip, "Always on, no setting needed: skill squares and element fertilizers show the element's icon beside its colour, since Fire and Grass, and Water and Poison, look alike to many colour-blind players.",
+        Para(strip, "Always on: skill squares and element fertilizers show the element's icon too, since Fire and Grass, and Water and Poison, can look alike.",
             15f, MenuPanel.Muted, Ink, 2f);
         GameSettings.Changed += RefreshPreview;
         RefreshPreview();

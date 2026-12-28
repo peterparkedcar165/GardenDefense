@@ -97,6 +97,8 @@ public class ProceduralLevel : SpawnManager
         SunRays.Create(config);
         // what stands by the water mirrored in it, and the sky (Tommy, 2026-12-27)
         WaterReflections.Create(config);
+        // a thin green line round every plant, a red one round every insect (Tommy, 2026-12-27)
+        FriendFoeOutlines.Create(GetInsectPrefabs());
         FertilizerSelectionUI.instance?.Configure(config.fertilizers);
         FertilizerManager.instance?.ResetForLevel();
         MulchManager.instance?.ResetForLevel();

@@ -35,6 +35,8 @@ public static class GameSettings
 
     // accessibility
     public static bool ColourBlind { get; private set; }
+    // the thin line round every plant and insect (FriendFoeOutlines), on for a new player
+    public static bool FriendFoeOutlines { get; private set; } = true;
     public static bool LargeText { get; private set; }
     public static bool ReduceFlashing { get; private set; }
 
@@ -56,6 +58,7 @@ public static class GameSettings
         PauseOnLostFocus = PlayerPrefs.GetInt("PauseOnLostFocus", 1) == 1;
         AutoCast = PlayerPrefs.GetInt("AutoCast", 1) == 1;
         ColourBlind = PlayerPrefs.GetInt("ColourBlindColours", 0) == 1;
+        FriendFoeOutlines = PlayerPrefs.GetInt("FriendFoeOutlines", 1) == 1;
         LargeText = PlayerPrefs.GetInt("LargeText", 0) == 1;
         ReduceFlashing = PlayerPrefs.GetInt("ReduceFlashing", 0) == 1;
         ApplyFrameRate();
@@ -85,6 +88,7 @@ public static class GameSettings
     public static void SetAutoCast(bool on) { AutoCast = on; Save("AutoCast", on); }
 
     public static void SetColourBlind(bool on) { ColourBlind = on; Save("ColourBlindColours", on); }
+    public static void SetFriendFoeOutlines(bool on) { FriendFoeOutlines = on; Save("FriendFoeOutlines", on); }
     public static void SetLargeText(bool on) { LargeText = on; Save("LargeText", on); }
     public static void SetReduceFlashing(bool on) { ReduceFlashing = on; Save("ReduceFlashing", on); }
 

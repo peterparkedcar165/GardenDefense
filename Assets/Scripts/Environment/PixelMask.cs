@@ -362,6 +362,9 @@ public static class PixelMask
         return lastAlpha;
     }
 
+    // the same of any part of a sheet, not kept (OutlineMask). null when it can't be read
+    public static byte[] AlphaOf(Texture2D sheet, RectInt part) => sheet != null ? RegionAlpha(sheet, part) : null;
+
     // the alpha of one part of a texture, row by row from the bottom left, read straight when it's readable, otherwise
     // only that part copied off the graphics card
     private static byte[] RegionAlpha(Texture2D tex, RectInt r)
