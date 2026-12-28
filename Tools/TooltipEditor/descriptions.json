@@ -1344,8 +1344,7 @@
      "details": "Take over an insect's mind, granting it <color=green><b>[({(PSData?.baseControlledHealthBonus ?? 0.5f) * 100f:F0}%) + ({hppl * 100f:F0}%/Lvl.)]</b></color> <color=red><b>Max Health</b></color>. For the remainder of its lifetime, it walks backwards along the path and fights for the garden.",
      "upgrades": [
       "Increase the controlled insect's <color=green><b>Attack Damage</b></color> by <color=green><b>{adpl * 100f:F0}%</b></color> per level. [<color=green><b>+{adpl * effectivePath3Level * 100f:F0}%</b></color>]",
-      "Increase the controlled insect's <color=red><b>Max Health</b></color> by <color=green><b>{hppl * 100f:F0}%</b></color> per level. [<color=green><b>+{hppl * effectivePath3Level * 100f:F0}%</b></color>]",
-      "Reduce <color=green><b>Base Skill Cooldown</b></color> by <color=green><b>{cdrpl:0.#}s</b></color> per level. [<color=green><b>-{cdrpl * effectivePath3Level:0.#}s</b></color>]"
+      "Increase the controlled insect's <color=red><b>Max Health</b></color> by <color=green><b>{hppl * 100f:F0}%</b></color> per level. [<color=green><b>+{hppl * effectivePath3Level * 100f:F0}%</b></color>]"
      ],
      "maxBonus": "The controlled insect's attacks also apply the {GetName()}'s <color=#FF80C0><b>On-Hit</b></color> effects.\\n\\nElite insects can be mind controlled.",
      "maxBonusDetails": null,
@@ -1409,8 +1408,7 @@
      "overview": "Target a tile where a plant has fallen to resurrect it, with the mulches it had. The plant is then healed for <color=green><b>{RevivalHealFlat:F0}</b></color> [<color=#FFB6C1><b>+{RevivalMPHeal:F0}</b></color>] Health.\\n\\nHealing the dead plant past its <color=red><b>Max Health</b></color> overheals it, granting <color=green><b>Verdant Guard</b></color> equal to the amount of overheal, for <color=green><b>{VerdantGuardDuration:F0}</b></color> seconds.",
      "details": "Target a tile where a plant has fallen to resurrect it, with the mulches it had. The plant is then healed for <color=green><b>[({RevivalBaseHeal:F0}) + ({RevivalHealPerLevel:F0}/Lvl.) + <color=#FFB6C1><b>{(RData?.skillHealMPScaling ?? 0.30f) * 100f:F0}% Magic Power</b></color>]</b></color> Health.\\n\\nHealing the dead plant past its <color=red><b>Max Health</b></color> overheals it, granting <color=green><b>Verdant Guard</b></color> equal to the amount of overheal, for <color=green><b>{VerdantGuardDuration:F0}</b></color> seconds.",
      "upgrades": [
-      "Increase <color=green><b>Resurrection Heal</b></color> by <color=green><b>{RevivalHealPerLevel:F0}</b></color> per level. [<color=green><b>+{RevivalHealPerLevel * effectivePath3Level:F0}</b></color>]",
-      "Reduce <color=green><b>Base Skill Cooldown</b></color> by <color=green><b>{Mathf.RoundToInt(cdrpl)}s</b></color> per level, never below <color=green><b>{MinSkillCooldown:F0}s</b></color>. [<color=green><b>-{Mathf.RoundToInt(cdrpl * effectivePath3Level)}s</b></color>]"
+      "Increase <color=green><b>Resurrection Heal</b></color> by <color=green><b>{RevivalHealPerLevel:F0}</b></color> per level. [<color=green><b>+{RevivalHealPerLevel * effectivePath3Level:F0}</b></color>]"
      ],
      "maxBonus": "The revival heal also fills up her {GoldenSapLabel} at the same rate as her attack's heal (<color=#FFD700><b>{SapConversion * 100f:F0}%</b></color>).",
      "maxBonusDetails": null,
@@ -1539,7 +1537,7 @@
       "Increase duration by <color=green><b>{durpl:F0}</b></color> second per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]",
       "Increase Attack Speed by <color=green><b>{aspl:F1}</b></color> per level. [<color=green><b>+{aspl * effectivePath3Level:F1}</b></color>]"
      ],
-     "maxBonus": "While the Skill is active, the bonded plant gains <color=green><b>{PartnerHasteBonus * 100f:F0}%</b></color> Attack Speed.",
+     "maxBonus": "The <color=#00FFFF><b>Ice Beam</b></color> pierces all targets and extends infinitely.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetSkillDesription"
@@ -1869,7 +1867,7 @@
    "group": "Elements",
    "value": "green",
    "name": "Grass",
-   "uses": 1125
+   "uses": 1117
   },
   {
    "group": "Elements",
@@ -1887,7 +1885,7 @@
    "group": "Elements",
    "value": "#00FFFF",
    "name": "Ice",
-   "uses": 33
+   "uses": 34
   },
   {
    "group": "Damage types",
