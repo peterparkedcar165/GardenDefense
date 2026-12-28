@@ -21,6 +21,21 @@ public class BombardierBeetle : Insect, IShooterInsect
     // a taunt held it in place last frame, so it walks on once the taunt ends between shots
     private bool heldByTaunt;
     private Vector3 lockedPosition;
+    private float PostFireDelay => BData != null ? BData.postFireDelay : 0.35f;
+
+    // it stands for the rest of its shot and the beat after it, and for good while a taunt holds it
+    protected override float OwnStop => !attackMovementPaused ? 0f : heldByTaunt ? Mathf.Infinity
+        : isCharging ? chargeTimer + PostFireDelay : isPostFireDelay ? postFireTimer : 0f;
+    protected override float NextStop => team != Team.Friendly && attackSpeed > 0f && PlantInRange()
+        ? Mathf.Max(0f, 1f / attackSpeed - fireCooldownTimer) : Mathf.Infinity;
+
+    private bool PlantInRange()
+    {
+        foreach (Plant plant in Plant.allPlants)
+            if (plant != null && plant.IsAlive && CanReachPlant(plant) &&
+                plant.SeenDistance(Vector3.Distance(transform.position, plant.GetApproachPoint(transform.position))) <= attackRange) return true;
+        return false;
+    }
 
     protected override void Awake()
     {
@@ -169,7 +184,7 @@ public class BombardierBeetle : Insect, IShooterInsect
         // attackMovementPaused (if it was ever set) stays true through this delay too - only
         // cleared once the delay itself elapses, in TickAttack
         isPostFireDelay = true;
-        postFireTimer = BData != null ? BData.postFireDelay : 0.35f;
+        postFireTimer = PostFireDelay;
     }
 
     private void SpawnProjectile(Vector3 impactPosition, Entity primaryTarget)

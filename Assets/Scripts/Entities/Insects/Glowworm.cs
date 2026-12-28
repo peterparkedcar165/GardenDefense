@@ -58,6 +58,9 @@ public class Glowworm : Insect
         base.Move();
     }
 
+    // it stands for the rest of its cast
+    protected override float OwnStop => _isCasting ? Mathf.Max(0f, _castTimer) : base.OwnStop;
+
     protected override void Update()
     {
         base.Update();

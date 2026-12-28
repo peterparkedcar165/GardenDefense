@@ -28,6 +28,13 @@ public class WoodAnt : Ant, IShooterInsect
     private const float AbdomenX = 0.7f, AbdomenY = -0.05f;
 
     private float ChannelTime => WData != null ? WData.channelTime : 2.5f;
+    private float PostFireDelay => WData != null ? WData.postFireDelay : 0.35f;
+
+    // it stands for the rest of its spray and the beat after it, and for good while a taunt holds it
+    protected override float OwnStop => !attackMovementPaused ? 0f : heldByTaunt ? Mathf.Infinity
+        : channeling ? channelTimer + PostFireDelay : Mathf.Max(0f, postFireTimer);
+    protected override float NextStop => team != Team.Friendly && attackSpeed > 0f && attackDamage > 0f
+        && !HasEffect<ObliviousEffect>() && NearestPlantInRange() != null ? Mathf.Max(0f, 1f / attackSpeed - cooldownTimer) : Mathf.Infinity;
 
     protected override void Awake()
     {
@@ -132,7 +139,7 @@ public class WoodAnt : Ant, IShooterInsect
         Vector3 launch = charge != null ? new Vector3(charge.position.x, transform.position.y, 0f) : transform.position;
         StopChannel();
         if (target != null) Spray(launch, launchHeight, target);
-        postFireTimer = WData != null ? WData.postFireDelay : 0.35f;
+        postFireTimer = PostFireDelay;
     }
 
     private void Spray(Vector3 launch, float launchHeight, Entity target)

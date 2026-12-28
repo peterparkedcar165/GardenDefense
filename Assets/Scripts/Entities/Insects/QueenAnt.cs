@@ -9,6 +9,9 @@ public class QueenAnt : Ant
 
     private float spawnTimer;
     private bool isSpawning;
+    // when the brood she stands still for is all there, by the game's clock
+    private float broodDone;
+    protected override float OwnStop => isSpawning ? Mathf.Max(0f, broodDone - Time.time) : base.OwnStop;
 
     // Queen's Aura: same aura shape as Scout Ant's own (3-radius), but regenerates 3% of max
     // health per second and grants flat Armor/Magic Armor instead of Movement Speed - and only
@@ -115,6 +118,7 @@ public class QueenAnt : Ant
             while (HasEffect<HardCrowdControl>())
                 yield return null;
             SpawnRandomAnt();
+            broodDone = Time.time + (antsPerSpawn - i) * interval;
             yield return new WaitForSeconds(interval);
         }
         isSpawning = false;

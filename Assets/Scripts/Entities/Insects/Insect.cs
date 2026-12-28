@@ -1302,11 +1302,6 @@ public abstract class Insect : Entity, IAttackable
         return false;
     }
 
-    // where it will stand in seconds from now if it keeps doing what it does now (Tommy, 2026-12-11: the aloe vera's
-    // catapulted droplet, "careful of turns and corners"): the way Move() takes it, walking along its path round its
-    // corners, chasing the plant it targets until it is in reach, or walking its way back to the path after a knock, then
-    // on along the path. where it is when it can't walk now (paused, attacking, held, in the air, carried, dying); a push
-    // still sliding it adds what's left of the slide. an insect that moves its own way (Move overridden) can override this
     // where a straight shot from `from` at this speed meets it (Tommy, 2026-12-24: the leaf ranger's arrow aims ahead instead of
     // homing): its spot that many seconds ahead (PredictPosition, round its turns and corners), worked out a few times over so the
     // flight time and the spot agree; the flight counts the shot's climb to a flyer's height, as Projectile splits its speed. delay: the shot only leaves that
@@ -1324,15 +1319,25 @@ public abstract class Insect : Entity, IAttackable
         return at;
     }
 
+    // where it will stand in seconds from now if it keeps doing what it does now (Tommy, 2026-12-11: the aloe vera's
+    // catapulted droplet, "careful of turns and corners"): the way Move() takes it, walking along its path round its
+    // corners, chasing the plant it targets until it is in reach, or walking its way back to the path after a knock, then
+    // on along the path. one that stands still now stays for as long as that lasts and walks in the time left after it (Tommy,
+    // 2026-12-28: "for skills that are auto cast aiming, please consider if an insect is immobilized or attacking"): StopLeft,
+    // or its bite at a plant it bites once and walks on from (Low aggressivity). it stays for good while it attacks until its
+    // target is gone, or is held, paused, in the air, carried or dying. one that stops for its next shot before then is where it
+    // stops (NextStop). a push still sliding it adds what's left of the slide. an insect that moves its own way (Move
+    // overridden) can override this, or OwnStop
     public virtual Vector3 PredictPosition(float seconds)
     {
         Vector3 here = transform.position;
         if (seconds <= 0f || isDying || waypoints == null) return here;
-        if (movementPaused || attackMovementPaused || carriedBy != null) return here;
+        if (movementPaused || carriedBy != null) return here;
         // momentum fades at 5 a second (Move), so what's left of a push carries it about momentum / 5 further
-        if (windMomentum.sqrMagnitude > 0.001f) return here + (Vector3)(windMomentum / 5f);
-        if (HasEffect<HardCrowdControl>() || HasEffect<BubblePrisonEffect>()) return here;
+        if (windMomentum.sqrMagnitude > 0.001f && !attackMovementPaused) return here + (Vector3)(windMomentum / 5f);
         if (affectedByGravity && !isOnGround) return here;
+        seconds = Mathf.Min(seconds - StopLeft(), NextStop);
+        if (seconds <= 0f) return here;
 
         float distance = GetMoveSpeed() * seconds;
         if (_returningToPath)
@@ -1355,12 +1360,33 @@ public abstract class Insect : Entity, IAttackable
             Vector3 approach = moveTarget.GetApproachPoint(here);
             approach.z = here.z;
             float gap = Vector3.Distance(here, approach) - attackRange;
-            if (gap <= 0f) return here;
-            return here + (approach - here).normalized * Mathf.Min(distance, gap);
+            if (gap > 0f) return here + (approach - here).normalized * Mathf.Min(distance, gap);
+            // in reach: only one that bites a plant once (UpdateAttack) walks on, after the bite it is taking now
+            if (aggressivity != Aggressivity.Low || moveTarget is not Plant || attackSpeed <= 0f || Taunter() != null) return here;
+            distance -= GetMoveSpeed() * Mathf.Max(0f, 1f / attackSpeed - attackTimer);
+            if (distance <= 0f) return here;
         }
         if (team == Team.Friendly) return here;
         return PointAheadFrom(here, currentWaypointIndex, ref distance);
     }
+
+    // how many more seconds it can't walk: what is left of a stun, a freeze, a web or a bubble on it, or of a stop of its own,
+    // whichever is longer
+    private float StopLeft()
+    {
+        float left = OwnStop;
+        foreach (StatusEffect effect in activeEffects)
+            if (effect is HardCrowdControl || effect is BubblePrisonEffect) left = Mathf.Max(left, effect.duration);
+        return left;
+    }
+
+    // how many more seconds it stands for something of its own, a shot it charges, a brood or a cast. each insect that stops for one
+    // answers for itself; one that can't tell stands for good
+    protected virtual float OwnStop => attackMovementPaused ? Mathf.Infinity : 0f;
+
+    // how many seconds it walks until it stops to attack again, for one that shoots and walks on: when its next shot is ready, if a
+    // plant is in its range now
+    protected virtual float NextStop => Mathf.Infinity;
 
     public Transform GetCurrentWaypoint()
     {
