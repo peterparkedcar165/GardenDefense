@@ -117,7 +117,7 @@ MonoBehaviour:
   skillSound:
     clips: []
   baseConeAngle: 30
-  blowFlameTime: 0.7
+  blowFlameTime: 0.4
   chargeSparksPerSecond: 28
   chargeSparkTime: 0.2
   chargeSparkPixels: 2
@@ -126,7 +126,7 @@ MonoBehaviour:
   handFlameFlickerSpeed: 8
   breathFlamesPerSecond: 160
   breathFlameSize: 0.25
-  breathEmbersPerSecond: 14
+  breathEmbersPerSecond: 24
   breathEmberTime: 0.4
   breathEmberSize: 0.08
   breathFadeTime: 0.6
@@ -137,7 +137,7 @@ MonoBehaviour:
   baseWispMagicArmor: 12
   baseBoltDamage: 36
   backfireDelay: 0.5
-  boltSpeed: 13.5
+  boltSpeed: 9
   wispEmbersPerSecond: 10
   wispEmbersFlyingPerSecond: 30
   wispEmberTime: 0.6
@@ -153,4 +153,4 @@ MonoBehaviour:
   guardBaseAttackSpeedBonus: 0.1
   path3GuardAttackSpeedPerLevel: 0.05
   floralGlowMaxLevelAttackSpeedBonus: 0.15
-  floralGlowProjectileSpeed: 9
+  floralGlowProjectileSpeed: 6

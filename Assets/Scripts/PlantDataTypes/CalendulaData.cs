@@ -8,8 +8,8 @@ public class CalendulaData : PlantData
     [Header("Attack: the blow")]
     [Tooltip("the cone her flame fills, in degrees, aimed at her target and as long as her attack range")]
     public float baseConeAngle = 30f;
-    [Tooltip("seconds her blown flame takes to reach the end of the cone (its particles and its damage), slower than a shot: it is blown")]
-    public float blowFlameTime = 0.7f;
+    [Tooltip("seconds her blown flame takes to reach the end of the cone, its particles and its damage both: lower is faster")]
+    public float blowFlameTime = 0.4f;
     [Tooltip("sparks a second that fly from her lantern to her hand while she gathers the flame")]
     public float chargeSparksPerSecond = 28f;
     [Tooltip("seconds a spark takes from the lantern to her hand")]
@@ -28,8 +28,8 @@ public class CalendulaData : PlantData
     public float breathFlamesPerSecond = 160f;
     [Tooltip("a flame's biggest height in world units, give or take a fifth (her old fire particles were 0.1 to 0.3)")]
     public float breathFlameSize = 0.25f;
-    [Tooltip("embers a second each flame sheds behind it")]
-    public float breathEmbersPerSecond = 14f;
+    [Tooltip("embers a second each flame sheds behind it (raise it with a faster flame, or its trail gets thinner)")]
+    public float breathEmbersPerSecond = 24f;
     [Tooltip("seconds an ember hangs before it is gone")]
     public float breathEmberTime = 0.4f;
     [Tooltip("an ember's height in world units, give or take a quarter")]

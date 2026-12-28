@@ -369,8 +369,9 @@ public class Calendula : Aura
     protected override bool PlaysOwnAttackSound => true;
 
     // how long the blown flame takes to reach the end of the cone: its particles and its damage sweep (Tommy, 2026-12-01:
-    // 0.7 s, slower than the 0.3 s it was, as it is blown and not propelled)
-    private float FlameTime => Mathf.Max(0.05f, CData?.blowFlameTime ?? 0.7f);
+    // slower than the 0.3 s it was, as it is blown and not propelled; it was 0.7 s until 2026-12-27, when he wanted "the fire
+    // to move faster, and the damage to be dealt faster too"; the 0.4 is Claude's number)
+    private float FlameTime => Mathf.Max(0.05f, CData?.blowFlameTime ?? 0.4f);
 
     // where her lantern's flame and her free hand are on each frame of the blow clip up to the blow, in art pixels of its
     // 64 px cells from the top left (read off Tommy's art, 2026-12-01). her lantern hangs at her side, then behind her

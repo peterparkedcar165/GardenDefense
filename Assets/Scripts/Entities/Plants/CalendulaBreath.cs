@@ -76,7 +76,7 @@ public class CalendulaBreath : MonoBehaviour
         breath.breathTime = Mathf.Max(0.02f, breathTime);
         breath.flamesPerSecond = Mathf.Max(1f, numbers?.breathFlamesPerSecond ?? 160f);
         breath.flameSize = Mathf.Max(0.02f, numbers?.breathFlameSize ?? 0.25f);
-        breath.embersPerSecond = Mathf.Max(0f, numbers?.breathEmbersPerSecond ?? 14f);
+        breath.embersPerSecond = Mathf.Max(0f, numbers?.breathEmbersPerSecond ?? 24f);
         breath.emberTime = Mathf.Max(0.05f, numbers?.breathEmberTime ?? 0.4f);
         breath.emberSize = Mathf.Max(0.01f, numbers?.breathEmberSize ?? 0.08f);
         breath.fadeTime = Mathf.Max(0.05f, numbers?.breathFadeTime ?? 0.6f);
