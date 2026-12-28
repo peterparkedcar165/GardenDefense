@@ -21,6 +21,8 @@ public class SegmentedLoop : MonoBehaviour
     // fading out: the sources going quiet, from what volume, and since when
     private float fadeStart = -1f, fadeLength;
     private float beginFrom, loopFrom;
+    // a plain loop fading in: since when, and from what volume
+    private float riseStart = -1f, riseFrom;
     private float endIn = -1f;
     // held for the game's pause: since when, and how long the beginning still had to go before the loop when it was held
     private bool held;
@@ -66,12 +68,15 @@ public class SegmentedLoop : MonoBehaviour
         endIn = -1f;
         end.Stop();
         float volume = sound.volume;
-        if (goesOn) { loop.volume = volume; return; }
+        bool rises = sound.begin == null && sound.fadeIn > 0f;
+        riseStart = rises ? Time.unscaledTime : -1f;
+        riseFrom = goesOn ? loop.volume : 0f;
+        if (goesOn) { if (!rises) loop.volume = volume; return; }
         double now = AudioSettings.dspTime + 0.02;
         begin.Stop();
         loop.Stop();
         loop.clip = sound.loop;
-        loop.volume = volume;
+        loop.volume = rises ? 0f : volume;
         if (sound.begin != null)
         {
             begin.clip = sound.begin;
@@ -88,6 +93,7 @@ public class SegmentedLoop : MonoBehaviour
     {
         if (!playing) return;
         playing = false;
+        riseStart = -1f;
         bool early = parts != null && parts.begin != null && AudioSettings.dspTime < loopStartsAt - parts.begin.length * (1f - parts.earlyShare);
         beginFrom = begin.volume;
         loopFrom = loop.volume;
@@ -113,6 +119,7 @@ public class SegmentedLoop : MonoBehaviour
         held = false;
         loopLeftAtHold = -1;
         fadeStart = -1f;
+        riseStart = -1f;
         endIn = -1f;
         begin.Stop();
         loop.Stop();
@@ -133,6 +140,12 @@ public class SegmentedLoop : MonoBehaviour
             float t = Mathf.Clamp01((now - endIn) / EndCrossfade);
             end.volume = parts.volume * t;
             if (t >= 1f) endIn = -1f;
+        }
+        if (riseStart >= 0f && parts != null)
+        {
+            float t = Mathf.Clamp01((now - riseStart) / Mathf.Max(0.001f, parts.fadeIn));
+            loop.volume = Mathf.Lerp(riseFrom, parts.volume, t);
+            if (t >= 1f) riseStart = -1f;
         }
         if (fadeStart < 0f) return;
         float k = Mathf.Clamp01((now - fadeStart) / Mathf.Max(0.001f, fadeLength));
@@ -166,6 +179,7 @@ public class SegmentedLoop : MonoBehaviour
         held = false;
         float pausedFor = Time.unscaledTime - heldSince;
         if (fadeStart >= 0f) fadeStart += pausedFor;
+        if (riseStart >= 0f) riseStart += pausedFor;
         if (endIn >= 0f) endIn += pausedFor;
         begin.UnPause();
         loop.UnPause();
@@ -191,6 +205,8 @@ public class SoundLoopParts
     public AudioClip loop;
     [Tooltip("played once when it stops, crossfaded in from whatever is playing. none: it fades out")]
     public AudioClip end;
+    [Tooltip("seconds it takes to fade in when it starts, with no beginning")]
+    [Min(0f)] public float fadeIn = 0f;
     [Tooltip("seconds it takes to fade out when it stops, with no ending")]
     [Min(0f)] public float fadeOut = 0.15f;
     [Range(0f, 1f)] public float volume = 0.5f;

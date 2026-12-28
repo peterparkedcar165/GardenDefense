@@ -149,9 +149,26 @@ public class Snowdrop : Shooter
         // lit up while the primary beam is too, since there's no secondary shot without a primary one
         GameObject secondaryTarget = (HasSecondTarget && currentTarget != null) ? FindTarget(excluding: currentTarget) : null;
         DriveBeam(iceBeam2, secondaryTarget, ref _beam2WasActive, ref _beam2TargetGo, ref _beam2TargetInsect);
+        SoundBeam();
 
         ResyncBond();
         UpdateBondHighlight();
+    }
+
+    // the beam's loop (Tommy, 2026-12-28), from when it can be seen to when it goes: not as he winds up, nor with no target. a new
+    // target goes on with the same loop. it holds for the pause menu and goes with him (SegmentedLoop)
+    private SegmentedLoop _beamSound;
+    private bool _beamSounds;
+
+    private void SoundBeam()
+    {
+        bool sounds = _beamWasActive && iceBeam != null && iceBeam.Shows;
+        if (sounds == _beamSounds) return;
+        _beamSounds = sounds;
+        if (!sounds) { if (_beamSound != null) _beamSound.Stop(); return; }
+        if (SData == null) return;
+        if (_beamSound == null) _beamSound = SegmentedLoop.On(transform);
+        _beamSound.Play(SData.iceBeamSound);
     }
 
     // one beam this frame: on while it has a target, from the ball in his hands

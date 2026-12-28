@@ -134,6 +134,14 @@ MonoBehaviour:
   iceBeamDurationPerLevel: 1
   iceBeamAttackSpeed: 2.5
   iceBeamAttackSpeedPerLevel: 0.3
+  iceBeamSound:
+    begin: {fileID: 0}
+    loop: {fileID: 8300000, guid: 81a7af61c22b41858ec178225a292f5d, type: 3}
+    end: {fileID: 0}
+    fadeIn: 0.1
+    fadeOut: 0.3
+    volume: 0.5
+    earlyShare: 0.4
   animationFrameTime: 0.1
   firstThrowPixel: {x: 54, y: 78}
   secondThrowPixel: {x: 37, y: 80}

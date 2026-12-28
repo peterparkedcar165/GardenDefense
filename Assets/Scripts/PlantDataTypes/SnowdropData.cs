@@ -26,6 +26,9 @@ public class SnowdropData : PlantData
     public float iceBeamAttackSpeed              = 3f;
     public float iceBeamAttackSpeedPerLevel      = 0.4f;
 
+    [Tooltip("loops while his beam is on screen (Tommy, 2026-12-28: magic ice beam loop), fading in and out with it. one loop, also with two beams")]
+    public SoundLoopParts iceBeamSound;
+
     // his art (Tommy, 2026-12-28, GD - Snowdrop Animations Prompt). his body's clips are in his controller; these are the frames
     // his scripts play. everything runs at 10 frames a second, only his idle at 6 (Tommy)
     [Header("Look")]
