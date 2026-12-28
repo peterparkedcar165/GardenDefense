@@ -155,8 +155,8 @@ MonoBehaviour:
       maxPitch: 1.05
       alwaysPlay: 0
   animationFrameTime: 0.1
-  firstThrowPixel: {x: 54, y: 78}
-  secondThrowPixel: {x: 37, y: 80}
+  firstThrowPixel: {x: 58, y: 78}
+  secondThrowPixel: {x: 42, y: 80}
   beamBallPixel: {x: 60, y: 85}
   snowballStart:
   - {fileID: -8465330544148119106, guid: 6e60b3f8f69c4e159f270d644b05bb1a, type: 3}

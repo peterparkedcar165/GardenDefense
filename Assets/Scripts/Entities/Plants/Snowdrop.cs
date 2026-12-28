@@ -221,9 +221,9 @@ public class Snowdrop : Shooter
 
     // his body (Tommy's art, 2026-12-28, GD - Snowdrop Animations Prompt). his idle plays on its own; every other move is shown frame
     // by frame from here, so a snowball leaves on the very frame his hand lets go and his beam starts when his body says so. it
-    // all waits while he is Frozen Solid. his body stands still as he throws (Tommy, 2026-12-28: "remove that bump"): the fire
-    // loop's sheet has it in the same place in every frame (GD - Snowdrop Attack Recoil Prompt), and his fire end, a stretch and a
-    // squash, isn't played
+    // all waits while he is Frozen Solid. he kicks back a little with every throw, as first drawn (Tommy, 2026-12-28: "bring back the
+    // shake on the snowball shooting animation"; it was out for an hour, GD - Snowdrop Attack Recoil Prompt). his fire end, a
+    // stretch and a squash after the throw, still isn't played ("remove that bump")
     private enum Move { Idle, FireStart, FireLoop, ChargeStart, BeamStart, BeamLoop, SkillEnd, Bind, BeamRaise }
     private static readonly int[] MoveFrames = { 6, 4, 16, 4, 9, 24, 3, 28, 3 };
     private static readonly int[] MoveStates =
@@ -431,7 +431,7 @@ public class Snowdrop : Shooter
         proj.SetTarget(targetObj);
         proj.Initialize(target, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
         if (proj is SnowdropProjectile snowball)
-            snowball.ThrownFrom(ArtPoint(_hand == 0 ? SData?.firstThrowPixel ?? new Vector2(54f, 78f) : SData?.secondThrowPixel ?? new Vector2(37f, 80f)));
+            snowball.ThrownFrom(ArtPoint(_hand == 0 ? SData?.firstThrowPixel ?? new Vector2(58f, 78f) : SData?.secondThrowPixel ?? new Vector2(42f, 80f)));
     }
 
     // same selection rule as the plant's normal targeting, just leaving out one specific insect
