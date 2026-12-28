@@ -318,16 +318,6 @@ public abstract class Insect : Entity, IAttackable
 
             if (HasEffect<ObliviousEffect>() && aggressivity != Aggressivity.None) return null;
 
-            // if a flying friendly is attacking this ground enemy, stop in place (can't fight back)
-            if (_engagedByFriendly != null)
-            {
-                if (_engagedByFriendly.IsAlive && _engagedByFriendly.team == Team.Friendly
-                    && !CanReach(this, _engagedByFriendly)
-                    && Vector3.Distance(transform.position, _engagedByFriendly.transform.position) <= _engagedByFriendly.attackRange + 1f)
-                    return _engagedByFriendly;
-                _engagedByFriendly = null;
-            }
-
             // Punctured (or anything else that zeroes out Attack Damage): an insect that can't
             // deal damage has no reason to go pick a fight with a plant anymore, so it stops
             // hunting via the aggression mechanic entirely - a Taunt (handled above, which
@@ -1123,7 +1113,7 @@ public abstract class Insect : Entity, IAttackable
             if (!moveTarget.IsAlive) { RemoveEffect<TauntEffect>(); }
             else
             {
-                // held by an unreachable flyer (e.g. a flying friendly): stop in place, don't chase up to it
+                // held by a flyer it can't hit (one that has just turned to another): it stands until the hold runs out
                 if (moveTarget is Insect ti && !CanReach(this, ti)) return;
 
                 Vector3 approachPoint = moveTarget.GetApproachPoint(transform.position);
@@ -1652,11 +1642,12 @@ public abstract class Insect : Entity, IAttackable
     }
 
     protected Insect _engagedEnemy;   // the enemy a friendly is locked onto (target stickiness)
-    private Insect _engagedByFriendly; // the friendly insect currently attacking this enemy (stops it in place)
 
     // a unit can hit another unless it is grounded while the target flies. so: ground hits ground,
-    // flying hits anyone, ground cannot hit flying
-    protected static bool CanReach(Insect attacker, Insect target) => attacker.isFlying || !target.isFlying || attacker.attackRange >= 1f;
+    // flying hits anyone, ground cannot hit flying, but for the flyer that is attacking it (Tommy, 2026-12-28: "mind controlled
+    // flying insects should be targettable by the insect they are currently attacking")
+    protected static bool CanReach(Insect attacker, Insect target) =>
+        attacker.isFlying || !target.isFlying || attacker.attackRange >= 1f || ReferenceEquals(target._engagedEnemy, attacker);
 
     // nearest enemy insect within engage range (used by friendlies). enemies live in allInsects
     protected IAttackable FindNearestEnemyInRange()
@@ -1703,8 +1694,7 @@ public abstract class Insect : Entity, IAttackable
         if (enemy == null || !enemy.IsAlive) return;
         if (Vector3.Distance(transform.position, enemy.transform.position) > EngageRange) return;
 
-        // a shooter it fights doesn't count, nothing holds one (CanHoldToo)
-        int held = Hold(enemy) && enemy is not IShooterInsect ? 1 : 0;
+        int held = Hold(enemy) ? 1 : 0;
         if (MaxHeld <= 1) return;
         // the others it has already stay held
         foreach (Insect other in allInsects)
@@ -1747,12 +1737,14 @@ public abstract class Insect : Entity, IAttackable
     }
 
     // an enemy it can hold besides the one it fights: in its engage range and sight, one it could hit, above the ground, on its
-    // own legs, and no one else's (a taunting plant's or buckler's, another friendly's). a shooter is never held, it has no
-    // `target` to stop for
+    // own legs, and no one else's (a taunting plant's or buckler's, another friendly's). and one that can hit it: those that
+    // can't walk past a flyer (Tommy, 2026-12-28: "they should not take aggro of insects that can't attack them (aka excluding
+    // ranged insects)"). a ranged one it holds stands and shoots it (GetTauntTarget)
     private bool CanHoldToo(Insect other)
     {
-        if (other == null || !other.IsAlive || other is IShooterInsect || other.isBurrowed || other.carriedBy != null) return false;
+        if (other == null || !other.IsAlive || other.isBurrowed || other.carriedBy != null) return false;
         if (!CanReach(this, other) || Vector3.Distance(transform.position, other.transform.position) > EngageRange) return false;
+        if (other is not IShooterInsect && !CanReach(other, this)) return false;
         IAttackable holder = other.Taunter();
         return (holder == null || !holder.IsAlive || ReferenceEquals(holder, this)) && SeesTarget(other);
     }
@@ -2096,8 +2088,6 @@ public abstract class Insect : Entity, IAttackable
             attacker.Heal(damage * attacker.lifesteal);
         if (attacker.attackSlowPercent > 0f && IsAlive)
             ApplyEffect(new AttackSpeedSlowEffect(this, attacker.attackSlowDuration, 1, src, attacker.attackSlowPercent));
-        if (attacker.team == Team.Friendly && team != Team.Friendly)
-            _engagedByFriendly = attacker;
         MindControlledEffect.Hit(attacker, this);
         return true;
     }
@@ -2228,12 +2218,14 @@ public abstract class Insect : Entity, IAttackable
     // taunt, shooting the taunter with its own shot (never melee) in place of its usual pick for as long as the taunt holds.
     // the taunter is a living plant, or an acorn knight's buckler (Tommy, 2026-12-24: a ranged insect the buckler's taunt
     // reaches shoots the buckler, and so does every ranged insect made from now on), and one it sees unless it is a lobber
-    // (Tommy, 2026-12-27, Taunter). a friendly fighting it is neither
+    // (Tommy, 2026-12-27, Taunter). or it is the friendly insect that holds it, a Mind Controlled one (Tommy, 2026-12-28: a
+    // ranged insect can attack a flyer that takes its aggro. on the ground too: Claude's reading)
     protected Entity GetTauntTarget()
     {
         IAttackable taunter = Taunter();
         if (taunter is Plant plant) return plant.IsAlive ? plant : null;
         if (taunter is AcornKnightShield buckler) return buckler.IsAlive ? buckler : null;
+        if (taunter is Insect friend && friend.Holds(this)) return friend.IsAlive ? friend : null;
         return null;
     }
 
@@ -2254,11 +2246,10 @@ public abstract class Insect : Entity, IAttackable
     // ordinary attacks, just applied in the opposite direction (highground taunter -> grounded
     // target). flying insects are exempt entirely, and a grounded insect that happens to also be
     // standing on highground (isOnGround is false while elevated, same convention CanReachPlant
-    // relies on) is exempt too. so is one a flying friendly holds from the air: it stops, though it can't hit back (as it did
-    // before 2026-12-27 for the one the flyer had hit, _engagedByFriendly)
+    // relies on) is exempt too. so is one a flying friendly holds from the air: it hits back (CanReach) or shoots back
     private bool IsTauntBlockedByHighground(TauntEffect taunt)
     {
-        if (taunt is EngagedEffect && taunt.taunter is Insect { isFlying: true } && this is not IShooterInsect) return false;
+        if (taunt is EngagedEffect && taunt.taunter is Insect { isFlying: true }) return false;
         if (!IsOnHighground(taunt.taunter)) return false;
         if (isFlying || IsLobber) return false;
         if (!isOnGround) return false;

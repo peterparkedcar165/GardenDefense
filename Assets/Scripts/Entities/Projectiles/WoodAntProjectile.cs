@@ -5,8 +5,9 @@ using UnityEngine;
 // root slides along the ground from the ant to the plant, the blob going from the abdomen's height to the plant's middle
 // above its shadow. on arrival, if the plant is still alive: the ant's damage (Poison Magic) and Corrosion (a share of its
 // armor cut at once on the first spray only, then a flat cut every second; CorrosionEffect). the dandelion's intercept can
-// catch it on the way and send it back at the ant, Corrosion and all (ReturnedShot). what it flies at is a plant, or the acorn
-// knight's buckler when that is taunting the ant (Tommy, 2026-12-24), hit the same way
+// catch it on the way and send it back at the ant, Corrosion and all (ReturnedShot). what it flies at is a plant, the acorn
+// knight's buckler when that is taunting the ant (Tommy, 2026-12-24), or a friendly insect that holds the ant (2026-12-28), hit
+// the same way
 public class WoodAntProjectile : MonoBehaviour, IInterceptable
 {
     private static readonly DamageTag[] Tags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget };
@@ -26,8 +27,10 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     private ElementalType elementalType;
     private Entity source;
     private bool flying;
-    // shot by a turned ant at an insect: it follows it as it walks, ends at its body, and the dandelion leaves it alone
+    // shot by a turned ant: the dandelion leaves it alone
     private bool friendly;
+    // shot at an insect, by a turned ant or at one: it follows it as it walks and ends at its body
+    private bool follows;
     private float endHeight = TargetHeight;
 
     // caught by the dandelion: on its way back at the ant
@@ -56,7 +59,9 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         this.elementalType = elementalType;
         this.source = source;
         friendly = source is Insect sender && sender.team == Team.Friendly;
-        endHeight = friendly && at is Insect foe ? Mathf.Max(TargetHeight, foe.GetAimPoint().y - foe.transform.position.y) : TargetHeight;
+        Insect foe = at is AcornKnightShield ? null : at as Insect;
+        follows = foe != null;
+        endHeight = follows ? Mathf.Max(TargetHeight, foe.GetAimPoint().y - foe.transform.position.y) : TargetHeight;
         this.speed = Mathf.Max(0.01f, speed);
         this.corrosionDuration = corrosionDuration;
         this.corrosionInitialShare = corrosionInitialShare;
@@ -99,7 +104,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
             return;
         }
         elapsed += Time.deltaTime;
-        if (friendly && Entity.IsLiving(target)) end = new Vector3(target.transform.position.x, target.transform.position.y, 0f);
+        if (follows && Entity.IsLiving(target)) end = new Vector3(target.transform.position.x, target.transform.position.y, 0f);
         float t = Mathf.Clamp01(elapsed / travelTime);
         Place(t);
         if (t < 1f) return;

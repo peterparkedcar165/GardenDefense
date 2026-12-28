@@ -7,8 +7,9 @@ using System.Collections.Generic;
 // at fire time, then resolves damage there regardless of whether the primary target is still
 // alive - this is the "shoots at the locked position/empty space" behavior from BombardierBeetle.
 // the dandelion's intercept can catch it in the air and lob it back at the beetle, splash and
-// Scorch and all (ReturnedShot). its primary target is a plant, or the acorn knight's buckler when that
-// is taunting the beetle (Tommy, 2026-12-24); the splash hits the plants around it either way
+// Scorch and all (ReturnedShot). its primary target is a plant, the acorn knight's buckler when that
+// is taunting the beetle (Tommy, 2026-12-24), or a friendly insect that holds it (2026-12-28); the splash hits the
+// plants around it either way
 public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
 {
     private static readonly DamageTag[] SingleTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget };

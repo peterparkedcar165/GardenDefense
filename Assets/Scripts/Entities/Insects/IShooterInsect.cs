@@ -9,8 +9,9 @@
 // you see the taunter. ask Insect.SeesTarget of whatever your own scan picks: only a lobber
 // (IsLobber) shoots past cliffs and obstacles (Tommy, 2026-12-27).
 // the taunter can be a plant or an acorn knight's buckler (Tommy, 2026-12-24: every ranged insect,
-// the ones made from now on too, shoots the buckler when its taunt reaches it), so your shot must
-// take any Entity as its target, not only a Plant. while a taunt holds you in place, walk on again
+// the ones made from now on too, shoots the buckler when its taunt reaches it), or a friendly insect
+// that holds it, on the ground or in the air (a Mind Controlled one, Tommy, 2026-12-28), so your shot
+// must take any Entity as its target, not only a Plant, and follow one that walks. while a taunt holds you in place, walk on again
 // once it ends between shots (WoodAnt and BombardierBeetle keep a heldByTaunt flag for this)
 public interface IShooterInsect
 {

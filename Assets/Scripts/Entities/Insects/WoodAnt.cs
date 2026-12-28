@@ -65,7 +65,8 @@ public class WoodAnt : Ant, IShooterInsect
             cooldownTimer = 0f;
             attackMovementPaused = false;
         }
-        // a taunt's plant or buckler goes before any other, and holds it in place for as long as it lasts (IShooterInsect).
+        // a taunt's plant or buckler, or the friendly insect that holds it, goes before any other, and holds it in place for as
+        // long as it lasts (IShooterInsect).
         // a taunt that ends while it waits between sprays lets it walk on, as its spray's end would
         Entity tauntTarget = friend ? null : GetTauntTarget();
         bool taunted = tauntTarget != null;

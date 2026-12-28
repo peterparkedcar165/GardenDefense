@@ -67,7 +67,8 @@ public class BombardierBeetle : Insect, IShooterInsect
             attackMovementPaused = false;
         }
 
-        // while an active Taunt's taunter is a living plant or an acorn knight's buckler (Tommy, 2026-12-24), it takes
+        // while an active Taunt's taunter is a living plant or an acorn knight's buckler (Tommy, 2026-12-24), or a friendly
+        // insect that holds it (2026-12-28), it takes
         // absolute priority over the normal backline scan and forces the beetle to root in place, per IShooterInsect's
         // contract: forced to engage the taunter via its own shoot mechanism, never melee
         Entity tauntTarget = friend ? null : GetTauntTarget();
@@ -173,7 +174,7 @@ public class BombardierBeetle : Insect, IShooterInsect
     {
         isCharging = false;
         // an insect walks on while it charges: the bomb goes where that one will be as it comes down
-        if (team == Team.Friendly && lockedTarget is Insect foe && IsLiving(foe))
+        if (lockedTarget is Insect foe && IsLiving(foe))
         {
             float flight = Vector3.Distance(transform.position, foe.transform.position) / Mathf.Max(0.1f, BData != null ? BData.projectileSpeed : 4f);
             lockedPosition = foe.PredictPosition(flight);

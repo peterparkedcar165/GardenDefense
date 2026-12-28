@@ -2891,7 +2891,7 @@
    "tags": [
     "Debuff"
    ],
-   "desc": "An ally for good. It walks back along its path, attacks other insects with its own attack and all that attack inflicts, like a Scorpion's <b>Venom</b>, holding up to <color=#00FF00><b>3</b></color> of them in place at a time, and destroys itself once it reaches the insects' spawn point. It no longer carries other insects. If it heals or strengthens others around it, allied insects and plants get that now. Plants leave it alone.",
+   "desc": "An ally for good. It walks back along its path, attacks other insects with its own attack and all that attack inflicts, like a Scorpion's <b>Venom</b>, holding up to <color=#00FF00><b>3</b></color> of them in place at a time (a flying one holds only the one it attacks and those that can hit it), and destroys itself once it reaches the insects' spawn point. It no longer carries other insects. If it heals or strengthens others around it, allied insects and plants get that now. Plants leave it alone.",
    "sources": [
     {
      "kind": "plants",
