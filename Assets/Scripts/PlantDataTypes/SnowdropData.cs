@@ -39,9 +39,9 @@ public class SnowdropData : PlantData
     public float animationFrameTime = 0.1f;
     // where things leave him, in pixels from the top left of his 128 px frame as he faces left: the snowball out of one hand and
     // out of the other, and the middle of the ball his beam comes from
-    public Vector2 firstThrowPixel  = new Vector2(58f, 78f);
-    public Vector2 secondThrowPixel = new Vector2(42f, 80f);
-    public Vector2 beamBallPixel    = new Vector2(60f, 85f);
+    public Vector2 firstThrowPixel  = new Vector2(55f, 78f);
+    public Vector2 secondThrowPixel = new Vector2(39f, 80f);
+    public Vector2 beamBallPixel    = new Vector2(57f, 85f);
 
     [Header("Look - Snowball")]
     public Sprite[] snowballStart;

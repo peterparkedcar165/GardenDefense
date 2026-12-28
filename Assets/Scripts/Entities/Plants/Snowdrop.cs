@@ -203,7 +203,7 @@ public class Snowdrop : Shooter
                 targetInsect = target.GetComponent<Insect>();
             }
             Vector3 aimPoint = targetInsect != null ? targetInsect.GetAimPoint() : target.transform.position;
-            beam.transform.position = ArtPoint(SData?.beamBallPixel ?? new Vector2(60f, 85f));
+            beam.transform.position = ArtPoint(SData?.beamBallPixel ?? new Vector2(57f, 85f));
             // just turned on this frame - snap to the target instantly rather than smoothly
             // sweeping in from whatever direction it was left facing last time
             if (!wasActive) beam.SnapToTarget(aimPoint);
@@ -439,7 +439,7 @@ public class Snowdrop : Shooter
         proj.SetTarget(targetObj);
         proj.Initialize(target, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
         if (proj is SnowdropProjectile snowball)
-            snowball.ThrownFrom(ArtPoint(_hand == 0 ? SData?.firstThrowPixel ?? new Vector2(58f, 78f) : SData?.secondThrowPixel ?? new Vector2(42f, 80f)));
+            snowball.ThrownFrom(ArtPoint(_hand == 0 ? SData?.firstThrowPixel ?? new Vector2(55f, 78f) : SData?.secondThrowPixel ?? new Vector2(39f, 80f)));
     }
 
     // same selection rule as the plant's normal targeting, just leaving out one specific insect
