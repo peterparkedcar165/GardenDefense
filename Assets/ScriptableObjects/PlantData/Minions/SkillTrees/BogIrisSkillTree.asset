@@ -87,12 +87,12 @@ MonoBehaviour:
   - nodes:
     - id: node6_skillcooldown
       nodeName: Quick Bloom
-      description: Reduce <color=green><b>Skill Cooldown</b></color> by <color=green><b>5</b></color> seconds per level.
+      description: Reduce <color=green><b>Skill Cooldown</b></color> by <color=green><b>2</b></color> seconds per level.
       maxRank: 5
       costPerRank: 1
       effects:
       - statType: 66
-        valuePerRank: 5
+        valuePerRank: 2
       unlockId:
     ranksToUnlockNext: 3
   - nodes:
