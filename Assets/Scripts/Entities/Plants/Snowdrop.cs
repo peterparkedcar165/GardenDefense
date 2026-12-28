@@ -758,8 +758,9 @@ public class Snowdrop : Shooter
 
     public override string GetName() => TitleName("#00FFFF");
 
+    // a sinister ice warlock, he/him (Tommy, 2026-12-28)
     public override string GetDescription() =>
-        $"The {GetName()} is a frosty flower who marks his prey for his bonded partner to finish off.";
+        $"The {GetName()} is a sinister ice warlock who marks his prey for his bonded partner to finish off.";
 
     public override string GetAttackDescription() =>
         $"Fires a magical snowball at his target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.";

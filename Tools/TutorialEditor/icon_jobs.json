@@ -65,11 +65,11 @@
  },
  {
   "cls": "Snowdrop",
-  "src": "Assets/Sprites/Plants/snowdrop.png",
-  "x": 192,
-  "y": 168,
-  "w": 650,
-  "h": 650
+  "src": "Assets/Sprites/Plants/snowdrop/snowdrop_idle.png",
+  "x": 32,
+  "y": 32,
+  "w": 64,
+  "h": 64
  },
  {
   "cls": "LeafRanger",

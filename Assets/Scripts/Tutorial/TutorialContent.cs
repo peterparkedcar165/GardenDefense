@@ -169,14 +169,15 @@ public static class TutorialContent
         new TutorialPage("My skill summons a <b>cyclone</b> that sucks insects in and carries them back the way they came! Bosses are too heavy for that, so it only <b><color=#87CEEB>slows</color></b> them down."),
     };
 
+    // a sinister ice warlock (Tommy, 2026-12-28; he was shy before). the wording is Claude's
     public static readonly TutorialPage[] PlantSnowdrop =
     {
-        new TutorialPage("O-oh, hi... I'm <b><color=#00FFFF>Snowdrop</color></b>. I'm a little shy, so I work best with a friend by my side."),
-        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nI-if that's okay with you.", TutorialEvents.PlaceThisPlant),
-        new TutorialPage("I throw snowballs at insects, dealing <b><color=#00FFFF>Ice</color></b> <b><color=#FFB6C1>Magic Damage</color></b>.\n\nMy <b>passive</b> also leaves a <b><color=#00FFFF>Snow Mark</color></b> on them."),
-        new TutorialPage("That's where my friend comes in! Once there's another plant in the garden, click on me, then on the <b>Bond</b> button, and pick the plant you want me to team up with."),
-        new TutorialPage("My partner goes after the marked insect first, and their hit sets off the <b><color=#00FFFF>Snow Mark</color></b> for a lot of extra damage!\n\nIt hits <b><color=#00CED1>Shields</color></b> twice as hard, too, so <b>Snails</b> should watch out."),
-        new TutorialPage("And my skill turns my snowballs into an <b><color=#00FFFF>Ice Beam</color></b> for a while. It hits really, really fast!"),
+        new TutorialPage("Ah... the gardener. I am <b><color=#00FFFF>Snowdrop</color></b>, warlock of the endless winter.\n\nNo need to shiver. It's the insects I've come for."),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map.\n\nThe cold will follow.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("I hurl cursed snowballs at insects, dealing <b><color=#00FFFF>Ice</color></b> <b><color=#FFB6C1>Magic Damage</color></b>.\n\nMy <b>passive</b> also leaves a <b><color=#00FFFF>Snow Mark</color></b> on them. Consider it a promise."),
+        new TutorialPage("Every warlock needs a pact. Once there's another plant in the garden, click on me, then on the <b>Bond</b> button, and pick the plant that will serve as my partner."),
+        new TutorialPage("My partner goes after the marked insect first, and their hit shatters the <b><color=#00FFFF>Snow Mark</color></b> for a lot of extra damage.\n\nIt hits <b><color=#00CED1>Shields</color></b> twice as hard, too. Those <b>Snails</b> won't be hiding for long."),
+        new TutorialPage("And my skill? My snowballs become an <b><color=#00FFFF>Ice Beam</color></b> for a while, and it strikes very, very fast.\n\nHeh heh... winter comes for them all."),
     };
 
     public static readonly TutorialPage[] PlantLeafRanger =

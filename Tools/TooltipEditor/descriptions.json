@@ -1493,7 +1493,7 @@
    "role": "DPS",
    "deprecated": false,
    "nameTemplate": "{TitleName(\"#00FFFF\")}",
-   "overview": "The {GetName()} is a frosty flower who marks his prey for his bonded partner to finish off.",
+   "overview": "The {GetName()} is a sinister ice warlock who marks his prey for his bonded partner to finish off.",
    "blockGetters": [],
    "sections": [
     {
