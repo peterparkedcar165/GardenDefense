@@ -14,6 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AloeVeraData
   plantPrefab: {fileID: 6400457055945215967, guid: 25a089a02ba2ad942ad40b59a95b10a0, type: 3}
   icon: {fileID: 21300000, guid: 2cf91d45dcd9496094492782a91a3a70, type: 3}
+  portraitSprite: {fileID: 0}
+  skillIcon: {fileID: 0}
   potLift: 0.109375
   attackStyle: 1
   plantName: AloeVera
@@ -22,10 +24,14 @@ MonoBehaviour:
   role: 2
   elementalType: 1
   damageType: 1
+  harmless: 0
   sunCost: 95
   placementLimit: 0
   tauntValue: 1
+  retainsAggro: 0
+  generatesSun: 0
   category: 0
+  widgetHeightOffset: 0
   skillTree: {fileID: 11400000, guid: 6d3e213aad0d4c48b25c53dcc865825a, type: 2}
   fertilizerPossibleStats: 18000000
   baseMaxHealth: 200
@@ -59,7 +65,7 @@ MonoBehaviour:
   baseMagicPenFlat: 0
   baseMagicPenPercent: 0
   baseLifesteal: 0
-  baseBonusEffectChance: 0
+  baseVisibility: 1
   baseCriticalChance: 0.05
   baseCriticalDamage: 1.5
   baseDotDamage: 0
@@ -81,13 +87,14 @@ MonoBehaviour:
   baseProjectileVisualHitboxRadius: 0.1
   projectileEmitLight: 0
   projectileLightRadius: 0.5
+  projectileLightIntensity: 0.4
   projectileLightColor: {r: 1, g: 1, b: 1, a: 1}
   baseAoERadius: 1.5
   minFlightDuration: 0.6
   projectileHeight: 3
   basePassiveCooldown: 0
   basePassiveDuration: 0
-  baseSkillCooldown: 0
+  baseSkillCooldown: 35
   baseSkillDuration: 15
   channelDuration: 0
   baseSkillRadius: 2
@@ -161,7 +168,13 @@ MonoBehaviour:
   path3TsunamiHealPerLevel: 10
   path3TsunamiLengthPerLevel: 0.5
   splashMaterial: {fileID: 2100000, guid: 51fc9e5147854019a1547c0f44328f6b, type: 2}
-  splashColorA: {r: 0.82352941, g: 0.94509804, b: 0.80784314, a: 0.94901961}
-  splashColorB: {r: 0.55686275, g: 0.84705882, b: 0.58431373, a: 0.94901961}
+  splashDroplets: 10
+  splashDropletsPerRadius: 6
+  splashColorA: {r: 0.8235294, g: 0.94509804, b: 0.80784315, a: 0.9490196}
+  splashColorB: {r: 0.5568628, g: 0.84705883, b: 0.58431375, a: 0.9490196}
+  splashLifetime: {x: 0.3, y: 0.55}
+  splashSize: {x: 0.07, y: 0.12}
+  splashReach: {x: 0.45, y: 0.9}
+  splashLift: {x: 0.9, y: 1.8}
   puddleSprite: {fileID: 21300000, guid: 2d95c45c0b3442068c5c2075326b17d2, type: 3}
   puddleFadeStart: 0.7
