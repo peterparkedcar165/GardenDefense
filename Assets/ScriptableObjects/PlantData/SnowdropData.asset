@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::SnowdropData
   plantPrefab: {fileID: -1218289086641490182, guid: 21a1c1a83dbeb7646befb06cee88d601, type: 3}
   icon: {fileID: 3997787884886350849, guid: 66cc86ab63224114c893b2c8e527b49d, type: 3}
+  portraitSprite: {fileID: 0}
   skillIcon: {fileID: 0}
   potLift: 0
   attackStyle: 0
@@ -55,6 +56,7 @@ MonoBehaviour:
   baseDotResistance: 0
   baseHeatResistance: 0
   baseColdResistance: 0
+  heatImmune: 0
   baseRespiration: 0
   basePhysicalDamage: 0
   baseMagicDamage: 0
@@ -92,8 +94,8 @@ MonoBehaviour:
   projectileHeight: 1.2
   basePassiveCooldown: 0
   basePassiveDuration: 0
-  baseSkillCooldown: 120
-  baseSkillDuration: 12
+  baseSkillCooldown: 50
+  baseSkillDuration: 7
   channelDuration: 0
   baseSkillRadius: 1.5
   baseSkillDamageMultiplier: 0.35
@@ -118,7 +120,7 @@ MonoBehaviour:
   snowMarkDuration: 8
   markShieldMultiplierBase: 2
   markShieldMultiplierPerLevel: 0.4
-  iceBeamDurationPerLevel: 2
+  iceBeamDurationPerLevel: 1
   iceBeamAttackSpeed: 2.5
   iceBeamAttackSpeedPerLevel: 0.3
   path3MaxBondedPartnerHasteBonus: 0.35
