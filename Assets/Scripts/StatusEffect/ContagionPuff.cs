@@ -38,7 +38,7 @@ public class ContagionPuff : MonoBehaviour
         if (body != null)
         {
             sr.sortingLayerID = body.sortingLayerID;
-            sr.sortingOrder = body.sortingOrder + 2;
+            sr.sortingOrder = body.sortingOrder + 3;
         }
         if (to.NormalSpriteMaterial != null) sr.sharedMaterial = to.NormalSpriteMaterial;
     }

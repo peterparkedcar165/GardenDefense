@@ -974,17 +974,6 @@ public abstract class Insect : Entity, IAttackable
         if (_widget != null) _widget.ClearTopIcon(key);
     }
 
-    // a picture playing over its health bar until ClearLoopIcon with the same key (SnowMarkEffect)
-    public void ShowLoopIcon(object key, Sprite[] frames, float frameTime)
-    {
-        if (_widget != null) _widget.SetLoopIcon(key, frames, frameTime);
-    }
-
-    public void ClearLoopIcon(object key)
-    {
-        if (_widget != null) _widget.ClearLoopIcon(key);
-    }
-
     protected virtual Vector3 AimPointOffset => Vector3.zero;
 
     private void SyncAimPoint()

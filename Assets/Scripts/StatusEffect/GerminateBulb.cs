@@ -53,9 +53,24 @@ public class GerminateBulb : MonoBehaviour
         if (target == null) return null;
         Sprite[] f = Frames;
         if (f == null || f.Length == 0) return null;
-        SpriteRenderer body = BodyOf(target);
+        SpriteRenderer drawn = StickTo(target, "GerminateBulb", OrderAbove, out SpriteRenderer body);
+        GerminateBulb bulb = drawn.gameObject.AddComponent<GerminateBulb>();
+        bulb.sr = drawn;
+        bulb.sr.sprite = f[0];
+        bulb.body = body;
+        bulb.Mirror();
+        return bulb;
+    }
+
+    // over the Snowdrop's Snow Mark, which sits in the same place (Tommy, 2026-12-28; SnowMarkLook)
+    private const int OrderAbove = 2;
+
+    // an empty sprite on the entity's middle, this many steps over its body, for the bulb and the Snow Mark
+    public static SpriteRenderer StickTo(Entity target, string name, int orderAbove, out SpriteRenderer body)
+    {
+        body = BodyOf(target);
         Transform parent = body != null ? body.transform : target.transform;
-        GameObject go = new GameObject("GerminateBulb");
+        GameObject go = new GameObject(name);
         go.layer = parent.gameObject.layer;
         go.transform.SetParent(parent, false);
         // its middle on the entity's middle (Tommy, 2026-12-24: centred horizontally and vertically), one world unit a unit (an
@@ -66,19 +81,15 @@ public class GerminateBulb : MonoBehaviour
         go.transform.position = new Vector3(at.x, at.y, parent.position.z);
         Vector3 scale = parent.lossyScale;
         go.transform.localScale = new Vector3(1f / Mathf.Max(0.0001f, Mathf.Abs(scale.x)), 1f / Mathf.Max(0.0001f, Mathf.Abs(scale.y)), 1f);
-        GerminateBulb bulb = go.AddComponent<GerminateBulb>();
-        bulb.sr = go.AddComponent<SpriteRenderer>();
-        bulb.sr.sprite = f[0];
-        bulb.body = body;
+        SpriteRenderer drawn = go.AddComponent<SpriteRenderer>();
         if (body != null)
         {
-            bulb.sr.sortingLayerID = body.sortingLayerID;
-            bulb.sr.sortingOrder = body.sortingOrder + 1;
+            drawn.sortingLayerID = body.sortingLayerID;
+            drawn.sortingOrder = body.sortingOrder + orderAbove;
         }
         // lit as the insect is (darker at night), with its own material, not a hit flash it may be showing right now
-        if (target.NormalSpriteMaterial != null) bulb.sr.sharedMaterial = target.NormalSpriteMaterial;
-        bulb.Mirror();
-        return bulb;
+        if (target.NormalSpriteMaterial != null) drawn.sharedMaterial = target.NormalSpriteMaterial;
+        return drawn;
     }
 
     public void Remove()

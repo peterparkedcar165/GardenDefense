@@ -10,6 +10,7 @@ public class SnowMarkEffect : StatusEffect
     private const float ChillingGraspSlowPercent = 0.25f;
     private bool _slowApplied;
     private float _appliedAmount;
+    private SnowMarkLook _look;
 
     public SnowMarkEffect(Entity target, float duration, int level, Entity source) : base(target, duration, level, source)
     {
@@ -27,9 +28,8 @@ public class SnowMarkEffect : StatusEffect
     // only ever fires on a genuinely new instance (the old one's OnExpire runs first on refresh)
     public override void OnApply()
     {
-        // the mark over its health bar for as long as it lasts (Tommy's art, 2026-12-28)
-        if (target is Insect marked && (source as Snowdrop)?.data is SnowdropData art)
-            marked.ShowLoopIcon(this, art.snowMarkLoop, art.animationFrameTime);
+        // the mark on the insect for as long as it lasts (Tommy's art, 2026-12-28)
+        if ((source as Snowdrop)?.data is SnowdropData art) _look = SnowMarkLook.Attach(target, art.snowMarkLoop, art.animationFrameTime);
 
         if (source is Snowdrop snowdrop && target is Insect insect && SkillTreeManager.HasUnlock(snowdrop, Snowdrop.ChillingGraspUnlock))
         {
@@ -39,9 +39,18 @@ public class SnowMarkEffect : StatusEffect
         }
     }
 
+    // a dead insect shows no mark
+    public override void OnTargetDied() => RemoveLook();
+
+    private void RemoveLook()
+    {
+        if (_look != null) _look.Remove();
+        _look = null;
+    }
+
     public override void OnExpire()
     {
-        if (target is Insect marked) marked.ClearLoopIcon(this);
+        RemoveLook();
         if (_slowApplied && target is Insect insect)
             insect.movementSpeedMultiplier += _appliedAmount;
     }

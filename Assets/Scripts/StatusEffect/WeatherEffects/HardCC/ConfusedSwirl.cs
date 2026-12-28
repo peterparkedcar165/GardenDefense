@@ -48,7 +48,7 @@ public class ConfusedSwirl : MonoBehaviour
         float top = body.sprite != null ? PixelMask.DrawnBox(body.sprite).yMax * Mathf.Abs(body.transform.lossyScale.y) : 0.3f;
         transform.position = body.transform.position + new Vector3(0f, top + Gap, 0f);
         drawn.sortingLayerID = body.sortingLayerID;
-        drawn.sortingOrder = body.sortingOrder + 2;
+        drawn.sortingOrder = body.sortingOrder + 3;
         drawn.enabled = body.enabled;
         drawn.forceRenderingOff = body.forceRenderingOff;
     }
