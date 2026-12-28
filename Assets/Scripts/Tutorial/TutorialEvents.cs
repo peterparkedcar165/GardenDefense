@@ -27,4 +27,6 @@ public static class TutorialEvents
     public const string AcornShieldLanded = "acorn_shield_landed";
     public const string PlaceSunflowerOnDirt = "place_sunflower_dirt";
     public const string PlaceWaterlilyOnWater = "place_waterlily_water";
+    // the plant that is speaking was placed, on whatever tile (TutorialManager.NotifyPlantPlaced)
+    public const string PlaceThisPlant = "place_this_plant";
 }

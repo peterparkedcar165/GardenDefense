@@ -114,6 +114,221 @@ public static class TutorialContent
         new TutorialPage("Just like the other plants, my attacks also apply a <b><color=#4FC3F7>Water</color></b> <b>primer</b> to react with the other elements!"),
         new TutorialPage("Whenever <b><color=#4FC3F7>Water</color></b> reacts with <b><color=green>Grass</color></b>, it <b><color=green>Germinates</color></b> for a few seconds, then blooms, dealing <b><color=green>Grass</color></b> <b><color=#A0522D>Physical Damage</color></b> in an area.\n\nWhenever it reacts with <b><color=orange>Fire</color></b>, it <b><color=#4FC3F7>Steams</color></b>, reducing <b><color=orange>Fire Resistance</color></b>, <b><color=#4FC3F7>Water Resistance</color></b>, and <b><color=#FF6B81>Healing Received</color></b> on the affected insect."),
     };
+
+    // the introduction of every plant unlocked after the Waterlily (Tommy, 2026-12-27: "for every plant that is unlocked, we
+    // should make a new tutorial, please make one for each plant that still hasn't gotten one yet"), shown the first time the
+    // plant is brought to a level (PlantTutorials), in the order they unlock. page 2 waits for the plant to be placed.
+    // {slot} becomes the key that picks the plant, {tile} a tile it can be placed on in this level. the words are Claude's
+    // (proposal), written from what each plant does in the code
+    public static readonly TutorialPage[] PlantRhodiola =
+    {
+        new TutorialPage("Oh, hello there, dear! I'm <b><color=green>Rhodiola Rosea</color></b>.\n\nI wander the forest, looking after plants in need."),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nSomewhere close to the other plants, please, so I can reach them.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("My magic drains the life out of insects, dealing <b><color=green>Grass</color></b> <b><color=#FFB6C1>Magic Damage</color></b> and healing me a little with every hit."),
+        new TutorialPage("My <b>passive</b> turns that healing into <b><color=#FFD700>Golden Sap</color></b>, and I save it up for my friends!\n\nWhenever a plant near me gets badly hurt, I stop attacking and spend my <b><color=#FFD700>Golden Sap</color></b> to heal it."),
+        new TutorialPage("And if one of us falls... don't worry. My skill brings a fallen plant back to life right where it stood, with all of its <b>Mulches</b>!\n\nJust look for the sparkles on the ground."),
+    };
+
+    public static readonly TutorialPage[] PlantPoisonShroom =
+    {
+        new TutorialPage("No need to say anything, I already know what you're thinking.\n\nYou're wondering who I am. I'm the <b><color=purple>Poison Shroom</color></b>, and I read minds."),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me wherever you like!\n\nI float, so any free tile will do, even <b><color=#4FC3F7>Water</color></b>. Just not the path.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("Oh, and I'm an <b><color=#7FD8BE>Elder</color></b> plant, so there can only be one of me in your garden at a time.\n\nWe <b><color=purple>Poison</color></b> plants also love the <b>moonlight</b>: on a clear night, we get an extra <b>Passive</b> point!"),
+        new TutorialPage("I attack the mind of one insect at a time, dealing <b><color=purple>Poison</color></b> <b><color=#FFB6C1>Magic Damage</color></b>.\n\nI can feel where they are, so hiding behind obstacles won't save them from me!"),
+        new TutorialPage("My <b>passive</b> leaves <b><color=purple>Neurotoxin</color></b> in their heads, which keeps hurting them for a while. The more <b><color=red>Health</color></b> they have left, the more it hurts!\n\nAnd when an insect dies with it, it spreads to the next one nearby."),
+        new TutorialPage("And my skill? I take over an insect's mind, <b>for good</b>! It walks back along the path and fights for us until it drops."),
+    };
+
+    public static readonly TutorialPage[] PlantCalendula =
+    {
+        new TutorialPage("Oh, hello! I'm <b><color=orange>Calendula</color></b>. I come from a gloomy forest, where my lantern is the only light around."),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nThe darker the spot, the better. I'll light it right up!", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("I blow golden flames at the insects in front of me, dealing <b><color=orange>Fire</color></b> <b><color=#FFB6C1>Magic Damage</color></b> to all of them at once."),
+        new TutorialPage("When it gets dark, most plants only notice insects that are close to them, or standing in the light.\n\nThat's where my <b>passive</b> comes in: my lantern lights up everything around me, so the others can see what they're shooting at!"),
+        new TutorialPage("One of my <b><color=#FFD700>Golden Wisps</color></b> always watches over me, too. It gives me <b><color=#FF69B4>Magic Armor</color></b>, and if an insect hurts me with <b><color=#FFB6C1>Magic Damage</color></b>, it strikes right back!"),
+        new TutorialPage("My skill sends a <b><color=#FFD700>Golden Wisp</color></b> to a friend! For a while, that plant attacks faster, shines as bright as I do, and its single target attacks deal some extra <b><color=orange>Fire</color></b> damage!"),
+    };
+
+    public static readonly TutorialPage[] PlantBogIris =
+    {
+        new TutorialPage("Hey there! I'm <b><color=#4FC3F7>Bog Iris</color></b>. Don't worry about me, I can take care of myself just fine!"),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nRight next to some <b><color=#4FC3F7>Water</color></b> would be lovely.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("See, we <b><color=#4FC3F7>Water</color></b> plants get an extra <b>Passive</b> point when we're in or right next to <b><color=#4FC3F7>Water</color></b>. A bit of <b>Rain</b> does the trick, too!"),
+        new TutorialPage("I fire water bolts at one insect at a time, dealing <b><color=#4FC3F7>Water</color></b> <b><color=#FFB6C1>Magic Damage</color></b>.\n\nAnd insects that attack me won't leave me alone, so I'll keep them busy for the others!"),
+        new TutorialPage("My <b>passive</b> produces <b><color=orange>Sun</color></b> as time passes, and every hit I land makes the next batch come sooner!\n\nWhile I'm in perfect health, I stay open and make even more. If I get hurt, I close up and heal myself."),
+        new TutorialPage("My skill makes a <b>geyser</b> erupt under the insects' feet, throwing them all up in the air!"),
+    };
+
+    public static readonly TutorialPage[] PlantDandelion =
+    {
+        new TutorialPage("Greetings! I'm the <b><color=#B2EBF2>Dandelion</color></b>, master wizard!\n\nWell... wizard's apprentice. But I'm getting really good at it!"),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nIf it's on <b>high ground</b>, even better.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("We <b><color=#B2EBF2>Wind</color></b> plants love the breeze up there. Standing on <b>high ground</b> gives us an extra <b>Passive</b> point!"),
+        new TutorialPage("My wand casts a beam that deals <b><color=#B2EBF2>Wind</color></b> <b><color=#FFB6C1>Magic Damage</color></b>, then leaps over to another insect nearby!"),
+        new TutorialPage("And here's my favorite trick, my <b>passive</b>: when an insect shoots at a plant near me, I catch the shot in the air and send it right back, even stronger!\n\nI do need a few seconds between catches, though."),
+        new TutorialPage("My skill summons a <b>cyclone</b> that sucks insects in and carries them back the way they came! Bosses are too heavy for that, so it only <b><color=#87CEEB>slows</color></b> them down."),
+    };
+
+    public static readonly TutorialPage[] PlantSnowdrop =
+    {
+        new TutorialPage("O-oh, hi... I'm <b><color=#00FFFF>Snowdrop</color></b>. I'm a little shy, so I work best with a friend by my side."),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nI-if that's okay with you.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("I throw snowballs at insects, dealing <b><color=#00FFFF>Ice</color></b> <b><color=#FFB6C1>Magic Damage</color></b>.\n\nMy <b>passive</b> also leaves a <b><color=#00FFFF>Snow Mark</color></b> on them."),
+        new TutorialPage("That's where my friend comes in! Once there's another plant in the garden, click on me, then on the <b>Bond</b> button, and pick the plant you want me to team up with."),
+        new TutorialPage("My partner goes after the marked insect first, and their hit sets off the <b><color=#00FFFF>Snow Mark</color></b> for a lot of extra damage!\n\nIt hits <b><color=#00CED1>Shields</color></b> twice as hard, too, so <b>Snails</b> should watch out."),
+        new TutorialPage("And my skill turns my snowballs into an <b><color=#00FFFF>Ice Beam</color></b> for a while. It hits really, really fast!"),
+    };
+
+    public static readonly TutorialPage[] PlantLeafRanger =
+    {
+        new TutorialPage("Shh... quiet. You'll scare them off.\n\nI'm the <b><color=green>Leaf Ranger</color></b>. I take my time, but I make every arrow count."),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nDistance doesn't matter, I can shoot across the whole garden. Just make sure nothing's in my way.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("I'm an <b><color=#7FD8BE>Elder</color></b> plant, so there can only be one of me in the garden at a time. I work better alone anyway."),
+        new TutorialPage("I don't shoot often, but when I do, it hurts. My arrows deal a lot of <b><color=green>Grass</color></b> <b><color=#A0522D>Physical Damage</color></b>."),
+        new TutorialPage("My <b>passive</b> keeps my eyes sharp, even in the dark, and gives me a better chance to land a <b><color=#FFD700>critical hit</color></b>.\n\nAnd when an insect is carrying another one, my arrow makes it drop its passenger."),
+        new TutorialPage("When things get busy, use my skill, <b><color=green>Rapid Focus</color></b>. For a few seconds, I shoot much, much faster."),
+    };
+
+    public static readonly TutorialPage[] PlantAloeVera =
+    {
+        new TutorialPage("Hi, sweetie! I'm <b><color=#4FC3F7>Aloe Vera</color></b>. Burns, bites, bruises... I'll patch you all right up!"),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nClose to the others, so I can take good care of them.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("<b><color=#E8D9A8>Sand</color></b> suits me just fine, but most plants can't live on it! Out in the desert, they'll need a <b>Flower Pot</b>.\n\nIt's on the right side of the screen (or press <b>F</b>). Place it on the map, then place a plant in it!"),
+        new TutorialPage("It also gets really <b>hot</b> out there! Plants that warm up too much get <b><color=orange>Overheated</color></b>, and lose some of their <b><color=red>Max Health</color></b> and <b><color=#00CED1>Armor</color></b>.\n\nDon't you worry about me though, I'm made for this weather."),
+        new TutorialPage("I toss droplets that burst where they land. Insects take <b><color=#4FC3F7>Water</color></b> <b><color=#FFB6C1>Magic Damage</color></b>, while plants get healed and cooled down!\n\nIf a plant near me is hurt, I always take care of it first."),
+        new TutorialPage("My <b>passive</b> leaves a puddle where my droplets land. Plants standing in it keep healing and cooling down!"),
+        new TutorialPage("And my skill sends a big wave crashing forward! It pushes insects back, and heals every plant it washes over."),
+    };
+
+    public static readonly TutorialPage[] PlantSaguaro =
+    {
+        new TutorialPage("HOWDY.\n\nName's <b><color=green>Saguaro</color></b>. I'm the big honcho around here."),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nRight next to the little ones, so I can keep an eye on them.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("Heat? <b><color=#E8D9A8>Sandstorms</color></b>? Doesn't bother me one bit.\n\nThe little ones don't like it, though: a <b><color=#E8D9A8>Sandstorm</color></b> hurts them, and makes them miss now and then."),
+        new TutorialPage("I swing my club at every insect in front of me. That's a lot of <b><color=purple>Poison</color></b> <b><color=#A0522D>Physical Damage</color></b>, and it <b><color=#FFD700>stuns</color></b> them for a moment, too."),
+        new TutorialPage("My <b>passive</b>? Nobody picks on the little ones. When a plant right next to me takes <b><color=#A0522D>Physical Damage</color></b>, I take it instead, and whoever hits me gets hit right back.\n\nI also <b><color=green>Taunt</color></b> the insects around me, so they come to me first."),
+        new TutorialPage("My skill? I call it the <b>Home Run</b>. I slam the ground to knock insects up, then bat them right out of the park!"),
+    };
+
+    public static readonly TutorialPage[] PlantHolly =
+    {
+        new TutorialPage("Stay close to me and you'll be just fine! I'm <b><color=#00FFFF>Holly</color></b>, and keeping plants safe is what I do best."),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nThe closer to the others, the better I can protect them.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("A cold wind spins around me all the time, dealing <b><color=#00FFFF>Ice</color></b> <b><color=#FFB6C1>Magic Damage</color></b> to every insect inside of it."),
+        new TutorialPage("My <b>passive</b> is called <b><color=#00FFFF>Snow Ward</color></b>. Plants in my wind slowly build up a <b><color=#00CED1>Shield</color></b>, stay cool in the heat, and don't feel a <b><color=#E8D9A8>Sandstorm</color></b> at all!\n\nSo go ahead, place the others close to me."),
+        new TutorialPage("My skill blows a <b>blizzard</b> toward wherever you aim. It hurts insects, and puts an even stronger <b><color=#00FFFF>Snow Ward</color></b> on every plant inside of it!"),
+    };
+
+    public static readonly TutorialPage[] PlantZinnia =
+    {
+        new TutorialPage("WOOO, let's light this place up! I'm <b><color=orange>Zinnia</color></b>, and I bring the heat!"),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nRight in the middle of everyone, if you can!", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("I throw sparks all around me, dealing <b><color=orange>Fire</color></b> <b><color=#FFB6C1>Magic Damage</color></b> to every insect in range.\n\nPlants don't get hurt by them. They get <b><color=orange>Ablaze</color></b> instead!"),
+        new TutorialPage("An <b><color=orange>Ablaze</color></b> plant's next attack deals extra <b><color=orange>Fire</color></b> <b><color=#FFB6C1>Magic Damage</color></b>. The more <b><color=red>Max Health</color></b> the insect has, the harder it hits!"),
+        new TutorialPage("My <b>passive</b>, <b><color=orange>Zinnia's Warmth</color></b>, gives the plants around me more <b><color=orange>Fire Damage</color></b> and <b><color=#FFB6C1>Magic Power</color></b>, as long as they stay close!"),
+        new TutorialPage("And my skill? My very own <b><color=orange>Artificial Sun</color></b>! <b><color=orange>Fire</color></b> plants in its light get their extra <b>Passive</b> point, even at night!\n\nIt's warm, too, so careful on hot days."),
+    };
+
+    public static readonly TutorialPage[] PlantBegonia =
+    {
+        new TutorialPage("So, this is the garden I have heard so much about. How... quaint.\n\nYou may call me <b><color=#4FC3F7>Lady Begonia</color></b>. I was exiled from my homeland. We will not be discussing why."),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nDo pick a nice one.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("I am an <b><color=#7FD8BE>Elder</color></b> plant, so there is only ever one of me in a garden. Obviously."),
+        new TutorialPage("I do not hurt insects myself. My mist keeps putting <b><color=#4FC3F7>Water</color></b> <b>primers</b> on them, and leaves them weaker to <b><color=green>Grass</color></b> attacks.\n\nThe others can do the dirty work."),
+        new TutorialPage("My <b>passive</b> shares my power with the plants in my mist: their <b>Elemental Reactions</b> get stronger, they deal more <b><color=green>Grass</color></b> damage, and their <b><color=green>Germinate</color></b> goes off sooner."),
+        new TutorialPage("My skill blesses every plant in my mist. They attack faster, and their <b><color=#4FC3F7>Water</color></b> and <b><color=green>Grass</color></b> hits let the next <b>primer</b> come sooner."),
+    };
+
+    public static readonly TutorialPage[] PlantBirdOfParadise =
+    {
+        new TutorialPage("Yes, I'm a plant. No, I don't lay eggs. Please stop asking.\n\nI'm the <b><color=#FF8C00>Bird of Paradise</color></b>, pleased to meet you!"),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nClose to the path, please. I fight with my talons!", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("I'm an <b><color=#7FD8BE>Elder</color></b> plant, so there can only be one of me in your garden at a time.\n\nAnd like every <b><color=#B2EBF2>Wind</color></b> plant, I get an extra <b>Passive</b> point on <b>high ground</b>!"),
+        new TutorialPage("I slash at one insect at a time, dealing <b><color=#B2EBF2>Wind</color></b> <b><color=#A0522D>Physical Damage</color></b>.\n\nEvery hit builds up my <b><color=#B2EBF2>Talon Focus</color></b>, which makes me attack faster and faster!"),
+        new TutorialPage("With my <b>passive</b>, <b><color=#B2EBF2>Talon Focus</color></b> makes every hit hurt more, too.\n\nIt fades when I run out of insects to hit, so keep them coming!"),
+        new TutorialPage("My skill is called <b><color=#B2EBF2>Three Talon Strike</color></b>. For a while, I attack even faster, and every slash also hits two more insects nearby!"),
+    };
+
+    public static readonly TutorialPage[] PlantGlowshroom =
+    {
+        new TutorialPage("Hi hi! I'm the <b><color=green>Glowshroom</color></b>! I come from the deepest, darkest caves. Good thing I glow!"),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nDon't worry, you won't lose me in the dark!", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("Caves are so dark that you can't even see the insects outside of the light!\n\nThat's why I light up everything around me, so everyone knows where to shoot."),
+        new TutorialPage("I shoot fungal bolts that deal <b><color=green>Grass</color></b> <b><color=#FFB6C1>Magic Damage</color></b>, and splash onto the insects around the one I hit!"),
+        new TutorialPage("My <b>passive</b> makes every insect I hurt glow for a while, so it can't hide in the dark.\n\nAnd whenever a glowing insect dies, we get a bit of <b><color=orange>Sun</color></b>!"),
+        new TutorialPage("My skill is one big flash! I light up a lot more of the garden for a while, and insects caught in it get <b><color=#DDDDDD>Blinded</color></b>, so their attacks miss!"),
+    };
+
+    public static readonly TutorialPage[] PlantOleander =
+    {
+        new TutorialPage("Careful, don't touch! I'm <b><color=purple>Oleander</color></b>. My petals are pretty, but very, very toxic."),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nClose to the others, so I can look after them. Just don't let them touch me.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("I throw toxic petals that deal <b><color=purple>Poison</color></b> <b><color=#A0522D>Physical Damage</color></b>, then bounce over to another insect!"),
+        new TutorialPage("My <b>passive</b>, <b><color=#2ECC71>Oleandic Ward</color></b>, looks after the plants around me. It removes a <b>debuff</b>, keeps it from coming back for a while, and heals them a little!"),
+        new TutorialPage("My skill plants an <b><color=purple>Oleander Sprout</color></b>. My petals can bounce off of it for free, and insects near it get weaker to <b><color=purple>Poison</color></b>!"),
+    };
+
+    public static readonly TutorialPage[] PlantStargazer =
+    {
+        new TutorialPage("Can you see the stars from here? No? Aww...\n\nOh well! I'm the <b><color=orange>Stargazer</color></b>, nice to meet you!"),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nClose to the path, please. My flames don't reach very far.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("I spray fire in front of me, dealing <b><color=orange>Fire</color></b> <b><color=#FFB6C1>Magic Damage</color></b> to every insect caught in it!"),
+        new TutorialPage("My <b>passive</b> makes insects <b><color=#FF6B1A>Flammable</color></b>, so a <b><color=orange>Burn</color></b> hurts them more and more. And when I'm the one who starts the <b><color=orange>Burn</color></b>, it lasts longer, too!"),
+        new TutorialPage("My skill sends a <b><color=#FF6B1A>Fire Wave</color></b> sweeping across the <b>whole map</b>! It sets insects on fire, and hits the ones that are already <b><color=orange>burning</color></b> twice as hard!"),
+    };
+
+    public static readonly TutorialPage[] PlantCarrot =
+    {
+        new TutorialPage("Come closer, young one. My eyes aren't what they used to be... and no, eating carrots does not help.\n\nI'm the <b><color=#ED9121>Carrot</color></b>, a very old friend of the earth."),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nThese old roots can handle almost any ground.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("I'm an <b><color=#7FD8BE>Elder</color></b> plant, so there can only be one of me in your garden at a time. One old root is plenty."),
+        new TutorialPage("I make the earth burst open under my target, dealing <b><color=green>Grass</color></b> <b><color=#A0522D>Physical Damage</color></b> to it and the insects around it.\n\nObstacles can't stop me, the earth goes right under them."),
+        new TutorialPage("My <b>passive</b> is a <b><color=#B87333>Soil Bond</color></b>. Click on me, then on the <b>Bond</b> button, and pick a plant that shoots!\n\nI can attack whatever it can reach, and its hits let me attack sooner. In return, it gets a bit of my range."),
+        new TutorialPage("My skill sends a line of carrots bursting out of the ground, knocking insects out of the way!"),
+    };
+
+    public static readonly TutorialPage[] PlantGloriosa =
+    {
+        new TutorialPage("Brrr! Somebody looks cold... Come here, I'll warm you right up! I'm <b><color=orange>Gloriosa</color></b>."),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nClose to the others, so everyone stays warm.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("In the snow, plants that get too cold get <b><color=#00FFFF>Frostbitten</color></b>: they attack slower, and keep losing <b><color=red>Health</color></b>!\n\nThat's why I keep my embers burning."),
+        new TutorialPage("My embers deal <b><color=orange>Fire</color></b> <b><color=#FFB6C1>Magic Damage</color></b> to insects. But with my <b>passive</b>, they heal plants and warm them up instead!\n\nIf a plant near me is hurt, I always take care of it first."),
+        new TutorialPage("My skill sends out two <b><color=orange>Cinderwisps</color></b> to look for hurt plants! They heal them, warm them up, and make their <b><color=orange>Fire Damage</color></b> stronger for a while."),
+    };
+
+    public static readonly TutorialPage[] PlantHellebore =
+    {
+        new TutorialPage("See these thorns? They're for anyone who messes with my friends.\n\nI'm <b><color=#9B30D0>Hellebore</color></b>. You and I are going to get along just fine."),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nNext to the plants you want me to protect.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("I shoot thorns that deal <b><color=purple>Poison</color></b> <b><color=#FFB6C1>Magic Damage</color></b>.\n\nWith my <b>passive</b>, every hit I land makes my skill ready sooner!"),
+        new TutorialPage("My <b>passive</b> also gives me extra <b><color=#00CED1>Armor</color></b>, and I share some of it with the plants around me."),
+        new TutorialPage("My skill puts a <b><color=#9B30D0>Thorned Guard</color></b> on any plant in the garden. While that <b><color=#00CED1>Shield</color></b> holds, whoever attacks the plant gets hurt, and their <b>debuffs</b> bounce right back at them!"),
+    };
+
+    public static readonly TutorialPage[] PlantAnemone =
+    {
+        new TutorialPage("Whoosh! Did you feel that? That was me!\n\nI'm <b><color=#D0E8FF>Anemone</color></b>, and the wind does whatever I tell it to."),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nIf it's on <b>high ground</b>, even better!", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("I throw three balls of wind at a time, each dealing <b><color=#B2EBF2>Wind</color></b> <b><color=#FFB6C1>Magic Damage</color></b>!"),
+        new TutorialPage("My <b>passive</b> wears insects down with <b><color=#E0E0E0>Wind Erosion</color></b>. The more I hit them, the less <b><color=#00CED1>Armor</color></b> and <b><color=#FF69B4>Magic Armor</color></b> they have left!"),
+        new TutorialPage("My skill opens a <b>vortex</b> that drags insects to its center, and keeps hurting them the whole time!"),
+    };
+
+    public static readonly TutorialPage[] PlantKelp =
+    {
+        new TutorialPage("Blub blub! Hi, I'm <b><color=#2E8B57>Kelp</color></b>! I grew up at the bottom of the sea."),
+        new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nClose to the path, so my fronds can reach.", TutorialEvents.PlaceThisPlant),
+        new TutorialPage("I whip insects with my fronds, dealing <b><color=#B2EBF2>Wind</color></b> <b><color=#A0522D>Physical Damage</color></b>!"),
+        new TutorialPage("Underwater, plants slowly run out of <b><color=#4FC3F7>Oxygen</color></b>, and get hurt once it's all gone!\n\nWith my <b>passive</b>, every hit I land gives <b><color=#4FC3F7>Oxygen</color></b> to the plants around me. The more I give, the more <b><color=orange>Sun</color></b> we get, too!"),
+        new TutorialPage("My skill blows a big bubble. Every plant it touches gets an <b><color=#4FC3F7>Air Bubble</color></b>, so it won't run out of <b><color=#4FC3F7>Oxygen</color></b> for a while!"),
+    };
+
+    // shown in place of page 2 of a plant's introduction when this level has no tile for the plant, so it needs a Flower Pot:
+    // most plants in the desert (PlantTutorials). here {tile} is the ground this level does have
+    public static readonly TutorialPage[] PlantNeedsPot =
+    {
+        new TutorialPage("I can't be placed on a {tile}, so I'll need a <b>Flower Pot</b>!\n\nClick on it on the right side of the screen (or press <b>F</b>), and place it on the map. Then click on me (or press <b>{slot}</b>), and place me in it!", TutorialEvents.PlaceThisPlant),
+    };
 }
 // need tutorial for when soldier ant appears
 // fertilizer

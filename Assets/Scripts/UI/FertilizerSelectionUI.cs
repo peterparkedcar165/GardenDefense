@@ -162,27 +162,30 @@ public class FertilizerSelectionUI : MonoBehaviour
     {
         panel.SetActive(false);
         ClearCards();
+        bool shown = false;
         if (ProceduralLevel.CurrentConfig != null && ProceduralLevel.CurrentConfig.levelNumber == 1)
         {
-            TutorialManager.instance?.TryShow(TutorialIds.Level1StartLevel, TutorialContent.Level1StartLevel, TutorialSpeaker.AcornKnight);
+            shown = TutorialManager.instance?.TryShow(TutorialIds.Level1StartLevel, TutorialContent.Level1StartLevel, TutorialSpeaker.AcornKnight) == true;
         }
         else if (ProceduralLevel.CurrentConfig != null && ProceduralLevel.CurrentConfig.levelNumber == 2
                  && SaveManager.instance != null && SaveManager.instance.selectedLoadout.Contains("Sunflower"))
         {
-            TutorialManager.instance?.TryShow(TutorialIds.Level2StartLevel, TutorialContent.Level2StartLevel, TutorialSpeaker.Sunflower);
+            shown = TutorialManager.instance?.TryShow(TutorialIds.Level2StartLevel, TutorialContent.Level2StartLevel, TutorialSpeaker.Sunflower) == true;
         }
         else if (ProceduralLevel.CurrentConfig != null && ProceduralLevel.CurrentConfig.levelNumber == 3
                  && SaveManager.instance != null && SaveManager.instance.selectedLoadout.Contains("Waterlily"))
         {
-            TutorialManager.instance?.TryShow(TutorialIds.Level3StartLevel, TutorialContent.Level3StartLevel, TutorialSpeaker.Waterlily);
+            shown = TutorialManager.instance?.TryShow(TutorialIds.Level3StartLevel, TutorialContent.Level3StartLevel, TutorialSpeaker.Waterlily) == true;
         }
-        else
+        // no walkthrough of the level's own: a plant brought along for the first time introduces itself (Tommy, 2026-12-27)
+        if (!shown) shown = PlantTutorials.TryShow();
+        if (!shown)
         {
-            // none of the above branches fired - log exactly why, so an intermittent "tutorial
+            // none of them showed - log exactly why, so an intermittent "tutorial
             // didn't appear" report can be traced to the real cause instead of guessed at
             int levelNumber = ProceduralLevel.CurrentConfig != null ? ProceduralLevel.CurrentConfig.levelNumber : -1;
             string loadout = SaveManager.instance != null ? string.Join(",", SaveManager.instance.selectedLoadout) : "NULL";
-            Debug.Log($"[Tutorial] CloseAfterSelect - no start tutorial branch matched. levelNumber={levelNumber}, selectedLoadout=[{loadout}]");
+            Debug.Log($"[Tutorial] CloseAfterSelect - no start tutorial shown. levelNumber={levelNumber}, selectedLoadout=[{loadout}]");
         }
     }
 

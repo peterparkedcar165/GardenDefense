@@ -228,13 +228,14 @@ public static class KeyBindings
 
     public static string Name(KeyAction action) => Name(Get(action));
 
-    // a text written for the default keys with the player's own (the tutorials' "press Space" and "Press 1")
+    // a text written for the default keys with the player's own (the tutorials' "press Space", "Press 1" and "press F")
     public static string InText(string s)
     {
         if (string.IsNullOrEmpty(s)) return s;
-        string space = Name(KeyAction.StartPause), one = Name(KeyAction.Select1);
+        string space = Name(KeyAction.StartPause), one = Name(KeyAction.Select1), pot = Name(KeyAction.FlowerPot);
         if (space != "Space") s = s.Replace("ress <b>Space</b>", "ress <b>" + space + "</b>");
         if (one != "1") s = s.Replace("ress <b>1</b>", "ress <b>" + one + "</b>");
+        if (pot != "F") s = s.Replace("ress <b>F</b>", "ress <b>" + pot + "</b>");
         s = SubstituteSlotTokens(s);
         return s;
     }

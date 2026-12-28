@@ -368,6 +368,8 @@ public class Tile : MonoBehaviour
             {
                 TutorialManager.instance?.NotifyEvent(TutorialEvents.PlaceWaterlilyOnWater);
             }
+            // every other plant's introduction waits for it here
+            TutorialManager.instance?.NotifyPlantPlaced(selectedPlant.data);
         }
     }
 }

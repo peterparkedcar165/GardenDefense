@@ -31,6 +31,8 @@ public class TutorialManager : MonoBehaviour
     // id of whichever tutorial the popup is currently running, so gameplay code can gate
     // actions on a specific tutorial being active (see IsTutorialActive/IsWaitingForEvent)
     private string currentId;
+    // the plant speaking in it, for the pages that wait for that plant to be placed (NotifyPlantPlaced)
+    private PlantData currentSpeaker;
 
     // latches true (for the rest of this session) the first time Level1PlantInfo's Attack
     // upgrade page is reached, or immediately if that tutorial was already completed in an
@@ -53,7 +55,11 @@ public class TutorialManager : MonoBehaviour
     // need a side effect tied to the tutorial genuinely appearing, e.g. pausing the game, avoid
     // doing that when it's already been seen). onComplete, if given, runs right after the
     // tutorial is marked seen - e.g. to resume play once its last page closes
-    public bool TryShow(string id, TutorialPage[] pages, TutorialSpeaker speaker, System.Action onComplete = null)
+    public bool TryShow(string id, TutorialPage[] pages, TutorialSpeaker speaker, System.Action onComplete = null) =>
+        TryShow(id, pages, ResolveSpeaker(speaker), onComplete);
+
+    // the same with the speaker's own data, for a plant's introduction (PlantTutorials)
+    public bool TryShow(string id, TutorialPage[] pages, PlantData data, System.Action onComplete = null)
     {
         if (string.IsNullOrEmpty(id) || pages == null || pages.Length == 0)
         {
@@ -77,13 +83,13 @@ public class TutorialManager : MonoBehaviour
         if (SaveManager.instance.saveData.seenTutorials.Contains(id))
             return false;
 
-        PlantData data = ResolveSpeaker(speaker);
         if (data == null)
-            Debug.LogWarning($"[Tutorial] TryShow('{id}') - no PlantData wired for speaker {speaker} (portrait/name will be blank)");
+            Debug.LogWarning($"[Tutorial] TryShow('{id}') - no PlantData for its speaker (portrait/name will be blank)");
 
         // the popup takes the plant's icon, idle, name and element colour from its data (the frames are no longer tinted)
         Debug.Log($"[Tutorial] TryShow('{id}') showing {pages.Length} page(s)");
         currentId = id;
+        currentSpeaker = data;
         popup.Show(pages, data, () => { MarkSeen(id); onComplete?.Invoke(); });
         return true;
     }
@@ -95,6 +101,13 @@ public class TutorialManager : MonoBehaviour
         // no log here: this runs on every placement, click, hover and mulch pickup
         if (popup == null) return;
         popup.NotifyEvent(eventId);
+    }
+
+    // a plant was placed: moves on the page of its own introduction that waits for it, whatever the tile
+    public void NotifyPlantPlaced(PlantData placed)
+    {
+        if (placed != null && currentSpeaker != null && placed.plantName == currentSpeaker.plantName)
+            NotifyEvent(TutorialEvents.PlaceThisPlant);
     }
 
     // true while this exact tutorial id is the one currently showing - lets gameplay code
@@ -125,7 +138,7 @@ public class TutorialManager : MonoBehaviour
     }
 
     // true while the current page is waiting on the player placing a plant (any of the "Place X
-    // on Y" tutorial events). lets PlantBar let the number keys through on these pages instead of
+    // on Y" tutorial events, or a plant's own introduction). lets PlantBar let the number keys through on these pages instead of
     // blocking them like every other tutorial page - the player is already being asked to select
     // the plant, so pressing its slot key is the same action as clicking the slot
     public bool IsWaitingForPlantPlacement()
@@ -133,7 +146,8 @@ public class TutorialManager : MonoBehaviour
         return IsWaitingForEvent(TutorialEvents.PlaceAcornKnightOnDirt)
             || IsWaitingForEvent(TutorialEvents.PlaceAcornKnightOnGrass)
             || IsWaitingForEvent(TutorialEvents.PlaceSunflowerOnDirt)
-            || IsWaitingForEvent(TutorialEvents.PlaceWaterlilyOnWater);
+            || IsWaitingForEvent(TutorialEvents.PlaceWaterlilyOnWater)
+            || IsWaitingForEvent(TutorialEvents.PlaceThisPlant);
     }
 
     // true while plant path upgrades (Attack/Passive/Skill, any plant) should be completely
@@ -192,6 +206,7 @@ public class TutorialManager : MonoBehaviour
     {
         Debug.Log($"[Tutorial] MarkSeen('{id}') - tutorial complete, saving");
         currentId = null;
+        currentSpeaker = null;
         SaveManager.instance.saveData.seenTutorials.Add(id);
         SaveManager.instance.Save();
     }
