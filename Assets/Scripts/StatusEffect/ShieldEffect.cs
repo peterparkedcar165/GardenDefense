@@ -4,9 +4,9 @@ public abstract class ShieldEffect : StatusEffect
     public readonly float originalAmount;
     public virtual bool IsInfinite => false;
 
-    // what any shield gives a snail on top of its own shielded armor (the Snail's text reads these)
+    // what any shield gives a snail on top of its own shielded armor (the Snail's text reads it). it also took 0.2 off its
+    // Movement Speed until 2026-12-27 (Tommy: 0.2 with a shield, 0.4 without, so a shield takes nothing off any more)
     public const float SnailShellArmor = 150f;
-    public const float SnailShellSpeedLoss = 0.2f;
 
     protected ShieldEffect(Entity target, float duration, int level, Entity source, float amount)
         : base(target, duration, level, source)
@@ -33,13 +33,8 @@ public abstract class ShieldEffect : StatusEffect
 
     public override void OnApply()
     {
-        // a shelled snail trades speed for armor. only the first shield applies it,
-        // so additional shields (of any type) don't stack the bonus
-        if (target is Snail && ShieldCount() == 1)
-        {
-            target.armorAdder += SnailShellArmor;
-            ((Insect)target).movementSpeedAdder -= SnailShellSpeedLoss;
-        }
+        // a snail's shell armor. only the first shield applies it, so additional shields (of any type) don't stack the bonus
+        if (target is Snail && ShieldCount() == 1) target.armorAdder += SnailShellArmor;
     }
 
     public virtual void OnAbsorbHit(Entity attacker, DamageType damageType) { }
@@ -49,11 +44,7 @@ public abstract class ShieldEffect : StatusEffect
     public override void OnExpire()
     {
         // revert only when the last shield is gone (this one is still counted here)
-        if (target is Snail && ShieldCount() <= 1)
-        {
-            target.armorAdder -= SnailShellArmor;
-            ((Insect)target).movementSpeedAdder += SnailShellSpeedLoss;
-        }
+        if (target is Snail && ShieldCount() <= 1) target.armorAdder -= SnailShellArmor;
     }
 
     private int ShieldCount()
