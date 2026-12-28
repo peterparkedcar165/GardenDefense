@@ -7,7 +7,8 @@ using System.Collections.Generic;
 // continuously rotates to track his current target and keeps its length up to date; actual
 // damage is only dealt when Snowdrop's own attack cooldown fires (DealDamage), using whatever
 // the beam is touching at that exact moment - so DPS still matches his attack speed, even
-// though the visual itself is continuous
+// though the visual itself is continuous. what it looks like is IceBeamLook's (Tommy's art, 2026-12-28), at its own size: beamWidth
+// is only what it hits
 public class IceBeam : MonoBehaviour
 {
     // SilentHit: the beam doesn't play the Snowdrop's hitSound, which is his projectile's (Tommy, 2026-11-29: the cold snap
@@ -15,11 +16,28 @@ public class IceBeam : MonoBehaviour
     // go off on it too (Tommy, 2026-12-06)
     private static readonly DamageTag[] attackTags = { DamageTag.Attack, DamageTag.SingleTarget, DamageTag.SkillDamage, DamageTag.SilentHit, DamageTag.Beam };
 
-    [SerializeField] private SpriteRenderer beamSprite;
-    [SerializeField] private float beamWidth = 0.5f;
+    // as wide as the drawn beam, 11 to 13 pixels (GD - Snowdrop Animations Prompt, a proposal; it was 0.1)
+    [SerializeField] private float beamWidth = 0.2f;
     [SerializeField] private float turnSpeedDegreesPerSecond = 720f;
 
     private readonly List<Insect> _currentHits = new List<Insect>();
+
+    private IceBeamLook _look;
+    // whether it can be seen yet: his hits wait for it. without the art there is nothing to wait for
+    public bool Shows => _look == null || _look.Shows;
+
+    // at his skill's max level the snowball's break flashes on every insect it goes through (a proposal of the prompt), the next
+    // one on the same insect once the last is over
+    private bool _pierces;
+    private readonly Dictionary<Insect, float> _flashOver = new Dictionary<Insect, float>();
+
+    // off: no target, or he can't attack. its look plays its end on its own
+    private void OnDisable()
+    {
+        _currentHits.Clear();
+        _flashOver.Clear();
+        if (_look != null) _look.Finish();
+    }
 
     // snaps rotation instantly instead of smoothly turning - call once, the moment the beam
     // transitions from inactive to active, so it doesn't visibly sweep in from whatever stale
@@ -50,7 +68,9 @@ public class IceBeam : MonoBehaviour
         }
 
         Vector3 direction = transform.right;
-        float range = Mathf.Max(0f, maxRange);
+        // it always reaches the target it is given: that one was picked by how far its edge is from him, this is measured from the
+        // ball in his hands to its middle
+        float range = Mathf.Max(maxRange, toTarget.magnitude);
         range = Mathf.Min(range, ClearLength(origin, direction, range, toTarget.magnitude, targetHeight));
         if (piercesAll) range = Mathf.Min(range, LineOfSight.MaxDistance);
 
@@ -91,12 +111,9 @@ public class IceBeam : MonoBehaviour
         // past every map's edge
         float beamLength = piercesAll ? range : first != null ? firstAlong : Mathf.Min(range, toTarget.magnitude);
 
-        if (beamSprite != null)
-        {
-            Transform t = beamSprite.transform;
-            t.localScale = new Vector3(beamLength, beamWidth, t.localScale.z);
-            t.localPosition = new Vector3(beamLength * 0.5f, 0f, 0f);
-        }
+        _pierces = piercesAll;
+        if (_look == null) _look = IceBeamLook.Create(_owner);
+        if (_look != null) _look.Shine(origin, direction, beamLength);
     }
 
     // line of sight (Tommy, 2026-11-27): the beam stops at the first obstacle in its way, like his shots (from low
@@ -105,7 +122,8 @@ public class IceBeam : MonoBehaviour
     // from him to the target's body, so it runs over the ground toward the target's feet, and the part of it higher
     // than Projectile.FliesOverHeight (on its way up to a flying insect) passes over them all. past the target it runs on at
     // the target's height: over the ground beyond its feet, or over everything past a flyer. gives how far along
-    // the beam it reaches
+    // the beam it reaches. on the ground it runs from his tile's middle, where he looks from, not from the ball in his hands, so
+    // it is never stopped short of an insect he sees
     private Plant _owner;
     private float ClearLength(Vector3 origin, Vector3 direction, float range, float targetDistance, float targetHeight)
     {
@@ -119,11 +137,13 @@ public class IceBeam : MonoBehaviour
         float rise = Mathf.Min(length, targetDistance);
         if (fliesOver) rise = Mathf.Min(rise, targetDistance * Projectile.FliesOverHeight / targetHeight);
         if (rise <= 0f) return range;
-        Vector2 groundEnd = (Vector2)(origin + direction * rise) - Vector2.up * (targetHeight * rise / targetDistance);
-        if (LineOfSight.Blocked(origin, groundEnd, high, out Vector2 at))
+        Vector2 ground = _owner.transform.position;
+        Vector2 targetFeet = (Vector2)(origin + direction * targetDistance) - Vector2.up * targetHeight;
+        Vector2 groundEnd = Vector2.Lerp(ground, targetFeet, rise / targetDistance);
+        if (LineOfSight.Blocked(ground, groundEnd, high, out Vector2 at))
         {
-            float groundLength = Vector2.Distance(origin, groundEnd);
-            return groundLength > 0.0001f ? rise * Vector2.Distance(origin, at) / groundLength : 0f;
+            float groundLength = Vector2.Distance(ground, groundEnd);
+            return groundLength > 0.0001f ? rise * Vector2.Distance(ground, at) / groundLength : 0f;
         }
 
         // past it, level
@@ -140,8 +160,17 @@ public class IceBeam : MonoBehaviour
         foreach (Insect insect in _currentHits)
         {
             if (insect == null || !insect.IsAlive) continue;
+            if (_pierces) Flash(insect, source);
             insect.Damage(damage, damageType, elementalType, source, true, attackTags);
             if (insect.IsAlive) source.OnIceAttackHit(insect);
         }
+    }
+
+    private void Flash(Insect insect, Snowdrop source)
+    {
+        if (_look == null || source.data is not SnowdropData art || art.snowballEnd == null || art.snowballEnd.Length == 0) return;
+        if (_flashOver.TryGetValue(insect, out float over) && Time.time < over) return;
+        _flashOver[insect] = Time.time + art.snowballEnd.Length * art.animationFrameTime;
+        SpriteStripPlayer.PlayOnce(art.snowballEnd, art.animationFrameTime, insect.GetAimPoint(), _look.Top);
     }
 }

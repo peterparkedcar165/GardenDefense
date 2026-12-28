@@ -75,7 +75,8 @@ public class Snowdrop : Shooter
     private bool _resolvingBond;
 
     // tracked ourselves rather than read back off iceBeam.gameObject.activeSelf, so a stale or
-    // unexpected read of Unity's own active-state can never silently skip the SetActive call
+    // unexpected read of Unity's own active-state can never silently skip the SetActive call. each beam's GameObject is on while it
+    // has a target; what it looks like ends on its own after that (IceBeamLook)
     private bool _beamWasActive;
     private bool _beam2WasActive;
 
@@ -127,76 +128,180 @@ public class Snowdrop : Shooter
             SightFanReaching(Vector2.Distance(transform.position, boundPartner.transform.position) + boundPartner.attackRange + 1f);
 
         base.Update();
+        AnimateBody();
 
         // strictly both: the skill has to be active AND he has to actually be attacking right
         // now (a valid target, and not stunned/channeling - the same conditions Shooter.Update
         // itself requires before it'll call Shoot at all) - fails either one and it's inactive,
-        // no partial state. toggled every frame rather than only on a shot, so it
-        // appears/disappears the instant either condition changes. SetActive is called
-        // unconditionally every frame (cheap/idempotent in Unity) rather than guarded behind a
-        // "did it change" check, so there's no way for that guard to end up skipping it
+        // no partial state. asked every frame rather than only on a shot, so it
+        // appears/disappears the instant either condition changes
         bool isAttacking = !IsStunned && !IsChanneling;
         GameObject currentTarget = (IceBeamActive && isAttacking) ? FindTarget() : null;
-        bool beamShouldBeActive = currentTarget != null;
-        if (iceBeam != null)
-        {
-            iceBeam.gameObject.SetActive(beamShouldBeActive);
-
-            if (beamShouldBeActive)
-            {
-                // the component is only looked up again when the beam's target changes
-                if (!ReferenceEquals(currentTarget, _beamTargetGo))
-                {
-                    _beamTargetGo = currentTarget;
-                    _beamTargetInsect = currentTarget.GetComponent<Insect>();
-                }
-                Insect targetInsect = _beamTargetInsect;
-                Vector3 aimPoint = targetInsect != null ? targetInsect.GetAimPoint() : currentTarget.transform.position;
-                // just turned on this frame - snap to the target instantly rather than smoothly
-                // sweeping in from whatever direction it was left facing last time
-                if (!_beamWasActive) iceBeam.SnapToTarget(aimPoint);
-                // capped to attackRange, not maxRange (Shooter's own maxRange is a separate
-                // "furthest a projectile can travel" stat that can run longer than his actual
-                // targeting range) - the beam should never reach further than he can actually see.
-                // Path2 max removes that cap entirely (Mathf.Infinity, not just the current
-                // target's own distance - otherwise anything standing behind that target would
-                // get excluded from the piercing scan even though piercing should still reach it).
-                // Path3 max: it pierces everything on its line and goes on to the first obstacle (Tommy, 2026-12-28, in
-                // place of the bonded partner's 35% Attack Speed)
-                float beamMaxRange = IsPath2Maxed || IsPath3Maxed ? Mathf.Infinity : attackRange;
-                iceBeam.UpdateBeam(aimPoint, beamMaxRange, targetInsect != null ? aimPoint.y - targetInsect.transform.position.y : 0f, IsPath3Maxed);
-            }
-            _beamWasActive = beamShouldBeActive;
-        }
+        // he turns to a new target at once, not only on his next hit, so the beam doesn't leave him backwards
+        if (currentTarget != null && (!_beamWasActive || !ReferenceEquals(currentTarget, _beamTargetGo))) FaceAttackTarget(currentTarget);
+        DriveBeam(iceBeam, currentTarget, ref _beamWasActive, ref _beamTargetGo, ref _beamTargetInsect);
 
         // Path1 max (or Twin Shot): the bonus second shot gets its own beam, aimed at whatever
         // the next-most-valid target is (excluding whatever the primary beam is on) - only ever
         // lit up while the primary beam is too, since there's no secondary shot without a primary one
-        GameObject secondaryTarget = (HasSecondTarget && beamShouldBeActive) ? FindTarget(excluding: currentTarget) : null;
-        bool beam2ShouldBeActive = secondaryTarget != null;
-        if (iceBeam2 != null)
-        {
-            iceBeam2.gameObject.SetActive(beam2ShouldBeActive);
-
-            if (beam2ShouldBeActive)
-            {
-                if (!ReferenceEquals(secondaryTarget, _beam2TargetGo))
-                {
-                    _beam2TargetGo = secondaryTarget;
-                    _beam2TargetInsect = secondaryTarget.GetComponent<Insect>();
-                }
-                Insect targetInsect2 = _beam2TargetInsect;
-                Vector3 aimPoint2 = targetInsect2 != null ? targetInsect2.GetAimPoint() : secondaryTarget.transform.position;
-                if (!_beam2WasActive) iceBeam2.SnapToTarget(aimPoint2);
-                float beam2MaxRange = IsPath2Maxed || IsPath3Maxed ? Mathf.Infinity : attackRange;
-                iceBeam2.UpdateBeam(aimPoint2, beam2MaxRange, targetInsect2 != null ? aimPoint2.y - targetInsect2.transform.position.y : 0f, IsPath3Maxed);
-            }
-            _beam2WasActive = beam2ShouldBeActive;
-        }
+        GameObject secondaryTarget = (HasSecondTarget && currentTarget != null) ? FindTarget(excluding: currentTarget) : null;
+        DriveBeam(iceBeam2, secondaryTarget, ref _beam2WasActive, ref _beam2TargetGo, ref _beam2TargetInsect);
 
         ResyncBond();
         UpdateBondHighlight();
     }
+
+    // one beam this frame: on while it has a target, from the ball in his hands
+    private void DriveBeam(IceBeam beam, GameObject target, ref bool wasActive, ref GameObject lastTarget, ref Insect targetInsect)
+    {
+        if (beam == null) return;
+        bool on = target != null;
+        // SetActive is called unconditionally every frame (cheap/idempotent in Unity) rather than guarded behind a
+        // "did it change" check, so there's no way for that guard to end up skipping it
+        beam.gameObject.SetActive(on);
+        if (on)
+        {
+            // the component is only looked up again when the beam's target changes
+            if (!ReferenceEquals(target, lastTarget))
+            {
+                lastTarget = target;
+                targetInsect = target.GetComponent<Insect>();
+            }
+            Vector3 aimPoint = targetInsect != null ? targetInsect.GetAimPoint() : target.transform.position;
+            beam.transform.position = ArtPoint(SData?.beamBallPixel ?? new Vector2(60f, 85f));
+            // just turned on this frame - snap to the target instantly rather than smoothly
+            // sweeping in from whatever direction it was left facing last time
+            if (!wasActive) beam.SnapToTarget(aimPoint);
+            // capped to attackRange, not maxRange (Shooter's own maxRange is a separate
+            // "furthest a projectile can travel" stat that can run longer than his actual
+            // targeting range) - the beam should never reach further than he can actually see.
+            // Path2 max removes that cap entirely (Mathf.Infinity, not just the current
+            // target's own distance - otherwise anything standing behind that target would
+            // get excluded from the piercing scan even though piercing should still reach it).
+            // Path3 max: it pierces everything on its line and goes on to the first obstacle (Tommy, 2026-12-28, in
+            // place of the bonded partner's 35% Attack Speed)
+            float range = IsPath2Maxed || IsPath3Maxed ? Mathf.Infinity : attackRange;
+            beam.UpdateBeam(aimPoint, range, targetInsect != null ? aimPoint.y - targetInsect.transform.position.y : 0f, IsPath3Maxed);
+        }
+        wasActive = on;
+    }
+
+    // his body (Tommy's art, 2026-12-28, GD - Snowdrop Animations Prompt). his idle plays on its own; every other move is shown frame
+    // by frame from here, so a snowball leaves on the very frame his hand lets go and his beam starts when his body says so. it
+    // all waits while he is Frozen Solid
+    private enum Move { Idle, FireStart, FireLoop, FireEnd, ChargeStart, BeamStart, BeamLoop, SkillEnd, Bind }
+    private static readonly int[] MoveFrames = { 6, 4, 16, 3, 4, 9, 24, 3, 28 };
+    private static readonly int[] MoveStates =
+    {
+        Animator.StringToHash("Idle"), Animator.StringToHash("FireStart"), Animator.StringToHash("FireLoop"), Animator.StringToHash("FireEnd"),
+        Animator.StringToHash("SkillChargeStart"), Animator.StringToHash("SkillBeamStart"), Animator.StringToHash("SkillBeamLoop"),
+        Animator.StringToHash("SkillEnd"), Animator.StringToHash("Bind"),
+    };
+    // his fire loop holds two throws, one a hand: the ball leaves on its frames 1 and 9 (0 and 8 here), so this many apart, and a
+    // throw is over this many frames after it
+    private const float ThrowApart = 8f;
+    private const float ThrowOver = 5f;
+
+    private Move _move = Move.Idle;
+    // how many frames into the move he is; in the fire loop, since his last throw
+    private float _moveFrame;
+    private int _shownFrame = -1;
+    // the hand that threw last, 0 or 1: they take turns (a proposal of the prompt)
+    private int _hand = 1;
+    // an attack begun whose snowball hasn't left his hand, and what it was aimed at
+    private bool _throwDue;
+    private GameObject _throwTarget;
+    private Vector3 _throwSpot;
+
+    private float FrameTime => Mathf.Max(0.01f, SData?.animationFrameTime ?? 0.1f);
+
+    // he doesn't look around in the middle of a move
+    protected override bool BodyBusy => _move != Move.Idle;
+
+    private void StartMove(Move move, float frame = 0f)
+    {
+        _move = move;
+        _moveFrame = frame;
+        _shownFrame = -1;
+        ShowMove();
+    }
+
+    private void ShowMove()
+    {
+        if (bodyAnimator == null || !bodyAnimator.isInitialized) return;
+        if (_move == Move.Idle)
+        {
+            bodyAnimator.speed = 1f;
+            bodyAnimator.Play(MoveStates[0], 0, 0f);
+            return;
+        }
+        int count = MoveFrames[(int)_move];
+        int frame = Mathf.FloorToInt(_moveFrame);
+        if (_move == Move.FireLoop) frame += _hand * (int)ThrowApart;
+        frame = _move is Move.FireLoop or Move.BeamLoop ? frame % count : Mathf.Min(frame, count - 1);
+        if (frame == _shownFrame) return;
+        _shownFrame = frame;
+        // held on the middle of the frame until the next one
+        bodyAnimator.speed = 0f;
+        bodyAnimator.Play(MoveStates[(int)_move], 0, (frame + 0.5f) / count);
+    }
+
+    private void AnimateBody()
+    {
+        if (_move == Move.Idle || IsFrozenSolid) return;
+        // above 1.25 attacks a second his throws play faster to keep up (a proposal of the prompt)
+        bool firing = _move is Move.FireStart or Move.FireLoop or Move.FireEnd;
+        float pace = firing ? Mathf.Max(1f, ThrowApart * FrameTime * attackSpeed) : 1f;
+        _moveFrame += Time.deltaTime * pace / FrameTime;
+
+        float over = _moveFrame - MoveFrames[(int)_move];
+        switch (_move)
+        {
+            case Move.FireStart:
+                if (over < 0f) break;
+                _hand = 1 - _hand;
+                StartMove(Move.FireLoop, Mathf.Min(over, 1f));
+                Throw();
+                break;
+            case Move.FireLoop:
+                if (_throwDue && _moveFrame >= ThrowApart)
+                {
+                    _moveFrame = Mathf.Min(_moveFrame - ThrowApart, 1f);
+                    _hand = 1 - _hand;
+                    Throw();
+                }
+                else if (!_throwDue && _moveFrame >= ThrowOver) StartMove(Move.FireEnd);
+                break;
+            case Move.ChargeStart:
+                if (over >= 0f) StartMove(Move.BeamStart, Mathf.Min(over, 1f));
+                break;
+            case Move.BeamStart:
+                if (over >= 0f) BeginIceBeam();
+                break;
+            case Move.BeamLoop:
+                if (!IceBeamActive) StartMove(Move.SkillEnd);
+                break;
+            default:
+                if (over >= 0f) StartMove(Move.Idle);
+                break;
+        }
+        ShowMove();
+    }
+
+    // a pixel of his 128 px frame (from the top left) in the world, as his body shows it now, mirrored when he faces right
+    private Vector3 ArtPoint(Vector2 pixel)
+    {
+        SpriteRenderer body = MainRenderer;
+        float ppu = body != null && body.sprite != null ? body.sprite.pixelsPerUnit : 64f;
+        Vector2 local = new Vector2(pixel.x - 64f, 64f - pixel.y) / ppu;
+        if (body != null && body.flipX) local.x = -local.x;
+        Vector3 world = (body != null ? body.transform : transform).TransformPoint(local);
+        world.z = transform.position.z;
+        return world;
+    }
+
+    // his beam's hits wait until it shows, a frame after it starts
+    protected override bool AttackHeld => IceBeamActive && !(_beamWasActive && iceBeam != null && iceBeam.Shows);
 
     public override void UpdateStats()
     {
@@ -210,37 +315,46 @@ public class Snowdrop : Shooter
 
     protected override void Shoot(Vector3 target)
     {
-        GameObject primaryTarget = FindTarget();
-        FireAttack(target, primaryTarget);
+        if (IceBeamActive)
+        {
+            // each beam hits what it touches right now (both are driven every frame from Update). the second one is only up while
+            // the bonus shot has a target of its own
+            if (_beamWasActive) iceBeam?.DealDamage(attackDamage, damageType, elementalType, this);
+            if (_beam2WasActive && iceBeam2 != null && iceBeam2.Shows) iceBeam2.DealDamage(attackDamage, damageType, elementalType, this);
+            return;
+        }
+
+        // the last one is still in his hand (he only just got this fast): it goes now, so no attack is lost
+        if (_throwDue) Throw();
+        _throwDue = true;
+        _throwTarget = FindTarget();
+        _throwSpot = target;
+        // straight on from the last throw while he is at it, else he winds up
+        if (_move == Move.FireEnd) StartMove(Move.FireLoop, ThrowOver);
+        else if (_move is not (Move.FireStart or Move.FireLoop)) StartMove(Move.FireStart);
+    }
+
+    // the snowball leaves his hand: at the insect he aimed at if it still lives, else at the one he would pick now, else at the
+    // spot he aimed at
+    private void Throw()
+    {
+        _throwDue = false;
+        GameObject primary = _throwTarget != null && _throwTarget.GetComponent<Insect>() is Insect aimed && aimed.IsAlive && aimed.team != Team.Friendly
+            ? _throwTarget : FindTarget();
+        _throwTarget = null;
+        if (primary != null) FaceAttackTarget(primary);
+        ThrowSnowball(primary != null ? PredictTargetPosition(primary) : _throwSpot, primary);
 
         // Path1 max (or Twin Shot): a second hit lands on whatever the next-most-valid target is
         // (same targeting rule as the primary shot, just excluding it), rather than hitting the
         // same insect twice
-        if (!HasSecondTarget) return;
-        GameObject secondaryTarget = FindTarget(excluding: primaryTarget);
-        if (secondaryTarget == null) return;
-
-        if (IceBeamActive)
-        {
-            // the bonus shot gets its own persistent beam (iceBeam2, driven every frame from
-            // Update just like the primary one) - damage goes through it the same way FireAttack
-            // routes the primary hit through iceBeam, so it pierces/hits whatever it's currently
-            // touching rather than just the one insect FindTarget happened to pick this frame
-            iceBeam2?.DealDamage(attackDamage, damageType, elementalType, this);
-            return;
-        }
-
-        FireAttack(PredictTargetPosition(secondaryTarget), secondaryTarget);
+        if (!HasSecondTarget || primary == null) return;
+        GameObject secondary = FindTarget(excluding: primary);
+        if (secondary != null) ThrowSnowball(PredictTargetPosition(secondary), secondary);
     }
 
-    private void FireAttack(Vector3 target, GameObject targetObj)
+    private void ThrowSnowball(Vector3 target, GameObject targetObj)
     {
-        if (IceBeamActive)
-        {
-            iceBeam?.DealDamage(attackDamage, damageType, elementalType, this);
-            return;
-        }
-
         if (projectilePrefab == null) return;
         GameObject obj = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
         Projectile proj = obj.GetComponent<Projectile>();
@@ -248,6 +362,8 @@ public class Snowdrop : Shooter
 
         proj.SetTarget(targetObj);
         proj.Initialize(target, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
+        if (proj is SnowdropProjectile snowball)
+            snowball.ThrownFrom(ArtPoint(_hand == 0 ? SData?.firstThrowPixel ?? new Vector2(58f, 78f) : SData?.secondThrowPixel ?? new Vector2(42f, 80f)));
     }
 
     // same selection rule as the plant's normal targeting, just leaving out one specific insect
@@ -359,8 +475,33 @@ public class Snowdrop : Shooter
     {
         if (!SkillReady) return;
         skillCooldownTimer = skillCooldown;
+        // his beam is still on: it only starts its time over
+        if (IceBeamActive)
+        {
+            ApplyEffect(new IceBeamEffect(this, skillDuration, 1, this));
+            UpdateStats();
+            return;
+        }
+        // a snowball still in his hand stays there, and that attack comes back as his beam's first
+        if (_throwDue)
+        {
+            _throwDue = false;
+            _throwTarget = null;
+            attackCooldownTimer = attackCooldown;
+        }
+        // he winds up first (1.3 seconds, a proposal of the prompt); his body calls BeginIceBeam once it is done
+        float windUp = (MoveFrames[(int)Move.ChargeStart] + MoveFrames[(int)Move.BeamStart]) * FrameTime;
+        ApplyEffect(new ChannelingEffect(this, windUp + 0.2f, 1, this));
+        StartMove(Move.ChargeStart);
+    }
+
+    // the wind up is over: the skill's time starts with the beam, so he loses none of it
+    private void BeginIceBeam()
+    {
+        RemoveEffect<ChannelingEffect>();
         ApplyEffect(new IceBeamEffect(this, skillDuration, 1, this));
         UpdateStats();
+        StartMove(Move.BeamLoop);
     }
 
     // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): his bonded partner is attacking his marked insect (it can reach
@@ -400,6 +541,8 @@ public class Snowdrop : Shooter
             return;
         }
         boundTile = targetPlant.occupiedTile;
+        // his bind plays once (a proposal of the prompt); an attack or his skill cuts it short
+        if (_move is Move.Idle or Move.FireEnd or Move.SkillEnd or Move.Bind) StartMove(Move.Bind);
     }
 
     private bool IsBoundByAnotherSnowdrop(Plant candidate)

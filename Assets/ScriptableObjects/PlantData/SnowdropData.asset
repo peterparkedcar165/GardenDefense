@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SnowdropData
   m_EditorClassIdentifier: Assembly-CSharp::SnowdropData
   plantPrefab: {fileID: -1218289086641490182, guid: 21a1c1a83dbeb7646befb06cee88d601, type: 3}
-  icon: {fileID: 3997787884886350849, guid: 66cc86ab63224114c893b2c8e527b49d, type: 3}
+  icon: {fileID: 8882676779052863001, guid: 4b274aedacf240cb84c4e3bb4d6c325b, type: 3}
   portraitSprite: {fileID: 0}
   skillIcon: {fileID: 0}
   potLift: 0
@@ -124,3 +124,140 @@ MonoBehaviour:
   iceBeamDurationPerLevel: 1
   iceBeamAttackSpeed: 2.5
   iceBeamAttackSpeedPerLevel: 0.3
+  animationFrameTime: 0.1
+  firstThrowPixel: {x: 58, y: 78}
+  secondThrowPixel: {x: 42, y: 80}
+  beamBallPixel: {x: 60, y: 85}
+  snowballStart:
+  - {fileID: -8465330544148119106, guid: 6e60b3f8f69c4e159f270d644b05bb1a, type: 3}
+  snowballLoop:
+  - {fileID: 6650995193452851777, guid: 06745fd015a546549eab6a98919752b4, type: 3}
+  - {fileID: 876544428795376183, guid: 06745fd015a546549eab6a98919752b4, type: 3}
+  - {fileID: -8975023174955696221, guid: 06745fd015a546549eab6a98919752b4, type: 3}
+  - {fileID: -6845423810741737434, guid: 06745fd015a546549eab6a98919752b4, type: 3}
+  - {fileID: 5934790597594377630, guid: 06745fd015a546549eab6a98919752b4, type: 3}
+  - {fileID: -9105916465510041882, guid: 06745fd015a546549eab6a98919752b4, type: 3}
+  - {fileID: -2720013624058804362, guid: 06745fd015a546549eab6a98919752b4, type: 3}
+  - {fileID: -6964682640031182208, guid: 06745fd015a546549eab6a98919752b4, type: 3}
+  - {fileID: -9045127858073545093, guid: 06745fd015a546549eab6a98919752b4, type: 3}
+  - {fileID: 7134323079374466344, guid: 06745fd015a546549eab6a98919752b4, type: 3}
+  snowballEnd:
+  - {fileID: 5431211337156937023, guid: 5d27314e9c34447ca8c1d01df816ee72, type: 3}
+  - {fileID: 8513959691811159314, guid: 5d27314e9c34447ca8c1d01df816ee72, type: 3}
+  - {fileID: 2940370192782113197, guid: 5d27314e9c34447ca8c1d01df816ee72, type: 3}
+  - {fileID: -8620141435679829968, guid: 5d27314e9c34447ca8c1d01df816ee72, type: 3}
+  - {fileID: 4234430809803395043, guid: 5d27314e9c34447ca8c1d01df816ee72, type: 3}
+  - {fileID: -8957124156225335819, guid: 5d27314e9c34447ca8c1d01df816ee72, type: 3}
+  - {fileID: 6530430994781349687, guid: 5d27314e9c34447ca8c1d01df816ee72, type: 3}
+  - {fileID: -6571622663587552814, guid: 5d27314e9c34447ca8c1d01df816ee72, type: 3}
+  - {fileID: 7776129189899772708, guid: 5d27314e9c34447ca8c1d01df816ee72, type: 3}
+  - {fileID: -8187621663333411892, guid: 5d27314e9c34447ca8c1d01df816ee72, type: 3}
+  - {fileID: -6048558774802629500, guid: 5d27314e9c34447ca8c1d01df816ee72, type: 3}
+  snowballSnow:
+  - {fileID: -5351954425384785903, guid: e2d2b740f71c4c5caa69f724a26d4d99, type: 3}
+  - {fileID: -6325102773022593501, guid: e2d2b740f71c4c5caa69f724a26d4d99, type: 3}
+  - {fileID: 5703669810349945070, guid: e2d2b740f71c4c5caa69f724a26d4d99, type: 3}
+  - {fileID: -956480709801695751, guid: e2d2b740f71c4c5caa69f724a26d4d99, type: 3}
+  - {fileID: 3496398808365838793, guid: e2d2b740f71c4c5caa69f724a26d4d99, type: 3}
+  - {fileID: -4560308472063794141, guid: e2d2b740f71c4c5caa69f724a26d4d99, type: 3}
+  - {fileID: -1220162553279292185, guid: e2d2b740f71c4c5caa69f724a26d4d99, type: 3}
+  - {fileID: -6433317316809054924, guid: e2d2b740f71c4c5caa69f724a26d4d99, type: 3}
+  - {fileID: 6614923394247389137, guid: e2d2b740f71c4c5caa69f724a26d4d99, type: 3}
+  - {fileID: -581375676131387443, guid: e2d2b740f71c4c5caa69f724a26d4d99, type: 3}
+  snowballSparkle:
+  - {fileID: -6098222750765263394, guid: 6c1ea0d5ec4c43d7b30bcb245f0c2868, type: 3}
+  - {fileID: 6992577931292061059, guid: 6c1ea0d5ec4c43d7b30bcb245f0c2868, type: 3}
+  - {fileID: 5284403898160177062, guid: 6c1ea0d5ec4c43d7b30bcb245f0c2868, type: 3}
+  - {fileID: 7752663024708337444, guid: 6c1ea0d5ec4c43d7b30bcb245f0c2868, type: 3}
+  - {fileID: 5069308329920117167, guid: 6c1ea0d5ec4c43d7b30bcb245f0c2868, type: 3}
+  beamOrigin:
+    start:
+    - {fileID: 7878023291470231026, guid: e5948acd2d23453fbe85e3da96a78011, type: 3}
+    - {fileID: 8980661247388182132, guid: e5948acd2d23453fbe85e3da96a78011, type: 3}
+    - {fileID: 1423768273899257817, guid: e5948acd2d23453fbe85e3da96a78011, type: 3}
+    loop:
+    - {fileID: -913145215838689524, guid: e3500659854348beb697e914c6df8daf, type: 3}
+    - {fileID: 1015812590664323722, guid: e3500659854348beb697e914c6df8daf, type: 3}
+    - {fileID: -8510764408603331134, guid: e3500659854348beb697e914c6df8daf, type: 3}
+    - {fileID: 5160772698442781316, guid: e3500659854348beb697e914c6df8daf, type: 3}
+    - {fileID: 6660444156174220280, guid: e3500659854348beb697e914c6df8daf, type: 3}
+    - {fileID: -4825903617633563179, guid: e3500659854348beb697e914c6df8daf, type: 3}
+    - {fileID: 7795198486489909046, guid: e3500659854348beb697e914c6df8daf, type: 3}
+    - {fileID: -4675146877068200186, guid: e3500659854348beb697e914c6df8daf, type: 3}
+    - {fileID: -2531523263492606974, guid: e3500659854348beb697e914c6df8daf, type: 3}
+    - {fileID: 5799624304133609512, guid: e3500659854348beb697e914c6df8daf, type: 3}
+    - {fileID: -4548250910013887413, guid: e3500659854348beb697e914c6df8daf, type: 3}
+    - {fileID: 768911632796730299, guid: e3500659854348beb697e914c6df8daf, type: 3}
+    end:
+    - {fileID: 4619369666440537393, guid: f72a200fc01647798d0d6cd944265d70, type: 3}
+    - {fileID: 5904140778079028752, guid: f72a200fc01647798d0d6cd944265d70, type: 3}
+    - {fileID: -8546659868737718046, guid: f72a200fc01647798d0d6cd944265d70, type: 3}
+    - {fileID: 2755720055953784689, guid: f72a200fc01647798d0d6cd944265d70, type: 3}
+  beamMiddle:
+    start:
+    - {fileID: -393369494893880725, guid: f0c5b0fd80e84aa596ee9dbdf8d5f282, type: 3}
+    - {fileID: 7005105178835262996, guid: f0c5b0fd80e84aa596ee9dbdf8d5f282, type: 3}
+    - {fileID: 4018764210526338895, guid: f0c5b0fd80e84aa596ee9dbdf8d5f282, type: 3}
+    loop:
+    - {fileID: 3784267814281172878, guid: 11309a8da4a349f99459bd455fecc55a, type: 3}
+    - {fileID: -8398115724552720326, guid: 11309a8da4a349f99459bd455fecc55a, type: 3}
+    - {fileID: -88590857702962541, guid: 11309a8da4a349f99459bd455fecc55a, type: 3}
+    - {fileID: 3542158742726765861, guid: 11309a8da4a349f99459bd455fecc55a, type: 3}
+    - {fileID: 523817801472131679, guid: 11309a8da4a349f99459bd455fecc55a, type: 3}
+    - {fileID: -1132848271972615637, guid: 11309a8da4a349f99459bd455fecc55a, type: 3}
+    - {fileID: -8157005635342319595, guid: 11309a8da4a349f99459bd455fecc55a, type: 3}
+    - {fileID: 8147612368458443197, guid: 11309a8da4a349f99459bd455fecc55a, type: 3}
+    - {fileID: -4884352100917524167, guid: 11309a8da4a349f99459bd455fecc55a, type: 3}
+    - {fileID: 1440633186457202077, guid: 11309a8da4a349f99459bd455fecc55a, type: 3}
+    - {fileID: -3253474254973206891, guid: 11309a8da4a349f99459bd455fecc55a, type: 3}
+    - {fileID: 496685181271075960, guid: 11309a8da4a349f99459bd455fecc55a, type: 3}
+    end:
+    - {fileID: 8766653450327557369, guid: 8314d6e400794214b3067ae259735080, type: 3}
+    - {fileID: 2905067948292571873, guid: 8314d6e400794214b3067ae259735080, type: 3}
+    - {fileID: 7281918600580821679, guid: 8314d6e400794214b3067ae259735080, type: 3}
+    - {fileID: 5558311875232288499, guid: 8314d6e400794214b3067ae259735080, type: 3}
+  beamImpact:
+    start:
+    - {fileID: -2391937430520174914, guid: 4cf5a4a449d1426087f1638da54f13df, type: 3}
+    - {fileID: 4081553564310209365, guid: 4cf5a4a449d1426087f1638da54f13df, type: 3}
+    - {fileID: 6128929834051899533, guid: 4cf5a4a449d1426087f1638da54f13df, type: 3}
+    loop:
+    - {fileID: 3436612070330367714, guid: a56f8811b0424c5589f40d95cbf74fbd, type: 3}
+    - {fileID: -8420590458879897573, guid: a56f8811b0424c5589f40d95cbf74fbd, type: 3}
+    - {fileID: -1578080496189781305, guid: a56f8811b0424c5589f40d95cbf74fbd, type: 3}
+    - {fileID: 4039726608552386337, guid: a56f8811b0424c5589f40d95cbf74fbd, type: 3}
+    - {fileID: -326735329728104007, guid: a56f8811b0424c5589f40d95cbf74fbd, type: 3}
+    - {fileID: 6198680903253384921, guid: a56f8811b0424c5589f40d95cbf74fbd, type: 3}
+    - {fileID: -7365099711023408935, guid: a56f8811b0424c5589f40d95cbf74fbd, type: 3}
+    - {fileID: -2998194032325414668, guid: a56f8811b0424c5589f40d95cbf74fbd, type: 3}
+    - {fileID: -4463079446183036724, guid: a56f8811b0424c5589f40d95cbf74fbd, type: 3}
+    - {fileID: -6184210366892762292, guid: a56f8811b0424c5589f40d95cbf74fbd, type: 3}
+    - {fileID: -3131989807580385760, guid: a56f8811b0424c5589f40d95cbf74fbd, type: 3}
+    - {fileID: -3384964963986206787, guid: a56f8811b0424c5589f40d95cbf74fbd, type: 3}
+    end:
+    - {fileID: 2104054442204373408, guid: dfe5526104ca405d96db03841566f374, type: 3}
+    - {fileID: 6033907363655126770, guid: dfe5526104ca405d96db03841566f374, type: 3}
+    - {fileID: -6590275505500537708, guid: dfe5526104ca405d96db03841566f374, type: 3}
+    - {fileID: 4826656994454432406, guid: dfe5526104ca405d96db03841566f374, type: 3}
+  beamSnow:
+  - {fileID: 959000500168691130, guid: 14e76f06a31c47edacfa4a17f76c1199, type: 3}
+  - {fileID: -4113578005806328701, guid: 14e76f06a31c47edacfa4a17f76c1199, type: 3}
+  - {fileID: 8792389494360636982, guid: 14e76f06a31c47edacfa4a17f76c1199, type: 3}
+  - {fileID: -153487784829894168, guid: 14e76f06a31c47edacfa4a17f76c1199, type: 3}
+  - {fileID: -4645594071839311359, guid: 14e76f06a31c47edacfa4a17f76c1199, type: 3}
+  - {fileID: 2427896609660434627, guid: 14e76f06a31c47edacfa4a17f76c1199, type: 3}
+  - {fileID: -3172492392106089903, guid: 14e76f06a31c47edacfa4a17f76c1199, type: 3}
+  - {fileID: 3351375282868503498, guid: 14e76f06a31c47edacfa4a17f76c1199, type: 3}
+  - {fileID: -983636008633292686, guid: 14e76f06a31c47edacfa4a17f76c1199, type: 3}
+  beamSnowflake: {fileID: 3308385990544900881, guid: e5066a503b3a4a54a186eba19d69eb21, type: 3}
+  beamCyanBit: {fileID: -2643266685310244913, guid: f8ac22133046425b95506e914147bc22, type: 3}
+  snowMarkLoop:
+  - {fileID: 8354608455625192075, guid: 697fb477ab464e81842e66b3b901257d, type: 3}
+  - {fileID: -2625893996895260324, guid: 697fb477ab464e81842e66b3b901257d, type: 3}
+  - {fileID: -3637262560299294551, guid: 697fb477ab464e81842e66b3b901257d, type: 3}
+  - {fileID: -269453298195702994, guid: 697fb477ab464e81842e66b3b901257d, type: 3}
+  - {fileID: -1020230595964697482, guid: 697fb477ab464e81842e66b3b901257d, type: 3}
+  - {fileID: 5938685463947639793, guid: 697fb477ab464e81842e66b3b901257d, type: 3}
+  - {fileID: -1052074409552789128, guid: 697fb477ab464e81842e66b3b901257d, type: 3}
+  - {fileID: -5022549942442844100, guid: 697fb477ab464e81842e66b3b901257d, type: 3}
+  snowMarkIcon: {fileID: -4208634598747505301, guid: f92f0cc5368c4061b319e7ee7bc51ad6, type: 3}

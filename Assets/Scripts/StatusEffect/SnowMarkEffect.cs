@@ -27,6 +27,10 @@ public class SnowMarkEffect : StatusEffect
     // only ever fires on a genuinely new instance (the old one's OnExpire runs first on refresh)
     public override void OnApply()
     {
+        // the mark over its health bar for as long as it lasts (Tommy's art, 2026-12-28)
+        if (target is Insect marked && (source as Snowdrop)?.data is SnowdropData art)
+            marked.ShowLoopIcon(this, art.snowMarkLoop, art.animationFrameTime);
+
         if (source is Snowdrop snowdrop && target is Insect insect && SkillTreeManager.HasUnlock(snowdrop, Snowdrop.ChillingGraspUnlock))
         {
             _slowApplied = true;
@@ -37,6 +41,7 @@ public class SnowMarkEffect : StatusEffect
 
     public override void OnExpire()
     {
+        if (target is Insect marked) marked.ClearLoopIcon(this);
         if (_slowApplied && target is Insect insect)
             insect.movementSpeedMultiplier += _appliedAmount;
     }

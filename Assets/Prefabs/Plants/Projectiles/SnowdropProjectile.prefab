@@ -10,7 +10,6 @@ GameObject:
   m_Component:
   - component: {fileID: -1294482399121717916}
   - component: {fileID: 5323638503433831762}
-  - component: {fileID: 8549837532108992831}
   m_Layer: 0
   m_Name: Visual
   m_TagString: Untagged
@@ -27,11 +26,10 @@ Transform:
   m_GameObject: {fileID: 2435863817496056436}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.353, z: 0}
+  m_LocalPosition: {x: 0, y: 0.106, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 2469448215196240882}
+  m_Children: []
   m_Father: {fileID: 4311319333377526007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5323638503433831762
@@ -83,7 +81,7 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 2
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 6851533074815481031, guid: e25a77a71ae20544e8de1c79be727223, type: 3}
+  m_Sprite: {fileID: 6650995193452851777, guid: 06745fd015a546549eab6a98919752b4, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -93,28 +91,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!95 &8549837532108992831
-Animator:
-  serializedVersion: 7
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2435863817496056436}
-  m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 9100000, guid: d00e180e91dbdc6479ceb7e4716701c6, type: 2}
-  m_CullingMode: 0
-  m_UpdateMode: 0
-  m_ApplyRootMotion: 0
-  m_LinearVelocityBlending: 0
-  m_StabilizeFeet: 0
-  m_AnimatePhysics: 0
-  m_WarningMessage: 
-  m_HasTransformHierarchy: 1
-  m_AllowConstantClipSamplingOptimization: 1
-  m_KeepAnimatorStateOnDisable: 0
-  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &4436495096330208383
 GameObject:
   m_ObjectHideFlags: 0
@@ -141,8 +117,8 @@ Transform:
   m_GameObject: {fileID: 4436495096330208383}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.05, y: -0.05, z: 0}
-  m_LocalScale: {x: 0.75, y: 0.3, z: 1}
+  m_LocalPosition: {x: 0, y: -0.015, z: 0}
+  m_LocalScale: {x: 0.17, y: 0.07, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4311319333377526007}
@@ -234,7 +210,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.15, y: -1.81, z: 0}
-  m_LocalScale: {x: 0.3, y: 0.3, z: 0.3}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: -1294482399121717916}
@@ -275,8 +251,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.107419536, y: 0.008700291}
-  m_Radius: 0.41455182
+  m_Offset: {x: 0, y: 0}
+  m_Radius: 0.12436555
 --- !u!114 &3944013723377892545
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -294,7 +270,7 @@ MonoBehaviour:
   minPitch: 0.9
   maxPitch: 1.1
   hitVolume: 0.5
-  hitParticlePrefab: {fileID: 4511358385442513055, guid: bd3685d40b66bcc4893639b5b5dfd6c7, type: 3}
+  hitParticlePrefab: {fileID: 0}
   projectileDamage: 0
   projectileSpeed: 0
   maxRange: 0
@@ -304,81 +280,3 @@ MonoBehaviour:
   source: {fileID: 0}
   baseHitboxRadius: 0.15
   visualHitboxRadius: 0.15
---- !u!1001 &3383844904794071746
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: -1294482399121717916}
-    m_Modifications:
-    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: -0
-      objectReference: {fileID: 0}
-    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 2239610904645482562, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
-      propertyPath: InitialModule.maxNumParticles
-      value: 100
-      objectReference: {fileID: 0}
-    - target: {fileID: 2239610904645482562, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
-      propertyPath: InitialModule.startSize.scalar
-      value: 0.15
-      objectReference: {fileID: 0}
-    - target: {fileID: 2239610904645482562, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
-      propertyPath: InitialModule.startSpeed.scalar
-      value: 0.03
-      objectReference: {fileID: 0}
-    - target: {fileID: 2239610904645482562, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
-      propertyPath: EmissionModule.rateOverTime.scalar
-      value: 32
-      objectReference: {fileID: 0}
-    - target: {fileID: 4511358385442513055, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
-      propertyPath: m_Name
-      value: SnowdropProjectileFlyParticles
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
---- !u!4 &2469448215196240882 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
-  m_PrefabInstance: {fileID: 3383844904794071746}
-  m_PrefabAsset: {fileID: 0}

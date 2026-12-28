@@ -308,6 +308,71 @@ public class PlantWidget : MonoBehaviour
         if (topIconAllowed == allowed) return;
         topIconAllowed = allowed;
         RefreshTopIcon();
+        RefreshLoopIcon();
+    }
+
+    // a picture that plays over and over above the bars, until ClearLoopIcon(key): the Snowdrop's Snow Mark (Tommy's art,
+    // 2026-12-28), one sprite pixel to an art pixel. not the primer's icon, which it stands on while both are up (Claude's pick).
+    // its frame goes by the clock, so a mark that is renewed plays on and all marks play together
+    private readonly List<object> loopKeys = new List<object>();
+    private SpriteRenderer loopIcon;
+    private Sprite[] loopFrames;
+    private float loopFrameTime = 0.1f;
+    private float topIconTop;
+
+    public void SetLoopIcon(object key, Sprite[] frames, float frameTime)
+    {
+        if (frames == null || frames.Length == 0) return;
+        if (!loopKeys.Contains(key)) loopKeys.Add(key);
+        loopFrames = frames;
+        loopFrameTime = Mathf.Max(0.01f, frameTime);
+        RefreshLoopIcon();
+    }
+
+    public void ClearLoopIcon(object key)
+    {
+        if (loopKeys.Remove(key)) RefreshLoopIcon();
+    }
+
+    private void RefreshLoopIcon()
+    {
+        bool show = loopKeys.Count > 0 && topIconAllowed && Style != null;
+        if (loopIcon == null)
+        {
+            if (!show) return;
+            loopIcon = MakeIcon("LoopIcon");
+        }
+        if (loopIcon.enabled != show) loopIcon.enabled = show;
+    }
+
+    // its whole cell centred on the bar, one art pixel over the widget or the primer's icon
+    private void PlaceLoopIcon()
+    {
+        Sprite sprite = loopFrames[Mathf.FloorToInt(Time.time / loopFrameTime) % loopFrames.Length];
+        if (loopIcon.sprite != sprite) loopIcon.sprite = sprite;
+        float scale = PixelsPerUnit / Mathf.Max(1, Style.pixelScale);
+        float bottom = topIcon != null && topIcon.enabled ? Mathf.Max(topEdge, topIconTop) : topEdge;
+        Vector3 localScale = new Vector3(scale, scale, 1f);
+        Vector3 local = new Vector3(0f, bottom + 1f - sprite.bounds.min.y * scale, 0f);
+        Transform icon = loopIcon.transform;
+        if (icon.localScale != localScale) icon.localScale = localScale;
+        if (icon.localPosition != local) icon.localPosition = local;
+    }
+
+    private SpriteRenderer MakeIcon(string iconName)
+    {
+        GameObject go = new GameObject(iconName);
+        go.transform.SetParent(transform, false);
+        // it sorts on its own, so an insect drawn under the tree tops (a sorting group on the insect) still has it
+        // in front of its bar
+        UnityEngine.Rendering.SortingGroup group = go.AddComponent<UnityEngine.Rendering.SortingGroup>();
+        group.sortAtRoot = true;
+        group.sortingLayerName = Style.sortingLayer;
+        group.sortingOrder = Style.sortingOrder + 1;
+        SpriteRenderer icon = go.AddComponent<SpriteRenderer>();
+        icon.sortingLayerName = Style.sortingLayer;
+        icon.sortingOrder = Style.sortingOrder + 1;
+        return icon;
     }
 
     private void RefreshTopIcon()
@@ -317,17 +382,7 @@ public class PlantWidget : MonoBehaviour
         if (topIcon == null)
         {
             if (!show) return;
-            GameObject go = new GameObject("TopIcon");
-            go.transform.SetParent(transform, false);
-            // it sorts on its own, so an insect drawn under the tree tops (a sorting group on the insect) still has it
-            // in front of its bar
-            UnityEngine.Rendering.SortingGroup group = go.AddComponent<UnityEngine.Rendering.SortingGroup>();
-            group.sortAtRoot = true;
-            group.sortingLayerName = Style.sortingLayer;
-            group.sortingOrder = Style.sortingOrder + 1;
-            topIcon = go.AddComponent<SpriteRenderer>();
-            topIcon.sortingLayerName = Style.sortingLayer;
-            topIcon.sortingOrder = Style.sortingOrder + 1;
+            topIcon = MakeIcon("TopIcon");
         }
         topIcon.sprite = sprite;
         if (topIcon.enabled != show) topIcon.enabled = show;
@@ -349,14 +404,16 @@ public class PlantWidget : MonoBehaviour
             vertices = sprite.vertices;
             spriteVertices[sprite] = vertices;
         }
-        float minX = float.PositiveInfinity, maxX = float.NegativeInfinity, minY = float.PositiveInfinity;
+        float minX = float.PositiveInfinity, maxX = float.NegativeInfinity, minY = float.PositiveInfinity, maxY = float.NegativeInfinity;
         foreach (Vector2 vertex in vertices)
         {
             minX = Mathf.Min(minX, vertex.x);
             maxX = Mathf.Max(maxX, vertex.x);
             minY = Mathf.Min(minY, vertex.y);
+            maxY = Mathf.Max(maxY, vertex.y);
         }
-        if (float.IsPositiveInfinity(minY)) { minX = maxX = 0f; minY = sprite.bounds.min.y; }
+        if (float.IsPositiveInfinity(minY)) { minX = maxX = 0f; minY = sprite.bounds.min.y; maxY = sprite.bounds.max.y; }
+        topIconTop = topEdge + topIconGap + (maxY - minY) * scale;
         Vector3 local = new Vector3(-(minX + maxX) * 0.5f * scale, topEdge + topIconGap - minY * scale, 0f);
         Transform icon = topIcon.transform;
         if (icon.localScale != localScale) icon.localScale = localScale;
@@ -559,7 +616,8 @@ public class PlantWidget : MonoBehaviour
         // the top icon keeps the widget placed while the bars are hidden
         bool barsShown = canvas != null && canvas.enabled;
         bool iconShown = topIcon != null && topIcon.enabled;
-        if (Style == null || canvas == null || (!barsShown && !iconShown)) return;
+        bool loopShown = loopIcon != null && loopIcon.enabled;
+        if (Style == null || canvas == null || (!barsShown && !iconShown && !loopShown)) return;
         if (layoutDirty || builtWidth != Width) Layout();
 
         // one canvas unit = one art pixel, times the style's whole number scale, whatever the
@@ -587,6 +645,7 @@ public class PlantWidget : MonoBehaviour
         if (transform.position != placed) transform.position = placed;
 
         if (iconShown) PlaceTopIcon();
+        if (loopShown) PlaceLoopIcon();
         if (!barsShown) return;
 
         float totalDisplay = maxHealth + shield;

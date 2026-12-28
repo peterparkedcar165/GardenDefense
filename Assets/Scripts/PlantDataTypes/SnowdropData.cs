@@ -25,4 +25,42 @@ public class SnowdropData : PlantData
     public float iceBeamDurationPerLevel         = 1f;
     public float iceBeamAttackSpeed              = 3f;
     public float iceBeamAttackSpeedPerLevel      = 0.4f;
+
+    // his art (Tommy, 2026-12-28, GD - Snowdrop Animations Prompt). his body's clips are in his controller; these are the frames
+    // his scripts play. everything runs at 10 frames a second, only his idle at 6 (Tommy)
+    [Header("Look")]
+    public float animationFrameTime = 0.1f;
+    // where things leave him, in pixels from the top left of his 128 px frame as he faces left: the snowball out of one hand and
+    // out of the other, and the middle of the ball his beam comes from
+    public Vector2 firstThrowPixel  = new Vector2(58f, 78f);
+    public Vector2 secondThrowPixel = new Vector2(42f, 80f);
+    public Vector2 beamBallPixel    = new Vector2(60f, 85f);
+
+    [Header("Look - Snowball")]
+    public Sprite[] snowballStart;
+    public Sprite[] snowballLoop;
+    public Sprite[] snowballEnd;
+    public Sprite[] snowballSnow;
+    public Sprite[] snowballSparkle;
+
+    // one part of the beam: played once as it appears, over and over, and once as it goes
+    [System.Serializable]
+    public struct BeamPart
+    {
+        public Sprite[] start, loop, end;
+        public bool Ready => start != null && start.Length > 0 && loop != null && loop.Length > 0 && end != null && end.Length > 0;
+    }
+
+    [Header("Look - Ice Beam")]
+    public BeamPart beamOrigin;
+    public BeamPart beamMiddle;
+    public BeamPart beamImpact;
+    public Sprite[] beamSnow;
+    public Sprite beamSnowflake;
+    public Sprite beamCyanBit;
+
+    [Header("Look - Snow Mark")]
+    public Sprite[] snowMarkLoop;
+    // the mark's icon for wherever status icons show. nothing in the game shows them yet
+    public Sprite snowMarkIcon;
 }

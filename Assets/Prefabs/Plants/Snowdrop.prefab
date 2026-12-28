@@ -49,6 +49,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 846215f54bf768343a075ab4a7a38520, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Snowdrop
+  bodyAnimator: {fileID: 2869161882132469916}
   baseMaxHealth: 0
   baseAttackDamage: 0
   baseMagicPower: 0
@@ -470,6 +471,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3304212838967152807}
   - component: {fileID: 3701729662317188319}
+  - component: {fileID: 2869161882132469916}
   m_Layer: 3
   m_Name: Visual
   m_TagString: Untagged
@@ -492,6 +494,28 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1839221878583724804}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!95 &2869161882132469916
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4898805426075004991}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: cc8ce10d1e5c46c69654610b3d2a0c3c, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!212 &3701729662317188319
 SpriteRenderer:
   serializedVersion: 2
@@ -541,7 +565,7 @@ SpriteRenderer:
   m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 3997787884886350849, guid: 66cc86ab63224114c893b2c8e527b49d, type: 3}
+  m_Sprite: {fileID: 8882676779052863001, guid: 4b274aedacf240cb84c4e3bb4d6c325b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -577,8 +601,8 @@ Transform:
   m_GameObject: {fileID: 8290700264324995723}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.029, y: -0.323, z: 0}
-  m_LocalScale: {x: 0.7906715, y: 0.26332998, z: 0.5}
+  m_LocalPosition: {x: 0, y: -0.281, z: 0}
+  m_LocalScale: {x: 0.7543614, y: 0.26332998, z: 0.5}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1839221878583724804}
@@ -700,11 +724,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8714120921889194449, guid: 0bee123c16d84079902d2accab8b17ac, type: 3}
       propertyPath: beamWidth
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9125192334564780922, guid: 0bee123c16d84079902d2accab8b17ac, type: 3}
-      propertyPath: m_SortingOrder
-      value: 1
+      value: 0.2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -785,11 +805,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8714120921889194449, guid: 0bee123c16d84079902d2accab8b17ac, type: 3}
       propertyPath: beamWidth
-      value: 0.1
-      objectReference: {fileID: 0}
-    - target: {fileID: 9125192334564780922, guid: 0bee123c16d84079902d2accab8b17ac, type: 3}
-      propertyPath: m_SortingOrder
-      value: 1
+      value: 0.2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -1261,9 +1261,12 @@ public abstract class Plant : Entity, IAttackable
         TurnToward(target, _facingInsect);
     }
 
+    // true while a move of the plant's own holds its body (the Snowdrop's, which its script plays itself)
+    protected virtual bool BodyBusy => false;
+
     private void UpdateIdleTurn()
     {
-        bool busy = IsStunned || IsChanneling || _attackWindupRoutine != null || Time.time < _bodyInterruptUntil;
+        bool busy = IsStunned || IsChanneling || _attackWindupRoutine != null || Time.time < _bodyInterruptUntil || BodyBusy;
         if (busy) return;
 
         if (_idleTurnTimer < 0f) _idleTurnTimer = Random.Range(IdleTurnMinInterval, IdleTurnMaxInterval);
