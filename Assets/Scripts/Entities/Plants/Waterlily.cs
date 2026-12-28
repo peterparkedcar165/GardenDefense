@@ -81,7 +81,7 @@ public class Waterlily : Shooter
 
     // her bubble's splash, an on hit effect of her attack (Entity.HandleOnHitEffects calls it as the
     // bubble's damage lands): splash damage and a Soaked stack on the nearest insects around center,
-    // never the insect the bubble hit itself. its reach counts height too (Insect.SplashDistance): it bursts at
+    // never the insect the bubble hit itself (none when an obstacle broke it, WaterlilyProjectile.OnBlocked). its reach counts height too (Insect.SplashDistance): it bursts at
     // centerLift, the height the hit insect was lifted to, so a bubble on an insect knocked high into the air doesn't
     // splash the insects on the ground under it (Tommy, 2026-12-22)
     public void Splash(Insect mainTarget, Vector3 center, float centerLift = 0f)

@@ -171,6 +171,16 @@ public class WaterlilyProjectile : Projectile
             waterlily.ApplyStackingSoak(insect);
     }
 
+    // a bubble an obstacle or a cliff breaks splashes there as well (Tommy, 2026-12-28: "when the waterlily's attack projectile
+    // hits an obstacle and blows up, it should also splash onto valid nearby targets"): her usual splash round the spot it broke
+    // at, nobody left out since it hit nobody. a bubble high enough to be over the ground's insects flies over obstacles
+    // (StopsAtBlockers), so this one counts from the ground
+    protected override void OnBlocked()
+    {
+        if (source != null && source is Waterlily waterlily) waterlily.Splash(null, transform.position);
+        base.OnBlocked();
+    }
+
     protected override void Move()
     {
         // lobbed: speed eases in over _accelDuration from the moment it leaves her mouth, smooth at both ends (no snap at
