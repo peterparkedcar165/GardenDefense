@@ -154,6 +154,13 @@ MonoBehaviour:
       minPitch: 0.95
       maxPitch: 1.05
       alwaysPlay: 0
+  bondSound:
+    clips:
+    - clip: {fileID: 8300000, guid: 375bada1e00e4a828ff5c8c93f3678cb, type: 3}
+      volume: 0.2
+      minPitch: 0.95
+      maxPitch: 1.05
+      alwaysPlay: 0
   animationFrameTime: 0.1
   firstThrowPixel: {x: 58, y: 78}
   secondThrowPixel: {x: 42, y: 80}

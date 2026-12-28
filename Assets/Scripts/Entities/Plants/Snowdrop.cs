@@ -255,6 +255,8 @@ public class Snowdrop : Shooter
 
     private void StartMove(Move move, float frame = 0f)
     {
+        // his bind cut short before the roots came up: the new bond is still heard
+        if (_bondSoundDue && move != Move.Bind) SoundBond();
         _move = move;
         _moveFrame = frame;
         _noTargetFor = 0f;
@@ -291,6 +293,7 @@ public class Snowdrop : Shooter
         float pace = firing ? Mathf.Max(1f, ThrowApart * FrameTime * attackSpeed) : 1f;
         _moveFrame += Time.deltaTime * pace / FrameTime;
 
+        if (_bondSoundDue && _moveFrame >= BondSoundFrame) SoundBond();
         float over = _moveFrame - MoveFrames[(int)_move];
         switch (_move)
         {
@@ -628,7 +631,21 @@ public class Snowdrop : Shooter
         }
         boundTile = targetPlant.occupiedTile;
         // his bind plays once (a proposal of the prompt); an attack or his skill cuts it short
+        _bondSoundDue = true;
         if (_move is Move.Idle or Move.SkillEnd or Move.Bind) StartMove(Move.Bind);
+        else SoundBond();
+    }
+
+    // a bond the player makes is heard once (Tommy, 2026-12-28), as he dives into the snow and the roots come up, half a second
+    // into his bind (a proposal of the prompt), or at once when his bind doesn't play or is cut short. silent when a bond is
+    // released or links up again by itself (ResyncBond)
+    private const float BondSoundFrame = 5f;
+    private bool _bondSoundDue;
+
+    private void SoundBond()
+    {
+        _bondSoundDue = false;
+        if (SData != null) SfxPlayer.Play(SData.bondSound, transform.position);
     }
 
     private bool IsBoundByAnotherSnowdrop(Plant candidate)

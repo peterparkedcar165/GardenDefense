@@ -30,6 +30,8 @@ public class SnowdropData : PlantData
     public SoundLoopParts iceBeamSound;
     [Tooltip("as his bonded plant's hit sets off a Snow Mark, at the insect, once for a hit that sets off several")]
     public SoundEffect markConsumedSound;
+    [Tooltip("as the player bonds him with a plant, once, when he dives into the snow and the roots come up")]
+    public SoundEffect bondSound;
 
     // his art (Tommy, 2026-12-28, GD - Snowdrop Animations Prompt). his body's clips are in his controller; these are the frames
     // his scripts play. everything runs at 10 frames a second, only his idle at 6 (Tommy)
