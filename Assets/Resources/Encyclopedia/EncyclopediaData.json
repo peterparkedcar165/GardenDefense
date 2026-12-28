@@ -2304,7 +2304,7 @@
      "kind": "insects",
      "id": "Snail",
      "name": "Snail",
-     "detail": "spawns with <color=#00FF00><b>400</b></color>, growing with the wave like its <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>"
+     "detail": "spawns with <color=#00FF00><b>1000</b></color>, growing with the wave like its <color=#FF6B81><b><link=\"kw:Max Health\">Max Health</link></b></color>"
     },
     {
      "kind": "insects",
