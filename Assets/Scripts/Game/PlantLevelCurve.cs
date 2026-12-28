@@ -11,11 +11,11 @@ public static class PlantLevelCurve
     // the max level is one more than a full tree's points: 29 since every rank 3 node went to 5 (Tommy, 2026-11-29; it was
     // 25 points, level 26)
     public const int MaxLevel = 30;
-    // level 1 to 2, which every level after it grows from. 1100 since 2026-12-28, so each level costs 10% more (Tommy:
-    // "increase the exp requirement scaling for every level of plants by 10%"; that it is the cost and not the growth: Claude's
-    // reading). 1000 from 2026-12-02, 750 from 2026-11-29, after 500 and 2500 earlier that day, 3000 before, and 3500 before
-    // 2026-11-27
-    private const int BaseExp = 1100;
+    // level 1 to 2, which every level after it grows from, so the cost of all of them moves with it. 1265 since 2026-12-28, 15%
+    // more (Tommy: "increase the exp requirement scaling by 15%, every level should cost a lil bit extra"; that it comes on top
+    // of the 1100 of earlier that day and not in its place: Claude's reading). 1000 from 2026-12-02, 750 from 2026-11-29, after
+    // 500 and 2500 earlier that day, 3000 before, and 3500 before 2026-11-27
+    private const int BaseExp = 1265;
     // each level costs this times the one before (Tommy, 2026-12-03: 1.08; 1.05 from 2026-11-27, 1.15 before)
     private const float GrowthRate = 1.08f;
 
