@@ -150,6 +150,7 @@ public class Snowdrop : Shooter
         GameObject secondaryTarget = (HasSecondTarget && currentTarget != null) ? FindTarget(excluding: currentTarget) : null;
         DriveBeam(iceBeam2, secondaryTarget, ref _beam2WasActive, ref _beam2TargetGo, ref _beam2TargetInsect);
         SoundBeam();
+        if (_chargeSound != null && IsStunned) _chargeSound.FadeOut(0.1f);
 
         ResyncBond();
         UpdateBondHighlight();
@@ -548,7 +549,14 @@ public class Snowdrop : Shooter
         float windUp = (MoveFrames[(int)Move.ChargeStart] + MoveFrames[(int)Move.BeamStart]) * FrameTime;
         ApplyEffect(new ChannelingEffect(this, windUp + 0.2f, 1, this));
         StartMove(Move.ChargeStart);
+        // sped up with the game as the wind up is, like the waterlily's charge
+        if (data != null) _chargeSound = HeldSound.Play(data.skillSound, transform, Mathf.Clamp(Time.timeScale, 0.5f, 4f));
     }
+
+    // his charge sound (Tommy, 2026-12-28) plays once, as the wind up begins, not again when the beam is only renewed. stunned or
+    // frozen in the middle of it, it fades out (a proposal of the prompt)
+    private HeldSound _chargeSound;
+    protected override bool PlaysSkillSoundOnCast => true;
 
     // the wind up is over: the skill's time starts with the beam, so he loses none of it
     private void BeginIceBeam()
