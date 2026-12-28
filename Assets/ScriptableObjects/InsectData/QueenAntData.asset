@@ -18,15 +18,15 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: b02f9f69e0d4431db75ec363844ef1e6, type: 3}
   insectPrefab: {fileID: 2279086888993795066, guid: eed3a1feae60b494e8cd4d71eddbd86d, type: 3}
   widgetHeightOffset: 0
-  baseMaxHealth: 2000
+  baseMaxHealth: 1600
   baseAttackDamage: 40
   baseMagicPower: 0
   baseAttackSpeed: 1
   baseAttackRange: 0.3
   baseMovementSpeed: 0.3
   baseTargetingRange: 1
-  baseArmor: 32
-  baseMagicArmor: 32
+  baseArmor: 26
+  baseMagicArmor: 26
   attackDamageType: 0
   attackElementalType: 6
   baseLifesteal: 0
@@ -51,7 +51,9 @@ MonoBehaviour:
   carryPriority: 0
   baseEvasion: 0
   baseAccuracy: 0
+  baseVisibility: 1
   baseFlightHeight: 1.5
+  weight: 2
   sunDrop: 50
   sunDropAdder: 0
   sunDropMultiplier: 0
@@ -60,7 +62,6 @@ MonoBehaviour:
   currencyDropMultiplier: 0
   expDrop: 38
   aggressivity: 0
-  weight: 2
   baseLightEmissionRange: 0
   baseHealingBonus: 0
   baseHealingReceived: 0
