@@ -58,7 +58,7 @@ public class Harvestman : Insect
             if (insect == null || !insect.IsAlive) continue;
             if (!CanReach(this, insect)) continue;
             float dist = Vector3.Distance(transform.position, insect.transform.position);
-            if (dist <= targetingRange && dist < nearestDist)
+            if (dist <= targetingRange && dist < nearestDist && SeesTarget(insect))
             {
                 nearestDist = dist;
                 nearest = insect;

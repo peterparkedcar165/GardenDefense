@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // the Wood Ant (Tommy, 2026-11-30, GD - Wood Ant Prompt): a ranged acid sprayer, the Acorn Knight's counter. it walks its
-// path, and when a plant is in range it stops and channels, an acid blob growing on its abdomen for WoodAntData.channelTime,
+// path, and when a plant is in range and in sight it stops and channels, an acid blob growing on its abdomen for WoodAntData.channelTime,
 // then sprays it at the plant: Poison Magic damage and Corrosion (WoodAntProjectile). it stays rooted a beat, then walks on,
 // or channels again once its attack speed allows if a plant is still in range. a stun, freeze, knock up or any other hard
 // crowd control while it channels cuts the spray off (proposal). like the Bombardier Beetle it never melees
@@ -114,7 +114,7 @@ public class WoodAnt : Ant, IShooterInsect
         {
             if (plant == null || !plant.IsAlive || !CanReachPlant(plant)) continue;
             float distance = plant.SeenDistance(Vector3.Distance(transform.position, plant.GetApproachPoint(transform.position)));
-            if (distance > attackRange || distance >= bestDistance) continue;
+            if (distance > attackRange || distance >= bestDistance || !SeesTarget(plant)) continue;
             bestDistance = distance;
             best = plant;
         }

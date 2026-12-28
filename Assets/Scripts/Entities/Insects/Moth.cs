@@ -18,9 +18,7 @@ public class Moth : FlyingInsect
         {
             // hypnotized (friendly) moths fight enemy insects like any other friendly
             if (team == Team.Friendly) return FindNearestEnemyInRange();
-            IAttackable taunted = GetEffect<TauntEffect>()?.taunter;
-            if ((taunted as Object) != null) return taunted;
-            return CurrentLightTarget();
+            return Taunter() ?? CurrentLightTarget();
         }
     }
 
@@ -94,7 +92,7 @@ public class Moth : FlyingInsect
             if (plant == null || !plant.IsAlive) continue;
             if (plant.lightEmissionRange <= 0f) continue;
             float dist = Vector3.Distance(transform.position, plant.Position);
-            if (plant.SeenDistance(dist) <= targetingRange && dist < nearestDist)
+            if (plant.SeenDistance(dist) <= targetingRange && dist < nearestDist && SeesTarget(plant))
             {
                 nearestDist = dist;
                 nearest = plant;

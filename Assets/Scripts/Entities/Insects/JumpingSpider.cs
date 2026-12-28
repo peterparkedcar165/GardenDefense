@@ -41,6 +41,9 @@ public class JumpingSpider : Insect
 
     protected override bool FallDamageImmune => _fallDamageImmune;
 
+    // it leaps over what stands in the way, up a cliff too, so it needs no clear line to what it goes for
+    protected override bool NeedsLineOfSight => false;
+
     // the leap target is still there to go for: an interface != null check skips unity's destroyed
     // check, so an uprooted plant (destroyed with its health left as it was) still looked alive
     // and froze the spider throwing an error every frame. a destroyed target counts as gone

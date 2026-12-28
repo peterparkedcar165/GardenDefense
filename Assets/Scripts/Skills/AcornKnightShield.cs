@@ -353,7 +353,8 @@ public class AcornKnightShield : Minion
     // off the plant it is after (Tommy, 2026-12-24: an insect targeting a plant when the buckler comes down nearby turns
     // on the buckler): a plant's own taunt gives way to this stronger one, and the hold a plant that keeps its attackers
     // puts on them (Retained, PlantData.retainsAggro: the knight himself, saguaro, bog iris) is dropped once this taunt is
-    // on. an insect another buckler taunts, or a friendly is fighting (EngagedEffect), stays theirs
+    // on. an insect another buckler taunts, or a friendly is fighting (EngagedEffect), stays theirs. one that has no clear
+    // line to this buckler is taunted all the same and comes once it has one (Insect.Taunter)
     private void UpdateTaunt()
     {
         tauntedInsects.RemoveWhere(i => i == null || i.gameObject == null);
@@ -382,7 +383,7 @@ public class AcornKnightShield : Minion
         foreach (StatusEffect effect in insect.activeEffects)
         {
             if (effect is not TauntEffect held || ReferenceEquals(held.taunter, this)) continue;
-            if ((held.taunter as Object) != null && held.taunter is not Plant) return true;
+            if (held.taunter is not Plant && insect.Follows(held)) return true;
         }
         return false;
     }

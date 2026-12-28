@@ -68,17 +68,8 @@ public static class AutoCastAim
         if (plant == null || insect == null) return true;
         if (plant.data != null && plant.data.attackStyle == AttackStyle.Lobber) return true;
         Vector2 from = plant.transform.position;
-        Vector2 to = insect.transform.position;
-        if (insect.isFlying)
-        {
-            Vector2 toward = to - from;
-            float ground = toward.magnitude;
-            if (ground < 0.001f) return true;
-            float height = insect.GetAimPoint().y - insect.transform.position.y;
-            float lowPart = height > Projectile.FliesOverHeight ? ground * Projectile.FliesOverHeight / height : ground;
-            to = from + toward / ground * lowPart;
-        }
-        return LineOfSight.Sees(from, to, plant.OnHighground);
+        return insect.isFlying ? LineOfSight.SeesFlyer(from, insect, plant.OnHighground)
+            : LineOfSight.Sees(from, insect.transform.position, plant.OnHighground);
     }
 
     // an insect the plant sees within its own attack range (Tommy, 2026-12-24: first for the acorn knight's auto cast, kept

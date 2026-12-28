@@ -294,14 +294,14 @@ public abstract class Insect : Entity, IAttackable
             // friendlies (minions, hypnotized) fight enemy insects and ignore taunts (which aim at plants)
             if (team == Team.Friendly) return FindNearestEnemyInRange();
 
-            IAttackable taunted = GetEffect<TauntEffect>()?.taunter;
-            if ((taunted as UnityEngine.Object) != null)
+            IAttackable taunted = Taunter();
+            if (taunted != null)
             {
                 // Ironbark family passive: a taunt (e.g. Saguaro's pulse) forces every insect onto
                 // it regardless of aggressivity, so the Retained lock should apply the same way -
                 // TryApplyIronbarkAggro already no-ops for a non-Ironbark or non-Plant taunter
                 TryApplyIronbarkAggro(taunted);
-                return taunted;   // ignore a destroyed taunter
+                return taunted;
             }
 
             if (HasEffect<ObliviousEffect>() && aggressivity != Aggressivity.None) return null;
@@ -348,7 +348,7 @@ public abstract class Insect : Entity, IAttackable
     // from target's getter made an insect with 2+ comparable-weight plants in range flicker
     // between different "chosen" plants within the same frame (move toward one, attack another),
     // which read as the insect visibly spazzing out. caching the roll fixes that: it sticks with
-    // the same plant until that plant is no longer a valid pick (dead, out of range, unreachable),
+    // the same plant until that plant is no longer a valid pick (dead, out of range or sight, unreachable),
     // at which point it rerolls. a Low-aggressivity insect additionally gets its cache cleared the
     // moment _plantAttackCooldown finishes (see UpdateAttack), so it picks a fresh target for its
     // next approach instead of beelining back to the same one forever
@@ -363,7 +363,8 @@ public abstract class Insect : Entity, IAttackable
         // aborts Move() every frame from then on - the insect just stops in place for good
         bool cachedStillValid = _cachedWeightedTarget is Plant cachedPlant && cachedPlant != null && cachedPlant.IsAlive
             && CanReachPlant(cachedPlant)
-            && cachedPlant.SeenDistance(Vector3.Distance(transform.position, cachedPlant.GetApproachPoint(transform.position))) <= targetingRange;
+            && cachedPlant.SeenDistance(Vector3.Distance(transform.position, cachedPlant.GetApproachPoint(transform.position))) <= targetingRange
+            && StillSees(cachedPlant);
 
         if (cachedStillValid)
         {
@@ -1412,7 +1413,7 @@ public abstract class Insect : Entity, IAttackable
 
     private readonly List<(Plant plant, float tickets, bool preferred)> _tauntCandidates = new List<(Plant plant, float tickets, bool preferred)>();
 
-    // every reachable plant in range enters a weighted lottery: its ticket count is
+    // every reachable plant in range and in sight enters a weighted lottery: its ticket count is
     // tauntValue * GetTauntAffinity, so per plant tauntValue and species
     // preference both shift the odds - replaces the old pure-nearest selection. a plant the
     // species insists on (PrefersPlant) beats all the others outright
@@ -1434,7 +1435,7 @@ public abstract class Insect : Entity, IAttackable
             if (dist > targetingRange) continue;
 
             float tickets = plant.tauntValue * GetTauntAffinity(plant);
-            if (tickets <= 0f) continue;
+            if (tickets <= 0f || !SeesTarget(plant)) continue;
 
             bool preferred = HasPlantPreference && PrefersPlant(plant);
             _tauntCandidates.Add((plant, tickets, preferred));
@@ -1488,6 +1489,72 @@ public abstract class Insect : Entity, IAttackable
         if (!isFlying && this is not IShooterInsect && plant.occupiedTile.tileType == TileType.Water) return false;
         return true;
     }
+
+    // ---------- line of sight (Tommy, 2026-12-27) ----------
+    // "insects should also take into account cliffs and obstacles when targetting an entity, just like plants do": an insect
+    // goes only for what it has a clear straight line to, middle to middle, blocked the way a plant's is (LineOfSight: cliffs
+    // and the obstacles standing on low ground hide what is behind them from an insect down there, a LowCollider one aside).
+    // with one of the two in the air it is the plants' look at a flyer, from the one on the ground: only the low part of the
+    // line can be blocked. between two up there nothing is. a taunt pulls it only while it sees the taunter (Taunter). a lobber
+    // sees past everything, as a lobber plant does, and the jumping spider leaps over it
+    protected virtual bool NeedsLineOfSight => !IsLobber;
+
+    // flying, or carried by one that does
+    private bool InTheAir => isFlying || carriedBy != null;
+
+    // `target` is read many times a frame: it looks at the same one once a frame
+    private IAttackable _lookedAt;
+    private int _lookedFrame = -1;
+    private bool _sawIt;
+
+    // whether it sees something it could go for: a plant, a buckler, a friendly insect, or an enemy once it is friendly itself
+    protected bool SeesTarget(IAttackable other)
+    {
+        if (!NeedsLineOfSight) return true;
+        if (_lookedFrame == Time.frameCount && ReferenceEquals(_lookedAt, other)) return _sawIt;
+        _lookedFrame = Time.frameCount;
+        _lookedAt = other;
+        return _sawIt = ClearLineTo(other);
+    }
+
+    // whether it still sees the one it goes for already: for a plant the line to its near edge does as well, so a line that
+    // grazes a corner on the way doesn't turn the insect round and back
+    private bool StillSees(IAttackable other) =>
+        SeesTarget(other) || (!InTheAir && other is Plant plant && ClearOnFoot(plant.GetApproachPoint(transform.position)));
+
+    private bool ClearLineTo(IAttackable other)
+    {
+        Vector2 there = other.Position;
+        Insect above = other is Insect { InTheAir: true } up ? up : null;
+        if (InTheAir)
+            return above != null || LineOfSight.SeesFlyer(there, this, other is Plant plant ? plant.OnHighground : LineOfSight.HighAt(there));
+        Vector2 here = transform.position;
+        return above != null ? LineOfSight.SeesFlyer(here, above, LineOfSight.HighAt(here)) : ClearOnFoot(there);
+    }
+
+    // both on the ground. on high ground (a flyer knocked down up there, no road leads over it) it would see down past the
+    // cliff's edge, but it can't walk down there, so for one that has to walk the line back must be clear too
+    private bool ClearOnFoot(Vector2 there)
+    {
+        Vector2 here = transform.position;
+        bool high = LineOfSight.HighAt(here);
+        if (!LineOfSight.Sees(here, there, high)) return false;
+        return !high || this is IShooterInsect || LineOfSight.Sees(there, here, LineOfSight.HighAt(there));
+    }
+
+    // who a taunt on it makes it go for now, null for nobody: the first taunt it follows. while it follows none of those on it
+    // (their taunters gone or hidden) it does what it would do untaunted, and turns to the taunter once it sees it
+    protected IAttackable Taunter()
+    {
+        foreach (StatusEffect effect in activeEffects)
+            if (effect is TauntEffect taunt && Follows(taunt)) return taunt.taunter;
+        return null;
+    }
+
+    // whether a taunt on it moves it now: its taunter is still there and in its sight. the friendly that holds it (EngagedEffect)
+    // has looked for itself. a taunt it doesn't follow gives way to another (TauntEffect, AcornKnightShield)
+    public bool Follows(TauntEffect taunt) =>
+        (taunt.taunter as UnityEngine.Object) != null && (taunt is EngagedEffect || StillSees(taunt.taunter));
 
     // moves this insect between the enemy pool (allInsects) and the friendly pool. friendlies
     // are out of allInsects so every plant/AoE that iterates it ignores them (no friendly fire)
@@ -1562,11 +1629,11 @@ public abstract class Insect : Entity, IAttackable
 
     // keeps the friendly locked onto one enemy until it dies or leaves the valid set, then picks the
     // nearest new one. this stops enemies that merely pass by from being briefly targeted/taunted.
-    // only enemies this unit can actually hit are considered (a ground friendly ignores flyers)
+    // only enemies this unit can actually hit are considered (a ground friendly ignores flyers), and only ones it sees
     protected Insect StickyEnemy(System.Func<Insect, bool> isValid)
     {
         if (_engagedEnemy != null && _engagedEnemy.IsAlive && _engagedEnemy.team != team &&
-            CanReach(this, _engagedEnemy) && isValid(_engagedEnemy))
+            CanReach(this, _engagedEnemy) && isValid(_engagedEnemy) && StillSees(_engagedEnemy))
             return _engagedEnemy;
 
         Insect nearest = null;
@@ -1575,7 +1642,7 @@ public abstract class Insect : Entity, IAttackable
         {
             if (enemy == null || !enemy.IsAlive || !CanReach(this, enemy) || !isValid(enemy)) continue;
             float d = Vector3.Distance(transform.position, enemy.transform.position);
-            if (d < nearestDist) { nearestDist = d; nearest = enemy; }
+            if (d < nearestDist && SeesTarget(enemy)) { nearestDist = d; nearest = enemy; }
         }
         _engagedEnemy = nearest;
         return nearest;
@@ -1638,15 +1705,15 @@ public abstract class Insect : Entity, IAttackable
         return enemy.activeEffects.Contains(hold);
     }
 
-    // an enemy it can hold besides the one it fights: in its engage range, one it could hit, above the ground, on its own legs,
-    // and no one else's (a taunting plant's or buckler's, another friendly's). a shooter is never held, it has no `target` to
-    // stop for
+    // an enemy it can hold besides the one it fights: in its engage range and sight, one it could hit, above the ground, on its
+    // own legs, and no one else's (a taunting plant's or buckler's, another friendly's). a shooter is never held, it has no
+    // `target` to stop for
     private bool CanHoldToo(Insect other)
     {
         if (other == null || !other.IsAlive || other is IShooterInsect || other.isBurrowed || other.carriedBy != null) return false;
         if (!CanReach(this, other) || Vector3.Distance(transform.position, other.transform.position) > EngageRange) return false;
-        IAttackable holder = other.GetEffect<TauntEffect>()?.taunter;
-        return (holder as UnityEngine.Object) == null || !holder.IsAlive || ReferenceEquals(holder, this);
+        IAttackable holder = other.Taunter();
+        return (holder == null || !holder.IsAlive || ReferenceEquals(holder, this)) && SeesTarget(other);
     }
 
     // set by FungalHypnosisEffect when the Ghost Fungus is path3 maxed
@@ -2148,12 +2215,13 @@ public abstract class Insect : Entity, IAttackable
     // for an IShooterInsect's own attack cycle: its `target` is always null (see above), so it asks this to still respect a
     // taunt, shooting the taunter with its own shot (never melee) in place of its usual pick for as long as the taunt holds.
     // the taunter is a living plant, or an acorn knight's buckler (Tommy, 2026-12-24: a ranged insect the buckler's taunt
-    // reaches shoots the buckler, and so does every ranged insect made from now on). a friendly fighting it is neither
+    // reaches shoots the buckler, and so does every ranged insect made from now on), and one it sees unless it is a lobber
+    // (Tommy, 2026-12-27, Taunter). a friendly fighting it is neither
     protected Entity GetTauntTarget()
     {
-        IAttackable taunter = GetEffect<TauntEffect>()?.taunter;
-        if (taunter is Plant plant) return plant != null && plant.IsAlive ? plant : null;
-        if (taunter is AcornKnightShield buckler) return buckler != null && buckler.IsAlive ? buckler : null;
+        IAttackable taunter = Taunter();
+        if (taunter is Plant plant) return plant.IsAlive ? plant : null;
+        if (taunter is AcornKnightShield buckler) return buckler.IsAlive ? buckler : null;
         return null;
     }
 

@@ -93,7 +93,7 @@ public class Glowworm : Insect
         }
     }
 
-    // returns the injured one on its side with the lowest health percentage within heal range, or null
+    // returns the injured one on its side with the lowest health percentage within heal range and in sight, or null
     private Entity FindMostInjuredInRange()
     {
         float  range    = GData?.healRange ?? 4f;
@@ -105,7 +105,7 @@ public class Glowworm : Insect
             if (!Living(ally)) return;
             if (Vector3.Distance(transform.position, ally.transform.position) > range) return;
             float frac = ally.health / ally.maxHealth;
-            if (frac < bestFrac) { bestFrac = frac; best = ally; }
+            if (frac < bestFrac && SeesTarget((IAttackable)ally)) { bestFrac = frac; best = ally; }
         }
 
         foreach (Insect insect in OwnSide) Consider(insect);
