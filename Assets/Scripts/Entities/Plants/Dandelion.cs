@@ -333,7 +333,7 @@ public class Dandelion : Shooter
     }
 
     // jump after jump: each to the nearest insect not hit yet within the jump range of the last one hit, with a clear line
-    // between them unless one of the two flies (proposal), each 10% less of the first hit's damage, added up. each chain's
+    // between them (only its part no higher than an obstacle, Tommy 2026-12-28), each 10% less of the first hit's damage, added up. each chain's
     // beam leaves the moment the last beam has shot out all the way (DandelionBeam.Landed), from that beam's tip, so one's
     // end touches the next one's start (Tommy, 2026-12-04). lastBeam: the beam that hit from, null if none did (a returned
     // projectile); tip: where that beam ended, or from's middle
@@ -344,7 +344,7 @@ public class Dandelion : Shooter
         if (chains <= 0) yield break;
         HashSet<Insect> hit = new HashSet<Insect> { from };
         Vector3 ground = from.transform.position;
-        bool flying = from.isFlying;
+        float height = from.GetAimPoint().y - ground.y;
         for (int n = 1; n <= chains; n++)
         {
             while (lastBeam != null && !lastBeam.Landed) yield return null;
@@ -352,9 +352,9 @@ public class Dandelion : Shooter
             if (from != null)
             {
                 ground = from.transform.position;
-                flying = from.isFlying;
+                height = from.GetAimPoint().y - ground.y;
             }
-            Insect next = NextChainTarget(ground, flying, hit);
+            Insect next = NextChainTarget(ground, height, hit);
             if (next == null) yield break;
             hit.Add(next);
             Vector3 nextAim = next.GetAimPoint();
@@ -365,7 +365,7 @@ public class Dandelion : Shooter
             from = next;
             ground = next.transform.position;
             tip = nextAim;
-            flying = next.isFlying;
+            height = nextAim.y - ground.y;
             // nothing the chain hit sets off (its on hit effects) can start more chains (Tommy, 2026-12-05)
             _dealingChainHit = true;
             try { next.Damage(damage * share, type, element, this, true, tags); }
@@ -373,7 +373,7 @@ public class Dandelion : Shooter
         }
     }
 
-    private Insect NextChainTarget(Vector3 ground, bool fromFlying, HashSet<Insect> hit)
+    private Insect NextChainTarget(Vector3 ground, float fromHeight, HashSet<Insect> hit)
     {
         Insect nearest = null;
         float nearestDistance = ChainJump;
@@ -385,7 +385,7 @@ public class Dandelion : Shooter
             float height = i.GetAimPoint().y - i.transform.position.y;
             float distance = Mathf.Sqrt(along * along + height * height);
             if (distance > nearestDistance) continue;
-            if (!fromFlying && !i.isFlying && LineOfSight.Blocked(ground, i.transform.position, false, out _)) continue;
+            if (!LineOfSight.SeesBetween(ground, fromHeight, i.transform.position, height, false)) continue;
             nearestDistance = distance;
             nearest = i;
         }

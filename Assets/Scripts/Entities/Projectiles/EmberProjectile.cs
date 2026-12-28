@@ -22,6 +22,8 @@ public class EmberProjectile : MonoBehaviour
     // how high it has climbed: it flies straight at a flying insect's body, so it rises as it closes in (like a
     // plant's shot, Projectile). where it is on the ground is its position less this
     private float _height;
+    // the ground it was shot from, once it has moved
+    private Vector2? _firedFrom;
 
     // brief freeze on impact before spawning the next bounce ember, matching the Oleander's
     // bounce pacing. each bounce is a fresh instance, so this holds the current one in place
@@ -102,6 +104,7 @@ public class EmberProjectile : MonoBehaviour
         float targetHeight = targetInsect != null ? targetPos.y - targetInsect.transform.position.y : 0f;
         Vector3 stepFrom = transform.position;
         float heightFrom = _height;
+        _firedFrom ??= (Vector2)stepFrom - Vector2.up * heightFrom;
         float left = Vector3.Distance(stepFrom, targetPos);
         transform.position = Vector3.MoveTowards(stepFrom, targetPos, _speed * Time.deltaTime);
         if (left > 0.0001f) _height += (targetHeight - _height) * Mathf.Clamp01(_speed * Time.deltaTime / left);
@@ -110,7 +113,7 @@ public class EmberProjectile : MonoBehaviour
         // where it is on the ground,
         // unless it has climbed higher than Projectile.FliesOverHeight (on its way up to a flying insect)
         if (_source != null && heightFrom <= Projectile.FliesOverHeight &&
-            LineOfSight.Blocked((Vector2)stepFrom - Vector2.up * heightFrom, (Vector2)transform.position - Vector2.up * _height, _source.OnHighground, out _))
+            LineOfSight.Blocked((Vector2)stepFrom - Vector2.up * heightFrom, (Vector2)transform.position - Vector2.up * _height, _source.OnHighground, _firedFrom.Value, out _))
         {
             // an ember on its way to an insect makes its hit sound as it breaks there (Tommy, 2026-12-02); it has no break
             // particles of its own

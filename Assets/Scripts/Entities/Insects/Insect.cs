@@ -153,6 +153,25 @@ public abstract class Insect : Entity, IAttackable
         }
     }
 
+    // how high its body is over the ground under it right now, a flyer's own height included (Lift leaves that out)
+    public float HeightOverGround => visual == null ? 0f : Mathf.Max(0f, visual.localPosition.y - 0.4f) * Mathf.Abs(transform.lossyScale.y);
+
+    // obstacles and cliffs are 1 high (Tommy, 2026-12-28: "insects that have a current height of above 1 can actually be knocked
+    // past an obstacle/cliff"): higher than that nothing stops a push, lower it stops at them as before
+    public bool OverObstacles => HeightOverGround > Projectile.FliesOverHeight;
+
+    // seconds until it is down again, from its height over the ground and its rising speed
+    public float AirTimeLeft
+    {
+        get
+        {
+            if (visual == null || isOnGround) return 0f;
+            float height = Mathf.Max(0f, visual.localPosition.y - 0.4f);
+            float up = -verticalVelocity;
+            return (up + Mathf.Sqrt(Mathf.Max(0f, up * up + 2f * gravity * height))) / gravity;
+        }
+    }
+
     // how far a splash has to reach this insect: across the ground from the splash's spot to this insect's, and up or
     // down from the splash's height (the Lift of the insect it burst on) to this insect's Lift. so a splash on an insect
     // knocked high into the air doesn't reach the insects on the ground under it (Tommy, 2026-12-22)
@@ -242,6 +261,91 @@ public abstract class Insect : Entity, IAttackable
         _preDisplacePosition = route[0];
         _isDisplaced = false;
         _returningToPath = true;
+        _flewOver = _walkAround = false;
+    }
+
+    // it was pushed over an obstacle or a cliff's edge up there: it looks where it comes down as it sinks below their height
+    // (ComesDown), then walks back around them once it stands again (WalkAround)
+    private bool _flewOver, _walkAround;
+    // coming down on something it can't stand on, it slides off to the nearest tile it can. Claude's number: tiles a second at
+    // most, when the fall itself is over sooner
+    private Vector2 _slideFrom, _slideTo;
+    private float _slideTime, _slid;
+    private const float SlideSpeed = 8f;
+
+    // the next look at where it comes down is due: a flyer knocked out of the air may be over anything
+    protected void LookWhereItComesDown() => _flewOver = true;
+
+    // a push's step from where it is: over everything while it is higher than an obstacle, up to them while it isn't. it
+    // never leaves the map
+    public Vector3 PushStep(Vector3 step)
+    {
+        if (!OverObstacles) return ClampStepAgainstObstacles(transform.position, step);
+        if (!_flewOver)
+        {
+            SweepStep(transform.position, step, 0.15f, out _, out bool blocked);
+            _flewOver = blocked || Physics2D.OverlapCircle(transform.position + step, 0.15f, ObstacleLayer);
+        }
+        return KeepOnMap(transform.position, step);
+    }
+
+    // true while it slides off what it came down on. what it does there is Claude's pick: it lands on the nearest tile it can
+    // stand on with a way back on foot, as the saguaro's home run picks one (InsectLanding)
+    private bool ComesDown()
+    {
+        if (_slideTime > 0f)
+        {
+            bool batted = HasEffect<HomeRunFlightEffect>();
+            if (batted || !affectedByGravity)
+            {
+                // knocked on by a home run, or picked up again (a bubble, a carrier): it looks again when that lets it fall
+                _slideTime = 0f;
+                _flewOver = !batted;
+                return false;
+            }
+            _slid += Time.deltaTime;
+            float t = Mathf.Clamp01(_slid / _slideTime);
+            Vector2 at = Vector2.Lerp(_slideFrom, _slideTo, t);
+            transform.position = new Vector3(at.x, at.y, transform.position.z);
+            if (t >= 1f) _slideTime = 0f;
+            return true;
+        }
+        if (!_flewOver || !affectedByGravity || OverObstacles) return false;
+        _flewOver = false;
+        // a home run picked its tile already
+        if (HasEffect<HomeRunFlightEffect>()) return false;
+        _walkAround = true;
+        Tile landing = InsectLanding.OffBlockers(this);
+        if (landing == null) return false;
+
+        windMomentum = Vector2.zero;
+        fallMomentum = Vector3.zero;
+        if (_isDisplaced)
+        {
+            _isDisplaced = false;
+            _returningToPath = true;
+        }
+        _slideFrom = transform.position;
+        _slideTo = landing.transform.position;
+        _slid = 0f;
+        _slideTime = Mathf.Max(0.05f, AirTimeLeft, Vector2.Distance(_slideFrom, _slideTo) / SlideSpeed);
+        return true;
+    }
+
+    // back on its feet past something it flew over: where it was going (back to where a push took it from, along a walk back it
+    // was on, or on to its next waypoint) it goes on foot, around what stands between. a flyer waits to fly again instead
+    private void WalkAround()
+    {
+        if (this is FlyingInsect) return;
+        bool routed = _returnRoute != null;
+        int resume = routed ? _resumeWaypoint : currentWaypointIndex;
+        Vector3 goal;
+        if (routed) goal = _returnRoute[_returnRoute.Count - 1];
+        else if (_returningToPath) goal = _preDisplacePosition;
+        else if (team != Team.Friendly && currentWaypointIndex < waypoints.Length) goal = WaypointTarget(currentWaypointIndex);
+        else return;
+        if (InsectLanding.WalkBlocked(transform.position, goal)) ReturnAlong(InsectLanding.WayRound(transform.position, goal), resume);
+        else if (routed) ReturnAlong(new List<Vector3> { goal }, resume);
     }
     private bool _debugOnPath = false;
     private bool _offPathSlownessActive = false;
@@ -1001,8 +1105,13 @@ public abstract class Insect : Entity, IAttackable
             moved += SweepStep(from + moved, slide, bodyRadius, out _, out _);
         }
 
-        // displacement may not leave the map rectangle. only applies to insects that are
-        // already inside it, so insects walking in from an off map spawn are unaffected
+        return KeepOnMap(from, moved);
+    }
+
+    // displacement may not leave the map rectangle. only applies to insects that are
+    // already inside it, so insects walking in from an off map spawn are unaffected
+    private static Vector3 KeepOnMap(Vector3 from, Vector3 moved)
+    {
         Bounds map = CameraFit.MapBounds;
         if (map.size.sqrMagnitude > 0f && map.Contains(new Vector3(from.x, from.y, map.center.z)))
         {
@@ -1038,6 +1147,7 @@ public abstract class Insect : Entity, IAttackable
         if (isDying) return;
         if (movementPaused || attackMovementPaused) return;
         if (waypoints == null) return;
+        if (ComesDown()) return;
 
         bool wasDisplaced = windMomentum.sqrMagnitude > 0.001f;
 
@@ -1064,7 +1174,11 @@ public abstract class Insect : Entity, IAttackable
         {
             Vector3 delta = (Vector3)windMomentum * Time.deltaTime;
             Vector3 newPos = transform.position + delta;
-            if (!Physics2D.OverlapCircle(newPos, 0.3f, ObstacleLayer))
+            if (OverObstacles)
+            {
+                transform.position += PushStep(delta);
+            }
+            else if (!Physics2D.OverlapCircle(newPos, 0.3f, ObstacleLayer))
             {
                 transform.position = newPos;
             }
@@ -1105,7 +1219,7 @@ public abstract class Insect : Entity, IAttackable
         if (fallMomentum.sqrMagnitude > 0.0001f)
         {
             if (affectedByGravity && !isOnGround)
-                transform.position += ClampStepAgainstObstacles(transform.position, fallMomentum * Time.deltaTime);
+                transform.position += PushStep(fallMomentum * Time.deltaTime);
             else
                 fallMomentum = Vector3.zero;
         }
@@ -1113,6 +1227,12 @@ public abstract class Insect : Entity, IAttackable
         if (HasEffect<HardCrowdControl>()) return;
         if (HasEffect<BubblePrisonEffect>()) return;
         if (affectedByGravity && !isOnGround) return;
+
+        if (_walkAround && !_isDisplaced)
+        {
+            _walkAround = false;
+            WalkAround();
+        }
 
         if (_returningToPath)
         {
@@ -1919,7 +2039,7 @@ public abstract class Insect : Entity, IAttackable
 
     // the knock that comes with a killing hit still plays (Tommy, 2026-12-11: "for visual satisfaction"): a knock up
     // still launches the body (gravity runs on while dying), a knock back still slides it (here, as Move() would, stopped
-    // by obstacles unless it flies), a home run still carries it toward its tile. it moves only while it fades: the
+    // by obstacles unless it flies or is higher than they are), a home run still carries it toward its tile. it moves only while it fades: the
     // fade keeps its own 0.4 s, it doesn't wait for the knock to finish (Tommy)
     private void CorpseDrift()
     {
@@ -1934,7 +2054,7 @@ public abstract class Insect : Entity, IAttackable
             return;
         }
         Vector3 step = (Vector3)windMomentum * Time.deltaTime;
-        if (isFlying || !Physics2D.OverlapCircle(transform.position + step, 0.3f, ObstacleLayer))
+        if (isFlying || OverObstacles || !Physics2D.OverlapCircle(transform.position + step, 0.3f, ObstacleLayer))
             transform.position += step;
         else
             windMomentum = Vector2.zero;

@@ -7,7 +7,9 @@ using UnityEngine;
 // armor cut at once on the first spray only, then a flat cut every second; CorrosionEffect). the dandelion's intercept can
 // catch it on the way and send it back at the ant, Corrosion and all (ReturnedShot). what it flies at is a plant, the acorn
 // knight's buckler when that is taunting the ant (Tommy, 2026-12-24), or a friendly insect that holds the ant (2026-12-28), hit
-// the same way
+// the same way. it breaks on an obstacle or a cliff in its way, there and back, unless it is higher than they are (Tommy,
+// 2026-12-28: "projectiles that are above height 1 can pass on top of obstacles, but if under 1, then they hit the obstacle and
+// get destroyed")
 public class WoodAntProjectile : MonoBehaviour, IInterceptable
 {
     private static readonly DamageTag[] Tags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget };
@@ -32,6 +34,10 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     // shot at an insect, by a turned ant or at one: it follows it as it walks and ends at its body
     private bool follows;
     private float endHeight = TargetHeight;
+    // the line it is stopped along: from the ant's middle, where it looks from, not from its abdomen, so it is never stopped
+    // short of something the ant sees. on the way back, from where the dandelion let it go
+    private Vector2 lineFrom, lineAt;
+    private bool lineHigh;
 
     // caught by the dandelion: on its way back at the ant
     private ReturnedShot returned;
@@ -69,6 +75,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         travelTime = Mathf.Max(0.05f, Vector3.Distance(start, end) / this.speed);
         elapsed = 0f;
         flying = true;
+        StartLine(source != null ? source.transform.position : start);
         transform.position = start;
         Place(0f);
         if (!Interceptable.live.Contains(this)) Interceptable.live.Add(this);
@@ -106,11 +113,32 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         elapsed += Time.deltaTime;
         if (follows && Entity.IsLiving(target)) end = new Vector3(target.transform.position.x, target.transform.position.y, 0f);
         float t = Mathf.Clamp01(elapsed / travelTime);
+        float heightFrom = visual != null ? visual.localPosition.y : 0f;
         Place(t);
+        if (Stopped(Vector2.Lerp(lineFrom, end, t), heightFrom))
+        {
+            flying = false;
+            Destroy(gameObject);
+            return;
+        }
         if (t < 1f) return;
         flying = false;
         Hit();
         Destroy(gameObject);
+    }
+
+    private void StartLine(Vector2 from)
+    {
+        lineFrom = lineAt = from;
+        lineHigh = LineOfSight.HighAt(from);
+    }
+
+    // whether something 1 high stands in the way of its next step along the line, while it was no higher than that
+    private bool Stopped(Vector2 to, float heightFrom)
+    {
+        Vector2 from = lineAt;
+        lineAt = to;
+        return heightFrom <= Projectile.FliesOverHeight && LineOfSight.Blocked(from, to, lineHigh, lineFrom, out _);
     }
 
     private void Place(float t)
@@ -151,6 +179,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
             held.Release();
             held = null;
             if (visual != null) height = visual.localPosition.y;
+            StartLine(transform.position);
         }
         Insect shooter = returned.AimAt(source as Insect);
         bool alive = shooter != null && shooter.IsAlive;
@@ -172,6 +201,11 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         float step = speed * returned.ThrowSpeed * Time.deltaTime;
         float remaining = Vector3.Distance(at, to);
         float endHeight = alive ? shooter.GetAimPoint().y - shooter.transform.position.y : TargetHeight;
+        if (Stopped(Vector3.MoveTowards(at, to, step), height))
+        {
+            Finish();
+            return;
+        }
         if (step >= remaining)
         {
             transform.position = to;

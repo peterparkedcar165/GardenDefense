@@ -99,7 +99,7 @@ public class ShieldThrowProjectile : Projectile
     // (from low ground any obstacle or cliff, from high ground only an obstacle on high ground)
     private bool StopAtBlocker(Vector3 stepFrom)
     {
-        if (source == null || !LineOfSight.Blocked(stepFrom, transform.position, source.OnHighground, out Vector2 blockedAt)) return false;
+        if (source == null || !LineOfSight.Blocked(stepFrom, transform.position, source.OnHighground, spawnPosition, out Vector2 blockedAt)) return false;
         Vector3 hitPoint = new Vector3(blockedAt.x, blockedAt.y, transform.position.z);
         Vector3 rest = hitPoint - direction * Mathf.Min(ObstacleBackOff, Vector3.Distance(spawnPosition, hitPoint));
         transform.position = rest;

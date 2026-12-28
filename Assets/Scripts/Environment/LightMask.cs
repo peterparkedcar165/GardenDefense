@@ -442,13 +442,15 @@ public static class LightMask
     }
 
     // whether a straight line from a to b, starting on this ground (level), runs into something, and where
-    public static bool Blocked(Vector2 a, Vector2 b, int level, out Vector2 at)
+    public static bool Blocked(Vector2 a, Vector2 b, int level, out Vector2 at) => Blocked(a, b, OwnCell(a), level, out at);
+
+    public static bool Blocked(Vector2 a, Vector2 b, int skip, int level, out Vector2 at)
     {
         at = b;
         Vector2 d = b - a;
         float dist = d.magnitude;
         if (dist < 1e-5f) return false;
-        float clear = Clear(a, b, OwnCell(a), level);
+        float clear = Clear(a, b, skip, level);
         if (clear >= dist - 1e-5f) return false;
         at = a + d / dist * clear;
         return true;

@@ -200,7 +200,7 @@ public class LeafRangerProjectile : Projectile
             float height = i.GetAimPoint().y - i.transform.position.y;
             float dist = Mathf.Sqrt(groundDist * groundDist + height * height);
             if (dist >= nearestDist) continue;
-            if (!LineOfSight.Sees(transform.position, i.transform.position, onHigh)) continue;
+            if (!LineOfSight.SeesBetween(transform.position, VisualHeightOffset, i.transform.position, height, onHigh)) continue;
             nearestDist = dist;
             nearest = i;
         }

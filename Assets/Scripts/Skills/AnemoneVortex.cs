@@ -85,7 +85,7 @@ public class AnemoneVortex : MonoBehaviour
             if (distSqr > minPullRadiusSqr)
             {
                 Vector3 dragStep = Vector3.MoveTowards(insectPos, center, dragSpeed * Time.deltaTime) - insectPos;
-                insect.transform.position = insectPos + Insect.ClampStepAgainstObstacles(insectPos, dragStep);
+                insect.transform.position = insectPos + insect.PushStep(dragStep);
             }
 
             if (isAirborne && !insect.isFlying)

@@ -7,7 +7,9 @@ using UnityEngine;
 // heading for. once down it walks to the nearest of those waypoints, around whatever it flew over, and goes on along its
 // path from there (Insect.ReturnAlong). the cyclone's drop walks instead to the next waypoint along the path from where it
 // came down (WalkBack.Onward). the home run's walk takes the nearest waypoint of the whole path, further along included
-// (WalkBack.ToNearest, Tommy, 2026-12-11: batting an insect ahead is the player's mistake)
+// (WalkBack.ToNearest, Tommy, 2026-12-11: batting an insect ahead is the player's mistake). an insect pushed over an obstacle
+// or a cliff while it is higher than they are (Tommy, 2026-12-28) comes down by the same rule when it would land on one
+// (OffBlockers), and walks back around them (WayRound)
 public static class InsectLanding
 {
     public static bool CanLandOn(Tile tile)
@@ -36,7 +38,42 @@ public static class InsectLanding
     private static int _blockers = -1;
     private static int Blockers => _blockers != -1 ? _blockers : (_blockers = LayerMask.GetMask("Obstacle"));
 
-    // the valid tile nearest to a point, searched ring by ring out to maxRings tiles away; null when there is none
+    // how far off the nearest valid tile may be for one coming down on something
+    private const int LandingRings = 8;
+    // the searches made for insects coming down, kept a second so those pushed over together share them
+    private static readonly Dictionary<(Transform[], int), WalkBack> _recent = new Dictionary<(Transform[], int), WalkBack>();
+    private static float _recentSince;
+
+    // where an insect coming down where it is now should land instead: null when it can stand there (or falls into water).
+    // on an obstacle or a cliff's edge, or on ground it couldn't walk back from (up on a cliff no road leads over), the
+    // nearest valid tile. a flyer needs no way back, it flies again
+    public static Tile OffBlockers(Insect insect)
+    {
+        Vector3 at = insect.transform.position;
+        Tile under = Tile.At(at);
+        if (under == null) return null;
+        if (Time.time - _recentSince > 1f || Time.time < _recentSince)
+        {
+            _recent.Clear();
+            _recentSince = Time.time;
+        }
+        WalkBack walk = insect is FlyingInsect ? null : WalkBack.ToNearest(insect, _recent);
+        if (Physics2D.OverlapCircle(at, 0.15f, Blockers) == null
+            && (walk == null || !Walkable(under) || walk.next.ContainsKey(under))) return null;
+        return NearestLanding(at, walk, LandingRings);
+    }
+
+    // the way on foot from one spot to another, around what stands between; null when there is none
+    public static List<Vector3> WayRound(Vector3 from, Vector3 to)
+    {
+        Tile start = Tile.At(from), goal = Tile.At(to);
+        if (start == null || goal == null || start == goal || !Walkable(goal)) return null;
+        WalkBack walk = WalkBack.ToSpot(goal, start);
+        return walk.next.ContainsKey(start) ? walk.Route(start, from, new Vector3(to.x, to.y, from.z)) : null;
+    }
+
+    // the valid tile nearest to a point, searched ring by ring out to maxRings tiles away; null when there is none. walk: the
+    // way back it needs from there, none when null
     public static Tile NearestLanding(Vector3 point, WalkBack walk, int maxRings)
     {
         Tile centre = Tile.At(point);
@@ -51,7 +88,7 @@ public static class InsectLanding
                 {
                     if (Mathf.Max(Mathf.Abs(x), Mathf.Abs(y)) != ring) continue;
                     Tile tile = TileAt(at + new Vector3(x, y, 0f) * Tile.CellSize);
-                    if (tile == null || !walk.next.ContainsKey(tile) || !CanLandOn(tile)) continue;
+                    if (tile == null || !(walk != null ? walk.next.ContainsKey(tile) : Walkable(tile)) || !CanLandOn(tile)) continue;
                     float distance = (tile.transform.position - point).sqrMagnitude;
                     if (distance >= bestDistance) continue;
                     bestDistance = distance;
@@ -152,24 +189,43 @@ public static class InsectLanding
                 walk._waypoint[tile] = i;
                 open.Enqueue(tile);
             }
+            walk.Spread(open, null);
+            return walk;
+        }
+
+        // the search from one tile, done once it has reached another
+        public static WalkBack ToSpot(Tile goal, Tile start)
+        {
+            WalkBack walk = new WalkBack();
+            Queue<Tile> open = new Queue<Tile>();
+            walk.next[goal] = null;
+            walk._waypoint[goal] = 0;
+            open.Enqueue(goal);
+            walk.Spread(open, start);
+            return walk;
+        }
+
+        // out over the grid from the tiles in open, to the end or until it reaches a tile
+        private void Spread(Queue<Tile> open, Tile until)
+        {
             while (open.Count > 0)
             {
                 Tile tile = open.Dequeue();
+                if (tile == until) return;
                 Vector3 at = tile.transform.position;
                 foreach (Vector2Int step in WalkSteps)
                 {
                     Tile near = TileAt(at + new Vector3(step.x, step.y, 0f) * Tile.CellSize);
-                    if (near == null || walk.next.ContainsKey(near) || !Walkable(near)) continue;
+                    if (near == null || next.ContainsKey(near) || !Walkable(near)) continue;
                     if (step.x != 0 && step.y != 0
                         && (!Walkable(TileAt(at + new Vector3(step.x, 0f, 0f) * Tile.CellSize))
                             || !Walkable(TileAt(at + new Vector3(0f, step.y, 0f) * Tile.CellSize)))) continue;
                     if (WalkBlocked(near.transform.position, at)) continue;
-                    walk.next[near] = tile;
-                    walk._waypoint[near] = walk._waypoint[tile];
+                    next[near] = tile;
+                    _waypoint[near] = _waypoint[tile];
                     open.Enqueue(near);
                 }
             }
-            return walk;
         }
 
         // the walk from a landing tile to its search's nearest waypoint: the search's tiles, then the waypoint, with every corner
@@ -177,14 +233,20 @@ public static class InsectLanding
         public List<Vector3> RouteFrom(Tile landing, Transform[] path, float z, out int waypoint)
         {
             waypoint = _waypoint[landing];
-            List<Vector3> steps = new List<Vector3>();
-            for (Tile tile = next[landing]; tile != null; tile = next[tile])
-                steps.Add(new Vector3(tile.transform.position.x, tile.transform.position.y, z));
             Vector3 end = path[waypoint].position;
-            steps.Add(new Vector3(end.x, end.y, z));
+            return Route(landing, landing.transform.position, new Vector3(end.x, end.y, z));
+        }
+
+        // the walk from a spot on a tile the search reached, along its tiles and on to the end, its corners cut
+        public List<Vector3> Route(Tile start, Vector3 from, Vector3 end)
+        {
+            List<Vector3> steps = new List<Vector3>();
+            for (Tile tile = next[start]; tile != null; tile = next[tile])
+                steps.Add(new Vector3(tile.transform.position.x, tile.transform.position.y, end.z));
+            steps.Add(end);
 
             List<Vector3> route = new List<Vector3>();
-            Vector3 at = landing.transform.position;
+            Vector3 at = from;
             int i = 0;
             while (i < steps.Count)
             {

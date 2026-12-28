@@ -213,7 +213,8 @@ public abstract class Projectile : MonoBehaviour
     // its way and is gone. from low ground that's an obstacle on low ground or a cliff; from high ground only an
     // obstacle on high ground or a decoration tier's cliff there (it flies down past its cliffs and over obstacles
     // below; Tommy, 2026-11-28, flat again). a shot whose visual has climbed higher than
-    // FliesOverHeight (on its way up to a flying insect, about 2 up) flies over them all, wherever it is by then
+    // FliesOverHeight (on its way up to a flying insect, about 2 up) flies over them all, wherever it is by then. it is how
+    // high every obstacle and cliff is (Tommy, 2026-12-28), for knocked insects too (Insect.OverObstacles)
     public const float FliesOverHeight = 1f;
     // a lobbed projectile in the air draws over the insects and plants it flies over (Tommy, 2026-12-11: "lobbed
     // projectiles render behind insects, which doesn't make logical sense"): insects draw at 1 and 2 on the Plants layer
@@ -302,7 +303,7 @@ public abstract class Projectile : MonoBehaviour
 
         Vector3 stepFrom = transform.position;
         transform.position += direction * groundSpeed * Time.deltaTime;
-        if (StopsAtBlockers && LineOfSight.Blocked(stepFrom, transform.position, ShotFromHigh, out Vector2 blockedAt))
+        if (StopsAtBlockers && LineOfSight.Blocked(stepFrom, transform.position, ShotFromHigh, spawnPosition, out Vector2 blockedAt))
         {
             transform.position = new Vector3(blockedAt.x, blockedAt.y, transform.position.z);
             OnBlocked();

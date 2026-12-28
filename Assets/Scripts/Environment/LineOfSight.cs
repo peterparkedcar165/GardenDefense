@@ -8,7 +8,9 @@ using UnityEngine;
 // over everything on low ground. a flying insect is hidden only when the low part of the line to it is blocked
 // (Plant.InSight; its shots climb over the rest, Projectile.FliesOverHeight). light doesn't use any of it: lights are
 // round and go through everything (Tommy, 2026-11-28). insects look for what they attack by the same lines (Tommy,
-// 2026-12-27, Insect.SeesTarget); what they bump into are still the physics shapes (Tile.ShapeObstacle, CliffBuilder's edges)
+// 2026-12-27, Insect.SeesTarget); what they bump into are still the physics shapes (Tile.ShapeObstacle, CliffBuilder's edges).
+// what stops a line is 1 high, obstacle or cliff (Tommy, 2026-12-28: "let's consider that each obstacle/cliff is a height of
+// 1"): shots, lasers and knocked insects higher than that go over it (Projectile.FliesOverHeight, Insect.OverObstacles)
 public static class LineOfSight
 {
     public const float MaxDistance = 40f;
@@ -41,8 +43,25 @@ public static class LineOfSight
         return Sees(from, from + toward / ground * lowPart, fromHigh);
     }
 
-    // whether a step from a to b runs into something, and where (a shot, a skill line, a thrown shield). fromHigh: it
-    // comes from high ground
+    // is the line between two bodies clear, each this high over the ground under it: only the part of it no higher than
+    // Projectile.FliesOverHeight can be blocked (a laser jumping from insect to insect, an arrow's bounce)
+    public static bool SeesBetween(Vector2 from, float fromHeight, Vector2 to, float toHeight, bool fromHigh)
+    {
+        const float Top = Projectile.FliesOverHeight;
+        if (fromHeight > Top && toHeight > Top) return true;
+        if (fromHeight > Top) from = Vector2.Lerp(to, from, (Top - toHeight) / (fromHeight - toHeight));
+        else if (toHeight > Top) to = Vector2.Lerp(from, to, (Top - fromHeight) / (toHeight - fromHeight));
+        return Sees(from, to, fromHigh);
+    }
+
+    // whether one step of a shot runs into something, and where. firedFrom: where it was shot, the only obstacle cell that
+    // doesn't stop it (asked with the step's own start, a step that ended in a boulder's cell just short of the boulder let
+    // the next one through it, until 2026-12-28)
+    public static bool Blocked(Vector2 a, Vector2 b, bool fromHigh, Vector2 firedFrom, out Vector2 at) =>
+        LightMask.Blocked(a, b, LightMask.OwnCell(firedFrom), LightMask.LevelOf(a, fromHigh), out at);
+
+    // whether a whole line from a to b runs into something, and where (a skill line, a beam). fromHigh: it comes from high
+    // ground
     public static bool Blocked(Vector2 a, Vector2 b, bool fromHigh, out Vector2 at) =>
         LightMask.Blocked(a, b, LightMask.LevelOf(a, fromHigh), out at);
 

@@ -140,7 +140,7 @@ public class CalendulaWisp : MonoBehaviour
         // on the plants' layer over them, as the wisp was drawn on the near half of its circle
         int layer = sorter != null ? sorter.sortingLayerID : sprite.sortingLayerID;
         int order = sorter != null ? sorter.sortingOrder + 2 : sprite.sortingOrder;
-        CalendulaBolt.Create(owner, boltLook != null ? boltLook : sprite.sprite, transform.position, insect, damage, speed, layer, order, tags);
+        CalendulaBolt.Create(owner, boltLook != null ? boltLook : sprite.sprite, transform.position, anchor, insect, damage, speed, layer, order, tags);
     }
 
     private float Bob => Mathf.Sin(angle * 2.3f) * BobAmount;

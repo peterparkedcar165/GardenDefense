@@ -1116,7 +1116,8 @@ public class Calendula : Aura
         wisp.FireBolt(target, attackDamage * WispDamageShare, CData?.boltSpeed ?? 9f, CalendulaBolt.AttackTags);
     }
 
-    // the insect nearest the plant, within her attack range of it, that she could target (the dark, burrowed)
+    // the insect nearest the plant, within her attack range of it, that she could target (the dark, burrowed) and the plant
+    // has a clear line to, since the bolt breaks on what stands in its way (2026-12-28)
     private Insect NearestInsectTo(Plant anchor)
     {
         Insect best = null;
@@ -1128,6 +1129,8 @@ public class Calendula : Aura
             float distance = Vector2.Distance(from, insect.transform.position);
             if (distance > attackRange || distance >= bestDistance) continue;
             if (!IsValidNightTarget(insect, insect.SeenDistance(distance))) continue;
+            Vector2 feet = insect.transform.position;
+            if (!LineOfSight.SeesBetween(from, 0f, feet, insect.GetAimPoint().y - feet.y, anchor.OnHighground)) continue;
             best = insect;
             bestDistance = distance;
         }

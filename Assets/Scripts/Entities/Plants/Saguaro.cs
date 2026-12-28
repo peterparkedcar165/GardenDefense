@@ -433,7 +433,7 @@ public class Saguaro : Aura
             Vector3 landing = tile.transform.position;
             landing.z = from.z;
             List<Vector3> route = walk.RouteFrom(tile, path, from.z, out int waypoint);
-            insect.ApplyEffect(new HomeRunFlightEffect(insect, this, from, landing, Mathf.Max(MinFlightTime, AirTimeLeft(insect)), route, waypoint));
+            insect.ApplyEffect(new HomeRunFlightEffect(insect, this, from, landing, Mathf.Max(MinFlightTime, insect.AirTimeLeft), route, waypoint));
             return;
         }
     }
@@ -441,16 +441,6 @@ public class Saguaro : Aura
     private const float MinKnockback = 0.5f;
     private const float KnockbackStep = 0.25f;
     private const float MinFlightTime = 0.25f;
-
-    // seconds until the insect's knock up lands it: from its height over the ground and its rising speed
-    private static float AirTimeLeft(Insect insect)
-    {
-        if (insect.visual == null || insect.isOnGround) return 0f;
-        float height = Mathf.Max(0f, insect.visual.localPosition.y - 0.4f);
-        float up = -insect.verticalVelocity;
-        float g = Insect.gravity;
-        return (up + Mathf.Sqrt(Mathf.Max(0f, up * up + 2f * g * height))) / g;
-    }
 
     // the swing and home run show as a lean toward the side he hits, pivoting on his feet (he has no attack animation
     // yet, proposal)

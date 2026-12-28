@@ -57,15 +57,18 @@ public abstract class FlyingInsect : Insect
         isFlying = newState;
 
         // while flying, obstacle collision is ignored entirely (see Insect.Move's isFlying
-        // bypass), so landing can leave it positioned directly on top of one - push it clear from
-        // the obstacle tile's own center so it doesn't end up stuck inside solid geometry
+        // bypass), so landing can leave it positioned directly on top of one. higher than an obstacle
+        // it falls on over it and looks where it comes down (Tommy, 2026-12-28, Insect.ComesDown);
+        // lower, push it clear from the obstacle tile's own center so it doesn't end up stuck inside
+        // solid geometry
         if (wasFlying && !newState)
         {
             // knocked out of the air: keep flying forward while it falls (see Insect.fallMomentum),
             // capped at its flight speed so a one frame position jump can't fling it
             Vector3 flat = new Vector3(_flightVelocity.x, _flightVelocity.y, 0f);
             fallMomentum = Vector3.ClampMagnitude(flat, flightSpeed);
-            PushOffObstacleIfLanded();
+            if (OverObstacles) LookWhereItComesDown();
+            else PushOffObstacleIfLanded();
         }
     }
 

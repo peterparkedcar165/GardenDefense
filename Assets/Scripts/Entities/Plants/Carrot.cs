@@ -243,7 +243,7 @@ public class Carrot : Shooter
         {
             if (insect == null || (!insect.IsAlive && !insect.IsDying)) yield break;
             float step = Mathf.Min(speed * Time.deltaTime, distance - moved);
-            Vector3 clamped = Insect.ClampStepAgainstObstacles(insect.transform.position, (Vector3)(direction * step));
+            Vector3 clamped = insect.PushStep((Vector3)(direction * step));
             insect.transform.position += clamped;
             moved += step;
             yield return null;

@@ -7,7 +7,8 @@ using UnityEngine;
 // tansy's fireball projectile"): her Calendula.WispBoltFrames looping on the fireball clip's own timing, turned to face where
 // it flies (the art faces left); with no frames, the old golden wisp sprite. half of what it was, which was about 75% of a
 // wisp's size (Tommy, 2026-12-28: "reduce the size of the calendula wisp's projectile to half"): 0.15 scale draws its 16 by 10
-// art about 10 by 6 game pixels, a wisp being about 23 by 18 (the Tansy's own fireball is at 0.6)
+// art about 10 by 6 game pixels, a wisp being about 23 by 18 (the Tansy's own fireball is at 0.6). it breaks on an obstacle or a
+// cliff in its way unless it has climbed higher than they are, like every shot (Tommy, 2026-12-28)
 public class CalendulaBolt : MonoBehaviour
 {
     private const float BoltScale = 0.045f;
@@ -29,9 +30,14 @@ public class CalendulaBolt : MonoBehaviour
     private SpriteRenderer sr;
     private Sprite[] frames;
     private float clock;
+    // the ground under it, from the middle of the plant its wisp circles to its insect's feet, and how high over it it is
+    private Vector2 ground, firedFrom;
+    private bool fromHigh;
+    private float height = BodyHeight;
+    private const float BodyHeight = 0.4f;
 
-    public static void Create(Calendula owner, Sprite look, Vector3 at, Insect target, float damage, float speed, int sortingLayer, int sortingOrder,
-        DamageTag[] tags = null)
+    public static void Create(Calendula owner, Sprite look, Vector3 at, Plant circled, Insect target, float damage, float speed,
+        int sortingLayer, int sortingOrder, DamageTag[] tags = null)
     {
         GameObject go = new GameObject("Backfire Bolt");
         go.transform.position = at;
@@ -50,6 +56,8 @@ public class CalendulaBolt : MonoBehaviour
         bolt.tags = tags ?? Tags;
         bolt.sr = sr;
         bolt.frames = fireball ? frames : null;
+        bolt.ground = bolt.firedFrom = circled != null ? circled.transform.position : at;
+        bolt.fromHigh = circled != null ? circled.OnHighground : LineOfSight.HighAt(at);
         if (fireball) bolt.Face(target != null ? target.GetAimPoint() - at : Vector3.left);
     }
 
@@ -85,9 +93,25 @@ public class CalendulaBolt : MonoBehaviour
             Animate();
             Face(goal - transform.position);
         }
-        transform.position = Vector3.MoveTowards(transform.position, goal, speed * Time.deltaTime);
+        float left = Vector3.Distance(transform.position, goal);
+        float share = left > 0.0001f ? Mathf.Clamp01(speed * Time.deltaTime / left) : 1f;
+        transform.position = Vector3.Lerp(transform.position, goal, share);
+        if (Stopped(share)) return;
         if (Vector3.Distance(transform.position, goal) > HitDistance) return;
         target.Damage(damage, DamageType.Magic, ElementalType.Fire, owner, true, tags);
         Destroy(gameObject);
+    }
+
+    // its step over the ground, the same share of the way as the drawn one. a normal attack breaks with the sound of her hit
+    private bool Stopped(float share)
+    {
+        Vector2 from = ground, feet = target.transform.position;
+        float heightFrom = height;
+        ground = Vector2.Lerp(ground, feet, share);
+        height = Mathf.Lerp(height, target.GetAimPoint().y - feet.y, share);
+        if (heightFrom > Projectile.FliesOverHeight || !LineOfSight.Blocked(from, ground, fromHigh, firedFrom, out _)) return false;
+        if (tags == AttackTags && owner.data != null) SfxPlayer.Play(owner.data.hitSound, transform.position);
+        Destroy(gameObject);
+        return true;
     }
 }
