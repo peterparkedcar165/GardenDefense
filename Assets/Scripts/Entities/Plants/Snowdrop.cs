@@ -513,8 +513,19 @@ public class Snowdrop : Shooter
         bool isAttack = data.striker is null && System.Array.Exists(data.tags, t => t == DamageTag.Attack);
         float percentMultiplier = isAttack ? 4f : 1f;
         float bonus = SnowMarkFlatDamage + insect.maxHealth * SnowMarkPercent * percentMultiplier;
+        SoundMark(insect);
         DamageMark(insect, bonus);
         insect.RemoveEffect<SnowMarkEffect>();
+    }
+
+    // a mark set off sounds at its insect (Tommy, 2026-12-28), killed by it or not; one put on, renewed or run out is silent.
+    // a hit that sets off several at once sounds once (a proposal of the prompt)
+    private int _markSoundFrame = -1;
+    private void SoundMark(Insect insect)
+    {
+        if (SData == null || _markSoundFrame == Time.frameCount) return;
+        _markSoundFrame = Time.frameCount;
+        SfxPlayer.Play(SData.markConsumedSound, insect.transform.position);
     }
 
     // a Snow Mark hit (marking or detonating): against a shield it does MarkShieldMultiplier times its damage to the shield

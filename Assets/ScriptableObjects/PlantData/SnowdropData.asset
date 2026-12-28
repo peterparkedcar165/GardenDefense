@@ -147,6 +147,13 @@ MonoBehaviour:
     fadeOut: 0.3
     volume: 0.5
     earlyShare: 0.4
+  markConsumedSound:
+    clips:
+    - clip: {fileID: 8300000, guid: c23b9453f673441986708fddd5a8fb10, type: 3}
+      volume: 0.5
+      minPitch: 0.95
+      maxPitch: 1.05
+      alwaysPlay: 0
   animationFrameTime: 0.1
   firstThrowPixel: {x: 54, y: 78}
   secondThrowPixel: {x: 37, y: 80}
