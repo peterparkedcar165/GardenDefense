@@ -20,9 +20,8 @@ public enum DamageTag
     Melee,
     Attack,
     // damage by an insect that fights for a plant: its summon, or one under the Poison Shroom's Mind Control. the plant is the
-    // source, and its Minion Damage raises it. a summon's bite is an Attack too, a Mind Controlled insect's is Skill Damage
-    // instead (Tommy, 2026-12-27: "the same damage tags as the insect's attack, but also add Skill Damage and Minion Damage.
-    // remove Attack damage")
+    // source, and its Minion Damage raises it. a Mind Controlled insect's attack is Skill Damage too, and the insect's attack,
+    // not the plant's (Entity.Damage's striker)
     MinionDamage,
     PassiveDamage,
     SkillDamage,
@@ -83,6 +82,8 @@ public struct EntityEventData
     public HealTag[] healTags;
     // the hit or heal was a critical one (Damage and Heal set it; mulch tooltips count crits)
     public bool isCrit;
+    // the insect whose own attack the hit was, when source only has the credit for it (Entity.Damage's striker)
+    public Insect striker;
 }
 
 public abstract class Entity : MonoBehaviour
@@ -196,7 +197,7 @@ public abstract class Entity : MonoBehaviour
         float effectiveness = data.effectivenessOverride ?? data.source.onHitEffectiveness;
 
         // Poison Shroom: his attack landed (a miss never gets here), Neurotoxin and the afterimage. not his Neurotoxin's own
-        // ticks. the hits of an insect under his Mind Control are his too, but no attacks: they never get here
+        // ticks, nor the attacks of an insect under his Mind Control: those are the insect's, OnHit isn't raised for them
         if (data.source is PoisonShroom shroom && !IsAttackTick(data.tags))
             shroom.OnMindHit(insect);
 
@@ -222,11 +223,18 @@ public abstract class Entity : MonoBehaviour
         bool isMindHit = data.source is PoisonShroom && HasTag(data.tags, DamageTag.SingleTarget);
         if (!isMelee && !isSingleTargetProjectile && !isMindHit && !IsAttackTick(data.tags)) return;
 
-        FloralGlowEffect floralGlow = data.source.GetEffect<FloralGlowEffect>();
+        CarriedOnHits(data.source, insect, effectiveness);
+    }
+
+    // the on hit effects any plant's attacks can carry, from what it was given: Floral Glow and Ablaze. an insect under the
+    // Poison Shroom's Mind Control brings his along at his skill's max level (MindControlledEffect)
+    public static void CarriedOnHits(Entity plant, Insect insect, float effectiveness)
+    {
+        FloralGlowEffect floralGlow = plant.GetEffect<FloralGlowEffect>();
         if (floralGlow != null)
             floralGlow.Trigger(insect, effectiveness);
 
-        AblazeEffect ablaze = data.source.GetEffect<AblazeEffect>();
+        AblazeEffect ablaze = plant.GetEffect<AblazeEffect>();
         if (ablaze != null)
             ablaze.Trigger(insect, effectiveness);
     }
@@ -647,7 +655,15 @@ public abstract class Entity : MonoBehaviour
     // its maker sets it just before the hit and puts it back to 1 after
     [System.NonSerialized] public float NextHitShieldMultiplier = 1f;
 
-    public virtual void Damage(float damageDealt, DamageType damageType, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null) // damage with source
+    // striker: the insect whose own attack this is, when source only has the credit for it: one under the Poison Shroom's Mind
+    // Control (Tommy, 2026-12-27: "should be considered the insect's attack, but not the plant. but skill damage and minion
+    // damage should be included in the attacks. so it should miss since it's an attack, and it should apply the insect's on hit
+    // effects"). source gets the kill, its exp, the Stats window and the primers, and raises the hit by its Skill Damage and
+    // Minion Damage (the hit's tags); everything else about the hit is the striker's (its accuracy, element, penetration, roll,
+    // crit, lifesteal), and source's on hit effects don't go off. it can be dead and destroyed by the time its shot lands, so
+    // only its numbers are read
+    // gives back whether the hit landed: false for a miss and for a target it can't touch, so a shot leaves nothing on that one
+    public virtual bool Damage(float damageDealt, DamageType damageType, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null, Insect striker = null) // damage with source
     {
         // taken now, so a hit made inside this one (Brittle's bonus hit) doesn't get it too
         float shieldHitMultiplier = NextHitShieldMultiplier;
@@ -656,19 +672,22 @@ public abstract class Entity : MonoBehaviour
         if (this is Insect burrowedCheck && burrowedCheck.isBurrowed
             && !System.Array.Exists(damageTag, t => t == DamageTag.CanHitBurrowed)
             && !System.Array.Exists(damageTag, t => t == DamageTag.DoT))
-            return;
+            return false;
 
         if (source == null)
         {
             Damage(damageDealt, damageType, elementalType, damageTag);
-            return;
+            return true;
         }
 
-        // a plant that can't target insects can't hurt one either, whatever its kit does
-        if (this is Insect && source is Plant dormantPlant && dormantPlant.cannotTargetInsects)
-            return;
+        // whose hit it is (striker, above)
+        Entity hitter = striker is null ? source : striker;
 
-        if (HasHalvingTaunt(source) && System.Array.Exists(damageTag, t => t == DamageTag.Attack))
+        // a plant that can't target insects can't hurt one either, whatever its kit does
+        if (this is Insect && hitter is Plant dormantPlant && dormantPlant.cannotTargetInsects)
+            return false;
+
+        if (HasHalvingTaunt(hitter) && System.Array.Exists(damageTag, t => t == DamageTag.Attack))
             damageDealt *= 0.5f;
 
         // melee attacks roll their miss check upstream in ReceiveAttack (so the counter
@@ -678,11 +697,11 @@ public abstract class Entity : MonoBehaviour
             && !System.Array.Exists(damageTag, t => t == DamageTag.Melee)
             && !System.Array.Exists(damageTag, t => t == DamageTag.DoT))
         {
-            float missChance = Mathf.Clamp01(evasion - source.accuracy);
+            float missChance = Mathf.Clamp01(evasion - hitter.accuracy);
             if (UnityEngine.Random.value < missChance)
             {
                 StatusIndicator.Spawn(GetIndicatorPosition(), "Miss", new Color(0.55f, 0.6f, 0.75f));
-                return;
+                return false;
             }
         }
 
@@ -759,11 +778,11 @@ public abstract class Entity : MonoBehaviour
         switch (elementalType)
         {
             case ElementalType.Fire:
-            elementalMultiplier = Mathf.Max(0f, 1 - fireResistance) * (1 + source.fireDamage);
+            elementalMultiplier = Mathf.Max(0f, 1 - fireResistance) * (1 + hitter.fireDamage);
             if (this is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff)
                 && !System.Array.Exists(damageTag, t => t == DamageTag.NoPrimer) && fireInternalCooldown <= 0)
                 {
-                    fireInternalCooldown = PrimerCooldownFrom(source, ElementalType.Fire, fireInternalCooldownAdder, fireInternalCooldownMultiplier);
+                    fireInternalCooldown = PrimerCooldownFrom(hitter, ElementalType.Fire, fireInternalCooldownAdder, fireInternalCooldownMultiplier);
                     ApplyEffect(new FirePrimer(this, elementalDebuffDuration, 1, source));
                 }
 
@@ -779,37 +798,37 @@ public abstract class Entity : MonoBehaviour
             break;
 
             case ElementalType.Water:
-            elementalMultiplier = Mathf.Max(0f, 1 - waterResistance) * (1 + source.waterDamage);
+            elementalMultiplier = Mathf.Max(0f, 1 - waterResistance) * (1 + hitter.waterDamage);
             if (this is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff))
                 {
                     if (waterInternalCooldown <= 0)
                     {
-                        waterInternalCooldown = PrimerCooldownFrom(source, ElementalType.Water, waterInternalCooldownAdder, waterInternalCooldownMultiplier);
+                        waterInternalCooldown = PrimerCooldownFrom(hitter, ElementalType.Water, waterInternalCooldownAdder, waterInternalCooldownMultiplier);
                         ApplyEffect(new WaterPrimer(this, elementalDebuffDuration, 1, source));
                     }
                 }
 
                 // Begonia's Blossoming: while the source carries it, Water damage shaves a flat
                 // amount off this insect's own Water primer timer, independent of the gate above
-                BlossomingEffect waterBlossoming = source.GetEffect<BlossomingEffect>();
+                BlossomingEffect waterBlossoming = hitter.GetEffect<BlossomingEffect>();
                 if (waterBlossoming != null)
                     waterInternalCooldown = Mathf.Max(0f, waterInternalCooldown - waterBlossoming.PrimerCooldownReduction);
 
             break;
 
             case ElementalType.Ice:
-            elementalMultiplier = Mathf.Max(0f, 1 - iceResistance) * (1 + source.iceDamage);
+            elementalMultiplier = Mathf.Max(0f, 1 - iceResistance) * (1 + hitter.iceDamage);
             if (this is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff)
                 && !System.Array.Exists(damageTag, t => t == DamageTag.NoPrimer) && iceInternalCooldown <= 0)
                 {
-                    iceInternalCooldown = PrimerCooldownFrom(source, ElementalType.Ice, iceInternalCooldownAdder, iceInternalCooldownMultiplier);
+                    iceInternalCooldown = PrimerCooldownFrom(hitter, ElementalType.Ice, iceInternalCooldownAdder, iceInternalCooldownMultiplier);
                     ApplyEffect(new IcePrimer(this, elementalDebuffDuration, 1, source));
                 }
 
             break;
 
             case ElementalType.Wind:
-            elementalMultiplier = Mathf.Max(0f, 1 - windResistance) * (1 + source.windDamage);
+            elementalMultiplier = Mathf.Max(0f, 1 - windResistance) * (1 + hitter.windDamage);
             if (this is Insect windInsect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff))
                 {
                     ApplyWindTouch(source);
@@ -820,26 +839,26 @@ public abstract class Entity : MonoBehaviour
             break;
 
             case ElementalType.Grass:
-            elementalMultiplier = Mathf.Max(0f, 1 - grassResistance) * (1 + source.grassDamage);
+            elementalMultiplier = Mathf.Max(0f, 1 - grassResistance) * (1 + hitter.grassDamage);
             if (this is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff) && grassInternalCooldown <= 0)
                 {
-                    grassInternalCooldown = PrimerCooldownFrom(source, ElementalType.Grass, grassInternalCooldownAdder, grassInternalCooldownMultiplier);
+                    grassInternalCooldown = PrimerCooldownFrom(hitter, ElementalType.Grass, grassInternalCooldownAdder, grassInternalCooldownMultiplier);
                     ApplyEffect(new GrassPrimer(this, elementalDebuffDuration, 1, source));
                 }
 
                 // Begonia's Blossoming: while the source carries it, Grass damage shaves a flat
                 // amount off this insect's own Grass primer timer, independent of the gate above
-                BlossomingEffect grassBlossoming = source.GetEffect<BlossomingEffect>();
+                BlossomingEffect grassBlossoming = hitter.GetEffect<BlossomingEffect>();
                 if (grassBlossoming != null)
                     grassInternalCooldown = Mathf.Max(0f, grassInternalCooldown - grassBlossoming.PrimerCooldownReduction);
 
             break;
 
             case ElementalType.Poison:
-            elementalMultiplier = Mathf.Max(0f, 1 - poisonResistance) * (1 + source.poisonDamage);
+            elementalMultiplier = Mathf.Max(0f, 1 - poisonResistance) * (1 + hitter.poisonDamage);
             if (this is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.ElementalDebuff) && poisonInternalCooldown <= 0)
                 {
-                    poisonInternalCooldown = PrimerCooldownFrom(source, ElementalType.Poison, poisonInternalCooldownAdder, poisonInternalCooldownMultiplier);
+                    poisonInternalCooldown = PrimerCooldownFrom(hitter, ElementalType.Poison, poisonInternalCooldownAdder, poisonInternalCooldownMultiplier);
                     ApplyEffect(new PoisonPrimer(this, elementalDebuffDuration, 1, source));
                 }
 
@@ -854,13 +873,13 @@ public abstract class Entity : MonoBehaviour
         {
             case DamageType.Physical:
             {
-                float effArmor = Mathf.Max(-99f, armor * (1f - source.armorPenPercent) - source.armorPenFlat);
+                float effArmor = Mathf.Max(-99f, armor * (1f - hitter.armorPenPercent) - hitter.armorPenFlat);
                 modifiedDamage = damageDealt * (1f - effArmor / (ArmorCoefficient + effArmor));
                 break;
             }
             case DamageType.Magic:
             {
-                float effMagicArmor = Mathf.Max(-99f, magicArmor * (1f - source.magicPenPercent) - source.magicPenFlat);
+                float effMagicArmor = Mathf.Max(-99f, magicArmor * (1f - hitter.magicPenPercent) - hitter.magicPenFlat);
                 modifiedDamage = damageDealt * (1f - effMagicArmor / (ArmorCoefficient + effMagicArmor));
                 break;
             }
@@ -871,7 +890,7 @@ public abstract class Entity : MonoBehaviour
 
         if (System.Array.Exists(damageTag, t => t == DamageTag.DoT))
         {
-            dotMultiplier = Mathf.Max(0f, 1 - dotResistance) * (1 + source.dotDamage);
+            dotMultiplier = Mathf.Max(0f, 1 - dotResistance) * (1 + hitter.dotDamage);
         } else
         {
             dotMultiplier = 1;
@@ -936,8 +955,8 @@ public abstract class Entity : MonoBehaviour
         // min always wins, when min surpasses max every roll lands on min. redirected damage was rolled already
         if (!System.Array.Exists(damageTag, t => t == DamageTag.DoT) && !System.Array.Exists(damageTag, t => t == DamageTag.Redirected))
         {
-            float minRoll = source.minimumDamage;
-            float maxRoll = Mathf.Max(source.maximumDamage, minRoll);
+            float minRoll = hitter.minimumDamage;
+            float maxRoll = Mathf.Max(hitter.maximumDamage, minRoll);
             finalDamage *= Random.Range(minRoll, maxRoll);
         }
 
@@ -951,10 +970,10 @@ public abstract class Entity : MonoBehaviour
             // on this same check without also buffing every normal attack crit roll; wire it up
             // once something specifically needs it
             bool isDoTHit = System.Array.Exists(damageTag, t => t == DamageTag.DoT);
-            float extraCritChance = isDoTHit ? source.criticalDotChance : 0f;
-            if (forceCrit || Random.value < source.criticalChance + bonusCritChanceReceived + extraCritChance)
+            float extraCritChance = isDoTHit ? hitter.criticalDotChance : 0f;
+            if (forceCrit || Random.value < hitter.criticalChance + bonusCritChanceReceived + extraCritChance)
             {
-                finalDamage *= source.criticalDamage * (1f + bonusCritDamageReceived);
+                finalDamage *= hitter.criticalDamage * (1f + bonusCritDamageReceived);
                 isCrit = true;
                 OnCriticalHit?.Invoke(source, this);
                 // Botanical Alchemy: every crit a Fractured insect takes pays the plant that applied the Fracture
@@ -970,11 +989,11 @@ public abstract class Entity : MonoBehaviour
         if (this is Plant guarded && source is Insect && damageType == DamageType.Physical
             && !System.Array.Exists(damageTag, t => t == DamageTag.Redirected)
             && Saguaro.TryTakeFor(guarded, finalDamage, source))
-            return;
+            return true;
 
-        bool bypassShield = System.Array.Exists(damageTag, t => t == DamageTag.BypassShield) || source.bypassShields;
+        bool bypassShield = System.Array.Exists(damageTag, t => t == DamageTag.BypassShield) || hitter.bypassShields;
         float healthBefore = health;
-        float passed = (!bypassShield && HasShield()) ? DrainShields(finalDamage, source.shieldBonusDamage, source, damageType, shieldHitMultiplier) : finalDamage;
+        float passed = (!bypassShield && HasShield()) ? DrainShields(finalDamage, hitter.shieldBonusDamage, source, damageType, shieldHitMultiplier) : finalDamage;
         health -= passed;
         health = Mathf.Max(0f, health);
         // the Stats window (PlantStats): only the health actually removed counts, overkill counts nothing
@@ -995,9 +1014,10 @@ public abstract class Entity : MonoBehaviour
         // lifesteal only drinks from attacks, never from damage over time, skills or splash procs
         // without the attack tag (Tommy, 2026-11-21), but a tick that counts as an attack is one (the Poison
         // Shroom's Neurotoxin at max Attack level, Tommy 2026-12-25: it fires on hit effects, Lifesap among them)
-        if (source.lifesteal > 0f && System.Array.Exists(damageTag, t => t == DamageTag.Attack)
-            && (!System.Array.Exists(damageTag, t => t == DamageTag.DoT) || IsAttackTick(damageTag)))
-            source.Heal(finalDamage * source.lifesteal, null, LifestealHealTags);
+        if (hitter.lifesteal > 0f && System.Array.Exists(damageTag, t => t == DamageTag.Attack)
+            && (!System.Array.Exists(damageTag, t => t == DamageTag.DoT) || IsAttackTick(damageTag))
+            && (striker is null || IsLiving(striker)))
+            hitter.Heal(finalDamage * hitter.lifesteal, null, LifestealHealTags);
 
         // damage indicator
 
@@ -1013,8 +1033,9 @@ public abstract class Entity : MonoBehaviour
         // amount carries the raw PRE-mitigation damage (damageDealt as it stood right before
         // armor/resistance reduced it to finalDamage) - see the non-sourced overload above for
         // the full rationale
-        var evtData = new EntityEventData { target = this, source = source, position = transform.position, damage = finalDamage, amount = damageDealt, damageType = damageType, elementalType = elementalType, tags = damageTag, isCrit = isCrit };
-        if (System.Array.Exists(damageTag, t => t == DamageTag.Attack))
+        var evtData = new EntityEventData { target = this, source = source, position = transform.position, damage = finalDamage, amount = damageDealt, damageType = damageType, elementalType = elementalType, tags = damageTag, isCrit = isCrit, striker = striker };
+        // not for an insect's attack in its plant's name: it isn't the plant's attack
+        if (striker is null && System.Array.Exists(damageTag, t => t == DamageTag.Attack))
             OnHit?.Invoke(evtData);
         OnEntityHit?.Invoke(evtData);
         if (health <= 0 && !_deathStarted)
@@ -1023,6 +1044,7 @@ public abstract class Entity : MonoBehaviour
             OnEntityKilled?.Invoke(evtData);
             Kill(source);
         }
+        return true;
     }
 
     // a heal this entity gave went past its target's max health by overflow (see Heal)

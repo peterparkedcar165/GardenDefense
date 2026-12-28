@@ -27,8 +27,9 @@ public class StatusEffect
 
     // the insect that put it on, when that one was turned and fights for a plant (the Poison Shroom's Mind Control): its attack
     // inflicts what it always did (Tommy, 2026-12-27: "keep all onhits that the insect would have done, like the scorpion
-    // venom"), with the plant as the source. what it ticks for is tagged as that insect's hits are (Skill Damage and Minion
-    // Damage), two of them stack like two enemies would (SameGiver), and the plant's own Echo Seed leaves it alone
+    // venom"), with the plant as the source. its ticks are that insect's damage (Entity.Damage's striker), with the plant's
+    // Skill Damage and Minion Damage as its hits have, two of them stack like two enemies would (SameGiver), and the plant's
+    // own Echo Seed leaves it alone
     public Insect minion;
 
     // one shared empty array (nothing writes into an effect's tags); subclasses assign their own

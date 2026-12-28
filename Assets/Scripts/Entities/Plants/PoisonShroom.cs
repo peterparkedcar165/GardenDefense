@@ -689,7 +689,7 @@ public class PoisonShroom : Shooter
                $"Increase the controlled insect's <color=red><b>Max Health</b></color> by <color=green><b>{hppl * 100f:F0}%</b></color> per level. [<color=green><b>+{hppl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
                $"Reduce <color=green><b>Base Skill Cooldown</b></color> by <color=green><b>{cdrpl:0.#}s</b></color> per level. [<color=green><b>-{cdrpl * effectivePath3Level:0.#}s</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, "The controlled insect's attacks inflict <color=purple><b>Neurotoxin</b></color>.\n\nElite insects can be mind controlled.")}\n\n" +
+               $"{Level5Section(path3Level, $"The controlled insect's attacks also apply the {GetName()}'s <color=#FF80C0><b>On-Hit</b></color> effects.\n\nElite insects can be mind controlled.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }

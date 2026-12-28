@@ -46,8 +46,8 @@ public class MosquitoBiteEffect : StatusEffect
     }
 
     private void DealTick(float share) =>
-        target.Damage(damagePerSecond * ticks.baseInterval * share, DamageType.True, ElementalType.Grass, source, source.DotCanCrit,
-            minion is null ? TickTags : MinionTickTags);
+        target.Damage(damagePerSecond * ticks.baseInterval * share, DamageType.True, ElementalType.Grass, source, minion is null && source.DotCanCrit,
+            minion is null ? TickTags : MinionTickTags, striker: minion);
 
     public override void OnExpire()
     {

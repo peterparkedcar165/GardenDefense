@@ -150,8 +150,8 @@ public class ScorchEffect : DoTEffect
     {
         float tick = (damagePerSecond + target.maxHealth * healthPercentPerSecond) * ticks.baseInterval * share;
         if (source != null)
-            target.Damage(tick, DamageType.Magic, ElementalType.Fire, source, source.DotCanCrit || source.ElementalReactionCanCrit,
-                minion is null ? tickTags : minionTickTags);
+            target.Damage(tick, DamageType.Magic, ElementalType.Fire, source, minion is null && (source.DotCanCrit || source.ElementalReactionCanCrit),
+                minion is null ? tickTags : minionTickTags, striker: minion);
         else
             target.Damage(tick, DamageType.Magic, ElementalType.Fire, tickTags);
 

@@ -5,10 +5,10 @@ using UnityEngine;
 // Insect.ApplyHypnosis: the kill's rewards are paid as it turns, and it is out of the wave from then on), with what differs:
 // it keeps its health, its Neurotoxin and its other effects, it waits at the path's start instead of leaving
 // (Insect.holdsAtPathStart), it has the skill's Attack Damage and Max Health on top (its health grows by what its Max
-// Health gains, Entity.Update), and at the skill's max level its hits put his Neurotoxin on what they hit (OnHit). its damage
-// counts as his, as Skill Damage and Minion Damage and not as an attack (Tommy, 2026-12-27: DamageTag.MinionDamage,
-// Insect.Turned), so it sets off none of his own on hit effects, but its attack inflicts what it always did, in his name
-// (StatusEffect.minion). it is tinted a little purple (Tint)
+// Health gains, Entity.Update). its attack stays its own (Tommy, 2026-12-27: "should be considered the insect's attack, but not
+// the plant. but skill damage and minion damage should be included in the attacks"): it can miss and inflicts what it always
+// did (StatusEffect.minion), and his on hit effects come with it only at the skill's max level (OnHit); he gets the credit and
+// raises it by his Skill Damage and Minion Damage (Entity.Damage's striker). it is tinted a little purple (Tint)
 public class MindControlledEffect : HypnotizedEffect
 {
     // Tommy, 2026-12-26: "mindcontrolled insects should have their tint a lil bit purple". the violet it had until then was the
@@ -73,17 +73,19 @@ public class MindControlledEffect : HypnotizedEffect
             StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), IndicatorLabel, IndicatorColor);
     }
 
-    // one of its hits landed: at the skill's max level, his Neurotoxin, as if he had hit it himself (so its Contagion comes
-    // with it)
+    // one of its attacks landed: at the skill's max level it ALSO applies his own on hit effects (Tommy, 2026-12-27: "instead of
+    // the insect applying neurotoxin, make it so that the insect ALSO applies the poison shroom's on-hit effects"), as if he had
+    // hit it himself: Neurotoxin (its Contagion comes with it) and what his attacks were given, Floral Glow and Ablaze
     private void OnHit(Insect victim)
     {
         if (victim == null || !victim.IsAlive || victim.team == Team.Friendly) return;
         if (shroom == null || !shroom.IsAlive || !shroom.IsPath3Maxed) return;
         victim.ApplyEffect(new NeurotoxinEffect(victim, shroom.NeurotoxinDuration, shroom));
+        Entity.CarriedOnHits(shroom, victim, shroom.onHitEffectiveness);
     }
 
-    // an insect hit another: does nothing unless the one that hit is under Mind Control. from its bite (Insect.ReceiveAttack)
-    // and from the shots of the two that shoot (the Wood Ant's and the Bombardier Beetle's)
+    // an insect's attack landed on another: does nothing unless the one that hit is under Mind Control. from its bite
+    // (Insect.ReceiveAttack) and from the shots of the two that shoot (the Wood Ant's and the Bombardier Beetle's)
     public static void Hit(Entity attacker, Entity victim)
     {
         if (attacker is Insect insect && insect != null && insect.team == Team.Friendly && victim is Insect hit)

@@ -10,9 +10,9 @@ using UnityEngine;
 public class WoodAntProjectile : MonoBehaviour, IInterceptable
 {
     private static readonly DamageTag[] Tags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget };
-    // a turned ant's spray at another insect: skill damage and a minion's, no attack (Tommy, 2026-12-27), credited to the
-    // plant that turned it (Tommy, 2026-12-25)
-    private static readonly DamageTag[] MinionTags = { DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.SkillDamage, DamageTag.MinionDamage };
+    // a turned ant's spray at another insect: its own attack, and the skill's and a minion's damage (Tommy, 2026-12-27),
+    // credited to the plant that turned it (Tommy, 2026-12-25; Entity.Damage's striker)
+    private static readonly DamageTag[] MinionTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.SkillDamage, DamageTag.MinionDamage };
     // how high the blob ends, at the plant's middle
     private const float TargetHeight = 0.25f;
 
@@ -123,7 +123,8 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         Insect turned = friendly ? source as Insect : null;
         // the ant may have died while its spray flew: still the plant's it fought for
         Entity credit = turned is not null ? turned.DamageCredit : source;
-        target.Damage(damage, damageType, elementalType, credit, false, friendly ? MinionTags : Tags);
+        // a miss leaves no Corrosion on it (until 2026-12-27 it did)
+        if (!target.Damage(damage, damageType, elementalType, credit, false, friendly ? MinionTags : Tags, striker: turned)) return;
         if (Entity.IsLiving(target) && corrosionDuration > 0f)
             target.ApplyEffect(new CorrosionEffect(target, corrosionDuration, 1, credit, corrosionInitialShare, corrosionPerSecond, false)
                 { minion = turned });
@@ -183,8 +184,8 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
 
     private void HitBack(Insect insect)
     {
-        returned.Hit(insect, damage, damageType, elementalType, false);
-        if (insect != null && insect.IsAlive && corrosionDuration > 0f && returned.by != null)
+        bool landed = returned.Hit(insect, damage, damageType, elementalType, false);
+        if (landed && insect != null && insect.IsAlive && corrosionDuration > 0f && returned.by != null)
             insect.ApplyEffect(new CorrosionEffect(insect, corrosionDuration, 1, returned.by, corrosionInitialShare, corrosionPerSecond, false));
         returned.ChainFrom(insect);
     }

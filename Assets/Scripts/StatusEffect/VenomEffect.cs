@@ -43,8 +43,8 @@ public class VenomEffect : StatusEffect
     }
 
     private void DealTick(float share) =>
-        target.Damage(damagePerSecond * ticks.baseInterval * share, DamageType.Magic, ElementalType.Poison, source, source.DotCanCrit,
-            minion is null ? TickTags : MinionTickTags);
+        target.Damage(damagePerSecond * ticks.baseInterval * share, DamageType.Magic, ElementalType.Poison, source, minion is null && source.DotCanCrit,
+            minion is null ? TickTags : MinionTickTags, striker: minion);
 
     public override string GetName() => "<color=purple>Venom</color>";
     public override string GetDescription() => $"Inflicts <color=green><b>{damagePerSecond:F0}</b></color> <color=purple>Poison</color> <color=#FFB6C1>Magic</color> damage per second.";

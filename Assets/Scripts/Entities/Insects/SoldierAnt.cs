@@ -38,7 +38,7 @@ public class SoldierAnt : Ant
         $"Takes <b>{(data != null ? data.flatPhysicalDamageReduction : 0f):F0}</b> reduced damage from <color=#A0522D><b>Physical Attacks</b></color>, " +
         $"and deals <b>{eatMultiplier:F1}x</b> damage to path blockers.";
 
-    public override void Damage(float damageDealt, DamageType damageType, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null) // sourced
+    public override bool Damage(float damageDealt, DamageType damageType, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null, Insect striker = null) // sourced
     {
         float reducedDamage;
         // passive of the soldier ant, reduces physical damage taken by a flat amount
@@ -51,7 +51,7 @@ public class SoldierAnt : Ant
             reducedDamage = damageDealt;
         }
 
-        base.Damage(reducedDamage, damageType, elementalType, source, canCrit, damageTag, forceCrit, onHitEffectivenessOverride); // calls up to parent for damage reduction
+        return base.Damage(reducedDamage, damageType, elementalType, source, canCrit, damageTag, forceCrit, onHitEffectivenessOverride, striker); // calls up to parent for damage reduction
     }
 
     public override void Damage(float damageDealt, DamageType damageType, ElementalType elementalType, DamageTag[] damageTag) // non-sourced

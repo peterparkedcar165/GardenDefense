@@ -53,10 +53,10 @@ public abstract class Insect : Entity, IAttackable
         carriedBy != null && carriedBy.ShieldsCarriedPassenger &&
         !System.Array.Exists(damageTag, t => t == DamageTag.DoT);
 
-    public override void Damage(float damageDealt, DamageType damageType, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null)
+    public override bool Damage(float damageDealt, DamageType damageType, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null, Insect striker = null)
     {
-        if (IsShieldedFromDamage(damageTag)) return;
-        base.Damage(damageDealt, damageType, elementalType, source, canCrit, damageTag, forceCrit, onHitEffectivenessOverride);
+        if (IsShieldedFromDamage(damageTag)) return false;
+        return base.Damage(damageDealt, damageType, elementalType, source, canCrit, damageTag, forceCrit, onHitEffectivenessOverride, striker);
     }
 
     public override void Damage(float damageDealt, DamageType damageType, ElementalType elementalType, DamageTag[] damageTag)
@@ -392,8 +392,8 @@ public abstract class Insect : Entity, IAttackable
     private static readonly DamageTag[] MeleeHitTags = { DamageTag.Melee, DamageTag.Attack };
     // a plant's summon's
     private static readonly DamageTag[] MinionMeleeHitTags = { DamageTag.Melee, DamageTag.Attack, DamageTag.MinionDamage };
-    // a turned insect's: skill damage, not an attack (Tommy, 2026-12-27)
-    private static readonly DamageTag[] TurnedMeleeHitTags = { DamageTag.Melee, DamageTag.SkillDamage, DamageTag.MinionDamage };
+    // a turned insect's: its own attack, and the skill's and a minion's damage (Tommy, 2026-12-27; Entity.Damage's striker)
+    private static readonly DamageTag[] TurnedMeleeHitTags = { DamageTag.Melee, DamageTag.Attack, DamageTag.SkillDamage, DamageTag.MinionDamage };
 
     private float attackTimer;
 
@@ -429,7 +429,8 @@ public abstract class Insect : Entity, IAttackable
     public bool Turned => team == Team.Friendly && !(this is Minion);
     // who its hits, and what they inflict, come from: the plant it fights for, itself without one
     public Entity DamageCredit => attackSourceOverride != null ? attackSourceOverride : this;
-    // what an effect of its attack notes when it was turned (StatusEffect.minion), nothing on an enemy's
+    // itself when it was turned, nothing on an enemy: whose attack it is (Entity.Damage's striker) and what the effects of its
+    // attack note (StatusEffect.minion)
     public Insect AsMinion => Turned ? this : null;
 
     private GameManager gameManager;
@@ -2001,8 +2002,7 @@ public abstract class Insect : Entity, IAttackable
     // IAttackable
     public bool ReceiveAttack(float damage, Insect attacker)
     {
-        // only attacks can miss, and a turned insect's hit is none (TurnedMeleeHitTags): neither its bite nor its shot does
-        float missChance = attacker.Turned ? 0f : Mathf.Clamp01(evasion - attacker.accuracy);
+        float missChance = Mathf.Clamp01(evasion - attacker.accuracy);
         if (UnityEngine.Random.value < missChance)
         {
             StatusIndicator.Spawn(GetIndicatorPosition(), "Miss", new Color(0.55f, 0.6f, 0.75f));
@@ -2010,10 +2010,10 @@ public abstract class Insect : Entity, IAttackable
         }
         Entity src = attacker.DamageCredit;
         DamageTag[] tags = attacker.Turned ? TurnedMeleeHitTags : attacker.team == Team.Friendly ? MinionMeleeHitTags : MeleeHitTags;
-        Damage(damage, attacker.attackDamageType, attacker.attackElementalType, src, false, tags);
-        // Damage's lifesteal is for 'src', and only off an attack: an insect that fights for a plant still heals itself off its
-        // own (a turned mosquito)
-        if ((src != attacker || attacker.Turned) && attacker.lifesteal > 0f && attacker.IsAlive)
+        Damage(damage, attacker.attackDamageType, attacker.attackElementalType, src, false, tags, striker: attacker.AsMinion);
+        // Damage's lifesteal is for 'src': a plant's summon still heals itself off its own bite. a turned insect's is its own
+        // already (striker)
+        if (src != attacker && !attacker.Turned && attacker.lifesteal > 0f && attacker.IsAlive)
             attacker.Heal(damage * attacker.lifesteal);
         if (attacker.attackSlowPercent > 0f && IsAlive)
             ApplyEffect(new AttackSpeedSlowEffect(this, attacker.attackSlowDuration, 1, src, attacker.attackSlowPercent));

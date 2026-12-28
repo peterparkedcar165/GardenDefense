@@ -337,7 +337,8 @@ public class Snowdrop : Shooter
         // the % Max Health portion of the bonus - the flat portion is unaffected. 4x rather than
         // 2x because snowMarkDamagePercentBase was halved while keeping the Attack-detonation's
         // own absolute damage unchanged, so the multiplier doubled to compensate
-        bool isAttack = System.Array.Exists(data.tags, t => t == DamageTag.Attack);
+        // the attack of an insect under a bound Poison Shroom's Mind Control isn't his attack: it counts as his Skill hit
+        bool isAttack = data.striker is null && System.Array.Exists(data.tags, t => t == DamageTag.Attack);
         float percentMultiplier = isAttack ? 4f : 1f;
         float bonus = SnowMarkFlatDamage + insect.maxHealth * SnowMarkPercent * percentMultiplier;
         DamageMark(insect, bonus);
