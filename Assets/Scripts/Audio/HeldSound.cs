@@ -12,8 +12,8 @@ public class HeldSound : MonoBehaviour
     private bool held;
     private float volume, fadeLength, fadeLeft = -1f;
 
-    // pitchScale: the clip's pitch times this
-    public static HeldSound Play(SoundEffect sfx, Transform owner, float pitchScale = 1f)
+    // speed: how fast it plays, at the same pitch (SoundStretch)
+    public static HeldSound Play(SoundEffect sfx, Transform owner, float speed = 1f)
     {
         if (sfx == null || sfx.clips == null) return null;
         SoundClip pick = null;
@@ -27,9 +27,10 @@ public class HeldSound : MonoBehaviour
         sound.volume = pick.volume;
         AudioSource made = sound.source = sound.gameObject.AddComponent<AudioSource>();
         made.playOnAwake = false;
-        made.clip = pick.clip;
+        AudioClip atSpeed = SoundStretch.At(pick.clip, speed);
+        made.clip = atSpeed != null ? atSpeed : pick.clip;
         made.volume = pick.volume;
-        made.pitch = Random.Range(pick.minPitch, pick.maxPitch) * pitchScale;
+        made.pitch = Random.Range(pick.minPitch, pick.maxPitch);
         made.spatialBlend = 0f;
         if (GameManager.instance != null && GameManager.instance.audioSource != null)
             made.outputAudioMixerGroup = GameManager.instance.audioSource.outputAudioMixerGroup;

@@ -575,7 +575,7 @@ public class Snowdrop : Shooter
         float windUp = (MoveFrames[(int)Move.ChargeStart] + MoveFrames[(int)Move.BeamStart]) * FrameTime;
         ApplyEffect(new ChannelingEffect(this, windUp + 0.2f, 1, this));
         StartMove(Move.ChargeStart);
-        // sped up with the game as the wind up is, like the waterlily's charge
+        // as fast as the game, as the wind up is, but always at its own pitch (Tommy, 2026-12-28)
         if (data != null) _chargeSound = HeldSound.Play(data.skillSound, transform, Mathf.Clamp(Time.timeScale, 0.5f, 4f));
     }
 
