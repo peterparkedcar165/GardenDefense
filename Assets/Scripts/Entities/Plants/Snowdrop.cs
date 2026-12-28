@@ -157,20 +157,32 @@ public class Snowdrop : Shooter
     }
 
     // the beam's loop (Tommy, 2026-12-28), from when it can be seen to when it goes: not as he winds up, nor with no target. a new
-    // target goes on with the same loop. it holds for the pause menu and goes with him (SegmentedLoop)
-    private SegmentedLoop _beamSound;
+    // target goes on with the same loop. one loop however many beams there are (Tommy, 2026-12-28: "when a snowdrop casts two
+    // lazers, only one sound should loop"), his two and those of every other Snowdrop too (Claude's reading), as the Poison
+    // effect's bubbles do it: it fades out after the last. it holds for the pause menu (SegmentedLoop)
+    private static SegmentedLoop _beamSound;
+    private static int _beamsHeard;
     private bool _beamSounds;
 
-    private void SoundBeam()
+    private void SoundBeam() => SoundBeam(_beamWasActive && iceBeam != null && iceBeam.Shows);
+
+    private void SoundBeam(bool sounds)
     {
-        bool sounds = _beamWasActive && iceBeam != null && iceBeam.Shows;
         if (sounds == _beamSounds) return;
         _beamSounds = sounds;
-        if (!sounds) { if (_beamSound != null) _beamSound.Stop(); return; }
-        if (SData == null) return;
-        if (_beamSound == null) _beamSound = SegmentedLoop.On(transform);
-        _beamSound.Play(SData.iceBeamSound);
+        _beamsHeard += sounds ? 1 : -1;
+        if (!sounds)
+        {
+            if (_beamsHeard == 0 && _beamSound != null) _beamSound.Stop();
+            return;
+        }
+        if (_beamsHeard > 1 && _beamSound != null) return;
+        if (_beamSound == null) _beamSound = SegmentedLoop.On(new GameObject("Ice Beam Loop").transform);
+        if (SData != null) _beamSound.Play(SData.iceBeamSound);
     }
+
+    // gone, or switched off: his beam is no longer one of those heard
+    private void OnDisable() => SoundBeam(false);
 
     // one beam this frame: on while it has a target, from the ball in his hands
     private void DriveBeam(IceBeam beam, GameObject target, ref bool wasActive, ref GameObject lastTarget, ref Insect targetInsect)
