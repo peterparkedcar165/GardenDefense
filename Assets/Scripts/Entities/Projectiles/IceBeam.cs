@@ -87,7 +87,10 @@ public class IceBeam : MonoBehaviour
             float along = Vector3.Dot(toInsect, direction);
             if (along < 0f || along > range) continue;
             float perp = (toInsect - direction * along).magnitude;
-            if (perp > beamWidth * 0.5f) continue;
+            // one that pierces hits every body it touches, as a projectile would: it is aimed at its target's middle, so the
+            // middles of the ones behind are hardly ever right on its line (Tommy, 2026-12-28: "not properly hitting insects behind
+            // its main target"). one that doesn't still only stops at an insect whose middle is in its way
+            if (perp > beamWidth * 0.5f + (piercesAll ? insect.VisualHitboxRadius : 0f)) continue;
             if (piercesAll) _currentHits.Add(insect);
             else if (along < firstAlong)
             {
