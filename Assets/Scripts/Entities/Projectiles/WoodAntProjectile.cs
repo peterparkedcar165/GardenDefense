@@ -10,8 +10,9 @@ using UnityEngine;
 public class WoodAntProjectile : MonoBehaviour, IInterceptable
 {
     private static readonly DamageTag[] Tags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget };
-    // a turned ant's spray at another insect: a minion's attack, credited to the plant that turned it (Tommy, 2026-12-25)
-    private static readonly DamageTag[] MinionTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.MinionAttack };
+    // a turned ant's spray at another insect: skill damage and a minion's, no attack (Tommy, 2026-12-27), credited to the
+    // plant that turned it (Tommy, 2026-12-25)
+    private static readonly DamageTag[] MinionTags = { DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.SkillDamage, DamageTag.MinionDamage };
     // how high the blob ends, at the plant's middle
     private const float TargetHeight = 0.25f;
 
@@ -119,10 +120,13 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     private void Hit()
     {
         if (!Entity.IsLiving(target)) return;
-        Entity credit = friendly && source is Insect ant && ant.attackSourceOverride != null ? ant.attackSourceOverride : source;
+        Insect turned = friendly ? source as Insect : null;
+        // the ant may have died while its spray flew: still the plant's it fought for
+        Entity credit = turned is not null ? turned.DamageCredit : source;
         target.Damage(damage, damageType, elementalType, credit, false, friendly ? MinionTags : Tags);
         if (Entity.IsLiving(target) && corrosionDuration > 0f)
-            target.ApplyEffect(new CorrosionEffect(target, corrosionDuration, 1, credit, corrosionInitialShare, corrosionPerSecond, false));
+            target.ApplyEffect(new CorrosionEffect(target, corrosionDuration, 1, credit, corrosionInitialShare, corrosionPerSecond, false)
+                { minion = turned });
         if (friendly) MindControlledEffect.Hit(source, target);
     }
 

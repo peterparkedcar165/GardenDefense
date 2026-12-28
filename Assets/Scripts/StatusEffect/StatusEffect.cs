@@ -25,10 +25,20 @@ public class StatusEffect
     public int level;
     public Entity target, source;
 
+    // the insect that put it on, when that one was turned and fights for a plant (the Poison Shroom's Mind Control): its attack
+    // inflicts what it always did (Tommy, 2026-12-27: "keep all onhits that the insect would have done, like the scorpion
+    // venom"), with the plant as the source. what it ticks for is tagged as that insect's hits are (Skill Damage and Minion
+    // Damage), two of them stack like two enemies would (SameGiver), and the plant's own Echo Seed leaves it alone
+    public Insect minion;
+
     // one shared empty array (nothing writes into an effect's tags); subclasses assign their own
     // static readonly arrays
     public EffectTag[] tags = System.Array.Empty<EffectTag>();
     public bool sourceStackable = false;
+
+    // of two effects of one kind that are sourceStackable: true when they are from the same one, so the new one replaces the
+    // old. two scorpions under one Poison Shroom's Mind Control are two, though he is the source of both Venoms
+    public bool SameGiver(StatusEffect other) => source == other.source && ReferenceEquals(minion, other.minion);
 
     // a duration handed over exactly as it is (Plague Bearer's spread): Entity.ApplyEffect leaves it
     // alone instead of scaling it by the source's and target's duration stats again

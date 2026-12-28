@@ -268,7 +268,7 @@ public class JumpingSpider : Insect
             {
                 bool hit = _leapTarget.ReceiveAttack(attackDamage, this);
                 if (hit && _leapTarget.IsAlive && _leapTarget is Entity landedOn)
-                    landedOn.ApplyEffect(new WebbedEffect(landedOn, WebDuration, 1, this));
+                    landedOn.ApplyEffect(new WebbedEffect(landedOn, WebDuration, 1, DamageCredit) { minion = AsMinion });
                 _isPerchedOnHighground = _pendingLeapIsHighground;
                 _leapState = LeapState.Attacking;
                 return;

@@ -19,7 +19,11 @@ public enum DamageTag
     DoT,
     Melee,
     Attack,
-    MinionAttack,
+    // damage by an insect that fights for a plant: its summon, or one under the Poison Shroom's Mind Control. the plant is the
+    // source, and its Minion Damage raises it. a summon's bite is an Attack too, a Mind Controlled insect's is Skill Damage
+    // instead (Tommy, 2026-12-27: "the same damage tags as the insect's attack, but also add Skill Damage and Minion Damage.
+    // remove Attack damage")
+    MinionDamage,
     PassiveDamage,
     SkillDamage,
     ElementalDebuff,
@@ -192,8 +196,8 @@ public abstract class Entity : MonoBehaviour
         float effectiveness = data.effectivenessOverride ?? data.source.onHitEffectiveness;
 
         // Poison Shroom: his attack landed (a miss never gets here), Neurotoxin and the afterimage. not his Neurotoxin's own
-        // ticks, and not the hits of an insect under his Mind Control, which are his too but a minion's
-        if (data.source is PoisonShroom shroom && !IsAttackTick(data.tags) && !HasTag(data.tags, DamageTag.MinionAttack))
+        // ticks. the hits of an insect under his Mind Control are his too, but no attacks: they never get here
+        if (data.source is PoisonShroom shroom && !IsAttackTick(data.tags))
             shroom.OnMindHit(insect);
 
         // Bird of Paradise: Talon Focus stack gain plus its per-stack on-hit bonus damage (and,
@@ -292,7 +296,7 @@ public abstract class Entity : MonoBehaviour
     public float dotDuration, regenerationDuration, shieldDuration, sunGenerationCooldown;
     public float burnDurationBonus;   // multiplies the duration of Burns this entity causes (e.g. Stargazer)
     public float baseMinionDamage;    // the plant's inherent minion damage bonus
-    public float minionDamage;        // multiplier on the damage this plant's minions deal
+    public float minionDamage;        // multiplier on the damage this plant's minions deal (DamageTag.MinionDamage)
     public float shieldBonusDamage, shieldToughness;
     public float startingShield;
     public bool debuffsFrozen;
@@ -687,7 +691,7 @@ public abstract class Entity : MonoBehaviour
         // Discoveries: an element is found the first time its hit lands on an insect (Tommy, 2026-11-30)
         if (this is Insect) EncyclopediaFinds.ElementHit(elementalType);
 
-        float modifiedDamage, elementalMultiplier, finalDamage, dotMultiplier, passiveDamageMult, skillDamageMult, coordinatedDamageMult, counterDamageMult, onHitMult;
+        float modifiedDamage, elementalMultiplier, finalDamage, dotMultiplier, passiveDamageMult, skillDamageMult, minionDamageMult, coordinatedDamageMult, counterDamageMult, onHitMult;
         bool isCrit = false;
 
         // elemental effect procs/elementalEffectChance disabled - Primers proc deterministically
@@ -889,6 +893,14 @@ public abstract class Entity : MonoBehaviour
             skillDamageMult = 1;
         }
 
+        if (System.Array.Exists(damageTag, t => t == DamageTag.MinionDamage))
+        {
+            minionDamageMult = 1 + source.minionDamage;
+        } else
+        {
+            minionDamageMult = 1;
+        }
+
         if (System.Array.Exists(damageTag, t => t == DamageTag.Coordinated))
         {
             coordinatedDamageMult = 1 + source.coordinatedDamage;
@@ -917,7 +929,7 @@ public abstract class Entity : MonoBehaviour
             onHitMult = 1;
         }
 
-        finalDamage = modifiedDamage * elementalMultiplier * dotMultiplier * passiveDamageMult * skillDamageMult * coordinatedDamageMult * counterDamageMult * onHitMult
+        finalDamage = modifiedDamage * elementalMultiplier * dotMultiplier * passiveDamageMult * skillDamageMult * minionDamageMult * coordinatedDamageMult * counterDamageMult * onHitMult
             * Mathf.Max(0f, 1f + damageTakenBonus);
 
         // damage variance roll, dot ticks stay flat so aggregated numbers remain stable
@@ -972,10 +984,9 @@ public abstract class Entity : MonoBehaviour
         RefreshCombatState();
         source.RefreshCombatState();
         TriggerHitFlash(System.Array.Exists(damageTag, t => t == DamageTag.DoT));
-        // the plant's own hits only: an insect fighting for it (the Poison Shroom's Mind Control) bites in its name, not with
-        // its attack's sound
+        // the plant's own hits only: its summon bites in its name, not with its attack's sound
         if (source is Plant impactPlant && impactPlant.data != null && System.Array.Exists(damageTag, t => t == DamageTag.Attack)
-            && !System.Array.Exists(damageTag, t => t == DamageTag.SilentHit || t == DamageTag.MinionAttack))
+            && !System.Array.Exists(damageTag, t => t == DamageTag.SilentHit || t == DamageTag.MinionDamage))
             SfxPlayer.Play(impactPlant.data.hitSound, transform.position);
         if (this is Insect soundInsect && soundInsect.data != null && !System.Array.Exists(damageTag, t => t == DamageTag.DoT))
             SfxPlayer.Play(soundInsect.data.hitSound, transform.position);
@@ -1908,7 +1919,7 @@ public abstract class Entity : MonoBehaviour
                 {
                     // sourceStackable shields from a different source coexist instead of merging;
                     // same-source (or non-stackable) shields still keep only the stronger one
-                    if (effect.sourceStackable && existing.source != effect.source)
+                    if (effect.sourceStackable && !effect.SameGiver(existing))
                         continue;
                     if (newShield.amount <= existing.amount) return;
                     existing.OnExpire();
@@ -1951,7 +1962,7 @@ public abstract class Entity : MonoBehaviour
             {
                 if (activeEffects[i].GetType() == effect.GetType())
                 {
-                    if (effect.sourceStackable && activeEffects[i].source != effect.source)
+                    if (effect.sourceStackable && !effect.SameGiver(activeEffects[i]))
                         continue;
                     effect.OnReapply(activeEffects[i]);
                     activeEffects[i].OnExpire();

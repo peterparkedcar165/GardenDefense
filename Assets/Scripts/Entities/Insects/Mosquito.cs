@@ -31,7 +31,7 @@ public class Mosquito : FlyingInsect
         Entity victim = current as Entity;
         if (!hit || victim == null || !current.IsAlive) return;
 
-        victim.ApplyEffect(new MosquitoBiteEffect(victim, biteDuration, 1, this, biteDPS, biteHealingReductionPercent));
+        victim.ApplyEffect(new MosquitoBiteEffect(victim, biteDuration, 1, DamageCredit, biteDPS, biteHealingReductionPercent) { minion = AsMinion });
         ApplyEffect(new BloodsuckerEffect(this, biteDuration, 1, this, bloodsuckerHealPerSecond, bloodsuckerHealPercent));
     }
 

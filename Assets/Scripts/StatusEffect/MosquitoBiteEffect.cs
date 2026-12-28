@@ -3,12 +3,14 @@ using UnityEngine;
 // applied by Mosquito's bite to the plant it attacks - deals flat True damage per second
 // (bypassing armor/magic armor entirely) and reduces the plant's incoming healing while
 // active. Mosquito's own self-heal (Bloodsucker) is a separate effect applied directly on
-// the Mosquito alongside this one in Mosquito.Attack, not managed from here
+// the Mosquito alongside this one in Mosquito.Attack, not managed from here. from a Mosquito under Mind Control it goes on
+// insects, as the Poison Shroom's (StatusEffect.minion)
 public class MosquitoBiteEffect : StatusEffect
 {
     // shared by every instance and every tick: nothing writes into them
     private static readonly EffectTag[] DotEffectTags = { EffectTag.DoT };
     private static readonly DamageTag[] TickTags = { DamageTag.DoT };
+    private static readonly DamageTag[] MinionTickTags = { DamageTag.DoT, DamageTag.SkillDamage, DamageTag.MinionDamage };
 
     private readonly float damagePerSecond;
     private readonly float healingReductionPercent;
@@ -45,7 +47,7 @@ public class MosquitoBiteEffect : StatusEffect
 
     private void DealTick(float share) =>
         target.Damage(damagePerSecond * ticks.baseInterval * share, DamageType.True, ElementalType.Grass, source, source.DotCanCrit,
-            TickTags);
+            minion is null ? TickTags : MinionTickTags);
 
     public override void OnExpire()
     {

@@ -15,7 +15,7 @@ public class Minion : Insect
     private Plant _owner;
 
     // the plant that summoned it. assigning it also makes the plant the source/credit for the
-    // minion's damage (exp, sun yield, elemental reaction power)
+    // minion's damage (exp, sun yield, elemental reaction power), which its Minion Damage raises (DamageTag.MinionDamage)
     public Plant owner
     {
         get => _owner;
@@ -74,14 +74,6 @@ public class Minion : Insect
         bool show = _hovered || selected || ownerShown;
         if (rangeCircle.gameObject.activeSelf != show)
             rangeCircle.gameObject.SetActive(show);
-    }
-
-    // minions deal their attack damage boosted by their owner plant's minionDamage multiplier
-    public override void Attack()
-    {
-        if (target == null) return;
-        float mult = owner != null ? 1f + owner.minionDamage : 1f;
-        target.ReceiveAttack(attackDamage * mult, this);
     }
 
     protected override void ReachObjective() { }   // minions never reach the player's objective

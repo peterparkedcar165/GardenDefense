@@ -13,9 +13,10 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
 {
     private static readonly DamageTag[] SingleTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget };
     private static readonly DamageTag[] SplashTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.AoE };
-    // a turned beetle's bomb on insects: a minion's attack, credited to the plant that turned it (Tommy, 2026-12-25)
-    private static readonly DamageTag[] MinionSingleTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.MinionAttack };
-    private static readonly DamageTag[] MinionSplashTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.AoE, DamageTag.MinionAttack };
+    // a turned beetle's bomb on insects: skill damage and a minion's, no attack (Tommy, 2026-12-27), credited to the plant that
+    // turned it (Tommy, 2026-12-25)
+    private static readonly DamageTag[] MinionSingleTags = { DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.SkillDamage, DamageTag.MinionDamage };
+    private static readonly DamageTag[] MinionSplashTags = { DamageTag.Projectile, DamageTag.AoE, DamageTag.SkillDamage, DamageTag.MinionDamage };
 
     [SerializeField] private Transform visual;
     [SerializeField] private float arcPeakHeight = 1.5f;
@@ -146,15 +147,17 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
                          : rangeTag == DamageTag.AoE ? SplashTags
                          : new DamageTag[] { DamageTag.Attack, DamageTag.Projectile, rangeTag };
         Entity credit = source;
+        Insect turned = friendly ? source as Insect : null;
         if (friendly)
         {
             tags = rangeTag == DamageTag.SingleTarget ? MinionSingleTags : MinionSplashTags;
-            if (source is Insect beetle && beetle.attackSourceOverride != null) credit = beetle.attackSourceOverride;
+            // the beetle may have died while its bomb flew: still the plant's it fought for
+            if (turned is not null) credit = turned.DamageCredit;
         }
         hit.Damage(damage, damageType, elementalType, credit, false, tags);
 
         if (Entity.IsLiving(hit) && Random.value < scorchChance)
-            hit.ApplyEffect(new ScorchEffect(hit, scorchDuration, 1, credit, scorchDPS, scorchHealthPercent));
+            hit.ApplyEffect(new ScorchEffect(hit, scorchDuration, 1, credit, scorchDPS, scorchHealthPercent) { minion = turned });
         if (friendly) MindControlledEffect.Hit(source, hit);
     }
 

@@ -3,7 +3,7 @@ public class Firefly : FlyingInsect
     private UnityEngine.Rendering.Universal.Light2D _light2D;
 
     // Glowing Swarm refreshes on every successful hit, so it stays lit for as long as the
-    // Firefly keeps attacking the same plant, fading out a few seconds after it stops
+    // Firefly keeps attacking the same plant (or insect, for one that was turned), fading out a few seconds after it stops
     private const float GlowingSwarmDuration = 6f;
 
     protected override void Awake()
@@ -14,16 +14,11 @@ public class Firefly : FlyingInsect
 
     public override void Attack()
     {
-        if (target is Plant plant)
-        {
-            bool hit = plant.ReceiveAttack(attackDamage, this);
-            if (hit)
-                plant.ApplyEffect(new GlowingSwarmEffect(plant, GlowingSwarmDuration, 1, this));
-        }
-        else
-        {
-            base.Attack();
-        }
+        IAttackable current = target;
+        if (current == null) return;
+        bool hit = current.ReceiveAttack(attackDamage, this);
+        if (hit && current.IsAlive && current is Entity victim)
+            victim.ApplyEffect(new GlowingSwarmEffect(victim, GlowingSwarmDuration, 1, DamageCredit) { minion = AsMinion });
     }
 
     public override void UpdateStats()
@@ -48,5 +43,5 @@ public class Firefly : FlyingInsect
 
     public override string GetAbilityDescription() =>
         $"Emits a faint glow in a <b>{(data != null ? data.baseLightEmissionRange : lightEmissionRange):0.#}</b>-radius. " +
-        $"Attacks inflict <color=#D9BB48><b>Glowing Swarm</b></color>, lighting up the target plant.";
+        $"Attacks inflict <color=#D9BB48><b>Glowing Swarm</b></color>, lighting up the target {(team == Team.Friendly ? "insect" : "plant")}.";
 }

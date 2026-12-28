@@ -161,6 +161,8 @@ public class EchoSeedMulchEffect : MulchEffect
     {
         if (echoing || !OwnerAlive || effect == null || effect.source != Owner) return;
         if (effect.target is not Insect || effect.effectType != StatusEffect.Type.negative) return;
+        // what an insect under his Mind Control inflicts comes from its own hit, not from the Poison Shroom's attack
+        if (effect.minion is not null) return;
         int frame = Time.frameCount;
         if (recordFrame != frame)
         {

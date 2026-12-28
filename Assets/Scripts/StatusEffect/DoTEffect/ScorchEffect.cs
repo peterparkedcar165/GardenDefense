@@ -9,6 +9,8 @@ using UnityEngine;
 public class ScorchEffect : DoTEffect
 {
     private static readonly DamageTag[] tickTags = { DamageTag.DoT, DamageTag.ElementalDebuff };
+    // from a beetle under Mind Control, on an insect (StatusEffect.minion)
+    private static readonly DamageTag[] minionTickTags = { DamageTag.DoT, DamageTag.ElementalDebuff, DamageTag.SkillDamage, DamageTag.MinionDamage };
 
     public float damagePerTick = 16f;
     public float healthPercentPerSecond = 0.04f;
@@ -148,7 +150,8 @@ public class ScorchEffect : DoTEffect
     {
         float tick = (damagePerSecond + target.maxHealth * healthPercentPerSecond) * ticks.baseInterval * share;
         if (source != null)
-            target.Damage(tick, DamageType.Magic, ElementalType.Fire, source, source.DotCanCrit || source.ElementalReactionCanCrit, tickTags);
+            target.Damage(tick, DamageType.Magic, ElementalType.Fire, source, source.DotCanCrit || source.ElementalReactionCanCrit,
+                minion is null ? tickTags : minionTickTags);
         else
             target.Damage(tick, DamageType.Magic, ElementalType.Fire, tickTags);
 

@@ -60,15 +60,15 @@ public class PlantStats
     }
 
     // a hit this plant landed: the health it removed, sorted by the hit's tags (damage over time first, then a reaction's
-    // hit, a skill's, an attack's or its minion's; everything else is passive: passives, auras, counters, reflects and on
-    // hit bonuses)
+    // hit, a skill's, the hits of the insects under the Poison Shroom's Mind Control among them, an attack's or its summon's;
+    // everything else is passive: passives, auras, counters, reflects and on hit bonuses)
     public void Dealt(float removed, DamageTag[] tags, bool crit)
     {
         if (removed <= 0f) return;
         if (Entity.HasTag(tags, DamageTag.DoT)) damageDoT += removed;
         else if (Entity.HasTag(tags, DamageTag.ElementalDebuff)) damageReaction += removed;
         else if (Entity.HasTag(tags, DamageTag.SkillDamage)) damageSkill += removed;
-        else if (Entity.HasTag(tags, DamageTag.Attack) || Entity.HasTag(tags, DamageTag.MinionAttack)) damageAttack += removed;
+        else if (Entity.HasTag(tags, DamageTag.Attack) || Entity.HasTag(tags, DamageTag.MinionDamage)) damageAttack += removed;
         else damagePassive += removed;
         if (crit) crits++;
     }

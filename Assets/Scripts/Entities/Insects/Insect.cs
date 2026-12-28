@@ -390,7 +390,10 @@ public abstract class Insect : Entity, IAttackable
     private int _noWeightedTargetFrame = -1;
 
     private static readonly DamageTag[] MeleeHitTags = { DamageTag.Melee, DamageTag.Attack };
-    private static readonly DamageTag[] MinionMeleeHitTags = { DamageTag.Melee, DamageTag.Attack, DamageTag.MinionAttack };
+    // a plant's summon's
+    private static readonly DamageTag[] MinionMeleeHitTags = { DamageTag.Melee, DamageTag.Attack, DamageTag.MinionDamage };
+    // a turned insect's: skill damage, not an attack (Tommy, 2026-12-27)
+    private static readonly DamageTag[] TurnedMeleeHitTags = { DamageTag.Melee, DamageTag.SkillDamage, DamageTag.MinionDamage };
 
     private float attackTimer;
 
@@ -421,6 +424,13 @@ public abstract class Insect : Entity, IAttackable
     public Entity attackSourceOverride;
     public float attackSlowPercent;
     public float attackSlowDuration;
+
+    // it was an enemy and fights for a plant now (the Poison Shroom's Mind Control), unlike a plant's summon
+    public bool Turned => team == Team.Friendly && !(this is Minion);
+    // who its hits, and what they inflict, come from: the plant it fights for, itself without one
+    public Entity DamageCredit => attackSourceOverride != null ? attackSourceOverride : this;
+    // what an effect of its attack notes when it was turned (StatusEffect.minion), nothing on an enemy's
+    public Insect AsMinion => Turned ? this : null;
 
     private GameManager gameManager;
     private Transform aimPoint;
@@ -1991,20 +2001,19 @@ public abstract class Insect : Entity, IAttackable
     // IAttackable
     public bool ReceiveAttack(float damage, Insect attacker)
     {
-        float missChance = Mathf.Clamp01(evasion - attacker.accuracy);
+        // only attacks can miss, and a turned insect's hit is none (TurnedMeleeHitTags): neither its bite nor its shot does
+        float missChance = attacker.Turned ? 0f : Mathf.Clamp01(evasion - attacker.accuracy);
         if (UnityEngine.Random.value < missChance)
         {
             StatusIndicator.Spawn(GetIndicatorPosition(), "Miss", new Color(0.55f, 0.6f, 0.75f));
             return false;
         }
-        // Fungal Hypnosis: credit the damage to the controlling plant and slow the victim's attacks
-        Entity src = attacker.attackSourceOverride != null ? attacker.attackSourceOverride : attacker;
-        // friendlies (minions and hypnotized insects) tag their hits as a minion attack
-        DamageTag[] tags = attacker.team == Team.Friendly ? MinionMeleeHitTags : MeleeHitTags;
+        Entity src = attacker.DamageCredit;
+        DamageTag[] tags = attacker.Turned ? TurnedMeleeHitTags : attacker.team == Team.Friendly ? MinionMeleeHitTags : MeleeHitTags;
         Damage(damage, attacker.attackDamageType, attacker.attackElementalType, src, false, tags);
-        // Damage lifesteals to 'src'; when the credit is overridden (fungal hypnosis) the attacking
-        // insect still heals itself off its own lifesteal (e.g. a hypnotized mosquito)
-        if (src != attacker && attacker.lifesteal > 0f && attacker.IsAlive)
+        // Damage's lifesteal is for 'src', and only off an attack: an insect that fights for a plant still heals itself off its
+        // own (a turned mosquito)
+        if ((src != attacker || attacker.Turned) && attacker.lifesteal > 0f && attacker.IsAlive)
             attacker.Heal(damage * attacker.lifesteal);
         if (attacker.attackSlowPercent > 0f && IsAlive)
             ApplyEffect(new AttackSpeedSlowEffect(this, attacker.attackSlowDuration, 1, src, attacker.attackSlowPercent));

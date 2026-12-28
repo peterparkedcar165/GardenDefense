@@ -26,7 +26,7 @@ public class Scorpion : Insect
         bool hit = current.ReceiveAttack(attackDamage, this);
         Entity victim = current as Entity;
         if (hit && victim != null && current.IsAlive)
-            victim.ApplyEffect(new VenomEffect(victim, venomDuration, 1, this, venomDPS));
+            victim.ApplyEffect(new VenomEffect(victim, venomDuration, 1, DamageCredit, venomDPS) { minion = AsMinion });
     }
 
     public override string GetAbilityDescription() =>

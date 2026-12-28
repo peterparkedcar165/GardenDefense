@@ -25,7 +25,7 @@ public class DesertLocust : Insect
         DevourEffect existing = victim.GetEffect<DevourEffect>();
         if (existing == null)
         {
-            victim.ApplyEffect(new DevourEffect(victim, devourDuration, 1, this));
+            victim.ApplyEffect(new DevourEffect(victim, devourDuration, 1, DamageCredit) { minion = AsMinion });
             existing = victim.GetEffect<DevourEffect>();
         }
         existing?.AddStack(attackDamage * (LData?.devourReductionPercent ?? 1f));

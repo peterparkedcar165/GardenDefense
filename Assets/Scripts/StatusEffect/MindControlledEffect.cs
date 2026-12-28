@@ -6,7 +6,9 @@ using UnityEngine;
 // it keeps its health, its Neurotoxin and its other effects, it waits at the path's start instead of leaving
 // (Insect.holdsAtPathStart), it has the skill's Attack Damage and Max Health on top (its health grows by what its Max
 // Health gains, Entity.Update), and at the skill's max level its hits put his Neurotoxin on what they hit (OnHit). its damage
-// counts as his. it is tinted a little purple (Tint)
+// counts as his, as Skill Damage and Minion Damage and not as an attack (Tommy, 2026-12-27: DamageTag.MinionDamage,
+// Insect.Turned), so it sets off none of his own on hit effects, but its attack inflicts what it always did, in his name
+// (StatusEffect.minion). it is tinted a little purple (Tint)
 public class MindControlledEffect : HypnotizedEffect
 {
     // Tommy, 2026-12-26: "mindcontrolled insects should have their tint a lil bit purple". the violet it had until then was the
