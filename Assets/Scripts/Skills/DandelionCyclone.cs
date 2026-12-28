@@ -220,7 +220,7 @@ public class DandelionCyclone : MonoBehaviour
         int lead = LeadLength(taken, main);
         int heading = insect.currentWaypointIndex >= ownLead ? lead + (insect.currentWaypointIndex - ownLead) : lead;
         heading = Mathf.Clamp(heading, 0, taken.Length - 1);
-        insect.RerouteTo(taken);
+        insect.RerouteTo(taken, best.Value.start);
         // a flyer goes straight on to the next waypoint along its new road; a walker's landing finds its way (End)
         insect.currentWaypointIndex = insect.isFlying
             ? InsectLanding.WalkBack.NextAlong(insect.transform.position, taken, heading)

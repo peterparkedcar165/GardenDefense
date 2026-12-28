@@ -54,7 +54,7 @@ public class FruitFly : FlyingInsect
                 companion.isCompanion = true;
                 // its parent's wave (health scaling, the wave's guaranteed mulch), even after a later wave was called
                 companion.spawnWave = spawnWave;
-                companion.SetPath(waypoints);
+                companion.SetPath(waypoints, SpawnPoint);
                 companion.currentWaypointIndex = currentWaypointIndex;
             }
             if (i < count - 1) yield return new WaitForSeconds(companionSpawnInterval);

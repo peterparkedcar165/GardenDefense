@@ -136,7 +136,7 @@ public static class TutorialContent
         new TutorialPage("Oh, and I'm a <b><color=#7FD8BE>Unique</color></b> plant, so there can only be one of me in your garden at a time.\n\nWe <b><color=purple>Poison</color></b> plants also love the <b>moonlight</b>: on a clear night, we get an extra <b>Passive</b> point!"),
         new TutorialPage("I attack the mind of one insect at a time, dealing <b><color=purple>Poison</color></b> <b><color=#FFB6C1>Magic Damage</color></b>.\n\nI can feel where they are, so hiding behind obstacles won't save them from me!"),
         new TutorialPage("My <b>passive</b> leaves <b><color=purple>Neurotoxin</color></b> in their heads, which keeps hurting them for a while. The more <b><color=red>Health</color></b> they have left, the more it hurts!\n\nAnd when an insect dies with it, it spreads to the next one nearby."),
-        new TutorialPage("And my skill? I take over an insect's mind, <b>for good</b>! It walks back along the path and fights for us until it drops."),
+        new TutorialPage("And my skill? I take over an insect's mind, <b>for good</b>! It turns around and fights for us, all the way back to where it came from. Then it's gone."),
     };
 
     public static readonly TutorialPage[] PlantCalendula =

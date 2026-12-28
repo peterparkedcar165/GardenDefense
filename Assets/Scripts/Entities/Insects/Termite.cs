@@ -55,7 +55,7 @@ public class Termite : Insect
             companion.isCompanion = true;
             // its parent's wave (health scaling, the wave's guaranteed mulch), even after a later wave was called
             companion.spawnWave = spawnWave;
-            companion.SetPath(waypoints);
+            companion.SetPath(waypoints, SpawnPoint);
             companion.currentWaypointIndex = currentWaypointIndex;
         }
     }

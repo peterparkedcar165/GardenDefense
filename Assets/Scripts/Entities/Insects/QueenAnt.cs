@@ -132,8 +132,9 @@ public class QueenAnt : Ant
         if (ant != null)
         {
             // give the spawned ant the queen's full path (including any lead-in waypoints)
-            // so it follows the correct route regardless of which spawn lane the queen came from
-            ant.SetPath(waypoints);
+            // so it follows the correct route regardless of which spawn lane the queen came from, back
+            // to her spawn point too
+            ant.SetPath(waypoints, SpawnPoint);
             ant.currentWaypointIndex = currentWaypointIndex;
             // the queen's wave (health scaling, the wave's guaranteed mulch), even after a later wave was called
             ant.spawnWave = spawnWave;

@@ -279,7 +279,10 @@ public abstract class Insect : Entity, IAttackable
 
     protected override SpriteRenderer GetMainRenderer() => _spriteRenderer != null ? _spriteRenderer : base.GetMainRenderer();
     private Vector3 _prevPosition;
-    private Vector3 _spawnPosition;   // where it spawned; friendlies retreat here and despawn
+    // where its road starts: the spawn point it came from, or for one born along the road (a Queen Ant's young, a swarm's
+    // companions) its parent's. friendlies walk back here and destroy themselves (MoveBackward)
+    private Vector3 _spawnPosition;
+    public Vector3 SpawnPoint => _spawnPosition;
 
     public virtual IAttackable target
     {
@@ -529,19 +532,24 @@ public abstract class Insect : Entity, IAttackable
     }
 
     private Transform[]   _pendingPath;
+    private Vector3?      _pendingSpawnPoint;
 
-    /// <summary>Called by SpawnManager immediately after Instantiate, before Start runs.</summary>
-    public void SetPath(Transform[] path)
+    /// <summary>Called by SpawnManager immediately after Instantiate, before Start runs. spawnPoint: where the path starts,
+    /// for an insect born along it. Left out, it is where the insect stands.</summary>
+    public void SetPath(Transform[] path, Vector3? spawnPoint = null)
     {
         _pendingPath = path;
+        _pendingSpawnPoint = spawnPoint;
     }
 
     // live re-route (unlike SetPath, which only stages a path for the next Start()): used by
-    // UndergroundTunnel to divert an already-walking insect through the tunnel mid-route
-    public void RerouteTo(Transform[] newWaypoints)
+    // UndergroundTunnel to divert an already-walking insect through the tunnel mid-route. spawnPoint: where the new road
+    // starts, when it is one from another entrance (the dandelion's cyclone)
+    public void RerouteTo(Transform[] newWaypoints, Vector3? spawnPoint = null)
     {
         waypoints = newWaypoints;
         currentWaypointIndex = 0;
+        if (spawnPoint.HasValue) _spawnPosition = spawnPoint.Value;
     }
 
     // the remaining stretch of this insect's own current path (from wherever it currently is),
@@ -596,7 +604,7 @@ public abstract class Insect : Entity, IAttackable
             _bodyAnimator.enabled = false;
         }
         _prevPosition = transform.position;
-        _spawnPosition = transform.position;   // captured at spawn (the SpawnPoint it came from)
+        _spawnPosition = _pendingSpawnPoint ?? transform.position;   // captured at spawn (the SpawnPoint it came from)
 
 
         CreateHealthWidget();
@@ -746,6 +754,7 @@ public abstract class Insect : Entity, IAttackable
         // behind, or on an entirely different lane, from wherever the carrier actually is
         waypoints = carriedBy.waypoints;
         currentWaypointIndex = carriedBy.currentWaypointIndex;
+        _spawnPosition = carriedBy._spawnPosition;
 
         if (visual == null) return;
         float carrierVisualY = carriedBy.visual != null ? carriedBy.visual.localPosition.y : 0f;
@@ -1607,10 +1616,6 @@ public abstract class Insect : Entity, IAttackable
         UpdateHealthBar();
     }
 
-    // under Mind Control (MindControlledEffect): it stops at the path's start and fights what comes in there, instead of
-    // walking off the map and leaving (the prompt's proposal)
-    [System.NonSerialized] public bool holdsAtPathStart;
-
     protected Insect _engagedEnemy;   // the enemy a friendly is locked onto (target stickiness)
     private Insect _engagedByFriendly; // the friendly insect currently attacking this enemy (stops it in place)
 
@@ -1759,40 +1764,20 @@ public abstract class Insect : Entity, IAttackable
     }
 
     // friendlies that retreat walk back toward the previous waypoint, looking for a fight. once
-    // they pass waypoint 0 they head for the spawn point they came from, and despawn on arrival
+    // they pass waypoint 0 they head for the spawn point they came from, and destroy themselves on arrival. one under Mind
+    // Control too (Tommy, 2026-12-27: "mind controlled insects should travel until the spawn point of insects, and when they
+    // do, they destroy themselves"; it stopped where its path comes onto the map until then)
     private void MoveBackward()
     {
         if (waypoints == null || waypoints.Length == 0) return;
 
-        Vector3 targetPos;
-        if (currentWaypointIndex > 0)
-        {
-            Transform wp = waypoints[currentWaypointIndex - 1];
-            if (wp == null) return;
-            targetPos = WaypointTarget(currentWaypointIndex - 1);
-        }
-        else
-        {
-            targetPos = _spawnPosition;   // before the first waypoint: head back to the spawn
-        }
+        // a waypoint that is gone (a fallen tunnel's) is passed over, so nothing keeps it from getting there
+        while (currentWaypointIndex > 0 && waypoints[currentWaypointIndex - 1] == null) currentWaypointIndex--;
+        // before the first waypoint: head back to the spawn
+        Vector3 targetPos = currentWaypointIndex > 0 ? WaypointTarget(currentWaypointIndex - 1) : _spawnPosition;
 
-        if (holdsAtPathStart)
-        {
-            // past its first waypoint with a spawn point on the map (a turned Queen Ant's young, born along the path): it
-            // waits right there, it has no way off the map to walk back along
-            if (currentWaypointIndex == 0 && Tile.At(targetPos) != null) return;
-            // only where it heads off the map, not where a flyer crosses a gap in it
-            if (Tile.At(targetPos) == null)
-            {
-                // a fight drew it off the map: back onto the path first
-                if (Tile.At(transform.position) == null) targetPos = PathStart();
-                // the last of its path that is on the map: it waits here
-                else if (Tile.At(Vector3.MoveTowards(transform.position, targetPos, GetMoveSpeed() * Time.deltaTime)) == null) return;
-            }
-        }
-
-        Vector3 dir = (targetPos - transform.position).normalized;
-        transform.position += dir * GetMoveSpeed() * Time.deltaTime;
+        // never past it, so a fast one doesn't step back and forth over it
+        transform.position = Vector3.MoveTowards(transform.position, targetPos, GetMoveSpeed() * Time.deltaTime);
 
         if (Vector3.Distance(transform.position, targetPos) < 0.1f)
         {
@@ -1800,7 +1785,6 @@ public abstract class Insect : Entity, IAttackable
             {
                 currentWaypointIndex--;
             }
-            else if (holdsAtPathStart) {}   // it waits there (above)
             else if (reversesAtSpawn)
             {
                 movingBackward    = false;
@@ -1812,14 +1796,6 @@ public abstract class Insect : Entity, IAttackable
                 QuietDeath();
             }
         }
-    }
-
-    // the first point of its path that is on the map
-    private Vector3 PathStart()
-    {
-        for (int i = 0; i < waypoints.Length; i++)
-            if (waypoints[i] != null && Tile.At(WaypointTarget(i)) != null) return WaypointTarget(i);
-        return transform.position;
     }
 
     // the enemy insect a turned shooter shoots: one it can reach within its attack range, kept until it dies or leaves it (the

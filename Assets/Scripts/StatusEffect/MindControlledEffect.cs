@@ -3,9 +3,10 @@ using UnityEngine;
 // the Poison Shroom's Mind Control on an insect (Tommy, 2026-12-25, GD - Poison Shroom Mind Control Prompt): his for good, it
 // walks back along its path and fights other insects. built on the retired Ghost Fungus's hypnosis (HypnotizedEffect,
 // Insect.ApplyHypnosis: the kill's rewards are paid as it turns, and it is out of the wave from then on), with what differs:
-// it keeps its health, its Neurotoxin and its other effects, it waits at the path's start instead of leaving
-// (Insect.holdsAtPathStart), it has the skill's Attack Damage and Max Health on top (its health grows by what its Max
-// Health gains, Entity.Update). its attack stays its own (Tommy, 2026-12-27: "should be considered the insect's attack, but not
+// it keeps its health, its Neurotoxin and its other effects, and it has the skill's Attack Damage and Max Health on top (its
+// health grows by what its Max Health gains, Entity.Update). it walks all the way back to the spawn point it came from and
+// destroys itself there, which frees its place under the limit (Insect.MoveBackward; Tommy, 2026-12-27, it waited at the
+// path's start until then). its attack stays its own (Tommy, 2026-12-27: "should be considered the insect's attack, but not
 // the plant. but skill damage and minion damage should be included in the attacks"): it can miss and inflicts what it always
 // did (StatusEffect.minion), and his on hit effects come with it only at the skill's max level (OnHit); he gets the credit and
 // raises it by his Skill Damage and Minion Damage (Entity.Damage's striker). it is tinted a little purple (Tint)
@@ -63,7 +64,6 @@ public class MindControlledEffect : HypnotizedEffect
             HealIndicator.Spawn(insect.GetAimPoint(), missing);
             HealParticleEffect.Spawn(insect, insect.GetAimPoint(), missing);
         }
-        insect.holdsAtPathStart = true;
         insect.attackDamageMultiplier += attackBonus;
         insect.maxHealthMultiplier += healthBonus;
         if (overMatter) insect.attackSpeedMultiplier += OverMatterAttackSpeed;
@@ -97,7 +97,6 @@ public class MindControlledEffect : HypnotizedEffect
     {
         if (target is Insect insect && insect != null)
         {
-            insect.holdsAtPathStart = false;
             insect.attackDamageMultiplier -= attackBonus;
             insect.maxHealthMultiplier -= healthBonus;
             if (overMatter) insect.attackSpeedMultiplier -= OverMatterAttackSpeed;
@@ -116,5 +115,6 @@ public class MindControlledEffect : HypnotizedEffect
         "An ally for good: walks back along its path and attacks other insects, with " +
         $"<color=green><b>+{attackBonus * 100f:F0}%</b></color> <color=green><b>Attack Damage</b></color>" +
         (overMatter ? $", <color=green><b>+{OverMatterAttackSpeed * 100f:F0}%</b></color> <color=green><b>Attack Speed</b></color>" : "") +
-        $" and <color=green><b>+{healthBonus * 100f:F0}%</b></color> <color=red><b>Max Health</b></color>.";
+        $" and <color=green><b>+{healthBonus * 100f:F0}%</b></color> <color=red><b>Max Health</b></color>. " +
+        "Once it reaches the insects' spawn point, it destroys itself.";
 }
