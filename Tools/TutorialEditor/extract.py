@@ -38,6 +38,14 @@ ids = consts(os.path.join(T, 'TutorialIds.cs'), 'TutorialIds')
 events = consts(os.path.join(T, 'TutorialEvents.cs'), 'TutorialEvents')
 speakers = re.findall(r'^\s*(\w+),?\s*$', read(os.path.join(T, 'TutorialSpeaker.cs')).split('{', 1)[1].split('}', 1)[0], re.M)
 
+# each plant's own introduction: its content array and the plant that speaks it (PlantTutorials' table)
+plant_tutorials = read(os.path.join(T, 'PlantTutorials.cs'))
+INTRODUCTIONS = {key: cls for cls, key in re.findall(r'\{ "(\w+)", \(TutorialIds\.\w+, TutorialContent\.(\w+)\) \}', plant_tutorials)}
+speakers += [cls for cls in INTRODUCTIONS.values() if cls not in speakers]
+# the tile names the game puts in for {tile}, and the kinds of tile in the order Unity saves them
+TILE_NAMES = dict(re.findall(r'TileType\.(\w+) => "([^"]+)"', plant_tutorials))
+TILE_TYPES = re.findall(r'\w+', read(os.path.join(A, 'Scripts', 'Tile.cs')).split('enum TileType', 1)[1].split('{', 1)[1].split('/*', 1)[0])
+
 # where each event is announced in the game, for the page's event picker
 event_sites = {k: [] for k in events}
 for p in glob.glob(os.path.join(A, 'Scripts', '**', '*.cs'), recursive=True):
@@ -47,6 +55,8 @@ for p in glob.glob(os.path.join(A, 'Scripts', '**', '*.cs'), recursive=True):
     for k in events:
         if re.search(r'NotifyEvent\(TutorialEvents\.' + k + r'\b', src):
             event_sites[k].append(os.path.splitext(os.path.basename(p))[0])
+# a plant's introduction waits for the plant itself, announced through TutorialManager.NotifyPlantPlaced
+event_sites['PlaceThisPlant'] = ['Tile']
 
 # when each tutorial shows, by array name. written from the TryShow call sites (Spawning/
 # ProceduralLevel, UI/FertilizerSelectionUI, Entities/Insects/SoldierAnt, Mulch/MulchManager,
@@ -164,7 +174,25 @@ for n, g in enumerate(re.findall(r'guid: (\w+)', reg.split('plants:')[1]), 1):
                 x, y, w, h = [float(v) for v in sm.group(1, 2, 3, 4)]
                 break
     jobs.append({'cls': cls, 'src': os.path.relpath(tex, ROOT).replace(os.sep, '/'), 'x': int(x), 'y': int(H - y - h), 'w': int(w), 'h': int(h)})
-    plants.append({'cls': cls, 'name': name, 'element': el, 'color': ELEMENT_COLOR[el], 'unlock': n, 'speaker': cls in speakers})
+    # the first kind of tile the plant can be placed on without a pot, the {tile} the preview shows
+    prefab = guid_path.get((re.search(r'(?m)^  plantPrefab: \{fileID: -?\d+, guid: (\w+)', s) or [None, None])[1])
+    allowed = re.search(r'(?m)^  allowedTiles: ([0-9a-f]*)$', read(prefab)) if prefab else None
+    tiles = [TILE_TYPES[int.from_bytes(bytes.fromhex(allowed.group(1)[i:i + 8]), 'little')] for i in range(0, len(allowed.group(1)), 8)] if allowed else []
+    tile = next((TILE_NAMES[t] for t in tiles if t in TILE_NAMES), '')
+    plants.append({'cls': cls, 'name': name, 'element': el, 'color': ELEMENT_COLOR[el], 'unlock': n, 'speaker': cls in speakers, 'tile': tile})
+
+# the introductions' titles, levels and triggers follow from their plant (PlantTutorials.TryShow)
+by_cls = {p['cls']: p for p in plants}
+for t in tutorials:
+    if t['key'] in INTRODUCTIONS:
+        p = by_cls[INTRODUCTIONS[t['key']]]
+        t.update(title=p['name'] + ' introduction', level=p['unlock'], speaker=p['cls'], tile=p['tile'], site='PlantTutorials.TryShow',
+                 trigger=f"The first time {p['name']} is brought to a level (Level {p['unlock']} at the earliest), right after a fertilizer is picked. "
+                         "One introduction a level start: with several new plants, the one unlocked last goes first.")
+    elif t['key'] == 'PlantNeedsPot':
+        t.update(title='Needs a Flower Pot', level=0, speaker='Holly', tile=TILE_NAMES['Sand'], site='PlantTutorials.PagesHere',
+                 trigger="In place of page 2 of any plant's introduction, when the level has no tile that plant can be placed on (most plants in the desert). "
+                         "The plant being introduced says it; {tile} is the ground the level does have.")
 
 out = {
     'source': 'Assets/Scripts/Tutorial/TutorialContent.cs',

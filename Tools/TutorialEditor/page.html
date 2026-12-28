@@ -131,28 +131,29 @@ main { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 .stage .panel { position: absolute; right: 0; top: 0; width: 480px; height: 1080px; background: #4b3424; box-shadow: inset 8px 0 0 #3a271a; }
 .stage .panel::after { content: ""; position: absolute; inset: 24px; border: 6px solid #6b4a32; border-radius: 6px; }
 /* sits between the portrait and the name plate, so the close up shows it too */
-.waiting-ribbon { position: absolute; left: 168px; top: 772px; max-width: 370px; font: 600 20px/1.25 var(--f-body); color: #fff; background: #000b; padding: 8px 14px; border-radius: 10px; }
+.waiting-ribbon { position: absolute; left: 186px; top: 746px; max-width: 420px; font: 600 20px/1.25 var(--f-body); color: #fff; background: #000b; padding: 8px 14px; border-radius: 10px; }
 .waiting-ribbon small { display: block; font-weight: 400; font-size: 16px; opacity: 0.9; }
 
-/* the popup itself, in canvas units (1920 by 1080), numbers from Canvas.prefab's TutorialPopup */
+/* the popup itself, in canvas units (1920 by 1080), laid out as TutorialPopupUI.ApplyLook does it: 600 by 324 at (12, 16) from
+   the bottom left, the text window 600 by 192 at its bottom, the portrait over the window's top left, the name bar on the right
+   of its top edge. the vine frame at 3x, the wooden bar at 2x */
+.stage { --vine: url(data:image/png;base64,__VINE_B64__); --bar: url(data:image/png;base64,__BAR_B64__); }
 .pp { position: absolute; }
-/* the middle, the text and the arrow in the game's colours (the vine frame look, 2026-11-29); the frames here are still the old ones */
-.pp .fill { position: absolute; background: #2e2e2e; }
-.pp .frame { position: absolute; inset: 0; border-style: solid; border-width: 25px; border-image-slice: 4 fill; border-image-width: 25px; border-image-repeat: stretch; image-rendering: pixelated; pointer-events: none; }
-.pp-box { left: 11.5px; width: 656.5px; bottom: 0; height: 151.66px; cursor: pointer; }
-.pp-box .fill { left: 16.97px; right: 19.17px; top: 16.97px; bottom: 19.17px; }
-.pp-text { position: absolute; left: 31.27px; right: 25.74px; top: 27.41px; bottom: 31.05px; font: 16px/1.2 var(--f-game); color: #fff1d6; overflow: visible; overflow-wrap: break-word; white-space: normal; }
+.pp .frame { position: absolute; inset: 0; border-style: solid; border-color: transparent; border-image-repeat: repeat; image-rendering: pixelated; pointer-events: none; }
+.pp .frame.vine { border-width: 36px; border-image-source: var(--vine); border-image-slice: 12 fill; border-image-width: 36px; }
+.pp .frame.bar { border-width: 0 64px; border-image-source: var(--bar); border-image-slice: 0 32 fill; border-image-width: 0 64px; }
+/* the dark backing keeps the frame's slices from showing seams at an uneven zoom */
+.pp-box { left: 12px; width: 600px; bottom: 16px; height: 192px; cursor: pointer; background: linear-gradient(#2e2e2e, #2e2e2e) 9px 9px / 582px 174px no-repeat; }
+.pp-text { position: absolute; left: 40px; right: 40px; top: 36px; bottom: 32px; font: 16px/20px var(--f-game); color: #fff1d6; text-shadow: 0 2px 0 #120c08; overflow: visible; overflow-wrap: break-word; white-space: normal; }
 .pp-text .lines { display: block; white-space: pre-wrap; }
-.pp-hint { position: absolute; right: 25.74px; bottom: 24.7px; width: 12.64px; height: 14.06px; font: 700 22px/14px var(--f-game); color: #ffd84a; text-align: center; animation: blink 1s steps(1) infinite; }
+.pp-hint { position: absolute; right: 40px; bottom: 26px; font: 700 22px/22px var(--f-game); color: #ffd84a; text-shadow: 0 2px 0 #120c08; animation: blink 1s steps(1) infinite; }
 @keyframes blink { 50% { visibility: hidden; } }
 @media (prefers-reduced-motion: reduce) { .pp-hint { animation: none; } }
-.pp-portrait { left: 11.5px; width: 140px; bottom: 151.66px; height: 140px; }
-.pp-portrait .fill { left: 13.72px; right: 15.37px; top: 18.11px; bottom: 15.37px; }
-.pp-portrait img { position: absolute; inset: 25px; width: 90px; height: 90px; object-fit: contain; image-rendering: pixelated; }
-.pp-name { left: 551.79px; width: 116.21px; bottom: 151.66px; height: 75.72px; }
-.pp-name .fill { left: 17.19px; right: 15.69px; top: 11.16px; bottom: 11.76px; }
-.pp-name .label { position: absolute; left: 32px; width: 52.21px; top: 25.86px; height: 24.01px; display: flex; align-items: center; justify-content: center;
-  white-space: nowrap; font-family: var(--f-game); font-weight: 700; color: #fff1d6; }
+.pp-portrait { left: 28px; width: 144px; bottom: 196px; height: 144px; background: var(--vine) 0 0 / 144px 144px; image-rendering: pixelated; }
+.pp-portrait img { position: absolute; inset: 24px; width: 96px; height: 96px; object-fit: contain; image-rendering: pixelated; transform: scaleX(-1); }
+.pp-name { right: 1332px; bottom: 188px; height: 48px; }
+.pp-name .label { position: absolute; inset: 0 0 2px; display: flex; align-items: center; justify-content: center; white-space: nowrap;
+  font: 700 20px/1 var(--f-game); letter-spacing: 0.07em; text-shadow: 0 2px 0 #120c08; }
 .overflow-line { position: absolute; left: 0; right: 0; border-top: 3px dashed #e0302099; pointer-events: none; }
 
 .note-line { font-size: 12.5px; color: var(--muted); }
@@ -240,7 +241,6 @@ dialog::backdrop { background: #0006; }
 
 <script>
 "use strict";
-const FRAME_SRC = "data:image/png;base64,__FRAME_B64__";
 // rich text colour names TextMeshPro knows, and the values it draws them in
 const TMP_NAMES = { red: "#FF0000", lightblue: "#ADD8E6", blue: "#0000FF", grey: "#808080", black: "#000000", green: "#00FF00", white: "#FFFFFF", orange: "#FF8000", purple: "#A020F0", yellow: "#FFEB04" };
 // keywords the game's tutorials and tooltips already colour (bold, in this colour)
@@ -250,7 +250,9 @@ const KEYWORDS = [
 ];
 // the rich text colour a plant's name gets in tutorials, by element (as the existing pages write them)
 const NAME_COLOR = { Grass: "green", Fire: "orange", Water: "#3399FF", Ice: "#00FFFF", Poison: "purple", Wind: "#B2EBF2", Neutral: "white" };
-const CROP = { x: 0, y: 760, w: 700, h: 320 };
+const CROP = { x: 0, y: 728, w: 640, h: 352 };
+// the name bar's text, by element (TutorialPopupUI.NameColor); neutral is cream
+const BAR_COLOR = { Grass: "#00FF00", Fire: "#FF8000", Water: "#4FC3F7", Ice: "#00FFFF", Wind: "#B2EBF2", Poison: "#A020F0" };
 
 let DATA = null, db = null;
 const edits = new Map();          // doc id -> saved body (pending changes)
@@ -275,7 +277,7 @@ function pascal(s) { return s.replace(/[^A-Za-z0-9 ]/g, " ").split(/\s+/).filter
 function tutOf(key) {
   if (edits.has(key)) return edits.get(key);
   const b = baseTut(key);
-  return b ? { key, isNew: false, deleted: false, title: humanKey(b.key), arrayName: b.key, id: b.id, level: b.level, speaker: b.speaker, trigger: b.trigger, pauses: b.pauses, pages: clone(b.pages) } : null;
+  return b ? { key, isNew: false, deleted: false, title: b.title || humanKey(b.key), arrayName: b.key, id: b.id, level: b.level, speaker: b.speaker, trigger: b.trigger, pauses: b.pauses, pages: clone(b.pages) } : null;
 }
 function samePages(a, b) {
   if (a.length !== b.length) return false;
@@ -319,7 +321,7 @@ function renderTMP(raw) {
       continue;
     }
     let style = "";
-    if (tag === "b") style = "font-weight:700";
+    if (tag === "b") style = "font-weight:700;letter-spacing:0.07em"; // the font's bold spacing in the game
     else if (tag === "i") style = "font-style:italic";
     else if (tag === "u") style = "text-decoration:underline";
     else if (tag === "s") style = "text-decoration:line-through";
@@ -331,21 +333,6 @@ function renderTMP(raw) {
   while (stack.length) { stack.pop(); out += "</span>"; }
   return out;
 }
-
-// ---------- frame tint (the game multiplies the 9 slice sprite by the speaker's element colour) ----------
-const frameImg = new Image(); frameImg.src = FRAME_SRC;
-const tintCache = new Map();
-function tinted(color) {
-  if (tintCache.has(color)) return tintCache.get(color);
-  if (!frameImg.complete) return FRAME_SRC;
-  const c = document.createElement("canvas"); c.width = 16; c.height = 16;
-  const g = c.getContext("2d");
-  g.drawImage(frameImg, 0, 0);
-  g.globalCompositeOperation = "multiply"; g.fillStyle = color; g.fillRect(0, 0, 16, 16);
-  g.globalCompositeOperation = "destination-in"; g.drawImage(frameImg, 0, 0);
-  const url = c.toDataURL(); tintCache.set(color, url); return url;
-}
-frameImg.onload = () => { tintCache.clear(); if (work) renderStage(); };
 
 // ---------- saving ----------
 function setSave(text, kind) { const el = $("save"); el.textContent = text; el.className = "save" + (kind ? " " + kind : ""); }
@@ -386,7 +373,7 @@ function refreshList() {
   const levels = [...groups.keys()].sort((a, b) => (a || 99) - (b || 99));
   let html = "";
   for (const L of levels) {
-    html += '<div class="level-label"><span>' + (L ? "Level " + L : "Level not set") + '</span><button type="button" class="level-add" data-level="' + L + '" title="New tutorial in ' + (L ? "Level " + L : "no level") + '" aria-label="New tutorial in ' + (L ? "Level " + L : "no level") + '">+ New</button></div>';
+    html += '<div class="level-label"><span>' + (L ? "Level " + L : "Any level") + '</span><button type="button" class="level-add" data-level="' + L + '" title="New tutorial in ' + (L ? "Level " + L : "no level") + '" aria-label="New tutorial in ' + (L ? "Level " + L : "no level") + '">+ New</button></div>';
     for (const t of groups.get(L)) {
       const st = stateOf(t.key);
       html += '<button type="button" class="tut" data-key="' + esc(t.key) + '" aria-current="' + (t.key === currentKey) + '">' +
@@ -511,25 +498,32 @@ function fitScale() {
   const st = $("stage"); st.style.transform = `scale(${s}) translate(${-box.x}px, ${-box.y}px)`;
   return s;
 }
-function nameFontSize(name) {
+// the name bar is its name and 100 wide, rounded up to even, at least 160 (TutorialPopupUI.SizeNameBar)
+function nameBarWidth(name) {
   const probe = document.createElement("span");
-  probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:700 20px var(--f-game)";
+  probe.style.cssText = "position:absolute;visibility:hidden;white-space:nowrap;font:700 20px var(--f-game);letter-spacing:0.07em";
   probe.textContent = name; document.body.appendChild(probe);
   const w = probe.getBoundingClientRect().width; probe.remove();
-  return Math.max(10, Math.min(20, w > 52.21 ? 20 * 52.21 / w : 20));
+  return Math.max(160, Math.ceil((w + 100) / 2) * 2);
+}
+// what the game puts in for the player: the plant's own key and the tile it can be placed on. samples here
+const TOKENS = /\{(slot(:\w+)?|tile)\}/;
+function fillIn(raw) {
+  const b = baseTut(work.key);
+  const tile = (b && b.tile) || plant(work.speaker).tile || "<b><color=#8B4513>Dirt Tile</color></b>";
+  return raw.replace(/\{slot(:\w+)?\}/g, "2").replace(/\{tile\}/g, tile);
 }
 function renderStage() {
   const stage = $("stage"); if (!stage || !work) return;
-  const sp = plant(work.speaker), tint = tinted(sp.color);
+  const sp = plant(work.speaker);
   const page = work.pages[pageIdx];
   const waits = page && !!(page.wait || page.waitNew);
   const ev = page && page.wait ? humanEvent(page.wait) : page && page.waitNew ? page.waitNew : "";
-  const frame = '<div class="frame" style="border-image-source:url(' + tint + ')"></div>';
   stage.innerHTML = `<div class="path"></div><div class="path v"></div><div class="panel"></div>
     ${waits ? '<div class="waiting-ribbon">Waiting for the player<small>' + esc(ev) + "</small></div>" : ""}
-    <div class="pp pp-portrait"><div class="fill"></div><img alt="" src="${portraitSrc(sp.cls)}">${frame}</div>
-    <div class="pp pp-name"><div class="fill"></div><div class="label" style="font-size:${nameFontSize(sp.name)}px">${esc(sp.name)}</div>${frame}</div>
-    <div class="pp pp-box" id="ppBox"><div class="fill"></div><div class="pp-text" id="ppText"><span class="lines">${page ? renderTMP(page.text) : ""}</span></div>${!waits && page ? '<div class="pp-hint">▼</div>' : ""}${frame}</div>`;
+    <div class="pp pp-portrait"><img alt="" src="${portraitSrc(sp.cls)}"></div>
+    <div class="pp pp-box" id="ppBox"><div class="frame vine"></div><div class="pp-text" id="ppText"><span class="lines">${page ? renderTMP(fillIn(page.text)) : ""}</span></div>${!waits && page ? '<div class="pp-hint">▼</div>' : ""}</div>
+    <div class="pp pp-name" style="width:${nameBarWidth(sp.name)}px"><div class="frame bar"></div><div class="label" style="color:${BAR_COLOR[sp.element] || "#fff1d6"}">${esc(sp.name)}</div></div>`;
   $("ppBox").addEventListener("click", () => goPage(pageIdx + 1 < work.pages.length ? pageIdx + 1 : 0));
   fitScale();
   $("pgCount").textContent = work.pages.length ? "Page " + (pageIdx + 1) + " of " + work.pages.length : "No pages";
@@ -539,7 +533,7 @@ function renderStage() {
   const lines = txt.querySelector(".lines");
   // layout sizes, so the preview's scale doesn't matter
   const over = lines.offsetHeight - txt.clientHeight;
-  const lineH = 19.2;
+  const lineH = 20;
   $("fitState").innerHTML = !page ? "" : over > 1
     ? '<span class="warn-chip">Runs past the box by ' + Math.ceil(over / lineH) + (Math.ceil(over / lineH) === 1 ? " line" : " lines") + "</span>"
     : '<span class="ok-chip">Fits the box</span>';
@@ -592,6 +586,7 @@ function renderPages() {
         <label class="tool" title="Any colour">Colour <input type="color" data-custom="1" value="#ff8000" aria-label="Custom colour"></label>
       </div>
       <textarea class="raw" data-f="text" spellcheck="true" aria-label="Page ${i + 1} text">${esc(p.text)}</textarea>
+      ${TOKENS.test(p.text) ? '<span class="note-line">The game fills these in: {slot} is the key that picks this plant, {tile} a tile it can be placed on in that level.</span>' : ""}
       <label class="note"><span>Notes for the code (what the player does)</span><input type="text" data-f="note" value="${esc(p.note || "")}" placeholder="optional"></label>
       <button class="btn small add-page" type="button" data-act="add">+ Add a page after this</button>
     </article>`;
@@ -689,7 +684,7 @@ function cs(s) { return '"' + s.replace(/\\/g, "\\\\").replace(/"/g, '\\"').repl
 function changesText() {
   const pend = [...edits.values()];
   if (!pend.length) return "No changes yet.";
-  let out = "# Garden Defense — tutorial edits from Tommy's editor\nApply these to Assets/Scripts/Tutorial/TutorialContent.cs (and TutorialIds, TutorialEvents, TutorialSpeaker and the TryShow call sites where needed).\n";
+  let out = "# Garden Defense — tutorial edits from Tommy's editor\nApply these to Assets/Scripts/Tutorial/TutorialContent.cs (and TutorialIds, TutorialEvents, TutorialSpeaker, PlantTutorials and the TryShow call sites where needed).\n";
   for (const t of pend) {
     const b = baseTut(t.key);
     out += "\n## " + (t.deleted ? "REMOVE " : t.isNew ? "NEW " : "") + (t.arrayName || t.key) + ' (id "' + t.id + '")\n';
