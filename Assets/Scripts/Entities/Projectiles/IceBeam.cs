@@ -26,16 +26,10 @@ public class IceBeam : MonoBehaviour
     // whether it can be seen yet: his hits wait for it. without the art there is nothing to wait for
     public bool Shows => _look == null || _look.Shows;
 
-    // at his skill's max level the snowball's break flashes on every insect it goes through (a proposal of the prompt), the next
-    // one on the same insect once the last is over
-    private bool _pierces;
-    private readonly Dictionary<Insect, float> _flashOver = new Dictionary<Insect, float>();
-
     // off: no target, or he can't attack. its look plays its end on its own
     private void OnDisable()
     {
         _currentHits.Clear();
-        _flashOver.Clear();
         if (_look != null) _look.Finish();
     }
 
@@ -111,9 +105,9 @@ public class IceBeam : MonoBehaviour
         // past every map's edge
         float beamLength = piercesAll ? range : first != null ? firstAlong : Mathf.Min(range, toTarget.magnitude);
 
-        _pierces = piercesAll;
         if (_look == null) _look = IceBeamLook.Create(_owner);
-        if (_look != null) _look.Shine(origin, direction, beamLength);
+        // one that pierces splashes on every insect it goes through too, not only where it stops
+        if (_look != null) _look.Shine(origin, direction, beamLength, piercesAll ? _currentHits : null);
     }
 
     // line of sight (Tommy, 2026-11-27): the beam stops at the first obstacle in its way, like his shots (from low
@@ -160,17 +154,8 @@ public class IceBeam : MonoBehaviour
         foreach (Insect insect in _currentHits)
         {
             if (insect == null || !insect.IsAlive) continue;
-            if (_pierces) Flash(insect, source);
             insect.Damage(damage, damageType, elementalType, source, true, attackTags);
             if (insect.IsAlive) source.OnIceAttackHit(insect);
         }
-    }
-
-    private void Flash(Insect insect, Snowdrop source)
-    {
-        if (_look == null || source.data is not SnowdropData art || art.snowballEnd == null || art.snowballEnd.Length == 0) return;
-        if (_flashOver.TryGetValue(insect, out float over) && Time.time < over) return;
-        _flashOver[insect] = Time.time + art.snowballEnd.Length * art.animationFrameTime;
-        SpriteStripPlayer.PlayOnce(art.snowballEnd, art.animationFrameTime, insect.GetAimPoint(), _look.Top);
     }
 }

@@ -5,8 +5,10 @@ using UnityEngine;
 // where it runs. three parts at their own size, whatever the hit's width is: the origin with its ball on the ball in his hands,
 // the middle repeated up to where the beam stops, cut to length there, and the splash. all three play their Start when a target
 // appears, then their Loop for as long as there is one, a change of target included, and their End where the beam last was once
-// there is none. little snow, snowflakes and bits come off it. drawn like his body, just over it and the insects. not under him,
-// so nothing that looks through his children finds it; it goes when he does
+// there is none. at his skill's max level the beam goes through every insect on its line, and the splash plays on each of them as
+// well as where the beam stops (Tommy, 2026-12-28), with its own Start, Loop and End as the beam reaches and leaves it. little snow,
+// snowflakes and bits come off it. drawn like his body, just over it and the insects. not under him, so nothing that looks through
+// his children finds it; it goes when he does
 public class IceBeamLook : MonoBehaviour
 {
     // the art's cell: 32 wide, 64 high, the ball and the splash in its middle, so half a cell of beam belongs to each end
@@ -39,8 +41,10 @@ public class IceBeamLook : MonoBehaviour
 
     // past the first frame of its Start, which is empty: his hits wait for it (Snowdrop.AttackHeld)
     public bool Shows => _phase == Phase.Loop || (_phase == Phase.Start && _clock >= FrameTime);
-    // the topmost of its parts, for a flash that is drawn like it
-    public SpriteRenderer Top => _impact;
+
+    // the splashes on the insects it goes through, used again once over
+    private class Splash { public SpriteRenderer look; public Insect on; public Phase phase; public float clock; public Vector3 at; public bool hit; }
+    private readonly List<Splash> _splashes = new List<Splash>();
 
     public static IceBeamLook Create(Plant owner)
     {
@@ -76,25 +80,71 @@ public class IceBeamLook : MonoBehaviour
         return sr;
     }
 
-    // the beam runs from here, this way, this far. every frame while it has a target
-    public void Shine(Vector3 from, Vector2 direction, float length)
+    // the beam runs from here, this way, this far, through these insects if it pierces. every frame while it has a target
+    public void Shine(Vector3 from, Vector2 direction, float length, List<Insect> through)
     {
         _from = from;
         _direction = direction;
         _length = length;
+        SplashOn(through);
         if (_phase == Phase.Start || _phase == Phase.Loop) return;
         _phase = Phase.Start;
         _clock = 0f;
     }
 
+    // one splash an insect, on the beam where it crosses it. the ones the beam has left end where they were
+    private void SplashOn(List<Insect> through)
+    {
+        foreach (Splash splash in _splashes) splash.hit = false;
+        if (through != null)
+            foreach (Insect insect in through)
+            {
+                Splash own = null, free = null;
+                foreach (Splash splash in _splashes)
+                {
+                    if (splash.phase == Phase.Off) free = splash;
+                    else if (splash.phase != Phase.End && splash.on == insect) { own = splash; break; }
+                }
+                if (own == null)
+                {
+                    own = free;
+                    if (own == null) _splashes.Add(own = new Splash { look = MakeRenderer("Splash", OrderAbove + 2) });
+                    own.on = insect;
+                    own.phase = Phase.Start;
+                    own.clock = 0f;
+                }
+                own.hit = true;
+                own.at = _from + (Vector3)_direction * Vector2.Dot(insect.GetAimPoint() - _from, _direction);
+            }
+        foreach (Splash splash in _splashes)
+            if (!splash.hit) End(ref splash.phase, ref splash.clock);
+    }
+
     // no target any more
     public void Finish()
     {
-        if (_phase != Phase.Start && _phase != Phase.Loop) return;
-        // still in its first, empty frame: there is nothing to end
-        _phase = Shows ? Phase.End : Phase.Off;
-        _clock = 0f;
+        SplashOn(null);
+        End(ref _phase, ref _clock);
         if (_phase == Phase.Off) ShowParts(false);
+    }
+
+    private void End(ref Phase phase, ref float clock)
+    {
+        if (phase != Phase.Start && phase != Phase.Loop) return;
+        // still in its first, empty frame: there is nothing to end
+        phase = phase == Phase.Start && clock < FrameTime ? Phase.Off : Phase.End;
+        clock = 0f;
+    }
+
+    // its Start runs into its Loop, its End is over
+    private void Step(SnowdropData.BeamPart part, ref Phase phase, ref float clock)
+    {
+        if (phase == Phase.Start && clock >= part.start.Length * FrameTime)
+        {
+            phase = Phase.Loop;
+            clock -= part.start.Length * FrameTime;
+        }
+        else if (phase == Phase.End && clock >= part.end.Length * FrameTime) phase = Phase.Off;
     }
 
     // after he has moved and turned this frame
@@ -102,30 +152,33 @@ public class IceBeamLook : MonoBehaviour
     {
         if (_owner == null) { Destroy(gameObject); return; }
         MoveMotes();
+        foreach (Splash splash in _splashes) Show(splash);
         if (_phase == Phase.Off) return;
 
-        int frame = Mathf.FloorToInt(_clock / FrameTime);
-        int starts = _art.beamOrigin.start.Length;
-        if (_phase == Phase.Start && frame >= starts)
+        Step(_art.beamOrigin, ref _phase, ref _clock);
+        if (_phase == Phase.Off)
         {
-            _phase = Phase.Loop;
-            _clock -= starts * FrameTime;
-            frame = Mathf.FloorToInt(_clock / FrameTime);
-        }
-        if (_phase == Phase.End && frame >= _art.beamOrigin.end.Length)
-        {
-            _phase = Phase.Off;
             ShowParts(false);
             return;
         }
-
         ShowParts(true);
-        _origin.sprite = Frame(_art.beamOrigin, frame);
-        _middle.sprite = Frame(_art.beamMiddle, frame);
-        _impact.sprite = Frame(_art.beamImpact, frame);
+        _origin.sprite = Frame(_art.beamOrigin, _phase, _clock);
+        _middle.sprite = Frame(_art.beamMiddle, _phase, _clock);
+        _impact.sprite = Frame(_art.beamImpact, _phase, _clock);
         Place();
         if (_phase == Phase.Loop) DropMotes();
         _clock += Time.deltaTime;
+    }
+
+    private void Show(Splash splash)
+    {
+        if (splash.phase != Phase.Off) Step(_art.beamImpact, ref splash.phase, ref splash.clock);
+        splash.look.enabled = splash.phase != Phase.Off;
+        if (splash.phase == Phase.Off) return;
+        splash.look.sprite = Frame(_art.beamImpact, splash.phase, splash.clock);
+        splash.look.flipY = _direction.x > 0f;
+        splash.look.transform.SetPositionAndRotation(splash.at, Turned);
+        splash.clock += Time.deltaTime;
     }
 
     private void ShowParts(bool shown)
@@ -134,18 +187,21 @@ public class IceBeamLook : MonoBehaviour
         _middle.enabled = shown && _length > 2f * HalfCell;
     }
 
-    private Sprite Frame(SnowdropData.BeamPart part, int frame)
+    private Sprite Frame(SnowdropData.BeamPart part, Phase phase, float clock)
     {
-        if (_phase == Phase.Loop) return part.loop[frame % part.loop.Length];
-        Sprite[] frames = _phase == Phase.Start ? part.start : part.end;
+        int frame = Mathf.FloorToInt(clock / FrameTime);
+        if (phase == Phase.Loop) return part.loop[frame % part.loop.Length];
+        Sprite[] frames = phase == Phase.Start ? part.start : part.end;
         return frames[Mathf.Clamp(frame, 0, frames.Length - 1)];
     }
 
     // the parts are drawn going left, so they are turned half round from the way the beam goes, and upside down again when it goes
     // right, which keeps the light on top of the snow as on his body, mirrored the same way
+    private Quaternion Turned => Quaternion.Euler(0f, 0f, Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg - 180f);
+
     private void Place()
     {
-        Quaternion turned = Quaternion.Euler(0f, 0f, Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg - 180f);
+        Quaternion turned = Turned;
         _origin.flipY = _middle.flipY = _impact.flipY = _direction.x > 0f;
         Vector3 along = _direction;
         _origin.transform.SetPositionAndRotation(_from, turned);
