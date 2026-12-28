@@ -19,5 +19,5 @@ MonoBehaviour:
   friendColourBlind: {r: 0.3372549, g: 0.70588235, b: 0.91372549, a: 1}
   foeColourBlind: {r: 0.83529412, g: 0.36862745, b: 0, a: 1}
   thickness: 1
-  strength: 0.6
+  strength: 0.60
   bodyAlpha: 200
