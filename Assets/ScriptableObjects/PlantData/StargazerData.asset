@@ -86,6 +86,7 @@ MonoBehaviour:
   basePassiveCooldown: 0
   basePassiveDuration: 0
   baseSkillCooldown: 120
+  path3CooldownReductionPerLevel: 2
   baseSkillDuration: 0
   channelDuration: 0
   baseSkillRadius: 0

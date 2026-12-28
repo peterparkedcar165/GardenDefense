@@ -47,6 +47,4 @@ public class PoisonShroomData : PlantData
     public float baseControlledHealthBonus = 0.5f;
     [Tooltip("Max Health it gets on top per Skill level (Tommy, 2026-12-27: 25%, it was 10%)")]
     public float path3ControlledHealthPerLevel = 0.25f;
-    [Tooltip("seconds each Skill level takes off his base Skill Cooldown (Tommy, 2026-12-27: 2)")]
-    public float path3CooldownReductionPerLevel = 2f;
 }

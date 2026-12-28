@@ -818,10 +818,8 @@ public class Rhodiola : Shooter
         baseProjectileSpeed = data.baseProjectileSpeed;
     }
 
-    public override void OnPath3Upgrade(int level)
-    {
-        baseSkillCooldown = Mathf.Max(MinSkillCooldown, data.baseSkillCooldown - level * (RData?.path3CooldownReductionPerLevel ?? 10f));
-    }
+    // her Skill levels never bring her Base Skill Cooldown under 10 s (Plant.UpdateStats)
+    protected override float MinBaseSkillCooldown => MinSkillCooldown;
 
     public override void ActivateSkill()
     {
@@ -976,14 +974,12 @@ public class Rhodiola : Shooter
 
     public override string GetPath3Description(bool details = false)
     {
-        float cdrpl = RData?.path3CooldownReductionPerLevel ?? 10f;
         string desc = details
             ? $"Target a tile where a plant has fallen to resurrect it, with the mulches it had. The plant is then healed for <color=green><b>[({RevivalBaseHeal:F0}) + ({RevivalHealPerLevel:F0}/Lvl.) + <color=#FFB6C1><b>{(RData?.skillHealMPScaling ?? 0.30f) * 100f:F0}% Magic Power</b></color>]</b></color> Health.\n\n" +
               $"Healing the dead plant past its <color=red><b>Max Health</b></color> overheals it, granting <color=green><b>Verdant Guard</b></color> equal to the amount of overheal, for <color=green><b>{VerdantGuardDuration:F0}</b></color> seconds."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Resurrection Heal</b></color> by <color=green><b>{RevivalHealPerLevel:F0}</b></color> per level. [<color=green><b>+{RevivalHealPerLevel * effectivePath3Level:F0}</b></color>]\n\n" +
-               $"Reduce <color=green><b>Base Skill Cooldown</b></color> by <color=green><b>{Mathf.RoundToInt(cdrpl)}s</b></color> per level, never below <color=green><b>{MinSkillCooldown:F0}s</b></color>. [<color=green><b>-{Mathf.RoundToInt(cdrpl * effectivePath3Level)}s</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
                $"{Level5Section(path3Level, $"The revival heal also fills up her {GoldenSapLabel} at the same rate as her attack's heal (<color=#FFD700><b>{SapConversion * 100f:F0}%</b></color>).")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +

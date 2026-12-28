@@ -278,8 +278,8 @@ public class Holly : Aura
                $"Increase duration by <color=green><b>{durpl:F0}</b></color> second per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]\n\n" +
                $"Increase length by <color=green><b>{lenpl:F1}</b></color> per level. [<color=green><b>+{lenpl * effectivePath3Level:F1}</b></color>]\n\n" +
                $"Increase width by <color=green><b>{widpl:F1}</b></color> per level. [<color=green><b>+{widpl * effectivePath3Level:F1}</b></color>]\n\n" +
-               $"{Level5Section(path3Level, "Blizzard's tick interval is halved, dealing its damage twice as often.")}\n\n" +
                $"{SkillCooldownLine()}\n\n" +
+               $"{Level5Section(path3Level, "Blizzard's tick interval is halved, dealing its damage twice as often.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }

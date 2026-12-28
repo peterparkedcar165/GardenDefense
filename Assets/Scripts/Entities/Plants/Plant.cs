@@ -551,6 +551,7 @@ public abstract class Plant : Entity, IAttackable
         respiration = baseRespiration + respirationAdder;
         passiveCooldown = Mathf.Max(basePassiveCooldown * 0.2f, basePassiveCooldown + passiveCooldownAdder + (basePassiveCooldown * passiveCooldownMultiplier) - (basePassiveCooldown * passiveCooldownReductionMultiplier));
         passiveDuration = basePassiveDuration + passiveDurationAdder + (basePassiveDuration * passiveDurationMultiplier);
+        if (data != null) baseSkillCooldown = Mathf.Max(MinBaseSkillCooldown, data.baseSkillCooldown - data.path3CooldownReductionPerLevel * effectivePath3Level);
         skillCooldown = Mathf.Max(baseSkillCooldown * 0.2f, baseSkillCooldown - skillCooldownReductionAdder - (baseSkillCooldown * skillCooldownReductionMultiplier));
         skillChargeRate = Mathf.Max(0f, baseSkillChargeRate + skillChargeRateAdder);
         skillRadius = baseSkillRadius + skillRadiusAdder + (baseSkillRadius * skillRadiusMultiplier);
@@ -2039,7 +2040,19 @@ public abstract class Plant : Entity, IAttackable
         details ? "<color=grey>[Release SHIFT for overview]</color>"
                 : "<color=grey>[Hold SHIFT for details]</color>";
 
-    protected string SkillCooldownLine() => $"Cooldown: <b>{Mathf.RoundToInt(skillCooldown)}s</b>";
+    // a skill text's cooldown: what each Skill level takes off its base (PlantData.path3CooldownReductionPerLevel; Tommy, 2026-12-28:
+    // "every plant should have a Reduce cooldown by X seconds. on their skill"), then the cooldown as it is now
+    protected string SkillCooldownLine()
+    {
+        string now = $"Cooldown: <b>{(skillCooldown < 10f ? skillCooldown.ToString("0.#") : Mathf.RoundToInt(skillCooldown).ToString())}s</b>";
+        float perLevel = data != null ? data.path3CooldownReductionPerLevel : 0f;
+        if (perLevel <= 0f) return now;
+        string least = MinBaseSkillCooldown > 0f ? $", never below <color=green><b>{MinBaseSkillCooldown:F0}s</b></color>" : "";
+        return $"Reduce <color=green><b>Base Skill Cooldown</b></color> by <color=green><b>{perLevel:0.##}s</b></color> per level{least}. [<color=green><b>-{perLevel * effectivePath3Level:0.##}s</b></color>]\n\n{now}";
+    }
+
+    // as low as its Skill levels can bring its Base Skill Cooldown (the Rhodiola's 10 s)
+    protected virtual float MinBaseSkillCooldown => 0f;
 
     // where an Attack, Passive or Skill text's sections start (Tommy, 2026-11-26): the upgrades (each plant puts
     // UpgradesBreak after its description) and the max level bonus (Level5Section starts with MaxLevelBreak).

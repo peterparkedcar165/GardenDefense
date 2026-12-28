@@ -86,8 +86,6 @@ public class RhodiolaData : PlantData
     public float revivalHealPerLevel            = 20f;
     [Tooltip("share of Magic Power added to the revival heal, e.g. 0.5 = 50% (Tommy)")]
     public float skillHealMPScaling             = 0.5f;
-    [Tooltip("seconds off her skill cooldown per skill level, never under 10 s (Tommy, 2026-11-27: 10, from a base of 120)")]
-    public float path3CooldownReductionPerLevel = 10f;
     [Tooltip("how long Verdant Guard (the revival heal past max health, as a shield) lasts, seconds (Tommy)")]
     public float verdantGuardDuration           = 20f;
     [Tooltip("unused since 2026-11-27 (the old skill max level bonus, Verdant Guardian)")]

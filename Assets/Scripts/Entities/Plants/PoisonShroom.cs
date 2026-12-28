@@ -396,12 +396,9 @@ public class PoisonShroom : Shooter
 
     public override void OnPath2Upgrade(int level) { }
 
-    // each Skill level takes 2 seconds off his Base Skill Cooldown (Tommy, 2026-12-27: "skill should reduce the cooldown by 2
-    // seconds per level"). what the insect he takes gets is read as he casts it (ControlledAttackBonus, ControlledHealthBonus)
-    public override void OnPath3Upgrade(int level)
-    {
-        baseSkillCooldown = Mathf.Max(0f, data.baseSkillCooldown - level * (PSData?.path3CooldownReductionPerLevel ?? 2f));
-    }
+    // what the insect he takes gets is read as he casts it (ControlledAttackBonus, ControlledHealthBonus), and his cooldown's 2
+    // seconds a Skill level are every plant's own line now (Plant.UpdateStats, PlantData.path3CooldownReductionPerLevel)
+    public override void OnPath3Upgrade(int level) { }
 
     // while he is selected the insect his mind goes for is outlined in purple (Tommy, 2026-12-25: "when selecting the poison
     // shroom in game, please highlight its target in purple"), the purple his name is written in
@@ -680,14 +677,12 @@ public class PoisonShroom : Shooter
     {
         float adpl = PSData?.path3ControlledAttackPerLevel ?? 0.1f;
         float hppl = PSData?.path3ControlledHealthPerLevel ?? 0.25f;
-        float cdrpl = PSData?.path3CooldownReductionPerLevel ?? 2f;
         string desc = details
             ? $"Take over an insect's mind, granting it <color=green><b>[({(PSData?.baseControlledHealthBonus ?? 0.5f) * 100f:F0}%) + ({hppl * 100f:F0}%/Lvl.)]</b></color> <color=red><b>Max Health</b></color>. For the remainder of its lifetime, it walks backwards along the path and fights for the garden."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{ControlledLine()}{UpgradesBreak}" +
                $"Increase the controlled insect's <color=green><b>Attack Damage</b></color> by <color=green><b>{adpl * 100f:F0}%</b></color> per level. [<color=green><b>+{adpl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
                $"Increase the controlled insect's <color=red><b>Max Health</b></color> by <color=green><b>{hppl * 100f:F0}%</b></color> per level. [<color=green><b>+{hppl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
-               $"Reduce <color=green><b>Base Skill Cooldown</b></color> by <color=green><b>{cdrpl:0.#}s</b></color> per level. [<color=green><b>-{cdrpl * effectivePath3Level:0.#}s</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
                $"{Level5Section(path3Level, $"The controlled insect's attacks also apply the {GetName()}'s <color=#FF80C0><b>On-Hit</b></color> effects.\n\nElite insects can be mind controlled.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +

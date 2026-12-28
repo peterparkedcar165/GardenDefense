@@ -188,6 +188,10 @@ public class PlantData : ScriptableObject
     public float basePassiveCooldown;
     public float basePassiveDuration;
     public float baseSkillCooldown;
+    [Tooltip("seconds each Skill level takes off its Base Skill Cooldown (Tommy, 2026-12-28: every plant, \"make it minimal, like 1-2 " +
+        "seconds per level\"): 2 from a base of 45 s up, 1 under it, the Saguaro's 0.2 from his 5 s (Claude's numbers). the Rhodiola's 10 " +
+        "and the Poison Shroom's 2 are older and Tommy's")]
+    public float path3CooldownReductionPerLevel;
     public float baseSkillDuration;
     public float channelDuration;   // how long the plant cannot auto-attack while casting its skill
     public float baseSkillRadius;
