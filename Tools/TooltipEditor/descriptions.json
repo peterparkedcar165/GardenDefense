@@ -2047,6 +2047,12 @@
   },
   {
    "group": "Used elsewhere in the game",
+   "value": "#7FD8BE",
+   "name": "Unique",
+   "uses": 5
+  },
+  {
+   "group": "Used elsewhere in the game",
    "value": "#BBBBBB",
    "name": "",
    "uses": 5
@@ -2089,8 +2095,20 @@
   },
   {
    "group": "Used elsewhere in the game",
+   "value": "#A9A9A9",
+   "name": "Retained",
+   "uses": 3
+  },
+  {
+   "group": "Used elsewhere in the game",
    "value": "#AAAAAA",
    "name": "Oblivious",
+   "uses": 3
+  },
+  {
+   "group": "Used elsewhere in the game",
+   "value": "#87CEEB",
+   "name": "Slow",
    "uses": 3
   },
   {
@@ -2110,6 +2128,12 @@
    "value": "#FFD27F",
    "name": "\").Append(status).Append(\"",
    "uses": 3
+  },
+  {
+   "group": "Used elsewhere in the game",
+   "value": "#FF8C00",
+   "name": "Taunt",
+   "uses": 2
   },
   {
    "group": "Used elsewhere in the game",
@@ -2137,12 +2161,6 @@
   },
   {
    "group": "Used elsewhere in the game",
-   "value": "#A9A9A9",
-   "name": "Retained",
-   "uses": 2
-  },
-  {
-   "group": "Used elsewhere in the game",
    "value": "#6B8E23",
    "name": "Mire",
    "uses": 2
@@ -2151,12 +2169,6 @@
    "group": "Used elsewhere in the game",
    "value": "#AAFF44",
    "name": "",
-   "uses": 2
-  },
-  {
-   "group": "Used elsewhere in the game",
-   "value": "#87CEEB",
-   "name": "Slow",
    "uses": 2
   },
   {
@@ -2182,12 +2194,6 @@
    "value": "#88DDFF",
    "name": "Ice Damage",
    "uses": 2
-  },
-  {
-   "group": "Used elsewhere in the game",
-   "value": "#FF8C00",
-   "name": "Taunt",
-   "uses": 1
   },
   {
    "group": "Used elsewhere in the game",
@@ -2247,6 +2253,18 @@
    "group": "Used elsewhere in the game",
    "value": "#3399FF",
    "name": "Waterlily",
+   "uses": 1
+  },
+  {
+   "group": "Used elsewhere in the game",
+   "value": "#D0E8FF",
+   "name": "Anemone",
+   "uses": 1
+  },
+  {
+   "group": "Used elsewhere in the game",
+   "value": "#2E8B57",
+   "name": "Kelp",
    "uses": 1
   }
  ]
