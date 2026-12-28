@@ -23,7 +23,7 @@ MonoBehaviour:
   baseMagicPower: 0
   baseAttackSpeed: 0.5
   baseAttackRange: 0.3
-  baseMovementSpeed: 0.3
+  baseMovementSpeed: 0.2
   baseTargetingRange: 1
   baseArmor: 23
   baseMagicArmor: -15
@@ -68,4 +68,4 @@ MonoBehaviour:
   hitSound:
     clips: []
   armorBonusWhileShielded: 225
-  moveSpeedBonusWhileUnshielded: 0.5
+  moveSpeedBonusWhileUnshielded: 0.3
