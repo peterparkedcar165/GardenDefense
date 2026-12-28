@@ -132,7 +132,7 @@ MonoBehaviour:
   contagionTargets: 1
   contagionRange: 1.5
   maxPassivePrimerCooldown: 4
-  maxControlled: 3
+  maxControlled: 2
   path3ControlledAttackPerLevel: 0.1
   baseControlledHealthBonus: 0.5
   path3ControlledHealthPerLevel: 0.25

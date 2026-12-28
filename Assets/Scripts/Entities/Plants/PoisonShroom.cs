@@ -44,7 +44,7 @@ public class PoisonShroom : Shooter
     // PoisonField, PoisonBlob and prefabs nothing uses any more): how many insects can be under it at once (Tommy, 2026-12-26:
     // 3, SkillHeld), and what the one he takes gets: Attack Damage per Skill level (proposal), and Max Health (Tommy,
     // 2026-12-27: "change the max health bonus to 50% + 25% per level")
-    public int MaxControlled => Mathf.Max(1, PSData?.maxControlled ?? 3);
+    public int MaxControlled => Mathf.Max(1, PSData?.maxControlled ?? 2);
     public float ControlledAttackBonus => (PSData?.path3ControlledAttackPerLevel ?? 0.1f) * effectivePath3Level;
     public float ControlledHealthBonus => (PSData?.baseControlledHealthBonus ?? 0.5f) + (PSData?.path3ControlledHealthPerLevel ?? 0.25f) * effectivePath3Level;
 

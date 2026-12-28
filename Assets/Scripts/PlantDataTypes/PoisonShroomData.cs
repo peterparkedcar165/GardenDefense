@@ -39,8 +39,8 @@ public class PoisonShroomData : PlantData
     public float maxPassivePrimerCooldown = 4f;
 
     [Header("Path 3 (Mind Control)")]
-    [Tooltip("how many insects can be under Mind Control at once, every Poison Shroom's counted together; with that many the skill can't be cast (Tommy, 2026-12-26: 3)")]
-    public int maxControlled = 3;
+    [Tooltip("how many insects can be under Mind Control at once, every Poison Shroom's counted together; with that many the skill can't be cast (Tommy, 2026-12-28: 2; it was 3)")]
+    public int maxControlled = 2;
     [Tooltip("Attack Damage the insect he turns gets per Skill level (Claude's number, proposal: 10%)")]
     public float path3ControlledAttackPerLevel = 0.1f;
     [Tooltip("Max Health the insect he turns gets whatever his Skill level (Tommy, 2026-12-27: 50%)")]
