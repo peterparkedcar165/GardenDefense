@@ -20,6 +20,21 @@ public class IceBeam : MonoBehaviour
     [SerializeField] private float beamWidth = 0.2f;
     [SerializeField] private float turnSpeedDegreesPerSecond = 720f;
 
+    // the screen shakes as it does for the Sunflower's sunray (Tommy, 2026-12-28: "the lazer, when it hits, it should have the same
+    // screen shake as the sunray"), for as long as the beam can be seen on an insect, then it eases out. two beams shake no harder
+    [Tooltip("how hard the view shakes, in game pixels, while the beam is on an insect (under 1: a pixel, less often). the Sunray's is 0.5")]
+    [SerializeField] private float shakePixels = 0.5f;
+    private int _shake;
+    private bool _shaking;
+
+    private void ShakeWhile(bool hitting)
+    {
+        if (hitting == _shaking) return;
+        _shaking = hitting;
+        if (hitting) _shake = ScreenShake.Begin(shakePixels);
+        else ScreenShake.End(_shake);
+    }
+
     private readonly List<Insect> _currentHits = new List<Insect>();
 
     private IceBeamLook _look;
@@ -30,6 +45,7 @@ public class IceBeam : MonoBehaviour
     private void OnDisable()
     {
         _currentHits.Clear();
+        ShakeWhile(false);
         if (_look != null) _look.Finish();
     }
 
@@ -111,6 +127,7 @@ public class IceBeam : MonoBehaviour
         if (_look == null) _look = IceBeamLook.Create(_owner);
         // one that pierces splashes on every insect it goes through too, not only where it stops
         if (_look != null) _look.Shine(origin, direction, beamLength, piercesAll ? _currentHits : null);
+        ShakeWhile(Shows && _currentHits.Count > 0);
     }
 
     // line of sight (Tommy, 2026-11-27): the beam stops at the first obstacle in its way, like his shots (from low

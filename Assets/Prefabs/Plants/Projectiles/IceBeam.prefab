@@ -46,3 +46,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   beamWidth: 0.2
   turnSpeedDegreesPerSecond: 720
+  shakePixels: 0.5
