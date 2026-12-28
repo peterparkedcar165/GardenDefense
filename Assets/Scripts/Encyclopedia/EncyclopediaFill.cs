@@ -192,11 +192,11 @@ public static class EncyclopediaFill
 
     public static string PlantTagId(AttackStyle style) => "PT_" + style;
 
-    // the Elder tag (Tommy, 2026-12-02), on every plant whose PlantData.category is Elder, with his text; its page lists the
-    // elder plants found. the colour is Claude's (proposal)
-    public const string ElderTagId = "PT_Elder";
-    private const string ElderColor = "#7FD8BE";
-    private const string ElderDesc = "Elder plants cost more but are very powerful. Only one of each Elder plant can exist on the garden at a time.";
+    // the Unique tag (Tommy, 2026-12-02 as Elder, renamed 2026-12-27), on every plant whose PlantData.category is Unique,
+    // with his text; its page lists the unique plants found. the colour is Claude's (proposal)
+    public const string UniqueTagId = "PT_Unique";
+    private const string UniqueColor = "#7FD8BE";
+    private const string UniqueDesc = "Unique plants cost more but are very powerful. Only one of each Unique plant can exist on the garden at a time.";
 
     public static void AddPlantTags(EncyclopediaData data, IDictionary<string, PlantData> plantData)
     {
@@ -209,12 +209,12 @@ public static class EncyclopediaFill
                     tag.sources.Add(new EncySource { kind = "plants", id = plant.id, name = plant.name });
             data.tags.Add(tag);
         }
-        if (data.tags.Exists(t => t.id == ElderTagId)) return;
-        EncyTag elder = new EncyTag { id = ElderTagId, name = "Elder", color = ElderColor, group = "Plant", desc = ElderDesc };
+        if (data.tags.Exists(t => t.id == UniqueTagId)) return;
+        EncyTag unique = new EncyTag { id = UniqueTagId, name = "Unique", color = UniqueColor, group = "Plant", desc = UniqueDesc };
         foreach (EncyPlant plant in data.plants)
-            if (!plant.locked && plantData.TryGetValue(plant.id, out PlantData pd) && pd.category == PlantData.PlantCategory.Elder)
-                elder.sources.Add(new EncySource { kind = "plants", id = plant.id, name = plant.name });
-        data.tags.Add(elder);
+            if (!plant.locked && plantData.TryGetValue(plant.id, out PlantData pd) && pd.category == PlantData.PlantCategory.Unique)
+                unique.sources.Add(new EncySource { kind = "plants", id = plant.id, name = plant.name });
+        data.tags.Add(unique);
     }
 
     // insects

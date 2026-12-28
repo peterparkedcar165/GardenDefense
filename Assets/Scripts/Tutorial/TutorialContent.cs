@@ -133,7 +133,7 @@ public static class TutorialContent
     {
         new TutorialPage("No need to say anything, I already know what you're thinking.\n\nYou're wondering who I am. I'm the <b><color=purple>Poison Shroom</color></b>, and I read minds."),
         new TutorialPage("Click on me (or press <b>{slot}</b>), then place me wherever you like!\n\nI float, so any free tile will do, even <b><color=#4FC3F7>Water</color></b>. Just not the path.", TutorialEvents.PlaceThisPlant),
-        new TutorialPage("Oh, and I'm an <b><color=#7FD8BE>Elder</color></b> plant, so there can only be one of me in your garden at a time.\n\nWe <b><color=purple>Poison</color></b> plants also love the <b>moonlight</b>: on a clear night, we get an extra <b>Passive</b> point!"),
+        new TutorialPage("Oh, and I'm a <b><color=#7FD8BE>Unique</color></b> plant, so there can only be one of me in your garden at a time.\n\nWe <b><color=purple>Poison</color></b> plants also love the <b>moonlight</b>: on a clear night, we get an extra <b>Passive</b> point!"),
         new TutorialPage("I attack the mind of one insect at a time, dealing <b><color=purple>Poison</color></b> <b><color=#FFB6C1>Magic Damage</color></b>.\n\nI can feel where they are, so hiding behind obstacles won't save them from me!"),
         new TutorialPage("My <b>passive</b> leaves <b><color=purple>Neurotoxin</color></b> in their heads, which keeps hurting them for a while. The more <b><color=red>Health</color></b> they have left, the more it hurts!\n\nAnd when an insect dies with it, it spreads to the next one nearby."),
         new TutorialPage("And my skill? I take over an insect's mind, <b>for good</b>! It walks back along the path and fights for us until it drops."),
@@ -183,7 +183,7 @@ public static class TutorialContent
     {
         new TutorialPage("Shh... quiet. You'll scare them off.\n\nI'm the <b><color=green>Leaf Ranger</color></b>. I take my time, but I make every arrow count."),
         new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nDistance doesn't matter, I can shoot across the whole garden. Just make sure nothing's in my way.", TutorialEvents.PlaceThisPlant),
-        new TutorialPage("I'm an <b><color=#7FD8BE>Elder</color></b> plant, so there can only be one of me in the garden at a time. I work better alone anyway."),
+        new TutorialPage("I'm a <b><color=#7FD8BE>Unique</color></b> plant, so there can only be one of me in the garden at a time. I work better alone anyway."),
         new TutorialPage("I don't shoot often, but when I do, it hurts. My arrows deal a lot of <b><color=green>Grass</color></b> <b><color=#A0522D>Physical Damage</color></b>."),
         new TutorialPage("My <b>passive</b> keeps my eyes sharp, even in the dark, and gives me a better chance to land a <b><color=#FFD700>critical hit</color></b>.\n\nAnd when an insect is carrying another one, my arrow makes it drop its passenger."),
         new TutorialPage("When things get busy, use my skill, <b><color=green>Rapid Focus</color></b>. For a few seconds, I shoot much, much faster."),
@@ -233,7 +233,7 @@ public static class TutorialContent
     {
         new TutorialPage("So, this is the garden I have heard so much about. How... quaint.\n\nYou may call me <b><color=#4FC3F7>Lady Begonia</color></b>. I was exiled from my homeland. We will not be discussing why."),
         new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nDo pick a nice one.", TutorialEvents.PlaceThisPlant),
-        new TutorialPage("I am an <b><color=#7FD8BE>Elder</color></b> plant, so there is only ever one of me in a garden. Obviously."),
+        new TutorialPage("I am a <b><color=#7FD8BE>Unique</color></b> plant, so there is only ever one of me in a garden. Obviously."),
         new TutorialPage("I do not hurt insects myself. My mist keeps putting <b><color=#4FC3F7>Water</color></b> <b>primers</b> on them, and leaves them weaker to <b><color=green>Grass</color></b> attacks.\n\nThe others can do the dirty work."),
         new TutorialPage("My <b>passive</b> shares my power with the plants in my mist: their <b>Elemental Reactions</b> get stronger, they deal more <b><color=green>Grass</color></b> damage, and their <b><color=green>Germinate</color></b> goes off sooner."),
         new TutorialPage("My skill blesses every plant in my mist. They attack faster, and their <b><color=#4FC3F7>Water</color></b> and <b><color=green>Grass</color></b> hits let the next <b>primer</b> come sooner."),
@@ -243,7 +243,7 @@ public static class TutorialContent
     {
         new TutorialPage("Yes, I'm a plant. No, I don't lay eggs. Please stop asking.\n\nI'm the <b><color=#FF8C00>Bird of Paradise</color></b>, pleased to meet you!"),
         new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nClose to the path, please. I fight with my talons!", TutorialEvents.PlaceThisPlant),
-        new TutorialPage("I'm an <b><color=#7FD8BE>Elder</color></b> plant, so there can only be one of me in your garden at a time.\n\nAnd like every <b><color=#B2EBF2>Wind</color></b> plant, I get an extra <b>Passive</b> point on <b>high ground</b>!"),
+        new TutorialPage("I'm a <b><color=#7FD8BE>Unique</color></b> plant, so there can only be one of me in your garden at a time.\n\nAnd like every <b><color=#B2EBF2>Wind</color></b> plant, I get an extra <b>Passive</b> point on <b>high ground</b>!"),
         new TutorialPage("I slash at one insect at a time, dealing <b><color=#B2EBF2>Wind</color></b> <b><color=#A0522D>Physical Damage</color></b>.\n\nEvery hit builds up my <b><color=#B2EBF2>Talon Focus</color></b>, which makes me attack faster and faster!"),
         new TutorialPage("With my <b>passive</b>, <b><color=#B2EBF2>Talon Focus</color></b> makes every hit hurt more, too.\n\nIt fades when I run out of insects to hit, so keep them coming!"),
         new TutorialPage("My skill is called <b><color=#B2EBF2>Three Talon Strike</color></b>. For a while, I attack even faster, and every slash also hits two more insects nearby!"),
@@ -281,7 +281,7 @@ public static class TutorialContent
     {
         new TutorialPage("Come closer, young one. My eyes aren't what they used to be... and no, eating carrots does not help.\n\nI'm the <b><color=#ED9121>Carrot</color></b>, a very old friend of the earth."),
         new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nThese old roots can handle almost any ground.", TutorialEvents.PlaceThisPlant),
-        new TutorialPage("I'm an <b><color=#7FD8BE>Elder</color></b> plant, so there can only be one of me in your garden at a time. One old root is plenty."),
+        new TutorialPage("I'm a <b><color=#7FD8BE>Unique</color></b> plant, so there can only be one of me in your garden at a time. One old root is plenty."),
         new TutorialPage("I make the earth burst open under my target, dealing <b><color=green>Grass</color></b> <b><color=#A0522D>Physical Damage</color></b> to it and the insects around it.\n\nObstacles can't stop me, the earth goes right under them."),
         new TutorialPage("My <b>passive</b> is a <b><color=#B87333>Soil Bond</color></b>. Click on me, then on the <b>Bond</b> button, and pick a plant that shoots!\n\nI can attack whatever it can reach, and its hits let me attack sooner. In return, it gets a bit of my range."),
         new TutorialPage("My skill sends a line of carrots bursting out of the ground, knocking insects out of the way!"),

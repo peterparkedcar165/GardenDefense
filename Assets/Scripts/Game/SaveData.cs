@@ -239,13 +239,15 @@ public class SaveData
         return 0;
     }
 
-    // plants renamed after saves began, old plantName then new (Tommy, 2026-12-03: the Cactus is the Saguaro), and
-    // the Discoveries keys that changed with them; SaveManager.MigrateRenamedPlants moves a save over when it loads
+    // plants renamed after saves began, old plantName then new (Tommy, 2026-12-03: the Cactus is the Saguaro), and the
+    // Discoveries keys that changed since (with them, and the Elder tag that is Unique since 2026-12-27);
+    // SaveManager.MigrateRenamedPlants moves a save over when it loads
     public static readonly string[][] RenamedPlants = { new[] { "Cactus", "Saguaro" } };
     public static readonly string[][] RenamedDiscoveries =
     {
         new[] { "plants:Cactus", "plants:Saguaro" },
         new[] { "effects:CactusArmor", "effects:SaguaroArmor" },
+        new[] { "tags:PT_Elder", "tags:PT_Unique" },
     };
 
     // everything this save keeps under a plant's old name moves to its new one: unlocked, seen, its exp record and its

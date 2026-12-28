@@ -328,7 +328,7 @@ public abstract class Plant : Entity, IAttackable
     }
 
     // how many currently-alive plants on the field share this exact PlantData asset - used to
-    // enforce PlantData.placementLimit (e.g. Elder plants capped at 1 live copy)
+    // enforce PlantData.placementLimit (e.g. Unique plants capped at 1 live copy)
     public static int CountAlive(PlantData data)
     {
         if (data == null) return 0;
@@ -338,13 +338,13 @@ public abstract class Plant : Entity, IAttackable
         return count;
     }
 
-    // Elder plants are capped at 1 live copy even when placementLimit is left at 0 (unset) - no
-    // need to remember to author placementLimit separately for every Elder plant
+    // Unique plants are capped at 1 live copy even when placementLimit is left at 0 (unset) - no
+    // need to remember to author placementLimit separately for every Unique plant
     public static bool AtPlacementLimit(PlantData data)
     {
         if (data == null) return false;
         int limit = data.placementLimit > 0 ? data.placementLimit
-            : data.category == PlantData.PlantCategory.Elder ? 1 : 0;
+            : data.category == PlantData.PlantCategory.Unique ? 1 : 0;
         return limit > 0 && CountAlive(data) >= limit;
     }
 
@@ -414,14 +414,14 @@ public abstract class Plant : Entity, IAttackable
         }
     }
 
-    // called right after placing a new plant: if it's Elder-tier (capped at 1 live copy) and an
+    // called right after placing a new plant: if it's Unique (capped at 1 live copy) and an
     // older dead copy of that exact same plant is still sitting as a revivable ghost elsewhere,
     // that ghost has to be invalidated - reviving it later would create a second live copy of a
     // plant that's only ever supposed to have one
     public static void ClearGhostsOfSameType(Plant placed)
     {
         if (placed == null || placed.selfPrefab == null || placed.data == null) return;
-        if (placed.data.category != PlantData.PlantCategory.Elder) return;
+        if (placed.data.category != PlantData.PlantCategory.Unique) return;
 
         foreach (var kvp in Tile.allTiles)
         {
@@ -432,7 +432,7 @@ public abstract class Plant : Entity, IAttackable
         }
     }
 
-    // a ghost that can no longer be revived (a plant placed or transplanted onto its tile, a new Elder of its kind): its exp
+    // a ghost that can no longer be revived (a plant placed or transplanted onto its tile, a new Unique plant of its kind): its exp
     // is banked for the level like any plant that died and stayed dead, then the record goes (Tommy, 2026-12-01: a plant
     // that dies and isn't revived doesn't lose its exp; it used to be dropped with the record)
     public static void DiscardDeadRecord(Tile tile)
