@@ -497,7 +497,7 @@ TextureImporter:
       edges: []
       weights: []
     outline: []
-    customData:
+    customData: 
     physicsShape: []
     bones: []
     spriteID: 3ef6c2ccdf0a4fd987d01d8d3438c812
@@ -514,6 +514,12 @@ TextureImporter:
     nameFileIdTable:
       snowdrop_fire_loop_0: 3924415161534549328
       snowdrop_fire_loop_1: -3931505973799195673
+      snowdrop_fire_loop_10: -2704478651329660715
+      snowdrop_fire_loop_11: -7152794119104656937
+      snowdrop_fire_loop_12: 3070106195300999884
+      snowdrop_fire_loop_13: 5397927414460915623
+      snowdrop_fire_loop_14: -6955589087851610077
+      snowdrop_fire_loop_15: 2167600701450831152
       snowdrop_fire_loop_2: -4594329535649708552
       snowdrop_fire_loop_3: 7906735988699631727
       snowdrop_fire_loop_4: -6388274500602411119
@@ -522,12 +528,6 @@ TextureImporter:
       snowdrop_fire_loop_7: 7291899997551071249
       snowdrop_fire_loop_8: -8173290050568611079
       snowdrop_fire_loop_9: -5474811341465446533
-      snowdrop_fire_loop_10: -2704478651329660715
-      snowdrop_fire_loop_11: -7152794119104656937
-      snowdrop_fire_loop_12: 3070106195300999884
-      snowdrop_fire_loop_13: 5397927414460915623
-      snowdrop_fire_loop_14: -6955589087851610077
-      snowdrop_fire_loop_15: 2167600701450831152
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
