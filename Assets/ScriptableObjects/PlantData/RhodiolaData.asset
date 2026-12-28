@@ -14,14 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::RhodiolaData
   plantPrefab: {fileID: 155170275551995472, guid: 5bb64dfb4ca8ae54597ca1453e8ba0c1, type: 3}
   icon: {fileID: 4110538504106030665, guid: 351fceedde1540ceb77acf3ca5b77b31, type: 3}
-  attackStyle: 0
+  portraitSprite: {fileID: 0}
   skillIcon: {fileID: 21300000, guid: 6ab76417e38146e58ab7bddd212951a4, type: 3}
+  potLift: 0
+  attackStyle: 0
   plantName: Rhodiola
   displayName: Rhodiola Rosea
   voicePitchSemitones: 2
   role: 2
   elementalType: 2
   damageType: 1
+  harmless: 0
   sunCost: 85
   placementLimit: 0
   tauntValue: 1
@@ -53,6 +56,7 @@ MonoBehaviour:
   baseDotResistance: 0
   baseHeatResistance: 0
   baseColdResistance: 0
+  heatImmune: 0
   baseRespiration: 0
   basePhysicalDamage: 0
   baseMagicDamage: 0
@@ -98,6 +102,7 @@ MonoBehaviour:
   baseSkillHealth: 0
   basePassiveDamage: 0
   baseSkillDamage: 0
+  autoCastMinScore: 1
   attackSound:
     clips:
     - clip: {fileID: 8300000, guid: 506df28b42cb4980ae6fead703b975dd, type: 3}
@@ -117,11 +122,13 @@ MonoBehaviour:
   drainMoteSpeedUpTime: 0.5
   drainArcPerUnit: 0.3
   drainArcMin: 0.4
+  drainArcRandom: 0.1
   path1AttackDamagePerLevel: 2
   path1AttackRangePerLevel: 0.3
   path1GrassDamagePerLevel: 0.05
   path1SapEfficiencyPerLevel: 0.1
   baseGrassConversion: 1
+  maxLevelGrassDamage: 0.35
   goldenSapCap: 200
   path2GoldenSapCapPerLevel: 20
   sapConversion: 1
@@ -151,7 +158,14 @@ MonoBehaviour:
   reviveSound:
     clips:
     - clip: {fileID: 8300000, guid: 118b9673615c42698dc4a85e455c6f6c, type: 3}
-      volume: 0.3
+      volume: 0.15
+      minPitch: 0.95
+      maxPitch: 1.05
+      alwaysPlay: 0
+  moteArriveSound:
+    clips:
+    - clip: {fileID: 8300000, guid: c1f4bc53b0ae4f45aa3c8c70ab5df42e, type: 3}
+      volume: 0.1
       minPitch: 0.95
       maxPitch: 1.05
       alwaysPlay: 0
@@ -161,10 +175,3 @@ MonoBehaviour:
     end: {fileID: 8300000, guid: 38bde89e94d6411dbc780435dd3b9b71, type: 3}
     volume: 0.1
     earlyShare: 0.4
-  moteArriveSound:
-    clips:
-    - clip: {fileID: 8300000, guid: c1f4bc53b0ae4f45aa3c8c70ab5df42e, type: 3}
-      volume: 0.1
-      minPitch: 0.95
-      maxPitch: 1.05
-      alwaysPlay: 0
