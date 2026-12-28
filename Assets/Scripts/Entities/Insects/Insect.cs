@@ -197,13 +197,14 @@ public abstract class Insect : Entity, IAttackable
     // the wave that spawned it (ProceduralLevel through SpawnManager.Spawn), for its health scaling and
     // its mulch count while two waves run at once. 0: spawned some other way, so the current wave
     [System.NonSerialized] public int spawnWave;
-    // spawned by its wave's elite group (ProceduralLevel)
+    // spawned by its wave's elite group (ProceduralLevel). whether it is an elite at all is CountsAsElite
     [System.NonSerialized] public bool isElite;
     // how the wind takes it (InsectData.weight); an elite is always heavy (Tommy, 2026-12-04). the dandelion's cyclone no
     // longer reads it (it gathers every insect but a boss since 2026-12-05)
-    public InsectWeight Weight => isElite ? InsectWeight.Heavy : data != null ? data.weight : InsectWeight.Medium;
-    // an elite: from an elite group, or one by its own data (InsectData.threatType Elite, the word on its card; none today).
-    // the poison shroom's mind control only takes one at his max skill level (Tommy, 2026-12-26)
+    public InsectWeight Weight => CountsAsElite ? InsectWeight.Heavy : data != null ? data.weight : InsectWeight.Medium;
+    // an elite: from an elite group, or one by its own data (InsectData.threatType Elite, the word on its card): the Queen Ant
+    // (Tommy, 2026-12-27: "queen ants should be considered Elite insects"). the poison shroom's mind control only takes one at
+    // his max skill level (Tommy, 2026-12-26)
     public bool CountsAsElite => isElite || (data != null && data.threatType == ThreatType.Elite);
     // a boss (InsectData.threatType Boss): the dandelion's cyclone only slows it
     public bool IsBoss => data != null && data.threatType == ThreatType.Boss;

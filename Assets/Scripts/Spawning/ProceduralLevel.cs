@@ -463,6 +463,7 @@ public class ProceduralLevel : SpawnManager
     private static void AddPreview(List<WavePreviewEntry> list, InsectData data, int count, bool elite, float first, float? companionsOverride = null)
     {
         if (data == null || count <= 0) return;
+        elite |= data.threatType == ThreatType.Elite;   // the Queen Ant is one wherever she comes from (Insect.CountsAsElite)
         // each Fruit Fly and Termite brings its companions (a Termite swarm's size is random: its average)
         float companions = companionsOverride ?? (data is FruitFlyData fly ? fly.companionCount : data is TermiteData termite ? termite.AverageCompanions : 0f);
         count = Mathf.RoundToInt(count * (1f + Mathf.Max(0f, companions)));

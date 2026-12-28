@@ -40,7 +40,7 @@ public static class AutoCastAim
     {
         float s = 1f + Mathf.Min(1f, 0.5f * Mathf.Max(0f, insect.health) / 1000f);
         if (insect.IsBoss) s *= 5f;
-        else if (insect.isElite) s *= 3f;
+        else if (insect.CountsAsElite) s *= 3f;
         if (PathProgress(insect) > 0.5f) s += 0.5f;
         return s;
     }

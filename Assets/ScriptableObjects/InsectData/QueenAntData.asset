@@ -47,7 +47,7 @@ MonoBehaviour:
   baseDotResistance: 0
   flatPhysicalDamageReduction: 0
   threatValue: 6
-  threatType: 1
+  threatType: 2
   carryPriority: 0
   baseEvasion: 0
   baseAccuracy: 0
