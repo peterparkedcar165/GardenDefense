@@ -54,6 +54,9 @@ public class AcornKnight : Aura
     private bool Throwing => Time.time < _throwFacingUntil;
     private bool _throwFacingRight;
     private Coroutine _throwRoutine;
+    // the last swing's clip plays until then, and the next one waits for it: Vengeful Guard can have it ready sooner, but his
+    // body only leaves a swing at its end, so one started before would land its hits with no swing to see (as in the throw)
+    private float _swingUntil;
 
     private AcornKnightData AcornData => data as AcornKnightData;
 
@@ -208,9 +211,10 @@ public class AcornKnight : Aura
         if (data.target != this) return;
         _noDamageTimer = 0f;
 
-
+        // Vengeful Guard: the timer counts up to his cooldown, so a hit that brings his next swing closer adds to it. it took
+        // away until 2026-12-27, which put the swing off (Tommy: "fix vengeful guard")
         if (IsDefensiveStance && data.damageType == DamageType.Physical && SkillTreeManager.HasUnlock(this, CounterStanceUnlock))
-            attackCooldownTimer = Mathf.Max(0f, attackCooldownTimer - CounterStanceCooldownReduction);
+            attackCooldownTimer += CounterStanceCooldownReduction;
     }
 
     // one array each, not a new one for every insect a strike or bash hits
@@ -248,7 +252,7 @@ public class AcornKnight : Aura
         bool stunned = IsStunned || IsChanneling;
         if (attackCooldownTimer < attackCooldown)
             attackCooldownTimer += Time.deltaTime;
-        else if (!stunned && !Throwing && _mainTarget != null)
+        else if (!stunned && !Throwing && Time.time >= _swingUntil && _mainTarget != null)
         {
             FaceAttackTarget(_mainTarget.gameObject);
             Attack();
@@ -404,6 +408,7 @@ public class AcornKnight : Aura
             float bashLength = ClipLength(bashClipFrames);
             float bashSpeed = Mathf.Max(1f, bashLength / Mathf.Max(0.01f, attackCooldown));
             PlayBodyAnimation(BodyBashTrigger, bashLength, bashLength / bashSpeed);
+            _swingUntil = Time.time + bashLength / bashSpeed;
             float smackDelay = Mathf.Max(0, bashStrikeFrame) / (Mathf.Max(0.01f, attackClipFrameRate) * bashSpeed);
             BeginAttackWindup(smackDelay, () =>
             {
@@ -416,6 +421,7 @@ public class AcornKnight : Aura
         float clipLength = ClipLength(attackClipFrames);
         float speed = Mathf.Max(1f, clipLength / Mathf.Max(0.01f, attackCooldown));
         PlayBodyAnimation(BodyAttackTrigger, clipLength, clipLength / speed);
+        _swingUntil = Time.time + clipLength / speed;
 
         if (_swordSetRoutine != null) StopCoroutine(_swordSetRoutine);
         _swordSetRoutine = StartCoroutine(SwordSetRoutine(target, speed));
@@ -695,6 +701,7 @@ public class AcornKnight : Aura
             _swordSetRoutine = null;
         }
         CancelAttackWindup();
+        _swingUntil = 0f; // the cut swing holds nothing back: he swings the moment the throw ends
         float throwLength = ClipLength(throwClipFrames);
         PlayBodyAnimation(BodySkillTrigger, throwLength, throwLength, interrupt: true);
         _throwFacingUntil = Time.time + throwLength;
