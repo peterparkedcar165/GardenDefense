@@ -150,6 +150,7 @@
     <Compile Include="Assets\Scripts\Entities\Plants\GhostFlicker.cs" />
     <Compile Include="Assets\Scripts\PlantDataTypes\BegoniaData.cs" />
     <Compile Include="Assets\Scripts\UI\PlantIconTooltip.cs" />
+    <Compile Include="Assets\Scripts\Environment\WaterObstacles.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WeatherEffects\HardCC\VortexLiftEffect.cs" />
     <Compile Include="Assets\Scripts\Entities\Projectiles\DandelionBeam.cs" />
     <Compile Include="Assets\Scripts\Audio\LevelMusic.cs" />
@@ -297,6 +298,7 @@
     <Compile Include="Assets\Scripts\StatusEffect\ElementalEffects\GrassPrimer.cs" />
     <Compile Include="Assets\Scripts\SpriteFadeInOut.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\MarketDayFertilizerData.cs" />
+    <Compile Include="Assets\Scripts\Environment\WaterReflectionStyle.cs" />
     <Compile Include="Assets\Scripts\Fertilizer\SeedLoanFertilizerEffect.cs" />
     <Compile Include="Assets\Scripts\Audio\MusicManager.cs" />
     <Compile Include="Assets\Scripts\Audio\SfxPlayer.cs" />
@@ -394,6 +396,7 @@
     <Compile Include="Assets\Scripts\Mulch\SlowBonusMulchEffect.cs" />
     <Compile Include="Assets\Scripts\PathManager\PathManager.cs" />
     <Compile Include="Assets\Scripts\Entities\Insects\ICarrierInsect.cs" />
+    <Compile Include="Assets\Scripts\Environment\WaterReflections.cs" />
     <Compile Include="Assets\Scripts\SkillTree\PlantGrowthRoots.cs" />
     <Compile Include="Assets\Scripts\UI\MenuPanel\MenuPanel.cs" />
     <Compile Include="Assets\Scripts\UI\MenuPanel\ScreenBrightness.cs" />
@@ -541,6 +544,7 @@
     <Compile Include="Assets\Scripts\Fertilizer\GreedyGrowthFertilizerData.cs" />
     <Compile Include="Assets\Scripts\Mulch\CasterMulchData.cs" />
     <Compile Include="Assets\Scripts\Mulch\HealSplashMulchEffect.cs" />
+    <Compile Include="Assets\Scripts\Environment\WaterStars.cs" />
     <Compile Include="Assets\Scripts\Entities\Team.cs" />
     <Compile Include="Assets\Scripts\StatusEffect\WindshearPoisonEffect.cs" />
     <Compile Include="Assets\Scripts\Spawning\LevelConfig.cs" />
@@ -703,15 +707,19 @@
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Overlay.shader" />
+    <None Include="Assets\Shaders\WaterStar.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile-2-Pass.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap.shader" />
+    <None Include="Assets\Shaders\WaterSurface.shader" />
     <None Include="Assets\Shaders\SunRays.shader" />
     <None Include="Assets\Shaders\SpriteSilhouette.shader" />
     <None Include="Assets\Shaders\SpriteTint.hlsl" />
+    <None Include="Assets\Shaders\WaterMarkClear.shader" />
     <None Include="Assets\Resources\RangeCircle\SightShade.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
     <None Include="Assets\Shaders\ScreenBrightness.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
+    <None Include="Assets\Shaders\WaterReflection.shader" />
     <None Include="Assets\Resources\RangeCircle\RangeDisc.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\SDFFunctions.hlsl" />
@@ -728,6 +736,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Properties.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
+    <None Include="Assets\Shaders\WaterMix.hlsl" />
     <None Include="Assets\Shaders\CloudShadowCover.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader" />
@@ -737,6 +746,7 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile.shader" />
     <None Include="Assets\Shaders\UISilhouette.shader" />
     <None Include="Assets\Shaders\CloudShadowMask.shader" />
+    <None Include="Assets\Shaders\WaterSurface.hlsl" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Sprite.shader" />
   </ItemGroup>
   <ItemGroup>
