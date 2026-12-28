@@ -20,7 +20,7 @@ MonoBehaviour:
   attackStyle: 0
   plantName: Snowdrop
   displayName: Snowdrop
-  voicePitchSemitones: -8
+  voicePitchSemitones: 5
   role: 1
   elementalType: 4
   damageType: 1
