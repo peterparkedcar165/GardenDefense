@@ -137,6 +137,9 @@ public class Snowdrop : Shooter
         // appears/disappears the instant either condition changes
         bool isAttacking = !IsStunned && !IsChanneling;
         GameObject currentTarget = (IceBeamActive && isAttacking) ? FindTarget() : null;
+        RaiseOrLowerHands(currentTarget, isAttacking);
+        // the beam only comes once the ball is in his hands
+        if (_move != Move.BeamLoop) currentTarget = null;
         // he turns to a new target at once, not only on his next hit, so the beam doesn't leave him backwards
         if (currentTarget != null && (!_beamWasActive || !ReferenceEquals(currentTarget, _beamTargetGo))) FaceAttackTarget(currentTarget);
         DriveBeam(iceBeam, currentTarget, ref _beamWasActive, ref _beamTargetGo, ref _beamTargetInsect);
@@ -189,13 +192,13 @@ public class Snowdrop : Shooter
     // his body (Tommy's art, 2026-12-28, GD - Snowdrop Animations Prompt). his idle plays on its own; every other move is shown frame
     // by frame from here, so a snowball leaves on the very frame his hand lets go and his beam starts when his body says so. it
     // all waits while he is Frozen Solid
-    private enum Move { Idle, FireStart, FireLoop, FireEnd, ChargeStart, BeamStart, BeamLoop, SkillEnd, Bind }
-    private static readonly int[] MoveFrames = { 6, 4, 16, 3, 4, 9, 24, 3, 28 };
+    private enum Move { Idle, FireStart, FireLoop, FireEnd, ChargeStart, BeamStart, BeamLoop, SkillEnd, Bind, BeamRaise }
+    private static readonly int[] MoveFrames = { 6, 4, 16, 3, 4, 9, 24, 3, 28, 3 };
     private static readonly int[] MoveStates =
     {
         Animator.StringToHash("Idle"), Animator.StringToHash("FireStart"), Animator.StringToHash("FireLoop"), Animator.StringToHash("FireEnd"),
         Animator.StringToHash("SkillChargeStart"), Animator.StringToHash("SkillBeamStart"), Animator.StringToHash("SkillBeamLoop"),
-        Animator.StringToHash("SkillEnd"), Animator.StringToHash("Bind"),
+        Animator.StringToHash("SkillEnd"), Animator.StringToHash("Bind"), Animator.StringToHash("SkillEnd"),
     };
     // his fire loop holds two throws, one a hand: the ball leaves on its frames 1 and 9 (0 and 8 here), so this many apart, and a
     // throw is over this many frames after it
@@ -222,6 +225,7 @@ public class Snowdrop : Shooter
     {
         _move = move;
         _moveFrame = frame;
+        _noTargetFor = 0f;
         _shownFrame = -1;
         ShowMove();
     }
@@ -239,6 +243,7 @@ public class Snowdrop : Shooter
         int frame = Mathf.FloorToInt(_moveFrame);
         if (_move == Move.FireLoop) frame += _hand * (int)ThrowApart;
         frame = _move is Move.FireLoop or Move.BeamLoop ? frame % count : Mathf.Min(frame, count - 1);
+        if (_move == Move.BeamRaise) frame = count - 1 - frame;
         if (frame == _shownFrame) return;
         _shownFrame = frame;
         // held on the middle of the frame until the next one
@@ -281,11 +286,38 @@ public class Snowdrop : Shooter
             case Move.BeamLoop:
                 if (!IceBeamActive) StartMove(Move.SkillEnd);
                 break;
+            case Move.BeamRaise:
+                if (!IceBeamActive) StartMove(Move.SkillEnd, TurnedBack);
+                else if (over >= 0f) StartMove(Move.BeamLoop, Mathf.Min(over, 1f));
+                break;
             default:
                 if (over >= 0f) StartMove(Move.Idle);
                 break;
         }
         ShowMove();
+    }
+
+    // with no target while his beam lasts he goes back to his idle, and up again for the next one (Tommy, 2026-12-28), both by his
+    // skill's end: the ball shrinks and his hands come down into the idle's pose, and backwards for up, 3 frames each. he waits
+    // LowerAfter seconds first, so going from one target to the next doesn't make him drop his hands (Claude's pick)
+    private const float LowerAfter = 0.3f;
+    private float _noTargetFor;
+    // where the way up is on the way down, and the other way round
+    private float TurnedBack => Mathf.Max(0f, MoveFrames[(int)Move.SkillEnd] - _moveFrame);
+
+    private void RaiseOrLowerHands(GameObject target, bool canAttack)
+    {
+        if (!IceBeamActive || !canAttack) return;
+        if (_move == Move.BeamLoop)
+        {
+            if (target != null) _noTargetFor = 0f;
+            else if ((_noTargetFor += Time.deltaTime) >= LowerAfter) StartMove(Move.SkillEnd);
+        }
+        else if (target != null && _move is not (Move.ChargeStart or Move.BeamStart or Move.BeamRaise))
+        {
+            FaceAttackTarget(target);
+            StartMove(Move.BeamRaise, _move == Move.SkillEnd ? TurnedBack : 0f);
+        }
     }
 
     // a pixel of his 128 px frame (from the top left) in the world, as his body shows it now, mirrored when he faces right
