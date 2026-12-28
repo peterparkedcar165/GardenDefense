@@ -257,6 +257,9 @@ public abstract class Insect : Entity, IAttackable
     protected bool ShowingAttackPose => spriteAttackLeft != null && _attackPoseTimer > 0f;
     [System.NonSerialized] protected SpriteRenderer _spriteRenderer;
     protected bool _facingRight = false;
+    // in combat with another insect it faces that one (TrackFacing), and then again the way it faced before
+    private bool _facingFoe, _facedRight;
+    private const float FacingSlack = 0.05f;
     // its body animation, facing left like spriteLeft (Tommy, 2026-12-07: the Soldier Ant's idle and walk): this Animator
     // on its Visual plays its controller's Idle state while the insect stands still and its Walk state while it walks,
     // each from its first frame when it starts (with no Walk, walking shows spriteLeft). moved while it can't walk itself
@@ -790,10 +793,37 @@ public abstract class Insect : Entity, IAttackable
             if (r != null) r.forceRenderingOff = shouldHide;
     }
 
+    // the insect it is in combat with, null for none: for an enemy the friendly that holds it or the buckler that taunts it, for a
+    // friendly the enemy it goes for, or the one it stands and shoots at. two in combat face each other wherever their road leads
+    // (Tommy, 2026-12-28: "insects that are in combat should be facing each other. regardless of the waypoint's relative
+    // position, then when the combat is over it goes back to normal"). a summon and the buckler don't turn
+    private Insect Adversary()
+    {
+        if (carriedBy != null || this is Minion) return null;
+        Insect foe = team != Team.Friendly ? Taunter() as Insect
+            : this is IShooterInsect shooter ? (attackMovementPaused ? shooter.ShotTarget as Insect : null)
+            : _engagedEnemy;
+        return foe != null && foe.IsAlive ? foe : null;
+    }
+
     private void TrackFacing()
     {
         Vector2 delta = transform.position - _prevPosition;
-        if (Mathf.Abs(delta.x) > 0.001f)
+        Insect foe = Adversary();
+        if (foe != null)
+        {
+            if (!_facingFoe) _facedRight = _facingRight;
+            _facingFoe = true;
+            // a stunned or frozen one can't turn, and one right above or below keeps the way it faces
+            float side = foe.transform.position.x - transform.position.x;
+            if (Mathf.Abs(side) > FacingSlack && !HasEffect<HardCrowdControl>()) _facingRight = side > 0f;
+        }
+        else if (_facingFoe)
+        {
+            _facingFoe = false;
+            _facingRight = _facedRight;
+        }
+        else if (Mathf.Abs(delta.x) > 0.001f)
             _facingRight = delta.x > 0;
         // how long it has stood still; a paused frame moves nothing and changes nothing
         if (Time.deltaTime > 0f)
