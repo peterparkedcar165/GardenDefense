@@ -347,6 +347,9 @@ public class Snowdrop : Shooter
         if (IceBeamActive) attackSpeed = IceBeamAttackSpeed;
     }
 
+    // his throw sounds as the snowball goes, not as he winds up, and his beam's hits make no sound (a proposal of the prompt)
+    protected override bool PlaysOwnAttackSound => true;
+
     protected override void Shoot(Vector3 target)
     {
         if (IceBeamActive)
@@ -376,6 +379,8 @@ public class Snowdrop : Shooter
             ? _throwTarget : FindTarget();
         _throwTarget = null;
         if (primary != null) FaceAttackTarget(primary);
+        // as it leaves his hand, once for both when he throws two (Tommy, 2026-12-28)
+        if (data != null) SfxPlayer.Play(data.attackSound, transform.position);
         ThrowSnowball(primary != null ? PredictTargetPosition(primary) : _throwSpot, primary);
 
         // Path1 max (or Twin Shot): a second hit lands on whatever the next-most-valid target is

@@ -105,9 +105,19 @@ MonoBehaviour:
   baseSkillDamage: 0
   autoCastMinScore: 3
   attackSound:
-    clips: []
+    clips:
+    - clip: {fileID: 8300000, guid: f1a7fa2ee3214676b140d0643f15f9aa, type: 3}
+      volume: 0.1
+      minPitch: 0.95
+      maxPitch: 1.05
+      alwaysPlay: 0
   hitSound:
-    clips: []
+    clips:
+    - clip: {fileID: 8300000, guid: 5fe4059259264d7490f3e9876daf56e2, type: 3}
+      volume: 0.1
+      minPitch: 0.95
+      maxPitch: 1.05
+      alwaysPlay: 0
   skillSound:
     clips: []
   path1AttackDamagePerLevel: 2
