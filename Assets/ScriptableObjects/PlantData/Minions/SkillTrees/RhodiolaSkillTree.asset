@@ -60,7 +60,7 @@ MonoBehaviour:
   - nodes:
     - id: node5a_overgrowth
       nodeName: Spreading Regrowth
-      description: Attacks can form up to 2 extra smaller life essence that move towards the most injured plants, healing for 35% of the base amount.
+      description: Attacks can form up to 2 extra smaller life essence that move towards the most injured plants, healing for 35% of the base amount. With no injured plant left nearby, they move towards friendly insects and path blockers instead.
       maxRank: 1
       costPerRank: 2
       effects: []

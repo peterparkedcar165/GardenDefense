@@ -5,27 +5,29 @@ using UnityEngine;
 // animation takes it (a hop into her heal, the staff swung out sideways), and only lands there, never on her body.
 // landing runs onArrive (her heal, her sap, her Rejuvenating Burgeon) and pops the orb into a ring of sparkles
 // flying outward (Burst); the same ring bursts from the insect as the orb rises off it. Spreading Regrowth's smaller
-// motes (Tommy, 2026-12-03) are the same orb flying to another plant's middle instead (target). if the plant it flies
-// to dies or is uprooted first (her, for her own orb), it still flies to where that plant last was and bursts there
-// (Tommy, 2026-12-03; it used to fade out where it was); onArrive finds nothing to heal
+// motes (Tommy, 2026-12-03) are the same orb flying to another ally's middle instead (target: a plant, or a friendly insect
+// since 2026-12-27). if the one it flies to dies or is uprooted first (her, for her own orb), it still flies to where that
+// one last was and bursts there (Tommy, 2026-12-03; it used to fade out where it was); onArrive finds nothing to heal
 public class RhodiolaDrainOrb : MonoBehaviour
 {
     private const float FrameSeconds = 0.13f;
     private static Sprite[] _frames;
 
     private Rhodiola _owner;
-    // the plant it flies to, or none for her staff's tip
-    private Plant _target;
+    // the ally it flies to, or none for her staff's tip
+    private Entity _target;
     private bool _hasTarget;
     private Vector3 _lastDestination;
 
-    // the followed tip or plant's middle, kept as it goes, so once that plant is gone it is the last place it was
+    // whoever it flies to is still there
+    private bool Here => Rhodiola.Alive(_hasTarget ? _target : _owner);
+
+    // the followed tip or ally's middle, kept as it goes, so once that ally is gone it is the last place it was
     private Vector3 Destination
     {
         get
         {
-            bool here = _hasTarget ? _target != null && _target.IsAlive : _owner != null && _owner.IsAlive;
-            if (here) _lastDestination = _hasTarget ? _target.VisualCenter : _owner.StaffTipPosition;
+            if (Here) _lastDestination = _hasTarget ? _target.VisualCenter : _owner.StaffTipPosition;
             return _lastDestination;
         }
     }
@@ -69,11 +71,11 @@ public class RhodiolaDrainOrb : MonoBehaviour
     // topSpeed: then units a second along the straight line to the tip, eased from the one to the other over
     // speedUpTime seconds.
     // that flight arcs up arcPerUnit for every unit of its line, at least minArc.
-    // target: the plant it flies to instead of her staff (Spreading Regrowth). sizeScale: its share of the orb's size.
+    // target: the ally it flies to instead of her staff (Spreading Regrowth). sizeScale: its share of the orb's size.
     // burstAtStart: the ring of sparkles on the insect as it rises, left to her own orb when the smaller ones leave with it
     public static void Launch(Rhodiola owner, Vector3 from, float riseHeight, float riseTime, float startSpeed, float topSpeed, float speedUpTime,
         float arcPerUnit, float minArc, GameObject trailSource, System.Action onArrive,
-        Plant target = null, float sizeScale = 1f, bool burstAtStart = true)
+        Entity target = null, float sizeScale = 1f, bool burstAtStart = true)
     {
         if (_frames == null)
         {
@@ -221,10 +223,9 @@ public class RhodiolaDrainOrb : MonoBehaviour
         if (_t >= 1f) _landWait += dt;
         if (_t >= 1f && (((Vector2)(tip - _end)).sqrMagnitude <= LandGap * LandGap || _landWait >= MaxLandWait))
         {
-            // its landing sound when it reaches a living plant (Tommy, 2026-12-24: healing glitter): her staff, or the plant a
-            // Spreading Regrowth mote heals; a mote whose plant is gone bursts where it was, silent
-            bool reached = _hasTarget ? _target != null && _target.IsAlive : _owner != null && _owner.IsAlive;
-            if (reached && _owner != null && _owner.data is RhodiolaData numbers) SfxPlayer.Play(numbers.moteArriveSound, transform.position);
+            // its landing sound when it reaches someone alive (Tommy, 2026-12-24: healing glitter): her staff, or the ally a
+            // Spreading Regrowth mote heals; a mote whose ally is gone bursts where it was, silent
+            if (Here && _owner != null && _owner.data is RhodiolaData numbers) SfxPlayer.Play(numbers.moteArriveSound, transform.position);
             _onArrive?.Invoke();
             Burst();
             ReleaseGlitter();

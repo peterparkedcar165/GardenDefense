@@ -100,7 +100,7 @@ public class RhodiolaData : PlantData
     public SoundEffect reviveSound;
 
     [Header("Audio: Life Mote")]
-    [Tooltip("played when her drained life mote lands: back at her staff, or on the plant a Spreading Regrowth mote flies to (Tommy, 2026-12-24: healing glitter). not when the plant it flew to is gone")]
+    [Tooltip("played when her drained life mote lands: back at her staff, or on the ally a Spreading Regrowth mote flies to (Tommy, 2026-12-24: healing glitter). not when the one it flew to is gone")]
     public SoundEffect moteArriveSound;
 
     [Header("Audio: Heal Beam")]

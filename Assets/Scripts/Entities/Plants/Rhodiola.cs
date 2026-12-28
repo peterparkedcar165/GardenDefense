@@ -349,51 +349,60 @@ public class Rhodiola : Shooter
 
     // Spreading Regrowth (skill tree 5.1, Tommy, 2026-12-03): her hit also sends up to SpreadMotes smaller motes
     // (SpreadMoteSize of her orb) from the insect to the most injured plants within her attack range of the insect she
-    // hit (where it stands; Tommy, 2026-12-03: it was her range around her). each heals its plant for SpreadHealShare of
-    // her drain's heal and gives it her Rejuvenating Burgeon at full strength. none go out while no plant that near the
-    // insect is hurt; they fill no sap
+    // hit (where it stands; Tommy, 2026-12-03: it was her range around her). a mote with no hurt plant left there goes to the
+    // most injured friendly insect there instead, the acorn knight's Buckler too (Tommy, 2026-12-27: "if there are no plants
+    // nearby but there are friendly insects or path blockers, they should take the motes"). each heals its ally for
+    // SpreadHealShare of her drain's heal and gives it her Rejuvenating Burgeon at full strength. none go out while no ally
+    // that near the insect is hurt; they fill no sap
     private const int SpreadMotes = 2;
     private const float SpreadHealShare = 0.35f;
     private const float SpreadMoteSize = 0.75f;
-    private readonly List<Plant> _spreadTargets = new List<Plant>();
+    private readonly List<Entity> _spreadTargets = new List<Entity>();
 
     // from: where the motes rise (the insect's middle). centre: where the range is measured from (the insect's feet)
     private void SpreadRegrowth(Vector3 from, Vector3 centre, float heal)
     {
         if (!IsAlive || !SkillTreeManager.HasUnlock(this, SpreadingRegrowthUnlock)) return;
-        MostInjuredNear(centre, _spreadTargets, SpreadMotes);
-        float amount = heal * SpreadHealShare;
-        foreach (Plant plant in _spreadTargets)
+        _spreadTargets.Clear();
+        while (_spreadTargets.Count < SpreadMotes)
         {
-            Plant to = plant;
+            Entity next = MostInjuredNear(centre, Plant.allPlants);
+            if (next == null) next = MostInjuredNear(centre, Insect.friendlyInsects);
+            if (next == null) break;
+            _spreadTargets.Add(next);
+        }
+        float amount = heal * SpreadHealShare;
+        foreach (Entity ally in _spreadTargets)
+        {
+            Entity to = ally;
             LaunchOrb(from, () => OnSpreadArrived(to, amount), to, SpreadMoteSize, false);
         }
     }
 
-    // a plant that died or was uprooted on the way gets nothing (the mote still bursts where it was), and neither does
+    // an ally that died or was uprooted on the way gets nothing (the mote still bursts where it was), and neither does
     // one whose Rhodiola is gone by then
-    private void OnSpreadArrived(Plant plant, float amount)
+    private void OnSpreadArrived(Entity ally, float amount)
     {
-        if (this == null || !IsAlive || plant == null || !plant.IsAlive) return;
-        plant.Heal(amount, this);
-        ApplyBurgeon(plant);
+        if (this == null || !IsAlive || !Alive(ally)) return;
+        ally.Heal(amount, this);
+        ApplyBurgeon(ally);
     }
 
-    // the count lowest health hurt plants within her attack range of centre, herself left out, lowest first
-    private void MostInjuredNear(Vector3 centre, List<Plant> into, int count)
+    // the lowest health hurt one of these allies within her attack range of centre, herself and the ones that already have a
+    // mote coming left out
+    private Entity MostInjuredNear<T>(Vector3 centre, List<T> allies) where T : Entity
     {
-        into.Clear();
-        foreach (Plant plant in Plant.allPlants)
+        Entity lowest = null;
+        foreach (T ally in allies)
         {
-            if (plant == null || plant == this || !plant.IsAlive || plant.maxHealth <= 0f) continue;
-            if (!Hurt(plant) || Vector2.Distance(centre, plant.transform.position) > attackRange) continue;
-            into.Add(plant);
+            if (!Alive(ally) || ally == this || !Hurt(ally) || _spreadTargets.Contains(ally)) continue;
+            if (Vector2.Distance(centre, ally.transform.position) > attackRange) continue;
+            if (lowest == null || HealthShare(ally) < HealthShare(lowest)) lowest = ally;
         }
-        into.Sort((a, b) => HealthShare(a).CompareTo(HealthShare(b)));
-        if (into.Count > count) into.RemoveRange(count, into.Count - count);
+        return lowest;
     }
 
-    private void LaunchOrb(Vector3 from, System.Action onArrive, Plant target = null, float sizeScale = 1f, bool burstAtStart = true)
+    private void LaunchOrb(Vector3 from, System.Action onArrive, Entity target = null, float sizeScale = 1f, bool burstAtStart = true)
     {
         if (!IsAlive) return;
         // every orb its own arc (Tommy, 2026-11-27): the rise per unit is picked between drainArcPerUnit less and more
@@ -466,7 +475,9 @@ public class Rhodiola : Shooter
     // point under full doesn't keep her channeling with nothing to show for it
     private const float MinMissingHealth = 1f;
     private static bool Hurt(Entity e) => e.maxHealth - e.health >= MinMissingHealth;
-    private static bool Alive(Entity e) => e != null && e.health > 0f;
+    // a plant or an insect still here: one fading out isn't, whatever health it had left (one under Mind Control that is back
+    // at the insects' spawn point)
+    public static bool Alive(Entity e) => e != null && e is IAttackable ally && ally.IsAlive;
     private bool InRange(Entity e) => Vector2.Distance(transform.position, e.transform.position) <= attackRange;
     private static float HealthShare(Entity e) => e.maxHealth > 0f ? e.health / e.maxHealth : 1f;
     private bool InsectInRange() => base.FindTarget() != null;
