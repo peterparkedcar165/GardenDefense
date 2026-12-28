@@ -135,7 +135,9 @@ public class IceBeam : MonoBehaviour
     // cliff). it rises in a straight line
     // from him to the target's body, so it runs over the ground toward the target's feet, and the part of it higher
     // than Projectile.FliesOverHeight (on its way up to a flying insect) passes over them all. past the target it runs on at
-    // the target's height: over the ground beyond its feet, or over everything past a flyer. gives how far along
+    // the target's height: over the ground beyond its feet, or over everything past a flyer. there it counts as coming from the
+    // ground the target stands on, not from his: from high ground at an insect on low ground, it stops at the first obstacle or
+    // cliff behind that insect (Tommy, 2026-12-28), as the Leaf Ranger's arrow does after a hit. gives how far along
     // the beam it reaches. on the ground it runs from his tile's middle, where he looks from, not from the ball in his hands, so
     // it is never stopped short of an insect he sees
     private Plant _owner;
@@ -164,7 +166,7 @@ public class IceBeam : MonoBehaviour
         if (fliesOver || length <= targetDistance) return range;
         Vector2 feet = groundEnd;
         Vector2 far = feet + (Vector2)direction * (length - targetDistance);
-        return LineOfSight.Blocked(feet, far, high, out at) ? targetDistance + Vector2.Distance(feet, at) : range;
+        return LineOfSight.Blocked(feet, far, LineOfSight.HighAt(feet), out at) ? targetDistance + Vector2.Distance(feet, at) : range;
     }
 
     // damages whatever the beam is touching right now (as of the most recent UpdateBeam call) -
