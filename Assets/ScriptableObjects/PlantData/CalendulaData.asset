@@ -14,6 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CalendulaData
   plantPrefab: {fileID: 2313208142184574248, guid: d754ad34374555643b41eeb79a822a40, type: 3}
   icon: {fileID: 5062846925503547042, guid: 02e4a2507c1449aa874e857a7bae038d, type: 3}
+  portraitSprite: {fileID: 0}
   skillIcon: {fileID: 0}
   potLift: 0
   attackStyle: 0
@@ -55,6 +56,7 @@ MonoBehaviour:
   baseDotResistance: 0
   baseHeatResistance: 0
   baseColdResistance: 0
+  heatImmune: 0
   baseRespiration: 0
   basePhysicalDamage: 0
   baseMagicDamage: 0
@@ -92,14 +94,15 @@ MonoBehaviour:
   projectileHeight: 1.2
   basePassiveCooldown: 0
   basePassiveDuration: 0
-  baseSkillCooldown: 35
-  baseSkillDuration: 15
+  baseSkillCooldown: 14
+  baseSkillDuration: 6
   channelDuration: 0
   baseSkillRadius: 0
   baseSkillDamageMultiplier: 0.25
   baseSkillHealth: 0
   basePassiveDamage: 0
   baseSkillDamage: 0
+  autoCastMinScore: 1
   attackSound:
     clips:
     - clip: {fileID: 8300000, guid: cc0a2fe1aef87d74cbcb62a4562f3187, type: 3}
@@ -147,7 +150,9 @@ MonoBehaviour:
   path2WispMagicArmorPerLevel: 6
   path2BoltDamagePerLevel: 9
   maxLevelFireDamageBonus: 0.12
-  path3SkillDurationPerLevel: 2
+  wispAttackDamageShare: 0.5
+  wispAttackSpeedShare: 1
+  path3SkillDurationPerLevel: 1
   floralGlowBaseDamageScaling: 0.15
   floralGlowDamageScalingPerLevel: 0.03
   guardBaseAttackSpeedBonus: 0.1

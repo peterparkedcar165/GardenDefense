@@ -124,7 +124,7 @@ MonoBehaviour:
   drainArcMin: 0.4
   drainArcRandom: 0.1
   path1AttackDamagePerLevel: 2
-  path1AttackRangePerLevel: 0.3
+  path1AttackRangePerLevel: 0.2
   path1GrassDamagePerLevel: 0.05
   path1SapEfficiencyPerLevel: 0.1
   baseGrassConversion: 1
