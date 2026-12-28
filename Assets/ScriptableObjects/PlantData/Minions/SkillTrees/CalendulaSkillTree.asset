@@ -38,12 +38,12 @@ MonoBehaviour:
   - nodes:
     - id: node3_attackrange
       nodeName: Wider Bloom
-      description: Increase <color=orange><b>Illumination Range</b></color> by <color=green><b>0.5</b></color> per level.
+      description: Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>0.1</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
-      - statType: 25
-        valuePerRank: 0.5
+      - statType: 68
+        valuePerRank: 0.1
       unlockId:
     ranksToUnlockNext: 3
   - nodes:
