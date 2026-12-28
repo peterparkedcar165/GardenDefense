@@ -1309,15 +1309,16 @@ public abstract class Insect : Entity, IAttackable
     // still sliding it adds what's left of the slide. an insect that moves its own way (Move overridden) can override this
     // where a straight shot from `from` at this speed meets it (Tommy, 2026-12-24: the leaf ranger's arrow aims ahead instead of
     // homing): its spot that many seconds ahead (PredictPosition, round its turns and corners), worked out a few times over so the
-    // flight time and the spot agree; the flight counts the shot's climb to a flyer's height, as Projectile splits its speed
-    public Vector3 InterceptFor(Vector3 from, float speed, int passes = 4)
+    // flight time and the spot agree; the flight counts the shot's climb to a flyer's height, as Projectile splits its speed. delay: the shot only leaves that
+    // many seconds from now (the acorn knight's shield, on its release frame)
+    public Vector3 InterceptFor(Vector3 from, float speed, int passes = 4, float delay = 0f)
     {
         Vector3 at = transform.position;
         float height = Mathf.Max(0f, GetAimPoint().y - transform.position.y);
         for (int i = 0; i < passes; i++)
         {
             Vector2 ground = (Vector2)(at - from);
-            float seconds = Mathf.Sqrt(ground.sqrMagnitude + height * height) / Mathf.Max(0.1f, speed);
+            float seconds = delay + Mathf.Sqrt(ground.sqrMagnitude + height * height) / Mathf.Max(0.1f, speed);
             at = PredictPosition(seconds);
         }
         return at;

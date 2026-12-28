@@ -628,32 +628,49 @@ public class AcornKnight : Aura
     // insects he sees within his attack range (Tommy, 2026-12-24: AutoCastAim.SeenInRange, so in his line of sight, and in
     // the dark by his sword's rule, no light needed; his manual throw still reaches SkillThrowRange). the throw is led to
     // where it will be when the buckler gets there (its release frame, then its flight), and a throw the first obstacle
-    // would stop short of it isn't made. its score is that insect's
+    // would stop short of it isn't made. its score is that insect's.
+    // a flyer is thrown at up in the air (Tommy, 2026-12-28: "make sure that he can aim properly at flying insects and that his
+    // shield can actually hit them"; the throw used to go to the ground under it): the shield climbs to it, so the climb
+    // counts in its flight and only the low part of its way can be blocked
     public override AutoCastPlan PlanAutoCast()
     {
         if (_shieldOut || shieldProjectilePrefab == null) return default;
         Vector2 from = transform.position;
         float release = Mathf.Max(0, shieldReleaseFrame) / Mathf.Max(0.01f, attackClipFrameRate);
         Vector3 aim = Vector3.zero;
+        Insect flyer = null;
         float bestScore = 0f;
         bool found = false, bestAttacking = false;
         foreach (Insect insect in Insect.allInsects)
         {
             if (!AutoCastAim.SeenInRange(insect, this)) continue;
-            float distance = Vector2.Distance(from, insect.transform.position);
-            Vector3 at = insect.PredictPosition(release + distance / Mathf.Max(0.1f, ShieldThrowSpeed));
-            if (Vector2.Distance(from, at) > SkillThrowRange || LineOfSight.Blocked(from, at, OnHighground, out _)) continue;
+            Vector3 at;
+            Vector2 blockable;
+            if (insect.isFlying)
+            {
+                at = insect.InterceptFor(from, ShieldThrowSpeed, delay: release);
+                float height = insect.GetAimPoint().y - insect.transform.position.y;
+                blockable = height > Projectile.FliesOverHeight ? Vector2.Lerp(from, at, Projectile.FliesOverHeight / height) : (Vector2)at;
+            }
+            else
+            {
+                float distance = Vector2.Distance(from, insect.transform.position);
+                at = insect.PredictPosition(release + distance / Mathf.Max(0.1f, ShieldThrowSpeed));
+                blockable = at;
+            }
+            if (Vector2.Distance(from, at) > SkillThrowRange || LineOfSight.Blocked(from, blockable, OnHighground, out _)) continue;
             bool attacking = insect.target is Plant;
             float score = AutoCastAim.Score(insect);
             bool better = !found || (attacking && !bestAttacking) || (attacking == bestAttacking && score > bestScore);
             if (!better) continue;
             found = true;
             aim = at;
+            flyer = insect.isFlying ? insect : null;
             bestScore = score;
             bestAttacking = attacking;
         }
         if (!found) return default;
-        return AutoCastPlan.At(aim, bestScore, () => OnTargetConfirmed(aim));
+        return AutoCastPlan.At(aim, bestScore, () => Throw(aim, flyer));
     }
 
     // reads straight off the projectile prefab's own CircleCollider2D so the targeting line always
@@ -665,7 +682,11 @@ public class AcornKnight : Aura
         return col != null ? col.radius * 2f : 0.08f;
     }
 
-    private void OnTargetConfirmed(Vector3 position)
+    private void OnTargetConfirmed(Vector3 position) => Throw(position, null);
+
+    // flyer: the flying insect an auto throw is for, which the shield climbs to. null for every other throw, which flies along
+    // the ground (one aimed by hand at a flyer's body touches it there)
+    private void Throw(Vector3 position, Insect flyer)
     {
         if (shieldProjectilePrefab == null) return;
 
@@ -708,13 +729,22 @@ public class AcornKnight : Aura
         _throwFacingRight = landPos.x > transform.position.x;
 
         if (_throwRoutine != null) StopCoroutine(_throwRoutine);
-        _throwRoutine = StartCoroutine(ReleaseShieldRoutine(landPos, damage));
+        _throwRoutine = StartCoroutine(ReleaseShieldRoutine(landPos, damage, flyer));
     }
 
-    private IEnumerator ReleaseShieldRoutine(Vector2 landPos, float damage)
+    private IEnumerator ReleaseShieldRoutine(Vector2 landPos, float damage, Insect flyer)
     {
         yield return WaitUnfrozen(Mathf.Max(0, shieldReleaseFrame) / Mathf.Max(0.01f, attackClipFrameRate));
         _throwRoutine = null;
+
+        // aimed at the flyer once more as the shield leaves his hand. one that died or changed sides during the wind up isn't
+        // thrown at any more: the shield goes along the ground to where it was headed
+        if (flyer != null && (!flyer.IsAlive || flyer.team == Team.Friendly)) flyer = null;
+        if (flyer != null)
+        {
+            Vector2 way = flyer.InterceptFor(transform.position, ShieldThrowSpeed) - transform.position;
+            landPos = (Vector2)transform.position + Vector2.ClampMagnitude(way, SkillThrowRange);
+        }
 
         // his skill sound as the buckler leaves his hand (Tommy, 2026-12-24: a shield thrown like a frisbee, cut to start at
         // once), not when the skill is pressed and the aim begins, nor at the start of the throw's wind up
@@ -723,7 +753,7 @@ public class AcornKnight : Aura
         ShieldThrowProjectile proj = obj.GetComponent<ShieldThrowProjectile>();
         // Ricochet Buckler (skill tree 10b): it bounces on to more insects before it comes down
         int bounces = SkillTreeManager.HasUnlock(this, RicochetBucklerUnlock) ? BucklerBounces : 0;
-        if (proj != null) proj.Initialize(landPos, damage, damageType, elementalType, ShieldThrowSpeed, this, OnShieldHit, OnShieldLanded, bounces, BucklerBounceRange);
+        if (proj != null) proj.Initialize(landPos, damage, damageType, elementalType, ShieldThrowSpeed, this, OnShieldHit, OnShieldLanded, bounces, BucklerBounceRange, flyer);
         else _shieldOut = false;
     }
 
@@ -739,8 +769,9 @@ public class AcornKnight : Aura
 
     // called by the flying shield once it comes down: at the insect it struck (with Ricochet
     // Buckler, the struck one farthest along the path), or at its clamped landing point or an
-    // obstacle when it struck none
-    private void OnShieldLanded(Vector3 position, Insect hitInsect)
+    // obstacle when it struck none. height: how high over that spot it is, up where it met a flyer, 0 for a throw along the
+    // ground
+    private void OnShieldLanded(Vector3 position, Insect hitInsect, float height)
     {
         // the skill tutorial moves on once the shield is down: a moment later, so its landing shows,
         // then the game pauses for the next page
@@ -761,7 +792,7 @@ public class AcornKnight : Aura
         shield.OnShieldGone += HandleShieldGone;
         shield.Initialize(shieldRadius, shieldHealth, skillDuration, this);
         bool crashing = SkillTreeManager.HasUnlock(this, CrashingBucklerUnlock);
-        shield.PlayLanding(hitInsect != null, position.x > transform.position.x, position, shieldBounceHeight, crashing ? Impact : null);
+        shield.PlayLanding(hitInsect != null, position.x > transform.position.x, position, shieldBounceHeight, crashing ? Impact : null, height);
     }
 
     // Crashing Buckler (skill tree 10a, Tommy 2026-11-30): the moment the Buckler meets the ground it

@@ -12,8 +12,18 @@ public class ShieldThrowProjectile : Projectile
 
     private Vector3 landPosition;
     private System.Action<Insect> onHit;
-    private System.Action<Vector3, Insect> onLanded;
+    // where it comes down, the insect it struck there (null for none) and how high over the ground it is
+    private System.Action<Vector3, Insect, float> onLanded;
     private bool _landed;
+
+    // an auto throw at a flying insect (Tommy, 2026-12-28: "make sure that he can aim properly at flying insects and that his
+    // shield can actually hit them"): its root goes straight along the ground to where the flyer will be, the drawn shield
+    // climbs evenly to the flyer's height with its shadow under it, and it strikes the first insect it reaches both on the
+    // ground and as drawn, as the other shots do. a flyer that dies on the way leaves it on its line
+    private Insect flyer;
+    private bool climbing;
+    private float climbTo;
+    private float reach;
 
     // Ricochet Buckler (skill tree 10b, Tommy 2026-11-30): after its first insect it flies on to up
     // to bounces more, each the nearest one not yet struck within bounceRange and in sight, striking
@@ -27,7 +37,7 @@ public class ShieldThrowProjectile : Projectile
     private bool homing, landing;
 
     public void Initialize(Vector3 landPosition, float damage, DamageType damageType, ElementalType elementalType, float speed, Plant source,
-        System.Action<Insect> onHit, System.Action<Vector3, Insect> onLanded, int bounces = 0, float bounceRange = 0f)
+        System.Action<Insect> onHit, System.Action<Vector3, Insect, float> onLanded, int bounces = 0, float bounceRange = 0f, Insect flyer = null)
     {
         this.landPosition = landPosition;
         this.onHit = onHit;
@@ -43,8 +53,18 @@ public class ShieldThrowProjectile : Projectile
         maxRange = Vector3.Distance(transform.position, landPosition);
         this.source = source;
         spawnPosition = transform.position;
+        this.flyer = flyer;
+        climbing = flyer != null;
+        if (climbing) climbTo = HeightOf(flyer);
+        // as wide as a throw along the ground, whose collider touches them
+        CircleCollider2D body = GetComponent<CircleCollider2D>();
+        reach = body != null ? body.radius : baseHitboxRadius;
         FaceFlight();
     }
+
+    // how high over its ground spot a flyer's body is drawn, 0 for an insect on the ground
+    private static float HeightOf(Insect insect) =>
+        insect.isFlying ? Mathf.Max(0f, insect.GetAimPoint().y - insect.transform.position.y) : 0f;
 
     // the shield art is drawn flying left, so a flight to the right mirrors it
     private void FaceFlight()
@@ -63,37 +83,101 @@ public class ShieldThrowProjectile : Projectile
             Home();
             return;
         }
-        Vector3 stepFrom = transform.position;
-        transform.position += direction * projectileSpeed * Time.deltaTime;
-        // line of sight (Tommy, 2026-11-27): it stops at the first obstacle in its way and lands right in front of it
-        // (from low ground any obstacle or cliff, from high ground only an obstacle on high ground)
-        if (source != null && LineOfSight.Blocked(stepFrom, transform.position, source.OnHighground, out Vector2 blockedAt))
+        if (climbing)
         {
-            Vector3 hitPoint = new Vector3(blockedAt.x, blockedAt.y, transform.position.z);
-            Vector3 rest = hitPoint - direction * Mathf.Min(ObstacleBackOff, Vector3.Distance(spawnPosition, hitPoint));
-            transform.position = rest;
-            Land(null, rest);
+            Climb();
             return;
         }
+        Vector3 stepFrom = transform.position;
+        transform.position += direction * projectileSpeed * Time.deltaTime;
+        if (StopAtBlocker(stepFrom)) return;
         if (!Tile.IsInsideGrid(transform.position) || Vector3.Distance(spawnPosition, transform.position) >= maxRange)
             Land(null, landPosition);
     }
 
+    // line of sight (Tommy, 2026-11-27): it stops at the first obstacle in its way and lands right in front of it
+    // (from low ground any obstacle or cliff, from high ground only an obstacle on high ground)
+    private bool StopAtBlocker(Vector3 stepFrom)
+    {
+        if (source == null || !LineOfSight.Blocked(stepFrom, transform.position, source.OnHighground, out Vector2 blockedAt)) return false;
+        Vector3 hitPoint = new Vector3(blockedAt.x, blockedAt.y, transform.position.z);
+        Vector3 rest = hitPoint - direction * Mathf.Min(ObstacleBackOff, Vector3.Distance(spawnPosition, hitPoint));
+        transform.position = rest;
+        Land(null, rest);
+        return true;
+    }
+
+    // a step of a throw at a flyer. once it is higher than FliesOverHeight it flies over what would stop it, like every shot.
+    // it comes down where it was headed when it struck nothing
+    private void Climb()
+    {
+        if (flyer != null && flyer.IsAlive) climbTo = HeightOf(flyer);
+        Vector3 stepFrom = transform.position;
+        bool low = VisualHeightOffset <= FliesOverHeight;
+        bool there = StepTo(landPosition, climbTo);
+        if (low && StopAtBlocker(stepFrom)) return;
+        Insect met = Met();
+        if (met != null) Meet(met);
+        else if (there || !Tile.IsInsideGrid(transform.position)) Land(null, landPosition);
+    }
+
+    // the insect a throw at a flyer has reached, the one it was thrown at first
+    private Insect Met()
+    {
+        if (flyer != null && Reaches(flyer)) return flyer;
+        foreach (Insect insect in Insect.allInsects)
+            if (insect != null && Reaches(insect)) return insect;
+        return null;
+    }
+
+    private bool Reaches(Insect insect)
+    {
+        if (!insect.IsAlive || insect.team == Team.Friendly) return false;
+        return Vector2.Distance(transform.position, insect.transform.position) <= reach + insect.BaseHitboxRadius
+            && Vector2.Distance(visual.position, insect.GetAimPoint()) <= reach + insect.VisualHitboxRadius;
+    }
+
+    // one step at the shield's speed towards a spot on the ground and a height over it, both reached at the same moment (the
+    // ground and the climb or dive share its speed, as in Projectile.Move). true once it is there
+    private bool StepTo(Vector3 goal, float height)
+    {
+        goal.z = transform.position.z;
+        Vector3 to = goal - transform.position;
+        float climb = height - VisualHeightOffset;
+        float left = Mathf.Sqrt(to.sqrMagnitude + climb * climb);
+        float step = projectileSpeed * Time.deltaTime;
+        bool there = left <= step;
+        float share = there ? 1f : step / left;
+        if (!there && to.sqrMagnitude > 0.0001f) direction = to.normalized;
+        transform.position += to * share;
+        VisualHeightOffset += climb * share;
+        PlaceVisualAndShadow();
+        FaceFlight();
+        return there;
+    }
+
     protected override void OnTriggerEnter2D(Collider2D other)
     {
-        if (_landed || homing) return;
+        // a throw at a flyer finds what it strikes itself (Met)
+        if (_landed || homing || climbing) return;
         if (other.CompareTag("Insect"))
         {
             Insect insect = other.GetComponentInParent<Insect>();
             if (insect == null || !insect.IsAlive || insect.team == Team.Friendly) return;
-            if (bounces <= 0)
-            {
-                Land(insect, transform.position);
-                return;
-            }
-            Strike(insect);
-            Bounce();
+            Meet(insect);
         }
+    }
+
+    // the first insect it strikes: it comes down there, or bounces on with Ricochet Buckler
+    private void Meet(Insect insect)
+    {
+        if (bounces <= 0)
+        {
+            Land(insect, transform.position);
+            return;
+        }
+        Strike(insect);
+        Bounce();
     }
 
     // one insect struck: the throw's damage here, the Knight's stun through onHit
@@ -161,8 +245,8 @@ public class ShieldThrowProjectile : Projectile
             && Vector3.Distance(a.transform.position, wa.position) < Vector3.Distance(b.transform.position, wb.position);
     }
 
-    // the flight to an insect, following it as it walks; one that dies on the way is given up for
-    // the next, or, on the way down, for whichever struck insect is farthest along then
+    // the flight to an insect, following it as it walks, up to a flyer's body and back down to one on the ground; one that
+    // dies on the way is given up for the next, or, on the way down, for whichever struck insect is farthest along then
     private void Home()
     {
         if (chasing == null || !chasing.IsAlive)
@@ -172,25 +256,14 @@ public class ShieldThrowProjectile : Projectile
             else Bounce();
             return;
         }
-        Vector3 goal = chasing.transform.position;
-        goal.z = transform.position.z;
-        Vector3 to = goal - transform.position;
-        float step = projectileSpeed * Time.deltaTime;
-        if (to.magnitude <= step)
+        if (!StepTo(chasing.transform.position, HeightOf(chasing))) return;
+        homing = false;
+        if (landing) Land(chasing, transform.position, true);
+        else
         {
-            transform.position = goal;
-            homing = false;
-            if (landing) Land(chasing, goal, true);
-            else
-            {
-                Strike(chasing);
-                Bounce();
-            }
-            return;
+            Strike(chasing);
+            Bounce();
         }
-        direction = to.normalized;
-        transform.position += direction * step;
-        FaceFlight();
     }
 
     // alreadyStruck: the insect it comes down at took its hit on the way (a bounce)
@@ -206,7 +279,7 @@ public class ShieldThrowProjectile : Projectile
             onHit?.Invoke(hitInsect);
         }
 
-        onLanded?.Invoke(position, hitInsect);
+        onLanded?.Invoke(position, hitInsect, VisualHeightOffset);
         OnBeforeDestroy();
         Destroy(gameObject);
     }

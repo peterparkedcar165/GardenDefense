@@ -67,8 +67,9 @@ public class AcornKnightShield : Minion
     // struckAt is where the shield hit the insect. it already sits where it comes to rest (in front
     // of the insect, see AcornKnight.LandingInFront), so its Visual starts back at struckAt and
     // hops here in an arc bounceHeight high under gravity. onTouchdown, when given, is called with
-    // where it rests on the frame it meets the ground (Crashing Buckler, AcornKnight.Impact)
-    public void PlayLanding(bool struckInsect, bool thrownRight, Vector3 struckAt, float bounceHeight, System.Action<Vector3> onTouchdown = null)
+    // where it rests on the frame it meets the ground (Crashing Buckler, AcornKnight.Impact). fromHeight:
+    // how high over struckAt it is, up where a throw at a flyer ended, so it comes down from there
+    public void PlayLanding(bool struckInsect, bool thrownRight, Vector3 struckAt, float bounceHeight, System.Action<Vector3> onTouchdown = null, float fromHeight = 0f)
     {
         if (onTouchdown != null) StartCoroutine(TouchdownRoutine(struckInsect, onTouchdown));
         Transform v = visual != null ? visual : transform.Find("Visual");
@@ -77,14 +78,15 @@ public class AcornKnightShield : Minion
         if (sr != null) sr.flipX = thrownRight;
         Animator anim = v.GetComponent<Animator>();
         if (anim != null && !struckInsect) anim.Play(FallState, 0, 0f);
-        if (struckInsect) StartCoroutine(BounceRoutine(v, struckAt, bounceHeight));
+        if (struckInsect) StartCoroutine(BounceRoutine(v, struckAt, bounceHeight, fromHeight));
+        else if (fromHeight > 0f) StartCoroutine(DropRoutine(v, fromHeight));
     }
 
     // straight line across the ground from where it struck to where it rests, while the height
-    // follows a gravity arc that starts and ends at flight height: launched up just fast enough to
-    // peak at bounceHeight and come down again after exactly the Impact clip. the Shadow follows
-    // along the ground only
-    private IEnumerator BounceRoutine(Transform v, Vector3 struckAt, float bounceHeight)
+    // follows a gravity arc: launched up just fast enough to peak bounceHeight over where it struck
+    // (fromHeight up for a flyer, else flight height) and be down at flight height after exactly the
+    // Impact clip. the Shadow follows along the ground only
+    private IEnumerator BounceRoutine(Transform v, Vector3 struckAt, float bounceHeight, float fromHeight)
     {
         Vector3 visualRest = v.localPosition;
         Vector3 shadowRest = shadow != null ? shadow.localPosition : Vector3.zero;
@@ -92,13 +94,15 @@ public class AcornKnightShield : Minion
         startOffset.z = 0f;
 
         float duration = Mathf.Max(1, impactClipFrames) / Mathf.Max(0.01f, landingClipFrameRate);
-        float gravity = 8f * Mathf.Max(0f, bounceHeight) / (duration * duration);
-        float launchSpeed = gravity * duration * 0.5f;
+        float rise = Mathf.Max(0f, bounceHeight);
+        // the time up to the peak and the time down from it make up the clip
+        float gravity = Mathf.Pow((Mathf.Sqrt(2f * rise) + Mathf.Sqrt(2f * (rise + fromHeight))) / duration, 2f);
+        float launchSpeed = Mathf.Sqrt(2f * gravity * rise);
 
         for (float t = 0f; t < duration; t += Time.deltaTime)
         {
             Vector3 ground = Vector3.Lerp(startOffset, Vector3.zero, t / duration);
-            float height = launchSpeed * t - 0.5f * gravity * t * t;
+            float height = fromHeight + launchSpeed * t - 0.5f * gravity * t * t;
             v.localPosition = visualRest + ground + Vector3.up * height;
             if (shadow != null) shadow.localPosition = shadowRest + ground;
             yield return null;
@@ -106,6 +110,21 @@ public class AcornKnightShield : Minion
 
         v.localPosition = visualRest;
         if (shadow != null) shadow.localPosition = shadowRest;
+    }
+
+    // a throw at a flyer that struck nothing ends up in the air: it drops from there and meets the ground on Fall's touchdown
+    // frame
+    private IEnumerator DropRoutine(Transform v, float fromHeight)
+    {
+        Vector3 rest = v.localPosition;
+        float duration = Mathf.Max(1, touchdownFrame) / Mathf.Max(0.01f, landingClipFrameRate);
+        for (float t = 0f; t < duration; t += Time.deltaTime)
+        {
+            float share = t / duration;
+            v.localPosition = rest + Vector3.up * (fromHeight * (1f - share * share));
+            yield return null;
+        }
+        v.localPosition = rest;
     }
 
     // after the Impact clip when it struck an insect (Fall follows it), then Fall's frames up to the
