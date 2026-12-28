@@ -21,10 +21,6 @@ public class IceBeam : MonoBehaviour
 
     private readonly List<Insect> _currentHits = new List<Insect>();
 
-    // rotates smoothly toward targetPosition, re-scans along the (possibly still turning)
-    // facing direction for every hostile insect within beamWidth, and resizes the visual to
-    // stop at the first one in the way (no piercing - the beam always stops on its first
-    // target), or reach maxRange/the target otherwise. call every frame while the beam is active
     // snaps rotation instantly instead of smoothly turning - call once, the moment the beam
     // transitions from inactive to active, so it doesn't visibly sweep in from whatever stale
     // direction it was left facing the last time it was active
@@ -36,8 +32,13 @@ public class IceBeam : MonoBehaviour
         transform.rotation = Quaternion.Euler(0f, 0f, angle);
     }
 
-    // targetHeight: how far the aim point sits above the target's feet (a flying insect's body is about 2 up)
-    public void UpdateBeam(Vector3 targetPosition, float maxRange, float targetHeight = 0f)
+    // rotates smoothly toward targetPosition, re-scans along the (possibly still turning) facing direction for every hostile
+    // insect within beamWidth, and resizes the visual: it stops at the first one in the way, or reaches the target otherwise.
+    // call every frame while the beam is active.
+    // targetHeight: how far the aim point sits above the target's feet (a flying insect's body is about 2 up).
+    // piercesAll: his skill's max level (Tommy, 2026-12-28: "The ice beam pierces all targets and extends infinitely", and
+    // "the beam will still stop at obstacles"): it hits every insect on its line and runs on past them to the first obstacle
+    public void UpdateBeam(Vector3 targetPosition, float maxRange, float targetHeight = 0f, bool piercesAll = false)
     {
         Vector3 origin = transform.position;
         Vector3 toTarget = targetPosition - origin;
@@ -51,12 +52,14 @@ public class IceBeam : MonoBehaviour
         Vector3 direction = transform.right;
         float range = Mathf.Max(0f, maxRange);
         range = Mathf.Min(range, ClearLength(origin, direction, range, toTarget.magnitude, targetHeight));
+        if (piercesAll) range = Mathf.Min(range, LineOfSight.MaxDistance);
 
         // every hostile insect within beamWidth of the beam's CURRENT facing line - may not be
         // the same insects the beam was aimed at a moment ago if it's still mid-turn, which is
-        // correct: it only hits what it's actually touching. no piercing, so only the nearest one
+        // correct: it only hits what it's actually touching. unless it pierces, only the nearest one
         // along the line matters: it is tracked as the scan goes (this runs every frame, and a new
         // list plus a sort every frame only ever used its first entry)
+        _currentHits.Clear();
         Insect first = null;
         float firstAlong = float.MaxValue;
         foreach (Insect insect in Insect.allInsects)
@@ -71,22 +74,22 @@ public class IceBeam : MonoBehaviour
             if (along < 0f || along > range) continue;
             float perp = (toInsect - direction * along).magnitude;
             if (perp > beamWidth * 0.5f) continue;
-            if (along < firstAlong)
+            if (piercesAll) _currentHits.Add(insect);
+            else if (along < firstAlong)
             {
                 firstAlong = along;
                 first = insect;
             }
         }
 
-        // no piercing - the beam only ever hits the first thing in its path
-        _currentHits.Clear();
         if (first != null) _currentHits.Add(first);
 
         // it stops on the first insect in its path. with nothing on the line it reaches to the
         // target, never past range - not blindly out to maxRange, since maxRange can now be
         // unlimited (Path2 max removes the cap entirely) and a literal infinite-length sprite
-        // would break the visual
-        float beamLength = first != null ? firstAlong : Mathf.Min(range, toTarget.magnitude);
+        // would break the visual. a piercing one runs its whole range: to an obstacle, or LineOfSight.MaxDistance (40 tiles),
+        // past every map's edge
+        float beamLength = piercesAll ? range : first != null ? firstAlong : Mathf.Min(range, toTarget.magnitude);
 
         if (beamSprite != null)
         {
@@ -100,7 +103,8 @@ public class IceBeam : MonoBehaviour
     // ground an obstacle there or a cliff, from high ground only an obstacle on high ground or a decoration tier's
     // cliff). it rises in a straight line
     // from him to the target's body, so it runs over the ground toward the target's feet, and the part of it higher
-    // than Projectile.FliesOverHeight (on its way up to a flying insect) passes over them all. gives how far along
+    // than Projectile.FliesOverHeight (on its way up to a flying insect) passes over them all. past the target it runs on at
+    // the target's height: over the ground beyond its feet, or over everything past a flyer. gives how far along
     // the beam it reaches
     private Plant _owner;
     private float ClearLength(Vector3 origin, Vector3 direction, float range, float targetDistance, float targetHeight)
@@ -108,14 +112,25 @@ public class IceBeam : MonoBehaviour
         if (_owner == null) _owner = GetComponentInParent<Plant>();
         if (_owner == null || targetDistance < 0.0001f) return range;
         float length = Mathf.Min(range, LineOfSight.MaxDistance);
-        // the beam's height at a point is targetHeight times how far along to the target it is
-        if (targetHeight > Projectile.FliesOverHeight)
-            length = Mathf.Min(length, targetDistance * Projectile.FliesOverHeight / targetHeight);
-        if (length <= 0f) return range;
-        Vector2 groundEnd = (Vector2)(origin + direction * length) - Vector2.up * (targetHeight * length / targetDistance);
-        if (!LineOfSight.Blocked(origin, groundEnd, _owner.OnHighground, out Vector2 at)) return range;
-        float groundLength = Vector2.Distance(origin, groundEnd);
-        return groundLength > 0.0001f ? length * Vector2.Distance(origin, at) / groundLength : 0f;
+        bool high = _owner.OnHighground;
+        bool fliesOver = targetHeight > Projectile.FliesOverHeight;
+
+        // up to the target: the beam's height at a point is targetHeight times how far along to the target it is
+        float rise = Mathf.Min(length, targetDistance);
+        if (fliesOver) rise = Mathf.Min(rise, targetDistance * Projectile.FliesOverHeight / targetHeight);
+        if (rise <= 0f) return range;
+        Vector2 groundEnd = (Vector2)(origin + direction * rise) - Vector2.up * (targetHeight * rise / targetDistance);
+        if (LineOfSight.Blocked(origin, groundEnd, high, out Vector2 at))
+        {
+            float groundLength = Vector2.Distance(origin, groundEnd);
+            return groundLength > 0.0001f ? rise * Vector2.Distance(origin, at) / groundLength : 0f;
+        }
+
+        // past it, level
+        if (fliesOver || length <= targetDistance) return range;
+        Vector2 feet = groundEnd;
+        Vector2 far = feet + (Vector2)direction * (length - targetDistance);
+        return LineOfSight.Blocked(feet, far, high, out at) ? targetDistance + Vector2.Distance(feet, at) : range;
     }
 
     // damages whatever the beam is touching right now (as of the most recent UpdateBeam call) -

@@ -14,7 +14,7 @@ public class IceBeamEffect : StatusEffect
 
     public override string GetName() => "<color=#00FFFF>Ice Beam</color>";
     public override string GetDescription() =>
-        "Attacks become a piercing Ice Beam with a fixed Attack Speed that cannot be increased or reduced.";
+        $"Attacks become {(source is Snowdrop snowdrop && snowdrop.IsPath3Maxed ? "a piercing" : "an")} Ice Beam with a fixed Attack Speed that cannot be increased or reduced.";
 
     public override void OnApply() { }
     public override void OnExpire() => (target as Plant)?.UpdateStats();

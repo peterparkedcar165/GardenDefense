@@ -1712,13 +1712,13 @@
    "tags": [
     "Buff"
    ],
-   "desc": "Attacks become a piercing beam of ice, at a fixed <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> that nothing can raise or lower.",
+   "desc": "Attacks become a beam of ice, at a fixed <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> that nothing can raise or lower.",
    "sources": [
     {
      "kind": "plants",
      "id": "Snowdrop",
      "name": "Snowdrop",
-     "detail": "the Snowdrop's skill, on the Snowdrop, for <color=#00FF00><b>7s</b></color>: <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> fixed at <color=#00FF00><b>2.5</b></color> (<color=#00FF00><b>+1s</b></color> and <color=#00FF00><b>+0.3</b></color> per Ice Beam level)"
+     "detail": "the Snowdrop's skill, on the Snowdrop, for <color=#00FF00><b>7s</b></color>: <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> fixed at <color=#00FF00><b>2.5</b></color> (<color=#00FF00><b>+1s</b></color> and <color=#00FF00><b>+0.3</b></color> per Ice Beam level); at max Ice Beam level it pierces all targets and extends infinitely, up to the first obstacle"
     }
    ],
    "more": 0
@@ -1738,7 +1738,7 @@
      "kind": "plants",
      "id": "Snowdrop",
      "name": "Snowdrop",
-     "detail": "the plant the Snowdrop bonds with, for as long as the bond lasts; at max Ice Beam level, <color=#00FF00><b>+35%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> while the <b>Ice Beam</b> is on"
+     "detail": "the plant the Snowdrop bonds with, for as long as the bond lasts"
     }
    ],
    "more": 0

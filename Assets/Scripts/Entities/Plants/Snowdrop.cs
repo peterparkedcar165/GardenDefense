@@ -24,8 +24,6 @@ public class Snowdrop : Shooter
     // only, health takes the normal hit), see DamageMark
     public float MarkShieldMultiplier => (SData?.markShieldMultiplierBase ?? 2f) + (SData?.markShieldMultiplierPerLevel ?? 0.4f) * effectivePath2Level;
     private float IceBeamAttackSpeed => (SData?.iceBeamAttackSpeed ?? 3f) + (SData?.iceBeamAttackSpeedPerLevel ?? 0.4f) * effectivePath3Level;
-    // Path3 max: bonus Attack Speed granted to the bonded partner while the Ice Beam is active
-    public float PartnerHasteBonus => SData?.path3MaxBondedPartnerHasteBonus ?? 0.15f;
 
     private static readonly DamageTag[] bonusTags = { DamageTag.Coordinated, DamageTag.OnHit, DamageTag.NoPrimer, DamageTag.PassiveDamage };
 
@@ -162,9 +160,11 @@ public class Snowdrop : Shooter
                 // targeting range) - the beam should never reach further than he can actually see.
                 // Path2 max removes that cap entirely (Mathf.Infinity, not just the current
                 // target's own distance - otherwise anything standing behind that target would
-                // get excluded from the piercing scan even though piercing should still reach it)
-                float beamMaxRange = IsPath2Maxed ? Mathf.Infinity : attackRange;
-                iceBeam.UpdateBeam(aimPoint, beamMaxRange, targetInsect != null ? aimPoint.y - targetInsect.transform.position.y : 0f);
+                // get excluded from the piercing scan even though piercing should still reach it).
+                // Path3 max: it pierces everything on its line and goes on to the first obstacle (Tommy, 2026-12-28, in
+                // place of the bonded partner's 35% Attack Speed)
+                float beamMaxRange = IsPath2Maxed || IsPath3Maxed ? Mathf.Infinity : attackRange;
+                iceBeam.UpdateBeam(aimPoint, beamMaxRange, targetInsect != null ? aimPoint.y - targetInsect.transform.position.y : 0f, IsPath3Maxed);
             }
             _beamWasActive = beamShouldBeActive;
         }
@@ -188,8 +188,8 @@ public class Snowdrop : Shooter
                 Insect targetInsect2 = _beam2TargetInsect;
                 Vector3 aimPoint2 = targetInsect2 != null ? targetInsect2.GetAimPoint() : secondaryTarget.transform.position;
                 if (!_beam2WasActive) iceBeam2.SnapToTarget(aimPoint2);
-                float beam2MaxRange = IsPath2Maxed ? Mathf.Infinity : attackRange;
-                iceBeam2.UpdateBeam(aimPoint2, beam2MaxRange, targetInsect2 != null ? aimPoint2.y - targetInsect2.transform.position.y : 0f);
+                float beam2MaxRange = IsPath2Maxed || IsPath3Maxed ? Mathf.Infinity : attackRange;
+                iceBeam2.UpdateBeam(aimPoint2, beam2MaxRange, targetInsect2 != null ? aimPoint2.y - targetInsect2.transform.position.y : 0f, IsPath3Maxed);
             }
             _beam2WasActive = beam2ShouldBeActive;
         }
@@ -440,17 +440,20 @@ public class Snowdrop : Shooter
             boundPartner.forcedPriorityTarget = FindCurrentMark();
     }
 
-    // at most one insect can carry this Snowdrop's own mark at a time (SnowMarkEffect is not
-    // source-stackable), so a plain scan is enough - no need to track it separately
+    // the insect with his mark that his partner goes for first. several can carry one at once (his second shot's, and all the
+    // Ice Beam goes through at its max level since 2026-12-28), so one the partner can reach comes before the ones it can't
     private Insect FindCurrentMark()
     {
+        Insect marked = null;
         foreach (Insect insect in Insect.allInsects)
         {
             if (insect == null || !insect.IsAlive) continue;
             SnowMarkEffect mark = insect.GetEffect<SnowMarkEffect>();
-            if (mark != null && mark.source == this) return insect;
+            if (mark == null || mark.source != this) continue;
+            if (boundPartner == null || !boundPartner.IsAlive || boundPartner.CanReachInsect(insect)) return insect;
+            if (marked == null) marked = insect;
         }
-        return null;
+        return marked;
     }
 
     private bool _partnerHitSubscribed;
@@ -590,8 +593,8 @@ public class Snowdrop : Shooter
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase duration by <color=green><b>{durpl:F0}</b></color> second per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]\n\n" +
                $"Increase Attack Speed by <color=green><b>{aspl:F1}</b></color> per level. [<color=green><b>+{aspl * effectivePath3Level:F1}</b></color>]\n\n" +
-               $"{Level5Section(path3Level, $"While the Skill is active, the bonded plant gains <color=green><b>{PartnerHasteBonus * 100f:F0}%</b></color> Attack Speed.")}\n\n" +
                $"{SkillCooldownLine()}\n\n" +
+               $"{Level5Section(path3Level, "The <color=#00FFFF><b>Ice Beam</b></color> pierces all targets and extends infinitely.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }
