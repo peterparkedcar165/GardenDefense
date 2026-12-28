@@ -191,12 +191,13 @@ public class Snowdrop : Shooter
 
     // his body (Tommy's art, 2026-12-28, GD - Snowdrop Animations Prompt). his idle plays on its own; every other move is shown frame
     // by frame from here, so a snowball leaves on the very frame his hand lets go and his beam starts when his body says so. it
-    // all waits while he is Frozen Solid
-    private enum Move { Idle, FireStart, FireLoop, FireEnd, ChargeStart, BeamStart, BeamLoop, SkillEnd, Bind, BeamRaise }
-    private static readonly int[] MoveFrames = { 6, 4, 16, 3, 4, 9, 24, 3, 28, 3 };
+    // all waits while he is Frozen Solid. his body stands still as he throws (Tommy, 2026-12-28: "remove that bump"): the fire
+    // loop's frames are lined up on it by their pivots, and his fire end, a stretch and a squash, isn't played
+    private enum Move { Idle, FireStart, FireLoop, ChargeStart, BeamStart, BeamLoop, SkillEnd, Bind, BeamRaise }
+    private static readonly int[] MoveFrames = { 6, 4, 16, 4, 9, 24, 3, 28, 3 };
     private static readonly int[] MoveStates =
     {
-        Animator.StringToHash("Idle"), Animator.StringToHash("FireStart"), Animator.StringToHash("FireLoop"), Animator.StringToHash("FireEnd"),
+        Animator.StringToHash("Idle"), Animator.StringToHash("FireStart"), Animator.StringToHash("FireLoop"),
         Animator.StringToHash("SkillChargeStart"), Animator.StringToHash("SkillBeamStart"), Animator.StringToHash("SkillBeamLoop"),
         Animator.StringToHash("SkillEnd"), Animator.StringToHash("Bind"), Animator.StringToHash("SkillEnd"),
     };
@@ -255,7 +256,7 @@ public class Snowdrop : Shooter
     {
         if (_move == Move.Idle || IsFrozenSolid) return;
         // above 1.25 attacks a second his throws play faster to keep up (a proposal of the prompt)
-        bool firing = _move is Move.FireStart or Move.FireLoop or Move.FireEnd;
+        bool firing = _move is Move.FireStart or Move.FireLoop;
         float pace = firing ? Mathf.Max(1f, ThrowApart * FrameTime * attackSpeed) : 1f;
         _moveFrame += Time.deltaTime * pace / FrameTime;
 
@@ -275,7 +276,7 @@ public class Snowdrop : Shooter
                     _hand = 1 - _hand;
                     Throw();
                 }
-                else if (!_throwDue && _moveFrame >= ThrowOver) StartMove(Move.FireEnd);
+                else if (!_throwDue && _moveFrame >= ThrowOver) StartMove(Move.Idle);
                 break;
             case Move.ChargeStart:
                 if (over >= 0f) StartMove(Move.BeamStart, Mathf.Min(over, 1f));
@@ -362,8 +363,7 @@ public class Snowdrop : Shooter
         _throwTarget = FindTarget();
         _throwSpot = target;
         // straight on from the last throw while he is at it, else he winds up
-        if (_move == Move.FireEnd) StartMove(Move.FireLoop, ThrowOver);
-        else if (_move is not (Move.FireStart or Move.FireLoop)) StartMove(Move.FireStart);
+        if (_move is not (Move.FireStart or Move.FireLoop)) StartMove(Move.FireStart);
     }
 
     // the snowball leaves his hand: at the insect he aimed at if it still lives, else at the one he would pick now, else at the
@@ -395,7 +395,7 @@ public class Snowdrop : Shooter
         proj.SetTarget(targetObj);
         proj.Initialize(target, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
         if (proj is SnowdropProjectile snowball)
-            snowball.ThrownFrom(ArtPoint(_hand == 0 ? SData?.firstThrowPixel ?? new Vector2(58f, 78f) : SData?.secondThrowPixel ?? new Vector2(42f, 80f)));
+            snowball.ThrownFrom(ArtPoint(_hand == 0 ? SData?.firstThrowPixel ?? new Vector2(54f, 78f) : SData?.secondThrowPixel ?? new Vector2(37f, 80f)));
     }
 
     // same selection rule as the plant's normal targeting, just leaving out one specific insect
@@ -574,7 +574,7 @@ public class Snowdrop : Shooter
         }
         boundTile = targetPlant.occupiedTile;
         // his bind plays once (a proposal of the prompt); an attack or his skill cuts it short
-        if (_move is Move.Idle or Move.FireEnd or Move.SkillEnd or Move.Bind) StartMove(Move.Bind);
+        if (_move is Move.Idle or Move.SkillEnd or Move.Bind) StartMove(Move.Bind);
     }
 
     private bool IsBoundByAnotherSnowdrop(Plant candidate)
