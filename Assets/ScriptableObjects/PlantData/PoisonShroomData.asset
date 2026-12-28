@@ -15,7 +15,7 @@ MonoBehaviour:
   plantPrefab: {fileID: 1216329997766717309, guid: d08989aa5a1b0e74c84350560309b2fe, type: 3}
   icon: {fileID: -5002336229283731954, guid: 7a89516ea07542bcac719ec111d2dc33, type: 3}
   portraitSprite: {fileID: 0}
-  skillIcon: {fileID: 0}
+  skillIcon: {fileID: 21300000, guid: 4ff0581d144d43f185f392b786fac316, type: 3}
   potLift: 0
   attackStyle: 3
   plantName: PoisonShroom
