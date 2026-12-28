@@ -10,6 +10,11 @@ using UnityEngine.Rendering;
 // plant than while it circles one
 public class CalendulaWisp : MonoBehaviour
 {
+    // every wisp there is, a fading one too, and what draws it: they wear the friends' green line (Tommy, 2026-12-28,
+    // FriendFoeOutlines)
+    public static readonly List<CalendulaWisp> live = new List<CalendulaWisp>();
+    public SpriteRenderer Drawn => sprite;
+
     // world units: how wide it circles, how high over the plant's feet, and how big it is drawn
     private const float OrbitRadius = 0.45f;
     private const float OrbitHeight = 0.75f;
@@ -98,6 +103,7 @@ public class CalendulaWisp : MonoBehaviour
         wisp.sprite.sortingOrder = 1;
         wisp.angle = Random.Range(0f, Mathf.PI * 2f);
         wisp.Sort(owner);
+        live.Add(wisp);
         return wisp;
     }
 
@@ -299,6 +305,7 @@ public class CalendulaWisp : MonoBehaviour
 
     private void OnDestroy()
     {
+        live.Remove(this);
         if (sorter != null) Destroy(sorter.gameObject);
         foreach (Ember ember in embers)
             if (ember.sprite != null) Destroy(ember.sprite.gameObject);

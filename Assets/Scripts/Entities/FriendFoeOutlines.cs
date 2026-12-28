@@ -5,9 +5,11 @@ using UnityEngine.Sprites;
 // a thin line round every plant and every insect on the map, green for what fights for the garden and red for what attacks it, so a
 // player tells them apart at a glance in a busy wave (Tommy, 2026-12-27, GD - Friend and Foe Outlines Prompt: "should all my plants
 // have a sort of mini outline to show the player that they are friendly, and the insects have a red outline?"). always there. an
-// insect that changes sides changes colour (a proposal of the prompt, as is the line of what a plant summons to fight). the outlines
-// that were there before win: while a body is hovered, selected, targeted or lit up by a plant, it has that one alone
-// (Entity.OutlineReach). none round the Acorn Knight's Buckler, pots, shots, pickups, a plant being placed, or in the water.
+// insect that changes sides changes colour, and the Calendula's wisps are green, her own and the ones she sends (Tommy, 2026-12-28:
+// "calendula wisp should have outline, mind controlled insect should be given a friendly outline"); so is what a plant summons to
+// fight (a proposal of the prompt). the outlines that were there before win: while a body is hovered, selected, targeted or lit up by
+// a plant, it has that one alone (Entity.OutlineReach). none round the Acorn Knight's Buckler, pots, shots, pickups, a plant being
+// placed, or in the water.
 // how it is drawn: one square a body, a hair behind it, whose shader finds the line itself on the screen's own pixels
 // (GardenDefense/FriendFoeOutline). so it is as wide round every body whatever its art and size, needs no picture for each frame of
 // an animation, and stays sharp at every zoom. a painted body is read once, as the level starts (OutlineMask). its numbers are on
@@ -48,11 +50,14 @@ public class FriendFoeOutlines : MonoBehaviour
         public float bodyAlpha;
     }
 
-    // a plant or an insect, from when it is there until its object is gone: one that dies leaves the game's lists before it fades
+    // a plant, an insect or a wisp, from when it is there until its object is gone: one that dies leaves the game's lists before it
+    // fades
     private class Body
     {
-        public Entity entity;
+        public Component on;                 // whose it is
+        public Entity entity;                // null for a wisp, which is none
         public Insect insect;                // null for a plant
+        public SpriteRenderer wisp;          // what a wisp is drawn by
         public Line own, held;               // its own, and the one round what it holds in a renderer of its own (the Sunflower's book)
     }
 
@@ -63,7 +68,7 @@ public class FriendFoeOutlines : MonoBehaviour
     private Sprite square;
     private float margin;
 
-    private readonly HashSet<Entity> known = new HashSet<Entity>();
+    private readonly HashSet<Component> known = new HashSet<Component>();
     private readonly List<Body> bodies = new List<Body>();
     private readonly Stack<Line> spare = new Stack<Line>();
     private readonly List<Object> made = new List<Object>();
@@ -116,14 +121,15 @@ public class FriendFoeOutlines : MonoBehaviour
         foreach (Plant plant in Plant.allPlants) Meet(plant, null);
         foreach (Insect insect in Insect.allInsects) Meet(insect, insect);
         foreach (Insect insect in Insect.friendlyInsects) Meet(insect, insect);
+        foreach (CalendulaWisp wisp in CalendulaWisp.live) Meet(wisp);
         Color friend = style.Friend, foe = style.Foe;
         for (int i = bodies.Count - 1; i >= 0; i--)
         {
             Body body = bodies[i];
-            if (body.entity != null) { Outline(body, body.insect == null || body.insect.team == Team.Friendly ? friend : foe); continue; }
+            if (body.on != null) { Outline(body, body.insect == null || body.insect.team == Team.Friendly ? friend : foe); continue; }
             PutAway(ref body.own);
             PutAway(ref body.held);
-            known.Remove(body.entity);
+            known.Remove(body.on);
             bodies.RemoveAt(i);
         }
     }
@@ -149,7 +155,12 @@ public class FriendFoeOutlines : MonoBehaviour
             if (drawn == null || drawn.transform != insect.visual) return;
         }
         known.Add(entity);
-        bodies.Add(new Body { entity = entity, insect = insect });
+        bodies.Add(new Body { on = entity, entity = entity, insect = insect });
+    }
+
+    private void Meet(CalendulaWisp wisp)
+    {
+        if (wisp != null && wisp.Drawn != null && known.Add(wisp)) bodies.Add(new Body { on = wisp, wisp = wisp.Drawn });
     }
 
     // hidden with its body: in the fog and the dark, dug in, and as it fades out
@@ -158,7 +169,7 @@ public class FriendFoeOutlines : MonoBehaviour
 
     private void Outline(Body body, Color colour)
     {
-        SpriteRenderer drawn = body.entity.OutlineReach > 0f ? null : body.entity.MainRenderer;
+        SpriteRenderer drawn = body.entity == null ? body.wisp : body.entity.OutlineReach > 0f ? null : body.entity.MainRenderer;
         if (!Seen(drawn))
         {
             Hide(body.own);
@@ -169,7 +180,7 @@ public class FriendFoeOutlines : MonoBehaviour
         float sortY = MindAfterimage.SortedAt(drawn, out int layer, out int order) + Behind;
         colour.a *= style.strength;
         Show(ref body.own, drawn, colour, layer, order, sortY);
-        SpriteRenderer held = body.entity.HeldRenderer;
+        SpriteRenderer held = body.entity != null ? body.entity.HeldRenderer : null;
         if (Seen(held)) Show(ref body.held, held, colour, layer, order, sortY);
         else Hide(body.held);
     }
