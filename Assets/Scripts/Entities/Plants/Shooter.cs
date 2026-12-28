@@ -62,7 +62,7 @@ public abstract class Shooter : Plant
                 OnShoot();
                 OnFired?.Invoke(target);
                 if (data != null && !PlaysOwnAttackSound) SfxPlayer.Play(data.attackSound, transform.position);
-                TwinPodAfterAttack(target, FindTwinTarget, TwinShot);
+                CountForTwinPod(target);
             }
         }
 
@@ -70,6 +70,10 @@ public abstract class Shooter : Plant
 
     // a shooter's attack is a projectile; the ones whose attack is a beam or an instant hit say false (Plant.FiresTwinShots)
     public override bool FiresTwinShots => true;
+
+    // its attack at target was made: its Twin Pods count it, and a charged one fires its extra shot. a plant whose shots leave
+    // later, or whose attack is a projectile only some of the time, does this itself as they go (the Snowdrop)
+    protected virtual void CountForTwinPod(GameObject target) => TwinPodAfterAttack(target, FindTwinTarget, TwinShot);
 
     // a Twin Pod shot's target: its next pick by its own targeting (the insect it just shot is left out meanwhile)
     protected virtual GameObject FindTwinTarget() => FindTarget();

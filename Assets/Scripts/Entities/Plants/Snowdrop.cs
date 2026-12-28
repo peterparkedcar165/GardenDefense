@@ -3,8 +3,9 @@ using System.Collections.Generic;
 
 public class Snowdrop : Shooter
 {
-    // no Twin Pod (Tommy, 2026-12-25: projectile attacks only): his attack is an ice beam, not a projectile
-    public override bool FiresTwinShots => false;
+    // Twin Pod is for his snowballs only (Tommy, 2026-12-28: "twin pod should work for only the snowball attack, not the beam"):
+    // counted, and its extra one thrown, as they leave his hand (Throw), so the beam's hits neither count nor use it up
+    protected override void CountForTwinPod(GameObject target) {}
 
     // permanent children of this prefab (dragged in, starts inactive) - toggled active/inactive
     // and driven every frame from Update, rather than instantiated/destroyed per shot. iceBeam2
@@ -61,8 +62,9 @@ public class Snowdrop : Shooter
     // his own line of sight (Plant.InSight, from him) decides the rest, as for any target
     protected override bool IsWithinAttackRange(Insect insect, float distance)
     {
-        // the insect FindTarget(excluding) leaves out, only set for the length of that call
+        // the insect FindTarget(excluding) leaves out, only set for the length of that call, and those a Twin Pod's snowball does
         if (_excludedTarget != null && ReferenceEquals(insect, _excludedTarget)) return false;
+        if (TwinExcluded(insect)) return false;
         if (distance <= attackRange) return true;
         // the bond lends range one step only: a Carrot bonded back to this Snowdrop asks this
         // Snowdrop about the same insect, which asked the Carrot, forever (a stack overflow)
@@ -419,9 +421,12 @@ public class Snowdrop : Shooter
         // Path1 max (or Twin Shot): a second hit lands on whatever the next-most-valid target is
         // (same targeting rule as the primary shot, just excluding it), rather than hitting the
         // same insect twice
-        if (!HasSecondTarget || primary == null) return;
-        GameObject secondary = FindTarget(excluding: primary);
+        if (primary == null) return;
+        GameObject secondary = HasSecondTarget ? FindTarget(excluding: primary) : null;
         if (secondary != null) ThrowSnowball(PredictTargetPosition(secondary), secondary);
+
+        // a charged Twin Pod's snowball goes at yet another insect, from the same hand
+        TwinPodAfterAttack(primary, () => FindTarget(excluding: secondary), other => ThrowSnowball(PredictTargetPosition(other), other));
     }
 
     private void ThrowSnowball(Vector3 target, GameObject targetObj)
