@@ -51,7 +51,7 @@ public class FloralGlowEffect : StatusEffect
     private void KeepInStep(Plant plant)
     {
         if (plant == null || calendula == null) return;
-        float light = calendula.baseLightEmissionRange;
+        float light = calendula.GuardLight;
         if (!Mathf.Approximately(light, _lightGiven))
         {
             plant.lightEmissionRangeAdder += light - _lightGiven;

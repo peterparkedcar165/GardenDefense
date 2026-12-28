@@ -69,6 +69,8 @@ public class Calendula : Aura
     private float BackfireDelay => CData?.backfireDelay ?? 0.5f;
     // the Attack Speed her sent wisp gives the plant it guards
     public float GuardAttackSpeedBonus => (CData?.guardBaseAttackSpeedBonus ?? 0.1f) + (CData?.path3GuardAttackSpeedPerLevel ?? 0.05f) * effectivePath3Level;
+    // the light her sent wisp gives the plant it guards, her own Base Illumination Range (FloralGlowEffect)
+    public float GuardLight => baseLightEmissionRange;
 
     // Igniting Glow: Floral Glow's coordinated hit applies a Fire Primer like any other Fire
     // damage would - without it, that hit is tagged NoPrimer so it never does (see FloralGlowEffect)
@@ -857,18 +859,17 @@ public class Calendula : Aura
         CastFloralGlow(targetPlant, effectivePath3Level + 1);
     }
 
-    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the strongest single target attacker (Plant.AttacksOneTarget)
-    // that is attacking now, picked again each cast: an insect within its reach, the most attack damage times attack speed.
-    // not herself (her own wisps guard her already) nor a plant another Calendula glows on. its score is 1. locked on a
-    // plant (below) she only casts there: while an insect is within its reach or attacking it, and not while it still
+    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the strongest single target attacker (Plant.AttacksOneTarget),
+    // the most attack damage times attack speed, picked again each cast, of the plants with a target within the light she
+    // would give them (TargetInGivenLight). not herself (her own wisps guard her already) nor a plant another Calendula
+    // glows on. its score is 1. locked on a plant (below) she only casts there, by the same light, and not while it still
     // glows, by her or by another Calendula (Claude's picks)
     public override AutoCastPlan PlanAutoCast()
     {
         Plant locked = LivingLock;
         if (locked != null)
         {
-            bool wants = locked.GetEffect<FloralGlowEffect>() == null
-                && (AutoCastAim.BestReachable(locked, out _) != null || AutoCastAim.UnderAttack(locked));
+            bool wants = locked.GetEffect<FloralGlowEffect>() == null && TargetInGivenLight(locked);
             return AutoCastPlan.At(locked.transform.position, wants ? 1f : 0f, () => CastFloralGlow(locked, effectivePath3Level + 1));
         }
         Plant best = AutoCastAim.BestAlly(StrikerStrength, out _);
@@ -879,9 +880,28 @@ public class Calendula : Aura
     private float StrikerStrength(Plant plant)
     {
         if (plant == this || HasForeignFloralGlow(plant) || plant.data == null) return 0f;
-        if (!plant.AttacksOneTarget) return 0f;
-        if (AutoCastAim.BestReachable(plant, out _) == null) return 0f;
+        if (!plant.AttacksOneTarget || !TargetInGivenLight(plant)) return 0f;
         return Mathf.Max(0.01f, plant.attackDamage * plant.attackSpeed);
+    }
+
+    // Tommy, 2026-12-27: "cast only if there is a target within the given illumination range (disregarding obstacles)": an
+    // insect stands within the light Floral Glow would give this plant. measured as that light is (DarknessManager), so
+    // what stands in between doesn't matter, nor does the dark, which the light would lift. it was an insect within the
+    // plant's own reach, for the Leaf Ranger one anywhere on the map. one the plant could never go for doesn't count: under
+    // the ground, or a flyer over a melee plant
+    private bool TargetInGivenLight(Plant plant)
+    {
+        if (plant.cannotTargetInsects) return false;
+        float light = GuardLight;
+        Vector3 at = plant.transform.position;
+        foreach (Insect insect in Insect.allInsects)
+        {
+            if (insect == null || !insect.IsAlive || insect.team == Team.Friendly) continue;
+            if ((insect.transform.position - at).sqrMagnitude > light * light) continue;
+            if (insect.isBurrowed && !plant.DetectsBurrowed) continue;
+            if (plant.IsValidFlightTarget(insect)) return true;
+        }
+        return false;
     }
 
     private bool HasForeignFloralGlow(Plant plant)
@@ -1039,6 +1059,7 @@ public class Calendula : Aura
     public override bool TryGetBondTooltip(out string title, out string text, out string clicks)
     {
         const string Auto = "<b>Auto Cast</b>", Glow = "<color=orange><b>Floral Glow</b></color>";
+        const string Lit = "within the <color=green><b>Illumination Range</b></color> it gives";
         string how;
         if (IsPickingBond)
         {
@@ -1052,15 +1073,15 @@ public class Calendula : Aura
             string name = $"<b>{(kind != null ? kind.DisplayName : "plant")}</b>";
             title = "Lock: On";
             text = _locked == this
-                ? $"With {Auto} on, the {GetName()} keeps {Glow} for herself, and casts it once she is in a fight."
-                : $"With {Auto} on, the {GetName()} sends {Glow} only to the {name}, once it is in a fight.";
+                ? $"With {Auto} on, the {GetName()} keeps {Glow} for herself, and casts it once an insect is {Lit}."
+                : $"With {Auto} on, the {GetName()} sends {Glow} only to the {name}, once an insect is {Lit}.";
             if (_locked == null) text += $"\n\nThe {name} has fallen. Until it is revived, the {GetName()} picks a plant herself.";
             how = "Left click to let go";
         }
         else
         {
             title = "Lock: Off";
-            text = $"With {Auto} on, the {GetName()} sends {Glow} to the strongest attacker in the fight. " +
+            text = $"With {Auto} on, the {GetName()} sends {Glow} to the strongest attacker with an insect {Lit}. " +
                    "Lock her on a plant and she keeps it for that one.";
             how = "Left click, then click a plant";
         }

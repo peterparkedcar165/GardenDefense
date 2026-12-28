@@ -143,14 +143,6 @@ public static class AutoCastAim
         return false;
     }
 
-    // an insect has this plant as its target right now
-    public static bool UnderAttack(Plant plant)
-    {
-        foreach (Insect insect in Insect.allInsects)
-            if (insect != null && insect.IsAlive && ReferenceEquals(insect.target, plant)) return true;
-        return false;
-    }
-
     // the living plant nearest a point, but not except
     public static Plant NearestPlant(Vector2 to, Plant except = null)
     {
