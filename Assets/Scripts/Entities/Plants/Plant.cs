@@ -798,12 +798,18 @@ public abstract class Plant : Entity, IAttackable
     public bool path3Unlocked;
 
 
+    // an attack timer already past any cooldown (it counts up to 1 / attackSpeed), however slow the plant attacks
+    private const float AttackReadyTimer = 9999f;
+
     protected override void Awake()
     {
         _circleCollider = GetComponent<CircleCollider2D>();
         baseMaxHealth = 200;
         healthBarOffset = new Vector3(0, 0.7f, 0);
         base.Awake();
+        // it can attack the moment it stands on the field, placed or revived (Tommy, 2026-12-27: "able to attack right away
+        // without having to wait for their attack timer to finish cooling down")
+        attackCooldownTimer = AttackReadyTimer;
         _widget = PlantWidget.Create(transform, healthBarOffset.y);
         baseCriticalChance = 0.05f;
         baseCriticalDamage = 1.5f;
