@@ -29,7 +29,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0.106, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2469448215196240882}
   m_Father: {fileID: 4311319333377526007}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5323638503433831762
@@ -270,7 +271,7 @@ MonoBehaviour:
   minPitch: 0.9
   maxPitch: 1.1
   hitVolume: 0.5
-  hitParticlePrefab: {fileID: 0}
+  hitParticlePrefab: {fileID: 4511358385442513055, guid: bd3685d40b66bcc4893639b5b5dfd6c7, type: 3}
   projectileDamage: 0
   projectileSpeed: 0
   maxRange: 0
@@ -280,3 +281,81 @@ MonoBehaviour:
   source: {fileID: 0}
   baseHitboxRadius: 0.15
   visualHitboxRadius: 0.15
+--- !u!1001 &3383844904794071746
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: -1294482399121717916}
+    m_Modifications:
+    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2239610904645482562, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+      propertyPath: InitialModule.maxNumParticles
+      value: 100
+      objectReference: {fileID: 0}
+    - target: {fileID: 2239610904645482562, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 2239610904645482562, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+      propertyPath: InitialModule.startSpeed.scalar
+      value: 0.03
+      objectReference: {fileID: 0}
+    - target: {fileID: 2239610904645482562, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+      propertyPath: EmissionModule.rateOverTime.scalar
+      value: 32
+      objectReference: {fileID: 0}
+    - target: {fileID: 4511358385442513055, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+      propertyPath: m_Name
+      value: SnowdropProjectileFlyParticles
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+--- !u!4 &2469448215196240882 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 914489188453886256, guid: b9c26a0f94eba414abdc751725bb7fdf, type: 3}
+  m_PrefabInstance: {fileID: 3383844904794071746}
+  m_PrefabAsset: {fileID: 0}
