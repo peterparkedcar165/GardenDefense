@@ -2,8 +2,8 @@ using UnityEngine;
 
 // a sound in three parts for something that lasts as long as it lasts (Tommy, 2026-12-24: the rhodiola's heal, "sometimes it
 // heals for long, sometimes it heals for just half a second"): its beginning, its loop for as long as it goes on, and its
-// ending. a plain loop is one with no beginning and no ending: it fades out when it stops (the Poison effect's,
-// PoisonBubbleSound). the loop is scheduled on the audio clock to start the sample the beginning ends (the parts are cut from one
+// ending. one with no ending fades out when it stops (the rhodiola's since 2026-12-27, so nothing of it is left once her beam
+// is gone), and a plain loop has no beginning either (the Poison effect's, PoisonBubbleSound). the loop is scheduled on the audio clock to start the sample the beginning ends (the parts are cut from one
 // recording, the loop's end crossfaded into its start), so there is no gap. stopping crossfades whatever is playing into the
 // ending; stopped while the beginning is still rising, the beginning just fades out (the ending starts loud). it holds while
 // the game is paused (Tommy, 2026-12-24: the rhodiola's heal beam didn't stop looping on pause): every part pauses where it
@@ -94,7 +94,7 @@ public class SegmentedLoop : MonoBehaviour
         fadeStart = Time.unscaledTime;
         if (early || parts == null || parts.end == null)
         {
-            fadeLength = EarlyFade;
+            fadeLength = parts != null && parts.end == null ? parts.fadeOut : EarlyFade;
             // still waiting for the beginning to end; a loop with no ending that is already going fades out instead
             if (AudioSettings.dspTime < loopStartsAt) loop.Stop();
             return;
@@ -189,8 +189,10 @@ public class SoundLoopParts
     public AudioClip begin;
     [Tooltip("loops for as long as it goes on; it starts the sample the beginning ends")]
     public AudioClip loop;
-    [Tooltip("played once when it stops, crossfaded in from whatever is playing")]
+    [Tooltip("played once when it stops, crossfaded in from whatever is playing. none: it fades out")]
     public AudioClip end;
+    [Tooltip("seconds it takes to fade out when it stops, with no ending")]
+    [Min(0f)] public float fadeOut = 0.15f;
     [Range(0f, 1f)] public float volume = 0.5f;
     [Tooltip("stopped within this share of the beginning (still rising), it just fades out instead of playing the ending")]
     [Range(0f, 1f)] public float earlyShare = 0.4f;

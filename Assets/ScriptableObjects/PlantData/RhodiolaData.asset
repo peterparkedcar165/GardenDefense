@@ -172,6 +172,7 @@ MonoBehaviour:
   healBeamSound:
     begin: {fileID: 8300000, guid: 83967a53f07042a0a1be1389848141ca, type: 3}
     loop: {fileID: 8300000, guid: c5ec3a5e29dd4a2b91a45429174c0023, type: 3}
-    end: {fileID: 8300000, guid: 38bde89e94d6411dbc780435dd3b9b71, type: 3}
+    end: {fileID: 0}
+    fadeOut: 0.25
     volume: 0.1
     earlyShare: 0.4

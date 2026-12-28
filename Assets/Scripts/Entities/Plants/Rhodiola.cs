@@ -484,8 +484,6 @@ public class Rhodiola : Shooter
                 {
                     _rayBegun = true;
                     if (HealRay != null) HealRay.Begin(_channelTarget);
-                    // its sound with the beam (Tommy, 2026-12-24): the beginning, the loop while she heals, the ending at the stop
-                    if (RData != null) HealSound.Play(RData.healBeamSound);
                 }
                 _channelTickTimer += Time.deltaTime;
                 float interval = ChannelTickInterval;
@@ -644,14 +642,16 @@ public class Rhodiola : Shooter
             _channelRecoverUntil = Mathf.Max(Time.time, _channelStartedAt + HealStartSeconds) + HealEndSeconds;
         }
         if (_rayBegun && _healRay != null) _healRay.Stop();
-        if (_rayBegun && _healSound != null) _healSound.Stop();
         _rayBegun = false;
         EndBloom();
         _channelTarget = null;
         _channelCheckTimer = 0f;
     }
 
-    // the heal beam's sound, in three parts (SegmentedLoop): made the first time she heals
+    // the heal beam's sound (SegmentedLoop), made the first time she heals. it is the beam's alone: it begins as the beam
+    // shoots out and fades with it, silent while the spiral grows on her staff before it and shrinks away after it (Tommy,
+    // 2026-12-27: "should only begin and play while the beam is active, not while it's charging the animation/uncharging
+    // the animation"; it began with the spiral until then, and its ending played on after the beam)
     private SegmentedLoop _healSound;
     private SegmentedLoop HealSound => _healSound != null ? _healSound : _healSound = SegmentedLoop.On(transform);
 
@@ -663,7 +663,15 @@ public class Rhodiola : Shooter
     {
         get
         {
-            if (_healRay == null) _healRay = RhodiolaHealRay.Create(this, GetMainRenderer(), GemPointWorldPosition);
+            if (_healRay == null)
+            {
+                _healRay = RhodiolaHealRay.Create(this, GetMainRenderer(), GemPointWorldPosition);
+                if (_healRay != null)
+                {
+                    _healRay.BeamOut = () => { if (RData != null) HealSound.Play(RData.healBeamSound); };
+                    _healRay.BeamFades = () => { if (_healSound != null) _healSound.Stop(); };
+                }
+            }
             return _healRay;
         }
     }

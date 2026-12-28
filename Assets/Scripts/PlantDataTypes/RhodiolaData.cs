@@ -104,6 +104,6 @@ public class RhodiolaData : PlantData
     public SoundEffect moteArriveSound;
 
     [Header("Audio: Heal Beam")]
-    [Tooltip("while her beam heals another plant (Tommy, 2026-12-24: soft magic healing beam loop, cut in three): the beginning as the beam appears, the loop for as long as she heals, the ending when she stops (SegmentedLoop)")]
+    [Tooltip("while her heal beam is out (Tommy, 2026-12-24: soft magic healing beam loop): the beginning as the beam shoots out, the loop for as long as it lasts, then it fades out with the beam (SegmentedLoop). no ending since 2026-12-27 (Tommy: only while the beam is active)")]
     public SoundLoopParts healBeamSound;
 }

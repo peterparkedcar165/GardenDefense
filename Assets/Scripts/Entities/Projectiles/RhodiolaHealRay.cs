@@ -35,6 +35,9 @@ public class RhodiolaHealRay : MonoBehaviour
     private bool _beamOnly;
     private float _frameTimer, _extendT, _fadeT;
 
+    // told as its beam shoots out and as it begins to fade: her heal sound is the beam's (Rhodiola.HealRay)
+    public System.Action BeamOut, BeamFades;
+
     // how long after Begin the beam reaches the ally: the spiral's start, then the beam's shot
     public static float LeadSeconds => Load() ? _spiralStart.Length * FrameTime + ExtendTime : 0f;
 
@@ -127,7 +130,15 @@ public class RhodiolaHealRay : MonoBehaviour
     public void Stop()
     {
         _stopRequested = true;
-        if (_beamOn && !_beamFading) { _beamFading = true; _fadeT = 0f; }
+        FadeBeam();
+    }
+
+    private void FadeBeam()
+    {
+        if (!_beamOn || _beamFading) return;
+        _beamFading = true;
+        _fadeT = 0f;
+        BeamFades?.Invoke();
     }
 
     // gone at once, nothing left to finish (she was switched off)
@@ -195,7 +206,7 @@ public class RhodiolaHealRay : MonoBehaviour
                     if (_stopRequested || _target == null)
                     {
                         _state = SpiralState.End;
-                        if (_beamOn && !_beamFading) { _beamFading = true; _fadeT = 0f; }
+                        FadeBeam();
                     }
                 }
                 break;
@@ -218,6 +229,7 @@ public class RhodiolaHealRay : MonoBehaviour
         _beam.sprite = _beamFrames[0];
         _beam.color = Color.white;
         _beam.enabled = true;
+        BeamOut?.Invoke();
     }
 
     private void ShowSpiral()
