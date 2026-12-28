@@ -6,13 +6,14 @@ using UnityEngine.Tilemaps;
 // the obstacles in the water (Tommy, 2026-12-27: "can it reflect obstacles like boulders and trees?"; made by WaterReflections). what
 // stands on the three obstacle maps by the water is mirrored in it: boulders, bushes, rock piles, pines and palms. a whole tree or
 // forest turns over at the foot of its front trunk row, not each of its tiles on its own, and one that stands back from the
-// water shows only the part that still reaches it. made once as the level starts, and again when a rock is broken; only a
-// swaying bush or palm is kept up with
+// water shows only the part that still reaches it. water higher or lower than the ground it stands on doesn't show it. made once
+// as the level starts, and again when a rock is broken; only a swaying bush or palm is kept up with
 public class WaterObstacles
 {
     private static readonly string[] Maps = { "Collider", "LowCollider", PineForestTile.TreesMap };
     private static readonly Vector3Int[] Ways = { Vector3Int.up, Vector3Int.down, Vector3Int.left, Vector3Int.right };
-    private static readonly int LineId = Shader.PropertyToID("_LineY"), FadeId = Shader.PropertyToID("_FadePixels"), CutId = Shader.PropertyToID("_AlphaCut");
+    private static readonly int LineId = Shader.PropertyToID("_LineY"), FadeId = Shader.PropertyToID("_FadePixels"), CutId = Shader.PropertyToID("_AlphaCut"),
+        GroundId = Shader.PropertyToID("_Ground");
     private const float Pixel = 1f / WaterReflections.PixelsPerUnit;
     // tiles under the foot of an obstacle in which there has to be water
     private const float Reach = 3f;
@@ -25,6 +26,7 @@ public class WaterObstacles
         public PixelMask.Shape shape;
         public int thing;                  // which of the map's things it belongs to, a boulder or a forest
         public Piece under;                // the tile that stands on the ground under it, itself on the lowest row
+        public int ground;                 // how high the ground under it is (WaterReflections.GroundAt)
         public Rect box;                   // round its solid pixels
         public float line;                 // where its thing's reflection turns over
         public bool reflects;
@@ -38,10 +40,11 @@ public class WaterObstacles
         public Rect Below => Rect.MinMaxRect(box.xMin, 2f * line - box.yMax, box.xMax, Mathf.Min(line, 2f * line - box.yMin));
     }
 
-    // what turns over at one line and fades over one length
+    // what turns over at one line, stands at one height and fades over one length
     private class Group
     {
         public float line;
+        public int ground;
         public bool tall;
         public Transform root;
         public Material material;
@@ -58,14 +61,15 @@ public class WaterObstacles
 
     private readonly Transform parent;
     private readonly WaterReflectionStyle style;
-    private readonly System.Func<Rect, bool> onWater;
+    private readonly System.Func<Rect, int, bool> onWater;
     private readonly int layer, order;
     private readonly HashSet<Sprite> never = new HashSet<Sprite>();
     private readonly List<Piece> byWater = new List<Piece>();
     private readonly List<Group> groups = new List<Group>();
     private readonly List<Swaying> swaying = new List<Swaying>();
 
-    public WaterObstacles(Transform parent, WaterReflectionStyle style, System.Func<Rect, bool> onWater, int layer, int order)
+    // onWater: whether a box of the world lies over water at a height, or at any for a negative one
+    public WaterObstacles(Transform parent, WaterReflectionStyle style, System.Func<Rect, int, bool> onWater, int layer, int order)
     {
         this.parent = parent;
         this.style = style;
@@ -149,9 +153,11 @@ public class WaterObstacles
         {
             bool isTall = tall.Contains(piece.thing);
             piece.line = isTall ? feet[(piece.thing, piece.under.cell.y)] : piece.box.yMin;
-            piece.reflects = onWater(Rect.MinMaxRect(piece.box.xMin, piece.line - Reach, piece.box.xMax, piece.line)) && onWater(piece.Below);
+            piece.ground = WaterReflections.GroundAt(piece.under.middle);
+            piece.reflects = onWater(Rect.MinMaxRect(piece.box.xMin, piece.line - Reach, piece.box.xMax, piece.line), piece.ground)
+                && onWater(piece.Below, piece.ground);
             if (piece.reflects) Reflect(map, piece, isTall);
-            if (piece.reflects || onWater(piece.box)) byWater.Add(piece);
+            if (piece.reflects || onWater(piece.box, -1)) byWater.Add(piece);
         }
     }
 
@@ -192,17 +198,18 @@ public class WaterObstacles
 
     private void Reflect(Tilemap map, Piece piece, bool tall)
     {
-        Group group = groups.Find(g => g.tall == tall && Mathf.Abs(g.line - piece.line) < Pixel * 0.25f);
+        Group group = groups.Find(g => g.tall == tall && g.ground == piece.ground && Mathf.Abs(g.line - piece.line) < Pixel * 0.25f);
         if (group == null)
         {
             // sorted by the line it hangs from, among the plants' and insects'
-            group = new Group { line = piece.line, tall = tall, root = new GameObject("Obstacles").transform, material = new Material(style.reflectionShader) { name = "Water Obstacles" } };
+            group = new Group { line = piece.line, ground = piece.ground, tall = tall, root = new GameObject("Obstacles").transform, material = new Material(style.reflectionShader) { name = "Water Obstacles" } };
             group.root.SetParent(parent, false);
             group.root.position = new Vector3(0f, piece.line, 0f);
             SortingGroup sorting = group.root.gameObject.AddComponent<SortingGroup>();
             sorting.sortingLayerID = layer;
             sorting.sortingOrder = order;
             group.material.SetFloat(LineId, piece.line);
+            group.material.SetFloat(GroundId, piece.ground + 1);
             groups.Add(group);
         }
 
@@ -239,7 +246,8 @@ public class WaterObstacles
     public bool Covers(Vector2 p)
     {
         foreach (Piece piece in byWater)
-            if (piece.Solid(p) || piece.reflects && p.y < piece.line && piece.Solid(new Vector2(p.x, 2f * piece.line - p.y))) return true;
+            if (piece.Solid(p) || piece.reflects && p.y < piece.line && piece.Solid(new Vector2(p.x, 2f * piece.line - p.y))
+                && WaterReflections.GroundAt(p) == piece.ground) return true;
         return false;
     }
 }

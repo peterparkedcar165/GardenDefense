@@ -7,7 +7,8 @@ using UnityEngine.Tilemaps;
 // in game", "i like it a lot. medium strength", "let's keep it still"). every plant and insect with water under its feet is mirrored
 // in it, upside down from the line its feet stand on, and so are the boulders, bushes and trees by the water (WaterObstacles).
 // white clouds drift through it by day, and stars twinkle in it at night (WaterStars). nothing wobbles: a reflection moves only
-// when its body does.
+// when its body does. water shows only what stands at its own height: a boulder on low ground isn't in a pond up on high ground,
+// nor the other way round (Tommy, 2026-12-27: "the water reflection logic should take into account elevations")
 // how it is drawn: the level's Water map wears GardenDefense/WaterSurface, which draws the clouds into the flat water and marks the
 // flat water in the stencil buffer. the reflections lie right over it on its own sorting layer and show only on that mark, so the
 // bank, the shore's light edge and the glints stay on top. then come the stars, and last a sprite that wipes the mark away.
@@ -23,7 +24,8 @@ public class WaterReflections : MonoBehaviour
         TintColorId = Shader.PropertyToID("_TintColor"), TintAmountId = Shader.PropertyToID("_TintAmount"), TintLiftId = Shader.PropertyToID("_TintLift"),
         MainId = Shader.PropertyToID("_WaterMain"), MirrorId = Shader.PropertyToID("_WaterMirror"), StepsId = Shader.PropertyToID("_WaterMirrorSteps"),
         FlatAId = Shader.PropertyToID("_FlatA"), FlatBId = Shader.PropertyToID("_FlatB"), FlatCId = Shader.PropertyToID("_FlatC"),
-        ReachId = Shader.PropertyToID("_FlatReach"), CloudStrengthId = Shader.PropertyToID("_CloudStrength"), CloudDriftId = Shader.PropertyToID("_CloudDrift");
+        ReachId = Shader.PropertyToID("_FlatReach"), CloudStrengthId = Shader.PropertyToID("_CloudStrength"), CloudDriftId = Shader.PropertyToID("_CloudDrift"),
+        GroundId = Shader.PropertyToID("_Ground"), WaterGroundId = Shader.PropertyToID("_WaterGround"), WaterCornerId = Shader.PropertyToID("_WaterCorner");
 
     // an obstacle is gone (GridTilemaps.BreakRock): what is mirrored of them is made again
     private static bool obstaclesChanged;
@@ -63,10 +65,12 @@ public class WaterReflections : MonoBehaviour
     private Texture2D dots;
     private Sprite dot, arms;
 
-    // which cells have water, from the bottom left one's corner
-    private bool[] wet;
+    // which cells have water, from the bottom left one's corner, and how high it lies: its ground (GroundAt) + 1, or 0 for none. the
+    // reflections' shader reads the same from a texture with a pixel a cell
+    private byte[] wet;
     private int wide, high;
     private Vector2 corner;
+    private Texture2D grounds;
 
     private readonly HashSet<Entity> known = new HashSet<Entity>();
     private readonly List<Body> bodies = new List<Body>();
@@ -139,12 +143,17 @@ public class WaterReflections : MonoBehaviour
         corner = low - new Vector2(0.5f, 0.5f);
         wide = Mathf.RoundToInt(top.x - low.x) + 1;
         high = Mathf.RoundToInt(top.y - low.y) + 1;
-        wet = new bool[wide * high];
+        wet = new byte[wide * high];
         foreach (Vector3Int cell in cells)
         {
-            Vector2 at = (Vector2)map.GetCellCenterWorld(cell) - corner;
-            wet[Mathf.FloorToInt(at.y) * wide + Mathf.FloorToInt(at.x)] = true;
+            Vector2 middle = map.GetCellCenterWorld(cell), at = middle - corner;
+            wet[Mathf.FloorToInt(at.y) * wide + Mathf.FloorToInt(at.x)] = (byte)(GroundAt(middle) + 1);
         }
+        grounds = new Texture2D(wide, high, TextureFormat.R8, false, true) { name = "Water Ground", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
+        grounds.SetPixelData(wet, 0);
+        grounds.Apply(false, true);
+        Shader.SetGlobalTexture(WaterGroundId, grounds);
+        Shader.SetGlobalVector(WaterCornerId, corner);
 
         layer = water.sortingLayerID;
         order = water.sortingOrder;
@@ -209,14 +218,22 @@ public class WaterReflections : MonoBehaviour
         return made;
     }
 
-    // whether a box of the world lies over a tile with water
-    private bool OnWater(Rect box)
+    // how high the ground is at a point: low ground, high ground, or a decoration tier on it, by the numbers of the line of sight
+    // (LightMask.LevelOf)
+    public static int GroundAt(Vector2 at)
+    {
+        Tile tile = Tile.At(at);
+        return LightMask.LevelOf(at, tile != null && tile.isHighground);
+    }
+
+    // whether a box of the world lies over a tile with water; with a ground, over one whose water lies that high
+    private bool OnWater(Rect box, int ground = -1)
     {
         int x0 = Mathf.Max(0, Mathf.FloorToInt(box.xMin - corner.x)), x1 = Mathf.Min(wide, Mathf.CeilToInt(box.xMax - corner.x));
         int y0 = Mathf.Max(0, Mathf.FloorToInt(box.yMin - corner.y)), y1 = Mathf.Min(high, Mathf.CeilToInt(box.yMax - corner.y));
         for (int y = y0; y < y1; y++)
             for (int x = x0; x < x1; x++)
-                if (wet[y * wide + x]) return true;
+                if (ground < 0 ? wet[y * wide + x] > 0 : wet[y * wide + x] == ground + 1) return true;
         return false;
     }
 
@@ -308,18 +325,19 @@ public class WaterReflections : MonoBehaviour
         if (!Seen(drawn)) { PutAway(body); return; }
 
         float line = root.y + Foot(body, drawn);
+        int ground = GroundAt(root);
         Bounds box = drawn.bounds;
-        if (OnWater(Rect.MinMaxRect(box.min.x, 2f * line - box.max.y, box.max.x, 2f * line - box.min.y))) Place(body, drawn, line);
+        if (OnWater(Rect.MinMaxRect(box.min.x, 2f * line - box.max.y, box.max.x, 2f * line - box.min.y), ground)) Place(body, drawn, line, ground);
         else PutAway(body);
         if (stars == null || sun >= 1f) return;
-        Cover(drawn, line);
-        if (Seen(body.entity.HeldRenderer)) Cover(body.entity.HeldRenderer, line);
+        Cover(drawn, line, ground);
+        if (Seen(body.entity.HeldRenderer)) Cover(body.entity.HeldRenderer, line, ground);
     }
 
-    private void Cover(SpriteRenderer drawn, float line)
+    private void Cover(SpriteRenderer drawn, float line, int ground)
     {
-        if (WaterStars.Cover.Of(drawn, line, style.starDistance / PixelsPerUnit, out WaterStars.Cover cover)
-            && (OnWater(cover.box) || OnWater(cover.below))) covers.Add(cover);
+        if (WaterStars.Cover.Of(drawn, line, ground, style.starDistance / PixelsPerUnit, out WaterStars.Cover cover)
+            && (OnWater(cover.box) || OnWater(cover.below, ground))) covers.Add(cover);
     }
 
     // how far over its root the line lies that its reflection turns over: its own word for it (GroundLine), or where the lowest pixel
@@ -350,7 +368,7 @@ public class WaterReflections : MonoBehaviour
         return body.foot;
     }
 
-    private void Place(Body body, SpriteRenderer drawn, float line)
+    private void Place(Body body, SpriteRenderer drawn, float line, int ground)
     {
         Mirror mirror = body.mirror ??= spare.Count > 0 ? spare.Pop() : NewMirror();
         if (!mirror.root.gameObject.activeSelf) mirror.root.gameObject.SetActive(true);
@@ -358,6 +376,7 @@ public class WaterReflections : MonoBehaviour
         mirror.root.position = new Vector3(drawn.transform.position.x, line, 0f);
         mirror.material.SetFloat(LineId, line);
         mirror.material.SetFloat(FadeId, style.fadePixels);
+        mirror.material.SetFloat(GroundId, ground + 1);
         Material tint = body.entity.SpriteTint;
         if (tint != mirror.tint)
         {
@@ -415,7 +434,7 @@ public class WaterReflections : MonoBehaviour
         if (water != null && waterOwn != null) water.sharedMaterial = waterOwn;
         obstacles?.Clear();
         foreach (Material material in mirrorMaterials) Destroy(material);
-        foreach (Object made in new Object[] { surface, starMaterial, clearMaterial, dot, arms, dots })
+        foreach (Object made in new Object[] { surface, starMaterial, clearMaterial, dot, arms, dots, grounds })
             if (made != null) Destroy(made);
     }
 }

@@ -20,10 +20,11 @@ public class WaterStars
         public Vector2 at, size;   // where it is, and how big, below 0 when it is mirrored
         public float cos, sin;     // how it is turned
         public float line;         // where its reflection turns over
+        public int ground;         // how high the ground it stands on is: only water that high shows it (WaterReflections.GroundAt)
         public Rect box, below;    // the box round it and round its reflection
 
         // reach: how far from it a star still counts as covered, in the world
-        public static bool Of(SpriteRenderer drawn, float line, float reach, out Cover cover)
+        public static bool Of(SpriteRenderer drawn, float line, int ground, float reach, out Cover cover)
         {
             cover = default;
             Transform at = drawn.transform;
@@ -37,6 +38,7 @@ public class WaterStars
             cover.cos = Mathf.Cos(turned);
             cover.sin = Mathf.Sin(turned);
             cover.line = line;
+            cover.ground = ground;
             Vector2 middle = spread.frame.center * cover.size, half = spread.frame.size * scale * 0.5f;
             float x = Mathf.Abs(cover.cos * half.x) + Mathf.Abs(cover.sin * half.y) + reach, y = Mathf.Abs(cover.sin * half.x) + Mathf.Abs(cover.cos * half.y) + reach;
             Vector2 centre = cover.at + new Vector2(cover.cos * middle.x - cover.sin * middle.y, cover.sin * middle.x + cover.cos * middle.y);
@@ -57,7 +59,8 @@ public class WaterStars
         }
 
         public bool Has(Vector2 p, float reach) =>
-            box.Contains(p) && Near(p, reach) || below.Contains(p) && Near(new Vector2(p.x, 2f * line - p.y), reach);
+            box.Contains(p) && Near(p, reach)
+            || below.Contains(p) && Near(new Vector2(p.x, 2f * line - p.y), reach) && WaterReflections.GroundAt(p) == ground;
     }
 
     // a point and eight round it, for "within so many pixels"
