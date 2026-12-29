@@ -5,9 +5,10 @@ using UnityEngine.EventSystems;
 using TMPro;
 
 // the small plank (Tommy, 2026-12-24, GD - Plant Growth Roots Prompt: every Plant Growth button is the small plank): the in level
-// upgrade buttons' art (PlantInfoPanelStyle.upgradeButton, 56 by 19 art px, and its trim) at 2 canvas units an art pixel, the base
+// upgrade buttons' art (PlantInfoPanelStyle.upgradeButton and its trim, Tommy's grass button since 2026-12-29, repeated to the
+// plank's size, at least 56 by 19 art px) at 2 canvas units an art pixel, the base
 // tinted with one of the GameControlsStyle colour sets and the trim as drawn. hovered and pressed it takes the set's faces, and its
-// label (or icon) sits centred on the plank's face, art px 6 to 48 across and rows 3 to 15, and drops 2 while pressed. one that can't
+// label (or icon) sits centred on the plank's face, 8 art px in from each end and rows 3 to 15, and drops 2 while pressed. one that can't
 // be used now wears the grey locked set and takes no clicks. it is as wide as its label with 44 to spare on each side, or its
 // minimum width, whichever is more
 public class SmallPlank : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler, IPointerClickHandler
@@ -16,8 +17,8 @@ public class SmallPlank : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
     public const float Height = 19f * Px;
     public const float SidePad = 44f;
     public const float LabelSize = 20f;
-    // the face, in art px: 6 in from the left, 8 in from the right (56 minus 48), rows 3 to 15 from the top
-    private const float FaceLeft = 6f, FaceRight = 8f, FaceTop = 3f, FaceBottom = 15f;
+    // the face, in art px: 8 in from each end (the frame is the same on both), rows 3 to 15 from the top
+    private const float FaceLeft = 8f, FaceRight = 8f, FaceTop = 3f, FaceBottom = 15f;
     // how far the label drops while pressed, canvas units
     private const float PressDrop = 2f;
 
@@ -76,13 +77,13 @@ public class SmallPlank : MonoBehaviour, IPointerEnterHandler, IPointerExitHandl
 
         plank.face = go.GetComponent<Image>();
         plank.face.sprite = look.upgradeButton;
-        plank.face.type = Image.Type.Sliced;
+        plank.face.type = Image.Type.Tiled;
         plank.face.pixelsPerUnitMultiplier = 1f;
         plank.face.raycastTarget = true;
         if (look.upgradeButtonTrim != null)
         {
             Image trim = PlantGrowthText.NewImage("Trim", r, look.upgradeButtonTrim, Color.white);
-            trim.type = Image.Type.Sliced;
+            trim.type = Image.Type.Tiled;
             trim.pixelsPerUnitMultiplier = 1f;
             PlantGrowthText.Stretch(trim.rectTransform);
         }

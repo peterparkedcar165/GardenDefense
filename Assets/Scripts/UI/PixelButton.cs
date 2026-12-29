@@ -51,19 +51,21 @@ public class PixelButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         pressed = false;
     }
 
-    // this button's own art instead of the style's button (Tommy's small button on the upgrade buttons,
-    // 2026-11-25): the face sprite tinted by state as before, the trim drawn over it untinted, both at
-    // the art's own size, the parts moved down drop art pixels so they sit on the art's wood. one look,
-    // so pressed uses the same sprites (the parts still drop while pressed). run once
+    // this button's own art instead of the style's button (Tommy's grass button on the upgrade buttons,
+    // 2026-12-29): the face sprite tinted by state in the art's own colours (PlantInfoPanelStyle.upgradeNormal
+    // and the others), the trim drawn over it untinted, both repeated to size art pixels, the parts moved down
+    // drop art pixels so they sit in the frame's middle. one look, so pressed uses the same sprites (the parts
+    // still drop while pressed). run once
     private bool artApplied;
 
-    public void UseArt(Sprite faceArt, Sprite trimArt, int drop)
+    public void UseArt(Sprite faceArt, Sprite trimArt, Vector2 size, int drop)
     {
         if (artApplied || faceArt == null || face == null) return;
         artApplied = true;
         faceSprite = pressedFaceSprite = faceArt;
-        face.type = Image.Type.Simple;
-        ((RectTransform)transform).sizeDelta = faceArt.rect.size * pixel;
+        face.type = Image.Type.Tiled;
+        face.pixelsPerUnitMultiplier = 1f;
+        ((RectTransform)transform).sizeDelta = size * pixel;
         if (trimArt != null)
         {
             GameObject go = new GameObject("Trim", typeof(RectTransform), typeof(Image));
@@ -76,6 +78,7 @@ public class PixelButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             r.offsetMin = r.offsetMax = Vector2.zero;
             Image trim = go.GetComponent<Image>();
             trim.sprite = trimArt;
+            trim.type = Image.Type.Tiled;
             trim.raycastTarget = false;
         }
         if (parts != null)
@@ -116,10 +119,10 @@ public class PixelButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         bool down = look == Look.Normal && pressed && Clickable;
         PlantInfoPanelStyle.ButtonLook colors =
             look == Look.Max ? style.max
-            : look == Look.Locked ? style.locked
-            : down ? style.pressed
-            : hovered && Clickable ? style.hover
-            : style.normal;
+            : look == Look.Locked ? (artApplied ? style.upgradeLocked : style.locked)
+            : down ? (artApplied ? style.upgradePressed : style.pressed)
+            : hovered && Clickable ? (artApplied ? style.upgradeHover : style.hover)
+            : artApplied ? style.upgradeNormal : style.normal;
 
         if (face != null)
         {

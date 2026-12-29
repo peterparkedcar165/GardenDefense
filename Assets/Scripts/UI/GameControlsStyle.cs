@@ -45,32 +45,30 @@ public class GameControlsStyle : ScriptableObject
     }
 
     [Header("Button sprites (Sprites/UI/GameControls)")]
-    [Tooltip("Tommy's medium button (2026-11-25, ui_button_medium_base): greyscale wood tinted with the state's colour, " +
-        "83 by 20, its 20 px ornaments at each end kept and the middle stretched (sliced 20 0 20 0). it has one look, so " +
-        "hover and pressed use the same sprites in their own colours")]
+    [Tooltip("Tommy's grass button (2026-12-29, button_slim_base): the whole button in greys, tinted with the state's colour, 54 by 40, " +
+        "its corners kept (borders 10 8 10 8) and the rest repeated both ways and cut to the button (always Tiled, never " +
+        "stretched). it has one look, so hover and pressed use the same sprites in their own colours")]
     public Sprite buttonIdle;
-    [Tooltip("the gold trim (ui_button_medium_trim), drawn over the wood untinted")]
+    [Tooltip("its highlights (button_slim_trim), see-through white, drawn over it untinted")]
     public Sprite buttonIdleShine;
     public Sprite buttonHover;
     public Sprite buttonHoverShine;
     [Tooltip("the icon and label drop 2 pixels while pressed")]
     public Sprite buttonPressed;
     public Sprite buttonPressedShine;
-    [Tooltip("art pixels: every button's height (the sprite's own), and the room at each end the word keeps " +
-        "clear of (the ornaments)")]
+    [Tooltip("art pixels: every button's height, and the room at each end the word keeps clear of (the frame is 9 px " +
+        "deep at the ends, 5 at the top and bottom)")]
     public int buttonHeight = 20;
     public int buttonSidePad = 20;
 
     [Header("Large button (the main menu's, Tommy 2026-11-25)")]
-    [Tooltip("ui_button_leafy_large_base: greyscale wood tinted with the state's colour like the medium one, 119 by 31. " +
-        "drawn at least its own width; a wider one keeps its 25 px leafy ends and repeats the middle (tiled 25 0 25 0), " +
-        "so the grain isn't stretched")]
+    [Tooltip("the large grass button (Tommy, 2026-12-29, button_full_base): the whole button in greys, tinted with the state's colour " +
+        "like the slim one, 66 by 72, its corners kept (borders 16 13 16 13) and the rest repeated both ways")]
     public Sprite largeButton;
-    [Tooltip("ui_button_leafy_large_trim: the gold border and leafy vines, drawn over the wood untinted")]
+    [Tooltip("its highlights (button_full_trim), see-through white, drawn over it untinted")]
     public Sprite largeButtonTrim;
-    [Tooltip("art pixels: its height, the narrowest it's drawn (the art's own width), the room at each end the word " +
-        "keeps clear of (the leaves reach 19 px in), and the word's cap top (centred on the wood between the gold " +
-        "lines, rows 6 to 24)")]
+    [Tooltip("art pixels: its height, the narrowest it's drawn, the room at each end the word keeps clear of (the frame is " +
+        "13 px deep), and the word's cap top (centred between the frame's edges, rows 7 to 23)")]
     public int largeButtonHeight = 31;
     public int largeButtonWidth = 119;
     public int largeButtonSidePad = 22;
@@ -100,32 +98,32 @@ public class GameControlsStyle : ScriptableObject
     [Header("Button colours")]
     [Tooltip("before the first wave")]
     public ButtonColors start = new ButtonColors(
-        new Color32(0x62, 0xB8, 0x3C, 0xFF), new Color32(0x94, 0xDC, 0x5A, 0xFF), new Color32(0x42, 0x90, 0x2A, 0xFF),
+        new Color32(0x6C, 0xC6, 0x40, 0xFF), new Color32(0x8F, 0xE8, 0x58, 0xFF), new Color32(0x51, 0xA2, 0x30, 0xFF),
         new Color32(0xF4, 0xFF, 0xE6, 0xFF), new Color32(0x1E, 0x4A, 0x14, 0xFF));
     [Tooltip("while the game runs")]
     public ButtonColors pause = new ButtonColors(
-        new Color32(0xF0, 0xB4, 0x2A, 0xFF), new Color32(0xFF, 0xD8, 0x4A, 0xFF), new Color32(0xC8, 0x8A, 0x18, 0xFF),
+        new Color32(0xF8, 0xB4, 0x2E, 0xFF), new Color32(0xFF, 0xCF, 0x4F, 0xFF), new Color32(0xCF, 0x8F, 0x1D, 0xFF),
         new Color32(0xFF, 0xFB, 0xE8, 0xFF), new Color32(0x5E, 0x3C, 0x06, 0xFF));
     [Tooltip("while paused")]
     public ButtonColors resume = new ButtonColors(
-        new Color32(0x62, 0xB8, 0x3C, 0xFF), new Color32(0x94, 0xDC, 0x5A, 0xFF), new Color32(0x42, 0x90, 0x2A, 0xFF),
+        new Color32(0x6C, 0xC6, 0x40, 0xFF), new Color32(0x8F, 0xE8, 0x58, 0xFF), new Color32(0x51, 0xA2, 0x30, 0xFF),
         new Color32(0xF4, 0xFF, 0xE6, 0xFF), new Color32(0x1E, 0x4A, 0x14, 0xFF));
     [Tooltip("a plank that leaves or undoes: the main menu's Exit (proposal: a brick red)")]
     public ButtonColors danger = new ButtonColors(
-        new Color32(0xD0, 0x58, 0x3A, 0xFF), new Color32(0xEE, 0x7C, 0x5C, 0xFF), new Color32(0xA8, 0x40, 0x2A, 0xFF),
+        new Color32(0xE5, 0x63, 0x42, 0xFF), new Color32(0xFF, 0x85, 0x63, 0xFF), new Color32(0xB9, 0x4A, 0x2F, 0xFF),
         new Color32(0xFF, 0xF1, 0xE8, 0xFF), new Color32(0x4E, 0x17, 0x0C, 0xFF));
     [Tooltip("a plank that can't be clicked: a locked level, Next with nothing picked (Tommy, 2026-11-25: grey, " +
-        "not faded). the face is the info panel's locked button grey; the words lighter so they still read (proposal)")]
+        "not faded): a green grey since 2026-12-29 (GD - Grass Buttons Prompt)")]
     public ButtonColors locked = new ButtonColors(
-        new Color32(0x8D, 0x8D, 0x8D, 0xFF), new Color32(0x8D, 0x8D, 0x8D, 0xFF), new Color32(0x8D, 0x8D, 0x8D, 0xFF),
-        new Color32(0xC8, 0xC8, 0xC8, 0xFF), new Color32(0x3A, 0x3A, 0x3A, 0xFF));
+        new Color32(0x83, 0x8D, 0x7A, 0xFF), new Color32(0x83, 0x8D, 0x7A, 0xFF), new Color32(0x83, 0x8D, 0x7A, 0xFF),
+        new Color32(0xD3, 0xD8, 0xCC, 0xFF), new Color32(0x2A, 0x30, 0x24, 0xFF));
     [Tooltip("the speed button, always")]
     public ButtonColors speed = new ButtonColors(
-        new Color32(0x4A, 0x9E, 0xDC, 0xFF), new Color32(0x7C, 0xC8, 0xF4, 0xFF), new Color32(0x34, 0x78, 0xB8, 0xFF),
+        new Color32(0x4C, 0xA6, 0xEB, 0xFF), new Color32(0x77, 0xC8, 0xFF, 0xFF), new Color32(0x37, 0x84, 0xC6, 0xFF),
         new Color32(0xF0, 0xFA, 0xFF, 0xFF), new Color32(0x18, 0x3A, 0x66, 0xFF));
     [Tooltip("the Auto Cast button while on (Tommy, 2026-12-24, GD - Auto Cast Prompt: lit green; the Start button's greens)")]
     public ButtonColors autoOn = new ButtonColors(
-        new Color32(0x62, 0xB8, 0x3C, 0xFF), new Color32(0x94, 0xDC, 0x5A, 0xFF), new Color32(0x42, 0x90, 0x2A, 0xFF),
+        new Color32(0x6C, 0xC6, 0x40, 0xFF), new Color32(0x8F, 0xE8, 0x58, 0xFF), new Color32(0x51, 0xA2, 0x30, 0xFF),
         new Color32(0xF4, 0xFF, 0xE6, 0xFF), new Color32(0x1E, 0x4A, 0x14, 0xFF));
     [Tooltip("the Auto Cast button while off: dim (the prompt), a dark green with greyed words (proposal)")]
     public ButtonColors autoOff = new ButtonColors(

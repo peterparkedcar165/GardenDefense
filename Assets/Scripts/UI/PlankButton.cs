@@ -14,8 +14,8 @@ public class PlankButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
 {
     private const float Px = 2f;
     // art pixels, from GameControlsStyle: the button's height, the narrowest it's drawn, the room kept clear
-    // at each end of the word (the medium button's ornaments, Tommy 2026-11-25) and the word's cap top. a
-    // large one (the main menu's leafy button) has its own
+    // at each end of the word (the frame's ends) and the word's cap top. a large one (the main menu's button)
+    // has its own
     private float Height => large ? GameControlsStyle.Instance.largeButtonHeight : GameControlsStyle.Instance.buttonHeight;
     private float MinWidth => large ? GameControlsStyle.Instance.largeButtonWidth : 0f;
     private float SidePad => large ? GameControlsStyle.Instance.largeButtonSidePad : GameControlsStyle.Instance.buttonSidePad;
@@ -26,7 +26,7 @@ public class PlankButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     [SerializeField] private RectTransform content;
     [SerializeField] private TextMeshProUGUI label;
     [SerializeField] private GameControlsStyle.ButtonColors colors;
-    [Tooltip("the large leafy button (the main menu's) instead of the medium one")]
+    [Tooltip("the large grass button (the main menu's) instead of the slim one")]
     [SerializeField] private bool large;
     private PixelTextEffect shadow;
     private bool hovered, pressed;
@@ -41,6 +41,9 @@ public class PlankButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         if (face == null) return;
         button = GetComponent<Button>();
+        // one saved in a scene with the older art was stretched
+        face.type = SpriteType;
+        if (shine != null) shine.type = SpriteType;
         Apply();
     }
 
@@ -60,7 +63,7 @@ public class PlankButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         plank.face = go.GetComponent<Image>();
         if (plank.face == null) plank.face = go.AddComponent<Image>();
         plank.face.enabled = true;
-        plank.face.type = plank.SpriteType;
+        plank.face.type = SpriteType;
         plank.face.pixelsPerUnitMultiplier = 1f;
         plank.face.raycastTarget = true;
 
@@ -70,7 +73,7 @@ public class PlankButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             plank.shine = found != null ? found.GetComponent<Image>() : null;
             if (plank.shine == null) plank.shine = plank.NewChild("Shine").gameObject.AddComponent<Image>();
         }
-        plank.shine.type = plank.SpriteType;
+        plank.shine.type = SpriteType;
         plank.shine.pixelsPerUnitMultiplier = 1f;
         plank.shine.raycastTarget = false;
         Stretch(plank.shine.rectTransform);
@@ -102,8 +105,9 @@ public class PlankButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         return plank;
     }
 
-    // the medium button's middle stretches (it's plain); the large one's repeats, its wood has grain
-    private Image.Type SpriteType => large ? Image.Type.Tiled : Image.Type.Sliced;
+    // the frame repeats to any size, its corners kept, nothing stretched (Tommy, 2026-12-29: "these new buttons should be
+    // tileable")
+    private const Image.Type SpriteType = Image.Type.Tiled;
 
     // the word: native size, the capitals labelTop art px under the plank's top
     private static void StyleLabel(TextMeshProUGUI text, TMP_FontAsset font, int labelTop)
@@ -148,8 +152,8 @@ public class PlankButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         return plank;
     }
 
-    // a plank that is only a title (the fertilizer screen's, Tommy 2026-11-26): the large leafy plank (or
-    // the medium one) with its word, and no Button, so it never lights up or presses
+    // a plank that is only a title (the fertilizer screen's, Tommy 2026-11-26): the large plank (or the
+    // slim one) with its word, and no Button, so it never lights up or presses
     public static PlankButton CreateTitle(RectTransform parent, string text, GameControlsStyle.ButtonColors colors, TMP_FontAsset font, bool large = true)
     {
         GameObject go = new GameObject("Title " + text, typeof(RectTransform));

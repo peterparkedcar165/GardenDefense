@@ -244,9 +244,9 @@ public class PlantUpgradeUI : EntityInfoPanel
 
     private SkillButtonFeel skillFeel;
 
-    // the Attack, Passive and Skill upgrade buttons are Tommy's small button (2026-11-25), 112 by 38 at
+    // the Attack, Passive and Skill upgrade buttons are Tommy's grass button (2026-12-29), 112 by 38 at
     // 2 units a pixel, against their strip's right end (2 units in); the price and glyphs move 2 px down
-    // so the capitals sit in the middle of its wood (rows 3 to 15 of 19)
+    // so the capitals sit in the middle of its frame (rows 5 to 13 of 19)
     private const int UpgradeButtonDrop = 2;
 
     private void UseSmallUpgradeButtons()
@@ -256,7 +256,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         foreach (PathRow row in Paths)
         {
             if (row == null || row.look == null) continue;
-            row.look.UseArt(style.upgradeButton, style.upgradeButtonTrim, UpgradeButtonDrop);
+            row.look.UseArt(style.upgradeButton, style.upgradeButtonTrim, style.upgradeButtonSize, UpgradeButtonDrop);
             RectTransform r = (RectTransform)row.look.transform;
             RectTransform strip = r.parent as RectTransform;
             if (strip != null && Mathf.Approximately(r.anchorMin.x, 0f) && Mathf.Approximately(r.pivot.x, 0f))
@@ -1272,9 +1272,8 @@ public class PlantUpgradeUI : EntityInfoPanel
     public void OnTargetingNextClicked() => StepTargeting(1);
 
     // the arrows hidden and the display made a button like the upgrade buttons (Tommy, 2026-11-26): Tommy's
-    // small button, the slot's full width (stretched at the art's plain middle, sprite borders 21 and 33),
-    // at its own height, 2 units an art pixel, its trim over the wood; the mode's capitals in the middle of
-    // the wood (rows 3 to 15 of 19). the button itself takes the pointer, the mode's name doesn't
+    // grass button (2026-12-29), the slot's full width, as tall as the upgrade buttons, 2 units an art pixel, its
+    // highlights over it, both repeated; the mode's capitals in the middle of the frame (rows 5 to 13 of 19). the button itself takes the pointer, the mode's name doesn't
     // (TargetingClicker does the clicks, the look and the tooltip)
     private const float TargetingLabelTop = 3f * Px;
 
@@ -1295,9 +1294,9 @@ public class PlantUpgradeUI : EntityInfoPanel
         if (image != null && style.upgradeButton != null)
         {
             image.sprite = style.upgradeButton;
-            image.type = Image.Type.Sliced;
+            image.type = Image.Type.Tiled;
             image.pixelsPerUnitMultiplier = 1f;
-            height = style.upgradeButton.rect.height * Px;
+            height = style.upgradeButtonSize.y * Px;
             if (style.upgradeButtonTrim != null && display.Find("Trim") == null)
             {
                 GameObject go = new GameObject("Trim", typeof(RectTransform), typeof(Image));
@@ -1310,7 +1309,7 @@ public class PlantUpgradeUI : EntityInfoPanel
                 r.offsetMin = r.offsetMax = Vector2.zero;
                 Image trim = go.GetComponent<Image>();
                 trim.sprite = style.upgradeButtonTrim;
-                trim.type = Image.Type.Sliced;
+                trim.type = Image.Type.Tiled;
                 trim.pixelsPerUnitMultiplier = 1f;
                 trim.raycastTarget = false;
             }

@@ -4,10 +4,10 @@ using UnityEngine.EventSystems;
 using TMPro;
 
 // the "Sell" popup a right click opens on a bag mulch (Tommy, 2026-11-20): one button over the
-// slot, in the plant info panel's button look (PlantInfoPanelStyle: tinted button sprite, lighter
-// on hover, the pressed sprite with the label 2 pixels lower). it reads "Sell 50" and the sun glyph
-// (Tommy, 2026-11-21: show the price), laid out like an upgrade button's price: the sun 2 pixels
-// after the number, 4 under the button's top, in the look's sun colour. a left click on it sells the
+// slot, in the plant info panel's upgrade button look (PlantInfoPanelStyle.upgradeButton, Tommy's grass
+// button since 2026-12-29, in its colours, the label 2 pixels lower while pressed). it reads "Sell 50" and
+// the sun glyph (Tommy, 2026-11-21: show the price), laid out like an upgrade button's price: the sun 2
+// pixels after the number, 6 under the button's top, in the look's sun colour. a left click on it sells the
 // mulch, a right click closes it. MulchInventoryUI builds it on its overlay and also closes it on a
 // click anywhere else, escape, a drag, or when the slot's mulch changes
 public class MulchSellPopup : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler,
@@ -15,16 +15,16 @@ public class MulchSellPopup : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 {
     // canvas units per art pixel, like the plant info panel
     private const float Px = 2f;
-    // art pixels left and right of the label
-    private const float PadX = 6f;
-    // art pixels: the button sprite's height
-    private const float Height = 18f;
+    // art pixels left and right of the label: the frame's 9 and 3 clear (Claude's number)
+    private const float PadX = 12f;
+    // art pixels: the button's height, the upgrade buttons' (18 before the grass button, which needs 19)
+    private const float Height = 19f;
     // art pixels: the sun glyph's size, its gap after the price and its drop from the button's top
     private const float SunSize = 7f;
     private const float SunGap = 2f;
-    private const float SunTop = 4f;
+    private const float SunTop = 6f;
 
-    private Image face;
+    private Image face, trim;
     private RectTransform content;
     private TextMeshProUGUI label;
     private Image sun;
@@ -52,8 +52,18 @@ public class MulchSellPopup : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         rect.pivot = new Vector2(0f, 0.5f);
 
         face = gameObject.AddComponent<Image>();
-        face.type = Image.Type.Sliced;
+        face.type = Image.Type.Tiled;
         face.raycastTarget = true;
+
+        GameObject trimGO = new GameObject("Trim", typeof(RectTransform));
+        trimGO.transform.SetParent(transform, false);
+        trim = trimGO.AddComponent<Image>();
+        trim.type = Image.Type.Tiled;
+        trim.raycastTarget = false;
+        RectTransform trimRect = trim.rectTransform;
+        trimRect.anchorMin = Vector2.zero;
+        trimRect.anchorMax = Vector2.one;
+        trimRect.offsetMin = trimRect.offsetMax = Vector2.zero;
 
         GameObject contentGO = new GameObject("Content", typeof(RectTransform));
         contentGO.transform.SetParent(transform, false);
@@ -75,8 +85,8 @@ public class MulchSellPopup : MonoBehaviour, IPointerEnterHandler, IPointerExitH
         RectTransform labelRect = label.rectTransform;
         labelRect.anchorMin = labelRect.anchorMax = new Vector2(0f, 1f);
         labelRect.pivot = new Vector2(0f, 1f);
-        // capitals 4 art pixels under the button's top, like the info panel's buttons
-        labelRect.anchoredPosition = new Vector2(PadX * Px, -1f * Px);
+        // capitals 6 art pixels under the button's top, in the frame's middle like the upgrade buttons'
+        labelRect.anchoredPosition = new Vector2(PadX * Px, -3f * Px);
         shadow = labelGO.AddComponent<PixelTextEffect>();
 
         GameObject sunGO = new GameObject("Sun", typeof(RectTransform));
@@ -158,9 +168,10 @@ public class MulchSellPopup : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     private void Apply()
     {
         PlantInfoPanelStyle style = PlantInfoPanelStyle.Instance;
-        PlantInfoPanelStyle.ButtonLook look = pressed ? style.pressed : hovered ? style.hover : style.normal;
-        Sprite sprite = pressed ? style.buttonPressed : style.button;
-        if (sprite != null) face.sprite = sprite;
+        PlantInfoPanelStyle.ButtonLook look = pressed ? style.upgradePressed : hovered ? style.upgradeHover : style.upgradeNormal;
+        if (style.upgradeButton != null) face.sprite = style.upgradeButton;
+        trim.sprite = style.upgradeButtonTrim;
+        trim.enabled = trim.sprite != null;
         face.color = look.face;
         label.color = look.text;
         shadow.Color = look.shadow;

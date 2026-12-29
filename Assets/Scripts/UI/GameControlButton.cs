@@ -43,6 +43,9 @@ public class GameControlButton : MonoBehaviour, IPointerEnterHandler, IPointerEx
     private void Awake()
     {
         button = GetComponent<Button>();
+        // the frame repeats, nothing stretched (Tommy, 2026-12-29)
+        if (face != null) face.type = Image.Type.Tiled;
+        if (shine != null) shine.type = Image.Type.Tiled;
         Apply();
     }
 

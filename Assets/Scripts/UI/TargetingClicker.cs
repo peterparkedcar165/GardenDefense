@@ -4,9 +4,9 @@ using UnityEngine.EventSystems;
 using TMPro;
 
 // the plant info panel's targeting button (Tommy, 2026-11-26): the arrows are gone and the mode's name
-// sits on a button like the upgrade buttons, Tommy's small button (PlantInfoPanelStyle.upgradeButton and
-// its trim) stretched at its plain middle to the slot's width, its wood in the upgrade buttons' colours
-// (normal, hover, pressed). a left click steps to the next targeting mode, a right click back, both
+// sits on a button like the upgrade buttons, Tommy's grass button (PlantInfoPanelStyle.upgradeButton and
+// its trim) repeated to the slot's width, in the upgrade buttons' colours (upgradeNormal, upgradeHover,
+// upgradePressed). a left click steps to the next targeting mode, a right click back, both
 // wrapping round, and the name drops 2 art pixels while either is held. while the pointer is over it the
 // panel's tooltip lists every mode (PlantUpgradeUI.ShowTargetingTooltip), kept up to date as it's clicked
 public class TargetingClicker : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerClickHandler,
@@ -82,7 +82,7 @@ public class TargetingClicker : MonoBehaviour, IPointerEnterHandler, IPointerExi
     private void Apply()
     {
         PlantInfoPanelStyle style = PlantInfoPanelStyle.Instance;
-        PlantInfoPanelStyle.ButtonLook look = pressed ? style.pressed : hovered ? style.hover : style.normal;
+        PlantInfoPanelStyle.ButtonLook look = pressed ? style.upgradePressed : hovered ? style.upgradeHover : style.upgradeNormal;
         if (face != null) face.color = look.face;
         if (label == null) return;
         label.color = look.text;

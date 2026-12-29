@@ -51,8 +51,33 @@ MonoBehaviour:
   portraitFrameTrim: {fileID: 21300000, guid: 7b5d2620c7844e6cb4384c0af23edb67, type: 3}
   portraitBackdrop: {fileID: 21300000, guid: 86681be3f0a74a509e772a2f5d1186f4, type: 3}
   mulchSlotFrame: {fileID: 21300000, guid: 0ce0a1e4def44a4483ca9926b379bdf1, type: 3}
-  upgradeButton: {fileID: 21300000, guid: a9ed2e7c118c4cc2b6c13b27c99315d3, type: 3}
-  upgradeButtonTrim: {fileID: 21300000, guid: 59d8d8cff90543dba288e0eb10f15177, type: 3}
+  upgradeButton: {fileID: 21300000, guid: eeef4c4128334923b38ac4ba3a04076f, type: 3}
+  upgradeButtonTrim: {fileID: 21300000, guid: 7403748d863340d6ba0efba1014ebd3f, type: 3}
+  upgradeButtonSize: {x: 56, y: 19}
+  upgradeNormal:
+    face: {r: 0.7764706, g: 0.5098039, b: 0.2705882, a: 1}
+    text: {r: 1, g: 0.9647059, b: 0.8862745, a: 1}
+    shadow: {r: 0.2666667, g: 0.1490196, b: 0.05882353, a: 1}
+    sun: {r: 1, g: 0.7882353, b: 0.2235294, a: 1}
+    showSun: 1
+  upgradeHover:
+    face: {r: 0.8980392, g: 0.627451, b: 0.372549, a: 1}
+    text: {r: 1, g: 0.9647059, b: 0.8862745, a: 1}
+    shadow: {r: 0.2666667, g: 0.1490196, b: 0.05882353, a: 1}
+    sun: {r: 1, g: 0.7882353, b: 0.2235294, a: 1}
+    showSun: 1
+  upgradePressed:
+    face: {r: 0.627451, g: 0.3921569, b: 0.1921569, a: 1}
+    text: {r: 1, g: 0.9647059, b: 0.8862745, a: 1}
+    shadow: {r: 0.2666667, g: 0.1490196, b: 0.05882353, a: 1}
+    sun: {r: 1, g: 0.7882353, b: 0.2235294, a: 1}
+    showSun: 1
+  upgradeLocked:
+    face: {r: 0.5137255, g: 0.5529412, b: 0.4784314, a: 1}
+    text: {r: 0.827451, g: 0.8470588, b: 0.8, a: 1}
+    shadow: {r: 0.1647059, g: 0.1882353, b: 0.1411765, a: 1}
+    sun: {r: 0.6078431, g: 0.6078431, b: 0.6078431, a: 1}
+    showSun: 1
   slotPadlock: {fileID: 21300000, guid: e7c9aa191b7f44af8732924dd926024d, type: 3}
   skillPadlock: {fileID: 21300000, guid: b95cd93d981b40869ecefaed797c049f, type: 3}
   lockedSlotTint: {r: 0.35, g: 0.35, b: 0.35, a: 1}

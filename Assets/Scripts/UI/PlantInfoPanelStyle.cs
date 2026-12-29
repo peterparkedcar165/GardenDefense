@@ -110,11 +110,20 @@ public class PlantInfoPanelStyle : ScriptableObject
     public Sprite buttonPressed;
     [Tooltip("the 7 by 7 sun after a price drawn in code (the mulch Sell popup), tinted with the look's sun colour")]
     public Sprite sunGlyph;
-    [Tooltip("Tommy's small button (2026-11-25, ui_button_small_base, 56 by 19): greyscale wood tinted with the state's " +
-        "face colour, for the Attack, Passive and Skill upgrade buttons, drawn at its own size (2 units a pixel)")]
+    [Tooltip("Tommy's grass button (2026-12-29, button_slim_base): the whole button in greys, tinted with the state's face colour, for " +
+        "the Attack, Passive and Skill upgrade buttons and the others like them (the targeting button, Plant Growth's planks). " +
+        "it repeats to any size (always Tiled), so the size is upgradeButtonSize, not the sprite's")]
     public Sprite upgradeButton;
-    [Tooltip("its gold and leaf trim (ui_button_small_trim), drawn over the wood untinted")]
+    [Tooltip("its highlights (button_slim_trim), see-through white, drawn over it untinted")]
     public Sprite upgradeButtonTrim;
+    [Tooltip("art pixels: an upgrade button's size; the others like it take its height")]
+    public Vector2Int upgradeButtonSize = new Vector2Int(56, 19);
+    [Tooltip("the upgrade and targeting buttons' own colours (Tommy, 2026-12-29, GD - Grass Buttons Prompt); at 5/5 they take max")]
+    public ButtonLook upgradeNormal = new ButtonLook("#C68245", "#FFF6E2", "#44260F", "#FFC939");
+    public ButtonLook upgradeHover = new ButtonLook("#E5A05F", "#FFF6E2", "#44260F", "#FFC939");
+    public ButtonLook upgradePressed = new ButtonLook("#A06431", "#FFF6E2", "#44260F", "#FFC939");
+    [Tooltip("the game controls' locked grey")]
+    public ButtonLook upgradeLocked = new ButtonLook("#838D7A", "#D3D8CC", "#2A3024", "#9B9B9B");
     [Tooltip("can buy")]
     public ButtonLook normal = new ButtonLook("#FFB973", "#FFF1D6", "#4A2814", "#FFC939");
     [Tooltip("pointer over")]

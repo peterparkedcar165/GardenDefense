@@ -788,7 +788,10 @@ public class LoadoutSelectionUI : MonoBehaviour
     // when the screen opens it's sized and placed with Show Map (PlaceBottomButtons)
     public void BuildConfirmPlank()
     {
-        if (confirmButton == null || confirmButton.GetComponent<PlankButton>() != null) return;
+        if (confirmButton == null) return;
+        // one saved in the scene keeps its place and takes the current colours
+        PlankButton saved = confirmButton.GetComponent<PlankButton>();
+        if (saved != null) { saved.SetColors(GameControlsStyle.Instance.start); return; }
         RectTransform rect = (RectTransform)confirmButton.transform;
         float width = Mathf.Round(rect.sizeDelta.x / 2f) * 2f;
         PlankButton plank = PlankButton.Adopt(confirmButton, GameControlsStyle.Instance.start, InsectShowcaseStyle.Instance.font);
@@ -1338,10 +1341,10 @@ public class LoadoutSelectionUI : MonoBehaviour
         }
     }
 
-    // the plant's name on a plate (Tommy, 2026-11-26): the in game upgrade buttons' small button
-    // (PlantInfoPanelStyle.upgradeButton, its wood tinted with the plant's element colour, its gold and
-    // leaf trim over it), 2 units a pixel, as wide as the name needs. it stretches only at the art's plain
-    // columns (sprite borders 21 and 33), so both leafy ends keep their pixels. the name moves into it
+    // the plant's name on a plate (Tommy, 2026-11-26): the in game upgrade buttons' button
+    // (PlantInfoPanelStyle.upgradeButton, all of it tinted with the plant's element colour, its highlights over
+    // it), as wide as the name needs, both repeated and never stretched (Tommy's grass button, 2026-12-29).
+    // the name moves into it
     private Image namePlate;
 
     // Tommy's portrait frame round the tooltip's portrait (2026-11-26, PortraitFrameLook), as on the level's
@@ -1420,8 +1423,8 @@ public class LoadoutSelectionUI : MonoBehaviour
         plate.SetSiblingIndex(tooltipName.transform.GetSiblingIndex());
         namePlate = go.GetComponent<Image>();
         namePlate.sprite = look.upgradeButton;
-        namePlate.type = Image.Type.Sliced;
-        // the sprites are 2 units a pixel at 1; less than 1 draws their slices bigger
+        namePlate.type = Image.Type.Tiled;
+        // the sprites are 2 units a pixel at 1; less than 1 draws them bigger
         namePlate.pixelsPerUnitMultiplier = 2f / NamePlateScale;
         namePlate.raycastTarget = false;
         LayoutElement size = go.GetComponent<LayoutElement>();
@@ -1439,7 +1442,7 @@ public class LoadoutSelectionUI : MonoBehaviour
             trimGO.GetComponent<LayoutElement>().ignoreLayout = true;
             Image trim = trimGO.GetComponent<Image>();
             trim.sprite = look.upgradeButtonTrim;
-            trim.type = Image.Type.Sliced;
+            trim.type = Image.Type.Tiled;
             trim.pixelsPerUnitMultiplier = 2f / NamePlateScale;
             trim.raycastTarget = false;
         }

@@ -328,7 +328,7 @@ public class SkillTreePlantPanel : MonoBehaviour
 
         // under the portrait: the level line in its box, then the exp bar
         bool levelPlank = look.upgradeButton != null;
-        float levelBoxHeight = levelPlank ? look.upgradeButton.rect.height * Px : LevelBoxHeightFallback;
+        float levelBoxHeight = levelPlank ? look.upgradeButtonSize.y * Px : LevelBoxHeightFallback;
         Rect levelBox = new Rect(portrait.center.x - ExpBarWidth * 0.5f, portrait.yMin - UnderPortraitGap - levelBoxHeight, ExpBarWidth, levelBoxHeight);
         Rect expBar = new Rect(portrait.center.x - ExpBarWidth * 0.5f, levelBox.yMin - LevelToExpGap - ExpBarHeight, ExpBarWidth, ExpBarHeight);
 
@@ -465,14 +465,20 @@ public class SkillTreePlantPanel : MonoBehaviour
         // colours (a sunken box in the card's colour without that art)
         if (levelText != null)
         {
-            RectTransform box = NewImage("LevelBox", root, levelPlank ? look.upgradeButton : kit.stripSunken, levelPlank ? look.normal.face : panel, true);
+            RectTransform box = NewImage("LevelBox", root, levelPlank ? look.upgradeButton : kit.stripSunken, levelPlank ? look.upgradeNormal.face : panel, true);
+            if (levelPlank) box.GetComponent<Image>().type = Image.Type.Tiled;
             Place(box, levelBox);
             box.SetSiblingIndex(levelText.transform.GetSiblingIndex());
-            if (levelPlank && look.upgradeButtonTrim != null) Stretch(NewImage("Trim", box, look.upgradeButtonTrim, Color.white, true));
+            if (levelPlank && look.upgradeButtonTrim != null)
+            {
+                RectTransform trim = NewImage("Trim", box, look.upgradeButtonTrim, Color.white, true);
+                trim.GetComponent<Image>().type = Image.Type.Tiled;
+                Stretch(trim);
+            }
             levelText.alignment = TextAlignmentOptions.Top;
             float capTop = levelPlank ? levelBox.yMax - LevelCapFromTopPx * Px : levelBox.center.y + 7f * Scale;
             PlaceText(levelText.rectTransform, levelBox.center.x, capTop, TextSize, levelBox.width);
-            if (levelPlank) levelText.color = look.normal.text;
+            if (levelPlank) levelText.color = look.upgradeNormal.text;
         }
 
         // the exp on the kit's bar, the number inside it in white with a dark shadow
@@ -494,7 +500,7 @@ public class SkillTreePlantPanel : MonoBehaviour
             expText.gameObject.AddComponent<PixelTextEffect>().Color = new Color32(0x14, 0x14, 0x14, 0xFF);
         }
         if (nameText != null) nameText.gameObject.AddComponent<PixelTextEffect>().Color = shadow;
-        if (levelText != null) levelText.gameObject.AddComponent<PixelTextEffect>().Color = levelPlank ? look.normal.shadow : shadow;
+        if (levelText != null) levelText.gameObject.AddComponent<PixelTextEffect>().Color = levelPlank ? look.upgradeNormal.shadow : shadow;
         if (pointsText != null) pointsText.gameObject.AddComponent<PixelTextEffect>().Color = shadow;
 
         // a plant new to this screen: the insects' NEW badge in the portrait's top left corner, over the frame, until

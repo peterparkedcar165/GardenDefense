@@ -14,8 +14,8 @@ public class LevelSelector : MonoBehaviour
     [Header("Plank colours, one per five levels (1 to 5, 6 to 10, ...)")]
     [SerializeField] private GameControlsStyle.ButtonColors[] groupColors =
     {
-        // 1 to 5 green: the game controls' Start colours
-        Plank("#62B83C", "#94DC5A", "#42902A", "#F4FFE6", "#1E4A14"),
+        // 1 to 5 green: always the game controls' Start colours (GameControlsStyle.start, read in SkinButtons), not this entry
+        Plank("#6CC640", "#8FE858", "#51A230", "#F4FFE6", "#1E4A14"),
         // 6 to 10 purple
         Plank("#8E62C4", "#B08AE0", "#6E48A0", "#F6EEFF", "#2E1A48"),
         // 11 to 15 sand
@@ -62,7 +62,7 @@ public class LevelSelector : MonoBehaviour
             if (b == null) continue;
             RectTransform rect = (RectTransform)b.transform;
             float width = Mathf.Round(rect.sizeDelta.x / 2f) * 2f;
-            GameControlsStyle.ButtonColors colors = groupColors != null && groupColors.Length > 0
+            GameControlsStyle.ButtonColors colors = i >= 5 && groupColors != null && groupColors.Length > 0
                 ? groupColors[Mathf.Min(i / 5, groupColors.Length - 1)] : GameControlsStyle.Instance.start;
             PlankButton plank = PlankButton.Adopt(b, colors, font);
             rect.sizeDelta = new Vector2(Mathf.Max(plank.Rect.sizeDelta.x, width), plank.Rect.sizeDelta.y);
