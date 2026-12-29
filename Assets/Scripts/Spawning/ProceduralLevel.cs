@@ -307,13 +307,16 @@ public class ProceduralLevel : SpawnManager
             float cumulativeStart = 0f;
             if (scripted.subWaves != null)
             {
+                // the first sub wave's entrance is random, the others take turns from there (Claude's pick: as many come in
+                // through each one as before)
+                int entrance = config.subWavesStayTogether && spawnEntries != null ? Random.Range(0, Mathf.Max(1, spawnEntries.Length)) : -1;
                 for (int i = 0; i < scripted.subWaves.Length; i++)
                 {
                     SubWaveDefinition sub = scripted.subWaves[i];
                     if (sub.spawns != null)
                         foreach (WaveSpawnEntry entry in sub.spawns)
                             if (Spawns(entry)) spawnStreamsLeft[waveNumber]++;
-                    streams.Add(StartCoroutine(RunSubWave(sub, cumulativeStart, waveNumber, i + 1)));
+                    streams.Add(StartCoroutine(RunSubWave(sub, cumulativeStart, waveNumber, i + 1, entrance < 0 ? -1 : entrance + i)));
                     lastSpawnOffset = Mathf.Max(lastSpawnOffset, cumulativeStart + SubWaveSpawnFinish(sub));
                     cumulativeStart += sub.subWaveDuration;
                 }
@@ -559,7 +562,7 @@ public class ProceduralLevel : SpawnManager
     // waits startOffset (this sub-wave's own start time within the wave), then fires every
     // spawn entry in this sub-wave concurrently - each entry runs its own count/timing
     // independently, so multiple entries in one sub-wave can overlap too
-    IEnumerator RunSubWave(SubWaveDefinition sub, float startOffset, int waveNumber, int subWaveNumber)
+    IEnumerator RunSubWave(SubWaveDefinition sub, float startOffset, int waveNumber, int subWaveNumber, int entrance)
     {
         if (startOffset > 0f)
             yield return new WaitForSeconds(startOffset);
@@ -569,10 +572,10 @@ public class ProceduralLevel : SpawnManager
 
         if (sub.spawns == null) yield break;
         foreach (WaveSpawnEntry entry in sub.spawns)
-            StartCoroutine(RunWaveSpawnEntry(entry, waveNumber));
+            StartCoroutine(RunWaveSpawnEntry(entry, waveNumber, entrance));
     }
 
-    IEnumerator RunWaveSpawnEntry(WaveSpawnEntry entry, int waveNumber)
+    IEnumerator RunWaveSpawnEntry(WaveSpawnEntry entry, int waveNumber, int entrance)
     {
         if (!Spawns(entry))
             yield break;
@@ -582,7 +585,7 @@ public class ProceduralLevel : SpawnManager
 
         for (int i = 0; i < entry.count; i++)
         {
-            Insect spawned = Spawn(entry.insectData.insectPrefab, waveNumber);
+            Insect spawned = Spawn(entry.insectData.insectPrefab, waveNumber, entrance);
             // the entry's own swarm size, set before the termite's Start rolls its companions
             if (entry.HasSwarmSize && spawned is Termite termite)
             {

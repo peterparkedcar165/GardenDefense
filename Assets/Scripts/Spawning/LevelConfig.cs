@@ -36,6 +36,10 @@ public class LevelConfig : ScriptableObject
         "magic armor per wave stops at the same wave")]
     public float maxHealthMultiplier = 3f;
 
+    // Tommy, 2026-12-28: "i would love everything to be done in sub groups". with two entrances a group was split over both
+    [Tooltip("for a level with several entrances: a sub wave's insects all come in through the same one, and the next sub wave through the next one. off: every insect picks one at random")]
+    public bool subWavesStayTogether = false;
+
     [Header("hand-authored waves")]
     [Tooltip("exact spawn scripting for specific wave numbers. a wave number with no entry here (or an entry with no sub-waves/trickle spawns) simply spawns nothing")]
     public WaveDefinition[] waves;

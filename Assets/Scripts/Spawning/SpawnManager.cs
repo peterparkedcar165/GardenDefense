@@ -18,14 +18,15 @@ public abstract class SpawnManager : MonoBehaviour
     // wave: the wave this insect belongs to (Insect.spawnWave), so two waves running at once (an early
     // call) keep their own health scaling and mulch counts. 0 leaves it to GameManager.currentWave
     // the insect spawned, or null (the elite group marks its own, ProceduralLevel)
-    protected Insect Spawn(GameObject insectPrefab, int wave = 0)
+    // entrance: which of the level's entrances it comes in through, counted on past the last one; below 0, one at random
+    protected Insect Spawn(GameObject insectPrefab, int wave = 0, int entrance = -1)
     {
         if (spawnEntries == null || spawnEntries.Length == 0)
         {
             Debug.LogWarning("SpawnManager: no spawnEntries configured on " + gameObject.name);
             return null;
         }
-        return SpawnFromEntry(insectPrefab, spawnEntries[Random.Range(0, spawnEntries.Length)], wave);
+        return SpawnFromEntry(insectPrefab, spawnEntries[entrance >= 0 ? entrance % spawnEntries.Length : Random.Range(0, spawnEntries.Length)], wave);
     }
 
     private Insect SpawnFromEntry(GameObject insectPrefab, SpawnEntry entry, int wave)
