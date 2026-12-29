@@ -34,8 +34,8 @@ MonoBehaviour:
   widgetHeightOffset: 0
   skillTree: {fileID: 11400000, guid: 84f8614f737b4d32ac46ef913451db9c, type: 2}
   fertilizerPossibleStats: 17000000
-  baseMaxHealth: 160
-  baseAttackDamage: 12
+  baseMaxHealth: 120
+  baseAttackDamage: 10
   baseMagicPower: 0
   baseAttackSpeed: 0.3
   baseAttackRange: 3
@@ -94,9 +94,9 @@ MonoBehaviour:
   projectileHeight: 1.2
   basePassiveCooldown: 0
   basePassiveDuration: 0
-  baseSkillCooldown: 50
+  baseSkillCooldown: 60
   path3CooldownReductionPerLevel: 2
-  baseSkillDuration: 7
+  baseSkillDuration: 6
   channelDuration: 0
   baseSkillRadius: 1.5
   baseSkillDamageMultiplier: 0.35
@@ -125,7 +125,7 @@ MonoBehaviour:
       minPitch: 1
       maxPitch: 1
       alwaysPlay: 0
-  path1AttackDamagePerLevel: 2
+  path1AttackDamagePerLevel: 1
   path1AttackSpeedPerLevel: 0.06
   path1AttackRangePerLevel: 0.2
   snowMarkFlatDamageBase: 6

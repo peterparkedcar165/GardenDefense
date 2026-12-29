@@ -96,7 +96,7 @@ MonoBehaviour:
   basePassiveDuration: 0
   baseSkillCooldown: 60
   path3CooldownReductionPerLevel: 2
-  baseSkillDuration: 5
+  baseSkillDuration: 3
   channelDuration: 0
   baseSkillRadius: 0
   baseSkillDamageMultiplier: 0.25
@@ -153,7 +153,7 @@ MonoBehaviour:
   cyclonePullSpeed: 0.8
   cycloneDropStun: 1
   cycloneDustMaterial: {fileID: 2100000, guid: b57e8b17b2f730244b60942425d4113b, type: 2}
-  path3SkillDurationPerLevel: 1
+  path3SkillDurationPerLevel: 0.5
   path3CycloneDamagePerLevel: 5
   pulseGlitterMaterial: {fileID: 0}
   pulseGlitterColorA: {r: 0.698, g: 0.922, b: 0.949, a: 1}
