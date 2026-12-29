@@ -505,13 +505,13 @@
    "id": "plant_bogiris",
    "level": 7,
    "speaker": "BogIris",
-   "trigger": "The first time Bog Iris is brought to a level (Level 7 at the earliest), right after a fertilizer is picked. One introduction a level start: with several new plants, the one unlocked last goes first.",
+   "trigger": "The first time Iris is brought to a level (Level 7 at the earliest), right after a fertilizer is picked. One introduction a level start: with several new plants, the one unlocked last goes first.",
    "pauses": false,
    "site": "PlantTutorials.TryShow",
    "comment": "",
    "pages": [
     {
-     "text": "Hey there! I'm <b><color=#4FC3F7>Bog Iris</color></b>. Don't worry about me, I can take care of myself just fine!",
+     "text": "Hey there! I'm <b><color=#4FC3F7>Iris</color></b>. Don't worry about me, I can take care of myself just fine!",
      "wait": "",
      "note": ""
     },
@@ -541,7 +541,7 @@
      "note": ""
     }
    ],
-   "title": "Bog Iris introduction",
+   "title": "Iris introduction",
    "tile": "<b><color=#8B4513>Dirt Tile</color></b>"
   },
   {
@@ -1512,7 +1512,7 @@
   },
   {
    "cls": "BogIris",
-   "name": "Bog Iris",
+   "name": "Iris",
    "element": "Water",
    "color": "#4FC3F7",
    "unlock": 7,

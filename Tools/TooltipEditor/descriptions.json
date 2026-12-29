@@ -367,7 +367,7 @@
   },
   {
    "id": "BogIris",
-   "name": "Bog Iris",
+   "name": "Iris",
    "file": "Assets/Scripts/Entities/Plants/BogIris.cs",
    "element": "Water",
    "damageType": "Magic",

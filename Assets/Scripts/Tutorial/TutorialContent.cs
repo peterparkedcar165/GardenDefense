@@ -151,7 +151,7 @@ public static class TutorialContent
 
     public static readonly TutorialPage[] PlantBogIris =
     {
-        new TutorialPage("Hey there! I'm <b><color=#4FC3F7>Bog Iris</color></b>. Don't worry about me, I can take care of myself just fine!"),
+        new TutorialPage("Hey there! I'm <b><color=#4FC3F7>Iris</color></b>. Don't worry about me, I can take care of myself just fine!"),
         new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nRight next to some <b><color=#4FC3F7>Water</color></b> would be lovely.", TutorialEvents.PlaceThisPlant),
         new TutorialPage("See, we <b><color=#4FC3F7>Water</color></b> plants get an extra <b>Passive</b> point when we're in or right next to <b><color=#4FC3F7>Water</color></b>. A bit of <b>Rain</b> does the trick, too!"),
         new TutorialPage("I fire water bolts at one insect at a time, dealing <b><color=#4FC3F7>Water</color></b> <b><color=#FFB6C1>Magic Damage</color></b>.\n\nAnd insects that attack me won't leave me alone, so I'll keep them busy for the others!"),

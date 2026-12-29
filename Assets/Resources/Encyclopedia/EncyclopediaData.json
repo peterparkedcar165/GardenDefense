@@ -994,7 +994,7 @@
   },
   {
    "id": "BogIris",
-   "name": "Bog Iris",
+   "name": "Iris",
    "element": "Water",
    "locked": true,
    "isNew": false,
@@ -1692,12 +1692,12 @@
     "Buff",
     "Shield"
    ],
-   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> made of the <color=#00FF00><b><link=\"kw:Healing\">Healing</link></b></color> that would overheal the Bog Iris while she is closed. Raises <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color> while it holds.",
+   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> made of the <color=#00FF00><b><link=\"kw:Healing\">Healing</link></b></color> that would overheal the Iris while she is closed. Raises <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color> while it holds.",
    "sources": [
     {
      "kind": "plants",
      "id": "BogIris",
-     "name": "Bog Iris",
+     "name": "Iris",
      "detail": "<b>Bogged Barrier</b> (skill tree): her regeneration's overheal while closed fills it, up to <color=#00FF00><b>10%</b></color> of her <color=#FF0000><b><link=\"kw:Max Health\">Max Health</link></b></color> (<color=#00FF00><b>20</b></color>); <color=#00FF00><b>+35%</b></color> <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and <color=#00FF00><b>+35%</b></color> <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color>; it lasts <color=#00FF00><b>1.5s</b></color> after each top up"
     }
    ],
@@ -2568,7 +2568,7 @@
     {
      "kind": "plants",
      "id": "BogIris",
-     "name": "Bog Iris",
+     "name": "Iris",
      "detail": "insects that attack her"
     }
    ],
@@ -2701,7 +2701,7 @@
     {
      "kind": "plants",
      "id": "BogIris",
-     "name": "Bog Iris",
+     "name": "Iris",
      "detail": "at max Skill level, her <b>Geyser</b>: insects caught in it, <color=#00CED1><b>-20 <link=\"kw:Armor\">Armor</link></b></color> and <color=#00FF00><b>-15%</b></color> <color=#A0522D><b>Fall Damage Resistance</b></color> for <color=#00FF00><b>8s</b></color>"
     }
    ],
@@ -2722,7 +2722,7 @@
     {
      "kind": "plants",
      "id": "BogIris",
-     "name": "Bog Iris",
+     "name": "Iris",
      "detail": "her <b>Geyser</b>: every insect within <color=#00FF00><b>2</b></color> of it, launched <color=#00FF00><b>3.5</b></color> high (<color=#00FF00><b>+1</b></color> per Skill level); <b>Tidal Surge</b> (skill tree): its critical hits launch them with <color=#00FF00><b>35%</b></color> more force"
     },
     {
@@ -2755,7 +2755,7 @@
     {
      "kind": "plants",
      "id": "BogIris",
-     "name": "Bog Iris",
+     "name": "Iris",
      "detail": "<b>Lingering Mire</b> (skill tree): her <b>Geyser</b> stays for <color=#00FF00><b>6s</b></color>; ground insects in it are <color=#00FF00><b>50%</b></color> slower (flyers are not)"
     }
    ],
@@ -3659,7 +3659,7 @@
     {
      "kind": "plants",
      "id": "BogIris",
-     "name": "Bog Iris",
+     "name": "Iris",
      "detail": ""
     },
     {
@@ -3916,7 +3916,7 @@
     {
      "kind": "plants",
      "id": "BogIris",
-     "name": "Bog Iris",
+     "name": "Iris",
      "detail": ""
     },
     {
@@ -4035,7 +4035,7 @@
     {
      "kind": "plants",
      "id": "BogIris",
-     "name": "Bog Iris",
+     "name": "Iris",
      "detail": ""
     },
     {
@@ -4148,7 +4148,7 @@
     {
      "kind": "plants",
      "id": "BogIris",
-     "name": "Bog Iris",
+     "name": "Iris",
      "detail": "Geyser"
     },
     {
@@ -4481,7 +4481,7 @@
     {
      "kind": "plants",
      "id": "BogIris",
-     "name": "Bog Iris",
+     "name": "Iris",
      "detail": "Geyser"
     },
     {
@@ -4828,7 +4828,7 @@
     {
      "kind": "plants",
      "id": "BogIris",
-     "name": "Bog Iris",
+     "name": "Iris",
      "detail": "Geyser"
     },
     {
@@ -4904,7 +4904,7 @@
     {
      "kind": "plants",
      "id": "BogIris",
-     "name": "Bog Iris",
+     "name": "Iris",
      "detail": "her regeneration"
     },
     {
@@ -6377,7 +6377,7 @@
     "Plants"
    ],
    "desc": "More <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> from its kills and from the <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> it makes.",
-   "how": "An insect it kills drops its <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> <color=#00FF00><b>x (1 + Sun Yield)</b></color>, rounded up: a Soldier Ant's <color=#00FF00><b>6</b></color> with <color=#00FF00><b>+25%</b></color> gives <color=#00FF00><b>8</b></color>. <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> the plant makes is raised the same way: a Sunflower's <color=#00FF00><b>10</b></color> becomes <color=#00FF00><b>13</b></color>. <b><link=\"kw:Greedy Growth\">Greedy Growth</link></b> gives every plant <color=#00FF00><b>+25%</b></color>, the Kelp's Air Bubble at max Skill level gives <color=#00FF00><b>+100%</b></color> while it lasts, and the Bog Iris's Fruitful Bloom in Plant Growth gives her <color=#00FF00><b>+15%</b></color> while she is open.",
+   "how": "An insect it kills drops its <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> <color=#00FF00><b>x (1 + Sun Yield)</b></color>, rounded up: a Soldier Ant's <color=#00FF00><b>6</b></color> with <color=#00FF00><b>+25%</b></color> gives <color=#00FF00><b>8</b></color>. <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> the plant makes is raised the same way: a Sunflower's <color=#00FF00><b>10</b></color> becomes <color=#00FF00><b>13</b></color>. <b><link=\"kw:Greedy Growth\">Greedy Growth</link></b> gives every plant <color=#00FF00><b>+25%</b></color>, the Kelp's Air Bubble at max Skill level gives <color=#00FF00><b>+100%</b></color> while it lasts, and the Iris's Fruitful Bloom in Plant Growth gives her <color=#00FF00><b>+15%</b></color> while she is open.",
    "tag": ""
   },
   {
@@ -6389,7 +6389,7 @@
     "Plants"
    ],
    "desc": "Changes the time between two batches of the <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> it makes. Lower is better.",
-   "how": "The time between two batches of <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> is <color=#00FF00><b>x (1 + Sun Generation Cooldown)</b></color>: at <color=#00FF00><b>-10%</b></color>, the Sunflower's <color=#00FF00><b>25</b></color> seconds (her <color=#00FF00><b>Passive Cooldown</b></color>) become <color=#00FF00><b>22.5</b></color>, and the Bog Iris's <color=#00FF00><b>6</b></color> become <color=#00FF00><b>5.4</b></color>. It never goes below <color=#00FF00><b>-80%</b></color>. A <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll it.",
+   "how": "The time between two batches of <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> is <color=#00FF00><b>x (1 + Sun Generation Cooldown)</b></color>: at <color=#00FF00><b>-10%</b></color>, the Sunflower's <color=#00FF00><b>25</b></color> seconds (her <color=#00FF00><b>Passive Cooldown</b></color>) become <color=#00FF00><b>22.5</b></color>, and the Iris's <color=#00FF00><b>6</b></color> become <color=#00FF00><b>5.4</b></color>. It never goes below <color=#00FF00><b>-80%</b></color>. A <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll it.",
    "tag": ""
   },
   {
@@ -6638,7 +6638,7 @@
     "Insects"
    ],
    "desc": "Reduces the damage it takes from landing hard.",
-   "how": "Fall damage on it is <color=#00FF00><b>x (1 - Fall Damage Resistance)</b></color>, after the <color=#A0522D><b>Fall Damage</b></color> of the plant that made it fall. Insects start at <color=#00FF00><b>0%</b></color>, and below <color=#00FF00><b>0%</b></color> they take extra. <b>Waterweight</b>, from the Bog Iris's Geyser at max Skill level, lowers it by <color=#00FF00><b>15%</b></color> for <color=#00FF00><b>8</b></color> seconds, so the insect's falls hit <color=#00FF00><b>15%</b></color> harder, and takes <color=#00FF00><b>20</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> away.",
+   "how": "Fall damage on it is <color=#00FF00><b>x (1 - Fall Damage Resistance)</b></color>, after the <color=#A0522D><b>Fall Damage</b></color> of the plant that made it fall. Insects start at <color=#00FF00><b>0%</b></color>, and below <color=#00FF00><b>0%</b></color> they take extra. <b>Waterweight</b>, from the Iris's Geyser at max Skill level, lowers it by <color=#00FF00><b>15%</b></color> for <color=#00FF00><b>8</b></color> seconds, so the insect's falls hit <color=#00FF00><b>15%</b></color> harder, and takes <color=#00FF00><b>20</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> away.",
    "tag": ""
   },
   {

@@ -66,7 +66,7 @@
  {
   "cls": "Snowdrop",
   "src": "Assets/Sprites/Plants/snowdrop/snowdrop_idle.png",
-  "x": 32,
+  "x": 30,
   "y": 32,
   "w": 64,
   "h": 64
