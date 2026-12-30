@@ -157,7 +157,7 @@ MonoBehaviour:
   path3RelocateCooldownPerLevel: 2
   cutInterval: 0.25
   cutDamage: 1.5
-  cutsKillBonus: 5
+  maxedCutSpeed: 2
   cuttingAlpha: 0.2
   executionerHealth: 0.1
   fallingLeavesStun: 0.5

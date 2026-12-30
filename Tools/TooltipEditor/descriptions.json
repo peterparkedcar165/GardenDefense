@@ -1109,7 +1109,7 @@
       "Increase the number of strikes by <color=green><b>{more}</b></color> per level. [<color=green><b>+{more * effectivePath3Level}</b></color>]",
       "Reduce <color=green><b>Move</b></color> cooldown by <color=green><b>{MoveCooldownPerLevel:0.##}s</b></color> per level. [<color=green><b>-{MoveCooldownPerLevel * effectivePath3Level:0.##}s</b></color>]"
      ],
-     "maxBonus": "Each kill adds a strike, up to <color=green><b>{CutsKillBonus}</b></color>.",
+     "maxBonus": "Strikes <color=green><b>{MaxedCutSpeed:0.##}x</b></color> as fast.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetSkillDesription"

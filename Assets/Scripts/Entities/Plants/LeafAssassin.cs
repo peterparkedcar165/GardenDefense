@@ -38,9 +38,10 @@ public class LeafAssassin : Aura
     private float LethalDamage     => (LeafStats?.lethalDamage ?? 3f) + (LeafStats?.path2LethalDamagePerLevel ?? 0.4f) * effectivePath2Level;
     private float LethalGroundSeconds => LeafStats?.lethalGroundSeconds ?? 3f;
     private int Cuts               => (LeafStats?.cuts ?? 8) + (LeafStats?.path3CutsPerLevel ?? 1) * effectivePath3Level;
-    private float CutInterval      => LeafStats?.cutInterval ?? 0.25f;
+    // max level: he strikes twice as fast (Tommy, 2026-12-29), as many strikes in half the time
+    private float MaxedCutSpeed    => Mathf.Max(1f, LeafStats?.maxedCutSpeed ?? 2f);
+    private float CutInterval      => (LeafStats?.cutInterval ?? 0.25f) / (IsPath3Maxed ? MaxedCutSpeed : 1f);
     private float CutDamage        => LeafStats?.cutDamage ?? 1.5f;
-    private int CutsKillBonus      => LeafStats?.cutsKillBonus ?? 5;
     private float ExecutionerHealth => LeafStats?.executionerHealth ?? 0.1f;
     private float FallingLeavesStun => LeafStats?.fallingLeavesStun ?? 0.5f;
 
@@ -644,7 +645,10 @@ public class LeafAssassin : Aura
 
     private void StabFlyer(Insect flyer)
     {
-        Stab(flyer, LethalDamage, LethalTags);
+        // his hit sound, when it lands (Tommy, 2026-12-29: "impact sound for when the attack hits on the targets"). his attacks and his
+        // skill's strikes have it from Entity.Damage, and this is no attack
+        Vector3 at = flyer.transform.position;
+        if (Stab(flyer, LethalDamage, LethalTags) && data != null) SfxPlayer.Play(data.hitSound, at);
         if (flyer != null && flyer.IsAlive)
         {
             DropPassenger(flyer);
@@ -756,14 +760,9 @@ public class LeafAssassin : Aura
         return true;
     }
 
-    // his hit sound, when it lands (Tommy, 2026-12-29: "impact sound for when the attack hits on the targets"). his two strikes have it
-    // from Entity.Damage; these are no attacks and get none there, and as attacks they would set off his on hit effects
-    private void Stab(Insect insect, float times, DamageTag[] tags)
-    {
-        Vector3 at = insect.transform.position;
-        if (insect.Damage(attackDamage * times * UnseenDamage, damageType, elementalType, this, false, tags) && data != null)
-            SfxPlayer.Play(data.hitSound, at);
-    }
+    // false when it didn't land
+    private bool Stab(Insect insect, float times, DamageTag[] tags)
+        => insect.Damage(attackDamage * times * UnseenDamage, damageType, elementalType, this, false, tags);
 
     // cut short, or nobody left to stab: he comes down from where he is, and a Lethal Strike that didn't land is ready again
     private void EndDash()
@@ -811,10 +810,12 @@ public class LeafAssassin : Aura
     // chosen insects within a radius"), always as one that doesn't see him, flyers too. he is seen for each strike and gone between
     // two (Tommy, 2026-12-29: "he appears and dashes and slashes on the targets randomly"; he was gone all through it). the same one
     // twice in a row only when it is alone. with no insect left he is done early, and back on his tile
-    private static readonly DamageTag[] CutTags = { DamageTag.SkillDamage, DamageTag.Melee, DamageTag.SingleTarget };
+    // each strike is an attack too (Tommy, 2026-12-29: "each skill hit should also be considered an Attack, so the Attack tag, on top
+    // of the SkillDamage tag"): it sets off his on hit effects, in full, and Lifesteal
+    private static readonly DamageTag[] CutTags = { DamageTag.Attack, DamageTag.SkillDamage, DamageTag.Melee, DamageTag.SingleTarget };
     private readonly List<Insect> _inRadius = new List<Insect>();
     private Vector2 _cutRound;
-    private int _cutsLeft, _cutsGained;
+    private int _cutsLeft;
     private float _nextCut;
     private Insect _lastCut;
 
@@ -839,7 +840,6 @@ public class LeafAssassin : Aura
         EndDash();
         _target = null;
         _cutsLeft = Cuts;
-        _cutsGained = 0;
         _nextCut = 0f;
         _run.Stand(transform.position);
         SetPlace(Place.Cutting);
@@ -899,24 +899,14 @@ public class LeafAssassin : Aura
     {
         _lastCut = insect;
         Stab(insect, CutDamage, CutTags);
-        if (insect != null && insect.IsAlive)
+        // Falling Leaves, Plant Growth 10.1
+        if (insect == null || !insect.IsAlive || !SkillTreeManager.HasUnlock(this, FallingLeavesUnlock)) return;
+        if (insect.isFlying)
         {
-            // Falling Leaves, Plant Growth 10.1
-            if (SkillTreeManager.HasUnlock(this, FallingLeavesUnlock))
-            {
-                if (insect.isFlying)
-                {
-                    DropPassenger(insect);
-                    insect.ApplyEffect(new GroundedEffect(insect, LethalGroundSeconds, 1, this));
-                }
-                insect.ApplyEffect(new StunEffect(insect, FallingLeavesStun, 1, this));
-            }
-            return;
+            DropPassenger(insect);
+            insect.ApplyEffect(new GroundedEffect(insect, LethalGroundSeconds, 1, this));
         }
-        // max level (a proposal of the prompt): each kill adds a strike, up to 5
-        if (!IsPath3Maxed || _cutsGained >= CutsKillBonus) return;
-        _cutsGained++;
-        _cutsLeft++;
+        insect.ApplyEffect(new StunEffect(insect, FallingLeavesStun, 1, this));
     }
 
     private void BackHome()
@@ -1236,7 +1226,7 @@ public class LeafAssassin : Aura
                $"Increase the number of strikes by {Green($"{more}")} per level. [{Green($"+{more * effectivePath3Level}")}]\n\n" +
                $"Reduce {Green("Move")} cooldown by {Green($"{MoveCooldownPerLevel:0.##}s")} per level. [{Green($"-{MoveCooldownPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, $"Each kill adds a strike, up to {Green($"{CutsKillBonus}")}.")}\n\n" +
+               $"{Level5Section(path3Level, $"Strikes {Green($"{MaxedCutSpeed:0.##}x")} as fast.")}\n\n" +
                LevelLine(path3Level, effectivePath3Level) + ShiftHint(details);
     }
 }

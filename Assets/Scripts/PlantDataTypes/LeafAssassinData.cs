@@ -56,8 +56,8 @@ public class LeafAssassinData : PlantData
     public float cutInterval = 0.25f;
     [Tooltip("times his Attack Damage, before what an insect that doesn't see him takes on top")]
     public float cutDamage = 1.5f;
-    [Tooltip("max level: how many strikes his kills can add")]
-    public int cutsKillBonus = 5;
+    [Tooltip("max level: how many times as fast he strikes")]
+    public float maxedCutSpeed = 2f;
     [Tooltip("how much of him the player sees between two strikes while he is selected, 0 otherwise; for each strike he is all there")]
     [Range(0f, 1f)] public float cuttingAlpha = 0.2f;
 
