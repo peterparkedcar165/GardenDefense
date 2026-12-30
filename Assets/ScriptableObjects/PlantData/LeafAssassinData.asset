@@ -34,14 +34,14 @@ MonoBehaviour:
   widgetHeightOffset: 0
   skillTree: {fileID: 11400000, guid: 1dcfd0f9c7e046b580ee7e432e13517c, type: 2}
   fertilizerPossibleStats: 
-  baseMaxHealth: 200
+  baseMaxHealth: 350
   baseAttackDamage: 42
   baseMagicPower: 0
   baseAttackSpeed: 0.9
   baseAttackRange: 3
   baseAttackChargeTime: 0
-  baseArmor: 0
-  baseMagicArmor: 0
+  baseArmor: 24
+  baseMagicArmor: 12
   baseOnHitEffectiveness: 1
   baseHealingBonus: 0
   baseHealingReceived: 0
