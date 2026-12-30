@@ -508,10 +508,10 @@
    "trigger": "The first time Iris is brought to a level (Level 7 at the earliest), right after a fertilizer is picked. One introduction a level start: with several new plants, the one unlocked last goes first.",
    "pauses": false,
    "site": "PlantTutorials.TryShow",
-   "comment": "",
+   "comment": "her kit since 2026-12-30 (GD - Iris Paladin Prompt): the wording is Claude's",
    "pages": [
     {
-     "text": "Hey there! I'm <b><color=#4FC3F7>Iris</color></b>. Don't worry about me, I can take care of myself just fine!",
+     "text": "Hey there! I'm <b><color=#4FC3F7>Iris</color></b>. I'm a paladin, so I stand between my friends and whatever wants to take a bite out of them!",
      "wait": "",
      "note": ""
     },
@@ -521,17 +521,22 @@
      "note": ""
     },
     {
-     "text": "See, we <b><color=#4FC3F7>Water</color></b> plants get an extra <b>Passive</b> point when we're in or right next to <b><color=#4FC3F7>Water</color></b>. A bit of <b>Rain</b> does the trick, too!",
+     "text": "See, we <b><color=#4FC3F7>Water</color></b> plants get an extra <b>Passive</b> point when we're in or right next to <b><color=#4FC3F7>Water</color></b>. For me, that's a point in <b>Sun</b>! A bit of <b>Rain</b> does the trick, too!",
      "wait": "",
      "note": ""
     },
     {
-     "text": "I fire water bolts at one insect at a time, dealing <b><color=#4FC3F7>Water</color></b> <b><color=#FFB6C1>Magic Damage</color></b>.\n\nAnd insects that attack me won't leave me alone, so I'll keep them busy for the others!",
+     "text": "I don't attack anyone. Click on me, press <b>Move</b>, and pick a plant close by: I'll walk over and stand right in front of it!\n\nI can't jump, so it has to be on the same ground as I am.",
      "wait": "",
      "note": ""
     },
     {
-     "text": "My <b>passive</b> produces <b><color=orange>Sun</color></b> as time passes, and every hit I land makes the next batch come sooner!\n\nWhile I'm in perfect health, I stay open and make even more. If I get hurt, I close up and heal myself.",
+     "text": "While I guard a plant, I take part of every hit meant for it. And whoever hits my shield gets hit right back!\n\nIf I get badly hurt, I go home to rest, and then I come back.",
+     "wait": "",
+     "note": ""
+    },
+    {
+     "text": "I make <b><color=orange>Sun</color></b> as time passes, too, and every blow I take for a friend makes the next batch come sooner!",
      "wait": "",
      "note": ""
     },

@@ -366,70 +366,6 @@
    ]
   },
   {
-   "id": "Iris",
-   "name": "Iris",
-   "file": "Assets/Scripts/Entities/Plants/Iris.cs",
-   "element": "Water",
-   "damageType": "Magic",
-   "role": "Tank",
-   "deprecated": false,
-   "nameTemplate": "{TitleName(\"#4FC3F7\")}",
-   "overview": "The {GetName()} is self-sufficient, providing herself with regeneration as well as generating sun for the garden.",
-   "blockGetters": [
-    "GetSkillDesription"
-   ],
-   "sections": [
-    {
-     "key": "attack",
-     "title": "Attack",
-     "method": "GetPath1Description",
-     "overview": "Fires a water bolt at a single target dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage + HealthScalingDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.",
-     "details": "Fires a water bolt at a single target dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> [<color=green><b>+{HealthDamageScalingPercent * 100f:F0}% Max Health</b></color>] {PlantData.DamageTypeLabel(damageType)}.",
-     "upgrades": [
-      "Increase <color=green><b>Max Health</b></color> damage scaling by <color=green><b>{hppl * 100f:F0}%</b></color> per level. [<color=green><b>+{hppl * effectivePath1Level * 100f:F0}%</b></color>]",
-      "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]"
-     ],
-     "maxBonus": "Increase the Sun timer advance per attack hit by <color=green><b>50%</b></color>.",
-     "maxBonusDetails": null,
-     "extra": [],
-     "overviewFrom": "GetAttackDescription"
-    },
-    {
-     "key": "passive",
-     "title": "Passive",
-     "method": "GetPath2Description",
-     "overview": "Every <color=green><b>{SunInterval:F1}</b></color> seconds, generates <color=green><b>{BaseSunGenerated}</b></color> <color=yellow>Sun</color>.\\n\\nWhen damaged, she <b><color=#4FC3F7>closes</color></b>, regenerating <color=red><b>{RegenPercentPerSecond * 100f:0.#}%</b></color> Max Health per second (doubled to <color=red><b>{RegenPercentPerSecond * 200f:0.#}%</b></color> when out of combat).\\n\\nWhen healthy, she <b><color=#4FC3F7>opens</color></b>, generating <color=green><b>{OpenBonusSun}</b></color> additional <color=yellow>Sun</color> per production.\\n\\nAttacks reduce the <color=yellow>Sun</color> generation timer by <color=green><b>{ReduceChance:F2}</b></color> seconds on hit.\\n\\n{PlantData.RetainAggroLine()}",
-     "details": "Every <color=green><b>{SunInterval:F1}</b></color> seconds, generates <color=green><b>{BaseSunGenerated}</b></color> <color=yellow>Sun</color>.\\n\\nWhen damaged, she <b><color=#4FC3F7>closes</color></b>, regenerating <color=red><b>[({(IrisStats?.baseRegenPercent ?? 0.02f) * 100f:0.#}%) + ({regenpl * 100f:0.#}%/Lvl.)]</b></color> Max Health per second (doubled when out of combat).\\n\\nWhen healthy, she <b><color=#4FC3F7>opens</color></b>, generating <color=green><b>[({IrisStats?.baseOpenBonusSun ?? 2}) + ({sunpl}/Lvl.)]</b></color> additional <color=yellow>Sun</color> per production.\\n\\nAttacks reduce the <color=yellow>Sun</color> generation timer by <color=green><b>[({(IrisStats?.baseReduceChance ?? 0.35f):F2}) + ({reducepl:F2}/Lvl.)]</b></color> seconds on hit.\\n\\n{PlantData.RetainAggroLine()}",
-     "upgrades": [
-      "Increase regeneration by <color=red><b>{regenpl * 100f:0.#}%</b></color> per level. [<color=red><b>+{regenpl * effectivePath2Level * 100f:0.#}%</b></color>]",
-      "Increase open-state Sun production by <color=green><b>{sunpl}</b></color> per level. [<color=green><b>+{sunpl * effectivePath2Level}</b></color>]",
-      "Increase the Sun timer reduction per hit by <color=green><b>{reducepl:F2}s</b></color> per level. [<color=green><b>+{reducepl * effectivePath2Level:F2}s</b></color>]",
-      "Increase <color=green><b>Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{hppl * effectivePath2Level:F0}</b></color>]"
-     ],
-     "maxBonus": "Remove the out-of-combat condition from the regeneration (always doubled). Increase Armor by <color=green><b>{ClosedArmorBonus:F0}</b></color> when in <b><color=#4FC3F7>closed</color></b> state.",
-     "maxBonusDetails": null,
-     "extra": [],
-     "overviewFrom": "GetPassiveDescription"
-    },
-    {
-     "key": "skill",
-     "title": "Skill",
-     "method": "GetPath3Description",
-     "overview": "Target a location. After a brief delay, a geyser erupts, dealing <color={PlantData.ElementalColor(elementalType)}><b>{(IrisStats?.baseGeyserDamage ?? 0f) + dmgpl * effectivePath3Level:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} and knocking all insects airborne by <color=green><b>{KnockUpHeight:F0}</b></color> units.",
-     "details": "Target a location. After a brief delay, a geyser erupts, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({IrisStats?.baseGeyserDamage:F0}) + ({dmgpl:F0}/Lvl.) + <color=#FFB6C1>{skillDamageMultiplier * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} and knocking all insects airborne by <color=green><b>[({IrisStats?.baseKnockUpHeight:F0}) + ({knockpl:F0}/Lvl.)]</b></color> units within radius <color=green><b>[({data.baseSkillRadius:F2}) + ({radiuspl:F2}/Lvl.)]</b></color>.",
-     "upgrades": [
-      "Increase the flat component of geyser damage by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath3Level:F0}</b></color>]",
-      "Increase the knock-up height by <color=green><b>{knockpl:F0}</b></color> per level. [<color=green><b>+{knockpl * effectivePath3Level:F0}</b></color>]",
-      "Increase the radius of the geyser by <color=green><b>{radiuspl:F2}</b></color> per level. [<color=green><b>+{radiuspl * effectivePath3Level:F2}</b></color>]"
-     ],
-     "maxBonus": "Successful <color=#4FC3F7><b>Geyser</b></color> hits inflict <color=#4FC3F7><b>Waterweight</b></color> for <color=green><b>{IrisStats?.waterweightDuration ?? 8f:F0}</b></color> seconds, reducing <color=#00CED1><b>Armor</b></color> by <color=red><b>{IrisStats?.waterweightArmorShred ?? 20f:F0}</b></color> and <color=#A0522D><b>Fall Damage Resistance</b></color> by <color=red><b>{(IrisStats?.waterweightFallDamageResistanceShred ?? 0.15f) * 100f:F0}%</b></color>.",
-     "maxBonusDetails": null,
-     "extra": [],
-     "overviewFrom": "GetSkillDesription"
-    }
-   ]
-  },
-  {
    "id": "Calendula",
    "name": "Calendula",
    "file": "Assets/Scripts/Entities/Plants/Calendula.cs",
@@ -990,6 +926,68 @@
    }
   },
   {
+   "id": "Iris",
+   "name": "Iris",
+   "file": "Assets/Scripts/Entities/Plants/Iris.cs",
+   "element": "Water",
+   "damageType": "Physical",
+   "role": "Tank",
+   "deprecated": false,
+   "nameTemplate": "{TitleName(\"#4FC3F7\")}",
+   "overview": "A devoted paladin who leaves her own bed to stand beside another plant, taking its blows on her shield and turning them into sunlight.",
+   "blockGetters": [
+    "GetSkillDesription"
+   ],
+   "sections": [
+    {
+     "key": "attack",
+     "title": "Guard",
+     "method": "GetPath1Description",
+     "overview": "The <color=#4FC3F7><b>{DisplayName}</b></color> can be moved to a plant on the same ground level within her <color=green><b>Attack Range</b></color>. She stands between it and the enemy, taking <color=green><b>{GuardShare * 100f:F0}%</b></color> of the direct damage it would take. Each time she takes damage, she strikes the attacker back, dealing <color={PlantData.ElementalColor(elementalType)}><b>{HitBackShare * 100f:F0}%</b></color> of the attack's full damage as {PlantData.DamageTypeLabel(damageType)}.\\n\\n{RestText()}",
+     "details": "The <color=#4FC3F7><b>{DisplayName}</b></color> can be moved to a plant on the same ground level within her <color=green><b>Attack Range</b></color>. She stands between it and the enemy, taking <color=green><b>[({(IrisStats?.baseGuardShare ?? 0.4f) * 100f:F0}%) + ({sharepl:F0}%/Lvl.)]</b></color> of the direct damage it would take. Each time she takes damage, she strikes the attacker back, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({(IrisStats?.baseHitBack ?? 0.8f) * 100f:F0}%) + ({backpl:F0}%/Lvl.)]</b></color> of the attack's full damage as {PlantData.DamageTypeLabel(damageType)}.\\n\\n{RestText()}",
+     "upgrades": [
+      "Increase the share of damage taken for the plant by <color=green><b>{sharepl:F0}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath1Level:F0}%</b></color>]",
+      "Increase the damage struck back by <color=green><b>{backpl:F0}%</b></color> of the attack's per level. [<color=green><b>+{backpl * effectivePath1Level:F0}%</b></color>]"
+     ],
+     "maxBonus": "Status effects and temperature changes of the hits she takes damage from for the guarded plant go to her instead.",
+     "maxBonusDetails": null,
+     "extra": [],
+     "overviewFrom": "GetAttackDescription"
+    },
+    {
+     "key": "passive",
+     "title": "Sun",
+     "method": "GetPath2Description",
+     "overview": "The <color=#4FC3F7><b>{DisplayName}</b></color> generates <color=green><b>{SunMade}</b></color> <color=yellow>Sun</color> every <color=green><b>{SunInterval:F1}</b></color> seconds. {CutText()}\\n\\n{RegenText()}",
+     "details": "The <color=#4FC3F7><b>{DisplayName}</b></color> generates <color=green><b>[({IrisStats?.baseSunGenerated ?? 8}) + ({sunpl}/Lvl.)]</b></color> <color=yellow>Sun</color> every <color=green><b>{SunInterval:F1}</b></color> seconds. {CutText()}\\n\\n{RegenText()}",
+     "upgrades": [
+      "Increase <color=yellow><b>Sun Generated</b></color> by <color=green><b>{sunpl}</b></color> per level. [<color=green><b>+{sunpl * effectivePath2Level}</b></color>]",
+      "Increase <color=red><b>Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{PassiveMaxHealthBonus:F0}</b></color>]"
+     ],
+     "maxBonus": "Taking damage for a plant below <color=green><b>{(IrisStats?.sunCutLowHealth ?? 0.5f) * 100f:F0}%</b></color> <color=red><b>Health</b></color> reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutForLow ?? 2f)}</b></color> instead.",
+     "maxBonusDetails": null,
+     "extra": [],
+     "overviewFrom": "GetPassiveDescription"
+    },
+    {
+     "key": "skill",
+     "title": "Skill",
+     "method": "GetPath3Description",
+     "overview": "Target a location. After a brief delay, a geyser erupts, dealing <color={PlantData.ElementalColor(elementalType)}><b>{(IrisStats?.baseGeyserDamage ?? 0f) + dmgpl * effectivePath3Level:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageTypeLabel(GeyserDamageType)} and knocking all insects airborne by <color=green><b>{KnockUpHeight:F0}</b></color> units.",
+     "details": "Target a location. After a brief delay, a geyser erupts, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({IrisStats?.baseGeyserDamage:F0}) + ({dmgpl:F0}/Lvl.) + <color=#FFB6C1>{skillDamageMultiplier * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageTypeLabel(GeyserDamageType)} and knocking all insects airborne by <color=green><b>[({IrisStats?.baseKnockUpHeight:F0}) + ({knockpl:F0}/Lvl.)]</b></color> units within radius <color=green><b>[({data.baseSkillRadius:F2}) + ({radiuspl:F2}/Lvl.)]</b></color>.",
+     "upgrades": [
+      "Increase the flat component of geyser damage by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath3Level:F0}</b></color>]",
+      "Increase the knock-up height by <color=green><b>{knockpl:F0}</b></color> per level. [<color=green><b>+{knockpl * effectivePath3Level:F0}</b></color>]",
+      "Increase the radius of the geyser by <color=green><b>{radiuspl:F2}</b></color> per level. [<color=green><b>+{radiuspl * effectivePath3Level:F2}</b></color>]"
+     ],
+     "maxBonus": "Successful <color=#4FC3F7><b>Geyser</b></color> hits inflict <color=#4FC3F7><b>Waterweight</b></color> for <color=green><b>{IrisStats?.waterweightDuration ?? 8f:F0}</b></color> seconds, reducing <color=#00CED1><b>Armor</b></color> by <color=red><b>{IrisStats?.waterweightArmorShred ?? 20f:F0}</b></color> and <color=#A0522D><b>Fall Damage Resistance</b></color> by <color=red><b>{(IrisStats?.waterweightFallDamageResistanceShred ?? 0.15f) * 100f:F0}%</b></color>.",
+     "maxBonusDetails": null,
+     "extra": [],
+     "overviewFrom": "GetSkillDesription"
+    }
+   ]
+  },
+  {
    "id": "Kelp",
    "name": "Kelp",
    "file": "Assets/Scripts/Entities/Plants/Kelp.cs",
@@ -1061,10 +1059,7 @@
    "deprecated": false,
    "nameTemplate": "{TitleName(\"green\")}",
    "overview": "A silent assassin who hides beside other plants, then slips onto the path to strike insects that never see him coming.",
-   "blockGetters": [
-    "GetPassiveDescription",
-    "GetSkillDesription"
-   ],
+   "blockGetters": [],
    "sections": [
     {
      "key": "attack",
@@ -1081,15 +1076,17 @@
      ],
      "maxBonus": "Kills and assists turn him <color=green><b>Invisible</b></color> for <color=green><b>{InvisibleSeconds:0.#}</b></color> seconds. No insect sees or targets him while it lasts.",
      "maxBonusDetails": null,
-     "extra": [],
-     "overviewFrom": "GetAttackDescription"
+     "extra": [
+      "{LevelLine(path1Level, effectivePath1Level)}"
+     ],
+     "overviewBuilder": "AttackText"
     },
     {
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "Can share a tile with another plant.\\n\\nLeaves his tile to fight insects on the ground within <color=green><b>{attackRange:0.#}</b></color> tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him. The one he is fighting stops to fight back once it sees him.\\n\\nGains <color=green><b>{PassiveEvasion * 100f:F0}%</b></color> <color=green><b>Evasion</b></color> and <color=green><b>{PassiveStealth * 100f:F0}%</b></color> <color=green><b>Stealth</b></color>, the chance to stay unseen after he attacks. Both are doubled while he is in darkness.\\n\\n<color=green><b>Lethal Strike:</b></color> every <color=green><b>{passiveCooldown:0.#}</b></color> seconds, teleports behind the strongest flying insect within <color=green><b>{LethalRange:0.#}</b></color> tiles, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * LethalDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} as an attack from behind, and grounds it for <color=green><b>{LethalGroundSeconds:0.#}</b></color> seconds. Carriers drop the insect they are carrying.",
-     "details": "Can share a tile with another plant.\\n\\nLeaves his tile to fight insects on the ground within <color=green><b>{attackRange:0.#}</b></color> tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him. The one he is fighting stops to fight back once it sees him.\\n\\nGains <color=green><b>[({look.passiveEvasion * 100f:F0}%) + ({look.path2EvasionPerLevel * 100f:F0}%/Lvl.)]</b></color> <color=green><b>Evasion</b></color> and <color=green><b>[({look.passiveStealth * 100f:F0}%) + ({look.path2StealthPerLevel * 100f:F0}%/Lvl.)]</b></color> <color=green><b>Stealth</b></color>, the chance to stay unseen after he attacks. Both are doubled while he is in darkness.\\n\\n<color=green><b>Lethal Strike:</b></color> every <color=green><b>[({data.basePassiveCooldown:0.#}) - ({LethalCooldownPerLevel:0.#}/Lvl.)]</b></color> seconds, teleports behind the strongest flying insect within <color=green><b>{LethalRange:0.#}</b></color> tiles, dealing <color={PlantData.ElementalColor(elementalType)}><b>[(({look.lethalDamage * 100f:F0}%) + ({look.path2LethalDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} as an attack from behind, and grounds it for <color=green><b>{LethalGroundSeconds:0.#}</b></color> seconds. Carriers drop the insect they are carrying.",
+     "overview": "Can share a tile with another plant.\\n\\nLeaves his tile to fight insects on the ground within <color=green><b>{attackRange:0.#}</b></color> tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him. The one he is fighting stops to fight back once it sees him.\\n\\nGains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.12f, look?.path2EvasionPerLevel ?? 0.02f)} <color=green><b>Evasion</b></color> and {Share(PassiveStealth, look?.passiveStealth ?? 0.12f, look?.path2StealthPerLevel ?? 0.02f)} <color=green><b>Stealth</b></color>, the chance to stay unseen after he attacks. Both are doubled while he is in darkness.\\n\\n<color=green><b>Lethal Strike:</b></color> every <color=green><b>{passiveCooldown:0.#}</b></color> seconds, teleports behind the strongest flying insect within <color=green><b>{LethalRange:0.#}</b></color> tiles, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * LethalDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} as an attack from behind, and grounds it for <color=green><b>{LethalGroundSeconds:0.#}</b></color> seconds. Carriers drop the insect they are carrying.",
+     "details": "Can share a tile with another plant.\\n\\nLeaves his tile to fight insects on the ground within <color=green><b>{attackRange:0.#}</b></color> tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him. The one he is fighting stops to fight back once it sees him.\\n\\nGains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.12f, look?.path2EvasionPerLevel ?? 0.02f)} <color=green><b>Evasion</b></color> and {Share(PassiveStealth, look?.passiveStealth ?? 0.12f, look?.path2StealthPerLevel ?? 0.02f)} <color=green><b>Stealth</b></color>, the chance to stay unseen after he attacks. Both are doubled while he is in darkness.\\n\\n<color=green><b>Lethal Strike:</b></color> every <color=green><b>[({data?.basePassiveCooldown ?? 10f:0.#}) - ({LethalCooldownPerLevel:0.#}/Lvl.)]</b></color> seconds, teleports behind the strongest flying insect within <color=green><b>{LethalRange:0.#}</b></color> tiles, dealing <color={PlantData.ElementalColor(elementalType)}><b>[(({(look?.lethalDamage ?? 1.5f) * 100f:F0}%) + ({(look?.path2LethalDamagePerLevel ?? 0.2f) * 100f:F0}%/Lvl.)) Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} as an attack from behind, and grounds it for <color=green><b>{LethalGroundSeconds:0.#}</b></color> seconds. Carriers drop the insect they are carrying.",
      "upgrades": [
       "Increase <color=green><b>Evasion</b></color> by <color=green><b>{evade * 100f:F0}%</b></color> per level. [<color=green><b>+{evade * effectivePath2Level * 100f:F0}%</b></color>]",
       "Increase <color=green><b>Stealth</b></color> by <color=green><b>{hide * 100f:F0}%</b></color> per level. [<color=green><b>+{hide * effectivePath2Level * 100f:F0}%</b></color>]",
@@ -1098,15 +1095,17 @@
      ],
      "maxBonus": "A <color=green><b>Lethal Strike</b></color> that kills, by its hit or by the fall, is ready again at once.",
      "maxBonusDetails": null,
-     "extra": [],
-     "overviewFrom": "GetPassiveDescription"
+     "extra": [
+      "{LevelLine(path2Level, effectivePath2Level)}"
+     ],
+     "overviewBuilder": "PassiveText"
     },
     {
      "key": "skill",
      "title": "Skill",
      "method": "GetPath3Description",
      "overview": "Gains <color=green><b>Thousand Cuts</b></color> for <color=green><b>{skillDuration:0.#}s</b></color>. During it he vanishes and strikes every <color=green><b>{CutInterval:0.###}s</b></color>. Before each strike he teleports behind a random insect within <color=green><b>{attackRange:0.#}</b></color> tiles of his tile, flying or not, and deals <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * CutDamage * BehindDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} as an attack from behind.\\n\\nNothing can target or hurt him until he is back on his tile.\\n\\nWith no insect within reach he waits on his tile for the next one. When <color=green><b>Thousand Cuts</b></color> ends, he goes back to his normal attacks.\\n\\n<color=green><b>Move:</b></color> can be sent to another tile every <color=green><b>{RelocateCooldown:0.#}</b></color> seconds.",
-     "details": "Gains <color=green><b>Thousand Cuts</b></color> for <color=green><b>[({data.baseSkillDuration:0.#}) + ({CutSecondsPerLevel:0.#}/Lvl.)]s</b></color>. During it he vanishes and strikes every <color=green><b>{CutInterval:0.###}s</b></color>. Before each strike he teleports behind a random insect within <color=green><b>{attackRange:0.#}</b></color> tiles of his tile, flying or not, and deals <color={PlantData.ElementalColor(elementalType)}><b>[(({look.cutDamage * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage x {BehindDamage * 100f:F0}%]</b></color> {PlantData.DamageTypeLabel(damageType)} as an attack from behind.\\n\\nNothing can target or hurt him until he is back on his tile.\\n\\nWith no insect within reach he waits on his tile for the next one. When <color=green><b>Thousand Cuts</b></color> ends, he goes back to his normal attacks.\\n\\n<color=green><b>Move:</b></color> can be sent to another tile every <color=green><b>[({look.relocateCooldown:0.#}) - ({MoveCooldownPerLevel:0.#}/Lvl.)]</b></color> seconds.",
+     "details": "Gains <color=green><b>Thousand Cuts</b></color> for <color=green><b>[({data?.baseSkillDuration ?? 3f:0.#}) + ({CutSecondsPerLevel:0.#}/Lvl.)]s</b></color>. During it he vanishes and strikes every <color=green><b>{CutInterval:0.###}s</b></color>. Before each strike he teleports behind a random insect within <color=green><b>{attackRange:0.#}</b></color> tiles of his tile, flying or not, and deals <color={PlantData.ElementalColor(elementalType)}><b>[(({(LeafStats?.cutDamage ?? 1f) * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage x {BehindDamage * 100f:F0}%]</b></color> {PlantData.DamageTypeLabel(damageType)} as an attack from behind.\\n\\nNothing can target or hurt him until he is back on his tile.\\n\\nWith no insect within reach he waits on his tile for the next one. When <color=green><b>Thousand Cuts</b></color> ends, he goes back to his normal attacks.\\n\\n<color=green><b>Move:</b></color> can be sent to another tile every <color=green><b>[({LeafStats?.relocateCooldown ?? 30f:0.#}) - ({MoveCooldownPerLevel:0.#}/Lvl.)]</b></color> seconds.",
      "upgrades": [
       "Increase damage by <color=green><b>{CutDamagePerLevel * 100f:F0}%</b></color> of Attack Damage per level. [<color=green><b>+{CutDamagePerLevel * effectivePath3Level * 100f:F0}%</b></color>]",
       "Increase <color=green><b>Skill Duration</b></color> by <color=green><b>{CutSecondsPerLevel:0.##}s</b></color> per level. [<color=green><b>+{CutSecondsPerLevel * effectivePath3Level:0.##}s</b></color>]",
@@ -1114,8 +1113,10 @@
      ],
      "maxBonus": "Scoring a kill allows the {DisplayName} to strike <color=green><b>{StrikesPerKill}</b></color> times more.",
      "maxBonusDetails": null,
-     "extra": [],
-     "overviewFrom": "GetSkillDesription"
+     "extra": [
+      "{LevelLine(path3Level, effectivePath3Level)}"
+     ],
+     "overviewBuilder": "SkillText"
     }
    ]
   },
@@ -1867,13 +1868,13 @@
    "group": "Elements",
    "value": "#4FC3F7",
    "name": "Water",
-   "uses": 50
+   "uses": 49
   },
   {
    "group": "Elements",
    "value": "green",
    "name": "Grass",
-   "uses": 1117
+   "uses": 1136
   },
   {
    "group": "Elements",
@@ -1915,7 +1916,7 @@
    "group": "Used in plant tooltips",
    "value": "#FFD700",
    "name": "Critical Chance",
-   "uses": 47
+   "uses": 48
   },
   {
    "group": "Used in plant tooltips",
@@ -1927,13 +1928,13 @@
    "group": "Used in plant tooltips",
    "value": "red",
    "name": "Max Health",
-   "uses": 36
+   "uses": 33
   },
   {
    "group": "Used in plant tooltips",
    "value": "yellow",
    "name": "Sun",
-   "uses": 28
+   "uses": 25
   },
   {
    "group": "Used in plant tooltips",

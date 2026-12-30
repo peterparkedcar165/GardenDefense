@@ -327,6 +327,9 @@ for path in sorted(glob.glob(os.path.join(PLANTS, '*.cs'))):
     sections = []
     for n, key, title, getter in ((1, 'attack', 'Attack', 'GetAttackDescription'), (2, 'passive', 'Passive', 'GetPassiveDescription'),
                                   (3, 'skill', 'Skill', 'GetSkillDesription')):
+        # a plant whose path has a name of its own (the Iris's Guard and Sun)
+        named = re.search(r'Path%dTitle\s*=>\s*"([^"]+)"' % n, code)
+        if named: title = named.group(1)
         src = method_source(code, 'GetPath%dDescription' % n)
         sec = {'key': key, 'title': title, 'method': 'GetPath%dDescription' % n, 'overview': None, 'details': None,
                'upgrades': [], 'maxBonus': None, 'maxBonusDetails': None, 'extra': []}
