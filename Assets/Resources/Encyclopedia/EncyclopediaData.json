@@ -1784,26 +1784,6 @@
    "more": 0
   },
   {
-   "id": "SharedCover",
-   "name": "Shared Cover",
-   "color": "#00FF00",
-   "isNew": false,
-   "type": "Buff",
-   "tags": [
-    "Buff"
-   ],
-   "desc": "Raises <color=#FFF1D6><b><link=\"kw:Evasion\">Evasion</link></b></color> by the Leaf Assassin's own while he shares its tile.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "LeafAssassin",
-     "name": "Leaf Assassin",
-     "detail": "on the plant whose tile he shares: his <color=#00FF00><b>12%</b></color> <color=#FFF1D6><b><link=\"kw:Evasion\">Evasion</link></b></color> (<color=#00FF00><b>+2%</b></color> per Passive level), doubled while he is in darkness. Plant Growth: <b>Shared Cover</b>"
-    }
-   ],
-   "more": 0
-  },
-  {
    "id": "DrizzleBarrier",
    "name": "Drizzle Barrier",
    "color": "#4FC3F7",
@@ -5103,12 +5083,6 @@
      "kind": "effects",
      "id": "ThousandCuts",
      "name": "Thousand Cuts",
-     "detail": ""
-    },
-    {
-     "kind": "effects",
-     "id": "SharedCover",
-     "name": "Shared Cover",
      "detail": ""
     },
     {

@@ -59,12 +59,12 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node5a_focusedstrikes
-      nodeName: Shared Cover
-      description: The plant on his tile has his <color=green><b>Evasion</b></color> too.
+      nodeName: Slip Away
+      description: When he evades an attack, the insect that made it loses sight of him and walks on.
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: leafassassin_shared_cover
+      unlockId: leafassassin_slip_away
       bonusIn: 2
     - id: node5b_verdantfocus
       nodeName: Executioner

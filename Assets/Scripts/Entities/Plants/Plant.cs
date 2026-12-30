@@ -2301,6 +2301,7 @@ public abstract class Plant : Entity, IAttackable
         if (UnityEngine.Random.value < missChance)
         {
             StatusIndicator.Spawn(GetIndicatorPosition(), "Miss", new Color(0.55f, 0.6f, 0.75f));
+            OnEvaded(attacker);
             return false;
         }
         Damage(damage, attacker.attackDamageType, attacker.attackElementalType, attacker, false, MeleeHitTags);

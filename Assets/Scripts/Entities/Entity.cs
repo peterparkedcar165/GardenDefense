@@ -701,6 +701,7 @@ public abstract class Entity : MonoBehaviour
             if (UnityEngine.Random.value < missChance)
             {
                 StatusIndicator.Spawn(GetIndicatorPosition(), "Miss", new Color(0.55f, 0.6f, 0.75f));
+                OnEvaded(hitter);
                 return false;
             }
         }
@@ -1046,6 +1047,9 @@ public abstract class Entity : MonoBehaviour
         }
         return true;
     }
+
+    // it evaded an attack of this one, a shot's here or a melee one's (Plant.ReceiveAttack). the Leaf Assassin's Slip Away
+    protected virtual void OnEvaded(Entity attacker) {}
 
     // a heal this entity gave went past its target's max health by overflow (see Heal)
     public virtual void OnHealOverflow(Entity healed, float overflow) {}

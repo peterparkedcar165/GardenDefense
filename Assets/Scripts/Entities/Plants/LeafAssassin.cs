@@ -14,7 +14,7 @@ public class LeafAssassin : Aura
 
     // skill tree node unlock ids. 5a, 5b, 10a and 10b were the Leaf Ranger's Focused Strikes, Verdant Focus, Leaping Arrows and
     // Ricochet; their node ids stay, so a save's points stay in their slots
-    public const string SharedCoverUnlock     = "leafassassin_shared_cover";
+    public const string SlipAwayUnlock        = "leafassassin_slip_away";
     public const string ExecutionerUnlock     = "leafassassin_executioner";
     public const string FallingLeavesUnlock   = "leafassassin_falling_leaves";
     public const string MarkedForDeathUnlock  = "leafassassin_marked_for_death";
@@ -167,7 +167,6 @@ public class LeafAssassin : Aura
         base.OnDestroy();
         Entity.OnEntityDied -= OnAnyEntityDied;
         Entity.OnEntityHit -= OnAnyEntityHit;
-        ShareCoverWith(null);
         Unnotice();
     }
 
@@ -201,7 +200,6 @@ public class LeafAssassin : Aura
         float dt = Time.deltaTime;
         if (attackCooldownTimer < attackCooldown) attackCooldownTimer += dt;
         _ran = false;
-        ShareCover();
         // stunned he stands still, but a leap or a fall goes on to its end
         bool held = IsStunned || IsChanneling;
         switch (_place)
@@ -481,7 +479,7 @@ public class LeafAssassin : Aura
 
     private void GetNoticedBy(Insect insect)
     {
-        if (insect == null || !insect.IsAlive || Invisible || _noticedBy.ContainsKey(insect)) return;
+        if (insect == null || !insect.IsAlive || Invisible || _noticedBy.ContainsKey(insect) || _slippedFrom.Contains(insect)) return;
         if (Random.value < stealth) return;
         // those that died since
         _gone.Clear();
@@ -526,6 +524,7 @@ public class LeafAssassin : Aura
 
     private IEnumerator DoubleStrike(Insect target)
     {
+        _slippedFrom.Clear();
         float speed = Mathf.Max(1f, SwingSeconds / Mathf.Max(0.01f, attackCooldown));
         // whether he is behind it counts from the start of the attack, for both strikes (a proposal of the prompt)
         float share = DamageShare(target);
@@ -1078,21 +1077,22 @@ public class LeafAssassin : Aura
     }
 
     // ---------- Plant Growth 5.1 and 5.2 ----------
-    // Shared Cover: the plant on his tile has his Evasion too, a revived or a new one as well
-    private Plant _covered;
+    // Slip Away (Tommy, 2026-12-30: "instead of shared cover, do slip away", an idea of Claude's): when he evades an attack, the insect
+    // that made it loses sight of him, turns away and walks on, so he can hit it from behind again. the next attack of his that ends
+    // lets it notice him again. an attack he is in the middle of doesn't, it began before that (Claude's reading)
+    private readonly HashSet<Insect> _slippedFrom = new HashSet<Insect>();
 
-    private void ShareCover() =>
-        ShareCoverWith(SkillTreeManager.HasUnlock(this, SharedCoverUnlock) ? GetPlantOnTile(occupiedTile) : null);
-
-    private void ShareCoverWith(Plant plant)
+    protected override void OnEvaded(Entity attacker)
     {
-        if (_covered != plant && _covered != null) _covered.RemoveEffect<SharedCoverEffect>();
-        _covered = plant;
-        if (plant == null || !plant.IsAlive) return;
-        SharedCoverEffect cover = plant.GetEffect<SharedCoverEffect>();
-        if (cover != null && Mathf.Approximately(cover.evasion, evasion)) return;
-        if (cover != null) plant.RemoveEffect<SharedCoverEffect>();
-        if (evasion > 0f) plant.ApplyEffect(new SharedCoverEffect(plant, this, evasion));
+        base.OnEvaded(attacker);
+        if (attacker is not Insect insect || !SkillTreeManager.HasUnlock(this, SlipAwayUnlock)) return;
+        if (_noticedBy.TryGetValue(insect, out NoticeEye eye))
+        {
+            if (eye != null) Destroy(eye.gameObject);
+            // the one he holds is let go with it (HoldTarget)
+            _noticedBy.Remove(insect);
+        }
+        if (_swing != null) _slippedFrom.Add(insect);
     }
 
     // Executioner: a hit of his that leaves an insect under a tenth of its Health finishes it, bosses aside
