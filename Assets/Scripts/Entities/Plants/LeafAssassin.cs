@@ -25,7 +25,7 @@ public class LeafAssassin : Aura
     private float RelocateCooldown => Mathf.Max(0f, (LeafStats?.relocateCooldown ?? 30f) - MoveCooldownPerLevel * effectivePath3Level);
     private float MoveCooldownPerLevel => LeafStats?.path3RelocateCooldownPerLevel ?? 2f;
     // as much faster or slower than its number as his Movement Speed is than its base (Claude's pick)
-    private float RelocateSpeed    => (LeafStats?.relocateSpeed ?? 1.8f) * (baseMovementSpeed > 0f ? movementSpeed / baseMovementSpeed : 1f);
+    private float RelocateSpeed    => (LeafStats?.relocateSpeed ?? 4f) * (baseMovementSpeed > 0f ? movementSpeed / baseMovementSpeed : 1f);
     // his Attack Range is the circle he hunts in round his tile (Tommy, 2026-12-29: "attack range means the circle he hunts in").
     // how far his blades reach from where he stands is its own number
     private float StrikeReach      => LeafStats?.strikeReach ?? 1.25f;
@@ -562,7 +562,7 @@ public class LeafAssassin : Aura
     {
         baseEvasion = PassiveEvasion;
         baseStealth = PassiveStealth;
-        baseMovementSpeed = LeafStats?.baseMovementSpeed ?? 1.4f;
+        baseMovementSpeed = LeafStats?.baseMovementSpeed ?? 2f;
         movementSpeed = Mathf.Max(0f, baseMovementSpeed + movementSpeedAdder + baseMovementSpeed * movementSpeedMultiplier);
         base.UpdateStats();
     }
