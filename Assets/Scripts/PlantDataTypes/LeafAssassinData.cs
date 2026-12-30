@@ -103,7 +103,7 @@ public class LeafAssassinData : PlantData
     public Sprite[] dashStabFrames;
     [Tooltip("one strike of Thousand Cuts, for a Cut Interval of 0.25; another one makes these seconds as much shorter or longer")]
     public StabStep[] cutStab;
-    [Tooltip("Lethal Strike. he falls once it is over")]
+    [Tooltip("Lethal Strike. once it is over he blinks back, or drops down there for a target that is nearer")]
     public StabStep[] lethalStab;
     [Tooltip("tiles behind the insect: where he appears, and where he is as he stabs")]
     public float dashFrom = 1.2f, dashTo = 0.55f;

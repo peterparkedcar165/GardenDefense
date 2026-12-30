@@ -429,13 +429,17 @@ public class LeafAssassin : Aura
     // ranger, so it occupies an insect and engages in melee combat, UNLESS they cannot see the leaf ranger"): the insect he fights
     // stops, turns to him and fights back once it sees him and is in his reach, whatever its aggressivity. one at a time, as a
     // summon holds one. one that doesn't see him walks on, and he goes along with it. he lets go at once when he turns Invisible,
-    // goes for another or is gone from the path (Claude's reading)
+    // goes for another or is gone from the path (Claude's reading). a Lethal Strike in the middle of it doesn't end it: the insect
+    // keeps him in sight until he is back (Tommy, 2026-12-29: "the insect should not lose sight (unless he goes invisible by other
+    // means)")
     private Insect _held;
 
     private void HoldTarget()
     {
-        Insect fought = _place == Place.Out && !_run.InAir && Strikable(_target) && !_target.isFlying && SeenBy(_target) && OnItsGround(_target)
-            && Vector2.Distance(transform.position, _target.GetApproachPoint(transform.position)) <= StrikeReach
+        bool striking = _dash != null && _held != null && _held == _target;
+        Insect fought = _place == Place.Out && Strikable(_target) && !_target.isFlying && SeenBy(_target)
+            && (striking || (!_run.InAir && OnItsGround(_target)
+                && Vector2.Distance(transform.position, _target.GetApproachPoint(transform.position)) <= StrikeReach))
             && _target.GetHeldBy(this) ? _target : null;
         if (_held != null && _held != fought) _held.RemoveEffect<EngagedEffect>(this);
         _held = fought;
@@ -607,14 +611,19 @@ public class LeafAssassin : Aura
     }
 
     // Lethal Strike (Tommy): "every X seconds he teleports behind a flying insect, deals massive damage and knocks it down". the
-    // strongest flyer round his tile, always as one that doesn't see him; he drops to the ground under it and goes on from there. it
-    // waits, ready, while there is none. it is no attack, so the insect doesn't notice him for it (Claude's reading)
+    // strongest flyer round his tile, always as one that doesn't see him, and then he blinks back (AfterLethal). it waits, ready, while
+    // there is none. the insect doesn't notice him for it (Claude's reading)
+    private Vector2 _cameFrom;
+    private bool _cameFromHome;
+
     private bool LethalStrike()
     {
         if (passiveCooldownTimer > 0f) return false;
         Insect flyer = LethalTarget();
         if (flyer == null) return false;
         passiveCooldownTimer = passiveCooldown;
+        _cameFrom = transform.position;
+        _cameFromHome = _place == Place.Home;
         SetPlace(Place.Out);
         Appear(flyer, LeafStats?.lethalStab, 1f);
         return true;
@@ -633,8 +642,8 @@ public class LeafAssassin : Aura
         return flyer;
     }
 
-    // until the dagger is back he stays up there, then he falls. a flyer that is gone before the stab leaves him another one, or
-    // with none left Lethal Strike ready again
+    // until the dagger is back he stays up there. a flyer that is gone before the stab leaves him another one, or with none left
+    // Lethal Strike ready again
     private void KeepLethal(float dt)
     {
         if (!Dash(dt))
@@ -643,7 +652,37 @@ public class LeafAssassin : Aura
             if (other != null) Appear(other, LeafStats?.lethalStab, 1f);
             else EndDash();
         }
-        else if (_dash == null) _run.Fall(_run.Position, _run.Hop);
+        if (_dash == null) AfterLethal();
+    }
+
+    // Tommy, 2026-12-29: "after using lethal strike, he must blink back to his original position, UNLESS he finds a new target closer
+    // to him at his current position that at his original position". the insect he was after stays his target, and he looks for
+    // another only when it is gone (Claude's reading): nearer to where he is now, he drops down here and goes for it, and otherwise
+    // he is back where he was, with a puff of leaves at both ends
+    private void AfterLethal()
+    {
+        bool another = !Strikable(_target) || !CanReachInsect(_target);
+        if (another)
+        {
+            _targetedBy = targeting;
+            _target = FindTarget();
+        }
+        bool stays = _target != null
+            && Vector2.Distance(_run.Position, _target.transform.position) < Vector2.Distance(_cameFrom, _target.transform.position);
+        if (_target != null && (another || stays)) CloseIn();
+        if (stays)
+        {
+            _run.Fall(_run.Position, _run.Hop);
+            return;
+        }
+        LeaveImage();
+        Puff(_run.Position + Vector2.up * (_run.Hop + BodyHeight), TeleportPuff);
+        _run.Stand(_cameFrom);
+        transform.position = At(_cameFrom);
+        _trail = 0f;
+        Puff(_cameFrom + Vector2.up * BodyHeight, TeleportPuff);
+        if (_cameFromHome) SetPlace(Place.Home);
+        if (_target != null) FaceAttackTarget(_target.gameObject);
     }
 
     private void StabFlyer(Insect flyer)
