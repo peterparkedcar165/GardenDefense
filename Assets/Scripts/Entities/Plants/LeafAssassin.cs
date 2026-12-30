@@ -21,7 +21,9 @@ public class LeafAssassin : Aura
     public const string InstantSkillUnlock    = "leafassassin_instant_skill";
 
     // ---------- his numbers ----------
-    private float RelocateCooldown => LeafStats?.relocateCooldown ?? 30f;
+    // his Move belongs to his Skill path, and each level of it makes him wait less (Tommy, 2026-12-29)
+    private float RelocateCooldown => Mathf.Max(0f, (LeafStats?.relocateCooldown ?? 30f) - MoveCooldownPerLevel * effectivePath3Level);
+    private float MoveCooldownPerLevel => LeafStats?.path3RelocateCooldownPerLevel ?? 2f;
     // as much faster or slower than its number as his Movement Speed is than its base (Claude's pick)
     private float RelocateSpeed    => (LeafStats?.relocateSpeed ?? 1.8f) * (baseMovementSpeed > 0f ? movementSpeed / baseMovementSpeed : 1f);
     // his Attack Range is the circle he hunts in round his tile (Tommy, 2026-12-29: "attack range means the circle he hunts in").
@@ -1086,7 +1088,7 @@ public class LeafAssassin : Aura
         string damage = InColour(details
             ? $"[(({(look?.lethalDamage ?? 3f) * 100f:F0}%) + ({(look?.path2LethalDamagePerLevel ?? 0.4f) * 100f:F0}%/Lvl.)) Attack Damage x {UnseenDamage * 100f:F0}%]"
             : $"{attackDamage * LethalDamage * UnseenDamage:F0}");
-        return $"Can share a tile with another plant, and can be moved to another tile every {Green($"{RelocateCooldown:0.#}")} seconds.\n\n" +
+        return $"Can share a tile with another plant.\n\n" +
                $"Leaves his tile to fight insects on the ground within {Green($"{attackRange:0.#}")} tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him. The one he is fighting stops to fight back once it sees him.\n\n" +
                $"Gains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.1f, look?.path2EvasionPerLevel ?? 0.04f)} {Green("Evasion")} and " +
                $"{Share(PassiveStealth, look?.passiveStealth ?? 0.2f, look?.path2StealthPerLevel ?? 0.06f)} {Green("Stealth")}, the chance to stay unseen after he attacks.\n\n" +
@@ -1112,9 +1114,11 @@ public class LeafAssassin : Aura
     {
         string count = Green(details ? $"[({LeafStats?.cuts ?? 8}) + ({LeafStats?.path3CutsPerLevel ?? 1}/Lvl.)]" : $"{Cuts}");
         string damage = InColour(details ? $"[{CutDamage * 100f:F0}% Attack Damage x {UnseenDamage * 100f:F0}%]" : $"{attackDamage * CutDamage * UnseenDamage:F0}");
+        string wait = Green(details ? $"[({LeafStats?.relocateCooldown ?? 30f:0.#}) - ({MoveCooldownPerLevel:0.#}/Lvl.)]" : $"{RelocateCooldown:0.#}");
         return $"Vanishes and strikes {count} times. Before each strike he teleports behind a random insect within {Green($"{skillRadius:0.#}")} tiles, flying or not, " +
                $"and deals {damage} {PlantData.DamageTypeLabel(damageType)} as an insect that does not see him takes it.\n\n" +
-               "Nothing can target or hurt him until he is back on his tile.";
+               "Nothing can target or hurt him until he is back on his tile.\n\n" +
+               $"{Green("Move:")} can be sent to another tile every {wait} seconds.";
     }
 
     public override string GetPath3Description(bool details = false)
@@ -1122,6 +1126,7 @@ public class LeafAssassin : Aura
         int more = LeafStats?.path3CutsPerLevel ?? 1;
         return $"Skill:\n\n{SkillText(details)}\n\n{UpgradesBreak}" +
                $"Increase the number of strikes by {Green($"{more}")} per level. [{Green($"+{more * effectivePath3Level}")}]\n\n" +
+               $"Reduce {Green("Move")} cooldown by {Green($"{MoveCooldownPerLevel:0.##}s")} per level. [{Green($"-{MoveCooldownPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
                $"{Level5Section(path3Level, $"Each kill adds a strike, up to {Green($"{CutsKillBonus}")}.")}\n\n" +
                LevelLine(path3Level, effectivePath3Level) + ShiftHint(details);

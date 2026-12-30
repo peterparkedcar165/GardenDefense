@@ -134,6 +134,7 @@ MonoBehaviour:
   lethalGroundSeconds: 3
   cuts: 8
   path3CutsPerLevel: 1
+  path3RelocateCooldownPerLevel: 2
   cutInterval: 0.25
   cutDamage: 1.5
   cutsKillBonus: 5
