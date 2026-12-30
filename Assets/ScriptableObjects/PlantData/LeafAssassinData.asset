@@ -124,8 +124,8 @@ MonoBehaviour:
       maxPitch: 1.03
       alwaysPlay: 0
   relocateCooldown: 30
-  relocateSpeed: 4
-  baseMovementSpeed: 2
+  relocateSpeed: 6
+  baseMovementSpeed: 3
   strikeReach: 1.25
   invisibleAlpha: 0.5
   jumpSound:
