@@ -31,6 +31,8 @@ public abstract class Insect : Entity, IAttackable
     public static float fallDamageHealthVelocityCap = 20f; // velocity at which health % reaches max
     public float verticalVelocity = 0f;
     public Entity fallDamageSource;
+    // while a fall damages it (ApplyGravity), so what hears of its death knows the fall killed it
+    public bool HurtByFall { get; private set; }
     // non-null while a carrier insect (e.g. Duskdarter, see ICarrierInsect) is carrying this one:
     // movement/attacking/gravity are all suspended and it just rides at the carrier's position,
     // resuming everything normally the instant it's dropped (carriedBy set back to null)
@@ -1006,6 +1008,7 @@ public abstract class Insect : Entity, IAttackable
                     float healthPercent = Mathf.Lerp(fallDamageHealthMin, fallDamageHealthMax, Mathf.Clamp01((verticalVelocity - 3f) / (fallDamageHealthVelocityCap - 3f)));
                     float fallDmg = (verticalVelocity * fallDamageMultiplier + maxHealth * healthPercent);
                     Entity src = fallDamageSource != null ? fallDamageSource : lastSource;
+                    HurtByFall = true;
                     if (src != null)
                     {
                         fallDmg *= (1f + src.fallDamage) * (1f - fallDamageResistance);
@@ -1014,6 +1017,7 @@ public abstract class Insect : Entity, IAttackable
                     }
                     else
                         Damage(fallDmg, DamageType.Physical, ElementalType.Neutral, new DamageTag[0]);
+                    HurtByFall = false;
                 }
                 verticalVelocity = 0f;
             }

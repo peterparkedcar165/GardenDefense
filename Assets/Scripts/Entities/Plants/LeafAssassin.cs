@@ -625,6 +625,7 @@ public class LeafAssassin : Aura
         _noticedBy.Remove(insect);
         if (IsPath1Maxed && IsAlive && !Invisible) ApplyEffect(new InvisibleEffect(this, InvisibleSeconds, 1, this));
         if (!kill) return;
+        if (IsPath2Maxed && insect == _felled && insect.HurtByFall && Time.time <= _felledUntil) passiveCooldownTimer = 0f;
         if (IsPath3Maxed && IsAlive) LengthenCuts();
     }
 
@@ -725,7 +726,14 @@ public class LeafAssassin : Aura
         }
         // max level (a proposal of the prompt): one that kills is ready again at once
         else if (IsPath2Maxed) passiveCooldownTimer = 0f;
+        _felled = flyer;
+        _felledUntil = Time.time + LethalGroundSeconds;
     }
+
+    // the flyer Lethal Strike is bringing down: when that fall kills it, it is ready again as well (Tommy, 2026-12-29: "should include
+    // if the fall damage that it did kills it", OnAnyEntityDied)
+    private Insect _felled;
+    private float _felledUntil;
 
     private static void DropPassenger(Insect insect)
     {
@@ -1324,7 +1332,7 @@ public class LeafAssassin : Aura
                $"Increase {Green("Stealth")} by {Green($"{hide * 100f:F0}%")} per level. [{Green($"+{hide * effectivePath2Level * 100f:F0}%")}]\n\n" +
                $"Increase {Green("Lethal Strike")} damage by {Green($"{lethal * 100f:F0}%")} of Attack Damage per level. [{Green($"+{lethal * effectivePath2Level * 100f:F0}%")}]\n\n" +
                $"Reduce {Green("Lethal Strike")} cooldown by {Green($"{LethalCooldownPerLevel:0.##}s")} per level. [{Green($"-{LethalCooldownPerLevel * effectivePath2Level:0.##}s")}]\n\n" +
-               $"{Level5Section(path2Level, $"A {Green("Lethal Strike")} that kills is ready again at once.")}\n\n" +
+               $"{Level5Section(path2Level, $"A {Green("Lethal Strike")} that kills, by its hit or by the fall, is ready again at once.")}\n\n" +
                LevelLine(path2Level, effectivePath2Level) + ShiftHint(details);
     }
 

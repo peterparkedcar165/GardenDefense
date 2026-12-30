@@ -1096,7 +1096,7 @@
       "Increase <color=green><b>Lethal Strike</b></color> damage by <color=green><b>{lethal * 100f:F0}%</b></color> of Attack Damage per level. [<color=green><b>+{lethal * effectivePath2Level * 100f:F0}%</b></color>]",
       "Reduce <color=green><b>Lethal Strike</b></color> cooldown by <color=green><b>{LethalCooldownPerLevel:0.##}s</b></color> per level. [<color=green><b>-{LethalCooldownPerLevel * effectivePath2Level:0.##}s</b></color>]"
      ],
-     "maxBonus": "A <color=green><b>Lethal Strike</b></color> that kills is ready again at once.",
+     "maxBonus": "A <color=green><b>Lethal Strike</b></color> that kills, by its hit or by the fall, is ready again at once.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetPassiveDescription"
