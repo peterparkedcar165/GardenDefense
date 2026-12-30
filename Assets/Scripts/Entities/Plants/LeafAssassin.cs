@@ -7,7 +7,7 @@ using System.Collections;
 //   Home     on his tile. his collider is off, so a click there is the other plant's or the tile's, and nothing can target him
 //   Moving   on his way to the tile the player moved him to. nothing can target or hurt him
 //   Out      off his tile: on his way to an insect, fighting it, or going home. what has noticed him can target him
-//   Cutting  in Thousand Cuts, gone from sight. nothing can target or hurt him
+//   Cutting  in Thousand Cuts, there for each strike and gone between two. nothing can target or hurt him
 public class LeafAssassin : Aura
 {
     private LeafAssassinData LeafStats => data as LeafAssassinData;
@@ -105,6 +105,7 @@ public class LeafAssassin : Aura
             ? Mathf.Min(RelocateCooldown, TransplantFertilizerEffect.CooldownSeconds) : RelocateCooldown;
         if (_place == Place.Cutting) return;
         EndSwing();
+        EndDash();
         _target = null;
         SetPlace(Place.Moving);
     }
@@ -351,6 +352,7 @@ public class LeafAssassin : Aura
 
     private void FightOnThePath(float dt, bool held)
     {
+        if (_dash != null) { KeepLethal(dt); return; }
         if (held && !_run.InAir) return;
         if (_swing != null) return;
         if (!_run.InAir)
@@ -485,7 +487,7 @@ public class LeafAssassin : Aura
     {
         if (!Strikable(insect) || insect.isFlying
             || Vector2.Distance(transform.position, insect.GetApproachPoint(transform.position)) > attackRange * 1.5f) return;
-        ShowStrike(insect, StrikePose / speed, up, 1f);
+        ShowStrike(insect, StrikePose / speed, up);
         float full = onHitEffectiveness;
         onHitEffectiveness = full * StrikeShare;
         try { insect.Damage(attackDamage * StrikeShare * share, damageType, elementalType, this, true, AttackTags); }
@@ -493,13 +495,18 @@ public class LeafAssassin : Aura
     }
 
     // his strike pose, the streak across the insect and the swish
-    private void ShowStrike(Insect insect, float seconds, bool up, float size)
+    private void ShowStrike(Insect insect, float seconds, bool up)
     {
         _strikeUntil = Time.time + seconds;
         _landedAt = -10f;
         Vector3 at = insect.GetAimPoint();
         if (Mathf.Abs(at.x - transform.position.x) > 0.05f) _faceRight = at.x > transform.position.x;
-        LeafSlash.Show(at, LeafStats != null ? LeafStats.slashStreak : null, _body, _faceRight, up, size);
+        LeafSlash.Show(at, LeafStats != null ? LeafStats.slashStreak : null, _body, _faceRight, up);
+        Swish();
+    }
+
+    private void Swish()
+    {
         if (data != null) SfxPlayer.Play(data.attackSound, transform.position);
     }
 
@@ -526,7 +533,18 @@ public class LeafAssassin : Aura
     // waits, ready, while there is none. it is no attack, so the insect doesn't notice him for it (Claude's reading)
     private bool LethalStrike()
     {
-        if (passiveCooldownTimer > 0f || cannotTargetInsects) return false;
+        if (passiveCooldownTimer > 0f) return false;
+        Insect flyer = LethalTarget();
+        if (flyer == null) return false;
+        passiveCooldownTimer = passiveCooldown;
+        SetPlace(Place.Out);
+        Appear(flyer, LeafStats?.lethalStab, 1f);
+        return true;
+    }
+
+    private Insect LethalTarget()
+    {
+        if (cannotTargetInsects) return null;
         Insect flyer = null;
         foreach (Insect insect in Insect.allInsects)
         {
@@ -534,13 +552,24 @@ public class LeafAssassin : Aura
             if (insect.SeenDistance(Vector2.Distance(occupiedTile.transform.position, insect.transform.position)) > LethalRange) continue;
             if (flyer == null || insect.maxHealth > flyer.maxHealth) flyer = insect;
         }
-        if (flyer == null) return false;
+        return flyer;
+    }
 
-        passiveCooldownTimer = passiveCooldown;
-        float height = Mathf.Max(0.2f, flyer.GetAimPoint().y - flyer.transform.position.y - 0.2f);
-        _run.Fall(TeleportBehind(flyer, height), height);
-        SetPlace(Place.Out);
-        ShowStrike(flyer, 0.18f, false, 1.4f);
+    // until the dagger is back he stays up there, then he falls. a flyer that is gone before the stab leaves him another one, or
+    // with none left Lethal Strike ready again
+    private void KeepLethal(float dt)
+    {
+        if (!Dash(dt))
+        {
+            Insect other = LethalTarget();
+            if (other != null) Appear(other, LeafStats?.lethalStab, 1f);
+            else EndDash();
+        }
+        else if (_dash == null) _run.Fall(_run.Position, _run.Hop);
+    }
+
+    private void StabFlyer(Insect flyer)
+    {
         flyer.Damage(attackDamage * LethalDamage * UnseenDamage, damageType, elementalType, this, false, LethalTags);
         if (flyer != null && flyer.IsAlive)
         {
@@ -549,7 +578,6 @@ public class LeafAssassin : Aura
         }
         // max level (a proposal of the prompt): one that kills is ready again at once
         else if (IsPath2Maxed) passiveCooldownTimer = 0f;
-        return true;
     }
 
     private static void DropPassenger(Insect insect)
@@ -557,17 +585,93 @@ public class LeafAssassin : Aura
         if (insect is ICarrierInsect carrier && carrier.CarriedInsect != null) carrier.DropCarriedInsect();
     }
 
-    // a puff of leaves where he was, and he is behind the insect, on its height. gives back where on the ground
-    private Vector2 TeleportBehind(Insect insect, float height)
+    // ---------- his dash and stab ----------
+    // Tommy's animation, for Lethal Strike and Thousand Cuts (GD - Leaf Assassin Dash and Stab Prompt, 2026-12-29): he appears behind
+    // an insect, dashes at it and stabs. he goes along with it until then, a flyer at its height, and the strike lands as the 4th
+    // picture shows. the seconds are the game's, so they stop when it is paused
+    private const int StabFrame = 4;
+    private LeafAssassinData.StabStep[] _dash;   // null while he is in none
+    private static readonly LeafAssassinData.StabStep[] NoSteps = new LeafAssassinData.StabStep[0];
+    private Insect _dashAt;
+    private float _dashTime, _dashScale, _dashSide;
+    private bool _stabbed;
+
+    // a puff of leaves where he was, and he is behind the insect. scale: how much longer its steps last
+    private void Appear(Insect insect, LeafAssassinData.StabStep[] steps, float scale)
     {
         Puff((Vector2)transform.position + Vector2.up * (_run.Hop + BodyHeight), TeleportPuff);
+        _dash = steps ?? NoSteps;
+        _dashAt = insect;
+        _dashTime = 0f;
+        _dashScale = scale;
+        _stabbed = false;
+        _landedAt = _strikeUntil = -10f;
         Vector2 ahead = Heading(insect);
-        float side = Mathf.Abs(ahead.x) > 0.2f ? Mathf.Sign(ahead.x) : insect.MainRenderer != null && insect.MainRenderer.flipX ? 1f : -1f;
-        Vector2 at = (Vector2)insect.transform.position + new Vector2(-side * 0.55f, 0f);
-        _faceRight = side > 0f;
-        transform.position = At(at);
-        Puff(at + Vector2.up * (height + BodyHeight), TeleportPuff);
-        return at;
+        _dashSide = Mathf.Abs(ahead.x) > 0.2f ? Mathf.Sign(ahead.x) : insect.MainRenderer != null && insect.MainRenderer.flipX ? 1f : -1f;
+        _faceRight = _dashSide > 0f;
+        GoAlong(0f);
+        Puff(_run.Position + Vector2.up * (_run.Hop + BodyHeight), TeleportPuff);
+    }
+
+    // share: how much of the way to it he has dashed
+    private void GoAlong(float share)
+    {
+        float height = _dashAt.isFlying ? Mathf.Max(0.2f, _dashAt.GetAimPoint().y - _dashAt.transform.position.y - 0.2f) : 0f;
+        float off = Mathf.Lerp(LeafStats?.dashFrom ?? 1.2f, LeafStats?.dashTo ?? 0.55f, share);
+        _run.Hover((Vector2)_dashAt.transform.position + new Vector2(-_dashSide * off, 0f), height);
+        transform.position = At(_run.Position);
+    }
+
+    // goes on with it for this long, and out of it at its end (_dash null). false when the insect is gone before the stab
+    private bool Dash(float dt)
+    {
+        if (_dash == null) return true;
+        if (!_stabbed && !Strikable(_dashAt)) return false;
+        _dashTime += dt;
+        if (!_stabbed)
+        {
+            float until = SecondsOf(_dash, StabFrame) * _dashScale;
+            GoAlong(until > 0f ? Mathf.Clamp01(_dashTime / until) : 1f);
+            if (_dashTime >= until)
+            {
+                _stabbed = true;
+                Swish();
+                if (_place == Place.Cutting) Cut(_dashAt); else StabFlyer(_dashAt);
+            }
+        }
+        if (_dash != null && _stabbed && _dashTime >= SecondsOf(_dash, int.MaxValue) * _dashScale) _dash = null;
+        return true;
+    }
+
+    // cut short, or nobody left to stab: he comes down from where he is, and a Lethal Strike that didn't land is ready again
+    private void EndDash()
+    {
+        if (_dash == null) return;
+        _dash = null;
+        if (!_stabbed && _place == Place.Out) passiveCooldownTimer = 0f;
+        if (_run.InAir) _run.Fall(_run.Position, _run.Hop);
+    }
+
+    // how long the steps before this picture last, all of them for one there is none of
+    private static float SecondsOf(LeafAssassinData.StabStep[] steps, int frame)
+    {
+        float seconds = 0f;
+        foreach (LeafAssassinData.StabStep step in steps)
+        {
+            if (step.frame >= frame) break;
+            seconds += step.seconds;
+        }
+        return seconds;
+    }
+
+    private Sprite DashPicture(Sprite[] frames)
+    {
+        if (frames == null || _dash.Length == 0) return null;
+        float left = _dashTime;
+        int i = 0;
+        while (i < _dash.Length - 1 && left >= _dash[i].seconds * _dashScale) left -= _dash[i++].seconds * _dashScale;
+        int frame = _dash[i].frame - 1;
+        return frame >= 0 && frame < frames.Length ? frames[frame] : null;
     }
 
     public override void OnPath1Upgrade(int level)
@@ -580,9 +684,10 @@ public class LeafAssassin : Aura
     public override void OnPath2Upgrade(int level) { }
 
     // ---------- his skill, Thousand Cuts ----------
-    // gone from sight, he teleports behind one insect after another round where he stood and strikes it (Tommy: "keeps teleporting
-    // behind randomly chosen insects within a radius"), always as one that doesn't see him, flyers too. the same one twice in a row
-    // only when it is alone. with no insect left he is done early, and back on his tile
+    // he teleports behind one insect after another round where he stood and strikes it (Tommy: "keeps teleporting behind randomly
+    // chosen insects within a radius"), always as one that doesn't see him, flyers too. he is seen for each strike and gone between
+    // two (Tommy, 2026-12-29: "he appears and dashes and slashes on the targets randomly"; he was gone all through it). the same one
+    // twice in a row only when it is alone. with no insect left he is done early, and back on his tile
     private static readonly DamageTag[] CutTags = { DamageTag.SkillDamage, DamageTag.Melee, DamageTag.SingleTarget };
     private readonly List<Insect> _inRadius = new List<Insect>();
     private Vector2 _cutRound;
@@ -604,6 +709,7 @@ public class LeafAssassin : Aura
         if (NextCut() == null) return;
         skillCooldownTimer = skillCooldown;
         EndSwing();
+        EndDash();
         _target = null;
         _cutsLeft = Cuts;
         _cutsGained = 0;
@@ -614,15 +720,34 @@ public class LeafAssassin : Aura
 
     private void KeepCutting(float dt)
     {
-        _nextCut -= dt;
-        while (_nextCut <= 0f)
+        // from one strike to the next, so a long frame loses none
+        while (true)
         {
-            Insect insect = _cutsLeft > 0 ? NextCut() : null;
-            if (insect == null) { BackHome(); return; }
-            _cutsLeft--;
-            _nextCut += Mathf.Max(0.05f, CutInterval);
-            Cut(insect);
+            if (_nextCut <= 0f)
+            {
+                if (_cutsLeft <= 0 || !NextStrike()) { BackHome(); return; }
+                _cutsLeft--;
+            }
+            float step = Mathf.Min(dt, _nextCut);
+            _nextCut -= step;
+            dt -= step;
+            // it is gone before the stab: another one at once, and the strike isn't lost
+            if (!Dash(step) && !NextStrike()) { BackHome(); return; }
+            if (dt <= 0f) return;
         }
+    }
+
+    // the seconds of a strike's pictures are for this interval, and never longer than the interval is
+    private const float StabInterval = 0.25f;
+
+    private bool NextStrike()
+    {
+        Insect insect = NextCut();
+        if (insect == null) return false;
+        _nextCut = Mathf.Max(0.05f, CutInterval);
+        LeafAssassinData.StabStep[] steps = LeafStats?.cutStab ?? NoSteps;
+        Appear(insect, steps, Mathf.Min(_nextCut / StabInterval, _nextCut / Mathf.Max(0.01f, SecondsOf(steps, int.MaxValue))));
+        return true;
     }
 
     private Insect NextCut()
@@ -646,10 +771,6 @@ public class LeafAssassin : Aura
     private void Cut(Insect insect)
     {
         _lastCut = insect;
-        float height = insect.isFlying ? Mathf.Max(0f, insect.GetAimPoint().y - insect.transform.position.y - 0.2f) : 0f;
-        Vector2 behind = TeleportBehind(insect, height);
-        if (height > 0f) _run.Fall(behind, height); else _run.Stand(behind);
-        ShowStrike(insect, StrikePose, _cutsLeft % 2 == 0, 1.2f);
         insect.Damage(attackDamage * CutDamage * UnseenDamage, damageType, elementalType, this, false, CutTags);
         if (insect != null && insect.IsAlive)
         {
@@ -673,6 +794,7 @@ public class LeafAssassin : Aura
 
     private void BackHome()
     {
+        EndDash();
         Puff((Vector2)transform.position + Vector2.up * BodyHeight, TeleportPuff);
         if (_goingTo != null) Arrive();
         SetPlace(Place.Home);
@@ -763,9 +885,9 @@ public class LeafAssassin : Aura
         // in the air he passes over the other plants
         int order = _run.InAir ? _restOrder + 1 : _restOrder;
         if (_body.sortingOrder != order) _body.sortingOrder = order;
-        if (_ran || _run.InAir || Time.time < _strikeUntil) _body.flipX = _faceRight;
-        // in Thousand Cuts only the player who has him selected sees a little of him (Tommy: completely invisible)
-        SetSeen(_place == Place.Cutting ? IsSelected ? CuttingAlpha : 0f : Invisible ? InvisibleAlpha : 1f);
+        if (_ran || _run.InAir || _dash != null || Time.time < _strikeUntil) _body.flipX = _faceRight;
+        // in Thousand Cuts he is there for each strike, and between two only the player who has him selected sees a little of him
+        SetSeen(_place == Place.Cutting ? _dash != null ? 1f : IsSelected ? CuttingAlpha : 0f : Invisible ? InvisibleAlpha : 1f);
         SyncOutline();
         KeepCircleOnTile();
     }
@@ -779,6 +901,7 @@ public class LeafAssassin : Aura
     {
         LeafAssassinData look = LeafStats;
         if (look == null) return null;
+        if (_dash != null) return DashPicture(look.dashStabFrames);
         if (Time.time < _strikeUntil) return look.strikePose;
         if (_run.InAir)
         {

@@ -41,6 +41,14 @@ public class LeapRun
         InAir = _falling = Landed = Ran = false;
     }
 
+    // hangs this high over the ground here until it is told to stand or to fall (the Leaf Assassin dashing at a flyer)
+    public void Hover(Vector2 at, float height)
+    {
+        Stand(at);
+        Hop = Mathf.Max(0f, height);
+        InAir = height > 0f;
+    }
+
     // is this high over the ground here, and falls
     public void Fall(Vector2 at, float height)
     {

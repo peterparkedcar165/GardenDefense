@@ -182,6 +182,42 @@ MonoBehaviour:
   - 0.1
   - 0.18
   - 0.09
+  dashStabFrames:
+  - {fileID: 6032198292917244896, guid: 09d8d66036105f93866cda84ab5165cd, type: 3}
+  - {fileID: 530618050426105080, guid: 09d8d66036105f93866cda84ab5165cd, type: 3}
+  - {fileID: 373639900588516536, guid: 09d8d66036105f93866cda84ab5165cd, type: 3}
+  - {fileID: 2668664429758332652, guid: 09d8d66036105f93866cda84ab5165cd, type: 3}
+  - {fileID: 6525892462780989077, guid: 09d8d66036105f93866cda84ab5165cd, type: 3}
+  - {fileID: 8230971747796795765, guid: 09d8d66036105f93866cda84ab5165cd, type: 3}
+  - {fileID: 1608305798838570235, guid: 09d8d66036105f93866cda84ab5165cd, type: 3}
+  - {fileID: 2575672841955562187, guid: 09d8d66036105f93866cda84ab5165cd, type: 3}
+  - {fileID: 3711949370649269763, guid: 09d8d66036105f93866cda84ab5165cd, type: 3}
+  cutStab:
+  - frame: 2
+    seconds: 0.04
+  - frame: 3
+    seconds: 0.04
+  - frame: 4
+    seconds: 0.05
+  - frame: 5
+    seconds: 0.05
+  - frame: 6
+    seconds: 0.04
+  lethalStab:
+  - frame: 1
+    seconds: 0.04
+  - frame: 2
+    seconds: 0.04
+  - frame: 3
+    seconds: 0.04
+  - frame: 4
+    seconds: 0.06
+  - frame: 5
+    seconds: 0.1
+  - frame: 6
+    seconds: 0.1
+  dashFrom: 1.2
+  dashTo: 0.55
   leaf: {fileID: 21300000, guid: 2633e4a708eb583a84cfb31534f27bcb, type: 3}
   noticeEye: {fileID: 21300000, guid: b8a7479adaf25296a4eb82e6ab51ba13, type: 3}
   slashStreak: {fileID: 21300000, guid: 5da50e36ea3e50c1b2dd8f6f49869751, type: 3}

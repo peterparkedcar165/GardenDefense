@@ -50,7 +50,7 @@ public class LeafAssassinData : PlantData
     public float cutDamage = 1.5f;
     [Tooltip("max level: how many strikes his kills can add")]
     public int cutsKillBonus = 5;
-    [Tooltip("how much of him the player sees in it while he is selected, 0 otherwise")]
+    [Tooltip("how much of him the player sees between two strikes while he is selected, 0 otherwise; for each strike he is all there")]
     [Range(0f, 1f)] public float cuttingAlpha = 0.2f;
 
     [Header("Plant Growth")]
@@ -76,6 +76,26 @@ public class LeafAssassinData : PlantData
     [Tooltip("coming down and back to his feet, each with its own seconds below")]
     public Sprite[] landFrames;
     public float[] landFrameSeconds = { 0.07f, 0.08f, 0.09f, 0.1f, 0.18f, 0.09f };
+
+    // Tommy's (2026-12-29: "for the skill where he appears and dashes and slashes on the targets randomly, but also for the passive
+    // where he teleports to flying targets"). the times and the distances are proposals of GD - Leaf Assassin Dash and Stab Prompt
+    [System.Serializable]
+    public struct StabStep
+    {
+        [Tooltip("which picture, from 1. his strike lands as the 4th shows")]
+        public int frame;
+        public float seconds;
+    }
+
+    [Header("His dash and stab (Thousand Cuts and Lethal Strike)")]
+    [Tooltip("1 to 3 he dashes with the dagger back, 4 is the stab, 5 and 6 hold it, 7 to 9 draw it back")]
+    public Sprite[] dashStabFrames;
+    [Tooltip("one strike of Thousand Cuts, for a Cut Interval of 0.25; another one makes these seconds as much shorter or longer")]
+    public StabStep[] cutStab;
+    [Tooltip("Lethal Strike. he falls once it is over")]
+    public StabStep[] lethalStab;
+    [Tooltip("tiles behind the insect: where he appears, and where he is as he stabs")]
+    public float dashFrom = 1.2f, dashTo = 0.55f;
 
     [Header("Small things")]
     public Sprite leaf;

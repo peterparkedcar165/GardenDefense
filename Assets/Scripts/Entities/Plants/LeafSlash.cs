@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // the bright streak of one of the Leaf Assassin's strikes, across the insect it lands on (Claude's pick: his body only has one
-// strike pose, and nobody sees him at all in Thousand Cuts)
+// strike pose for his attack). his dash and stab shows its hit by itself and has none
 public class LeafSlash : MonoBehaviour
 {
     private const float Seconds = 0.16f;
