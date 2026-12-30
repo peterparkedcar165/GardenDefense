@@ -104,15 +104,20 @@ MonoBehaviour:
   baseSkillDamage: 0
   attackSound:
     clips:
-    - clip: {fileID: 8300000, guid: 11bade6fc45c4bdb9a763c837e687ca2, type: 3}
-      volume: 0.1
-      minPitch: 1.3
-      maxPitch: 1.4
+    - clip: {fileID: 8300000, guid: e3d886b2aba44fa0a93914dcd2836fbf, type: 3}
+      volume: 0.3
+      minPitch: 0.92
+      maxPitch: 1.08
       alwaysPlay: 0
   hitSound:
     clips: []
   skillSound:
-    clips: []
+    clips:
+    - clip: {fileID: 8300000, guid: 664526a40ca54c429672e539547c0f25, type: 3}
+      volume: 0.2
+      minPitch: 0.97
+      maxPitch: 1.03
+      alwaysPlay: 0
   relocateCooldown: 30
   relocateSpeed: 1.8
   baseMovementSpeed: 1.4
@@ -125,6 +130,7 @@ MonoBehaviour:
       minPitch: 0.95
       maxPitch: 1.05
       alwaysPlay: 0
+  swingLead: 0.06
   path1AttackDamagePerLevel: 4
   path1AttackSpeedPerLevel: 0.05
   path1AttackRangePerLevel: 0.2
@@ -191,6 +197,13 @@ MonoBehaviour:
   - 0.1
   - 0.18
   - 0.09
+  dashSound:
+    clips:
+    - clip: {fileID: 8300000, guid: 7f67881a8c9e419092adc2cd36730114, type: 3}
+      volume: 0.15
+      minPitch: 0.95
+      maxPitch: 1.08
+      alwaysPlay: 0
   dashStabFrames:
   - {fileID: 6032198292917244896, guid: 09d8d66036105f93866cda84ab5165cd, type: 3}
   - {fileID: 530618050426105080, guid: 09d8d66036105f93866cda84ab5165cd, type: 3}

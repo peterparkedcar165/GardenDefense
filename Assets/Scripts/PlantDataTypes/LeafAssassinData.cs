@@ -21,6 +21,8 @@ public class LeafAssassinData : PlantData
 
     [Tooltip("as he takes off for a leap, on the path and on his way to another tile. not as he falls after Lethal Strike")]
     public SoundEffect jumpSound;
+    [Tooltip("seconds the Attack Sound starts before each of his two strikes, so its loudest part and the hit come together")]
+    public float swingLead = 0.06f;
 
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 4f;
@@ -94,6 +96,8 @@ public class LeafAssassinData : PlantData
     }
 
     [Header("His dash and stab (Thousand Cuts and Lethal Strike)")]
+    [Tooltip("as he appears behind an insect and dashes at it. each dash fades out the one before it")]
+    public SoundEffect dashSound;
     [Tooltip("1 to 3 he dashes with the dagger back, 4 is the stab, 5 and 6 hold it, 7 to 9 draw it back")]
     public Sprite[] dashStabFrames;
     [Tooltip("one strike of Thousand Cuts, for a Cut Interval of 0.25; another one makes these seconds as much shorter or longer")]

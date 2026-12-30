@@ -452,7 +452,7 @@ public class LeafAssassin : Aura
     private Coroutine _swing;
 
     protected override bool GetAttackBarVisible() => false;
-    // his swish plays on each strike
+    // his dagger swings for each strike (WindUp)
     protected override bool PlaysOwnAttackSound => true;
 
     protected override void Attack()
@@ -472,10 +472,10 @@ public class LeafAssassin : Aura
         float speed = Mathf.Max(1f, SwingSeconds / Mathf.Max(0.01f, attackCooldown));
         // whether it sees him counts from the start of the attack, for both strikes (a proposal of the prompt)
         float share = DamageShare(target);
-        yield return WaitUnfrozen(FirstStrike / speed);
+        yield return WindUp(FirstStrike / speed, target);
         Strike(target, share, speed, false);
 
-        yield return WaitUnfrozen((SecondStrike - FirstStrike) / speed);
+        yield return WindUp((SecondStrike - FirstStrike) / speed, target);
         // the first one killed it: the second goes to another only if he can reach one from here
         Insect second = target;
         if (!Strikable(second))
@@ -492,6 +492,33 @@ public class LeafAssassin : Aura
         _swing = null;
     }
 
+    // waits for a strike, and swings a moment before it, so the loudest part of the swing and the hit come together (GD - Leaf
+    // Assassin Attack Sounds Prompt, 2026-12-29). with nobody to hit it is silent. the sound goes at its own pace however fast the
+    // game does, so it starts that much earlier in a faster one
+    private bool _swung;
+
+    private IEnumerator WindUp(float seconds, Insect target)
+    {
+        _swung = false;
+        float swingAt = seconds - (LeafStats?.swingLead ?? 0.06f) * Time.timeScale;
+        for (float t = 0f; t < seconds;)
+        {
+            if (!_swung && t >= swingAt && InStrikeReach(Strikable(target) ? target : FindInReach())) Swing();
+            yield return null;
+            if (!IsFrozenSolid) t += Time.deltaTime;
+        }
+    }
+
+    private void Swing()
+    {
+        _swung = true;
+        if (data != null) SfxPlayer.Play(data.attackSound, transform.position);
+    }
+
+    // near enough for a strike to land, also when it has moved a little since he began
+    private bool InStrikeReach(Insect insect) => Strikable(insect) && !insect.isFlying
+        && Vector2.Distance(transform.position, insect.GetApproachPoint(transform.position)) <= StrikeReach * 1.5f;
+
     private Insect FindInReach()
     {
         _inReachOnly = true;
@@ -503,8 +530,7 @@ public class LeafAssassin : Aura
 
     private void Strike(Insect insect, float share, float speed, bool up)
     {
-        if (!Strikable(insect) || insect.isFlying
-            || Vector2.Distance(transform.position, insect.GetApproachPoint(transform.position)) > StrikeReach * 1.5f) return;
+        if (!InStrikeReach(insect)) return;
         ShowStrike(insect, StrikePose / speed, up);
         float full = onHitEffectiveness;
         onHitEffectiveness = full * StrikeShare;
@@ -512,7 +538,7 @@ public class LeafAssassin : Aura
         finally { onHitEffectiveness = full; }
     }
 
-    // his strike pose, the streak across the insect and the swish
+    // his strike pose and the streak across the insect, and the swing if there was nobody to swing at until now
     private void ShowStrike(Insect insect, float seconds, bool up)
     {
         _strikeUntil = Time.time + seconds;
@@ -520,12 +546,7 @@ public class LeafAssassin : Aura
         Vector3 at = insect.GetAimPoint();
         if (Mathf.Abs(at.x - transform.position.x) > 0.05f) _faceRight = at.x > transform.position.x;
         LeafSlash.Show(at, LeafStats != null ? LeafStats.slashStreak : null, _body, _faceRight, up);
-        Swish();
-    }
-
-    private void Swish()
-    {
-        if (data != null) SfxPlayer.Play(data.attackSound, transform.position);
+        if (!_swung) Swing();
     }
 
     // max level (Tommy): "killing an insect turns him Invisible for 6 seconds", any kill of his. one during it doesn't begin it again
@@ -614,6 +635,18 @@ public class LeafAssassin : Aura
     private float _dashTime, _dashScale, _dashSide;
     private bool _stabbed;
 
+    // his dash is heard from when he appears, in place of the swing (Tommy, 2026-12-29: "sound that plays when dashing, aka the
+    // passive against a flyer or the skill on every hit"). it is longer than a strike of Thousand Cuts, so each dash fades out the
+    // one before it (a proposal of the prompt), and the last one plays to its end
+    private const float DashSoundFade = 0.05f;
+    private HeldSound _dashSound;
+
+    private void SoundDash()
+    {
+        if (_dashSound != null) _dashSound.FadeOut(DashSoundFade);
+        _dashSound = LeafStats != null ? HeldSound.Play(LeafStats.dashSound, transform) : null;
+    }
+
     // a puff of leaves where he was, and he is behind the insect. scale: how much longer its steps last
     private void Appear(Insect insect, LeafAssassinData.StabStep[] steps, float scale)
     {
@@ -631,6 +664,7 @@ public class LeafAssassin : Aura
         _dashSide = _faceRight ? 1f : -1f;
         GoAlong(0f);
         LeaveStart();
+        SoundDash();
         Puff(_run.Position + Vector2.up * (_run.Hop + BodyHeight), TeleportPuff);
     }
 
@@ -658,7 +692,6 @@ public class LeafAssassin : Aura
             if (_dashTime >= until)
             {
                 _stabbed = true;
-                Swish();
                 if (_place == Place.Cutting) Cut(_dashAt); else StabFlyer(_dashAt);
             }
         }
@@ -729,6 +762,9 @@ public class LeafAssassin : Aura
 
     public override void OnPath3Upgrade(int level) { }
 
+    // he vanishes with a sound only when he really casts (Tommy, 2026-12-29: "the sound when the skill is cast")
+    protected override bool PlaysSkillSoundOnCast => true;
+
     // with no insect near he keeps his skill (Claude's pick)
     public override void ActivateSkill()
     {
@@ -737,6 +773,7 @@ public class LeafAssassin : Aura
         _lastCut = null;
         if (NextCut() == null) return;
         skillCooldownTimer = skillCooldown;
+        if (data != null) SfxPlayer.Play(data.skillSound, transform.position);
         EndSwing();
         EndDash();
         _target = null;
