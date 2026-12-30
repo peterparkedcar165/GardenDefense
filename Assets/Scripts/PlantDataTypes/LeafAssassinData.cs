@@ -44,18 +44,19 @@ public class LeafAssassinData : PlantData
     [Tooltip("a flying insect within this many tiles of his tile")]
     public float lethalRange = 4f;
     [Tooltip("times his Attack Damage, before what an insect that doesn't see him takes on top")]
-    public float lethalDamage = 3f;
-    public float path2LethalDamagePerLevel = 0.4f;
+    public float lethalDamage = 1.8f;
+    public float path2LethalDamagePerLevel = 0.3f;
     public float lethalGroundSeconds = 3f;
 
-    [Header("Thousand Cuts (within Base Skill Radius)")]
-    public int cuts = 8;
-    public int path3CutsPerLevel = 1;
+    [Header("Thousand Cuts (within Base Skill Radius, for Base Skill Duration)")]
+    [Tooltip("seconds each Skill level adds to Base Skill Duration")]
+    public float path3SkillDurationPerLevel = 1f;
     [Tooltip("seconds each Skill level takes off Relocate Cooldown")]
     public float path3RelocateCooldownPerLevel = 2f;
     public float cutInterval = 0.25f;
     [Tooltip("times his Attack Damage, before what an insect that doesn't see him takes on top")]
     public float cutDamage = 1.5f;
+    public float path3CutDamagePerLevel = 0.2f;
     [Tooltip("max level: how many times as fast he strikes")]
     public float maxedCutSpeed = 2f;
     [Tooltip("how much of him the player sees between two strikes while he is selected, 0 otherwise; for each strike he is all there")]

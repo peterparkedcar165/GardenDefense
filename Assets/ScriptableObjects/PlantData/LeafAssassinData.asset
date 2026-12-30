@@ -94,9 +94,9 @@ MonoBehaviour:
   projectileHeight: 1.2
   basePassiveCooldown: 10
   basePassiveDuration: 0
-  baseSkillCooldown: 60
-  path3CooldownReductionPerLevel: 1
-  baseSkillDuration: 0
+  baseSkillCooldown: 40
+  path3CooldownReductionPerLevel: 2
+  baseSkillDuration: 5
   channelDuration: 0
   baseSkillRadius: 3.5
   baseSkillDamageMultiplier: 0
@@ -149,14 +149,14 @@ MonoBehaviour:
   passiveStealth: 0.2
   path2StealthPerLevel: 0.06
   lethalRange: 4
-  lethalDamage: 3
-  path2LethalDamagePerLevel: 0.4
+  lethalDamage: 1.8
+  path2LethalDamagePerLevel: 0.3
   lethalGroundSeconds: 3
-  cuts: 8
-  path3CutsPerLevel: 1
+  path3SkillDurationPerLevel: 1
   path3RelocateCooldownPerLevel: 2
   cutInterval: 0.25
   cutDamage: 1.5
+  path3CutDamagePerLevel: 0.2
   maxedCutSpeed: 2
   cuttingAlpha: 0.2
   executionerHealth: 0.1
