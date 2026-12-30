@@ -15,7 +15,7 @@ MonoBehaviour:
   plantPrefab: {fileID: 1851713260975089766, guid: 3584e059b79c1d14db47663813476f48, type: 3}
   icon: {fileID: 4517720261229211153, guid: dfa5306282e65f8db8c6ea7cf6cd6c34, type: 3}
   portraitSprite: {fileID: 4517720261229211153, guid: dfa5306282e65f8db8c6ea7cf6cd6c34, type: 3}
-  skillIcon: {fileID: 0}
+  skillIcon: {fileID: 21300000, guid: f39de85c0b7e4b69820492488c3cdd1d, type: 3}
   potLift: 0
   attackStyle: 2
   plantName: LeafAssassin
