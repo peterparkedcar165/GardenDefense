@@ -195,6 +195,7 @@ public class LeafAssassin : Aura
             case Place.Out:     FightOnThePath(dt, held); break;
             case Place.Cutting: if (!held) KeepCutting(dt); break;
         }
+        HoldTarget();
         DrawHop(_run.Hop);
         FollowGround();
     }
@@ -370,10 +371,27 @@ public class LeafAssassin : Aura
         Attack();
     }
 
+    // ---------- the insect he holds ----------
+    // he fights the way a summon does (Tommy, 2026-12-29: "the insect-plant combat mechanic functions like a minion for the leaf
+    // ranger, so it occupies an insect and engages in melee combat, UNLESS they cannot see the leaf ranger"): the insect he fights
+    // stops, turns to him and fights back once it sees him and is in his reach, whatever its aggressivity. one at a time, as a
+    // summon holds one. one that doesn't see him walks on, and he goes along with it. he lets go at once when he turns Invisible,
+    // goes for another or is gone from the path (Claude's reading)
+    private Insect _held;
+
+    private void HoldTarget()
+    {
+        Insect fought = _place == Place.Out && !_run.InAir && Strikable(_target) && !_target.isFlying && SeenBy(_target)
+            && Vector2.Distance(transform.position, _target.GetApproachPoint(transform.position)) <= attackRange
+            && _target.GetHeldBy(this) ? _target : null;
+        if (_held != null && _held != fought) _held.RemoveEffect<EngagedEffect>(this);
+        _held = fought;
+    }
+
     // ---------- who sees him (a proposal of the prompt) ----------
     // an insect doesn't see him until he has attacked it: each attack of his, both strikes together, makes it notice him, unless his
-    // Stealth hides him again. only one that has noticed him can target him, while he is out, by the insect's own aggressivity
-    // (Insect.CanReachPlant). the small eye over it shows it
+    // Stealth hides him again. only one that has noticed him can target him, while he is out: the one he fights because he holds it,
+    // the others by their own aggressivity (Insect.CanReachPlant). the small eye over it shows it
     private readonly Dictionary<Insect, NoticeEye> _noticedBy = new Dictionary<Insect, NoticeEye>();
     private readonly List<Insect> _gone = new List<Insect>();
 
@@ -873,7 +891,7 @@ public class LeafAssassin : Aura
             ? $"[(({(look?.lethalDamage ?? 3f) * 100f:F0}%) + ({(look?.path2LethalDamagePerLevel ?? 0.4f) * 100f:F0}%/Lvl.)) Attack Damage x {UnseenDamage * 100f:F0}%]"
             : $"{attackDamage * LethalDamage * UnseenDamage:F0}");
         return $"Can share a tile with another plant, and can be moved to another tile every {Green($"{RelocateCooldown:0.#}")} seconds.\n\n" +
-               $"Leaves his tile to fight insects on the ground within {Green($"{CoverRange:0.#}")} tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him.\n\n" +
+               $"Leaves his tile to fight insects on the ground within {Green($"{CoverRange:0.#}")} tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him. The one he is fighting stops to fight back once it sees him.\n\n" +
                $"Gains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.1f, look?.path2EvasionPerLevel ?? 0.04f)} {Green("Evasion")} and " +
                $"{Share(PassiveStealth, look?.passiveStealth ?? 0.2f, look?.path2StealthPerLevel ?? 0.06f)} {Green("Stealth")}, the chance to stay unseen after he attacks.\n\n" +
                $"{Green("Lethal Strike:")} every {Green($"{passiveCooldown:0.#}")} seconds, teleports behind the strongest flying insect within {Green($"{LethalRange:0.#}")} tiles, " +

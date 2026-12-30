@@ -900,20 +900,28 @@ public abstract class Insect : Entity, IAttackable
     // the insect it is in combat with, null for none: for an enemy the friendly that holds it or the buckler that taunts it, for a
     // friendly the enemy it goes for, or the one it stands and shoots at. two in combat face each other wherever their road leads
     // (Tommy, 2026-12-28: "insects that are in combat should be facing each other. regardless of the waypoint's relative
-    // position, then when the combat is over it goes back to normal"). a summon and the buckler don't turn
-    private Insect Adversary()
+    // position, then when the combat is over it goes back to normal"). a summon and the buckler don't turn. the Leaf Assassin holds an
+    // insect in a fight too, so it turns to him; to a plant that only taunts it, it doesn't
+    private Entity Adversary()
     {
         if (carriedBy != null || this is Minion) return null;
-        Insect foe = team != Team.Friendly ? Taunter() as Insect
+        Entity foe = team != Team.Friendly ? InFightWith()
             : this is IShooterInsect shooter ? (attackMovementPaused ? shooter.ShotTarget as Insect : null)
             : _engagedEnemy;
-        return foe != null && foe.IsAlive ? foe : null;
+        return IsLiving(foe) ? foe : null;
+    }
+
+    private Entity InFightWith()
+    {
+        IAttackable taunter = Taunter();
+        if (taunter is Plant plant) return ReferenceEquals(GetEffect<EngagedEffect>()?.taunter, plant) ? plant : null;
+        return taunter as Insect;
     }
 
     private void TrackFacing()
     {
         Vector2 delta = transform.position - _prevPosition;
-        Insect foe = Adversary();
+        Entity foe = Adversary();
         if (foe != null)
         {
             if (!_facingFoe) _facedRight = _facingRight;
@@ -1876,18 +1884,25 @@ public abstract class Insect : Entity, IAttackable
 
     // puts its hold on an enemy or keeps it up; false when another living friendly has it already (it still attacks that one
     // if it is its target) or the hold didn't take
-    private bool Hold(Insect enemy)
+    private bool Hold(Insect enemy) => enemy.GetHeld(this, this);
+
+    // a plant that fights the way a summon does, the Leaf Assassin (Tommy, 2026-12-29: "it occupies an insect and engages in melee
+    // combat"), holds this insect, told every frame. not one that can't go for him, or gave up on him because it couldn't get to him
+    public bool GetHeldBy(Plant fighter) =>
+        !(fighter == _stuckIgnoredPlant && _stuckIgnoreTimer > 0f) && CanReachPlant(fighter) && GetHeld(fighter, fighter);
+
+    private bool GetHeld(IAttackable holder, Entity source)
     {
-        EngagedEffect existing = enemy.GetEffect<EngagedEffect>();
+        EngagedEffect existing = GetEffect<EngagedEffect>();
         if (existing != null && existing.taunter != null && existing.taunter.IsAlive)
         {
-            if (!ReferenceEquals(existing.taunter, this)) return false;
-            existing.duration = EngageHold; // refresh mine
+            if (!ReferenceEquals(existing.taunter, holder)) return false;
+            existing.duration = EngageHold; // refresh the holder's
             return true;
         }
-        EngagedEffect hold = new EngagedEffect(enemy, EngageHold, 1, this, this);
-        enemy.ApplyEffect(hold);
-        return enemy.activeEffects.Contains(hold);
+        EngagedEffect hold = new EngagedEffect(this, EngageHold, 1, source, holder);
+        ApplyEffect(hold);
+        return activeEffects.Contains(hold);
     }
 
     // an enemy it can hold besides the one it fights: in its engage range and sight, one it could hit, above the ground, on its

@@ -396,13 +396,14 @@ public class AcornKnightShield : Minion
         }
     }
 
-    // taunted by something that isn't a plant and isn't this buckler: another buckler, or a friendly fighting it
+    // taunted by something that isn't a plant and isn't this buckler: another buckler, or a friendly fighting it. the Leaf Assassin
+    // fights as a friendly does, so the one he holds stays his too (Claude's reading)
     private bool HeldByOther(Insect insect)
     {
         foreach (StatusEffect effect in insect.activeEffects)
         {
             if (effect is not TauntEffect held || ReferenceEquals(held.taunter, this)) continue;
-            if (held.taunter is not Plant && insect.Follows(held)) return true;
+            if ((held.taunter is not Plant || held is EngagedEffect) && insect.Follows(held)) return true;
         }
         return false;
     }
