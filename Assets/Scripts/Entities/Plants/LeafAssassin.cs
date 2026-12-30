@@ -758,9 +758,10 @@ public class LeafAssassin : Aura
         return true;
     }
 
-    // an attack, so Entity.Damage plays his hit sound when it lands
+    // an attack, so Entity.Damage plays his hit sound when it lands, and it can crit (Tommy, 2026-12-29: "all of his attacks should be
+    // able to crit")
     private void Stab(Insect insect, float times, DamageTag[] tags)
-        => insect.Damage(attackDamage * times * UnseenDamage, damageType, elementalType, this, false, tags);
+        => insect.Damage(attackDamage * times * UnseenDamage, damageType, elementalType, this, true, tags);
 
     // cut short, or nobody left to stab: he comes down from where he is, and a Lethal Strike that didn't land is ready again
     private void EndDash()
