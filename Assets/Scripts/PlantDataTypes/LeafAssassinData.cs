@@ -109,6 +109,8 @@ public class LeafAssassinData : PlantData
     public StabStep[] lethalStab;
     [Tooltip("tiles behind the insect: where he appears, and where he is as he stabs")]
     public float dashFrom = 1.2f, dashTo = 0.55f;
+    [Tooltip("game pixels the screen jumps as a stab lands, and the seconds it takes to settle. the Acorn Knight's shield has 4 and 0.2")]
+    public float stabShakePixels = 2f, stabShakeSeconds = 0.2f;
 
     [Header("Small things")]
     public Sprite leaf;

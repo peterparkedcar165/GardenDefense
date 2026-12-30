@@ -249,6 +249,8 @@ MonoBehaviour:
     seconds: 0.1
   dashFrom: 1.2
   dashTo: 0.55
+  stabShakePixels: 2
+  stabShakeSeconds: 0.2
   leaf: {fileID: 21300000, guid: 2633e4a708eb583a84cfb31534f27bcb, type: 3}
   noticeEye: {fileID: 21300000, guid: b8a7479adaf25296a4eb82e6ab51ba13, type: 3}
   slashStreak: {fileID: 21300000, guid: 5da50e36ea3e50c1b2dd8f6f49869751, type: 3}

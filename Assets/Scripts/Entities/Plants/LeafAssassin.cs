@@ -805,7 +805,12 @@ public class LeafAssassin : Aura
     // an attack, so Entity.Damage plays his hit sound when it lands, and it can crit (Tommy, 2026-12-29: "all of his attacks should be
     // able to crit")
     private void Stab(Insect insect, float times, DamageTag[] tags)
-        => insect.Damage(attackDamage * times * UnseenDamage, damageType, elementalType, this, true, tags);
+    {
+        // the screen shakes for each one that lands (Tommy, 2026-12-29: "each strike skill strike and lethal strike should shake the
+        // screen for half of the acorn shield's")
+        if (insect.Damage(attackDamage * times * UnseenDamage, damageType, elementalType, this, true, tags))
+            ScreenShake.Bump(LeafStats?.stabShakePixels ?? 2f, LeafStats?.stabShakeSeconds ?? 0.2f);
+    }
 
     // cut short, or nobody left to stab: he comes down from where he is, and a Lethal Strike that didn't land is ready again
     private void EndDash()
