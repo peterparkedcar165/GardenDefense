@@ -9,7 +9,7 @@ public class DisplacedEffect : HardCrowdControl
     }
 
     public override string GetName() => "<color=#B2EBF2>Displaced</color>";
-    public override string GetDescription() => "Currently being displaced against its will. When the effect ends, the insect returns to its original location.";
+    public override string GetDescription() => "Currently being displaced against its will. When the effect ends, the insect goes on along the path from where it is, or walks to the nearest path tile first.";
 
     public override void OnApply()
     {

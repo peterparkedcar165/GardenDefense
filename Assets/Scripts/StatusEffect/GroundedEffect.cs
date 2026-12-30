@@ -24,7 +24,12 @@ public class GroundedEffect : StatusEffect
         flyingInsect = target as FlyingInsect;
         // the fall speed is set once, when a ground takes a flyer out of the air; a ground on an insect already
         // falling or walking (one replacing another, a stun mid fall) leaves its fall alone (Tommy, 2026-12-02)
-        if (flyingInsect != null && flyingInsect.isFlying) flyingInsect.verticalVelocity = 0f;
+        if (flyingInsect != null && flyingInsect.isFlying)
+        {
+            flyingInsect.verticalVelocity = 0f;
+            // it drifts on as it falls, so it finds the road from where it comes down (Tommy, 2026-12-29)
+            flyingInsect.LoseRoad();
+        }
         if (target is Insect i) i.fallDamageSource = source;
         flyingInsect?.SetFlight(false);
     }

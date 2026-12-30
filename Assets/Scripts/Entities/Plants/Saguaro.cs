@@ -414,15 +414,13 @@ public class Saguaro : Aura
     // picks its tile first, then flies there in a straight line over anything in the way. the knockback is shortened by
     // its tenacity. a valid tile is on the map, isn't water, an obstacle or a plant's, and has a way on foot to a
     // waypoint of the insect's path, any of them (InsectLanding.WalkBack.ToNearest); the farthest such tile along the line,
-    // else none and it stays put. once down it walks to the nearest waypoint on foot, around whatever it flew over, even
-    // one further along than where it was heading (Tommy, 2026-12-11: that's the player's mistake), and goes on along its
-    // path from there. walks holds the searches, shared by the insects hit together
+    // else none and it stays put. once down it goes on along the path from the tile it is on, even one further along than
+    // where it was heading (Tommy, 2026-12-11: that's the player's mistake), or walks to the nearest path tile first (Tommy,
+    // 2026-12-29, Insect.FindRoad). walks holds the searches, shared by the insects hit together
     private void BatAway(Insect insect, Vector3 from, Vector2 dir, Dictionary<(Transform[], int), InsectLanding.WalkBack> walks)
     {
-        // the nearest waypoint of its whole path, even one further along (Tommy, 2026-12-11)
         InsectLanding.WalkBack walk = InsectLanding.WalkBack.ToNearest(insect, walks);
         if (walk == null) return;
-        Transform[] path = insect.Waypoints;
 
         float distance = KnockbackTiles * Tile.CellSize * Mathf.Clamp01(1f - insect.tenacity);
         Tile start = Tile.At(from);
@@ -432,8 +430,7 @@ public class Saguaro : Aura
             if (tile == null || tile == start || !walk.next.ContainsKey(tile) || !InsectLanding.CanLandOn(tile)) continue;
             Vector3 landing = tile.transform.position;
             landing.z = from.z;
-            List<Vector3> route = walk.RouteFrom(tile, path, from.z, out int waypoint);
-            insect.ApplyEffect(new HomeRunFlightEffect(insect, this, from, landing, Mathf.Max(MinFlightTime, insect.AirTimeLeft), route, waypoint));
+            insect.ApplyEffect(new HomeRunFlightEffect(insect, this, from, landing, Mathf.Max(MinFlightTime, insect.AirTimeLeft)));
             return;
         }
     }

@@ -246,9 +246,43 @@ public abstract class Insect : Entity, IAttackable
     private bool _isDisplaced = false;
     private bool _returningToPath = false;
 
-    // a knockback that moved this insect itself (the saguaro's home run, HomeRunFlightEffect) sends it walking route, a
-    // way around obstacles to waypoint resumeAt of its path, then on along the path from there (Tommy, 2026-12-04: the
-    // nearest waypoint no further along than the one it was heading for)
+    // knocked about, it has lost its way: once it stands again (or flies on) with nothing to fight it finds the road from where it is
+    // (FindRoad). a push, a fall out of the air and a carrier's drop do that, and a home run as it lands. a friendly one that holds
+    // its spot goes back to that instead
+    private bool _lost;
+
+    public void LoseRoad()
+    {
+        _lost = true;
+        _returningToPath = false;
+        _returnRoute = null;
+    }
+
+    private bool HoldsItsSpot => team == Team.Friendly && !movingBackward;
+
+    private void PushEnded()
+    {
+        _isDisplaced = false;
+        if (HoldsItsSpot) _returningToPath = true;
+        else LoseRoad();
+    }
+
+    // on a path tile it goes on to the next waypoint from there, off the road to the nearest path tile first (Tommy, 2026-12-29:
+    // "each path tile should find its "previous" and "next" waypoint, this allows for an insect that is knocked onto a far path tile to
+    // properly find its new waypoint"; RoadTiles, InsectLanding.ToRoad). on another entrance's road it takes that one. before, a pushed
+    // insect walked back to where it was pushed from. one that finds no road keeps looking as it goes on to its old waypoint
+    public void FindRoad()
+    {
+        if (waypoints == null || !InsectLanding.ToRoad(this, out RoadTiles.Stretch stretch, out List<Vector3> route)) return;
+        if (!RoadTiles.SameRoad(stretch.road.waypoints, waypoints)) RerouteTo(stretch.road.waypoints, stretch.road.start);
+        currentWaypointIndex = stretch.next;
+        _lost = false;
+        _returningToPath = false;
+        _returnRoute = null;
+        if (route != null) ReturnAlong(route, stretch.next);
+    }
+
+    // sends it walking route, a way around obstacles to its path, then on along the path from waypoint resumeAt
     private List<Vector3> _returnRoute;
     private int _returnStep, _resumeWaypoint;
 
@@ -263,11 +297,11 @@ public abstract class Insect : Entity, IAttackable
         _preDisplacePosition = route[0];
         _isDisplaced = false;
         _returningToPath = true;
-        _flewOver = _walkAround = false;
+        _flewOver = _walkAround = _lost = false;
     }
 
     // it was pushed over an obstacle or a cliff's edge up there: it looks where it comes down as it sinks below their height
-    // (ComesDown), then walks back around them once it stands again (WalkAround)
+    // (ComesDown), then finds the road once it stands again, or the way around them back to the spot it holds (WalkAround)
     private bool _flewOver, _walkAround;
     // coming down on something it can't stand on, it slides off to the nearest tile it can. Claude's number: tiles a second at
     // most, when the fall itself is over sooner
@@ -316,17 +350,14 @@ public abstract class Insect : Entity, IAttackable
         _flewOver = false;
         // a home run picked its tile already
         if (HasEffect<HomeRunFlightEffect>()) return false;
-        _walkAround = true;
+        if (HoldsItsSpot) _walkAround = true;
+        else LoseRoad();
         Tile landing = InsectLanding.OffBlockers(this);
         if (landing == null) return false;
 
         windMomentum = Vector2.zero;
         fallMomentum = Vector3.zero;
-        if (_isDisplaced)
-        {
-            _isDisplaced = false;
-            _returningToPath = true;
-        }
+        if (_isDisplaced) PushEnded();
         _slideFrom = transform.position;
         _slideTo = landing.transform.position;
         _slid = 0f;
@@ -334,8 +365,7 @@ public abstract class Insect : Entity, IAttackable
         return true;
     }
 
-    // back on its feet past something it flew over: where it was going (back to where a push took it from, along a walk back it
-    // was on, or on to its next waypoint) it goes on foot, around what stands between. a flyer waits to fly again instead
+    // back on its feet past something it flew over: to the spot it holds it goes on foot, around what stands between
     private void WalkAround()
     {
         if (this is FlyingInsect) return;
@@ -344,7 +374,6 @@ public abstract class Insect : Entity, IAttackable
         Vector3 goal;
         if (routed) goal = _returnRoute[_returnRoute.Count - 1];
         else if (_returningToPath) goal = _preDisplacePosition;
-        else if (team != Team.Friendly && currentWaypointIndex < waypoints.Length) goal = WaypointTarget(currentWaypointIndex);
         else return;
         if (InsectLanding.WalkBlocked(transform.position, goal)) ReturnAlong(InsectLanding.WayRound(transform.position, goal), resume);
         else if (routed) ReturnAlong(new List<Vector3> { goal }, resume);
@@ -1220,12 +1249,8 @@ public abstract class Insect : Entity, IAttackable
             }
         }
 
-        // displacement just ended this frame , begin walking back to the pre-displace position
-        if (wasDisplaced && windMomentum.sqrMagnitude <= 0.001f)
-        {
-            _isDisplaced = false;
-            _returningToPath = true;
-        }
+        // the push just ended this frame
+        if (wasDisplaced && windMomentum.sqrMagnitude <= 0.001f) PushEnded();
 
         // a flyer knocked out of the air keeps its flying momentum until it lands, even when stunned
         // or frozen, then the normal rules (and any crowd control) take over. held in a bubble or
@@ -1247,6 +1272,8 @@ public abstract class Insect : Entity, IAttackable
             _walkAround = false;
             WalkAround();
         }
+        // one with something to fight goes for that first (Claude's reading), and finds the road from there after
+        if (_lost && !_isDisplaced && !(target is IAttackable foe && foe.IsAlive)) FindRoad();
 
         if (_returningToPath)
         {

@@ -128,34 +128,6 @@ public class DandelionCyclone : MonoBehaviour
         return a + (Vector3)(d * Mathf.Clamp01(t));
     }
 
-    // every road in as an insect walks it (its entrance's lead in, then the shared path, as SpawnManager builds it), with
-    // its spawn point, for telling which road a point is on
-    private struct Road
-    {
-        public Transform[] waypoints;
-        public Vector3 start;
-    }
-
-    private static List<Road> Roads()
-    {
-        List<Road> roads = new List<Road>();
-        Transform[] main = PathManager.instance != null && PathManager.instance.waypoints != null ? PathManager.instance.waypoints : new Transform[0];
-        foreach (SpawnManager spawner in FindObjectsByType<SpawnManager>(FindObjectsSortMode.None))
-        {
-            if (spawner.spawnEntries == null) continue;
-            foreach (SpawnEntry entry in spawner.spawnEntries)
-            {
-                if (entry == null || entry.spawnPoint == null) continue;
-                Transform[] lead = entry.leadInWaypoints ?? new Transform[0];
-                Transform[] full = new Transform[lead.Length + main.Length];
-                lead.CopyTo(full, 0);
-                main.CopyTo(full, lead.Length);
-                roads.Add(new Road { waypoints = full, start = Flat(entry.spawnPoint.position) });
-            }
-        }
-        return roads;
-    }
-
     // how far a point is from a road: its spawn point (when it has one), then its waypoints
     private static float DistanceToRoad(Vector3 point, Vector3? start, Transform[] path)
     {
@@ -172,14 +144,6 @@ public class DandelionCyclone : MonoBehaviour
         return best;
     }
 
-    private static bool SameRoad(Transform[] a, Transform[] b)
-    {
-        if (a == b) return true;
-        if (a == null || b == null || a.Length != b.Length) return false;
-        for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false;
-        return true;
-    }
-
     // how many waypoints a road has before the shared path, -1 when it doesn't end with the shared path (a tunnel's)
     private static int LeadLength(Transform[] path, Transform[] main)
     {
@@ -194,7 +158,7 @@ public class DandelionCyclone : MonoBehaviour
     // is clearly nearer to where the cyclone is than its own, it takes that road, heading no further along than it was (the
     // same waypoint of the shared path, or where the new road joins it if it hadn't got that far). on the shared path both
     // roads are as near, so it keeps its own
-    private static void TakeRoadHere(Insect insect, Vector3 here, List<Road> roads)
+    private static void TakeRoadHere(Insect insect, Vector3 here, List<RoadTiles.Road> roads)
     {
         Transform[] own = insect.Waypoints;
         Transform[] main = PathManager.instance != null ? PathManager.instance.waypoints : null;
@@ -202,14 +166,14 @@ public class DandelionCyclone : MonoBehaviour
         int ownLead = LeadLength(own, main);
         if (ownLead < 0) return;
         Vector3? ownStart = null;
-        foreach (Road road in roads)
-            if (SameRoad(road.waypoints, own)) { ownStart = road.start; break; }
+        foreach (RoadTiles.Road road in roads)
+            if (RoadTiles.SameRoad(road.waypoints, own)) { ownStart = road.start; break; }
         float ownDistance = DistanceToRoad(here, ownStart, own);
-        Road? best = null;
+        RoadTiles.Road? best = null;
         float bestDistance = ownDistance - 0.05f;
-        foreach (Road road in roads)
+        foreach (RoadTiles.Road road in roads)
         {
-            if (SameRoad(road.waypoints, own)) continue;
+            if (RoadTiles.SameRoad(road.waypoints, own)) continue;
             float distance = DistanceToRoad(here, road.start, road.waypoints);
             if (distance >= bestDistance) continue;
             bestDistance = distance;
@@ -507,7 +471,7 @@ public class DandelionCyclone : MonoBehaviour
         Dictionary<(Transform[], int), InsectLanding.WalkBack> walks = new Dictionary<(Transform[], int), InsectLanding.WalkBack>();
         // kept apart from walks: these are keyed by the one waypoint they lead to, walks by the one an insect was heading for
         Dictionary<(Transform[], int), InsectLanding.WalkBack> onward = new Dictionary<(Transform[], int), InsectLanding.WalkBack>();
-        List<Road> roads = carried.Count > 0 ? Roads() : null;
+        List<RoadTiles.Road> roads = carried.Count > 0 ? RoadTiles.Roads() : null;
         Vector3 here = Flat(transform.position);
         foreach (Insect insect in carried)
         {
@@ -674,18 +638,24 @@ public class DandelionCyclone : MonoBehaviour
 }
 
 // what the cyclone carried coming down (Tommy, 2026-12-04): a short hop to its landing tile, a Stun once there (Tommy,
-// 2026-12-06: an extra second immobilized), then the walk back onto its path, as a home run's knockback ends
-// (HomeRunFlightEffect: the walk is set as it lands and starts when the stun is over)
+// 2026-12-06: an extra second immobilized), then the walk back onto its path by the cyclone's own rule (the walk is set as it
+// lands and starts when the stun is over)
 public class CycloneDropEffect : HomeRunFlightEffect
 {
     private readonly float _stun;
+    private readonly List<Vector3> _route;
+    private readonly int _waypoint;
 
     public CycloneDropEffect(Entity target, Entity source, Vector3 from, Vector3 to, float flightTime, List<Vector3> route, int waypoint,
         float stun = 1f)
-        : base(target, source, from, to, flightTime, route, waypoint)
+        : base(target, source, from, to, flightTime)
     {
         _stun = stun;
+        _route = route;
+        _waypoint = waypoint;
     }
+
+    protected override void Landed(Insect insect) => insect.ReturnAlong(_route, _waypoint);
 
     public override string GetName() => "<color=#B2EBF2>Dropped</color>";
     public override string GetDescription() => $"Set down by a cyclone. Once down, it is Stunned for {_stun:0.##} {(Mathf.Approximately(_stun, 1f) ? "second" : "seconds")}, then walks on to the next waypoint of its path it can reach, never one further along than where it was heading, and goes on from there.";

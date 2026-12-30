@@ -6,10 +6,10 @@ using UnityEngine;
 // obstacle or a plant's, and has a way on foot to a waypoint of the insect's path no further along than the one it was
 // heading for. once down it walks to the nearest of those waypoints, around whatever it flew over, and goes on along its
 // path from there (Insect.ReturnAlong). the cyclone's drop walks instead to the next waypoint along the path from where it
-// came down (WalkBack.Onward). the home run's walk takes the nearest waypoint of the whole path, further along included
-// (WalkBack.ToNearest, Tommy, 2026-12-11: batting an insect ahead is the player's mistake). an insect pushed over an obstacle
-// or a cliff while it is higher than they are (Tommy, 2026-12-28) comes down by the same rule when it would land on one
-// (OffBlockers), and walks back around them (WayRound)
+// came down (WalkBack.Onward). one knocked away by a home run, a push or a fall out of the air goes on from the path tile it is on,
+// further along included (Tommy, 2026-12-11: batting an insect ahead is the player's mistake), or from the nearest one on foot
+// (ToRoad, Tommy, 2026-12-29). an insect pushed over an obstacle or a cliff while it is higher than they are (Tommy, 2026-12-28)
+// comes down by the same rule when it would land on one (OffBlockers)
 public static class InsectLanding
 {
     public static bool CanLandOn(Tile tile)
@@ -61,6 +61,67 @@ public static class InsectLanding
         if (Physics2D.OverlapCircle(at, 0.15f, Blockers) == null
             && (walk == null || !Walkable(under) || walk.next.ContainsKey(under))) return null;
         return NearestLanding(at, walk, LandingRings);
+    }
+
+    // the search out from every path tile, kept a second as the others are
+    private static WalkBack _toRoads;
+    private static PathManager _toRoadsFor;
+    private static float _toRoadsSince;
+
+    private static WalkBack ToRoads()
+    {
+        if (_toRoads != null && _toRoadsFor == PathManager.instance && Time.time - _toRoadsSince <= 1f && Time.time >= _toRoadsSince) return _toRoads;
+        _toRoadsFor = PathManager.instance;
+        _toRoadsSince = Time.time;
+        return _toRoads = WalkBack.ToTiles(RoadTiles.All);
+    }
+
+    // where an insect that was knocked about goes on (Tommy, 2026-12-29: "if the insect is knocked onto a non-path tile, it looks for
+    // the nearest path tile, otherwise, looks for the next waypoint"): the stretch of road over the path tile it is on, with no route,
+    // or over the nearest path tile, with the route there: on foot around what stands between, straight there in the air. false when
+    // it finds none
+    public static bool ToRoad(Insect insect, out RoadTiles.Stretch stretch, out List<Vector3> route)
+    {
+        route = null;
+        Vector3 at = insect.transform.position;
+        Tile under = Tile.At(at);
+        if (RoadTiles.Over(under, insect, out stretch)) return true;
+        if (insect.isFlying)
+        {
+            Tile near = RoadTiles.Nearest(at);
+            if (!RoadTiles.Over(near, insect, out stretch)) return false;
+            route = new List<Vector3> { On(near, at.z) };
+            return true;
+        }
+        if (under == null) return false;
+        WalkBack walk = ToRoads();
+        // at the edge of a tile it can't stand on: from the nearest one beside it that it can step to
+        Tile start = walk.next.ContainsKey(under) ? under : Beside(at, under, walk);
+        if (start == null) return false;
+        Tile road = start;
+        while (walk.next[road] != null) road = walk.next[road];
+        if (!RoadTiles.Over(road, insect, out stretch)) return false;
+        route = walk.Route(start, at, On(road, at.z));
+        if (start != under) route.Insert(0, On(start, at.z));
+        return true;
+    }
+
+    private static Vector3 On(Tile tile, float z) => new Vector3(tile.transform.position.x, tile.transform.position.y, z);
+
+    private static Tile Beside(Vector3 at, Tile under, WalkBack walk)
+    {
+        Tile best = null;
+        float bestDistance = float.MaxValue;
+        foreach (Vector2Int step in WalkSteps)
+        {
+            Tile tile = TileAt(under.transform.position + new Vector3(step.x, step.y, 0f) * Tile.CellSize);
+            if (tile == null || !walk.next.ContainsKey(tile) || WalkBlocked(at, tile.transform.position)) continue;
+            float distance = ((Vector2)(tile.transform.position - at)).sqrMagnitude;
+            if (distance >= bestDistance) continue;
+            bestDistance = distance;
+            best = tile;
+        }
+        return best;
     }
 
     // the way on foot from one spot to another, around what stands between; null when there is none
@@ -163,9 +224,8 @@ public static class InsectLanding
 
         public static WalkBack To(Transform[] path, int heading) => Between(path, 0, heading);
 
-        // the search from every waypoint of an insect's path, those past the one it was heading for included (Tommy,
-        // 2026-12-11, the saguaro's home run: the insect is smart and makes for the nearest one on foot); null when it has
-        // no path. made: the searches already made, this one under the key (path, -1)
+        // the search from every waypoint of an insect's path, those past the one it was heading for included, for whether it has
+        // a way back from a tile at all (the saguaro's home run, OffBlockers); null when it has no path. made: the searches already made, this one under the key (path, -1)
         public static WalkBack ToNearest(Insect insect, Dictionary<(Transform[], int), WalkBack> made)
         {
             Transform[] path = insect.Waypoints;
@@ -188,6 +248,22 @@ public static class InsectLanding
                 walk.next[tile] = null;
                 walk._waypoint[tile] = i;
                 open.Enqueue(tile);
+            }
+            walk.Spread(open, null);
+            return walk;
+        }
+
+        // the search from every one of these tiles
+        public static WalkBack ToTiles(IEnumerable<Tile> goals)
+        {
+            WalkBack walk = new WalkBack();
+            Queue<Tile> open = new Queue<Tile>();
+            foreach (Tile goal in goals)
+            {
+                if (goal == null || walk.next.ContainsKey(goal)) continue;
+                walk.next[goal] = null;
+                walk._waypoint[goal] = 0;
+                open.Enqueue(goal);
             }
             walk.Spread(open, null);
             return walk;

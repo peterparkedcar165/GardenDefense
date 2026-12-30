@@ -180,6 +180,7 @@ public class Duskdarter : FlyingInsect, ICarrierInsect
         if (carriedInsect == null) return;
         carriedInsect.fallDamageSource = this;
         carriedInsect.carriedBy = null;
+        carriedInsect.LoseRoad();
         if (_carriedRenderer != null) _carriedRenderer.sortingOrder = _carriedOriginalSortingOrder;
         _carriedRenderer = null;
         carriedInsect = null;

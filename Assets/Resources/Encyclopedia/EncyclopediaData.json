@@ -2824,7 +2824,7 @@
     "Debuff",
     "Crowd Control"
    ],
-   "desc": "Swept away against its will: can't move or attack. Once it ends, the insect walks back to where it was.",
+   "desc": "Swept away against its will: can't move or attack. Once it ends, the insect goes on along the path from where it is, or walks to the nearest path tile first.",
    "sources": [
     {
      "kind": "plants",
@@ -2842,13 +2842,13 @@
      "kind": "plants",
      "id": "AloeVera",
      "name": "Aloe Vera",
-     "detail": "her <b>Hydrating Tsunami</b>: the walking insects it reaches are knocked <color=#00FF00><b>1.5</b></color> tiles back along the wave, then walk back to where they were"
+     "detail": "her <b>Hydrating Tsunami</b>: the walking insects it reaches are knocked <color=#00FF00><b>1.5</b></color> tiles back along the wave, then go on along the path from there"
     },
     {
      "kind": "plants",
      "id": "Saguaro",
      "name": "Saguaro",
-     "detail": "his <b>Home Run</b>'s swing: the walking insects it hits are knocked <color=#00FF00><b>12</b></color> tiles (+0.25 per Skill level) along the aimed direction, over anything in the way, onto the farthest tile they can stand on and walk from; then they walk to the nearest waypoint of their path on foot, even one further along, and go on from there"
+     "detail": "his <b>Home Run</b>'s swing: the walking insects it hits are knocked <color=#00FF00><b>12</b></color> tiles (+0.25 per Skill level) along the aimed direction, over anything in the way, onto the farthest tile they can stand on and walk from; then they go on along the path from there, even if that is further along, or walk to the nearest path tile first when they land off it"
     }
    ],
    "more": 0

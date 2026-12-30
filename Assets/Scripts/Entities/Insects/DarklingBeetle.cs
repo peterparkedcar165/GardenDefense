@@ -122,6 +122,7 @@ public class DarklingBeetle : Insect, ICarrierInsect
     {
         if (carriedInsect == null) return;
         carriedInsect.carriedBy = null;
+        carriedInsect.LoseRoad();
         if (_carriedRenderer != null) _carriedRenderer.sortingOrder = _carriedOriginalSortingOrder;
         _carriedRenderer = null;
         carriedInsect = null;
