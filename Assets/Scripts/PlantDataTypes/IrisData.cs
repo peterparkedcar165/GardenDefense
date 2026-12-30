@@ -30,6 +30,10 @@ public class IrisData : PlantData
     [Tooltip("of the whole hit, before armor, what she hits the attacker back with, e.g. 0.8 = 80%")]
     public float baseHitBack = 0.8f;
     public float path1HitBackPerLevel = 0.1f;
+    [Tooltip("each time she takes damage off another plant (Tommy, 2026-12-30)")]
+    public SoundEffect blockSound;
+    [Tooltip("at most once every this many seconds")]
+    public float blockSoundEvery = 0.1f;
 
     [Header("Resting (Tommy: under 25% Health she goes home and regenerates twice as fast)")]
     [Range(0f, 1f)] public float restBelowHealth = 0.25f;

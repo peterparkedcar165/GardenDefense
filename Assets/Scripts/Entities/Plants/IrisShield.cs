@@ -13,6 +13,9 @@ public partial class Iris
     // of the whole hit, before anyone's armor, how much she hits back with
     public float HitBackShare => (IrisStats?.baseHitBack ?? 0.8f) + (IrisStats?.path1HitBackPerLevel ?? 0.1f) * effectivePath1Level;
 
+    // until her shield can be heard again
+    private float _blockSoundAt;
+
     // the Iris who takes her share of this hit on a plant, null for none
     public static Iris Shielding(Plant plant, DamageType damageType, DamageTag[] tags)
     {
@@ -31,11 +34,21 @@ public partial class Iris
     }
 
     // her part of a hit, through her own armor. it was rolled with the plant's, crit and all, so it isn't again, and nobody takes it
-    // for her. each time brings her next Sun nearer
+    // for her. each time brings her next Sun nearer and is heard
     public void TakeShare(Plant plant, float amount, DamageType damageType, ElementalType elementalType, Entity source)
     {
         CutSunCooldown(plant);
+        PlayBlock();
         Damage(amount, damageType, elementalType, source, false, ShareTags);
+    }
+
+    // Tommy's block sound (2026-12-30: "new sound for iris when she blocks"), each time she takes damage off another plant. at most once
+    // every blockSoundEvery seconds, so a swarm doesn't pile it up (a proposal of the prompt), by the real clock, not the game's speed
+    private void PlayBlock()
+    {
+        if (IrisStats == null || Time.unscaledTime < _blockSoundAt) return;
+        _blockSoundAt = Time.unscaledTime + IrisStats.blockSoundEvery;
+        SfxPlayer.Play(IrisStats.blockSound, transform.position);
     }
 
     private void OnAnyEntityHit(EntityEventData hit)

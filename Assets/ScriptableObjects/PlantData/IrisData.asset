@@ -120,6 +120,14 @@ MonoBehaviour:
   path1GuardSharePerLevel: 0.04
   baseHitBack: 0.8
   path1HitBackPerLevel: 0.1
+  blockSound:
+    clips:
+    - clip: {fileID: 8300000, guid: 5b7e0c4a93d84f16a2c9d17f6e30b8c5, type: 3}
+      volume: 0.15
+      minPitch: 0.95
+      maxPitch: 1.05
+      alwaysPlay: 0
+  blockSoundEvery: 0.1
   restBelowHealth: 0.25
   restUntilHealth: 0.75
   restRegenFactor: 2
