@@ -1692,13 +1692,13 @@
     "Buff",
     "Shield"
    ],
-   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> made of the <color=#00FF00><b><link=\"kw:Healing\">Healing</link></b></color> that would overheal the Iris while she is closed. Raises <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color> while it holds.",
+   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> made of the <color=#00FF00><b><link=\"kw:Healing\">Healing</link></b></color> that would overheal the Iris. Raises <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color> while it holds.",
    "sources": [
     {
      "kind": "plants",
      "id": "Iris",
      "name": "Iris",
-     "detail": "<b>Bogged Barrier</b> (skill tree): her regeneration's overheal while closed fills it, up to <color=#00FF00><b>10%</b></color> of her <color=#FF0000><b><link=\"kw:Max Health\">Max Health</link></b></color> (<color=#00FF00><b>20</b></color>); <color=#00FF00><b>+35%</b></color> <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and <color=#00FF00><b>+35%</b></color> <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color>; it lasts <color=#00FF00><b>1.5s</b></color> after each top up"
+     "detail": "<b>Bogged Barrier</b> (skill tree): her regeneration's overheal fills it, up to <color=#00FF00><b>10%</b></color> of her <color=#FF0000><b><link=\"kw:Max Health\">Max Health</link></b></color> (<color=#00FF00><b>26</b></color>); <color=#00FF00><b>+35%</b></color> <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and <color=#00FF00><b>+35%</b></color> <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color>; it lasts <color=#00FF00><b>1.5s</b></color> after each top up"
     }
    ],
    "more": 0
@@ -2570,12 +2570,6 @@
      "id": "Saguaro",
      "name": "Saguaro",
      "detail": "insects that attack him"
-    },
-    {
-     "kind": "plants",
-     "id": "Iris",
-     "name": "Iris",
-     "detail": "insects that attack her"
     }
    ],
    "more": 0
@@ -3684,12 +3678,6 @@
     },
     {
      "kind": "plants",
-     "id": "Iris",
-     "name": "Iris",
-     "detail": ""
-    },
-    {
-     "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
      "detail": ""
@@ -3941,12 +3929,6 @@
     },
     {
      "kind": "plants",
-     "id": "Iris",
-     "name": "Iris",
-     "detail": ""
-    },
-    {
-     "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
      "detail": ""
@@ -4051,12 +4033,6 @@
      "id": "Calendula",
      "name": "Calendula",
      "detail": "her wisps' bolts"
-    },
-    {
-     "kind": "plants",
-     "id": "Iris",
-     "name": "Iris",
-     "detail": ""
     },
     {
      "kind": "plants",
@@ -4474,6 +4450,12 @@
      "id": "Saguaro",
      "name": "Saguaro",
      "detail": "hit back"
+    },
+    {
+     "kind": "plants",
+     "id": "Iris",
+     "name": "Iris",
+     "detail": "Guard's hit back"
     }
    ],
    "more": 0
@@ -4810,6 +4792,12 @@
      "id": "Hellebore",
      "name": "Hellebore",
      "detail": "Protection's counter"
+    },
+    {
+     "kind": "plants",
+     "id": "Iris",
+     "name": "Iris",
+     "detail": "Guard's hit back"
     },
     {
      "kind": "mulches",
@@ -6349,7 +6337,7 @@
     "Insects"
    ],
    "desc": "How fast an insect, or the Leaf Assassin, moves.",
-   "how": "In tiles per second. Slows lower an insect's and haste effects raise it. It never drops below <color=#00FF00><b>0</b></color>. The Leaf Assassin is the only plant that has it: it is how fast he runs to an insect and back to his tile. He runs faster when he is moved to another tile.",
+   "how": "In tiles per second. Slows lower an insect's and haste effects raise it. It never drops below <color=#00FF00><b>0</b></color>. Two plants have it: the Leaf Assassin, as how fast he runs to an insect and back to his tile (he runs faster when he is moved to another tile), and the Iris, as how fast she walks to the plant she guards and back.",
    "tag": ""
   },
   {
@@ -6422,7 +6410,7 @@
     "Plants"
    ],
    "desc": "More <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> from its kills and from the <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> it makes.",
-   "how": "An insect it kills drops its <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> <color=#00FF00><b>x (1 + Sun Yield)</b></color>, rounded up: a Soldier Ant's <color=#00FF00><b>6</b></color> with <color=#00FF00><b>+25%</b></color> gives <color=#00FF00><b>8</b></color>. <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> the plant makes is raised the same way: a Sunflower's <color=#00FF00><b>10</b></color> becomes <color=#00FF00><b>13</b></color>. <b><link=\"kw:Greedy Growth\">Greedy Growth</link></b> gives every plant <color=#00FF00><b>+25%</b></color>, the Kelp's Air Bubble at max Skill level gives <color=#00FF00><b>+100%</b></color> while it lasts, and the Iris's Fruitful Bloom in Plant Growth gives her <color=#00FF00><b>+15%</b></color> while she is open.",
+   "how": "An insect it kills drops its <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> <color=#00FF00><b>x (1 + Sun Yield)</b></color>, rounded up: a Soldier Ant's <color=#00FF00><b>6</b></color> with <color=#00FF00><b>+25%</b></color> gives <color=#00FF00><b>8</b></color>. <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> the plant makes is raised the same way: a Sunflower's <color=#00FF00><b>10</b></color> becomes <color=#00FF00><b>13</b></color>. <b><link=\"kw:Greedy Growth\">Greedy Growth</link></b> gives every plant <color=#00FF00><b>+25%</b></color>, the Kelp's Air Bubble at max Skill level gives <color=#00FF00><b>+100%</b></color> while it lasts, and the Iris's Fruitful Bloom in Plant Growth gives her <color=#00FF00><b>+15%</b></color>.",
    "tag": ""
   },
   {
@@ -6434,7 +6422,7 @@
     "Plants"
    ],
    "desc": "Changes the time between two batches of the <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> it makes. Lower is better.",
-   "how": "The time between two batches of <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> is <color=#00FF00><b>x (1 + Sun Generation Cooldown)</b></color>: at <color=#00FF00><b>-10%</b></color>, the Sunflower's <color=#00FF00><b>25</b></color> seconds (her <color=#00FF00><b>Passive Cooldown</b></color>) become <color=#00FF00><b>22.5</b></color>, and the Iris's <color=#00FF00><b>6</b></color> become <color=#00FF00><b>5.4</b></color>. It never goes below <color=#00FF00><b>-80%</b></color>. A <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll it.",
+   "how": "The time between two batches of <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> is <color=#00FF00><b>x (1 + Sun Generation Cooldown)</b></color>: at <color=#00FF00><b>-10%</b></color>, the <color=#00FF00><b>25</b></color> seconds of the Sunflower and the Iris (their <color=#00FF00><b>Passive Cooldown</b></color>) become <color=#00FF00><b>22.5</b></color>. It never goes below <color=#00FF00><b>-80%</b></color>. A <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll it.",
    "tag": ""
   },
   {

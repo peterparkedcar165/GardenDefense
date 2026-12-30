@@ -2209,6 +2209,10 @@ public abstract class Plant : Entity, IAttackable
         piercing        = data.basePiercing,
     };
 
+    // what the paths are headed with on the info panel, in Discoveries and in the Growth Bonus. Attack, Passive and Skill for every
+    // plant (Tommy, 2026-12-02), but the Iris has no attack: hers are Guard and Sun (GD - Iris Paladin Prompt, 2026-12-30)
+    public virtual string Path1Title => "Attack";
+    public virtual string Path2Title => "Passive";
     public virtual string GetPath1Name() => "Attack";
     public virtual string GetPath2Name() => "Passive";
     public virtual string GetPath3Name() => "Skill";

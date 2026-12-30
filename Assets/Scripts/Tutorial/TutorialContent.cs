@@ -149,13 +149,15 @@ public static class TutorialContent
         new TutorialPage("My skill sends a <b><color=#FFD700>Golden Wisp</color></b> to a friend! For a while, that plant attacks faster, shines as bright as I do, and its single target attacks deal some extra <b><color=orange>Fire</color></b> damage!"),
     };
 
+    // her kit since 2026-12-30 (GD - Iris Paladin Prompt): the wording is Claude's
     public static readonly TutorialPage[] PlantIris =
     {
-        new TutorialPage("Hey there! I'm <b><color=#4FC3F7>Iris</color></b>. Don't worry about me, I can take care of myself just fine!"),
+        new TutorialPage("Hey there! I'm <b><color=#4FC3F7>Iris</color></b>. I'm a paladin, so I stand between my friends and whatever wants to take a bite out of them!"),
         new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nRight next to some <b><color=#4FC3F7>Water</color></b> would be lovely.", TutorialEvents.PlaceThisPlant),
-        new TutorialPage("See, we <b><color=#4FC3F7>Water</color></b> plants get an extra <b>Passive</b> point when we're in or right next to <b><color=#4FC3F7>Water</color></b>. A bit of <b>Rain</b> does the trick, too!"),
-        new TutorialPage("I fire water bolts at one insect at a time, dealing <b><color=#4FC3F7>Water</color></b> <b><color=#FFB6C1>Magic Damage</color></b>.\n\nAnd insects that attack me won't leave me alone, so I'll keep them busy for the others!"),
-        new TutorialPage("My <b>passive</b> produces <b><color=orange>Sun</color></b> as time passes, and every hit I land makes the next batch come sooner!\n\nWhile I'm in perfect health, I stay open and make even more. If I get hurt, I close up and heal myself."),
+        new TutorialPage("See, we <b><color=#4FC3F7>Water</color></b> plants get an extra <b>Passive</b> point when we're in or right next to <b><color=#4FC3F7>Water</color></b>. For me, that's a point in <b>Sun</b>! A bit of <b>Rain</b> does the trick, too!"),
+        new TutorialPage("I don't attack anyone. Click on me, press <b>Move</b>, and pick a plant close by: I'll walk over and stand right in front of it!\n\nI can't jump, so it has to be on the same ground as I am."),
+        new TutorialPage("While I guard a plant, I take part of every hit meant for it. And whoever hits my shield gets hit right back!\n\nIf I get badly hurt, I go home to rest, and then I come back."),
+        new TutorialPage("I make <b><color=orange>Sun</color></b> as time passes, too, and every blow I take for a friend makes the next batch come sooner!"),
         new TutorialPage("My skill makes a <b>geyser</b> erupt under the insects' feet, throwing them all up in the air!"),
     };
 

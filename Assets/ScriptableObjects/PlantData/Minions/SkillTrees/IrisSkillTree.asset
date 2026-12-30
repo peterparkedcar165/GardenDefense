@@ -15,19 +15,22 @@ MonoBehaviour:
   steps:
   - nodes:
     - id: node1_attackdamage
-      nodeName: Torrent Bolt
-      description: Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>2</b></color> per level.
+      nodeName: Tempered Petals
+      description: Increase <color=#00CED1><b>Base Armor</b></color> and <color=#FF69B4><b>Base Magic Armor</b></color> by <color=green><b>2</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
-      - statType: 60
+      - statType: 39
+        valuePerRank: 2
+      - statType: 40
         valuePerRank: 2
       unlockId:
+      bonusIn: 1
     ranksToUnlockNext: 3
   - nodes:
     - id: node2_path1adder
       nodeName: Current Insight
-      description: <color=green><b>+1 Bonus Attack Tree Level</b></color>
+      description: <color=green><b>+1 Bonus Guard Tree Level</b></color>
       maxRank: 1
       costPerRank: 2
       effects:
@@ -49,7 +52,7 @@ MonoBehaviour:
   - nodes:
     - id: node4_path2adder
       nodeName: Bloom Insight
-      description: <color=green><b>+1 Bonus Passive Tree Level</b></color>
+      description: <color=green><b>+1 Bonus Sun Tree Level</b></color>
       maxRank: 1
       costPerRank: 2
       effects:
@@ -60,7 +63,7 @@ MonoBehaviour:
   - nodes:
     - id: node5a_boggedbarrier
       nodeName: Bogged Barrier
-      description: While <b><color=#4FC3F7>closed</color></b>, healing that would overheal instead fills a <color=grey><b>Shield</b></color>, up to <color=green><b>10%</b></color> Max Health. While shielded, increase <color=orange><b>Fire</b></color> and <color=#4FC3F7><b>Water</b></color> Resistance by <color=green><b>35%</b></color>.
+      description: Regeneration that would overheal instead fills a <color=grey><b>Shield</b></color>, up to <color=green><b>10%</b></color> Max Health. While shielded, increase <color=orange><b>Fire</b></color> and <color=#4FC3F7><b>Water</b></color> Resistance by <color=green><b>35%</b></color>.
       maxRank: 1
       costPerRank: 2
       effects: []
@@ -68,7 +71,7 @@ MonoBehaviour:
       bonusIn: 2
     - id: node5b_fruitfulbloom
       nodeName: Fruitful Bloom
-      description: While <b><color=#4FC3F7>open</color></b>, increase <color=yellow><b>Sun</b></color> Yield by <color=green><b>15%</b></color> and reduce <color=yellow><b>Sun</b></color> generation cooldown by <color=green><b>1</b></color> second.
+      description: Increase <color=yellow><b>Sun</b></color> Yield by <color=green><b>15%</b></color> and reduce <color=yellow><b>Sun</b></color> generation cooldown by <color=green><b>2</b></color> seconds.
       maxRank: 1
       costPerRank: 2
       effects: []

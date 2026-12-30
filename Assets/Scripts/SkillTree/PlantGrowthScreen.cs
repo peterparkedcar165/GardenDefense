@@ -697,6 +697,14 @@ public class PlantGrowthScreen : MonoBehaviour
         expFill.enabled = width > 0f;
 
         // the stats with the staged picks in; one a node raises (bought or staged) green and bold (Tommy, 2026-12-24)
+        // a plant with no attack has no Attack Damage and no Attack Speed (the Iris): the rows under them move up
+        for (int i = 0, at = 0; i < infoStats.Count; i++)
+        {
+            RectTransform row = (RectTransform)infoStats[i].Item1.transform.parent;
+            bool has = picked.HasAttack || (i != 1 && i != 2);
+            row.gameObject.SetActive(has);
+            if (has) row.anchoredPosition = new Vector2(row.anchoredPosition.x, -(InfoStatsTop + at++ * InfoRow));
+        }
         float[] plain = GrownStats(picked, false, true), shown = GrownStats(picked, true);
         for (int i = 0; i < infoStats.Count && i < shown.Length; i++)
         {

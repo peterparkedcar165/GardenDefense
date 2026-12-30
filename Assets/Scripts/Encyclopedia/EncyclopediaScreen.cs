@@ -1452,8 +1452,8 @@ public class EncyclopediaScreen : MonoBehaviour
             Switch(switches, label, mode == id, () => { descMode = id; RenderDetail(true); });
         Text(switches, "hold <color=#FFD700>Shift</color> for Detailed", 15f, Hex("#C9D6C2"), sh, 1.5f);
 
-        AbilityBox(w, "attack", "Attack", e, e.attack, mode, panel, sh, false);
-        AbilityBox(w, "passive", "Passive", e, e.passive, mode, panel, sh, false);
+        AbilityBox(w, "attack", e.attackTitle, e, e.attack, mode, panel, sh, false);
+        AbilityBox(w, "passive", e.passiveTitle, e, e.passive, mode, panel, sh, false);
         AbilityBox(w, "skill", "Skill", e, e.skill, mode, panel, sh, false);
     }
 
@@ -1481,7 +1481,7 @@ public class EncyclopediaScreen : MonoBehaviour
         Spacer(box, 0f, 12f);
         RectTransform bonus = Row(box, 10f, TextAnchor.UpperLeft);
         Icon(bonus, "Pip", PlantInfoPanelStyle.Instance.pipFilled, 30f, 30f);
-        Desc(bonus, "<link=\"mlb:" + lab + "\"><color=#FFD700>Max Level Bonus:</color></link> " + max, sh);
+        Desc(bonus, "<link=\"mlb:" + k + ":" + lab + "\"><color=#FFD700>Max Level Bonus:</color></link> " + max, sh);
     }
 
     private void SkillFrame(RectTransform head, EncyPlant e, Color panel, bool locked)
@@ -2010,8 +2010,10 @@ public class EncyclopediaScreen : MonoBehaviour
         }
         else if (id.StartsWith("mlb:"))
         {
-            string path = id.Substring(4);
-            string col = path == "Attack" ? "#5ED45E" : path == "Passive" ? "#FFD84A" : "#33E6FF";
+            // which path it is, for its colour, and what it is called
+            string[] mlb = id.Split(':');
+            string path = mlb[2];
+            string col = mlb[1] == "attack" ? "#5ED45E" : mlb[1] == "passive" ? "#FFD84A" : "#33E6FF";
             ShowKeyword("Max Level Bonus", Gold, "Bonus effect unlocked when the <b><color=" + col + ">" + path + "</color></b> tree is maxed out.", LinkRect(text, info));
         }
         else return;

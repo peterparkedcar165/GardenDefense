@@ -1366,7 +1366,7 @@ public abstract class Entity : MonoBehaviour
 
     // generic "in combat" flag: refreshed on both the source and target of every Damage() call
     // (see the two Damage overloads), lasting InCombatEffect.Duration. lets any system check
-    // "has this entity dealt or received damage recently" (e.g. Iris's regen doubling) without
+    // "has this entity dealt or received damage recently" (e.g. AutoCastAim) without
     // tracking its own timer
     public bool IsInCombat => HasEffect<InCombatEffect>();
 

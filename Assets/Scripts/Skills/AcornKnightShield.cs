@@ -371,7 +371,7 @@ public class AcornKnightShield : Minion
     // every quarter second, every ground insect within its radius is taunted onto it for half a second. it takes an insect
     // off the plant it is after (Tommy, 2026-12-24: an insect targeting a plant when the buckler comes down nearby turns
     // on the buckler): a plant's own taunt gives way to this stronger one, and the hold a plant that keeps its attackers
-    // puts on them (Retained, PlantData.retainsAggro: the knight himself, saguaro, iris) is dropped once this taunt is
+    // puts on them (Retained, PlantData.retainsAggro: the knight himself, saguaro) is dropped once this taunt is
     // on. an insect another buckler taunts, or a friendly is fighting (EngagedEffect), stays theirs. one that has no clear
     // line to this buckler is taunted all the same and comes once it has one (Insect.Taunter)
     private void UpdateTaunt()

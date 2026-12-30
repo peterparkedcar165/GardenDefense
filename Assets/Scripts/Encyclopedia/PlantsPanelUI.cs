@@ -91,9 +91,9 @@ public class PlantsPanelUI : MonoBehaviour
         if (detailElementalTypeDescription) detailElementalTypeDescription.text = prefab != null ? prefab.GetElementDescription() : "";
         // the in-game texts with a just placed plant's numbers, every path at level 0 (Tommy, 2026-11-24)
         PlantPreview.Texts texts = PlantPreview.For(data);
-        if (detailAttackTitle)             detailAttackTitle.text             = "Attack";
+        if (detailAttackTitle)             detailAttackTitle.text             = prefab != null ? prefab.Path1Title : "Attack";
         if (detailAttackDescription)       detailAttackDescription.text       = texts.attack;
-        if (detailPassiveTitle)            detailPassiveTitle.text            = "Passive";
+        if (detailPassiveTitle)            detailPassiveTitle.text            = prefab != null ? prefab.Path2Title : "Passive";
         if (detailPassiveDescription)      detailPassiveDescription.text      = texts.passive;
         if (detailSkillTitle)              detailSkillTitle.text              = "Skill";
         if (detailSkillDescription)        detailSkillDescription.text        = texts.skill;

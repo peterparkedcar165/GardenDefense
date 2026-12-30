@@ -234,8 +234,65 @@ public partial class Iris : Plant
     public override void OnPath3Upgrade(int level) { }
 
     public override string GetName() => TitleName("#4FC3F7");
+    // a proposal of the prompt, word for word
     public override string GetDescription() =>
-        $"The {GetName()} is self-sufficient, providing herself with regeneration as well as generating sun for the garden.";
+        "A devoted paladin who leaves her own bed to stand beside another plant, taking its blows on her shield and turning them into sunlight.";
+
+    // she has no attack, so her paths are not called Attack and Passive (the prompt). the texts are Claude's
+    public override string Path1Title => "Guard";
+    public override string Path2Title => "Sun";
+    public override string GetPath1Name() => "Guard";
+    public override string GetPath2Name() => "Sun";
+
+    public override string GetAttackDescription() =>
+        $"The <color=#4FC3F7><b>{DisplayName}</b></color> can be moved to a plant on the same ground level within her <color=green><b>Attack Range</b></color>. She stands between it and the enemy, taking <color=green><b>{GuardShare * 100f:F0}%</b></color> of the direct damage it would take. Each time she takes damage, she strikes the attacker back, dealing <color={PlantData.ElementalColor(elementalType)}><b>{HitBackShare * 100f:F0}%</b></color> of the attack's full damage as {PlantData.DamageTypeLabel(damageType)}.\n\n{RestText()}";
+
+    private string RestText() =>
+        $"Below <color=green><b>{(IrisStats?.restBelowHealth ?? 0.25f) * 100f:F0}%</b></color> <color=red><b>Health</b></color>, she returns to her own tile and rests until she is back to <color=green><b>{(IrisStats?.restUntilHealth ?? 0.75f) * 100f:F0}%</b></color>.";
+
+    public override string GetPassiveDescription() =>
+        $"The <color=#4FC3F7><b>{DisplayName}</b></color> generates <color=green><b>{SunMade}</b></color> <color=yellow>Sun</color> every <color=green><b>{SunInterval:F1}</b></color> seconds. {CutText()}\n\n{RegenText()}";
+
+    private string CutText()
+    {
+        float every = IrisStats?.sunCutEvery ?? 1f;
+        return $"Taking damage for another plant reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutPerShare ?? 1f)}</b></color>, at most once {(Mathf.Approximately(every, 1f) ? "per second" : $"every {Seconds(every)}")}.";
+    }
+
+    private static string Seconds(float s) => s.ToString("0.##") + (Mathf.Approximately(s, 1f) ? " second" : " seconds");
+
+    private string RegenText() =>
+        $"She regenerates <color=green><b>{(IrisStats?.baseRegenPercent ?? 0.01f) * 100f:0.##}%</b></color> <color=red><b>Max Health</b></color> per second, and <color=green><b>{(IrisStats?.baseRegenPercent ?? 0.01f) * (IrisStats?.restRegenFactor ?? 2f) * 100f:0.##}%</b></color> while she rests on her own tile.";
+
+    public override string GetPath1Description(bool details = false)
+    {
+        float sharepl = (IrisStats?.path1GuardSharePerLevel ?? 0.04f) * 100f;
+        float backpl  = (IrisStats?.path1HitBackPerLevel ?? 0.1f) * 100f;
+        string desc = details
+            ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> can be moved to a plant on the same ground level within her <color=green><b>Attack Range</b></color>. She stands between it and the enemy, taking <color=green><b>[({(IrisStats?.baseGuardShare ?? 0.4f) * 100f:F0}%) + ({sharepl:F0}%/Lvl.)]</b></color> of the direct damage it would take. Each time she takes damage, she strikes the attacker back, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({(IrisStats?.baseHitBack ?? 0.8f) * 100f:F0}%) + ({backpl:F0}%/Lvl.)]</b></color> of the attack's full damage as {PlantData.DamageTypeLabel(damageType)}.\n\n{RestText()}"
+            : GetAttackDescription();
+        return $"Guard:\n\n{desc}\n\n{UpgradesBreak}" +
+               $"Increase the share of damage taken for the plant by <color=green><b>{sharepl:F0}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath1Level:F0}%</b></color>]\n\n" +
+               $"Increase the damage struck back by <color=green><b>{backpl:F0}%</b></color> of the attack's per level. [<color=green><b>+{backpl * effectivePath1Level:F0}%</b></color>]\n\n" +
+               $"{Level5Section(path1Level, $"Once every <color=green><b>{IrisStats?.saveCooldown ?? 30f:F0}</b></color> seconds, takes all the damage of a hit that would kill the guarded plant.")}\n\n" +
+               $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
+               ShiftHint(details);
+    }
+
+    public override string GetPath2Description(bool details = false)
+    {
+        int sunpl = IrisStats?.path2SunPerLevel ?? 2;
+        float hppl = IrisStats?.path2MaxHealthPerLevel ?? 20f;
+        string desc = details
+            ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> generates <color=green><b>[({IrisStats?.baseSunGenerated ?? 8}) + ({sunpl}/Lvl.)]</b></color> <color=yellow>Sun</color> every <color=green><b>{SunInterval:F1}</b></color> seconds. {CutText()}\n\n{RegenText()}"
+            : GetPassiveDescription();
+        return $"Sun:\n\n{desc}\n\n{UpgradesBreak}" +
+               $"Increase <color=yellow><b>Sun Generated</b></color> by <color=green><b>{sunpl}</b></color> per level. [<color=green><b>+{sunpl * effectivePath2Level}</b></color>]\n\n" +
+               $"Increase <color=red><b>Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{PassiveMaxHealthBonus:F0}</b></color>]\n\n" +
+               $"{Level5Section(path2Level, $"Taking damage for a plant below <color=green><b>{(IrisStats?.sunCutLowHealth ?? 0.5f) * 100f:F0}%</b></color> <color=red><b>Health</b></color> reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutForLow ?? 2f)}</b></color> instead.")}\n\n" +
+               $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
+               ShiftHint(details);
+    }
 
     public override string GetSkillDesription()
     {

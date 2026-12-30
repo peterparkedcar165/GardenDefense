@@ -58,6 +58,4 @@ public partial class Iris
         try { attacker.Damage(power * HitBackShare, damageType, elementalType, this, false, HitBackTags); }
         finally { _hittingBack = false; }
     }
-
-    public override string GetPath1Name() => "Guard";
 }

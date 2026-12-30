@@ -132,6 +132,11 @@ public static class EncyclopediaFill
         if (!string.IsNullOrEmpty(data.displayName)) plant.name = data.displayName;
         plant.sun = data.sunCost.ToString(CultureInfo.InvariantCulture);
         plant.damage = data.ShownDamageType;
+        if (data.plantPrefab != null)
+        {
+            plant.attackTitle = data.plantPrefab.Path1Title;
+            plant.passiveTitle = data.plantPrefab.Path2Title;
+        }
         PlantBaseStats stats = data.plantPrefab != null ? data.plantPrefab.GetBaseStats() : default;
         plant.stats = new List<EncyStat>
         {

@@ -26,7 +26,7 @@ public static class SkillTreeBonus
                 if (node == null) continue;
                 int rank = SkillTreeManager.GetRank(plantName, node.id);
                 if (rank <= 0 || PathOf(node) != path) continue;
-                foreach (string line in LinesFor(node, rank))
+                foreach (string line in LinesFor(plant, node, rank))
                 {
                     if (text == null) text = new StringBuilder(Heading);
                     text.Append('\n').Append(line);
@@ -82,6 +82,7 @@ public static class SkillTreeBonus
             // Neurotoxin is the Poison Shroom's passive (Tommy, 2026-12-26)
             case StatType.NeurotoxinTickIntervalFlat:
             case StatType.Armor:
+            case StatType.MagicArmor:
             case StatType.ArmorTotalMultiplier:
             case StatType.MaxHealth:
                 return 2;
@@ -99,7 +100,7 @@ public static class SkillTreeBonus
         }
     }
 
-    private static IEnumerable<string> LinesFor(SkillTreeNode node, int rank)
+    private static IEnumerable<string> LinesFor(Plant plant, SkillTreeNode node, int rank)
     {
         // a node that changes how the plant works: its name and its own text (which names any stat it adds too)
         if (!string.IsNullOrEmpty(node.unlockId))
@@ -110,7 +111,7 @@ public static class SkillTreeBonus
         if (node.effects == null) yield break;
         foreach (SkillNodeEffect effect in node.effects)
         {
-            string line = StatLine(effect.statType, effect.valuePerRank * rank);
+            string line = StatLine(plant, effect.statType, effect.valuePerRank * rank);
             if (line == null) continue;
             // the nodes raise base stats (Tommy, 2026-12-24): those lines say so
             if (PlantStatApplier.IsGrowthBase(effect.statType)) line = BaseWord(line);
@@ -134,7 +135,7 @@ public static class SkillTreeBonus
 
     private static string Points(float v, string path) => Num(v) + $" Bonus {path} Tree Level" + (Mathf.Approximately(v, 1f) ? "" : "s");
 
-    private static string StatLine(StatType t, float v)
+    private static string StatLine(Plant plant, StatType t, float v)
     {
         switch (t)
         {
@@ -149,8 +150,8 @@ public static class SkillTreeBonus
             case StatType.GrassDamage: return Pct(v) + " Grass Damage";
             case StatType.ProjectileSpeedFlat: return Num(v) + " Projectile Speed";
             case StatType.HealAmountFlat: return Num(v) + " Healing";
-            case StatType.Path1LevelAdder: return Points(v, "Attack");
-            case StatType.Path2LevelAdder: return Points(v, "Passive");
+            case StatType.Path1LevelAdder: return Points(v, plant.Path1Title);
+            case StatType.Path2LevelAdder: return Points(v, plant.Path2Title);
             case StatType.Path3LevelAdder: return Points(v, "Skill");
             case StatType.PassiveCooldownFlat: return Num(-v, "s") + " Passive Cooldown";
             case StatType.PassiveDurationMultiplier: return Pct(v) + " Passive Duration";
@@ -159,6 +160,7 @@ public static class SkillTreeBonus
             case StatType.SnowMarkPercentFlat: return Pct(v) + " Snow Mark Max Health Damage";
             case StatType.NeurotoxinTickIntervalFlat: return Num(-v, "s") + " Neurotoxin Tick Interval";
             case StatType.Armor: return Num(v) + " Armor";
+            case StatType.MagicArmor: return Num(v) + " Magic Armor";
             case StatType.ArmorTotalMultiplier: return Pct(v) + " Total Armor";
             case StatType.MaxHealth: return Pct(v) + " Max Health";
             case StatType.SkillCooldownFlat: return Num(-v, "s") + " Skill Cooldown";
