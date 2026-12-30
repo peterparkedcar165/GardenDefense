@@ -9,13 +9,14 @@ public class LevelSelector : MonoBehaviour
     [SerializeField] private Button level16, level17, level18, level19, level20, level21, level22, level23, level24, level25;
     [SerializeField] private Button level26, level27, level28, level29, level30;
 
-    // ---- the look (Tommy, 2026-11-25): every level button is the game controls' plank, in the colour of
-    // its group of five levels; a locked level's plank is faded ----
+    // ---- the look (Tommy, 2026-11-25): every level button is a plank, in the colour of its group
+    // of five levels, a locked one grey; in his medium button's old look again (Tommy, 2026-12-29: "the main menu and
+    // the level selector menu can have the old buttons back"; PlankButton's menu) ----
     [Header("Plank colours, one per five levels (1 to 5, 6 to 10, ...)")]
     [SerializeField] private GameControlsStyle.ButtonColors[] groupColors =
     {
-        // 1 to 5 green: always the game controls' Start colours (GameControlsStyle.start, read in SkinButtons), not this entry
-        Plank("#6CC640", "#8FE858", "#51A230", "#F4FFE6", "#1E4A14"),
+        // 1 to 5 green: the main menu's Play colours
+        Plank("#62B83C", "#94DC5A", "#42902A", "#F4FFE6", "#1E4A14"),
         // 6 to 10 purple
         Plank("#8E62C4", "#B08AE0", "#6E48A0", "#F6EEFF", "#2E1A48"),
         // 11 to 15 sand
@@ -62,9 +63,9 @@ public class LevelSelector : MonoBehaviour
             if (b == null) continue;
             RectTransform rect = (RectTransform)b.transform;
             float width = Mathf.Round(rect.sizeDelta.x / 2f) * 2f;
-            GameControlsStyle.ButtonColors colors = i >= 5 && groupColors != null && groupColors.Length > 0
-                ? groupColors[Mathf.Min(i / 5, groupColors.Length - 1)] : GameControlsStyle.Instance.start;
-            PlankButton plank = PlankButton.Adopt(b, colors, font);
+            GameControlsStyle.ButtonColors colors = groupColors != null && groupColors.Length > 0
+                ? groupColors[Mathf.Min(i / 5, groupColors.Length - 1)] : GameControlsStyle.Instance.menuStart;
+            PlankButton plank = PlankButton.Adopt(b, colors, font, false, true);
             rect.sizeDelta = new Vector2(Mathf.Max(plank.Rect.sizeDelta.x, width), plank.Rect.sizeDelta.y);
             rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
             rect.localScale = Vector3.one * PlankScale;
@@ -201,7 +202,7 @@ public class LevelSelector : MonoBehaviour
         if (testButton != null || level1 == null || !Application.CanStreamedLevelBeLoaded(TestScene)) return;
         RectTransform parent = level1.transform.parent as RectTransform;
         if (parent == null) return;
-        PlankButton plank = PlankButton.Create(parent, "Test", GameControlsStyle.Instance.pause, InsectShowcaseStyle.Instance.font, OnTestSelected);
+        PlankButton plank = PlankButton.Create(parent, "Test", GameControlsStyle.Instance.menuPause, InsectShowcaseStyle.Instance.font, OnTestSelected, true);
         RectTransform rect = plank.Rect;
         rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(1f, 0f);
         rect.localScale = Vector3.one * PlankScale;

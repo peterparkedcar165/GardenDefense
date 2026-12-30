@@ -129,4 +129,32 @@ public class GameControlsStyle : ScriptableObject
     public ButtonColors autoOff = new ButtonColors(
         new Color32(0x4E, 0x6B, 0x45, 0xFF), new Color32(0x62, 0x86, 0x56, 0xFF), new Color32(0x3E, 0x56, 0x37, 0xFF),
         new Color32(0xB4, 0xC4, 0xAA, 0xFF), new Color32(0x1A, 0x26, 0x17, 0xFF));
+
+    [Header("The main menu's and the level select's old look (Tommy, 2026-12-29)")]
+    [Tooltip("his medium button (ui_button_medium_base, 83 by 20): the level select's planks, greyscale wood tinted with the button's " +
+        "colour, its 20 px ends kept and the plain middle stretched")]
+    public Sprite menuButton;
+    [Tooltip("its gold trim (ui_button_medium_trim), drawn over the wood untinted")]
+    public Sprite menuButtonTrim;
+    [Tooltip("his large leafy button (ui_button_leafy_large_base, 119 by 31): the main menu's planks, its 25 px leafy ends kept and " +
+        "the middle repeated")]
+    public Sprite menuLargeButton;
+    [Tooltip("its gold border and vines (ui_button_leafy_large_trim), drawn over the wood untinted")]
+    public Sprite menuLargeButtonTrim;
+    [Tooltip("the main menu's Play, in the colours from before the grass button")]
+    public ButtonColors menuStart = new ButtonColors(
+        new Color32(0x62, 0xB8, 0x3C, 0xFF), new Color32(0x94, 0xDC, 0x5A, 0xFF), new Color32(0x42, 0x90, 0x2A, 0xFF),
+        new Color32(0xF4, 0xFF, 0xE6, 0xFF), new Color32(0x1E, 0x4A, 0x14, 0xFF));
+    [Tooltip("the main menu's other buttons and the level select's Test, in the colours from before the grass button")]
+    public ButtonColors menuPause = new ButtonColors(
+        new Color32(0xF0, 0xB4, 0x2A, 0xFF), new Color32(0xFF, 0xD8, 0x4A, 0xFF), new Color32(0xC8, 0x8A, 0x18, 0xFF),
+        new Color32(0xFF, 0xFB, 0xE8, 0xFF), new Color32(0x5E, 0x3C, 0x06, 0xFF));
+    [Tooltip("the main menu's Exit, in the colours from before the grass button")]
+    public ButtonColors menuDanger = new ButtonColors(
+        new Color32(0xD0, 0x58, 0x3A, 0xFF), new Color32(0xEE, 0x7C, 0x5C, 0xFF), new Color32(0xA8, 0x40, 0x2A, 0xFF),
+        new Color32(0xFF, 0xF1, 0xE8, 0xFF), new Color32(0x4E, 0x17, 0x0C, 0xFF));
+    [Tooltip("a locked level, in the colours from before the grass button")]
+    public ButtonColors menuLocked = new ButtonColors(
+        new Color32(0x8D, 0x8D, 0x8D, 0xFF), new Color32(0x8D, 0x8D, 0x8D, 0xFF), new Color32(0x8D, 0x8D, 0x8D, 0xFF),
+        new Color32(0xC8, 0xC8, 0xC8, 0xFF), new Color32(0x3A, 0x3A, 0x3A, 0xFF));
 }

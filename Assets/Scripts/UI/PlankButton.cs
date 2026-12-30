@@ -28,6 +28,9 @@ public class PlankButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     [SerializeField] private GameControlsStyle.ButtonColors colors;
     [Tooltip("the large grass button (the main menu's) instead of the slim one")]
     [SerializeField] private bool large;
+    [Tooltip("the main menu's and the level select's old look (Tommy, 2026-12-29: \"the main menu and the level selector menu can " +
+        "have the old buttons back\"): GameControlsStyle's menu pictures and menu grey instead of the grass button")]
+    [SerializeField] private bool menu;
     private PixelTextEffect shadow;
     private bool hovered, pressed;
     private Button button;
@@ -51,7 +54,7 @@ public class PlankButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     // Image becomes the face, its text the label (moved into a Content child so it can drop when
     // pressed), and a Shine child is added. the Button keeps its own onClick wiring. running it again on
     // the same button just restyles it
-    public static PlankButton Adopt(Button target, GameControlsStyle.ButtonColors colors, TMP_FontAsset font, bool large = false)
+    public static PlankButton Adopt(Button target, GameControlsStyle.ButtonColors colors, TMP_FontAsset font, bool large = false, bool menu = false)
     {
         GameObject go = target.gameObject;
         PlankButton plank = go.GetComponent<PlankButton>();
@@ -59,11 +62,12 @@ public class PlankButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         plank.button = target;
         plank.colors = colors;
         plank.large = large;
+        plank.menu = menu;
 
         plank.face = go.GetComponent<Image>();
         if (plank.face == null) plank.face = go.AddComponent<Image>();
         plank.face.enabled = true;
-        plank.face.type = SpriteType;
+        plank.face.type = plank.SpriteType;
         plank.face.pixelsPerUnitMultiplier = 1f;
         plank.face.raycastTarget = true;
 
@@ -73,7 +77,7 @@ public class PlankButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
             plank.shine = found != null ? found.GetComponent<Image>() : null;
             if (plank.shine == null) plank.shine = plank.NewChild("Shine").gameObject.AddComponent<Image>();
         }
-        plank.shine.type = SpriteType;
+        plank.shine.type = plank.SpriteType;
         plank.shine.pixelsPerUnitMultiplier = 1f;
         plank.shine.raycastTarget = false;
         Stretch(plank.shine.rectTransform);
@@ -106,8 +110,8 @@ public class PlankButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     }
 
     // the frame repeats to any size, its corners kept, nothing stretched (Tommy, 2026-12-29: "these new buttons should be
-    // tileable")
-    private const Image.Type SpriteType = Image.Type.Tiled;
+    // tileable"). only the menus' old medium plank stretches, at its plain middle
+    private Image.Type SpriteType => menu && !large ? Image.Type.Sliced : Image.Type.Tiled;
 
     // the word: native size, the capitals labelTop art px under the plank's top
     private static void StyleLabel(TextMeshProUGUI text, TMP_FontAsset font, int labelTop)
@@ -142,12 +146,13 @@ public class PlankButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         }
     }
 
-    public static PlankButton Create(RectTransform parent, string text, GameControlsStyle.ButtonColors colors, TMP_FontAsset font, Action onClick)
+    public static PlankButton Create(RectTransform parent, string text, GameControlsStyle.ButtonColors colors, TMP_FontAsset font, Action onClick, bool menu = false)
     {
         GameObject go = new GameObject("PlankButton " + text, typeof(RectTransform));
         go.layer = parent.gameObject.layer;
         go.transform.SetParent(parent, false);
         PlankButton plank = go.AddComponent<PlankButton>();
+        plank.menu = menu;
         plank.Build(text, colors, font, onClick);
         return plank;
     }
@@ -230,7 +235,12 @@ public class PlankButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
     {
         if (face == null || shine == null || content == null || label == null) return;
         GameControlsStyle style = GameControlsStyle.Instance;
-        if (large && style.largeButton != null)
+        if (menu && style.menuButton != null && style.menuLargeButton != null)
+        {
+            face.sprite = large ? style.menuLargeButton : style.menuButton;
+            shine.sprite = large ? style.menuLargeButtonTrim : style.menuButtonTrim;
+        }
+        else if (large && style.largeButton != null)
         {
             // one look: hover and pressed are its colours (and the word's drop) only
             face.sprite = style.largeButton;
@@ -244,7 +254,7 @@ public class PlankButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         shine.enabled = shine.sprite != null;
         // one that can't be clicked is the grey locked plank (GameControlsStyle.locked), never lit or pressed
         shownUsable = Usable;
-        GameControlsStyle.ButtonColors look = shownUsable ? colors : style.locked;
+        GameControlsStyle.ButtonColors look = shownUsable ? colors : menu ? style.menuLocked : style.locked;
         face.color = pressed ? look.facePressed : hovered ? look.faceHover : look.face;
         shine.color = Color.white;
         content.anchoredPosition = new Vector2(0f, pressed ? -2f * Px : 0f);

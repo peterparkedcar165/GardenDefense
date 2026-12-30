@@ -59,8 +59,8 @@ public class MainMenu : MonoBehaviour
         {
             Button button = child.GetComponent<Button>();
             if (button == null || !(child is RectTransform rect)) continue;
-            GameControlsStyle.ButtonColors colors = child.name == "PlayButton" ? look.start : child.name == "QuitButton" ? look.danger : look.pause;
-            PlankButton plank = PlankButton.Adopt(button, colors, font, true);
+            GameControlsStyle.ButtonColors colors = child.name == "PlayButton" ? look.menuStart : child.name == "QuitButton" ? look.menuDanger : look.menuPause;
+            PlankButton plank = PlankButton.Adopt(button, colors, font, true, true);
             // the Encyclopedia is Discoveries to players (Tommy, 2026-11-29: Encyclopedia implies a book)
             if (child.name == "EncyclopediaButton") plank.SetLabel("Discoveries");
             if (child.name == "SkillTree")
