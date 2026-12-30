@@ -76,6 +76,13 @@ public partial class Iris
         // beside a plant the clicks over the tile are the plant's, and hers once it is selected, as with the Leaf Assassin
         if (_ownCollider != null) _ownCollider.enabled = place != Place.Guarding;
         if (place != Place.Guarding && MainRenderer != null) MainRenderer.sortingOrder = _restOrder;
+        // on her way she passes over free tiles, which take clicks too: a hair nearer to the camera, so one on her is hers
+        if (occupiedTile != null)
+        {
+            Vector3 at = transform.position;
+            at.z = occupiedTile.transform.position.z - (place == Place.Walking ? 0.01f : 0f);
+            transform.position = at;
+        }
         SortUnderTrees();
         SetGroundShadow();
     }
