@@ -1764,6 +1764,26 @@
    "more": 0
   },
   {
+   "id": "ThousandCuts",
+   "name": "Thousand Cuts",
+   "color": "#00FF00",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Strikes one insect after another from behind, anywhere within his Attack Range, in place of his normal attacks. Nothing can target or hurt him while he strikes.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "LeafAssassin",
+     "name": "Leaf Assassin",
+     "detail": "when he casts his skill: <color=#00FF00><b>6s</b></color> (<color=#00FF00><b>+1s</b></color> per Skill level)"
+    }
+   ],
+   "more": 0
+  },
+  {
    "id": "SharedCover",
    "name": "Shared Cover",
    "color": "#00FF00",
@@ -5077,6 +5097,12 @@
      "kind": "effects",
      "id": "Invisible",
      "name": "Invisible",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "ThousandCuts",
+     "name": "Thousand Cuts",
      "detail": ""
     },
     {

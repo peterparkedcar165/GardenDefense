@@ -43,7 +43,7 @@ public class LeafAssassin : Aura
     private float LethalDamage     => (LeafStats?.lethalDamage ?? 1.5f) + (LeafStats?.path2LethalDamagePerLevel ?? 0.2f) * effectivePath2Level;
     private float LethalCooldownPerLevel => LeafStats?.path2LethalCooldownPerLevel ?? 1f;
     private float LethalGroundSeconds => LeafStats?.lethalGroundSeconds ?? 3f;
-    private float CutSecondsPerLevel => LeafStats?.path3SkillDurationPerLevel ?? 3f;
+    private float CutSecondsPerLevel => LeafStats?.path3SkillDurationPerLevel ?? 1f;
     // max level: he strikes twice as fast (Tommy, 2026-12-29), so twice as many in the same time
     private float MaxedCutSpeed    => Mathf.Max(1f, LeafStats?.maxedCutSpeed ?? 2f);
     private float CutInterval      => (LeafStats?.cutInterval ?? 0.25f) / (IsPath3Maxed ? MaxedCutSpeed : 1f);
@@ -883,15 +883,16 @@ public class LeafAssassin : Aura
     // chosen insects within a radius"), always from behind, flyers too. he is seen for each strike and gone between
     // two (Tommy, 2026-12-29: "he appears and dashes and slashes on the targets randomly"; he was gone all through it). the same one
     // twice in a row only when it is alone. it lasts his Skill Duration, however many strikes that is (Tommy, 2026-12-29:
-    // "let's make it duration based", after a strike counter that evening). with no insect left he is back on his tile and keeps the
-    // time he has left: he goes on, with no cast, as soon as an insect is within his radius again, and loses it when he casts again
-    // (Tommy, 2026-12-29, of the strikes it was then: "they are saved for the current cast, but expire aka loses all of the unused
-    // strikes if he casts the skill again")
+    // "let's make it duration based", after a strike counter that evening), which is the time of the ThousandCutsEffect his cast
+    // gives him (Tommy, 2026-12-29: "casting skill should give him Thousand Cuts status effect, during which he executes the thousand
+    // cuts strikes. once that timer expires, he goes back to normal attacks"). it runs like any effect's, insects or not (Claude's
+    // reading): with none near he waits on his tile, and goes on as soon as one is in his circle, if it still runs
     // each strike is an attack too (Tommy, 2026-12-29: "each skill hit should also be considered an Attack, so the Attack tag, on top
     // of the SkillDamage tag"): it sets off his on hit effects, in full, and Lifesteal
     private static readonly DamageTag[] CutTags = { DamageTag.Attack, DamageTag.SkillDamage, DamageTag.Melee, DamageTag.SingleTarget };
     private readonly List<Insect> _inRadius = new List<Insect>();
-    private float _cutSeconds, _secondsSaved, _nextCut;
+    private float _cutSeconds, _nextCut;
+    private ThousandCutsEffect _cuts;
     // no strike begins with less than this left, so rounding adds none
     private const float CutSecondsSlack = 0.01f;
     private bool LastCut => _cutSeconds - _nextCut <= CutSecondsSlack;
@@ -911,33 +912,35 @@ public class LeafAssassin : Aura
     // with no insect near he keeps his skill (Claude's pick)
     public override void ActivateSkill()
     {
-        if (occupiedTile == null || SkillHeld) return;
-        if (!BeginCuts(skillDuration)) return;
+        if (occupiedTile == null || SkillHeld || NextCut() == null) return;
+        ApplyEffect(new ThousandCutsEffect(this, skillDuration, 1, this));
+        GoOnCutting();
         skillCooldownTimer = skillCooldown;
         if (data != null) SfxPlayer.Play(data.skillSound, transform.position);
     }
 
-    // false with no insect in his circle
-    private bool BeginCuts(float seconds)
+    // while his Thousand Cuts run and an insect is in his circle. false when he can't
+    private bool GoOnCutting()
     {
+        ThousandCutsEffect cuts = GetEffect<ThousandCutsEffect>();
+        if (cuts == null || cuts.duration <= CutSecondsSlack) return false;
         _lastCut = null;
         if (NextCut() == null) return false;
         EndSwing();
         EndDash();
         _target = null;
-        _cutSeconds = seconds;
-        _secondsSaved = 0f;
+        _cuts = cuts;
+        _cutSeconds = cuts.duration;
         _nextCut = 0f;
         _run.Stand(transform.position);
         SetPlace(Place.Cutting);
         return true;
     }
 
-    // with the time his last cast has left. his vanish isn't heard again for it (Claude's pick)
-    private bool GoOnCutting() => _secondsSaved > 0f && BeginCuts(_secondsSaved);
-
     private void KeepCutting(float dt)
     {
+        // never longer than the effect: it runs on while he is stunned, and may be taken from him
+        _cutSeconds = Mathf.Min(_cutSeconds, _cuts.duration + dt);
         // from one strike to the next, so a long frame loses none
         while (true)
         {
@@ -1002,7 +1005,8 @@ public class LeafAssassin : Aura
 
     private void BackHome()
     {
-        _secondsSaved = _cutSeconds > CutSecondsSlack ? _cutSeconds : 0f;
+        // its time is over: normal attacks again. with some left he is only out of insects
+        if (_cutSeconds <= CutSecondsSlack) RemoveEffect<ThousandCutsEffect>();
         _cutSeconds = 0f;
         EndDash();
         Puff((Vector2)transform.position + Vector2.up * BodyHeight, TeleportPuff);
@@ -1307,12 +1311,11 @@ public class LeafAssassin : Aura
     {
         string lasts = Green(details ? $"[({data?.baseSkillDuration ?? 6f:0.#}) + ({CutSecondsPerLevel:0.#}/Lvl.)]s" : $"{skillDuration:0.#}s");
         string damage = InColour(details ? $"[(({(LeafStats?.cutDamage ?? 1f) * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage x {BehindDamage * 100f:F0}%]" : $"{attackDamage * CutDamage * BehindDamage:F0}");
-        string saved = _secondsSaved > 0f ? $" [{Green($"{_secondsSaved:0.#}s")}]" : "";
         string wait = Green(details ? $"[({LeafStats?.relocateCooldown ?? 30f:0.#}) - ({MoveCooldownPerLevel:0.#}/Lvl.)]" : $"{RelocateCooldown:0.#}");
-        return $"Vanishes for {lasts} and strikes every {Green($"{CutInterval:0.###}s")}. Before each strike he teleports behind a random insect within {Green($"{attackRange:0.#}")} tiles of his tile, flying or not, " +
+        return $"Gains {Green("Thousand Cuts")} for {lasts}. During it he vanishes and strikes every {Green($"{CutInterval:0.###}s")}. Before each strike he teleports behind a random insect within {Green($"{attackRange:0.#}")} tiles of his tile, flying or not, " +
                $"and deals {damage} {PlantData.DamageTypeLabel(damageType)} as an attack from behind.\n\n" +
                "Nothing can target or hurt him until he is back on his tile.\n\n" +
-               $"Time he has left when no insect is within reach is kept for the next one that comes, and lost when he casts again.{saved}\n\n" +
+               $"With no insect within reach he waits on his tile for the next one. When {Green("Thousand Cuts")} ends, he goes back to his normal attacks.\n\n" +
                $"{Green("Move:")} can be sent to another tile every {wait} seconds.";
     }
 
