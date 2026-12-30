@@ -16,12 +16,12 @@ MonoBehaviour:
   - nodes:
     - id: node1_attackdamage
       nodeName: Sharper Blades
-      description: Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>2</b></color> per level.
+      description: Increase <color=green><b>Armor Shred</b></color> by <color=green><b>3%</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
-      - statType: 60
-        valuePerRank: 2
+      - statType: 43
+        valuePerRank: 0.03
       unlockId:
     ranksToUnlockNext: 3
   - nodes:

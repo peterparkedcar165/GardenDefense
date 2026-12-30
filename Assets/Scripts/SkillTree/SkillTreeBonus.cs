@@ -62,6 +62,7 @@ public static class SkillTreeBonus
             case StatType.AttackRangeFlat:
             case StatType.AttackSpeedFlat:
             case StatType.CriticalChance:
+            case StatType.ArmorShred:
             case StatType.FireDamage:
             case StatType.GrassDamage:
             case StatType.ProjectileSpeedFlat:
@@ -143,6 +144,7 @@ public static class SkillTreeBonus
             case StatType.AttackRangeFlat: return Num(v) + " Attack Range";
             case StatType.AttackSpeedFlat: return Num(v) + " Attack Speed";
             case StatType.CriticalChance: return Pct(v) + " Critical Chance";
+            case StatType.ArmorShred: return Pct(v) + " Armor Shred";
             case StatType.FireDamage: return Pct(v) + " Fire Damage";
             case StatType.GrassDamage: return Pct(v) + " Grass Damage";
             case StatType.ProjectileSpeedFlat: return Num(v) + " Projectile Speed";
