@@ -664,7 +664,7 @@ public class LeafAssassin : Aura
     // a puff of leaves where he was, and he is behind the insect. scale: how much longer its steps last
     private void Appear(Insect insect, LeafAssassinData.StabStep[] steps, float scale)
     {
-        LeaveImage(true);
+        DashOff(insect);
         Puff((Vector2)transform.position + Vector2.up * (_run.Hop + BodyHeight), TeleportPuff);
         _dash = steps ?? NoSteps;
         _dashAt = insect;
@@ -711,8 +711,8 @@ public class LeafAssassin : Aura
         }
         if (_dash != null && _stabbed && _dashTime >= SecondsOf(_dash, int.MaxValue) * _dashScale)
         {
-            // gone again in Thousand Cuts, his image stays a moment
-            if (_place == Place.Cutting) LeaveImage();
+            // gone again in Thousand Cuts. after the last strike his image stays a moment, after the others he dashes off (DashOff)
+            if (_place == Place.Cutting && _cutsLeft <= 0) LeaveImage();
             _dash = null;
         }
         return true;
@@ -803,8 +803,6 @@ public class LeafAssassin : Aura
         _cutsLeft = Cuts;
         _cutsGained = 0;
         _nextCut = 0f;
-        // where he stood, before he is gone
-        LeaveImage(true);
         _run.Stand(transform.position);
         SetPlace(Place.Cutting);
     }
@@ -965,12 +963,22 @@ public class LeafAssassin : Aura
             _faceRight, _place != Place.Cutting && Invisible ? InvisibleAlpha : 1f, _run.InAir ? _restOrder + 1 : _restOrder, true);
     }
 
+    // where he blinks from he is seen dashing off toward the insect, up to the stab, while he is already behind it (LeafTrail.Dash):
+    // for Lethal Strike and every strike of Thousand Cuts, whose time stays as it is
+    private void DashOff(Insect insect)
+    {
+        if (_body == null || LeafStats == null) return;
+        float across = insect.transform.position.x - transform.position.x;
+        LeafTrail.Dash(_body, NormalSpriteMaterial, LeafStats.dashStabFrames, StabFrame - 1, _body.transform.position + Vector3.up * (_run.Hop - _shownHop),
+            Mathf.Abs(across) > 0.05f ? across > 0f : _faceRight, _place != Place.Cutting && Invisible ? InvisibleAlpha : 1f, _run.InAir ? _restOrder + 1 : _restOrder);
+    }
+
     // his body as it was last drawn. none while he is gone between two strikes, and one a frame at most
-    private void LeaveImage(bool start = false)
+    private void LeaveImage()
     {
         if (_imageFrame == Time.frameCount || (_place == Place.Cutting && Faded)) return;
         _imageFrame = Time.frameCount;
-        LeafTrail.Leave(_body, NormalSpriteMaterial, start);
+        LeafTrail.Leave(_body, NormalSpriteMaterial);
     }
 
     private void Puff(Vector2 at, int leaves) => LeafPuff.Show(At(at), LeafStats != null ? LeafStats.leaf : null, _body, leaves);
