@@ -62,8 +62,8 @@ public class LeafAssassinData : PlantData
     [Tooltip("times his Attack Damage, before what an attack from behind deals on top")]
     public float cutDamage = 1f;
     public float path3CutDamagePerLevel = 0.1f;
-    [Tooltip("max level: how many times as fast he strikes")]
-    public float maxedCutSpeed = 2f;
+    [Tooltip("max level: how many more strikes a kill during Thousand Cuts gives him")]
+    public int maxedStrikesPerKill = 3;
     [Tooltip("how much of him the player sees between two strikes while he is selected, 0 otherwise; for each strike he is all there")]
     [Range(0f, 1f)] public float cuttingAlpha = 0.2f;
 

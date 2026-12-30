@@ -44,9 +44,9 @@ public class LeafAssassin : Aura
     private float LethalCooldownPerLevel => LeafStats?.path2LethalCooldownPerLevel ?? 1f;
     private float LethalGroundSeconds => LeafStats?.lethalGroundSeconds ?? 3f;
     private float CutSecondsPerLevel => LeafStats?.path3SkillDurationPerLevel ?? 1f;
-    // max level: he strikes twice as fast (Tommy, 2026-12-29), so twice as many in the same time
-    private float MaxedCutSpeed    => Mathf.Max(1f, LeafStats?.maxedCutSpeed ?? 2f);
-    private float CutInterval      => (LeafStats?.cutInterval ?? 0.25f) / (IsPath3Maxed ? MaxedCutSpeed : 1f);
+    // max level (Tommy, 2026-12-29: "Scoring a kill allows the Leaf Assassin to strike 3 times more", instead of twice as fast)
+    private int   StrikesPerKill   => LeafStats?.maxedStrikesPerKill ?? 3;
+    private float CutInterval      => LeafStats?.cutInterval ?? 0.25f;
     private float CutDamage        => (LeafStats?.cutDamage ?? 1f) + CutDamagePerLevel * effectivePath3Level;
     private float CutDamagePerLevel => LeafStats?.path3CutDamagePerLevel ?? 0.1f;
     private float ExecutionerHealth => LeafStats?.executionerHealth ?? 0.1f;
@@ -621,6 +621,7 @@ public class LeafAssassin : Aura
         if (!ReferenceEquals(death.source, this) || death.target is not Insect insect) return;
         _noticedBy.Remove(insect);
         if (IsPath1Maxed && IsAlive && !Invisible) ApplyEffect(new InvisibleEffect(this, InvisibleSeconds, 1, this));
+        if (IsPath3Maxed && IsAlive) LengthenCuts();
     }
 
     // ---------- his passive ----------
@@ -935,6 +936,22 @@ public class LeafAssassin : Aura
         _run.Stand(transform.position);
         SetPlace(Place.Cutting);
         return true;
+    }
+
+    // max level: a kill while Thousand Cuts runs, by a strike or anything else of his, makes it as much longer as 3 more strikes take
+    // (Claude's reading), so its timer shows them
+    private void LengthenCuts()
+    {
+        float more = StrikesPerKill * CutInterval;
+        ThousandCutsEffect cuts = GetEffect<ThousandCutsEffect>();
+        if (cuts != null) cuts.duration += more;
+        else if (_place == Place.Cutting)
+        {
+            // its last strike killed when its time was already over
+            _cuts = new ThousandCutsEffect(this, _cuts.duration + more, 1, this) { durationIsFinal = true };
+            ApplyEffect(_cuts);
+        }
+        if (_place == Place.Cutting) _cutSeconds += more;
     }
 
     private void KeepCutting(float dt)
@@ -1326,7 +1343,7 @@ public class LeafAssassin : Aura
                $"Increase {Green("Skill Duration")} by {Green($"{CutSecondsPerLevel:0.##}s")} per level. [{Green($"+{CutSecondsPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"Reduce {Green("Move")} cooldown by {Green($"{MoveCooldownPerLevel:0.##}s")} per level. [{Green($"-{MoveCooldownPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, $"Strikes {Green($"{MaxedCutSpeed:0.##}x")} as fast.")}\n\n" +
+               $"{Level5Section(path3Level, $"Scoring a kill allows the {DisplayName} to strike {Green($"{StrikesPerKill}")} times more.")}\n\n" +
                LevelLine(path3Level, effectivePath3Level) + ShiftHint(details);
     }
 }

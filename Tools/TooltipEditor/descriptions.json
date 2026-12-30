@@ -1112,7 +1112,7 @@
       "Increase <color=green><b>Skill Duration</b></color> by <color=green><b>{CutSecondsPerLevel:0.##}s</b></color> per level. [<color=green><b>+{CutSecondsPerLevel * effectivePath3Level:0.##}s</b></color>]",
       "Reduce <color=green><b>Move</b></color> cooldown by <color=green><b>{MoveCooldownPerLevel:0.##}s</b></color> per level. [<color=green><b>-{MoveCooldownPerLevel * effectivePath3Level:0.##}s</b></color>]"
      ],
-     "maxBonus": "Strikes <color=green><b>{MaxedCutSpeed:0.##}x</b></color> as fast.",
+     "maxBonus": "Scoring a kill allows the {DisplayName} to strike <color=green><b>{StrikesPerKill}</b></color> times more.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetSkillDesription"
