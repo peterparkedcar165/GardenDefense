@@ -336,7 +336,7 @@ MonoBehaviour:
   lightInnerRadius: 1.2
   lightFalloffStrength: 0.2
   allowedTiles: 000000000100000004000000
-  targeting: 3
+  targeting: 1
   prioritizeFlying: 0
   sunCost: 150
   totalSunSpent: 0
