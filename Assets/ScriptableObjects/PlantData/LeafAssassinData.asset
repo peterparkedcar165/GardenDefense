@@ -35,7 +35,7 @@ MonoBehaviour:
   skillTree: {fileID: 11400000, guid: 1dcfd0f9c7e046b580ee7e432e13517c, type: 2}
   fertilizerPossibleStats: 
   baseMaxHealth: 200
-  baseAttackDamage: 36
+  baseAttackDamage: 42
   baseMagicPower: 0
   baseAttackSpeed: 0.9
   baseAttackRange: 3
@@ -56,6 +56,7 @@ MonoBehaviour:
   baseDotResistance: 0
   baseHeatResistance: 0
   baseColdResistance: 0
+  heatImmune: 0
   baseRespiration: 0
   basePhysicalDamage: 0
   baseMagicDamage: 0
@@ -102,6 +103,7 @@ MonoBehaviour:
   baseSkillHealth: 0
   basePassiveDamage: 0
   baseSkillDamage: 0
+  autoCastMinScore: 1
   attackSound:
     clips:
     - clip: {fileID: 8300000, guid: e3d886b2aba44fa0a93914dcd2836fbf, type: 3}
@@ -123,7 +125,7 @@ MonoBehaviour:
       minPitch: 0.97
       maxPitch: 1.03
       alwaysPlay: 0
-  relocateCooldown: 30
+  relocateCooldown: 20
   relocateSpeed: 6
   baseMovementSpeed: 3
   strikeReach: 1.25
@@ -136,7 +138,7 @@ MonoBehaviour:
       maxPitch: 1.05
       alwaysPlay: 0
   swingLead: 0.06
-  path1AttackDamagePerLevel: 4
+  path1AttackDamagePerLevel: 6
   path1AttackSpeedPerLevel: 0.05
   path1AttackRangePerLevel: 0.2
   unseenDamage: 1.2
