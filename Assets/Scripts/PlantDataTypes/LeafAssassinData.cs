@@ -14,14 +14,15 @@ public class LeafAssassinData : PlantData
     [Header("On the path")]
     [Tooltip("his Movement Speed: tiles a second to an insect and home again")]
     public float baseMovementSpeed = 1.4f;
-    [Tooltip("he fights ground insects within this many tiles of his tile; his range circle shows it")]
-    public float coverRange = 3f;
+    [Tooltip("how far his blades reach from where he stands. the circle he hunts in round his tile is his Base Attack Range")]
+    public float strikeReach = 1.25f;
     [Tooltip("how much of him is drawn while he is Invisible")]
     [Range(0f, 1f)] public float invisibleAlpha = 0.5f;
 
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 4f;
     public float path1AttackSpeedPerLevel = 0.05f;
+    public float path1AttackRangePerLevel = 0.2f;
     [Tooltip("the damage an insect that doesn't see him takes, in all: 1.2 is 120%")]
     public float unseenDamage = 1.2f;
     public float path1UnseenDamagePerLevel = 0.2f;

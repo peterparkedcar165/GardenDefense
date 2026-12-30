@@ -24,8 +24,9 @@ public class LeafAssassin : Aura
     private float RelocateCooldown => LeafStats?.relocateCooldown ?? 30f;
     // as much faster or slower than its number as his Movement Speed is than its base (Claude's pick)
     private float RelocateSpeed    => (LeafStats?.relocateSpeed ?? 1.8f) * (baseMovementSpeed > 0f ? movementSpeed / baseMovementSpeed : 1f);
-    // the insects within this many tiles of his tile are his to fight, and his range circle shows them
-    public float CoverRange        => LeafStats?.coverRange ?? 3f;
+    // his Attack Range is the circle he hunts in round his tile (Tommy, 2026-12-29: "attack range means the circle he hunts in").
+    // how far his blades reach from where he stands is its own number
+    private float StrikeReach      => LeafStats?.strikeReach ?? 1.25f;
     // an insect that doesn't see him takes this much of his damage in all (Tommy: 120%, +20% a level)
     private float UnseenDamage     => (LeafStats?.unseenDamage ?? 1.2f) + (LeafStats?.path1UnseenDamagePerLevel ?? 0.2f) * effectivePath1Level;
     private float InvisibleSeconds => LeafStats?.invisibleSeconds ?? 6f;
@@ -293,8 +294,8 @@ public class LeafAssassin : Aura
     protected override bool IsWithinAttackRange(Insect insect, float distance)
     {
         if (occupiedTile == null || TwinExcluded(insect)) return false;
-        if (_inReachOnly && Vector2.Distance(transform.position, insect.GetApproachPoint(transform.position)) > attackRange) return false;
-        return insect.SeenDistance(Vector2.Distance(occupiedTile.transform.position, insect.transform.position)) <= CoverRange;
+        if (_inReachOnly && Vector2.Distance(transform.position, insect.GetApproachPoint(transform.position)) > StrikeReach) return false;
+        return insect.SeenDistance(Vector2.Distance(occupiedTile.transform.position, insect.transform.position)) <= attackRange;
     }
 
     // an insect of the wave that a strike of his can land on
@@ -377,7 +378,7 @@ public class LeafAssassin : Aura
             if (Run(HomePoint(occupiedTile), movementSpeed, dt)) SetPlace(Place.Home);
             return;
         }
-        if (!_closing && Vector2.Distance(transform.position, _target.GetApproachPoint(transform.position)) > attackRange * KeepUp) CloseIn();
+        if (!_closing && Vector2.Distance(transform.position, _target.GetApproachPoint(transform.position)) > StrikeReach * KeepUp) CloseIn();
         if (_closing || _run.InAir)
         {
             // it turned before he was there: round to its back
@@ -401,7 +402,7 @@ public class LeafAssassin : Aura
     private void HoldTarget()
     {
         Insect fought = _place == Place.Out && !_run.InAir && Strikable(_target) && !_target.isFlying && SeenBy(_target)
-            && Vector2.Distance(transform.position, _target.GetApproachPoint(transform.position)) <= attackRange
+            && Vector2.Distance(transform.position, _target.GetApproachPoint(transform.position)) <= StrikeReach
             && _target.GetHeldBy(this) ? _target : null;
         if (_held != null && _held != fought) _held.RemoveEffect<EngagedEffect>(this);
         _held = fought;
@@ -499,7 +500,7 @@ public class LeafAssassin : Aura
     private void Strike(Insect insect, float share, float speed, bool up)
     {
         if (!Strikable(insect) || insect.isFlying
-            || Vector2.Distance(transform.position, insect.GetApproachPoint(transform.position)) > attackRange * 1.5f) return;
+            || Vector2.Distance(transform.position, insect.GetApproachPoint(transform.position)) > StrikeReach * 1.5f) return;
         ShowStrike(insect, StrikePose / speed, up);
         float full = onHitEffectiveness;
         onHitEffectiveness = full * StrikeShare;
@@ -702,6 +703,7 @@ public class LeafAssassin : Aura
         if (data == null) return;
         baseAttackDamage = data.baseAttackDamage + (LeafStats?.path1AttackDamagePerLevel ?? 4f) * level;
         baseAttackSpeed  = data.baseAttackSpeed  + (LeafStats?.path1AttackSpeedPerLevel  ?? 0.05f) * level;
+        baseAttackRange  = data.baseAttackRange  + (LeafStats?.path1AttackRangePerLevel  ?? 0.2f) * level;
     }
 
     public override void OnPath2Upgrade(int level) { }
@@ -1024,9 +1026,7 @@ public class LeafAssassin : Aura
     protected override bool WidgetHidden =>
         Untouchable || (_place == Place.Home && !IsSelected && occupiedTile != null && occupiedTile.isOccupied);
 
-    // his circle shows the tiles he covers, round his tile wherever he is
-    protected override float ShownRange => CoverRange;
-    public override float PreviewAttackRange(bool onHighground) => CoverRange;
+    // his circle stays round his tile wherever he is
     public override bool ShowDarkCircle => false;
 
     private void KeepCircleOnTile()
@@ -1066,10 +1066,11 @@ public class LeafAssassin : Aura
     public override string GetPath1Description(bool details = false)
     {
         float damage = LeafStats?.path1AttackDamagePerLevel ?? 4f, speed = LeafStats?.path1AttackSpeedPerLevel ?? 0.05f;
-        float unseen = LeafStats?.path1UnseenDamagePerLevel ?? 0.2f;
+        float unseen = LeafStats?.path1UnseenDamagePerLevel ?? 0.2f, range = LeafStats?.path1AttackRangePerLevel ?? 0.2f;
         return $"Attack:\n\n{AttackText(details)}\n\n{UpgradesBreak}" +
                $"Increase {Green("Base Attack Damage")} by {Green($"{damage:0.#}")} per level. [{Green($"+{damage * effectivePath1Level:0.#}")}]\n\n" +
                $"Increase {Green("Base Attack Speed")} by {Green($"{speed:F2}")} per level. [{Green($"+{speed * effectivePath1Level:F2}")}]\n\n" +
+               $"Increase {Green("Base Attack Range")} by {Green($"{range:0.##}")} per level. [{Green($"+{range * effectivePath1Level:0.##}")}]\n\n" +
                $"Increase damage against insects that do not see him by {Green($"{unseen * 100f:F0}%")} per level. [{Green($"+{unseen * effectivePath1Level * 100f:F0}%")}]\n\n" +
                $"{Level5Section(path1Level, $"Killing an insect turns him {Green("Invisible")} for {Green($"{InvisibleSeconds:0.#}")} seconds. No insect sees or targets him while it lasts.")}\n\n" +
                LevelLine(path1Level, effectivePath1Level) + ShiftHint(details);
@@ -1086,7 +1087,7 @@ public class LeafAssassin : Aura
             ? $"[(({(look?.lethalDamage ?? 3f) * 100f:F0}%) + ({(look?.path2LethalDamagePerLevel ?? 0.4f) * 100f:F0}%/Lvl.)) Attack Damage x {UnseenDamage * 100f:F0}%]"
             : $"{attackDamage * LethalDamage * UnseenDamage:F0}");
         return $"Can share a tile with another plant, and can be moved to another tile every {Green($"{RelocateCooldown:0.#}")} seconds.\n\n" +
-               $"Leaves his tile to fight insects on the ground within {Green($"{CoverRange:0.#}")} tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him. The one he is fighting stops to fight back once it sees him.\n\n" +
+               $"Leaves his tile to fight insects on the ground within {Green($"{attackRange:0.#}")} tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him. The one he is fighting stops to fight back once it sees him.\n\n" +
                $"Gains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.1f, look?.path2EvasionPerLevel ?? 0.04f)} {Green("Evasion")} and " +
                $"{Share(PassiveStealth, look?.passiveStealth ?? 0.2f, look?.path2StealthPerLevel ?? 0.06f)} {Green("Stealth")}, the chance to stay unseen after he attacks.\n\n" +
                $"{Green("Lethal Strike:")} every {Green($"{passiveCooldown:0.#}")} seconds, teleports behind the strongest flying insect within {Green($"{LethalRange:0.#}")} tiles, " +

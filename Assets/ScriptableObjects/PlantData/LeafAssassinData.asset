@@ -38,7 +38,7 @@ MonoBehaviour:
   baseAttackDamage: 36
   baseMagicPower: 0
   baseAttackSpeed: 0.9
-  baseAttackRange: 1.25
+  baseAttackRange: 3
   baseAttackChargeTime: 0
   baseArmor: 0
   baseMagicArmor: 0
@@ -116,10 +116,11 @@ MonoBehaviour:
   relocateCooldown: 30
   relocateSpeed: 1.8
   baseMovementSpeed: 1.4
-  coverRange: 3
+  strikeReach: 1.25
   invisibleAlpha: 0.5
   path1AttackDamagePerLevel: 4
   path1AttackSpeedPerLevel: 0.05
+  path1AttackRangePerLevel: 0.2
   unseenDamage: 1.2
   path1UnseenDamagePerLevel: 0.2
   invisibleSeconds: 6
