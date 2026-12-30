@@ -114,8 +114,8 @@ MonoBehaviour:
   skillSound:
     clips: []
   relocateCooldown: 30
-  relocateSpeed: 6
-  baseMovementSpeed: 2
+  relocateSpeed: 2
+  baseMovementSpeed: 1
   coverRange: 3
   invisibleAlpha: 0.5
   path1AttackDamagePerLevel: 4
