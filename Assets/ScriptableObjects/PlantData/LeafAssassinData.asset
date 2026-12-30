@@ -149,8 +149,9 @@ MonoBehaviour:
   passiveStealth: 0.2
   path2StealthPerLevel: 0.06
   lethalRange: 4
-  lethalDamage: 1.8
-  path2LethalDamagePerLevel: 0.3
+  lethalDamage: 1.5
+  path2LethalDamagePerLevel: 0.2
+  path2LethalCooldownPerLevel: 1
   lethalGroundSeconds: 3
   cuts: 12
   path3CutsPerLevel: 6

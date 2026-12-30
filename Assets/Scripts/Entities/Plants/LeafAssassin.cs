@@ -35,7 +35,8 @@ public class LeafAssassin : Aura
     private float PassiveEvasion   => (LeafStats?.passiveEvasion ?? 0.1f) + (LeafStats?.path2EvasionPerLevel ?? 0.04f) * effectivePath2Level;
     private float PassiveStealth   => (LeafStats?.passiveStealth ?? 0.2f) + (LeafStats?.path2StealthPerLevel ?? 0.06f) * effectivePath2Level;
     private float LethalRange      => LeafStats?.lethalRange ?? 4f;
-    private float LethalDamage     => (LeafStats?.lethalDamage ?? 1.8f) + (LeafStats?.path2LethalDamagePerLevel ?? 0.3f) * effectivePath2Level;
+    private float LethalDamage     => (LeafStats?.lethalDamage ?? 1.5f) + (LeafStats?.path2LethalDamagePerLevel ?? 0.2f) * effectivePath2Level;
+    private float LethalCooldownPerLevel => LeafStats?.path2LethalCooldownPerLevel ?? 1f;
     private float LethalGroundSeconds => LeafStats?.lethalGroundSeconds ?? 3f;
     private int Cuts               => (LeafStats?.cuts ?? 12) + CutsPerLevel * effectivePath3Level;
     private int CutsPerLevel       => LeafStats?.path3CutsPerLevel ?? 6;
@@ -845,7 +846,10 @@ public class LeafAssassin : Aura
         baseAttackRange  = data.baseAttackRange  + (LeafStats?.path1AttackRangePerLevel  ?? 0.2f) * level;
     }
 
-    public override void OnPath2Upgrade(int level) { }
+    public override void OnPath2Upgrade(int level)
+    {
+        if (data != null) basePassiveCooldown = Mathf.Max(1f, data.basePassiveCooldown - LethalCooldownPerLevel * level);
+    }
 
     // ---------- his skill, Thousand Cuts ----------
     // he teleports behind one insect after another round where he stood and strikes it (Tommy: "keeps teleporting behind randomly
@@ -1243,24 +1247,25 @@ public class LeafAssassin : Aura
         string Share(float now, float start, float each) =>
             Green(details ? $"[({start * 100f:F0}%) + ({each * 100f:F0}%/Lvl.)]" : $"{now * 100f:F0}%");
         string damage = InColour(details
-            ? $"[(({(look?.lethalDamage ?? 1.8f) * 100f:F0}%) + ({(look?.path2LethalDamagePerLevel ?? 0.3f) * 100f:F0}%/Lvl.)) Attack Damage x {UnseenDamage * 100f:F0}%]"
+            ? $"[(({(look?.lethalDamage ?? 1.5f) * 100f:F0}%) + ({(look?.path2LethalDamagePerLevel ?? 0.2f) * 100f:F0}%/Lvl.)) Attack Damage x {UnseenDamage * 100f:F0}%]"
             : $"{attackDamage * LethalDamage * UnseenDamage:F0}");
         return $"Can share a tile with another plant.\n\n" +
                $"Leaves his tile to fight insects on the ground within {Green($"{attackRange:0.#}")} tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him. The one he is fighting stops to fight back once it sees him.\n\n" +
                $"Gains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.1f, look?.path2EvasionPerLevel ?? 0.04f)} {Green("Evasion")} and " +
                $"{Share(PassiveStealth, look?.passiveStealth ?? 0.2f, look?.path2StealthPerLevel ?? 0.06f)} {Green("Stealth")}, the chance to stay unseen after he attacks.\n\n" +
-               $"{Green("Lethal Strike:")} every {Green($"{passiveCooldown:0.#}")} seconds, teleports behind the strongest flying insect within {Green($"{LethalRange:0.#}")} tiles, " +
+               $"{Green("Lethal Strike:")} every {Green(details ? $"[({data?.basePassiveCooldown ?? 10f:0.#}) - ({LethalCooldownPerLevel:0.#}/Lvl.)]" : $"{passiveCooldown:0.#}")} seconds, teleports behind the strongest flying insect within {Green($"{LethalRange:0.#}")} tiles, " +
                $"dealing {damage} {PlantData.DamageTypeLabel(damageType)} as an insect that does not see him takes it, and grounds it for {Green($"{LethalGroundSeconds:0.#}")} seconds. Carriers drop the insect they are carrying.";
     }
 
     public override string GetPath2Description(bool details = false)
     {
         float evade = LeafStats?.path2EvasionPerLevel ?? 0.04f, hide = LeafStats?.path2StealthPerLevel ?? 0.06f;
-        float lethal = LeafStats?.path2LethalDamagePerLevel ?? 0.3f;
+        float lethal = LeafStats?.path2LethalDamagePerLevel ?? 0.2f;
         return $"Passive:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
                $"Increase {Green("Evasion")} by {Green($"{evade * 100f:F0}%")} per level. [{Green($"+{evade * effectivePath2Level * 100f:F0}%")}]\n\n" +
                $"Increase {Green("Stealth")} by {Green($"{hide * 100f:F0}%")} per level. [{Green($"+{hide * effectivePath2Level * 100f:F0}%")}]\n\n" +
                $"Increase {Green("Lethal Strike")} damage by {Green($"{lethal * 100f:F0}%")} of Attack Damage per level. [{Green($"+{lethal * effectivePath2Level * 100f:F0}%")}]\n\n" +
+               $"Reduce {Green("Lethal Strike")} cooldown by {Green($"{LethalCooldownPerLevel:0.##}s")} per level. [{Green($"-{LethalCooldownPerLevel * effectivePath2Level:0.##}s")}]\n\n" +
                $"{Level5Section(path2Level, $"A {Green("Lethal Strike")} that kills is ready again at once.")}\n\n" +
                LevelLine(path2Level, effectivePath2Level) + ShiftHint(details);
     }
