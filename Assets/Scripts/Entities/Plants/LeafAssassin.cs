@@ -23,6 +23,10 @@ public class LeafAssassin : Aura
     private float LethalRange      => LeafStats?.lethalRange ?? 4f;
     private float LethalDamage     => (LeafStats?.lethalDamage ?? 3f) + (LeafStats?.path2LethalDamagePerLevel ?? 0.4f) * effectivePath2Level;
     private float LethalGroundSeconds => LeafStats?.lethalGroundSeconds ?? 3f;
+    private int Cuts               => (LeafStats?.cuts ?? 8) + (LeafStats?.path3CutsPerLevel ?? 1) * effectivePath3Level;
+    private float CutInterval      => LeafStats?.cutInterval ?? 0.25f;
+    private float CutDamage        => LeafStats?.cutDamage ?? 1.5f;
+    private int CutsKillBonus      => LeafStats?.cutsKillBonus ?? 5;
 
     // ---------- where he is ----------
     private enum Place { Home, Moving, Out, Cutting }
@@ -172,6 +176,7 @@ public class LeafAssassin : Aura
             case Place.Home:    StayHome(dt, held); break;
             case Place.Moving:  if (!held || _run.InAir) RunToNewTile(dt); break;
             case Place.Out:     FightOnThePath(dt, held); break;
+            case Place.Cutting: if (!held) KeepCutting(dt); break;
         }
         DrawHop(_run.Hop);
         FollowGround();
@@ -532,6 +537,111 @@ public class LeafAssassin : Aura
 
     public override void OnPath2Upgrade(int level) { }
 
+    // ---------- his skill, Thousand Cuts ----------
+    // gone from sight, he teleports behind one insect after another round where he stood and strikes it (Tommy: "keeps teleporting
+    // behind randomly chosen insects within a radius"), always as one that doesn't see him, flyers too. the same one twice in a row
+    // only when it is alone. with no insect left he is done early, and back on his tile
+    private static readonly DamageTag[] CutTags = { DamageTag.SkillDamage, DamageTag.Melee, DamageTag.SingleTarget };
+    private readonly List<Insect> _inRadius = new List<Insect>();
+    private Vector2 _cutRound;
+    private int _cutsLeft, _cutsGained;
+    private float _nextCut;
+    private Insect _lastCut;
+
+    // not on his way to a new tile, and not again before he is back
+    public override bool SkillHeld => _place == Place.Moving || _place == Place.Cutting;
+
+    public override void OnPath3Upgrade(int level) { }
+
+    // with no insect near he keeps his skill (Claude's pick)
+    public override void ActivateSkill()
+    {
+        if (occupiedTile == null || SkillHeld) return;
+        _cutRound = transform.position;
+        _lastCut = null;
+        if (NextCut() == null) return;
+        skillCooldownTimer = skillCooldown;
+        EndSwing();
+        _target = null;
+        _cutsLeft = Cuts;
+        _cutsGained = 0;
+        _nextCut = 0f;
+        _run.Stand(transform.position);
+        SetPlace(Place.Cutting);
+    }
+
+    private void KeepCutting(float dt)
+    {
+        _nextCut -= dt;
+        while (_nextCut <= 0f)
+        {
+            Insect insect = _cutsLeft > 0 ? NextCut() : null;
+            if (insect == null) { BackHome(); return; }
+            _cutsLeft--;
+            _nextCut += Mathf.Max(0.05f, CutInterval);
+            Cut(insect);
+        }
+    }
+
+    private Insect NextCut()
+    {
+        _inRadius.Clear();
+        if (cannotTargetInsects) return null;
+        foreach (Insect insect in Insect.allInsects)
+            if (Strikable(insect) && Vector2.Distance(_cutRound, insect.transform.position) <= skillRadius) _inRadius.Add(insect);
+        if (_inRadius.Count == 0) return null;
+        if (_inRadius.Count > 1) _inRadius.Remove(_lastCut);
+        return _inRadius[Random.Range(0, _inRadius.Count)];
+    }
+
+    private void Cut(Insect insect)
+    {
+        _lastCut = insect;
+        float height = insect.isFlying ? Mathf.Max(0f, insect.GetAimPoint().y - insect.transform.position.y - 0.2f) : 0f;
+        Vector2 behind = TeleportBehind(insect, height);
+        if (height > 0f) _run.Fall(behind, height); else _run.Stand(behind);
+        ShowStrike(insect, StrikePose, _cutsLeft % 2 == 0, 1.2f);
+        insect.Damage(attackDamage * CutDamage * UnseenDamage, damageType, elementalType, this, false, CutTags);
+        if (insect != null && insect.IsAlive)
+        {
+            return;
+        }
+        // max level (a proposal of the prompt): each kill adds a strike, up to 5
+        if (!IsPath3Maxed || _cutsGained >= CutsKillBonus) return;
+        _cutsGained++;
+        _cutsLeft++;
+    }
+
+    private void BackHome()
+    {
+        Puff((Vector2)transform.position + Vector2.up * BodyHeight, TeleportPuff);
+        if (_goingTo != null) Arrive();
+        SetPlace(Place.Home);
+        _run.Stand(HomePoint(occupiedTile));
+        transform.position = At(_run.Position);
+        Land();
+    }
+
+    // auto cast (a proposal of the prompt): 4 insects in the radius, or an elite. what is between them and him doesn't matter, the
+    // skill takes him to each of them
+    private const int AutoCastInsects = 4;
+
+    public override AutoCastPlan PlanAutoCast()
+    {
+        if (occupiedTile == null || SkillHeld || cannotTargetInsects) return default;
+        int count = 0;
+        bool elite = false;
+        float score = 0f;
+        foreach (Insect insect in Insect.allInsects)
+        {
+            if (!Strikable(insect) || Vector2.Distance(transform.position, insect.transform.position) > skillRadius) continue;
+            count++;
+            elite |= insect.CountsAsElite;
+            score += AutoCastAim.Score(insect);
+        }
+        return count >= AutoCastInsects || elite ? AutoCastPlan.Now(score, ActivateSkill) : default;
+    }
+
     // ---------- how he looks ----------
     // his idle plays on his Animator, and everything else is put over it here, after it: the strike, the leap, the landing and the run
     private const int LandPuff = 7, TeleportPuff = 5;
@@ -567,12 +677,14 @@ public class LeafAssassin : Aura
         int order = _run.InAir ? _restOrder + 1 : _restOrder;
         if (_body.sortingOrder != order) _body.sortingOrder = order;
         if (_ran || _run.InAir || Time.time < _strikeUntil) _body.flipX = _faceRight;
-        SetSeen(Invisible ? InvisibleAlpha : 1f);
+        // in Thousand Cuts only the player who has him selected sees a little of him (Tommy: completely invisible)
+        SetSeen(_place == Place.Cutting ? IsSelected ? CuttingAlpha : 0f : Invisible ? InvisibleAlpha : 1f);
         SyncOutline();
         KeepCircleOnTile();
     }
 
     private float InvisibleAlpha => LeafStats?.invisibleAlpha ?? 0.35f;
+    private float CuttingAlpha => LeafStats?.cuttingAlpha ?? 0.2f;
 
     private int _restOrder;
 
@@ -712,5 +824,26 @@ public class LeafAssassin : Aura
                $"Increase {Green("Lethal Strike")} damage by {Green($"{lethal * 100f:F0}%")} of Attack Damage per level. [{Green($"+{lethal * effectivePath2Level * 100f:F0}%")}]\n\n" +
                $"{Level5Section(path2Level, $"A {Green("Lethal Strike")} that kills is ready again at once.")}\n\n" +
                LevelLine(path2Level, effectivePath2Level) + ShiftHint(details);
+    }
+
+    public override string GetSkillDesription() => SkillText(false);
+
+    private string SkillText(bool details)
+    {
+        string count = Green(details ? $"[({LeafStats?.cuts ?? 8}) + ({LeafStats?.path3CutsPerLevel ?? 1}/Lvl.)]" : $"{Cuts}");
+        string damage = InColour(details ? $"[{CutDamage * 100f:F0}% Attack Damage x {UnseenDamage * 100f:F0}%]" : $"{attackDamage * CutDamage * UnseenDamage:F0}");
+        return $"Vanishes and strikes {count} times. Before each strike he teleports behind a random insect within {Green($"{skillRadius:0.#}")} tiles, flying or not, " +
+               $"and deals {damage} {PlantData.DamageTypeLabel(damageType)} as an insect that does not see him takes it.\n\n" +
+               "Nothing can target or hurt him until he is back on his tile.";
+    }
+
+    public override string GetPath3Description(bool details = false)
+    {
+        int more = LeafStats?.path3CutsPerLevel ?? 1;
+        return $"Skill:\n\n{SkillText(details)}\n\n{UpgradesBreak}" +
+               $"Increase the number of strikes by {Green($"{more}")} per level. [{Green($"+{more * effectivePath3Level}")}]\n\n" +
+               $"{SkillCooldownLine()}\n\n" +
+               $"{Level5Section(path3Level, $"Each kill adds a strike, up to {Green($"{CutsKillBonus}")}.")}\n\n" +
+               LevelLine(path3Level, effectivePath3Level) + ShiftHint(details);
     }
 }

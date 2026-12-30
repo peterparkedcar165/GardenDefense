@@ -42,6 +42,17 @@ public class LeafAssassinData : PlantData
     public float path2LethalDamagePerLevel = 0.4f;
     public float lethalGroundSeconds = 3f;
 
+    [Header("Thousand Cuts (within Base Skill Radius)")]
+    public int cuts = 8;
+    public int path3CutsPerLevel = 1;
+    public float cutInterval = 0.25f;
+    [Tooltip("times his Attack Damage, before what an insect that doesn't see him takes on top")]
+    public float cutDamage = 1.5f;
+    [Tooltip("max level: how many strikes his kills can add")]
+    public int cutsKillBonus = 5;
+    [Tooltip("how much of him the player sees in it while he is selected, 0 otherwise")]
+    [Range(0f, 1f)] public float cuttingAlpha = 0.2f;
+
     // his idle is the Animator's (LeafAssassin_Idle); these are put over it. facing left, 64 pixels a tile
     [Header("His body")]
     public Sprite runPose;
