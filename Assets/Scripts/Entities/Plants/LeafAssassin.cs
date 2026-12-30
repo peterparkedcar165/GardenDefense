@@ -42,7 +42,7 @@ public class LeafAssassin : Aura
     private int CutsPerLevel       => LeafStats?.path3CutsPerLevel ?? 6;
     // max level: he strikes twice as fast (Tommy, 2026-12-29), as many strikes in half the time
     private float MaxedCutSpeed    => Mathf.Max(1f, LeafStats?.maxedCutSpeed ?? 2f);
-    private float CutInterval      => (LeafStats?.cutInterval ?? 0.25f) / (IsPath3Maxed ? MaxedCutSpeed : 1f);
+    private float CutInterval      => (LeafStats?.cutInterval ?? 0.5f) / (IsPath3Maxed ? MaxedCutSpeed : 1f);
     private float CutDamage        => (LeafStats?.cutDamage ?? 1f) + CutDamagePerLevel * effectivePath3Level;
     private float CutDamagePerLevel => LeafStats?.path3CutDamagePerLevel ?? 0.1f;
     private float ExecutionerHealth => LeafStats?.executionerHealth ?? 0.1f;

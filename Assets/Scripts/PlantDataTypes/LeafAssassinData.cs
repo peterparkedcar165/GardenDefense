@@ -55,7 +55,7 @@ public class LeafAssassinData : PlantData
     public int path3CutsPerLevel = 6;
     [Tooltip("seconds each Skill level takes off Relocate Cooldown")]
     public float path3RelocateCooldownPerLevel = 2f;
-    public float cutInterval = 0.25f;
+    public float cutInterval = 0.5f;
     [Tooltip("times his Attack Damage, before what an insect that doesn't see him takes on top")]
     public float cutDamage = 1f;
     public float path3CutDamagePerLevel = 0.1f;

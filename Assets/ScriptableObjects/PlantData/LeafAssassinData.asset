@@ -156,7 +156,7 @@ MonoBehaviour:
   cuts: 12
   path3CutsPerLevel: 6
   path3RelocateCooldownPerLevel: 2
-  cutInterval: 0.25
+  cutInterval: 0.5
   cutDamage: 1
   path3CutDamagePerLevel: 0.1
   maxedCutSpeed: 2
