@@ -89,6 +89,10 @@ public abstract class Plant : Entity, IAttackable
     // (Insect.CanReachPlant asks, before the ground between the two)
     public virtual bool CanBeTargetedBy(Insect insect) => true;
 
+    // gone for a moment and back at once, the Leaf Assassin in a Lethal Strike: the insects after it wait where they are and don't
+    // attack until then (Insect.WaitsFor)
+    public virtual bool Away => false;
+
     // the chance that an insect it attacked doesn't notice it (a proposal of GD - Leaf Assassin Prompt, 2026-12-29). only the Leaf
     // Assassin has a use for it. not Visibility, which is how far off an insect sees a plant
     [System.NonSerialized] public float baseStealth, stealthAdder, stealth;

@@ -100,7 +100,7 @@ public class BombardierBeetle : Insect, IShooterInsect
         if (isCharging)
         {
             chargeTimer -= Time.deltaTime;
-            if (chargeTimer <= 0f)
+            if (chargeTimer <= 0f && !WaitsFor(lockedTarget))
                 FireProjectile();
             return;
         }
@@ -114,7 +114,7 @@ public class BombardierBeetle : Insect, IShooterInsect
         // a taunt bypasses the backline scan (and its attackRange gate) entirely - being forced
         // to engage something specific shouldn't depend on it happening to be in scan range
         Entity candidate = friend ? FoeInAttackRange() : isTaunted ? tauntTarget : FindBacklineTarget();
-        if (candidate == null) return; // stays "ready" and keeps rescanning every frame until one appears
+        if (candidate == null || WaitsFor(candidate)) return; // stays "ready" and keeps rescanning every frame until one appears
 
         fireCooldownTimer = 0f;
         lockedTarget = candidate;

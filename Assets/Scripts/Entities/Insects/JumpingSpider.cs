@@ -108,6 +108,7 @@ public class JumpingSpider : Insect
             case LeapState.Aiming:
                 if (!LeapTargetValid)
                 { _leapState = LeapState.Walking; break; }
+                if (WaitsFor(_leapTarget)) break;
                 _aimTimer -= Time.deltaTime;
                 if (_aimTimer <= 0f) BeginLeap();
                 break;

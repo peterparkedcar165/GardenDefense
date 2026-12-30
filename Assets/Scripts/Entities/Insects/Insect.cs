@@ -1275,6 +1275,7 @@ public abstract class Insect : Entity, IAttackable
             {
                 // held by a flyer it can't hit (one that has just turned to another): it stands until the hold runs out
                 if (moveTarget is Insect ti && !CanReach(this, ti)) return;
+                if (WaitsFor(moveTarget)) return;
 
                 Vector3 approachPoint = moveTarget.GetApproachPoint(transform.position);
                 float dist = Vector3.Distance(transform.position, approachPoint);
@@ -1571,6 +1572,7 @@ public abstract class Insect : Entity, IAttackable
         // attackRange by sheer distance even though the insect can't actually stand there; block
         // the attack itself as a last line of defense on top of the movement-side obstacle blocking
         if (currentTarget is Plant tp && !CanReachPlant(tp)) return;
+        if (WaitsFor(currentTarget)) return;
         if (HasEffect<HardCrowdControl>()) return;
         if (attackSpeed <= 0) return;
 
@@ -1892,6 +1894,9 @@ public abstract class Insect : Entity, IAttackable
     // combat"), holds this insect, told every frame. not one that can't go for him, or gave up on him because it couldn't get to him
     public bool GetHeldBy(Plant fighter) =>
         !(fighter == _stuckIgnoredPlant && _stuckIgnoreTimer > 0f) && CanReachPlant(fighter) && GetHeld(fighter, fighter);
+
+    // the plant it fights is gone for a moment (Plant.Away): it stands and doesn't attack until it is back (Tommy, 2026-12-29)
+    protected static bool WaitsFor(object fought) => fought is Plant { Away: true };
 
     private bool GetHeld(IAttackable holder, Entity source)
     {

@@ -455,6 +455,8 @@ public class LeafAssassin : Aura
     public bool Invisible => HasEffect<InvisibleEffect>();
     private bool SeenBy(Insect insect) => insect != null && _noticedBy.ContainsKey(insect) && !Invisible;
     public override bool CanBeTargetedBy(Insect insect) => _place == Place.Out && SeenBy(insect);
+    // Tommy, 2026-12-29: "insects that keep fighting him won't attack until he comes back from lethal strike"
+    public override bool Away => _place == Place.Out && _dash != null;
 
     private void GetNoticedBy(Insect insect)
     {

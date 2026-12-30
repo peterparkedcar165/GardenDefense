@@ -91,9 +91,9 @@ public class WoodAnt : Ant, IShooterInsect
                 if (!taunted) attackMovementPaused = false;
                 return;
             }
-            channelTimer -= Time.deltaTime;
+            channelTimer = Mathf.Max(0f, channelTimer - Time.deltaTime);
             ShowCharge(1f - channelTimer / Mathf.Max(0.01f, ChannelTime));
-            if (channelTimer <= 0f) Fire();
+            if (channelTimer <= 0f && !WaitsFor(lockedTarget)) Fire();
             return;
         }
 
@@ -103,7 +103,7 @@ public class WoodAnt : Ant, IShooterInsect
 
         Entity candidate = friend ? FoeInAttackRange()
             : taunted ? tauntTarget : HasEffect<ObliviousEffect>() ? null : NearestPlantInRange();
-        if (candidate == null) return;   // stays ready and looks again every frame
+        if (candidate == null || WaitsFor(candidate)) return;   // stays ready and looks again every frame
 
         cooldownTimer = 0f;
         lockedTarget = candidate;
