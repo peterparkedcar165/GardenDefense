@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Collections;
 
 // the Leaf Assassin (Tommy, 2026-12-29, GD - Leaf Assassin Prompt; the Leaf Ranger until then, whose arrows and texts are in the
-// history): he shares a tile with another plant, slips onto the path to fight, and strikes insects that don't see him. where he is:
+// history): he shares a tile with another plant, slips onto the path to fight, and strikes insects from behind. where he is:
 //   Home     on his tile. his collider is off, so a click there is the other plant's or the tile's, and nothing can target him
 //   Moving   on his way to the tile the player moved him to. nothing can target or hurt him
 //   Out      off his tile: on his way to an insect, fighting it, or going home. what has noticed him can target him
@@ -29,8 +29,9 @@ public class LeafAssassin : Aura
     // his Attack Range is the circle he hunts in round his tile (Tommy, 2026-12-29: "attack range means the circle he hunts in").
     // how far his blades reach from where he stands is its own number
     private float StrikeReach      => LeafStats?.strikeReach ?? 1.25f;
-    // an insect that doesn't see him takes this much of his damage in all (Tommy: 120%, +20% a level)
-    private float UnseenDamage     => (LeafStats?.unseenDamage ?? 1.2f) + (LeafStats?.path1UnseenDamagePerLevel ?? 0.2f) * effectivePath1Level;
+    // what his attacks from behind deal of his damage in all, 120%, +20% a level (Tommy, 2026-12-29: "for the attack bonus damage,
+    // instead of being insects that can't see him, do: attacking from behind")
+    private float BehindDamage     => (LeafStats?.behindDamage ?? 1.2f) + (LeafStats?.path1BehindDamagePerLevel ?? 0.2f) * effectivePath1Level;
     private float InvisibleSeconds => LeafStats?.invisibleSeconds ?? 6f;
     private float PassiveEvasion   => (LeafStats?.passiveEvasion ?? 0.12f) + (LeafStats?.path2EvasionPerLevel ?? 0.02f) * effectivePath2Level;
     private float PassiveStealth   => (LeafStats?.passiveStealth ?? 0.12f) + (LeafStats?.path2StealthPerLevel ?? 0.02f) * effectivePath2Level;
@@ -515,7 +516,7 @@ public class LeafAssassin : Aura
     private IEnumerator DoubleStrike(Insect target)
     {
         float speed = Mathf.Max(1f, SwingSeconds / Mathf.Max(0.01f, attackCooldown));
-        // whether it sees him counts from the start of the attack, for both strikes (a proposal of the prompt)
+        // whether he is behind it counts from the start of the attack, for both strikes (a proposal of the prompt)
         float share = DamageShare(target);
         yield return WindUp(FirstStrike / speed, target, false);
         Strike(target, share, speed, false);
@@ -580,7 +581,18 @@ public class LeafAssassin : Aura
         finally { _inReachOnly = false; }
     }
 
-    private float DamageShare(Insect insect) => SeenBy(insect) ? 1f : UnseenDamage;
+    private float DamageShare(Insect insect) => IsBehind(insect) ? BehindDamage : 1f;
+
+    // whether he is at its back, the way it is drawn facing. right above or below it that says nothing, so there it goes by its road,
+    // and one that is in a fight with him has turned to him (Claude's reading). Lethal Strike and Thousand Cuts always put him there
+    private const float BesideIt = 0.2f;
+    private bool IsBehind(Insect insect)
+    {
+        if (insect == null) return false;
+        Vector2 off = transform.position - insect.transform.position;
+        if (Mathf.Abs(off.x) > BesideIt) return off.x > 0f != insect.FacesRight;
+        return insect != _held && Vector2.Dot(off, Heading(insect)) < 0f;
+    }
 
     private void Strike(Insect insect, float share, float speed, bool up)
     {
@@ -624,7 +636,7 @@ public class LeafAssassin : Aura
     }
 
     // Lethal Strike (Tommy): "every X seconds he teleports behind a flying insect, deals massive damage and knocks it down". the
-    // strongest flyer round his tile, always as one that doesn't see him, and then he blinks back (AfterLethal). it waits, ready, while
+    // strongest flyer round his tile, always from behind, and then he blinks back (AfterLethal). it waits, ready, while
     // there is none. the insect doesn't notice him for it (Claude's reading)
     private Vector2 _cameFrom;
     private bool _cameFromHome;
@@ -818,7 +830,7 @@ public class LeafAssassin : Aura
     {
         // the screen shakes for each one that lands (Tommy, 2026-12-29: "each strike skill strike and lethal strike should shake the
         // screen for half of the acorn shield's")
-        if (insect.Damage(attackDamage * times * UnseenDamage, damageType, elementalType, this, true, tags))
+        if (insect.Damage(attackDamage * times * BehindDamage, damageType, elementalType, this, true, tags))
             ScreenShake.Bump(LeafStats?.stabShakePixels ?? 2f, LeafStats?.stabShakeSeconds ?? 0.2f);
     }
 
@@ -868,7 +880,7 @@ public class LeafAssassin : Aura
 
     // ---------- his skill, Thousand Cuts ----------
     // he teleports behind one insect after another in his circle and strikes it (Tommy: "keeps teleporting behind randomly
-    // chosen insects within a radius"), always as one that doesn't see him, flyers too. he is seen for each strike and gone between
+    // chosen insects within a radius"), always from behind, flyers too. he is seen for each strike and gone between
     // two (Tommy, 2026-12-29: "he appears and dashes and slashes on the targets randomly"; he was gone all through it). the same one
     // twice in a row only when it is alone. it lasts his Skill Duration, however many strikes that is (Tommy, 2026-12-29:
     // "let's make it duration based", after a strike counter that evening). with no insect left he is back on his tile and keeps the
@@ -1237,23 +1249,23 @@ public class LeafAssassin : Aura
 
     private string AttackText(bool details)
     {
-        float first = LeafStats?.unseenDamage ?? 1.2f, each = LeafStats?.path1UnseenDamagePerLevel ?? 0.2f;
+        float first = LeafStats?.behindDamage ?? 1.2f, each = LeafStats?.path1BehindDamagePerLevel ?? 0.2f;
         string damage = InColour(details ? $"[{StrikeShare * 100f:F0}% Attack Damage]" : $"{attackDamage * StrikeShare:F0}");
-        string unseen = Green(details ? $"[({first * 100f:F0}%) + ({each * 100f:F0}%/Lvl.)]" : $"{UnseenDamage * 100f:F0}%");
+        string behind = Green(details ? $"[({first * 100f:F0}%) + ({each * 100f:F0}%/Lvl.)]" : $"{BehindDamage * 100f:F0}%");
         return $"Strikes his target twice with his leaf blades, dealing {damage} {PlantData.DamageTypeLabel(damageType)} with each strike.\n\n" +
-               $"Insects that do not see him take {unseen} damage.";
+               $"Attacks from behind deal {behind} damage.";
     }
 
     public override string GetPath1Description(bool details = false)
     {
         float damage = LeafStats?.path1AttackDamagePerLevel ?? 4f, speed = LeafStats?.path1AttackSpeedPerLevel ?? 0.05f;
-        float unseen = LeafStats?.path1UnseenDamagePerLevel ?? 0.2f, range = LeafStats?.path1AttackRangePerLevel ?? 0.2f;
+        float behind = LeafStats?.path1BehindDamagePerLevel ?? 0.2f, range = LeafStats?.path1AttackRangePerLevel ?? 0.2f;
         return $"Attack:\n\n{AttackText(details)}\n\n{UpgradesBreak}" +
                $"Increase {Green("Base Attack Damage")} by {Green($"{damage:0.#}")} per level. [{Green($"+{damage * effectivePath1Level:0.#}")}]\n\n" +
                $"Increase {Green("Base Attack Speed")} by {Green($"{speed:F2}")} per level. [{Green($"+{speed * effectivePath1Level:F2}")}]\n\n" +
                $"Increase {Green("Base Attack Range")} by {Green($"{range:0.##}")} per level. [{Green($"+{range * effectivePath1Level:0.##}")}]\n\n" +
                $"Increase <color=#FFD700><b>Critical Chance</b></color> by {Green($"{CritPerLevel * 100f:0.#}%")} per level, doubled while he is in darkness. [{Green($"+{CritPerLevel * effectivePath1Level * 100f:0.#}%")}]\n\n" +
-               $"Increase damage against insects that do not see him by {Green($"{unseen * 100f:F0}%")} per level. [{Green($"+{unseen * effectivePath1Level * 100f:F0}%")}]\n\n" +
+               $"Increase damage from behind by {Green($"{behind * 100f:F0}%")} per level. [{Green($"+{behind * effectivePath1Level * 100f:F0}%")}]\n\n" +
                $"{Level5Section(path1Level, $"Killing an insect turns him {Green("Invisible")} for {Green($"{InvisibleSeconds:0.#}")} seconds. No insect sees or targets him while it lasts.")}\n\n" +
                LevelLine(path1Level, effectivePath1Level) + ShiftHint(details);
     }
@@ -1266,14 +1278,14 @@ public class LeafAssassin : Aura
         string Share(float now, float start, float each) =>
             Green(details ? $"[({start * 100f:F0}%) + ({each * 100f:F0}%/Lvl.)]" : $"{now * 100f:F0}%");
         string damage = InColour(details
-            ? $"[(({(look?.lethalDamage ?? 1.5f) * 100f:F0}%) + ({(look?.path2LethalDamagePerLevel ?? 0.2f) * 100f:F0}%/Lvl.)) Attack Damage x {UnseenDamage * 100f:F0}%]"
-            : $"{attackDamage * LethalDamage * UnseenDamage:F0}");
+            ? $"[(({(look?.lethalDamage ?? 1.5f) * 100f:F0}%) + ({(look?.path2LethalDamagePerLevel ?? 0.2f) * 100f:F0}%/Lvl.)) Attack Damage x {BehindDamage * 100f:F0}%]"
+            : $"{attackDamage * LethalDamage * BehindDamage:F0}");
         return $"Can share a tile with another plant.\n\n" +
                $"Leaves his tile to fight insects on the ground within {Green($"{attackRange:0.#}")} tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him. The one he is fighting stops to fight back once it sees him.\n\n" +
                $"Gains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.12f, look?.path2EvasionPerLevel ?? 0.02f)} {Green("Evasion")} and " +
                $"{Share(PassiveStealth, look?.passiveStealth ?? 0.12f, look?.path2StealthPerLevel ?? 0.02f)} {Green("Stealth")}, the chance to stay unseen after he attacks. Both are doubled while he is in darkness.\n\n" +
                $"{Green("Lethal Strike:")} every {Green(details ? $"[({data?.basePassiveCooldown ?? 10f:0.#}) - ({LethalCooldownPerLevel:0.#}/Lvl.)]" : $"{passiveCooldown:0.#}")} seconds, teleports behind the strongest flying insect within {Green($"{LethalRange:0.#}")} tiles, " +
-               $"dealing {damage} {PlantData.DamageTypeLabel(damageType)} as an insect that does not see him takes it, and grounds it for {Green($"{LethalGroundSeconds:0.#}")} seconds. Carriers drop the insect they are carrying.";
+               $"dealing {damage} {PlantData.DamageTypeLabel(damageType)} as an attack from behind, and grounds it for {Green($"{LethalGroundSeconds:0.#}")} seconds. Carriers drop the insect they are carrying.";
     }
 
     public override string GetPath2Description(bool details = false)
@@ -1294,11 +1306,11 @@ public class LeafAssassin : Aura
     private string SkillText(bool details)
     {
         string lasts = Green(details ? $"[({data?.baseSkillDuration ?? 6f:0.#}) + ({CutSecondsPerLevel:0.#}/Lvl.)]s" : $"{skillDuration:0.#}s");
-        string damage = InColour(details ? $"[(({(LeafStats?.cutDamage ?? 1f) * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage x {UnseenDamage * 100f:F0}%]" : $"{attackDamage * CutDamage * UnseenDamage:F0}");
+        string damage = InColour(details ? $"[(({(LeafStats?.cutDamage ?? 1f) * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage x {BehindDamage * 100f:F0}%]" : $"{attackDamage * CutDamage * BehindDamage:F0}");
         string saved = _secondsSaved > 0f ? $" [{Green($"{_secondsSaved:0.#}s")}]" : "";
         string wait = Green(details ? $"[({LeafStats?.relocateCooldown ?? 30f:0.#}) - ({MoveCooldownPerLevel:0.#}/Lvl.)]" : $"{RelocateCooldown:0.#}");
         return $"Vanishes for {lasts} and strikes every {Green($"{CutInterval:0.###}s")}. Before each strike he teleports behind a random insect within {Green($"{attackRange:0.#}")} tiles of his tile, flying or not, " +
-               $"and deals {damage} {PlantData.DamageTypeLabel(damageType)} as an insect that does not see him takes it.\n\n" +
+               $"and deals {damage} {PlantData.DamageTypeLabel(damageType)} as an attack from behind.\n\n" +
                "Nothing can target or hurt him until he is back on his tile.\n\n" +
                $"Time he has left when no insect is within reach is kept for the next one that comes, and lost when he casts again.{saved}\n\n" +
                $"{Green("Move:")} can be sent to another tile every {wait} seconds.";

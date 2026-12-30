@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // the Leaf Assassin's numbers (Tommy, 2026-12-29, GD - Leaf Assassin Prompt). Tommy's own: the 30 s Relocate, 120% and 20% a level
-// against an insect that doesn't see him, 6 s Invisible. the others are proposals of the prompt, for him to tune in play
+// from behind (against an insect that didn't see him at first), 6 s Invisible. the others are proposals of the prompt, for him to tune in play
 [CreateAssetMenu(fileName = "LeafAssassinData", menuName = "Scriptable Objects/PlantData/LeafAssassin")]
 public class LeafAssassinData : PlantData
 {
@@ -28,9 +28,9 @@ public class LeafAssassinData : PlantData
     public float path1AttackDamagePerLevel = 4f;
     public float path1AttackSpeedPerLevel = 0.05f;
     public float path1AttackRangePerLevel = 0.2f;
-    [Tooltip("the damage an insect that doesn't see him takes, in all: 1.2 is 120%")]
-    public float unseenDamage = 1.2f;
-    public float path1UnseenDamagePerLevel = 0.2f;
+    [Tooltip("what his attacks from behind deal, in all: 1.2 is 120%")]
+    public float behindDamage = 1.2f;
+    public float path1BehindDamagePerLevel = 0.2f;
     public float path1CriticalChancePerLevel = 0.03f;
     [Tooltip("max level: how long a kill turns him Invisible")]
     public float invisibleSeconds = 6f;
@@ -46,7 +46,7 @@ public class LeafAssassinData : PlantData
     [Header("Lethal Strike (every Base Passive Cooldown)")]
     [Tooltip("a flying insect within this many tiles of his tile")]
     public float lethalRange = 4f;
-    [Tooltip("times his Attack Damage, before what an insect that doesn't see him takes on top")]
+    [Tooltip("times his Attack Damage, before what an attack from behind deals on top")]
     public float lethalDamage = 1.5f;
     public float path2LethalDamagePerLevel = 0.2f;
     [Tooltip("seconds each Passive level takes off Base Passive Cooldown")]
@@ -59,7 +59,7 @@ public class LeafAssassinData : PlantData
     [Tooltip("seconds each Skill level takes off Relocate Cooldown")]
     public float path3RelocateCooldownPerLevel = 2f;
     public float cutInterval = 0.25f;
-    [Tooltip("times his Attack Damage, before what an insect that doesn't see him takes on top")]
+    [Tooltip("times his Attack Damage, before what an attack from behind deals on top")]
     public float cutDamage = 1f;
     public float path3CutDamagePerLevel = 0.1f;
     [Tooltip("max level: how many times as fast he strikes")]

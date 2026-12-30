@@ -141,8 +141,8 @@ MonoBehaviour:
   path1AttackDamagePerLevel: 6
   path1AttackSpeedPerLevel: 0.05
   path1AttackRangePerLevel: 0.2
-  unseenDamage: 1.2
-  path1UnseenDamagePerLevel: 0.2
+  behindDamage: 1.2
+  path1BehindDamagePerLevel: 0.2
   path1CriticalChancePerLevel: 0.03
   invisibleSeconds: 6
   passiveEvasion: 0.12

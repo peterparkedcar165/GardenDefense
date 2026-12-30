@@ -6651,7 +6651,7 @@
     "Plants"
    ],
    "desc": "The chance to stay unseen after attacking.",
-   "how": "Only the Leaf Assassin has it. An insect does not see him until he attacks it: each attack rolls his Stealth, and if it fails, that insect sees him from then on. It stops when he fights it, and can attack him while he is away from his tile, until he turns <b>Invisible</b>. His Stealth is doubled while he is in darkness. An insect that does not see him takes more damage from him.",
+   "how": "Only the Leaf Assassin has it. An insect does not see him until he attacks it: each attack rolls his Stealth, and if it fails, that insect sees him from then on. It stops when he fights it, and can attack him while he is away from his tile, until he turns <b>Invisible</b>. His Stealth is doubled while he is in darkness. An insect that does not see him does not turn to him, so he can go on attacking it from behind, for more damage.",
    "tag": ""
   },
   {
