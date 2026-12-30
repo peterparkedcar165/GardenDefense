@@ -168,14 +168,15 @@ public class LeapRun
 
     // ground nobody runs over: an obstacle where it is drawn, as the range circle has it (the small gaps between two are shut too),
     // one that doesn't block sight by its own collider, another plant or a pot by a plant's round collider, and the whole tile of
-    // water, of a campfire and off the map, which have no shape of their own (Claude's reading). a and b: tiles that are open
+    // water, of a campfire and off the map, which have no shape of their own (Claude's reading). a and b: tiles that are open, but never their water: from a tile on water, the
+    // Waterlily's, he leaps to land and back onto it (Tommy, 2026-12-29: "counts water as an obstacle, so jumps over it")
     public static bool Shut(Vector2 at, Tile a = null, Tile b = null)
     {
         Tile tile = Tile.At(at);
         if (tile == null) return true;
+        if (tile.tileType == TileType.Water || tile.tileType == TileType.WaterPotted) return true;
         if (tile == a || tile == b) return false;
-        if (LightMask.ObstacleAt(at)) return true;
-        if (tile.tileType == TileType.Water || tile.tileType == TileType.WaterPotted || tile.isHeatSource) return true;
+        if (LightMask.ObstacleAt(at) || tile.isHeatSource) return true;
         if (tile.tileType == TileType.Obstacle && !tile.obstacleBlocksSight)
         {
             ObstacleZone zone = tile.GetComponentInChildren<ObstacleZone>();
