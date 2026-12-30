@@ -117,7 +117,7 @@ MonoBehaviour:
   relocateSpeed: 9
   baseMovementSpeed: 4
   coverRange: 3
-  invisibleAlpha: 0.35
+  invisibleAlpha: 0.5
   path1AttackDamagePerLevel: 4
   path1AttackSpeedPerLevel: 0.05
   unseenDamage: 1.2

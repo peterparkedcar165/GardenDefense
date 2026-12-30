@@ -17,7 +17,7 @@ public class LeafAssassinData : PlantData
     [Tooltip("he fights ground insects within this many tiles of his tile; his range circle shows it")]
     public float coverRange = 3f;
     [Tooltip("how much of him is drawn while he is Invisible")]
-    [Range(0f, 1f)] public float invisibleAlpha = 0.35f;
+    [Range(0f, 1f)] public float invisibleAlpha = 0.5f;
 
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 4f;

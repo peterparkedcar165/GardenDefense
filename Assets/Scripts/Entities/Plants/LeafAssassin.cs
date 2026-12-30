@@ -928,7 +928,7 @@ public class LeafAssassin : Aura
         KeepCircleOnTile();
     }
 
-    private float InvisibleAlpha => LeafStats?.invisibleAlpha ?? 0.35f;
+    private float InvisibleAlpha => LeafStats?.invisibleAlpha ?? 0.5f;
     private float CuttingAlpha => LeafStats?.cuttingAlpha ?? 0.2f;
 
     private int _restOrder;
