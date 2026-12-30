@@ -609,7 +609,7 @@ public class LeafAssassin : Aura
 
     private void StabFlyer(Insect flyer)
     {
-        flyer.Damage(attackDamage * LethalDamage * UnseenDamage, damageType, elementalType, this, false, LethalTags);
+        Stab(flyer, LethalDamage, LethalTags);
         if (flyer != null && flyer.IsAlive)
         {
             DropPassenger(flyer);
@@ -702,6 +702,15 @@ public class LeafAssassin : Aura
             _dash = null;
         }
         return true;
+    }
+
+    // his hit sound, when it lands (Tommy, 2026-12-29: "impact sound for when the attack hits on the targets"). his two strikes have it
+    // from Entity.Damage; these are no attacks and get none there, and as attacks they would set off his on hit effects
+    private void Stab(Insect insect, float times, DamageTag[] tags)
+    {
+        Vector3 at = insect.transform.position;
+        if (insect.Damage(attackDamage * times * UnseenDamage, damageType, elementalType, this, false, tags) && data != null)
+            SfxPlayer.Play(data.hitSound, at);
     }
 
     // cut short, or nobody left to stab: he comes down from where he is, and a Lethal Strike that didn't land is ready again
@@ -839,7 +848,7 @@ public class LeafAssassin : Aura
     private void Cut(Insect insect)
     {
         _lastCut = insect;
-        insect.Damage(attackDamage * CutDamage * UnseenDamage, damageType, elementalType, this, false, CutTags);
+        Stab(insect, CutDamage, CutTags);
         if (insect != null && insect.IsAlive)
         {
             // Falling Leaves, Plant Growth 10.1

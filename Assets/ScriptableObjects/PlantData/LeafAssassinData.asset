@@ -110,7 +110,12 @@ MonoBehaviour:
       maxPitch: 1.08
       alwaysPlay: 0
   hitSound:
-    clips: []
+    clips:
+    - clip: {fileID: 8300000, guid: a139677a716e4364ad20dbe3c44009be, type: 3}
+      volume: 0.25
+      minPitch: 0.9
+      maxPitch: 1.1
+      alwaysPlay: 0
   skillSound:
     clips:
     - clip: {fileID: 8300000, guid: 664526a40ca54c429672e539547c0f25, type: 3}
