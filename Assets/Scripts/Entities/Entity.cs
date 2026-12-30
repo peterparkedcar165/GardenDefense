@@ -1725,6 +1725,12 @@ public abstract class Entity : MonoBehaviour
     // a new sprite (a flyer landing) after SetHighlight() was first called left the
     // outline showing the stale, pre-flip silhouette until the next hover/select toggle
     // happened to refresh it
+    // for a body whose picture is put on after the Animator's (the Leaf Assassin's poses): its outline shows the same one
+    protected void SyncOutline()
+    {
+        if (_isHighlighted) SyncHighlightOutline();
+    }
+
     private void SyncHighlightOutline()
     {
         if (_highlightOutlineRenderers == null) return;

@@ -1032,8 +1032,10 @@ public class Calendula : Aura
         }
         // it fell and still lies there: wait for it
         if (_lockedTile.HasDeadPlant && _lockedTile.deadPlant.prefab == _lockedPrefab) return;
+        if (_lockedTile.HasDeadSharer && _lockedTile.deadSharer.prefab == _lockedPrefab) return;
         // revived, it is a new plant on the same tile. anything else there, or nothing, and the lock is over
-        Plant there = Plant.GetPlantOnTile(_lockedTile);
+        Plant kind = _lockedPrefab != null ? _lockedPrefab.GetComponent<Plant>() : null;
+        Plant there = Plant.GetPlantOnTile(_lockedTile, kind != null && kind.SharesTile);
         LockOn(there != null && there.selfPrefab == _lockedPrefab ? there : null);
     }
 

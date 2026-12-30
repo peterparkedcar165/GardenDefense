@@ -30,6 +30,8 @@ public struct BondState
     // held while playing, never written into a scene's tiles
     [System.NonSerialized] public Plant partner;
     [System.NonSerialized] public GameObject partnerPrefab;
+    // the partner is the Leaf Assassin on that tile, not the plant he shares it with (Snowdrop's bond)
+    public bool partnerSharesTile;
 }
 
 [System.Serializable]
@@ -78,6 +80,33 @@ public abstract class Plant : Entity, IAttackable
     public Tile occupiedTile;
     public GameObject selfPrefab;
 
+    // ---------- its place on a tile ----------
+    // true for the Leaf Assassin alone (Tommy, 2026-12-29): he takes his own place on a tile (Tile.sharer), so he can stand on
+    // one another plant has, or another can be placed on his. every other plant takes the tile itself (Tile.isOccupied)
+    public virtual bool SharesTile => false;
+
+    // the ground it stands on: its tile, or for the Leaf Assassin the ground under him while he is away from it, null in the air
+    public virtual Tile StandsOn => occupiedTile;
+
+    public virtual void TakeTile(Tile tile)
+    {
+        occupiedTile = tile;
+        if (SharesTile) { tile.sharer = this; return; }
+        tile.isOccupied = true;
+        Collider2D tileCol = tile.GetComponent<Collider2D>();
+        if (tileCol != null) tileCol.enabled = false;
+    }
+
+    // gives its place back, leaving whoever else stands on the tile alone
+    protected virtual void LeaveTile()
+    {
+        if (occupiedTile == null) return;
+        if (SharesTile) { if (occupiedTile.sharer == this) occupiedTile.sharer = null; return; }
+        occupiedTile.isOccupied = false;
+        Collider2D tileCol = occupiedTile.GetComponent<Collider2D>();
+        if (tileCol != null) tileCol.enabled = true;
+    }
+
     // tracks whether the +0.5 attack range (and Cattail/LeafAssassin +15% crit) highground bonus
     // is currently applied, so ApplyHighgroundBonus can add/remove it exactly once instead of
     // stacking - set on initial placement (Tile.OnMouseDown) and recalculated on every
@@ -110,7 +139,8 @@ public abstract class Plant : Entity, IAttackable
 
     public void SortUnderTrees()
     {
-        bool under = occupiedTile != null && occupiedTile.underTreeTop;
+        Tile ground = StandsOn;
+        bool under = ground != null && ground.underTreeTop;
         if (_underTrees == null)
         {
             // a plant with a sorting group of its own keeps it
@@ -155,7 +185,8 @@ public abstract class Plant : Entity, IAttackable
             if (groundShadow == null) return;
             groundShadowAlpha = groundShadow.color.a;
         }
-        bool onWater = occupiedTile != null && occupiedTile.tileType == TileType.Water;
+        Tile ground = StandsOn;
+        bool onWater = ground != null && ground.tileType == TileType.Water;
         Color shade = groundShadow.color;
         shade.a = groundShadowAlpha * (onWater ? WaterReflectionStyle.Instance.plantShadow : 1f);
         groundShadow.color = shade;
@@ -222,7 +253,9 @@ public abstract class Plant : Entity, IAttackable
     public const float WideRange = 8f;
     public static float RangeCircleRadius(Vector2 at, float range) =>
         range <= WideRange ? range : Mathf.Min(range, LightMask.FarthestCornerFrom(at));
-    private float ShownRange => RangeCircleRadius(transform.position, attackRange);
+    protected virtual float ShownRange => RangeCircleRadius(transform.position, attackRange);
+    // the circle itself, for a plant that keeps it round its tile while it is away (the Leaf Assassin)
+    protected Transform RangeCircle => circleRadius;
     protected virtual bool GetPassiveBarVisible() => passiveCooldown > 0f && passiveCooldownTimer > 0f;
     protected virtual float GetPassiveBarFill() => passiveCooldown > 0f ? Mathf.Clamp01(1f - passiveCooldownTimer / passiveCooldown) : 1f;
     protected virtual bool GetAttackBarVisible() => false;
@@ -341,11 +374,12 @@ public abstract class Plant : Entity, IAttackable
     // finds whichever plant currently occupies a tile (if any). used to resolve a bond partner
     // live rather than pinning to a specific instance, so a partner that dies and gets
     // revived (a brand new instance on the same tile) is picked back up automatically
-    public static Plant GetPlantOnTile(Tile tile)
+    // sharer: the Leaf Assassin standing there instead of the plant he may share the tile with
+    public static Plant GetPlantOnTile(Tile tile, bool sharer = false)
     {
         if (tile == null) return null;
         foreach (Plant p in allPlants)
-            if (p != null && p.occupiedTile == tile) return p;
+            if (p != null && p.occupiedTile == tile && p.SharesTile == sharer) return p;
         return null;
     }
 
@@ -383,12 +417,13 @@ public abstract class Plant : Entity, IAttackable
         return _visualCenterRenderer != null ? _visualCenterRenderer.transform.position : base.GetVisualCenter();
     }
 
-    private void StoreDeadRecord()
+    // its ghost goes in its own place on its tile. null when it leaves none
+    private DeadPlantRecord StoreDeadRecord()
     {
         // a plant that can't be left as a ghost banks its exp now instead (Tommy, 2026-12-01: a plant that dies keeps its exp)
-        if (occupiedTile == null || selfPrefab == null) { BankExp(); return; }
+        if (occupiedTile == null || selfPrefab == null) { BankExp(); return null; }
         SpriteRenderer sr = GetComponentInChildren<SpriteRenderer>();
-        occupiedTile.deadPlant = new DeadPlantRecord
+        DeadPlantRecord record = new DeadPlantRecord
         {
             prefab              = selfPrefab,
             previewSprite       = sr != null ? sr.sprite                  : null,
@@ -414,6 +449,9 @@ public abstract class Plant : Entity, IAttackable
             mulchCarry   = new Dictionary<string, float>(mulchCarry),
             stats        = Stats,
         };
+        if (SharesTile) occupiedTile.deadSharer = record;
+        else occupiedTile.deadPlant = record;
+        return record;
     }
 
     public static void ShowDeadPlantGhosts()
@@ -421,19 +459,24 @@ public abstract class Plant : Entity, IAttackable
         HideDeadPlantGhosts();
         foreach (var kvp in Tile.allTiles)
         {
-            DeadPlantRecord record = kvp.Value.deadPlant;
-            if (record == null || record.previewSprite == null) continue;
-
-            GameObject ghost = new GameObject("DeadPlantGhost");
-            ghost.transform.position = kvp.Value.transform.position + record.spriteLocalPosition;
-            SpriteRenderer sr = ghost.AddComponent<SpriteRenderer>();
-            sr.sprite = record.previewSprite;
-            sr.sortingLayerID = record.sortingLayerID;
-            sr.sortingOrder   = record.sortingOrder;
-            sr.color = Color.white;
-            ghost.AddComponent<GhostFlicker>();
-            _ghosts.Add(ghost);
+            ShowGhost(kvp.Value, kvp.Value.deadPlant);
+            ShowGhost(kvp.Value, kvp.Value.deadSharer);
         }
+    }
+
+    private static void ShowGhost(Tile tile, DeadPlantRecord record)
+    {
+        if (record == null || record.previewSprite == null) return;
+
+        GameObject ghost = new GameObject("DeadPlantGhost");
+        ghost.transform.position = tile.transform.position + record.spriteLocalPosition;
+        SpriteRenderer sr = ghost.AddComponent<SpriteRenderer>();
+        sr.sprite = record.previewSprite;
+        sr.sortingLayerID = record.sortingLayerID;
+        sr.sortingOrder   = record.sortingOrder;
+        sr.color = Color.white;
+        ghost.AddComponent<GhostFlicker>();
+        _ghosts.Add(ghost);
     }
 
     // called right after placing a new plant: if it's Unique (capped at 1 live copy) and an
@@ -451,15 +494,25 @@ public abstract class Plant : Entity, IAttackable
             if (other == placed.occupiedTile) continue;
             if (other.deadPlant != null && other.deadPlant.prefab == placed.selfPrefab)
                 DiscardDeadRecord(other);
+            if (other.deadSharer != null && other.deadSharer.prefab == placed.selfPrefab)
+                DiscardDeadRecord(other, true);
         }
     }
 
     // a ghost that can no longer be revived (a plant placed or transplanted onto its tile, a new Unique plant of its kind): its exp
     // is banked for the level like any plant that died and stayed dead, then the record goes (Tommy, 2026-12-01: a plant
     // that dies and isn't revived doesn't lose its exp; it used to be dropped with the record)
-    public static void DiscardDeadRecord(Tile tile)
+    // sharer: the Leaf Assassin's own ghost there instead of the other plant's; each goes only when its own place is taken
+    public static void DiscardDeadRecord(Tile tile, bool sharer = false)
     {
-        if (tile == null || tile.deadPlant == null) return;
+        if (tile == null) return;
+        if (sharer)
+        {
+            BankRecordExp(tile.deadSharer);
+            tile.deadSharer = null;
+            return;
+        }
+        if (tile.deadPlant == null) return;
         BankRecordExp(tile.deadPlant);
         tile.deadPlant = null;
     }
@@ -485,16 +538,17 @@ public abstract class Plant : Entity, IAttackable
     // other revive leaves them lost
     public static Plant RevivePlant(Tile tile, bool restoreMulches = false)
     {
-        if (tile == null || tile.deadPlant == null || tile.deadPlant.prefab == null) return null;
-        DeadPlantRecord record = tile.deadPlant;
-        tile.deadPlant = null;
+        DeadPlantRecord record = tile != null ? tile.NextDead : null;
+        if (record == null) return null;
+        if (record == tile.deadPlant) tile.deadPlant = null;
+        else tile.deadSharer = null;
 
         GameObject obj = Instantiate(record.prefab, tile.transform.position, Quaternion.identity);
         Plant plant = obj.GetComponent<Plant>();
         if (plant == null) { Destroy(obj); return null; }
 
         plant.selfPrefab    = record.prefab;
-        plant.occupiedTile  = tile;
+        plant.TakeTile(tile);
         plant.path1Level    = record.path1Level;
         plant.path2Level    = record.path2Level;
         plant.path3Level    = record.path3Level;
@@ -531,10 +585,6 @@ public abstract class Plant : Entity, IAttackable
         plant.SitInPot();
         plant.SetGroundShadow();
         if (restoreMulches) MulchManager.RestoreMulches(record, plant);
-
-        tile.isOccupied = true;
-        Collider2D tileCol = tile.GetComponent<Collider2D>();
-        if (tileCol != null) tileCol.enabled = false;
         return plant;
     }
 
@@ -610,7 +660,7 @@ public abstract class Plant : Entity, IAttackable
     // reads only data and the managers, never this component's own stat fields, so it is safe to
     // call on the prefab. same formula as Entity.UpdateStats: (base + flat + base * percent) * total,
     // where base already includes the path levels the skill tree's effective point nodes give
-    public float PreviewAttackRange(bool onHighground)
+    public virtual float PreviewAttackRange(bool onHighground)
     {
         if (data == null) return 0f;
         int p1 = Mathf.RoundToInt(SkillTreeManager.SumStat(data, StatType.Path1LevelAdder));
@@ -816,6 +866,8 @@ public abstract class Plant : Entity, IAttackable
     [Header("Transplant")]
     public float transplantCooldownTimer;
     public bool TransplantReady => transplantCooldownTimer <= 0f;
+    // a plant with a Move button of its own, the fertilizer or not (the Leaf Assassin's Relocate, Tommy, 2026-12-29)
+    public virtual bool MovesItself => false;
 
     [Header("Paths")]
     public int path1Level, path2Level, path3Level, path1LevelAdder, path2LevelAdder, path3LevelAdder, effectivePath1Level, effectivePath2Level, effectivePath3Level;
@@ -978,6 +1030,9 @@ public abstract class Plant : Entity, IAttackable
         OnPlantRemoved?.Invoke(this);
     }
 
+    // true while a plant has no use for its bars, whatever else would show them (the Leaf Assassin)
+    protected virtual bool WidgetHidden => false;
+
     // the widget over the plant. the attack and passive cooldown bars show only while it's hovered
     // or selected, like the old ones did; the widget itself shows while hovered, selected, hurt or
     // shielded, or once the skill is unlocked (PlantWidgetStyle decides the last one)
@@ -1002,7 +1057,7 @@ public abstract class Plant : Entity, IAttackable
         bool mulched = mulches.Count > 0;
         // the temperature bar, the lowest bar, shown all the time on Hot and Cold levels (Tommy, 2026-12-10)
         bool warmth = UpdateTemperatureBar();
-        _widget.SetVisible(IsAlive && (focused || hurt || skill || always || mulched || PassiveBarAlwaysShown || warmth));
+        _widget.SetVisible(IsAlive && !WidgetHidden && (focused || hurt || skill || always || mulched || PassiveBarAlwaysShown || warmth));
         UpdateMulchMarkers();
     }
 
@@ -1084,6 +1139,9 @@ public abstract class Plant : Entity, IAttackable
         base.ClearHighlight();
     }
 
+    // takes its outline off though it is selected or hovered (the Leaf Assassin while he is hard to see)
+    protected void DropHighlight() => base.ClearHighlight();
+
     // every targeting plant (UsesTargeting == true) overrides this with whatever it would
     // currently pick as its target, purely for display - a read-only query, no side effects, so
     // it's safe to poll every frame while this plant is selected. returning null (the default)
@@ -1092,9 +1150,8 @@ public abstract class Plant : Entity, IAttackable
     protected virtual GameObject GetHighlightTarget() => null;
 
     // > 0 shows a copy of this plant's own range-circle indicator stuck to its currently
-    // highlighted target instead of (or alongside) one centered on the plant itself - e.g.
-    // LeafAssassin sticks his Passive's bounce radius onto whichever insect is currently
-    // highlighted/targeted. most plants don't need this (their own range circle already covers
+    // highlighted target instead of (or alongside) one centered on the plant itself (the Leaf Ranger's
+    // Leaping Arrows stuck their bounce radius on it). most plants don't need this (their own range circle already covers
     // what they need to show), so the default is "don't show one". takes the target itself since
     // a flat/ground-plane radius may need to depend on how high that specific target is flying
     protected virtual float GetTargetRangeIndicatorRadius(Insect target) => -1f;
@@ -1162,7 +1219,7 @@ public abstract class Plant : Entity, IAttackable
         }
 
         // keeps the indicator's size current even while the same target stays highlighted - e.g.
-        // a Passive level bought mid-selection changes LeafAssassin's bounce radius immediately
+        // a level bought mid-selection can change it
         if (_targetRangeIndicator != null && _highlightedTarget != null)
         {
             float radius = GetTargetRangeIndicatorRadius(_highlightedTarget);
@@ -1716,8 +1773,7 @@ public abstract class Plant : Entity, IAttackable
         if (data.plantName == "AcornKnight" && occupiedTile.tileType == TileType.Dirt)
             TutorialManager.instance?.NotifyEvent(TutorialEvents.UprootAcornKnightFromDirt);
         // need some sound effects eventually
-        occupiedTile.isOccupied = false;
-        occupiedTile.GetComponent<Collider2D>().enabled = true;
+        LeaveTile();
         PlantSelector.instance.SetUprootMode(false);
         PlantUpgradeUI.instance.HidePanel();
         DetachAndFadeLight();
@@ -1728,20 +1784,18 @@ public abstract class Plant : Entity, IAttackable
     // tile, free of charge - unlike Uproot, nothing is destroyed or refunded. Tile.OnMouseDown
     // already validated destination.tileType against allowedTiles and that it's unoccupied before
     // calling this, same checks placement itself uses
-    public void TriggerTransplant(Tile destination)
+    // the Leaf Assassin runs there instead (his own TriggerTransplant)
+    public virtual void TriggerTransplant(Tile destination)
     {
         if (!TransplantReady || occupiedTile == null || destination == null || destination == occupiedTile) return;
 
-        occupiedTile.isOccupied = false;
-        occupiedTile.GetComponent<Collider2D>().enabled = true;
+        LeaveTile();
 
         // same as a fresh placement onto a tile that held a ghost - it can no longer be revived (its exp is kept)
         DiscardDeadRecord(destination);
-        destination.isOccupied = true;
-        destination.GetComponent<Collider2D>().enabled = false;
 
         transform.position = destination.transform.position;
-        occupiedTile = destination;
+        TakeTile(destination);
         ApplyHighgroundBonus(destination.isHighground);
         SortUnderTrees();
         SitInPot();
@@ -1775,13 +1829,15 @@ public abstract class Plant : Entity, IAttackable
             if (plant != null && plant.data != null && plant.data.plantName == plantName) total += plant.exp;
         // and on its ghosts, waiting to be revived
         foreach (var kvp in Tile.allTiles)
-        {
-            DeadPlantRecord record = kvp.Value.deadPlant;
-            if (record == null || record.exp <= 0 || record.prefab == null) continue;
-            Plant kind = record.prefab.GetComponent<Plant>();
-            if (kind != null && kind.data != null && kind.data.plantName == plantName) total += record.exp;
-        }
+            total += RecordExp(kvp.Value.deadPlant, plantName) + RecordExp(kvp.Value.deadSharer, plantName);
         return total;
+    }
+
+    private static int RecordExp(DeadPlantRecord record, string plantName)
+    {
+        if (record == null || record.exp <= 0 || record.prefab == null) return 0;
+        Plant kind = record.prefab.GetComponent<Plant>();
+        return kind != null && kind.data != null && kind.data.plantName == plantName ? record.exp : 0;
     }
 
     // banks this plant's session exp into pendingLevelExp, staged until the level is actually won
@@ -1864,7 +1920,10 @@ public abstract class Plant : Entity, IAttackable
             plant?.BankExp();
 
         foreach (var kvp in Tile.allTiles)
+        {
             BankRecordExp(kvp.Value.deadPlant);
+            BankRecordExp(kvp.Value.deadSharer);
+        }
     }
 
     public virtual void OnPath1Upgrade(int level) {}
@@ -2000,6 +2059,29 @@ public abstract class Plant : Entity, IAttackable
     private void OnMouseDown()
     {
         if (UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject()) return;
+        // the Leaf Assassin being placed or moved goes on this plant's tile too
+        if (!SharesTile && occupiedTile != null && occupiedTile.TakesSharerClick()) return;
+        ClickedOf(occupiedTile).ClickedOnField();
+    }
+
+    // which of the two on a shared tile a click on this plant means: this one, and the Leaf Assassin when this one is already
+    // selected, so each click on the tile switches between them (a proposal of GD - Leaf Assassin Prompt). the shovel takes the
+    // one that is selected, and a skill that picks a plant takes this one (Claude's picks)
+    private Plant ClickedOf(Tile tile)
+    {
+        Plant sharer = !SharesTile && tile != null ? tile.sharer : null;
+        if (sharer == null) return this;
+        if (SkillTargetingManager.instance != null && SkillTargetingManager.instance.IsPlantTargeting) return this;
+        Plant selected = PlantUpgradeUI.instance != null ? PlantUpgradeUI.instance.GetSelectedPlant() : null;
+        bool shovel = PlantSelector.instance != null && PlantSelector.instance.uprootMode;
+        return selected == (shovel ? sharer : this) ? sharer : this;
+    }
+
+    // a click on this plant, or on the tile the Leaf Assassin stands on alone (Tile)
+    public void ClickedOnField()
+    {
+        // the click chooses a fallen plant to revive, and the Leaf Assassin's ghost can lie on a living plant's tile
+        if (SkillTargetingManager.instance.IsDeadTileTargeting) return;
         if (SkillTargetingManager.instance.WasPlantCancelledThisFrame) return;
         if (SkillTargetingManager.instance.IsPlantTargeting) { SkillTargetingManager.instance.ConfirmPlantTarget(this); return; }
         if (SkillTargetingManager.instance.IsTargeting) return;
@@ -2167,28 +2249,18 @@ public abstract class Plant : Entity, IAttackable
     {
         // exp is NOT banked here - StoreDeadRecord keeps it on the DeadPlantRecord in case this
         // plant is revived, and a revived plant needs its exp intact rather than zeroed out
-        StoreDeadRecord();
-        MulchManager.instance?.OnPlantDied(this, occupiedTile != null ? occupiedTile.deadPlant : null);
-        FreeTile();
+        MulchManager.instance?.OnPlantDied(this, StoreDeadRecord());
+        LeaveTile();
         DetachAndFadeLight();
         base.Kill();
     }
 
     public override void Kill(Entity source)
     {
-        StoreDeadRecord();
-        MulchManager.instance?.OnPlantDied(this, occupiedTile != null ? occupiedTile.deadPlant : null);
-        FreeTile();
+        MulchManager.instance?.OnPlantDied(this, StoreDeadRecord());
+        LeaveTile();
         DetachAndFadeLight();
         base.Kill(source);
-    }
-
-    private void FreeTile()
-    {
-        if (occupiedTile == null) return;
-        occupiedTile.isOccupied = false;
-        Collider2D tileCol = occupiedTile.GetComponent<Collider2D>();
-        if (tileCol != null) tileCol.enabled = true;
     }
 
     // IAttackable
@@ -2196,14 +2268,14 @@ public abstract class Plant : Entity, IAttackable
     // range check can rule a plant out before GetApproachPoint's physics query (Insect's plant pick)
     public float ApproachDistanceAtLeast(Vector3 from)
     {
-        if (_circleCollider == null) return Vector2.Distance(from, transform.position);
+        if (_circleCollider == null || !_circleCollider.enabled) return Vector2.Distance(from, transform.position);
         Bounds box = _circleCollider.bounds;
         return Mathf.Max(0f, Vector2.Distance(from, box.center) - box.extents.magnitude);
     }
 
     public Vector3 GetApproachPoint(Vector3 from)
     {
-        if (_circleCollider != null)
+        if (_circleCollider != null && _circleCollider.enabled)
             return Physics2D.ClosestPoint(from, _circleCollider);
         return transform.position;
     }
@@ -2726,7 +2798,14 @@ public abstract class Plant : Entity, IAttackable
     private RayFan _fan;
     private int _sightVersion;
 
-    public bool OnHighground => occupiedTile != null && occupiedTile.isHighground;
+    public bool OnHighground
+    {
+        get
+        {
+            Tile ground = StandsOn;
+            return ground != null && ground.isHighground;
+        }
+    }
 
     // out past its range by a cell, in half cell steps so small range changes don't cast again
     private float FanReach => Mathf.Ceil((attackRange + 1f) * 2f) * 0.5f;

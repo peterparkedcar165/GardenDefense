@@ -1,30 +1,32 @@
 using UnityEngine;
 
+// the Leaf Assassin's numbers (Tommy, 2026-12-29, GD - Leaf Assassin Prompt). Tommy's own: the 30 s Relocate, 120% and 20% a level
+// against an insect that doesn't see him, 6 s Invisible. the others are proposals of the prompt, for him to tune in play
 [CreateAssetMenu(fileName = "LeafAssassinData", menuName = "Scriptable Objects/PlantData/LeafAssassin")]
 public class LeafAssassinData : PlantData
 {
-    public float baseSkillAttackSpeedBonus;
+    [Header("Relocate")]
+    [Tooltip("seconds between two moves to another tile")]
+    public float relocateCooldown = 30f;
+    [Tooltip("tiles a second as he runs to it")]
+    public float relocateSpeed = 9f;
 
-    [Header("Path 1 Scaling")]
-    public float path1AttackDamagePerLevel = 5f;
-    public float path1AttackSpeedPerLevel = 0.05f;
-    // Long Shot, the attack's max level bonus (Tommy, 2026-12-08): more damage a tile the arrow has travelled, up to the cap
-    public float longShotPerTile = 0.03f;
-    public float longShotCap = 0.6f;
+    // his idle is the Animator's (LeafAssassin_Idle); these are put over it. facing left, 64 pixels a tile
+    [Header("His body")]
+    public Sprite runPose;
+    public Sprite strikePose;
+    public Sprite crouchPose;
+    [Tooltip("on his tile he crouches (the prompt's pose for it) instead of playing his idle")]
+    public bool crouchesAtHome = false;
+    public Sprite[] takeOffFrames;
+    public float takeOffFrameSeconds = 0.11f;
+    [Tooltip("played round and round in the air, after the take off")]
+    public Sprite[] airFrames;
+    public float airFrameSeconds = 0.09f;
+    [Tooltip("coming down and back to his feet, each with its own seconds below")]
+    public Sprite[] landFrames;
+    public float[] landFrameSeconds = { 0.07f, 0.08f, 0.09f, 0.1f, 0.18f, 0.09f };
 
-    [Header("Path 2 Scaling")]
-    public float baseCritChanceBonus = 0.1f;       // bonus crit chance granted at level 0 before upgrades
-    public float path2CritChancePerLevel = 0.05f;  // additional crit chance per passive level
-    // Hindering Arrows, the passive's max level bonus (Tommy, 2026-12-08): how long a carrier he made drop its passenger
-    // can't pick up another
-    public float hinderingArrowsSeconds = 8f;
-
-    [Header("Leaping Arrows (Plant Growth 10.1)")]
-    // how far an arrow can seek its next bounce target: a flat 2.5, no Passive scaling (Tommy, 2026-12-08)
-    public float baseBounceRadius = 2.5f;
-    public float bounceSpeedMultiplier = 0.66f;    // projectile speed from the first bounce onward (% of original)
-
-    [Header("Path 3 Scaling")]
-    public float path3AttackSpeedBonusPerLevel = 0.25f;
-    public float path3SkillDurationPerLevel = 0.5f;
+    [Header("Small things")]
+    public Sprite leaf;
 }

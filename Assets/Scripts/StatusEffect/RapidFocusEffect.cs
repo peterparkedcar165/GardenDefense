@@ -1,9 +1,14 @@
 public class RapidFocusEffect : StatusEffect
 {
+    // the Leaf Ranger's old Plant Growth unlocks, off the tree since he is the Leaf Assassin (Tommy, 2026-12-29); kept with the rest
+    // of his old kit, which nothing uses now
+    private const string FocusedStrikesUnlock = "leafassassin_focused_strikes";
+    private const string VerdantFocusUnlock   = "leafassassin_verdant_focus";
+
     private readonly float _speedMultiplier;
 
     // Focused Strikes / Verdant Focus (skill tree): both read straight off the source plant's
-    // own unlocks at apply time - only ever constructed by LeafAssassin on himself, so source is
+    // own unlocks at apply time - only ever constructed by the Leaf Ranger on himself, so source is
     // always the same plant as target
     private const float FocusedStrikesCritChanceBonus = 0.15f;
     private const float FocusedStrikesCritDamageBonus = 0.20f;
@@ -17,8 +22,8 @@ public class RapidFocusEffect : StatusEffect
     {
         effectType = Type.positive;
         _speedMultiplier = speedMultiplier;
-        _grantsFocusedStrikes = source is Plant focusedPlant && SkillTreeManager.HasUnlock(focusedPlant, LeafAssassin.FocusedStrikesUnlock);
-        _grantsVerdantFocus   = source is Plant verdantPlant && SkillTreeManager.HasUnlock(verdantPlant, LeafAssassin.VerdantFocusUnlock);
+        _grantsFocusedStrikes = source is Plant focusedPlant && SkillTreeManager.HasUnlock(focusedPlant, FocusedStrikesUnlock);
+        _grantsVerdantFocus   = source is Plant verdantPlant && SkillTreeManager.HasUnlock(verdantPlant, VerdantFocusUnlock);
     }
 
     public override void OnApply()

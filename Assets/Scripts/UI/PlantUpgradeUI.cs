@@ -625,7 +625,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         if (radiusToggleButton != null)
             radiusToggleButton.gameObject.SetActive(plant.UsesRadiusToggle);
         if (transplantButton != null)
-            transplantButton.gameObject.SetActive(TransplantFertilizerEffect.IsActive);
+            transplantButton.gameObject.SetActive(CanMove(plant));
         if (statsButton != null) statsButton.gameObject.SetActive(true);
         // an open Stats window follows the plant shown
         PlantStatsWindow.Follow(plant.Stats);
@@ -1093,16 +1093,19 @@ public class PlantUpgradeUI : EntityInfoPanel
         }
     }
 
+    // the Transplant fertilizer gives every plant the Move button, and the Leaf Assassin has his own (Plant.MovesItself)
+    private static bool CanMove(Plant plant) => TransplantFertilizerEffect.IsActive || (plant != null && plant.MovesItself);
+
     private void RefreshTransplantButton()
     {
         if (transplantButton == null) return;
-        bool fertilizerActive = TransplantFertilizerEffect.IsActive;
-        if (transplantButton.gameObject.activeSelf != fertilizerActive)
+        bool canMove = CanMove(selectedPlant);
+        if (transplantButton.gameObject.activeSelf != canMove)
         {
-            transplantButton.gameObject.SetActive(fertilizerActive);
+            transplantButton.gameObject.SetActive(canMove);
             StackSideButtons();
         }
-        if (!fertilizerActive) return;
+        if (!canMove) return;
 
         // visible confirmation that the click registered: without it, picking a destination tile
         // right after clicking Move looked like the button did nothing at all
@@ -1255,7 +1258,7 @@ public class PlantUpgradeUI : EntityInfoPanel
     // click or Escape (see PlantSelector.Update)
     public void OnTransplantButtonClicked()
     {
-        if (selectedPlant == null || !TransplantFertilizerEffect.IsActive || !selectedPlant.TransplantReady) return;
+        if (selectedPlant == null || !CanMove(selectedPlant) || !selectedPlant.TransplantReady) return;
         PlantSelector.instance?.SetTransplantMode(selectedPlant);
     }
 

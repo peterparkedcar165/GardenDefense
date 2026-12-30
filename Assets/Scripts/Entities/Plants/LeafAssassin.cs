@@ -1,68 +1,99 @@
 using UnityEngine;
 
-public class LeafAssassin : Shooter
+// the Leaf Assassin (Tommy, 2026-12-29, GD - Leaf Assassin Prompt), being built from the Leaf Ranger a section at a time
+public class LeafAssassin : Aura
 {
-    // his range reaches past the map, but his circle shows (Tommy, 2026-12-07) so the player sees what blocks his line of
-    // sight: it covers the map from where he stands (Plant.RangeCircleRadius) with its red parts. the darkness circle
-    // would cover it all the same, so it stays off
-    public override bool ShowDarkCircle => false;
-    // his circle covers the map, so it is fainter than the others' 20% (Tommy, 2026-12-08); its red parts stay as they are
-    public override float RangeCircleAlpha => 0.1f;
     private LeafAssassinData LeafStats => data as LeafAssassinData;
 
-    // Plant Growth 10.1, Leaping Arrows (Tommy, 2026-12-08, GD - Leaf Ranger Rework Prompt; his passive's bounce until
-    // then): how far a bounced arrow can seek its next target, a flat 2.5 (no Passive scaling any more)
-    private bool LeapingArrows => SkillTreeManager.HasUnlock(this, LeapingArrowsUnlock);
-    private float BounceRadius => LeafStats?.baseBounceRadius ?? 2.5f;
+    public const string InstantSkillUnlock    = "leafassassin_instant_skill";
 
-    // projectile speed from the first bounce onward, as a % of the arrow's original speed
-    private float BounceSpeedMultiplier => LeafStats?.bounceSpeedMultiplier ?? 0.66f;
+    // ---------- his numbers ----------
+    private float RelocateCooldown => LeafStats?.relocateCooldown ?? 30f;
+    private float RelocateSpeed    => LeafStats?.relocateSpeed ?? 9f;
 
-    // Attack max level bonus, Long Shot (Tommy, 2026-12-08; it was +30 Armor Penetration): more damage for every tile the
-    // arrow has travelled (its whole path, bounces and ricochets too), up to a cap
-    private float LongShotPerTile => LeafStats?.longShotPerTile ?? 0.03f;
-    private float LongShotCap => LeafStats?.longShotCap ?? 0.6f;
+    // ---------- where he is ----------
+    private enum Place { Home, Moving, Out, Cutting }
+    private Place _place = Place.Home;
+    private readonly LeapRun _run = new LeapRun();
+    // the tile he is on his way to, his already; occupiedTile stays his old one until he gets there (a proposal of the prompt)
+    private Tile _goingTo;
+    // the ground under him while he is off his tile, null in the air
+    private Tile _ground;
+    private bool _ran, _faceRight;
+    private Collider2D _collider;
+    private SpriteRenderer _body, _shadow;
+    private Sprite _restSprite;
 
-    // Passive max level bonus, Hindering Arrows (Tommy, 2026-12-08): a carrier his hit makes drop its passenger can't pick
-    // up another insect for this long
-    private float HinderingSeconds => LeafStats?.hinderingArrowsSeconds ?? 8f;
+    // beside the plant he shares his tile with, so both can be seen (Claude's pick)
+    private static readonly Vector2 Beside = new Vector2(0.3f, -0.06f);
+    private const float SlideSpeed = 2f;
 
-    // with Leaping Arrows, shows the bounce radius stuck to whichever insect is currently highlighted (his own red target
-    // highlight), on top of it - a separate indicator from his own range circle, stuck to the target. none without it
-    //
-    // BounceRadius is the hypotenuse of a right triangle (see RetargetNextBounce in
-    // LeafArrowProjectile), not a flat ground-plane radius: its two legs are the ground-plane
-    // distance to a candidate and however high that candidate is flying. this indicator sits
-    // flat on the ground under the CURRENT target, so what it should actually show is the
-    // ground-plane leg left over once this target's own height has "used up" part of that
-    // hypotenuse budget - a higher target leaves a smaller ground-radius for the next bounce to
-    // reach, same math RetargetNextBounce uses to decide what's actually in range
-    protected override float GetTargetRangeIndicatorRadius(Insect target)
+    // nothing can target, hit or weaken him
+    private bool Untouchable => _place == Place.Moving || _place == Place.Cutting;
+
+    private void SetPlace(Place place)
     {
-        if (!LeapingArrows) return 0f;
-        float height = target.GetAimPoint().y - target.transform.position.y;
-        float groundRadiusSq = BounceRadius * BounceRadius - height * height;
-        return groundRadiusSq > 0f ? Mathf.Sqrt(groundRadiusSq) : 0f;
+        _place = place;
+        if (_collider != null) _collider.enabled = place == Place.Out || place == Place.Cutting;
     }
 
-    // skill tree node unlock ids
-    public const string FocusedStrikesUnlock = "leafassassin_focused_strikes";
-    public const string VerdantFocusUnlock   = "leafassassin_verdant_focus";
-    public const string InstantSkillUnlock   = "leafassassin_instant_skill";
-    // 10.1 and 10.2 (Tommy, 2026-12-08): Leaping Arrows took Executioner's place, Ricochet True Flight's (gone). Executioner
-    // is off the tree, kept for later (a candidate for the Skill's max level bonus): no node grants it now
-    public const string LeapingArrowsUnlock  = "leafassassin_leaping_arrows";
-    public const string RicochetUnlock       = "leafassassin_ricochet";
-    public const string ExecutionerUnlock    = "leafassassin_executioner";
+    private Vector3 At(Vector2 point) => new Vector3(point.x, point.y, transform.position.z);
 
-    private const float ExecutionerHealthThreshold = 0.1f;
+    // where he stands on a tile: its middle, or beside the other plant there
+    private Vector2 HomePoint(Tile tile) => (Vector2)tile.transform.position + (tile.isOccupied ? Beside : Vector2.zero);
 
+    // ---------- his place on a tile ----------
+    public override bool SharesTile => true;
+    public override bool MovesItself => true;
+    public override Tile StandsOn => _place == Place.Home ? occupiedTile : _ground;
+
+    // the tile he was on his way to is free again too
+    protected override void LeaveTile()
+    {
+        base.LeaveTile();
+        if (_goingTo != null && _goingTo.sharer == this) _goingTo.sharer = null;
+        _goingTo = null;
+        SetCarryHover(false);
+    }
+
+    // Relocate (Tommy): the player's Move, his own every 30 s or the Transplant fertilizer's. the new tile is his at once and his
+    // old place free, and he runs there. he drops a fight he is in; in Thousand Cuts he comes back to the new tile (Claude's reading)
+    public override void TriggerTransplant(Tile destination)
+    {
+        if (!TransplantReady || occupiedTile == null || _goingTo != null || destination == null || destination == occupiedTile
+            || destination.sharer != null) return;
+        if (occupiedTile.sharer == this) occupiedTile.sharer = null;
+        SetCarryHover(false);
+        DiscardDeadRecord(destination, true);
+        destination.sharer = this;
+        _goingTo = destination;
+        transplantCooldownTimer = TransplantFertilizerEffect.IsActive
+            ? Mathf.Min(RelocateCooldown, TransplantFertilizerEffect.CooldownSeconds) : RelocateCooldown;
+        if (_place == Place.Cutting) return;
+        SetPlace(Place.Moving);
+    }
+
+    // his tile, the bonus of its height and its pot change as he gets there (a proposal of the prompt)
+    private void Arrive()
+    {
+        occupiedTile = _goingTo;
+        _goingTo = null;
+        ApplyHighgroundBonus(occupiedTile.isHighground);
+        SitInPot();
+        SetPlace(Place.Home);
+    }
+
+    // ---------- his life ----------
     protected override void Awake()
     {
         base.Awake();
         LoadData();
-        basePassiveDuration = 8f;
-        Entity.OnEntityHit += OnAnyEntityHit;
+        _collider = GetComponent<Collider2D>();
+        _body = GetMainRenderer();
+        if (_body != null) { _restSprite = _body.sprite; _restOrder = _body.sortingOrder; }
+        Transform shadow = transform.Find("Shadow");
+        if (shadow != null) _shadow = shadow.GetComponent<SpriteRenderer>();
+        SetPlace(Place.Home);
 
         if (SkillTreeManager.HasUnlock(this, InstantSkillUnlock))
         {
@@ -71,225 +102,229 @@ public class LeafAssassin : Shooter
         }
     }
 
-    protected override void OnDestroy()
+    protected override void Start()
     {
-        base.OnDestroy();
-        Entity.OnEntityHit -= OnAnyEntityHit;
+        base.Start();
+        _run.Stand(transform.position);
+        if (occupiedTile == null) return;
+        _run.Stand(HomePoint(occupiedTile));
+        transform.position = At(_run.Position);
     }
 
-    private void OnAnyEntityHit(EntityEventData data)
+    // his ghost lies on his tile the way he stands there, not as he was out on the path
+    public override void Kill()
     {
-        if (data.source != this) return;
-        // passive, base kit (Tommy, 2026-12-08): a hit of his on a carrier (Duskdarter, Darkling Beetle) makes it drop the
-        // insect it carries; a damage over time tick of his is no hit (Claude's pick, proposal)
-        if (data.target is ICarrierInsect carrier && carrier.CarriedInsect != null
-            && (data.tags == null || System.Array.IndexOf(data.tags, DamageTag.DoT) < 0))
-        {
-            carrier.DropCarriedInsect();
-            // Hindering Arrows, passive max level: only when his hit breaks a tie, and a later hit doesn't start the time
-            // again (Tommy, 2026-12-08; ICarrierInsect.HoldPickups)
-            if (IsPath2Maxed) carrier.HoldPickups(HinderingSeconds);
-        }
-        // Executioner: any hit of his own that leaves an insect below 10% Health finishes it off
-        if (!SkillTreeManager.HasUnlock(this, ExecutionerUnlock)) return;
-        if (data.target is not Insect insect || !insect.IsAlive) return;
-        if (insect.health > 0f && insect.health <= insect.maxHealth * ExecutionerHealthThreshold) insect.Kill(this);
+        LieDown();
+        base.Kill();
     }
 
-    public override void UpdateStats()
+    public override void Kill(Entity source)
     {
-        // passive grants a flat base crit bonus at level 0 plus/Lvl. scaling.
-        // set before base.UpdateStats so the derived criticalChance picks it up
-        baseCriticalChance = data.baseCriticalChance
-            + (LeafStats?.baseCritChanceBonus ?? 0.1f)
-            + (LeafStats?.path2CritChancePerLevel ?? 0.05f) * effectivePath2Level;
+        LieDown();
+        base.Kill(source);
+    }
 
-        // the attack's max level bonus is Long Shot now (on the arrow), no longer +30 Armor Penetration (Tommy, 2026-12-08)
-        base.UpdateStats();
+    private void LieDown()
+    {
+        if (_body == null || _body.transform == transform) return;
+        DrawHop(0f);
+        _body.sprite = _restSprite;
+        SetSeen(1f);
+        if (occupiedTile != null && occupiedTile.isOccupied) _body.transform.position += (Vector3)Beside;
     }
 
     protected override void Update()
     {
-        base.Update();
-        basePiercing = data.basePiercing + effectivePath2Level;
+        base.Update();   // Aura sets attackCooldown = 1 / attackSpeed
+        // a copy in a portrait stands on no tile
+        if (occupiedTile == null || !IsAlive) return;
+        float dt = Time.deltaTime;
+        if (attackCooldownTimer < attackCooldown) attackCooldownTimer += dt;
+        _ran = false;
+        // stunned he stands still, but a leap or a fall goes on to its end
+        bool held = IsStunned || IsChanneling;
+        switch (_place)
+        {
+            case Place.Home:    StayHome(dt, held); break;
+            case Place.Moving:  if (!held || _run.InAir) RunToNewTile(dt); break;
+        }
+        DrawHop(_run.Hop);
+        FollowGround();
     }
 
-    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): an insect in his range, as his own auto cast had it (it waited
-    // for an insect, now it must be one he can shoot); the skill just speeds up his own shots. its score is that insect's
-    public override AutoCastPlan PlanAutoCast() => WhenInsectInRange(ActivateSkill);
+    // on his tile he slides over when another plant comes to stand there, and back when it is gone
+    private void StayHome(float dt, bool held)
+    {
+        Vector2 home = HomePoint(occupiedTile);
+        _run.Stand(Vector2.MoveTowards(transform.position, home, SlideSpeed * dt));
+        transform.position = At(_run.Position);
+    }
 
-    public override bool IsValidNightTarget(Insect insect, float distance) => !cannotTargetInsects;
+    private void RunToNewTile(float dt)
+    {
+        if (Run(HomePoint(_goingTo), RelocateSpeed, dt)) Arrive();
+    }
 
-    // his vision can never be impaired - blocks any accuracy-reducing debuff outright rather than
-    // just resisting it, so Accuracy can never be lowered below base no matter what lands on him.
-    // nothing in the game currently targets a plant with these (Blind/BlindingPollenEffect are
-    // only ever applied to insects right now), but this keeps him immune the moment anything ever does
+    // goes on toward a point, leaping over what is in the way, with the green trail behind him. true once he stands there
+    private bool Run(Vector2 goal, float speed, float dt)
+    {
+        Vector2 before = transform.position;
+        bool there = _run.Step(goal, speed, dt, occupiedTile, _goingTo);
+        transform.position = At(_run.Position);
+        _ran = _run.Ran;
+        if (_run.Landed) Land();
+        if (Mathf.Abs(_run.Heading.x) > 0.1f) _faceRight = _run.Heading.x > 0f;
+        _trail += Vector2.Distance(before, transform.position);
+        if (_trail >= TrailEvery) { _trail = 0f; LeafTrail.Leave(_body); }
+        return there;
+    }
+
+    private void Land()
+    {
+        _landedAt = Time.time;
+        Puff(_run.Position, LandPuff);
+    }
+
+    // the ground under him, for its height, the tree tops over it and his shadow on water
+    private void FollowGround()
+    {
+        Tile under = _place == Place.Home ? occupiedTile : _run.InAir ? null : Tile.At(transform.position);
+        if (ReferenceEquals(under, _ground)) return;
+        _ground = under;
+        SortUnderTrees();
+        SetGroundShadow();
+    }
+
+    public override void Damage(float damageDealt, DamageType damageType, ElementalType elementalType, DamageTag[] damageTag)
+    {
+        if (Untouchable) return;
+        base.Damage(damageDealt, damageType, elementalType, damageTag);
+    }
+
+    public override bool Damage(float damageDealt, DamageType damageType, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null, Insect striker = null)
+    {
+        if (Untouchable) return false;
+        return base.Damage(damageDealt, damageType, elementalType, source, canCrit, damageTag, forceCrit, onHitEffectivenessOverride, striker);
+    }
+
     public override void ApplyEffect(StatusEffect effect)
     {
-        if (effect is BlindEffect || effect is BlindingPollenEffect) return;
+        if (Untouchable && effect.effectType == StatusEffect.Type.negative && !effect.climate) return;
         base.ApplyEffect(effect);
     }
 
-    protected override void OnShoot()
+    // ---------- how he looks ----------
+    // his idle plays on his Animator, and everything else is put over it here, after it: the strike, the leap, the landing and the run
+    private const int LandPuff = 7, TeleportPuff = 5;
+    private const float TrailEvery = 0.35f, BodyHeight = 0.15f;
+    private float _shownHop, _trail, _landedAt = -10f, _strikeUntil = -10f, _seen = 1f;
+    private bool _posed;
+
+    private void Puff(Vector2 at, int leaves) => LeafPuff.Show(At(at), LeafStats != null ? LeafStats.leaf : null, _body, leaves);
+
+    // his body is that much higher, his shadow stays on the ground
+    private void DrawHop(float hop)
     {
-        if (!IsPath2Maxed) return;
-        VerdantFervorEffect existing = GetEffect<VerdantFervorEffect>();
-        if (existing != null)
-            existing.AddStack();
-        else
-            ApplyEffect(new VerdantFervorEffect(this, passiveDuration, 1, this));
+        if (_body == null || _body.transform == transform || Mathf.Approximately(hop, _shownHop)) return;
+        _body.transform.localPosition += Vector3.up * (hop - _shownHop);
+        _shownHop = hop;
     }
 
-    // his arrows fly straight where the insect will be when they get there (Tommy, 2026-12-24: movement predicted rather than
-    // homing), along its path round its turns (Insect.InterceptFor), not the shooters' straight line guess
-    protected override Vector3 PredictTargetPosition(GameObject target)
+    public override Vector3 BodyLift => Vector3.up * _shownHop;
+    public override Transform BodyTransform => _body != null ? _body.transform : transform;
+    // in the water he turns over at his shadow while he leaps
+    public override float? GroundLine => _shownHop > 0.01f && _shadow != null ? _shadow.transform.localPosition.y : (float?)null;
+    protected override bool BodyBusy => _place != Place.Home;
+
+    private void LateUpdate()
     {
-        Insect insect = target != null ? target.GetComponent<Insect>() : null;
-        if (insect == null) return target != null ? target.transform.position : transform.position;
-        Vector3 at = insect.InterceptFor(transform.position, projectileSpeed);
-        at.z = transform.position.z;
-        return at;
+        if (_body == null || occupiedTile == null) return;
+        Sprite pose = Pose();
+        if (pose != null) _body.sprite = pose;
+        // his Animator draws the next frame of his idle by itself
+        else if (_posed && (bodyAnimator == null || bodyAnimator.runtimeAnimatorController == null)) _body.sprite = _restSprite;
+        _posed = pose != null;
+        // in the air he passes over the other plants
+        int order = _run.InAir ? _restOrder + 1 : _restOrder;
+        if (_body.sortingOrder != order) _body.sortingOrder = order;
+        if (_ran || _run.InAir || Time.time < _strikeUntil) _body.flipX = _faceRight;
+        SyncOutline();
+        KeepCircleOnTile();
     }
 
-    protected override void Shoot(Vector3 target)
+    private int _restOrder;
+
+    private Sprite Pose()
     {
-        if (HasEffect<RapidFocusEffect>() && IsPath3Maxed)
+        LeafAssassinData look = LeafStats;
+        if (look == null) return null;
+        if (Time.time < _strikeUntil) return look.strikePose;
+        if (_run.InAir)
         {
-            FireVolley(target);
-            return;
+            // he takes off, then stays in the air. a short leap has a quicker take off, so there is always some of both
+            float each = Mathf.Min(look.takeOffFrameSeconds, _run.AirLength * 0.15f);
+            int count = look.takeOffFrames != null ? look.takeOffFrames.Length : 0;
+            if (_run.AirTime < each * count) return look.takeOffFrames[Mathf.Clamp((int)(_run.AirTime / Mathf.Max(0.001f, each)), 0, count - 1)];
+            return Loop(look.airFrames, look.airFrameSeconds, _run.AirTime - each * count);
         }
-        FireArrow(FindTarget(), target);
+        float since = Time.time - _landedAt;
+        // running on after a leap he shows only its first frame, standing he comes to his feet
+        if (_ran) return since < FrameSeconds(look, 0) ? First(look.landFrames) : look.runPose;
+        if (look.landFrames != null)
+            for (int i = 0; i < look.landFrames.Length; i++)
+            {
+                float lasts = FrameSeconds(look, i);
+                if (since < lasts) return look.landFrames[i];
+                since -= lasts;
+            }
+        return look.crouchesAtHome && _place == Place.Home ? look.crouchPose : null;
     }
 
-    private void FireVolley(Vector3 target)
+    private static float FrameSeconds(LeafAssassinData look, int frame) =>
+        look.landFrameSeconds != null && frame < look.landFrameSeconds.Length ? look.landFrameSeconds[frame] : 0.09f;
+
+    private static Sprite First(Sprite[] frames) => frames != null && frames.Length > 0 ? frames[0] : null;
+
+    private static Sprite Loop(Sprite[] frames, float each, float at) =>
+        frames == null || frames.Length == 0 ? null : frames[(int)(Mathf.Max(0f, at) / Mathf.Max(0.01f, each)) % frames.Length];
+
+    // how much of him is drawn. faded he has no selection outline, which would show through him, only his green line
+    private bool Faded => _seen < 0.99f;
+
+    private void SetSeen(float seen)
     {
-        Vector3 baseDir = (target - transform.position).normalized;
-        int arrowCount = 5;
-        int centerIndex = arrowCount / 2;
-        float totalSpread = 30f;
-        float spacing = totalSpread / (arrowCount - 1);
-        float startAngle = -totalSpread / 2f;
-        GameObject primaryTarget = FindTarget();
-
-        for (int i = 0; i < arrowCount; i++)
-        {
-            float angle = startAngle + spacing * i;
-            Vector3 rotatedDir = Quaternion.Euler(0f, 0f, angle) * baseDir;
-            Vector3 arrowTarget = transform.position + rotatedDir * maxRange;
-            FireArrow(i == centerIndex ? primaryTarget : null, arrowTarget);
-        }
+        if (_body == null) return;
+        Color colour = _body.color;
+        if (!Mathf.Approximately(colour.a, seen)) { colour.a = seen; _body.color = colour; }
+        if (_shadow != null && _shadow.enabled != seen > 0.3f) _shadow.enabled = seen > 0.3f;
+        if (Mathf.Approximately(_seen, seen)) return;
+        _seen = seen;
+        if (Faded) DropHighlight();
+        else if (IsSelected) SetHighlight(Color.white);
     }
 
-    private void FireArrow(GameObject targetObj, Vector3 targetPos)
+    public override void SetHighlight(Color color)
     {
-        GameObject projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
-        LeafArrowProjectile arrow = projectile.GetComponent<LeafArrowProjectile>();
-        if (arrow != null)
-        {
-            arrow.SetTarget(targetObj);
-            arrow.Initialize(targetPos, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
-            arrow.SetUp(LeapingArrows, BounceRadius, BounceSpeedMultiplier, SkillTreeManager.HasUnlock(this, RicochetUnlock),
-                IsPath1Maxed ? LongShotPerTile : 0f, LongShotCap);
-        }
+        if (Faded) DropHighlight();
+        else base.SetHighlight(color);
     }
 
-    public override void OnPath1Upgrade(int level)
+    // no bars while he can't be hurt, and beside another plant only while he is the one selected, or they would lie on that one's
+    // (Claude's pick)
+    protected override bool WidgetHidden =>
+        Untouchable || (_place == Place.Home && !IsSelected && occupiedTile != null && occupiedTile.isOccupied);
+
+    // his circle shows the tiles he covers, round his tile wherever he is
+    public override bool ShowDarkCircle => false;
+
+    private void KeepCircleOnTile()
     {
-        baseAttackDamage   = data.baseAttackDamage   + (LeafStats?.path1AttackDamagePerLevel  ?? 5f)    * level;
-        baseAttackSpeed    = data.baseAttackSpeed    + (LeafStats?.path1AttackSpeedPerLevel   ?? 0.05f) * level;
+        if (RangeCircle == null) return;
+        Vector3 at = occupiedTile.transform.position;
+        at.z = RangeCircle.position.z;
+        if (RangeCircle.position != at) RangeCircle.position = at;
     }
 
-    public override void OnPath2Upgrade(int level) { }
-
-    public override void OnPath3Upgrade(int level)
-    {
-        baseSkillDuration = data.baseSkillDuration + (LeafStats?.path3SkillDurationPerLevel ?? 0.5f) * level;
-    }
-
-    public override void ActivateSkill()
-    {
-        skillCooldownTimer = skillCooldown;
-        float aspl = LeafStats?.path3AttackSpeedBonusPerLevel ?? 0.25f;
-        float bonus = (LeafStats?.baseSkillAttackSpeedBonus ?? 3f) + aspl * effectivePath3Level + skillDamageMultiplier * magicPower;
-        ApplyEffect(new RapidFocusEffect(this, skillDuration, 1, this, bonus));
-    }
-
+    // ---------- texts ----------
     public override string GetName() => TitleName("green");
-
-    public override string GetDescription() =>
-        $"The {GetName()} shoots slow but precise arrow shots from across the garden.";
-
-    public override string GetPath1Name() => "Attack";
-    public override string GetPath2Name() => "Passive";
-    public override string GetPath3Name() => "Skill";
-
-    public override string GetAttackDescription() =>
-        $"Shoots slow but precise and fierce arrows at his target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.";
-
-    public override string GetPath1Description(bool details = false)
-    {
-        float adpl = LeafStats?.path1AttackDamagePerLevel ?? 5f;
-        float aspl = LeafStats?.path1AttackSpeedPerLevel  ?? 0.05f;
-        string desc = details
-            ? $"Shoots slow but precise and fierce arrows at his target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}."
-            : GetAttackDescription();
-        return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
-               $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
-               $"Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]\n\n" +
-               $"{Level5Section(path1Level, $"<color=green><b>Long Shot:</b></color> his arrows deal <color=green><b>{LongShotPerTile * 100f:0.#}%</b></color> more damage for every tile they travel, up to <color=green><b>{LongShotCap * 100f:F0}%</b></color>.")}\n\n" +
-               $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
-               ShiftHint(details);
-    }
-
-    public override string GetPassiveDescription()
-    {
-        float baseCrit = LeafStats?.baseCritChanceBonus    ?? 0.1f;
-        float critpl   = LeafStats?.path2CritChancePerLevel ?? 0.05f;
-        float totalCrit = baseCrit + critpl * effectivePath2Level;
-        return $"The {GetName()}'s vision can never be impaired.\n\n" +
-               $"His hits make carriers drop the insect they are carrying.\n\n" +
-               $"Gains <color=green><b>{totalCrit * 100f:F0}%</b></color> <color=green>Base Critical Chance</color>, and <color=green><b>{piercing}</b></color> <color=green>Piercing</color>.";
-    }
-
-    public override string GetPath2Description(bool details = false)
-    {
-        float baseCrit = LeafStats?.baseCritChanceBonus    ?? 0.1f;
-        float critpl   = LeafStats?.path2CritChancePerLevel ?? 0.05f;
-        float totalCrit = baseCrit + critpl * effectivePath2Level;
-        string desc = details
-            ? $"The {GetName()}'s vision can never be impaired.\n\n" +
-              $"His hits make carriers drop the insect they are carrying.\n\n" +
-              $"Gains <color=green><b>[({baseCrit * 100f:F0}%) + ({critpl * 100f:F0}%/Lvl.)]</b></color> <color=green>Base Critical Chance</color>, and <color=green><b>[(0) + (1/Lvl.)]</b></color> <color=green>Piercing</color>."
-            : GetPassiveDescription();
-        return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
-               $"Increase <color=green>Piercing</color> by <color=green><b>1</b></color> per level. [<color=green><b>+{effectivePath2Level}</b></color>]\n\n" +
-               $"Increase <color=green>Base Critical Chance</color> by <color=green><b>{critpl * 100f:F0}%</b></color> per level. [<color=green><b>+{critpl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
-               $"{Level5Section(path2Level, $"Upon shooting, grant a level of <color=green><b>Verdant Fervor</b></color>, increasing <b>Total Attack Speed</b> by <color=green><b>3%</b></color> per level for <color=green><b>{passiveDuration:F0}s</b></color>.\n\n<color=green><b>Hindering Arrows:</b></color> when his arrow makes a carrier drop its passenger, it cannot pick up another insect for <color=green><b>{HinderingSeconds:0.#}</b></color> seconds.")}\n\n" +
-               $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
-               ShiftHint(details);
-    }
-
-    public override string GetSkillDesription()
-    {
-        float aspl  = LeafStats?.path3AttackSpeedBonusPerLevel ?? 0.25f;
-        float baseAS = LeafStats?.baseSkillAttackSpeedBonus    ?? 3f;
-        return $"Enter a state of <color=green><b>Rapid Focus</b></color>, increasing <color=green>Attack Speed</color> by <color=green><b>{(baseAS + aspl * effectivePath3Level) * 100f + skillDamageMultiplier * magicPower * 100f:F0}%</b></color>, for <color=green><b>{skillDuration}</b></color> seconds.";
-    }
-
-    public override string GetPath3Description(bool details = false)
-    {
-        float aspl  = LeafStats?.path3AttackSpeedBonusPerLevel ?? 0.25f;
-        float durpl = LeafStats?.path3SkillDurationPerLevel    ?? 0.5f;
-        float baseAS = LeafStats?.baseSkillAttackSpeedBonus    ?? 3f;
-        string desc = details
-            ? $"Enter a state of <color=green><b>Rapid Focus</b></color>, increasing <color=green>Attack Speed</color> by <color=green><b>[({baseAS * 100f:F0}%) + ({aspl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{skillDamageMultiplier * 100f:F0}% Magic Power</color>]</b></color>, for <color=green><b>[({data.baseSkillDuration:F1}) + ({durpl:F1}/Lvl.)]</b></color> seconds."
-            : GetSkillDesription();
-        return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
-               $"Increase Attack Speed bonus by <color=green><b>{aspl * 100f:F0}%</b></color> per level. [<color=green><b>+{aspl * effectivePath3Level * 100f:F0}%</b></color>]\n\n" +
-               $"Increase duration by <color=green><b>{durpl:F1}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath3Level:F1}</b></color>]\n\n" +
-               $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, "While the skill is active, shots instead fire a volley of <color=green><b>5</b></color> arrows in a <color=green><b>30°</b></color> cone.")}\n\n" +
-               $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
-               ShiftHint(details);
-    }
 }

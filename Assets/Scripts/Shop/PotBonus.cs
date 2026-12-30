@@ -26,7 +26,9 @@ public class PotBonus : MonoBehaviour
 
     private void Update()
     {
+        // the Leaf Assassin has it only while he stands there alone (a proposal of GD - Leaf Assassin Prompt)
         Plant now = Plant.GetPlantOnTile(tile);
+        if (now == null) now = Plant.GetPlantOnTile(tile, true);
         if (now != holder)
         {
             if (holder != null) Give(holder, -1f);

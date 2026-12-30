@@ -47,6 +47,8 @@ public class Snowdrop : Shooter
     // revives - a brand new instance - gets automatically picked back up instead of leaving a
     // stale link
     private Tile boundTile;
+    // the bond is with the Leaf Assassin there, not with the plant he shares that tile with
+    private bool boundSharer;
     private Plant boundPartner;
     private Plant _bondHighlighted;
     private static readonly Color BondHighlightColor = new Color(0.4f, 0.9f, 1f);
@@ -635,6 +637,7 @@ public class Snowdrop : Shooter
             return;
         }
         boundTile = targetPlant.occupiedTile;
+        boundSharer = targetPlant.SharesTile;
         // his bind plays once (a proposal of the prompt); an attack or his skill cuts it short
         _bondSoundDue = true;
         if (_move is Move.Idle or Move.SkillEnd or Move.Bind) StartMove(Move.Bind);
@@ -670,7 +673,9 @@ public class Snowdrop : Shooter
     // Snow Mark (if any)
     private void ResyncBond()
     {
-        Plant current = boundTile != null ? Plant.GetPlantOnTile(boundTile) : null;
+        // the Leaf Assassin takes his bond along when he moves to another tile
+        if (boundSharer && boundPartner != null && boundPartner.occupiedTile != null) boundTile = boundPartner.occupiedTile;
+        Plant current = boundTile != null ? Plant.GetPlantOnTile(boundTile, boundSharer) : null;
 
         bool boundPartnerGone = boundPartner == null;
         if (boundPartnerGone || current != boundPartner)
@@ -758,12 +763,13 @@ public class Snowdrop : Shooter
         }
     }
 
-    public override BondState CaptureBondState() => new BondState { partnerTile = boundTile };
+    public override BondState CaptureBondState() => new BondState { partnerTile = boundTile, partnerSharesTile = boundSharer };
 
     public override void RestoreBondState(BondState state)
     {
         if (state.partnerTile == null) return;
         boundTile = state.partnerTile;
+        boundSharer = state.partnerSharesTile;
     }
 
     public override void OnPath1Upgrade(int level)

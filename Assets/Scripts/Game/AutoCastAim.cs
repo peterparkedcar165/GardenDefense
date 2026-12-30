@@ -182,8 +182,8 @@ public static class AutoCastAim
         foreach (KeyValuePair<Vector2Int, Tile> entry in Tile.allTiles)
         {
             Tile tile = entry.Value;
-            if (tile == null || !tile.HasDeadPlant) continue;
-            DeadPlantRecord record = tile.deadPlant;
+            if (tile == null || tile.NextDead == null) continue;
+            DeadPlantRecord record = tile.NextDead;
             int level = record.path1Level + record.path2Level + record.path3Level;
             if (level > bestLevel || (level == bestLevel && record.totalSunSpent > bestSun))
             {

@@ -189,7 +189,7 @@ public class SkillTargetingManager : MonoBehaviour
                 {
                     Vector3 tileClickPos = GetMouseWorldPosition();
                     Vector2Int key = Tile.TileKey(tileClickPos);
-                    if (Tile.allTiles.TryGetValue(key, out Tile clickedTile) && clickedTile.HasDeadPlant)
+                    if (Tile.allTiles.TryGetValue(key, out Tile clickedTile) && clickedTile.NextDead != null)
                         ConfirmDeadTile(clickedTile);
                 }
             }

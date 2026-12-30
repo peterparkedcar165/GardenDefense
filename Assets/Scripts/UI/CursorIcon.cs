@@ -86,8 +86,7 @@ public class CursorIcon : MonoBehaviour
 
         if (PlantSelector.instance.SelectedPlant != null)
         {
-            Collider2D hit = Physics2D.OverlapPoint(worldPosition);
-            Tile tile = hit != null ? hit.GetComponent<Tile>() : null;
+            Tile tile = TileFor(cachedPlant, worldPosition);
 
             bool tutorialBlocked = tile != null && cachedPlant != null && cachedPlant.data != null && cachedPlant.data.plantName == "AcornKnight"
                 && TutorialManager.instance != null && TutorialManager.instance.BlocksAcornKnightPlacement(tile.tileType);
@@ -120,8 +119,7 @@ public class CursorIcon : MonoBehaviour
             }
             SpriteRenderer transplantRenderer = cachedTransplantRenderer;
 
-            Collider2D hit = Physics2D.OverlapPoint(worldPosition);
-            Tile tile = hit != null ? hit.GetComponent<Tile>() : null;
+            Tile tile = TileFor(transplanting, worldPosition);
 
             if (tile != null && transplanting != null && transplantRenderer != null && System.Array.IndexOf(transplanting.allowedTiles, tile.tileType) != -1)
             {
@@ -198,7 +196,7 @@ public class CursorIcon : MonoBehaviour
                     tile = hit.GetComponent<Tile>();
                     if (tile == null) tile = hit.GetComponentInParent<Tile>();
                 }
-                if (tile != null && (tile.flowerPot != null || tile.waterPot != null))
+                if (tile != null && (tile.sharer != null || tile.flowerPot != null || tile.waterPot != null))
                 {
                     Vector2 tileScreenPos = cam.WorldToScreenPoint(tile.transform.position);
                     Show(shovelSprite, tileScreenPos);
@@ -233,6 +231,19 @@ public class CursorIcon : MonoBehaviour
             icon.enabled = false;
             HideRangePreview();
         }
+    }
+
+    // the tile the picked plant would go on: the one whose collider is under the pointer, or for the Leaf Assassin any with
+    // room for him, another plant on it or not
+    private static Tile TileFor(Plant plant, Vector2 worldPosition)
+    {
+        if (plant != null && plant.SharesTile)
+        {
+            Tile shared = Tile.At(worldPosition);
+            return shared != null && shared.HasRoomFor(plant) ? shared : null;
+        }
+        Collider2D hit = Physics2D.OverlapPoint(worldPosition);
+        return hit != null ? hit.GetComponent<Tile>() : null;
     }
 
     private void ShowRangePreview(Tile tile)

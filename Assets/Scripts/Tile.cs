@@ -101,6 +101,16 @@ public class Tile : MonoBehaviour
     // a plant fell here and can be brought back. unity fills deadPlant with an empty record on every tile
     // (the class is serializable), so the record alone says nothing: a fallen plant's record has its prefab
     public bool HasDeadPlant => deadPlant != null && deadPlant.prefab != null;
+
+    // ---------- a second place ----------
+    // the Leaf Assassin may share a tile with one other plant (Tommy, 2026-12-29, GD - Leaf Assassin Prompt): his own place on
+    // this one, his alone to take (Plant.SharesTile). isOccupied, deadPlant and the collider keep meaning the other plant, so
+    // with him alone here the tile still reads as free and another plant can be placed with him. his ghost has its own place too
+    [System.NonSerialized] public Plant sharer;
+    [System.NonSerialized] public DeadPlantRecord deadSharer;
+    public bool HasDeadSharer => deadSharer != null && deadSharer.prefab != null;
+    // the fallen plant a revive brings back from here, null for none: the other plant first, then him (Claude's pick)
+    public DeadPlantRecord NextDead => HasDeadPlant ? deadPlant : HasDeadSharer ? deadSharer : null;
     public bool isWaterAdjacent = false;
     public bool isHeatAdjacent  = false;
     // true if this exact tile radiates heat, independent of its resolved tileType — lets a
@@ -217,6 +227,45 @@ public class Tile : MonoBehaviour
         return name.Contains("boulder") || name.Contains("bush");
     }
 
+    // he stands here alone: his collider is off at home, so the pointer over the tile is over him
+    private void OnMouseEnter()
+    {
+        if (sharer != null) sharer.SetCarryHover(true);
+    }
+
+    private void OnMouseExit()
+    {
+        if (sharer != null) sharer.SetCarryHover(false);
+    }
+
+    // with him alone here a click is his, unless the player is placing something, moving a plant or choosing a fallen one
+    private bool ClickIsSharers(PlantSelector selector) =>
+        sharer != null && selector.SelectedPlant == null && !selector.transplantMode && !selector.flowerPotMode
+        && !selector.waterPotMode && !selector.pickaxeMode
+        && !(SkillTargetingManager.instance != null && SkillTargetingManager.instance.IsDeadTileTargeting);
+
+    // a click on the plant standing here while the Leaf Assassin is being placed or moved: he goes on its tile. false for any
+    // other click, which is the plant's own
+    public bool TakesSharerClick()
+    {
+        PlantSelector selector = PlantSelector.instance;
+        if (selector == null) return false;
+        if (selector.transplantMode)
+        {
+            if (selector.transplantingPlant == null || !selector.transplantingPlant.SharesTile) return false;
+            MoveHere(selector);
+            return true;
+        }
+        Plant placing = selector.SelectedPlant != null ? selector.SelectedPlant.GetComponent<Plant>() : null;
+        if (placing == null || !placing.SharesTile) return false;
+        PlaceHere(selector);
+        return true;
+    }
+
+    // whether a plant could be placed here or moved here now
+    public bool HasRoomFor(Plant plant) =>
+        plant != null && System.Array.IndexOf(plant.allowedTiles, tileType) != -1 && (plant.SharesTile ? sharer == null : !isOccupied);
+
     private void OnMouseDown()
     {
         if (UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject()) return;
@@ -229,6 +278,10 @@ public class Tile : MonoBehaviour
 
         PlantSelector selector = FindAnyObjectByType<PlantSelector>();
         if (selector == null) return;
+
+        if (ClickIsSharers(selector)) { sharer.ClickedOnField(); return; }
+        // no pot goes under him, as under any plant (Claude's pick)
+        if (sharer != null && (selector.flowerPotMode || selector.waterPotMode)) return;
 
         if (selector.uprootMode && tileType == TileType.Potted && flowerPot != null)
         {
@@ -292,21 +345,33 @@ public class Tile : MonoBehaviour
 
         if (selector.transplantMode)
         {
-            Plant transplanting = selector.transplantingPlant;
-            if (transplanting == null) { selector.CancelTransplantMode(); return; }
-            if (System.Array.IndexOf(transplanting.allowedTiles, tileType) == -1)
-            {
-                Debug.Log("Cannot transplant here!");
-                return;
-            }
-            transplanting.TriggerTransplant(this);
-            selector.CancelTransplantMode();
+            MoveHere(selector);
             return;
         }
 
         if (selector.SelectedPlant == null)
         return;
 
+        PlaceHere(selector);
+    }
+
+    // the plant being moved (Transplant, or the Leaf Assassin's own Move) comes here
+    private void MoveHere(PlantSelector selector)
+    {
+        Plant transplanting = selector.transplantingPlant;
+        if (transplanting == null) { selector.CancelTransplantMode(); return; }
+        if (System.Array.IndexOf(transplanting.allowedTiles, tileType) == -1)
+        {
+            Debug.Log("Cannot transplant here!");
+            return;
+        }
+        transplanting.TriggerTransplant(this);
+        selector.CancelTransplantMode();
+    }
+
+    // the plant picked from the bar is bought and placed here
+    private void PlaceHere(PlantSelector selector)
+    {
         GameManager gm = FindAnyObjectByType<GameManager>();
         Debug.Log("Found game manager");
         if (gm == null)
@@ -335,21 +400,19 @@ public class Tile : MonoBehaviour
 
         if (gm.SpendSun(cost))
         {
-            // the ghost here can't be revived any more, its exp is kept for the level
-            Plant.DiscardDeadRecord(this);
+            // the ghost in its place can't be revived any more, its exp is kept for the level
+            Plant.DiscardDeadRecord(this, selectedPlant.SharesTile);
             GameObject placedPlant = Instantiate(selector.SelectedPlant, transform.position, Quaternion.identity);
             GameManager.instance.PlaySound(GameManager.instance.plantPlace);
             Plant plant = placedPlant.GetComponent<Plant>();
             plant.selfPrefab = selector.SelectedPlant;
             plant.totalSunSpent += cost;
-            plant.occupiedTile = this;
+            plant.TakeTile(this);
             Plant.ClearGhostsOfSameType(plant);
             plant.ApplyHighgroundBonus(isHighground);
             plant.SortUnderTrees();
             plant.SitInPot();
             plant.SetGroundShadow();
-            isOccupied = true;
-            GetComponent<Collider2D>().enabled = false;
             selector.ClearSelection();
             FertilizerManager.instance?.NotifyPlantBought(plant);
             Debug.Log("Spent " + cost);

@@ -40,7 +40,7 @@ public class LeafArrowProjectile : Projectile
     private float travelled;
     private Vector3 lastPos;
 
-    // set by LeafAssassin right after Initialize(), from his Plant Growth unlocks and LeafAssassinData
+    // set by the Leaf Ranger right after Initialize(), from his Plant Growth unlocks and his data (nobody shoots it now)
     public void SetUp(bool leapingArrows, float radius, float speedMultiplier, bool ricochets, float longShotPerTile, float longShotCap)
     {
         leaping = leapingArrows;

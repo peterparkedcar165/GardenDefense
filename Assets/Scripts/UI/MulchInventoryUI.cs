@@ -471,7 +471,9 @@ public class MulchInventoryUI : MonoBehaviour
         world.z = 0f;
         if (Tile.allTiles.TryGetValue(Tile.TileKey(world), out Tile tile))
         {
+            // of two on a tile the Leaf Assassin takes it while he is the one selected (Claude's pick), or when he is alone
             Plant onTile = Plant.GetPlantOnTile(tile);
+            if (tile.sharer != null && (onTile == null || tile.sharer.IsSelected)) onTile = tile.sharer;
             if (onTile != null && onTile.IsAlive) return onTile;
         }
         foreach (Collider2D hit in Physics2D.OverlapPointAll(world))
