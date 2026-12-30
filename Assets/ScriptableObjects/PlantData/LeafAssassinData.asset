@@ -105,7 +105,7 @@ MonoBehaviour:
   attackSound:
     clips:
     - clip: {fileID: 8300000, guid: e3d886b2aba44fa0a93914dcd2836fbf, type: 3}
-      volume: 0.3
+      volume: 0.15
       minPitch: 0.92
       maxPitch: 1.08
       alwaysPlay: 0
@@ -114,7 +114,7 @@ MonoBehaviour:
   skillSound:
     clips:
     - clip: {fileID: 8300000, guid: 664526a40ca54c429672e539547c0f25, type: 3}
-      volume: 0.2
+      volume: 0.3
       minPitch: 0.97
       maxPitch: 1.03
       alwaysPlay: 0
@@ -200,7 +200,7 @@ MonoBehaviour:
   dashSound:
     clips:
     - clip: {fileID: 8300000, guid: 7f67881a8c9e419092adc2cd36730114, type: 3}
-      volume: 0.15
+      volume: 0.1
       minPitch: 0.95
       maxPitch: 1.08
       alwaysPlay: 0
