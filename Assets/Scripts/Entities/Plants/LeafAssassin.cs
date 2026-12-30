@@ -303,8 +303,27 @@ public class LeafAssassin : Aura
     protected override bool IsWithinAttackRange(Insect insect, float distance)
     {
         if (occupiedTile == null || TwinExcluded(insect)) return false;
-        if (_inReachOnly && Vector2.Distance(transform.position, insect.GetApproachPoint(transform.position)) > StrikeReach) return false;
+        if (_inReachOnly && (Vector2.Distance(transform.position, insect.GetApproachPoint(transform.position)) > StrikeReach || !OnItsGround(insect))) return false;
         return insect.SeenDistance(Vector2.Distance(occupiedTile.transform.position, insect.transform.position)) <= attackRange;
+    }
+
+    // high ground and low, as for every melee fighter (Tommy, 2026-12-29: "should not be able to attack a ground insect while he's on a
+    // highground tile, and vice versa. he should also not aim to move to a highground tile to attack a ground insect"): he strikes
+    // an insect only from the ground it stands on, by the tile, and goes only to a spot on that ground. from a tile up on a cliff he
+    // leaps down to it first (Claude's reading). one in the air is at his height wherever he is
+    private static bool IsHigh(Vector2 at)
+    {
+        Tile tile = Tile.At(at);
+        return tile != null && tile.isHighground;
+    }
+
+    private bool OnItsGround(Insect insect) => IsHigh(transform.position) == IsHigh(insect.transform.position);
+
+    // whether he has room to stand there beside it, on its ground
+    private bool RoomBeside(Insect insect, Vector2 side)
+    {
+        Vector2 at = insect.transform.position;
+        return !LeapRun.Shut(at + side, occupiedTile) && IsHigh(at + side) == IsHigh(at);
     }
 
     // an insect of the wave that a strike of his can land on
@@ -347,8 +366,8 @@ public class LeafAssassin : Aura
         Vector2 ahead = Heading(_target);
         _side = (Mathf.Abs(ahead.x) >= Mathf.Abs(ahead.y) ? new Vector2(-Mathf.Sign(ahead.x), 0f) : new Vector2(0f, -Mathf.Sign(ahead.y))) * StandOff;
         // no room there: the other side, or right on it
-        if (LeapRun.Shut((Vector2)_target.transform.position + _side, occupiedTile)) _side = -_side;
-        if (LeapRun.Shut((Vector2)_target.transform.position + _side, occupiedTile)) _side = Vector2.zero;
+        if (!RoomBeside(_target, _side)) _side = -_side;
+        if (!RoomBeside(_target, _side)) _side = Vector2.zero;
     }
 
     // while he is Invisible he always goes behind the insect (Tommy, 2026-12-29: "while invisible, when he looks for a new target, he
@@ -358,7 +377,7 @@ public class LeafAssassin : Aura
     {
         Vector2 back = insect.FacesRight ? Vector2.left : Vector2.right;
         for (float off = StandOff; off > 0.2f; off -= 0.2f)
-            if (!LeapRun.Shut((Vector2)insect.transform.position + back * off, occupiedTile)) return back * off;
+            if (RoomBeside(insect, back * off)) return back * off;
         return Vector2.zero;
     }
 
@@ -387,11 +406,13 @@ public class LeafAssassin : Aura
             if (Run(HomePoint(occupiedTile), movementSpeed, dt)) SetPlace(Place.Home);
             return;
         }
-        if (!_closing && Vector2.Distance(transform.position, _target.GetApproachPoint(transform.position)) > StrikeReach * KeepUp) CloseIn();
+        if (!_closing && (Vector2.Distance(transform.position, _target.GetApproachPoint(transform.position)) > StrikeReach * KeepUp || !OnItsGround(_target))) CloseIn();
         if (_closing || _run.InAir)
         {
             // it turned before he was there: round to its back
             if (Invisible) _side = Behind(_target);
+            // it walked on, and there is no room on that side of it any more
+            else if (_side != Vector2.zero && !RoomBeside(_target, _side)) CloseIn();
             if (Run((Vector2)_target.transform.position + _side, movementSpeed, dt)) _closing = false;
             return;
         }
@@ -410,7 +431,7 @@ public class LeafAssassin : Aura
 
     private void HoldTarget()
     {
-        Insect fought = _place == Place.Out && !_run.InAir && Strikable(_target) && !_target.isFlying && SeenBy(_target)
+        Insect fought = _place == Place.Out && !_run.InAir && Strikable(_target) && !_target.isFlying && SeenBy(_target) && OnItsGround(_target)
             && Vector2.Distance(transform.position, _target.GetApproachPoint(transform.position)) <= StrikeReach
             && _target.GetHeldBy(this) ? _target : null;
         if (_held != null && _held != fought) _held.RemoveEffect<EngagedEffect>(this);
@@ -530,7 +551,7 @@ public class LeafAssassin : Aura
     }
 
     // near enough for a strike to land, also when it has moved a little since he began
-    private bool InStrikeReach(Insect insect) => Strikable(insect) && !insect.isFlying
+    private bool InStrikeReach(Insect insect) => Strikable(insect) && !insect.isFlying && OnItsGround(insect)
         && Vector2.Distance(transform.position, insect.GetApproachPoint(transform.position)) <= StrikeReach * 1.5f;
 
     private Insect FindInReach()
@@ -682,11 +703,28 @@ public class LeafAssassin : Aura
         Puff(_run.Position + Vector2.up * (_run.Hop + BodyHeight), TeleportPuff);
     }
 
+    // how far behind it its own ground goes on, up to this far
+    private float RoomBehind(Insect insect, float far)
+    {
+        Vector2 at = insect.transform.position;
+        bool high = IsHigh(at);
+        for (float off = 0.05f; off < far; off += 0.05f)
+            if (IsHigh(at + new Vector2(-_dashSide * off, 0f)) != high) return Mathf.Max(0f, off - 0.05f);
+        return far;
+    }
+
     // share: how much of the way to it he has dashed
     private void GoAlong(float share)
     {
         float height = _dashAt.isFlying ? Mathf.Max(0.2f, _dashAt.GetAimPoint().y - _dashAt.transform.position.y - 0.2f) : 0f;
-        float off = Mathf.Lerp(LeafStats?.dashFrom ?? 1.2f, LeafStats?.dashTo ?? 0.55f, share);
+        float from = LeafStats?.dashFrom ?? 1.2f, to = LeafStats?.dashTo ?? 0.55f;
+        if (!_dashAt.isFlying)
+        {
+            // on its ground all the way: beside a cliff he appears closer behind it, and his dash is shorter (Claude's numbers)
+            from = RoomBehind(_dashAt, from);
+            to = Mathf.Min(to, from, Mathf.Max(0.25f, from - 0.2f));
+        }
+        float off = Mathf.Lerp(from, to, share);
         Vector2 before = _run.Position;
         _run.Hover((Vector2)_dashAt.transform.position + new Vector2(-_dashSide * off, 0f), height);
         transform.position = At(_run.Position);
