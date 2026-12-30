@@ -58,7 +58,7 @@
    "key": "Movement Speed",
    "title": "Movement Speed",
    "color": "#00FF00",
-   "body": "How fast an insect moves along the path."
+   "body": "How fast an insect, or the Leaf Assassin, moves."
   },
   {
    "key": "Elemental Primers",
@@ -6325,10 +6325,11 @@
    "color": "#00FF00",
    "group": "Core",
    "who": [
+    "Plants",
     "Insects"
    ],
-   "desc": "How fast an insect moves along the path.",
-   "how": "In tiles per second. Slows lower it and haste effects raise it. It never drops below <color=#00FF00><b>0</b></color>.",
+   "desc": "How fast an insect, or the Leaf Assassin, moves.",
+   "how": "In tiles per second. Slows lower an insect's and haste effects raise it. It never drops below <color=#00FF00><b>0</b></color>. The Leaf Assassin is the only plant that has it: it is how fast he runs to an insect and back to his tile. He runs faster when he is moved to another tile.",
    "tag": ""
   },
   {

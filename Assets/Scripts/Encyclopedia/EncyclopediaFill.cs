@@ -142,6 +142,9 @@ public static class EncyclopediaFill
             new EncyStat { icon = "st_arm", label = "Armor", value = Num(data.baseArmor) },
             new EncyStat { icon = "st_mr", label = "Magic Armor", value = Num(data.baseMagicArmor) },
         };
+        // the one plant that walks (Tommy, 2026-12-29), under the name an insect's has here
+        if (data is LeafAssassinData runner)
+            plant.stats.Add(new EncyStat { icon = "st_ms", label = "Speed", value = Num(runner.baseMovementSpeed) });
     }
 
     // a plant's description, its attack, passive and skill texts (overview, detailed and their max level bonuses) and its

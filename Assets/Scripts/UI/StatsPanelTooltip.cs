@@ -213,6 +213,9 @@ public class StatsPanelTooltip : MonoBehaviour
         Line("Attack Range:", e.attackRange, e.GrownAttackRange, "F1");
         if (e is Insect mover)
             Line("Movement Speed:", mover.movementSpeed, mover.baseMovementSpeed, "F2");
+        // the one plant that walks (Tommy, 2026-12-29)
+        else if (e is LeafAssassin runner)
+            Line("Movement Speed:", runner.movementSpeed, runner.baseMovementSpeed, "F2");
         Blank();
         ElemLine(Crit, "Crit Chance:", e.criticalChance, e.GrownCriticalChance, "F1", Pct);
         ElemLine(Crit, "Crit Damage:", e.criticalDamage, e.GrownCriticalDamage, "F0", Pct);

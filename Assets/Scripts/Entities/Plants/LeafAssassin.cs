@@ -22,10 +22,10 @@ public class LeafAssassin : Aura
 
     // ---------- his numbers ----------
     private float RelocateCooldown => LeafStats?.relocateCooldown ?? 30f;
-    private float RelocateSpeed    => LeafStats?.relocateSpeed ?? 9f;
+    // as much faster or slower than its number as his Movement Speed is than its base (Claude's pick)
+    private float RelocateSpeed    => (LeafStats?.relocateSpeed ?? 9f) * (baseMovementSpeed > 0f ? movementSpeed / baseMovementSpeed : 1f);
     // the insects within this many tiles of his tile are his to fight, and his range circle shows them
     public float CoverRange        => LeafStats?.coverRange ?? 3f;
-    private float PathSpeed        => LeafStats?.pathSpeed ?? 4f;
     // an insect that doesn't see him takes this much of his damage in all (Tommy: 120%, +20% a level)
     private float UnseenDamage     => (LeafStats?.unseenDamage ?? 1.2f) + (LeafStats?.path1UnseenDamagePerLevel ?? 0.2f) * effectivePath1Level;
     private float InvisibleSeconds => LeafStats?.invisibleSeconds ?? 6f;
@@ -40,6 +40,10 @@ public class LeafAssassin : Aura
     private int CutsKillBonus      => LeafStats?.cutsKillBonus ?? 5;
     private float ExecutionerHealth => LeafStats?.executionerHealth ?? 0.1f;
     private float FallingLeavesStun => LeafStats?.fallingLeavesStun ?? 0.5f;
+
+    // his Movement Speed (Tommy, 2026-12-29: "the leaf assassin should have a movement speed stat"), worked out as an insect's is:
+    // tiles a second as he runs to an insect and home. the only plant that has one
+    [System.NonSerialized] public float movementSpeed, baseMovementSpeed, movementSpeedAdder, movementSpeedMultiplier;
 
     // ---------- where he is ----------
     private enum Place { Home, Moving, Out, Cutting }
@@ -357,13 +361,13 @@ public class LeafAssassin : Aura
         // nothing to fight: home
         if (_target == null)
         {
-            if (Run(HomePoint(occupiedTile), PathSpeed, dt)) SetPlace(Place.Home);
+            if (Run(HomePoint(occupiedTile), movementSpeed, dt)) SetPlace(Place.Home);
             return;
         }
         if (!_closing && Vector2.Distance(transform.position, _target.GetApproachPoint(transform.position)) > attackRange * KeepUp) CloseIn();
         if (_closing || _run.InAir)
         {
-            if (Run((Vector2)_target.transform.position + _side, PathSpeed, dt)) _closing = false;
+            if (Run((Vector2)_target.transform.position + _side, movementSpeed, dt)) _closing = false;
             return;
         }
         if (attackCooldownTimer < attackCooldown) return;
@@ -512,6 +516,8 @@ public class LeafAssassin : Aura
     {
         baseEvasion = PassiveEvasion;
         baseStealth = PassiveStealth;
+        baseMovementSpeed = LeafStats?.baseMovementSpeed ?? 4f;
+        movementSpeed = Mathf.Max(0f, baseMovementSpeed + movementSpeedAdder + baseMovementSpeed * movementSpeedMultiplier);
         base.UpdateStats();
     }
 

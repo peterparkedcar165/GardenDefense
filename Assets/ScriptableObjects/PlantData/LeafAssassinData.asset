@@ -115,8 +115,8 @@ MonoBehaviour:
     clips: []
   relocateCooldown: 30
   relocateSpeed: 9
+  baseMovementSpeed: 4
   coverRange: 3
-  pathSpeed: 4
   invisibleAlpha: 0.35
   path1AttackDamagePerLevel: 4
   path1AttackSpeedPerLevel: 0.05
