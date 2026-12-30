@@ -307,8 +307,13 @@ public class LeafAssassin : Aura
     {
         if (occupiedTile == null || TwinExcluded(insect)) return false;
         if (_inReachOnly && (Vector2.Distance(transform.position, insect.GetApproachPoint(transform.position)) > StrikeReach || !OnItsGround(insect))) return false;
-        return insect.SeenDistance(Vector2.Distance(occupiedTile.transform.position, insect.transform.position)) <= attackRange;
+        return InHisCircle(insect);
     }
+
+    // the circle he hunts in, round his tile wherever he is, and his skill's too (Tommy, 2026-12-29: "skill finding radius should be
+    // the same as attack range")
+    private bool InHisCircle(Insect insect) => occupiedTile != null
+        && insect.SeenDistance(Vector2.Distance(occupiedTile.transform.position, insect.transform.position)) <= attackRange;
 
     // high ground and low, as for every melee fighter (Tommy, 2026-12-29: "should not be able to attack a ground insect while he's on a
     // highground tile, and vice versa. he should also not aim to move to a highground tile to attack a ground insect"): he strikes
@@ -856,7 +861,7 @@ public class LeafAssassin : Aura
     }
 
     // ---------- his skill, Thousand Cuts ----------
-    // he teleports behind one insect after another round where he stood and strikes it (Tommy: "keeps teleporting behind randomly
+    // he teleports behind one insect after another in his circle and strikes it (Tommy: "keeps teleporting behind randomly
     // chosen insects within a radius"), always as one that doesn't see him, flyers too. he is seen for each strike and gone between
     // two (Tommy, 2026-12-29: "he appears and dashes and slashes on the targets randomly"; he was gone all through it). the same one
     // twice in a row only when it is alone. it lasts his Skill Duration, however many strikes that is (Tommy, 2026-12-29:
@@ -868,7 +873,6 @@ public class LeafAssassin : Aura
     // of the SkillDamage tag"): it sets off his on hit effects, in full, and Lifesteal
     private static readonly DamageTag[] CutTags = { DamageTag.Attack, DamageTag.SkillDamage, DamageTag.Melee, DamageTag.SingleTarget };
     private readonly List<Insect> _inRadius = new List<Insect>();
-    private Vector2 _cutRound;
     private float _cutSeconds, _secondsSaved, _nextCut;
     // no strike begins with less than this left, so rounding adds none
     private const float CutSecondsSlack = 0.01f;
@@ -895,10 +899,9 @@ public class LeafAssassin : Aura
         if (data != null) SfxPlayer.Play(data.skillSound, transform.position);
     }
 
-    // round where he stands. false with no insect there
+    // false with no insect in his circle
     private bool BeginCuts(float seconds)
     {
-        _cutRound = transform.position;
         _lastCut = null;
         if (NextCut() == null) return false;
         EndSwing();
@@ -952,7 +955,7 @@ public class LeafAssassin : Aura
         _inRadius.Clear();
         if (cannotTargetInsects) return null;
         foreach (Insect insect in Insect.allInsects)
-            if (Strikable(insect) && Vector2.Distance(_cutRound, insect.transform.position) <= skillRadius) _inRadius.Add(insect);
+            if (Strikable(insect) && InHisCircle(insect)) _inRadius.Add(insect);
         if (_inRadius.Count == 0) return null;
         // Marked for Death, Plant Growth 10.2: every one of them goes to the strongest insect there
         if (SkillTreeManager.HasUnlock(this, MarkedForDeathUnlock))
@@ -1004,7 +1007,7 @@ public class LeafAssassin : Aura
         float score = 0f;
         foreach (Insect insect in Insect.allInsects)
         {
-            if (!Strikable(insect) || Vector2.Distance(transform.position, insect.transform.position) > skillRadius) continue;
+            if (!Strikable(insect) || !InHisCircle(insect)) continue;
             count++;
             elite |= insect.CountsAsElite;
             score += AutoCastAim.Score(insect);
@@ -1287,7 +1290,7 @@ public class LeafAssassin : Aura
         string damage = InColour(details ? $"[(({(LeafStats?.cutDamage ?? 1f) * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage x {UnseenDamage * 100f:F0}%]" : $"{attackDamage * CutDamage * UnseenDamage:F0}");
         string saved = _secondsSaved > 0f ? $" [{Green($"{_secondsSaved:0.#}s")}]" : "";
         string wait = Green(details ? $"[({LeafStats?.relocateCooldown ?? 30f:0.#}) - ({MoveCooldownPerLevel:0.#}/Lvl.)]" : $"{RelocateCooldown:0.#}");
-        return $"Vanishes for {lasts} and strikes every {Green($"{CutInterval:0.###}s")}. Before each strike he teleports behind a random insect within {Green($"{skillRadius:0.#}")} tiles, flying or not, " +
+        return $"Vanishes for {lasts} and strikes every {Green($"{CutInterval:0.###}s")}. Before each strike he teleports behind a random insect within {Green($"{attackRange:0.#}")} tiles of his tile, flying or not, " +
                $"and deals {damage} {PlantData.DamageTypeLabel(damageType)} as an insect that does not see him takes it.\n\n" +
                "Nothing can target or hurt him until he is back on his tile.\n\n" +
                $"Time he has left when no insect is within reach is kept for the next one that comes, and lost when he casts again.{saved}\n\n" +
