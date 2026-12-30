@@ -43,7 +43,7 @@ public class LeafAssassin : Aura
     private float LethalDamage     => (LeafStats?.lethalDamage ?? 1.5f) + (LeafStats?.path2LethalDamagePerLevel ?? 0.2f) * effectivePath2Level;
     private float LethalCooldownPerLevel => LeafStats?.path2LethalCooldownPerLevel ?? 1f;
     private float LethalGroundSeconds => LeafStats?.lethalGroundSeconds ?? 3f;
-    private float CutSecondsPerLevel => LeafStats?.path3SkillDurationPerLevel ?? 1f;
+    private float CutSecondsPerLevel => LeafStats?.path3SkillDurationPerLevel ?? 0.5f;
     // max level (Tommy, 2026-12-29: "Scoring a kill allows the Leaf Assassin to strike 3 times more", instead of twice as fast)
     private int   StrikesPerKill   => LeafStats?.maxedStrikesPerKill ?? 3;
     private float CutInterval      => LeafStats?.cutInterval ?? 0.25f;
@@ -1340,7 +1340,7 @@ public class LeafAssassin : Aura
 
     private string SkillText(bool details)
     {
-        string lasts = Green(details ? $"[({data?.baseSkillDuration ?? 6f:0.#}) + ({CutSecondsPerLevel:0.#}/Lvl.)]s" : $"{skillDuration:0.#}s");
+        string lasts = Green(details ? $"[({data?.baseSkillDuration ?? 3f:0.#}) + ({CutSecondsPerLevel:0.#}/Lvl.)]s" : $"{skillDuration:0.#}s");
         string damage = InColour(details ? $"[(({(LeafStats?.cutDamage ?? 1f) * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage x {BehindDamage * 100f:F0}%]" : $"{attackDamage * CutDamage * BehindDamage:F0}");
         string wait = Green(details ? $"[({LeafStats?.relocateCooldown ?? 30f:0.#}) - ({MoveCooldownPerLevel:0.#}/Lvl.)]" : $"{RelocateCooldown:0.#}");
         return $"Gains {Green("Thousand Cuts")} for {lasts}. During it he vanishes and strikes every {Green($"{CutInterval:0.###}s")}. Before each strike he teleports behind a random insect within {Green($"{attackRange:0.#}")} tiles of his tile, flying or not, " +
