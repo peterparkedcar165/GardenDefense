@@ -32,8 +32,12 @@ public class LeafAssassin : Aura
     // an insect that doesn't see him takes this much of his damage in all (Tommy: 120%, +20% a level)
     private float UnseenDamage     => (LeafStats?.unseenDamage ?? 1.2f) + (LeafStats?.path1UnseenDamagePerLevel ?? 0.2f) * effectivePath1Level;
     private float InvisibleSeconds => LeafStats?.invisibleSeconds ?? 6f;
-    private float PassiveEvasion   => (LeafStats?.passiveEvasion ?? 0.1f) + (LeafStats?.path2EvasionPerLevel ?? 0.04f) * effectivePath2Level;
-    private float PassiveStealth   => (LeafStats?.passiveStealth ?? 0.2f) + (LeafStats?.path2StealthPerLevel ?? 0.06f) * effectivePath2Level;
+    private float PassiveEvasion   => (LeafStats?.passiveEvasion ?? 0.12f) + (LeafStats?.path2EvasionPerLevel ?? 0.02f) * effectivePath2Level;
+    private float PassiveStealth   => (LeafStats?.passiveStealth ?? 0.12f) + (LeafStats?.path2StealthPerLevel ?? 0.02f) * effectivePath2Level;
+    private float CritPerLevel     => LeafStats?.path1CriticalChancePerLevel ?? 0.03f;
+    // where no light reaches him (Tommy, 2026-12-29: "when in darkness/non-illuminated, double these numbers", his passive's Evasion and
+    // Stealth and the Critical Chance of his Attack levels). where he is himself, so out on the road too, as the Silverfish has it
+    private bool InDarkness        => DarknessManager.instance != null && !DarknessManager.instance.IsIlluminated(transform.position);
     private float LethalRange      => LeafStats?.lethalRange ?? 4f;
     private float LethalDamage     => (LeafStats?.lethalDamage ?? 1.5f) + (LeafStats?.path2LethalDamagePerLevel ?? 0.2f) * effectivePath2Level;
     private float LethalCooldownPerLevel => LeafStats?.path2LethalCooldownPerLevel ?? 1f;
@@ -610,8 +614,10 @@ public class LeafAssassin : Aura
     // ---------- his passive ----------
     public override void UpdateStats()
     {
-        baseEvasion = PassiveEvasion;
-        baseStealth = PassiveStealth;
+        float dark = InDarkness ? LeafStats?.darknessMultiplier ?? 2f : 1f;
+        baseEvasion = PassiveEvasion * dark;
+        baseStealth = PassiveStealth * dark;
+        baseCriticalChance = (data != null ? data.baseCriticalChance : 0.05f) + CritPerLevel * effectivePath1Level * dark;
         baseMovementSpeed = LeafStats?.baseMovementSpeed ?? 3f;
         movementSpeed = Mathf.Max(0f, baseMovementSpeed + movementSpeedAdder + baseMovementSpeed * movementSpeedMultiplier);
         base.UpdateStats();
@@ -1246,6 +1252,7 @@ public class LeafAssassin : Aura
                $"Increase {Green("Base Attack Damage")} by {Green($"{damage:0.#}")} per level. [{Green($"+{damage * effectivePath1Level:0.#}")}]\n\n" +
                $"Increase {Green("Base Attack Speed")} by {Green($"{speed:F2}")} per level. [{Green($"+{speed * effectivePath1Level:F2}")}]\n\n" +
                $"Increase {Green("Base Attack Range")} by {Green($"{range:0.##}")} per level. [{Green($"+{range * effectivePath1Level:0.##}")}]\n\n" +
+               $"Increase <color=#FFD700><b>Critical Chance</b></color> by {Green($"{CritPerLevel * 100f:0.#}%")} per level, doubled while he is in darkness. [{Green($"+{CritPerLevel * effectivePath1Level * 100f:0.#}%")}]\n\n" +
                $"Increase damage against insects that do not see him by {Green($"{unseen * 100f:F0}%")} per level. [{Green($"+{unseen * effectivePath1Level * 100f:F0}%")}]\n\n" +
                $"{Level5Section(path1Level, $"Killing an insect turns him {Green("Invisible")} for {Green($"{InvisibleSeconds:0.#}")} seconds. No insect sees or targets him while it lasts.")}\n\n" +
                LevelLine(path1Level, effectivePath1Level) + ShiftHint(details);
@@ -1263,15 +1270,15 @@ public class LeafAssassin : Aura
             : $"{attackDamage * LethalDamage * UnseenDamage:F0}");
         return $"Can share a tile with another plant.\n\n" +
                $"Leaves his tile to fight insects on the ground within {Green($"{attackRange:0.#}")} tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him. The one he is fighting stops to fight back once it sees him.\n\n" +
-               $"Gains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.1f, look?.path2EvasionPerLevel ?? 0.04f)} {Green("Evasion")} and " +
-               $"{Share(PassiveStealth, look?.passiveStealth ?? 0.2f, look?.path2StealthPerLevel ?? 0.06f)} {Green("Stealth")}, the chance to stay unseen after he attacks.\n\n" +
+               $"Gains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.12f, look?.path2EvasionPerLevel ?? 0.02f)} {Green("Evasion")} and " +
+               $"{Share(PassiveStealth, look?.passiveStealth ?? 0.12f, look?.path2StealthPerLevel ?? 0.02f)} {Green("Stealth")}, the chance to stay unseen after he attacks. Both are doubled while he is in darkness.\n\n" +
                $"{Green("Lethal Strike:")} every {Green(details ? $"[({data?.basePassiveCooldown ?? 10f:0.#}) - ({LethalCooldownPerLevel:0.#}/Lvl.)]" : $"{passiveCooldown:0.#}")} seconds, teleports behind the strongest flying insect within {Green($"{LethalRange:0.#}")} tiles, " +
                $"dealing {damage} {PlantData.DamageTypeLabel(damageType)} as an insect that does not see him takes it, and grounds it for {Green($"{LethalGroundSeconds:0.#}")} seconds. Carriers drop the insect they are carrying.";
     }
 
     public override string GetPath2Description(bool details = false)
     {
-        float evade = LeafStats?.path2EvasionPerLevel ?? 0.04f, hide = LeafStats?.path2StealthPerLevel ?? 0.06f;
+        float evade = LeafStats?.path2EvasionPerLevel ?? 0.02f, hide = LeafStats?.path2StealthPerLevel ?? 0.02f;
         float lethal = LeafStats?.path2LethalDamagePerLevel ?? 0.2f;
         return $"Passive:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
                $"Increase {Green("Evasion")} by {Green($"{evade * 100f:F0}%")} per level. [{Green($"+{evade * effectivePath2Level * 100f:F0}%")}]\n\n" +

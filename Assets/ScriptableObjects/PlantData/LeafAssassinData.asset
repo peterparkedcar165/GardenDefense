@@ -143,11 +143,13 @@ MonoBehaviour:
   path1AttackRangePerLevel: 0.2
   unseenDamage: 1.2
   path1UnseenDamagePerLevel: 0.2
+  path1CriticalChancePerLevel: 0.03
   invisibleSeconds: 6
-  passiveEvasion: 0.1
-  path2EvasionPerLevel: 0.04
-  passiveStealth: 0.2
-  path2StealthPerLevel: 0.06
+  passiveEvasion: 0.12
+  path2EvasionPerLevel: 0.02
+  passiveStealth: 0.12
+  path2StealthPerLevel: 0.02
+  darknessMultiplier: 2
   lethalRange: 4
   lethalDamage: 1.5
   path2LethalDamagePerLevel: 0.2

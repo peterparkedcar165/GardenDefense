@@ -31,14 +31,17 @@ public class LeafAssassinData : PlantData
     [Tooltip("the damage an insect that doesn't see him takes, in all: 1.2 is 120%")]
     public float unseenDamage = 1.2f;
     public float path1UnseenDamagePerLevel = 0.2f;
+    public float path1CriticalChancePerLevel = 0.03f;
     [Tooltip("max level: how long a kill turns him Invisible")]
     public float invisibleSeconds = 6f;
 
     [Header("Path 2 Scaling")]
-    public float passiveEvasion = 0.1f;
-    public float path2EvasionPerLevel = 0.04f;
-    public float passiveStealth = 0.2f;
-    public float path2StealthPerLevel = 0.06f;
+    public float passiveEvasion = 0.12f;
+    public float path2EvasionPerLevel = 0.02f;
+    public float passiveStealth = 0.12f;
+    public float path2StealthPerLevel = 0.02f;
+    [Tooltip("where no light reaches him: times his passive's Evasion and Stealth, and the Critical Chance of his Attack levels")]
+    public float darknessMultiplier = 2f;
 
     [Header("Lethal Strike (every Base Passive Cooldown)")]
     [Tooltip("a flying insect within this many tiles of his tile")]
