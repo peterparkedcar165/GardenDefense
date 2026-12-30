@@ -15,31 +15,31 @@ MonoBehaviour:
   plantPrefab: {fileID: -2484804716350021914, guid: b28a384ec7715f24a801e47675e72dc9, type: 3}
   icon: {fileID: 5681249788401308988, guid: ed9b566ce1935a2eba9f24e0e056bb68, type: 3}
   portraitSprite: {fileID: 5681249788401308988, guid: ed9b566ce1935a2eba9f24e0e056bb68, type: 3}
-  attackStyle: 0
+  attackStyle: 4
   skillIcon: {fileID: 0}
   plantName: Iris
   displayName: Iris
   voicePitchSemitones: 3
   role: 0
   elementalType: 1
-  damageType: 1
+  damageType: 0
   sunCost: 105
   placementLimit: 0
   tauntValue: 3
-  retainsAggro: 1
+  retainsAggro: 0
   generatesSun: 1
   category: 0
   widgetHeightOffset: 0
   skillTree: {fileID: 11400000, guid: 597fa17295da449db2708e4e15b31dc8, type: 2}
   fertilizerPossibleStats: 30000000
-  baseMaxHealth: 200
-  baseAttackDamage: 26
+  baseMaxHealth: 260
+  baseAttackDamage: 0
   baseMagicPower: 0
-  baseAttackSpeed: 0.3
+  baseAttackSpeed: 0
   baseAttackRange: 3
   baseAttackChargeTime: 0
-  baseArmor: 15
-  baseMagicArmor: 0
+  baseArmor: 24
+  baseMagicArmor: 24
   baseOnHitEffectiveness: 1
   baseHealingBonus: 0
   baseHealingReceived: 0
@@ -107,23 +107,14 @@ MonoBehaviour:
     clips: []
   skillSound:
     clips: []
-  baseSunInterval: 6
-  baseSunGenerated: 2
+  baseMovementSpeed: 1.5
+  baseRegenPercent: 0.01
   baseKnockUpHeight: 3.5
   baseGeyserDamage: 85
   waterweightDuration: 8
   waterweightArmorShred: 20
   waterweightFallDamageResistanceShred: 0.15
-  baseHealthDamageScaling: 0.12
-  path1HealthScalingPerLevel: 0.02
-  path1AttackSpeedPerLevel: 0.02
-  baseRegenPercent: 0.01
-  path2RegenPercentPerLevel: 0.005
-  baseOpenBonusSun: 1
-  path2OpenBonusSunPerLevel: 1
-  baseReduceChance: 0.35
-  path2ReduceChancePerLevel: 0.03
-  path2MaxHealthPerLevel: 15
+  path2MaxHealthPerLevel: 20
   path3GeyserDamagePerLevel: 15
   path3KnockUpPerLevel: 1
   path3GeyserRadiusPerLevel: 0.15

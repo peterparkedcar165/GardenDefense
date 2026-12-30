@@ -208,14 +208,20 @@ public class StatsPanelTooltip : MonoBehaviour
         // each value is written in its format ("F0" and so on); Pct lines show it times 100 with a
         // percent sign; the int lines write the whole number as it is
         ElemLine(HealCol, "Max Health:", e.maxHealth, e.GrownMaxHealth, "F0");
-        Line("Attack Damage:", e.attackDamage, e.GrownAttackDamage, "F0");
-        Line("Attack Speed:", e.attackSpeed, e.GrownAttackSpeed, "F2");
+        // a plant with no attack has neither (the Iris)
+        if (e is not Plant { data: { HasAttack: false } })
+        {
+            Line("Attack Damage:", e.attackDamage, e.GrownAttackDamage, "F0");
+            Line("Attack Speed:", e.attackSpeed, e.GrownAttackSpeed, "F2");
+        }
         Line("Attack Range:", e.attackRange, e.GrownAttackRange, "F1");
         if (e is Insect mover)
             Line("Movement Speed:", mover.movementSpeed, mover.baseMovementSpeed, "F2");
-        // the one plant that walks (Tommy, 2026-12-29)
+        // the plants that walk (Tommy, 2026-12-29 and 2026-12-30)
         else if (e is LeafAssassin runner)
             Line("Movement Speed:", runner.movementSpeed, runner.baseMovementSpeed, "F2");
+        else if (e is Iris walker)
+            Line("Movement Speed:", walker.MovementSpeed, walker.MovementSpeed, "F2");
         Blank();
         ElemLine(Crit, "Crit Chance:", e.criticalChance, e.GrownCriticalChance, "F1", Pct);
         ElemLine(Crit, "Crit Damage:", e.criticalDamage, e.GrownCriticalDamage, "F0", Pct);

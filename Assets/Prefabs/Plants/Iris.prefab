@@ -444,12 +444,6 @@ MonoBehaviour:
   effectivePath3Level: 0
   path3Unlocked: 0
   mainRenderer: {fileID: 7927066365788262014}
-  projectilePrefab: {fileID: 7388594979766616069, guid: 724e0828f41d13a489c71283173ee42c, type: 3}
-  baseMaxRange: 0
-  maxRange: 0
-  basePiercing: 0
-  piercing: 0
-  piercingAdder: 0
   geyserPrefab: {fileID: 8482905087334200380, guid: f716f0f9eae20d94987e2e9a85f89368, type: 3}
 --- !u!1 &3233762190456382847
 GameObject:

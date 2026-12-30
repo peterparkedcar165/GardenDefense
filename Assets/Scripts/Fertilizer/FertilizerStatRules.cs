@@ -73,6 +73,16 @@ public static class FertilizerStatRules
     // 2026-11-30), the same field the live plant's IsMeleeAttacker reads
     public static bool IsMeleePlant(PlantData plant) => plant != null && plant.attackStyle == AttackStyle.Melee;
 
+    // whether a plant in the loadout attacks: Attack Damage and Attack Speed never roll, and the mulches that are only of use to
+    // an attack never drop, for a garden of plants that don't (the Iris; Tommy, 2026-12-30: "no attack")
+    public static bool AnyAttacks(IEnumerable<PlantData> loadout)
+    {
+        if (loadout != null)
+            foreach (PlantData plant in loadout)
+                if (plant != null && plant.HasAttack) return true;
+        return false;
+    }
+
     // reads only the hand-authored wave slots (not the procedural roster/elite arrays) - what's
     // actually placed in a wave's sub-wave spawns is what the player will really fight, so that's
     // what these level-driven stat unlocks should react to
@@ -200,6 +210,11 @@ public static class FertilizerStatRules
     {
         Dictionary<StatType, StatScope> result = new Dictionary<StatType, StatScope>();
         foreach (StatType stat in GenericStats) result[stat] = StatScope.All;
+        if (!AnyAttacks(loadout))
+        {
+            result.Remove(StatType.AttackDamage);
+            result.Remove(StatType.AttackSpeed);
+        }
 
         HashSet<ElementalType> elementsSeen = new HashSet<ElementalType>();
         bool hasFallDamagePlant = false;

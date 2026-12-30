@@ -61,6 +61,10 @@ public abstract class MulchData : ScriptableObject
     // the condition can't say (a sun producer, a ranged plant)
     public virtual bool IsUseful(List<PlantData> loadout) => true;
 
+    // for a mulch that is only of use to a plant's own attack (Quick Sap, Lifesap): never with nothing but plants that have none
+    // (the Iris, 2026-12-30)
+    protected static bool HasAttacker(List<PlantData> loadout) => FertilizerStatRules.AnyAttacks(loadout);
+
     // IsUseful's rule in words, for Discoveries' Conditions to appear (Tommy, 2026-11-30). null when it has none
     public virtual string UsefulFor => null;
 

@@ -1187,7 +1187,8 @@ public class LoadoutSelectionUI : MonoBehaviour
         if (tooltipStats != null && data.plantPrefab != null)
         {
             PlantBaseStats s = data.plantPrefab.GetBaseStats();
-            string stats = $"ATK DMG: <color=green><b>{s.attackDamage}</b></color>     ATK SPD: <color=green><b>{s.attackSpeed}</b></color>     RANGE: <color=green><b>{s.attackRange}</b></color>\n" +
+            string attack = data.HasAttack ? $"ATK DMG: <color=green><b>{s.attackDamage}</b></color>     ATK SPD: <color=green><b>{s.attackSpeed}</b></color>     " : "";
+            string stats = $"{attack}RANGE: <color=green><b>{s.attackRange}</b></color>\n" +
                            $"SKILL CD: <color=green><b>{s.skillCooldown}s</b></color>";
             if (s.passiveCooldown > 0)
                 stats += $"     PASSIVE CD: <color=green><b>{s.passiveCooldown}s</b></color>";

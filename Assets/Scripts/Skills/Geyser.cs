@@ -35,7 +35,7 @@ public class Geyser : MonoBehaviour
             bool crit = false;
             void OnCrit(Entity attacker, Entity target) { if (attacker == source && target == insect) crit = true; }
             if (tidalSurge) Entity.OnCriticalHit += OnCrit;
-            insect.Damage(damage, source.damageType, source.elementalType, source, true, GeyserTags);
+            insect.Damage(damage, Iris.GeyserDamageType, source.elementalType, source, true, GeyserTags);
             if (tidalSurge) Entity.OnCriticalHit -= OnCrit;
 
             float force = (tidalSurge && crit) ? knockUpForce * (1f + Iris.TidalSurgeCritKnockUpBonus) : knockUpForce;

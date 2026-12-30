@@ -38,10 +38,12 @@ public class QuickStatRow : MonoBehaviour
 
         // the four numbers still update live, but each is only turned into text again when it
         // changes (or the row switches between a plant and an insect)
-        bool isInsect = entity is Insect;
-        if (isInsect != shownInsect)
+        // what the row shows goes by who it is: an insect, a plant, or a plant with no attack (the Iris)
+        Iris walker = entity as Iris;
+        int kind = entity is Insect ? 1 : walker != null ? 2 : 0;
+        if (kind != shownKind)
         {
-            shownInsect = isInsect;
+            shownKind = kind;
             for (int i = 0; i < shown.Length; i++) shown[i] = float.NaN;
         }
 
@@ -51,6 +53,14 @@ public class QuickStatRow : MonoBehaviour
             SetSlot(1, stat2Icon, stat2Text, movementSpeedIcon, insect.movementSpeed, "F2");
             SetSlot(2, stat3Icon, stat3Text, armorIcon, entity.armor);
             SetSlot(3, stat4Icon, stat4Text, magicArmorIcon, entity.magicArmor);
+        }
+        else if (walker != null)
+        {
+            // with no Attack Damage or Attack Speed to show, her Magic Armor and her walking speed (Claude's pick)
+            SetSlot(0, stat1Icon, stat1Text, armorIcon, entity.armor);
+            SetSlot(1, stat2Icon, stat2Text, magicArmorIcon, entity.magicArmor);
+            SetSlot(2, stat3Icon, stat3Text, attackRangeIcon, entity.attackRange, "F1");
+            SetSlot(3, stat4Icon, stat4Text, movementSpeedIcon, walker.MovementSpeed, "F1");
         }
         else
         {
@@ -63,7 +73,7 @@ public class QuickStatRow : MonoBehaviour
 
     // the value each slot's text was last made from (NaN: not made yet)
     private readonly float[] shown = { float.NaN, float.NaN, float.NaN, float.NaN };
-    private bool shownInsect;
+    private int shownKind;
 
     private void SetSlot(int slot, Image icon, TMP_Text text, Sprite sprite, float value, string format)
     {

@@ -5,8 +5,10 @@ using UnityEngine.Serialization;
 // Melee plant's blows need a clear line, so obstacles in the way block them; a Lobber's arc goes over them and an Aura gets at
 // what is around it with nothing they could block (Plant.NeedsLineOfSight). Melee plants are also the ones whose range bonuses
 // do nothing (Entity.IsMeleeAttacker). Aura was Claude's, for Begonia, Holly, Tansy and Zinnia, who hit all around themselves;
-// since 2026-12-27 the Poison Shroom is one too, one insect at a time (Tommy; Plant.AttacksOneTarget)
-public enum AttackStyle { Shooter, Lobber, Melee, Aura }
+// since 2026-12-27 the Poison Shroom is one too, one insect at a time (Tommy; Plant.AttacksOneTarget). None is a plant with no
+// attack at all, the Iris (Tommy, 2026-12-30): it wears no plant tag, shows no Attack Damage or Attack Speed, and mulches that are
+// only of use to an attack never drop for it (PlantData.HasAttack)
+public enum AttackStyle { Shooter, Lobber, Melee, Aura, None }
 
 public class PlantData : ScriptableObject
 {
@@ -30,6 +32,8 @@ public class PlantData : ScriptableObject
     [Tooltip("how it attacks, its plant tag: Shooter and Melee need a clear line (obstacles block them), Lobber and Aura don't " +
         "(Tommy, 2026-11-30). Melee plants' range bonuses do nothing")]
     public AttackStyle attackStyle;
+    // false for a plant that never attacks (the Iris)
+    public bool HasAttack => attackStyle != AttackStyle.None;
 
     // keeps icon following whatever sprite is currently on the prefab's "Visual" child (the
     // convention every plant prefab uses for its actual rendered sprite), so updating a plant's
