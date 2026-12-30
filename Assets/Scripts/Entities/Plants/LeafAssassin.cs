@@ -37,12 +37,13 @@ public class LeafAssassin : Aura
     private float LethalRange      => LeafStats?.lethalRange ?? 4f;
     private float LethalDamage     => (LeafStats?.lethalDamage ?? 1.8f) + (LeafStats?.path2LethalDamagePerLevel ?? 0.3f) * effectivePath2Level;
     private float LethalGroundSeconds => LeafStats?.lethalGroundSeconds ?? 3f;
-    // max level: he strikes twice as fast (Tommy, 2026-12-29), so twice as many while it lasts
+    private int Cuts               => (LeafStats?.cuts ?? 12) + CutsPerLevel * effectivePath3Level;
+    private int CutsPerLevel       => LeafStats?.path3CutsPerLevel ?? 6;
+    // max level: he strikes twice as fast (Tommy, 2026-12-29), as many strikes in half the time
     private float MaxedCutSpeed    => Mathf.Max(1f, LeafStats?.maxedCutSpeed ?? 2f);
     private float CutInterval      => (LeafStats?.cutInterval ?? 0.25f) / (IsPath3Maxed ? MaxedCutSpeed : 1f);
     private float CutDamage        => (LeafStats?.cutDamage ?? 1.5f) + CutDamagePerLevel * effectivePath3Level;
     private float CutDamagePerLevel => LeafStats?.path3CutDamagePerLevel ?? 0.2f;
-    private float CutSecondsPerLevel => LeafStats?.path3SkillDurationPerLevel ?? 1f;
     private float ExecutionerHealth => LeafStats?.executionerHealth ?? 0.1f;
     private float FallingLeavesStun => LeafStats?.fallingLeavesStun ?? 0.5f;
 
@@ -753,7 +754,7 @@ public class LeafAssassin : Aura
         if (_dash != null && _stabbed && _dashTime >= SecondsOf(_dash, int.MaxValue) * _dashScale)
         {
             // gone again in Thousand Cuts. after the last strike his image stays a moment, after the others he dashes off (DashOff)
-            if (_place == Place.Cutting && LastCut) LeaveImage();
+            if (_place == Place.Cutting && _cutsLeft <= 0) LeaveImage();
             _dash = null;
         }
         return true;
@@ -809,27 +810,21 @@ public class LeafAssassin : Aura
     // he teleports behind one insect after another round where he stood and strikes it (Tommy: "keeps teleporting behind randomly
     // chosen insects within a radius"), always as one that doesn't see him, flyers too. he is seen for each strike and gone between
     // two (Tommy, 2026-12-29: "he appears and dashes and slashes on the targets randomly"; he was gone all through it). the same one
-    // twice in a row only when it is alone. it lasts its Skill Duration, however many strikes that is (Tommy, 2026-12-29: "skill should be
-    // a set duration, not a hit counter"): with no insect left he waits, gone from sight, and strikes the next one that comes (Claude's
-    // reading; he was done early)
+    // twice in a row only when it is alone. it is so many strikes, however long they take (Tommy, 2026-12-29: "a hit counter
+    // again", after a set duration that evening). with no insect left he is done early, and back on his tile
     // each strike is an attack too (Tommy, 2026-12-29: "each skill hit should also be considered an Attack, so the Attack tag, on top
     // of the SkillDamage tag"): it sets off his on hit effects, in full, and Lifesteal
     private static readonly DamageTag[] CutTags = { DamageTag.Attack, DamageTag.SkillDamage, DamageTag.Melee, DamageTag.SingleTarget };
     private readonly List<Insect> _inRadius = new List<Insect>();
     private Vector2 _cutRound;
-    private float _cutSeconds, _nextCut;
-    // a strike that would begin with less than this left isn't made, so rounding adds none
-    private const float CutSecondsSlack = 0.01f;
-    private bool LastCut => _cutSeconds - _nextCut <= CutSecondsSlack;
+    private int _cutsLeft;
+    private float _nextCut;
     private Insect _lastCut;
 
     // not on his way to a new tile, and not again before he is back
     public override bool SkillHeld => _place == Place.Moving || _place == Place.Cutting;
 
-    public override void OnPath3Upgrade(int level)
-    {
-        if (data != null) baseSkillDuration = data.baseSkillDuration + CutSecondsPerLevel * level;
-    }
+    public override void OnPath3Upgrade(int level) { }
 
     // he vanishes with a sound only when he really casts (Tommy, 2026-12-29: "the sound when the skill is cast")
     protected override bool PlaysSkillSoundOnCast => true;
@@ -846,7 +841,7 @@ public class LeafAssassin : Aura
         EndSwing();
         EndDash();
         _target = null;
-        _cutSeconds = skillDuration;
+        _cutsLeft = Cuts;
         _nextCut = 0f;
         _run.Stand(transform.position);
         SetPlace(Place.Cutting);
@@ -859,23 +854,14 @@ public class LeafAssassin : Aura
         {
             if (_nextCut <= 0f)
             {
-                if (_cutSeconds > CutSecondsSlack && !NextStrike())
-                {
-                    _cutSeconds -= dt;
-                    if (_cutSeconds > CutSecondsSlack) return;
-                }
-                if (_cutSeconds <= CutSecondsSlack) { BackHome(); return; }
+                if (_cutsLeft <= 0 || !NextStrike()) { BackHome(); return; }
+                _cutsLeft--;
             }
             float step = Mathf.Min(dt, _nextCut);
             _nextCut -= step;
-            _cutSeconds -= step;
             dt -= step;
             // it is gone before the stab: another one at once, and the strike isn't lost
-            if (!Dash(step) && (_cutSeconds <= CutSecondsSlack || !NextStrike()))
-            {
-                _dash = null;
-                _nextCut = 0f;
-            }
+            if (!Dash(step) && !NextStrike()) { BackHome(); return; }
             if (dt <= 0f) return;
         }
     }
@@ -1226,10 +1212,10 @@ public class LeafAssassin : Aura
 
     private string SkillText(bool details)
     {
-        string lasts = Green(details ? $"[({data?.baseSkillDuration ?? 3f:0.#}) + ({CutSecondsPerLevel:0.#}/Lvl.)]s" : $"{skillDuration:0.#}s");
+        string count = Green(details ? $"[({LeafStats?.cuts ?? 12}) + ({CutsPerLevel}/Lvl.)]" : $"{Cuts}");
         string damage = InColour(details ? $"[(({(LeafStats?.cutDamage ?? 1.5f) * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage x {UnseenDamage * 100f:F0}%]" : $"{attackDamage * CutDamage * UnseenDamage:F0}");
         string wait = Green(details ? $"[({LeafStats?.relocateCooldown ?? 30f:0.#}) - ({MoveCooldownPerLevel:0.#}/Lvl.)]" : $"{RelocateCooldown:0.#}");
-        return $"Vanishes for {lasts} and strikes every {Green($"{CutInterval:0.###}s")}. Before each strike he teleports behind a random insect within {Green($"{skillRadius:0.#}")} tiles, flying or not, " +
+        return $"Vanishes and strikes {count} times. Before each strike he teleports behind a random insect within {Green($"{skillRadius:0.#}")} tiles, flying or not, " +
                $"and deals {damage} {PlantData.DamageTypeLabel(damageType)} as an insect that does not see him takes it.\n\n" +
                "Nothing can target or hurt him until he is back on his tile.\n\n" +
                $"{Green("Move:")} can be sent to another tile every {wait} seconds.";
@@ -1239,7 +1225,7 @@ public class LeafAssassin : Aura
     {
         return $"Skill:\n\n{SkillText(details)}\n\n{UpgradesBreak}" +
                $"Increase damage by {Green($"{CutDamagePerLevel * 100f:F0}%")} of Attack Damage per level. [{Green($"+{CutDamagePerLevel * effectivePath3Level * 100f:F0}%")}]\n\n" +
-               $"Increase {Green("Skill Duration")} by {Green($"{CutSecondsPerLevel:0.##}s")} per level. [{Green($"+{CutSecondsPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
+               $"Increase the number of strikes by {Green($"{CutsPerLevel}")} per level. [{Green($"+{CutsPerLevel * effectivePath3Level}")}]\n\n" +
                $"Reduce {Green("Move")} cooldown by {Green($"{MoveCooldownPerLevel:0.##}s")} per level. [{Green($"-{MoveCooldownPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
                $"{Level5Section(path3Level, $"Strikes {Green($"{MaxedCutSpeed:0.##}x")} as fast.")}\n\n" +

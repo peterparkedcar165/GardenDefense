@@ -48,9 +48,9 @@ public class LeafAssassinData : PlantData
     public float path2LethalDamagePerLevel = 0.3f;
     public float lethalGroundSeconds = 3f;
 
-    [Header("Thousand Cuts (within Base Skill Radius, for Base Skill Duration)")]
-    [Tooltip("seconds each Skill level adds to Base Skill Duration")]
-    public float path3SkillDurationPerLevel = 1f;
+    [Header("Thousand Cuts (within Base Skill Radius)")]
+    public int cuts = 12;
+    public int path3CutsPerLevel = 6;
     [Tooltip("seconds each Skill level takes off Relocate Cooldown")]
     public float path3RelocateCooldownPerLevel = 2f;
     public float cutInterval = 0.25f;

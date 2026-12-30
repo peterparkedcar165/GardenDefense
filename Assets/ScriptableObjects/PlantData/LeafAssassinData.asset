@@ -96,7 +96,7 @@ MonoBehaviour:
   basePassiveDuration: 0
   baseSkillCooldown: 40
   path3CooldownReductionPerLevel: 2
-  baseSkillDuration: 3
+  baseSkillDuration: 0
   channelDuration: 0
   baseSkillRadius: 3.5
   baseSkillDamageMultiplier: 0
@@ -152,7 +152,8 @@ MonoBehaviour:
   lethalDamage: 1.8
   path2LethalDamagePerLevel: 0.3
   lethalGroundSeconds: 3
-  path3SkillDurationPerLevel: 1
+  cuts: 12
+  path3CutsPerLevel: 6
   path3RelocateCooldownPerLevel: 2
   cutInterval: 0.25
   cutDamage: 1.5
