@@ -109,7 +109,7 @@ public abstract class Entity : MonoBehaviour
     // disabled: had zero effect on proc frequency since the Primer swap (Primers proc
     // deterministically on cooldown, not this roll) and no writer/reader anywhere touches it now
     // public float baseElementalEffectChance;
-    // disabled: every chance-based proc that used to read this (Sunflower/BogIris/Dandelion sun
+    // disabled: every chance-based proc that used to read this (Sunflower/Iris/Dandelion sun
     // and skill timers, Waterlily's slow, Stargazer's flammable) was converted to a deterministic
     // equivalent, so this has no reader left - kept out, not deleted, so the BonusEffectChance
     // ordinal in StatType and any already-serialized fertilizer roll stay valid
@@ -1332,7 +1332,7 @@ public abstract class Entity : MonoBehaviour
 
     // generic "in combat" flag: refreshed on both the source and target of every Damage() call
     // (see the two Damage overloads), lasting InCombatEffect.Duration. lets any system check
-    // "has this entity dealt or received damage recently" (e.g. Bog Iris's regen doubling) without
+    // "has this entity dealt or received damage recently" (e.g. Iris's regen doubling) without
     // tracking its own timer
     public bool IsInCombat => HasEffect<InCombatEffect>();
 

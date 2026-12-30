@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 7476232177775528650}
   - component: {fileID: -2484804716350021914}
   m_Layer: 3
-  m_Name: BogIris
+  m_Name: Iris
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -84,7 +84,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 848216d1298a93141bdc61d126e0bfef, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BogIris
+  m_EditorClassIdentifier: Assembly-CSharp::Iris
   baseMaxHealth: 0
   baseAttackDamage: 0
   baseMagicPower: 0

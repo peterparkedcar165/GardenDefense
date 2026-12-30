@@ -63,9 +63,9 @@ public static class FertilizerStatRules
     // FallDamage/Armor/MagicArmor aren't unlocked by the player's own loadout alone - they react
     // to what's actually spawning in the current level (flying insects, aggressive insects, magic
     // insects), read from ProceduralLevel.CurrentConfig since FertilizerStatRules is static and
-    // has no scene reference of its own. plantName set matches BogIris/Carrot/Anemone, whose kits
+    // has no scene reference of its own. plantName set matches Iris/Carrot/Anemone, whose kits
     // make FallDamage useful even with no flying insects around
-    private static readonly HashSet<string> FallDamagePlantNames = new HashSet<string> { "BogIris", "Carrot", "Anemone" };
+    private static readonly HashSet<string> FallDamagePlantNames = new HashSet<string> { "Iris", "Carrot", "Anemone" };
 
     // AttackRange is only ever useful on a ranged attacker - melee plants clamp attackRange to
     // baseAttackRange regardless (see Entity.IsMeleeAttacker), so fertilizer range bonuses do

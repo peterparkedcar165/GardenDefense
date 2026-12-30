@@ -16,7 +16,7 @@ public static class PlantTutorials
         { "Rhodiola", (TutorialIds.PlantRhodiola, TutorialContent.PlantRhodiola) },
         { "PoisonShroom", (TutorialIds.PlantPoisonShroom, TutorialContent.PlantPoisonShroom) },
         { "Calendula", (TutorialIds.PlantCalendula, TutorialContent.PlantCalendula) },
-        { "BogIris", (TutorialIds.PlantBogIris, TutorialContent.PlantBogIris) },
+        { "Iris", (TutorialIds.PlantIris, TutorialContent.PlantIris) },
         { "Dandelion", (TutorialIds.PlantDandelion, TutorialContent.PlantDandelion) },
         { "Snowdrop", (TutorialIds.PlantSnowdrop, TutorialContent.PlantSnowdrop) },
         { "LeafRanger", (TutorialIds.PlantLeafRanger, TutorialContent.PlantLeafRanger) },

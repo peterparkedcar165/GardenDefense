@@ -17,7 +17,7 @@ public static class TutorialIds
     public const string PlantRhodiola = "plant_rhodiola";
     public const string PlantPoisonShroom = "plant_poisonshroom";
     public const string PlantCalendula = "plant_calendula";
-    public const string PlantBogIris = "plant_bogiris";
+    public const string PlantIris = "plant_iris";
     public const string PlantDandelion = "plant_dandelion";
     public const string PlantSnowdrop = "plant_snowdrop";
     public const string PlantLeafRanger = "plant_leafranger";

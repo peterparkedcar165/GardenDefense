@@ -239,16 +239,22 @@ public class SaveData
         return 0;
     }
 
-    // plants renamed after saves began, old plantName then new (Tommy, 2026-12-03: the Cactus is the Saguaro), and the
-    // Discoveries keys that changed since (with them, and the Elder tag that is Unique since 2026-12-27);
-    // SaveManager.MigrateRenamedPlants moves a save over when it loads
-    public static readonly string[][] RenamedPlants = { new[] { "Cactus", "Saguaro" } };
+    // plants renamed after saves began, old plantName then new (Tommy, 2026-12-03: the Cactus is the Saguaro; 2026-12-29:
+    // the Bog Iris is the Iris), and the Discoveries and tutorial keys that changed since (with them, and the Elder tag
+    // that is Unique since 2026-12-27); SaveManager.MigrateRenamedPlants moves a save over when it loads
+    public static readonly string[][] RenamedPlants =
+    {
+        new[] { "Cactus", "Saguaro" },
+        new[] { "BogIris", "Iris" },
+    };
     public static readonly string[][] RenamedDiscoveries =
     {
         new[] { "plants:Cactus", "plants:Saguaro" },
         new[] { "effects:CactusArmor", "effects:SaguaroArmor" },
         new[] { "tags:PT_Elder", "tags:PT_Unique" },
+        new[] { "plants:BogIris", "plants:Iris" },
     };
+    public static readonly string[][] RenamedTutorials = { new[] { "plant_bogiris", "plant_iris" } };
 
     // everything this save keeps under a plant's old name moves to its new one: unlocked, seen, its exp record and its
     // bought Plant Growth nodes. true if anything moved
@@ -280,6 +286,9 @@ public class SaveData
 
     // a Discoveries key under its new name, in both lists that hold them
     public bool RenameDiscovery(string from, string to) => RenameIn(discoveriesSeen, from, to) | RenameIn(discovered, from, to);
+
+    // a tutorial already read stays read under its new id
+    public bool RenameTutorial(string from, string to) => RenameIn(seenTutorials, from, to);
 
     private static bool RenameIn(List<string> list, string from, string to)
     {

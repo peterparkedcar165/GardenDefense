@@ -501,10 +501,10 @@
    "tile": "<b><color=#8B4513>Dirt Tile</color></b>"
   },
   {
-   "key": "PlantBogIris",
-   "id": "plant_bogiris",
+   "key": "PlantIris",
+   "id": "plant_iris",
    "level": 7,
-   "speaker": "BogIris",
+   "speaker": "Iris",
    "trigger": "The first time Iris is brought to a level (Level 7 at the earliest), right after a fertilizer is picked. One introduction a level start: with several new plants, the one unlocked last goes first.",
    "pauses": false,
    "site": "PlantTutorials.TryShow",
@@ -1436,7 +1436,7 @@
   "Rhodiola",
   "PoisonShroom",
   "Calendula",
-  "BogIris",
+  "Iris",
   "Dandelion",
   "Snowdrop",
   "LeafRanger",
@@ -1511,7 +1511,7 @@
    "tile": "<b><color=#8B4513>Dirt Tile</color></b>"
   },
   {
-   "cls": "BogIris",
+   "cls": "Iris",
    "name": "Iris",
    "element": "Water",
    "color": "#4FC3F7",

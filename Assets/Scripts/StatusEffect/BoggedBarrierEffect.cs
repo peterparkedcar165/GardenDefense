@@ -1,4 +1,4 @@
-// Bog Iris's Bogged Barrier node: topped up whenever a regen tick (1s, see BogIris.UpdatePassive)
+// Iris's Bogged Barrier node: topped up whenever a regen tick (1s, see Iris.UpdatePassive)
 // overheals while closed. Duration is slightly longer than the regen tick interval so timing
 // jitter can't let it lapse between refreshes
 public class BoggedBarrierEffect : ShieldEffect

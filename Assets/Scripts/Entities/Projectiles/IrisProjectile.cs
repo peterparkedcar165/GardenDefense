@@ -1,4 +1,4 @@
-public class BogIrisProjectile : Projectile
+public class IrisProjectile : Projectile
 {
     // made once and shared by every hit: nothing writes into it
     private static readonly DamageTag[] HitTags = { DamageTag.SingleTarget, DamageTag.Attack, DamageTag.Projectile };
@@ -8,6 +8,6 @@ public class BogIrisProjectile : Projectile
         insect.Damage(projectileDamage, damageType, elementalType, source, true,
             HitTags);
 
-        (source as BogIris)?.TryReduceSunTimer();
+        (source as Iris)?.TryReduceSunTimer();
     }
 }

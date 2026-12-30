@@ -29,7 +29,7 @@ MonoBehaviour:
         requiredUnlockId: snowdrop_chilling_grasp
         requiredMaxedPath: 0
       - plant: {fileID: 11400000, guid: 4b98c4a2c9a2fe94e8c59cb56e95bc0c, type: 2}
-        requiredUnlockId: bogiris_lingering_mire
+        requiredUnlockId: iris_lingering_mire
         requiredMaxedPath: 0
     minWave: 0
     maxWave: 0

@@ -4,25 +4,25 @@ TextureImporter:
   internalIDToNameTable:
   - first:
       213: 5206546285574148335
-    second: bogirisclosed_0
+    second: irisclosed_0
   - first:
       213: 5416407833362080005
-    second: bogirisclosed_1
+    second: irisclosed_1
   - first:
       213: 4074508377294423772
-    second: bogirisclosed_2
+    second: irisclosed_2
   - first:
       213: 6956572462338751286
-    second: bogirisclosed_3
+    second: irisclosed_3
   - first:
       213: 1365632407975730158
-    second: bogirisclosed_4
+    second: irisclosed_4
   - first:
       213: -6231845193467596800
-    second: bogirisclosed_5
+    second: irisclosed_5
   - first:
       213: 2955053122051619687
-    second: bogirisclosed_6
+    second: irisclosed_6
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -131,7 +131,7 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: bogirisclosed_0
+      name: irisclosed_0
       rect:
         serializedVersion: 2
         x: 0
@@ -153,7 +153,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bogirisclosed_1
+      name: irisclosed_1
       rect:
         serializedVersion: 2
         x: 0
@@ -175,7 +175,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bogirisclosed_2
+      name: irisclosed_2
       rect:
         serializedVersion: 2
         x: 3
@@ -197,7 +197,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bogirisclosed_3
+      name: irisclosed_3
       rect:
         serializedVersion: 2
         x: 2
@@ -219,7 +219,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bogirisclosed_4
+      name: irisclosed_4
       rect:
         serializedVersion: 2
         x: 73
@@ -241,7 +241,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bogirisclosed_5
+      name: irisclosed_5
       rect:
         serializedVersion: 2
         x: 52
@@ -263,7 +263,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: bogirisclosed_6
+      name: irisclosed_6
       rect:
         serializedVersion: 2
         x: 168
@@ -298,13 +298,13 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      bogirisclosed_0: 5206546285574148335
-      bogirisclosed_1: 5416407833362080005
-      bogirisclosed_2: 4074508377294423772
-      bogirisclosed_3: 6956572462338751286
-      bogirisclosed_4: 1365632407975730158
-      bogirisclosed_5: -6231845193467596800
-      bogirisclosed_6: 2955053122051619687
+      irisclosed_0: 5206546285574148335
+      irisclosed_1: 5416407833362080005
+      irisclosed_2: 4074508377294423772
+      irisclosed_3: 6956572462338751286
+      irisclosed_4: 1365632407975730158
+      irisclosed_5: -6231845193467596800
+      irisclosed_6: 2955053122051619687
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

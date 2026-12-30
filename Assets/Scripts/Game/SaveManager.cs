@@ -283,6 +283,7 @@ public class SaveManager : MonoBehaviour
         bool changed = false;
         foreach (string[] pair in SaveData.RenamedPlants) changed |= saveData.RenamePlant(pair[0], pair[1]);
         foreach (string[] pair in SaveData.RenamedDiscoveries) changed |= saveData.RenameDiscovery(pair[0], pair[1]);
+        foreach (string[] pair in SaveData.RenamedTutorials) changed |= saveData.RenameTutorial(pair[0], pair[1]);
         if (changed)
         {
             Debug.Log("[Save] renamed plants moved to their new names");

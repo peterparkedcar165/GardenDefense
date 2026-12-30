@@ -48,8 +48,8 @@
   "h": 64
  },
  {
-  "cls": "BogIris",
-  "src": "Assets/Sprites/Plants/bogiris/bogiris.png",
+  "cls": "Iris",
+  "src": "Assets/Sprites/Plants/iris/iris.png",
   "x": 0,
   "y": 0,
   "w": 64,

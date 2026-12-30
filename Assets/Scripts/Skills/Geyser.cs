@@ -21,8 +21,8 @@ public class Geyser : MonoBehaviour
         this.radius = radius;
         transform.localScale = new Vector3(radius * 2f, radius * 2f, 1f);
 
-        bool tidalSurge = SkillTreeManager.HasUnlock(source, BogIris.TidalSurgeUnlock);
-        lingeringMire = SkillTreeManager.HasUnlock(source, BogIris.LingeringMireUnlock);
+        bool tidalSurge = SkillTreeManager.HasUnlock(source, Iris.TidalSurgeUnlock);
+        lingeringMire = SkillTreeManager.HasUnlock(source, Iris.LingeringMireUnlock);
 
         List<Insect> snapshot = new List<Insect>(Insect.allInsects);
         foreach (Insect insect in snapshot)
@@ -38,7 +38,7 @@ public class Geyser : MonoBehaviour
             insect.Damage(damage, source.damageType, source.elementalType, source, true, GeyserTags);
             if (tidalSurge) Entity.OnCriticalHit -= OnCrit;
 
-            float force = (tidalSurge && crit) ? knockUpForce * (1f + BogIris.TidalSurgeCritKnockUpBonus) : knockUpForce;
+            float force = (tidalSurge && crit) ? knockUpForce * (1f + Iris.TidalSurgeCritKnockUpBonus) : knockUpForce;
             insect.ApplyEffect(new KnockUpEffect(insect, 30f, 1, source, force));
         }
 

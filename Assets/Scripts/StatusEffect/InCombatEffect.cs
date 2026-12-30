@@ -1,6 +1,6 @@
 // generic, invisible marker refreshed on both the source and target of every Damage() call (see
 // Entity.RefreshCombatState), lasting Duration seconds. carries no stat effect of its own - it is
-// purely a flag other systems can read via Entity.IsInCombat (e.g. Bog Iris's regen doubling
+// purely a flag other systems can read via Entity.IsInCombat (e.g. Iris's regen doubling
 // while out of combat) without each of them tracking their own "last hit" timer
 public class InCombatEffect : StatusEffect
 {

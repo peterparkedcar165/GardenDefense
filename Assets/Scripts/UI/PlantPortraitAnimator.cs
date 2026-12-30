@@ -157,7 +157,7 @@ public class PlantPortraitAnimator : MonoBehaviour
         Color tint = Color.white;
         if (!ReferenceEquals(_live, null))
         {
-            // read again every frame: a plant can switch which renderer shows it (Bog Iris opening and closing)
+            // read again every frame: a plant can switch which renderer shows it (Iris opening and closing)
             if (_live != null) _liveRenderer = _live.MainRenderer;
             if (_live == null || _liveRenderer == null) { Clear(); return; }
             shown = _liveRenderer.sprite;

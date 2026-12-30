@@ -194,7 +194,7 @@ GameObject:
   - component: {fileID: 549939264595078635}
   - component: {fileID: -6322066852377499160}
   m_Layer: 3
-  m_Name: BogIrisProjectile
+  m_Name: IrisProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -264,7 +264,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3c30a0b117b5dbf47af30452449e81c2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BogIrisProjectile
+  m_EditorClassIdentifier: Assembly-CSharp::IrisProjectile
   audioSource: {fileID: 0}
   hit: {fileID: 0}
   minPitch: 0.9

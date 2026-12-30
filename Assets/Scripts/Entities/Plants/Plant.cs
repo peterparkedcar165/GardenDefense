@@ -776,7 +776,7 @@ public abstract class Plant : Entity, IAttackable
     public float skillCooldownTimer;
     // multiplier on how fast the skill charges, base 1 is normal speed, 2 charges twice as fast
     public float baseSkillChargeRate = 1f, skillChargeRate = 1f, skillChargeRateAdder;
-    // the hidden rain bonus of aloe vera and bog iris: the skill charges 20% faster per level of rain
+    // the hidden rain bonus of aloe vera and iris: the skill charges 20% faster per level of rain
     // exposure. they add it to skillChargeRateAdder only around base.UpdateStats and take it off after,
     // so it adds up with pollen haste, plant growth nodes and any other bonus instead of overwriting them
     // (Tommy, 2026-12-02)
@@ -792,7 +792,7 @@ public abstract class Plant : Entity, IAttackable
 
     // call whenever something reduces this plant's Skill Cooldown by a fixed amount outside of
     // its normal per-frame tick (the Symbiosis/Wither family
-    // passive, Hellebore/Cattail/Sunflower/BogIris's Tidal Surge, etc.) - centralizes the floor-at-
+    // passive, Hellebore/Cattail/Sunflower/Iris's Tidal Surge, etc.) - centralizes the floor-at-
     // zero clamp and shows the shared wind-colored "-N" indicator so every source reads the same
     // by: the other plant cutting it (the old Dandelion's pulse, until 2026-12-04; none now), which then takes part in this one's
     // kills for a while, like a heal (Tommy, 2026-11-30; AddAssistersTo)

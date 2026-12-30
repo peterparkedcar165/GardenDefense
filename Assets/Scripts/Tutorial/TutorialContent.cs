@@ -149,7 +149,7 @@ public static class TutorialContent
         new TutorialPage("My skill sends a <b><color=#FFD700>Golden Wisp</color></b> to a friend! For a while, that plant attacks faster, shines as bright as I do, and its single target attacks deal some extra <b><color=orange>Fire</color></b> damage!"),
     };
 
-    public static readonly TutorialPage[] PlantBogIris =
+    public static readonly TutorialPage[] PlantIris =
     {
         new TutorialPage("Hey there! I'm <b><color=#4FC3F7>Iris</color></b>. Don't worry about me, I can take care of myself just fine!"),
         new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nRight next to some <b><color=#4FC3F7>Water</color></b> would be lovely.", TutorialEvents.PlaceThisPlant),

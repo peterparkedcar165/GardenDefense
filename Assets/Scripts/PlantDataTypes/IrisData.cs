@@ -1,7 +1,7 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "BogIrisData", menuName = "Scriptable Objects/PlantData/BogIris")]
-public class BogIrisData : PlantData
+[CreateAssetMenu(fileName = "IrisData", menuName = "Scriptable Objects/PlantData/Iris")]
+public class IrisData : PlantData
 {
     public float baseSunInterval = 4f;
     public int baseSunGenerated = 2;
