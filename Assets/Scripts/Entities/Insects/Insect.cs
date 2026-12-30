@@ -361,6 +361,8 @@ public abstract class Insect : Entity, IAttackable
     protected bool ShowingAttackPose => spriteAttackLeft != null && _attackPoseTimer > 0f;
     [System.NonSerialized] protected SpriteRenderer _spriteRenderer;
     protected bool _facingRight = false;
+    // the way it is drawn facing; on a road up or down it keeps the way it faced before
+    public bool FacesRight => _facingRight;
     // in combat with another insect it faces that one (TrackFacing), and then again the way it faced before
     private bool _facingFoe, _facedRight;
     private const float FacingSlack = 0.05f;

@@ -606,9 +606,10 @@ public class LeafAssassin : Aura
         _dashScale = scale;
         _stabbed = false;
         _landedAt = _strikeUntil = -10f;
-        Vector2 ahead = Heading(insect);
-        _dashSide = Mathf.Abs(ahead.x) > 0.2f ? Mathf.Sign(ahead.x) : insect.MainRenderer != null && insect.MainRenderer.flipX ? 1f : -1f;
-        _faceRight = _dashSide > 0f;
+        // always behind it (Tommy, 2026-12-29), the way it is drawn facing and not the way its path goes: those two differ near a
+        // corner, on a road up or down, and when it has turned to one it fights
+        _faceRight = insect.FacesRight;
+        _dashSide = _faceRight ? 1f : -1f;
         GoAlong(0f);
         LeaveStart();
         Puff(_run.Position + Vector2.up * (_run.Hop + BodyHeight), TeleportPuff);
