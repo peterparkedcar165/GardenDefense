@@ -19,6 +19,29 @@ public class LeafAssassinData : PlantData
     [Tooltip("how much of him is drawn while he is Invisible")]
     [Range(0f, 1f)] public float invisibleAlpha = 0.35f;
 
+    [Header("Path 1 Scaling")]
+    public float path1AttackDamagePerLevel = 4f;
+    public float path1AttackSpeedPerLevel = 0.05f;
+    [Tooltip("the damage an insect that doesn't see him takes, in all: 1.2 is 120%")]
+    public float unseenDamage = 1.2f;
+    public float path1UnseenDamagePerLevel = 0.2f;
+    [Tooltip("max level: how long a kill turns him Invisible")]
+    public float invisibleSeconds = 6f;
+
+    [Header("Path 2 Scaling")]
+    public float passiveEvasion = 0.1f;
+    public float path2EvasionPerLevel = 0.04f;
+    public float passiveStealth = 0.2f;
+    public float path2StealthPerLevel = 0.06f;
+
+    [Header("Lethal Strike (every Base Passive Cooldown)")]
+    [Tooltip("a flying insect within this many tiles of his tile")]
+    public float lethalRange = 4f;
+    [Tooltip("times his Attack Damage, before what an insect that doesn't see him takes on top")]
+    public float lethalDamage = 3f;
+    public float path2LethalDamagePerLevel = 0.4f;
+    public float lethalGroundSeconds = 3f;
+
     // his idle is the Animator's (LeafAssassin_Idle); these are put over it. facing left, 64 pixels a tile
     [Header("His body")]
     public Sprite runPose;
@@ -38,4 +61,5 @@ public class LeafAssassinData : PlantData
     [Header("Small things")]
     public Sprite leaf;
     public Sprite noticeEye;
+    public Sprite slashStreak;
 }

@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using System.Collections;
 
 // the Leaf Assassin (Tommy, 2026-12-29, GD - Leaf Assassin Prompt), being built from the Leaf Ranger a section at a time
 public class LeafAssassin : Aura
@@ -14,6 +15,14 @@ public class LeafAssassin : Aura
     // the insects within this many tiles of his tile are his to fight, and his range circle shows them
     public float CoverRange        => LeafStats?.coverRange ?? 3f;
     private float PathSpeed        => LeafStats?.pathSpeed ?? 4f;
+    // an insect that doesn't see him takes this much of his damage in all (Tommy: 120%, +20% a level)
+    private float UnseenDamage     => (LeafStats?.unseenDamage ?? 1.2f) + (LeafStats?.path1UnseenDamagePerLevel ?? 0.2f) * effectivePath1Level;
+    private float InvisibleSeconds => LeafStats?.invisibleSeconds ?? 6f;
+    private float PassiveEvasion   => (LeafStats?.passiveEvasion ?? 0.1f) + (LeafStats?.path2EvasionPerLevel ?? 0.04f) * effectivePath2Level;
+    private float PassiveStealth   => (LeafStats?.passiveStealth ?? 0.2f) + (LeafStats?.path2StealthPerLevel ?? 0.06f) * effectivePath2Level;
+    private float LethalRange      => LeafStats?.lethalRange ?? 4f;
+    private float LethalDamage     => (LeafStats?.lethalDamage ?? 3f) + (LeafStats?.path2LethalDamagePerLevel ?? 0.4f) * effectivePath2Level;
+    private float LethalGroundSeconds => LeafStats?.lethalGroundSeconds ?? 3f;
 
     // ---------- where he is ----------
     private enum Place { Home, Moving, Out, Cutting }
@@ -74,6 +83,7 @@ public class LeafAssassin : Aura
         transplantCooldownTimer = TransplantFertilizerEffect.IsActive
             ? Mathf.Min(RelocateCooldown, TransplantFertilizerEffect.CooldownSeconds) : RelocateCooldown;
         if (_place == Place.Cutting) return;
+        EndSwing();
         _target = null;
         SetPlace(Place.Moving);
     }
@@ -99,6 +109,8 @@ public class LeafAssassin : Aura
         Transform shadow = transform.Find("Shadow");
         if (shadow != null) _shadow = shadow.GetComponent<SpriteRenderer>();
         SetPlace(Place.Home);
+        OnPath1Upgrade(effectivePath1Level);
+        Entity.OnEntityDied += OnAnyEntityDied;
 
         if (SkillTreeManager.HasUnlock(this, InstantSkillUnlock))
         {
@@ -119,6 +131,7 @@ public class LeafAssassin : Aura
     protected override void OnDestroy()
     {
         base.OnDestroy();
+        Entity.OnEntityDied -= OnAnyEntityDied;
         Unnotice();
     }
 
@@ -171,6 +184,7 @@ public class LeafAssassin : Aura
         _run.Stand(Vector2.MoveTowards(transform.position, home, SlideSpeed * dt));
         transform.position = At(_run.Position);
         if (held) return;
+        if (LethalStrike()) return;
         PickTarget();
         if (_target != null) SetPlace(Place.Out);
     }
@@ -310,8 +324,10 @@ public class LeafAssassin : Aura
     private void FightOnThePath(float dt, bool held)
     {
         if (held && !_run.InAir) return;
+        if (_swing != null) return;
         if (!_run.InAir)
         {
+            if (LethalStrike()) return;
             PickTarget();
         }
         // nothing to fight: home
@@ -326,6 +342,9 @@ public class LeafAssassin : Aura
             if (Run((Vector2)_target.transform.position + _side, PathSpeed, dt)) _closing = false;
             return;
         }
+        if (attackCooldownTimer < attackCooldown) return;
+        FaceAttackTarget(_target.gameObject);
+        Attack();
     }
 
     // ---------- who sees him (a proposal of the prompt) ----------
@@ -356,6 +375,162 @@ public class LeafAssassin : Aura
         foreach (NoticeEye eye in _noticedBy.Values) if (eye != null) Destroy(eye.gameObject);
         _noticedBy.Clear();
     }
+
+    // ---------- his attack, Double Strike ----------
+    // two quick strikes like the Acorn Knight's, each half his Attack Damage and half his on hit effects, and nothing but his target
+    // is hit (Tommy: "normal attacks are single target only"). when each lands and how long the two take, sped up when his attacks
+    // come faster than that (Claude's numbers)
+    private const float FirstStrike = 0.1f, SecondStrike = 0.28f, SwingSeconds = 0.42f, StrikePose = 0.12f;
+    private const float StrikeShare = 0.5f;
+    private static readonly DamageTag[] AttackTags = { DamageTag.Attack, DamageTag.Melee, DamageTag.SingleTarget };
+    private static readonly DamageTag[] LethalTags = { DamageTag.PassiveDamage, DamageTag.Melee, DamageTag.SingleTarget };
+    private Coroutine _swing;
+
+    protected override bool GetAttackBarVisible() => false;
+    // his swish plays on each strike
+    protected override bool PlaysOwnAttackSound => true;
+
+    protected override void Attack()
+    {
+        base.Attack();
+        _swing = StartCoroutine(DoubleStrike(_target));
+    }
+
+    private void EndSwing()
+    {
+        if (_swing != null) StopCoroutine(_swing);
+        _swing = null;
+    }
+
+    private IEnumerator DoubleStrike(Insect target)
+    {
+        float speed = Mathf.Max(1f, SwingSeconds / Mathf.Max(0.01f, attackCooldown));
+        // whether it sees him counts from the start of the attack, for both strikes (a proposal of the prompt)
+        float share = DamageShare(target);
+        yield return WaitUnfrozen(FirstStrike / speed);
+        Strike(target, share, speed, false);
+
+        yield return WaitUnfrozen((SecondStrike - FirstStrike) / speed);
+        // the first one killed it: the second goes to another only if he can reach one from here
+        Insect second = target;
+        if (!Strikable(second))
+        {
+            second = FindInReach();
+            share = DamageShare(second);
+            if (second != null) FaceAttackTarget(second.gameObject);
+        }
+        Strike(second, share, speed, true);
+
+        yield return WaitUnfrozen((SwingSeconds - SecondStrike) / speed);
+        GetNoticedBy(target);
+        if (second != target) GetNoticedBy(second);
+        _swing = null;
+    }
+
+    private Insect FindInReach()
+    {
+        _inReachOnly = true;
+        try { return FindTarget(); }
+        finally { _inReachOnly = false; }
+    }
+
+    private float DamageShare(Insect insect) => SeenBy(insect) ? 1f : UnseenDamage;
+
+    private void Strike(Insect insect, float share, float speed, bool up)
+    {
+        if (!Strikable(insect) || insect.isFlying
+            || Vector2.Distance(transform.position, insect.GetApproachPoint(transform.position)) > attackRange * 1.5f) return;
+        ShowStrike(insect, StrikePose / speed, up, 1f);
+        float full = onHitEffectiveness;
+        onHitEffectiveness = full * StrikeShare;
+        try { insect.Damage(attackDamage * StrikeShare * share, damageType, elementalType, this, true, AttackTags); }
+        finally { onHitEffectiveness = full; }
+    }
+
+    // his strike pose, the streak across the insect and the swish
+    private void ShowStrike(Insect insect, float seconds, bool up, float size)
+    {
+        _strikeUntil = Time.time + seconds;
+        _landedAt = -10f;
+        Vector3 at = insect.GetAimPoint();
+        if (Mathf.Abs(at.x - transform.position.x) > 0.05f) _faceRight = at.x > transform.position.x;
+        LeafSlash.Show(at, LeafStats != null ? LeafStats.slashStreak : null, _body, _faceRight, up, size);
+        if (data != null) SfxPlayer.Play(data.attackSound, transform.position);
+    }
+
+    // max level (Tommy): "killing an insect turns him Invisible for 6 seconds", any kill of his. one during it doesn't begin it again
+    private void OnAnyEntityDied(EntityEventData death)
+    {
+        if (!ReferenceEquals(death.source, this) || death.target is not Insect insect) return;
+        _noticedBy.Remove(insect);
+        if (IsPath1Maxed && IsAlive && !Invisible) ApplyEffect(new InvisibleEffect(this, InvisibleSeconds, 1, this));
+    }
+
+    // ---------- his passive ----------
+    public override void UpdateStats()
+    {
+        baseEvasion = PassiveEvasion;
+        baseStealth = PassiveStealth;
+        base.UpdateStats();
+    }
+
+    // Lethal Strike (Tommy): "every X seconds he teleports behind a flying insect, deals massive damage and knocks it down". the
+    // strongest flyer round his tile, always as one that doesn't see him; he drops to the ground under it and goes on from there. it
+    // waits, ready, while there is none. it is no attack, so the insect doesn't notice him for it (Claude's reading)
+    private bool LethalStrike()
+    {
+        if (passiveCooldownTimer > 0f || cannotTargetInsects) return false;
+        Insect flyer = null;
+        foreach (Insect insect in Insect.allInsects)
+        {
+            if (!Strikable(insect) || !insect.isFlying) continue;
+            if (insect.SeenDistance(Vector2.Distance(occupiedTile.transform.position, insect.transform.position)) > LethalRange) continue;
+            if (flyer == null || insect.maxHealth > flyer.maxHealth) flyer = insect;
+        }
+        if (flyer == null) return false;
+
+        passiveCooldownTimer = passiveCooldown;
+        float height = Mathf.Max(0.2f, flyer.GetAimPoint().y - flyer.transform.position.y - 0.2f);
+        _run.Fall(TeleportBehind(flyer, height), height);
+        SetPlace(Place.Out);
+        ShowStrike(flyer, 0.18f, false, 1.4f);
+        flyer.Damage(attackDamage * LethalDamage * UnseenDamage, damageType, elementalType, this, false, LethalTags);
+        if (flyer != null && flyer.IsAlive)
+        {
+            DropPassenger(flyer);
+            flyer.ApplyEffect(new GroundedEffect(flyer, LethalGroundSeconds, 1, this));
+        }
+        // max level (a proposal of the prompt): one that kills is ready again at once
+        else if (IsPath2Maxed) passiveCooldownTimer = 0f;
+        return true;
+    }
+
+    private static void DropPassenger(Insect insect)
+    {
+        if (insect is ICarrierInsect carrier && carrier.CarriedInsect != null) carrier.DropCarriedInsect();
+    }
+
+    // a puff of leaves where he was, and he is behind the insect, on its height. gives back where on the ground
+    private Vector2 TeleportBehind(Insect insect, float height)
+    {
+        Puff((Vector2)transform.position + Vector2.up * (_run.Hop + BodyHeight), TeleportPuff);
+        Vector2 ahead = Heading(insect);
+        float side = Mathf.Abs(ahead.x) > 0.2f ? Mathf.Sign(ahead.x) : insect.MainRenderer != null && insect.MainRenderer.flipX ? 1f : -1f;
+        Vector2 at = (Vector2)insect.transform.position + new Vector2(-side * 0.55f, 0f);
+        _faceRight = side > 0f;
+        transform.position = At(at);
+        Puff(at + Vector2.up * (height + BodyHeight), TeleportPuff);
+        return at;
+    }
+
+    public override void OnPath1Upgrade(int level)
+    {
+        if (data == null) return;
+        baseAttackDamage = data.baseAttackDamage + (LeafStats?.path1AttackDamagePerLevel ?? 4f) * level;
+        baseAttackSpeed  = data.baseAttackSpeed  + (LeafStats?.path1AttackSpeedPerLevel  ?? 0.05f) * level;
+    }
+
+    public override void OnPath2Upgrade(int level) { }
 
     // ---------- how he looks ----------
     // his idle plays on his Animator, and everything else is put over it here, after it: the strike, the leap, the landing and the run
@@ -476,4 +651,66 @@ public class LeafAssassin : Aura
 
     // ---------- texts ----------
     public override string GetName() => TitleName("green");
+
+    public override string GetPath1Name() => "Attack";
+    public override string GetPath2Name() => "Passive";
+    public override string GetPath3Name() => "Skill";
+
+    private string InColour(string text) => $"<color={PlantData.ElementalColor(elementalType)}><b>{text}</b></color>";
+    private static string Green(string text) => $"<color=green><b>{text}</b></color>";
+    private static string LevelLine(int level, int effective) =>
+        $"Level: [{Green($"{level}/{pathLevelCap}")}] {Green($"(+{effective - level})")}\n\n";
+
+    public override string GetAttackDescription() => AttackText(false);
+
+    private string AttackText(bool details)
+    {
+        float first = LeafStats?.unseenDamage ?? 1.2f, each = LeafStats?.path1UnseenDamagePerLevel ?? 0.2f;
+        string damage = InColour(details ? $"[{StrikeShare * 100f:F0}% Attack Damage]" : $"{attackDamage * StrikeShare:F0}");
+        string unseen = Green(details ? $"[({first * 100f:F0}%) + ({each * 100f:F0}%/Lvl.)]" : $"{UnseenDamage * 100f:F0}%");
+        return $"Strikes his target twice with his leaf blades, dealing {damage} {PlantData.DamageTypeLabel(damageType)} with each strike.\n\n" +
+               $"Insects that do not see him take {unseen} damage.";
+    }
+
+    public override string GetPath1Description(bool details = false)
+    {
+        float damage = LeafStats?.path1AttackDamagePerLevel ?? 4f, speed = LeafStats?.path1AttackSpeedPerLevel ?? 0.05f;
+        float unseen = LeafStats?.path1UnseenDamagePerLevel ?? 0.2f;
+        return $"Attack:\n\n{AttackText(details)}\n\n{UpgradesBreak}" +
+               $"Increase {Green("Base Attack Damage")} by {Green($"{damage:0.#}")} per level. [{Green($"+{damage * effectivePath1Level:0.#}")}]\n\n" +
+               $"Increase {Green("Base Attack Speed")} by {Green($"{speed:F2}")} per level. [{Green($"+{speed * effectivePath1Level:F2}")}]\n\n" +
+               $"Increase damage against insects that do not see him by {Green($"{unseen * 100f:F0}%")} per level. [{Green($"+{unseen * effectivePath1Level * 100f:F0}%")}]\n\n" +
+               $"{Level5Section(path1Level, $"Killing an insect turns him {Green("Invisible")} for {Green($"{InvisibleSeconds:0.#}")} seconds. No insect sees or targets him while it lasts.")}\n\n" +
+               LevelLine(path1Level, effectivePath1Level) + ShiftHint(details);
+    }
+
+    public override string GetPassiveDescription() => PassiveText(false);
+
+    private string PassiveText(bool details)
+    {
+        LeafAssassinData look = LeafStats;
+        string Share(float now, float start, float each) =>
+            Green(details ? $"[({start * 100f:F0}%) + ({each * 100f:F0}%/Lvl.)]" : $"{now * 100f:F0}%");
+        string damage = InColour(details
+            ? $"[(({(look?.lethalDamage ?? 3f) * 100f:F0}%) + ({(look?.path2LethalDamagePerLevel ?? 0.4f) * 100f:F0}%/Lvl.)) Attack Damage x {UnseenDamage * 100f:F0}%]"
+            : $"{attackDamage * LethalDamage * UnseenDamage:F0}");
+        return $"Can share a tile with another plant, and can be moved to another tile every {Green($"{RelocateCooldown:0.#}")} seconds.\n\n" +
+               $"Leaves his tile to fight insects on the ground within {Green($"{CoverRange:0.#}")} tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him.\n\n" +
+               $"Gains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.1f, look?.path2EvasionPerLevel ?? 0.04f)} {Green("Evasion")} and " +
+               $"{Share(PassiveStealth, look?.passiveStealth ?? 0.2f, look?.path2StealthPerLevel ?? 0.06f)} {Green("Stealth")}, the chance to stay unseen after he attacks.\n\n" +
+               $"{Green("Lethal Strike:")} every {Green($"{passiveCooldown:0.#}")} seconds, teleports behind the strongest flying insect within {Green($"{LethalRange:0.#}")} tiles, " +
+               $"dealing {damage} {PlantData.DamageTypeLabel(damageType)} as an insect that does not see him takes it, and grounds it for {Green($"{LethalGroundSeconds:0.#}")} seconds. Carriers drop the insect they are carrying.";
+    }
+
+    public override string GetPath2Description(bool details = false)
+    {
+        float evade = LeafStats?.path2EvasionPerLevel ?? 0.04f, hide = LeafStats?.path2StealthPerLevel ?? 0.06f;
+        float lethal = LeafStats?.path2LethalDamagePerLevel ?? 0.4f;
+        return $"Passive:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
+               $"Increase {Green("Evasion")} by {Green($"{evade * 100f:F0}%")} per level. [{Green($"+{evade * effectivePath2Level * 100f:F0}%")}]\n\n" +
+               $"Increase {Green("Stealth")} by {Green($"{hide * 100f:F0}%")} per level. [{Green($"+{hide * effectivePath2Level * 100f:F0}%")}]\n\n" +
+               $"Increase {Green("Lethal Strike")} damage by {Green($"{lethal * 100f:F0}%")} of Attack Damage per level. [{Green($"+{lethal * effectivePath2Level * 100f:F0}%")}]\n\n" +
+               $"{Level5Section(path2Level, $"A {Green("Lethal Strike")} that kills is ready again at once.")}\n\n" +
+               LevelLine(path2Level, effectivePath2Level) + ShiftHint(details);
+    }
 }
