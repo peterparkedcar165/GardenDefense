@@ -12,8 +12,9 @@ public class LeapRun
     private const float LookAhead = 0.35f, Fine = 0.05f;
     // it comes down where at least this much open ground lies, this far onto it
     private const float Clear = 0.5f, Past = 0.15f;
-    // how high it leaps: more for a longer leap, up to a tile (a proposal of the prompt)
-    private const float LowLeap = 0.4f, LeapPerTile = 0.3f, HighLeap = 1f;
+    // how high it leaps: the farther, the higher (Tommy, 2026-12-29: "make it so that his jumps are higher if he must travel long
+    // distances"). over one rock it is about 0.8 tiles as before, over 3 tiles 1.5 instead of 1, and never over 3 (Claude's numbers)
+    private const float LowLeap = 0.2f, LeapPerTile = 0.45f, HighLeap = 3f;
     // how long a fall from a tile up takes
     private const float FallSeconds = 0.28f;
 
