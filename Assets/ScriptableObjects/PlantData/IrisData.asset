@@ -116,6 +116,11 @@ MonoBehaviour:
   guardWatchRange: 4
   guardTurnDegrees: 45
   guardTurnSeconds: 0.5
+  baseGuardShare: 0.4
+  path1GuardSharePerLevel: 0.04
+  baseHitBack: 0.8
+  path1HitBackPerLevel: 0.1
+  saveCooldown: 30
   restBelowHealth: 0.25
   restUntilHealth: 0.75
   restRegenFactor: 2

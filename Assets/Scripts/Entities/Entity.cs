@@ -706,6 +706,13 @@ public abstract class Entity : MonoBehaviour
             }
         }
 
+        // the Iris beside a plant takes a share of every hit an insect makes on it (Tommy, 2026-12-30), split here, before armor: the rest
+        // goes on through the plant's own armor and shields. one roll and one crit for both parts (swing), so hers waits until they are
+        // known, further down
+        float wholeHit = damageDealt, swing = 1f;
+        Iris guardian = this is Plant warded && source is Insect ? Iris.Shielding(warded, damageType, damageTag) : null;
+        if (guardian != null) damageDealt *= 1f - guardian.GuardShare;
+
         if (this is Insect insect && source is Plant plant)
             insect.RegisterAttacker(plant);
         // Discoveries: an element is found the first time its hit lands on an insect (Tommy, 2026-11-30)
@@ -958,7 +965,8 @@ public abstract class Entity : MonoBehaviour
         {
             float minRoll = hitter.minimumDamage;
             float maxRoll = Mathf.Max(hitter.maximumDamage, minRoll);
-            finalDamage *= Random.Range(minRoll, maxRoll);
+            swing = Random.Range(minRoll, maxRoll);
+            finalDamage *= swing;
         }
 
         // forceCrit lets a caller pre-roll one shared crit check and guarantee the outcome here
@@ -974,7 +982,9 @@ public abstract class Entity : MonoBehaviour
             float extraCritChance = isDoTHit ? hitter.criticalDotChance : 0f;
             if (forceCrit || Random.value < hitter.criticalChance + bonusCritChanceReceived + extraCritChance)
             {
-                finalDamage *= hitter.criticalDamage * (1f + bonusCritDamageReceived);
+                float critFactor = hitter.criticalDamage * (1f + bonusCritDamageReceived);
+                finalDamage *= critFactor;
+                swing *= critFactor;
                 isCrit = true;
                 OnCriticalHit?.Invoke(source, this);
                 // Botanical Alchemy: every crit a Fractured insect takes pays the plant that applied the Fracture
@@ -985,14 +995,33 @@ public abstract class Entity : MonoBehaviour
 
         finalDamage = Mathf.Round(finalDamage);
 
+        bool bypassShield = System.Array.Exists(damageTag, t => t == DamageTag.BypassShield) || hitter.bypassShields;
+
+        // the Iris's part of it first, then a Saguaro takes what is left of a physical one (a proposal of GD - Iris Paladin Prompt). at max
+        // Guard level she takes all of one that would kill the plant, unless he takes it anyway
+        if (guardian != null && this is Plant shielded)
+        {
+            float shields = bypassShield ? 0f : TotalShield / (1f + hitter.shieldBonusDamage);
+            bool his = damageType == DamageType.Physical && Saguaro.Covers(shielded);
+            bool whole = !his && guardian.TakesItWhole(shielded, finalDamage - shields);
+            guardian.TakeShare(wholeHit * swing * (whole ? 1f : guardian.GuardShare), damageType, elementalType, source);
+            if (whole)
+            {
+                guardian.HitBack(source, wholeHit);
+                return true;
+            }
+        }
+
         // the saguaro's passive (Tommy, 2026-12-03): an insect's physical damage on a plant next to him, after this
         // plant's own armor, is his to take instead, and this plant takes nothing
         if (this is Plant guarded && source is Insect && damageType == DamageType.Physical
             && !System.Array.Exists(damageTag, t => t == DamageTag.Redirected)
             && Saguaro.TryTakeFor(guarded, finalDamage, source))
+        {
+            if (guardian != null) guardian.HitBack(source, wholeHit);
             return true;
+        }
 
-        bool bypassShield = System.Array.Exists(damageTag, t => t == DamageTag.BypassShield) || hitter.bypassShields;
         float healthBefore = health;
         float passed = (!bypassShield && HasShield()) ? DrainShields(finalDamage, hitter.shieldBonusDamage, source, damageType, shieldHitMultiplier) : finalDamage;
         health -= passed;
@@ -1039,6 +1068,7 @@ public abstract class Entity : MonoBehaviour
         if (striker is null && System.Array.Exists(damageTag, t => t == DamageTag.Attack))
             OnHit?.Invoke(evtData);
         OnEntityHit?.Invoke(evtData);
+        if (guardian != null) guardian.HitBack(source, wholeHit);
         if (health <= 0 && !_deathStarted)
         {
             _deathStarted = true;

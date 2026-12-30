@@ -4,7 +4,7 @@ using System.Collections;
 // HER KIT (Tommy, 2026-12-30, GD - Iris Paladin Prompt): a bodyguard. she has no attack, regenerates, walks up to another plant
 // and takes part of the direct damage it would take, hits back, and makes Sun, sooner for every blow she takes off it. the walking
 // and standing beside a plant are in IrisGuard.cs. her skill isn't decided yet: the Geyser stays as it was, its texts and numbers
-// with it ("skill is still WIP"). what the prompt marks as a proposal is Claude's, for him to tune
+// with it ("skill is still WIP"). the share of a hit she takes and what she hits back with are in IrisShield.cs. what the prompt marks as a proposal is Claude's, for him to tune
 public partial class Iris : Plant
 {
     [SerializeField] private GameObject geyserPrefab;
@@ -61,6 +61,7 @@ public partial class Iris : Plant
         }
 
         Entity.OnEntityKilled += OnAnyEntityKilled;
+        Entity.OnEntityHit += OnAnyEntityHit;
     }
 
     protected override void OnDestroy()
@@ -68,6 +69,7 @@ public partial class Iris : Plant
         EndGuard();
         base.OnDestroy();
         Entity.OnEntityKilled -= OnAnyEntityKilled;
+        Entity.OnEntityHit -= OnAnyEntityHit;
     }
 
     // Tidal Surge: scoring an assist (she hit the insect at some point, but didn't land the
@@ -92,6 +94,7 @@ public partial class Iris : Plant
 
     private void UpdatePassive()
     {
+        if (_savedTimer > 0f) _savedTimer -= Time.deltaTime;
         regenTickTimer += Time.deltaTime;
         if (regenTickTimer >= RegenTickInterval)
         {

@@ -226,19 +226,29 @@ public class Saguaro : Aura
     // with two saguaros by the plant the first placed takes it, and saguaros don't take each other's (proposal)
     public static bool TryTakeFor(Plant plant, float damage, Entity source)
     {
-        if (plant == null || plant is Saguaro || damage <= 0f || plant.occupiedTile == null) return false;
+        if (damage <= 0f) return false;
+        Saguaro saguaro = Beside(plant);
+        if (saguaro == null) return false;
+        DamageType type = saguaro.IsPath2Maxed ? DamageType.Physical : DamageType.True;
+        saguaro.Damage(damage, type, ElementalType.Neutral, source, false, RedirectTags);
+        return true;
+    }
+
+    // whether one of them stands next to this plant and takes its physical damage (the Iris asks before she takes a killing blow)
+    public static bool Covers(Plant plant) => Beside(plant) != null;
+
+    private static Saguaro Beside(Plant plant)
+    {
+        if (plant == null || plant is Saguaro || plant.occupiedTile == null) return null;
         Vector3 at = plant.transform.position;
         for (int i = 0; i < placed.Count; i++)
         {
             Saguaro saguaro = placed[i];
             if (saguaro == null || !saguaro.IsAlive || saguaro.occupiedTile == null) continue;
             Vector3 d = saguaro.transform.position - at;
-            if (Mathf.Abs(d.x) > NeighbourReach || Mathf.Abs(d.y) > NeighbourReach) continue;
-            DamageType type = saguaro.IsPath2Maxed ? DamageType.Physical : DamageType.True;
-            saguaro.Damage(damage, type, ElementalType.Neutral, source, false, RedirectTags);
-            return true;
+            if (Mathf.Abs(d.x) <= NeighbourReach && Mathf.Abs(d.y) <= NeighbourReach) return saguaro;
         }
-        return false;
+        return null;
     }
 
     // taking physical damage cuts his attack cooldown and hits back at whoever dealt it, ranged insects too, for a share

@@ -23,6 +23,16 @@ public class IrisData : PlantData
     public float guardTurnDegrees = 45f;
     public float guardTurnSeconds = 0.5f;
 
+    [Header("Guard, path 1 (Tommy: she takes a share of each direct hit on her plant, and hits back; the numbers are proposals)")]
+    [Tooltip("of each hit on the plant, what she takes of it, e.g. 0.4 = 40%")]
+    [Range(0f, 1f)] public float baseGuardShare = 0.4f;
+    public float path1GuardSharePerLevel = 0.04f;
+    [Tooltip("of the whole hit, before armor, what she hits the attacker back with, e.g. 0.8 = 80%")]
+    public float baseHitBack = 0.8f;
+    public float path1HitBackPerLevel = 0.1f;
+    [Tooltip("max level: seconds between two killing blows she takes whole")]
+    public float saveCooldown = 30f;
+
     [Header("Resting (Tommy: under 25% Health she goes home and regenerates twice as fast)")]
     [Range(0f, 1f)] public float restBelowHealth = 0.25f;
     [Tooltip("where she stops resting and goes back to the plant (a proposal)")]
