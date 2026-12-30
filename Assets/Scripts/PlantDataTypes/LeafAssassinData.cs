@@ -64,8 +64,7 @@ public class LeafAssassinData : PlantData
     [Tooltip("his run, round and round while he runs (Tommy's, 2026-12-29: fast legs, the cape at its own calmer pace)")]
     public Sprite[] runFrames;
     public float runFrameSeconds = 0.06f;
-    [Tooltip("his dash and stab (Tommy's, 2026-12-29): 1 to 3 the dagger back, 4 to 7 out, 8 and 9 back again. when each shows is in LeafAssassin")]
-    public Sprite[] stabFrames;
+    public Sprite strikePose;
     public Sprite crouchPose;
     [Tooltip("on his tile he crouches (the prompt's pose for it) instead of playing his idle")]
     public bool crouchesAtHome = false;

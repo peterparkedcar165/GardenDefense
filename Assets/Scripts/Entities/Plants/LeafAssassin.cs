@@ -189,7 +189,6 @@ public class LeafAssassin : Aura
         float dt = Time.deltaTime;
         if (attackCooldownTimer < attackCooldown) attackCooldownTimer += dt;
         _ran = false;
-        GoOnStabbing(dt);
         ShareCover();
         // stunned he stands still, but a leap or a fall goes on to its end
         bool held = IsStunned || IsChanneling;
@@ -229,12 +228,7 @@ public class LeafAssassin : Aura
         bool there = _run.Step(goal, speed, dt, occupiedTile, _goingTo);
         transform.position = At(_run.Position);
         _ran = _run.Ran;
-        if (_ran)
-        {
-            _runTime += dt;
-            // running on, he doesn't finish coming back from his last stab
-            if (_swing == null) _stab = null;
-        }
+        if (_ran) _runTime += dt;
         if (_run.Landed) Land();
         if (Mathf.Abs(_run.Heading.x) > 0.1f) _faceRight = _run.Heading.x > 0f;
         _trail += Vector2.Distance(before, transform.position);
@@ -431,52 +425,11 @@ public class LeafAssassin : Aura
     // two quick strikes like the Acorn Knight's, each half his Attack Damage and half his on hit effects, and nothing but his target
     // is hit (Tommy: "normal attacks are single target only"). when each lands and how long the two take, sped up when his attacks
     // come faster than that (Claude's numbers)
-    private const float FirstStrike = 0.1f, SecondStrike = 0.28f, SwingSeconds = 0.42f;
+    private const float FirstStrike = 0.1f, SecondStrike = 0.28f, SwingSeconds = 0.42f, StrikePose = 0.12f;
     private const float StrikeShare = 0.5f;
     private static readonly DamageTag[] AttackTags = { DamageTag.Attack, DamageTag.Melee, DamageTag.SingleTarget };
     private static readonly DamageTag[] LethalTags = { DamageTag.PassiveDamage, DamageTag.Melee, DamageTag.SingleTarget };
     private Coroutine _swing;
-
-    // his dash and stab (Tommy's, 2026-12-29): which of its frames shows until when. each of an attack's two strikes is a stab, the
-    // dagger out as it lands, and he comes back from the second while he waits for his next attack; a strike he teleports to begins
-    // with the dagger out (Claude's order and times)
-    private static readonly (int frame, float until)[] DoubleStab =
-    {
-        (1, 0.05f), (2, FirstStrike), (3, 0.16f), (4, 0.22f), (2, SecondStrike),
-        (3, 0.33f), (4, 0.4f), (5, 0.47f), (6, 0.53f), (7, 0.6f), (8, 0.67f),
-    };
-    private static readonly (int frame, float until)[] OneStab = { (3, 0.05f), (4, 0.1f), (5, 0.14f), (6, 0.18f) };
-    private (int frame, float until)[] _stab;
-    private float _stabTime, _stabSpeed;
-
-    private void Stab((int frame, float until)[] stab, float speed)
-    {
-        _stab = stab;
-        _stabTime = 0f;
-        _stabSpeed = speed;
-        _landedAt = -10f;
-    }
-
-    // it stands still while he is frozen, as his strikes do
-    private void GoOnStabbing(float dt)
-    {
-        if (_stab == null || IsFrozenSolid) return;
-        _stabTime += dt * _stabSpeed;
-        if (_stabTime >= _stab[_stab.Length - 1].until) _stab = null;
-    }
-
-    private Sprite StabFrame(Sprite[] frames)
-    {
-        int step = 0;
-        while (step < _stab.Length - 1 && _stabTime >= _stab[step].until) step++;
-        int frame = _stab[step].frame;
-        return frames != null && frame < frames.Length ? frames[frame] : null;
-    }
-
-    private void Face(Vector3 at)
-    {
-        if (Mathf.Abs(at.x - transform.position.x) > 0.05f) _faceRight = at.x > transform.position.x;
-    }
 
     protected override bool GetAttackBarVisible() => false;
     // his swish plays on each strike
@@ -485,10 +438,6 @@ public class LeafAssassin : Aura
     protected override void Attack()
     {
         base.Attack();
-        // right above or below it he keeps the way he faces
-        if (_body != null) _faceRight = _body.flipX;
-        Face(_target.GetAimPoint());
-        Stab(DoubleStab, SwingSpeed);
         _swing = StartCoroutine(DoubleStrike(_target));
     }
 
@@ -496,18 +445,15 @@ public class LeafAssassin : Aura
     {
         if (_swing != null) StopCoroutine(_swing);
         _swing = null;
-        _stab = null;
     }
-
-    private float SwingSpeed => Mathf.Max(1f, SwingSeconds / Mathf.Max(0.01f, attackCooldown));
 
     private IEnumerator DoubleStrike(Insect target)
     {
-        float speed = SwingSpeed;
+        float speed = Mathf.Max(1f, SwingSeconds / Mathf.Max(0.01f, attackCooldown));
         // whether it sees him counts from the start of the attack, for both strikes (a proposal of the prompt)
         float share = DamageShare(target);
         yield return WaitUnfrozen(FirstStrike / speed);
-        Strike(target, share, false);
+        Strike(target, share, speed, false);
 
         yield return WaitUnfrozen((SecondStrike - FirstStrike) / speed);
         // the first one killed it: the second goes to another only if he can reach one from here
@@ -518,7 +464,7 @@ public class LeafAssassin : Aura
             share = DamageShare(second);
             if (second != null) FaceAttackTarget(second.gameObject);
         }
-        Strike(second, share, true);
+        Strike(second, share, speed, true);
 
         yield return WaitUnfrozen((SwingSeconds - SecondStrike) / speed);
         GetNoticedBy(target);
@@ -535,22 +481,24 @@ public class LeafAssassin : Aura
 
     private float DamageShare(Insect insect) => SeenBy(insect) ? 1f : UnseenDamage;
 
-    private void Strike(Insect insect, float share, bool up)
+    private void Strike(Insect insect, float share, float speed, bool up)
     {
         if (!Strikable(insect) || insect.isFlying
             || Vector2.Distance(transform.position, insect.GetApproachPoint(transform.position)) > attackRange * 1.5f) return;
-        ShowStrike(insect, up, 1f);
+        ShowStrike(insect, StrikePose / speed, up, 1f);
         float full = onHitEffectiveness;
         onHitEffectiveness = full * StrikeShare;
         try { insect.Damage(attackDamage * StrikeShare * share, damageType, elementalType, this, true, AttackTags); }
         finally { onHitEffectiveness = full; }
     }
 
-    // the streak across the insect and the swish; his body's part is the stab
-    private void ShowStrike(Insect insect, bool up, float size)
+    // his strike pose, the streak across the insect and the swish
+    private void ShowStrike(Insect insect, float seconds, bool up, float size)
     {
+        _strikeUntil = Time.time + seconds;
+        _landedAt = -10f;
         Vector3 at = insect.GetAimPoint();
-        Face(at);
+        if (Mathf.Abs(at.x - transform.position.x) > 0.05f) _faceRight = at.x > transform.position.x;
         LeafSlash.Show(at, LeafStats != null ? LeafStats.slashStreak : null, _body, _faceRight, up, size);
         if (data != null) SfxPlayer.Play(data.attackSound, transform.position);
     }
@@ -592,8 +540,7 @@ public class LeafAssassin : Aura
         float height = Mathf.Max(0.2f, flyer.GetAimPoint().y - flyer.transform.position.y - 0.2f);
         _run.Fall(TeleportBehind(flyer, height), height);
         SetPlace(Place.Out);
-        Stab(OneStab, 1f);
-        ShowStrike(flyer, false, 1.4f);
+        ShowStrike(flyer, 0.18f, false, 1.4f);
         flyer.Damage(attackDamage * LethalDamage * UnseenDamage, damageType, elementalType, this, false, LethalTags);
         if (flyer != null && flyer.IsAlive)
         {
@@ -702,8 +649,7 @@ public class LeafAssassin : Aura
         float height = insect.isFlying ? Mathf.Max(0f, insect.GetAimPoint().y - insect.transform.position.y - 0.2f) : 0f;
         Vector2 behind = TeleportBehind(insect, height);
         if (height > 0f) _run.Fall(behind, height); else _run.Stand(behind);
-        Stab(OneStab, 1f);
-        ShowStrike(insect, _cutsLeft % 2 == 0, 1.2f);
+        ShowStrike(insect, StrikePose, _cutsLeft % 2 == 0, 1.2f);
         insect.Damage(attackDamage * CutDamage * UnseenDamage, damageType, elementalType, this, false, CutTags);
         if (insect != null && insect.IsAlive)
         {
@@ -787,7 +733,7 @@ public class LeafAssassin : Aura
     // his body's middle over the ground: his Visual's height on the prefab, which puts his feet as low as the other plants' (Tommy,
     // 2026-12-29: "make them stand properly like the other plants")
     private const float TrailEvery = 0.35f, BodyHeight = 0.2f;
-    private float _shownHop, _trail, _runTime, _landedAt = -10f, _seen = 1f;
+    private float _shownHop, _trail, _runTime, _landedAt = -10f, _strikeUntil = -10f, _seen = 1f;
     private bool _posed;
 
     private void Puff(Vector2 at, int leaves) => LeafPuff.Show(At(at), LeafStats != null ? LeafStats.leaf : null, _body, leaves);
@@ -817,7 +763,7 @@ public class LeafAssassin : Aura
         // in the air he passes over the other plants
         int order = _run.InAir ? _restOrder + 1 : _restOrder;
         if (_body.sortingOrder != order) _body.sortingOrder = order;
-        if (_ran || _run.InAir || _stab != null) _body.flipX = _faceRight;
+        if (_ran || _run.InAir || Time.time < _strikeUntil) _body.flipX = _faceRight;
         // in Thousand Cuts only the player who has him selected sees a little of him (Tommy: completely invisible)
         SetSeen(_place == Place.Cutting ? IsSelected ? CuttingAlpha : 0f : Invisible ? InvisibleAlpha : 1f);
         SyncOutline();
@@ -833,7 +779,7 @@ public class LeafAssassin : Aura
     {
         LeafAssassinData look = LeafStats;
         if (look == null) return null;
-        if (_stab != null) return StabFrame(look.stabFrames);
+        if (Time.time < _strikeUntil) return look.strikePose;
         if (_run.InAir)
         {
             // he takes off, then stays in the air. a short leap has a quicker take off, so there is always some of both
