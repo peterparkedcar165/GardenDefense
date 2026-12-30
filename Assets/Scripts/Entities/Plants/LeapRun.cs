@@ -12,9 +12,10 @@ public class LeapRun
     private const float LookAhead = 0.35f, Fine = 0.05f;
     // it comes down where at least this much open ground lies, this far onto it
     private const float Clear = 0.5f, Past = 0.15f;
-    // how high it leaps: the farther, the higher (Tommy, 2026-12-29: "make it so that his jumps are higher if he must travel long
-    // distances"). over one rock it is about 0.8 tiles as before, over 3 tiles 1.5 instead of 1, and never over 3 (Claude's numbers)
-    private const float LowLeap = 0.2f, LeapPerTile = 0.45f, HighLeap = 3f;
+    // how high it leaps: over one obstacle about 0.8 tiles, less for a very short leap, and never more: over several in a row it stays
+    // at its peak until it can come down (Tommy, 2026-12-29: "he doesn't jump HIGHER, he just stays at the peak height until we is able
+    // to go down"). it goes up, and comes down, over this many tiles at most (Claude's numbers)
+    private const float LowLeap = 0.2f, LeapPerTile = 0.45f, HighLeap = 0.8f, RiseTiles = 0.67f;
     // how long a fall from a tile up takes
     private const float FallSeconds = 0.28f;
 
@@ -114,8 +115,10 @@ public class LeapRun
     private void Fly(float by)
     {
         Position = Vector2.MoveTowards(Position, _land, by);
-        float t = Vector2.Distance(_from, Position) / Mathf.Max(0.01f, Vector2.Distance(_from, _land));
-        Hop = 4f * _height * t * (1f - t);
+        // up, level at its peak, and down as it went up
+        float gone = Vector2.Distance(_from, Position), left = Vector2.Distance(Position, _land);
+        float t = Mathf.Clamp01(Mathf.Min(gone, left) / Mathf.Max(0.01f, Mathf.Min(RiseTiles, (gone + left) * 0.5f)));
+        Hop = _height * t * (2f - t);
     }
 
     private void Land(Vector2 at)
@@ -141,7 +144,8 @@ public class LeapRun
     }
 
     // where a leap comes down: a little onto the first open ground past what it leaps over that is long enough to land on, all on
-    // one height, or the goal when that comes first
+    // one height, or the goal when that comes first. obstacle tiles next to each other are one long leap (Tommy, 2026-12-29: "add them
+    // up so that the leaf assassin jumps longer"): it never comes down on one, also where nothing is drawn on it
     private Vector2 Landing(Vector2 way, float far, Tile a, Tile b)
     {
         bool level = High(Position), over = false;
@@ -149,7 +153,7 @@ public class LeapRun
         for (float d = Fine; d < far; d += Fine)
         {
             Vector2 at = Position + way * d;
-            bool shut = Shut(at, a, b), high = High(at);
+            bool shut = Shut(at, a, b) || Taken(Tile.At(at), a, b), high = High(at);
             if (!over && !shut && high == level) continue;
             over = true;
             if (shut) { open = 0f; continue; }
@@ -159,6 +163,10 @@ public class LeapRun
         }
         return Position + way * far;
     }
+
+    // a tile with something on it, the whole of it
+    private static bool Taken(Tile tile, Tile a, Tile b) => tile != a && tile != b
+        && (tile.tileType == TileType.Obstacle || tile.tileType == TileType.Potted || tile.isOccupied);
 
     // up on a cliff, out to its drawn edge, as the range circle has it
     private static bool High(Vector2 at) => LightMask.HighAt(at);
