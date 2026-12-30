@@ -138,7 +138,20 @@ MonoBehaviour:
   cuttingAlpha: 0.2
   executionerHealth: 0.1
   fallingLeavesStun: 0.5
-  runPose: {fileID: 21300000, guid: fae44340e52c51d5ac6cddb4a621f5e9, type: 3}
+  runFrames:
+  - {fileID: 3119725029817595707, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}
+  - {fileID: 3988984066150480891, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}
+  - {fileID: 4154466441508706426, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}
+  - {fileID: 9099398800381062023, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}
+  - {fileID: 1370155677705737127, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}
+  - {fileID: 8069613195817461206, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}
+  - {fileID: 4153133876289373479, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}
+  - {fileID: 8510205605890831140, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}
+  - {fileID: 4302221651491555190, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}
+  - {fileID: 8434327686438243039, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}
+  - {fileID: 485973629440158109, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}
+  - {fileID: 8632047982748479783, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}
+  runFrameSeconds: 0.06
   strikePose: {fileID: 21300000, guid: 65d14f9601ce5588888ba8b116c2446d, type: 3}
   crouchPose: {fileID: 21300000, guid: 94e8b46a3bba5cb8926123fbe4498ac6, type: 3}
   crouchesAtHome: 0

@@ -223,6 +223,7 @@ public class LeafAssassin : Aura
         bool there = _run.Step(goal, speed, dt, occupiedTile, _goingTo);
         transform.position = At(_run.Position);
         _ran = _run.Ran;
+        if (_ran) _runTime += dt;
         if (_run.Landed) Land();
         if (Mathf.Abs(_run.Heading.x) > 0.1f) _faceRight = _run.Heading.x > 0f;
         _trail += Vector2.Distance(before, transform.position);
@@ -707,7 +708,7 @@ public class LeafAssassin : Aura
     private const int LandPuff = 7, TeleportPuff = 5;
     // his body's middle over the ground: his Visual's height on the prefab (0.15 before he was 1.25 times the size, Tommy, 2026-12-29)
     private const float TrailEvery = 0.35f, BodyHeight = 0.26f;
-    private float _shownHop, _trail, _landedAt = -10f, _strikeUntil = -10f, _seen = 1f;
+    private float _shownHop, _trail, _runTime, _landedAt = -10f, _strikeUntil = -10f, _seen = 1f;
     private bool _posed;
 
     private void Puff(Vector2 at, int leaves) => LeafPuff.Show(At(at), LeafStats != null ? LeafStats.leaf : null, _body, leaves);
@@ -764,7 +765,7 @@ public class LeafAssassin : Aura
         }
         float since = Time.time - _landedAt;
         // running on after a leap he shows only its first frame, standing he comes to his feet
-        if (_ran) return since < FrameSeconds(look, 0) ? First(look.landFrames) : look.runPose;
+        if (_ran) return since < FrameSeconds(look, 0) ? First(look.landFrames) : Loop(look.runFrames, look.runFrameSeconds, _runTime);
         if (look.landFrames != null)
             for (int i = 0; i < look.landFrames.Length; i++)
             {

@@ -61,7 +61,9 @@ public class LeafAssassinData : PlantData
 
     // his idle is the Animator's (LeafAssassin_Idle); these are put over it. facing left, 64 pixels a tile
     [Header("His body")]
-    public Sprite runPose;
+    [Tooltip("his run, round and round while he runs (Tommy's, 2026-12-29: fast legs, the cape at its own calmer pace)")]
+    public Sprite[] runFrames;
+    public float runFrameSeconds = 0.06f;
     public Sprite strikePose;
     public Sprite crouchPose;
     [Tooltip("on his tile he crouches (the prompt's pose for it) instead of playing his idle")]
