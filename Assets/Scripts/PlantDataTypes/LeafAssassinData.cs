@@ -19,6 +19,9 @@ public class LeafAssassinData : PlantData
     [Tooltip("how much of him is drawn while he is Invisible")]
     [Range(0f, 1f)] public float invisibleAlpha = 0.5f;
 
+    [Tooltip("as he takes off for a leap, on the path and on his way to another tile. not as he falls after Lethal Strike")]
+    public SoundEffect jumpSound;
+
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 4f;
     public float path1AttackSpeedPerLevel = 0.05f;

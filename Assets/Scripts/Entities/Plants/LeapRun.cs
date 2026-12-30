@@ -25,7 +25,8 @@ public class LeapRun
     // how long it has been in the air and how long it will be
     public float AirTime { get; private set; }
     public float AirLength { get; private set; }
-    // what the last step did: came down, went over the ground
+    // what the last step did: took off for a leap (not for a fall), came down, went over the ground
+    public bool TookOff { get; private set; }
     public bool Landed { get; private set; }
     public bool Ran { get; private set; }
     // the way it goes
@@ -40,7 +41,7 @@ public class LeapRun
     {
         Position = at;
         Hop = 0f;
-        InAir = _falling = Landed = Ran = false;
+        InAir = _falling = TookOff = Landed = Ran = false;
     }
 
     // hangs this high over the ground here until it is told to stand or to fall (the Leaf Assassin dashing at a flyer)
@@ -65,7 +66,7 @@ public class LeapRun
     // a leap once begun is finished first, wherever the goal goes meanwhile. true once it stands at the goal
     public bool Step(Vector2 goal, float speed, float seconds, Tile a = null, Tile b = null)
     {
-        Landed = Ran = false;
+        TookOff = Landed = Ran = false;
         float left = speed * seconds;
         if (InAir)
         {
@@ -97,7 +98,7 @@ public class LeapRun
                 _height = Mathf.Min(HighLeap, LowLeap + LeapPerTile * length);
                 AirTime = 0f;
                 AirLength = length / Mathf.Max(0.01f, speed);
-                InAir = true;
+                InAir = TookOff = true;
                 _falling = false;
                 Fly(Mathf.Min(left, length * 0.99f));
                 return false;

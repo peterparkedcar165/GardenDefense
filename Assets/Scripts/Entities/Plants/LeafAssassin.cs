@@ -234,6 +234,8 @@ public class LeafAssassin : Aura
         _ran = _run.Ran;
         if (_ran) _runTime += dt;
         if (_run.Landed) Land();
+        // once for each leap, over one obstacle or several (Tommy, 2026-12-29: "jump sound effect for the leaf assassin")
+        if (_run.TookOff && LeafStats != null) SfxPlayer.Play(LeafStats.jumpSound, transform.position);
         if (Mathf.Abs(_run.Heading.x) > 0.1f) _faceRight = _run.Heading.x > 0f;
         _trail += Vector2.Distance(before, transform.position);
         return there;
