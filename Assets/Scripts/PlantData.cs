@@ -14,7 +14,8 @@ public class PlantData : ScriptableObject
     public Plant plantPrefab;
     public Sprite icon;
     // a sprite for portraits only (Tommy, 2026-12-24: the Waterlily's, moved down so her bottom sits on the portrait's
-    // rim). when set, icon follows it instead of the Visual's sprite; the game still draws the prefab's own sprites.
+    // rim; since 2026-12-29 the Leaf Assassin's and the Snowdrop's too: a box cut close round their first idle frame, down to
+    // their feet, so every portrait fits them in bigger and standing on the rim). when set, icon follows it instead of the Visual's sprite; the game still draws the prefab's own sprites.
     // its pivot must stay on the same art pixel as the idle frames' pivot, so animated portraits (lined up by pivots)
     // move with it
     [Tooltip("optional portrait sprite: icon follows it instead of the prefab Visual's sprite. keep its pivot on the " +

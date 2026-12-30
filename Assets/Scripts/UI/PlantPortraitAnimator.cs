@@ -193,6 +193,9 @@ public class PlantPortraitAnimator : MonoBehaviour
         float sx = drawn.width / Mathf.Max(1f, iconSize.x), sy = drawn.height / Mathf.Max(1f, iconSize.y);
         // where the icon's pivot is drawn, from the rect's bottom left corner
         Vector2 pivotAt = new Vector2(drawn.x - area.x + icon.pivot.x * sx, drawn.y - area.y + icon.pivot.y * sy);
+        // facing the other way the whole picture is mirrored round the icon's middle, not round the pivot: a box cut close round
+        // a plant (the Leaf Assassin's, 2026-12-29) has it off its middle, and his cape would leave the window
+        if (flip) pivotAt.x = 2f * (drawn.x - area.x) + drawn.width - pivotAt.x;
 
         // the frame at the icon's size per world unit, its pivot on the icon's
         float density = icon.pixelsPerUnit / Mathf.Max(0.0001f, shown.pixelsPerUnit);

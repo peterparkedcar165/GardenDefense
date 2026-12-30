@@ -706,8 +706,9 @@ public class LeafAssassin : Aura
     // ---------- how he looks ----------
     // his idle plays on his Animator, and everything else is put over it here, after it: the strike, the leap, the landing and the run
     private const int LandPuff = 7, TeleportPuff = 5;
-    // his body's middle over the ground: his Visual's height on the prefab (0.15 before he was 1.25 times the size, Tommy, 2026-12-29)
-    private const float TrailEvery = 0.35f, BodyHeight = 0.26f;
+    // his body's middle over the ground: his Visual's height on the prefab, which puts his feet as low as the other plants' (Tommy,
+    // 2026-12-29: "make them stand properly like the other plants")
+    private const float TrailEvery = 0.35f, BodyHeight = 0.2f;
     private float _shownHop, _trail, _runTime, _landedAt = -10f, _strikeUntil = -10f, _seen = 1f;
     private bool _posed;
 

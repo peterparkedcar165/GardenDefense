@@ -23,6 +23,9 @@ TextureImporter:
   - first:
       213: 8882676779052863001
     second: snowdrop_icon
+  - first:
+      213: 3829104461229211159
+    second: snowdrop_portrait
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -271,6 +274,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: snowdrop_portrait
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 32
+        width: 51
+        height: 51
+      alignment: 9
+      pivot: {x: 0.52941176, y: 0.62745098}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7de9fff05725e4b992cfaf6524d8697
+      internalID: 3829104461229211159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData:
     physicsShape: []
@@ -294,6 +319,7 @@ TextureImporter:
       snowdrop_idle_4: -9044112270815247465
       snowdrop_idle_5: -8086599091568298990
       snowdrop_icon: 8882676779052863001
+      snowdrop_portrait: 3829104461229211159
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

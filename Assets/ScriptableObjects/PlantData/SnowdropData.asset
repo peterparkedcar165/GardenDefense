@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: SnowdropData
   m_EditorClassIdentifier: Assembly-CSharp::SnowdropData
   plantPrefab: {fileID: -1218289086641490182, guid: 21a1c1a83dbeb7646befb06cee88d601, type: 3}
-  icon: {fileID: 8882676779052863001, guid: 4b274aedacf240cb84c4e3bb4d6c325b, type: 3}
-  portraitSprite: {fileID: 0}
+  icon: {fileID: 3829104461229211159, guid: 4b274aedacf240cb84c4e3bb4d6c325b, type: 3}
+  portraitSprite: {fileID: 3829104461229211159, guid: 4b274aedacf240cb84c4e3bb4d6c325b, type: 3}
   skillIcon: {fileID: 0}
   potLift: 0
   attackStyle: 0

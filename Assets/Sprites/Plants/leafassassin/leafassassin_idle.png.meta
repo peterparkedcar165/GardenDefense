@@ -41,6 +41,9 @@ TextureImporter:
   - first:
       213: 6324834133982977007
     second: leafassassin_idle_12
+  - first:
+      213: 4517720261229211153
+    second: leafassassin_portrait
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -421,6 +424,28 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: leafassassin_portrait
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 4
+        width: 54
+        height: 54
+      alignment: 9
+      pivot: {x: 0.40740741, y: 0.51851852}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e55a53fdb3851eeb87e59d4e280018f
+      internalID: 4517720261229211153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData:
     physicsShape: []
@@ -450,6 +475,7 @@ TextureImporter:
       leafassassin_idle_10: 4632874350049447783
       leafassassin_idle_11: 5389201360490993742
       leafassassin_idle_12: 6324834133982977007
+      leafassassin_portrait: 4517720261229211153
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
