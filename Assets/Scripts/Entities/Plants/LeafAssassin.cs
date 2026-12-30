@@ -129,7 +129,7 @@ public class LeafAssassin : Aura
         _body = GetMainRenderer();
         if (_body != null) { _restSprite = _body.sprite; _restOrder = _body.sortingOrder; }
         Transform shadow = transform.Find("Shadow");
-        if (shadow != null) _shadow = shadow.GetComponent<SpriteRenderer>();
+        if (shadow != null) { _shadow = shadow.GetComponent<SpriteRenderer>(); _shadowSide = shadow.localPosition.x; }
         SetPlace(Place.Home);
         OnPath1Upgrade(effectivePath1Level);
         Entity.OnEntityDied += OnAnyEntityDied;
@@ -935,12 +935,27 @@ public class LeafAssassin : Aura
         int order = _run.InAir ? _restOrder + 1 : _restOrder;
         if (_body.sortingOrder != order) _body.sortingOrder = order;
         if (_ran || _run.InAir || _dash != null || Time.time < _strikeUntil) _body.flipX = _faceRight;
+        KeepShadowUnderHim();
         // in Thousand Cuts he is there for each strike, and between two only the player who has him selected sees a little of him
         SetSeen(_place == Place.Cutting ? _dash != null ? 1f : IsSelected ? CuttingAlpha : 0f : Invisible ? InvisibleAlpha : 1f);
         // now that he is posed where he is
         if (_trail >= (_dash != null ? DashTrailEvery : TrailEvery)) { _trail = 0f; LeaveImage(); }
         SyncOutline();
         KeepCircleOnTile();
+    }
+
+    // his shadow is under his feet, which are drawn toward his back, so it changes sides as he turns (Tommy, 2026-12-29: "fix the
+    // shadow, such that its properly centered with his body"). the prefab has it where it is while he looks left, as he is drawn
+    private float _shadowSide;
+
+    private void KeepShadowUnderHim()
+    {
+        if (_shadow == null) return;
+        Vector3 at = _shadow.transform.localPosition;
+        float x = _body.flipX ? -_shadowSide : _shadowSide;
+        if (Mathf.Abs(at.x - x) < 0.0001f) return;
+        at.x = x;
+        _shadow.transform.localPosition = at;
     }
 
     private float InvisibleAlpha => LeafStats?.invisibleAlpha ?? 0.5f;
