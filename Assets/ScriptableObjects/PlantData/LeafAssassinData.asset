@@ -121,7 +121,7 @@ MonoBehaviour:
   jumpSound:
     clips:
     - clip: {fileID: 8300000, guid: 13c29eba037a4ca297c99354e9324b4d, type: 3}
-      volume: 0.5
+      volume: 0.15
       minPitch: 0.95
       maxPitch: 1.05
       alwaysPlay: 0
