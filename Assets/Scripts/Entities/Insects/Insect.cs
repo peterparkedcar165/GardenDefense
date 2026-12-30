@@ -1667,11 +1667,15 @@ public abstract class Insect : Entity, IAttackable
     // bypasses normal target selection) can't pull an insect onto terrain it can't reach
     protected bool CanReachPlant(Plant plant)
     {
-        if (plant.occupiedTile == null || IsLobber) return true;
-        if (isOnGround && plant.occupiedTile.isHighground) return false;
+        // the Leaf Assassin is nobody's target at home, and out on the path only of what has noticed him (Tommy, 2026-12-29)
+        if (!plant.CanBeTargetedBy(this)) return false;
+        // the ground it stands on now, which is his tile's only while he is home
+        Tile ground = plant.StandsOn;
+        if (ground == null || IsLobber) return true;
+        if (isOnGround && ground.isHighground) return false;
         // a melee insect would walk onto the water to hit a plant there and drown; a flyer and a shooter reach it from where
         // they are (Tommy, 2026-12-08)
-        if (!isFlying && this is not IShooterInsect && plant.occupiedTile.tileType == TileType.Water) return false;
+        if (!isFlying && this is not IShooterInsect && ground.tileType == TileType.Water) return false;
         return true;
     }
 
@@ -2381,12 +2385,12 @@ public abstract class Insect : Entity, IAttackable
 
     // checks the TAUNTER's own location, not the effect's source - e.g. Acorn Sprout (source) can
     // sit on highground while the Acorn Bomb it spawned (taunter) is down on lowground right next
-    // to its victim, and that taunt must still land. Plants use their cached occupiedTile; a
+    // to its victim, and that taunt must still land. Plants use the tile they stand on; a
     // taunter that's itself an Insect (e.g. Acorn Bomb) has no such tile, so it falls back to the
     // same isOnGround convention CanReachPlant already uses as a highground proxy
     private static bool IsOnHighground(IAttackable entity)
     {
-        if (entity is Plant plant) return plant.occupiedTile != null && plant.occupiedTile.isHighground;
+        if (entity is Plant plant) return plant.OnHighground;
         if (entity is Insect insect) return !insect.isOnGround;
         return false;
     }

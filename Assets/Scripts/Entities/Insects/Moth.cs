@@ -89,7 +89,7 @@ public class Moth : FlyingInsect
         float nearestDist = Mathf.Infinity;
         foreach (Plant plant in Plant.allPlants)
         {
-            if (plant == null || !plant.IsAlive) continue;
+            if (plant == null || !plant.IsAlive || !plant.CanBeTargetedBy(this)) continue;
             if (plant.lightEmissionRange <= 0f) continue;
             float dist = Vector3.Distance(transform.position, plant.Position);
             if (plant.SeenDistance(dist) <= targetingRange && dist < nearestDist && SeesTarget(plant))

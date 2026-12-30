@@ -138,6 +138,7 @@ public static class PlantStatApplier
             case StatType.DrainHealShareFlat:                 if (plant is Rhodiola drainer) drainer.drainHealShareAdder += value; break;
             case StatType.GoldenSapCapFlat:                   if (plant is Rhodiola keeper) keeper.goldenSapCapAdder += value; break;
             case StatType.GrassResistanceShredFlat:           if (plant is Begonia shredder) shredder.grassResistanceShredAdder += value; break;
+            case StatType.Stealth:                            plant.stealthAdder                 += value; break;
         }
     }
 }

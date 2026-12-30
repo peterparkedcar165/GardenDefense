@@ -234,6 +234,8 @@ public class StatsPanelTooltip : MonoBehaviour
             ElemIntLine(Grass, "Piercing:", shooter.piercing, shooter.basePiercing);
         Blank();
         Line("Evasion:", e.evasion, e.baseEvasion, "F1", Pct);
+        // the Leaf Assassin's alone: no other plant is ever unseen
+        if (e is LeafAssassin assassin) Line("Stealth:", assassin.stealth, assassin.baseStealth, "F0", Pct);
         ElemLine(Grass, "Accuracy:", e.accuracy, e.baseAccuracy, "F1", Pct);
         Line("Visibility:", e.visibility, e.baseVisibility, "F0", Pct);
         Line("<color=grey>Tenacity:</color>", e.tenacity, e.baseTenacity, "F0", Pct);

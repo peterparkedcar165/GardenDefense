@@ -137,5 +137,8 @@ public enum StatType
     SoakDurationFlat,
     DrainHealShareFlat,
     GoldenSapCapFlat,
-    GrassResistanceShredFlat
+    GrassResistanceShredFlat,
+    // Plant.stealthAdder: the chance that an insect a plant attacked doesn't notice it (GD - Leaf Assassin Prompt, 2026-12-29;
+    // the Leaf Assassin's). 0.1 = 10 points. appended to keep every ordinal above stable
+    Stealth
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections.Generic;
 
 // the Leaf Assassin (Tommy, 2026-12-29, GD - Leaf Assassin Prompt), being built from the Leaf Ranger a section at a time
 public class LeafAssassin : Aura
@@ -10,6 +11,9 @@ public class LeafAssassin : Aura
     // ---------- his numbers ----------
     private float RelocateCooldown => LeafStats?.relocateCooldown ?? 30f;
     private float RelocateSpeed    => LeafStats?.relocateSpeed ?? 9f;
+    // the insects within this many tiles of his tile are his to fight, and his range circle shows them
+    public float CoverRange        => LeafStats?.coverRange ?? 3f;
+    private float PathSpeed        => LeafStats?.pathSpeed ?? 4f;
 
     // ---------- where he is ----------
     private enum Place { Home, Moving, Out, Cutting }
@@ -70,6 +74,7 @@ public class LeafAssassin : Aura
         transplantCooldownTimer = TransplantFertilizerEffect.IsActive
             ? Mathf.Min(RelocateCooldown, TransplantFertilizerEffect.CooldownSeconds) : RelocateCooldown;
         if (_place == Place.Cutting) return;
+        _target = null;
         SetPlace(Place.Moving);
     }
 
@@ -111,6 +116,12 @@ public class LeafAssassin : Aura
         transform.position = At(_run.Position);
     }
 
+    protected override void OnDestroy()
+    {
+        base.OnDestroy();
+        Unnotice();
+    }
+
     // his ghost lies on his tile the way he stands there, not as he was out on the path
     public override void Kill()
     {
@@ -147,6 +158,7 @@ public class LeafAssassin : Aura
         {
             case Place.Home:    StayHome(dt, held); break;
             case Place.Moving:  if (!held || _run.InAir) RunToNewTile(dt); break;
+            case Place.Out:     FightOnThePath(dt, held); break;
         }
         DrawHop(_run.Hop);
         FollowGround();
@@ -158,6 +170,9 @@ public class LeafAssassin : Aura
         Vector2 home = HomePoint(occupiedTile);
         _run.Stand(Vector2.MoveTowards(transform.position, home, SlideSpeed * dt));
         transform.position = At(_run.Position);
+        if (held) return;
+        PickTarget();
+        if (_target != null) SetPlace(Place.Out);
     }
 
     private void RunToNewTile(float dt)
@@ -213,6 +228,135 @@ public class LeafAssassin : Aura
         base.ApplyEffect(effect);
     }
 
+    // ---------- on the path ----------
+    private Insect _target;
+    private TARGETING _targetedBy;
+    private bool _closing;
+    // where he stands beside his target, from the insect
+    private Vector2 _side;
+    private float _nextLook;
+    private const float LookEvery = 0.1f;
+    // how far from an insect he stands, and how much of his reach it can walk away before he goes after it (Claude's numbers)
+    private const float StandOff = 0.65f, KeepUp = 0.85f;
+
+    public override bool UsesTargeting => true;
+    protected override GameObject GetHighlightTarget() => _target != null ? _target.gameObject : null;
+    // he goes to the insect, so nothing in between hides it from him
+    public override bool NeedsLineOfSight => false;
+    // the walkers, and a flyer once it is grounded, high ground or low: he goes there
+    public override bool IsValidFlightTarget(Insect insect) => !insect.isFlying;
+
+    // his reach is his tile's surroundings, wherever he is himself right now
+    private bool _inReachOnly;
+    protected override bool IsWithinAttackRange(Insect insect, float distance)
+    {
+        if (occupiedTile == null || TwinExcluded(insect)) return false;
+        if (_inReachOnly && Vector2.Distance(transform.position, insect.GetApproachPoint(transform.position)) > attackRange) return false;
+        return insect.SeenDistance(Vector2.Distance(occupiedTile.transform.position, insect.transform.position)) <= CoverRange;
+    }
+
+    // an insect of the wave that a strike of his can land on
+    private static bool Strikable(Insect insect) =>
+        insect != null && insect.IsAlive && insect.team != Team.Friendly && !insect.isBurrowed && insect.carriedBy == null;
+
+    // he stays with an insect until it is dead or out of his reach, or the player picks another targeting (Claude's pick)
+    private void PickTarget()
+    {
+        bool keep = Strikable(_target) && _targetedBy == targeting && CanReachInsect(_target)
+            && (forcedPriorityTarget == null || forcedPriorityTarget == _target || !CanReachInsect(forcedPriorityTarget));
+        if (keep || (_target == null && Time.time < _nextLook)) return;
+        _nextLook = Time.time + LookEvery;
+        _targetedBy = targeting;
+        _target = FindTarget();
+        if (_target != null) CloseIn();
+    }
+
+    private Insect FindTarget()
+    {
+        GameObject target;
+        switch (targeting)
+        {
+            case TARGETING.First:     target = FindFirst(Insect.allInsects);     break;
+            case TARGETING.Nearest:   target = FindNearest(Insect.allInsects);   break;
+            case TARGETING.Last:      target = FindLast(Insect.allInsects);      break;
+            case TARGETING.Strongest: target = FindStrongest(Insect.allInsects); break;
+            case TARGETING.Fastest:   target = FindFastest(Insect.allInsects);   break;
+            case TARGETING.Slowest:   target = FindSlowest(Insect.allInsects);   break;
+            default:                  target = FindBySharedTargeting(Insect.allInsects); break;
+        }
+        return target != null ? target.GetComponent<Insect>() : null;
+    }
+
+    // he comes up behind it, along the path it walks
+    private void CloseIn()
+    {
+        _closing = true;
+        Vector2 ahead = Heading(_target);
+        _side = (Mathf.Abs(ahead.x) >= Mathf.Abs(ahead.y) ? new Vector2(-Mathf.Sign(ahead.x), 0f) : new Vector2(0f, -Mathf.Sign(ahead.y))) * StandOff;
+        // no room there: the other side, or right on it
+        if (LeapRun.Shut(Tile.At((Vector2)_target.transform.position + _side), occupiedTile)) _side = -_side;
+        if (LeapRun.Shut(Tile.At((Vector2)_target.transform.position + _side), occupiedTile)) _side = Vector2.zero;
+    }
+
+    // the way an insect goes, or the way it looks when it doesn't
+    private static Vector2 Heading(Insect insect)
+    {
+        Vector2 ahead = (Vector2)insect.PointAheadOnPath(0.5f) - (Vector2)insect.transform.position;
+        if (ahead.sqrMagnitude > 0.0001f) return ahead.normalized;
+        SpriteRenderer drawn = insect.MainRenderer;
+        return drawn != null && drawn.flipX ? Vector2.right : Vector2.left;
+    }
+
+    private void FightOnThePath(float dt, bool held)
+    {
+        if (held && !_run.InAir) return;
+        if (!_run.InAir)
+        {
+            PickTarget();
+        }
+        // nothing to fight: home
+        if (_target == null)
+        {
+            if (Run(HomePoint(occupiedTile), PathSpeed, dt)) SetPlace(Place.Home);
+            return;
+        }
+        if (!_closing && Vector2.Distance(transform.position, _target.GetApproachPoint(transform.position)) > attackRange * KeepUp) CloseIn();
+        if (_closing || _run.InAir)
+        {
+            if (Run((Vector2)_target.transform.position + _side, PathSpeed, dt)) _closing = false;
+            return;
+        }
+    }
+
+    // ---------- who sees him (a proposal of the prompt) ----------
+    // an insect doesn't see him until he has attacked it: each attack of his, both strikes together, makes it notice him, unless his
+    // Stealth hides him again. only one that has noticed him can target him, while he is out, by the insect's own aggressivity
+    // (Insect.CanReachPlant). the small eye over it shows it
+    private readonly Dictionary<Insect, NoticeEye> _noticedBy = new Dictionary<Insect, NoticeEye>();
+    private readonly List<Insect> _gone = new List<Insect>();
+
+    public bool Invisible => HasEffect<InvisibleEffect>();
+    private bool SeenBy(Insect insect) => insect != null && _noticedBy.ContainsKey(insect) && !Invisible;
+    public override bool CanBeTargetedBy(Insect insect) => _place == Place.Out && SeenBy(insect);
+
+    private void GetNoticedBy(Insect insect)
+    {
+        if (insect == null || !insect.IsAlive || Invisible || _noticedBy.ContainsKey(insect)) return;
+        if (Random.value < stealth) return;
+        // those that died since
+        _gone.Clear();
+        foreach (Insect seen in _noticedBy.Keys) if (seen == null || !seen.IsAlive) _gone.Add(seen);
+        foreach (Insect seen in _gone) _noticedBy.Remove(seen);
+        _noticedBy[insect] = NoticeEye.Over(insect, LeafStats != null ? LeafStats.noticeEye : null);
+    }
+
+    // every insect forgets him
+    public void Unnotice()
+    {
+        foreach (NoticeEye eye in _noticedBy.Values) if (eye != null) Destroy(eye.gameObject);
+        _noticedBy.Clear();
+    }
+
     // ---------- how he looks ----------
     // his idle plays on his Animator, and everything else is put over it here, after it: the strike, the leap, the landing and the run
     private const int LandPuff = 7, TeleportPuff = 5;
@@ -248,9 +392,12 @@ public class LeafAssassin : Aura
         int order = _run.InAir ? _restOrder + 1 : _restOrder;
         if (_body.sortingOrder != order) _body.sortingOrder = order;
         if (_ran || _run.InAir || Time.time < _strikeUntil) _body.flipX = _faceRight;
+        SetSeen(Invisible ? InvisibleAlpha : 1f);
         SyncOutline();
         KeepCircleOnTile();
     }
+
+    private float InvisibleAlpha => LeafStats?.invisibleAlpha ?? 0.35f;
 
     private int _restOrder;
 
@@ -315,6 +462,8 @@ public class LeafAssassin : Aura
         Untouchable || (_place == Place.Home && !IsSelected && occupiedTile != null && occupiedTile.isOccupied);
 
     // his circle shows the tiles he covers, round his tile wherever he is
+    protected override float ShownRange => CoverRange;
+    public override float PreviewAttackRange(bool onHighground) => CoverRange;
     public override bool ShowDarkCircle => false;
 
     private void KeepCircleOnTile()

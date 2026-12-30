@@ -11,6 +11,14 @@ public class LeafAssassinData : PlantData
     [Tooltip("tiles a second as he runs to it")]
     public float relocateSpeed = 9f;
 
+    [Header("On the path")]
+    [Tooltip("he fights ground insects within this many tiles of his tile; his range circle shows it")]
+    public float coverRange = 3f;
+    [Tooltip("tiles a second to an insect and home again")]
+    public float pathSpeed = 4f;
+    [Tooltip("how much of him is drawn while he is Invisible")]
+    [Range(0f, 1f)] public float invisibleAlpha = 0.35f;
+
     // his idle is the Animator's (LeafAssassin_Idle); these are put over it. facing left, 64 pixels a tile
     [Header("His body")]
     public Sprite runPose;
@@ -29,4 +37,5 @@ public class LeafAssassinData : PlantData
 
     [Header("Small things")]
     public Sprite leaf;
+    public Sprite noticeEye;
 }

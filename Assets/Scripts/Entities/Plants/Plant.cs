@@ -85,6 +85,14 @@ public abstract class Plant : Entity, IAttackable
     // one another plant has, or another can be placed on his. every other plant takes the tile itself (Tile.isOccupied)
     public virtual bool SharesTile => false;
 
+    // whether an insect may go for it at all: the Leaf Assassin only while he is out on the path, and only what has noticed him
+    // (Insect.CanReachPlant asks, before the ground between the two)
+    public virtual bool CanBeTargetedBy(Insect insect) => true;
+
+    // the chance that an insect it attacked doesn't notice it (a proposal of GD - Leaf Assassin Prompt, 2026-12-29). only the Leaf
+    // Assassin has a use for it. not Visibility, which is how far off an insect sees a plant
+    [System.NonSerialized] public float baseStealth, stealthAdder, stealth;
+
     // the ground it stands on: its tile, or for the Leaf Assassin the ground under him while he is away from it, null in the air
     public virtual Tile StandsOn => occupiedTile;
 
@@ -599,6 +607,7 @@ public abstract class Plant : Entity, IAttackable
         heatResistance = baseHeatResistance + heatResistanceAdder + (baseHeatResistance * heatResistanceMultiplier);
         coldResistance = baseColdResistance + coldResistanceAdder + (baseColdResistance * coldResistanceMultiplier);
         respiration = baseRespiration + respirationAdder;
+        stealth = Mathf.Clamp01(baseStealth + stealthAdder);
         passiveCooldown = Mathf.Max(basePassiveCooldown * 0.2f, basePassiveCooldown + passiveCooldownAdder + (basePassiveCooldown * passiveCooldownMultiplier) - (basePassiveCooldown * passiveCooldownReductionMultiplier));
         passiveDuration = basePassiveDuration + passiveDurationAdder + (basePassiveDuration * passiveDurationMultiplier);
         if (data != null) baseSkillCooldown = Mathf.Max(MinBaseSkillCooldown, data.baseSkillCooldown - data.path3CooldownReductionPerLevel * effectivePath3Level);

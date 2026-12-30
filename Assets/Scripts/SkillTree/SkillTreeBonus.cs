@@ -169,6 +169,7 @@ public static class SkillTreeBonus
             case StatType.DrainHealShareFlat: return Pct(v) + " Attack to Healing Ratio";
             case StatType.GoldenSapCapFlat: return Num(v) + " Base Golden Sap";
             case StatType.GrassResistanceShredFlat: return Pct(v) + " Mist Grass Resistance Reduction";
+            case StatType.Stealth: return Pct(v) + " Stealth";
             default: return null;
         }
     }

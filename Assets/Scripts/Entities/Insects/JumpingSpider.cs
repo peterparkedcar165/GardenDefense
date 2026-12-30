@@ -47,7 +47,9 @@ public class JumpingSpider : Insect
     // the leap target is still there to go for: an interface != null check skips unity's destroyed
     // check, so an uprooted plant (destroyed with its health left as it was) still looked alive
     // and froze the spider throwing an error every frame. a destroyed target counts as gone
-    private bool LeapTargetValid => (_leapTarget as UnityEngine.Object) != null && _leapTarget.IsAlive;
+    // (and so does the Leaf Assassin once he is out of its sight, Plant.CanBeTargetedBy)
+    private bool LeapTargetValid => (_leapTarget as UnityEngine.Object) != null && _leapTarget.IsAlive
+        && !(_leapTarget is Plant plant && !plant.CanBeTargetedBy(this));
 
     // only exposes a target during the attacking phase so the base attack loop fires
     public override IAttackable target
@@ -90,8 +92,7 @@ public class JumpingSpider : Insect
             if ((taunter as UnityEngine.Object) != null && taunter != _leapTarget)
             {
                 _leapTarget = taunter;
-                _pendingLeapIsHighground = taunter is Plant tauntPlant
-                    && tauntPlant.occupiedTile != null && tauntPlant.occupiedTile.isHighground;
+                _pendingLeapIsHighground = taunter is Plant tauntPlant && tauntPlant.OnHighground;
                 _aimTimer  = AimDuration;
                 _leapState = LeapState.Aiming;
             }
@@ -140,14 +141,15 @@ public class JumpingSpider : Insect
 
         foreach (Plant plant in Plant.allPlants)
         {
-            if (plant == null || !plant.IsAlive) continue;
-            if (plant.occupiedTile != null && plant.occupiedTile.tileType == TileType.Water) continue;
+            if (plant == null || !plant.IsAlive || !plant.CanBeTargetedBy(this)) continue;
+            Tile ground = plant.StandsOn;
+            if (ground != null && ground.tileType == TileType.Water) continue;
             float dist = Vector3.Distance(transform.position, plant.GetApproachPoint(transform.position));
             if (plant.SeenDistance(dist) <= LeapRange && dist < nearestDist)
             {
                 nearestDist = dist;
                 nearest = plant;
-                nearestIsHighground = plant.occupiedTile != null && plant.occupiedTile.isHighground;
+                nearestIsHighground = plant.OnHighground;
             }
         }
 
