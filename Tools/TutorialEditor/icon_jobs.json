@@ -66,18 +66,18 @@
  {
   "cls": "Snowdrop",
   "src": "Assets/Sprites/Plants/snowdrop/snowdrop_idle.png",
-  "x": 30,
-  "y": 32,
-  "w": 64,
-  "h": 64
+  "x": 37,
+  "y": 45,
+  "w": 51,
+  "h": 51
  },
  {
   "cls": "LeafAssassin",
   "src": "Assets/Sprites/Plants/leafassassin/leafassassin_idle.png",
-  "x": 0,
-  "y": 0,
-  "w": 64,
-  "h": 64
+  "x": 10,
+  "y": 6,
+  "w": 54,
+  "h": 54
  },
  {
   "cls": "AloeVera",
