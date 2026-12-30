@@ -1,0 +1,79 @@
+using UnityEngine;
+
+// a shadow of the Leaf Assassin, his Plant Growth 10.1 Shadow Clones (Tommy, 2026-12-30): dark, it appears behind another insect as
+// he appears behind his, dashes at it and stabs with him, and fades. LeafAssassin.SendShadow sends it and ShadowStrike is its hit
+public class LeafShadow : MonoBehaviour
+{
+    // how dark it is, over his own colours, how much of it shows, and how long it takes to fade (Claude's numbers)
+    private static readonly Color Dark = new Color(0.12f, 0.24f, 0.2f, 0.85f);
+    private const float FadeSeconds = 0.12f;
+
+    private LeafAssassin owner;
+    private Insect insect;
+    private SpriteRenderer drawn;
+    private Sprite[] pictures;
+    private LeafAssassinData.StabStep[] steps;
+    private float scale, side, age, stabAt, endAt;
+    private Vector3 lift;
+    private bool stabbed;
+
+    // steps, scale: his own strike's. lift: how high his body is over the ground he stands on
+    public static void Send(LeafAssassin owner, SpriteRenderer body, Material normal, Insect insect, Sprite[] pictures,
+        LeafAssassinData.StabStep[] steps, float scale, Vector3 lift, int order)
+    {
+        if (steps == null || steps.Length == 0) return;
+        GameObject go = new GameObject("Leaf Shadow");
+        go.layer = body.gameObject.layer;
+        go.transform.rotation = body.transform.rotation;
+        go.transform.localScale = body.transform.lossyScale;
+        LeafShadow shadow = go.AddComponent<LeafShadow>();
+        shadow.owner = owner;
+        shadow.insect = insect;
+        shadow.pictures = pictures;
+        shadow.steps = steps;
+        shadow.scale = scale;
+        shadow.lift = lift;
+        shadow.side = insect.FacesRight ? 1f : -1f;
+        shadow.stabAt = LeafAssassin.SecondsOf(steps, LeafAssassin.StabFrame) * scale;
+        shadow.endAt = LeafAssassin.SecondsOf(steps, int.MaxValue) * scale;
+        shadow.drawn = go.AddComponent<SpriteRenderer>();
+        shadow.drawn.sharedMaterial = normal != null ? normal : body.sharedMaterial;
+        shadow.drawn.sortingLayerID = body.sortingLayerID;
+        shadow.drawn.sortingOrder = insect.isFlying ? order + 1 : order;
+        shadow.drawn.flipX = insect.FacesRight;
+        shadow.GoAlong();
+        shadow.Draw();
+    }
+
+    private void Update()
+    {
+        if (owner == null) { Destroy(gameObject); return; }
+        age += Time.deltaTime;
+        if (!stabbed)
+        {
+            // the insect is gone before the stab: it only fades
+            if (!LeafAssassin.Strikable(insect)) { stabbed = true; endAt = age; }
+            else
+            {
+                GoAlong();
+                if (age >= stabAt) { stabbed = true; owner.ShadowStrike(insect); }
+            }
+        }
+        if (age >= endAt + FadeSeconds) { Destroy(gameObject); return; }
+        Draw();
+    }
+
+    private void GoAlong()
+    {
+        Vector2 at = owner.DashPoint(insect, side, stabAt > 0f ? Mathf.Clamp01(age / stabAt) : 1f, out float height);
+        transform.position = new Vector3(at.x, at.y + height, owner.transform.position.z) + lift;
+    }
+
+    private void Draw()
+    {
+        drawn.sprite = LeafAssassin.PictureAt(pictures, steps, age, scale);
+        Color now = Dark;
+        now.a *= 1f - Mathf.Clamp01((age - endAt) / FadeSeconds);
+        drawn.color = now;
+    }
+}

@@ -16,7 +16,7 @@ public class LeafAssassin : Aura
     // Ricochet; their node ids stay, so a save's points stay in their slots
     public const string SlipAwayUnlock        = "leafassassin_slip_away";
     public const string ExecutionerUnlock     = "leafassassin_executioner";
-    public const string FallingLeavesUnlock   = "leafassassin_falling_leaves";
+    public const string ShadowClonesUnlock    = "leafassassin_shadow_clones";
     public const string MarkedForDeathUnlock  = "leafassassin_marked_for_death";
     public const string InstantSkillUnlock    = "leafassassin_instant_skill";
 
@@ -50,7 +50,7 @@ public class LeafAssassin : Aura
     private float CutDamage        => (LeafStats?.cutDamage ?? 1f) + CutDamagePerLevel * effectivePath3Level;
     private float CutDamagePerLevel => LeafStats?.path3CutDamagePerLevel ?? 0.1f;
     private float ExecutionerHealth => LeafStats?.executionerHealth ?? 0.1f;
-    private float FallingLeavesStun => LeafStats?.fallingLeavesStun ?? 0.5f;
+    private float ShadowDamage      => LeafStats?.shadowDamage ?? 0.5f;
 
     // his Movement Speed (Tommy, 2026-12-29: "the leaf assassin should have a movement speed stat"), worked out as an insect's is:
     // tiles a second as he runs to an insect and home. the only plant that has one
@@ -338,7 +338,7 @@ public class LeafAssassin : Aura
     }
 
     // an insect of the wave that a strike of his can land on
-    private static bool Strikable(Insect insect) =>
+    public static bool Strikable(Insect insect) =>
         insect != null && insect.IsAlive && insect.team != Team.Friendly && !insect.isBurrowed && insect.carriedBy == null;
 
     // he stays with an insect until it is dead or out of his reach, or the player picks another targeting (Claude's pick)
@@ -754,7 +754,7 @@ public class LeafAssassin : Aura
     // Tommy's animation, for Lethal Strike and Thousand Cuts (GD - Leaf Assassin Dash and Stab Prompt, 2026-12-29): he appears behind
     // an insect, dashes at it and stabs. he goes along with it until then, a flyer at its height, and the strike lands as the 4th
     // picture shows. the seconds are the game's, so they stop when it is paused
-    private const int StabFrame = 4;
+    public const int StabFrame = 4;
     private LeafAssassinData.StabStep[] _dash;   // null while he is in none
     private static readonly LeafAssassinData.StabStep[] NoSteps = new LeafAssassinData.StabStep[0];
     private Insect _dashAt;
@@ -795,29 +795,33 @@ public class LeafAssassin : Aura
     }
 
     // how far behind it its own ground goes on, up to this far
-    private float RoomBehind(Insect insect, float far)
+    private static float RoomBehind(Insect insect, float side, float far)
     {
         Vector2 at = insect.transform.position;
         bool high = IsHigh(at);
         for (float off = 0.05f; off < far; off += 0.05f)
-            if (IsHigh(at + new Vector2(-_dashSide * off, 0f)) != high) return Mathf.Max(0f, off - 0.05f);
+            if (IsHigh(at + new Vector2(-side * off, 0f)) != high) return Mathf.Max(0f, off - 0.05f);
         return far;
     }
 
-    // share: how much of the way to it he has dashed
-    private void GoAlong(float share)
+    // where a dash at this insect is, at its back and at its height. side: the way it looks. share: how much of the way to it is done
+    public Vector2 DashPoint(Insect insect, float side, float share, out float height)
     {
-        float height = _dashAt.isFlying ? Mathf.Max(0.2f, _dashAt.GetAimPoint().y - _dashAt.transform.position.y - 0.2f) : 0f;
+        height = insect.isFlying ? Mathf.Max(0.2f, insect.GetAimPoint().y - insect.transform.position.y - 0.2f) : 0f;
         float from = LeafStats?.dashFrom ?? 1.2f, to = LeafStats?.dashTo ?? 0.55f;
-        if (!_dashAt.isFlying)
+        if (!insect.isFlying)
         {
             // on its ground all the way: beside a cliff he appears closer behind it, and his dash is shorter (Claude's numbers)
-            from = RoomBehind(_dashAt, from);
+            from = RoomBehind(insect, side, from);
             to = Mathf.Min(to, from, Mathf.Max(0.25f, from - 0.2f));
         }
-        float off = Mathf.Lerp(from, to, share);
+        return (Vector2)insect.transform.position + new Vector2(-side * Mathf.Lerp(from, to, share), 0f);
+    }
+
+    private void GoAlong(float share)
+    {
         Vector2 before = _run.Position;
-        _run.Hover((Vector2)_dashAt.transform.position + new Vector2(-_dashSide * off, 0f), height);
+        _run.Hover(DashPoint(_dashAt, _dashSide, share, out float height), height);
         transform.position = At(_run.Position);
         _trail += Vector2.Distance(before, _run.Position);
     }
@@ -867,7 +871,7 @@ public class LeafAssassin : Aura
     }
 
     // how long the steps before this picture last, all of them for one there is none of
-    private static float SecondsOf(LeafAssassinData.StabStep[] steps, int frame)
+    public static float SecondsOf(LeafAssassinData.StabStep[] steps, int frame)
     {
         float seconds = 0f;
         foreach (LeafAssassinData.StabStep step in steps)
@@ -878,13 +882,16 @@ public class LeafAssassin : Aura
         return seconds;
     }
 
-    private Sprite DashPicture(Sprite[] frames)
+    private Sprite DashPicture(Sprite[] frames) => PictureAt(frames, _dash, _dashTime, _dashScale);
+
+    // the picture of these steps at this time, each lasting scale times as long
+    public static Sprite PictureAt(Sprite[] frames, LeafAssassinData.StabStep[] steps, float time, float scale)
     {
-        if (frames == null || _dash.Length == 0) return null;
-        float left = _dashTime;
+        if (frames == null || steps.Length == 0) return null;
+        float left = time;
         int i = 0;
-        while (i < _dash.Length - 1 && left >= _dash[i].seconds * _dashScale) left -= _dash[i++].seconds * _dashScale;
-        int frame = _dash[i].frame - 1;
+        while (i < steps.Length - 1 && left >= steps[i].seconds * scale) left -= steps[i++].seconds * scale;
+        int frame = steps[i].frame - 1;
         return frame >= 0 && frame < frames.Length ? frames[frame] : null;
     }
 
@@ -1006,7 +1013,11 @@ public class LeafAssassin : Aura
         if (insect == null) return false;
         _nextCut = Mathf.Max(0.05f, CutInterval);
         LeafAssassinData.StabStep[] steps = LeafStats?.cutStab ?? NoSteps;
-        Appear(insect, steps, Mathf.Min(_nextCut / StabInterval, _nextCut / Mathf.Max(0.01f, SecondsOf(steps, int.MaxValue))));
+        float scale = Mathf.Min(_nextCut / StabInterval, _nextCut / Mathf.Max(0.01f, SecondsOf(steps, int.MaxValue)));
+        // the insect was gone before this strike's stab: its shadow is on its way already
+        bool again = _dash != null && !_stabbed;
+        Appear(insect, steps, scale);
+        if (!again) SendShadow(insect, steps, scale);
         return true;
     }
 
@@ -1032,14 +1043,32 @@ public class LeafAssassin : Aura
     {
         _lastCut = insect;
         Stab(insect, CutDamage, CutTags);
-        // Falling Leaves, Plant Growth 10.1
-        if (insect == null || !insect.IsAlive || !SkillTreeManager.HasUnlock(this, FallingLeavesUnlock)) return;
-        if (insect.isFlying)
-        {
-            DropPassenger(insect);
-            insect.ApplyEffect(new GroundedEffect(insect, LethalGroundSeconds, 1, this));
-        }
-        insect.ApplyEffect(new StunEffect(insect, FallingLeavesStun, 1, this));
+    }
+
+    // ---------- Plant Growth 10.1 and 10.2 ----------
+    // Shadow Clones (Tommy, 2026-12-30: "for both shadow clones and death mark, i want both", ideas of Claude's): with each strike of
+    // Thousand Cuts a shadow of him strikes another insect in his circle, at the same moment and as he does, from behind, for half the
+    // damage. with only one insect there is no other, so no shadow comes (Claude's reading). it is his attack too: it can crit and
+    // sets off his on hit effects at half (Claude's reading), and a kill of it is his. no shake and no second hit sound of his for it
+    private static readonly DamageTag[] ShadowTags = { DamageTag.Attack, DamageTag.SkillDamage, DamageTag.Melee, DamageTag.SingleTarget, DamageTag.SilentHit };
+
+    private void SendShadow(Insect struck, LeafAssassinData.StabStep[] steps, float scale)
+    {
+        if (_body == null || LeafStats == null || !SkillTreeManager.HasUnlock(this, ShadowClonesUnlock)) return;
+        _inRadius.Clear();
+        foreach (Insect insect in Insect.allInsects)
+            if (insect != struck && Strikable(insect) && InHisCircle(insect)) _inRadius.Add(insect);
+        if (_inRadius.Count == 0) return;
+        LeafShadow.Send(this, _body, NormalSpriteMaterial, _inRadius[Random.Range(0, _inRadius.Count)], LeafStats.dashStabFrames, steps, scale,
+            _body.transform.position - transform.position - Vector3.up * _shownHop, _restOrder);
+    }
+
+    public void ShadowStrike(Insect insect)
+    {
+        float full = onHitEffectiveness;
+        onHitEffectiveness = full * ShadowDamage;
+        try { insect.Damage(attackDamage * CutDamage * BehindDamage * ShadowDamage, damageType, elementalType, this, true, ShadowTags); }
+        finally { onHitEffectiveness = full; }
     }
 
     private void BackHome()

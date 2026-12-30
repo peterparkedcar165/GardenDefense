@@ -163,7 +163,7 @@ MonoBehaviour:
   maxedStrikesPerKill: 3
   cuttingAlpha: 0.2
   executionerHealth: 0.1
-  fallingLeavesStun: 0.5
+  shadowDamage: 0.5
   runFrames:
   - {fileID: 3119725029817595707, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}
   - {fileID: 3988984066150480891, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}

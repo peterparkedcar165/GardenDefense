@@ -119,12 +119,12 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node10a_executioner
-      nodeName: Falling Leaves
-      description: The strikes of <color=green><b>Thousand Cuts</b></color> bring flying insects to the ground and <b>Stun</b> for <color=green><b>0.5</b></color> seconds.
+      nodeName: Shadow Clones
+      description: With each strike of <color=green><b>Thousand Cuts</b></color>, a shadow of him strikes another insect for <color=green><b>50%</b></color> of the damage.
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: leafassassin_falling_leaves
+      unlockId: leafassassin_shadow_clones
       modifiesSkill: 1
     - id: node10b_trueflight
       nodeName: Marked for Death

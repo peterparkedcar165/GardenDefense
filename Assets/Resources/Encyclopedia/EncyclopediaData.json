@@ -2453,12 +2453,6 @@
      "id": "Saguaro",
      "name": "Saguaro",
      "detail": "each hit of his club swing: <color=#00FF00><b>0.1s</b></color>"
-    },
-    {
-     "kind": "plants",
-     "id": "LeafAssassin",
-     "name": "Leaf Assassin",
-     "detail": "each strike of his <b>Thousand Cuts</b>, with <b>Falling Leaves</b> in Plant Growth: <color=#00FF00><b>0.5s</b></color>"
     }
    ],
    "more": 0
