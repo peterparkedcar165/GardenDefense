@@ -222,7 +222,7 @@ public class LeafAssassin : Aura
         if (Run(HomePoint(_goingTo), RelocateSpeed, dt)) Arrive();
     }
 
-    // goes on toward a point, leaping over what is in the way, with the green trail behind him. true once he stands there
+    // goes on toward a point, leaping over what is in the way, with his afterimages behind him. true once he stands there
     private bool Run(Vector2 goal, float speed, float dt)
     {
         Vector2 before = transform.position;
@@ -233,7 +233,6 @@ public class LeafAssassin : Aura
         if (_run.Landed) Land();
         if (Mathf.Abs(_run.Heading.x) > 0.1f) _faceRight = _run.Heading.x > 0f;
         _trail += Vector2.Distance(before, transform.position);
-        if (_trail >= TrailEvery) { _trail = 0f; LeafTrail.Leave(_body); }
         return there;
     }
 
@@ -599,6 +598,7 @@ public class LeafAssassin : Aura
     // a puff of leaves where he was, and he is behind the insect. scale: how much longer its steps last
     private void Appear(Insect insect, LeafAssassinData.StabStep[] steps, float scale)
     {
+        LeaveImage();
         Puff((Vector2)transform.position + Vector2.up * (_run.Hop + BodyHeight), TeleportPuff);
         _dash = steps ?? NoSteps;
         _dashAt = insect;
@@ -610,6 +610,8 @@ public class LeafAssassin : Aura
         _dashSide = Mathf.Abs(ahead.x) > 0.2f ? Mathf.Sign(ahead.x) : insect.MainRenderer != null && insect.MainRenderer.flipX ? 1f : -1f;
         _faceRight = _dashSide > 0f;
         GoAlong(0f);
+        // the first of the dash is right where he appears
+        _trail = DashTrailEvery;
         Puff(_run.Position + Vector2.up * (_run.Hop + BodyHeight), TeleportPuff);
     }
 
@@ -618,8 +620,10 @@ public class LeafAssassin : Aura
     {
         float height = _dashAt.isFlying ? Mathf.Max(0.2f, _dashAt.GetAimPoint().y - _dashAt.transform.position.y - 0.2f) : 0f;
         float off = Mathf.Lerp(LeafStats?.dashFrom ?? 1.2f, LeafStats?.dashTo ?? 0.55f, share);
+        Vector2 before = _run.Position;
         _run.Hover((Vector2)_dashAt.transform.position + new Vector2(-_dashSide * off, 0f), height);
         transform.position = At(_run.Position);
+        _trail += Vector2.Distance(before, _run.Position);
     }
 
     // goes on with it for this long, and out of it at its end (_dash null). false when the insect is gone before the stab
@@ -639,7 +643,12 @@ public class LeafAssassin : Aura
                 if (_place == Place.Cutting) Cut(_dashAt); else StabFlyer(_dashAt);
             }
         }
-        if (_dash != null && _stabbed && _dashTime >= SecondsOf(_dash, int.MaxValue) * _dashScale) _dash = null;
+        if (_dash != null && _stabbed && _dashTime >= SecondsOf(_dash, int.MaxValue) * _dashScale)
+        {
+            // gone again in Thousand Cuts, his image stays a moment
+            if (_place == Place.Cutting) LeaveImage();
+            _dash = null;
+        }
         return true;
     }
 
@@ -854,9 +863,23 @@ public class LeafAssassin : Aura
     private const int LandPuff = 7, TeleportPuff = 5;
     // his body's middle over the ground: his Visual's height on the prefab, which puts his feet as low as the other plants' (Tommy,
     // 2026-12-29: "make them stand properly like the other plants")
-    private const float TrailEvery = 0.35f, BodyHeight = 0.2f;
+    private const float BodyHeight = 0.2f;
     private float _shownHop, _trail, _runTime, _landedAt = -10f, _strikeUntil = -10f, _seen = 1f;
     private bool _posed;
+
+    // his afterimages (Tommy, 2026-12-29: "afterimages of the leafranger himself", as he runs and "whenever he uses his skill"; the
+    // dash of Lethal Strike leaves them too, Claude's pick): one every so many tiles he runs, closer together as he dashes, and one
+    // where he goes from to appear behind an insect
+    private const float TrailEvery = 0.35f, DashTrailEvery = 0.2f;
+    private int _imageFrame = -1;
+
+    // his body as it was last drawn. none while he is gone between two strikes, and one a frame at most
+    private void LeaveImage()
+    {
+        if (_imageFrame == Time.frameCount || (_place == Place.Cutting && Faded)) return;
+        _imageFrame = Time.frameCount;
+        LeafTrail.Leave(_body, NormalSpriteMaterial);
+    }
 
     private void Puff(Vector2 at, int leaves) => LeafPuff.Show(At(at), LeafStats != null ? LeafStats.leaf : null, _body, leaves);
 
@@ -888,6 +911,8 @@ public class LeafAssassin : Aura
         if (_ran || _run.InAir || _dash != null || Time.time < _strikeUntil) _body.flipX = _faceRight;
         // in Thousand Cuts he is there for each strike, and between two only the player who has him selected sees a little of him
         SetSeen(_place == Place.Cutting ? _dash != null ? 1f : IsSelected ? CuttingAlpha : 0f : Invisible ? InvisibleAlpha : 1f);
+        // now that he is posed where he is
+        if (_trail >= (_dash != null ? DashTrailEvery : TrailEvery)) { _trail = 0f; LeaveImage(); }
         SyncOutline();
         KeepCircleOnTile();
     }
