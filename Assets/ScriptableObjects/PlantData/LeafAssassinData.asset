@@ -155,7 +155,7 @@ MonoBehaviour:
   path2LethalDamagePerLevel: 0.2
   path2LethalCooldownPerLevel: 1
   lethalGroundSeconds: 3
-  path3SkillDurationPerLevel: 3
+  path3SkillDurationPerLevel: 1
   path3RelocateCooldownPerLevel: 2
   cutInterval: 0.25
   cutDamage: 1
