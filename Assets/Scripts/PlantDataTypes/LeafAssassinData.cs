@@ -55,8 +55,8 @@ public class LeafAssassinData : PlantData
     public float path3RelocateCooldownPerLevel = 2f;
     public float cutInterval = 0.25f;
     [Tooltip("times his Attack Damage, before what an insect that doesn't see him takes on top")]
-    public float cutDamage = 1.5f;
-    public float path3CutDamagePerLevel = 0.2f;
+    public float cutDamage = 1f;
+    public float path3CutDamagePerLevel = 0.1f;
     [Tooltip("max level: how many times as fast he strikes")]
     public float maxedCutSpeed = 2f;
     [Tooltip("how much of him the player sees between two strikes while he is selected, 0 otherwise; for each strike he is all there")]

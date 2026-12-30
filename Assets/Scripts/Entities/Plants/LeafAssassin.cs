@@ -42,8 +42,8 @@ public class LeafAssassin : Aura
     // max level: he strikes twice as fast (Tommy, 2026-12-29), as many strikes in half the time
     private float MaxedCutSpeed    => Mathf.Max(1f, LeafStats?.maxedCutSpeed ?? 2f);
     private float CutInterval      => (LeafStats?.cutInterval ?? 0.25f) / (IsPath3Maxed ? MaxedCutSpeed : 1f);
-    private float CutDamage        => (LeafStats?.cutDamage ?? 1.5f) + CutDamagePerLevel * effectivePath3Level;
-    private float CutDamagePerLevel => LeafStats?.path3CutDamagePerLevel ?? 0.2f;
+    private float CutDamage        => (LeafStats?.cutDamage ?? 1f) + CutDamagePerLevel * effectivePath3Level;
+    private float CutDamagePerLevel => LeafStats?.path3CutDamagePerLevel ?? 0.1f;
     private float ExecutionerHealth => LeafStats?.executionerHealth ?? 0.1f;
     private float FallingLeavesStun => LeafStats?.fallingLeavesStun ?? 0.5f;
 
@@ -218,7 +218,7 @@ public class LeafAssassin : Aura
         _run.Stand(Vector2.MoveTowards(transform.position, home, SlideSpeed * dt));
         transform.position = At(_run.Position);
         if (held) return;
-        if (LethalStrike()) return;
+        if (GoOnCutting() || LethalStrike()) return;
         PickTarget();
         if (_target != null) SetPlace(Place.Out);
     }
@@ -400,7 +400,7 @@ public class LeafAssassin : Aura
         if (_swing != null) return;
         if (!_run.InAir)
         {
-            if (LethalStrike()) return;
+            if (GoOnCutting() || LethalStrike()) return;
             PickTarget();
         }
         // nothing to fight: home
@@ -853,8 +853,9 @@ public class LeafAssassin : Aura
     // two (Tommy, 2026-12-29: "he appears and dashes and slashes on the targets randomly"; he was gone all through it). the same one
     // twice in a row only when it is alone. it is so many strikes, however long they take (Tommy, 2026-12-29: "a hit counter
     // again", after a set duration that evening). with no insect left he is done early, and back on his tile,
-    // and the strikes he has left are added to his next cast (Tommy, 2026-12-29: "he saves the remainder of his strikes until the next
-    // skill cast"), however many casts they come from (Claude's reading)
+    // and keeps the strikes he has left: he goes on with them, with no cast, as soon as an insect is within his radius again, and
+    // loses them when he casts again (Tommy, 2026-12-29: "they are saved for the current cast, but expire aka loses all of the
+    // unused strikes if he casts the skill again")
     // each strike is an attack too (Tommy, 2026-12-29: "each skill hit should also be considered an Attack, so the Attack tag, on top
     // of the SkillDamage tag"): it sets off his on hit effects, in full, and Lifesteal
     private static readonly DamageTag[] CutTags = { DamageTag.Attack, DamageTag.SkillDamage, DamageTag.Melee, DamageTag.SingleTarget };
@@ -876,20 +877,30 @@ public class LeafAssassin : Aura
     public override void ActivateSkill()
     {
         if (occupiedTile == null || SkillHeld) return;
-        _cutRound = transform.position;
-        _lastCut = null;
-        if (NextCut() == null) return;
+        if (!BeginCuts(Cuts)) return;
         skillCooldownTimer = skillCooldown;
         if (data != null) SfxPlayer.Play(data.skillSound, transform.position);
+    }
+
+    // round where he stands. false with no insect there
+    private bool BeginCuts(int strikes)
+    {
+        _cutRound = transform.position;
+        _lastCut = null;
+        if (NextCut() == null) return false;
         EndSwing();
         EndDash();
         _target = null;
-        _cutsLeft = Cuts + _cutsSaved;
+        _cutsLeft = strikes;
         _cutsSaved = 0;
         _nextCut = 0f;
         _run.Stand(transform.position);
         SetPlace(Place.Cutting);
+        return true;
     }
+
+    // the strikes his last cast has left. his vanish isn't heard again for them (Claude's pick)
+    private bool GoOnCutting() => _cutsSaved > 0 && BeginCuts(_cutsSaved);
 
     private void KeepCutting(float dt)
     {
@@ -1259,13 +1270,13 @@ public class LeafAssassin : Aura
     private string SkillText(bool details)
     {
         string count = Green(details ? $"[({LeafStats?.cuts ?? 12}) + ({CutsPerLevel}/Lvl.)]" : $"{Cuts}");
-        string damage = InColour(details ? $"[(({(LeafStats?.cutDamage ?? 1.5f) * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage x {UnseenDamage * 100f:F0}%]" : $"{attackDamage * CutDamage * UnseenDamage:F0}");
-        string saved = _cutsSaved > 0 ? $" [{Green($"+{_cutsSaved}")}]" : "";
+        string damage = InColour(details ? $"[(({(LeafStats?.cutDamage ?? 1f) * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage x {UnseenDamage * 100f:F0}%]" : $"{attackDamage * CutDamage * UnseenDamage:F0}");
+        string saved = _cutsSaved > 0 ? $" [{Green($"{_cutsSaved}")}]" : "";
         string wait = Green(details ? $"[({LeafStats?.relocateCooldown ?? 30f:0.#}) - ({MoveCooldownPerLevel:0.#}/Lvl.)]" : $"{RelocateCooldown:0.#}");
         return $"Vanishes and strikes {count} times. Before each strike he teleports behind a random insect within {Green($"{skillRadius:0.#}")} tiles, flying or not, " +
                $"and deals {damage} {PlantData.DamageTypeLabel(damageType)} as an insect that does not see him takes it.\n\n" +
                "Nothing can target or hurt him until he is back on his tile.\n\n" +
-               $"Strikes he has left when no insect is within reach are added to his next cast.{saved}\n\n" +
+               $"Strikes he has left when no insect is within reach are kept for the next one that comes, and lost when he casts again.{saved}\n\n" +
                $"{Green("Move:")} can be sent to another tile every {wait} seconds.";
     }
 
