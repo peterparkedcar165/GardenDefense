@@ -475,7 +475,8 @@ public class LeafAssassin : Aura
     private const float FirstStrike = 0.1f, SecondStrike = 0.28f, SwingSeconds = 0.42f, StrikePose = 0.12f;
     private const float StrikeShare = 0.5f;
     private static readonly DamageTag[] AttackTags = { DamageTag.Attack, DamageTag.Melee, DamageTag.SingleTarget };
-    private static readonly DamageTag[] LethalTags = { DamageTag.PassiveDamage, DamageTag.Melee, DamageTag.SingleTarget };
+    // Lethal Strike is an attack too (Tommy, 2026-12-29: "lethal strike should also have Attack tag")
+    private static readonly DamageTag[] LethalTags = { DamageTag.Attack, DamageTag.PassiveDamage, DamageTag.Melee, DamageTag.SingleTarget };
     private Coroutine _swing;
 
     protected override bool GetAttackBarVisible() => false;
@@ -645,10 +646,7 @@ public class LeafAssassin : Aura
 
     private void StabFlyer(Insect flyer)
     {
-        // his hit sound, when it lands (Tommy, 2026-12-29: "impact sound for when the attack hits on the targets"). his attacks and his
-        // skill's strikes have it from Entity.Damage, and this is no attack
-        Vector3 at = flyer.transform.position;
-        if (Stab(flyer, LethalDamage, LethalTags) && data != null) SfxPlayer.Play(data.hitSound, at);
+        Stab(flyer, LethalDamage, LethalTags);
         if (flyer != null && flyer.IsAlive)
         {
             DropPassenger(flyer);
@@ -760,8 +758,8 @@ public class LeafAssassin : Aura
         return true;
     }
 
-    // false when it didn't land
-    private bool Stab(Insect insect, float times, DamageTag[] tags)
+    // an attack, so Entity.Damage plays his hit sound when it lands
+    private void Stab(Insect insect, float times, DamageTag[] tags)
         => insect.Damage(attackDamage * times * UnseenDamage, damageType, elementalType, this, false, tags);
 
     // cut short, or nobody left to stab: he comes down from where he is, and a Lethal Strike that didn't land is ready again
