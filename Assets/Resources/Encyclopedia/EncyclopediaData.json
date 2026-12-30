@@ -1744,41 +1744,41 @@
    "more": 0
   },
   {
-   "id": "VerdantFervor",
-   "name": "Verdant Fervor",
+   "id": "Invisible",
+   "name": "Invisible",
    "color": "#00FF00",
    "isNew": false,
    "type": "Buff",
    "tags": [
     "Buff"
    ],
-   "desc": "Each shot raises <color=#00FF00><b>Total <link=\"kw:Attack Speed\">Attack Speed</link></b></color> a little more, stacking.",
+   "desc": "No insect sees or targets him. Attacking doesn't end it.",
    "sources": [
     {
      "kind": "plants",
      "id": "LeafAssassin",
      "name": "Leaf Assassin",
-     "detail": "at max Passive level, every shot he fires: <color=#00FF00><b>+3%</b></color> <color=#00FF00><b>Total <link=\"kw:Attack Speed\">Attack Speed</link></b></color> a stack, up to <color=#00FF00><b>10</b></color> stacks (<color=#00FF00><b>+30%</b></color>), for <color=#00FF00><b>8s</b></color>, refreshed by every shot"
+     "detail": "at max Attack level, killing an insect: <color=#00FF00><b>6s</b></color>"
     }
    ],
    "more": 0
   },
   {
-   "id": "RapidFocus",
-   "name": "Rapid Focus",
+   "id": "SharedCover",
+   "name": "Shared Cover",
    "color": "#00FF00",
    "isNew": false,
    "type": "Buff",
    "tags": [
     "Buff"
    ],
-   "desc": "Greatly raises <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>.",
+   "desc": "Raises <color=#FFF1D6><b><link=\"kw:Evasion\">Evasion</link></b></color> by the Leaf Assassin's own while he shares its tile.",
    "sources": [
     {
      "kind": "plants",
      "id": "LeafAssassin",
      "name": "Leaf Assassin",
-     "detail": "his skill, for <color=#00FF00><b>8s</b></color>: <color=#00FF00><b>+200%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> (<color=#00FF00><b>+20%</b></color> and <color=#00FF00><b>+1s</b></color> per Skill level); at max level every shot is a volley of <color=#00FF00><b>5</b></color> arrows in a <color=#00FF00><b>30°</b></color> cone. Skill tree: <b>Focused Strikes</b> adds <color=#00FF00><b>+15%</b></color> <color=#FFD700><b><link=\"kw:Crit Chance\">Crit Chance</link></b></color> and <color=#00FF00><b>+20%</b></color> <color=#FFD700><b><link=\"kw:Crit Damage\">Crit Damage</link></b></color>, or <b>Verdant Focus</b> <color=#00FF00><b>+20%</b></color> <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color> and <color=#00FF00><b>+20%</b></color> <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color>"
+     "detail": "on the plant whose tile he shares: his <color=#00FF00><b>10%</b></color> <color=#FFF1D6><b><link=\"kw:Evasion\">Evasion</link></b></color> (<color=#00FF00><b>+4%</b></color> per Passive level). Plant Growth: <b>Shared Cover</b>"
     }
    ],
    "more": 0
@@ -2453,6 +2453,12 @@
      "id": "Saguaro",
      "name": "Saguaro",
      "detail": "each hit of his club swing: <color=#00FF00><b>0.1s</b></color>"
+    },
+    {
+     "kind": "plants",
+     "id": "LeafAssassin",
+     "name": "Leaf Assassin",
+     "detail": "each strike of his <b>Thousand Cuts</b>, with <b>Falling Leaves</b> in Plant Growth: <color=#00FF00><b>0.5s</b></color>"
     }
    ],
    "more": 0
@@ -2512,6 +2518,12 @@
      "id": "AloeVera",
      "name": "Aloe Vera",
      "detail": "her droplet, on a flying insect it lands right on: <color=#00FF00><b>3s</b></color>"
+    },
+    {
+     "kind": "plants",
+     "id": "LeafAssassin",
+     "name": "Leaf Assassin",
+     "detail": "his <b>Lethal Strike</b>: <color=#00FF00><b>3s</b></color>"
     }
    ],
    "more": 0
@@ -3933,12 +3945,6 @@
     },
     {
      "kind": "plants",
-     "id": "LeafAssassin",
-     "name": "Leaf Assassin",
-     "detail": ""
-    },
-    {
-     "kind": "plants",
      "id": "AloeVera",
      "name": "Aloe Vera",
      "detail": "her droplets"
@@ -4260,6 +4266,12 @@
     },
     {
      "kind": "plants",
+     "id": "LeafAssassin",
+     "name": "Leaf Assassin",
+     "detail": ""
+    },
+    {
+     "kind": "plants",
      "id": "Saguaro",
      "name": "Saguaro",
      "detail": ""
@@ -4415,6 +4427,12 @@
     },
     {
      "kind": "plants",
+     "id": "LeafAssassin",
+     "name": "Leaf Assassin",
+     "detail": "Lethal Strike"
+    },
+    {
+     "kind": "plants",
      "id": "BirdOfParadise",
      "name": "Bird of Paradise",
      "detail": "Talon Focus"
@@ -4495,6 +4513,12 @@
      "id": "Snowdrop",
      "name": "Snowdrop",
      "detail": "Ice Beam"
+    },
+    {
+     "kind": "plants",
+     "id": "LeafAssassin",
+     "name": "Leaf Assassin",
+     "detail": "Thousand Cuts"
     },
     {
      "kind": "plants",
@@ -5051,14 +5075,14 @@
     },
     {
      "kind": "effects",
-     "id": "VerdantFervor",
-     "name": "Verdant Fervor",
+     "id": "Invisible",
+     "name": "Invisible",
      "detail": ""
     },
     {
      "kind": "effects",
-     "id": "RapidFocus",
-     "name": "Rapid Focus",
+     "id": "SharedCover",
+     "name": "Shared Cover",
      "detail": ""
     },
     {
@@ -6537,7 +6561,7 @@
     "Plants"
    ],
    "desc": "How fast its projectiles fly, in tiles per second.",
-   "how": "A faster projectile reaches its target sooner, and plants that shoot aim ahead of a moving insect by how long the shot will take. The Leaf Assassin's arrows fly at <color=#00FF00><b>10</b></color>, the Sunflower's at <color=#00FF00><b>3</b></color>, and the Aloe Vera's Flash Drop in Plant Growth adds <color=#00FF00><b>2</b></color> to hers. <b><link=\"kw:Underwater\">Underwater</link></b>, every plant that isn't a <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plant loses <color=#00FF00><b>50%</b></color> of its base.",
+   "how": "A faster projectile reaches its target sooner, and plants that shoot aim ahead of a moving insect by how long the shot will take. The Snowdrop's snowballs fly at <color=#00FF00><b>7</b></color>, the Sunflower's shots at <color=#00FF00><b>3</b></color>, and the Aloe Vera's Flash Drop in Plant Growth adds <color=#00FF00><b>2</b></color> to hers. <b><link=\"kw:Underwater\">Underwater</link></b>, every plant that isn't a <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plant loses <color=#00FF00><b>50%</b></color> of its base.",
    "tag": "Projectile"
   },
   {
@@ -6588,7 +6612,7 @@
     "Insects"
    ],
    "desc": "The chance to dodge attacks.",
-   "how": "Attacks against it miss with a chance of its Evasion minus the attacker's Accuracy. Only attacks can miss: hits from skills and damage over time always land, and so do plants' melee attacks, like the Acorn Knight's, the Bird of Paradise's and the Saguaro's.",
+   "how": "Attacks against it miss with a chance of its Evasion minus the attacker's Accuracy. Only attacks can miss: hits from skills and damage over time always land, and so do plants' melee attacks, like the Acorn Knight's, the Leaf Assassin's, the Bird of Paradise's and the Saguaro's.",
    "tag": ""
   },
   {
@@ -6615,6 +6639,18 @@
    ],
    "desc": "How far away it can be seen. Lower is better.",
    "how": "When a plant picks an insect within its <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>, or an insect picks a plant within its Targeting Range, this one only counts as in range within Visibility x that range: at <color=#00FF00><b>75%</b></color>, an insect with a Targeting Range of <color=#00FF00><b>4</b></color> has to come within <color=#00FF00><b>3</b></color> tiles to pick it. Everything starts at <color=#00FF00><b>100%</b></color>. Only picking targets uses it: area effects, and attacks on a target already picked, reach as normal.",
+   "tag": ""
+  },
+  {
+   "id": "Stealth",
+   "name": "Stealth",
+   "color": "#FFF1D6",
+   "group": "Defense",
+   "who": [
+    "Plants"
+   ],
+   "desc": "The chance to stay unseen after attacking.",
+   "how": "Only the Leaf Assassin has it. An insect does not see him until he attacks it: each attack rolls his Stealth, and if it fails, that insect sees him from then on, and can attack him while he is away from his tile, until he turns <b>Invisible</b>. An insect that does not see him takes more damage from him.",
    "tag": ""
   },
   {

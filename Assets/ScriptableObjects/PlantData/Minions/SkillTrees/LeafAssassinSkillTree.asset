@@ -15,18 +15,18 @@ MonoBehaviour:
   steps:
   - nodes:
     - id: node1_attackdamage
-      nodeName: Keen Shot
-      description: Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>4</b></color> per level.
+      nodeName: Sharper Blades
+      description: Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>2</b></color> per level.
       maxRank: 5
       costPerRank: 1
       effects:
       - statType: 60
-        valuePerRank: 4
+        valuePerRank: 2
       unlockId:
     ranksToUnlockNext: 3
   - nodes:
     - id: node2_path1adder
-      nodeName: Ranger's Insight
+      nodeName: Assassin's Insight
       description: <color=green><b>+1 Bonus Attack Tree Level</b></color>
       maxRank: 1
       costPerRank: 2
@@ -37,7 +37,7 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node3_critchance
-      nodeName: Swift Draw
+      nodeName: Deadly Edge
       description: Increase <color=green><b>Base Critical Chance</b></color> by <color=green><b>3%</b></color> per level.
       maxRank: 5
       costPerRank: 1
@@ -59,25 +59,25 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node5a_focusedstrikes
-      nodeName: Focused Strikes
-      description: While <color=green><b>Rapid Focus</b></color> is active, increase <color=green><b>Critical Chance</b></color> by <color=green><b>15%</b></color>, and <color=green><b>Critical Damage</b></color> by <color=green><b>20%</b></color>.
+      nodeName: Shared Cover
+      description: The plant on his tile has his <color=green><b>Evasion</b></color> too.
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: leafassassin_focused_strikes
-      modifiesSkill: 1
+      unlockId: leafassassin_shared_cover
+      bonusIn: 2
     - id: node5b_verdantfocus
-      nodeName: Verdant Focus
-      description: While <color=green><b>Rapid Focus</b></color> is active, increase <color=green><b>Grass Damage</b></color> and <color=green><b>Elemental Affinity</b></color> by <color=green><b>20%</b></color>.
+      nodeName: Executioner
+      description: A hit of his that leaves an insect under <color=green><b>10%</b></color> <color=red><b>Health</b></color> finishes it. Bosses are safe from it.
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: leafassassin_verdant_focus
-      modifiesSkill: 1
+      unlockId: leafassassin_executioner
+      bonusIn: 1
     ranksToUnlockNext: 1
   - nodes:
     - id: node7_instantskill
-      nodeName: Focused Aim
+      nodeName: Ready to Strike
       description: Automatically unlocks Skill.
       maxRank: 1
       costPerRank: 2
@@ -86,7 +86,7 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node6_skillcooldown
-      nodeName: Rapid Volley
+      nodeName: Quick Vanish
       description: Reduce <color=green><b>Skill Cooldown</b></color> by <color=green><b>2</b></color> seconds per level.
       maxRank: 5
       costPerRank: 1
@@ -97,7 +97,7 @@ MonoBehaviour:
     ranksToUnlockNext: 3
   - nodes:
     - id: node8_path3adder
-      nodeName: Marksman Insight
+      nodeName: Shadow Insight
       description: <color=green><b>+1 Bonus Skill Tree Level</b></color>
       maxRank: 1
       costPerRank: 2
@@ -119,19 +119,19 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node10a_executioner
-      nodeName: Leaping Arrows
-      description: <color=green><b>Piercing</b></color> instead bounces within a <color=green><b>2.5</b></color>-radius.
+      nodeName: Falling Leaves
+      description: The strikes of <color=green><b>Thousand Cuts</b></color> bring flying insects to the ground and <b>Stun</b> for <color=green><b>0.5</b></color> seconds.
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: leafassassin_leaping_arrows
-      bonusIn: 1
+      unlockId: leafassassin_falling_leaves
+      modifiesSkill: 1
     - id: node10b_trueflight
-      nodeName: Ricochet
-      description: Arrows <color=green><b>ricochet</b></color> off of obstacles.
+      nodeName: Marked for Death
+      description: The strikes of <color=green><b>Thousand Cuts</b></color> all go to the strongest insect within its radius.
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: leafassassin_ricochet
-      bonusIn: 1
+      unlockId: leafassassin_marked_for_death
+      modifiesSkill: 1
     ranksToUnlockNext: 1

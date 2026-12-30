@@ -241,7 +241,7 @@ public abstract class Projectile : MonoBehaviour
     }
 
     // the sounds its hit on an insect makes: the plant's attack hit sound (Entity.Damage plays it on every attack hit)
-    // and this shot's own hit clip, for the ones that have one (the Leaf Assassin's)
+    // and this shot's own hit clip, for the ones that have one (the leaf arrow's)
     protected virtual void PlayBlockedSounds()
     {
         if (source != null && source.data != null) SfxPlayer.Play(source.data.hitSound, transform.position);

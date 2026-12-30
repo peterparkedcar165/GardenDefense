@@ -2,11 +2,22 @@ using UnityEngine;
 using System.Collections.Generic;
 using System.Collections;
 
-// the Leaf Assassin (Tommy, 2026-12-29, GD - Leaf Assassin Prompt), being built from the Leaf Ranger a section at a time
+// the Leaf Assassin (Tommy, 2026-12-29, GD - Leaf Assassin Prompt; the Leaf Ranger until then, whose arrows and texts are in the
+// history): he shares a tile with another plant, slips onto the path to fight, and strikes insects that don't see him. where he is:
+//   Home     on his tile. his collider is off, so a click there is the other plant's or the tile's, and nothing can target him
+//   Moving   on his way to the tile the player moved him to. nothing can target or hurt him
+//   Out      off his tile: on his way to an insect, fighting it, or going home. what has noticed him can target him
+//   Cutting  in Thousand Cuts, gone from sight. nothing can target or hurt him
 public class LeafAssassin : Aura
 {
     private LeafAssassinData LeafStats => data as LeafAssassinData;
 
+    // skill tree node unlock ids. 5a, 5b, 10a and 10b were the Leaf Ranger's Focused Strikes, Verdant Focus, Leaping Arrows and
+    // Ricochet; their node ids stay, so a save's points stay in their slots
+    public const string SharedCoverUnlock     = "leafassassin_shared_cover";
+    public const string ExecutionerUnlock     = "leafassassin_executioner";
+    public const string FallingLeavesUnlock   = "leafassassin_falling_leaves";
+    public const string MarkedForDeathUnlock  = "leafassassin_marked_for_death";
     public const string InstantSkillUnlock    = "leafassassin_instant_skill";
 
     // ---------- his numbers ----------
@@ -27,6 +38,8 @@ public class LeafAssassin : Aura
     private float CutInterval      => LeafStats?.cutInterval ?? 0.25f;
     private float CutDamage        => LeafStats?.cutDamage ?? 1.5f;
     private int CutsKillBonus      => LeafStats?.cutsKillBonus ?? 5;
+    private float ExecutionerHealth => LeafStats?.executionerHealth ?? 0.1f;
+    private float FallingLeavesStun => LeafStats?.fallingLeavesStun ?? 0.5f;
 
     // ---------- where he is ----------
     private enum Place { Home, Moving, Out, Cutting }
@@ -115,6 +128,7 @@ public class LeafAssassin : Aura
         SetPlace(Place.Home);
         OnPath1Upgrade(effectivePath1Level);
         Entity.OnEntityDied += OnAnyEntityDied;
+        Entity.OnEntityHit += OnAnyEntityHit;
 
         if (SkillTreeManager.HasUnlock(this, InstantSkillUnlock))
         {
@@ -136,6 +150,8 @@ public class LeafAssassin : Aura
     {
         base.OnDestroy();
         Entity.OnEntityDied -= OnAnyEntityDied;
+        Entity.OnEntityHit -= OnAnyEntityHit;
+        ShareCoverWith(null);
         Unnotice();
     }
 
@@ -169,6 +185,7 @@ public class LeafAssassin : Aura
         float dt = Time.deltaTime;
         if (attackCooldownTimer < attackCooldown) attackCooldownTimer += dt;
         _ran = false;
+        ShareCover();
         // stunned he stands still, but a leap or a fall goes on to its end
         bool held = IsStunned || IsChanneling;
         switch (_place)
@@ -590,6 +607,13 @@ public class LeafAssassin : Aura
         foreach (Insect insect in Insect.allInsects)
             if (Strikable(insect) && Vector2.Distance(_cutRound, insect.transform.position) <= skillRadius) _inRadius.Add(insect);
         if (_inRadius.Count == 0) return null;
+        // Marked for Death, Plant Growth 10.2: every one of them goes to the strongest insect there
+        if (SkillTreeManager.HasUnlock(this, MarkedForDeathUnlock))
+        {
+            Insect strongest = _inRadius[0];
+            foreach (Insect insect in _inRadius) if (insect.maxHealth > strongest.maxHealth) strongest = insect;
+            return strongest;
+        }
         if (_inRadius.Count > 1) _inRadius.Remove(_lastCut);
         return _inRadius[Random.Range(0, _inRadius.Count)];
     }
@@ -604,6 +628,16 @@ public class LeafAssassin : Aura
         insect.Damage(attackDamage * CutDamage * UnseenDamage, damageType, elementalType, this, false, CutTags);
         if (insect != null && insect.IsAlive)
         {
+            // Falling Leaves, Plant Growth 10.1
+            if (SkillTreeManager.HasUnlock(this, FallingLeavesUnlock))
+            {
+                if (insect.isFlying)
+                {
+                    DropPassenger(insect);
+                    insect.ApplyEffect(new GroundedEffect(insect, LethalGroundSeconds, 1, this));
+                }
+                insect.ApplyEffect(new StunEffect(insect, FallingLeavesStun, 1, this));
+            }
             return;
         }
         // max level (a proposal of the prompt): each kill adds a strike, up to 5
@@ -640,6 +674,32 @@ public class LeafAssassin : Aura
             score += AutoCastAim.Score(insect);
         }
         return count >= AutoCastInsects || elite ? AutoCastPlan.Now(score, ActivateSkill) : default;
+    }
+
+    // ---------- Plant Growth 5.1 and 5.2 ----------
+    // Shared Cover: the plant on his tile has his Evasion too, a revived or a new one as well
+    private Plant _covered;
+
+    private void ShareCover() =>
+        ShareCoverWith(SkillTreeManager.HasUnlock(this, SharedCoverUnlock) ? GetPlantOnTile(occupiedTile) : null);
+
+    private void ShareCoverWith(Plant plant)
+    {
+        if (_covered != plant && _covered != null) _covered.RemoveEffect<SharedCoverEffect>();
+        _covered = plant;
+        if (plant == null || !plant.IsAlive) return;
+        SharedCoverEffect cover = plant.GetEffect<SharedCoverEffect>();
+        if (cover != null && Mathf.Approximately(cover.evasion, evasion)) return;
+        if (cover != null) plant.RemoveEffect<SharedCoverEffect>();
+        if (evasion > 0f) plant.ApplyEffect(new SharedCoverEffect(plant, this, evasion));
+    }
+
+    // Executioner: a hit of his that leaves an insect under a tenth of its Health finishes it, bosses aside
+    private void OnAnyEntityHit(EntityEventData hit)
+    {
+        if (!ReferenceEquals(hit.source, this) || !SkillTreeManager.HasUnlock(this, ExecutionerUnlock)) return;
+        if (hit.target is not Insect insect || !insect.IsAlive || insect.IsBoss) return;
+        if (insect.health > 0f && insect.health <= insect.maxHealth * ExecutionerHealth) insect.Kill(this);
     }
 
     // ---------- how he looks ----------
@@ -763,6 +823,9 @@ public class LeafAssassin : Aura
 
     // ---------- texts ----------
     public override string GetName() => TitleName("green");
+
+    public override string GetDescription() =>
+        "A silent assassin who hides beside other plants, then slips onto the path to strike insects that never see him coming.";
 
     public override string GetPath1Name() => "Attack";
     public override string GetPath2Name() => "Passive";

@@ -166,7 +166,7 @@ public class Duskdarter : FlyingInsect, ICarrierInsect
         return true;
     }
 
-    // Hindering Arrows (LeafAssassin): no pickups until this time; a hold while one runs changes nothing
+    // the old Leaf Ranger's Hindering Arrows, off the kit since 2026-12-29: no pickups until this time; a hold while one runs changes nothing
     private float _pickupsHeldUntil = float.MinValue;
 
     public void HoldPickups(float seconds)

@@ -53,6 +53,12 @@ public class LeafAssassinData : PlantData
     [Tooltip("how much of him the player sees in it while he is selected, 0 otherwise")]
     [Range(0f, 1f)] public float cuttingAlpha = 0.2f;
 
+    [Header("Plant Growth")]
+    [Tooltip("5.2 Executioner: a hit that leaves an insect under this share of its Health finishes it")]
+    public float executionerHealth = 0.1f;
+    [Tooltip("10.1 Falling Leaves: seconds each of the skill's strikes stuns")]
+    public float fallingLeavesStun = 0.5f;
+
     // his idle is the Animator's (LeafAssassin_Idle); these are put over it. facing left, 64 pixels a tile
     [Header("His body")]
     public Sprite runPose;

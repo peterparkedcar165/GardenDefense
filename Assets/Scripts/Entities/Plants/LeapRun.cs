@@ -117,6 +117,8 @@ public class LeapRun
     private bool MustLeap(Vector2 way, float far, Tile a, Tile b)
     {
         Tile here = Tile.At(Position);
+        // it came down on ground it doesn't run over, under a flying insect: off it at once
+        if (far > 0.5f && Shut(here, a, b)) return true;
         float to = Mathf.Min(LookAhead, far);
         for (float d = Fine; ; d += Fine)
         {
