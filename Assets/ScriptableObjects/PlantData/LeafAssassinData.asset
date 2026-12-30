@@ -111,8 +111,8 @@ MonoBehaviour:
       alwaysPlay: 0
   hitSound:
     clips:
-    - clip: {fileID: 8300000, guid: a139677a716e4364ad20dbe3c44009be, type: 3}
-      volume: 0.25
+    - clip: {fileID: 8300000, guid: 26023effe579483991ed2d0b7481af2a, type: 3}
+      volume: 0.1
       minPitch: 0.9
       maxPitch: 1.1
       alwaysPlay: 0
