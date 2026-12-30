@@ -1,0 +1,602 @@
+using UnityEngine;
+using System.Collections.Generic;
+
+// WALKING TO A PLANT AND GUARDING IT (Tommy, 2026-12-30, GD - Iris Paladin Prompt). she is planted on a tile of her own and can be
+// moved to a plant on the same ground level inside her Attack Range; she can't jump, so she walks up to that plant's tile and shares
+// it (Tile.sharer). there she steps in between the plant and the enemy and pushes the plant slightly aside. under 25% Health she
+// goes back to her own tile and regenerates twice as fast. her own tile stays hers all the while (Tile.keptFor). the numbers are in
+// IrisData, proposals of the prompt but for the ones Tommy gave
+public partial class Iris
+{
+    private enum Place { Home, Walking, Guarding }
+    private Place _place;
+
+    // the plant she guards or is on her way to, and its tile. null at home and on her way back
+    private Plant _ward;
+    private Tile _wardTile;
+    // the ground under her while she walks
+    private Tile _ground;
+
+    // while she rests: the plant she guarded when she left, to go back to, and where it stood
+    private bool _resting;
+    private Plant _after;
+    private Tile _afterTile;
+
+    private Collider2D _ownCollider;
+    private int _restOrder;
+
+    // the plant she shields right now, null while she is on her way or at home
+    public Plant Ward => _place == Place.Guarding && !WardGone ? _ward : null;
+    private bool WardGone => _ward == null || !_ward.IsAlive || _ward.occupiedTile != _wardTile;
+
+    private void WakeGuard()
+    {
+        _ownCollider = GetComponent<Collider2D>();
+        if (MainRenderer != null) _restOrder = MainRenderer.sortingOrder;
+    }
+
+    // ---------- her place on the tiles ----------
+    public override Tile StandsOn => _place == Place.Home ? occupiedTile : _place == Place.Guarding ? _wardTile : _ground;
+    public override bool BesidePlant => _place == Place.Guarding;
+    protected override Tile ClickTile => _place == Place.Home ? occupiedTile : null;
+
+    // while she guards, insects go for the plant and not for her
+    public override bool CanBeTargetedBy(Insect insect) => _place != Place.Guarding;
+
+    // and what hits an area hits the plant, of which she takes her part, and not her a second time (a proposal of the prompt)
+    public override bool Damage(float damageDealt, DamageType damageType, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null, Insect striker = null)
+    {
+        if (Ward != null && source is Insect && Has(damageTag, DamageTag.AoE) && !Has(damageTag, DamageTag.DoT) && !Has(damageTag, DamageTag.Redirected))
+            return false;
+        return base.Damage(damageDealt, damageType, elementalType, source, canCrit, damageTag, forceCrit, onHitEffectivenessOverride, striker);
+    }
+
+    private static bool Has(DamageTag[] tags, DamageTag tag) => tags != null && System.Array.IndexOf(tags, tag) >= 0;
+
+    protected override void LeaveTile()
+    {
+        LetGo();
+        _after = null;
+        if (occupiedTile != null) occupiedTile.keptFor = null;
+        base.LeaveTile();
+    }
+
+    private void SetPlace(Place place)
+    {
+        bool wasHome = _place == Place.Home;
+        _place = place;
+        bool home = place == Place.Home;
+        if (wasHome != home && occupiedTile != null)
+        {
+            occupiedTile.keptFor = home ? null : this;
+            if (occupiedTile.TryGetComponent(out Collider2D tileCollider)) tileCollider.enabled = !home;
+            // the pointer leaving a collider that goes off no longer finds her
+            if (home) SetCarryHover(false);
+        }
+        // beside a plant the clicks over the tile are the plant's, and hers once it is selected, as with the Leaf Assassin
+        if (_ownCollider != null) _ownCollider.enabled = place != Place.Guarding;
+        if (place != Place.Guarding && MainRenderer != null) MainRenderer.sortingOrder = _restOrder;
+        SortUnderTrees();
+        SetGroundShadow();
+    }
+
+    // gives up the plant she is with: her place on its tile is free and it slides back
+    private void LetGo()
+    {
+        if (_wardTile != null && _wardTile.sharer == this) _wardTile.sharer = null;
+        if (_ward != null) _ward.PushAside(Vector2.zero, SlideSeconds);
+        _ward = null;
+        _wardTile = null;
+    }
+
+    // ---------- Move ----------
+    public override bool MovesItself => true;
+    public override bool MovesToPlants => true;
+    public override bool TransplantReady => base.TransplantReady && !_resting;
+    public override string MovePrompt => "Pick a plant";
+    public override string MoveHeld => _resting ? "Resting" : null;
+
+    // a plant inside her Attack Range, measured from her own tile wherever she is, on the same ground level, that she can walk to and
+    // that nobody stands beside yet. her own tile calls her back. with the Transplant fertilizer a free tile too, which becomes hers
+    public override bool CanMoveTo(Tile tile)
+    {
+        if (tile == null || occupiedTile == null) return false;
+        if (tile == occupiedTile) return _wardTile != null;
+        if (CanGuard(Plant.GetPlantOnTile(tile)))
+        {
+            Flood(Tile.At(transform.position) ?? occupiedTile, false);
+            return _cameFrom.ContainsKey(tile);
+        }
+        return TransplantFertilizerEffect.IsActive && HasRoomOn(tile);
+    }
+
+    private bool HasRoomOn(Tile tile) => tile.HasRoomFor(this);
+
+    // all of it but the way there. the Leaf Assassin and another Iris are never guarded, and one of them beside a plant is enough
+    private bool CanGuard(Plant plant)
+    {
+        if (plant == null || plant == this || !plant.IsAlive || plant.SharesTile || plant is Iris || plant.occupiedTile == null) return false;
+        if (plant.occupiedTile.sharer != null) return false;
+        return Vector2.Distance(occupiedTile.transform.position, plant.occupiedTile.transform.position) <= attackRange + 0.001f
+            && LevelOf(plant.occupiedTile) == LevelOf(occupiedTile);
+    }
+
+    public override void TriggerTransplant(Tile destination)
+    {
+        if (!TransplantReady || !CanMoveTo(destination)) return;
+        float cooldown = IrisStats?.moveCooldown ?? 15f;
+        if (TransplantFertilizerEffect.IsActive) cooldown = Mathf.Min(cooldown, TransplantFertilizerEffect.CooldownSeconds);
+        _after = null;
+        if (destination == occupiedTile)
+        {
+            LetGo();
+            SetOut();
+        }
+        else if (destination.isOccupied) GoTo(Plant.GetPlantOnTile(destination));
+        else
+        {
+            base.TriggerTransplant(destination);
+            // on her new tile at once, as every plant the fertilizer moves
+            _place = Place.Home;
+            if (_ownCollider != null) _ownCollider.enabled = true;
+            if (MainRenderer != null) MainRenderer.sortingOrder = _restOrder;
+            SetCarryHover(false);
+            SortUnderTrees();
+            SetGroundShadow();
+        }
+        transplantCooldownTimer = cooldown;
+    }
+
+    private void GoTo(Plant plant)
+    {
+        LetGo();
+        _ward = plant;
+        _wardTile = plant.occupiedTile;
+        _wardTile.sharer = this;
+        SetOut();
+    }
+
+    // ---------- the way ----------
+    // tile by tile, straight or slanting, over ground of her own level: around obstacles, water, fires, pots and other plants
+    private readonly List<Tile> _route = new List<Tile>();
+    private int _step;
+
+    private static readonly Dictionary<Tile, Tile> _cameFrom = new Dictionary<Tile, Tile>();
+    private static readonly Dictionary<Tile, float> _far = new Dictionary<Tile, float>();
+    private static readonly List<Tile> _edge = new List<Tile>();
+
+    private static int LevelOf(Tile tile) => LightMask.LevelOf(tile.transform.position, tile.isHighground);
+
+    // never walked on at all. a low tile that a cliff is drawn over is up on it for the eye, so she doesn't cross it
+    private static bool Closed(Tile tile, int level) => tile == null || tile.tileType == TileType.Water || tile.tileType == TileType.Obstacle
+        || tile.tileType == TileType.Heat || tile.isHeatSource || LevelOf(tile) != level || (!tile.isHighground && LightMask.HighAt(tile.transform.position));
+
+    // something stands on it: she can go up to it, but not across
+    private static bool Taken(Tile tile) => tile.isOccupied || tile.sharer != null || tile.tileType == TileType.Potted || tile.tileType == TileType.WaterPotted;
+
+    private static Tile Beside(Tile tile, int dx, int dy)
+    {
+        Vector2Int key = Tile.TileKey(tile.transform.position);
+        return Tile.allTiles.TryGetValue(new Vector2Int(key.x + 2 * dx, key.y + 2 * dy), out Tile other) ? other : null;
+    }
+
+    // every tile she can get to from this one, each with the one before it on the shortest way there. through: also across what stands
+    private static void Flood(Tile start, bool through)
+    {
+        _cameFrom.Clear();
+        _far.Clear();
+        _edge.Clear();
+        if (start == null) return;
+        int level = LevelOf(start);
+        _cameFrom[start] = null;
+        _far[start] = 0f;
+        _edge.Add(start);
+        while (_edge.Count > 0)
+        {
+            int next = 0;
+            for (int i = 1; i < _edge.Count; i++)
+                if (_far[_edge[i]] < _far[_edge[next]]) next = i;
+            Tile at = _edge[next];
+            _edge.RemoveAt(next);
+            if (at != start && !through && Taken(at)) continue;
+            for (int dx = -1; dx <= 1; dx++)
+                for (int dy = -1; dy <= 1; dy++)
+                {
+                    if (dx == 0 && dy == 0) continue;
+                    Tile to = Beside(at, dx, dy);
+                    if (Closed(to, level)) continue;
+                    if (dx != 0 && dy != 0)
+                    {
+                        // slanting only with room on both sides
+                        Tile a = Beside(at, dx, 0), b = Beside(at, 0, dy);
+                        if (Closed(a, level) || Closed(b, level) || (!through && (Taken(a) || Taken(b)))) continue;
+                    }
+                    float far = _far[at] + (dx != 0 && dy != 0 ? 1.4142f : 1f);
+                    if (_far.TryGetValue(to, out float known) && known <= far) continue;
+                    if (!_far.ContainsKey(to)) _edge.Add(to);
+                    _far[to] = far;
+                    _cameFrom[to] = at;
+                }
+        }
+    }
+
+    private Tile Goal => _wardTile != null ? _wardTile : occupiedTile;
+
+    private bool FindWay(bool through)
+    {
+        Tile start = Tile.At(transform.position) ?? Goal;
+        Tile goal = Goal;
+        Flood(start, through);
+        if (!_cameFrom.ContainsKey(goal)) return false;
+        _route.Clear();
+        for (Tile at = goal; at != start && at != null; at = _cameFrom[at]) _route.Add(at);
+        _route.Reverse();
+        if (_route.Count == 0) _route.Add(goal);
+        _step = 0;
+        return true;
+    }
+
+    // to the plant, or home. a plant she can no longer reach she gives up. home she always gets: with no way left she passes what
+    // stands in it, and at worst goes straight (Claude's pick)
+    private void SetOut()
+    {
+        if (_wardTile != null && !FindWay(false)) LetGo();
+        if (_wardTile == null && !FindWay(false) && !FindWay(true))
+        {
+            _route.Clear();
+            _route.Add(occupiedTile);
+            _step = 0;
+        }
+        _ground = Tile.At(transform.position);
+        SetPlace(Place.Walking);
+    }
+
+    private void Walk(float dt)
+    {
+        // something was put down in her way since
+        if (_step < _route.Count - 1 && Taken(_route[_step]) && Tile.At(transform.position) != _route[_step]) SetOut();
+        Vector2 at = transform.position;
+        float left = MovementSpeed * dt;
+        while (left > 0f && _step < _route.Count)
+        {
+            Vector2 to = PointOn(_step);
+            float far = Vector2.Distance(at, to);
+            if (far > 0.0001f) _heading = (to - at) / far;
+            if (far > left) { at += _heading * left; break; }
+            at = to;
+            left -= far;
+            _step++;
+        }
+        PutAt(at);
+        if (_step >= _route.Count) Arrive();
+    }
+
+    // the middle of each tile, and on the plant's tile her place on the side she comes from
+    private Vector2 PointOn(int step)
+    {
+        Vector2 middle = _route[step].transform.position;
+        if (_wardTile == null || step < _route.Count - 1) return middle;
+        Vector2 before = step > 0 ? (Vector2)_route[step - 1].transform.position : (Vector2)transform.position;
+        Vector2 side = before - middle;
+        // already on it, as when she is sent out from beside it
+        return side.sqrMagnitude < 0.0001f ? middle : middle + side.normalized * StandOut;
+    }
+
+    private void PutAt(Vector2 at)
+    {
+        transform.position = new Vector3(at.x, at.y, transform.position.z);
+        if (_place != Place.Walking) return;
+        Tile under = Tile.At(at);
+        if (under == _ground) return;
+        _ground = under;
+        SortUnderTrees();
+        SetGroundShadow();
+    }
+
+    private void Arrive()
+    {
+        if (_wardTile == null)
+        {
+            transform.position = occupiedTile.transform.position;
+            SetPlace(Place.Home);
+            return;
+        }
+        Vector2 side = (Vector2)transform.position - (Vector2)_wardTile.transform.position;
+        _angle = _side = side.sqrMagnitude > 0.0001f ? Mathf.Atan2(side.y, side.x) * Mathf.Rad2Deg : 180f;
+        _angleSpeed = _turnedFor = 0f;
+        _arrived = true;
+        SetPlace(Place.Guarding);
+    }
+
+    // ---------- in between ----------
+    // where she stands round the plant, in degrees, where she is going to stand, and how long the enemy has been elsewhere
+    private float _angle, _side, _angleSpeed, _turnedFor;
+    private bool _arrived;
+
+    private float SlideSeconds => IrisStats?.guardSlideSeconds ?? 0.2f;
+    private float PushedAside => IrisStats?.guardPushAside ?? 0.12f;
+    // a plant that can't be pushed (the Waterlily, drawn on her own place) leaves her to step out as much further (Claude's pick)
+    private float StandOut => (IrisStats?.guardStepIn ?? 0.25f) + (_ward != null && !_ward.CanBePushed ? PushedAside : 0f);
+
+    private void StandBetween(float dt)
+    {
+        Vector2 middle = _wardTile.transform.position;
+        if (_enemy != null)
+        {
+            Vector2 to = (Vector2)_enemy.GetAimPoint() - middle;
+            if (to.sqrMagnitude > 0.01f)
+            {
+                float there = Mathf.Atan2(to.y, to.x) * Mathf.Rad2Deg;
+                if (Mathf.Abs(Mathf.DeltaAngle(_side, there)) <= (IrisStats?.guardTurnDegrees ?? 45f)) _turnedFor = 0f;
+                else _turnedFor += dt;
+                // at once as she gets there, later only when the enemy has really gone round (a proposal of the prompt)
+                if (_arrived || _turnedFor >= (IrisStats?.guardTurnSeconds ?? 0.5f)) { _side = there; _turnedFor = 0f; }
+            }
+        }
+        _arrived = false;
+        // SmoothDamp is nearly there after about three times the time it is given
+        _angle = Mathf.SmoothDampAngle(_angle, _side, ref _angleSpeed, SlideSeconds / 3f, Mathf.Infinity, dt);
+        Vector2 way = new Vector2(Mathf.Cos(_angle * Mathf.Deg2Rad), Mathf.Sin(_angle * Mathf.Deg2Rad));
+        PutAt(middle + way * StandOut);
+        _ward.PushAside(-way * PushedAside, SlideSeconds);
+        SortBesideWard();
+    }
+
+    // behind the plant with the enemy above them, in front of it with the enemy below. what is lower is drawn in front anyway, so
+    // she only leaves her usual order where that would go wrong
+    private void SortBesideWard()
+    {
+        SpriteRenderer mine = MainRenderer, its = _ward.MainRenderer;
+        if (mine == null || its == null) return;
+        bool behind = Mathf.Sin(_side * Mathf.Deg2Rad) > 0.05f;
+        bool already = its.sortingOrder == _restOrder && (behind ? mine.bounds.center.y > its.bounds.center.y : mine.bounds.center.y < its.bounds.center.y);
+        int order = already ? _restOrder : its.sortingOrder + (behind ? -1 : 1);
+        if (mine.sortingOrder != order) mine.sortingOrder = order;
+    }
+
+    // ---------- whom she faces ----------
+    private const float LookEvery = 0.15f;
+    // an insect nearly right above or below her doesn't turn her
+    private const float TurnBeyond = 0.15f;
+    private Insect _enemy;
+    private float _nextLook;
+    private Vector2 _heading;
+
+    // beside a plant the nearest one that attacks it, else, as at home and on her way, the nearest within 4 tiles
+    private void LookForEnemy(float dt)
+    {
+        _nextLook -= dt;
+        if (_nextLook > 0f && _enemy != null && _enemy.IsAlive) return;
+        if (_nextLook > 0f && _enemy == null) return;
+        _nextLook = LookEvery;
+        Vector2 from = Ward != null ? _wardTile.transform.position : transform.position;
+        float near = IrisStats?.guardWatchRange ?? 4f;
+        Insect attacker = null, any = null;
+        float attackerFar = float.MaxValue, anyFar = near;
+        foreach (Insect insect in Insect.allInsects)
+        {
+            if (insect == null || !insect.IsAlive || insect.isBurrowed) continue;
+            float far = Vector2.Distance(from, insect.GetAimPoint());
+            if (far <= anyFar) { any = insect; anyFar = far; }
+            if (Ward != null && far < attackerFar && Attacks(insect, _ward)) { attacker = insect; attackerFar = far; }
+        }
+        _enemy = attacker != null ? attacker : any;
+    }
+
+    private static bool Attacks(Insect insect, Plant plant) =>
+        insect is IShooterInsect shooter ? shooter.ShotTarget == plant : insect.target == (IAttackable)plant;
+
+    // her idle turns come back at home with nothing near
+    protected override bool BodyBusy => _place != Place.Home || _enemy != null;
+
+    private void Face()
+    {
+        SpriteRenderer body = MainRenderer;
+        if (body == null) return;
+        float dx = _enemy != null ? _enemy.GetAimPoint().x - transform.position.x : _place == Place.Walking ? _heading.x : 0f;
+        // drawn looking left
+        if (Mathf.Abs(dx) >= TurnBeyond) body.flipX = dx > 0f;
+    }
+
+    // ---------- how she moves ----------
+    private static readonly int IdleState = Animator.StringToHash("Idle");
+    private static readonly int ForwardState = Animator.StringToHash("WalkForward");
+    private static readonly int BackState = Animator.StringToHash("WalkBack");
+    private int _shownState;
+
+    // the way her shield faces she walks forward, the other way back (a proposal of the prompt). straight up or down it is the insect
+    // that says which
+    private void Animate(bool walks)
+    {
+        if (bodyAnimator == null || bodyAnimator.runtimeAnimatorController == null) return;
+        int state = IdleState;
+        if (walks)
+        {
+            float shield = MainRenderer != null && MainRenderer.flipX ? 1f : -1f;
+            float along = Mathf.Abs(_heading.x) > 0.3f ? _heading.x * shield
+                : _enemy != null ? _heading.y * (_enemy.GetAimPoint().y - transform.position.y) : 1f;
+            state = along >= 0f ? ForwardState : BackState;
+        }
+        if (state == _shownState) return;
+        _shownState = state;
+        bodyAnimator.Play(state, 0, 0f);
+    }
+
+    // ---------- resting ----------
+    // under 25% Health she goes back to her own tile and regenerates twice as fast there (Tommy). the moment she drops under it, and
+    // until 75%, when she goes back to the plant she left if it still stands (a proposal of the prompt). neither walk needs her Move
+    private bool RestsAtHome => _resting && _place == Place.Home;
+
+    private void LookAfterHerself()
+    {
+        if (!_resting)
+        {
+            if (health >= maxHealth * (IrisStats?.restBelowHealth ?? 0.25f)) return;
+            _resting = true;
+            if (Picking) PlantSelector.instance.CancelTransplantMode();
+            _after = WardGone ? null : _ward;
+            _afterTile = _wardTile;
+            LetGo();
+            if (_place != Place.Home) SetOut();
+            return;
+        }
+        if (health < maxHealth * (IrisStats?.restUntilHealth ?? 0.75f)) return;
+        _resting = false;
+        Plant back = _after;
+        _after = null;
+        // not asked: her Attack Range, which may have shrunk since (she stays with a plant that left it, too)
+        if (back != null && back.IsAlive && back.occupiedTile == _afterTile && _afterTile.sharer == null) GoTo(back);
+    }
+
+    private void UpdateGuard()
+    {
+        if (occupiedTile == null || !IsAlive) return;
+        // the plant died, was uprooted or moved: home
+        if (_wardTile != null && WardGone)
+        {
+            LetGo();
+            SetOut();
+        }
+        LookAfterHerself();
+        float dt = Time.deltaTime;
+        bool walks = false;
+        // held where she is by a stun or the ice
+        if (IsStunned || IsFrozenSolid) Animate(false);
+        else if (dt > 0f)
+        {
+            LookForEnemy(dt);
+            if (_place == Place.Walking) { Walk(dt); walks = _place == Place.Walking; }
+            else if (_place == Place.Guarding) StandBetween(dt);
+            Face();
+            Animate(walks);
+        }
+        UpdatePicking();
+    }
+
+    private void LateUpdate()
+    {
+        if (occupiedTile == null) return;
+        // her range is measured from her own tile, so its circle stays there
+        if (RangeCircle != null)
+        {
+            Vector3 at = occupiedTile.transform.position;
+            at.z = RangeCircle.position.z;
+            if (RangeCircle.position != at) RangeCircle.position = at;
+        }
+        KeepBarsApart();
+    }
+
+    // her bars go over those of the plant where the two would cover each other
+    private void KeepBarsApart()
+    {
+        PlantWidget mine = Widget, its = Ward != null ? _ward.Widget : null;
+        if (mine == null) return;
+        float lift = 0f;
+        if (its != null && its.Shown && mine.Shown)
+        {
+            Rect here = mine.Box, there = its.Box;
+            here.y -= mine.shift.y;
+            if (here.Overlaps(there)) lift = there.yMax - here.yMin;
+        }
+        mine.shift = new Vector2(0f, Mathf.MoveTowards(mine.shift.y, lift, Time.unscaledDeltaTime * 3f));
+    }
+
+    // ---------- picking a plant ----------
+    // the plants she can go to are lit, the rest dimmed (a proposal of the prompt), and where she is away a faint copy of her stands
+    // on her own tile, to call her back (Claude's pick, as is the light blue of her name)
+    private static readonly Color PickColor = new Color(0.31f, 0.765f, 0.969f);
+    private const float DimTo = 0.45f, CallBackAlpha = 0.5f;
+    private bool _picking;
+    private float _nextPickLook;
+    private readonly List<Plant> _open = new List<Plant>();
+    private readonly Dictionary<SpriteRenderer, Color> _dimmed = new Dictionary<SpriteRenderer, Color>();
+    private SpriteRenderer _callBack;
+
+    private bool Picking => PlantSelector.instance != null && PlantSelector.instance.transplantMode && PlantSelector.instance.transplantingPlant == this;
+
+    private void UpdatePicking()
+    {
+        if (!Picking)
+        {
+            if (_picking) StopPicking();
+            return;
+        }
+        if (!_picking)
+        {
+            _picking = true;
+            _nextPickLook = 0f;
+        }
+        ShowExternalRangeCircle(true);
+        if (Time.unscaledTime >= _nextPickLook)
+        {
+            _nextPickLook = Time.unscaledTime + 0.2f;
+            FindOpen();
+        }
+        foreach (Plant plant in _open)
+            if (plant != null) plant.SetHighlight(PickColor);
+        ShowCallBack(_wardTile != null);
+    }
+
+    private void FindOpen()
+    {
+        Undim();
+        foreach (Plant plant in _open)
+            if (plant != null) plant.ClearHighlight();
+        _open.Clear();
+        Flood(Tile.At(transform.position) ?? occupiedTile, false);
+        foreach (Plant plant in allPlants)
+        {
+            if (plant == null || plant == this || !plant.IsAlive || plant.occupiedTile == null) continue;
+            if (CanGuard(plant) && _cameFrom.ContainsKey(plant.occupiedTile)) { _open.Add(plant); continue; }
+            SpriteRenderer body = plant.MainRenderer;
+            // the Leaf Assassin's own script says how much of him is seen
+            if (body == null || plant.SharesTile || _dimmed.ContainsKey(body)) continue;
+            Color usual = body.color;
+            _dimmed[body] = usual;
+            body.color = new Color(usual.r * DimTo, usual.g * DimTo, usual.b * DimTo, usual.a);
+        }
+    }
+
+    private void Undim()
+    {
+        foreach (KeyValuePair<SpriteRenderer, Color> one in _dimmed)
+            if (one.Key != null) one.Key.color = one.Value;
+        _dimmed.Clear();
+    }
+
+    private void ShowCallBack(bool show)
+    {
+        SpriteRenderer body = MainRenderer;
+        if (_callBack == null)
+        {
+            if (!show || body == null) return;
+            _callBack = new GameObject("IrisCallBack").AddComponent<SpriteRenderer>();
+            _callBack.sortingLayerID = body.sortingLayerID;
+            _callBack.sortingOrder = _restOrder;
+            _callBack.color = new Color(PickColor.r, PickColor.g, PickColor.b, CallBackAlpha);
+        }
+        if (_callBack.gameObject.activeSelf != show) _callBack.gameObject.SetActive(show);
+        if (!show || body == null) return;
+        _callBack.sprite = body.sprite;
+        _callBack.flipX = body.flipX;
+        _callBack.transform.position = occupiedTile.transform.position + (body.transform.position - transform.position);
+        _callBack.transform.localScale = body.transform.lossyScale;
+    }
+
+    private void StopPicking()
+    {
+        _picking = false;
+        Undim();
+        foreach (Plant plant in _open)
+            if (plant != null) plant.ClearHighlight();
+        _open.Clear();
+        if (_callBack != null) Destroy(_callBack.gameObject);
+        if (!IsSelected && !IsHovered) ShowExternalRangeCircle(false);
+    }
+
+    private void EndGuard()
+    {
+        if (_picking) StopPicking();
+        LetGo();
+    }
+}

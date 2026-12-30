@@ -100,7 +100,7 @@ public class Zinnia : Aura
         base.Attack();
         if (fireBurstPrefab != null)
         {
-            GameObject burst = Instantiate(fireBurstPrefab, transform.position, Quaternion.identity);
+            GameObject burst = Instantiate(fireBurstPrefab, BodySpot, Quaternion.identity);
             ParticleSystem ps = burst.GetComponent<ParticleSystem>();
             if (ps != null)
             {

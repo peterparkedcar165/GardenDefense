@@ -434,7 +434,7 @@ public class Snowdrop : Shooter
     private void ThrowSnowball(Vector3 target, GameObject targetObj)
     {
         if (projectilePrefab == null) return;
-        GameObject obj = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
+        GameObject obj = Instantiate(projectilePrefab, BodySpot, Quaternion.identity);
         Projectile proj = obj.GetComponent<Projectile>();
         if (proj == null) return;
 

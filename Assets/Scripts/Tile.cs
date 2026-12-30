@@ -108,6 +108,10 @@ public class Tile : MonoBehaviour
     // with him alone here the tile still reads as free and another plant can be placed with him. his ghost has its own place too
     [System.NonSerialized] public Plant sharer;
     [System.NonSerialized] public DeadPlantRecord deadSharer;
+    // the Iris has the same place on the tile of the plant she guards, from the moment she sets out (Tommy, 2026-12-30, GD - Iris Paladin
+    // Prompt), so never two of them there. her own tile stays hers meanwhile: isOccupied stays true, so nothing is planted there, and
+    // it keeps her here, with its collider back on so the pointer over it is over her
+    [System.NonSerialized] public Plant keptFor;
     public bool HasDeadSharer => deadSharer != null && deadSharer.prefab != null;
     // the fallen plant a revive brings back from here, null for none: the other plant first, then him (Claude's pick)
     public DeadPlantRecord NextDead => HasDeadPlant ? deadPlant : HasDeadSharer ? deadSharer : null;
@@ -231,11 +235,13 @@ public class Tile : MonoBehaviour
     private void OnMouseEnter()
     {
         if (sharer != null) sharer.SetCarryHover(true);
+        else if (keptFor != null) keptFor.SetCarryHover(true);
     }
 
     private void OnMouseExit()
     {
         if (sharer != null) sharer.SetCarryHover(false);
+        if (keptFor != null) keptFor.SetCarryHover(false);
     }
 
     // with him alone here a click is his, unless the player is placing something, moving a plant or choosing a fallen one
@@ -244,20 +250,24 @@ public class Tile : MonoBehaviour
         && !selector.waterPotMode && !selector.pickaxeMode
         && !(SkillTargetingManager.instance != null && SkillTargetingManager.instance.IsDeadTileTargeting);
 
-    // a click on the plant standing here while the Leaf Assassin is being placed or moved: he goes on its tile. false for any
-    // other click, which is the plant's own
+    // a click on the plant standing here while the Leaf Assassin is being placed or moved: he goes on its tile. while the Iris picks a
+    // plant, she goes up to it. false for any other click, which is the plant's own
     public bool TakesSharerClick()
     {
         PlantSelector selector = PlantSelector.instance;
         if (selector == null) return false;
         if (selector.transplantMode)
         {
-            if (selector.transplantingPlant == null || !selector.transplantingPlant.SharesTile) return false;
+            Plant moving = selector.transplantingPlant;
+            if (moving == null || (!moving.SharesTile && !moving.MovesToPlants)) return false;
+            // the second place here is taken already (the Iris beside this plant)
+            if (moving.SharesTile && sharer != null && sharer != moving) return true;
             MoveHere(selector);
             return true;
         }
         Plant placing = selector.SelectedPlant != null ? selector.SelectedPlant.GetComponent<Plant>() : null;
         if (placing == null || !placing.SharesTile) return false;
+        if (sharer != null) return true;
         PlaceHere(selector);
         return true;
     }
@@ -272,6 +282,12 @@ public class Tile : MonoBehaviour
 
         Debug.Log("Tile clicked");
         if (isOccupied){
+            // a click on the tile the Iris keeps while she is away is a click on her
+            if (keptFor != null)
+            {
+                if (!TakesSharerClick()) keptFor.ClickedOnTile(this);
+                return;
+            }
             Debug.Log("Tile is occupied, cannot place");
             return;
         }
@@ -355,12 +371,12 @@ public class Tile : MonoBehaviour
         PlaceHere(selector);
     }
 
-    // the plant being moved (Transplant, or the Leaf Assassin's own Move) comes here
+    // the plant being moved (Transplant, or the Leaf Assassin's or the Iris's own Move) comes here
     private void MoveHere(PlantSelector selector)
     {
         Plant transplanting = selector.transplantingPlant;
         if (transplanting == null) { selector.CancelTransplantMode(); return; }
-        if (System.Array.IndexOf(transplanting.allowedTiles, tileType) == -1)
+        if (!transplanting.CanMoveTo(this))
         {
             Debug.Log("Cannot transplant here!");
             return;

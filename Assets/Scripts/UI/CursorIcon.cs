@@ -121,7 +121,7 @@ public class CursorIcon : MonoBehaviour
 
             Tile tile = TileFor(transplanting, worldPosition);
 
-            if (tile != null && transplanting != null && transplantRenderer != null && System.Array.IndexOf(transplanting.allowedTiles, tile.tileType) != -1)
+            if (tile != null && transplanting != null && transplantRenderer != null && transplanting.CanMoveTo(tile))
             {
                 Vector2 visualOffset = transplantRenderer.bounds.center - transplanting.transform.position;
                 Vector2 tileScreenPos = cam.WorldToScreenPoint((Vector2)tile.transform.position + visualOffset);
@@ -143,6 +143,7 @@ public class CursorIcon : MonoBehaviour
 
             Collider2D hit = Physics2D.OverlapPoint(worldPosition);
             Tile tile = hit != null ? hit.GetComponent<Tile>() : null;
+            if (tile != null && tile.isOccupied) tile = null;
 
             if (tile != null && tile.tileType != TileType.Water && tile.tileType != TileType.Path && tile.tileType != TileType.Potted && tile.tileType != TileType.Obstacle && tile.tileType != TileType.Heat && cachedPotRenderer != null)
             {
@@ -163,6 +164,7 @@ public class CursorIcon : MonoBehaviour
 
             Collider2D hit = Physics2D.OverlapPoint(worldPosition);
             Tile tile = hit != null ? hit.GetComponent<Tile>() : null;
+            if (tile != null && tile.isOccupied) tile = null;
 
             if (tile != null && tile.tileType != TileType.Water && tile.tileType != TileType.Path && tile.tileType != TileType.Potted && tile.tileType != TileType.WaterPotted && tile.tileType != TileType.Obstacle && tile.tileType != TileType.Heat && cachedWaterPotRenderer != null)
             {
@@ -196,7 +198,7 @@ public class CursorIcon : MonoBehaviour
                     tile = hit.GetComponent<Tile>();
                     if (tile == null) tile = hit.GetComponentInParent<Tile>();
                 }
-                if (tile != null && (tile.sharer != null || tile.flowerPot != null || tile.waterPot != null))
+                if (tile != null && (tile.sharer != null || tile.keptFor != null || tile.flowerPot != null || tile.waterPot != null))
                 {
                     Vector2 tileScreenPos = cam.WorldToScreenPoint(tile.transform.position);
                     Show(shovelSprite, tileScreenPos);
@@ -243,7 +245,9 @@ public class CursorIcon : MonoBehaviour
             return shared != null && shared.HasRoomFor(plant) ? shared : null;
         }
         Collider2D hit = Physics2D.OverlapPoint(worldPosition);
-        return hit != null ? hit.GetComponent<Tile>() : null;
+        Tile tile = hit != null ? hit.GetComponent<Tile>() : null;
+        // the Iris's own tile while she is away can be pointed at, but is still hers
+        return tile != null && !tile.isOccupied ? tile : null;
     }
 
     private void ShowRangePreview(Tile tile)

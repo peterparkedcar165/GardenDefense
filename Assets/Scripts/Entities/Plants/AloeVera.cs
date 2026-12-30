@@ -192,7 +192,7 @@ public class AloeVera : Lobber
     {
         if (projectilePrefab == null || target == null) return;
         Entity aimed = target.GetComponent<Entity>();
-        Vector3 start = transform.position;
+        Vector3 start = BodySpot;
         Vector3 landing = target.transform.position;
         float flight = FlightTime(start, landing);
         if (aimed is Insect insect)

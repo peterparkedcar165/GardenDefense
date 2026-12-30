@@ -749,7 +749,7 @@ public class AcornKnight : Aura
         // his skill sound as the buckler leaves his hand (Tommy, 2026-12-24: a shield thrown like a frisbee, cut to start at
         // once), not when the skill is pressed and the aim begins, nor at the start of the throw's wind up
         if (data != null) SfxPlayer.Play(data.skillSound, transform.position);
-        GameObject obj = Instantiate(shieldProjectilePrefab, transform.position, Quaternion.identity);
+        GameObject obj = Instantiate(shieldProjectilePrefab, BodySpot, Quaternion.identity);
         ShieldThrowProjectile proj = obj.GetComponent<ShieldThrowProjectile>();
         // Ricochet Buckler (skill tree 10b): it bounces on to more insects before it comes down
         int bounces = SkillTreeManager.HasUnlock(this, RicochetBucklerUnlock) ? BucklerBounces : 0;

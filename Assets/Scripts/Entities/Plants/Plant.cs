@@ -97,8 +97,16 @@ public abstract class Plant : Entity, IAttackable
     // Assassin has a use for it. not Visibility, which is how far off an insect sees a plant
     [System.NonSerialized] public float baseStealth, stealthAdder, stealth;
 
-    // the ground it stands on: its tile, or for the Leaf Assassin the ground under him while he is away from it, null in the air
+    // the ground it stands on: its tile, or for the Leaf Assassin and the Iris the ground under them while they are away from it, null
+    // in the air
     public virtual Tile StandsOn => occupiedTile;
+
+    // whether it is the second one on a tile (Tile.sharer) as a click sees it: the Leaf Assassin always, the Iris only while she
+    // stands beside the plant she guards, not on her way there
+    public virtual bool BesidePlant => SharesTile;
+
+    // the tile a click on it is a click on too, null for none: the Iris on her way stands on nobody's
+    protected virtual Tile ClickTile => occupiedTile;
 
     public virtual void TakeTile(Tile tile)
     {
@@ -108,6 +116,62 @@ public abstract class Plant : Entity, IAttackable
         Collider2D tileCol = tile.GetComponent<Collider2D>();
         if (tileCol != null) tileCol.enabled = false;
     }
+
+    // ---------- pushed a little aside ----------
+    // the Iris steps in between the plant she guards and the enemy and pushes the plant slightly aside (Tommy, 2026-12-30). only what
+    // is drawn of it moves: its body and shadow, what it holds, its bars (PlantWidget.shift), what follows its body (BodyLift) and
+    // where its shots leave from (BodySpot). its own place never moves, so its tile, its range and the point insects walk to stay on
+    // the middle of its tile
+    public Vector2 Aside { get; private set; }
+    private Vector2 _asideGoal, _asideSpeed;
+    // about how long it slides (IrisData.guardSlideSeconds)
+    private float _asideSeconds = 0.2f;
+    private readonly List<Transform> _asideParts = new List<Transform>();
+
+    // where its body stands, for what starts at it
+    public Vector3 BodySpot => transform.position + (Vector3)Aside;
+    // the same shift as its parts have it in their own numbers
+    protected Vector3 AsideInside => transform.InverseTransformVector(Aside);
+    // a plant drawn on its own place, with nothing in between (the Waterlily), can't be pushed without moving it
+    public bool CanBePushed => MainRenderer != null && MainRenderer.transform != transform;
+
+    public void PushAside(Vector2 to, float seconds)
+    {
+        if (!CanBePushed) return;
+        _asideGoal = to;
+        _asideSeconds = seconds;
+        if (_asideParts.Count == 0 && to != Vector2.zero) FindAsideParts();
+    }
+
+    // every part of it that is drawn, but not its range circles and what else lies round it on its own (SortOnItsOwn)
+    private void FindAsideParts()
+    {
+        foreach (Transform part in transform)
+        {
+            if (part == circleRadius || part == darkCircleRadius || part.GetComponentInChildren<SpriteRenderer>(true) == null) continue;
+            if (part.TryGetComponent(out UnityEngine.Rendering.SortingGroup own) && own.sortAtRoot) continue;
+            _asideParts.Add(part);
+        }
+    }
+
+    private void TickAside()
+    {
+        float dt = Time.deltaTime;
+        if (Aside == _asideGoal || dt <= 0f) return;
+        // SmoothDamp is nearly there after about three times the time it is given
+        Vector2 next = Vector2.SmoothDamp(Aside, _asideGoal, ref _asideSpeed, _asideSeconds / 3f, Mathf.Infinity, dt);
+        if ((next - _asideGoal).sqrMagnitude < 0.000004f) { next = _asideGoal; _asideSpeed = Vector2.zero; }
+        // moved by the difference, so what else moves a part (a float, a pot, a hit's shake) goes on
+        Vector3 by = next - Aside;
+        foreach (Transform part in _asideParts)
+            if (part != null) part.position += by;
+        Aside = next;
+        if (_widget != null) _widget.shift = next;
+        if (Aside == Vector2.zero && _asideGoal == Vector2.zero) _asideParts.Clear();
+    }
+
+    // what follows its body follows it aside too
+    public override Vector3 BodyLift => Aside;
 
     // gives its place back, leaving whoever else stands on the tile alone
     protected virtual void LeaveTile()
@@ -445,7 +509,7 @@ public abstract class Plant : Entity, IAttackable
             // null for a placed (unparented) plant, making it equal the plant's full world
             // position instead of a small offset. ShowDeadPlantGhosts adds this straight onto
             // the tile's position, so that bug alone used to roughly double the ghost's position
-            spriteLocalPosition = sr != null ? sr.transform.position - transform.position : Vector3.zero,
+            spriteLocalPosition = sr != null ? sr.transform.position - BodySpot : Vector3.zero,
             sortingLayerID      = sr != null ? sr.sortingLayerID          : 0,
             sortingOrder        = sr != null ? sr.sortingOrder            : 0,
             path1Level   = path1Level,
@@ -878,9 +942,16 @@ public abstract class Plant : Entity, IAttackable
     // isn't active, since the button itself is hidden in that case anyway
     [Header("Transplant")]
     public float transplantCooldownTimer;
-    public bool TransplantReady => transplantCooldownTimer <= 0f;
-    // a plant with a Move button of its own, the fertilizer or not (the Leaf Assassin's Relocate, Tommy, 2026-12-29)
+    public virtual bool TransplantReady => transplantCooldownTimer <= 0f;
+    // a plant with a Move button of its own, the fertilizer or not (the Leaf Assassin's Relocate, Tommy, 2026-12-29; the Iris's)
     public virtual bool MovesItself => false;
+    // its Move takes it to another plant, not to a free tile (the Iris, Tommy, 2026-12-30), and which tiles it may go to. a click on
+    // any other does nothing, and the player goes on picking
+    public virtual bool MovesToPlants => false;
+    public virtual bool CanMoveTo(Tile tile) => tile != null && System.Array.IndexOf(allowedTiles, tile.tileType) != -1;
+    // what its Move button says while the player picks, and while it can't be moved whatever its cooldown (null: it can)
+    public virtual string MovePrompt => "Pick a tile";
+    public virtual string MoveHeld => null;
 
     [Header("Paths")]
     public int path1Level, path2Level, path3Level, path1LevelAdder, path2LevelAdder, path3LevelAdder, effectivePath1Level, effectivePath2Level, effectivePath3Level;
@@ -1042,6 +1113,9 @@ public abstract class Plant : Entity, IAttackable
         ReleaseHitFlashMaterial();
         OnPlantRemoved?.Invoke(this);
     }
+
+    // its bars over it, for the Iris to keep hers clear of
+    public PlantWidget Widget => _widget;
 
     // true while a plant has no use for its bars, whatever else would show them (the Leaf Assassin)
     protected virtual bool WidgetHidden => false;
@@ -1549,6 +1623,7 @@ public abstract class Plant : Entity, IAttackable
         if (transplantCooldownTimer > 0)
             transplantCooldownTimer -= Time.deltaTime;
 
+        TickAside();
         UpdateWidget();
 
         if (_hoverHighlighted)
@@ -2072,18 +2147,25 @@ public abstract class Plant : Entity, IAttackable
     private void OnMouseDown()
     {
         if (UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject()) return;
-        // the Leaf Assassin being placed or moved goes on this plant's tile too
-        if (!SharesTile && occupiedTile != null && occupiedTile.TakesSharerClick()) return;
-        ClickedOf(occupiedTile).ClickedOnField();
+        // the Leaf Assassin being placed or moved goes on this plant's tile too, and the Iris goes up to this plant
+        Tile on = ClickTile;
+        if (!SharesTile && on != null && on.TakesSharerClick()) return;
+        // while she picks one, a click on any other plant does nothing (Tommy)
+        PlantSelector selector = PlantSelector.instance;
+        if (selector != null && selector.transplantMode && selector.transplantingPlant != null && selector.transplantingPlant.MovesToPlants) return;
+        ClickedOnTile(on);
     }
 
-    // which of the two on a shared tile a click on this plant means: this one, and the Leaf Assassin when this one is already
-    // selected, so each click on the tile switches between them (a proposal of GD - Leaf Assassin Prompt). the shovel takes the
+    // a click on it, or on the tile it keeps while it is away (Tile.keptFor)
+    public void ClickedOnTile(Tile tile) => ClickedOf(tile).ClickedOnField();
+
+    // which of the two on a shared tile a click on this plant means: this one, and the Leaf Assassin, or the Iris who guards it, when
+    // this one is already selected, so each click on the tile switches between them (a proposal of GD - Leaf Assassin Prompt). the shovel takes the
     // one that is selected, and a skill that picks a plant takes this one (Claude's picks)
     private Plant ClickedOf(Tile tile)
     {
         Plant sharer = !SharesTile && tile != null ? tile.sharer : null;
-        if (sharer == null) return this;
+        if (sharer == null || !sharer.BesidePlant) return this;
         if (SkillTargetingManager.instance != null && SkillTargetingManager.instance.IsPlantTargeting) return this;
         Plant selected = PlantUpgradeUI.instance != null ? PlantUpgradeUI.instance.GetSelectedPlant() : null;
         bool shovel = PlantSelector.instance != null && PlantSelector.instance.uprootMode;

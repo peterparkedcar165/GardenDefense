@@ -109,6 +109,16 @@ MonoBehaviour:
     clips: []
   baseMovementSpeed: 1.5
   baseRegenPercent: 0.01
+  moveCooldown: 15
+  guardStepIn: 0.25
+  guardPushAside: 0.12
+  guardSlideSeconds: 0.2
+  guardWatchRange: 4
+  guardTurnDegrees: 45
+  guardTurnSeconds: 0.5
+  restBelowHealth: 0.25
+  restUntilHealth: 0.75
+  restRegenFactor: 2
   baseKnockUpHeight: 3.5
   baseGeyserDamage: 85
   waterweightDuration: 8

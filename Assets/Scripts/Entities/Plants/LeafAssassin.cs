@@ -1237,7 +1237,7 @@ public class LeafAssassin : Aura
         _shownHop = hop;
     }
 
-    public override Vector3 BodyLift => Vector3.up * _shownHop;
+    public override Vector3 BodyLift => base.BodyLift + Vector3.up * _shownHop;
     public override Transform BodyTransform => _body != null ? _body.transform : transform;
     // in the water he turns over at his shadow while he leaps
     public override float? GroundLine => _shownHop > 0.01f && _shadow != null ? _shadow.transform.localPosition.y : (float?)null;

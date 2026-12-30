@@ -8,6 +8,27 @@ public class IrisData : PlantData
     [Tooltip("of her Max Health she regenerates a second, always, e.g. 0.01 = 1%")]
     public float baseRegenPercent = 0.01f;
 
+    [Header("Guarding a plant (Tommy, 2026-12-30; the numbers are proposals of GD - Iris Paladin Prompt)")]
+    [Tooltip("seconds before the player can move her again")]
+    public float moveCooldown = 15f;
+    [Tooltip("tiles she stands from the middle of the plant's tile, towards the enemy")]
+    public float guardStepIn = 0.25f;
+    [Tooltip("tiles the plant is pushed the other way")]
+    public float guardPushAside = 0.12f;
+    [Tooltip("about how long both slide when she changes sides")]
+    public float guardSlideSeconds = 0.2f;
+    [Tooltip("tiles within which she turns to an insect that attacks nobody she guards")]
+    public float guardWatchRange = 4f;
+    [Tooltip("she changes sides once the enemy is more than this many degrees off, for guardTurnSeconds")]
+    public float guardTurnDegrees = 45f;
+    public float guardTurnSeconds = 0.5f;
+
+    [Header("Resting (Tommy: under 25% Health she goes home and regenerates twice as fast)")]
+    [Range(0f, 1f)] public float restBelowHealth = 0.25f;
+    [Tooltip("where she stops resting and goes back to the plant (a proposal)")]
+    [Range(0f, 1f)] public float restUntilHealth = 0.75f;
+    public float restRegenFactor = 2f;
+
     [Header("Geyser (her skill until Tommy decides the new one)")]
     public float baseKnockUpHeight;
     public float baseGeyserDamage;

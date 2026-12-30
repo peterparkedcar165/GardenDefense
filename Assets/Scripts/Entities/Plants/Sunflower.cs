@@ -105,9 +105,11 @@ public class Sunflower : Shooter
         float targetX = facingRight ? BookBaseXRight : BookBaseXLeft;
 
         Vector3 local = bookTransform.localPosition;
-        float newX = Mathf.Lerp(local.x, targetX, bookXLerpSpeed * Time.deltaTime);
+        // pushed aside with her (Plant.Aside)
+        Vector3 aside = AsideInside;
+        float newX = Mathf.Lerp(local.x - aside.x, targetX, bookXLerpSpeed * Time.deltaTime);
         float bobY = BookBaseHeight + Mathf.Sin(Time.time * bookBobSpeed) * bookBobAmplitude;
-        bookTransform.localPosition = new Vector3(newX, bobY, local.z);
+        bookTransform.localPosition = new Vector3(newX + aside.x, bobY + aside.y, local.z);
 
         if (bookSpriteRenderer != null) bookSpriteRenderer.flipX = newX > 0f;
     }

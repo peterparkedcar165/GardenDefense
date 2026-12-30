@@ -457,7 +457,7 @@ public class Saguaro : Aura
             SpriteRenderer sr = GetMainRenderer();
             if (sr == null) return;
             _leanVisual = sr.transform;
-            _leanRestPosition = _leanVisual.localPosition;
+            _leanRestPosition = _leanVisual.localPosition - AsideInside;
             _leanRestRotation = _leanVisual.localRotation;
         }
         _leanSide = side;
@@ -474,7 +474,7 @@ public class Saguaro : Aura
         Vector3 feet = new Vector3(0f, -0.5f * _leanVisual.localScale.y, 0f);
         Quaternion turn = Quaternion.Euler(0f, 0f, angle);
         _leanVisual.localRotation = _leanRestRotation * turn;
-        _leanVisual.localPosition = _leanRestPosition + (feet - turn * feet);
+        _leanVisual.localPosition = _leanRestPosition + AsideInside + (feet - turn * feet);
     }
 
     // stats and upgrades (his heat immunity is his data's heatImmune, Plant.LoadData)

@@ -325,6 +325,8 @@ public class WaterReflections : MonoBehaviour
         if (!Seen(drawn)) { PutAway(body); return; }
 
         float line = root.y + Foot(body, drawn);
+        // a plant the Iris pushes aside is measured where nothing moves it. one with a line of its own has it on its shadow, moved along
+        if (body.entity is Plant pushed && pushed.GroundLine == null) line += pushed.Aside.y;
         int ground = GroundAt(root);
         Bounds box = drawn.bounds;
         if (OnWater(Rect.MinMaxRect(box.min.x, 2f * line - box.max.y, box.max.x, 2f * line - box.min.y), ground)) Place(body, drawn, line, ground);

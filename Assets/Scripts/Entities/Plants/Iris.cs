@@ -35,8 +35,8 @@ public partial class Iris : Plant
     // tiles a second
     public float MovementSpeed => IrisStats?.baseMovementSpeed ?? 1.5f;
 
-    // of her Max Health a second, always
-    private float RegenPercentPerSecond => IrisStats?.baseRegenPercent ?? 0.01f;
+    // of her Max Health a second, always, and twice as much at home while she rests (Tommy)
+    private float RegenPercentPerSecond => (IrisStats?.baseRegenPercent ?? 0.01f) * (RestsAtHome ? IrisStats?.restRegenFactor ?? 2f : 1f);
     // read live every UpdateStats, like her other numbers that grow with a path
     public float PassiveMaxHealthBonus => (IrisStats?.path2MaxHealthPerLevel ?? 20f) * effectivePath2Level;
     private float GeyserRadius =>
@@ -50,6 +50,7 @@ public partial class Iris : Plant
     {
         base.Awake();
         LoadData();
+        WakeGuard();
 
         // free skill readiness on placement - deliberately bypasses UnlockPath3() (which spends
         // sun and adds to totalSunSpent) so this can't be abused for an inflated uproot refund
@@ -64,6 +65,7 @@ public partial class Iris : Plant
 
     protected override void OnDestroy()
     {
+        EndGuard();
         base.OnDestroy();
         Entity.OnEntityKilled -= OnAnyEntityKilled;
     }
@@ -81,6 +83,7 @@ public partial class Iris : Plant
     protected override void Update()
     {
         base.Update();
+        UpdateGuard();
         UpdatePassive();
     }
 

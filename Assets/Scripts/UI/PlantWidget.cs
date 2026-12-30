@@ -145,6 +145,24 @@ public class PlantWidget : MonoBehaviour
         MeasureSpriteTop();
     }
 
+    // how far off its usual place it is drawn: with a plant pushed aside (Plant.Aside), and the Iris's own over those of the plant
+    // she guards
+    [System.NonSerialized] public Vector2 shift;
+
+    public bool Shown => canvas != null && canvas.enabled;
+
+    // the room its bars, circle and mulch squares take in the world right now
+    public Rect Box
+    {
+        get
+        {
+            float unit = Mathf.Max(1, Style.pixelScale) / PixelsPerUnit;
+            int left = -(Width / 2) - (showCircle ? CircleLeftOfBar : 0);
+            Vector2 at = transform.position;
+            return Rect.MinMaxRect(at.x + left * unit, at.y - lowestBelowMiddle * unit, at.x + (Width - Width / 2) * unit, at.y + topEdge * unit);
+        }
+    }
+
     private void MeasureSpriteTop()
     {
         if (heightSource == null || owner == null || Time.time > measureUntil) return;
@@ -160,7 +178,7 @@ public class PlantWidget : MonoBehaviour
         }
         foreach (Vector2 vertex in vertices)
             top = Mathf.Max(top, source.TransformPoint(vertex).y);
-        top -= owner.position.y;
+        top -= owner.position.y + shift.y;
         if (top > measuredTop) measuredTop = top;
     }
 
@@ -583,7 +601,7 @@ public class PlantWidget : MonoBehaviour
         // 2026-12-22: the bars and the primer icon over them move along with the insect instead of a pixel at a time)
         Vector3 pos = owner.position;
         // and still while its owner shakes from a hit (HitShake)
-        Vector3 placed = new Vector3(pos.x - HitShake.ShiftOf(owner), pos.y + heightPixels / ppu, pos.z);
+        Vector3 placed = new Vector3(pos.x + shift.x - HitShake.ShiftOf(owner), pos.y + shift.y + heightPixels / ppu, pos.z);
         if (transform.position != placed) transform.position = placed;
 
         if (iconShown) PlaceTopIcon();

@@ -1093,7 +1093,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         }
     }
 
-    // the Transplant fertilizer gives every plant the Move button, and the Leaf Assassin has his own (Plant.MovesItself)
+    // the Transplant fertilizer gives every plant the Move button, and the Leaf Assassin and the Iris have their own (Plant.MovesItself)
     private static bool CanMove(Plant plant) => TransplantFertilizerEffect.IsActive || (plant != null && plant.MovesItself);
 
     private void RefreshTransplantButton()
@@ -1114,14 +1114,16 @@ public class PlantUpgradeUI : EntityInfoPanel
         bool ready = selectedPlant.TransplantReady;
         transplantButton.interactable = ready && !targeting;
         // ShownNoPrice for "Pick a tile", ShownMaxPrice for "Move", else the whole seconds left
-        int state = targeting ? ShownNoPrice : ready ? ShownMaxPrice : Mathf.CeilToInt(selectedPlant.transplantCooldownTimer);
+        // and -1 for what a plant that can't be moved right now says instead (the Iris while she rests)
+        string held = targeting || ready ? null : selectedPlant.MoveHeld;
+        int state = targeting ? ShownNoPrice : ready ? ShownMaxPrice : held != null ? -1 : Mathf.CeilToInt(selectedPlant.transplantCooldownTimer);
         if (transplantCooldownText != null && (state != shownTransplant || !transplantShown))
         {
             transplantShown = true;
             shownTransplant = state;
-            transplantCooldownText.text = targeting ? "Pick a tile"
+            transplantCooldownText.text = targeting ? selectedPlant.MovePrompt
                 : ready ? "Move"
-                : $"Move {state}s";
+                : held ?? $"Move {state}s";
         }
     }
 
