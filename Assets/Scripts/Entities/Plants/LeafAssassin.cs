@@ -615,12 +615,16 @@ public class LeafAssassin : Aura
         if (!_swung) Swing();
     }
 
-    // max level (Tommy): "killing an insect turns him Invisible for 6 seconds", any kill of his. one during it doesn't begin it again
+    // max level (Tommy): "killing an insect turns him Invisible for 6 seconds", any kill of his, and any assist since later that day
+    // ("make it kill and assists"), counted as the Stats window does (Insect.attackerSet). one during it doesn't begin it again
     private void OnAnyEntityDied(EntityEventData death)
     {
-        if (!ReferenceEquals(death.source, this) || death.target is not Insect insect) return;
+        if (death.target is not Insect insect) return;
+        bool kill = ReferenceEquals(death.source, this);
+        if (!kill && !insect.attackerSet.Contains(this)) return;
         _noticedBy.Remove(insect);
         if (IsPath1Maxed && IsAlive && !Invisible) ApplyEffect(new InvisibleEffect(this, InvisibleSeconds, 1, this));
+        if (!kill) return;
         if (IsPath3Maxed && IsAlive) LengthenCuts();
     }
 
@@ -1287,7 +1291,7 @@ public class LeafAssassin : Aura
                $"Increase {Green("Base Attack Range")} by {Green($"{range:0.##}")} per level. [{Green($"+{range * effectivePath1Level:0.##}")}]\n\n" +
                $"Increase <color=#FFD700><b>Critical Chance</b></color> by {Green($"{CritPerLevel * 100f:0.#}%")} per level, doubled while he is in darkness. [{Green($"+{CritPerLevel * effectivePath1Level * 100f:0.#}%")}]\n\n" +
                $"Increase damage from behind by {Green($"{behind * 100f:F0}%")} per level. [{Green($"+{behind * effectivePath1Level * 100f:F0}%")}]\n\n" +
-               $"{Level5Section(path1Level, $"Killing an insect turns him {Green("Invisible")} for {Green($"{InvisibleSeconds:0.#}")} seconds. No insect sees or targets him while it lasts.")}\n\n" +
+               $"{Level5Section(path1Level, $"Kills and assists turn him {Green("Invisible")} for {Green($"{InvisibleSeconds:0.#}")} seconds. No insect sees or targets him while it lasts.")}\n\n" +
                LevelLine(path1Level, effectivePath1Level) + ShiftHint(details);
     }
 

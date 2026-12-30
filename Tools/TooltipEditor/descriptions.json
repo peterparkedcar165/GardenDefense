@@ -1079,7 +1079,7 @@
       "Increase <color=#FFD700><b>Critical Chance</b></color> by <color=green><b>{CritPerLevel * 100f:0.#}%</b></color> per level, doubled while he is in darkness. [<color=green><b>+{CritPerLevel * effectivePath1Level * 100f:0.#}%</b></color>]",
       "Increase damage from behind by <color=green><b>{behind * 100f:F0}%</b></color> per level. [<color=green><b>+{behind * effectivePath1Level * 100f:F0}%</b></color>]"
      ],
-     "maxBonus": "Killing an insect turns him <color=green><b>Invisible</b></color> for <color=green><b>{InvisibleSeconds:0.#}</b></color> seconds. No insect sees or targets him while it lasts.",
+     "maxBonus": "Kills and assists turn him <color=green><b>Invisible</b></color> for <color=green><b>{InvisibleSeconds:0.#}</b></color> seconds. No insect sees or targets him while it lasts.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetAttackDescription"
