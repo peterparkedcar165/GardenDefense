@@ -337,8 +337,8 @@ public class LeafAssassin : Aura
         Vector2 ahead = Heading(_target);
         _side = (Mathf.Abs(ahead.x) >= Mathf.Abs(ahead.y) ? new Vector2(-Mathf.Sign(ahead.x), 0f) : new Vector2(0f, -Mathf.Sign(ahead.y))) * StandOff;
         // no room there: the other side, or right on it
-        if (LeapRun.Shut(Tile.At((Vector2)_target.transform.position + _side), occupiedTile)) _side = -_side;
-        if (LeapRun.Shut(Tile.At((Vector2)_target.transform.position + _side), occupiedTile)) _side = Vector2.zero;
+        if (LeapRun.Shut((Vector2)_target.transform.position + _side, occupiedTile)) _side = -_side;
+        if (LeapRun.Shut((Vector2)_target.transform.position + _side, occupiedTile)) _side = Vector2.zero;
     }
 
     // while he is Invisible he always goes behind the insect (Tommy, 2026-12-29: "while invisible, when he looks for a new target, he
@@ -348,7 +348,7 @@ public class LeafAssassin : Aura
     {
         Vector2 back = insect.FacesRight ? Vector2.left : Vector2.right;
         for (float off = StandOff; off > 0.2f; off -= 0.2f)
-            if (!LeapRun.Shut(Tile.At((Vector2)insect.transform.position + back * off), occupiedTile)) return back * off;
+            if (!LeapRun.Shut((Vector2)insect.transform.position + back * off, occupiedTile)) return back * off;
         return Vector2.zero;
     }
 

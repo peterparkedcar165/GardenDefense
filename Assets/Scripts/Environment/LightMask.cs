@@ -304,6 +304,15 @@ public static class LightMask
         return Inside(x, y) && _raised[y * _w + x];
     }
 
+    // whether an obstacle that blocks sight is drawn at a point, whatever ground it stands on (what the Leaf Assassin leaps over)
+    public static bool ObstacleAt(Vector2 world)
+    {
+        Ensure();
+        if (_owner == null) return false;
+        int x = PixelX(world.x), y = PixelY(world.y);
+        return Inside(x, y) && _owner[y * _w + x] != 0;
+    }
+
     // the ground a line from a point starts on: Low, or for something standing on high ground High, or UpperTier when
     // it stands on a decoration tier there
     public static int LevelOf(Vector2 world, bool high)

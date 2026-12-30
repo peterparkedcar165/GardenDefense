@@ -3,12 +3,13 @@ using UnityEngine;
 // a run in a straight line over open ground that leaps over whatever is in the way (Tommy, 2026-12-29, GD - Leaf Assassin Prompt:
 // "he runs to the new tile and jumps over obstacles in his way", the way Akali's second E carries her over walls). an obstacle, a
 // cliff, water, a pot or another plant ahead is crossed in one smooth arc, several close together in one long one, and it never
-// slows down for it. the Leaf Assassin runs with it, to a new tile and out on the path. plain numbers, no object in the scene: the
+// slows down for it. what is in the way goes by its real shape, not by its tile (Tommy, 2026-12-29: "make sure to use the shape of
+// the colliders, similarly to plants' attack radius indicator"): Shut and High. the Leaf Assassin runs with it, to a new tile and out on the path. plain numbers, no object in the scene: the
 // one that runs is put at Position and drawn Hop higher
 public class LeapRun
 {
     // how far ahead it looks for something to leap over, and how fine it looks at the ground
-    private const float LookAhead = 0.35f, Fine = 0.1f;
+    private const float LookAhead = 0.35f, Fine = 0.05f;
     // it comes down where at least this much open ground lies, this far onto it
     private const float Clear = 0.5f, Past = 0.15f;
     // how high it leaps: more for a longer leap, up to a tile (a proposal of the prompt)
@@ -121,18 +122,18 @@ public class LeapRun
         Landed = true;
     }
 
-    // something to leap over right ahead: shut ground, or ground on another height (a cliff between the two)
+    // something to leap over right ahead: shut ground, or ground on another height (a cliff's edge between the two)
     private bool MustLeap(Vector2 way, float far, Tile a, Tile b)
     {
-        Tile here = Tile.At(Position);
         // it came down on ground it doesn't run over, under a flying insect: off it at once
-        if (far > 0.5f && Shut(here, a, b)) return true;
+        bool stuck = Shut(Position, a, b), level = High(Position);
+        if (stuck && far > 0.5f) return true;
         float to = Mathf.Min(LookAhead, far);
         for (float d = Fine; ; d += Fine)
         {
             d = Mathf.Min(d, to);
-            Tile ahead = Tile.At(Position + way * d);
-            if (!ReferenceEquals(ahead, here) && (Shut(ahead, a, b) || High(ahead) != High(here))) return true;
+            Vector2 ahead = Position + way * d;
+            if ((!stuck && Shut(ahead, a, b)) || High(ahead) != level) return true;
             if (d >= to) return false;
         }
     }
@@ -141,12 +142,12 @@ public class LeapRun
     // one height, or the goal when that comes first
     private Vector2 Landing(Vector2 way, float far, Tile a, Tile b)
     {
-        bool level = High(Tile.At(Position)), over = false;
+        bool level = High(Position), over = false;
         float open = 0f, start = 0f;
         for (float d = Fine; d < far; d += Fine)
         {
-            Tile tile = Tile.At(Position + way * d);
-            bool shut = Shut(tile, a, b), high = High(tile);
+            Vector2 at = Position + way * d;
+            bool shut = Shut(at, a, b), high = High(at);
             if (!over && !shut && high == level) continue;
             over = true;
             if (shut) { open = 0f; continue; }
@@ -157,14 +158,28 @@ public class LeapRun
         return Position + way * far;
     }
 
-    private static bool High(Tile tile) => tile != null && tile.isHighground;
+    // up on a cliff, out to its drawn edge, as the range circle has it
+    private static bool High(Vector2 at) => LightMask.HighAt(at);
 
-    // ground nobody runs over: an obstacle, water, a campfire, a pot, another plant, and off the map
-    public static bool Shut(Tile tile, Tile a = null, Tile b = null)
+    // half a tile, the circle every plant's collider is
+    private const float PlantRadius = 0.5f;
+
+    // ground nobody runs over: an obstacle where it is drawn, as the range circle has it (the small gaps between two are shut too),
+    // one that doesn't block sight by its own collider, another plant or a pot by a plant's round collider, and the whole tile of
+    // water, of a campfire and off the map, which have no shape of their own (Claude's reading). a and b: tiles that are open
+    public static bool Shut(Vector2 at, Tile a = null, Tile b = null)
     {
+        Tile tile = Tile.At(at);
         if (tile == null) return true;
         if (tile == a || tile == b) return false;
-        return tile.tileType == TileType.Obstacle || tile.tileType == TileType.Water || tile.tileType == TileType.WaterPotted
-            || tile.tileType == TileType.Potted || tile.isHeatSource || tile.isOccupied;
+        if (LightMask.ObstacleAt(at)) return true;
+        if (tile.tileType == TileType.Water || tile.tileType == TileType.WaterPotted || tile.isHeatSource) return true;
+        if (tile.tileType == TileType.Obstacle && !tile.obstacleBlocksSight)
+        {
+            ObstacleZone zone = tile.GetComponentInChildren<ObstacleZone>();
+            return zone == null || !zone.TryGetComponent(out Collider2D shape) || shape.OverlapPoint(at);
+        }
+        return (tile.tileType == TileType.Potted || tile.isOccupied)
+            && ((Vector2)tile.transform.position - at).sqrMagnitude <= PlantRadius * PlantRadius;
     }
 }
