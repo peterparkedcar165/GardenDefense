@@ -1298,9 +1298,11 @@ public class LeafAssassin : Aura
         LeafAssassinData look = LeafStats;
         string Share(float now, float start, float each) =>
             Green(details ? $"[({start * 100f:F0}%) + ({each * 100f:F0}%/Lvl.)]" : $"{now * 100f:F0}%");
+        // without what an attack from behind adds, which it still does (Tommy, 2026-12-29: "in the passive description, remove the
+        // modifier from the backstab, but keep the mechanic")
         string damage = InColour(details
-            ? $"[(({(look?.lethalDamage ?? 1.5f) * 100f:F0}%) + ({(look?.path2LethalDamagePerLevel ?? 0.2f) * 100f:F0}%/Lvl.)) Attack Damage x {BehindDamage * 100f:F0}%]"
-            : $"{attackDamage * LethalDamage * BehindDamage:F0}");
+            ? $"[(({(look?.lethalDamage ?? 1.5f) * 100f:F0}%) + ({(look?.path2LethalDamagePerLevel ?? 0.2f) * 100f:F0}%/Lvl.)) Attack Damage]"
+            : $"{attackDamage * LethalDamage:F0}");
         return $"Can share a tile with another plant.\n\n" +
                $"Leaves his tile to fight insects on the ground within {Green($"{attackRange:0.#}")} tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him. The one he is fighting stops to fight back once it sees him.\n\n" +
                $"Gains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.12f, look?.path2EvasionPerLevel ?? 0.02f)} {Green("Evasion")} and " +
