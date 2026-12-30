@@ -127,11 +127,11 @@ MonoBehaviour:
       unlockId: leafassassin_shadow_clones
       modifiesSkill: 1
     - id: node10b_trueflight
-      nodeName: Marked for Death
-      description: The strikes of <color=green><b>Thousand Cuts</b></color> all go to the strongest insect within its radius.
+      nodeName: Death Mark
+      description: Each strike of <color=green><b>Thousand Cuts</b></color> marks its target. When <color=green><b>Thousand Cuts</b></color> ends, every marked insect takes <color=green><b>25%</b></color> of the damage the strikes dealt to it again, all at once.
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: leafassassin_marked_for_death
+      unlockId: leafassassin_death_mark
       modifiesSkill: 1
     ranksToUnlockNext: 1

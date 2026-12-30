@@ -17,7 +17,7 @@ public class LeafAssassin : Aura
     public const string SlipAwayUnlock        = "leafassassin_slip_away";
     public const string ExecutionerUnlock     = "leafassassin_executioner";
     public const string ShadowClonesUnlock    = "leafassassin_shadow_clones";
-    public const string MarkedForDeathUnlock  = "leafassassin_marked_for_death";
+    public const string DeathMarkUnlock       = "leafassassin_death_mark";
     public const string InstantSkillUnlock    = "leafassassin_instant_skill";
 
     // ---------- his numbers ----------
@@ -51,6 +51,7 @@ public class LeafAssassin : Aura
     private float CutDamagePerLevel => LeafStats?.path3CutDamagePerLevel ?? 0.1f;
     private float ExecutionerHealth => LeafStats?.executionerHealth ?? 0.1f;
     private float ShadowDamage      => LeafStats?.shadowDamage ?? 0.5f;
+    private float DeathMarkShare    => LeafStats?.deathMarkShare ?? 0.25f;
 
     // his Movement Speed (Tommy, 2026-12-29: "the leaf assassin should have a movement speed stat"), worked out as an insect's is:
     // tiles a second as he runs to an insect and home. the only plant that has one
@@ -167,6 +168,7 @@ public class LeafAssassin : Aura
         base.OnDestroy();
         Entity.OnEntityDied -= OnAnyEntityDied;
         Entity.OnEntityHit -= OnAnyEntityHit;
+        DropDeathMarks();
         Unnotice();
     }
 
@@ -209,6 +211,7 @@ public class LeafAssassin : Aura
             case Place.Out:     FightOnThePath(dt, held); break;
             case Place.Cutting: if (!held) KeepCutting(dt); break;
         }
+        EndDeathMarks();
         HoldTarget();
         DrawHop(_run.Hop);
         FollowGround();
@@ -1028,13 +1031,6 @@ public class LeafAssassin : Aura
         foreach (Insect insect in Insect.allInsects)
             if (Strikable(insect) && InHisCircle(insect)) _inRadius.Add(insect);
         if (_inRadius.Count == 0) return null;
-        // Marked for Death, Plant Growth 10.2: every one of them goes to the strongest insect there
-        if (SkillTreeManager.HasUnlock(this, MarkedForDeathUnlock))
-        {
-            Insect strongest = _inRadius[0];
-            foreach (Insect insect in _inRadius) if (insect.maxHealth > strongest.maxHealth) strongest = insect;
-            return strongest;
-        }
         if (_inRadius.Count > 1) _inRadius.Remove(_lastCut);
         return _inRadius[Random.Range(0, _inRadius.Count)];
     }
@@ -1069,6 +1065,61 @@ public class LeafAssassin : Aura
         onHitEffectiveness = full * ShadowDamage;
         try { insect.Damage(attackDamage * CutDamage * BehindDamage * ShadowDamage, damageType, elementalType, this, true, ShadowTags); }
         finally { onHitEffectiveness = full; }
+    }
+
+    // Death Mark (Tommy, 2026-12-30, with Shadow Clones): every insect the strikes of Thousand Cuts hit is marked, and when it ends
+    // each takes a quarter of the damage they dealt to it again, all at once. its armor and resistances count then as they do for a
+    // strike, and the strikes' crits are in it. it isn't an attack: no on hit effects, and no crit of its own (Claude's reading)
+    private static readonly DamageTag[] MarkTags = { DamageTag.SkillDamage, DamageTag.SingleTarget };
+    private readonly Dictionary<Insect, DeathMarkEffect> _marks = new Dictionary<Insect, DeathMarkEffect>();
+    private readonly List<DeathMarkEffect> _ending = new List<DeathMarkEffect>();
+
+    private void MarkForDeath(Insect insect, EntityEventData hit)
+    {
+        if (_ending.Count > 0 || !HasTag(hit.tags, DamageTag.SkillDamage) || !SkillTreeManager.HasUnlock(this, DeathMarkUnlock)) return;
+        if (!_marks.TryGetValue(insect, out DeathMarkEffect mark))
+        {
+            mark = _marks[insect] = new DeathMarkEffect(insect, this, DeathMarkShare);
+            insect.ApplyEffect(mark);
+        }
+        mark.Add(hit.damage, hit.amount * (hit.isCrit ? criticalDamage * (1f + insect.bonusCritDamageReceived) : 1f));
+    }
+
+    // his skill is over, also while he waits at home with no insect near
+    private void EndDeathMarks()
+    {
+        if (_marks.Count == 0 || _place == Place.Cutting || HasEffect<ThousandCutsEffect>()) return;
+        _ending.AddRange(_marks.Values);
+        _marks.Clear();
+        bool any = false;
+        foreach (DeathMarkEffect mark in _ending)
+        {
+            Insect insect = mark.target as Insect;
+            if (insect == null || !insect.IsAlive) continue;
+            insect.RemoveEffect<DeathMarkEffect>(this);
+            if (insect.team == Team.Friendly) continue;
+            Vector3 at = insect.GetAimPoint();
+            if (!insect.Damage(mark.Blow, damageType, elementalType, this, false, MarkTags)) continue;
+            any = true;
+            Sprite streak = LeafStats != null ? LeafStats.slashStreak : null;
+            LeafSlash.Show(at, streak, _body, false, false, MarkSlash);
+            LeafSlash.Show(at, streak, _body, true, false, MarkSlash);
+        }
+        _ending.Clear();
+        if (!any) return;
+        // one hit sound and one shake for all of them (Claude's pick)
+        if (data != null) SfxPlayer.Play(data.hitSound, transform.position);
+        ScreenShake.Bump(LeafStats?.stabShakePixels ?? 2f, LeafStats?.stabShakeSeconds ?? 0.2f);
+    }
+
+    // how much bigger than a strike's its two crossing streaks are (Claude's number)
+    private const float MarkSlash = 1.3f;
+
+    private void DropDeathMarks()
+    {
+        foreach (DeathMarkEffect mark in _marks.Values)
+            if (mark.target != null) mark.target.RemoveEffect<DeathMarkEffect>(this);
+        _marks.Clear();
     }
 
     private void BackHome()
@@ -1127,9 +1178,10 @@ public class LeafAssassin : Aura
     // Executioner: a hit of his that leaves an insect under a tenth of its Health finishes it, bosses aside
     private void OnAnyEntityHit(EntityEventData hit)
     {
-        if (!ReferenceEquals(hit.source, this) || !SkillTreeManager.HasUnlock(this, ExecutionerUnlock)) return;
-        if (hit.target is not Insect insect || !insect.IsAlive || insect.IsBoss) return;
-        if (insect.health > 0f && insect.health <= insect.maxHealth * ExecutionerHealth) insect.Kill(this);
+        if (!ReferenceEquals(hit.source, this) || hit.target is not Insect insect || !insect.IsAlive) return;
+        if (!insect.IsBoss && insect.health > 0f && insect.health <= insect.maxHealth * ExecutionerHealth
+            && SkillTreeManager.HasUnlock(this, ExecutionerUnlock)) insect.Kill(this);
+        else MarkForDeath(insect, hit);
     }
 
     // ---------- how he looks ----------

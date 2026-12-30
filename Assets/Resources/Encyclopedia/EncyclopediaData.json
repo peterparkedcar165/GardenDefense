@@ -2848,6 +2848,26 @@
    "more": 0
   },
   {
+   "id": "DeathMark",
+   "name": "Death Mark",
+   "color": "#00FF00",
+   "isNew": false,
+   "type": "Debuff",
+   "tags": [
+    "Debuff"
+   ],
+   "desc": "Marked by the Leaf Assassin: when his <b>Thousand Cuts</b> end, it takes a part of the damage their strikes dealt to it again, all at once.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "LeafAssassin",
+     "name": "Leaf Assassin",
+     "detail": "each insect his <b>Thousand Cuts</b> strike, with <b>Death Mark</b> in Plant Growth: <color=#00FF00><b>25%</b></color> of the damage they dealt to it"
+    }
+   ],
+   "more": 0
+  },
+  {
    "id": "Punctured",
    "name": "Punctured",
    "color": "#A020F0",
@@ -5352,6 +5372,12 @@
      "kind": "effects",
      "id": "SnowMark",
      "name": "Snow Mark",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "DeathMark",
+     "name": "Death Mark",
      "detail": ""
     },
     {

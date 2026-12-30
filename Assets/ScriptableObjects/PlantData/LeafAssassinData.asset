@@ -164,6 +164,7 @@ MonoBehaviour:
   cuttingAlpha: 0.2
   executionerHealth: 0.1
   shadowDamage: 0.5
+  deathMarkShare: 0.25
   runFrames:
   - {fileID: 3119725029817595707, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}
   - {fileID: 3988984066150480891, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}
@@ -255,3 +256,4 @@ MonoBehaviour:
   leaf: {fileID: 21300000, guid: 2633e4a708eb583a84cfb31534f27bcb, type: 3}
   noticeEye: {fileID: 21300000, guid: b8a7479adaf25296a4eb82e6ab51ba13, type: 3}
   slashStreak: {fileID: 21300000, guid: 5da50e36ea3e50c1b2dd8f6f49869751, type: 3}
+  deathMark: {fileID: 21300000, guid: a63fb44d13344baba4c1eb40670516ef, type: 3}

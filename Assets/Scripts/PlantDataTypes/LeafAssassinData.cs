@@ -72,6 +72,8 @@ public class LeafAssassinData : PlantData
     public float executionerHealth = 0.1f;
     [Tooltip("10.1 Shadow Clones: what a shadow's strike deals of the damage of his own")]
     public float shadowDamage = 0.5f;
+    [Tooltip("10.2 Death Mark: how much of the damage the skill's strikes dealt to an insect it takes again when the skill ends")]
+    public float deathMarkShare = 0.25f;
 
     // his idle is the Animator's (LeafAssassin_Idle); these are put over it. facing left, 64 pixels a tile
     [Header("His body")]
@@ -119,4 +121,6 @@ public class LeafAssassinData : PlantData
     public Sprite leaf;
     public Sprite noticeEye;
     public Sprite slashStreak;
+    [Tooltip("10.2 Death Mark, on each insect his skill struck")]
+    public Sprite deathMark;
 }
