@@ -287,7 +287,12 @@ public class LeafAssassin : Aura
     private const float StandOff = 0.65f, KeepUp = 0.85f;
 
     public override bool UsesTargeting => true;
-    protected override GameObject GetHighlightTarget() => _target != null ? _target.gameObject : null;
+    // the one he faces: in an attack the one his strike goes at. never one that is dead, he keeps looking where he struck last
+    protected override GameObject GetHighlightTarget()
+    {
+        Insect at = _swing != null && Strikable(_striking) ? _striking : _target;
+        return Strikable(at) ? at.gameObject : null;
+    }
     // he goes to the insect, so nothing in between hides it from him
     public override bool NeedsLineOfSight => false;
     // the walkers, and a flyer once it is grounded, high ground or low: he goes there
@@ -472,18 +477,14 @@ public class LeafAssassin : Aura
         float speed = Mathf.Max(1f, SwingSeconds / Mathf.Max(0.01f, attackCooldown));
         // whether it sees him counts from the start of the attack, for both strikes (a proposal of the prompt)
         float share = DamageShare(target);
-        yield return WindUp(FirstStrike / speed, target);
+        yield return WindUp(FirstStrike / speed, target, false);
         Strike(target, share, speed, false);
 
-        yield return WindUp((SecondStrike - FirstStrike) / speed, target);
+        yield return WindUp((SecondStrike - FirstStrike) / speed, target, true);
         // the first one killed it: the second goes to another only if he can reach one from here
-        Insect second = target;
-        if (!Strikable(second))
-        {
-            second = FindInReach();
-            share = DamageShare(second);
-            if (second != null) FaceAttackTarget(second.gameObject);
-        }
+        if (!Strikable(_striking)) GoForAnother();
+        Insect second = _striking;
+        if (second != target) share = DamageShare(second);
         Strike(second, share, speed, true);
 
         yield return WaitUnfrozen((SwingSeconds - SecondStrike) / speed);
@@ -496,17 +497,30 @@ public class LeafAssassin : Aura
     // Assassin Attack Sounds Prompt, 2026-12-29). with nobody to hit it is silent. the sound goes at its own pace however fast the
     // game does, so it starts that much earlier in a faster one
     private bool _swung;
+    // the insect the next strike goes at
+    private Insect _striking;
 
-    private IEnumerator WindUp(float seconds, Insect target)
+    // another: with the target dead he goes for another one he can reach, for the second strike
+    private IEnumerator WindUp(float seconds, Insect target, bool another)
     {
         _swung = false;
+        _striking = target;
         float swingAt = seconds - (LeafStats?.swingLead ?? 0.06f) * Time.timeScale;
         for (float t = 0f; t < seconds;)
         {
-            if (!_swung && t >= swingAt && InStrikeReach(Strikable(target) ? target : FindInReach())) Swing();
+            if (another && !Strikable(_striking)) GoForAnother();
+            if (!_swung && t >= swingAt && InStrikeReach(_striking)) Swing();
             yield return null;
             if (!IsFrozenSolid) t += Time.deltaTime;
         }
+    }
+
+    // he turns to it right away, once the first strike's pose is over, so he faces it before the second one lands (Tommy, 2026-12-29:
+    // "if the first hit and the second hit requires him to turn around, make him turn around")
+    private void GoForAnother()
+    {
+        _striking = FindInReach();
+        if (_striking != null) FaceAttackTarget(_striking.gameObject);
     }
 
     private void Swing()
