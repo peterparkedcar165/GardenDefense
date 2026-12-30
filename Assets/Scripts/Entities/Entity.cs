@@ -1642,19 +1642,6 @@ public abstract class Entity : MonoBehaviour
     // for portraits that show it as it is (PlantPortraitAnimator); on a plant's prefab, the one its idle plays on
     public SpriteRenderer MainRenderer => GetMainRenderer();
 
-    protected void ResetOutlineRenderers()
-    {
-        if (_highlightOutlineRenderers != null)
-        {
-            foreach (var r in _highlightOutlineRenderers)
-                if (r != null) Destroy(r.gameObject);
-            _highlightOutlineRenderers = null;
-        }
-        _outlineReach = 0f;
-        _cachedOutlineRenderer = null;
-        _isHighlighted = false;
-    }
-
     private void EnsureOutlineRenderers()
     {
         if (_highlightOutlineRenderers != null) return;

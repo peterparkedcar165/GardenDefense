@@ -4,10 +4,7 @@ using System.Collections;
 public class Iris : Shooter
 {
     [SerializeField] private GameObject geyserPrefab;
-    [SerializeField] private SpriteRenderer closedVisual;
-    [SerializeField] private SpriteRenderer openVisual;
 
-    private SpriteRenderer _rootRenderer;
     private float sunTickTimer = 0f;
     private float regenTickTimer = 0f;
     private const float RegenTickInterval = 1f;
@@ -82,9 +79,7 @@ public class Iris : Shooter
         // GeyserDamage, etc. do the same for effectivePath2/3Level)
         OnPath1Upgrade(effectivePath1Level);
 
-        _rootRenderer = GetComponent<SpriteRenderer>();
         _isOpen = health >= maxHealth;
-        SetVisualState(_isOpen);
 
         // free skill readiness on placement - deliberately bypasses UnlockPath3() (which spends
         // sun and adds to totalSunSpent) so this can't be abused for an inflated uproot refund
@@ -132,7 +127,6 @@ public class Iris : Shooter
         {
             _isOpen = healthy;
             _stateChangeCooldownTimer = StateChangeCooldown;
-            SetVisualState(_isOpen);
         }
 
         if (!_isOpen)
@@ -197,19 +191,6 @@ public class Iris : Shooter
     public void TryReduceSunTimer()
     {
         sunTickTimer += ReduceChance * (IsPath1Maxed ? 1.5f : 1f);
-    }
-
-    protected override SpriteRenderer GetMainRenderer()
-    {
-        return _isOpen ? openVisual : closedVisual;
-    }
-
-    private void SetVisualState(bool open)
-    {
-        ResetOutlineRenderers();
-        if (_rootRenderer != null) _rootRenderer.enabled = !open;
-        if (closedVisual != null) closedVisual.gameObject.SetActive(!open);
-        if (openVisual != null) openVisual.gameObject.SetActive(open);
     }
 
     protected override void Shoot(Vector3 target)
