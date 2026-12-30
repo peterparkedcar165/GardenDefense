@@ -1060,7 +1060,7 @@
    "role": "DPS",
    "deprecated": false,
    "nameTemplate": "{TitleName(\"green\")}",
-   "overview": "The {GetName()} shoots slow but precise arrow shots from across the garden.",
+   "overview": "A silent assassin who hides beside other plants, then slips onto the path to strike insects that never see him coming.",
    "blockGetters": [
     "GetPassiveDescription",
     "GetSkillDesription"
@@ -1070,13 +1070,14 @@
      "key": "attack",
      "title": "Attack",
      "method": "GetPath1Description",
-     "overview": "Shoots slow but precise and fierce arrows at his target, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.",
-     "details": "Shoots slow but precise and fierce arrows at his target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}.",
+     "overview": "Strikes his target twice with his leaf blades, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * StrikeShare:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} with each strike.\\n\\nInsects that do not see him take <color=green><b>{UnseenDamage * 100f:F0}%</b></color> damage.",
+     "details": "Strikes his target twice with his leaf blades, dealing <color={PlantData.ElementalColor(elementalType)}><b>[{StrikeShare * 100f:F0}% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} with each strike.\\n\\nInsects that do not see him take <color=green><b>[({first * 100f:F0}%) + ({each * 100f:F0}%/Lvl.)]</b></color> damage.",
      "upgrades": [
-      "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]",
-      "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath1Level:F2}</b></color>]"
+      "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{damage:0.#}</b></color> per level. [<color=green><b>+{damage * effectivePath1Level:0.#}</b></color>]",
+      "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{speed:F2}</b></color> per level. [<color=green><b>+{speed * effectivePath1Level:F2}</b></color>]",
+      "Increase damage against insects that do not see him by <color=green><b>{unseen * 100f:F0}%</b></color> per level. [<color=green><b>+{unseen * effectivePath1Level * 100f:F0}%</b></color>]"
      ],
-     "maxBonus": "<color=green><b>Long Shot:</b></color> his arrows deal <color=green><b>{LongShotPerTile * 100f:0.#}%</b></color> more damage for every tile they travel, up to <color=green><b>{LongShotCap * 100f:F0}%</b></color>.",
+     "maxBonus": "Killing an insect turns him <color=green><b>Invisible</b></color> for <color=green><b>{InvisibleSeconds:0.#}</b></color> seconds. No insect sees or targets him while it lasts.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetAttackDescription"
@@ -1085,13 +1086,14 @@
      "key": "passive",
      "title": "Passive",
      "method": "GetPath2Description",
-     "overview": "The {GetName()}'s vision can never be impaired.\\n\\nHis hits make carriers drop the insect they are carrying.\\n\\nGains <color=green><b>{totalCrit * 100f:F0}%</b></color> <color=green>Base Critical Chance</color>, and <color=green><b>{piercing}</b></color> <color=green>Piercing</color>.",
-     "details": "The {GetName()}'s vision can never be impaired.\\n\\nHis hits make carriers drop the insect they are carrying.\\n\\nGains <color=green><b>[({baseCrit * 100f:F0}%) + ({critpl * 100f:F0}%/Lvl.)]</b></color> <color=green>Base Critical Chance</color>, and <color=green><b>[(0) + (1/Lvl.)]</b></color> <color=green>Piercing</color>.",
+     "overview": "Can share a tile with another plant, and can be moved to another tile every <color=green><b>{RelocateCooldown:0.#}</b></color> seconds.\\n\\nLeaves his tile to fight insects on the ground within <color=green><b>{CoverRange:0.#}</b></color> tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him.\\n\\nGains <color=green><b>{PassiveEvasion * 100f:F0}%</b></color> <color=green><b>Evasion</b></color> and <color=green><b>{PassiveStealth * 100f:F0}%</b></color> <color=green><b>Stealth</b></color>, the chance to stay unseen after he attacks.\\n\\n<color=green><b>Lethal Strike:</b></color> every <color=green><b>{passiveCooldown:0.#}</b></color> seconds, teleports behind the strongest flying insect within <color=green><b>{LethalRange:0.#}</b></color> tiles, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * LethalDamage * UnseenDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} as an insect that does not see him takes it, and grounds it for <color=green><b>{LethalGroundSeconds:0.#}</b></color> seconds. Carriers drop the insect they are carrying.",
+     "details": "Can share a tile with another plant, and can be moved to another tile every <color=green><b>{RelocateCooldown:0.#}</b></color> seconds.\\n\\nLeaves his tile to fight insects on the ground within <color=green><b>{CoverRange:0.#}</b></color> tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him.\\n\\nGains <color=green><b>[({look.passiveEvasion * 100f:F0}%) + ({look.path2EvasionPerLevel * 100f:F0}%/Lvl.)]</b></color> <color=green><b>Evasion</b></color> and <color=green><b>[({look.passiveStealth * 100f:F0}%) + ({look.path2StealthPerLevel * 100f:F0}%/Lvl.)]</b></color> <color=green><b>Stealth</b></color>, the chance to stay unseen after he attacks.\\n\\n<color=green><b>Lethal Strike:</b></color> every <color=green><b>{passiveCooldown:0.#}</b></color> seconds, teleports behind the strongest flying insect within <color=green><b>{LethalRange:0.#}</b></color> tiles, dealing <color={PlantData.ElementalColor(elementalType)}><b>[(({look.lethalDamage * 100f:F0}%) + ({look.path2LethalDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage x {UnseenDamage * 100f:F0}%]</b></color> {PlantData.DamageTypeLabel(damageType)} as an insect that does not see him takes it, and grounds it for <color=green><b>{LethalGroundSeconds:0.#}</b></color> seconds. Carriers drop the insect they are carrying.",
      "upgrades": [
-      "Increase <color=green>Piercing</color> by <color=green><b>1</b></color> per level. [<color=green><b>+{effectivePath2Level}</b></color>]",
-      "Increase <color=green>Base Critical Chance</color> by <color=green><b>{critpl * 100f:F0}%</b></color> per level. [<color=green><b>+{critpl * effectivePath2Level * 100f:F0}%</b></color>]"
+      "Increase <color=green><b>Evasion</b></color> by <color=green><b>{evade * 100f:F0}%</b></color> per level. [<color=green><b>+{evade * effectivePath2Level * 100f:F0}%</b></color>]",
+      "Increase <color=green><b>Stealth</b></color> by <color=green><b>{hide * 100f:F0}%</b></color> per level. [<color=green><b>+{hide * effectivePath2Level * 100f:F0}%</b></color>]",
+      "Increase <color=green><b>Lethal Strike</b></color> damage by <color=green><b>{lethal * 100f:F0}%</b></color> of Attack Damage per level. [<color=green><b>+{lethal * effectivePath2Level * 100f:F0}%</b></color>]"
      ],
-     "maxBonus": "Upon shooting, grant a level of <color=green><b>Verdant Fervor</b></color>, increasing <b>Total Attack Speed</b> by <color=green><b>3%</b></color> per level for <color=green><b>{passiveDuration:F0}s</b></color>.\\n\\n<color=green><b>Hindering Arrows:</b></color> when his arrow makes a carrier drop its passenger, it cannot pick up another insect for <color=green><b>{HinderingSeconds:0.#}</b></color> seconds.",
+     "maxBonus": "A <color=green><b>Lethal Strike</b></color> that kills is ready again at once.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetPassiveDescription"
@@ -1100,13 +1102,12 @@
      "key": "skill",
      "title": "Skill",
      "method": "GetPath3Description",
-     "overview": "Enter a state of <color=green><b>Rapid Focus</b></color>, increasing <color=green>Attack Speed</color> by <color=green><b>{(baseAS + aspl * effectivePath3Level) * 100f + skillDamageMultiplier * magicPower * 100f:F0}%</b></color>, for <color=green><b>{skillDuration}</b></color> seconds.",
-     "details": "Enter a state of <color=green><b>Rapid Focus</b></color>, increasing <color=green>Attack Speed</color> by <color=green><b>[({baseAS * 100f:F0}%) + ({aspl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{skillDamageMultiplier * 100f:F0}% Magic Power</color>]</b></color>, for <color=green><b>[({data.baseSkillDuration:F1}) + ({durpl:F1}/Lvl.)]</b></color> seconds.",
+     "overview": "Vanishes and strikes <color=green><b>{Cuts}</b></color> times. Before each strike he teleports behind a random insect within <color=green><b>{skillRadius:0.#}</b></color> tiles, flying or not, and deals <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * CutDamage * UnseenDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} as an insect that does not see him takes it.\\n\\nNothing can target or hurt him until he is back on his tile.",
+     "details": "Vanishes and strikes <color=green><b>[({look.cuts}) + ({look.path3CutsPerLevel}/Lvl.)]</b></color> times. Before each strike he teleports behind a random insect within <color=green><b>{skillRadius:0.#}</b></color> tiles, flying or not, and deals <color={PlantData.ElementalColor(elementalType)}><b>[{CutDamage * 100f:F0}% Attack Damage x {UnseenDamage * 100f:F0}%]</b></color> {PlantData.DamageTypeLabel(damageType)} as an insect that does not see him takes it.\\n\\nNothing can target or hurt him until he is back on his tile.",
      "upgrades": [
-      "Increase Attack Speed bonus by <color=green><b>{aspl * 100f:F0}%</b></color> per level. [<color=green><b>+{aspl * effectivePath3Level * 100f:F0}%</b></color>]",
-      "Increase duration by <color=green><b>{durpl:F1}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath3Level:F1}</b></color>]"
+      "Increase the number of strikes by <color=green><b>{more}</b></color> per level. [<color=green><b>+{more * effectivePath3Level}</b></color>]"
      ],
-     "maxBonus": "While the skill is active, shots instead fire a volley of <color=green><b>5</b></color> arrows in a <color=green><b>30°</b></color> cone.",
+     "maxBonus": "Each kill adds a strike, up to <color=green><b>{CutsKillBonus}</b></color>.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetSkillDesription"
