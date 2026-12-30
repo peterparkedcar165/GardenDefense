@@ -109,7 +109,6 @@ public partial class Iris : Plant
 
     private void UpdatePassive()
     {
-        if (_savedTimer > 0f) _savedTimer -= Time.deltaTime;
         if (_cutTimer > 0f) _cutTimer -= Time.deltaTime;
         if (occupiedTile != null && passiveCooldownTimer <= 0f)
         {
@@ -274,7 +273,7 @@ public partial class Iris : Plant
         return $"Guard:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase the share of damage taken for the plant by <color=green><b>{sharepl:F0}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath1Level:F0}%</b></color>]\n\n" +
                $"Increase the damage struck back by <color=green><b>{backpl:F0}%</b></color> of the attack's per level. [<color=green><b>+{backpl * effectivePath1Level:F0}%</b></color>]\n\n" +
-               $"{Level5Section(path1Level, $"Once every <color=green><b>{IrisStats?.saveCooldown ?? 30f:F0}</b></color> seconds, takes all the damage of a hit that would kill the guarded plant.")}\n\n" +
+               $"{Level5Section(path1Level, "Status effects and temperature changes of the hits she takes damage from for the guarded plant go to her instead.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }

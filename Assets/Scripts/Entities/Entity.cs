@@ -712,6 +712,8 @@ public abstract class Entity : MonoBehaviour
         float wholeHit = damageDealt, swing = 1f;
         Iris guardian = this is Plant warded && source is Insect ? Iris.Shielding(warded, damageType, damageTag) : null;
         if (guardian != null) damageDealt *= 1f - guardian.GuardShare;
+        // who the rest of this hit may go to (Iris.TakerOfEffects). a tick in between doesn't change it
+        if (this is Plant struck && source is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.DoT)) struck.SharedBy = guardian;
 
         if (this is Insect insect && source is Plant plant)
             insect.RegisterAttacker(plant);
@@ -997,20 +999,8 @@ public abstract class Entity : MonoBehaviour
 
         bool bypassShield = System.Array.Exists(damageTag, t => t == DamageTag.BypassShield) || hitter.bypassShields;
 
-        // the Iris's part of it first, then a Saguaro takes what is left of a physical one (a proposal of GD - Iris Paladin Prompt). at max
-        // Guard level she takes all of one that would kill the plant, unless he takes it anyway
-        if (guardian != null && this is Plant shielded)
-        {
-            float shields = bypassShield ? 0f : TotalShield / (1f + hitter.shieldBonusDamage);
-            bool his = damageType == DamageType.Physical && Saguaro.Covers(shielded);
-            bool whole = !his && guardian.TakesItWhole(shielded, finalDamage - shields);
-            guardian.TakeShare(shielded, wholeHit * swing * (whole ? 1f : guardian.GuardShare), damageType, elementalType, source);
-            if (whole)
-            {
-                guardian.HitBack(source, wholeHit);
-                return true;
-            }
-        }
+        // the Iris's part of it first, then a Saguaro takes what is left of a physical one (a proposal of GD - Iris Paladin Prompt)
+        if (guardian != null) guardian.TakeShare((Plant)this, wholeHit * swing * guardian.GuardShare, damageType, elementalType, source);
 
         // the saguaro's passive (Tommy, 2026-12-03): an insect's physical damage on a plant next to him, after this
         // plant's own armor, is his to take instead, and this plant takes nothing

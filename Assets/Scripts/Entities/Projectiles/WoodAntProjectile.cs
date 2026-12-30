@@ -158,8 +158,8 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         Entity credit = turned is not null ? turned.DamageCredit : source;
         // a miss leaves no Corrosion on it (until 2026-12-27 it did)
         if (!target.Damage(damage, damageType, elementalType, credit, false, friendly ? MinionTags : Tags, striker: turned)) return;
-        if (Entity.IsLiving(target) && corrosionDuration > 0f)
-            target.ApplyEffect(new CorrosionEffect(target, corrosionDuration, 1, credit, corrosionInitialShare, corrosionPerSecond, false)
+        if (corrosionDuration > 0f && Iris.TakerOfEffects(target) is Entity corroded)
+            corroded.ApplyEffect(new CorrosionEffect(corroded, corrosionDuration, 1, credit, corrosionInitialShare, corrosionPerSecond, false)
                 { minion = turned });
         if (friendly) MindControlledEffect.Hit(source, target);
     }

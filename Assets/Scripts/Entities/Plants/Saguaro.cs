@@ -234,9 +234,6 @@ public class Saguaro : Aura
         return true;
     }
 
-    // whether one of them stands next to this plant and takes its physical damage (the Iris asks before she takes a killing blow)
-    public static bool Covers(Plant plant) => Beside(plant) != null;
-
     private static Saguaro Beside(Plant plant)
     {
         if (plant == null || plant is Saguaro || plant.occupiedTile == null) return null;

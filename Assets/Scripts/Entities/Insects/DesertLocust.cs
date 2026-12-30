@@ -16,7 +16,7 @@ public class DesertLocust : Insect
         IAttackable current = target;
         if (current == null) return;
         bool hit = current.ReceiveAttack(attackDamage, this);
-        if (hit && current is Entity victim && current.IsAlive)
+        if (hit && Iris.TakerOfEffects(current as Entity) is Entity victim)
             ApplyDevour(victim);
     }
 

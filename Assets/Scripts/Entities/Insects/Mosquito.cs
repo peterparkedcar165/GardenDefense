@@ -28,8 +28,7 @@ public class Mosquito : FlyingInsect
         IAttackable current = target;
         if (current == null) return;
         bool hit = current.ReceiveAttack(attackDamage, this);
-        Entity victim = current as Entity;
-        if (!hit || victim == null || !current.IsAlive) return;
+        if (!hit || Iris.TakerOfEffects(current as Entity) is not Entity victim) return;
 
         victim.ApplyEffect(new MosquitoBiteEffect(victim, biteDuration, 1, DamageCredit, biteDPS, biteHealingReductionPercent) { minion = AsMinion });
         ApplyEffect(new BloodsuckerEffect(this, biteDuration, 1, this, bloodsuckerHealPerSecond, bloodsuckerHealPercent));

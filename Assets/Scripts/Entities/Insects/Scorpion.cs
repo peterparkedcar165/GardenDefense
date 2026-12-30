@@ -24,8 +24,7 @@ public class Scorpion : Insect
         IAttackable current = target;
         if (current == null) return;
         bool hit = current.ReceiveAttack(attackDamage, this);
-        Entity victim = current as Entity;
-        if (hit && victim != null && current.IsAlive)
+        if (hit && Iris.TakerOfEffects(current as Entity) is Entity victim)
             victim.ApplyEffect(new VenomEffect(victim, venomDuration, 1, DamageCredit, venomDPS) { minion = AsMinion });
     }
 

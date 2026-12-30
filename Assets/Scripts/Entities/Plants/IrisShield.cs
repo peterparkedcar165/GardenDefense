@@ -13,9 +13,6 @@ public partial class Iris
     // of the whole hit, before anyone's armor, how much she hits back with
     public float HitBackShare => (IrisStats?.baseHitBack ?? 0.8f) + (IrisStats?.path1HitBackPerLevel ?? 0.1f) * effectivePath1Level;
 
-    // max Guard level: until she can take a killing blow whole again
-    private float _savedTimer;
-
     // the Iris who takes her share of this hit on a plant, null for none
     public static Iris Shielding(Plant plant, DamageType damageType, DamageTag[] tags)
     {
@@ -23,13 +20,14 @@ public partial class Iris
         return plant.occupiedTile.sharer is Iris iris && iris.IsAlive && iris.Ward == plant ? iris : null;
     }
 
-    // max Guard level (a proposal of the prompt): every 30 s a hit that would kill the plant is hers alone. left: what would still
-    // reach its Health
-    public bool TakesItWhole(Plant plant, float left)
+    // who gets what else an insect's hit does, its effects and its change of temperature: the one it was meant for, also when she took
+    // a share of the damage, and at max Guard level she does instead, the whole of it (Tommy, 2026-12-30: "when she mitigates a hit,
+    // its special on hit effects go to her instead"). every insect's Attack and shot asks here once its hit is through, so a new one
+    // has to as well. null when that one isn't alive any more
+    public static Entity TakerOfEffects(Entity struck)
     {
-        if (!IsPath1Maxed || _savedTimer > 0f || left < plant.health) return false;
-        _savedTimer = IrisStats?.saveCooldown ?? 30f;
-        return true;
+        Entity taker = struck is Plant plant && plant.SharedBy != null && plant.SharedBy.IsPath1Maxed ? plant.SharedBy : struck;
+        return IsLiving(taker) ? taker : null;
     }
 
     // her part of a hit, through her own armor. it was rolled with the plant's, crit and all, so it isn't again, and nobody takes it

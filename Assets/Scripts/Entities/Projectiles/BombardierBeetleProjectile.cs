@@ -158,8 +158,8 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
         // a miss leaves no Scorch on it (until 2026-12-27 it did)
         if (!hit.Damage(damage, damageType, elementalType, credit, false, tags, striker: turned)) return;
 
-        if (Entity.IsLiving(hit) && Random.value < scorchChance)
-            hit.ApplyEffect(new ScorchEffect(hit, scorchDuration, 1, credit, scorchDPS, scorchHealthPercent) { minion = turned });
+        if (Iris.TakerOfEffects(hit) is Entity scorched && Random.value < scorchChance)
+            scorched.ApplyEffect(new ScorchEffect(scorched, scorchDuration, 1, credit, scorchDPS, scorchHealthPercent) { minion = turned });
         if (friendly) MindControlledEffect.Hit(source, hit);
     }
 

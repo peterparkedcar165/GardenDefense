@@ -17,7 +17,7 @@ public class Firefly : FlyingInsect
         IAttackable current = target;
         if (current == null) return;
         bool hit = current.ReceiveAttack(attackDamage, this);
-        if (hit && current.IsAlive && current is Entity victim)
+        if (hit && Iris.TakerOfEffects(current as Entity) is Entity victim)
             victim.ApplyEffect(new GlowingSwarmEffect(victim, GlowingSwarmDuration, 1, DamageCredit) { minion = AsMinion });
     }
 
