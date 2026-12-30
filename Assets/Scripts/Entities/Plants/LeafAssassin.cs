@@ -23,7 +23,7 @@ public class LeafAssassin : Aura
     // ---------- his numbers ----------
     private float RelocateCooldown => LeafStats?.relocateCooldown ?? 30f;
     // as much faster or slower than its number as his Movement Speed is than its base (Claude's pick)
-    private float RelocateSpeed    => (LeafStats?.relocateSpeed ?? 2f) * (baseMovementSpeed > 0f ? movementSpeed / baseMovementSpeed : 1f);
+    private float RelocateSpeed    => (LeafStats?.relocateSpeed ?? 1.8f) * (baseMovementSpeed > 0f ? movementSpeed / baseMovementSpeed : 1f);
     // the insects within this many tiles of his tile are his to fight, and his range circle shows them
     public float CoverRange        => LeafStats?.coverRange ?? 3f;
     // an insect that doesn't see him takes this much of his damage in all (Tommy: 120%, +20% a level)
@@ -536,7 +536,7 @@ public class LeafAssassin : Aura
     {
         baseEvasion = PassiveEvasion;
         baseStealth = PassiveStealth;
-        baseMovementSpeed = LeafStats?.baseMovementSpeed ?? 1f;
+        baseMovementSpeed = LeafStats?.baseMovementSpeed ?? 1.4f;
         movementSpeed = Mathf.Max(0f, baseMovementSpeed + movementSpeedAdder + baseMovementSpeed * movementSpeedMultiplier);
         base.UpdateStats();
     }

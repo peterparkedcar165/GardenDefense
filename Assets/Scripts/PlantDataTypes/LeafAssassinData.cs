@@ -9,11 +9,11 @@ public class LeafAssassinData : PlantData
     [Tooltip("seconds between two moves to another tile")]
     public float relocateCooldown = 30f;
     [Tooltip("tiles a second as he runs to it, at his Base Movement Speed; what changes his Movement Speed changes this as much")]
-    public float relocateSpeed = 2f;
+    public float relocateSpeed = 1.8f;
 
     [Header("On the path")]
     [Tooltip("his Movement Speed: tiles a second to an insect and home again")]
-    public float baseMovementSpeed = 1f;
+    public float baseMovementSpeed = 1.4f;
     [Tooltip("he fights ground insects within this many tiles of his tile; his range circle shows it")]
     public float coverRange = 3f;
     [Tooltip("how much of him is drawn while he is Invisible")]
