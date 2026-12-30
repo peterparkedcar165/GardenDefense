@@ -23,6 +23,9 @@ public partial class Iris : Plant
 
     // Bogged Barrier: regeneration past her full health becomes a shield instead, up to this share of her Max Health
     private const float BoggedBarrierShieldCapPercent = 0.10f;
+    // Fruitful Bloom (proposals of the prompt): 15% more Sun, and 2 seconds sooner
+    private const float FruitfulBloomSunYield = 0.15f;
+    private const float FruitfulBloomCooldownCut = 2f;
     private static readonly HealTag[] RegenTags = { HealTag.Regeneration };
     // Tidal Surge: a Geyser crit knocks insects this much higher (see Geyser.cs), and any assist
     // credit (see Insect.attackerSet) cuts the Skill cooldown by this many seconds
@@ -37,6 +40,11 @@ public partial class Iris : Plant
 
     // of her Max Health a second, always, and twice as much at home while she rests (Tommy)
     private float RegenPercentPerSecond => (IrisStats?.baseRegenPercent ?? 0.01f) * (RestsAtHome ? IrisStats?.restRegenFactor ?? 2f : 1f);
+    // her Sun, the second path (Tommy, 2026-12-30): a timer like the Sunflower's. nothing that happens to her stops it
+    private int SunMade => (IrisStats?.baseSunGenerated ?? 8) + (IrisStats?.path2SunPerLevel ?? 2) * effectivePath2Level;
+    private float SunInterval => passiveCooldown * (1f + sunGenerationCooldown);
+    protected override Color? PassiveBarColor => PlantWidget.Style != null ? PlantWidget.Style.sunBarColor : (Color?)null;
+
     // read live every UpdateStats, like her other numbers that grow with a path
     public float PassiveMaxHealthBonus => (IrisStats?.path2MaxHealthPerLevel ?? 20f) * effectivePath2Level;
     private float GeyserRadius =>
@@ -51,6 +59,13 @@ public partial class Iris : Plant
         base.Awake();
         LoadData();
         WakeGuard();
+        // Fruitful Bloom: her Sun Yield and her Sun's cooldown, for good like any other node's stat
+        if (!BuildingPreview && SkillTreeManager.HasUnlock(this, FruitfulBloomUnlock))
+        {
+            sunYieldMultiplier += FruitfulBloomSunYield;
+            passiveCooldownAdder -= FruitfulBloomCooldownCut;
+        }
+        passiveCooldownTimer = data.basePassiveCooldown + passiveCooldownAdder;
 
         // free skill readiness on placement - deliberately bypasses UnlockPath3() (which spends
         // sun and adds to totalSunSpent) so this can't be abused for an inflated uproot refund
@@ -95,12 +110,31 @@ public partial class Iris : Plant
     private void UpdatePassive()
     {
         if (_savedTimer > 0f) _savedTimer -= Time.deltaTime;
+        if (_cutTimer > 0f) _cutTimer -= Time.deltaTime;
+        if (occupiedTile != null && passiveCooldownTimer <= 0f)
+        {
+            int made = GenerateSun(SunMade);
+            if (made > 0) SunGenerationParticleEffect.Spawn(GetVisualCenter(), made, 0.25f);
+            passiveCooldownTimer += SunInterval;
+        }
         regenTickTimer += Time.deltaTime;
         if (regenTickTimer >= RegenTickInterval)
         {
             regenTickTimer -= RegenTickInterval;
             Regenerate(maxHealth * RegenPercentPerSecond);
         }
+    }
+
+    // each time she takes damage off another plant the Sun comes sooner (Tommy): a second, at most once a second, and at max Sun level
+    // two for a plant under 50% Health (proposals of the prompt). hits on herself don't count
+    private float _cutTimer;
+
+    private void CutSunCooldown(Plant plant)
+    {
+        if (_cutTimer > 0f || passiveCooldownTimer <= 0f) return;
+        _cutTimer = IrisStats?.sunCutEvery ?? 1f;
+        bool low = IsPath2Maxed && plant.health < plant.maxHealth * (IrisStats?.sunCutLowHealth ?? 0.5f);
+        passiveCooldownTimer -= low ? IrisStats?.sunCutForLow ?? 2f : IrisStats?.sunCutPerShare ?? 1f;
     }
 
     private void Regenerate(float baseHeal)

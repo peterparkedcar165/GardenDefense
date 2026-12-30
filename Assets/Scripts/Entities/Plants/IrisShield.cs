@@ -33,9 +33,12 @@ public partial class Iris
     }
 
     // her part of a hit, through her own armor. it was rolled with the plant's, crit and all, so it isn't again, and nobody takes it
-    // for her
-    public void TakeShare(float amount, DamageType damageType, ElementalType elementalType, Entity source) =>
+    // for her. each time brings her next Sun nearer
+    public void TakeShare(Plant plant, float amount, DamageType damageType, ElementalType elementalType, Entity source)
+    {
+        CutSunCooldown(plant);
         Damage(amount, damageType, elementalType, source, false, ShareTags);
+    }
 
     private void OnAnyEntityHit(EntityEventData hit)
     {

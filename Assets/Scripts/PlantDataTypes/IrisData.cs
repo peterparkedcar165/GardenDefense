@@ -46,8 +46,16 @@ public class IrisData : PlantData
     public float waterweightArmorShred = 20f;
     public float waterweightFallDamageResistanceShred = 0.15f;
 
-    [Header("Path 2 Scaling")]
+    [Header("Sun, path 2 (its cooldown is basePassiveCooldown; the numbers are proposals)")]
+    public int baseSunGenerated = 8;
+    public int path2SunPerLevel = 2;
     public float path2MaxHealthPerLevel = 20f;
+    [Tooltip("seconds off the cooldown each time she takes damage off her plant, at most every sunCutEvery seconds")]
+    public float sunCutPerShare = 1f;
+    public float sunCutEvery = 1f;
+    [Tooltip("max level: the same for a plant under this share of its Health")]
+    public float sunCutForLow = 2f;
+    [Range(0f, 1f)] public float sunCutLowHealth = 0.5f;
 
     [Header("Path 3 Scaling")]
     public float path3GeyserDamagePerLevel = 15f;

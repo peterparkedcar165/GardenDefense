@@ -1004,7 +1004,7 @@ public abstract class Entity : MonoBehaviour
             float shields = bypassShield ? 0f : TotalShield / (1f + hitter.shieldBonusDamage);
             bool his = damageType == DamageType.Physical && Saguaro.Covers(shielded);
             bool whole = !his && guardian.TakesItWhole(shielded, finalDamage - shields);
-            guardian.TakeShare(wholeHit * swing * (whole ? 1f : guardian.GuardShare), damageType, elementalType, source);
+            guardian.TakeShare(shielded, wholeHit * swing * (whole ? 1f : guardian.GuardShare), damageType, elementalType, source);
             if (whole)
             {
                 guardian.HitBack(source, wholeHit);
