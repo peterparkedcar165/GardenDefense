@@ -78,7 +78,7 @@ public abstract class Plant : Entity, IAttackable
     public Tile occupiedTile;
     public GameObject selfPrefab;
 
-    // tracks whether the +0.5 attack range (and Cattail/LeafRanger +15% crit) highground bonus
+    // tracks whether the +0.5 attack range (and Cattail/LeafAssassin +15% crit) highground bonus
     // is currently applied, so ApplyHighgroundBonus can add/remove it exactly once instead of
     // stacking - set on initial placement (Tile.OnMouseDown) and recalculated on every
     // TriggerTransplant, since relocating can move a plant on or off highground
@@ -92,7 +92,7 @@ public abstract class Plant : Entity, IAttackable
         if (shouldHaveBonus == hasHighgroundBonus) return;
         float sign = shouldHaveBonus ? 1f : -1f;
         attackRangeMultiplier += HighgroundRangeBonus * sign;
-        if (this is Cattail || this is LeafRanger)
+        if (this is Cattail || this is LeafAssassin)
             criticalChanceAdder += 0.15f * sign;
         hasHighgroundBonus = shouldHaveBonus;
         OnHighgroundBonusChanged();
@@ -217,7 +217,7 @@ public abstract class Plant : Entity, IAttackable
     private float _circleOwnAlpha = -1f;
 
     // the radius a range circle shows: the range, but no further than the map's farthest corner from where it stands, so a
-    // range wider than the map (the Leaf Ranger's 99, Tommy 2026-12-07: shown so the player sees what blocks his line of
+    // range wider than the map (the Leaf Assassin's 99, Tommy 2026-12-07: shown so the player sees what blocks his line of
     // sight) covers the map with its red parts at a size that reads. ranges up to WideRange never ask the map
     public const float WideRange = 8f;
     public static float RangeCircleRadius(Vector2 at, float range) =>
@@ -1093,7 +1093,7 @@ public abstract class Plant : Entity, IAttackable
 
     // > 0 shows a copy of this plant's own range-circle indicator stuck to its currently
     // highlighted target instead of (or alongside) one centered on the plant itself - e.g.
-    // LeafRanger sticks his Passive's bounce radius onto whichever insect is currently
+    // LeafAssassin sticks his Passive's bounce radius onto whichever insect is currently
     // highlighted/targeted. most plants don't need this (their own range circle already covers
     // what they need to show), so the default is "don't show one". takes the target itself since
     // a flat/ground-plane radius may need to depend on how high that specific target is flying
@@ -1162,7 +1162,7 @@ public abstract class Plant : Entity, IAttackable
         }
 
         // keeps the indicator's size current even while the same target stays highlighted - e.g.
-        // a Passive level bought mid-selection changes LeafRanger's bounce radius immediately
+        // a Passive level bought mid-selection changes LeafAssassin's bounce radius immediately
         if (_targetRangeIndicator != null && _highlightedTarget != null)
         {
             float radius = GetTargetRangeIndicatorRadius(_highlightedTarget);

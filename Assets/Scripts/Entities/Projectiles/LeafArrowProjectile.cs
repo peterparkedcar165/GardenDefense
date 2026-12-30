@@ -1,12 +1,12 @@
 using UnityEngine;
 
-// the Leaf Ranger's arrow (Tommy, 2026-12-08, GD - Leaf Ranger Rework Prompt). in his base kit it pierces like any other
+// the leaf arrow (Tommy, 2026-12-08, GD - Leaf Ranger Rework Prompt). in his base kit it pierces like any other
 // piercing shot: straight on through insects until its Piercing is used up, damage halved from the 2nd hit. with Plant
 // Growth 10.1 (Leaping Arrows) its Piercing bounces from insect to insect instead; with 10.2 (Ricochet) it glances off an
 // obstacle or a cliff it would break on. its ground follows it: after a hit it counts as on the ground of the insect it
 // hit, so once it has hit one on low ground, low obstacles and the cliffs stop it (or it ricochets off them). its range
 // and Long Shot measure its whole path, every bounce and ricochet included
-public class LeafRangerProjectile : Projectile
+public class LeafArrowProjectile : Projectile
 {
     // made once and shared by every hit: nothing writes into it
     private static readonly DamageTag[] HitTags = { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget };
@@ -40,7 +40,7 @@ public class LeafRangerProjectile : Projectile
     private float travelled;
     private Vector3 lastPos;
 
-    // set by LeafRanger right after Initialize(), from his Plant Growth unlocks and LeafRangerData
+    // set by LeafAssassin right after Initialize(), from his Plant Growth unlocks and LeafAssassinData
     public void SetUp(bool leapingArrows, float radius, float speedMultiplier, bool ricochets, float longShotPerTile, float longShotCap)
     {
         leaping = leapingArrows;
@@ -60,7 +60,7 @@ public class LeafRangerProjectile : Projectile
     }
 
     // it flies straight where it was aimed, ahead of its insect (Tommy, 2026-12-24: movement predicted rather than homing; the
-    // leaf ranger and each Leaping Arrows bounce aim with Insect.InterceptFor), its insect only lifting it to a flyer's height
+    // leaf assassin and each Leaping Arrows bounce aim with Insect.InterceptFor), its insect only lifting it to a flyer's height
     protected override bool Homes => false;
 
     protected override bool ShotFromHigh => onHigh;

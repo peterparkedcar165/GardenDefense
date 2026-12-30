@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class LeafRanger : Shooter
+public class LeafAssassin : Shooter
 {
     // his range reaches past the map, but his circle shows (Tommy, 2026-12-07) so the player sees what blocks his line of
     // sight: it covers the map from where he stands (Plant.RangeCircleRadius) with its red parts. the darkness circle
@@ -8,30 +8,30 @@ public class LeafRanger : Shooter
     public override bool ShowDarkCircle => false;
     // his circle covers the map, so it is fainter than the others' 20% (Tommy, 2026-12-08); its red parts stay as they are
     public override float RangeCircleAlpha => 0.1f;
-    private LeafRangerData LRData => data as LeafRangerData;
+    private LeafAssassinData LeafStats => data as LeafAssassinData;
 
     // Plant Growth 10.1, Leaping Arrows (Tommy, 2026-12-08, GD - Leaf Ranger Rework Prompt; his passive's bounce until
     // then): how far a bounced arrow can seek its next target, a flat 2.5 (no Passive scaling any more)
     private bool LeapingArrows => SkillTreeManager.HasUnlock(this, LeapingArrowsUnlock);
-    private float BounceRadius => LRData?.baseBounceRadius ?? 2.5f;
+    private float BounceRadius => LeafStats?.baseBounceRadius ?? 2.5f;
 
     // projectile speed from the first bounce onward, as a % of the arrow's original speed
-    private float BounceSpeedMultiplier => LRData?.bounceSpeedMultiplier ?? 0.66f;
+    private float BounceSpeedMultiplier => LeafStats?.bounceSpeedMultiplier ?? 0.66f;
 
     // Attack max level bonus, Long Shot (Tommy, 2026-12-08; it was +30 Armor Penetration): more damage for every tile the
     // arrow has travelled (its whole path, bounces and ricochets too), up to a cap
-    private float LongShotPerTile => LRData?.longShotPerTile ?? 0.03f;
-    private float LongShotCap => LRData?.longShotCap ?? 0.6f;
+    private float LongShotPerTile => LeafStats?.longShotPerTile ?? 0.03f;
+    private float LongShotCap => LeafStats?.longShotCap ?? 0.6f;
 
     // Passive max level bonus, Hindering Arrows (Tommy, 2026-12-08): a carrier his hit makes drop its passenger can't pick
     // up another insect for this long
-    private float HinderingSeconds => LRData?.hinderingArrowsSeconds ?? 8f;
+    private float HinderingSeconds => LeafStats?.hinderingArrowsSeconds ?? 8f;
 
     // with Leaping Arrows, shows the bounce radius stuck to whichever insect is currently highlighted (his own red target
     // highlight), on top of it - a separate indicator from his own range circle, stuck to the target. none without it
     //
     // BounceRadius is the hypotenuse of a right triangle (see RetargetNextBounce in
-    // LeafRangerProjectile), not a flat ground-plane radius: its two legs are the ground-plane
+    // LeafArrowProjectile), not a flat ground-plane radius: its two legs are the ground-plane
     // distance to a candidate and however high that candidate is flying. this indicator sits
     // flat on the ground under the CURRENT target, so what it should actually show is the
     // ground-plane leg left over once this target's own height has "used up" part of that
@@ -46,14 +46,14 @@ public class LeafRanger : Shooter
     }
 
     // skill tree node unlock ids
-    public const string FocusedStrikesUnlock = "leafranger_focused_strikes";
-    public const string VerdantFocusUnlock   = "leafranger_verdant_focus";
-    public const string InstantSkillUnlock   = "leafranger_instant_skill";
+    public const string FocusedStrikesUnlock = "leafassassin_focused_strikes";
+    public const string VerdantFocusUnlock   = "leafassassin_verdant_focus";
+    public const string InstantSkillUnlock   = "leafassassin_instant_skill";
     // 10.1 and 10.2 (Tommy, 2026-12-08): Leaping Arrows took Executioner's place, Ricochet True Flight's (gone). Executioner
     // is off the tree, kept for later (a candidate for the Skill's max level bonus): no node grants it now
-    public const string LeapingArrowsUnlock  = "leafranger_leaping_arrows";
-    public const string RicochetUnlock       = "leafranger_ricochet";
-    public const string ExecutionerUnlock    = "leafranger_executioner";
+    public const string LeapingArrowsUnlock  = "leafassassin_leaping_arrows";
+    public const string RicochetUnlock       = "leafassassin_ricochet";
+    public const string ExecutionerUnlock    = "leafassassin_executioner";
 
     private const float ExecutionerHealthThreshold = 0.1f;
 
@@ -101,8 +101,8 @@ public class LeafRanger : Shooter
         // passive grants a flat base crit bonus at level 0 plus/Lvl. scaling.
         // set before base.UpdateStats so the derived criticalChance picks it up
         baseCriticalChance = data.baseCriticalChance
-            + (LRData?.baseCritChanceBonus ?? 0.1f)
-            + (LRData?.path2CritChancePerLevel ?? 0.05f) * effectivePath2Level;
+            + (LeafStats?.baseCritChanceBonus ?? 0.1f)
+            + (LeafStats?.path2CritChancePerLevel ?? 0.05f) * effectivePath2Level;
 
         // the attack's max level bonus is Long Shot now (on the arrow), no longer +30 Armor Penetration (Tommy, 2026-12-08)
         base.UpdateStats();
@@ -183,7 +183,7 @@ public class LeafRanger : Shooter
     private void FireArrow(GameObject targetObj, Vector3 targetPos)
     {
         GameObject projectile = Instantiate(projectilePrefab, transform.position, Quaternion.identity);
-        LeafRangerProjectile arrow = projectile.GetComponent<LeafRangerProjectile>();
+        LeafArrowProjectile arrow = projectile.GetComponent<LeafArrowProjectile>();
         if (arrow != null)
         {
             arrow.SetTarget(targetObj);
@@ -195,22 +195,22 @@ public class LeafRanger : Shooter
 
     public override void OnPath1Upgrade(int level)
     {
-        baseAttackDamage   = data.baseAttackDamage   + (LRData?.path1AttackDamagePerLevel  ?? 5f)    * level;
-        baseAttackSpeed    = data.baseAttackSpeed    + (LRData?.path1AttackSpeedPerLevel   ?? 0.05f) * level;
+        baseAttackDamage   = data.baseAttackDamage   + (LeafStats?.path1AttackDamagePerLevel  ?? 5f)    * level;
+        baseAttackSpeed    = data.baseAttackSpeed    + (LeafStats?.path1AttackSpeedPerLevel   ?? 0.05f) * level;
     }
 
     public override void OnPath2Upgrade(int level) { }
 
     public override void OnPath3Upgrade(int level)
     {
-        baseSkillDuration = data.baseSkillDuration + (LRData?.path3SkillDurationPerLevel ?? 0.5f) * level;
+        baseSkillDuration = data.baseSkillDuration + (LeafStats?.path3SkillDurationPerLevel ?? 0.5f) * level;
     }
 
     public override void ActivateSkill()
     {
         skillCooldownTimer = skillCooldown;
-        float aspl = LRData?.path3AttackSpeedBonusPerLevel ?? 0.25f;
-        float bonus = (LRData?.baseSkillAttackSpeedBonus ?? 3f) + aspl * effectivePath3Level + skillDamageMultiplier * magicPower;
+        float aspl = LeafStats?.path3AttackSpeedBonusPerLevel ?? 0.25f;
+        float bonus = (LeafStats?.baseSkillAttackSpeedBonus ?? 3f) + aspl * effectivePath3Level + skillDamageMultiplier * magicPower;
         ApplyEffect(new RapidFocusEffect(this, skillDuration, 1, this, bonus));
     }
 
@@ -228,8 +228,8 @@ public class LeafRanger : Shooter
 
     public override string GetPath1Description(bool details = false)
     {
-        float adpl = LRData?.path1AttackDamagePerLevel ?? 5f;
-        float aspl = LRData?.path1AttackSpeedPerLevel  ?? 0.05f;
+        float adpl = LeafStats?.path1AttackDamagePerLevel ?? 5f;
+        float aspl = LeafStats?.path1AttackSpeedPerLevel  ?? 0.05f;
         string desc = details
             ? $"Shoots slow but precise and fierce arrows at his target, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}."
             : GetAttackDescription();
@@ -243,8 +243,8 @@ public class LeafRanger : Shooter
 
     public override string GetPassiveDescription()
     {
-        float baseCrit = LRData?.baseCritChanceBonus    ?? 0.1f;
-        float critpl   = LRData?.path2CritChancePerLevel ?? 0.05f;
+        float baseCrit = LeafStats?.baseCritChanceBonus    ?? 0.1f;
+        float critpl   = LeafStats?.path2CritChancePerLevel ?? 0.05f;
         float totalCrit = baseCrit + critpl * effectivePath2Level;
         return $"The {GetName()}'s vision can never be impaired.\n\n" +
                $"His hits make carriers drop the insect they are carrying.\n\n" +
@@ -253,8 +253,8 @@ public class LeafRanger : Shooter
 
     public override string GetPath2Description(bool details = false)
     {
-        float baseCrit = LRData?.baseCritChanceBonus    ?? 0.1f;
-        float critpl   = LRData?.path2CritChancePerLevel ?? 0.05f;
+        float baseCrit = LeafStats?.baseCritChanceBonus    ?? 0.1f;
+        float critpl   = LeafStats?.path2CritChancePerLevel ?? 0.05f;
         float totalCrit = baseCrit + critpl * effectivePath2Level;
         string desc = details
             ? $"The {GetName()}'s vision can never be impaired.\n\n" +
@@ -271,16 +271,16 @@ public class LeafRanger : Shooter
 
     public override string GetSkillDesription()
     {
-        float aspl  = LRData?.path3AttackSpeedBonusPerLevel ?? 0.25f;
-        float baseAS = LRData?.baseSkillAttackSpeedBonus    ?? 3f;
+        float aspl  = LeafStats?.path3AttackSpeedBonusPerLevel ?? 0.25f;
+        float baseAS = LeafStats?.baseSkillAttackSpeedBonus    ?? 3f;
         return $"Enter a state of <color=green><b>Rapid Focus</b></color>, increasing <color=green>Attack Speed</color> by <color=green><b>{(baseAS + aspl * effectivePath3Level) * 100f + skillDamageMultiplier * magicPower * 100f:F0}%</b></color>, for <color=green><b>{skillDuration}</b></color> seconds.";
     }
 
     public override string GetPath3Description(bool details = false)
     {
-        float aspl  = LRData?.path3AttackSpeedBonusPerLevel ?? 0.25f;
-        float durpl = LRData?.path3SkillDurationPerLevel    ?? 0.5f;
-        float baseAS = LRData?.baseSkillAttackSpeedBonus    ?? 3f;
+        float aspl  = LeafStats?.path3AttackSpeedBonusPerLevel ?? 0.25f;
+        float durpl = LeafStats?.path3SkillDurationPerLevel    ?? 0.5f;
+        float baseAS = LeafStats?.baseSkillAttackSpeedBonus    ?? 3f;
         string desc = details
             ? $"Enter a state of <color=green><b>Rapid Focus</b></color>, increasing <color=green>Attack Speed</color> by <color=green><b>[({baseAS * 100f:F0}%) + ({aspl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{skillDamageMultiplier * 100f:F0}% Magic Power</color>]</b></color>, for <color=green><b>[({data.baseSkillDuration:F1}) + ({durpl:F1}/Lvl.)]</b></color> seconds."
             : GetSkillDesription();

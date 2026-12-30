@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7cb196e4e86362842ab9d48e27a8f2f8, type: 3}
-  m_Name: LeafRangerSkillTree
+  m_Name: LeafAssassinSkillTree
   m_EditorClassIdentifier: Assembly-CSharp::SkillTreeData
   steps:
   - nodes:
@@ -64,7 +64,7 @@ MonoBehaviour:
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: leafranger_focused_strikes
+      unlockId: leafassassin_focused_strikes
       modifiesSkill: 1
     - id: node5b_verdantfocus
       nodeName: Verdant Focus
@@ -72,7 +72,7 @@ MonoBehaviour:
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: leafranger_verdant_focus
+      unlockId: leafassassin_verdant_focus
       modifiesSkill: 1
     ranksToUnlockNext: 1
   - nodes:
@@ -82,7 +82,7 @@ MonoBehaviour:
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: leafranger_instant_skill
+      unlockId: leafassassin_instant_skill
     ranksToUnlockNext: 1
   - nodes:
     - id: node6_skillcooldown
@@ -124,7 +124,7 @@ MonoBehaviour:
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: leafranger_leaping_arrows
+      unlockId: leafassassin_leaping_arrows
       bonusIn: 1
     - id: node10b_trueflight
       nodeName: Ricochet
@@ -132,6 +132,6 @@ MonoBehaviour:
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: leafranger_ricochet
+      unlockId: leafassassin_ricochet
       bonusIn: 1
     ranksToUnlockNext: 1

@@ -74,7 +74,7 @@ public class PlantData : ScriptableObject
 
     // which plants are Unique (Elder until 2026-12-27, Tommy: "rename Elder to Unique"): one is capped at one live copy
     // (Plant.AtPlacementLimit) and players see a Unique tag on its Discoveries page (Tommy, 2026-12-02). Begonia, Bird of
-    // Paradise, Carrot, Leaf Ranger and Poison Shroom so far
+    // Paradise, Carrot, Leaf Assassin and Poison Shroom so far
     public enum PlantCategory { Normal, Unique }
 
     [Header("Category")]

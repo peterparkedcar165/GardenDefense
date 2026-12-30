@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2239610904645482562}
   - component: {fileID: -8600531894901048057}
   m_Layer: 0
-  m_Name: LeafRangerProjectileFlyParticles
+  m_Name: LeafArrowFlyParticles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -196,7 +196,7 @@ GameObject:
   - component: {fileID: -1919691305825668496}
   - component: {fileID: -2658299900242655830}
   m_Layer: 3
-  m_Name: LeafRangerProjectile
+  m_Name: LeafArrowProjectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -266,7 +266,7 @@ MonoBehaviour:
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 395f96af2c288b54998e40a72b0d59bb, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LeafRangerProjectile
+  m_EditorClassIdentifier: Assembly-CSharp::LeafArrowProjectile
   audioSource: {fileID: -2658299900242655830}
   hit: {fileID: 8300000, guid: 6f3c61af95c8eec429131b926016035f, type: 3}
   minPitch: 0.9
@@ -445,7 +445,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4511358385442513055, guid: dfc9fe41869d6374c97c68862f4a0e8b, type: 3}
       propertyPath: m_Name
-      value: LeafRangerProjectileFlyParticles
+      value: LeafArrowFlyParticles
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

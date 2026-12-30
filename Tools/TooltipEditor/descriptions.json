@@ -1052,9 +1052,9 @@
    ]
   },
   {
-   "id": "LeafRanger",
-   "name": "Leaf Ranger",
-   "file": "Assets/Scripts/Entities/Plants/LeafRanger.cs",
+   "id": "LeafAssassin",
+   "name": "Leaf Assassin",
+   "file": "Assets/Scripts/Entities/Plants/LeafAssassin.cs",
    "element": "Grass",
    "damageType": "Physical",
    "role": "DPS",

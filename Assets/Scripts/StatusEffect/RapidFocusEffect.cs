@@ -3,7 +3,7 @@ public class RapidFocusEffect : StatusEffect
     private readonly float _speedMultiplier;
 
     // Focused Strikes / Verdant Focus (skill tree): both read straight off the source plant's
-    // own unlocks at apply time - only ever constructed by LeafRanger on himself, so source is
+    // own unlocks at apply time - only ever constructed by LeafAssassin on himself, so source is
     // always the same plant as target
     private const float FocusedStrikesCritChanceBonus = 0.15f;
     private const float FocusedStrikesCritDamageBonus = 0.20f;
@@ -17,8 +17,8 @@ public class RapidFocusEffect : StatusEffect
     {
         effectType = Type.positive;
         _speedMultiplier = speedMultiplier;
-        _grantsFocusedStrikes = source is Plant focusedPlant && SkillTreeManager.HasUnlock(focusedPlant, LeafRanger.FocusedStrikesUnlock);
-        _grantsVerdantFocus   = source is Plant verdantPlant && SkillTreeManager.HasUnlock(verdantPlant, LeafRanger.VerdantFocusUnlock);
+        _grantsFocusedStrikes = source is Plant focusedPlant && SkillTreeManager.HasUnlock(focusedPlant, LeafAssassin.FocusedStrikesUnlock);
+        _grantsVerdantFocus   = source is Plant verdantPlant && SkillTreeManager.HasUnlock(verdantPlant, LeafAssassin.VerdantFocusUnlock);
     }
 
     public override void OnApply()

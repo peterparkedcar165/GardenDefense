@@ -10,15 +10,15 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 881ac666979f84144a47178cbfafa15e, type: 3}
-  m_Name: LeafRangerData
-  m_EditorClassIdentifier: Assembly-CSharp::LeafRangerData
+  m_Name: LeafAssassinData
+  m_EditorClassIdentifier: Assembly-CSharp::LeafAssassinData
   plantPrefab: {fileID: 1851713260975089766, guid: 3584e059b79c1d14db47663813476f48, type: 3}
   icon: {fileID: 21300000, guid: e32f7955f2156924a9dca8632cbe022d, type: 3}
   skillIcon: {fileID: 0}
   potLift: 0
   attackStyle: 0
-  plantName: LeafRanger
-  displayName: Leaf Ranger
+  plantName: LeafAssassin
+  displayName: Leaf Assassin
   voicePitchSemitones: 5
   role: 1
   elementalType: 2

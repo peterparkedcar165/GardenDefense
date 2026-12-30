@@ -61,7 +61,7 @@ public abstract class Projectile : MonoBehaviour
     protected float speedMultiplier = 1f;
     protected float VisualHeightOffset { get => _visualHeightOffset; set => _visualHeightOffset = value; }
     // protected rather than private so a subclass with its own post-hit behavior (e.g.
-    // LeafRangerProjectile's bounce-redirect) can still search "every live insect I haven't hit
+    // LeafArrowProjectile's bounce-redirect) can still search "every live insect I haven't hit
     // yet" using the exact same detection/record-keeping everyone else goes through
     protected readonly HashSet<Insect> _alreadyHit = new HashSet<Insect>();
     // reused copy of the insect list for HandleInsectHits, refilled each frame instead of a new array
@@ -222,11 +222,11 @@ public abstract class Projectile : MonoBehaviour
     // the dandelion holds (Interceptable)
     public const int LobbedOrder = 4;
     protected virtual bool StopsAtBlockers => source != null && source.NeedsLineOfSight && _visualHeightOffset <= FliesOverHeight;
-    // the ground the shot's line counts from: its plant's, unless the shot keeps its own (the Leaf Ranger's arrow takes
+    // the ground the shot's line counts from: its plant's, unless the shot keeps its own (the leaf arrow takes
     // the ground of the insect it last hit, Tommy 2026-12-08)
     protected virtual bool ShotFromHigh => source.OnHighground;
     // how far the shot has gone, for maxRange: a straight line from where it started, unless the shot counts its whole
-    // path (the Leaf Ranger's arrow, over every bounce and ricochet)
+    // path (the leaf arrow, over every bounce and ricochet)
     protected virtual float RangeTravelled => Vector3.Distance(spawnPosition, transform.position);
 
     // stopped by a blocker: no hit, but it breaks as it would on an insect (Tommy, 2026-12-02: its break particles and its
@@ -241,13 +241,13 @@ public abstract class Projectile : MonoBehaviour
     }
 
     // the sounds its hit on an insect makes: the plant's attack hit sound (Entity.Damage plays it on every attack hit)
-    // and this shot's own hit clip, for the ones that have one (the Leaf Ranger's)
+    // and this shot's own hit clip, for the ones that have one (the Leaf Assassin's)
     protected virtual void PlayBlockedSounds()
     {
         if (source != null && source.data != null) SfxPlayer.Play(source.data.hitSound, transform.position);
         if (hit != null) PlaySound(hit);
     }
-    // false for a shot that flies straight where it was aimed (the leaf ranger's arrow, aimed ahead with Insect.InterceptFor): its
+    // false for a shot that flies straight where it was aimed (the leaf arrow, aimed ahead with Insect.InterceptFor): its
     // tracked insect only lifts its visual to a flyer's height, and is let go once dead or behind it
     protected virtual bool Homes => true;
 
@@ -428,7 +428,7 @@ public abstract class Projectile : MonoBehaviour
     }
 
     // runs after every registered hit, detection method aside. default: once piercing is used up
-    // (hitCount exceeds it), destroy - a normal pierce-through shot. LeafRangerProjectile
+    // (hitCount exceeds it), destroy - a normal pierce-through shot. LeafArrowProjectile
     // overrides this to redirect toward its next bounce target instead of just dying, while still
     // going through the exact same Base+Visual detection every other projectile uses
     protected virtual void OnAfterHit(Insect insect)

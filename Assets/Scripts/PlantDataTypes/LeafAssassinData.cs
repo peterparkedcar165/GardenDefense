@@ -1,7 +1,7 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "LeafRangerData", menuName = "Scriptable Objects/PlantData/LeafRanger")]
-public class LeafRangerData : PlantData
+[CreateAssetMenu(fileName = "LeafAssassinData", menuName = "Scriptable Objects/PlantData/LeafAssassin")]
+public class LeafAssassinData : PlantData
 {
     public float baseSkillAttackSpeedBonus;
 

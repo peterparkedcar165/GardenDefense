@@ -240,12 +240,14 @@ public class SaveData
     }
 
     // plants renamed after saves began, old plantName then new (Tommy, 2026-12-03: the Cactus is the Saguaro; 2026-12-29:
-    // the Bog Iris is the Iris), and the Discoveries and tutorial keys that changed since (with them, and the Elder tag
-    // that is Unique since 2026-12-27); SaveManager.MigrateRenamedPlants moves a save over when it loads
+    // the Bog Iris is the Iris, the Leaf Ranger the Leaf Assassin), and the Discoveries and tutorial keys that changed
+    // since (with them, and the Elder tag that is Unique since 2026-12-27); SaveManager.MigrateRenamedPlants moves a save
+    // over when it loads
     public static readonly string[][] RenamedPlants =
     {
         new[] { "Cactus", "Saguaro" },
         new[] { "BogIris", "Iris" },
+        new[] { "LeafRanger", "LeafAssassin" },
     };
     public static readonly string[][] RenamedDiscoveries =
     {
@@ -253,7 +255,9 @@ public class SaveData
         new[] { "effects:CactusArmor", "effects:SaguaroArmor" },
         new[] { "tags:PT_Elder", "tags:PT_Unique" },
         new[] { "plants:BogIris", "plants:Iris" },
+        new[] { "plants:LeafRanger", "plants:LeafAssassin" },
     };
+    // the Leaf Ranger's introduction isn't here: the Leaf Assassin is a new plant to meet, so his own shows once (Claude's pick)
     public static readonly string[][] RenamedTutorials = { new[] { "plant_bogiris", "plant_iris" } };
 
     // everything this save keeps under a plant's old name moves to its new one: unlocked, seen, its exp record and its

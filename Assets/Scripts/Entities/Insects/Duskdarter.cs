@@ -166,7 +166,7 @@ public class Duskdarter : FlyingInsect, ICarrierInsect
         return true;
     }
 
-    // Hindering Arrows (LeafRanger): no pickups until this time; a hold while one runs changes nothing
+    // Hindering Arrows (LeafAssassin): no pickups until this time; a hold while one runs changes nothing
     private float _pickupsHeldUntil = float.MinValue;
 
     public void HoldPickups(float seconds)

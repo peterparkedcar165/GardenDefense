@@ -20,7 +20,7 @@ public static class TutorialIds
     public const string PlantIris = "plant_iris";
     public const string PlantDandelion = "plant_dandelion";
     public const string PlantSnowdrop = "plant_snowdrop";
-    public const string PlantLeafRanger = "plant_leafranger";
+    public const string PlantLeafAssassin = "plant_leafassassin";
     public const string PlantAloeVera = "plant_aloevera";
     public const string PlantSaguaro = "plant_saguaro";
     public const string PlantHolly = "plant_holly";

@@ -412,7 +412,7 @@ public static class LightMask
         return March(a, d / dist, dist, skip, level);
     }
 
-    // the way out of what stopped a line at a point, for a ricochet (the Leaf Ranger's arrow, Tommy 2026-12-08): the
+    // the way out of what stopped a line at a point, for a ricochet (the leaf arrow, Tommy 2026-12-08): the
     // pixels within a few of it that stop a line on this ground, their pull away from the point added up and turned to
     // face the line. the way back along the line (dir reversed) when none are near or they give no clear way
     public static Vector2 SurfaceNormal(Vector2 world, Vector2 dir, int level)

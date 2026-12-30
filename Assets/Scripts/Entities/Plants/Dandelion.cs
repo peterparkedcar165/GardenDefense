@@ -36,7 +36,7 @@ public class Dandelion : Shooter
     private const string WindColor = "#B2EBF2";
     private static readonly Color WindTint = new Color(0.698f, 0.922f, 0.949f);
 
-    // wand beam. a piercing bonus from anywhere adds chains, as it adds the leaf ranger's bounces
+    // wand beam. a piercing bonus from anywhere adds chains, as it adds the leaf assassin's bounces
     public int Chains => (DData?.baseChains ?? 1) + (DData?.path2ChainsPerLevel ?? 1) * effectivePath2Level + piercing;
     private float ChainJump => (DData?.chainJumpRange ?? 3f) * Tile.CellSize;
     private float ChainFalloff => DData?.chainFalloff ?? 0.1f;
@@ -380,7 +380,7 @@ public class Dandelion : Shooter
         foreach (Insect i in Insect.allInsects)
         {
             if (i == null || !i.IsAlive || i.team == Team.Friendly || i.isBurrowed || hit.Contains(i)) continue;
-            // as far as the leaf ranger's bounce counts it: along the ground and up to how high it flies
+            // as far as the leaf assassin's bounce counts it: along the ground and up to how high it flies
             float along = Vector2.Distance(ground, i.transform.position);
             float height = i.GetAimPoint().y - i.transform.position.y;
             float distance = Mathf.Sqrt(along * along + height * height);

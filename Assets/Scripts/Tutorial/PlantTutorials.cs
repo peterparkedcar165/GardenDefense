@@ -19,7 +19,7 @@ public static class PlantTutorials
         { "Iris", (TutorialIds.PlantIris, TutorialContent.PlantIris) },
         { "Dandelion", (TutorialIds.PlantDandelion, TutorialContent.PlantDandelion) },
         { "Snowdrop", (TutorialIds.PlantSnowdrop, TutorialContent.PlantSnowdrop) },
-        { "LeafRanger", (TutorialIds.PlantLeafRanger, TutorialContent.PlantLeafRanger) },
+        { "LeafAssassin", (TutorialIds.PlantLeafAssassin, TutorialContent.PlantLeafAssassin) },
         { "AloeVera", (TutorialIds.PlantAloeVera, TutorialContent.PlantAloeVera) },
         { "Saguaro", (TutorialIds.PlantSaguaro, TutorialContent.PlantSaguaro) },
         { "Holly", (TutorialIds.PlantHolly, TutorialContent.PlantHolly) },

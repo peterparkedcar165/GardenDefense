@@ -242,7 +242,7 @@ public class CursorIcon : MonoBehaviour
         // the plant predicts its own placed range: skill tree, both kinds of fertilizer, highground
         // and the melee clamp, with the same formula its real stats use
         float range = cachedPlant.PreviewAttackRange(tile.isHighground);
-        // a range wider than the map shows as far as the map goes (the Leaf Ranger's, Plant.RangeCircleRadius)
+        // a range wider than the map shows as far as the map goes (the Leaf Assassin's, Plant.RangeCircleRadius)
         range = Plant.RangeCircleRadius(tile.transform.position, range);
         rangePreviewCircle.gameObject.SetActive(true);
         rangePreviewCircle.position = new Vector3(tile.transform.position.x, tile.transform.position.y, rangePreviewCircle.position.z);

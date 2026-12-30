@@ -1017,8 +1017,8 @@
    "unlock": "Unlocked by clearing Level 8"
   },
   {
-   "id": "LeafRanger",
-   "name": "Leaf Ranger",
+   "id": "LeafAssassin",
+   "name": "Leaf Assassin",
    "element": "Grass",
    "locked": true,
    "isNew": false,
@@ -1756,8 +1756,8 @@
    "sources": [
     {
      "kind": "plants",
-     "id": "LeafRanger",
-     "name": "Leaf Ranger",
+     "id": "LeafAssassin",
+     "name": "Leaf Assassin",
      "detail": "at max Passive level, every shot he fires: <color=#00FF00><b>+3%</b></color> <color=#00FF00><b>Total <link=\"kw:Attack Speed\">Attack Speed</link></b></color> a stack, up to <color=#00FF00><b>10</b></color> stacks (<color=#00FF00><b>+30%</b></color>), for <color=#00FF00><b>8s</b></color>, refreshed by every shot"
     }
    ],
@@ -1776,8 +1776,8 @@
    "sources": [
     {
      "kind": "plants",
-     "id": "LeafRanger",
-     "name": "Leaf Ranger",
+     "id": "LeafAssassin",
+     "name": "Leaf Assassin",
      "detail": "his skill, for <color=#00FF00><b>8s</b></color>: <color=#00FF00><b>+200%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> (<color=#00FF00><b>+20%</b></color> and <color=#00FF00><b>+1s</b></color> per Skill level); at max level every shot is a volley of <color=#00FF00><b>5</b></color> arrows in a <color=#00FF00><b>30°</b></color> cone. Skill tree: <b>Focused Strikes</b> adds <color=#00FF00><b>+15%</b></color> <color=#FFD700><b><link=\"kw:Crit Chance\">Crit Chance</link></b></color> and <color=#00FF00><b>+20%</b></color> <color=#FFD700><b><link=\"kw:Crit Damage\">Crit Damage</link></b></color>, or <b>Verdant Focus</b> <color=#00FF00><b>+20%</b></color> <color=#00FF00><b><link=\"kw:Grass Damage\">Grass Damage</link></b></color> and <color=#00FF00><b>+20%</b></color> <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color>"
     }
    ],
@@ -3676,8 +3676,8 @@
     },
     {
      "kind": "plants",
-     "id": "LeafRanger",
-     "name": "Leaf Ranger",
+     "id": "LeafAssassin",
+     "name": "Leaf Assassin",
      "detail": ""
     },
     {
@@ -3933,8 +3933,8 @@
     },
     {
      "kind": "plants",
-     "id": "LeafRanger",
-     "name": "Leaf Ranger",
+     "id": "LeafAssassin",
+     "name": "Leaf Assassin",
      "detail": ""
     },
     {
@@ -4052,8 +4052,8 @@
     },
     {
      "kind": "plants",
-     "id": "LeafRanger",
-     "name": "Leaf Ranger",
+     "id": "LeafAssassin",
+     "name": "Leaf Assassin",
      "detail": ""
     },
     {
@@ -6537,7 +6537,7 @@
     "Plants"
    ],
    "desc": "How fast its projectiles fly, in tiles per second.",
-   "how": "A faster projectile reaches its target sooner, and plants that shoot aim ahead of a moving insect by how long the shot will take. The Leaf Ranger's arrows fly at <color=#00FF00><b>10</b></color>, the Sunflower's at <color=#00FF00><b>3</b></color>, and the Aloe Vera's Flash Drop in Plant Growth adds <color=#00FF00><b>2</b></color> to hers. <b><link=\"kw:Underwater\">Underwater</link></b>, every plant that isn't a <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plant loses <color=#00FF00><b>50%</b></color> of its base.",
+   "how": "A faster projectile reaches its target sooner, and plants that shoot aim ahead of a moving insect by how long the shot will take. The Leaf Assassin's arrows fly at <color=#00FF00><b>10</b></color>, the Sunflower's at <color=#00FF00><b>3</b></color>, and the Aloe Vera's Flash Drop in Plant Growth adds <color=#00FF00><b>2</b></color> to hers. <b><link=\"kw:Underwater\">Underwater</link></b>, every plant that isn't a <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plant loses <color=#00FF00><b>50%</b></color> of its base.",
    "tag": "Projectile"
   },
   {

@@ -1442,7 +1442,7 @@ public abstract class Insect : Entity, IAttackable
         return false;
     }
 
-    // where a straight shot from `from` at this speed meets it (Tommy, 2026-12-24: the leaf ranger's arrow aims ahead instead of
+    // where a straight shot from `from` at this speed meets it (Tommy, 2026-12-24: the leaf arrow aims ahead instead of
     // homing): its spot that many seconds ahead (PredictPosition, round its turns and corners), worked out a few times over so the
     // flight time and the spot agree; the flight counts the shot's climb to a flyer's height, as Projectile splits its speed. delay: the shot only leaves that
     // many seconds from now (the acorn knight's shield, on its release frame)

@@ -181,9 +181,9 @@ public static class TutorialContent
         new TutorialPage("And my skill? My snowballs become an <b><color=#00FFFF>Ice Beam</color></b> for a while, and it strikes very, very fast.\n\nHeh heh... it's bedtime for them all."),
     };
 
-    public static readonly TutorialPage[] PlantLeafRanger =
+    public static readonly TutorialPage[] PlantLeafAssassin =
     {
-        new TutorialPage("Shh... quiet. You'll scare them off.\n\nI'm the <b><color=green>Leaf Ranger</color></b>. I take my time, but I make every arrow count."),
+        new TutorialPage("Shh... quiet. You'll scare them off.\n\nI'm the <b><color=green>Leaf Assassin</color></b>. I take my time, but I make every arrow count."),
         new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nDistance doesn't matter, I can shoot across the whole garden. Just make sure nothing's in my way.", TutorialEvents.PlaceThisPlant),
         new TutorialPage("I'm a <b><color=#7FD8BE>Unique</color></b> plant, so there can only be one of me in the garden at a time. I work better alone anyway."),
         new TutorialPage("I don't shoot often, but when I do, it hurts. My arrows deal a lot of <b><color=green>Grass</color></b> <b><color=#A0522D>Physical Damage</color></b>."),

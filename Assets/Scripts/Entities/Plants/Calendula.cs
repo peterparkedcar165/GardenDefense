@@ -888,7 +888,7 @@ public class Calendula : Aura
     // Tommy, 2026-12-27: "cast only if there is a target within the given illumination range (disregarding obstacles)": an
     // insect stands within the light Floral Glow would give this plant. measured as that light is (DarknessManager), so
     // what stands in between doesn't matter, nor does the dark, which the light would lift. it was an insect within the
-    // plant's own reach, for the Leaf Ranger one anywhere on the map. one the plant could never go for doesn't count: under
+    // plant's own reach, for the Leaf Assassin one anywhere on the map. one the plant could never go for doesn't count: under
     // the ground, or a flyer over a melee plant
     private bool TargetInGivenLight(Plant plant)
     {

@@ -633,17 +633,17 @@
    "tile": "<b><color=#8B4513>Dirt Tile</color></b>"
   },
   {
-   "key": "PlantLeafRanger",
-   "id": "plant_leafranger",
+   "key": "PlantLeafAssassin",
+   "id": "plant_leafassassin",
    "level": 10,
-   "speaker": "LeafRanger",
-   "trigger": "The first time Leaf Ranger is brought to a level (Level 10 at the earliest), right after a fertilizer is picked. One introduction a level start: with several new plants, the one unlocked last goes first.",
+   "speaker": "LeafAssassin",
+   "trigger": "The first time Leaf Assassin is brought to a level (Level 10 at the earliest), right after a fertilizer is picked. One introduction a level start: with several new plants, the one unlocked last goes first.",
    "pauses": false,
    "site": "PlantTutorials.TryShow",
    "comment": "",
    "pages": [
     {
-     "text": "Shh... quiet. You'll scare them off.\n\nI'm the <b><color=green>Leaf Ranger</color></b>. I take my time, but I make every arrow count.",
+     "text": "Shh... quiet. You'll scare them off.\n\nI'm the <b><color=green>Leaf Assassin</color></b>. I take my time, but I make every arrow count.",
      "wait": "",
      "note": ""
     },
@@ -673,7 +673,7 @@
      "note": ""
     }
    ],
-   "title": "Leaf Ranger introduction",
+   "title": "Leaf Assassin introduction",
    "tile": "<b><color=green>Grass Tile</color></b>"
   },
   {
@@ -1439,7 +1439,7 @@
   "Iris",
   "Dandelion",
   "Snowdrop",
-  "LeafRanger",
+  "LeafAssassin",
   "AloeVera",
   "Saguaro",
   "Holly",
@@ -1538,8 +1538,8 @@
    "tile": "<b><color=#8B4513>Dirt Tile</color></b>"
   },
   {
-   "cls": "LeafRanger",
-   "name": "Leaf Ranger",
+   "cls": "LeafAssassin",
+   "name": "Leaf Assassin",
    "element": "Grass",
    "color": "#008000",
    "unlock": 10,
