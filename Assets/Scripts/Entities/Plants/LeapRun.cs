@@ -33,8 +33,11 @@ public class LeapRun
     // the way it goes
     public Vector2 Heading { get; private set; } = Vector2.left;
 
-    private Vector2 _from, _land;
+    private Vector2 _land;
     private float _height;
+    // tiles it has flown, over how many it goes up, and how many times faster than that it comes down (1, but for a leap turned
+    // toward something right under it)
+    private float _gone, _rise, _steep = 1f;
     private bool _falling;
 
     // stands here, out of any leap
@@ -64,7 +67,7 @@ public class LeapRun
     }
 
     // goes on toward the goal for this long. a and b: tiles that count as open whatever stands there (where it runs from and to).
-    // a leap once begun is finished first, wherever the goal goes meanwhile. true once it stands at the goal
+    // a leap once begun is finished first, wherever the goal goes meanwhile, unless it is told to Turn. true once it stands at the goal
     public bool Step(Vector2 goal, float speed, float seconds, Tile a = null, Tile b = null)
     {
         TookOff = Landed = Ran = false;
@@ -93,10 +96,12 @@ public class LeapRun
             Heading = way;
             if (MustLeap(way, far, a, b))
             {
-                _from = Position;
-                _land = Landing(way, far, a, b);
-                float length = Mathf.Max(0.01f, Vector2.Distance(_from, _land));
-                _height = Mathf.Min(HighLeap, LowLeap + LeapPerTile * length);
+                _land = Landing(way, far, a, b, 0f, false);
+                float length = Mathf.Max(0.01f, Vector2.Distance(Position, _land));
+                _height = HeightOf(length);
+                _rise = RiseOf(length);
+                _gone = 0f;
+                _steep = 1f;
                 AirTime = 0f;
                 AirLength = length / Mathf.Max(0.01f, speed);
                 InAir = TookOff = true;
@@ -112,12 +117,36 @@ public class LeapRun
         return Vector2.Distance(goal, Position) < 0.01f;
     }
 
+    // in the middle of a leap it goes for another goal instead: from here, as high as it is now, over what is in the way there and
+    // down onto the first open ground. one that is already coming down is over in a moment and is finished first
+    public void Turn(Vector2 goal, float speed, Tile a = null, Tile b = null)
+    {
+        if (!InAir || _falling || Vector2.Distance(Position, _land) < _rise) return;
+        Vector2 to = goal - Position;
+        float far = to.magnitude;
+        if (far < 0.01f) return;
+        Heading = to / far;
+        float up = Mathf.Min(_gone, _rise);
+        _land = Landing(Heading, far, a, b, up, true);
+        float length = Mathf.Max(0.01f, Vector2.Distance(Position, _land));
+        // a longer leap goes higher, up from where it is
+        _height = Mathf.Max(_height, HeightOf(up + length));
+        _rise = Mathf.Max(_rise, RiseOf(up + length));
+        _gone = (1f - Mathf.Sqrt(Mathf.Max(0f, 1f - Hop / _height))) * _rise;
+        _steep = Mathf.Max(1f, _gone / length);
+        AirLength = AirTime + length / Mathf.Max(0.01f, speed);
+    }
+
+    private static float HeightOf(float length) => Mathf.Min(HighLeap, LowLeap + LeapPerTile * length);
+    private static float RiseOf(float length) => Mathf.Max(0.01f, Mathf.Min(RiseTiles, length * 0.5f));
+
     private void Fly(float by)
     {
+        Vector2 before = Position;
         Position = Vector2.MoveTowards(Position, _land, by);
+        _gone += Vector2.Distance(before, Position);
         // up, level at its peak, and down as it went up
-        float gone = Vector2.Distance(_from, Position), left = Vector2.Distance(Position, _land);
-        float t = Mathf.Clamp01(Mathf.Min(gone, left) / Mathf.Max(0.01f, Mathf.Min(RiseTiles, (gone + left) * 0.5f)));
+        float t = Mathf.Clamp01(Mathf.Min(_gone, Vector2.Distance(Position, _land) * _steep) / _rise);
         Hop = _height * t * (2f - t);
     }
 
@@ -145,15 +174,16 @@ public class LeapRun
 
     // where a leap comes down: a little onto the first open ground past what it leaps over that is long enough to land on, all on
     // one height, or the goal when that comes first. obstacle tiles next to each other are one long leap (Tommy, 2026-12-29: "add them
-    // up so that the leaf assassin jumps longer"): it never comes down on one, also where nothing is drawn on it
-    private Vector2 Landing(Vector2 way, float far, Tile a, Tile b)
+    // up so that the leaf assassin jumps longer"): it never comes down on one, also where nothing is drawn on it. least: not nearer
+    // than this. over: it is in the air already, so the first open ground will do
+    private Vector2 Landing(Vector2 way, float far, Tile a, Tile b, float least, bool over)
     {
-        bool level = High(Position), over = false;
+        bool level = High(Position);
         float open = 0f, start = 0f;
         for (float d = Fine; d < far; d += Fine)
         {
             Vector2 at = Position + way * d;
-            bool shut = Shut(at, a, b) || Taken(Tile.At(at), a, b), high = High(at);
+            bool shut = d < least || Shut(at, a, b) || Taken(Tile.At(at), a, b), high = High(at);
             if (!over && !shut && high == level) continue;
             over = true;
             if (shut) { open = 0f; continue; }

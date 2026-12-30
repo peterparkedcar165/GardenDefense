@@ -403,6 +403,16 @@ public class LeafAssassin : Aura
         return drawn != null && drawn.flipX ? Vector2.right : Vector2.left;
     }
 
+    // on his way home he goes for an insect as soon as he finds one, in the middle of a leap as well (Tommy, 2026-12-30: "while the leaf
+    // ranger walks back to his tile, if he finds another valid target, he should interrupt his current path to go towards the new
+    // target"): over plants and obstacles the way home is often one long leap, and that was finished first. the same in a leap at
+    // one that is gone before he gets there (Claude's reading)
+    private void TurnInTheAir()
+    {
+        PickTarget();
+        if (_target != null) _run.Turn((Vector2)_target.transform.position + _side, movementSpeed, occupiedTile, _goingTo);
+    }
+
     private void FightOnThePath(float dt, bool held)
     {
         if (_dash != null) { KeepLethal(dt); return; }
@@ -413,6 +423,7 @@ public class LeafAssassin : Aura
             if (GoOnCutting() || LethalStrike()) return;
             PickTarget();
         }
+        else if (!held && !Strikable(_target)) TurnInTheAir();
         // nothing to fight: home
         if (_target == null)
         {
