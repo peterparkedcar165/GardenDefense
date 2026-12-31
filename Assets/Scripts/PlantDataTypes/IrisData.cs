@@ -3,7 +3,7 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "IrisData", menuName = "Scriptable Objects/PlantData/Iris")]
 public class IrisData : PlantData
 {
-    [Tooltip("tiles she walks a second (Tommy, 2026-12-31: 1.8, after 1.5 and 3)")]
+    [Tooltip("tiles she walks a second, to a plant, home and round a plant alike (Tommy, 2026-12-31: 1.8, after 1.5 and 3)")]
     public float baseMovementSpeed = 1.8f;
     [Tooltip("of her Max Health she regenerates a second while she is on her own tile (Tommy, 2026-12-31), e.g. 0.04 = 4%")]
     public float homeRegenPercent = 0.04f;
@@ -19,8 +19,6 @@ public class IrisData : PlantData
     public float guardPushAside = 0.12f;
     [Tooltip("about how long the plant slides when she pushes it")]
     public float guardSlideSeconds = 0.2f;
-    [Tooltip("how fast she walks round the plant to its other side, of her walking speed, e.g. 0.5 = half (Claude's number)")]
-    public float guardRoundSpeed = 0.5f;
     [Tooltip("her shield is knocked against her when a hit lands while she stands (Tommy, 2026-12-30 and 2026-12-31), played once: one sheet for each height of her breath")]
     public Sprite[] shieldShakeRest;
     public Sprite[] shieldShakeUp;

@@ -114,7 +114,6 @@ MonoBehaviour:
   guardStepIn: 0.25
   guardPushAside: 0.12
   guardSlideSeconds: 0.2
-  guardRoundSpeed: 0.5
   shieldShakeRest:
   - {fileID: 2428567352625967103, guid: edd87dc6d233474abbb2d209d33a2f26, type: 3}
   - {fileID: 1618621211524289665, guid: edd87dc6d233474abbb2d209d33a2f26, type: 3}

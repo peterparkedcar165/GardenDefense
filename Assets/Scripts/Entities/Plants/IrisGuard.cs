@@ -369,7 +369,8 @@ public partial class Iris
             }
         }
         _arrived = false;
-        float speed = MovementSpeed * (IrisStats?.guardRoundSpeed ?? 0.5f) / Mathf.Max(0.01f, StandOut) * Mathf.Rad2Deg;
+        // as fast as she walks anywhere (Tommy, 2026-12-31: "circling a plant should also be the same as the movement speed")
+        float speed = MovementSpeed / Mathf.Max(0.01f, StandOut) * Mathf.Rad2Deg;
         _angle = Mathf.SmoothDampAngle(_angle, _side, ref _angleSpeed, WalkEase, speed, dt);
         PutAt(middle + Toward(_angle) * StandOut);
         bool walks = Mathf.Abs(Mathf.DeltaAngle(_angle, _side)) * Mathf.Deg2Rad * StandOut > NearlyThere;
