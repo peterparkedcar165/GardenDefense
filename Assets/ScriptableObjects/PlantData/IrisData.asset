@@ -139,8 +139,6 @@ MonoBehaviour:
   homeEmblem: {fileID: 21300000, guid: 149a772a34c834426fba03835df03eb3, type: 3}
   homeEmblemOpacity: 0.5
   guardWatchRange: 4
-  guardTurnDegrees: 45
-  guardTurnSeconds: 0.5
   guardAttackerDegrees: 30
   hitBackPerArmor: 0.03
   path1ArmorPerLevel: 8

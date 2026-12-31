@@ -25,12 +25,9 @@ public class IrisData : PlantData
     public Sprite[] shieldShakeDown;
     [Tooltip("seconds a frame of it")]
     public float shieldShakeFrameTime = 0.02f;
-    [Tooltip("tiles within which she turns to an insect that attacks neither her nor the plant she guards")]
+    [Tooltip("tiles within which she turns to an insect that doesn't attack her, at home and on her way. beside a plant only those that attack it count")]
     public float guardWatchRange = 4f;
-    [Tooltip("she changes sides once an insect that only passes is more than this many degrees off, for guardTurnSeconds")]
-    public float guardTurnDegrees = 45f;
-    public float guardTurnSeconds = 0.5f;
-    [Tooltip("and for one that attacks the plant once it is this many degrees off, at once (Tommy, 2026-12-31, that she does; the number is Claude's)")]
+    [Tooltip("she goes round the plant once the insect that attacks it is this many degrees off, at once (Tommy, 2026-12-31, that she does; the number is Claude's)")]
     public float guardAttackerDegrees = 30f;
 
     [Header("Her own tile (Tommy, 2026-12-31)")]

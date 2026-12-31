@@ -321,14 +321,16 @@ public partial class Iris
         }
         Vector2 side = (Vector2)transform.position - (Vector2)_wardTile.transform.position;
         _angle = _side = side.sqrMagnitude > 0.0001f ? Mathf.Atan2(side.y, side.x) * Mathf.Rad2Deg : 180f;
-        _angleSpeed = _turnedFor = 0f;
+        _angleSpeed = 0f;
+        GoRoundTo(FirmSide(_angle));
         _arrived = true;
         SetPlace(Place.Guarding);
     }
 
     // ---------- in between ----------
-    // where she stands round the plant, in degrees, where she is going to stand, and how long the enemy has been elsewhere
-    private float _angle, _side, _angleSpeed, _turnedFor;
+    // where she stands round the plant, in degrees, where she is going to stand, and the same counted on from _angle the way she goes
+    // round, which can be over half a turn
+    private float _angle, _side, _goal, _angleSpeed;
     private bool _arrived;
 
     private float SlideSeconds => IrisStats?.guardSlideSeconds ?? 0.2f;
@@ -341,12 +343,76 @@ public partial class Iris
     // this near to her place, in tiles, she is there
     private const float NearlyThere = 0.02f;
 
+    // her feet under her middle, and how far they reach to each side, in tiles, as her sheets are drawn
+    private const float FeetDown = 0.4f, FeetAside = 0.35f;
+
+    // whether she would stand on firm ground that far from the middle of the plant's tile: on that tile or on ground she can walk on, not
+    // on an obstacle, in water or over a cliff's edge (Tommy, 2026-12-31: "make sure that she doesn't walk around and step on obstacles
+    // or fall off cliffs")
+    private bool HasFooting(Vector2 off)
+    {
+        Vector2 feet = (Vector2)_wardTile.transform.position + off + Vector2.down * FeetDown;
+        int level = LevelOf(_wardTile);
+        for (int side = -1; side <= 1; side++)
+        {
+            Tile under = Tile.At(feet + Vector2.right * (side * FeetAside));
+            if (under != _wardTile && Closed(under, level)) return false;
+        }
+        return true;
+    }
+
+    // the side nearest to the one she wants where she has footing. above the plant she always has, her feet are on its tile there. of two
+    // about as near she takes the one she is at, so an insect behind a cliff doesn't send her to and fro (Claude's pick)
+    private float FirmSide(float wanted)
+    {
+        if (HasFooting(Toward(wanted) * StandOut)) return wanted;
+        float best = 90f, least = float.MaxValue;
+        for (float a = -180f; a < 180f; a += 5f)
+        {
+            if (!HasFooting(Toward(a) * StandOut)) continue;
+            float cost = Mathf.Abs(Mathf.DeltaAngle(wanted, a)) + 0.25f * Mathf.Abs(Mathf.DeltaAngle(_side, a));
+            if (cost < least) { best = a; least = cost; }
+        }
+        return best;
+    }
+
+    private bool FirmRound(float way)
+    {
+        for (float a = 5f; a < Mathf.Abs(way); a += 5f)
+            if (!HasFooting(Toward(_angle + Mathf.Sign(way) * a) * StandOut)) return false;
+        return true;
+    }
+
+    // the shorter way round, or the longer one where only that has footing all along
+    private void GoRoundTo(float side)
+    {
+        _side = side;
+        _angle = Mathf.DeltaAngle(0f, _angle);
+        float way = Mathf.DeltaAngle(_angle, side), other = way > 0f ? way - 360f : way + 360f;
+        if (!FirmRound(way) && FirmRound(other)) way = other;
+        _goal = _angle + way;
+        // one heading for the whole walk, so she doesn't change from walking forward to back halfway round
+        Vector2 along = Toward(_side) - Toward(_angle);
+        if (along.sqrMagnitude > 0.0001f) _heading = along.normalized;
+    }
+
+    // with no footing all the way on either side she squeezes past close to the plant, her feet on its own tile
+    private Vector2 KeepFooting(Vector2 off)
+    {
+        if (HasFooting(off)) return off;
+        Vector2 aside = new Vector2(Mathf.Clamp(off.x, FeetAside - 0.5f, 0.5f - FeetAside), off.y);
+        Vector2 up = new Vector2(off.x, Mathf.Max(off.y, FeetDown - 0.5f));
+        bool a = HasFooting(aside), b = HasFooting(up);
+        if (a && b) return (aside - off).sqrMagnitude < (up - off).sqrMagnitude ? aside : up;
+        return a ? aside : b ? up : new Vector2(aside.x, up.y);
+    }
+
     private static Vector2 Toward(float degrees) => new Vector2(Mathf.Cos(degrees * Mathf.Deg2Rad), Mathf.Sin(degrees * Mathf.Deg2Rad));
 
     // she walks from one side of the plant to the other, and pushes it once she is there (Tommy, 2026-12-30: "she should be walking,
     // rather than quickly rotating. it should be a smooth walk from the iris from one corner to the other, and then the plant simply
-    // gets slightly pushed"). until then it stays where it is. she goes round it the shorter way, not through it (Claude's pick).
-    // true while she walks
+    // gets slightly pushed"). until then it stays where it is. only for an insect that attacks the plant, and at once (Tommy, 2026-12-31:
+    // "she should only circle around the protected plants for insects that would attack the protected plant"). true while she walks
     private bool StandBetween(float dt)
     {
         Vector2 middle = _wardTile.transform.position;
@@ -355,28 +421,16 @@ public partial class Iris
             Vector2 to = (Vector2)_enemy.GetAimPoint() - middle;
             if (to.sqrMagnitude > 0.01f)
             {
-                float there = Mathf.Atan2(to.y, to.x) * Mathf.Rad2Deg;
-                float off = _enemyAttacks ? IrisStats?.guardAttackerDegrees ?? 30f : IrisStats?.guardTurnDegrees ?? 45f;
-                if (Mathf.Abs(Mathf.DeltaAngle(_side, there)) <= off) _turnedFor = 0f;
-                else _turnedFor += dt;
-                // at once as she gets there and for one that attacks the plant (Tommy, 2026-12-31: "she also should be repositioning
-                // for insects that attack the plant"), else only when the enemy has really gone round (a proposal of the prompt)
-                if (_arrived || _turnedFor > (_enemyAttacks ? 0f : IrisStats?.guardTurnSeconds ?? 0.5f))
-                {
-                    _side = there;
-                    _turnedFor = 0f;
-                    // one heading for the whole walk, so she doesn't change from walking forward to back halfway round
-                    Vector2 way = Toward(_side) - Toward(_angle);
-                    if (way.sqrMagnitude > 0.0001f) _heading = way.normalized;
-                }
+                float there = FirmSide(Mathf.Atan2(to.y, to.x) * Mathf.Rad2Deg);
+                if (_arrived || Mathf.Abs(Mathf.DeltaAngle(_side, there)) > (IrisStats?.guardAttackerDegrees ?? 30f)) GoRoundTo(there);
             }
         }
         _arrived = false;
         // as fast as she walks anywhere (Tommy, 2026-12-31: "circling a plant should also be the same as the movement speed")
         float speed = MovementSpeed / Mathf.Max(0.01f, StandOut) * Mathf.Rad2Deg;
-        _angle = Mathf.SmoothDampAngle(_angle, _side, ref _angleSpeed, WalkEase, speed, dt);
-        PutAt(middle + Toward(_angle) * StandOut);
-        bool walks = Mathf.Abs(Mathf.DeltaAngle(_angle, _side)) * Mathf.Deg2Rad * StandOut > NearlyThere;
+        _angle = Mathf.SmoothDamp(_angle, _goal, ref _angleSpeed, WalkEase, speed, dt);
+        PutAt(middle + KeepFooting(Toward(_angle) * StandOut));
+        bool walks = Mathf.Abs(_goal - _angle) * Mathf.Deg2Rad * StandOut > NearlyThere;
         if (!walks) _ward.PushAside(-Toward(_side) * PushedAside, SlideSeconds);
         SortBesideWard();
         return walks;
@@ -399,8 +453,6 @@ public partial class Iris
     // an insect nearly right above or below her doesn't turn her
     private const float TurnBeyond = 0.15f;
     private Insect _enemy;
-    // that one attacks her or the plant she is beside, it isn't just near
-    private bool _enemyAttacks;
     // some insect is after her or that plant right now
     private bool _aggroed;
     // when an insect last hit either of them. a mildly aggressive one forgets the plant with its bite, until it may bite again, and a
@@ -413,7 +465,8 @@ public partial class Iris
     private float _nextLook;
     private Vector2 _heading;
 
-    // the nearest one that attacks the plant she is beside, or her at home and on her way, else the nearest within 4 tiles
+    // the nearest one that attacks the plant she is beside, and no other there (Tommy, 2026-12-31). at home and on her way the nearest
+    // that attacks her, else the nearest within 4 tiles
     private void LookForEnemy(float dt)
     {
         _nextLook -= dt;
@@ -431,7 +484,7 @@ public partial class Iris
         {
             if (insect == null || !insect.IsAlive || insect.isBurrowed) continue;
             float far = Vector2.Distance(from, insect.GetAimPoint());
-            if (far <= anyFar) { any = insect; anyFar = far; }
+            if (Ward == null && far <= anyFar) { any = insect; anyFar = far; }
             bool after = Attacks(insect, prey);
             _aggroed |= after;
             if (!after && !(_hitUs.TryGetValue(insect, out float at) && Time.time - at <= AttackerFor)) continue;
@@ -439,7 +492,6 @@ public partial class Iris
             if (far < attackerFar) { attacker = insect; attackerFar = far; }
         }
         _enemy = attacker != null ? attacker : any;
-        _enemyAttacks = attacker != null;
     }
 
     private void RememberHit(Insect insect)
