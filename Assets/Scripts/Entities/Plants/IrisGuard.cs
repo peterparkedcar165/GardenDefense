@@ -25,7 +25,7 @@ public partial class Iris
 
     private Collider2D _ownCollider;
     private int _restOrder;
-    private Sprite _restSprite;
+    private Material _restMaterial;
 
     // the plant she shields right now, null while she is on her way or at home
     public Plant Ward => _place == Place.Guarding && !WardGone ? _ward : null;
@@ -36,7 +36,7 @@ public partial class Iris
         _ownCollider = GetComponent<Collider2D>();
         if (MainRenderer == null) return;
         _restOrder = MainRenderer.sortingOrder;
-        _restSprite = MainRenderer.sprite;
+        _restMaterial = MainRenderer.sharedMaterial;
     }
 
     // ---------- her place on the tiles ----------
@@ -560,7 +560,7 @@ public partial class Iris
             Animate(walks);
         }
         UpdatePicking();
-        ShowHomeMark(_place != Place.Home);
+        ShowHomeMark(true);
         UpdateClickSpot();
     }
 
@@ -593,49 +593,43 @@ public partial class Iris
         mine.shift = new Vector2(0f, Mathf.MoveTowards(mine.shift.y, lift, Time.unscaledDeltaTime * 3f));
     }
 
-    // ---------- her own tile while she is away ----------
-    // a faint copy of her shimmers there from the moment she sets out until she is back, "just so that the player knows where she
-    // belongs" (Tommy, 2026-12-30). it stands still, as she does in her first idle frame. while she picks another plant it is lit in
-    // the light blue of the plants she can go to, since a click there calls her back. how faint and how slow are Claude's picks
-    private const float ShimmerLow = 0.16f, ShimmerHigh = 0.42f, ShimmerSeconds = 2.4f, ShimmerFadeIn = 0.4f;
-    private static readonly Color ShimmerColor = new Color(0.82f, 0.94f, 1f);
+    // ---------- her own tile ----------
+    // her emblem lies flat on it at half opacity (Tommy, 2026-12-31: "this is going to be the emblem that's going to be rendered under the
+    // iris where she is placed", "we'll leave it at opacity 50%, on the tile she belongs"), all the while she is planted: under her at
+    // home and on its own while she is away. until then a faint copy of her shimmered there while she was gone. while she picks another
+    // plant from beside one it is lit in the light blue of those she can go to, since a click there calls her back
+    // over the ground, the raised ground, the dirt patch and a Flower Pot, and under boulders, trees, shadows and all that stands or walks
+    private const string EmblemLayer = "Colliders";
+    private const int EmblemOrder = -3;
     private SpriteRenderer _homeMark;
     private Tile _homeMarkTile;
-    private float _homeMarkSince;
 
     private void ShowHomeMark(bool show)
     {
-        if (_homeMark != null && (!show || _homeMarkTile != occupiedTile))
+        Sprite emblem = IrisStats?.homeEmblem;
+        if (!show || emblem == null)
         {
-            Destroy(_homeMark.gameObject);
+            if (_homeMark != null) Destroy(_homeMark.gameObject);
             _homeMark = null;
-        }
-        if (!show) return;
-        SpriteRenderer body = MainRenderer;
-        if (body == null) return;
-        if (_homeMark == null)
-        {
-            _homeMark = new GameObject("IrisHome").AddComponent<SpriteRenderer>();
-            _homeMark.sprite = _restSprite != null ? _restSprite : body.sprite;
-            _homeMark.flipX = body.flipX;
-            _homeMark.sortingLayerID = body.sortingLayerID;
-            // under her own body as she leaves and comes back
-            _homeMark.sortingOrder = _restOrder - 1;
-            _homeMark.transform.position = occupiedTile.transform.position + (body.transform.position - transform.position);
-            _homeMark.transform.localScale = body.transform.lossyScale;
-            if (occupiedTile.underTreeTop) SortBehindTrees(_homeMark.gameObject);
-            _homeMarkTile = occupiedTile;
-            _homeMarkSince = Time.unscaledTime;
-        }
-        if (Picking && _wardTile != null)
-        {
-            _homeMark.color = new Color(PickColor.r, PickColor.g, PickColor.b, CallBackAlpha);
+            _homeMarkTile = null;
             return;
         }
-        float since = Time.unscaledTime - _homeMarkSince;
-        float wave = 0.5f - 0.5f * Mathf.Cos(since / ShimmerSeconds * 2f * Mathf.PI);
-        Color color = ShimmerColor;
-        color.a = Mathf.Lerp(ShimmerLow, ShimmerHigh, wave) * Mathf.Clamp01(since / ShimmerFadeIn);
+        if (_homeMark == null)
+        {
+            _homeMark = new GameObject("IrisEmblem").AddComponent<SpriteRenderer>();
+            _homeMark.sprite = emblem;
+            // lit like her own body
+            if (_restMaterial != null) _homeMark.sharedMaterial = _restMaterial;
+            _homeMark.sortingLayerName = EmblemLayer;
+            _homeMark.sortingOrder = EmblemOrder;
+        }
+        if (_homeMarkTile != occupiedTile)
+        {
+            _homeMarkTile = occupiedTile;
+            _homeMark.transform.position = occupiedTile.transform.position;
+        }
+        Color color = Picking && _wardTile != null ? PickColor : Color.white;
+        color.a = IrisStats.homeEmblemOpacity;
         _homeMark.color = color;
     }
 
@@ -710,7 +704,7 @@ public partial class Iris
     // the plants she can go to are lit, the rest dimmed (a proposal of the prompt), and where she is away the faint copy of her on her
     // own tile is lit too, to call her back (Claude's pick, as is the light blue of her name)
     private static readonly Color PickColor = new Color(0.31f, 0.765f, 0.969f);
-    private const float DimTo = 0.45f, CallBackAlpha = 0.5f;
+    private const float DimTo = 0.45f;
     private bool _picking;
     private float _nextPickLook;
     private readonly List<Plant> _open = new List<Plant>();

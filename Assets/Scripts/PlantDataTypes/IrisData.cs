@@ -31,6 +31,11 @@ public class IrisData : PlantData
     public float guardTurnDegrees = 45f;
     public float guardTurnSeconds = 0.5f;
 
+    [Header("Her own tile (Tommy, 2026-12-31)")]
+    [Tooltip("her emblem, flat on the tile she is planted on, under her while she is there and on its own while she is away")]
+    public Sprite homeEmblem;
+    [Range(0f, 1f)] public float homeEmblemOpacity = 0.5f;
+
     [Header("Guard, path 1 (Tommy: she takes a share of each direct hit on her plant, and hits back; the numbers are proposals)")]
     [Tooltip("of each hit on the plant, after its armor, what she takes of it as true damage, e.g. 0.4 = 40%")]
     [Range(0f, 1f)] public float baseGuardShare = 0.4f;
