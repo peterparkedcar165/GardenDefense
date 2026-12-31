@@ -27,7 +27,7 @@ public class IrisData : PlantData
     public Sprite[] shieldShakeDown;
     [Tooltip("seconds a frame of it")]
     public float shieldShakeFrameTime = 0.02f;
-    [Tooltip("tiles within which she turns to an insect that attacks neither her nor the plant she guards, and closes her eyes for it at home")]
+    [Tooltip("tiles within which she turns to an insect that attacks neither her nor the plant she guards")]
     public float guardWatchRange = 4f;
     [Tooltip("she changes sides once the enemy is more than this many degrees off, for guardTurnSeconds")]
     public float guardTurnDegrees = 45f;

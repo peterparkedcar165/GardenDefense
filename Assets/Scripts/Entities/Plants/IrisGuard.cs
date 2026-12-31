@@ -388,6 +388,8 @@ public partial class Iris
     // an insect nearly right above or below her doesn't turn her
     private const float TurnBeyond = 0.15f;
     private Insect _enemy;
+    // that one goes for her or for the plant she is beside, it isn't just near
+    private bool _aggroed;
     private float _nextLook;
     private Vector2 _heading;
 
@@ -411,6 +413,7 @@ public partial class Iris
             if (far < attackerFar && Attacks(insect, prey)) { attacker = insect; attackerFar = far; }
         }
         _enemy = attacker != null ? attacker : any;
+        _aggroed = attacker != null;
     }
 
     private static bool Attacks(Insect insect, Plant plant) =>
@@ -434,20 +437,19 @@ public partial class Iris
     private static readonly int BackState = Animator.StringToHash("WalkBack");
     private static readonly int GuardState = Animator.StringToHash("Guard");
     private int _shownState;
-    // how long her eyes stay closed at home once nothing is near any more, and what is left of it
+    // how long her eyes stay closed once nothing is after them any more, so they don't open between two attacks (Claude's number), and
+    // what is left of it
     private const float BracedFor = 1f;
     private float _braced;
 
     // the way her shield faces she walks forward, the other way back (a proposal of the prompt). straight up or down it is the insect
-    // that says which. standing, her eyes are closed while she guards and never close otherwise (Tommy, 2026-12-30: "guarding
-    // animation", "regular idle animation"). at home she guards herself (Tommy, 2026-12-31: "the eyes closing animation and the shield
-    // jiggle animation should also work for whenever she is not guarding another plant"): closed while there is an insect she turns
-    // to, and a second after the last one or the last hit, so they don't flicker (Claude's reading)
+    // that says which. standing, her eyes are closed while an insect is after her or after the plant she
+    // protects, and open otherwise, at home and beside a plant alike (Tommy, 2026-12-31: "the eyes should only be closing when an insect
+    // is aggrod against her, or against the plant she is protecting"). a ranged one is from the start of its shot until it lands
     private void Animate(bool walks)
     {
         if (bodyAnimator == null || bodyAnimator.runtimeAnimatorController == null) return;
-        bool guards = _place == Place.Guarding || (IsHome && _braced > 0f);
-        int state = guards && bodyAnimator.HasState(0, GuardState) ? GuardState : IdleState;
+        int state = _braced > 0f && bodyAnimator.HasState(0, GuardState) ? GuardState : IdleState;
         if (walks)
         {
             float shield = MainRenderer != null && MainRenderer.flipX ? 1f : -1f;
@@ -481,7 +483,6 @@ public partial class Iris
     protected override void ShakeFromHit(bool tick)
     {
         Sprite[] one = IrisStats?.shieldShakeRest;
-        if (!tick) _braced = BracedFor;
         if (tick || !Stands || one == null || one.Length == 0) base.ShakeFromHit(tick);
         else if (_shieldShake < 0f) _shieldShake = 0f;
     }
@@ -561,7 +562,7 @@ public partial class Iris
         else if (dt > 0f)
         {
             LookForEnemy(dt);
-            if (_enemy != null) _braced = BracedFor;
+            if (_aggroed) _braced = BracedFor;
             else _braced -= dt;
             // still walking as she gets to the plant: she may go on round it
             if (_place == Place.Walking) { Walk(dt); walks = _place != Place.Home; }
