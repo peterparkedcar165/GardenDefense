@@ -149,6 +149,9 @@ MonoBehaviour:
   path3AegisShieldPerLevel: 0.05
   path3SkillDurationPerLevel: 1
   aegisFireResistance: 0.35
+  aegisBubble: {fileID: 21300000, guid: 8a858e0686a64f2681d98cc91254aad0, type: 3}
+  aegisBubbleSize: 1.2
+  aegisBubbleOpacity: 0.35
   waterweightDuration: 8
   waterweightArmorShred: 20
   waterweightFallDamageResistanceShred: 0.15

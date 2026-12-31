@@ -53,6 +53,12 @@ public class IrisData : PlantData
     public float path3SkillDurationPerLevel = 1f;
     [Tooltip("Fire Resistance each has while its shield holds, e.g. 0.35 = 35%")]
     public float aegisFireResistance = 0.35f;
+    [Tooltip("the water bubble in front of each plant it shields (Tommy, 2026-12-31)")]
+    public Sprite aegisBubble;
+    [Tooltip("how wide the bubble is, in longer sides of the plant as it is drawn: 1.2 = 20% bigger (Tommy, 2026-12-31)")]
+    public float aegisBubbleSize = 1.2f;
+    [Tooltip("the same for as long as the shield holds (Tommy, 2026-12-31)")]
+    [Range(0f, 1f)] public float aegisBubbleOpacity = 0.35f;
     [Tooltip("max level: Waterweight on whatever hits either of them")]
     public float waterweightDuration = 8f;
     public float waterweightArmorShred = 20f;

@@ -182,7 +182,7 @@ public partial class Iris : Plant
         // one from before gives way, whatever is left of it
         to.RemoveEffect<TidalAegisEffect>();
         to.ApplyEffect(aegis);
-        AegisLook.Show(to, aegis, IrisStats?.homeEmblem, _restMaterial);
+        AegisLook.Show(to, aegis, IrisStats, _restMaterial);
     }
 
     // auto cast: "this will be used the moment either she or her protected plant reach 15%" (Tommy, 2026-12-31), shields counted
