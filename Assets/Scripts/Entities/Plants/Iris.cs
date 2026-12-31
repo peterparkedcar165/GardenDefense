@@ -242,15 +242,16 @@ public partial class Iris : Plant
 
     // both texts are Tommy's (2026-12-31), the real numbers here and the percentages with shift, as he asked. Attack and Passive like
     // every other plant's paths, not Guard and Sun any more, now that guarding is in the passive (Claude's reading)
+    // every form of "Protect" wears the water color (Tommy, 2026-12-31: "any iteration of protect should be water colored")
     public override string GetAttackDescription() =>
-        $"The <color=#4FC3F7><b>{DisplayName}</b></color> does not <b>Attack</b>. Instead, she retaliates <color={PlantData.ElementalColor(elementalType)}><b>{HitBackShare * 100f:F0}%</b></color> of the damage dealt from enemies' direct attacks against her or her <b>Protected</b> ally as {PlantData.DamageTypeLabel(damageType)}.\n\n" +
+        $"The <color=#4FC3F7><b>{DisplayName}</b></color> does not <b>Attack</b>. Instead, she retaliates <color={PlantData.ElementalColor(elementalType)}><b>{HitBackShare * 100f:F0}%</b></color> of the damage dealt from enemies' direct attacks against her or her <color=#4FC3F7><b>Protected</b></color> ally as {PlantData.DamageTypeLabel(damageType)}.\n\n" +
         $"When standing in her own tile, she regenerates <color=green><b>{maxHealth * HomeRegenPercent:0.#}</b></color> <color=red><b>Health</b></color> every second. Otherwise, she regenerates <color=green><b>{maxHealth * AwayRegenPercent:0.#}</b></color>.\n\n" +
         $"Under <color=green><b>{maxHealth * RestBelow:F0}</b></color> <color=red><b>Health</b></color>, she returns to her tile to rest, until she heals back to at least <color=green><b>{maxHealth * RestUntil:F0}</b></color>.";
 
     public override string GetPassiveDescription() =>
-        $"The <color=#4FC3F7><b>{DisplayName}</b></color> can be repositioned to <b>Protect</b> a plant in range.\n\n" +
-        $"When <b>Protecting</b> a plant, <color=green><b>{GuardShare * 100f:F0}%</b></color> of direct damage taken by the plant will be redirected to the <color=#4FC3F7><b>{DisplayName}</b></color> as {PlantData.DamageTypeLabel(DamageType.True)}.\n\n" +
-        $"The <color=#4FC3F7><b>{DisplayName}</b></color> generates <color=green><b>{SunMade}</b></color> <color=yellow>Sun</color> every <color=green><b>{SunInterval:F1}</b></color> seconds. Taking damage from <b>Protecting</b> a plant reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutPerShare ?? 1f)}</b></color>.";
+        $"The <color=#4FC3F7><b>{DisplayName}</b></color> can be repositioned to <color=#4FC3F7><b>Protect</b></color> a plant in range.\n\n" +
+        $"When <color=#4FC3F7><b>Protecting</b></color> a plant, <color=green><b>{GuardShare * 100f:F0}%</b></color> of direct damage taken by the plant will be redirected to the <color=#4FC3F7><b>{DisplayName}</b></color> as {PlantData.DamageTypeLabel(DamageType.True)}.\n\n" +
+        $"The <color=#4FC3F7><b>{DisplayName}</b></color> generates <color=green><b>{SunMade}</b></color> <color=yellow>Sun</color> every <color=green><b>{SunInterval:F1}</b></color> seconds. Taking damage from <color=#4FC3F7><b>Protecting</b></color> a plant reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutPerShare ?? 1f)}</b></color>.";
 
     private static string Seconds(float s) => s.ToString("0.##") + (Mathf.Approximately(s, 1f) ? " second" : " seconds");
 
@@ -259,14 +260,14 @@ public partial class Iris : Plant
         int armorpl = IrisStats?.path1ArmorPerLevel ?? 8;
         float hppl = IrisStats?.path1MaxHealthPerLevel ?? 30f;
         string desc = details
-            ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> does not <b>Attack</b>. Instead, she retaliates <color={PlantData.ElementalColor(elementalType)}><b>[{(IrisStats?.hitBackPerArmor ?? 0.01f) * 100f:0.##}% per Armor]</b></color> of the damage dealt from enemies' direct attacks against her or her <b>Protected</b> ally as {PlantData.DamageTypeLabel(damageType)}.\n\n" +
+            ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> does not <b>Attack</b>. Instead, she retaliates <color={PlantData.ElementalColor(elementalType)}><b>[{(IrisStats?.hitBackPerArmor ?? 0.01f) * 100f:0.##}% per Armor]</b></color> of the damage dealt from enemies' direct attacks against her or her <color=#4FC3F7><b>Protected</b></color> ally as {PlantData.DamageTypeLabel(damageType)}.\n\n" +
               $"When standing in her own tile, she regenerates <color=green><b>{HomeRegenPercent * 100f:0.##}%</b></color> of her <color=red><b>Max Health</b></color> every second. Otherwise, she regenerates <color=green><b>{AwayRegenPercent * 100f:0.##}%</b></color>.\n\n" +
               $"Under <color=green><b>{RestBelow * 100f:F0}%</b></color> <color=red><b>Health</b></color>, she returns to her tile to rest, until she heals back to at least <color=green><b>{RestUntil * 100f:F0}%</b></color>."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=#00CED1><b>Armor</b></color> by <color=green><b>{armorpl}</b></color> per level. [<color=green><b>+{armorpl * effectivePath1Level}</b></color>]\n\n" +
                $"Increase <color=red><b>Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{PathMaxHealthBonus:F0}</b></color>]\n\n" +
-               $"{Level5Section(path1Level, $"Whenever an insect would inflict a <b>Status Effect</b> on the <b>Protected</b> plant, it goes to the <color=#4FC3F7><b>{DisplayName}</b></color> instead.")}\n\n" +
+               $"{Level5Section(path1Level, $"Whenever an insect would inflict a <b>Status Effect</b> on the <color=#4FC3F7><b>Protected</b></color> plant, it goes to the <color=#4FC3F7><b>{DisplayName}</b></color> instead.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }
@@ -276,14 +277,14 @@ public partial class Iris : Plant
         int sunpl = IrisStats?.path2SunPerLevel ?? 2;
         float sharepl = (IrisStats?.path2GuardSharePerLevel ?? 0.05f) * 100f;
         string desc = details
-            ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> can be repositioned to <b>Protect</b> a plant in range.\n\n" +
-              $"When <b>Protecting</b> a plant, <color=green><b>[({(IrisStats?.baseGuardShare ?? 0.5f) * 100f:F0}%) + ({sharepl:F0}%/Lvl.)]</b></color> of direct damage taken by the plant will be redirected to the <color=#4FC3F7><b>{DisplayName}</b></color> as {PlantData.DamageTypeLabel(DamageType.True)}.\n\n" +
-              $"The <color=#4FC3F7><b>{DisplayName}</b></color> generates <color=green><b>[({IrisStats?.baseSunGenerated ?? 8}) + ({sunpl}/Lvl.)]</b></color> <color=yellow>Sun</color> every <color=green><b>{SunInterval:F1}</b></color> seconds. Taking damage from <b>Protecting</b> a plant reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutPerShare ?? 1f)}</b></color>."
+            ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> can be repositioned to <color=#4FC3F7><b>Protect</b></color> a plant in range.\n\n" +
+              $"When <color=#4FC3F7><b>Protecting</b></color> a plant, <color=green><b>[({(IrisStats?.baseGuardShare ?? 0.5f) * 100f:F0}%) + ({sharepl:F0}%/Lvl.)]</b></color> of direct damage taken by the plant will be redirected to the <color=#4FC3F7><b>{DisplayName}</b></color> as {PlantData.DamageTypeLabel(DamageType.True)}.\n\n" +
+              $"The <color=#4FC3F7><b>{DisplayName}</b></color> generates <color=green><b>[({IrisStats?.baseSunGenerated ?? 8}) + ({sunpl}/Lvl.)]</b></color> <color=yellow>Sun</color> every <color=green><b>{SunInterval:F1}</b></color> seconds. Taking damage from <color=#4FC3F7><b>Protecting</b></color> a plant reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutPerShare ?? 1f)}</b></color>."
             : GetPassiveDescription();
         return $"Special:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=yellow><b>Sun Generated</b></color> by <color=green><b>{sunpl}</b></color> per level. [<color=green><b>+{sunpl * effectivePath2Level}</b></color>]\n\n" +
                $"Increase <color=green><b>Damage Redirection</b></color> by <color=green><b>{sharepl:F0}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath2Level:F0}%</b></color>]\n\n" +
-               $"{Level5Section(path2Level, $"When <b>Protecting</b> a plant, <color=green><b>{(IrisStats?.healShare ?? 0.35f) * 100f:F0}%</b></color> of the <b>Healing</b> received on either the <color=#4FC3F7><b>{DisplayName}</b></color> or the <b>Protected</b> plant is also given to the other.")}\n\n" +
+               $"{Level5Section(path2Level, $"When <color=#4FC3F7><b>Protecting</b></color> a plant, <color=green><b>{(IrisStats?.healShare ?? 0.35f) * 100f:F0}%</b></color> of the <b>Healing</b> received on either the <color=#4FC3F7><b>{DisplayName}</b></color> or the <color=#4FC3F7><b>Protected</b></color> plant is also given to the other.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }

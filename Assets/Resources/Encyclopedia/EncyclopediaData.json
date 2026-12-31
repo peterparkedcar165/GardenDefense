@@ -3779,6 +3779,12 @@
      "detail": ""
     },
     {
+     "kind": "plants",
+     "id": "Iris",
+     "name": "Iris",
+     "detail": "retaliation"
+    },
+    {
      "kind": "insects",
      "id": "BombardierBeetle",
      "name": "Bombardier Beetle",
@@ -4450,12 +4456,6 @@
      "id": "Saguaro",
      "name": "Saguaro",
      "detail": "hit back"
-    },
-    {
-     "kind": "plants",
-     "id": "Iris",
-     "name": "Iris",
-     "detail": "retaliation"
     }
    ],
    "more": 0

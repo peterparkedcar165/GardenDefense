@@ -7,7 +7,9 @@ using UnityEngine;
 public partial class Iris
 {
     private static readonly DamageTag[] ShareTags = { DamageTag.Redirected };
-    private static readonly DamageTag[] HitBackTags = { DamageTag.PassiveDamage, DamageTag.Counter };
+    // Attack and Counter (Tommy, 2026-12-31: "it should also be tagged attack and counter damage"). not passive damage any more, as it
+    // is in her Attack path now (Claude's reading). so it can miss, sets off on hit effects and drinks with lifesteal like any attack
+    private static readonly DamageTag[] HitBackTags = { DamageTag.Attack, DamageTag.Counter };
 
     // of a hit on the plant she guards, how much she takes
     public float GuardShare => Mathf.Clamp01((IrisStats?.baseGuardShare ?? 0.5f) + (IrisStats?.path2GuardSharePerLevel ?? 0.05f) * effectivePath2Level);
