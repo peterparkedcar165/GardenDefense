@@ -10,22 +10,22 @@ public class BubblePrisonEffect : Airborne
     private GameObject bubbleVisual;
     private const float bobSpeed = 2f;
     private const float bobAmplitude = 0.08f;
-    private readonly bool _rising;
+    private bool _rising;
     // extra damage the imprisoned insect takes from every source while trapped (Entity.damageTakenBonus)
-    private readonly float _damageTakenBonus;
-    // waterlily skill max bonus: on pop, the insect is left at its source's full Soaked stacks
-    private readonly bool _popSoak;
+    private float _damageTakenBonus;
+    // waterlily skill max bonus: on pop, the insect is left at this waterlily's full Soaked stacks (null: no max bonus)
+    private Waterlily _soaker;
     private const float riseSpeed = 0.5f;
 
     // skill tree nodes 5.1/5.2
     private const float BacktrackSpeed = 0.3f;
-    private readonly bool _hasBacktrack;
+    private bool _hasBacktrack;
     // node 5.2, Drowning Prison (Tommy, 2026-12-03, replaced Bursting Pressure's 10% max health pop):
     // the trapped insect takes 4% of its max health a second while the bubble holds it, on the shared
     // over time timing (OverTimeTicker): one tick a second, and the part of a tick it was partway
     // through when the bubble runs out on its own. a bubble burst early pays nothing more
     private const float DrownPercentMaxHealthPerSecond = 0.04f;
-    private readonly bool _drowns;
+    private bool _drowns;
     private readonly OverTimeTicker _drownTicks = new OverTimeTicker(1f);
     private static readonly DamageTag[] drownTags = { DamageTag.SkillDamage, DamageTag.DoT };
 
@@ -54,6 +54,10 @@ public class BubblePrisonEffect : Airborne
     private float PopLength => _popFrames != null ? _popFrames.Length * _popFrameTime : 0f;
     // a new prison on this insect took this one's place: no pop, the new bubble is already round it
     private bool _replaced;
+    // it landed on an insect already in a bubble (OnReapply)
+    private bool _extends;
+    // echo seed's copy of a bubble (Entity.ApplyEffect puts it in the bubble's place): it adds no time
+    private bool _echoCopy;
 
     public BubblePrisonEffect(Entity target, float duration, int level, Entity source, bool rising = false, float damageTakenBonus = 0f, bool popSoak = false)
         : base(target, duration, level, source)
@@ -62,7 +66,7 @@ public class BubblePrisonEffect : Airborne
         elementalType = ElementalType.Water;
         _rising = rising;
         _damageTakenBonus = damageTakenBonus;
-        _popSoak = popSoak;
+        _soaker = popSoak ? source as Waterlily : null;
         Plant sourcePlant = source as Plant;
         _hasBacktrack = sourcePlant != null && SkillTreeManager.HasUnlock(sourcePlant, Waterlily.BubbleBacktrackUnlock);
         _drowns = sourcePlant != null && SkillTreeManager.HasUnlock(sourcePlant, Waterlily.DrowningPrisonUnlock);
@@ -79,15 +83,32 @@ public class BubblePrisonEffect : Airborne
             target.Damage(amount, DamageType.Physical, elementalType, drownTags);
     }
 
-    // a new bubble on the same insect keeps the old one's place in the tick
+    // a bubble on an insect already in one makes it last longer (Tommy, 2026-12-30: "waterlily skill bubbles should extend
+    // the duration of each other, if it hits an insect that's already being bubbled"): what the old one had left is added
+    // to the new one's time, whichever waterlily each is from. no text says so, on purpose (Tommy: "don't mention it in
+    // tooltip"). it goes on as one bubble: the insect hangs where it was, the drowning keeps its place in the tick, the pop
+    // and what comes with it (the soak, the ground) wait for the end, and a weaker bubble takes nothing away from a
+    // stronger one (Claude's picks)
     public override void OnReapply(StatusEffect previous)
     {
-        if (previous is BubblePrisonEffect prev)
-        {
-            _drownTicks.CarryFrom(prev._drownTicks);
-            prev._replaced = true;
-        }
+        if (previous is not BubblePrisonEffect prev) return;
+        prev._replaced = true;
+        _extends = true;
+        if (!_echoCopy) duration += Mathf.Max(0f, prev.duration);
+        _drownTicks.CarryFrom(prev._drownTicks);
+        _damageTakenBonus = Mathf.Max(_damageTakenBonus, prev._damageTakenBonus);
+        _rising |= prev._rising;
+        _hasBacktrack |= prev._hasBacktrack;
+        _drowns |= prev._drowns;
+        if (_soaker is null) _soaker = prev._soaker;
+        knockUpHeight = prev.knockUpHeight;
+        storedVisualY = prev.storedVisualY;
+        baseY = prev.baseY;
+        phase = prev.phase;
+        _animTimer = prev._animTimer;
     }
+
+    protected override void OnCopiedForEcho() => _echoCopy = true;
 
     public override void OnNaturalExpire()
     {
@@ -150,10 +171,10 @@ public class BubblePrisonEffect : Airborne
 
         if (target is FlyingInsect fi)
         {
-            storedVisualY = visual != null ? visual.localPosition.y : 0f;
+            if (!_extends) storedVisualY = visual != null ? visual.localPosition.y : 0f;
             fi.SetFlight(false);
         }
-        else
+        else if (!_extends)
         {
             // how high a ground insect hangs in the bubble (Tommy, 2026-11-28: 0.5 to 0.6, was 0.3 to 0.5)
             knockUpHeight = Random.Range(0.5f, 0.6f);
@@ -282,8 +303,11 @@ public class BubblePrisonEffect : Airborne
         // taken back only now, so the last drowning tick (OnNaturalExpire, just before this) still gets the bonus
         target.ClearWaterVulnerability(this);
 
-        if (_popSoak && source is Waterlily popWaterlily && target is Insect soakInsect && soakInsect.IsAlive)
-            popWaterlily.ApplyFullSoak(soakInsect);
+        // another bubble holds it on: nothing popped yet
+        if (_replaced) return;
+
+        if (_soaker is not null && target is Insect soakInsect && soakInsect.IsAlive)
+            _soaker.ApplyFullSoak(soakInsect);
 
         if (visual == null) return;
 
