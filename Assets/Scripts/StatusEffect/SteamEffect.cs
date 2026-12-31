@@ -21,7 +21,7 @@ public class SteamEffect : StatusEffect
 
     public override void OnApply()
     {
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Steam", new Color(0.25f, 0.75f, 1f));
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Steam", new Color(0.25f, 0.75f, 1f), IsReaction);
 
         Insect insect = (Insect)target;
         insect.fireResistanceAdder  -= resistShred;

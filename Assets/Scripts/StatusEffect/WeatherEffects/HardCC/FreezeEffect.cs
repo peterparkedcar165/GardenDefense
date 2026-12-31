@@ -31,7 +31,7 @@ public class FreezeEffect : HardCrowdControl, IElementalAffinityEffect
     public override void OnApply()
     {
         base.OnApply(); // sets the internal cooldown via InternalCooldownAfterExpiry
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Freeze", new Color(0f, 1f, 1f));
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Freeze", new Color(0f, 1f, 1f), IsReaction);
 
         Insect insect = (Insect)target;
         insect.armorAdder += physicalArmorBonus;

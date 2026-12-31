@@ -47,7 +47,7 @@ public class GerminateEffect : StatusEffect
 
     public override void OnApply()
     {
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Germinate", new Color(0.3f, 1f, 0.2f));
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Germinate", new Color(0.3f, 1f, 0.2f), IsReaction);
         bulb = GerminateBulb.Attach(target);
     }
 

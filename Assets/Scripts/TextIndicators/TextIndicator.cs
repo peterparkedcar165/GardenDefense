@@ -17,6 +17,11 @@ public abstract class TextIndicator : MonoBehaviour
     // subclass (e.g. DamageIndicator) for a rise-then-fall arc instead
     protected float gravity = 0f;
     protected float lifetime = 0.6f;
+    // seconds of its lifetime it stays fully visible before it fades
+    protected float hold = 0f;
+    // on the real clock, whatever the game's speed is and while it is paused
+    protected bool realTime = false;
+    private float age;
 
     // overridable initial upward speed range, rolled once in Awake - a subclass (e.g.
     // DamageIndicator) can give itself a faster launch than the default float-up pace
@@ -39,10 +44,14 @@ public abstract class TextIndicator : MonoBehaviour
 
     protected virtual void Update()
     {
-        verticalSpeed -= gravity * Time.deltaTime;
-        transform.position += new Vector3(horizontalDrift, verticalSpeed, 0f) * Time.deltaTime;
+        float dt = realTime ? Time.unscaledDeltaTime : Time.deltaTime;
+        verticalSpeed -= gravity * dt;
+        transform.position += new Vector3(horizontalDrift, verticalSpeed, 0f) * dt;
         Color c = tmpText.color;
-        c.a -= (1f / lifetime) * Time.deltaTime;
+        // only the part of this frame that comes after the hold fades it
+        float fading = Mathf.Min(dt, age + dt - hold);
+        age += dt;
+        if (fading > 0f) c.a -= fading / Mathf.Max(0.01f, lifetime - hold);
         tmpText.color = c;
         if (icon != null)
         {

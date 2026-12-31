@@ -36,7 +36,7 @@ public class FrostbiteEffect : DoTEffect
         cachedMaxHealth = target.maxHealth;
         damagePerSecond = (healthPerSecond * cachedMaxHealth + flatPerSecond) * (1f + 0.33f * cachedelementalAffinity);
 
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Frostbite", new Color(0f, 1f, 1f));
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Frostbite", new Color(0f, 1f, 1f), IsReaction);
 
         if (target is Insect insect)
             insect.movementSpeedMultiplier -= movementSlow;

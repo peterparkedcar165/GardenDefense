@@ -25,7 +25,7 @@ public class BrittleEffect : StatusEffect
 
     public override void OnApply()
     {
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Brittle", Color.green);
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Brittle", Color.green, IsReaction);
         target.shieldToughnessAdder -= shieldToughnessReduction;
     }
 

@@ -74,7 +74,7 @@ public class WindPrimer : ElementalDebuff
 
     private static IEnumerator WindshearDelay(Insect target, Entity source, ElementalType primerElement)
     {
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Windshear", new Color(0.85f, 1f, 0.85f));
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Windshear", new Color(0.85f, 1f, 0.85f), true);
         OnWindshearReaction?.Invoke(target, primerElement);
         Vector3 at = target.transform.position;
         float halfDamage = BurstDamage(source);

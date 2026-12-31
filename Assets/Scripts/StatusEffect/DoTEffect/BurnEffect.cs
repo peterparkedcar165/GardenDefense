@@ -51,7 +51,7 @@ public class BurnEffect : DoTEffect, IElementalAffinityEffect
         cachedMaxHealth = target.maxHealth;
         damagePerSecond = (healthPerSecond * cachedMaxHealth + flatPerSecond) * (1f + 0.33f * cachedelementalAffinity);
 
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Burn", new Color(1f, 0.4f, 0f));
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Burn", new Color(1f, 0.4f, 0f), IsReaction);
 
         if (DarknessManager.instance != null)
         {

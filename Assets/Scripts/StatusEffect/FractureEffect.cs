@@ -19,7 +19,7 @@ public class FractureEffect : StatusEffect
 
     public override void OnApply()
     {
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Fracture", new Color(0f, 1f, 1f));
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Fracture", new Color(0f, 1f, 1f), IsReaction);
         target.bonusCritDamageReceivedAdder += critDamageReceivedBonus;
     }
 

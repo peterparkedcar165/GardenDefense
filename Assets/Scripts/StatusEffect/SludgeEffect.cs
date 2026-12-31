@@ -18,7 +18,7 @@ public class SludgeEffect : StatusEffect
 
     public override void OnApply()
     {
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Sludge", new Color(0.6f, 0.1f, 0.8f));
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Sludge", new Color(0.6f, 0.1f, 0.8f), IsReaction);
 
         bool hasDoT = false;
         foreach (StatusEffect effect in target.activeEffects)
