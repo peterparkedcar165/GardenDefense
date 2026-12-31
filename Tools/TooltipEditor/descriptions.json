@@ -965,7 +965,7 @@
       "Increase <color=#00CED1><b>Armor Given</b></color> by <color=green><b>{givenpl:F0}%</b></color> per level. [<color=green><b>+{givenpl * effectivePath2Level:F0}%</b></color>]",
       "Increase <color=green><b>Damage Redirection</b></color> by <color=green><b>{sharepl:F0}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath2Level:F0}%</b></color>]"
      ],
-     "maxBonus": "When <color=#4FC3F7><b>Protecting</b></color> a plant, <color=green><b>{(IrisStats?.healShare ?? 0.35f) * 100f:F0}%</b></color> of the <b>Healing</b> received on either the <color=#4FC3F7><b>{DisplayName}</b></color> or the <color=#4FC3F7><b>Protected</b></color> plant is also given to the other.",
+     "maxBonus": "When <color=#4FC3F7><b>Protecting</b></color> a plant, <color=green><b>{(IrisStats?.healShare ?? 0.25f) * 100f:F0}%</b></color> of the <b>Healing</b> received on either the <color=#4FC3F7><b>{DisplayName}</b></color> or the <color=#4FC3F7><b>Protected</b></color> plant is also given to the other.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetPassiveDescription"
