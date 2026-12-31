@@ -1169,7 +1169,7 @@ public class LoadoutSelectionUI : MonoBehaviour
         if (tooltipAttackDescription != null)
             tooltipAttackDescription.text = Glossary.Link(texts.attack ?? "");
         if (tooltipPassiveTitle != null)
-            tooltipPassiveTitle.text = "Passive";
+            tooltipPassiveTitle.text = "Special";
         if (tooltipPassiveDescription != null)
             tooltipPassiveDescription.text = Glossary.Link(texts.passive ?? "");
         if (tooltipSkillTitle != null)

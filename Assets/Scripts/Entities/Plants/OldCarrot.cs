@@ -369,7 +369,7 @@ public class OldCarrot : Shooter
               $"dealing <color={PlantData.ElementalColor(elementalType)}><b>[({GData?.psionicDamageBase ?? 30f:F0}) + ({dmgpl:F0}/Lvl.) + <color=#FFB6C1>{(GData?.psionicDamageMPScaling ?? 0.5f) * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} per hit.\n\n" +
               $"Cooldown: <color=green><b>[({GData?.psionicCooldownBase ?? 3f:F1}) - ({cdpl:F1}/Lvl.)]</b></color> seconds."
             : GetPassiveDescription();
-        return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
+        return $"Special:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Decrease Psionic OldCarrot cooldown by <color=green><b>{cdpl:F1}s</b></color> per level. [<color=green><b>-{cdpl * effectivePath2Level:F1}s</b></color>]\n\n" +
                $"Increase Psionic OldCarrot damage by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"{Level5Section(path2Level, $"While bonded, both the {GetName()} and the bonded plant gain <color=green><b>{BondMaxLevelBonus * 100f:F0}%</b></color> Attack Speed and <color=green><b>{BondMaxLevelBonus * 100f:F0}%</b></color> Passive Cooldown Reduction.")}\n\n" +

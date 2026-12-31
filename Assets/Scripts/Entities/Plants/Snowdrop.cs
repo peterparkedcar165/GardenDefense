@@ -833,7 +833,7 @@ public class Snowdrop : Shooter
               $"The bonded plant will target at highest priority the <color=#00FFFF><b>Snow Marked</b></color> insect. Direct damage inflicted by the bonded plant against the <color=#00FFFF><b>Marked</b></color> insect detonates the <color=#00FFFF><b>Snow Mark</b></color>, dealing the same bonus as <color=red><b>Max Health</b></color> {PlantData.DamageTypeLabel(damageType)}. If the detonation was dealt by an <color=#00FFFF><b>Attack</b></color>, deal quadruple that <color=red><b>Max Health</b></color> percentage instead.\n\n" +
               $"<color=#00FFFF><b>Snow Mark</b></color> deals <color=green><b>[({(SData?.markShieldMultiplierBase ?? 2f) * 100f:F0}%) + ({(SData?.markShieldMultiplierPerLevel ?? 0.4f) * 100f:F0}%/Lvl.)]</b></color> damage to <color=grey><b>Shields</b></color>."
             : GetPassiveDescription();
-        return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
+        return $"Special:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase damage by <color=green><b>{flatpl:F0}</b></color> per level. [<color=green><b>+{flatpl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"Increase <color=red><b>Max Health</b></color> damage by <color=green><b>{pctpl * 100f:F1}%</b></color> per level. [<color=green><b>+{pctpl * effectivePath2Level * 100f:F1}%</b></color>]\n\n" +
                $"{Level5Section(path2Level, "Snowdrop can target insects within the bonded plant's attack radius.\n\n<color=#00FFFF><b>Ice Beam</b></color>'s range cap is removed.")}\n\n" +

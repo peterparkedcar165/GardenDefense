@@ -489,7 +489,7 @@ public class Carrot : Shooter
         string desc = details
             ? $"Select a tile to form a <color=#B87333><b>Soil Bond</b></color> with the plant there. The bonded plant shares its targeting range with the {GetName()}. Every time the plant hits an attack, it reduces time before the {GetName()}'s next attack by <color=green><b>[({GData?.bondCountdownBonus ?? 0.3f:F2}) + ({cbpl:F2}/Lvl.)]</b></color> seconds. In return, the bonded plant gains Attack Range equal to <color=green><b>{SoilBondEffect.RangeBonusFraction * 100f:F0}%</b></color> of the {GetName()}'s own."
             : GetPassiveDescription();
-        return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
+        return $"Special:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase Attack Countdown bonus by <color=green><b>{cbpl:F2}</b></color> per level. [<color=green><b>+{cbpl * effectivePath2Level:F2}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rgpl:F2}</b></color> per level. [<color=green><b>+{rgpl * effectivePath2Level:F2}</b></color>]\n\n" +
                $"{Level5Section(path2Level, $"While bonded, the linked plant also gains <color=green><b>{SoilBondEffect.MaxLevelAttackSpeedBonus * 100f:F0}%</b></color> Attack Speed.")}\n\n" +

@@ -238,7 +238,7 @@ public class Cattail : Shooter
     public override string GetName() => $"<b><color=#4FC3F7>{(data != null ? data.displayName : "Cattail")}</color></b>";
 
     public override string GetPath1Name() => "Attack";
-    public override string GetPath2Name() => "Passive";
+    public override string GetPath2Name() => "Special";
     public override string GetPath3Name() => "Skill";
 
     public override string GetPath1Description(bool details = false)
@@ -269,11 +269,11 @@ public class Cattail : Shooter
         string desc = details
             ? $"Every <color=green><b>1%</b></color> of <color=#FFD700><b>Critical Chance</b></color> above <color=green><b>100%</b></color> will be converted to <color=green><b>[({baseConv:F1}) + ({convpl:F1}/Lvl.)]%</b></color> <color=#FFD700><b>Critical Damage</b></color>.\n\n" +
               $"The Cattail's shots against <color=#B2EBF2>flying</color> insects will knock them <color=#A0522D><b>Grounded</b></color> for <color=green><b>[({CData?.groundDuration ?? 6f:F1}) + ({grndpl:F1}/Lvl.)]</b></color> seconds.\n\n" +
-              $"Passive Base <color=#FFD700><b>Critical Chance</b></color> bonus: <color=green><b>[({(CData?.baseCritChanceBonus ?? 0.1f) * 100f:F0}%) + ({critpl * 100f:F0}%/Lvl.)]</b></color>."
+              $"Special Base <color=#FFD700><b>Critical Chance</b></color> bonus: <color=green><b>[({(CData?.baseCritChanceBonus ?? 0.1f) * 100f:F0}%) + ({critpl * 100f:F0}%/Lvl.)]</b></color>."
             : $"Every <color=green><b>1%</b></color> of <color=#FFD700><b>Critical Chance</b></color> above <color=green><b>100%</b></color> will be converted to <color=green><b>{currentConversion:F1}%</b></color> <color=#FFD700><b>Critical Damage</b></color>.\n\n" +
               $"The Cattail's shots against <color=#B2EBF2>flying</color> insects will knock them <color=#A0522D><b>Grounded</b></color> for <color=green><b>{GroundDuration:F1}</b></color> seconds.\n\n" +
               $"Current <color=#FFD700><b>Critical Damage</b></color> Bonus: <color=green><b>{_overcritBonus * 100f:F1}%</b></color>";
-        return $"Passive:\n\n{desc}\n\n" +
+        return $"Special:\n\n{desc}\n\n" +
                $"Increase Base <color=#FFD700><b>Critical Chance</b></color> by <color=green><b>{critpl * 100f:F0}%</b></color> per level. [<color=green><b>+{critpl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
                $"Increase <color=#A0522D><b>Grounded</b></color> duration by <color=green><b>{grndpl:F1}</b></color> seconds per level. [<color=green><b>+{grndpl * effectivePath2Level:F1}</b></color>]\n\n" +
                $"Increase the <color=#FFD700><b>Critical Damage</b></color> conversion by <color=green><b>{convpl:F1}%</b></color> per level. [<color=green><b>+{convpl * effectivePath2Level:F1}%</b></color>]\n\n" +

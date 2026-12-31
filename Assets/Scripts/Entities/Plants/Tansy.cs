@@ -524,7 +524,7 @@ public class Tansy : Aura
         float rangepl = TData?.path2AttackRangePerLevel ?? 0.175f;
         float distpl  = TData?.path2DistanceBonusDamagePerLevel ?? 0.01f;
         string p2Bonus = "Plants within illumination range gain <color=orange><b>Tansy's Light</b></color>, increasing <color=green><b>Attack Speed</b></color> by <color=green><b>15%</b></color>.";
-        return $"Passive:\n\n{GetPassiveDescription()}\n\n{UpgradesBreak}" +
+        return $"Special:\n\n{GetPassiveDescription()}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:F1}</b></color> per level. [<color=green><b>+{rangepl * effectivePath2Level:F1}</b></color>]\n\n" +
                $"Increase <color=green><b>Distance Bonus Damage</b></color> by <color=green><b>{distpl * 100f:0.#}%</b></color> per level. [<color=green><b>+{distpl * effectivePath2Level * 100f:0.#}%</b></color>]\n\n" +
                $"{Level5Section(path2Level, p2Bonus)}\n\n" +

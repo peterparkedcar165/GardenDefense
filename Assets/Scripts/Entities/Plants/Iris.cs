@@ -280,7 +280,7 @@ public partial class Iris : Plant
               $"When <b>Protecting</b> a plant, <color=green><b>[({(IrisStats?.baseGuardShare ?? 0.5f) * 100f:F0}%) + ({sharepl:F0}%/Lvl.)]</b></color> of direct damage taken by the plant will be redirected to the <color=#4FC3F7><b>{DisplayName}</b></color> as {PlantData.DamageTypeLabel(DamageType.True)}.\n\n" +
               $"The <color=#4FC3F7><b>{DisplayName}</b></color> generates <color=green><b>[({IrisStats?.baseSunGenerated ?? 8}) + ({sunpl}/Lvl.)]</b></color> <color=yellow>Sun</color> every <color=green><b>{SunInterval:F1}</b></color> seconds. Taking damage from <b>Protecting</b> a plant reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutPerShare ?? 1f)}</b></color>."
             : GetPassiveDescription();
-        return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
+        return $"Special:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=yellow><b>Sun Generated</b></color> by <color=green><b>{sunpl}</b></color> per level. [<color=green><b>+{sunpl * effectivePath2Level}</b></color>]\n\n" +
                $"Increase <color=green><b>Damage Redirection</b></color> by <color=green><b>{sharepl:F0}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath2Level:F0}%</b></color>]\n\n" +
                $"{Level5Section(path2Level, $"When <b>Protecting</b> a plant, <color=green><b>{(IrisStats?.healShare ?? 0.35f) * 100f:F0}%</b></color> of the <b>Healing</b> received on either the <color=#4FC3F7><b>{DisplayName}</b></color> or the <b>Protected</b> plant is also given to the other.")}\n\n" +

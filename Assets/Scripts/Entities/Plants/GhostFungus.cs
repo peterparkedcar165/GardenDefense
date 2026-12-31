@@ -297,7 +297,7 @@ public class GhostFungus : Shooter
         string desc = details
             ? $"Conjures a Ghost Shroomlet every <color=green><b>[({data.basePassiveCooldown:F1}) - ({cdpl:F1}/Lvl.)]</b></color> seconds (up to <color=green><b>[({GData?.baseShroomletCount ?? 1}) + ({spl}/Lvl.)]</b></color>) that holds position until an enemy comes into sight, then engages with {PlantData.DamageTypeLabel(damageType)} attacks dealing <color={PlantData.ElementalColor(elementalType)}><b>[({GData?.shroomletBaseAttackDamage ?? 8f:F0}) + ({sadpl2:F0}/Lvl.)]</b></color> damage (<color=green><b>[({GData?.shroomletBaseHealth ?? 50f:F0}) + ({shpl:F0}/Lvl.)]</b></color> HP)."
             : GetPassiveDescription();
-        return $"Passive:\n\n{desc}\n\n" +
+        return $"Special:\n\n{desc}\n\n" +
                $"Conjure <color=green><b>{spl}</b></color> additional Ghost Shroomlet per level. [<color=green><b>+{spl * effectivePath2Level}</b></color>]\n\n" +
                $"Increase Shroomlet Health by <color=green><b>{shpl:F0}</b></color> per level. [<color=green><b>+{shpl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"Reduce spawn cooldown by <color=green><b>{cdpl:F1}</b></color> seconds per level. [<color=green><b>-{cdpl * effectivePath2Level:F1}</b></color>]\n\n" +

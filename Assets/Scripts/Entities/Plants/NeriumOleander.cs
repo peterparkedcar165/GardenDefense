@@ -409,7 +409,7 @@ public class NeriumOleander : Shooter
               $"<color=#2ECC71><b><u>Oleandic Ward</u></b></color>\n" +
               $"Cleanses a random debuff, and locks them out of receiving that debuff while the effect is active. Grants a weak heal of <color=green><b>{WardHealAmount:F0}</b></color> on application, and regenerates <color=green><b>{WardRegenPerLock:F0}</b></color> Health per second for every debuff currently locked."
             : GetPassiveDescription();
-        return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
+        return $"Special:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase duration by <color=green><b>{durpl:F0}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"{Level5Section(path2Level, $"For each debuff locked, also grant <color=#FF69B4><b>{(OleanderData?.path2MaxMagicResistancePerLock ?? 0.05f) * 100f:F0}% Magic Resistance</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +

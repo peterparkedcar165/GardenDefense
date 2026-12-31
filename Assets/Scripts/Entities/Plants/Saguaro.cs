@@ -551,7 +551,7 @@ public class Saguaro : Aura
     {
         float hppl = SagData?.path2HealthPerLevel ?? 70f;
         float retpl = SagData?.path2RetaliationPerLevel ?? 0.04f;
-        return $"Passive:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
+        return $"Special:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{hppl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"Increase the hit back's <color=#00CED1><b>Armor</b></color> scaling by <color=green><b>{retpl * 100f:F0}%</b></color> per level. [<color=green><b>+{retpl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
                $"{Level5Section(path2Level, $"The damage he takes for his neighbours becomes {PlantData.DamageTypeLabel(DamageType.Physical)}, reduced by his own <color=#00CED1><b>Armor</b></color> too.")}\n\n" +

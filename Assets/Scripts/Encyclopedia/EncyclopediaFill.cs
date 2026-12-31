@@ -421,7 +421,7 @@ public static class EncyclopediaFill
         return string.Join(", or ", parts);
     }
 
-    private static readonly string[] PathNames = { "", "Attack", "Passive", "Skill" };
+    private static readonly string[] PathNames = { "", "Attack", "Special", "Skill" };
 
     // every group needs one match: "a Fire or Ice plant and Calendula or Tansy, from wave 5" (a plant's name keeps its
     // capital, only the whole text starts with one). null when it asks nothing

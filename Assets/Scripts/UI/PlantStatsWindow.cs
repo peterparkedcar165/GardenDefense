@@ -105,7 +105,7 @@ public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
 
         instance.Group(a, "Damage Dealt");
         instance.Line(a, "Attack Damage", s => Whole(s.damageAttack));
-        instance.Line(a, "Passive Damage", s => Whole(s.damagePassive));
+        instance.Line(a, "Special Damage", s => Whole(s.damagePassive));
         instance.Line(a, "Skill Damage", s => Whole(s.damageSkill));
         instance.Line(a, "Damage Over Time", s => Whole(s.damageDoT));
         instance.Line(a, "Elemental Reactions", s => Whole(s.damageReaction));

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3646804802c94fdbb4448363f4d4f6c6, type: 3}
   m_Name: PassivePathMulchData
   m_EditorClassIdentifier: Assembly-CSharp::PathGrowthMulchData
-  mulchName: '<b><color=white>Passive Growth</color></b>'
+  mulchName: '<b><color=white>Special Growth</color></b>'
   description: 
   symbol: 0
   icon: {fileID: 21300000, guid: fb0921d11daf4ca49aa335b0bdca1203, type: 3}

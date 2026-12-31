@@ -809,7 +809,7 @@ public class Dandelion : Shooter
         float mppl = DData?.path2MagicPowerPerLevel ?? 10f;
         // the chain and cooldown lines and the max bonus are Tommy's (2026-12-04, the tooltip editor; the chains a level moved
         // here from the attack the same day)
-        return $"Passive:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
+        return $"Special:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
                $"Increase number of chains by {Num($"{chainspl}")} per level. [{Num($"+{chainspl * effectivePath2Level}")}]\n\n" +
                $"Reduce cooldown by {Num($"{cdpl:0.##}s")} per level. [{Num($"-{cdpl * effectivePath2Level:0.##}s")}]\n\n" +
                $"Increase <color=#FFB6C1><b>Magic Power</b></color> by {Num($"{mppl:0.##}")} per level. [{Num($"+{mppl * effectivePath2Level:0.##}")}]\n\n" +

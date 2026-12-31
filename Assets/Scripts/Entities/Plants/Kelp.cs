@@ -254,7 +254,7 @@ public class Kelp : Aura
         string desc = details
             ? $"Hitting a target releases air bubbles, granting plants within range <color=green><b>[({KData?.baseOxygenReplenish ?? 5f:F1}) + ({oxypl:F1}/Lvl.)]</b></color> <color=#4FC3F7><b>Oxygen</b></color>. For every <color=green><b>[({KData?.baseOxygenRequirement ?? 100f:F0}) - ({reqpl:F0}/Lvl.)]</b></color> <color=#4FC3F7><b>Oxygen</b></color> provided, Kelp produces <color=yellow><b>1</b></color> <color=yellow>Sun</color>."
             : GetPassiveDescription();
-        return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
+        return $"Special:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{aspl:F2}</b></color> per level. [<color=green><b>+{aspl * effectivePath2Level:F2}</b></color>]\n\n" +
                $"Increase Oxygen replenished per hit by <color=green><b>{oxypl:F1}</b></color> per level. [<color=green><b>+{oxypl * effectivePath2Level:F1}</b></color>]\n\n" +
                $"Decrease Oxygen required per Sun by <color=green><b>{reqpl:F0}</b></color> per level. [<color=green><b>-{reqpl * effectivePath2Level:F0}</b></color>]\n\n" +

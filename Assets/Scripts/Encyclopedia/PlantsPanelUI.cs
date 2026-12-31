@@ -93,7 +93,7 @@ public class PlantsPanelUI : MonoBehaviour
         PlantPreview.Texts texts = PlantPreview.For(data);
         if (detailAttackTitle)             detailAttackTitle.text             = prefab != null ? prefab.Path1Title : "Attack";
         if (detailAttackDescription)       detailAttackDescription.text       = texts.attack;
-        if (detailPassiveTitle)            detailPassiveTitle.text            = prefab != null ? prefab.Path2Title : "Passive";
+        if (detailPassiveTitle)            detailPassiveTitle.text            = prefab != null ? prefab.Path2Title : "Special";
         if (detailPassiveDescription)      detailPassiveDescription.text      = texts.passive;
         if (detailSkillTitle)              detailSkillTitle.text              = "Skill";
         if (detailSkillDescription)        detailSkillDescription.text        = texts.skill;

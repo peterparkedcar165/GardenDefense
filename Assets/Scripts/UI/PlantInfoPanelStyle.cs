@@ -111,7 +111,7 @@ public class PlantInfoPanelStyle : ScriptableObject
     [Tooltip("the 7 by 7 sun after a price drawn in code (the mulch Sell popup), tinted with the look's sun colour")]
     public Sprite sunGlyph;
     [Tooltip("Tommy's grass button (2026-12-29, button_slim_base): the whole button in greys, tinted with the state's face colour, for " +
-        "the Attack, Passive and Skill upgrade buttons and the others like them (the targeting button, Plant Growth's planks). " +
+        "the Attack, Special and Skill upgrade buttons and the others like them (the targeting button, Plant Growth's planks). " +
         "it repeats to any size (always Tiled), so the size is upgradeButtonSize, not the sprite's")]
     public Sprite upgradeButton;
     [Tooltip("its highlights (button_slim_trim), see-through white, drawn over it untinted")]

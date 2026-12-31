@@ -303,7 +303,7 @@ public class Zinnia : Aura
         string desc = details
             ? $"Plants within her attack radius gain <color=orange><b>Zinnia's Warmth</b></color>, increasing <color=orange><b>Fire Damage</b></color> by <color=green><b>[({(ZData?.baseFireDamageBonus ?? 0f) * 100f:F0}%) + ({fdpl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{fdMult * 100f:F0}% Magic Power</color>]</b></color> and <color=#FFB6C1><b>Magic Power</b></color> by <color=green><b>[({(ZData?.baseMagicPowerBonus ?? 0f):F0}) + ({mppl:F0}/Lvl.)]</b></color>."
             : $"Plants within her attack radius gain <color=orange><b>Zinnia's Warmth</b></color>, increasing <color=orange><b>Fire Damage</b></color> by <color=green><b>{FireDamageBonusBase * 100f:F0}%</b></color> [<color=#FFB6C1><b>+{FireDamageBonusMP * 100f:F0}%</b></color>] and <color=#FFB6C1><b>Magic Power</b></color> by <color=green><b>{MagicPowerBonus:F0}</b></color>.";
-        return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
+        return $"Special:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=orange><b>Fire Damage</b></color> bonus by <color=green><b>{fdpl * 100f:F0}%</b></color> per level. [<color=green><b>+{fdpl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
                $"Increase <color=#FFB6C1><b>Magic Power</b></color> bonus by <color=green><b>{mppl:F0}</b></color> per level. [<color=green><b>+{mppl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"{Level5Section(path2Level, $"Plants affected by <color=orange><b>Zinnia's Warmth</b></color> also gain <color=green><b>{eaBon * 100f:F0}% Elemental Affinity</b></color>.")}\n\n" +

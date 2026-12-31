@@ -38,7 +38,7 @@ MonoBehaviour:
   - nodes:
     - id: node3_sungencooldown
       nodeName: Radiant Efficiency
-      description: Reduce <color=green><b>Passive Cooldown</b></color> by <color=green><b>1</b></color> second per level.
+      description: Reduce <color=green><b>Special Cooldown</b></color> by <color=green><b>1</b></color> second per level.
       maxRank: 5
       costPerRank: 1
       effects:
@@ -48,8 +48,8 @@ MonoBehaviour:
     ranksToUnlockNext: 3
   - nodes:
     - id: node4_path2adder
-      nodeName: Passive Insight
-      description: <color=green><b>+1 Bonus Passive Tree Level</b></color>
+      nodeName: Special Insight
+      description: <color=green><b>+1 Bonus Special Tree Level</b></color>
       maxRank: 1
       costPerRank: 2
       effects:

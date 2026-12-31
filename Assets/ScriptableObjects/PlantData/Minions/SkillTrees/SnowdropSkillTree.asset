@@ -49,7 +49,7 @@ MonoBehaviour:
   - nodes:
     - id: node4_path2adder
       nodeName: Glacial Insight
-      description: <color=green><b>+1 Bonus Passive Tree Level</b></color>
+      description: <color=green><b>+1 Bonus Special Tree Level</b></color>
       maxRank: 1
       costPerRank: 2
       effects:

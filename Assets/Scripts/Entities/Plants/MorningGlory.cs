@@ -183,7 +183,7 @@ public class MorningGlory : Shooter
               $"<color=green><b>[({MGData?.baseAttackSpeedBonus ?? 0.15f:F0}%) + ({aspl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{asMP * 100f:F0}% Magic Power</color>]</b></color> Attack Speed and " +
               $"<color=green><b>[({MGData?.baseProjectileSpeedBonus ?? 0.15f:F0}%) + ({pspl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{psMP * 100f:F0}% Magic Power</color>]</b></color> Projectile Speed."
             : GetPassiveDescription();
-        return $"Passive:\n\n{desc}\n\n" +
+        return $"Special:\n\n{desc}\n\n" +
                $"Increase <color=green><b>Attack Speed</b></color> bonus by <color=green><b>{aspl * 100f:F0}%</b></color> per level. [<color=green><b>+{aspl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
                $"Increase <color=green><b>Projectile Speed</b></color> bonus by <color=green><b>{pspl * 100f:F0}%</b></color> per level. [<color=green><b>+{pspl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
                $"{Level5Section(path2Level, "<color=#B2EBF2>Tailwind</color> also increases <color=green><b>Accuracy</b></color> by <color=green><b>40%</b></color>.")}\n\n" +

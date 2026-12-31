@@ -440,7 +440,7 @@ public class AloeVera : Lobber
 
     public override string GetPath2Description(bool details = false)
     {
-        return $"Passive:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
+        return $"Special:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
                $"Increase puddle healing by <color=green><b>{PuddleHealPerLevel:0.#}</b></color> a second per level. [<color=green><b>+{PuddleHealPerLevel * effectivePath2Level:0.#}</b></color>]\n\n" +
                $"Increase puddle cooling by <color=#4FC3F7><b>{PuddleCoolingPerLevel:0.#}</b></color> degrees a second per level. [<color=#4FC3F7><b>+{PuddleCoolingPerLevel * effectivePath2Level:0.#}</b></color>]\n\n" +
                $"Increase the puddles' max size by <color=green><b>{PuddleMaxRadiusPerLevel * 2f:0.#}</b></color> tiles across per level. [<color=green><b>+{PuddleMaxRadiusPerLevel * 2f * effectivePath2Level:0.#}</b></color>]\n\n" +

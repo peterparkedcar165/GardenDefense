@@ -285,7 +285,7 @@ public class Glowshroom : Shooter
         string desc = details
             ? $"Dealing damage inflicts <color=#88FF88>Fungal Glow</color>, causing the insect to emit a faint light for <color=green><b>[({GMData?.fungalGlowDuration ?? 6f:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds. When a glowing insect takes <color=#4FC3F7><b>Water</b></color> damage, the duration is refreshed. Whenever an insect affected by <color=#88FF88>Fungal Glow</color> dies, the {GetName()} generates <color=yellow><b>[({GMData?.deathSunGeneration ?? 3f:F0}) + ({sunpl:F0}/Lvl.)]</b></color> <color=yellow>Sun</color>."
             : GetPassiveDescription();
-        return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
+        return $"Special:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=#88FF88>Fungal Glow</color> duration by <color=green><b>{durpl:F0}</b></color> seconds per level. [<color=green><b>+{durpl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"Increase Sun generated per death by <color=green><b>{sunpl:F0}</b></color> per level. [<color=green><b>+{sunpl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"{Level5Section(path2Level, $"Whenever an insect affected by <color=#88FF88>Fungal Glow</color> dies, it creates a flash which <color=#DDDDDD><b>Blinds</b></color> nearby insects for <color=green><b>{DeathBlindDuration:F0}s</b></color> in a <color=green><b>{DeathBlindRadius:F0}</b></color> radius.")}\n\n" +

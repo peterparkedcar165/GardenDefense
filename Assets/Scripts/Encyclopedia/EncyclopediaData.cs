@@ -70,7 +70,7 @@ public class EncyPlant : EncyEntry
     public EncyAbility passive;
     public EncyAbility skill;
     // what its first two paths are called, from the plant itself (Plant.Path1Title)
-    [NonSerialized] public string attackTitle = "Attack", passiveTitle = "Passive";
+    [NonSerialized] public string attackTitle = "Attack", passiveTitle = "Special";
     // its texts were made from the game's (EncyclopediaFill.PlantTexts), once, when its page first opened
     [NonSerialized] public bool textsMade;
 }

@@ -1820,7 +1820,7 @@
      "kind": "plants",
      "id": "AloeVera",
      "name": "Aloe Vera",
-     "detail": "plants and friendly minions in her puddles, given every <color=#00FF00><b>0.1s</b></color> for <color=#00FF00><b>0.15s</b></color>, once however many of her puddles they stand in: <color=#00FF00><b>6</b></color> healing a second (<color=#00FF00><b>+1</b></color> per Passive level, <color=#00FF00><b>+0.8%</b></color> of her Max Health, <color=#00FF00><b>+2%</b></color> of her Magic Power), and plants cool <color=#00FF00><b>1.5</b></color> degrees a second (<color=#00FF00><b>+0.3</b></color> per Passive level), down to <color=#00FF00><b>10</b></color>"
+     "detail": "plants and friendly minions in her puddles, given every <color=#00FF00><b>0.1s</b></color> for <color=#00FF00><b>0.15s</b></color>, once however many of her puddles they stand in: <color=#00FF00><b>6</b></color> healing a second (<color=#00FF00><b>+1</b></color> per Special level, <color=#00FF00><b>+0.8%</b></color> of her Max Health, <color=#00FF00><b>+2%</b></color> of her Magic Power), and plants cool <color=#00FF00><b>1.5</b></color> degrees a second (<color=#00FF00><b>+0.3</b></color> per Special level), down to <color=#00FF00><b>10</b></color>"
     }
    ],
    "more": 0
@@ -1862,7 +1862,7 @@
      "kind": "plants",
      "id": "Holly",
      "name": "Holly",
-     "detail": "plants in her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>, herself too: grows <color=#00FF00><b>4</b></color> per second up to <color=#00FF00><b>20</b></color> + her <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> (<color=#00FF00><b>52</b></color> at base), cools <color=#00FF00><b>0.9</b></color> per second, and lingers <color=#00FF00><b>1s</b></color> after they leave (+2 per second, +10 cap and +0.1 cooling per Passive level; at max Passive level also <color=#00FF00><b>+15%</b></color> <color=#FF69B4><b>Magic Resistance</b></color>); her Blizzard gives the same ward, growing and cooling <color=#00FF00><b>1.5x</b></color> as fast (+0.2x per Skill level); a plant keeps only the ward with the highest cap; Resilient Frost (Plant Growth) doubles the linger"
+     "detail": "plants in her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>, herself too: grows <color=#00FF00><b>4</b></color> per second up to <color=#00FF00><b>20</b></color> + her <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> (<color=#00FF00><b>52</b></color> at base), cools <color=#00FF00><b>0.9</b></color> per second, and lingers <color=#00FF00><b>1s</b></color> after they leave (+2 per second, +10 cap and +0.1 cooling per Special level; at max Special level also <color=#00FF00><b>+15%</b></color> <color=#FF69B4><b>Magic Resistance</b></color>); her Blizzard gives the same ward, growing and cooling <color=#00FF00><b>1.5x</b></color> as fast (+0.2x per Skill level); a plant keeps only the ward with the highest cap; Resilient Frost (Plant Growth) doubles the linger"
     }
    ],
    "more": 0
@@ -1883,7 +1883,7 @@
      "kind": "plants",
      "id": "Zinnia",
      "name": "Zinnia",
-     "detail": "plants in her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>, herself too: <color=#00FF00><b>+6%</b></color> <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color> and <color=#00FF00><b>+16</b></color> <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color> (+3% and +6 per Passive level); at max Passive level also <color=#00FF00><b>+25%</b></color> <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color>; the Warmth of several Zinnias stacks"
+     "detail": "plants in her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>, herself too: <color=#00FF00><b>+6%</b></color> <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color> and <color=#00FF00><b>+16</b></color> <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color> (+3% and +6 per Special level); at max Special level also <color=#00FF00><b>+25%</b></color> <color=#00FF00><b><link=\"kw:Elemental Affinity\">Elemental Affinity</link></b></color>; the Warmth of several Zinnias stacks"
     }
    ],
    "more": 0
@@ -1923,7 +1923,7 @@
      "kind": "plants",
      "id": "Zinnia",
      "name": "Zinnia",
-     "detail": "her skill, on herself, for <color=#00FF00><b>30s</b></color> (+6s per Skill level): plants within <color=#00FF00><b>2.5</b></color> (twice her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>) get <color=#00FF00><b>+12%</b></color> <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color> and <color=#FF4040><b>-12%</b></color> <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color> (+8% each per Skill level), and are warmed <color=#00FF00><b>1</b></color> per second in Hot or Cold weather, in Cold only up to comfort (+0.1 per Skill level); at max Skill level, <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> plants in it get <color=#00FF00><b>+1</b></color> Passive level; with Solar Flare (Plant Growth) she gets <color=#00FF00><b>+30%</b></color> <color=#00FF00><b>Total Attack Speed</b></color> while it shines"
+     "detail": "her skill, on herself, for <color=#00FF00><b>30s</b></color> (+6s per Skill level): plants within <color=#00FF00><b>2.5</b></color> (twice her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>) get <color=#00FF00><b>+12%</b></color> <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color> and <color=#FF4040><b>-12%</b></color> <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color> (+8% each per Skill level), and are warmed <color=#00FF00><b>1</b></color> per second in Hot or Cold weather, in Cold only up to comfort (+0.1 per Skill level); at max Skill level, <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> plants in it get <color=#00FF00><b>+1</b></color> Special level; with Solar Flare (Plant Growth) she gets <color=#00FF00><b>+30%</b></color> <color=#00FF00><b>Total Attack Speed</b></color> while it shines"
     }
    ],
    "more": 0
@@ -1943,7 +1943,7 @@
      "kind": "plants",
      "id": "BirdOfParadise",
      "name": "Bird of Paradise",
-     "detail": "on itself, <color=#00FF00><b>1</b></color> stack per hit that lands, extra targets too, up to <color=#00FF00><b>10</b></color>: <color=#00FF00><b>+4%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> per stack (+2% per Attack level), and each hit deals <color=#00FF00><b>3</b></color> bonus damage per stack it already has (+1 per Passive level); at max Attack level, at <color=#00FF00><b>10</b></color> stacks: <color=#00FF00><b>+15%</b></color> <color=#00FF00><b>Total Attack Speed</b></color> and hits deal <color=#00FF00><b>4%</b></color> of the insect's missing <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>; at max Passive level, <color=#00FF00><b>+2%</b></color> <color=#A0522D><b><link=\"kw:Armor Shred\">Armor Shred</link></b></color> per stack"
+     "detail": "on itself, <color=#00FF00><b>1</b></color> stack per hit that lands, extra targets too, up to <color=#00FF00><b>10</b></color>: <color=#00FF00><b>+4%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> per stack (+2% per Attack level), and each hit deals <color=#00FF00><b>3</b></color> bonus damage per stack it already has (+1 per Special level); at max Attack level, at <color=#00FF00><b>10</b></color> stacks: <color=#00FF00><b>+15%</b></color> <color=#00FF00><b>Total Attack Speed</b></color> and hits deal <color=#00FF00><b>4%</b></color> of the insect's missing <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>; at max Special level, <color=#00FF00><b>+2%</b></color> <color=#A0522D><b><link=\"kw:Armor Shred\">Armor Shred</link></b></color> per stack"
     }
    ],
    "more": 0
@@ -1984,7 +1984,7 @@
      "kind": "plants",
      "id": "NeriumOleander",
      "name": "Oleander",
-     "detail": "plants in her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> (<color=#00FF00><b>3</b></color>), herself included: <color=#00FF00><b>5</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> when it lands, then <color=#00FF00><b>3</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> per second for each locked debuff; it lasts <color=#00FF00><b>6s</b></color> after a plant leaves her range, <color=#00FF00><b>+1s</b></color> per passive level; at max level also <color=#00FF00><b>5%</b></color> less <color=#FFB6C1><b><link=\"kw:Magic Damage\">Magic Damage</link></b></color> taken per locked debuff"
+     "detail": "plants in her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> (<color=#00FF00><b>3</b></color>), herself included: <color=#00FF00><b>5</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> when it lands, then <color=#00FF00><b>3</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> per second for each locked debuff; it lasts <color=#00FF00><b>6s</b></color> after a plant leaves her range, <color=#00FF00><b>+1s</b></color> per Special level; at max level also <color=#00FF00><b>5%</b></color> less <color=#FFB6C1><b><link=\"kw:Magic Damage\">Magic Damage</link></b></color> taken per locked debuff"
     }
    ],
    "more": 0
@@ -2004,7 +2004,7 @@
      "kind": "plants",
      "id": "Carrot",
      "name": "Carrot",
-     "detail": "the shooter plant it bonds with: <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> equal to <color=#00FF00><b>25%</b></color> of the Carrot's own (<color=#00FF00><b>+1</b></color> at its base range of <color=#00FF00><b>4</b></color>, which grows <color=#00FF00><b>0.3</b></color> per passive level); at max level also <color=#00FF00><b>+25%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>. In return, each attack hit of the bonded plant brings the Carrot's next attack <color=#00FF00><b>0.1s</b></color> closer"
+     "detail": "the shooter plant it bonds with: <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> equal to <color=#00FF00><b>25%</b></color> of the Carrot's own (<color=#00FF00><b>+1</b></color> at its base range of <color=#00FF00><b>4</b></color>, which grows <color=#00FF00><b>0.3</b></color> per Special level); at max level also <color=#00FF00><b>+25%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>. In return, each attack hit of the bonded plant brings the Carrot's next attack <color=#00FF00><b>0.1s</b></color> closer"
     }
    ],
    "more": 0
@@ -2025,7 +2025,7 @@
      "kind": "plants",
      "id": "Gloriosa",
      "name": "Gloriosa",
-     "detail": "at max passive level, each plant its ember heals: the ember's heal again over <color=#00FF00><b>4s</b></color>, in <color=#00FF00><b>0.5s</b></color> ticks (<color=#00FF00><b>32</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> at that level), and when it's Cold its warmth again (<color=#00FF00><b>4.3</b></color>°)"
+     "detail": "at max Special level, each plant its ember heals: the ember's heal again over <color=#00FF00><b>4s</b></color>, in <color=#00FF00><b>0.5s</b></color> ticks (<color=#00FF00><b>32</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> at that level), and when it's Cold its warmth again (<color=#00FF00><b>4.3</b></color>°)"
     }
    ],
    "more": 0
@@ -2067,7 +2067,7 @@
      "kind": "plants",
      "id": "Hellebore",
      "name": "Hellebore",
-     "detail": "other plants in her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> (<color=#00FF00><b>2.3</b></color>): <color=#00FF00><b>50%</b></color> of her <color=#00CED1><b><link=\"kw:Base Armor\">Base Armor</link></b></color>, so <color=#00FF00><b>+6</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> at base (hers is <color=#00FF00><b>12</b></color>); each passive level <color=#00FF00><b>+4</b></color> <color=#00CED1><b><link=\"kw:Base Armor\">Base Armor</link></b></color> for her and <color=#00FF00><b>+5%</b></color> share; at max level also <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> equal to half of it"
+     "detail": "other plants in her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> (<color=#00FF00><b>2.3</b></color>): <color=#00FF00><b>50%</b></color> of her <color=#00CED1><b><link=\"kw:Base Armor\">Base Armor</link></b></color>, so <color=#00FF00><b>+6</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> at base (hers is <color=#00FF00><b>12</b></color>); each Special level <color=#00FF00><b>+4</b></color> <color=#00CED1><b><link=\"kw:Base Armor\">Base Armor</link></b></color> for her and <color=#00FF00><b>+5%</b></color> share; at max level also <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> equal to half of it"
     }
    ],
    "more": 0
@@ -2123,7 +2123,7 @@
     "Buff",
     "Weather"
    ],
-   "desc": "Raises <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color> and lowers <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color>. <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> plants' passives are 1 level higher.",
+   "desc": "Raises <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color> and lowers <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color>. <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> plants' Specials are 1 level higher.",
    "sources": [
     {
      "kind": "weather",
@@ -2156,7 +2156,7 @@
     "Buff",
     "Weather"
    ],
-   "desc": "Raises <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color> and lowers <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color>. <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plants' passives are 1 level higher, unless water nearby already gives it.",
+   "desc": "Raises <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color> and lowers <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color>. <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plants' Specials are 1 level higher, unless water nearby already gives it.",
    "sources": [
     {
      "kind": "weather",
@@ -2183,7 +2183,7 @@
     "Buff",
     "Weather"
    ],
-   "desc": "Raises <color=#00FFFF><b><link=\"kw:Ice Damage\">Ice Damage</link></b></color>. <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> plants' passives are 1 level higher.",
+   "desc": "Raises <color=#00FFFF><b><link=\"kw:Ice Damage\">Ice Damage</link></b></color>. <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> plants' Specials are 1 level higher.",
    "sources": [
     {
      "kind": "weather",
@@ -2609,7 +2609,7 @@
      "kind": "plants",
      "id": "Sunflower",
      "name": "Sunflower",
-     "detail": "at max Passive level, every hit she deals: <color=#00FF00><b>+27%</b></color> of the insect's <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> drop (rounded up), for <color=#00FF00><b>6s</b></color>; each Sunflower's mark pays out its own"
+     "detail": "at max Special level, every hit she deals: <color=#00FF00><b>+27%</b></color> of the insect's <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> drop (rounded up), for <color=#00FF00><b>6s</b></color>; each Sunflower's mark pays out its own"
     }
    ],
    "more": 0
@@ -2876,7 +2876,7 @@
      "kind": "plants",
      "id": "Saguaro",
      "name": "Saguaro",
-     "detail": "with Barbed Retort (Plant Growth), <color=#00FF00><b>1</b></color> stack on any insect that hits him with a melee <color=#A0522D><b><link=\"kw:Physical\">Physical</link></b></color> attack; with Retaliatory Spikes (Plant Growth), <color=#00FF00><b>1</b></color> stack with each hit back of his passive; each for <color=#00FF00><b>8s</b></color>, and every new stack renews the time"
+     "detail": "with Barbed Retort (Plant Growth), <color=#00FF00><b>1</b></color> stack on any insect that hits him with a melee <color=#A0522D><b><link=\"kw:Physical\">Physical</link></b></color> attack; with Retaliatory Spikes (Plant Growth), <color=#00FF00><b>1</b></color> stack with each hit back of his Special; each for <color=#00FF00><b>8s</b></color>, and every new stack renews the time"
     }
    ],
    "more": 0
@@ -2897,7 +2897,7 @@
      "kind": "plants",
      "id": "PoisonShroom",
      "name": "Poison Shroom",
-     "detail": "his passive: his attacks put Neurotoxin on the insect for <color=#00FF00><b>6s</b></color>. Every second it deals <color=#00FF00><b>36</b></color> (+18 per Passive level, +12% of his <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color>), plus <color=#00FF00><b>1.2%</b></color> (+0.4% per Passive level) of the insect's current <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>; at max Attack level its ticks count as attacks and apply <b>On-Hit</b> effects; when the insect dies, it spreads to the nearest insect within <color=#00FF00><b>1.5</b></color> tiles; at max Skill level the insects under his Mind Control inflict it too; with Mind Torture (Plant Growth), its duration stacks instead of starting again"
+     "detail": "his Special: his attacks put Neurotoxin on the insect for <color=#00FF00><b>6s</b></color>. Every second it deals <color=#00FF00><b>36</b></color> (+18 per Special level, +12% of his <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color>), plus <color=#00FF00><b>1.2%</b></color> (+0.4% per Special level) of the insect's current <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>; at max Attack level its ticks count as attacks and apply <b>On-Hit</b> effects; when the insect dies, it spreads to the nearest insect within <color=#00FF00><b>1.5</b></color> tiles; at max Skill level the insects under his Mind Control inflict it too; with Mind Torture (Plant Growth), its duration stacks instead of starting again"
     }
    ],
    "more": 0
@@ -2937,7 +2937,7 @@
      "kind": "plants",
      "id": "BirdOfParadise",
      "name": "Bird of Paradise",
-     "detail": "every hit it lands; at max Passive level, every <color=#00FF00><b>3rd</b></color> hit on the same insect repeats that hit's <b>Talon Focus</b> bonus <color=#00FF00><b>0.15s</b></color> later"
+     "detail": "every hit it lands; at max Special level, every <color=#00FF00><b>3rd</b></color> hit on the same insect repeats that hit's <b>Talon Focus</b> bonus <color=#00FF00><b>0.15s</b></color> later"
     }
    ],
    "more": 0
@@ -2957,7 +2957,7 @@
      "kind": "plants",
      "id": "Glowshroom",
      "name": "Glowshroom",
-     "detail": "her flash: insects within twice her light radius (<color=#00FF00><b>7.5</b></color> at base) for <color=#00FF00><b>4s</b></color> (+2s per Skill level, +0.04s per <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color>): <color=#00FF00><b>-100%</b></color> <color=#00FF00><b><link=\"kw:Accuracy\">Accuracy</link></b></color>; at max Skill level it keeps blinding insects there while the flash lasts; at max Passive level a <b>Fungal Glow</b> insect's death blinds insects within <color=#00FF00><b>2</b></color> for <color=#00FF00><b>4s</b></color>"
+     "detail": "her flash: insects within twice her light radius (<color=#00FF00><b>7.5</b></color> at base) for <color=#00FF00><b>4s</b></color> (+2s per Skill level, +0.04s per <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color>): <color=#00FF00><b>-100%</b></color> <color=#00FF00><b><link=\"kw:Accuracy\">Accuracy</link></b></color>; at max Skill level it keeps blinding insects there while the flash lasts; at max Special level a <b>Fungal Glow</b> insect's death blinds insects within <color=#00FF00><b>2</b></color> for <color=#00FF00><b>4s</b></color>"
     }
    ],
    "more": 0
@@ -2977,7 +2977,7 @@
      "kind": "plants",
      "id": "Glowshroom",
      "name": "Glowshroom",
-     "detail": "her bolt's target, for <color=#00FF00><b>4s</b></color> (+3s per Passive level); its death gives her <color=#00FF00><b>2</b></color> <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> (+1 per Passive level); at max Attack level her splash applies it too; at max Passive level its death also leaves insects within <color=#00FF00><b>2</b></color> <b>Blinded</b>"
+     "detail": "her bolt's target, for <color=#00FF00><b>4s</b></color> (+3s per Special level); its death gives her <color=#00FF00><b>2</b></color> <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> (+1 per Special level); at max Attack level her splash applies it too; at max Special level its death also leaves insects within <color=#00FF00><b>2</b></color> <b>Blinded</b>"
     }
    ],
    "more": 0
@@ -3017,7 +3017,7 @@
      "kind": "plants",
      "id": "Stargazer",
      "name": "Stargazer",
-     "detail": "every <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> hit it deals, its own <color=#FF8000><b><link=\"kw:Burn\">Burn</link></b></color> ticks included: <color=#00FF00><b>1</b></color> stack, each <color=#00FF00><b>+1%</b></color> <color=#FF8000><b><link=\"kw:Burn\">Burn</link></b></color> damage taken, up to <color=#00FF00><b>500</b></color> stacks, for <color=#00FF00><b>8s</b></color> (refreshed by every hit); its Fire Wave adds <color=#00FF00><b>5</b></color> stacks more. Each passive level <color=#00FF00><b>+1</b></color> stack per hit and <color=#00FF00><b>+5%</b></color> duration; each skill level <color=#00FF00><b>+1</b></color> Fire Wave stack"
+     "detail": "every <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> hit it deals, its own <color=#FF8000><b><link=\"kw:Burn\">Burn</link></b></color> ticks included: <color=#00FF00><b>1</b></color> stack, each <color=#00FF00><b>+1%</b></color> <color=#FF8000><b><link=\"kw:Burn\">Burn</link></b></color> damage taken, up to <color=#00FF00><b>500</b></color> stacks, for <color=#00FF00><b>8s</b></color> (refreshed by every hit); its Fire Wave adds <color=#00FF00><b>5</b></color> stacks more. Each Special level <color=#00FF00><b>+1</b></color> stack per hit and <color=#00FF00><b>+5%</b></color> duration; each skill level <color=#00FF00><b>+1</b></color> Fire Wave stack"
     }
    ],
    "more": 0
@@ -3037,7 +3037,7 @@
      "kind": "plants",
      "id": "Anemone",
      "name": "Anemone",
-     "detail": "every <color=#B2EBF2><b><link=\"kw:Wind\">Wind</link></b></color> hit she deals: <color=#00FF00><b>5</b></color> stacks at first, then <color=#00FF00><b>+1</b></color> per hit, each <color=#00FF00><b>-1</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and <color=#00FF00><b>-1</b></color> <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color>, for <color=#00FF00><b>3s</b></color> (refreshed by every hit); each passive level <color=#00FF00><b>+1</b></color> first stack and a longer duration; at max level <color=#00FF00><b>+2</b></color> per hit"
+     "detail": "every <color=#B2EBF2><b><link=\"kw:Wind\">Wind</link></b></color> hit she deals: <color=#00FF00><b>5</b></color> stacks at first, then <color=#00FF00><b>+1</b></color> per hit, each <color=#00FF00><b>-1</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> and <color=#00FF00><b>-1</b></color> <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color>, for <color=#00FF00><b>3s</b></color> (refreshed by every hit); each Special level <color=#00FF00><b>+1</b></color> first stack and a longer duration; at max level <color=#00FF00><b>+2</b></color> per hit"
     }
    ],
    "more": 0
@@ -3101,7 +3101,7 @@
     "Debuff",
     "Weather"
    ],
-   "desc": "Lowers <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color>, raises <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color> and slows the projectiles of non-<color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plants. <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plants' passives are 1 level higher. The plant runs out of <b>Air</b>, then takes rising damage.",
+   "desc": "Lowers <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color>, raises <color=#4FC3F7><b><link=\"kw:Water Damage\">Water Damage</link></b></color> and slows the projectiles of non-<color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plants. <color=#4FC3F7><b><link=\"kw:Water\">Water</link></b></color> plants' Specials are 1 level higher. The plant runs out of <b>Air</b>, then takes rising damage.",
    "sources": [
     {
      "kind": "weather",
@@ -3575,7 +3575,7 @@
      "kind": "plants",
      "id": "PoisonShroom",
      "name": "Poison Shroom",
-     "detail": "Poison hits; at max Passive level, the base internal cooldown of his primer is <color=#00FF00><b>4</b></color> seconds"
+     "detail": "Poison hits; at max Special level, the base internal cooldown of his primer is <color=#00FF00><b>4</b></color> seconds"
     },
     {
      "kind": "plants",
@@ -4385,11 +4385,11 @@
   },
   {
    "id": "PassiveDamage",
-   "name": "Passive Damage",
+   "name": "Special Damage",
    "color": "#FFF1D6",
    "isNew": false,
    "group": "Damage",
-   "desc": "Damage from a passive ability instead of an attack. <b>Passive Damage</b> raises it.",
+   "desc": "Damage from a Special ability instead of an attack. <b>Special Damage</b> raises it.",
    "sources": [
     {
      "kind": "plants",
@@ -6174,7 +6174,7 @@
    "color": "#FF8000",
    "isNew": false,
    "icon": "fire",
-   "desc": "Every plant gets <color=#FF8000><b>+12% <link=\"kw:Fire Damage\">Fire Damage</link></b></color> and <color=#FF4040><b>-12% <link=\"kw:Water Damage\">Water Damage</link></b></color>. <color=#FF8000><b>Fire</b></color> plants' passives are 1 level higher. On a dark level it brings daylight.",
+   "desc": "Every plant gets <color=#FF8000><b>+12% <link=\"kw:Fire Damage\">Fire Damage</link></b></color> and <color=#FF4040><b>-12% <link=\"kw:Water Damage\">Water Damage</link></b></color>. <color=#FF8000><b>Fire</b></color> plants' Specials are 1 level higher. On a dark level it brings daylight.",
    "where": [
     "Level 4",
     "Level 11",
@@ -6188,7 +6188,7 @@
    "color": "#4FC3F7",
    "isNew": false,
    "icon": "water",
-   "desc": "Every plant gets <color=#4FC3F7><b>+12% <link=\"kw:Water Damage\">Water Damage</link></b></color> and <color=#FF4040><b>-12% <link=\"kw:Fire Damage\">Fire Damage</link></b></color>. <color=#4FC3F7><b>Water</b></color> plants' passives are 1 level higher, unless water nearby already gives it.",
+   "desc": "Every plant gets <color=#4FC3F7><b>+12% <link=\"kw:Water Damage\">Water Damage</link></b></color> and <color=#FF4040><b>-12% <link=\"kw:Fire Damage\">Fire Damage</link></b></color>. <color=#4FC3F7><b>Water</b></color> plants' Specials are 1 level higher, unless water nearby already gives it.",
    "where": [
     "Level 8",
     "Level 9",
@@ -6203,7 +6203,7 @@
    "color": "#00FFFF",
    "isNew": false,
    "icon": "ice",
-   "desc": "Every plant gets <color=#00FFFF><b>+12% <link=\"kw:Ice Damage\">Ice Damage</link></b></color>. <color=#00FFFF><b>Ice</b></color> plants' passives are 1 level higher. The <b>Snow Fly</b> gains 25 <b>Armor</b> and <b>Magic Armor</b>, and the <b>Winter Moth</b> 15% evasion.",
+   "desc": "Every plant gets <color=#00FFFF><b>+12% <link=\"kw:Ice Damage\">Ice Damage</link></b></color>. <color=#00FFFF><b>Ice</b></color> plants' Specials are 1 level higher. The <b>Snow Fly</b> gains 25 <b>Armor</b> and <b>Magic Armor</b>, and the <b>Winter Moth</b> 15% evasion.",
    "where": [
     "Level 22",
     "Level 23",
@@ -6234,7 +6234,7 @@
    "color": "#1B6CA8",
    "isNew": false,
    "icon": "water",
-   "desc": "Every plant gets <color=#4FC3F7><b>+20% Water Damage</b></color> and <color=#FF4040><b>-50% Fire Damage</b></color>, and non-<color=#4FC3F7><b>Water</b></color> plants' projectiles fly at half speed. <color=#4FC3F7><b>Water</b></color> plants' passives are 1 level higher. Plants run out of <b>Air</b> unless on an air bubble, then take rising damage. <color=#FF8000><b>Burn</b></color> lasts a quarter as long.",
+   "desc": "Every plant gets <color=#4FC3F7><b>+20% Water Damage</b></color> and <color=#FF4040><b>-50% Fire Damage</b></color>, and non-<color=#4FC3F7><b>Water</b></color> plants' projectiles fly at half speed. <color=#4FC3F7><b>Water</b></color> plants' Specials are 1 level higher. Plants run out of <b>Air</b> unless on an air bubble, then take rising damage. <color=#FF8000><b>Burn</b></color> lasts a quarter as long.",
    "where": [
     "Level 26",
     "Level 27"
@@ -6298,7 +6298,7 @@
     "Insects"
    ],
    "desc": "Damage dealt by attacks.",
-   "how": "Each attack hits for its <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> before the target's <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> or <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color>, resistances and any bonuses are worked out. Many skills and passives also scale with it, and their texts say by how much.",
+   "how": "Each attack hits for its <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> before the target's <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> or <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color>, resistances and any bonuses are worked out. Many skills and Specials also scale with it, and their texts say by how much.",
    "tag": ""
   },
   {
@@ -6391,14 +6391,14 @@
   },
   {
    "id": "PassiveCooldown",
-   "name": "Passive Cooldown",
+   "name": "Special Cooldown",
    "color": "#00FF00",
    "group": "Core",
    "who": [
     "Plants"
    ],
-   "desc": "Seconds between two uses of a passive that runs on a timer.",
-   "how": "Only the Sunflower's passive runs on one for now: she makes her <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> every <color=#00FF00><b>25</b></color> seconds. Flat and percent reductions come off the base, never below <color=#00FF00><b>20%</b></color> of it: her Radiant Efficiency node in Plant Growth takes <color=#00FF00><b>1</b></color> second off per level, so <color=#00FF00><b>5</b></color> levels make it <color=#00FF00><b>20</b></color> seconds. Her <color=#FFD700><b>Sun Generation Cooldown</b></color> then changes that time by a share.",
+   "desc": "Seconds between two uses of a Special that runs on a timer.",
+   "how": "The Sunflower's and the Iris's Specials run on one for now: they make their <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> every <color=#00FF00><b>25</b></color> seconds. Flat and percent reductions come off the base, never below <color=#00FF00><b>20%</b></color> of it: the Sunflower's Radiant Efficiency node in Plant Growth takes <color=#00FF00><b>1</b></color> second off per level, so <color=#00FF00><b>5</b></color> levels make it <color=#00FF00><b>20</b></color> seconds. <color=#FFD700><b>Sun Generation Cooldown</b></color> then changes that time by a share.",
    "tag": ""
   },
   {
@@ -6422,7 +6422,7 @@
     "Plants"
    ],
    "desc": "Changes the time between two batches of the <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> it makes. Lower is better.",
-   "how": "The time between two batches of <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> is <color=#00FF00><b>x (1 + Sun Generation Cooldown)</b></color>: at <color=#00FF00><b>-10%</b></color>, the <color=#00FF00><b>25</b></color> seconds of the Sunflower and the Iris (their <color=#00FF00><b>Passive Cooldown</b></color>) become <color=#00FF00><b>22.5</b></color>. It never goes below <color=#00FF00><b>-80%</b></color>. A <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll it.",
+   "how": "The time between two batches of <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> is <color=#00FF00><b>x (1 + Sun Generation Cooldown)</b></color>: at <color=#00FF00><b>-10%</b></color>, the <color=#00FF00><b>25</b></color> seconds of the Sunflower and the Iris (their <color=#00FF00><b>Special Cooldown</b></color>) become <color=#00FF00><b>22.5</b></color>. It never goes below <color=#00FF00><b>-80%</b></color>. A <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll it.",
    "tag": ""
   },
   {
@@ -6435,7 +6435,7 @@
     "Insects"
    ],
    "desc": "How far its light reaches, in tiles.",
-   "how": "On a dark level, a plant that attacks from range only picks an insect that stands in light or is within half its <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>. Every plant's and insect's Illumination Range lights the ground around it, and so do some skills; melee plants fight in the dark as usual, and on cave levels insects outside the light are hidden. The Calendula's light is <color=#00FF00><b>100%</b></color> of her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>, <color=#00FF00><b>5%</b></color> more per Passive level, and <b><link=\"kw:Floral Glow\">Floral Glow</link></b> gives it to the plant it's on; the Glowshroom's is <color=#00FF00><b>125%</b></color> of its own, and a Firefly glows <color=#00FF00><b>2</b></color> tiles around itself. Flat bonuses add to it, like the Calendula's Wider Bloom in Plant Growth (<color=#00FF00><b>+0.5</b></color> per level); percent bonuses only grow a light it already has.",
+   "how": "On a dark level, a plant that attacks from range only picks an insect that stands in light or is within half its <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>. Every plant's and insect's Illumination Range lights the ground around it, and so do some skills; melee plants fight in the dark as usual, and on cave levels insects outside the light are hidden. The Calendula's light is <color=#00FF00><b>100%</b></color> of her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>, <color=#00FF00><b>5%</b></color> more per Special level, and <b><link=\"kw:Floral Glow\">Floral Glow</link></b> gives it to the plant it's on; the Glowshroom's is <color=#00FF00><b>125%</b></color> of its own, and a Firefly glows <color=#00FF00><b>2</b></color> tiles around itself. Flat bonuses add to it, like the Calendula's Wider Bloom in Plant Growth (<color=#00FF00><b>+0.5</b></color> per level); percent bonuses only grow a light it already has.",
    "tag": ""
   },
   {
@@ -6995,14 +6995,14 @@
   },
   {
    "id": "PassiveDamage",
-   "name": "Passive Damage",
+   "name": "Special Damage",
    "color": "#FFF1D6",
    "group": "Damage Bonuses",
    "who": [
     "Plants"
    ],
-   "desc": "Increases damage dealt by passives.",
-   "how": "Hits tagged <b>Passive Damage</b> deal <color=#00FF00><b>x (1 + Passive Damage)</b></color>: with <color=#00FF00><b>20%</b></color>, a passive hit of <color=#00FF00><b>100</b></color> deals <color=#00FF00><b>120</b></color>.",
+   "desc": "Increases damage dealt by Specials.",
+   "how": "Hits tagged <b>Special Damage</b> deal <color=#00FF00><b>x (1 + Special Damage)</b></color>: with <color=#00FF00><b>20%</b></color>, a Special hit of <color=#00FF00><b>100</b></color> deals <color=#00FF00><b>120</b></color>.",
    "tag": "PassiveDamage"
   },
   {
@@ -7145,7 +7145,7 @@
   },
   {
    "name": "Damage Bonuses",
-   "text": "Extra damage for hits of one kind: passives, skills, damage over time, coordinated hits and counters."
+   "text": "Extra damage for hits of one kind: Specials, skills, damage over time, coordinated hits and counters."
   },
   {
    "name": "Mulch Drops",

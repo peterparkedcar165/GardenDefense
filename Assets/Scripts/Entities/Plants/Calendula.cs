@@ -1219,7 +1219,7 @@ public class Calendula : Aura
             ? $"Illuminates the surrounding area allowing plants to gain vision on insects. Her <color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>[({(CData?.baseLightShare ?? 1f) * 100f:F0}%) + ({lightpl * 100f:F0}%/Lvl.)]</b></color> of her <color=green><b>Attack Range</b></color>.\n\n" +
               $"The {GetName()} is watched over by one of her <color=#FFD700><b>Golden Wisps</b></color>, which grants her <color=green><b>+[({CData?.baseWispMagicArmor ?? 12f:F0}) + ({mrpl:F0}/Lvl.)]</b></color> <color=#FF69B4><b>Magic Armor</b></color>. Whenever the {GetName()} receives direct <color=#FFB6C1><b>Magic Damage</b></color>, the wisp retaliates, dealing <color=green><b>[({CData?.baseBoltDamage ?? 36f:F0}) + ({boltpl:F0}/Lvl.)]</b></color> {PlantData.DamageTypeLabel(damageType)}."
             : GetPassiveDescription();
-        return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
+        return $"Special:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{rangepl:0.##}</b></color> per level. [<color=green><b>+{rangepl * effectivePath2Level:0.##}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Illumination Range</b></color> by <color=green><b>{lightpl * 100f:F0}%</b></color> of <color=green><b>Attack Range</b></color> per level. [<color=green><b>+{lightpl * effectivePath2Level * 100f:F0}%</b></color>]\n\n" +
                $"Increase the wisp's <color=#FF69B4><b>Magic Armor</b></color> by <color=green><b>{mrpl:F0}</b></color> per level. [<color=green><b>+{mrpl * effectivePath2Level:F0}</b></color>]\n\n" +

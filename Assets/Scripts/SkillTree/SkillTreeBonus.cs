@@ -153,8 +153,8 @@ public static class SkillTreeBonus
             case StatType.Path1LevelAdder: return Points(v, plant.Path1Title);
             case StatType.Path2LevelAdder: return Points(v, plant.Path2Title);
             case StatType.Path3LevelAdder: return Points(v, "Skill");
-            case StatType.PassiveCooldownFlat: return Num(-v, "s") + " Passive Cooldown";
-            case StatType.PassiveDurationMultiplier: return Pct(v) + " Passive Duration";
+            case StatType.PassiveCooldownFlat: return Num(-v, "s") + " Special Cooldown";
+            case StatType.PassiveDurationMultiplier: return Pct(v) + " Special Duration";
             case StatType.MaxSlowStacksFlat: return Num(v) + " Soaked Stack Cap";
             case StatType.IlluminationRangeAdder: return Num(v) + " Illumination Range";
             case StatType.SnowMarkPercentFlat: return Pct(v) + " Snow Mark Max Health Damage";

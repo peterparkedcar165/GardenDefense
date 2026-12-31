@@ -73,15 +73,15 @@ public static class FertilizerFormat
             case StatType.CriticalChance: return "Critical Chance";
             case StatType.CriticalDamage: return "Critical Damage";
             case StatType.elementalAffinity: return "Elemental Affinity";
-            case StatType.PassiveDamage:  return "Passive Damage";
+            case StatType.PassiveDamage:  return "Special Damage";
             case StatType.SkillDamage:    return "Skill Damage";
             case StatType.SkillCooldown:  return "Skill Cd. Reduction";
             case StatType.DoTDamage:      return "Damage Over Time";
             case StatType.Piercing:                     return "Piercing";
             case StatType.ImmobilizeDurationAdder:      return "Immobilize Duration";
             case StatType.ImmobilizeDurationMultiplier: return "Immobilize Duration";
-            case StatType.PassiveCooldown:              return "Passive Cd. Reduction";
-            case StatType.PassiveDurationMultiplier:    return "Passive Duration";
+            case StatType.PassiveCooldown:              return "Special Cd. Reduction";
+            case StatType.PassiveDurationMultiplier:    return "Special Duration";
             case StatType.SkillDurationAdder:           return "Skill Duration";
             case StatType.SkillDurationMultiplier:      return "Skill Duration";
             case StatType.CoordinatedDamage:            return "Coordinated Damage";
@@ -120,7 +120,7 @@ public static class FertilizerFormat
             case StatType.AttackDamageFlat:                 return "Attack Damage";
             case StatType.AttackSpeedFlat:                  return "Attack Speed";
             case StatType.Path1LevelAdder:                  return "Bonus Attack Tree Level";
-            case StatType.Path2LevelAdder:                  return "Bonus Passive Tree Level";
+            case StatType.Path2LevelAdder:                  return "Bonus Special Tree Level";
             case StatType.Path3LevelAdder:                  return "Bonus Skill Tree Level";
             case StatType.SunCostReduction:                 return "Sun Cost";
             default:                                        return statType.ToString();

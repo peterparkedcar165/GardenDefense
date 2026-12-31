@@ -257,7 +257,7 @@ public class BirdOfParadise : Aura
         string desc = details
             ? $"Each stack of <color=#B2EBF2><b>Talon Focus</b></color> deals an additional <color=green><b>[({BOPData?.basePassiveDamagePerStack ?? 3f:F0}) + ({dmgpl:F0}/Lvl.)]</b></color> {PlantData.DamageTypeLabel(damageType)} on hit."
             : GetPassiveDescription();
-        return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
+        return $"Special:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase bonus damage per stack by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath2Level:F0}</b></color>]\n\n" +
                $"{Level5Section(path2Level, $"<color=#B2EBF2><b>Talon Focus</b></color> also grants <color=green><b>{ArmorShredPerStack * 100f:F0}%</b></color> Armor Shred per stack. Every <color=green><b>{ExtraProcEveryNHits}</b></color> attack hits against the same target, apply the on-hit effect an additional time.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +

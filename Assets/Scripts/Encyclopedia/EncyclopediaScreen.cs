@@ -1542,7 +1542,7 @@ public partial class EncyclopediaScreen : MonoBehaviour
         (string, string)[] stats = { ("heart", "Health"), ("st_ad", "Attack Damage"), ("st_as", "Attack Speed"), ("st_rng", "Attack Range"), ("st_arm", "Armor"), ("st_mr", "Magic Armor") };
         StatGrid(w, stats.Select(s => (s.Item1, s.Item2, "?", "#C8C8C8")), panel);
         AbilityBox(w, "attack", "Attack", e, null, null, panel, sh, true);
-        AbilityBox(w, "passive", "Passive", e, null, null, panel, sh, true);
+        AbilityBox(w, "passive", "Special", e, null, null, panel, sh, true);
         AbilityBox(w, "skill", "Skill", e, null, null, panel, sh, true);
     }
 

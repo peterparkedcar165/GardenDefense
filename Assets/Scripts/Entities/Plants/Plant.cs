@@ -2220,12 +2220,13 @@ public abstract class Plant : Entity, IAttackable
         piercing        = data.basePiercing,
     };
 
-    // what the paths are headed with on the info panel, in Discoveries and in the Growth Bonus: Attack, Passive and Skill for every
-    // plant (Tommy, 2026-12-02)
+    // what the paths are headed with on the info panel, in Discoveries and in the Growth Bonus: Attack, Special and Skill for every
+    // plant (Tommy, 2026-12-02; the second was Passive until 2026-12-31: "from now on, i want passive to be renamed special"). the
+    // code goes on calling it passive or path 2
     public virtual string Path1Title => "Attack";
-    public virtual string Path2Title => "Passive";
+    public virtual string Path2Title => "Special";
     public virtual string GetPath1Name() => "Attack";
-    public virtual string GetPath2Name() => "Passive";
+    public virtual string GetPath2Name() => "Special";
     public virtual string GetPath3Name() => "Skill";
     public virtual string GetPath1Description(bool details = false) => "";
     public virtual string GetPath2Description(bool details = false) => "";
@@ -2273,22 +2274,22 @@ public abstract class Plant : Entity, IAttackable
         switch (data != null ? data.elementalType : elementalType)
         {
             case ElementalType.Fire:
-            return $"Increase Passive tree level by <color=green>1</color> when exposed to sunlight\n50% Heat Resistance";
+            return $"Increase Special tree level by <color=green>1</color> when exposed to sunlight\n50% Heat Resistance";
 
             case ElementalType.Grass:
-            return $"Can be placed on <color=green>Grass</color>.\nIncrease Passive tree level by <color=green>1</color> when placed on Grass";
+            return $"Can be placed on <color=green>Grass</color>.\nIncrease Special tree level by <color=green>1</color> when placed on Grass";
 
             case ElementalType.Water:
-            return $"Increase Passive tree level by <color=green>1</color> when near natural water";
+            return $"Increase Special tree level by <color=green>1</color> when near natural water";
 
             case ElementalType.Poison:
-            return $"Increase Passive tree level by <color=green>1</color> when exposed to moonlight (dark, but not pitch black, and not raining)";
+            return $"Increase Special tree level by <color=green>1</color> when exposed to moonlight (dark, but not pitch black, and not raining)";
 
             case ElementalType.Ice:
-            return $"Increase Passive tree level by <color=green>1</color> when exposed to snow\n50% Cold Resistance";
+            return $"Increase Special tree level by <color=green>1</color> when exposed to snow\n50% Cold Resistance";
 
             case ElementalType.Wind:
-            return $"Increase Passive tree level by <color=green>1</color> when in high altitude";
+            return $"Increase Special tree level by <color=green>1</color> when in high altitude";
 
             default:
             return "";

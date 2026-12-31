@@ -1368,7 +1368,7 @@ public class LeafAssassin : Aura
         "A silent assassin who hides beside other plants, then slips onto the path to strike insects that never see him coming.";
 
     public override string GetPath1Name() => "Attack";
-    public override string GetPath2Name() => "Passive";
+    public override string GetPath2Name() => "Special";
     public override string GetPath3Name() => "Skill";
 
     private string InColour(string text) => $"<color={PlantData.ElementalColor(elementalType)}><b>{text}</b></color>";
@@ -1425,7 +1425,7 @@ public class LeafAssassin : Aura
     {
         float evade = LeafStats?.path2EvasionPerLevel ?? 0.02f, hide = LeafStats?.path2StealthPerLevel ?? 0.02f;
         float lethal = LeafStats?.path2LethalDamagePerLevel ?? 0.2f;
-        return $"Passive:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
+        return $"Special:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
                $"Increase {Green("Evasion")} by {Green($"{evade * 100f:F0}%")} per level. [{Green($"+{evade * effectivePath2Level * 100f:F0}%")}]\n\n" +
                $"Increase {Green("Stealth")} by {Green($"{hide * 100f:F0}%")} per level. [{Green($"+{hide * effectivePath2Level * 100f:F0}%")}]\n\n" +
                $"Increase {Green("Lethal Strike")} damage by {Green($"{lethal * 100f:F0}%")} of Attack Damage per level. [{Green($"+{lethal * effectivePath2Level * 100f:F0}%")}]\n\n" +

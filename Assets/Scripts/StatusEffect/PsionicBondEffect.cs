@@ -57,7 +57,7 @@ public class PsionicBondEffect : StatusEffect
     {
         string s = $"Linked to {(carrot != null ? carrot.GetName() : "a Carrot")}: every shot also triggers a Psionic Carrot.";
         if (_bonusActive)
-            s += "\nGains <color=green><b>+15%</b></color> Attack Speed and <color=green><b>+15%</b></color> Passive Cooldown Reduction.";
+            s += "\nGains <color=green><b>+15%</b></color> Attack Speed and <color=green><b>+15%</b></color> Special Cooldown Reduction.";
         return s;
     }
 }
