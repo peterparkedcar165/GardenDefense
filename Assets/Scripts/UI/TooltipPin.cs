@@ -3,33 +3,33 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// Left Alt keeps the tooltip that's up open after the pointer leaves what it's about (Tommy, 2026-12-30: "allow the player
-// to press Left ALT to keep it open despite not hovering over the respective area"), so its highlighted words can be
-// hovered (KeywordTip). a tooltip offers itself while it's shown; while it's kept it isn't hidden, nothing else is shown in
-// its place, and it takes the pointer from what lies under it. Left Alt again or Escape lets it go (Claude's pick): then it
-// goes, unless the pointer is back on what it's about. one is kept at a time
+// holding Left Alt keeps the tooltip that's up open after the pointer leaves what it's about (Tommy, 2026-12-30: "allow the
+// player to press Left ALT to keep it open despite not hovering over the respective area", then "make it a HOLD instead of a
+// press"), so its highlighted words can be hovered (KeywordTip). a tooltip offers itself while it's shown; while it's kept
+// it isn't hidden, nothing else is shown in its place, and it takes the pointer from what lies under it. let go of Left Alt
+// and it goes, unless the pointer is back on what it's about. one is kept at a time, and no tooltip says any of this (Tommy:
+// "remove the PRESS LEFT ALT tooltip")
 public class TooltipPin : MonoBehaviour
 {
     private static TooltipPin instance;
     private static object owner;
     private static GameObject panel;
-    private static Action changed;
+    private static Action letGo;
     private static bool kept;
-    private static int escapedFrame = -1;
     // the panel's own graphic, made to take the pointer while it's kept
     private static Graphic face;
     private static bool faceTook;
 
     private static bool Kept => kept && panel != null && panel.activeInHierarchy;
 
-    // who shows what; onChange runs when Left Alt starts to keep it and when it's let go
-    public static void Offer(object who, GameObject what, Action onChange)
+    // who shows what; onLetGo runs when Left Alt lets it go
+    public static void Offer(object who, GameObject what, Action onLetGo)
     {
         if (kept && !Kept) Forget();
         if (kept && owner != who) return;
         owner = who;
         panel = what;
-        changed = onChange;
+        letGo = onLetGo;
         if (instance != null) return;
         GameObject go = new GameObject("Tooltip Pin");
         DontDestroyOnLoad(go);
@@ -53,31 +53,13 @@ public class TooltipPin : MonoBehaviour
     // this is on the kept tooltip
     public static bool KeepsAround(Component c) => Kept && c != null && c.transform.IsChildOf(panel.transform);
 
-    // the line under a tooltip that can be kept, in the Shift hint's look (Plant.ShiftHint); the words are Claude's
-    public static string Hint(object who) =>
-        KeepsOther(who) ? "" : Kept ? "<color=grey>[Press LEFT ALT to close]</color>" : "<color=grey>[Press LEFT ALT to keep open]</color>";
-
-    // Escape lets the kept tooltip go and does nothing else, unless something is open over it
-    private static bool TakesEscape => Kept && !ConfirmPopup.BlocksEscape && !KeyBindings.BlocksEscape && !PlantStatsWindow.BlocksEscape
-        && !(SettingsManager.instance != null && SettingsManager.instance.IsOpen);
-
-    public static bool BlocksEscape => TakesEscape || escapedFrame == Time.frameCount;
-
     private void Update()
     {
         if (kept && !Kept) { Forget(); return; }
-        Keyboard kb = Keyboard.current;
-        if (kb == null || owner == null || panel == null || !panel.activeInHierarchy) return;
-        if (kb.leftAltKey.wasPressedThisFrame)
-        {
-            if (kept) Release();
-            else Keep();
-        }
-        else if (kept && kb.escapeKey.wasPressedThisFrame && TakesEscape)
-        {
-            escapedFrame = Time.frameCount;
-            Release();
-        }
+        if (owner == null || panel == null || !panel.activeInHierarchy) return;
+        bool held = Keyboard.current != null && Keyboard.current.leftAltKey.isPressed;
+        if (held && !kept) Keep();
+        else if (!held && kept) Release();
     }
 
     private static void Keep()
@@ -89,14 +71,13 @@ public class TooltipPin : MonoBehaviour
             faceTook = face.raycastTarget;
             face.raycastTarget = true;
         }
-        changed?.Invoke();
     }
 
     private static void Release()
     {
         kept = false;
         GiveBack();
-        changed?.Invoke();
+        letGo?.Invoke();
     }
 
     private static void GiveBack()
@@ -111,6 +92,6 @@ public class TooltipPin : MonoBehaviour
         GiveBack();
         owner = null;
         panel = null;
-        changed = null;
+        letGo = null;
     }
 }

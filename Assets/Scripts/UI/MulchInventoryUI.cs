@@ -848,7 +848,7 @@ public class MulchInventoryUI : MonoBehaviour
         tooltipEffect = effect;
         tooltipHint = hint;
         tooltipRect.gameObject.SetActive(true);
-        TooltipPin.Offer(this, tooltipRect.gameObject, TooltipKeptChanged);
+        TooltipPin.Offer(this, tooltipRect.gameObject, TooltipLetGo);
         tooltipText.text = TooltipText(item, effect, hint);
         overlay.SetAsLastSibling();
         LayoutRebuilder.ForceRebuildLayoutImmediate(tooltipRect);
@@ -859,10 +859,9 @@ public class MulchInventoryUI : MonoBehaviour
     // pointer left the mulch meanwhile: it goes once it's let go
     private bool tooltipLeft;
 
-    // its Left Alt line follows by itself (LateUpdate)
-    private void TooltipKeptChanged()
+    private void TooltipLetGo()
     {
-        if (!TooltipPin.Keeps(this) && tooltipLeft) HideTooltip();
+        if (tooltipLeft) HideTooltip();
     }
 
     // away with it, kept or not: the Sell popup opens in its place
@@ -874,7 +873,7 @@ public class MulchInventoryUI : MonoBehaviour
 
     // title, a blank line, the lead in line, a blank line, the description and its live status,
     // then a blank line before the hint (Tommy, 2026-11-20)
-    private string TooltipText(MulchItem item, MulchEffect effect, string hint)
+    private static string TooltipText(MulchItem item, MulchEffect effect, string hint)
     {
         AppendTooltipText(tooltipBuilder.Clear(), item, effect, hint);
         return tooltipBuilder.ToString();
@@ -884,7 +883,7 @@ public class MulchInventoryUI : MonoBehaviour
     // when the text changed
     private static readonly System.Text.StringBuilder tooltipBuilder = new System.Text.StringBuilder(256);
 
-    private void AppendTooltipText(System.Text.StringBuilder sb, MulchItem item, MulchEffect effect, string hint)
+    private static void AppendTooltipText(System.Text.StringBuilder sb, MulchItem item, MulchEffect effect, string hint)
     {
         // the rarity sits in the top right corner at the title's size (Tommy, 2026-12-02): it is the first line,
         // right aligned, and the title is drawn on that same line (a line height of 0 between them), kept clear
@@ -896,8 +895,6 @@ public class MulchInventoryUI : MonoBehaviour
         string status = effect != null ? effect.GetStatus() : null;
         if (!string.IsNullOrEmpty(status)) sb.Append("\n<size=85%><color=#FFD27F>").Append(status).Append("</color></size>");
         if (!string.IsNullOrEmpty(hint)) sb.Append("\n\n<size=75%><color=#AAAAAA>").Append(hint).Append("</color></size>");
-        string keep = TooltipPin.Hint(this);
-        if (keep.Length > 0) sb.Append(string.IsNullOrEmpty(hint) ? "\n\n<size=75%>" : "\n<size=75%>").Append(keep).Append("</size>");
     }
 
     // compares the builder with a string without making a new string

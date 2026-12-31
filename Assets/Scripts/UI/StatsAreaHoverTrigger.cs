@@ -15,7 +15,7 @@ public class StatsAreaHoverTrigger : MonoBehaviour, IPointerEnterHandler, IPoint
         // a kept Attack, Passive or Skill tooltip lies where this panel would
         if (statsPanels == null || TooltipPin.KeepsOther(this)) return;
         statsPanels.SetActive(true);
-        TooltipPin.Offer(this, statsPanels, KeptChanged);
+        TooltipPin.Offer(this, statsPanels, LetGo);
     }
 
     public void OnPointerExit(PointerEventData eventData)
@@ -31,9 +31,8 @@ public class StatsAreaHoverTrigger : MonoBehaviour, IPointerEnterHandler, IPoint
         statsPanels.SetActive(false);
     }
 
-    private void KeptChanged()
+    private void LetGo()
     {
-        if (!TooltipPin.Keeps(this) && left) { Hide(); return; }
-        foreach (StatsPanelTooltip panel in statsPanels.GetComponentsInChildren<StatsPanelTooltip>()) panel.KeptChanged();
+        if (left) Hide();
     }
 }

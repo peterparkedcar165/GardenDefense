@@ -74,13 +74,6 @@ public class StatsPanelTooltip : MonoBehaviour
         KeywordTip.Watch(statsText, () => TooltipPin.KeepsAround(this));
     }
 
-    // Left Alt started or stopped keeping it open: the line saying so changes
-    public void KeptChanged()
-    {
-        _built = false;
-        lastKey = null;
-    }
-
     private string Col(float current, float baseValue, string formatted)
     {
         if (current > baseValue) return $"<color=green>{formatted}</color>";
@@ -148,9 +141,7 @@ public class StatsPanelTooltip : MonoBehaviour
         }
 
         var sb = new StringBuilder();
-        // the Left Alt line sits beside the title: the panel can already be as tall as the screen
-        string hint = TooltipPin.KeepsAround(this) ? "[Press LEFT ALT to close]" : "[Press LEFT ALT to keep open]";
-        sb.Append(Header).Append("  <color=grey>").Append(hint).Append("</color>\n");
+        sb.Append(Header).Append('\n');
         for (int i = 0; i < n; i++)
         {
             Row r = _rows[i];

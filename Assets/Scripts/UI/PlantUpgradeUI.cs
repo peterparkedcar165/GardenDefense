@@ -1564,8 +1564,6 @@ public class PlantUpgradeUI : EntityInfoPanel
     private string tipSource;
     // the pointer went while it was kept, so it goes once it's let go
     private bool tipLeft;
-    // the footer as given, without the Left Alt line
-    private string tipFooter;
     private static readonly string[] PathSources = { null, "path 1", "path 2", "path 3" };
 
     public bool KeepsPath(int path) => TooltipPin.Keeps(this) && tipSource == PathSources[path];
@@ -1577,21 +1575,13 @@ public class PlantUpgradeUI : EntityInfoPanel
     {
         if (pointerOn) tipLeft = false;
         tipSource = source;
-        if (source != null) TooltipPin.Offer(this, tooltipPanel, TipKeptChanged);
+        if (source != null) TooltipPin.Offer(this, tooltipPanel, TipLetGo);
         else TooltipPin.Withdraw(this);
     }
 
-    private void TipKeptChanged()
+    private void TipLetGo()
     {
-        if (!TooltipPin.Keeps(this) && tipLeft) { HideTooltip(); return; }
-        // as many lines as before, so nothing is laid out again
-        if (sectionFooter != null) sectionFooter.text = WithKeepHint(tipFooter);
-    }
-
-    private string WithKeepHint(string footer)
-    {
-        string hint = tipSource != null ? TooltipPin.Hint(this) : "";
-        return string.IsNullOrEmpty(footer) ? hint : hint.Length == 0 ? footer : footer + "\n" + hint;
+        if (tipLeft) HideTooltip();
     }
 
     // the panel moves on to another entity: a kept Attack, Passive or Skill tooltip goes on with the new plant's, any other
@@ -1763,9 +1753,8 @@ public class PlantUpgradeUI : EntityInfoPanel
         Color boxColor = TooltipFrameLook.InteriorFor(selectedPlant != null ? (Entity)selectedPlant : selectedInsect);
         sectionTitle.text = title;
         sectionTitle.gameObject.SetActive(!string.IsNullOrEmpty(title));
-        tipFooter = footer;
-        sectionFooter.text = WithKeepHint(footer);
-        sectionFooter.gameObject.SetActive(!string.IsNullOrEmpty(sectionFooter.text));
+        sectionFooter.text = footer;
+        sectionFooter.gameObject.SetActive(!string.IsNullOrEmpty(footer));
         for (int i = 0; i < sectionBoxes.Count; i++)
         {
             bool shown = i < parts.Length && !string.IsNullOrEmpty(parts[i]);

@@ -1152,9 +1152,8 @@ public class LoadoutSelectionUI : MonoBehaviour
         tooltipPlant = data;
         tooltipLeft = false;
         tooltipPanel.SetActive(true);
-        TooltipPin.Offer(this, tooltipPanel, TooltipKeptChanged);
+        TooltipPin.Offer(this, tooltipPanel, TooltipLetGo);
         SkinTooltip(data);
-        if (tooltipKeepHint != null) tooltipKeepHint.text = TooltipPin.Hint(this);
         Plant prefab = data.plantPrefab;
         // the texts the plant shows in the level, with the numbers of a just placed plant: every path
         // at level 0 (Tommy, 2026-11-24; the short PlantData versions are gone)
@@ -1277,7 +1276,6 @@ public class LoadoutSelectionUI : MonoBehaviour
     // the second chip; the element's is a copy of it, so both read alike
     private readonly List<Image> typeChips = new List<Image>();
     private TMP_Text tooltipElementWord;
-    private TMP_Text tooltipKeepHint;
     private Image tooltipElementIcon;
     private const float TypeChipIconSize = 28f;
 
@@ -1297,15 +1295,6 @@ public class LoadoutSelectionUI : MonoBehaviour
         chips.childAlignment = TextAnchor.MiddleLeft;
         chips.childControlWidth = chips.childControlHeight = true;
         chips.childForceExpandWidth = chips.childForceExpandHeight = false;
-
-        // under the chips, beside the portrait: that Left Alt keeps the tooltip open (its place is Claude's pick)
-        tooltipKeepHint = Instantiate(tooltipDamageType, column);
-        tooltipKeepHint.name = "KeepHint";
-        tooltipKeepHint.transform.SetSiblingIndex(row.GetSiblingIndex() + 1);
-        ChipText(tooltipKeepHint);
-        tooltipKeepHint.alignment = TextAlignmentOptions.TopLeft;
-        // on two lines if the room beside the portrait is too narrow for one
-        tooltipKeepHint.textWrappingMode = TextWrappingModes.Normal;
 
         RectTransform elementChip = TypeChip(row);
         GameObject iconGO = new GameObject("ElementIcon", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
@@ -1679,10 +1668,9 @@ public class LoadoutSelectionUI : MonoBehaviour
         HideTooltip();
     }
 
-    private void TooltipKeptChanged()
+    private void TooltipLetGo()
     {
-        if (!TooltipPin.Keeps(this) && tooltipLeft) { HideTooltip(); return; }
-        if (tooltipKeepHint != null) tooltipKeepHint.text = TooltipPin.Hint(this);
+        if (tooltipLeft) HideTooltip();
     }
 
     // the unlock hint just above a hovered locked square

@@ -355,17 +355,11 @@ public class InsectShowcase : MonoBehaviour
             else HideCardTip();
         }
         if (hoveredChip == null && hoveredCard == null) TooltipPin.Withdraw(this);
-        else TooltipPin.Offer(this, hoveredChip != null ? chipTip.gameObject : cardTip.gameObject, KeptChanged);
+        else TooltipPin.Offer(this, hoveredChip != null ? chipTip.gameObject : cardTip.gameObject, Refresh);
     }
 
-    // the shown tip's Left Alt line, and the last text made (AddText)
-    private TextMeshProUGUI keepLine, lastText;
-
-    private void KeptChanged()
-    {
-        if (keepLine != null) keepLine.text = TooltipPin.Hint(this);
-        Refresh();
-    }
+    // the last text made (AddText)
+    private TextMeshProUGUI lastText;
 
     // a line of the tip whose highlighted words can be hovered while it's kept open
     private void WatchLast() => KeywordTip.Watch(lastText, () => TooltipPin.Keeps(this));
@@ -542,8 +536,7 @@ public class InsectShowcase : MonoBehaviour
             y += AddText(cardTip, Glossary.Link(traits), 8f, y, w - 16f, style.text, style.textSize, true) + 2f;
             WatchLast();
         }
-        y += AddText(cardTip, TooltipPin.Hint(this), 8f, y, w - 16f, style.mutedText, style.textSize, false) + 4f;
-        keepLine = lastText;
+        y += 4f;
 
         float tipW = w, tipH = y;
         FrameTip(cardTip, ref tipW, ref tipH);
@@ -576,10 +569,8 @@ public class InsectShowcase : MonoBehaviour
         float titleHeight = AddText(chipTip, chip.title, 7f, y, w - 14f, style.text, style.textSize, false);
         AddText(chipTip, chip.category, 7f, y, w - 14f, style.mutedText, style.textSize, false, TextAlignmentOptions.TopRight);
         y += titleHeight + 3f;
-        y += AddText(chipTip, Glossary.Link(chip.body), 7f, y, w - 14f, style.text, style.textSize, true) + 2f;
+        y += AddText(chipTip, Glossary.Link(chip.body), 7f, y, w - 14f, style.text, style.textSize, true) + 5f;
         WatchLast();
-        y += AddText(chipTip, TooltipPin.Hint(this), 7f, y, w - 14f, style.mutedText, style.textSize, true) + 5f;
-        keepLine = lastText;
 
         float tipW = w, tipH = y;
         FrameTip(chipTip, ref tipW, ref tipH);
