@@ -949,7 +949,7 @@
       "Increase <color=#00CED1><b>Armor</b></color> by <color=green><b>{armorpl}</b></color> per level. [<color=green><b>+{armorpl * effectivePath1Level}</b></color>]",
       "Increase <color=red><b>Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{PathMaxHealthBonus:F0}</b></color>]"
      ],
-     "maxBonus": "Status effects and temperature changes of the hits she takes damage from while <b>Protecting</b> a plant go to her instead.",
+     "maxBonus": "Whenever an insect would inflict a <b>Status Effect</b> on the <b>Protected</b> plant, it goes to the <color=#4FC3F7><b>{DisplayName}</b></color> instead.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetAttackDescription"
@@ -964,7 +964,7 @@
       "Increase <color=yellow><b>Sun Generated</b></color> by <color=green><b>{sunpl}</b></color> per level. [<color=green><b>+{sunpl * effectivePath2Level}</b></color>]",
       "Increase <color=green><b>Damage Redirection</b></color> by <color=green><b>{sharepl:F0}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath2Level:F0}%</b></color>]"
      ],
-     "maxBonus": "Taking damage from <b>Protecting</b> a plant under <color=green><b>{(IrisStats?.sunCutLowHealth ?? 0.5f) * 100f:F0}%</b></color> <color=red><b>Health</b></color> reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutForLow ?? 2f)}</b></color> instead.",
+     "maxBonus": "When <b>Protecting</b> a plant, <color=green><b>{(IrisStats?.healShare ?? 0.35f) * 100f:F0}%</b></color> of the <b>Healing</b> received on either the <color=#4FC3F7><b>{DisplayName}</b></color> or the <b>Protected</b> plant is also given to the other.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetPassiveDescription"
