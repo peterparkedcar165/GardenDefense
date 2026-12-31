@@ -4,7 +4,7 @@ using UnityEngine.Rendering.Universal;
 
 // the Game Over screen (Tommy, 2026-11-29, GD - End Screens Prompt), over the lost level with time stopped and greyed:
 // since round 3 it's the Victory screen's lost mode (VictoryScreen, result.lost): the red title, the Garden Health chip,
-// the panel with every loadout plant's exp (25% of what it earned, the Wisdom Leaf bonus on all of it), and under them how
+// the panel with every loadout plant's exp (all it earned since 2026-12-30, and the Wisdom Leaf bonus), and under them how
 // far the level got on one bar across the panel, then Restart and Main Menu
 public static class GameOverScreen
 {

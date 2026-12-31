@@ -11,8 +11,8 @@ using static EndScreenKit;
 // each topping the bar up, all plants at once), what the win unlocked, and
 // the Plant Growth, Main Menu and Next Level buttons. it always plays in full, a click skips nothing (Tommy, 2026-11-29);
 // the buttons work once all three are shown. times are in ms after it opens, on real time.
-// lost (Tommy, 2026-11-29): the Game Over screen is this screen with a red title, the Defeat cut (-75%) where the Garden
-// Health bonus goes, how far the level got (a line and one bar across the panel) where the unlocks go, and Plant Growth,
+// lost (Tommy, 2026-11-29): the Game Over screen is this screen with a red title, no Garden Health bonus (the Defeat cut of
+// 75% stood there until 2026-12-30, Tommy: "remove the exp penalty when losing a level"), how far the level got (a line and one bar across the panel) where the unlocks go, and Plant Growth,
 // Main Menu and Restart (Plant Growth since 2026-12-01, Tommy: upon defeat too)
 public class VictoryScreen : MonoBehaviour
 {
@@ -133,7 +133,9 @@ public class VictoryScreen : MonoBehaviour
     // longest fill, growth points 80 and unlocks 510 after the longest Wisdom Leaf top up has ended (after the longest
     // fill when no plant has a Wisdom Leaf)
     private const float FillAfter = CountedIn + 80f;
-    private const float WisdomAfterFill = FillAfter + 100f;
+    private const float WisdomAfterFill = 100f;
+    // lost: there is no Garden Health popup to wait for, the bar fills 80 after the base has counted in
+    private const float LostFillAt = BaseStart + BaseLength + 80f;
     // how many times as long the exp bars' fill lasts (Tommy, 2026-11-30: half speed, 2; then back to 1; then "lets use
     // the twice as long version")
     private const float FillPace = 2f;
@@ -300,8 +302,8 @@ public class VictoryScreen : MonoBehaviour
         // the timeline from the columns: the bonuses and the fill, then growth points, unlocks and buttons
         float longestFill = FillPace * 1400f;
         foreach (Column c in columns) longestFill = Mathf.Max(longestFill, c.fillTime);
-        fillAt = HealthAt + FillAfter;
-        float afterFill = HealthAt + WisdomAfterFill + longestFill;
+        fillAt = result.lost ? LostFillAt : HealthAt + FillAfter;
+        float afterFill = fillAt + longestFill + WisdomAfterFill;
         // the First Clear popup comes 100 after the longest fill, its top ups like the Wisdom Leaf's, and the Wisdom Leaf
         // popup 100 after the longest of them (Tommy, 2026-12-03: "let it show before the wisdom leaf"); on a level won
         // before, the Wisdom Leaf comes where it always did
@@ -398,7 +400,8 @@ public class VictoryScreen : MonoBehaviour
         c.total = LabelAt(column, "+0 EXP", 20f, ExpGreen, col / 2f, 256f, col);
 
         string share = (r.healthBonus >= 0 && result.healthShare >= 0f ? "+" : "") + Mathf.RoundToInt(result.healthShare * 100f) + "%";
-        c.health = BuildPopup(column, col, r.healthBonus, "(" + share + (result.lost ? " Defeat)" : " Garden Health)"), tight);
+        if (!result.lost)
+            c.health = BuildPopup(column, col, r.healthBonus, "(" + share + " Garden Health)", tight);
         if (r.firstClearBonus > 0)
             c.firstClear = BuildPopup(column, col, r.firstClearBonus, "(+" + Mathf.RoundToInt(Plant.FirstClearExpShare * 100f) + "% First Clear)", tight);
         if (r.wisdomShare > 0f)
@@ -760,10 +763,10 @@ public class VictoryScreen : MonoBehaviour
         SetText(c.total, "+" + Mathf.Max(0, Mathf.RoundToInt(total)) + " EXP");
         bool penalty = r.healthBonus < 0 && t >= healthIn && t < healthIn + 500f;
         c.total.color = penalty ? Penalty : ExpGreen;
-        float swell = Mathf.Max(Swell(t - healthIn), c.firstClear != null ? Swell(t - firstIn) : 0f, c.wisdom != null ? Swell(t - wisdomIn) : 0f);
+        float swell = Mathf.Max(c.health != null ? Swell(t - healthIn) : 0f, c.firstClear != null ? Swell(t - firstIn) : 0f, c.wisdom != null ? Swell(t - wisdomIn) : 0f);
         Holder(c.total).localScale = Vector3.one * (1f + 0.15f * swell);
 
-        PopupAt(c.health, t - HealthAt);
+        if (c.health != null) PopupAt(c.health, t - HealthAt);
         if (c.firstClear != null) PopupAt(c.firstClear, t - firstAt);
         if (c.wisdom != null) PopupAt(c.wisdom, t - wisdomAt);
 

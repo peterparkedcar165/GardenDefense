@@ -1914,7 +1914,7 @@ public abstract class Plant : Entity, IAttackable
 
     // exp banked mid-level (via Uproot, or a level ending) but not yet committed to the
     // persistent save - only CommitPendingExpToSave() (a won level) and CommitLostLevelExp() (a lost
-    // one, which keeps 25% of it) write this into saveData
+    // one) write this into saveData
     private static readonly Dictionary<string, int> pendingLevelExp = new Dictionary<string, int>();
 
     // clears any exp left over from a previous attempt at this level (e.g. after a game over and
@@ -1975,14 +1975,11 @@ public abstract class Plant : Entity, IAttackable
     public static List<ExpGain> CommitPendingExpToSave(float gardenHealthShare, System.Func<string, bool> firstClearFor) =>
         CommitPending(baseExp => Mathf.RoundToInt(baseExp * gardenHealthShare), firstClearFor, true, "Level complete", "garden health");
 
-    // a lost level's plants keep this share of the exp they earned (Tommy, 2026-11-29)
-    public const float LossExpKept = 0.25f;
-
-    // a lost level (Tommy, 2026-11-29): its plants keep 25% of the exp they earned (the cut, 75% of it, goes where a
-    // win's Garden Health bonus goes), and the Wisdom Leaf bonus still counts on all they earned. save false (a test
-    // level) works it out without saving
+    // a lost level: its plants keep all the exp they earned (Tommy, 2026-12-30: "remove the exp penalty when losing a
+    // level"; 25% of it before) and the Wisdom Leaf bonus on it, with no Garden Health or First Clear part. save false (a
+    // test level) works it out without saving
     public static List<ExpGain> CommitLostLevelExp(bool save) =>
-        CommitPending(baseExp => Mathf.RoundToInt(baseExp * LossExpKept) - baseExp, null, save, "Level lost", "defeat");
+        CommitPending(baseExp => 0, null, save, "Level lost", "garden health");
 
     private static List<ExpGain> CommitPending(System.Func<int, int> firstBonus, System.Func<string, bool> firstClearFor, bool save, string what, string bonusName)
     {

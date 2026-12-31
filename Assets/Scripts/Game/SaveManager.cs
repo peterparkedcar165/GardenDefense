@@ -587,7 +587,7 @@ public class SaveManager : MonoBehaviour
         }
     }
 
-    // a lost level's exp (Plant.CommitLostLevelExp, 25% of what was earned) is in: its level ups, then the save
+    // a lost level's exp (Plant.CommitLostLevelExp, all that was earned) is in: its level ups, then the save
     // (Tommy, 2026-11-29)
     public void SaveLostLevelExp()
     {
