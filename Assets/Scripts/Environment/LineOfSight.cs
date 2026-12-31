@@ -16,9 +16,8 @@ public static class LineOfSight
     public const float MaxDistance = 40f;
 
     // the lines from a middle out to reach (a plant's own fan, or a placing preview's)
-    // walks: only ground of another height stops them (Plant.WalksItsRange)
-    public static RayFan Cast(Vector2 origin, bool fromHigh, float reach, RayFan reuse = null, float raysPerPixel = 2f, bool walks = false) =>
-        RayFan.Cast(origin, fromHigh, reach, reuse, raysPerPixel, walks);
+    public static RayFan Cast(Vector2 origin, bool fromHigh, float reach, RayFan reuse = null, float raysPerPixel = 2f) =>
+        RayFan.Cast(origin, fromHigh, reach, reuse, raysPerPixel);
 
     // whether a point is up on high ground (where an ember bounces off an insect from, say)
     public static bool HighAt(Vector2 p) => LightMask.HighAt(p);

@@ -28,10 +28,6 @@ public static class LightMask
 
     // the ground a line starts on (LevelOf): low ground, high ground, or a decoration tier on high ground
     public const int Low = 0, High = 1, UpperTier = 2;
-    // the same three for one that walks (WalkLevelOf): only ground of another height stops the line, by whole tiles and their drawn
-    // edges, and no obstacle does, as it walks round those (the Iris; Tommy, 2026-12-31: "she should be blocked by any height
-    // changing stuff", "she can still travel to a plant behind an obstacle")
-    private const int Walks = 3;
 
     private static bool _dirty = true;
     private static int _version;
@@ -51,7 +47,7 @@ public static class LightMask
     private static int[] _sealDist, _sealBack, _sealNear, _sealWide;
     // which cells hold a sight blocking obstacle (the grid's origin is on a cell corner, PixelsPerUnit pixels a cell)
     private static bool[] _obstacleCell;
-    // which cells are high ground, by their tiles
+    // which cells are high ground by their tiles with no raised ground drawn on them (StopsWalker)
     private static bool[] _highCell;
     private static int _cw, _ch;
 
@@ -292,6 +288,8 @@ public static class LightMask
         int y0 = Mathf.RoundToInt((cell.corner.y - _origin.y) * PixelsPerUnit);
         int size = Mathf.Max(1, Mathf.RoundToInt(cell.size * PixelsPerUnit));
         PixelMask.Edge edge = PixelMask.CliffEdge(cell.top);
+        int cx = (x0 + size / 2) / PixelsPerUnit, cy = (y0 + size / 2) / PixelsPerUnit;
+        if (cx >= 0 && cy >= 0 && cx < _cw && cy < _ch) _highCell[cy * _cw + cx] = false;
         for (int y = 0; y < size; y++)
             for (int x = 0; x < size; x++)
             {
@@ -338,10 +336,25 @@ public static class LightMask
         return Inside(x, y) && _upper[y * _w + x] ? UpperTier : High;
     }
 
-    // the ground one that walks starts on
-    public static int WalkLevelOf(Vector2 world, bool high) => LevelOf(world, high) + Walks;
+    // the pixel a point lies in, and the lower left corner of one in the world
+    public static Vector2Int PixelAt(Vector2 world)
+    {
+        Ensure();
+        return new Vector2Int(PixelX(world.x), PixelY(world.y));
+    }
 
-    private static bool HighCell(int x, int y) => _highCell[y / PixelsPerUnit * _cw + x / PixelsPerUnit];
+    public static Vector2 CornerOf(Vector2Int pixel) => _origin + (Vector2)pixel / PixelsPerUnit;
+
+    // whether one that walks on this ground (LevelOf) can't stand on a pixel: ground of another height up to its drawn edge, or an
+    // obstacle standing on its own ground, by its drawn pixels (WalkShape). after PixelAt
+    public static bool StopsWalker(int x, int y, int level)
+    {
+        if ((uint)x >= (uint)_w || (uint)y >= (uint)_h) return false;
+        int i = y * _w + x, id = _owner[i];
+        if (id != 0 && _highOf[id] == (level != Low)) return true;
+        bool raised = _raised[i] || _highCell[y / PixelsPerUnit * _cw + x / PixelsPerUnit];
+        return level == Low ? raised : level == High ? !raised || _upper[i] : !_upper[i];
+    }
 
     // the obstacle whose cell a look starts in (a lamp tile), which doesn't stop it
     public static int OwnCell(Vector2 world)
@@ -364,9 +377,6 @@ public static class LightMask
         {
             case Low: return _raised[i] || (obstacle && !_highOf[id]);
             case High: return _upper[i] || (obstacle && _highOf[id]);
-            case Walks + Low: return _raised[i] || HighCell(x, y);
-            case Walks + High: return _upper[i] || !(_raised[i] || HighCell(x, y));
-            case Walks + UpperTier: return !_upper[i];
             default: return obstacle && _highOf[id];
         }
     }

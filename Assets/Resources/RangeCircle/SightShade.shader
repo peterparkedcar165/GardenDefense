@@ -2,13 +2,15 @@
 // picture painted 512 texels across however wide the circle). each screen pixel takes the game pixel it lies in (64 a unit)
 // and is red when that pixel's middle is inside the circle and further from where the plant looks from than its nearest line
 // gets (RayFan, half a pixel apart at the reach). the lines' reaches come in _Rays, one float a line, row after row; the
-// colour is the sprite renderer's, unlit like the circle. SightShade sets the rest
+// colour is the sprite renderer's, unlit like the circle. for a plant that walks in its range (the Iris) the red pixels come
+// ready made in _Ground instead (WalkShape). SightShade sets the rest
 Shader "Hidden/GardenDefense/SightShade"
 {
     Properties
     {
         [PerRendererData] _MainTex ("Sprite", 2D) = "white" {}
         _Rays ("Ray reaches", 2D) = "black" {}
+        _Ground ("Ground it can't walk on", 2D) = "black" {}
         _PixelsPerUnit ("Game pixels a unit", Float) = 64
     }
 
@@ -44,6 +46,9 @@ Shader "Hidden/GardenDefense/SightShade"
             // xy: the circle's middle, z: its radius
             float4 _Circle;
             float _PixelsPerUnit;
+            sampler2D _Ground;
+            // xy: the picture's lower left corner, z: how wide it is, w: 1 to use it instead of the lines
+            float4 _GroundInfo;
 
             struct appdata
             {
@@ -72,6 +77,11 @@ Shader "Hidden/GardenDefense/SightShade"
             {
                 float2 p = (floor(i.world * _PixelsPerUnit) + 0.5) / _PixelsPerUnit;
                 clip(_Circle.z - length(p - _Circle.xy));
+                if (_GroundInfo.w > 0.5)
+                {
+                    clip(tex2Dlod(_Ground, float4((p - _GroundInfo.xy) / _GroundInfo.z, 0, 0)).r - 0.5);
+                    return i.color;
+                }
                 float2 d = p - _Fan.xy;
                 float dist = length(d);
                 clip(dist - 1e-4);

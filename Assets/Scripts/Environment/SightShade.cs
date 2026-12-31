@@ -17,6 +17,8 @@ public class SightShade : MonoBehaviour
     private static readonly int RaysInfoId = Shader.PropertyToID("_RaysInfo");
     private static readonly int FanId = Shader.PropertyToID("_Fan");
     private static readonly int CircleId = Shader.PropertyToID("_Circle");
+    private static readonly int GroundId = Shader.PropertyToID("_Ground");
+    private static readonly int GroundInfoId = Shader.PropertyToID("_GroundInfo");
     private static readonly int PixelsId = Shader.PropertyToID("_PixelsPerUnit");
 
     // the one sprite every shade draws on: white, one unit across like the circle's own, which its transform scales to twice
@@ -46,6 +48,10 @@ public class SightShade : MonoBehaviour
     private RayFan _uploadedFan;
     private int _uploadedVersion = -1;
     private int _blocked;
+    // or, for a plant that walks in its range, the pixels it can't walk on (ShowGround)
+    private WalkShape _ground;
+    private int _groundMade = -1;
+    private Texture2D _groundPicture;
 
     // the circle's shade, made the first time it's needed
     public static SightShade On(Transform circle)
@@ -108,6 +114,7 @@ public class SightShade : MonoBehaviour
         _version = version;
         _range = range;
         _fromElsewhere = false;
+        LeaveGround();
         Upload(fan, version);
         _blocked = fan.HiddenWithin(range);
         _renderer.enabled = _blocked > 0;
@@ -126,10 +133,47 @@ public class SightShade : MonoBehaviour
         _range = range;
         _centre = centre;
         _fromElsewhere = true;
+        LeaveGround();
         Upload(fan, version);
         _blocked = fan.HiddenWithin(fan.Reach);
         _renderer.enabled = _blocked > 0;
         Place();
+    }
+
+    // the circle of a plant that walks in its range, the Iris: red where she can't walk, by the drawn shapes (Tommy, 2026-12-31)
+    public void ShowGround(WalkShape ground, float range)
+    {
+        if (ground == null || _material == null) { Hide(); return; }
+        if (ReferenceEquals(ground, _ground) && ground.Made == _groundMade && Mathf.Approximately(range, _range)) return;
+        if (!ReferenceEquals(ground, _ground) || ground.Made != _groundMade)
+        {
+            if (_groundPicture == null || _groundPicture.width != ground.Side)
+            {
+                if (_groundPicture != null) Destroy(_groundPicture);
+                _groundPicture = new Texture2D(ground.Side, ground.Side, TextureFormat.R8, false, true)
+                {
+                    name = "SightShade Ground", filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp
+                };
+            }
+            _groundPicture.SetPixelData(ground.Red, 0);
+            _groundPicture.Apply(false, false);
+            _material.SetTexture(GroundId, _groundPicture);
+            _material.SetVector(GroundInfoId, new Vector4(ground.Corner.x, ground.Corner.y, (float)ground.Side / LightMask.PixelsPerUnit, 1f));
+        }
+        _ground = ground;
+        _groundMade = ground.Made;
+        _range = range;
+        _fan = null;
+        _version = -1;
+        _renderer.enabled = ground.Any;
+        Place();
+    }
+
+    private void LeaveGround()
+    {
+        if (_ground == null) return;
+        _ground = null;
+        _material.SetVector(GroundInfoId, Vector4.zero);
     }
 
     public void Hide()
@@ -137,6 +181,7 @@ public class SightShade : MonoBehaviour
         if (_renderer != null) _renderer.enabled = false;
         _fan = null;
         _version = -1;
+        if (_material != null) LeaveGround();
     }
 
     // the lines' reaches into the texture, one a texel, row after row
@@ -179,12 +224,12 @@ public class SightShade : MonoBehaviour
     // start from the circle's middle, or from their own when seen from elsewhere
     private void Place()
     {
-        if (_material == null || _fan == null) return;
+        if (_material == null || (_fan == null && _ground == null)) return;
         Transform circle = transform.parent;
         Vector2 middle = circle != null ? (Vector2)circle.position : (Vector2)transform.position;
-        Vector2 from = _fromElsewhere ? _fan.Origin : middle;
+        Vector2 from = _fromElsewhere && _fan != null ? _fan.Origin : middle;
         _material.SetVector(CircleId, new Vector4(middle.x, middle.y, _range, 0f));
-        _material.SetVector(FanId, new Vector4(from.x, from.y, _fan.Reach, 0f));
+        if (_fan != null) _material.SetVector(FanId, new Vector4(from.x, from.y, _fan.Reach, 0f));
     }
 
     private void LateUpdate()
@@ -196,6 +241,7 @@ public class SightShade : MonoBehaviour
     {
         if (_material != null) Destroy(_material);
         if (_rays != null) Destroy(_rays);
+        if (_groundPicture != null) Destroy(_groundPicture);
     }
 
 #if UNITY_EDITOR

@@ -2924,9 +2924,11 @@ public abstract class Plant : Entity, IAttackable
 
     private RayFan EnsureFan() => SightFanReaching(FanReach);
 
-    // a plant that walks in its range, the Iris: her lines pass over obstacles, which she walks round, and stop at ground of another
-    // height, which she can't get to (Tommy, 2026-12-31)
+    // a plant that walks in its range, the Iris: she needs no clear line to a plant, only a way there, and the red part of her circle
+    // is what she can't walk on (WalkShape; Tommy, 2026-12-31). where she sets out from, her own tile
     public virtual bool WalksItsRange => false;
+    protected virtual Tile WalksFrom => StandsOn;
+    private WalkShape _walkShape;
     // where its lines start, on what ground: where it stands, but for the Iris, whose range stays round her own tile
     protected virtual Vector2 SightMiddle => transform.position;
     protected virtual bool SightFromHigh => OnHighground;
@@ -2938,9 +2940,9 @@ public abstract class Plant : Entity, IAttackable
         Vector2 here = SightMiddle;
         reach = Mathf.Max(FanReach, Mathf.Ceil(reach * 2f) * 0.5f);
         bool high = SightFromHigh;
-        if (_fan != null && _fan.Fits(here, high, reach, WalksItsRange)) return _fan;
+        if (_fan != null && _fan.Fits(here, high, reach)) return _fan;
         if (_fan != null) reach = Mathf.Max(reach, _fan.Reach);
-        _fan = LineOfSight.Cast(here, high, reach, _fan, walks: WalksItsRange);
+        _fan = LineOfSight.Cast(here, high, reach, _fan);
         _sightVersion++;
         return _fan;
     }
@@ -2995,6 +2997,13 @@ public abstract class Plant : Entity, IAttackable
             if (_sightShade == null) _sightShade = SightShade.On(circleRadius);
             RayFan seen = from.SightFanReaching(Vector2.Distance(centre, from.transform.position) + ShownRange + 1f);
             _sightShade.ShowFrom(seen, from.SightVersion, ShownRange, centre);
+            return;
+        }
+        if (WalksItsRange && WalksFrom != null)
+        {
+            _walkShape = WalkShape.Round(WalksFrom, ShownRange, _walkShape);
+            if (_sightShade == null) _sightShade = SightShade.On(circleRadius);
+            _sightShade.ShowGround(_walkShape, ShownRange);
             return;
         }
         if (!NeedsLineOfSight)

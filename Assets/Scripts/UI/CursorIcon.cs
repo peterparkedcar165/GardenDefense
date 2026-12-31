@@ -300,17 +300,24 @@ public class CursorIcon : MonoBehaviour
     private Tile _previewRaysTile;
     private int _previewRaysVersion;
     private SightShade _previewShade;
+    private WalkShape _previewWalk;
 
     private void ShowPreviewSight(Tile tile, float range)
     {
         if (_previewShade == null) _previewShade = SightShade.On(rangePreviewCircle);
+        if (cachedPlant.WalksItsRange)
+        {
+            _previewWalk = WalkShape.Round(tile, range, _previewWalk);
+            _previewShade.ShowGround(_previewWalk, range);
+            return;
+        }
         if (!cachedPlant.NeedsLineOfSight) { _previewShade.Hide(); return; }
-        if (_previewFan == null || _previewRaysTile != tile || !_previewFan.Fits(tile.transform.position, tile.isHighground, range, cachedPlant.WalksItsRange))
+        if (_previewFan == null || _previewRaysTile != tile || !_previewFan.Fits(tile.transform.position, tile.isHighground, range))
         {
             // a circle as wide as the map takes a line every 4 pixels at its edge (a pixel and a half 10 units out), quick
             // enough to follow the cursor; the placed plant casts one every half pixel
             float raysPerPixel = range > Plant.WideRange ? 0.25f : 1f;
-            _previewFan = LineOfSight.Cast(tile.transform.position, tile.isHighground, range + 0.5f, _previewFan, raysPerPixel, cachedPlant.WalksItsRange);
+            _previewFan = LineOfSight.Cast(tile.transform.position, tile.isHighground, range + 0.5f, _previewFan, raysPerPixel);
             _previewRaysTile = tile;
             _previewRaysVersion++;
         }

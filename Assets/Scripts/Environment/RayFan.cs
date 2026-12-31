@@ -8,10 +8,8 @@ using UnityEngine;
 public sealed class RayFan
 {
     public Vector2 Origin { get; private set; }
-    // whether it stands on high ground, and the ground its lines start on (LightMask.LevelOf, or WalkLevelOf for one that walks,
-    // whose lines only ground of another height stops)
+    // whether it stands on high ground, and the ground its lines start on (LightMask.LevelOf)
     public bool FromHigh { get; private set; }
-    public bool Walks { get; private set; }
     public int Level { get; private set; }
     public float Reach { get; private set; }
     public int Version { get; private set; }
@@ -19,11 +17,11 @@ public sealed class RayFan
     private float[] _clear = new float[0];
 
     // whether this fan still answers for a middle, its ground and a reach
-    public bool Fits(Vector2 origin, bool fromHigh, float reach, bool walks = false) =>
-        Version == LightMask.Version && origin == Origin && fromHigh == FromHigh && walks == Walks && reach <= Reach;
+    public bool Fits(Vector2 origin, bool fromHigh, float reach) =>
+        Version == LightMask.Version && origin == Origin && fromHigh == FromHigh && reach <= Reach;
 
     // raysPerPixel 2: half a pixel apart at the reach (a plant's own sight); 1 for a quick preview
-    public static RayFan Cast(Vector2 origin, bool fromHigh, float reach, RayFan reuse = null, float raysPerPixel = 2f, bool walks = false)
+    public static RayFan Cast(Vector2 origin, bool fromHigh, float reach, RayFan reuse = null, float raysPerPixel = 2f)
     {
         RayFan fan = reuse ?? new RayFan();
         reach = Mathf.Max(0.25f, reach);
@@ -32,8 +30,7 @@ public sealed class RayFan
         fan.Count = count;
         fan.Origin = origin;
         fan.FromHigh = fromHigh;
-        fan.Walks = walks;
-        fan.Level = walks ? LightMask.WalkLevelOf(origin, fromHigh) : LightMask.LevelOf(origin, fromHigh);
+        fan.Level = LightMask.LevelOf(origin, fromHigh);
         fan.Reach = reach;
         fan.Version = LightMask.Version;
         int skip = LightMask.OwnCell(origin);

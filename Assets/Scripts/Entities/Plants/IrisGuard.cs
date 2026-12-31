@@ -45,9 +45,11 @@ public partial class Iris
     public override Tile StandsOn => _place == Place.Home ? occupiedTile : _place == Place.Guarding ? _wardTile : _ground;
     protected override Tile ClickTile => _place == Place.Home ? occupiedTile : null;
 
-    // her range is where she can pick a plant: ground of another height stops it, and everything past that shows red on her circle,
-    // obstacles don't, she walks round those (Tommy, 2026-12-31). measured from her own tile wherever she is
+    // her range is where she can pick a plant: anywhere in it she can walk to, round cliffs and obstacles alike (Tommy, 2026-12-31:
+    // "make it so that the iris can walk through grass if there are no obstacles to find a target that far and behind some
+    // obstacles"). what she can't walk on shows red on her circle (WalkShape). measured from her own tile wherever she is
     public override bool WalksItsRange => true;
+    protected override Tile WalksFrom => occupiedTile;
     protected override Vector2 SightMiddle => occupiedTile != null ? (Vector2)occupiedTile.transform.position : base.SightMiddle;
     protected override bool SightFromHigh => occupiedTile != null ? occupiedTile.isHighground : base.SightFromHigh;
 
@@ -115,17 +117,17 @@ public partial class Iris
     public override string MovePrompt => "Pick a plant";
     public override string MoveHeld => _resting ? "Resting" : null;
 
-    // a plant inside her Attack Range, measured from her own tile wherever she is, on the same ground level with no other height in
-    // between (nothing red on her circle), that she can walk to and
-    // that nobody stands beside yet. her own tile calls her back. with the Transplant fertilizer a free tile too, which becomes hers
+    // a plant inside her Attack Range, measured from her own tile wherever she is, that she can walk to, however long the way round is
+    // (Claude's reading), and that nobody stands beside yet. so never one on ground of another height. her own tile calls her back.
+    // with the Transplant fertilizer a free tile too, which becomes hers
     public override bool CanMoveTo(Tile tile)
     {
         if (tile == null || occupiedTile == null) return false;
         if (tile == occupiedTile) return _wardTile != null;
         if (CanGuard(Plant.GetPlantOnTile(tile)))
         {
-            Flood(Tile.At(transform.position) ?? occupiedTile, false);
-            return _cameFrom.ContainsKey(tile);
+            GroundWalk.Flood(Tile.At(transform.position) ?? occupiedTile, false);
+            return GroundWalk.Reached(tile);
         }
         return TransplantFertilizerEffect.IsActive && HasRoomOn(tile);
     }
@@ -138,7 +140,7 @@ public partial class Iris
         if (plant == null || plant == this || !plant.IsAlive || plant.SharesTile || plant is Iris || plant.occupiedTile == null) return false;
         if (plant.occupiedTile.sharer != null) return false;
         return Vector2.Distance(occupiedTile.transform.position, plant.occupiedTile.transform.position) <= attackRange + 0.001f
-            && LevelOf(plant.occupiedTile) == LevelOf(occupiedTile) && CanSee(plant.occupiedTile.transform.position);
+            && GroundWalk.LevelOf(plant.occupiedTile) == GroundWalk.LevelOf(occupiedTile);
     }
 
     public override void TriggerTransplant(Tile destination)
@@ -181,75 +183,16 @@ public partial class Iris
     private readonly List<Tile> _route = new List<Tile>();
     private int _step;
 
-    private static readonly Dictionary<Tile, Tile> _cameFrom = new Dictionary<Tile, Tile>();
-    private static readonly Dictionary<Tile, float> _far = new Dictionary<Tile, float>();
-    private static readonly List<Tile> _edge = new List<Tile>();
-
-    private static int LevelOf(Tile tile) => LightMask.LevelOf(tile.transform.position, tile.isHighground);
-
-    // never walked on at all. a low tile that a cliff is drawn over is up on it for the eye, so she doesn't cross it
-    private static bool Closed(Tile tile, int level) => tile == null || tile.tileType == TileType.Water || tile.tileType == TileType.Obstacle
-        || tile.tileType == TileType.Heat || tile.isHeatSource || LevelOf(tile) != level || (!tile.isHighground && LightMask.HighAt(tile.transform.position));
-
-    // something stands on it: she can go up to it, but not across
-    private static bool Taken(Tile tile) => tile.isOccupied || tile.sharer != null || tile.tileType == TileType.Potted || tile.tileType == TileType.WaterPotted;
-
-    private static Tile Beside(Tile tile, int dx, int dy)
-    {
-        Vector2Int key = Tile.TileKey(tile.transform.position);
-        return Tile.allTiles.TryGetValue(new Vector2Int(key.x + 2 * dx, key.y + 2 * dy), out Tile other) ? other : null;
-    }
-
-    // every tile she can get to from this one, each with the one before it on the shortest way there. through: also across what stands
-    private static void Flood(Tile start, bool through)
-    {
-        _cameFrom.Clear();
-        _far.Clear();
-        _edge.Clear();
-        if (start == null) return;
-        int level = LevelOf(start);
-        _cameFrom[start] = null;
-        _far[start] = 0f;
-        _edge.Add(start);
-        while (_edge.Count > 0)
-        {
-            int next = 0;
-            for (int i = 1; i < _edge.Count; i++)
-                if (_far[_edge[i]] < _far[_edge[next]]) next = i;
-            Tile at = _edge[next];
-            _edge.RemoveAt(next);
-            if (at != start && !through && Taken(at)) continue;
-            for (int dx = -1; dx <= 1; dx++)
-                for (int dy = -1; dy <= 1; dy++)
-                {
-                    if (dx == 0 && dy == 0) continue;
-                    Tile to = Beside(at, dx, dy);
-                    if (Closed(to, level)) continue;
-                    if (dx != 0 && dy != 0)
-                    {
-                        // slanting only with room on both sides
-                        Tile a = Beside(at, dx, 0), b = Beside(at, 0, dy);
-                        if (Closed(a, level) || Closed(b, level) || (!through && (Taken(a) || Taken(b)))) continue;
-                    }
-                    float far = _far[at] + (dx != 0 && dy != 0 ? 1.4142f : 1f);
-                    if (_far.TryGetValue(to, out float known) && known <= far) continue;
-                    if (!_far.ContainsKey(to)) _edge.Add(to);
-                    _far[to] = far;
-                    _cameFrom[to] = at;
-                }
-        }
-    }
-
     private Tile Goal => _wardTile != null ? _wardTile : occupiedTile;
 
     private bool FindWay(bool through)
     {
         Tile start = Tile.At(transform.position) ?? Goal;
         Tile goal = Goal;
-        Flood(start, through);
-        if (!_cameFrom.ContainsKey(goal)) return false;
+        GroundWalk.Flood(start, through);
+        if (!GroundWalk.Reached(goal)) return false;
         _route.Clear();
-        for (Tile at = goal; at != start && at != null; at = _cameFrom[at]) _route.Add(at);
+        for (Tile at = goal; at != start && at != null; at = GroundWalk.Before(at)) _route.Add(at);
         _route.Reverse();
         if (_route.Count == 0) _route.Add(goal);
         _step = 0;
@@ -274,7 +217,7 @@ public partial class Iris
     private void Walk(float dt)
     {
         // something was put down in her way since
-        if (_step < _route.Count - 1 && Taken(_route[_step]) && Tile.At(transform.position) != _route[_step]) SetOut();
+        if (_step < _route.Count - 1 && GroundWalk.Taken(_route[_step]) && Tile.At(transform.position) != _route[_step]) SetOut();
         Vector2 at = transform.position;
         float left = MovementSpeed * dt;
         while (left > 0f && _step < _route.Count)
@@ -354,11 +297,11 @@ public partial class Iris
     private bool HasFooting(Vector2 off)
     {
         Vector2 feet = (Vector2)_wardTile.transform.position + off + Vector2.down * FeetDown;
-        int level = LevelOf(_wardTile);
+        int level = GroundWalk.LevelOf(_wardTile);
         for (int side = -1; side <= 1; side++)
         {
             Tile under = Tile.At(feet + Vector2.right * (side * FeetAside));
-            if (under != _wardTile && Closed(under, level)) return false;
+            if (under != _wardTile && GroundWalk.Closed(under, level)) return false;
         }
         return true;
     }
@@ -850,11 +793,11 @@ public partial class Iris
         foreach (Plant plant in _open)
             if (plant != null) plant.ClearHighlight();
         _open.Clear();
-        Flood(Tile.At(transform.position) ?? occupiedTile, false);
+        GroundWalk.Flood(Tile.At(transform.position) ?? occupiedTile, false);
         foreach (Plant plant in allPlants)
         {
             if (plant == null || plant == this || !plant.IsAlive || plant.occupiedTile == null) continue;
-            if (CanGuard(plant) && _cameFrom.ContainsKey(plant.occupiedTile)) { _open.Add(plant); continue; }
+            if (CanGuard(plant) && GroundWalk.Reached(plant.occupiedTile)) { _open.Add(plant); continue; }
             SpriteRenderer body = plant.MainRenderer;
             // the Leaf Assassin's own script says how much of him is seen
             if (body == null || plant.SharesTile || _dimmed.ContainsKey(body)) continue;
