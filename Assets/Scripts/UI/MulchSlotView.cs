@@ -67,6 +67,87 @@ public class MulchSlotView : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         if (appeared && has) Pop();
     }
 
+    // the plant can't take the mulch the player hovers (MulchInventoryUI.ShowRefusal): an X over the slot, and the slot
+    // flashing red in and out (Tommy, 2026-12-30). the look is Claude's pick
+    private Image refusedShade, refusedCross;
+    private static readonly Color RefusedRed = new Color(0.85f, 0.16f, 0.12f);
+
+    public void ShowRefused(bool refused, float pulse)
+    {
+        if (!refused)
+        {
+            if (refusedShade == null || !refusedShade.gameObject.activeSelf) return;
+            refusedShade.gameObject.SetActive(false);
+            refusedCross.gameObject.SetActive(false);
+            Refresh();
+            return;
+        }
+        if (refusedShade == null) BuildRefused();
+        refusedShade.gameObject.SetActive(true);
+        refusedCross.gameObject.SetActive(true);
+        refusedShade.color = new Color(RefusedRed.r, RefusedRed.g, RefusedRed.b, 0.5f * pulse);
+        // the X never goes away altogether, so it can be read at any moment
+        refusedCross.color = new Color(1f, 1f, 1f, Mathf.Lerp(0.45f, 1f, pulse));
+        frame.color = Color.Lerp(Color.white, new Color(1f, 0.45f, 0.4f), pulse);
+    }
+
+    private void BuildRefused()
+    {
+        refusedShade = RefusedImage("Refused", null);
+        RectTransform shade = refusedShade.rectTransform;
+        RectTransform inside = icon.rectTransform;
+        shade.anchorMin = inside.anchorMin;
+        shade.anchorMax = inside.anchorMax;
+        shade.pivot = inside.pivot;
+        shade.offsetMin = inside.offsetMin;
+        shade.offsetMax = inside.offsetMax;
+
+        refusedCross = RefusedImage("Refused X", Cross());
+        RectTransform cross = refusedCross.rectTransform;
+        cross.anchorMin = cross.anchorMax = cross.pivot = new Vector2(0.5f, 0.5f);
+        cross.anchoredPosition = Vector2.zero;
+        // whole canvas units to each of its pixels, as many as fit in the slot
+        float room = Mathf.Min(((RectTransform)transform).rect.width, ((RectTransform)transform).rect.height) * 0.8f;
+        cross.sizeDelta = Vector2.one * (CrossSize * Mathf.Max(1f, Mathf.Floor(room / CrossSize)));
+    }
+
+    private Image RefusedImage(string name, Sprite sprite)
+    {
+        GameObject go = new GameObject(name, typeof(RectTransform), typeof(Image));
+        go.layer = gameObject.layer;
+        go.transform.SetParent(transform, false);
+        Image image = go.GetComponent<Image>();
+        image.sprite = sprite;
+        image.raycastTarget = false;
+        return image;
+    }
+
+    // a pixel X, 18 pixels across: two strokes 3 thick, red with a dark edge
+    private const int CrossSize = 18;
+    private static Sprite crossSprite;
+
+    private static Sprite Cross()
+    {
+        if (crossSprite != null) return crossSprite;
+        Texture2D texture = new Texture2D(CrossSize, CrossSize, TextureFormat.RGBA32, false)
+        {
+            filterMode = FilterMode.Point, wrapMode = TextureWrapMode.Clamp, hideFlags = HideFlags.HideAndDontSave, name = "Refused X",
+        };
+        bool Red(int x, int y) => x >= 2 && y >= 2 && x < CrossSize - 2 && y < CrossSize - 2
+            && (Mathf.Abs(x - y) <= 1 || Mathf.Abs(x + y - (CrossSize - 1)) <= 1);
+        Color32 fill = new Color32(0xF0, 0x46, 0x36, 0xFF), edge = new Color32(0x3A, 0x0E, 0x0C, 0xFF), none = new Color32(0, 0, 0, 0);
+        Color32[] pixels = new Color32[CrossSize * CrossSize];
+        for (int y = 0; y < CrossSize; y++)
+            for (int x = 0; x < CrossSize; x++)
+                pixels[y * CrossSize + x] = Red(x, y) ? fill
+                    : Red(x - 1, y) || Red(x + 1, y) || Red(x, y - 1) || Red(x, y + 1) ? edge : none;
+        texture.SetPixels32(pixels);
+        texture.Apply(false, true);
+        crossSprite = Sprite.Create(texture, new Rect(0f, 0f, CrossSize, CrossSize), new Vector2(0.5f, 0.5f), 100f);
+        crossSprite.hideFlags = HideFlags.HideAndDontSave;
+        return crossSprite;
+    }
+
     public void Pop()
     {
         if (!isActiveAndEnabled) return;

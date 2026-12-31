@@ -1339,6 +1339,12 @@ public class LeafAssassin : Aura
         else base.SetHighlight(color);
     }
 
+    public override void ShowMerge(Color color, float pulse)
+    {
+        if (Faded) DropHighlight();
+        else base.ShowMerge(color, pulse);
+    }
+
     // no bars while he can't be hurt, and beside another plant only while he is the one selected, or they would lie on that one's
     // (Claude's pick)
     protected override bool WidgetHidden =>

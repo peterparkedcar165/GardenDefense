@@ -250,15 +250,31 @@ public class MulchManager : MonoBehaviour
         return result;
     }
 
+    // what giving the plant this mulch would do, without doing it: Equip asks it first, and the info panel's slots show a
+    // refusal while the mulch is only hovered (Tommy, 2026-12-30)
+    public EquipResult Check(MulchItem item, Plant plant)
+    {
+        if (item == null || item.data == null || plant == null || !plant.IsAlive) return EquipResult.Invalid;
+        bool capped = CappedAtOneEpic(item.data);
+        if (capped && HasEpicOf(plant, item.data)) return EquipResult.AtEpic;
+        if (MergesOnto(item, plant)) return EquipResult.Merged;
+        if (plant.mulches.Count < PlantSlots) return EquipResult.Equipped;
+        // an Epic copy replaces the plant's lower copies of it, which frees their slots
+        if (capped && item.rarity == MulchTier.Epic)
+            foreach (MulchEffect owned in plant.mulches)
+                if (owned != null && owned.Data == item.data) return EquipResult.Equipped;
+        return EquipResult.SlotsFull;
+    }
+
     // a plant that already has this mulch at this rarity merges it into the next rarity in place
     // (and on, MergeOnPlant); anything else takes a free slot. equipped mulches can't be taken off
     // again: once a merge or a new copy gives the plant the Epic, its other copies of that mulch are
     // sold (SellCopiesOn), the only way a mulch on a plant is sold
     public EquipResult Equip(MulchItem item, Plant plant)
     {
-        if (item == null || item.data == null || plant == null || !plant.IsAlive) return EquipResult.Invalid;
+        EquipResult check = Check(item, plant);
+        if (check != EquipResult.Equipped && check != EquipResult.Merged) return check;
         bool capped = CappedAtOneEpic(item.data);
-        if (capped && HasEpicOf(plant, item.data)) return EquipResult.AtEpic;
 
         foreach (MulchEffect owned in plant.mulches)
         {
@@ -278,7 +294,6 @@ public class MulchManager : MonoBehaviour
         if (replaces)
             foreach (MulchEffect owned in plant.mulches)
                 if (owned != null && owned.Data == item.data) { hasLower = true; break; }
-        if (plant.mulches.Count >= PlantSlots && !hasLower) return EquipResult.SlotsFull;
 
         MulchEffect effect = item.data.CreateEffect(item);
         if (effect == null) return EquipResult.Invalid;

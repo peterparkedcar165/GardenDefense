@@ -584,6 +584,10 @@ public class MulchInventoryUI : MonoBehaviour
     private void UpdateMergeHighlights()
     {
         MulchItem item = BagItem(draggingSlot) ?? MulchDrop.DraggedItem ?? BagItem(hoveredSlot) ?? MulchDrop.HoveredItem;
+        // each mulch's flash starts at its brightest
+        if (item != flashItem) { flashItem = item; flashSince = Time.unscaledTime; }
+        float pulse = 0.5f + 0.5f * Mathf.Cos((Time.unscaledTime - flashSince) * 2f * Mathf.PI / FlashSeconds);
+        ShowRefusal(item, pulse);
 
         mergeWanted.Clear();
         if (item != null)
@@ -591,16 +595,37 @@ public class MulchInventoryUI : MonoBehaviour
                 if (MulchManager.MergesOnto(item, plant)) mergeWanted.Add(plant);
 
         foreach (Plant plant in mergeHighlighted)
-            if (plant != null && !mergeWanted.Contains(plant)) plant.ClearHighlight();
+            if (plant != null && !mergeWanted.Contains(plant)) plant.EndMerge();
         mergeHighlighted.Clear();
         if (item == null) return;
 
         Color color = MulchTierColors.Get(item.rarity);
         foreach (Plant plant in mergeWanted)
         {
-            plant.SetHighlight(color);
+            plant.ShowMerge(color, pulse);
             mergeHighlighted.Add(plant);
         }
+    }
+
+    // the mulch the flashes below are for and since when; one flash, in and out, in real seconds (Claude's number)
+    private MulchItem flashItem;
+    private float flashSince;
+    private const float FlashSeconds = 0.8f;
+    private bool refusing;
+
+    // the selected plant can't take this mulch (it has its Epic, or its slots are full with none it would merge into): its
+    // slots flash with an X on every one (Tommy, 2026-12-30), for as long as the mulch is hovered or dragged
+    private void ShowRefusal(MulchItem item, float pulse)
+    {
+        bool refused = false;
+        if (item != null && shownPlant != null && MulchManager.instance != null)
+        {
+            MulchManager.EquipResult result = MulchManager.instance.Check(item, shownPlant);
+            refused = result == MulchManager.EquipResult.AtEpic || result == MulchManager.EquipResult.SlotsFull;
+        }
+        if (!refused && !refusing) return;
+        refusing = refused;
+        foreach (MulchSlotView slot in plantSlots) slot.ShowRefused(refused, pulse);
     }
 
     // the mulch in a bag slot, null for none, -1 or a slot a drop is still flying into

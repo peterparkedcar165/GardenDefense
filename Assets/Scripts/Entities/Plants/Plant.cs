@@ -1222,6 +1222,23 @@ public abstract class Plant : Entity, IAttackable
         base.ClearHighlight();
     }
 
+    // a mulch the player hovers or drags would upgrade one this plant has (MulchInventoryUI): its outline flashes in and out
+    // in the rarity's colour (Tommy, 2026-12-30: "it's not super obvious, make the highlight flash in and out"). pulse goes
+    // 1 to 0 and back. a selected or hovered plant's white outline goes to the colour and back instead of away (Claude's
+    // pick); it used to stay plain white, so it showed nothing at all
+    public virtual void ShowMerge(Color color, float pulse)
+    {
+        if (_isSelected || _hoverHighlighted) color = Color.Lerp(Color.white, color, pulse);
+        else color.a = pulse;
+        base.SetHighlight(color);
+    }
+
+    public void EndMerge()
+    {
+        if (_isSelected || _hoverHighlighted) SetHighlight(Color.white);
+        else ClearHighlight();
+    }
+
     // takes its outline off though it is selected or hovered (the Leaf Assassin while he is hard to see)
     protected void DropHighlight() => base.ClearHighlight();
 
