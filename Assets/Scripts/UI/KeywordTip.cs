@@ -142,6 +142,8 @@ public class KeywordTip : MonoBehaviour
             Destroy(child);
         }
         tip.gameObject.SetActive(true);
+        // the one that measures texts can have gone with another scene's canvas
+        MakeProbe(screen);
         Color shadow = Hex("#160E08");
         Text(tip, meaning.title, 20f, meaning.color, shadow);
         if (!string.IsNullOrEmpty(meaning.body))
