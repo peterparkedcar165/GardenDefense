@@ -18,10 +18,12 @@ public partial class Iris
     // the ground under her while she walks
     private Tile _ground;
 
-    // while she rests: the plant she guarded when she left, to go back to, and where it stood
     private bool _resting;
-    private Plant _after;
-    private Tile _afterTile;
+    // where the plant stood that she was with when it was gone or she left to rest. she goes back once a plant stands there, the same
+    // one, revived, or another (Tommy, 2026-12-31: "if the protected plant dies and is revived, make it so that the iris saves it, so
+    // she would go back to it. also if another plant is placed on top, should do the same"). however it went, uprooted and moved too, and
+    // until she is sent somewhere else (Claude's readings)
+    private Tile _backTo;
 
     private Collider2D _ownCollider;
     private int _restOrder;
@@ -65,7 +67,7 @@ public partial class Iris
     protected override void LeaveTile()
     {
         LetGo();
-        _after = null;
+        _backTo = null;
         if (occupiedTile != null) occupiedTile.keptFor = null;
         base.LeaveTile();
     }
@@ -144,7 +146,7 @@ public partial class Iris
         if (!TransplantReady || !CanMoveTo(destination)) return;
         float cooldown = IrisStats?.moveCooldown ?? 15f;
         if (TransplantFertilizerEffect.IsActive) cooldown = Mathf.Min(cooldown, TransplantFertilizerEffect.CooldownSeconds);
-        _after = null;
+        _backTo = null;
         if (destination == occupiedTile)
         {
             LetGo();
@@ -601,28 +603,35 @@ public partial class Iris
 
     // ---------- resting ----------
     // under 15% Health she goes back to her own tile, the moment she drops under it, and until 50% (Tommy, 2026-12-31), when she goes
-    // back to the plant she left if it still stands (a proposal of the prompt). neither walk needs her Move
+    // back to the plant she left (a proposal of the prompt), or the one that stands there by then. neither walk needs her Move
     private bool IsHome => _place == Place.Home;
 
     private void LookAfterHerself()
     {
         if (!_resting)
         {
-            if (health >= maxHealth * RestBelow) return;
+            if (health >= maxHealth * RestBelow) { GoBack(); return; }
             _resting = true;
             if (Picking) PlantSelector.instance.CancelTransplantMode();
-            _after = WardGone ? null : _ward;
-            _afterTile = _wardTile;
+            if (_wardTile != null) _backTo = _wardTile;
             LetGo();
             if (_place != Place.Home) SetOut();
             return;
         }
         if (health < maxHealth * RestUntil) return;
         _resting = false;
-        Plant back = _after;
-        _after = null;
-        // not asked: her Attack Range, which may have shrunk since (she stays with a plant that left it, too)
-        if (back != null && back.IsAlive && back.occupiedTile == _afterTile && _afterTile.sharer == null) GoTo(back);
+        GoBack();
+    }
+
+    // to the plant that stands where hers did. not asked: her Attack Range, which may have shrunk since (she stays with a plant that
+    // left it, too)
+    private void GoBack()
+    {
+        if (_backTo == null || _wardTile != null || !_backTo.isOccupied || _backTo.sharer != null) return;
+        Plant there = Plant.GetPlantOnTile(_backTo);
+        if (there == null || !there.IsAlive || there == this || there is Iris || there.SharesTile) return;
+        _backTo = null;
+        GoTo(there);
     }
 
     private void UpdateGuard()
@@ -633,9 +642,10 @@ public partial class Iris
             if (_clickSpot != null) _clickSpot.Under = false;
             return;
         }
-        // the plant died, was uprooted or moved: home
+        // the plant died, was uprooted or moved: home, until one stands there again
         if (_wardTile != null && WardGone)
         {
+            _backTo = _wardTile;
             LetGo();
             SetOut();
         }
