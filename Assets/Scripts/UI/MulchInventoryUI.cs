@@ -469,11 +469,14 @@ public class MulchInventoryUI : MonoBehaviour
         if (cam == null) return null;
         Vector3 world = cam.ScreenToWorldPoint(new Vector3(screenPosition.x, screenPosition.y, -cam.transform.position.z));
         world.z = 0f;
+        // the Iris beside the plant she guards, where the pointer is on her own body
+        Iris guard = Iris.GuardAt(world);
+        if (guard != null) return guard;
         if (Tile.allTiles.TryGetValue(Tile.TileKey(world), out Tile tile))
         {
-            // of two on a tile the Leaf Assassin, or the Iris who guards there, takes it while selected (Claude's pick), or when alone
+            // of two on a tile the Leaf Assassin takes it while selected (Claude's pick), or when alone
             Plant onTile = Plant.GetPlantOnTile(tile);
-            if (tile.sharer != null && tile.sharer.BesidePlant && (onTile == null || tile.sharer.IsSelected)) onTile = tile.sharer;
+            if (tile.sharer != null && tile.sharer.SharesTile && (onTile == null || tile.sharer.IsSelected)) onTile = tile.sharer;
             if (onTile != null && onTile.IsAlive) return onTile;
         }
         foreach (Collider2D hit in Physics2D.OverlapPointAll(world))

@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 using System.Collections.Generic;
 
 // WALKING TO A PLANT AND GUARDING IT (Tommy, 2026-12-30, GD - Iris Paladin Prompt). she is planted on a tile of her own and can be
@@ -24,6 +25,7 @@ public partial class Iris
 
     private Collider2D _ownCollider;
     private int _restOrder;
+    private Sprite _restSprite;
 
     // the plant she shields right now, null while she is on her way or at home
     public Plant Ward => _place == Place.Guarding && !WardGone ? _ward : null;
@@ -32,12 +34,13 @@ public partial class Iris
     private void WakeGuard()
     {
         _ownCollider = GetComponent<Collider2D>();
-        if (MainRenderer != null) _restOrder = MainRenderer.sortingOrder;
+        if (MainRenderer == null) return;
+        _restOrder = MainRenderer.sortingOrder;
+        _restSprite = MainRenderer.sprite;
     }
 
     // ---------- her place on the tiles ----------
     public override Tile StandsOn => _place == Place.Home ? occupiedTile : _place == Place.Guarding ? _wardTile : _ground;
-    public override bool BesidePlant => _place == Place.Guarding;
     protected override Tile ClickTile => _place == Place.Home ? occupiedTile : null;
 
     // while she guards, insects go for the plant and not for her
@@ -73,7 +76,7 @@ public partial class Iris
             // the pointer leaving a collider that goes off no longer finds her
             if (home) SetCarryHover(false);
         }
-        // beside a plant the clicks over the tile are the plant's, and hers once it is selected, as with the Leaf Assassin
+        // beside a plant the clicks over the tile are the plant's, and those on her own body hers (UpdateClickSpot)
         if (_ownCollider != null) _ownCollider.enabled = place != Place.Guarding;
         if (place != Place.Guarding && MainRenderer != null) MainRenderer.sortingOrder = _restOrder;
         // on her way she passes over free tiles, which take clicks too: a hair nearer to the camera, so one on her is hers
@@ -457,7 +460,12 @@ public partial class Iris
 
     private void UpdateGuard()
     {
-        if (occupiedTile == null || !IsAlive) return;
+        if (occupiedTile == null || !IsAlive)
+        {
+            ShowHomeMark(false);
+            if (_clickSpot != null) _clickSpot.Under = false;
+            return;
+        }
         // the plant died, was uprooted or moved: home
         if (_wardTile != null && WardGone)
         {
@@ -478,6 +486,8 @@ public partial class Iris
             Animate(walks);
         }
         UpdatePicking();
+        ShowHomeMark(_place != Place.Home);
+        UpdateClickSpot();
     }
 
     private void LateUpdate()
@@ -508,16 +518,128 @@ public partial class Iris
         mine.shift = new Vector2(0f, Mathf.MoveTowards(mine.shift.y, lift, Time.unscaledDeltaTime * 3f));
     }
 
+    // ---------- her own tile while she is away ----------
+    // a faint copy of her shimmers there from the moment she sets out until she is back, "just so that the player knows where she
+    // belongs" (Tommy, 2026-12-30). it stands still, as she does in her first idle frame. while she picks another plant it is lit in
+    // the light blue of the plants she can go to, since a click there calls her back. how faint and how slow are Claude's picks
+    private const float ShimmerLow = 0.16f, ShimmerHigh = 0.42f, ShimmerSeconds = 2.4f, ShimmerFadeIn = 0.4f;
+    private static readonly Color ShimmerColor = new Color(0.82f, 0.94f, 1f);
+    private SpriteRenderer _homeMark;
+    private Tile _homeMarkTile;
+    private float _homeMarkSince;
+
+    private void ShowHomeMark(bool show)
+    {
+        if (_homeMark != null && (!show || _homeMarkTile != occupiedTile))
+        {
+            Destroy(_homeMark.gameObject);
+            _homeMark = null;
+        }
+        if (!show) return;
+        SpriteRenderer body = MainRenderer;
+        if (body == null) return;
+        if (_homeMark == null)
+        {
+            _homeMark = new GameObject("IrisHome").AddComponent<SpriteRenderer>();
+            _homeMark.sprite = _restSprite != null ? _restSprite : body.sprite;
+            _homeMark.flipX = body.flipX;
+            _homeMark.sortingLayerID = body.sortingLayerID;
+            // under her own body as she leaves and comes back
+            _homeMark.sortingOrder = _restOrder - 1;
+            _homeMark.transform.position = occupiedTile.transform.position + (body.transform.position - transform.position);
+            _homeMark.transform.localScale = body.transform.lossyScale;
+            if (occupiedTile.underTreeTop) SortBehindTrees(_homeMark.gameObject);
+            _homeMarkTile = occupiedTile;
+            _homeMarkSince = Time.unscaledTime;
+        }
+        if (Picking && _wardTile != null)
+        {
+            _homeMark.color = new Color(PickColor.r, PickColor.g, PickColor.b, CallBackAlpha);
+            return;
+        }
+        float since = Time.unscaledTime - _homeMarkSince;
+        float wave = 0.5f - 0.5f * Mathf.Cos(since / ShimmerSeconds * 2f * Mathf.PI);
+        Color color = ShimmerColor;
+        color.a = Mathf.Lerp(ShimmerLow, ShimmerHigh, wave) * Mathf.Clamp01(since / ShimmerFadeIn);
+        _homeMark.color = color;
+    }
+
+    // ---------- clicked beside a plant ----------
+    // "when she's on a plant's tile she should also be clickable, if the player clicks on the right spot where [her] sprite is"
+    // (Tommy, 2026-12-30): what can be seen of her takes the pointer, everything else over the tile stays the plant's. her own
+    // collider stays off there, so only the pointer finds her and no shot does
+    private const int ClickMargin = 2;
+    private ClickSpot _clickSpot;
+
+    // whether a point is on what can be seen of her beside the plant she guards, so not where the plant is drawn over her
+    private bool SeenAt(Vector2 point)
+    {
+        if (Ward == null || !IsAlive || !PixelMask.Covers(MainRenderer, point, ClickMargin)) return false;
+        SpriteRenderer mine = MainRenderer, its = _ward.MainRenderer;
+        if (its == null) return true;
+        bool under = its.sortingOrder != mine.sortingOrder ? its.sortingOrder > mine.sortingOrder : its.bounds.center.y < mine.bounds.center.y;
+        return !under || !PixelMask.Covers(its, point);
+    }
+
+    // the Iris beside a plant whose body is at this point, null for none
+    public static Iris GuardAt(Vector2 point)
+    {
+        foreach (Plant plant in allPlants)
+            if (plant is Iris iris && iris.SeenAt(point)) return iris;
+        return null;
+    }
+
+    // an insect drawn over the plants there, a flyer, keeps its own clicks
+    private bool InsectOver(Vector2 point)
+    {
+        int mine = SortingLayer.GetLayerValueFromID(MainRenderer.sortingLayerID);
+        foreach (Insect insect in Insect.allInsects)
+        {
+            SpriteRenderer its = insect != null && insect.IsAlive ? insect.MainRenderer : null;
+            if (its != null && SortingLayer.GetLayerValueFromID(its.sortingLayerID) > mine && PixelMask.Covers(its, point)) return true;
+        }
+        return false;
+    }
+
+    // while the player places or moves something the click goes to the tile and the plant under her, as before
+    private static bool PlacesSomething()
+    {
+        PlantSelector selector = PlantSelector.instance;
+        if (selector != null && (selector.SelectedPlant != null || selector.transplantMode || selector.flowerPotMode || selector.waterPotMode
+            || selector.pickaxeMode)) return true;
+        return SkillTargetingManager.instance != null && SkillTargetingManager.instance.IsDeadTileTargeting;
+    }
+
+    private void UpdateClickSpot()
+    {
+        bool under = false;
+        Camera cam = Camera.main;
+        if (Ward != null && cam != null && Mouse.current != null && !PlacesSomething())
+        {
+            Vector2 pointer = cam.ScreenToWorldPoint(Mouse.current.position.ReadValue());
+            under = SeenAt(pointer) && !InsectOver(pointer);
+        }
+        if (_clickSpot == null)
+        {
+            if (!under) return;
+            _clickSpot = ClickSpot.For(this);
+        }
+        // a hair nearer to the camera than the plant and the tiles, so the pointer finds her first
+        Vector3 at = transform.position;
+        at.z -= 0.01f;
+        _clickSpot.transform.position = at;
+        _clickSpot.Under = under;
+    }
+
     // ---------- picking a plant ----------
-    // the plants she can go to are lit, the rest dimmed (a proposal of the prompt), and where she is away a faint copy of her stands
-    // on her own tile, to call her back (Claude's pick, as is the light blue of her name)
+    // the plants she can go to are lit, the rest dimmed (a proposal of the prompt), and where she is away the faint copy of her on her
+    // own tile is lit too, to call her back (Claude's pick, as is the light blue of her name)
     private static readonly Color PickColor = new Color(0.31f, 0.765f, 0.969f);
     private const float DimTo = 0.45f, CallBackAlpha = 0.5f;
     private bool _picking;
     private float _nextPickLook;
     private readonly List<Plant> _open = new List<Plant>();
     private readonly Dictionary<SpriteRenderer, Color> _dimmed = new Dictionary<SpriteRenderer, Color>();
-    private SpriteRenderer _callBack;
 
     private bool Picking => PlantSelector.instance != null && PlantSelector.instance.transplantMode && PlantSelector.instance.transplantingPlant == this;
 
@@ -541,7 +663,6 @@ public partial class Iris
         }
         foreach (Plant plant in _open)
             if (plant != null) plant.SetHighlight(PickColor);
-        ShowCallBack(_wardTile != null);
     }
 
     private void FindOpen()
@@ -571,25 +692,6 @@ public partial class Iris
         _dimmed.Clear();
     }
 
-    private void ShowCallBack(bool show)
-    {
-        SpriteRenderer body = MainRenderer;
-        if (_callBack == null)
-        {
-            if (!show || body == null) return;
-            _callBack = new GameObject("IrisCallBack").AddComponent<SpriteRenderer>();
-            _callBack.sortingLayerID = body.sortingLayerID;
-            _callBack.sortingOrder = _restOrder;
-            _callBack.color = new Color(PickColor.r, PickColor.g, PickColor.b, CallBackAlpha);
-        }
-        if (_callBack.gameObject.activeSelf != show) _callBack.gameObject.SetActive(show);
-        if (!show || body == null) return;
-        _callBack.sprite = body.sprite;
-        _callBack.flipX = body.flipX;
-        _callBack.transform.position = occupiedTile.transform.position + (body.transform.position - transform.position);
-        _callBack.transform.localScale = body.transform.lossyScale;
-    }
-
     private void StopPicking()
     {
         _picking = false;
@@ -597,13 +699,14 @@ public partial class Iris
         foreach (Plant plant in _open)
             if (plant != null) plant.ClearHighlight();
         _open.Clear();
-        if (_callBack != null) Destroy(_callBack.gameObject);
         if (!IsSelected && !IsHovered) ShowExternalRangeCircle(false);
     }
 
     private void EndGuard()
     {
         if (_picking) StopPicking();
+        ShowHomeMark(false);
+        if (_clickSpot != null) Destroy(_clickSpot.gameObject);
         LetGo();
     }
 }

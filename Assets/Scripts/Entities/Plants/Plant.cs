@@ -101,10 +101,6 @@ public abstract class Plant : Entity, IAttackable
     // in the air
     public virtual Tile StandsOn => occupiedTile;
 
-    // whether it is the second one on a tile (Tile.sharer) as a click sees it: the Leaf Assassin always, the Iris only while she
-    // stands beside the plant she guards, not on her way there
-    public virtual bool BesidePlant => SharesTile;
-
     // the tile a click on it is a click on too, null for none: the Iris on her way stands on nobody's
     protected virtual Tile ClickTile => occupiedTile;
 
@@ -2159,13 +2155,14 @@ public abstract class Plant : Entity, IAttackable
     // a click on it, or on the tile it keeps while it is away (Tile.keptFor)
     public void ClickedOnTile(Tile tile) => ClickedOf(tile).ClickedOnField();
 
-    // which of the two on a shared tile a click on this plant means: this one, and the Leaf Assassin, or the Iris who guards it, when
-    // this one is already selected, so each click on the tile switches between them (a proposal of GD - Leaf Assassin Prompt). the shovel takes the
-    // one that is selected, and a skill that picks a plant takes this one (Claude's picks)
+    // which of the two on a shared tile a click on this plant means: this one, and the Leaf Assassin when this one is already
+    // selected, so each click on the tile switches between them (a proposal of GD - Leaf Assassin Prompt). the shovel takes the
+    // one that is selected, and a skill that picks a plant takes this one (Claude's picks). the Iris who guards it is clicked on
+    // her own body instead (ClickSpot)
     private Plant ClickedOf(Tile tile)
     {
         Plant sharer = !SharesTile && tile != null ? tile.sharer : null;
-        if (sharer == null || !sharer.BesidePlant) return this;
+        if (sharer == null || !sharer.SharesTile) return this;
         if (SkillTargetingManager.instance != null && SkillTargetingManager.instance.IsPlantTargeting) return this;
         Plant selected = PlantUpgradeUI.instance != null ? PlantUpgradeUI.instance.GetSelectedPlant() : null;
         bool shovel = PlantSelector.instance != null && PlantSelector.instance.uprootMode;

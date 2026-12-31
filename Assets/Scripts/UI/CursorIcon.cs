@@ -182,7 +182,8 @@ public class CursorIcon : MonoBehaviour
         {
             Collider2D hit = Physics2D.OverlapPoint(worldPosition);
 
-            if (hit != null && hit.GetComponent<Plant>() != null)
+            // the plant itself, or the Iris beside the one she guards (ClickSpot, which stands where she does)
+            if (hit != null && (hit.GetComponent<Plant>() != null || hit.GetComponent<ClickSpot>() != null))
             {
                 Vector2 plantScreenPos = cam.WorldToScreenPoint(hit.transform.position);
                 Show(shovelSprite, plantScreenPos);

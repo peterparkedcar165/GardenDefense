@@ -29,6 +29,7 @@ public static class PixelMask
     private static readonly Dictionary<Sprite, Rect> Boxes = new Dictionary<Sprite, Rect>();
     private static readonly Dictionary<(Sprite, int, int, int), Sprite> Rims = new Dictionary<(Sprite, int, int, int), Sprite>();
     private static readonly Dictionary<Sprite, Spread> Spreads = new Dictionary<Sprite, Spread>();
+    private static readonly Dictionary<Sprite, Picture> Pictures = new Dictionary<Sprite, Picture>();
     // the last sprite SpriteAlpha read: the afterimage and the highlight of an insect that is hit ask for the same one
     private static Sprite lastRead;
     private static byte[] lastAlpha;
@@ -43,6 +44,7 @@ public static class PixelMask
         Boxes.Clear();
         Rims.Clear();
         Spreads.Clear();
+        Pictures.Clear();
         lastRead = null;
         lastAlpha = null;
         UnityEngine.SceneManagement.SceneManager.sceneLoaded -= DropPixels;
@@ -360,6 +362,42 @@ public static class PixelMask
             lastRead = sprite;
         }
         return lastAlpha;
+    }
+
+    // a sprite's alpha, kept, so asking for a point every frame reads the card once a sprite
+    private struct Picture
+    {
+        public int width, height;
+        public byte[] alpha;
+    }
+
+    // whether a point of the world is on what a renderer draws of its sprite, or at most so many of its pixels beside it. where the
+    // sprite can't be read its whole box counts
+    public static bool Covers(SpriteRenderer body, Vector2 point, int margin = 0)
+    {
+        if (body == null || !body.enabled || body.sprite == null) return false;
+        Bounds box = body.bounds;
+        if (point.x < box.min.x || point.x > box.max.x || point.y < box.min.y || point.y > box.max.y) return false;
+        Sprite sprite = body.sprite;
+        if (!Pictures.TryGetValue(sprite, out Picture picture))
+        {
+            Rect r = sprite.packed ? sprite.textureRect : sprite.rect;
+            RectInt region = new RectInt(Mathf.RoundToInt(r.x), Mathf.RoundToInt(r.y), Mathf.RoundToInt(r.width), Mathf.RoundToInt(r.height));
+            picture = new Picture { width = region.width, height = region.height, alpha = AlphaOf(sprite.texture, region) };
+            Pictures[sprite] = picture;
+        }
+        if (picture.alpha == null) return true;
+        Vector2 at = body.transform.InverseTransformPoint(point);
+        if (body.flipX) at.x = -at.x;
+        if (body.flipY) at.y = -at.y;
+        int x = Mathf.FloorToInt(at.x * sprite.pixelsPerUnit + sprite.pivot.x), y = Mathf.FloorToInt(at.y * sprite.pixelsPerUnit + sprite.pivot.y);
+        for (int dy = -margin; dy <= margin; dy++)
+            for (int dx = -margin; dx <= margin; dx++)
+            {
+                int px = x + dx, py = y + dy;
+                if (px >= 0 && py >= 0 && px < picture.width && py < picture.height && picture.alpha[py * picture.width + px] >= 128) return true;
+            }
+        return false;
     }
 
     // the same of any part of a sheet, not kept (OutlineMask). null when it can't be read
