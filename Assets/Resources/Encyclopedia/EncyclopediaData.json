@@ -4455,7 +4455,7 @@
      "kind": "plants",
      "id": "Iris",
      "name": "Iris",
-     "detail": "Guard's hit back"
+     "detail": "retaliation"
     }
    ],
    "more": 0
@@ -4797,7 +4797,7 @@
      "kind": "plants",
      "id": "Iris",
      "name": "Iris",
-     "detail": "Guard's hit back"
+     "detail": "retaliation"
     },
     {
      "kind": "mulches",

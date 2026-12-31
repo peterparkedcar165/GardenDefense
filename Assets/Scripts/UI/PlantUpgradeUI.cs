@@ -911,7 +911,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         Plant p = selectedPlant;
 
         // the paths named Attack, Passive and Skill for every plant (Tommy, 2026-12-02), not their own names (Petals,
-        // Resurrection); the plants keep those for their texts. only the Iris, with no attack, has two others (Plant.Path1Title)
+        // Resurrection); the plants keep those for their texts
         RefreshPath(path1, 0, p.Path1Title, p.path1Level, p.effectivePath1Level, true, p.GetPath1Cost(), allLocked, sun);
         RefreshPath(path2, 1, p.Path2Title, p.path2Level, p.effectivePath2Level, true, p.GetPath2Cost(), otherLocked, sun);
         RefreshPath(path3, 2, "Skill", p.path3Level, p.effectivePath3Level, p.path3Unlocked, p.GetPath3Cost(), otherLocked, sun);

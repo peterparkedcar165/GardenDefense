@@ -2,9 +2,10 @@ using UnityEngine;
 using System.Collections;
 
 // HER KIT (Tommy, 2026-12-30, GD - Iris Paladin Prompt): a bodyguard. she has no attack, regenerates, walks up to another plant
-// and takes part of the direct damage it would take, hits back, and makes Sun, sooner for every blow she takes off it. the walking
+// and takes part of the direct damage it would take, hits back, and makes Sun, sooner for every blow she takes off it. what belongs
+// to which path, their numbers and both their texts are Tommy's since 2026-12-31. the walking
 // and standing beside a plant are in IrisGuard.cs. her skill isn't decided yet: the Geyser stays as it was, its texts and numbers
-// with it ("skill is still WIP"). the share of a hit she takes and what she hits back with are in IrisShield.cs. what the prompt marks as a proposal is Claude's, for him to tune
+// with it ("skill is still WIP"). the share of a hit she takes and what she hits back with are in IrisShield.cs. what is still marked as a proposal is Claude's, for him to tune
 public partial class Iris : Plant
 {
     [SerializeField] private GameObject geyserPrefab;
@@ -38,15 +39,20 @@ public partial class Iris : Plant
     // tiles a second
     public float MovementSpeed => IrisStats?.baseMovementSpeed ?? 1.5f;
 
-    // of her Max Health a second, always, and twice as much at home while she rests (Tommy)
-    private float RegenPercentPerSecond => (IrisStats?.baseRegenPercent ?? 0.01f) * (RestsAtHome ? IrisStats?.restRegenFactor ?? 2f : 1f);
-    // her Sun, the second path (Tommy, 2026-12-30): a timer like the Sunflower's. nothing that happens to her stops it
+    // of her Max Health a second: 4% on her own tile, 1% anywhere else (Tommy, 2026-12-31)
+    private float HomeRegenPercent => IrisStats?.homeRegenPercent ?? 0.04f;
+    private float AwayRegenPercent => IrisStats?.baseRegenPercent ?? 0.01f;
+    private float RegenPercentPerSecond => IsHome ? HomeRegenPercent : AwayRegenPercent;
+    // of her Max Health: under the first she goes home, from the second on she has rested enough
+    private float RestBelow => IrisStats?.restBelowHealth ?? 0.15f;
+    private float RestUntil => IrisStats?.restUntilHealth ?? 0.5f;
+    // her Sun, in the second path (Tommy, 2026-12-30): a timer like the Sunflower's. nothing that happens to her stops it
     private int SunMade => (IrisStats?.baseSunGenerated ?? 8) + (IrisStats?.path2SunPerLevel ?? 2) * effectivePath2Level;
     private float SunInterval => passiveCooldown * (1f + sunGenerationCooldown);
     protected override Color? PassiveBarColor => PlantWidget.Style != null ? PlantWidget.Style.sunBarColor : (Color?)null;
 
     // read live every UpdateStats, like her other numbers that grow with a path
-    public float PassiveMaxHealthBonus => (IrisStats?.path2MaxHealthPerLevel ?? 20f) * effectivePath2Level;
+    public float PathMaxHealthBonus => (IrisStats?.path1MaxHealthPerLevel ?? 30f) * effectivePath1Level;
     private float GeyserRadius =>
         skillRadius + (IrisStats?.path3GeyserRadiusPerLevel ?? 0.15f) * effectivePath3Level;
     private float KnockUpHeight => ScaleCC(((IrisStats?.baseKnockUpHeight ?? 0f) + (IrisStats?.path3KnockUpPerLevel ?? 1f) * effectivePath3Level) * skillDuration);
@@ -109,7 +115,6 @@ public partial class Iris : Plant
 
     private void UpdatePassive()
     {
-        if (_cutTimer > 0f) _cutTimer -= Time.deltaTime;
         if (occupiedTile != null && passiveCooldownTimer <= 0f)
         {
             int made = GenerateSun(SunMade);
@@ -124,14 +129,12 @@ public partial class Iris : Plant
         }
     }
 
-    // each time she takes damage off another plant the Sun comes sooner (Tommy): a second, at most once a second, and at max Sun level
-    // two for a plant under 50% Health (proposals of the prompt). hits on herself don't count
-    private float _cutTimer;
-
+    // each time she takes damage off another plant the Sun comes a second sooner, however often that is (Tommy, 2026-12-31: "remove
+    // the cooldown restriction"), and at max Passive level two for a plant under 50% Health (a proposal of the prompt). hits on
+    // herself don't count
     private void CutSunCooldown(Plant plant)
     {
-        if (_cutTimer > 0f || passiveCooldownTimer <= 0f) return;
-        _cutTimer = IrisStats?.sunCutEvery ?? 1f;
+        if (passiveCooldownTimer <= 0f) return;
         bool low = IsPath2Maxed && plant.health < plant.maxHealth * (IrisStats?.sunCutLowHealth ?? 0.5f);
         passiveCooldownTimer -= low ? IrisStats?.sunCutForLow ?? 2f : IrisStats?.sunCutPerShare ?? 1f;
     }
@@ -220,14 +223,15 @@ public partial class Iris : Plant
         base.UpdateStats();
 
         skillChargeRateAdder -= rainChargeBonus;
-        maxHealth += PassiveMaxHealthBonus;
+        maxHealth += PathMaxHealthBonus;
     }
 
-    // PassiveMaxHealthBonus is computed live from effectivePath2Level (see UpdateStats) - this
-    // only needs to top up current health by the flat per-level amount at the moment it's granted
-    public override void OnPath2Upgrade(int level)
+    // +8 Armor and +30 Max Health a level (Tommy, 2026-12-31). PathMaxHealthBonus is read live (UpdateStats), so of the health only
+    // what she has now is topped up here, by one level's worth
+    public override void OnPath1Upgrade(int level)
     {
-        health += IrisStats?.path2MaxHealthPerLevel ?? 20f;
+        baseArmor = data.baseArmor + level * (IrisStats?.path1ArmorPerLevel ?? 8);
+        health += IrisStats?.path1MaxHealthPerLevel ?? 30f;
         UpdateHealthBar();
     }
     public override void OnPath3Upgrade(int level) { }
@@ -237,43 +241,33 @@ public partial class Iris : Plant
     public override string GetDescription() =>
         "A devoted paladin who leaves her own bed to stand beside another plant, taking its blows on her shield and turning them into sunlight.";
 
-    // she has no attack, so her paths are not called Attack and Passive (the prompt). the texts are Claude's
-    public override string Path1Title => "Guard";
-    public override string Path2Title => "Sun";
-    public override string GetPath1Name() => "Guard";
-    public override string GetPath2Name() => "Sun";
-
+    // both texts are Tommy's (2026-12-31), the real numbers here and the percentages with shift, as he asked. Attack and Passive like
+    // every other plant's paths, not Guard and Sun any more, now that guarding is in the passive (Claude's reading)
     public override string GetAttackDescription() =>
-        $"The <color=#4FC3F7><b>{DisplayName}</b></color> can be moved to a plant on the same ground level within her <color=green><b>Attack Range</b></color>. She stands between it and the enemy, taking <color=green><b>{GuardShare * 100f:F0}%</b></color> of the direct damage it would take as {PlantData.DamageTypeLabel(DamageType.True)}. Each time she takes damage, she strikes the attacker back, dealing <color={PlantData.ElementalColor(elementalType)}><b>{HitBackShare * 100f:F0}%</b></color> of the attack's full damage as {PlantData.DamageTypeLabel(damageType)}.\n\n{RestText()}";
-
-    private string RestText() =>
-        $"Below <color=green><b>{(IrisStats?.restBelowHealth ?? 0.25f) * 100f:F0}%</b></color> <color=red><b>Health</b></color>, she returns to her own tile and rests until she is back to <color=green><b>{(IrisStats?.restUntilHealth ?? 0.75f) * 100f:F0}%</b></color>.";
+        $"The <color=#4FC3F7><b>{DisplayName}</b></color> does not <b>Attack</b>. Instead, she retaliates <color={PlantData.ElementalColor(elementalType)}><b>{HitBackShare * 100f:F0}%</b></color> of the damage dealt from enemies' direct attacks against her or her <b>Protected</b> ally as {PlantData.DamageTypeLabel(damageType)}.\n\n" +
+        $"When standing in her own tile, she regenerates <color=green><b>{maxHealth * HomeRegenPercent:0.#}</b></color> <color=red><b>Health</b></color> every second. Otherwise, she regenerates <color=green><b>{maxHealth * AwayRegenPercent:0.#}</b></color>.\n\n" +
+        $"Under <color=green><b>{maxHealth * RestBelow:F0}</b></color> <color=red><b>Health</b></color>, she returns to her tile to rest, until she heals back to at least <color=green><b>{maxHealth * RestUntil:F0}</b></color>.";
 
     public override string GetPassiveDescription() =>
-        $"The <color=#4FC3F7><b>{DisplayName}</b></color> generates <color=green><b>{SunMade}</b></color> <color=yellow>Sun</color> every <color=green><b>{SunInterval:F1}</b></color> seconds. {CutText()}\n\n{RegenText()}";
-
-    private string CutText()
-    {
-        float every = IrisStats?.sunCutEvery ?? 1f;
-        return $"Taking damage for another plant reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutPerShare ?? 1f)}</b></color>, at most once {(Mathf.Approximately(every, 1f) ? "per second" : $"every {Seconds(every)}")}.";
-    }
+        $"The <color=#4FC3F7><b>{DisplayName}</b></color> can be repositioned to <b>Protect</b> a plant in range.\n\n" +
+        $"When <b>Protecting</b> a plant, <color=green><b>{GuardShare * 100f:F0}%</b></color> of direct damage taken by the plant will be redirected to the <color=#4FC3F7><b>{DisplayName}</b></color> as {PlantData.DamageTypeLabel(DamageType.True)}.\n\n" +
+        $"The <color=#4FC3F7><b>{DisplayName}</b></color> generates <color=green><b>{SunMade}</b></color> <color=yellow>Sun</color> every <color=green><b>{SunInterval:F1}</b></color> seconds. Taking damage from <b>Protecting</b> a plant reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutPerShare ?? 1f)}</b></color>.";
 
     private static string Seconds(float s) => s.ToString("0.##") + (Mathf.Approximately(s, 1f) ? " second" : " seconds");
 
-    private string RegenText() =>
-        $"She regenerates <color=green><b>{(IrisStats?.baseRegenPercent ?? 0.01f) * 100f:0.##}%</b></color> <color=red><b>Max Health</b></color> per second, and <color=green><b>{(IrisStats?.baseRegenPercent ?? 0.01f) * (IrisStats?.restRegenFactor ?? 2f) * 100f:0.##}%</b></color> while she rests on her own tile.";
-
     public override string GetPath1Description(bool details = false)
     {
-        float sharepl = (IrisStats?.path1GuardSharePerLevel ?? 0.04f) * 100f;
-        float backpl  = (IrisStats?.path1HitBackPerLevel ?? 0.1f) * 100f;
+        int armorpl = IrisStats?.path1ArmorPerLevel ?? 8;
+        float hppl = IrisStats?.path1MaxHealthPerLevel ?? 30f;
         string desc = details
-            ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> can be moved to a plant on the same ground level within her <color=green><b>Attack Range</b></color>. She stands between it and the enemy, taking <color=green><b>[({(IrisStats?.baseGuardShare ?? 0.4f) * 100f:F0}%) + ({sharepl:F0}%/Lvl.)]</b></color> of the direct damage it would take as {PlantData.DamageTypeLabel(DamageType.True)}. Each time she takes damage, she strikes the attacker back, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({(IrisStats?.baseHitBack ?? 0.8f) * 100f:F0}%) + ({backpl:F0}%/Lvl.)]</b></color> of the attack's full damage as {PlantData.DamageTypeLabel(damageType)}.\n\n{RestText()}"
+            ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> does not <b>Attack</b>. Instead, she retaliates <color={PlantData.ElementalColor(elementalType)}><b>[{(IrisStats?.hitBackPerArmor ?? 0.01f) * 100f:0.##}% per Armor]</b></color> of the damage dealt from enemies' direct attacks against her or her <b>Protected</b> ally as {PlantData.DamageTypeLabel(damageType)}.\n\n" +
+              $"When standing in her own tile, she regenerates <color=green><b>{HomeRegenPercent * 100f:0.##}%</b></color> of her <color=red><b>Max Health</b></color> every second. Otherwise, she regenerates <color=green><b>{AwayRegenPercent * 100f:0.##}%</b></color>.\n\n" +
+              $"Under <color=green><b>{RestBelow * 100f:F0}%</b></color> <color=red><b>Health</b></color>, she returns to her tile to rest, until she heals back to at least <color=green><b>{RestUntil * 100f:F0}%</b></color>."
             : GetAttackDescription();
-        return $"Guard:\n\n{desc}\n\n{UpgradesBreak}" +
-               $"Increase the share of damage taken for the plant by <color=green><b>{sharepl:F0}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath1Level:F0}%</b></color>]\n\n" +
-               $"Increase the damage struck back by <color=green><b>{backpl:F0}%</b></color> of the attack's per level. [<color=green><b>+{backpl * effectivePath1Level:F0}%</b></color>]\n\n" +
-               $"{Level5Section(path1Level, "Status effects and temperature changes of the hits she takes damage from for the guarded plant go to her instead.")}\n\n" +
+        return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
+               $"Increase <color=#00CED1><b>Armor</b></color> by <color=green><b>{armorpl}</b></color> per level. [<color=green><b>+{armorpl * effectivePath1Level}</b></color>]\n\n" +
+               $"Increase <color=red><b>Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{PathMaxHealthBonus:F0}</b></color>]\n\n" +
+               $"{Level5Section(path1Level, "Status effects and temperature changes of the hits she takes damage from while <b>Protecting</b> a plant go to her instead.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }
@@ -281,14 +275,16 @@ public partial class Iris : Plant
     public override string GetPath2Description(bool details = false)
     {
         int sunpl = IrisStats?.path2SunPerLevel ?? 2;
-        float hppl = IrisStats?.path2MaxHealthPerLevel ?? 20f;
+        float sharepl = (IrisStats?.path2GuardSharePerLevel ?? 0.05f) * 100f;
         string desc = details
-            ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> generates <color=green><b>[({IrisStats?.baseSunGenerated ?? 8}) + ({sunpl}/Lvl.)]</b></color> <color=yellow>Sun</color> every <color=green><b>{SunInterval:F1}</b></color> seconds. {CutText()}\n\n{RegenText()}"
+            ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> can be repositioned to <b>Protect</b> a plant in range.\n\n" +
+              $"When <b>Protecting</b> a plant, <color=green><b>[({(IrisStats?.baseGuardShare ?? 0.5f) * 100f:F0}%) + ({sharepl:F0}%/Lvl.)]</b></color> of direct damage taken by the plant will be redirected to the <color=#4FC3F7><b>{DisplayName}</b></color> as {PlantData.DamageTypeLabel(DamageType.True)}.\n\n" +
+              $"The <color=#4FC3F7><b>{DisplayName}</b></color> generates <color=green><b>[({IrisStats?.baseSunGenerated ?? 8}) + ({sunpl}/Lvl.)]</b></color> <color=yellow>Sun</color> every <color=green><b>{SunInterval:F1}</b></color> seconds. Taking damage from <b>Protecting</b> a plant reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutPerShare ?? 1f)}</b></color>."
             : GetPassiveDescription();
-        return $"Sun:\n\n{desc}\n\n{UpgradesBreak}" +
+        return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=yellow><b>Sun Generated</b></color> by <color=green><b>{sunpl}</b></color> per level. [<color=green><b>+{sunpl * effectivePath2Level}</b></color>]\n\n" +
-               $"Increase <color=red><b>Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{PassiveMaxHealthBonus:F0}</b></color>]\n\n" +
-               $"{Level5Section(path2Level, $"Taking damage for a plant below <color=green><b>{(IrisStats?.sunCutLowHealth ?? 0.5f) * 100f:F0}%</b></color> <color=red><b>Health</b></color> reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutForLow ?? 2f)}</b></color> instead.")}\n\n" +
+               $"Increase <color=green><b>Damage Redirection</b></color> by <color=green><b>{sharepl:F0}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath2Level:F0}%</b></color>]\n\n" +
+               $"{Level5Section(path2Level, $"Taking damage from <b>Protecting</b> a plant under <color=green><b>{(IrisStats?.sunCutLowHealth ?? 0.5f) * 100f:F0}%</b></color> <color=red><b>Health</b></color> reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutForLow ?? 2f)}</b></color> instead.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }

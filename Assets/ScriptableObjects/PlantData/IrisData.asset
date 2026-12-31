@@ -108,6 +108,7 @@ MonoBehaviour:
   skillSound:
     clips: []
   baseMovementSpeed: 1.5
+  homeRegenPercent: 0.04
   baseRegenPercent: 0.01
   moveCooldown: 15
   guardStepIn: 0.25
@@ -141,10 +142,18 @@ MonoBehaviour:
   guardWatchRange: 4
   guardTurnDegrees: 45
   guardTurnSeconds: 0.5
-  baseGuardShare: 0.4
-  path1GuardSharePerLevel: 0.04
-  baseHitBack: 0.8
-  path1HitBackPerLevel: 0.1
+  hitBackPerArmor: 0.01
+  path1ArmorPerLevel: 8
+  path1MaxHealthPerLevel: 30
+  restBelowHealth: 0.15
+  restUntilHealth: 0.5
+  baseKnockUpHeight: 3.5
+  baseGeyserDamage: 85
+  waterweightDuration: 8
+  waterweightArmorShred: 20
+  waterweightFallDamageResistanceShred: 0.15
+  baseGuardShare: 0.5
+  path2GuardSharePerLevel: 0.05
   blockSound:
     clips:
     - clip: {fileID: 8300000, guid: 5b7e0c4a93d84f16a2c9d17f6e30b8c5, type: 3}
@@ -153,19 +162,9 @@ MonoBehaviour:
       maxPitch: 1.05
       alwaysPlay: 0
   blockSoundEvery: 0.1
-  restBelowHealth: 0.25
-  restUntilHealth: 0.75
-  restRegenFactor: 2
-  baseKnockUpHeight: 3.5
-  baseGeyserDamage: 85
-  waterweightDuration: 8
-  waterweightArmorShred: 20
-  waterweightFallDamageResistanceShred: 0.15
   baseSunGenerated: 8
   path2SunPerLevel: 2
-  path2MaxHealthPerLevel: 20
   sunCutPerShare: 1
-  sunCutEvery: 1
   sunCutForLow: 2
   sunCutLowHealth: 0.5
   path3GeyserDamagePerLevel: 15

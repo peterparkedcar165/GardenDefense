@@ -391,7 +391,7 @@ public partial class Iris
     private float _nextLook;
     private Vector2 _heading;
 
-    // beside a plant the nearest one that attacks it, else, as at home and on her way, the nearest within 4 tiles
+    // the nearest one that attacks the plant she is beside, or her at home and on her way, else the nearest within 4 tiles
     private void LookForEnemy(float dt)
     {
         _nextLook -= dt;
@@ -400,6 +400,7 @@ public partial class Iris
         _nextLook = LookEvery;
         Vector2 from = Ward != null ? _wardTile.transform.position : transform.position;
         float near = IrisStats?.guardWatchRange ?? 4f;
+        Plant prey = Ward != null ? _ward : this;
         Insect attacker = null, any = null;
         float attackerFar = float.MaxValue, anyFar = near;
         foreach (Insect insect in Insect.allInsects)
@@ -407,7 +408,7 @@ public partial class Iris
             if (insect == null || !insect.IsAlive || insect.isBurrowed) continue;
             float far = Vector2.Distance(from, insect.GetAimPoint());
             if (far <= anyFar) { any = insect; anyFar = far; }
-            if (Ward != null && far < attackerFar && Attacks(insect, _ward)) { attacker = insect; attackerFar = far; }
+            if (far < attackerFar && Attacks(insect, prey)) { attacker = insect; attackerFar = far; }
         }
         _enemy = attacker != null ? attacker : any;
     }
@@ -433,14 +434,20 @@ public partial class Iris
     private static readonly int BackState = Animator.StringToHash("WalkBack");
     private static readonly int GuardState = Animator.StringToHash("Guard");
     private int _shownState;
+    // how long her eyes stay closed at home once nothing is near any more, and what is left of it
+    private const float BracedFor = 1f;
+    private float _braced;
 
     // the way her shield faces she walks forward, the other way back (a proposal of the prompt). straight up or down it is the insect
     // that says which. standing, her eyes are closed while she guards and never close otherwise (Tommy, 2026-12-30: "guarding
-    // animation", "regular idle animation")
+    // animation", "regular idle animation"). at home she guards herself (Tommy, 2026-12-31: "the eyes closing animation and the shield
+    // jiggle animation should also work for whenever she is not guarding another plant"): closed while there is an insect she turns
+    // to, and a second after the last one or the last hit, so they don't flicker (Claude's reading)
     private void Animate(bool walks)
     {
         if (bodyAnimator == null || bodyAnimator.runtimeAnimatorController == null) return;
-        int state = _place == Place.Guarding && bodyAnimator.HasState(0, GuardState) ? GuardState : IdleState;
+        bool guards = _place == Place.Guarding || (IsHome && _braced > 0f);
+        int state = guards && bodyAnimator.HasState(0, GuardState) ? GuardState : IdleState;
         if (walks)
         {
             float shield = MainRenderer != null && MainRenderer.flipX ? 1f : -1f;
@@ -450,7 +457,7 @@ public partial class Iris
         }
         if (state == _shownState) return;
         // the two ways she stands are the same breath, so from one to the other only her eye changes (the prompt)
-        bool stood = _shownState == IdleState || _shownState == GuardState, stands = state == IdleState || state == GuardState;
+        bool stood = Stands, stands = state == IdleState || state == GuardState;
         float from = stood && stands ? Mathf.Repeat(bodyAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime, 1f) : 0f;
         _shownState = state;
         bodyAnimator.Play(state, 0, from);
@@ -464,9 +471,9 @@ public partial class Iris
     // what the animator shows under it, and what was put over that
     private Sprite _underShake, _shakeShown;
 
-    private bool StandsGuard => _place == Place.Guarding && _shownState == GuardState;
+    private bool Stands => _shownState == IdleState || _shownState == GuardState;
 
-    // while she guards, a hit knocks her shield against her and nothing else of her moves (Tommy, 2026-12-30: "can you make a shield
+    // while she stands, beside a plant or at home (Tommy, 2026-12-31), a hit knocks her shield against her and nothing else of her moves (Tommy, 2026-12-30: "can you make a shield
     // shake animation for whenever she gets hit while protecting? like it just shakes horizontally, and the shield only"): her share of
     // a hit on her plant and a hit on herself. the red tint stays. a tick of damage over time shakes her a little as it did, a hit
     // during the shake doesn't start it over (the prompt's proposals), and walking she shakes as a whole, there is no sheet for that
@@ -474,7 +481,8 @@ public partial class Iris
     protected override void ShakeFromHit(bool tick)
     {
         Sprite[] one = IrisStats?.shieldShakeRest;
-        if (tick || !StandsGuard || one == null || one.Length == 0) base.ShakeFromHit(tick);
+        if (!tick) _braced = BracedFor;
+        if (tick || !Stands || one == null || one.Length == 0) base.ShakeFromHit(tick);
         else if (_shieldShake < 0f) _shieldShake = 0f;
     }
 
@@ -486,7 +494,7 @@ public partial class Iris
         if (body == null || (_shieldShake < 0f && _shakeShown == null)) return;
         if (_shakeShown == null || body.sprite != _shakeShown) _underShake = body.sprite;
         int frame = Mathf.FloorToInt(_shieldShake / Mathf.Max(0.001f, IrisStats?.shieldShakeFrameTime ?? 0.02f));
-        Sprite[] sheet = _shieldShake >= 0f && StandsGuard ? ShakeSheet() : null;
+        Sprite[] sheet = _shieldShake >= 0f && Stands ? ShakeSheet() : null;
         if (sheet == null || frame >= sheet.Length)
         {
             if (_shakeShown != null && body.sprite == _shakeShown) body.sprite = _underShake;
@@ -506,15 +514,15 @@ public partial class Iris
     }
 
     // ---------- resting ----------
-    // under 25% Health she goes back to her own tile and regenerates twice as fast there (Tommy). the moment she drops under it, and
-    // until 75%, when she goes back to the plant she left if it still stands (a proposal of the prompt). neither walk needs her Move
-    private bool RestsAtHome => _resting && _place == Place.Home;
+    // under 15% Health she goes back to her own tile, the moment she drops under it, and until 50% (Tommy, 2026-12-31), when she goes
+    // back to the plant she left if it still stands (a proposal of the prompt). neither walk needs her Move
+    private bool IsHome => _place == Place.Home;
 
     private void LookAfterHerself()
     {
         if (!_resting)
         {
-            if (health >= maxHealth * (IrisStats?.restBelowHealth ?? 0.25f)) return;
+            if (health >= maxHealth * RestBelow) return;
             _resting = true;
             if (Picking) PlantSelector.instance.CancelTransplantMode();
             _after = WardGone ? null : _ward;
@@ -523,7 +531,7 @@ public partial class Iris
             if (_place != Place.Home) SetOut();
             return;
         }
-        if (health < maxHealth * (IrisStats?.restUntilHealth ?? 0.75f)) return;
+        if (health < maxHealth * RestUntil) return;
         _resting = false;
         Plant back = _after;
         _after = null;
@@ -553,6 +561,8 @@ public partial class Iris
         else if (dt > 0f)
         {
             LookForEnemy(dt);
+            if (_enemy != null) _braced = BracedFor;
+            else _braced -= dt;
             // still walking as she gets to the plant: she may go on round it
             if (_place == Place.Walking) { Walk(dt); walks = _place != Place.Home; }
             else if (_place == Place.Guarding) walks = StandBetween(dt);

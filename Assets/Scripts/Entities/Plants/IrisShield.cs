@@ -1,17 +1,19 @@
 using UnityEngine;
 
-// HER GUARD, the first path (Tommy, 2026-12-30, GD - Iris Paladin Prompt): "each time her plant would take direct damage, physical or
+// HER SHIELD (Tommy, 2026-12-30, GD - Iris Paladin Prompt; the share is in the second path and the hit back goes by her Armor since
+// 2026-12-31, both his): "each time her plant would take direct damage, physical or
 // magic, she takes a % of it", and "each time she takes damage she hits the attacker back with damage based on the power of the
-// attack". direct is every hit an insect makes but its damage over time (a proposal of the prompt, as are the numbers, in IrisData)
+// attack". direct is every hit an insect makes but its damage over time (a proposal of the prompt). the numbers are in IrisData
 public partial class Iris
 {
     private static readonly DamageTag[] ShareTags = { DamageTag.Redirected };
     private static readonly DamageTag[] HitBackTags = { DamageTag.PassiveDamage, DamageTag.Counter };
 
     // of a hit on the plant she guards, how much she takes
-    public float GuardShare => Mathf.Clamp01((IrisStats?.baseGuardShare ?? 0.4f) + (IrisStats?.path1GuardSharePerLevel ?? 0.04f) * effectivePath1Level);
-    // of the whole hit, before anyone's armor, how much she hits back with
-    public float HitBackShare => (IrisStats?.baseHitBack ?? 0.8f) + (IrisStats?.path1HitBackPerLevel ?? 0.1f) * effectivePath1Level;
+    public float GuardShare => Mathf.Clamp01((IrisStats?.baseGuardShare ?? 0.5f) + (IrisStats?.path2GuardSharePerLevel ?? 0.05f) * effectivePath2Level);
+    // of the whole hit, before anyone's armor, how much she hits back with: 1% for each point of the Armor she has right now (Tommy,
+    // 2026-12-31: "every armor point is one % for the retaliation")
+    public float HitBackShare => Mathf.Max(0f, armor) * (IrisStats?.hitBackPerArmor ?? 0.01f);
 
     // until her shield can be heard again
     private float _blockSoundAt;
@@ -24,7 +26,7 @@ public partial class Iris
     }
 
     // who gets what else an insect's hit does, its effects and its change of temperature: the one it was meant for, also when she took
-    // a share of the damage, and at max Guard level she does instead, the whole of it (Tommy, 2026-12-30: "when she mitigates a hit,
+    // a share of the damage, and at max Attack level she does instead, the whole of it (Tommy, 2026-12-30: "when she mitigates a hit,
     // its special on hit effects go to her instead"). every insect's Attack and shot asks here once its hit is through, so a new one
     // has to as well. null when that one isn't alive any more
     public static Entity TakerOfEffects(Entity struck)

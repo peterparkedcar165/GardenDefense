@@ -30,7 +30,7 @@ MonoBehaviour:
   - nodes:
     - id: node2_path1adder
       nodeName: Current Insight
-      description: <color=green><b>+1 Bonus Guard Tree Level</b></color>
+      description: <color=green><b>+1 Bonus Attack Tree Level</b></color>
       maxRank: 1
       costPerRank: 2
       effects:
@@ -52,7 +52,7 @@ MonoBehaviour:
   - nodes:
     - id: node4_path2adder
       nodeName: Bloom Insight
-      description: <color=green><b>+1 Bonus Sun Tree Level</b></color>
+      description: <color=green><b>+1 Bonus Passive Tree Level</b></color>
       maxRank: 1
       costPerRank: 2
       effects:

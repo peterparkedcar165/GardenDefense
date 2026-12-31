@@ -154,7 +154,7 @@ public static class TutorialContent
     {
         new TutorialPage("Hey there! I'm <b><color=#4FC3F7>Iris</color></b>. I'm a paladin, so I stand between my friends and whatever wants to take a bite out of them!"),
         new TutorialPage("Click on me (or press <b>{slot}</b>), then place me on any {tile} on the map!\n\nRight next to some <b><color=#4FC3F7>Water</color></b> would be lovely.", TutorialEvents.PlaceThisPlant),
-        new TutorialPage("See, we <b><color=#4FC3F7>Water</color></b> plants get an extra <b>Passive</b> point when we're in or right next to <b><color=#4FC3F7>Water</color></b>. For me, that's a point in <b>Sun</b>! A bit of <b>Rain</b> does the trick, too!"),
+        new TutorialPage("See, we <b><color=#4FC3F7>Water</color></b> plants get an extra <b>Passive</b> point when we're in or right next to <b><color=#4FC3F7>Water</color></b>. A bit of <b>Rain</b> does the trick, too!"),
         new TutorialPage("I don't attack anyone. Click on me, press <b>Move</b>, and pick a plant close by: I'll walk over and stand right in front of it!\n\nI can't jump, so it has to be on the same ground as I am."),
         new TutorialPage("While I guard a plant, I take part of every hit meant for it. And whoever hits my shield gets hit right back!\n\nIf I get badly hurt, I go home to rest, and then I come back."),
         new TutorialPage("I make <b><color=orange>Sun</color></b> as time passes, too, and every blow I take for a friend makes the next batch come sooner!"),
