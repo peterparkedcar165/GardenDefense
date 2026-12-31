@@ -11,9 +11,11 @@ public class PathHoverTrigger : MonoBehaviour, IPointerEnterHandler, IPointerExi
 
     private void Update()
     {
-        if (!isHovering) return;
+        // kept open with Left Alt it stays up to date, Shift's details too, though the pointer is elsewhere
+        PlantUpgradeUI ui = PlantUpgradeUI.instance;
+        if (ui == null || (!isHovering && !ui.KeepsPath((int)pathType + 1))) return;
 
-        Plant plant = PlantUpgradeUI.instance?.GetSelectedPlant();
+        Plant plant = ui.GetSelectedPlant();
         if (plant == null) return;
 
         bool details = Keyboard.current.shiftKey.isPressed;
@@ -26,7 +28,7 @@ public class PathHoverTrigger : MonoBehaviour, IPointerEnterHandler, IPointerExi
             description = plant.GetPath3Description(details);
 
         // the plant and the path, for a bar the path shows (Rhodiola's Golden Sap on her Passive)
-        PlantUpgradeUI.instance.ShowTooltip(description, plant, (int)pathType + 1);
+        ui.ShowTooltip(description, plant, (int)pathType + 1, isHovering);
     }
 
     public void OnPointerEnter(PointerEventData eventData)

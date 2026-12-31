@@ -88,7 +88,7 @@ public class LoadoutSelectionUI : MonoBehaviour
         SetMapShown(false);
         panel.SetActive(false);
         selectedLoadout.Clear();
-        HideTooltip();
+        CloseTooltip();
         HideSlotHint();
         showcase?.HideTips();
     }
@@ -645,7 +645,7 @@ public class LoadoutSelectionUI : MonoBehaviour
             mapShown = shown;
             if (shown)
             {
-                HideTooltip();
+                CloseTooltip();
                 HideSlotHint();
                 showcase?.HideTips();
                 // every shown part but the button fades, each through its own canvas group
@@ -1135,7 +1135,7 @@ public class LoadoutSelectionUI : MonoBehaviour
         // the level starts: every unlocked plant counts as seen, its NEW goes and Plant Growth shows it (Tommy, 2026-11-27)
         SaveManager.instance.MarkUnlockedPlantsSeen();
         panel.SetActive(false);
-        HideTooltip();
+        CloseTooltip();
         HideSlotHint();
         showcase?.HideTips();
         GameManager.instance?.OnLoadoutConfirmed();
@@ -1147,8 +1147,14 @@ public class LoadoutSelectionUI : MonoBehaviour
             TutorialManager.instance?.NotifyEvent(TutorialEvents.HoverAcornKnightSlot);
 
         if (tooltipPanel == null) return;
+        // kept open with Left Alt (TooltipPin; Tommy, 2026-12-30): the other plants don't take its place
+        if (TooltipPin.Keeps(this) && data != tooltipPlant) return;
+        tooltipPlant = data;
+        tooltipLeft = false;
         tooltipPanel.SetActive(true);
+        TooltipPin.Offer(this, tooltipPanel, TooltipKeptChanged);
         SkinTooltip(data);
+        if (tooltipKeepHint != null) tooltipKeepHint.text = TooltipPin.Hint(this);
         Plant prefab = data.plantPrefab;
         // the texts the plant shows in the level, with the numbers of a just placed plant: every path
         // at level 0 (Tommy, 2026-11-24; the short PlantData versions are gone)
@@ -1158,27 +1164,27 @@ public class LoadoutSelectionUI : MonoBehaviour
         // the still icon, no idle animation in the loadout (Tommy, 2026-11-28)
         if (tooltipIcon != null) tooltipIcon.sprite = data.icon;
         if (tooltipDescription != null)
-            tooltipDescription.text = texts.description ?? "";
+            tooltipDescription.text = Glossary.Link(texts.description ?? "");
         if (tooltipAttackTitle != null)
             tooltipAttackTitle.text = "Attack";
         if (tooltipAttackDescription != null)
-            tooltipAttackDescription.text = texts.attack ?? "";
+            tooltipAttackDescription.text = Glossary.Link(texts.attack ?? "");
         if (tooltipPassiveTitle != null)
             tooltipPassiveTitle.text = "Passive";
         if (tooltipPassiveDescription != null)
-            tooltipPassiveDescription.text = texts.passive ?? "";
+            tooltipPassiveDescription.text = Glossary.Link(texts.passive ?? "");
         if (tooltipSkillTitle != null)
             tooltipSkillTitle.text = "Skill";
         if (tooltipSkillDescription != null)
-            tooltipSkillDescription.text = texts.skill ?? "";
+            tooltipSkillDescription.text = Glossary.Link(texts.skill ?? "");
         if (tooltipElementalType != null)
             tooltipElementalType.text = ColoredElemental(data.elementalType);
         if (tooltipElementalBonus != null)
-            tooltipElementalBonus.text = prefab != null ? prefab.GetElementDescription() : "";
+            tooltipElementalBonus.text = prefab != null ? Glossary.Link(prefab.GetElementDescription()) : "";
         if (tooltipDamageType != null)
-            tooltipDamageType.text = data.harmless ? $"<color={PlantData.HarmlessColor}>Harmless</color>" : ColoredDamage(data.damageType);
+            tooltipDamageType.text = data.harmless ? $"<color={PlantData.HarmlessColor}>Harmless</color>" : Glossary.Link(ColoredDamage(data.damageType));
         if (tooltipElementWord != null)
-            tooltipElementWord.text = ColoredElemental(data.elementalType);
+            tooltipElementWord.text = Glossary.Link(ColoredElemental(data.elementalType));
         if (tooltipElementIcon != null)
         {
             tooltipElementIcon.sprite = InsectShowcaseStyle.Instance.ElementIcon(data.elementalType);
@@ -1242,6 +1248,10 @@ public class LoadoutSelectionUI : MonoBehaviour
             }
             BuildNamePlate();
             BuildTypeChips();
+            // its highlighted words can be hovered while it's kept open
+            foreach (TMP_Text text in new[] { tooltipDescription, tooltipAttackDescription, tooltipPassiveDescription,
+                tooltipSkillDescription, tooltipElementalBonus, tooltipDamageType, tooltipElementWord })
+                KeywordTip.Watch(text, () => TooltipPin.Keeps(this));
         }
         // the panel and its section boxes in the plant's element colour, like the level's plant info panel
         // (Tommy, 2026-11-26)
@@ -1267,6 +1277,7 @@ public class LoadoutSelectionUI : MonoBehaviour
     // the second chip; the element's is a copy of it, so both read alike
     private readonly List<Image> typeChips = new List<Image>();
     private TMP_Text tooltipElementWord;
+    private TMP_Text tooltipKeepHint;
     private Image tooltipElementIcon;
     private const float TypeChipIconSize = 28f;
 
@@ -1286,6 +1297,15 @@ public class LoadoutSelectionUI : MonoBehaviour
         chips.childAlignment = TextAnchor.MiddleLeft;
         chips.childControlWidth = chips.childControlHeight = true;
         chips.childForceExpandWidth = chips.childForceExpandHeight = false;
+
+        // under the chips, beside the portrait: that Left Alt keeps the tooltip open (its place is Claude's pick)
+        tooltipKeepHint = Instantiate(tooltipDamageType, column);
+        tooltipKeepHint.name = "KeepHint";
+        tooltipKeepHint.transform.SetSiblingIndex(row.GetSiblingIndex() + 1);
+        ChipText(tooltipKeepHint);
+        tooltipKeepHint.alignment = TextAlignmentOptions.TopLeft;
+        // on two lines if the room beside the portrait is too narrow for one
+        tooltipKeepHint.textWrappingMode = TextWrappingModes.Normal;
 
         RectTransform elementChip = TypeChip(row);
         GameObject iconGO = new GameObject("ElementIcon", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
@@ -1641,9 +1661,28 @@ public class LoadoutSelectionUI : MonoBehaviour
         ((RectTransform)unlockedContainer).anchoredPosition = Vector2.zero;
     }
 
+    // the plant the tooltip is about, and whether the pointer left it while Left Alt kept it open: it goes once it's let go
+    private PlantData tooltipPlant;
+    private bool tooltipLeft;
+
     private void HideTooltip()
     {
+        if (TooltipPin.Keeps(this)) { tooltipLeft = true; return; }
+        TooltipPin.Withdraw(this);
         if (tooltipPanel != null) tooltipPanel.SetActive(false);
+    }
+
+    // away with it, kept or not
+    private void CloseTooltip()
+    {
+        TooltipPin.Drop(this);
+        HideTooltip();
+    }
+
+    private void TooltipKeptChanged()
+    {
+        if (!TooltipPin.Keeps(this) && tooltipLeft) { HideTooltip(); return; }
+        if (tooltipKeepHint != null) tooltipKeepHint.text = TooltipPin.Hint(this);
     }
 
     // the unlock hint just above a hovered locked square

@@ -28,6 +28,9 @@ public class StatusEffectPanel : MonoBehaviour
     {
         // Tommy's flower frame (2026-11-26), its inside in the shown plant's element colour (Show)
         TooltipFrameLook.Apply(GetComponent<UnityEngine.UI.Image>(), PlantData.ElementPanelColor(ElementalType.Neutral));
+        // it stays up on its own, so its highlighted words can be hovered as they are (Tommy, 2026-12-30), but not through the
+        // Stats window over it
+        KeywordTip.Watch(effectsText, () => !PlantStatsWindow.IsOpen);
         gameObject.SetActive(false);
     }
 
@@ -146,7 +149,7 @@ public class StatusEffectPanel : MonoBehaviour
               .Append(" [").Append(color).Append("<b>").Append(ef.level).Append("</b>").Append(End).AppendLine("]</size>");
             string desc = ef.GetDescription();
             if (!string.IsNullOrEmpty(desc))
-                sb.Append("<size=-2>").Append(desc).AppendLine("</size>");
+                sb.Append("<size=-2>").Append(Glossary.Link(desc)).AppendLine("</size>");
             string sourceName = ef.source is Plant p ? p.GetName() : ef.source is Insect ins ? ins.GetName() : null;
             if (!string.IsNullOrEmpty(sourceName))
             {

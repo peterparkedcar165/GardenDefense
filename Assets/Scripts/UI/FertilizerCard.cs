@@ -111,7 +111,11 @@ public class FertilizerCard : MonoBehaviour
         }
         if (tierText != null) tierText.text = data.fertilizerName;
         if (statsText != null)
-            statsText.text = data.GetDescription();
+        {
+            // a highlighted word says what it means under the pointer (Tommy, 2026-12-30), once the card is face up
+            statsText.text = Glossary.Link(data.GetDescription());
+            KeywordTip.Watch(statsText, () => canvasGroup.blocksRaycasts);
+        }
         Skin();
     }
 

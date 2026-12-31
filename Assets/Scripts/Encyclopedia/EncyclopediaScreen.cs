@@ -1764,7 +1764,6 @@ public class EncyclopediaScreen : MonoBehaviour
     // the wording is Claude's (proposal)
     private const string OpenHint = "Click to open its page";
     private static readonly Regex BoldRun = new Regex("<b>(.*?)</b>", RegexOptions.Singleline | RegexOptions.Compiled);
-    private static readonly Regex LinkTag = new Regex("</?link[^>]*>", RegexOptions.Compiled);
 
     // every page a word can open, by its name: what this save has found (a locked plant has no page to show yet), and
     // the Elements tab's group pages
@@ -1829,29 +1828,10 @@ public class EncyclopediaScreen : MonoBehaviour
         EncyEntry e = Entries(page.tab).Find(x => x.id == page.id);
         if (e == null) return ("", Cream, "");
         string name = Tags.Replace(e.name ?? "", "");
-        string body = e switch
-        {
-            EncyPlant p => p.desc,
-            EncyInsect i => i.desc,
-            EncyElement el => el.kind == "element" || string.IsNullOrEmpty(el.brief) ? el.desc : el.brief,
-            EncyEffect fx => fx.desc,
-            EncyTag tg => tg.desc,
-            EncyStatInfo st => st.desc,
-            EncyMulch m => m.descs.Count > 0 ? m.descs[0] : null,
-            EncyFertilizer f => f.desc,
-            EncyWeather w => w.desc,
-            _ => null,
-        };
         string col = e is EncyPlant plant ? Txt(plant.element)
             : e is EncyElement element && element.kind == "element" ? Txt(name)
             : string.IsNullOrEmpty(e.color) ? "#FFF1D6" : e.color;
-        if (!string.IsNullOrEmpty(body))
-        {
-            // its first paragraph, without links (a tooltip's words can't be clicked)
-            int cut = body.IndexOf('\n');
-            body = LinkTag.Replace(cut > 0 ? body.Substring(0, cut) : body, "");
-        }
-        return (name, Hex(col), body);
+        return (name, Hex(col), Glossary.FirstLines(e));
     }
 
     // a word that names a page opens it; true when it did

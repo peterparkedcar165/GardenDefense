@@ -217,7 +217,9 @@ public class PlantStatsWindow : MonoBehaviour, IBeginDragHandler, IDragHandler
     private void Line(RectTransform column, string label, System.Func<PlantStats, string> value)
     {
         RectTransform row = EncyclopediaUI.Row(column, 8f, TextAnchor.MiddleLeft);
-        TextMeshProUGUI words = Label(row, label, 20f, Cream, null, TextAlignmentOptions.TopLeft);
+        // a stat's name says what it is under the pointer (Tommy, 2026-12-30)
+        TextMeshProUGUI words = Label(row, Glossary.LinkName(label), 20f, Cream, null, TextAlignmentOptions.TopLeft);
+        KeywordTip.Watch(words);
         Fill(Holder(words));
         TextMeshProUGUI number = Label(row, "0", 20f, Cream, null, TextAlignmentOptions.TopRight);
         lines.Add((number, value));

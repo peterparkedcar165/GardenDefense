@@ -325,6 +325,7 @@ public class PlantUpgradeUI : EntityInfoPanel
 
     public void ShowPanel(Plant plant)
     {
+        if (plant != selectedPlant) LetKeptTipGo(true);
         if (selectedPlant != null) selectedPlant.Deselect();
         selectedInsect?.RefreshHealthBarVisibility();
         selectedInsect = null;
@@ -371,6 +372,7 @@ public class PlantUpgradeUI : EntityInfoPanel
 
     public void ShowPanel(Insect insect)
     {
+        if (insect != selectedInsect) LetKeptTipGo(false);
         if (selectedPlant != null) selectedPlant.Deselect();
         selectedPlant = null;
 
@@ -406,6 +408,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         statsPanels?.SetActive(false);
         ReleaseQ();
         base.HidePanel();
+        TooltipPin.Drop(this);
         HideTooltip();
         lockedSkillTipShown = false;
     }
@@ -1174,6 +1177,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         if (selectedPlant == null || !selectedPlant.TryGetBondTooltip(out string title, out string text, out string clicks)) return;
         bondTipSections[0] = text;
         ShowSectionedTooltip(title, bondTipSections, clicks);
+        if (TipTaken(title)) return;
         MoveTooltipLeftOf((RectTransform)bondButton.transform);
         bondTipShown = true;
     }
@@ -1497,12 +1501,16 @@ public class PlantUpgradeUI : EntityInfoPanel
 
     // barPlant and barPath: whose path tooltip this is (path 1 to 3), for a bar the path shows between its
     // description and its upgrades (Plant.TryGetPathBar: Rhodiola's Golden Sap), refreshed every frame
-    public void ShowTooltip(string text, Plant barPlant, int barPath)
+    // pointerOn: false while only Left Alt keeps it open (PathHoverTrigger goes on updating it)
+    public void ShowTooltip(string text, Plant barPlant, int barPath, bool pointerOn = true)
     {
         if (tooltipPanel == null || tooltipText == null) return;
+        string source = barPath >= 1 && barPath < PathSources.Length ? PathSources[barPath] : null;
+        if (TipTaken(source)) return;
         ReadTooltipBase();
         bool wasShown = tooltipPanel.activeSelf;
         tooltipPanel.SetActive(true);
+        TipShown(source, pointerOn);
         bool wantBar = barPlant != null && barPlant.TryGetPathBar(barPath, out _, out _, out _);
         bool sameBar = wantBar ? barPlant == tipBarPlant && barPath == tipBarPath : tipBarPlant == null;
         Vector2Int screen = new Vector2Int(Screen.width, Screen.height);
@@ -1522,7 +1530,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         }
         else
         {
-            tooltipText.text = text;
+            tooltipText.text = source != null ? Glossary.Link(text) : text;
             LayoutTooltip();
         }
         shownTooltip = text;
@@ -1536,10 +1544,11 @@ public class PlantUpgradeUI : EntityInfoPanel
     // framed box per section, empty ones left out, then the footer. laid out again only when one changed
     public void ShowSectionedTooltip(string title, string[] sections, string footer = null)
     {
-        if (tooltipPanel == null || tooltipText == null) return;
+        if (tooltipPanel == null || tooltipText == null || TipTaken(title)) return;
         ReadTooltipBase();
         bool wasShown = tooltipPanel.activeSelf;
         tooltipPanel.SetActive(true);
+        TipShown(title, true);
         sections ??= System.Array.Empty<string>();
         string key = (title ?? "") + "\u0001" + string.Join("\u0001", sections) + "\u0001" + (footer ?? "") + (GameSettings.LargeText ? "\u0002" : "");
         Vector2Int screen = new Vector2Int(Screen.width, Screen.height);
@@ -1549,10 +1558,56 @@ public class PlantUpgradeUI : EntityInfoPanel
         shownTooltip = key;
     }
 
+    // --- Kept open with Left Alt (Tommy, 2026-12-30; TooltipPin) ---
+    // whose tooltip is up: a path's, or a sectioned one's by its title. null for a plain one (a button's, a locked skill's),
+    // which can't be kept (Claude's pick: there's nothing in them to look up)
+    private string tipSource;
+    // the pointer went while it was kept, so it goes once it's let go
+    private bool tipLeft;
+    // the footer as given, without the Left Alt line
+    private string tipFooter;
+    private static readonly string[] PathSources = { null, "path 1", "path 2", "path 3" };
+
+    public bool KeepsPath(int path) => TooltipPin.Keeps(this) && tipSource == PathSources[path];
+
+    // another tooltip is kept (the stats panel lies where this one does), or this one is, about something else
+    private bool TipTaken(string source) => TooltipPin.KeepsOther(this) || (TooltipPin.Keeps(this) && source != tipSource);
+
+    private void TipShown(string source, bool pointerOn)
+    {
+        if (pointerOn) tipLeft = false;
+        tipSource = source;
+        if (source != null) TooltipPin.Offer(this, tooltipPanel, TipKeptChanged);
+        else TooltipPin.Withdraw(this);
+    }
+
+    private void TipKeptChanged()
+    {
+        if (!TooltipPin.Keeps(this) && tipLeft) { HideTooltip(); return; }
+        // as many lines as before, so nothing is laid out again
+        if (sectionFooter != null) sectionFooter.text = WithKeepHint(tipFooter);
+    }
+
+    private string WithKeepHint(string footer)
+    {
+        string hint = tipSource != null ? TooltipPin.Hint(this) : "";
+        return string.IsNullOrEmpty(footer) ? hint : hint.Length == 0 ? footer : footer + "\n" + hint;
+    }
+
+    // the panel moves on to another entity: a kept Attack, Passive or Skill tooltip goes on with the new plant's, any other
+    // kept one is about the last one
+    private void LetKeptTipGo(bool toPlant)
+    {
+        if (!TooltipPin.Keeps(this) || (toPlant && System.Array.IndexOf(PathSources, tipSource) > 0)) return;
+        TooltipPin.Drop(this);
+        HideTooltip();
+    }
+
     private void ReadTooltipBase()
     {
         if (tooltipBaseRead) return;
         tooltipBaseRead = true;
+        KeywordTip.Watch(tooltipText, () => TooltipPin.Keeps(this));
         tooltipBasePosition = ((RectTransform)tooltipPanel.transform).anchoredPosition;
         tooltipBaseFontSize = tooltipText.fontSize;
     }
@@ -1647,6 +1702,8 @@ public class PlantUpgradeUI : EntityInfoPanel
 
     public void HideTooltip()
     {
+        if (TooltipPin.Keeps(this)) { tipLeft = true; return; }
+        TooltipPin.Withdraw(this);
         if (tooltipPanel != null)
             tooltipPanel.SetActive(false);
     }
@@ -1706,12 +1763,13 @@ public class PlantUpgradeUI : EntityInfoPanel
         Color boxColor = TooltipFrameLook.InteriorFor(selectedPlant != null ? (Entity)selectedPlant : selectedInsect);
         sectionTitle.text = title;
         sectionTitle.gameObject.SetActive(!string.IsNullOrEmpty(title));
-        sectionFooter.text = footer;
-        sectionFooter.gameObject.SetActive(!string.IsNullOrEmpty(footer));
+        tipFooter = footer;
+        sectionFooter.text = WithKeepHint(footer);
+        sectionFooter.gameObject.SetActive(!string.IsNullOrEmpty(sectionFooter.text));
         for (int i = 0; i < sectionBoxes.Count; i++)
         {
             bool shown = i < parts.Length && !string.IsNullOrEmpty(parts[i]);
-            sectionTexts[i].text = shown ? parts[i] : "";
+            sectionTexts[i].text = shown ? Glossary.Link(parts[i]) : "";
             sectionTexts[i].gameObject.SetActive(shown);
             sectionBoxes[i].gameObject.SetActive(shown);
             sectionBoxes[i].color = boxColor;
@@ -1849,6 +1907,7 @@ public class PlantUpgradeUI : EntityInfoPanel
         SectionFrameLook.Add(box);
         sectionBoxes.Add(box);
         sectionTexts.Add(NewSectionText("Section Text " + n));
+        KeywordTip.Watch(sectionTexts[sectionTexts.Count - 1], () => TooltipPin.Keeps(this));
     }
 
     // a copy of the panel's text (its font, size, colour and pixel shadow), placed by PlaceSectionText

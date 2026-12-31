@@ -341,6 +341,7 @@ public class MulchInventoryUI : MonoBehaviour
         layout.childForceExpandHeight = false;
         tipGO.AddComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         tooltipText = NewText("Text", tooltipRect, 20f, TextAlignmentOptions.TopLeft);
+        KeywordTip.Watch(tooltipText, () => TooltipPin.Keeps(this));
         tipGO.SetActive(false);
 
         GameObject ghostGO = new GameObject("DragGhost", typeof(RectTransform));
@@ -752,7 +753,7 @@ public class MulchInventoryUI : MonoBehaviour
         CloseSellPopup();
         sellSlot = slot;
         sellItem = item;
-        HideTooltip();
+        CloseTooltip();
         overlay.SetAsLastSibling();
         sellPopup.Open(SlotCenter(slot), MulchManager.instance.SellPrice(item), SellFromPopup, CloseSellPopup);
     }
@@ -776,7 +777,7 @@ public class MulchInventoryUI : MonoBehaviour
         CloseSellPopup();
         sellDrop = drop;
         sellOnDrop = true;
-        HideTooltip();
+        CloseTooltip();
         overlay.SetAsLastSibling();
         sellPopup.Open(ScreenToOverlay(cam.WorldToScreenPoint(drop.VisualPosition)), MulchManager.instance.SellPrice(drop.Item),
             SellDropFromPopup, CloseSellPopup);
@@ -841,19 +842,39 @@ public class MulchInventoryUI : MonoBehaviour
     public void ShowTooltip(MulchItem item, MulchEffect effect, string hint)
     {
         if (item == null || tooltipRect == null) return;
+        if (TooltipPin.Keeps(this) && item != tooltipItem) return;
+        tooltipLeft = false;
         tooltipItem = item;
         tooltipEffect = effect;
         tooltipHint = hint;
-        tooltipText.text = TooltipText(item, effect, hint);
         tooltipRect.gameObject.SetActive(true);
+        TooltipPin.Offer(this, tooltipRect.gameObject, TooltipKeptChanged);
+        tooltipText.text = TooltipText(item, effect, hint);
         overlay.SetAsLastSibling();
         LayoutRebuilder.ForceRebuildLayoutImmediate(tooltipRect);
-        PlaceTooltip();
+        if (!TooltipPin.Keeps(this)) PlaceTooltip();
+    }
+
+    // Left Alt keeps it open where it is (TooltipPin; Tommy, 2026-12-30), so its highlighted words can be hovered. the
+    // pointer left the mulch meanwhile: it goes once it's let go
+    private bool tooltipLeft;
+
+    // its Left Alt line follows by itself (LateUpdate)
+    private void TooltipKeptChanged()
+    {
+        if (!TooltipPin.Keeps(this) && tooltipLeft) HideTooltip();
+    }
+
+    // away with it, kept or not: the Sell popup opens in its place
+    private void CloseTooltip()
+    {
+        TooltipPin.Drop(this);
+        HideTooltip();
     }
 
     // title, a blank line, the lead in line, a blank line, the description and its live status,
     // then a blank line before the hint (Tommy, 2026-11-20)
-    private static string TooltipText(MulchItem item, MulchEffect effect, string hint)
+    private string TooltipText(MulchItem item, MulchEffect effect, string hint)
     {
         AppendTooltipText(tooltipBuilder.Clear(), item, effect, hint);
         return tooltipBuilder.ToString();
@@ -863,7 +884,7 @@ public class MulchInventoryUI : MonoBehaviour
     // when the text changed
     private static readonly System.Text.StringBuilder tooltipBuilder = new System.Text.StringBuilder(256);
 
-    private static void AppendTooltipText(System.Text.StringBuilder sb, MulchItem item, MulchEffect effect, string hint)
+    private void AppendTooltipText(System.Text.StringBuilder sb, MulchItem item, MulchEffect effect, string hint)
     {
         // the rarity sits in the top right corner at the title's size (Tommy, 2026-12-02): it is the first line,
         // right aligned, and the title is drawn on that same line (a line height of 0 between them), kept clear
@@ -871,10 +892,12 @@ public class MulchInventoryUI : MonoBehaviour
         sb.Append("<align=right>").Append(MulchData.RarityLabel(item.rarity)).Append("</align><line-height=0>\n</line-height>")
           .Append("<margin-right=5em><b>").Append(item.Name).Append("</b></margin>\n\n")
           .Append("<size=90%>When equipped on a plant:</size>\n\n<size=90%>")
-          .Append(item.data != null ? item.data.GetDescription(item, effect) : "").Append("</size>");
+          .Append(item.data != null ? Glossary.Link(item.data.GetDescription(item, effect)) : "").Append("</size>");
         string status = effect != null ? effect.GetStatus() : null;
         if (!string.IsNullOrEmpty(status)) sb.Append("\n<size=85%><color=#FFD27F>").Append(status).Append("</color></size>");
         if (!string.IsNullOrEmpty(hint)) sb.Append("\n\n<size=75%><color=#AAAAAA>").Append(hint).Append("</color></size>");
+        string keep = TooltipPin.Hint(this);
+        if (keep.Length > 0) sb.Append(string.IsNullOrEmpty(hint) ? "\n\n<size=75%>" : "\n<size=75%>").Append(keep).Append("</size>");
     }
 
     // compares the builder with a string without making a new string
@@ -888,6 +911,8 @@ public class MulchInventoryUI : MonoBehaviour
 
     public void HideTooltip()
     {
+        if (TooltipPin.Keeps(this)) { tooltipLeft = true; return; }
+        TooltipPin.Withdraw(this);
         if (tooltipRect != null) tooltipRect.gameObject.SetActive(false);
         tooltipItem = null;
         tooltipEffect = null;
@@ -909,7 +934,7 @@ public class MulchInventoryUI : MonoBehaviour
                 LayoutRebuilder.ForceRebuildLayoutImmediate(tooltipRect);
             }
         }
-        PlaceTooltip();
+        if (!TooltipPin.Keeps(this)) PlaceTooltip();
     }
 
     // next to the pointer, on whichever side keeps it on screen (above the pointer near the bottom)

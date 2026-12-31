@@ -151,7 +151,7 @@ public class GameInfoPanel : MonoBehaviour
             return;
         }
         sb.Append("<b>").Append(active.fertilizerName).AppendLine("</b>");
-        sb.Append("<size=85%><color=#c3c2b7>").Append(active.GetDescription()).AppendLine("</color></size>");
+        sb.Append("<size=85%><color=#c3c2b7>").Append(Glossary.Link(active.GetDescription())).AppendLine("</color></size>");
         string status = fertilizers.ActiveStatus;
         if (!string.IsNullOrEmpty(status))
             sb.Append("<size=85%><color=#FFD27F>").Append(status).AppendLine("</color></size>");
@@ -184,7 +184,7 @@ public class GameInfoPanel : MonoBehaviour
             {
                 if (effect == null) continue;
                 sb.Append("<indent=4%><b>").Append(effect.Item.Name).Append("</b> <size=85%>").Append(MulchData.RarityLabel(effect.Rarity)).AppendLine("</size></indent>");
-                sb.Append("<indent=4%><size=85%><color=#c3c2b7>").Append(effect.Data.GetDescription(effect.Item, effect)).AppendLine("</color></size></indent>");
+                sb.Append("<indent=4%><size=85%><color=#c3c2b7>").Append(Glossary.Link(effect.Data.GetDescription(effect.Item, effect))).AppendLine("</color></size></indent>");
                 string status = effect.GetStatus();
                 if (!string.IsNullOrEmpty(status))
                     sb.Append("<indent=4%><size=85%><color=#FFD27F>").Append(status).AppendLine("</color></size></indent>");
@@ -271,6 +271,9 @@ public class GameInfoPanel : MonoBehaviour
         bodyText.richText = true;
         bodyText.textWrappingMode = TextWrappingModes.Normal;
         bodyText.overflowMode = TextOverflowModes.Overflow;
+        // the fertilizer's and the mulches' highlighted words say what they mean (Tommy, 2026-12-30), where they can be seen
+        KeywordTip.Watch(bodyText, () => Mouse.current != null
+            && RectTransformUtility.RectangleContainsScreenPoint(scrollRect, Mouse.current.position.ReadValue(), null));
 
         GameObject hintGO = new GameObject("Hint");
         hintGO.transform.SetParent(panelRoot.transform, false);

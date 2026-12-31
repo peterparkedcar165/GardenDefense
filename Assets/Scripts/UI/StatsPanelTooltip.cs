@@ -70,6 +70,15 @@ public class StatsPanelTooltip : MonoBehaviour
         if (statsText != null) statsText.textWrappingMode = TextWrappingModes.NoWrap;
         // Tommy's flower frame (2026-11-26), its inside in the shown plant's element colour (Update)
         TooltipFrameLook.Apply(GetComponent<UnityEngine.UI.Image>(), PlantData.ElementPanelColor(ElementalType.Neutral));
+        // kept open with Left Alt (StatsAreaHoverTrigger), a stat's name says what it is (Tommy, 2026-12-30)
+        KeywordTip.Watch(statsText, () => TooltipPin.KeepsAround(this));
+    }
+
+    // Left Alt started or stopped keeping it open: the line saying so changes
+    public void KeptChanged()
+    {
+        _built = false;
+        lastKey = null;
     }
 
     private string Col(float current, float baseValue, string formatted)
@@ -139,14 +148,16 @@ public class StatsPanelTooltip : MonoBehaviour
         }
 
         var sb = new StringBuilder();
-        sb.Append(Header).Append('\n');
+        // the Left Alt line sits beside the title: the panel can already be as tall as the screen
+        string hint = TooltipPin.KeepsAround(this) ? "[Press LEFT ALT to close]" : "[Press LEFT ALT to keep open]";
+        sb.Append(Header).Append("  <color=grey>").Append(hint).Append("</color>\n");
         for (int i = 0; i < n; i++)
         {
             Row r = _rows[i];
             if (r.label == null) { sb.Append('\n'); continue; }
             int dots = Mathf.Max(MinDots, Mathf.FloorToInt((content - labelW[i] - valueW[i]) / dot));
             float valueAt = content - valueW[i];
-            sb.Append(r.label).Append('.', dots)
+            sb.Append(Glossary.LinkName(r.label)).Append('.', dots)
               .Append("<pos=").Append(valueAt.ToString("F2", CultureInfo.InvariantCulture)).Append('>')
               .Append(r.value).Append('\n');
         }

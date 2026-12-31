@@ -341,6 +341,8 @@ public class InsectShowcase : MonoBehaviour
 
     private void Refresh()
     {
+        // kept open with Left Alt (TooltipPin; Tommy, 2026-12-30): nothing changes until it's let go
+        if (TooltipPin.Keeps(this)) return;
         if (hoveredChip != null)
         {
             HideCardTip();
@@ -352,10 +354,25 @@ public class InsectShowcase : MonoBehaviour
             if (hoveredCard != null) ShowCardTip(hoveredCard);
             else HideCardTip();
         }
+        if (hoveredChip == null && hoveredCard == null) TooltipPin.Withdraw(this);
+        else TooltipPin.Offer(this, hoveredChip != null ? chipTip.gameObject : cardTip.gameObject, KeptChanged);
     }
+
+    // the shown tip's Left Alt line, and the last text made (AddText)
+    private TextMeshProUGUI keepLine, lastText;
+
+    private void KeptChanged()
+    {
+        if (keepLine != null) keepLine.text = TooltipPin.Hint(this);
+        Refresh();
+    }
+
+    // a line of the tip whose highlighted words can be hovered while it's kept open
+    private void WatchLast() => KeywordTip.Watch(lastText, () => TooltipPin.Keeps(this));
 
     public void HideTips()
     {
+        TooltipPin.Drop(this);
         HideCardTip();
         HideChipTip();
     }
@@ -414,7 +431,11 @@ public class InsectShowcase : MonoBehaviour
         y += 2f + 4f;
 
         string brief = insect.GetShortDescription();
-        if (brief.Length > 0) y += AddText(cardTip, brief, 8f, y, w - 16f, style.text, style.textSize, true) + 4f;
+        if (brief.Length > 0)
+        {
+            y += AddText(cardTip, Glossary.Link(brief), 8f, y, w - 16f, style.text, style.textSize, true) + 4f;
+            WatchLast();
+        }
 
         // the ability, in its own box
         Image box = NewImage("Ability", cardTip, style.insetBox, style.panel, true);
@@ -423,7 +444,8 @@ public class InsectShowcase : MonoBehaviour
         by += AddText(box.rectTransform, "Ability", BoxPad, by, inner - 2f * BoxPad, style.label, style.textSize, false) + 1f;
         by += string.IsNullOrEmpty(ability)
             ? AddText(box.rectTransform, "None", BoxPad, by, inner - 2f * BoxPad, style.mutedText, style.textSize, false)
-            : AddText(box.rectTransform, ability, BoxPad, by, inner - 2f * BoxPad, style.text, style.textSize, true);
+            : AddText(box.rectTransform, Glossary.Link(ability), BoxPad, by, inner - 2f * BoxPad, style.text, style.textSize, true);
+        WatchLast();
         by += BoxPad - 1f;
         TopLeft(box.rectTransform, Pad, y, inner, by);
         SectionFrameLook.Add(box);
@@ -516,8 +538,12 @@ public class InsectShowcase : MonoBehaviour
         // Flying and the aggressivity are only tags now (Tommy, 2026-11-25); other traits stay listed
         string traits = insect.GetUntaggedTraitsText();
         if (!string.IsNullOrEmpty(traits))
-            y += AddText(cardTip, traits, 8f, y, w - 16f, style.text, style.textSize, true) + 2f;
-        y += 4f;
+        {
+            y += AddText(cardTip, Glossary.Link(traits), 8f, y, w - 16f, style.text, style.textSize, true) + 2f;
+            WatchLast();
+        }
+        y += AddText(cardTip, TooltipPin.Hint(this), 8f, y, w - 16f, style.mutedText, style.textSize, false) + 4f;
+        keepLine = lastText;
 
         float tipW = w, tipH = y;
         FrameTip(cardTip, ref tipW, ref tipH);
@@ -550,7 +576,10 @@ public class InsectShowcase : MonoBehaviour
         float titleHeight = AddText(chipTip, chip.title, 7f, y, w - 14f, style.text, style.textSize, false);
         AddText(chipTip, chip.category, 7f, y, w - 14f, style.mutedText, style.textSize, false, TextAlignmentOptions.TopRight);
         y += titleHeight + 3f;
-        y += AddText(chipTip, chip.body, 7f, y, w - 14f, style.text, style.textSize, true) + 5f;
+        y += AddText(chipTip, Glossary.Link(chip.body), 7f, y, w - 14f, style.text, style.textSize, true) + 2f;
+        WatchLast();
+        y += AddText(chipTip, TooltipPin.Hint(this), 7f, y, w - 14f, style.mutedText, style.textSize, true) + 5f;
+        keepLine = lastText;
 
         float tipW = w, tipH = y;
         FrameTip(chipTip, ref tipW, ref tipH);
@@ -634,6 +663,7 @@ public class InsectShowcase : MonoBehaviour
         go.layer = parent.gameObject.layer;
         go.transform.SetParent(parent, false);
         TextMeshProUGUI text = go.AddComponent<TextMeshProUGUI>();
+        lastText = text;
         if (style.font != null) text.font = style.font;
         text.fontSize = size;
         text.color = color;

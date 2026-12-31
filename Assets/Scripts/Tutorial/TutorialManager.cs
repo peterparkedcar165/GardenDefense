@@ -121,7 +121,8 @@ public class TutorialManager : MonoBehaviour
     // true while Escape should be swallowed instead of reaching Settings/Level Selector/Skill
     // Tree/etc - every one of those systems' own Escape check ANDs this in, so a tutorial can
     // never be backed out of or covered up before its last page is actually reached
-    public static bool BlocksEscape => instance != null && instance.IsAnyTutorialActive;
+    // (2026-12-30: and while a tooltip is kept open with Left Alt, whose Escape lets it go and nothing else)
+    public static bool BlocksEscape => (instance != null && instance.IsAnyTutorialActive) || TooltipPin.BlocksEscape;
 
     // true while the active popup is sitting on a page waiting for this exact event id - lets
     // gameplay code temporarily restrict an action to only the one the tutorial is teaching
