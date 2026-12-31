@@ -244,7 +244,7 @@ public partial class Iris : Plant
     public override string GetPath2Name() => "Sun";
 
     public override string GetAttackDescription() =>
-        $"The <color=#4FC3F7><b>{DisplayName}</b></color> can be moved to a plant on the same ground level within her <color=green><b>Attack Range</b></color>. She stands between it and the enemy, taking <color=green><b>{GuardShare * 100f:F0}%</b></color> of the direct damage it would take. Each time she takes damage, she strikes the attacker back, dealing <color={PlantData.ElementalColor(elementalType)}><b>{HitBackShare * 100f:F0}%</b></color> of the attack's full damage as {PlantData.DamageTypeLabel(damageType)}.\n\n{RestText()}";
+        $"The <color=#4FC3F7><b>{DisplayName}</b></color> can be moved to a plant on the same ground level within her <color=green><b>Attack Range</b></color>. She stands between it and the enemy, taking <color=green><b>{GuardShare * 100f:F0}%</b></color> of the direct damage it would take as {PlantData.DamageTypeLabel(DamageType.True)}. Each time she takes damage, she strikes the attacker back, dealing <color={PlantData.ElementalColor(elementalType)}><b>{HitBackShare * 100f:F0}%</b></color> of the attack's full damage as {PlantData.DamageTypeLabel(damageType)}.\n\n{RestText()}";
 
     private string RestText() =>
         $"Below <color=green><b>{(IrisStats?.restBelowHealth ?? 0.25f) * 100f:F0}%</b></color> <color=red><b>Health</b></color>, she returns to her own tile and rests until she is back to <color=green><b>{(IrisStats?.restUntilHealth ?? 0.75f) * 100f:F0}%</b></color>.";
@@ -268,7 +268,7 @@ public partial class Iris : Plant
         float sharepl = (IrisStats?.path1GuardSharePerLevel ?? 0.04f) * 100f;
         float backpl  = (IrisStats?.path1HitBackPerLevel ?? 0.1f) * 100f;
         string desc = details
-            ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> can be moved to a plant on the same ground level within her <color=green><b>Attack Range</b></color>. She stands between it and the enemy, taking <color=green><b>[({(IrisStats?.baseGuardShare ?? 0.4f) * 100f:F0}%) + ({sharepl:F0}%/Lvl.)]</b></color> of the direct damage it would take. Each time she takes damage, she strikes the attacker back, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({(IrisStats?.baseHitBack ?? 0.8f) * 100f:F0}%) + ({backpl:F0}%/Lvl.)]</b></color> of the attack's full damage as {PlantData.DamageTypeLabel(damageType)}.\n\n{RestText()}"
+            ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> can be moved to a plant on the same ground level within her <color=green><b>Attack Range</b></color>. She stands between it and the enemy, taking <color=green><b>[({(IrisStats?.baseGuardShare ?? 0.4f) * 100f:F0}%) + ({sharepl:F0}%/Lvl.)]</b></color> of the direct damage it would take as {PlantData.DamageTypeLabel(DamageType.True)}. Each time she takes damage, she strikes the attacker back, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({(IrisStats?.baseHitBack ?? 0.8f) * 100f:F0}%) + ({backpl:F0}%/Lvl.)]</b></color> of the attack's full damage as {PlantData.DamageTypeLabel(damageType)}.\n\n{RestText()}"
             : GetAttackDescription();
         return $"Guard:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase the share of damage taken for the plant by <color=green><b>{sharepl:F0}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath1Level:F0}%</b></color>]\n\n" +

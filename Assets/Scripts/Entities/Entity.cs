@@ -706,12 +706,10 @@ public abstract class Entity : MonoBehaviour
             }
         }
 
-        // the Iris beside a plant takes a share of every hit an insect makes on it (Tommy, 2026-12-30), split here, before armor: the rest
-        // goes on through the plant's own armor and shields. one roll and one crit for both parts (swing), so hers waits until they are
-        // known, further down
-        float wholeHit = damageDealt, swing = 1f;
+        // the Iris beside a plant takes a share of every hit an insect makes on it (Tommy, 2026-12-30), once the plant's own armor has
+        // cut it, further down. what she hits back with goes by the whole hit, before any of it
+        float wholeHit = damageDealt;
         Iris guardian = this is Plant warded && source is Insect ? Iris.Shielding(warded, damageType, damageTag) : null;
-        if (guardian != null) damageDealt *= 1f - guardian.GuardShare;
         // who the rest of this hit may go to (Iris.TakerOfEffects). a tick in between doesn't change it
         if (this is Plant struck && source is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.DoT)) struck.SharedBy = guardian;
 
@@ -967,8 +965,7 @@ public abstract class Entity : MonoBehaviour
         {
             float minRoll = hitter.minimumDamage;
             float maxRoll = Mathf.Max(hitter.maximumDamage, minRoll);
-            swing = Random.Range(minRoll, maxRoll);
-            finalDamage *= swing;
+            finalDamage *= Random.Range(minRoll, maxRoll);
         }
 
         // forceCrit lets a caller pre-roll one shared crit check and guarantee the outcome here
@@ -984,9 +981,7 @@ public abstract class Entity : MonoBehaviour
             float extraCritChance = isDoTHit ? hitter.criticalDotChance : 0f;
             if (forceCrit || Random.value < hitter.criticalChance + bonusCritChanceReceived + extraCritChance)
             {
-                float critFactor = hitter.criticalDamage * (1f + bonusCritDamageReceived);
-                finalDamage *= critFactor;
-                swing *= critFactor;
+                finalDamage *= hitter.criticalDamage * (1f + bonusCritDamageReceived);
                 isCrit = true;
                 OnCriticalHit?.Invoke(source, this);
                 // Botanical Alchemy: every crit a Fractured insect takes pays the plant that applied the Fracture
@@ -999,8 +994,15 @@ public abstract class Entity : MonoBehaviour
 
         bool bypassShield = System.Array.Exists(damageTag, t => t == DamageTag.BypassShield) || hitter.bypassShields;
 
-        // the Iris's part of it first, then a Saguaro takes what is left of a physical one (a proposal of GD - Iris Paladin Prompt)
-        if (guardian != null) guardian.TakeShare((Plant)this, wholeHit * swing * guardian.GuardShare, damageType, elementalType, source);
+        // the Iris's part of what this plant would take, before its shields (Tommy, 2026-12-30: "the iris should take the mitigation
+        // damage as true damage, after the reduction of the plant she protects"). the two parts add up to the whole. hers first, then a
+        // Saguaro takes what is left of a physical one (a proposal of GD - Iris Paladin Prompt)
+        if (guardian != null)
+        {
+            float hers = Mathf.Round(finalDamage * guardian.GuardShare);
+            finalDamage -= hers;
+            guardian.TakeShare((Plant)this, hers, source);
+        }
 
         // the saguaro's passive (Tommy, 2026-12-03): an insect's physical damage on a plant next to him, after this
         // plant's own armor, is his to take instead, and this plant takes nothing

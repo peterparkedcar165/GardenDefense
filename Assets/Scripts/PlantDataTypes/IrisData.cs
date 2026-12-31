@@ -26,7 +26,7 @@ public class IrisData : PlantData
     public float guardTurnSeconds = 0.5f;
 
     [Header("Guard, path 1 (Tommy: she takes a share of each direct hit on her plant, and hits back; the numbers are proposals)")]
-    [Tooltip("of each hit on the plant, what she takes of it, e.g. 0.4 = 40%")]
+    [Tooltip("of each hit on the plant, after its armor, what she takes of it as true damage, e.g. 0.4 = 40%")]
     [Range(0f, 1f)] public float baseGuardShare = 0.4f;
     public float path1GuardSharePerLevel = 0.04f;
     [Tooltip("of the whole hit, before armor, what she hits the attacker back with, e.g. 0.8 = 80%")]

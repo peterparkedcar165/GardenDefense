@@ -33,13 +33,14 @@ public partial class Iris
         return IsLiving(taker) ? taker : null;
     }
 
-    // her part of a hit, through her own armor. it was rolled with the plant's, crit and all, so it isn't again, and nobody takes it
-    // for her. each time brings her next Sun nearer and is heard
-    public void TakeShare(Plant plant, float amount, DamageType damageType, ElementalType elementalType, Entity source)
+    // her part of a hit, already cut by the plant's armor, as true damage (Tommy, 2026-12-30), so her own armor does nothing to it. no
+    // element, as the Saguaro's: the insect's was counted with the plant's part. it was rolled with that too, crit and all, so it isn't
+    // again, and nobody takes it for her. each time brings her next Sun nearer and is heard
+    public void TakeShare(Plant plant, float amount, Entity source)
     {
         CutSunCooldown(plant);
         PlayBlock();
-        Damage(amount, damageType, elementalType, source, false, ShareTags);
+        Damage(amount, DamageType.True, ElementalType.Neutral, source, false, ShareTags);
     }
 
     // Tommy's block sound (2026-12-30: "new sound for iris when she blocks"), each time she takes damage off another plant. at most once
