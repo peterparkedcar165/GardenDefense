@@ -2392,12 +2392,8 @@ public abstract class Plant : Entity, IAttackable
 
     private static readonly DamageTag[] MeleeHitTags = { DamageTag.Melee, DamageTag.Attack };
 
-    // the Iris who took a share of the last hit an insect made on it, null for none (Iris.TakerOfEffects)
-    [System.NonSerialized] public Iris SharedBy;
-
     public bool ReceiveAttack(float damage, Insect attacker)
     {
-        SharedBy = null;
         float missChance = Mathf.Clamp01(evasion - attacker.accuracy);
         if (UnityEngine.Random.value < missChance)
         {

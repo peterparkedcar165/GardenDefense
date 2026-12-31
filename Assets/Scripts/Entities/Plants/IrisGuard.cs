@@ -4,8 +4,8 @@ using System.Collections.Generic;
 
 // WALKING TO A PLANT AND GUARDING IT (Tommy, 2026-12-30, GD - Iris Paladin Prompt). she is planted on a tile of her own and can be
 // moved to a plant on the same ground level inside her Attack Range; she can't jump, so she walks up to that plant's tile and shares
-// it (Tile.sharer). there she steps in between the plant and the enemy and pushes the plant slightly aside. under 25% Health she
-// goes back to her own tile and regenerates twice as fast. her own tile stays hers all the while (Tile.keptFor). the numbers are in
+// it (Tile.sharer). there she steps in between the plant and the enemy and pushes the plant slightly aside. under 15% Health she
+// goes back to her own tile, where she regenerates faster. her own tile stays hers all the while (Tile.keptFor). the numbers are in
 // IrisData, proposals of the prompt but for the ones Tommy gave
 public partial class Iris
 {

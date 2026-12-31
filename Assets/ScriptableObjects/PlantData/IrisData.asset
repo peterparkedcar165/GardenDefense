@@ -165,8 +165,7 @@ MonoBehaviour:
   baseSunGenerated: 8
   path2SunPerLevel: 2
   sunCutPerShare: 1
-  sunCutForLow: 2
-  sunCutLowHealth: 0.5
+  healShare: 0.35
   path3GeyserDamagePerLevel: 15
   path3KnockUpPerLevel: 1
   path3GeyserRadiusPerLevel: 0.15

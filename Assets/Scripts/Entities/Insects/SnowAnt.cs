@@ -20,7 +20,7 @@ public class SnowAnt : Ant, ICryotolerant
         IAttackable current = target;
         if (current == null) return;
         current.ReceiveAttack(attackDamage, this);
-        if (Iris.TakerOfEffects(current as Entity) is Plant plant)
+        if (current is Plant plant && plant != null && plant.IsAlive)
             plant.temperature = Mathf.Max(plant.temperature - tempDecreasePerHit, plant.temperatureMin);
     }
 

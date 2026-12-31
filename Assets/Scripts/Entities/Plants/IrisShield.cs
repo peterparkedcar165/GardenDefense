@@ -21,26 +21,51 @@ public partial class Iris
     // the Iris who takes her share of this hit on a plant, null for none
     public static Iris Shielding(Plant plant, DamageType damageType, DamageTag[] tags)
     {
-        if (plant.occupiedTile == null || damageType == DamageType.True || Has(tags, DamageTag.DoT) || Has(tags, DamageTag.Redirected)) return null;
-        return plant.occupiedTile.sharer is Iris iris && iris.IsAlive && iris.Ward == plant ? iris : null;
+        if (damageType == DamageType.True || Has(tags, DamageTag.DoT) || Has(tags, DamageTag.Redirected)) return null;
+        return ProtectorOf(plant);
     }
 
-    // who gets what else an insect's hit does, its effects and its change of temperature: the one it was meant for, also when she took
-    // a share of the damage, and at max Attack level she does instead, the whole of it (Tommy, 2026-12-30: "when she mitigates a hit,
-    // its special on hit effects go to her instead"). every insect's Attack and shot asks here once its hit is through, so a new one
-    // has to as well. null when that one isn't alive any more
+    // the Iris who protects this plant right now, null for none
+    private static Iris ProtectorOf(Plant plant) =>
+        plant.occupiedTile != null && plant.occupiedTile.sharer is Iris iris && iris.IsAlive && iris.Ward == plant ? iris : null;
+
+    // who gets the status effect an insect puts on someone: that one, or at max Attack level the Iris who protects it (Tommy,
+    // 2026-12-31: "whenever an insect would inflict a status effect on the protected plant, it goes to the iris instead"). every
+    // insect's Attack and shot asks here once its hit is through, so a new one has to as well. a change of temperature is no status
+    // effect and stays on the plant. null when the one who would get it isn't alive any more
     public static Entity TakerOfEffects(Entity struck)
     {
-        Entity taker = struck is Plant plant && plant.SharedBy != null && plant.SharedBy.IsPath1Maxed ? plant.SharedBy : struck;
+        Iris protector = struck is Plant plant ? ProtectorOf(plant) : null;
+        Entity taker = protector != null && protector.IsPath1Maxed ? protector : struck;
         return IsLiving(taker) ? taker : null;
+    }
+
+    // max Passive level: of any healing she or her plant receives, 35% also goes to the other (Tommy, 2026-12-31). what they really got,
+    // so nothing for a heal past full health (Claude's reading). it "should not stack with itself": while one is given, no heal is
+    // shared again, not even one that heal sets off
+    private static bool _sharingHeal;
+
+    private void OnAnyHeal(EntityEventData heal)
+    {
+        if (_sharingHeal || !IsPath2Maxed || !IsAlive || heal.amount <= 0f) return;
+        Plant ward = Ward;
+        if (ward == null) return;
+        Plant other = heal.target == this ? ward : heal.target == ward ? this : null;
+        if (other == null) return;
+        // hers in the Stats window, without her Healing Bonus, so it is 35% and no more. what the other has of Healing Received counts.
+        // a share of regeneration is regeneration too
+        float share = heal.amount * (IrisStats?.healShare ?? 0.35f) / Mathf.Max(0.01f, 1f + healingBonus);
+        _sharingHeal = true;
+        try { other.Heal(share, this, heal.healTags); }
+        finally { _sharingHeal = false; }
     }
 
     // her part of a hit, already cut by the plant's armor, as true damage (Tommy, 2026-12-30), so her own armor does nothing to it. no
     // element, as the Saguaro's: the insect's was counted with the plant's part. it was rolled with that too, crit and all, so it isn't
     // again, and nobody takes it for her. each time brings her next Sun nearer and is heard
-    public void TakeShare(Plant plant, float amount, Entity source)
+    public void TakeShare(float amount, Entity source)
     {
-        CutSunCooldown(plant);
+        CutSunCooldown();
         PlayBlock();
         Damage(amount, DamageType.True, ElementalType.Neutral, source, false, ShareTags);
     }

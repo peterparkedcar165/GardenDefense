@@ -67,9 +67,8 @@ public class IrisData : PlantData
     public int path2SunPerLevel = 2;
     [Tooltip("seconds off the cooldown each time she takes damage off her plant, however often that is")]
     public float sunCutPerShare = 1f;
-    [Tooltip("max level: the same for a plant under this share of its Health")]
-    public float sunCutForLow = 2f;
-    [Range(0f, 1f)] public float sunCutLowHealth = 0.5f;
+    [Tooltip("max level: of any healing she or the plant receives, what the other gets as well, e.g. 0.35 = 35%")]
+    public float healShare = 0.35f;
 
     [Header("Path 3 Scaling")]
     public float path3GeyserDamagePerLevel = 15f;

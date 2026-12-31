@@ -83,6 +83,7 @@ public partial class Iris : Plant
 
         Entity.OnEntityKilled += OnAnyEntityKilled;
         Entity.OnEntityHit += OnAnyEntityHit;
+        Entity.OnHeal += OnAnyHeal;
     }
 
     protected override void OnDestroy()
@@ -91,6 +92,7 @@ public partial class Iris : Plant
         base.OnDestroy();
         Entity.OnEntityKilled -= OnAnyEntityKilled;
         Entity.OnEntityHit -= OnAnyEntityHit;
+        Entity.OnHeal -= OnAnyHeal;
     }
 
     // Tidal Surge: scoring an assist (she hit the insect at some point, but didn't land the
@@ -130,13 +132,10 @@ public partial class Iris : Plant
     }
 
     // each time she takes damage off another plant the Sun comes a second sooner, however often that is (Tommy, 2026-12-31: "remove
-    // the cooldown restriction"), and at max Passive level two for a plant under 50% Health (a proposal of the prompt). hits on
-    // herself don't count
-    private void CutSunCooldown(Plant plant)
+    // the cooldown restriction"). hits on herself don't count
+    private void CutSunCooldown()
     {
-        if (passiveCooldownTimer <= 0f) return;
-        bool low = IsPath2Maxed && plant.health < plant.maxHealth * (IrisStats?.sunCutLowHealth ?? 0.5f);
-        passiveCooldownTimer -= low ? IrisStats?.sunCutForLow ?? 2f : IrisStats?.sunCutPerShare ?? 1f;
+        if (passiveCooldownTimer > 0f) passiveCooldownTimer -= IrisStats?.sunCutPerShare ?? 1f;
     }
 
     private void Regenerate(float baseHeal)
@@ -267,7 +266,7 @@ public partial class Iris : Plant
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=#00CED1><b>Armor</b></color> by <color=green><b>{armorpl}</b></color> per level. [<color=green><b>+{armorpl * effectivePath1Level}</b></color>]\n\n" +
                $"Increase <color=red><b>Max Health</b></color> by <color=green><b>{hppl:F0}</b></color> per level. [<color=green><b>+{PathMaxHealthBonus:F0}</b></color>]\n\n" +
-               $"{Level5Section(path1Level, "Status effects and temperature changes of the hits she takes damage from while <b>Protecting</b> a plant go to her instead.")}\n\n" +
+               $"{Level5Section(path1Level, $"Whenever an insect would inflict a <b>Status Effect</b> on the <b>Protected</b> plant, it goes to the <color=#4FC3F7><b>{DisplayName}</b></color> instead.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }
@@ -284,7 +283,7 @@ public partial class Iris : Plant
         return $"Passive:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=yellow><b>Sun Generated</b></color> by <color=green><b>{sunpl}</b></color> per level. [<color=green><b>+{sunpl * effectivePath2Level}</b></color>]\n\n" +
                $"Increase <color=green><b>Damage Redirection</b></color> by <color=green><b>{sharepl:F0}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath2Level:F0}%</b></color>]\n\n" +
-               $"{Level5Section(path2Level, $"Taking damage from <b>Protecting</b> a plant under <color=green><b>{(IrisStats?.sunCutLowHealth ?? 0.5f) * 100f:F0}%</b></color> <color=red><b>Health</b></color> reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutForLow ?? 2f)}</b></color> instead.")}\n\n" +
+               $"{Level5Section(path2Level, $"When <b>Protecting</b> a plant, <color=green><b>{(IrisStats?.healShare ?? 0.35f) * 100f:F0}%</b></color> of the <b>Healing</b> received on either the <color=#4FC3F7><b>{DisplayName}</b></color> or the <b>Protected</b> plant is also given to the other.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }

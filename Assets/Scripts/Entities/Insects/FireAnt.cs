@@ -20,7 +20,7 @@ public class FireAnt : Ant
         IAttackable current = target;
         if (current == null) return;
         current.ReceiveAttack(attackDamage, this);
-        if (Iris.TakerOfEffects(current as Entity) is Plant plant)
+        if (current is Plant plant && plant != null && plant.IsAlive)
             plant.temperature = Mathf.Min(plant.temperature + tempIncreasePerHit, plant.temperatureMax);
     }
 

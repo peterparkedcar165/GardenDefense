@@ -710,8 +710,6 @@ public abstract class Entity : MonoBehaviour
         // cut it, further down. what she hits back with goes by the whole hit, before any of it
         float wholeHit = damageDealt;
         Iris guardian = this is Plant warded && source is Insect ? Iris.Shielding(warded, damageType, damageTag) : null;
-        // who the rest of this hit may go to (Iris.TakerOfEffects). a tick in between doesn't change it
-        if (this is Plant struck && source is Insect && !System.Array.Exists(damageTag, t => t == DamageTag.DoT)) struck.SharedBy = guardian;
 
         if (this is Insect insect && source is Plant plant)
             insect.RegisterAttacker(plant);
@@ -1001,7 +999,7 @@ public abstract class Entity : MonoBehaviour
         {
             float hers = Mathf.Round(finalDamage * guardian.GuardShare);
             finalDamage -= hers;
-            guardian.TakeShare((Plant)this, hers, source);
+            guardian.TakeShare(hers, source);
         }
 
         // the saguaro's passive (Tommy, 2026-12-03): an insect's physical damage on a plant next to him, after this
