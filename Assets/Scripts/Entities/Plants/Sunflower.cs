@@ -504,34 +504,44 @@ public class Sunflower : Shooter
     // (Tommy, 2026-12-24: AutoCastAim.SeenInRange, as the acorn knight: within her attack range, in her line of sight, in
     // the dark by her own rule); the beam itself comes down wherever they will be. 3 insects or an elite
     // (SunflowerData.autoCastMinScore 3)
+    // this only says whether to cast. where the beam comes down is worked out again the moment it appears (ChannelAndSpawn)
     public override AutoCastPlan PlanAutoCast()
     {
         if (sunrayPrefab == null) return default;
-        float lead = channelDuration + SunraySpawnExtraDelay + (SFData?.sunraySpawnLeadTime ?? 0.1f) + 0.5f;
-        if (!AutoCastAim.BestCircle(this, transform.position, 0f, skillAoERadius, _ => lead,
-                insect => AutoCastAim.SeenInRange(insect, this) ? 1f : 0f, out Vector3 at, out float score))
-            return default;
-        return AutoCastPlan.At(at, score, () => OnTargetConfirmed(at));
+        float lead = channelDuration + SunraySpawnExtraDelay + (SFData?.sunraySpawnLeadTime ?? 0.1f) + SunrayAimAhead;
+        if (!BestSpot(lead, out Vector3 at, out float score)) return default;
+        return AutoCastPlan.At(at, score, () => Cast(at, true));
     }
+
+    // how far into the beam the insects are led to
+    private const float SunrayAimAhead = 0.5f;
+
+    // the best circle for the insects she sees, where they will be so many seconds from now
+    private bool BestSpot(float ahead, out Vector3 at, out float score) =>
+        AutoCastAim.BestCircle(this, transform.position, 0f, skillAoERadius, _ => ahead,
+            insect => AutoCastAim.SeenInRange(insect, this) ? 1f : 0f, out at, out score);
 
     // the channel starts the instant the player casts, even mid attack: the Skill pose cuts the
     // Attack pose off (Attack to Skill has no exit time), while the attack's orbs keep charging
     // and fire as normal. the channel still stops new attacks from starting until it ends
-    private void OnTargetConfirmed(Vector3 position)
+    private void OnTargetConfirmed(Vector3 position) => Cast(position, false);
+
+    // gameAims: cast by Auto Cast, so the game picks the spot and not the player
+    private void Cast(Vector3 position, bool gameAims)
     {
         if (sunrayPrefab == null) return;
         skillCooldownTimer = skillCooldown;
-        StartSkillChannel(position);
+        StartSkillChannel(position, gameAims);
     }
 
-    private void StartSkillChannel(Vector3 position)
+    private void StartSkillChannel(Vector3 position, bool gameAims)
     {
         // matches channelDuration (the flat 1s field actually used by ChannelAndSpawn's wait
         // below) rather than data.channelDuration, which BeginChannel reads separately for the
         // attack lockout - kept in sync manually on the data asset, see BeginChannel
         PlayBodyAnimation(BodySkillTrigger, bodySkillClipLength, channelDuration, interrupt: true);
         BeginChannel();   // can't attack until the sunray appears (set channelDuration in data)
-        StartCoroutine(ChannelAndSpawn(position));
+        StartCoroutine(ChannelAndSpawn(position, gameAims));
     }
 
     // extra beat after the channel itself ends before the sunray actually appears - attack
@@ -547,11 +557,42 @@ public class Sunflower : Shooter
     private float SunrayDiameter(float level) =>
         (SFData?.baseSunrayDiameter ?? 2f) + (SFData?.path3DiameterPerLevel ?? 0.1f) * level;
 
-    private IEnumerator ChannelAndSpawn(Vector3 position)
+    // every spot the game picks is picked the moment the beam appears, not when she casts (Tommy, 2026-12-30): Auto Cast's, among the
+    // insects as they are by then, and the max level bonus' random insect. a spot the player picked stays theirs (Claude's reading)
+    private IEnumerator ChannelAndSpawn(Vector3 position, bool gameAims)
     {
         yield return WaitUnfrozen(channelDuration);
         yield return WaitUnfrozen(SunraySpawnExtraDelay);
 
+        // the spawn sound starts sunraySpawnLeadTime seconds before the beam is there, one for each. it is separate from (and not) the
+        // skill's own activation sound
+        SfxPlayer.Play(SFData?.sunraySpawnSound, position);
+        if (IsPath3Maxed && RandomInsectOutside(position) != null) SfxPlayer.Play(SFData?.sunraySpawnSound, position);
+        yield return WaitUnfrozen(SFData?.sunraySpawnLeadTime ?? 0.1f);
+
+        // with no insect left that she sees it comes down where it was meant to when she cast (Claude's pick)
+        if (gameAims && BestSpot(SunrayAimAhead, out Vector3 best, out _)) position = best;
+        SpawnSunray(position);
+
+        Insect other = IsPath3Maxed ? RandomInsectOutside(position) : null;
+        if (other != null) SpawnSunray(other.transform.position);
+    }
+
+    // a random insect not already in the area of a sunray there (its hitbox touching it, as Sunray hits), null for none
+    private Insect RandomInsectOutside(Vector3 position)
+    {
+        List<Insect> valid = new List<Insect>();
+        foreach (Insect insect in Insect.allInsects)
+        {
+            if (insect == null || !insect.IsAlive) continue;
+            if (Vector3.Distance(position, insect.transform.position) <= skillAoERadius + insect.BaseHitboxRadius) continue;
+            valid.Add(insect);
+        }
+        return valid.Count > 0 ? valid[Random.Range(0, valid.Count)] : null;
+    }
+
+    private void SpawnSunray(Vector3 position)
+    {
         // the beam starts 1 tile narrower than the damage area's base diameter (Tommy, 2026-11-26: a diameter
         // of 2 draws a 1 tile beam, 3 a 2 tile beam) and grows by its own Visual Width Per Level, the damage
         // area by Diameter Per Level. its prefab is 1 tile wide, so the scale is the width in tiles; the
@@ -560,34 +601,7 @@ public class Sunflower : Shooter
             + (SFData?.path3VisualWidthPerLevel ?? 0.1f) * effectivePath3Level;
         float visualScale = Mathf.Max(0.1f, beamWidth) / SunrayBaseBeamWidth;
 
-        StartCoroutine(SpawnSunray(position, visualScale));
-
-        if (IsPath3Maxed)
-        {
-            List<Insect> valid = new List<Insect>();
-            foreach (Insect insect in Insect.allInsects)
-            {
-                if (insect == null || !insect.IsAlive) continue;
-                // already in the first sunray's area (its hitbox touching it, as Sunray hits)
-                if (Vector3.Distance(position, insect.transform.position) <= skillAoERadius + insect.BaseHitboxRadius) continue;
-                valid.Add(insect);
-            }
-            if (valid.Count > 0)
-            {
-                Insect target = valid[Random.Range(0, valid.Count)];
-                StartCoroutine(SpawnSunray(target.transform.position, visualScale));
-            }
-        }
-    }
-
-    // plays the spawn sound sunraySpawnLeadTime seconds before the sunray itself is instantiated -
-    // this lead-in is separate from (and not) the skill's own activation sound
-    private IEnumerator SpawnSunray(Vector3 spawnPosition, float visualScale)
-    {
-        SfxPlayer.Play(SFData?.sunraySpawnSound, spawnPosition);
-        yield return WaitUnfrozen(SFData?.sunraySpawnLeadTime ?? 0.1f);
-
-        GameObject obj = Instantiate(sunrayPrefab, spawnPosition, Quaternion.identity);
+        GameObject obj = Instantiate(sunrayPrefab, position, Quaternion.identity);
         Sunray sunray = obj.GetComponent<Sunray>();
         if (sunray != null)
             sunray.Initialize(sunrayDamagePerSecond, skillAoERadius, skillDuration, this, visualScale,
