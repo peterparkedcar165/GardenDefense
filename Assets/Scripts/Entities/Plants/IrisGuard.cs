@@ -431,14 +431,16 @@ public partial class Iris
     private static readonly int IdleState = Animator.StringToHash("Idle");
     private static readonly int ForwardState = Animator.StringToHash("WalkForward");
     private static readonly int BackState = Animator.StringToHash("WalkBack");
+    private static readonly int GuardState = Animator.StringToHash("Guard");
     private int _shownState;
 
     // the way her shield faces she walks forward, the other way back (a proposal of the prompt). straight up or down it is the insect
-    // that says which
+    // that says which. standing, her eyes are closed while she guards and never close otherwise (Tommy, 2026-12-30: "guarding
+    // animation", "regular idle animation")
     private void Animate(bool walks)
     {
         if (bodyAnimator == null || bodyAnimator.runtimeAnimatorController == null) return;
-        int state = IdleState;
+        int state = _place == Place.Guarding && bodyAnimator.HasState(0, GuardState) ? GuardState : IdleState;
         if (walks)
         {
             float shield = MainRenderer != null && MainRenderer.flipX ? 1f : -1f;
@@ -447,8 +449,60 @@ public partial class Iris
             state = along >= 0f ? ForwardState : BackState;
         }
         if (state == _shownState) return;
+        // the two ways she stands are the same breath, so from one to the other only her eye changes (the prompt)
+        bool stood = _shownState == IdleState || _shownState == GuardState, stands = state == IdleState || state == GuardState;
+        float from = stood && stands ? Mathf.Repeat(bodyAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime, 1f) : 0f;
         _shownState = state;
-        bodyAnimator.Play(state, 0, 0f);
+        bodyAnimator.Play(state, 0, from);
+    }
+
+    // ---------- her shield when she is hit ----------
+    // how high her body is in each frame of the Guard clip: 0 the middle, 1 the top of her breath, 2 the bottom. as the sheets are drawn
+    private static readonly int[] Breath = { 0, 1, 1, 1, 1, 0, 2, 2, 2, 0, 0, 0, 0 };
+    // seconds into the shake, under 0 while there is none
+    private float _shieldShake = -1f;
+    // what the animator shows under it, and what was put over that
+    private Sprite _underShake, _shakeShown;
+
+    private bool StandsGuard => _place == Place.Guarding && _shownState == GuardState;
+
+    // while she guards, a hit knocks her shield against her and nothing else of her moves (Tommy, 2026-12-30: "can you make a shield
+    // shake animation for whenever she gets hit while protecting? like it just shakes horizontally, and the shield only"): her share of
+    // a hit on her plant and a hit on herself. the red tint stays. a tick of damage over time shakes her a little as it did, a hit
+    // during the shake doesn't start it over (the prompt's proposals), and walking she shakes as a whole, there is no sheet for that
+    // (Claude's pick)
+    protected override void ShakeFromHit(bool tick)
+    {
+        Sprite[] one = IrisStats?.shieldShakeRest;
+        if (tick || !StandsGuard || one == null || one.Length == 0) base.ShakeFromHit(tick);
+        else if (_shieldShake < 0f) _shieldShake = 0f;
+    }
+
+    // over the frame the animator put up, before the outlines and reflections copy it. the Guard clip goes on underneath and each frame
+    // is taken from the sheet of the height she is at, so her body goes on breathing. on HitShake's clock, which runs while paused
+    private void ShowShieldShake()
+    {
+        SpriteRenderer body = MainRenderer;
+        if (body == null || (_shieldShake < 0f && _shakeShown == null)) return;
+        if (_shakeShown == null || body.sprite != _shakeShown) _underShake = body.sprite;
+        int frame = Mathf.FloorToInt(_shieldShake / Mathf.Max(0.001f, IrisStats?.shieldShakeFrameTime ?? 0.02f));
+        Sprite[] sheet = _shieldShake >= 0f && StandsGuard ? ShakeSheet() : null;
+        if (sheet == null || frame >= sheet.Length)
+        {
+            if (_shakeShown != null && body.sprite == _shakeShown) body.sprite = _underShake;
+            _shieldShake = -1f;
+            _shakeShown = _underShake = null;
+            return;
+        }
+        body.sprite = _shakeShown = sheet[frame];
+        _shieldShake += Time.unscaledDeltaTime;
+    }
+
+    private Sprite[] ShakeSheet()
+    {
+        float through = Mathf.Repeat(bodyAnimator.GetCurrentAnimatorStateInfo(0).normalizedTime, 1f);
+        int height = Breath[Mathf.Min((int)(through * Breath.Length), Breath.Length - 1)];
+        return height == 1 ? IrisStats.shieldShakeUp : height == 2 ? IrisStats.shieldShakeDown : IrisStats.shieldShakeRest;
     }
 
     // ---------- resting ----------
@@ -512,6 +566,7 @@ public partial class Iris
 
     private void LateUpdate()
     {
+        ShowShieldShake();
         if (occupiedTile == null) return;
         // her range is measured from her own tile, so its circle stays there
         if (RangeCircle != null)

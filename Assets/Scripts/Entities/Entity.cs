@@ -1604,8 +1604,10 @@ public abstract class Entity : MonoBehaviour
         if (_flashRenderer == null || !EnsureHitFlashMaterial()) return;
         if (_flashCoroutine != null) StopCoroutine(_flashCoroutine);
         _flashCoroutine = StartCoroutine(HitFlash());
-        HitShake.Hit(this, tick);
+        ShakeFromHit(tick);
     }
+
+    protected virtual void ShakeFromHit(bool tick) => HitShake.Hit(this, tick);
 
     private IEnumerator HitFlash()
     {

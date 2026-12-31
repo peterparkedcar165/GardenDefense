@@ -19,6 +19,12 @@ public class IrisData : PlantData
     public float guardSlideSeconds = 0.2f;
     [Tooltip("how fast she walks round the plant to its other side, of her walking speed, e.g. 0.5 = half (Claude's number)")]
     public float guardRoundSpeed = 0.5f;
+    [Tooltip("her shield is knocked against her when a hit lands while she guards (Tommy, 2026-12-30), played once: one sheet for each height of her breath")]
+    public Sprite[] shieldShakeRest;
+    public Sprite[] shieldShakeUp;
+    public Sprite[] shieldShakeDown;
+    [Tooltip("seconds a frame of it")]
+    public float shieldShakeFrameTime = 0.02f;
     [Tooltip("tiles within which she turns to an insect that attacks nobody she guards")]
     public float guardWatchRange = 4f;
     [Tooltip("she changes sides once the enemy is more than this many degrees off, for guardTurnSeconds")]
