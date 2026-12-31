@@ -43,9 +43,11 @@ public partial class Iris
     public override Tile StandsOn => _place == Place.Home ? occupiedTile : _place == Place.Guarding ? _wardTile : _ground;
     protected override Tile ClickTile => _place == Place.Home ? occupiedTile : null;
 
-    // her range is where she can pick a plant, and she walks round what is in the way, so no part of it is out of sight (Claude's
-    // reading; a Melee plant's would be)
-    public override bool NeedsLineOfSight => false;
+    // her range is where she can pick a plant: ground of another height stops it, and everything past that shows red on her circle,
+    // obstacles don't, she walks round those (Tommy, 2026-12-31). measured from her own tile wherever she is
+    public override bool WalksItsRange => true;
+    protected override Vector2 SightMiddle => occupiedTile != null ? (Vector2)occupiedTile.transform.position : base.SightMiddle;
+    protected override bool SightFromHigh => occupiedTile != null ? occupiedTile.isHighground : base.SightFromHigh;
 
     // while she guards, insects go for the plant and not for her
     public override bool CanBeTargetedBy(Insect insect) => _place != Place.Guarding;
@@ -111,7 +113,8 @@ public partial class Iris
     public override string MovePrompt => "Pick a plant";
     public override string MoveHeld => _resting ? "Resting" : null;
 
-    // a plant inside her Attack Range, measured from her own tile wherever she is, on the same ground level, that she can walk to and
+    // a plant inside her Attack Range, measured from her own tile wherever she is, on the same ground level with no other height in
+    // between (nothing red on her circle), that she can walk to and
     // that nobody stands beside yet. her own tile calls her back. with the Transplant fertilizer a free tile too, which becomes hers
     public override bool CanMoveTo(Tile tile)
     {
@@ -133,7 +136,7 @@ public partial class Iris
         if (plant == null || plant == this || !plant.IsAlive || plant.SharesTile || plant is Iris || plant.occupiedTile == null) return false;
         if (plant.occupiedTile.sharer != null) return false;
         return Vector2.Distance(occupiedTile.transform.position, plant.occupiedTile.transform.position) <= attackRange + 0.001f
-            && LevelOf(plant.occupiedTile) == LevelOf(occupiedTile);
+            && LevelOf(plant.occupiedTile) == LevelOf(occupiedTile) && CanSee(plant.occupiedTile.transform.position);
     }
 
     public override void TriggerTransplant(Tile destination)

@@ -305,12 +305,12 @@ public class CursorIcon : MonoBehaviour
     {
         if (_previewShade == null) _previewShade = SightShade.On(rangePreviewCircle);
         if (!cachedPlant.NeedsLineOfSight) { _previewShade.Hide(); return; }
-        if (_previewFan == null || _previewRaysTile != tile || !_previewFan.Fits(tile.transform.position, tile.isHighground, range))
+        if (_previewFan == null || _previewRaysTile != tile || !_previewFan.Fits(tile.transform.position, tile.isHighground, range, cachedPlant.WalksItsRange))
         {
             // a circle as wide as the map takes a line every 4 pixels at its edge (a pixel and a half 10 units out), quick
             // enough to follow the cursor; the placed plant casts one every half pixel
             float raysPerPixel = range > Plant.WideRange ? 0.25f : 1f;
-            _previewFan = LineOfSight.Cast(tile.transform.position, tile.isHighground, range + 0.5f, _previewFan, raysPerPixel);
+            _previewFan = LineOfSight.Cast(tile.transform.position, tile.isHighground, range + 0.5f, _previewFan, raysPerPixel, cachedPlant.WalksItsRange);
             _previewRaysTile = tile;
             _previewRaysVersion++;
         }

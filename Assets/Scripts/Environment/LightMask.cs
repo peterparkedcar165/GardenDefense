@@ -28,6 +28,10 @@ public static class LightMask
 
     // the ground a line starts on (LevelOf): low ground, high ground, or a decoration tier on high ground
     public const int Low = 0, High = 1, UpperTier = 2;
+    // the same three for one that walks (WalkLevelOf): only ground of another height stops the line, by whole tiles and their drawn
+    // edges, and no obstacle does, as it walks round those (the Iris; Tommy, 2026-12-31: "she should be blocked by any height
+    // changing stuff", "she can still travel to a plant behind an obstacle")
+    private const int Walks = 3;
 
     private static bool _dirty = true;
     private static int _version;
@@ -47,6 +51,8 @@ public static class LightMask
     private static int[] _sealDist, _sealBack, _sealNear, _sealWide;
     // which cells hold a sight blocking obstacle (the grid's origin is on a cell corner, PixelsPerUnit pixels a cell)
     private static bool[] _obstacleCell;
+    // which cells are high ground, by their tiles
+    private static bool[] _highCell;
     private static int _cw, _ch;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -111,6 +117,14 @@ public static class LightMask
         _ch = (h + PixelsPerUnit - 1) / PixelsPerUnit;
         if (_obstacleCell == null || _obstacleCell.Length != _cw * _ch) _obstacleCell = new bool[_cw * _ch];
         else System.Array.Clear(_obstacleCell, 0, _obstacleCell.Length);
+        if (_highCell == null || _highCell.Length != _cw * _ch) _highCell = new bool[_cw * _ch];
+        else System.Array.Clear(_highCell, 0, _highCell.Length);
+        foreach (Tile t in Tile.allTiles.Values)
+        {
+            if (t == null || !t.isHighground) continue;
+            int cx = Mathf.FloorToInt(t.transform.position.x - _origin.x), cy = Mathf.FloorToInt(t.transform.position.y - _origin.y);
+            if (cx >= 0 && cy >= 0 && cx < _cw && cy < _ch) _highCell[cy * _cw + cx] = true;
+        }
 
         int next = 1;
         foreach (ObstacleZone zone in Object.FindObjectsByType<ObstacleZone>(FindObjectsInactive.Exclude))
@@ -324,6 +338,11 @@ public static class LightMask
         return Inside(x, y) && _upper[y * _w + x] ? UpperTier : High;
     }
 
+    // the ground one that walks starts on
+    public static int WalkLevelOf(Vector2 world, bool high) => LevelOf(world, high) + Walks;
+
+    private static bool HighCell(int x, int y) => _highCell[y / PixelsPerUnit * _cw + x / PixelsPerUnit];
+
     // the obstacle whose cell a look starts in (a lamp tile), which doesn't stop it
     public static int OwnCell(Vector2 world)
     {
@@ -345,6 +364,9 @@ public static class LightMask
         {
             case Low: return _raised[i] || (obstacle && !_highOf[id]);
             case High: return _upper[i] || (obstacle && _highOf[id]);
+            case Walks + Low: return _raised[i] || HighCell(x, y);
+            case Walks + High: return _upper[i] || !(_raised[i] || HighCell(x, y));
+            case Walks + UpperTier: return !_upper[i];
             default: return obstacle && _highOf[id];
         }
     }

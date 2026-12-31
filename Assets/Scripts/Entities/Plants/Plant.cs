@@ -2924,16 +2924,23 @@ public abstract class Plant : Entity, IAttackable
 
     private RayFan EnsureFan() => SightFanReaching(FanReach);
 
+    // a plant that walks in its range, the Iris: her lines pass over obstacles, which she walks round, and stop at ground of another
+    // height, which she can't get to (Tommy, 2026-12-31)
+    public virtual bool WalksItsRange => false;
+    // where its lines start, on what ground: where it stands, but for the Iris, whose range stays round her own tile
+    protected virtual Vector2 SightMiddle => transform.position;
+    protected virtual bool SightFromHigh => OnHighground;
+
     // its lines out to at least this far (another plant's range circle painted as seen from here, see SightFrom), in half
     // cell steps; never shorter than its own sight needs
     public RayFan SightFanReaching(float reach)
     {
-        Vector2 here = transform.position;
+        Vector2 here = SightMiddle;
         reach = Mathf.Max(FanReach, Mathf.Ceil(reach * 2f) * 0.5f);
-        bool high = OnHighground;
-        if (_fan != null && _fan.Fits(here, high, reach)) return _fan;
+        bool high = SightFromHigh;
+        if (_fan != null && _fan.Fits(here, high, reach, WalksItsRange)) return _fan;
         if (_fan != null) reach = Mathf.Max(reach, _fan.Reach);
-        _fan = LineOfSight.Cast(here, high, reach, _fan);
+        _fan = LineOfSight.Cast(here, high, reach, _fan, walks: WalksItsRange);
         _sightVersion++;
         return _fan;
     }
