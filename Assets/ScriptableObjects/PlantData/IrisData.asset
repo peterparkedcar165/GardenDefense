@@ -148,7 +148,6 @@ MonoBehaviour:
   baseAegisShield: 0.25
   path3AegisShieldPerLevel: 0.05
   path3SkillDurationPerLevel: 1
-  aegisRegeneration: 2
   aegisFireResistance: 0.35
   waterweightDuration: 8
   waterweightArmorShred: 20

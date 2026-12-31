@@ -36,7 +36,7 @@ public partial class Iris : Plant
     private float HomeRegenPercent => IrisStats?.homeRegenPercent ?? 0.04f;
     private float AwayRegenPercent => IrisStats?.baseRegenPercent ?? 0.01f;
     // doubled while her Tidal Aegis lasts (Tommy, 2026-12-31)
-    private float RegenPercentPerSecond => (IsHome ? HomeRegenPercent : AwayRegenPercent) * (HasEffect<TidalAegisEffect>() ? IrisStats?.aegisRegeneration ?? 2f : 1f);
+    private float RegenPercentPerSecond => (IsHome ? HomeRegenPercent : AwayRegenPercent) * (HasEffect<TidalAegisEffect>() ? AegisRegeneration : 1f);
     // of her Max Health: under the first she goes home, from the second on she has rested enough
     private float RestBelow => IrisStats?.restBelowHealth ?? 0.15f;
     private float RestUntil => IrisStats?.restUntilHealth ?? 0.5f;
@@ -47,6 +47,8 @@ public partial class Iris : Plant
 
     // read live every UpdateStats, like her other numbers that grow with a path
     public float PathMaxHealthBonus => (IrisStats?.path1MaxHealthPerLevel ?? 30f) * effectivePath1Level;
+    // times her own regeneration while it lasts ("doubled", Tommy, and so her text says)
+    private const float AegisRegeneration = 2f;
     // of her Max Health, the shield her skill gives each of them
     private float AegisShare => (IrisStats?.baseAegisShield ?? 0.25f) + (IrisStats?.path3AegisShieldPerLevel ?? 0.05f) * effectivePath3Level;
 
@@ -290,18 +292,17 @@ public partial class Iris : Plant
     }
 
     // what it does is Tommy's (2026-12-31), the wording Claude's
-    private string SkillText(string shield, string lasts) =>
-        $"The <color=#4FC3F7><b>{DisplayName}</b></color> grants herself and the plant she is <color=#4FC3F7><b>Protecting</b></color> a <color=grey><b>Shield</b></color> of <color=green><b>{shield}</b></color> for <color=green><b>{lasts}</b></color> seconds.\n\n" +
-        $"During this time, her self regeneration is {(Mathf.Approximately(IrisStats?.aegisRegeneration ?? 2f, 2f) ? "doubled" : $"multiplied by <color=green><b>{IrisStats.aegisRegeneration:0.##}</b></color>")}, and both gain <color=green><b>{(IrisStats?.aegisFireResistance ?? 0.35f) * 100f:F0}%</b></color> <color=orange><b>Fire Resistance</b></color>.";
-
-    public override string GetSkillDesription() => SkillText($"{maxHealth * AegisShare:F0}", $"{skillDuration:0.#}");
+    public override string GetSkillDesription() =>
+        $"The <color=#4FC3F7><b>{DisplayName}</b></color> grants herself and the plant she is <color=#4FC3F7><b>Protecting</b></color> a <color=grey><b>Shield</b></color> of <color=green><b>{maxHealth * AegisShare:F0}</b></color> for <color=green><b>{skillDuration:0.#}</b></color> seconds.\n\n" +
+        $"During this time, her self regeneration is doubled, and both gain <color=green><b>{(IrisStats?.aegisFireResistance ?? 0.35f) * 100f:F0}%</b></color> <color=orange><b>Fire Resistance</b></color>.";
 
     public override string GetPath3Description(bool details = false)
     {
         float shieldpl = (IrisStats?.path3AegisShieldPerLevel ?? 0.05f) * 100f;
         float secondspl = IrisStats?.path3SkillDurationPerLevel ?? 1f;
         string desc = details
-            ? SkillText($"[({(IrisStats?.baseAegisShield ?? 0.25f) * 100f:F0}%) + ({shieldpl:0.##}%/Lvl.)]</b></color> of her <color=red><b>Max Health", $"[({data.baseSkillDuration:0.#}) + ({secondspl:0.##}/Lvl.)]")
+            ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> grants herself and the plant she is <color=#4FC3F7><b>Protecting</b></color> a <color=grey><b>Shield</b></color> of <color=green><b>[({(IrisStats?.baseAegisShield ?? 0.25f) * 100f:F0}%) + ({shieldpl:0.##}%/Lvl.)]</b></color> of her <color=red><b>Max Health</b></color> for <color=green><b>[({data.baseSkillDuration:0.#}) + ({secondspl:0.##}/Lvl.)]</b></color> seconds.\n\n" +
+              $"During this time, her self regeneration is doubled, and both gain <color=green><b>{(IrisStats?.aegisFireResistance ?? 0.35f) * 100f:F0}%</b></color> <color=orange><b>Fire Resistance</b></color>."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase the <color=grey><b>Shield</b></color> by <color=green><b>{shieldpl:0.##}%</b></color> of her <color=red><b>Max Health</b></color> per level. [<color=green><b>+{shieldpl * effectivePath3Level:0.##}%</b></color>]\n\n" +
