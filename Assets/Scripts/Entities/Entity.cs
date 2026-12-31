@@ -654,6 +654,9 @@ public abstract class Entity : MonoBehaviour
     // and only the part of it the shields didn't use (the Snowdrop's Snow Mark on a shielded insect, Tommy, 2026-12-07).
     // its maker sets it just before the hit and puts it back to 1 after
     [System.NonSerialized] public float NextHitShieldMultiplier = 1f;
+    // the next hit on this one is worked out already, as the Iris's share of a hit on her plant: it keeps its type, element and tags for
+    // whatever looks at them, but can't miss or crit, and no armor, resistance or bonus changes it a second time
+    [System.NonSerialized] protected bool NextHitWorkedOut;
 
     // striker: the insect whose own attack this is, when source only has the credit for it: one under the Poison Shroom's Mind
     // Control (Tommy, 2026-12-27: "should be considered the insect's attack, but not the plant. but skill damage and minion
@@ -668,6 +671,8 @@ public abstract class Entity : MonoBehaviour
         // taken now, so a hit made inside this one (Brittle's bonus hit) doesn't get it too
         float shieldHitMultiplier = NextHitShieldMultiplier;
         NextHitShieldMultiplier = 1f;
+        bool workedOut = NextHitWorkedOut;
+        NextHitWorkedOut = false;
 
         if (this is Insect burrowedCheck && burrowedCheck.isBurrowed
             && !System.Array.Exists(damageTag, t => t == DamageTag.CanHitBurrowed)
@@ -687,13 +692,13 @@ public abstract class Entity : MonoBehaviour
         if (this is Insect && hitter is Plant dormantPlant && dormantPlant.cannotTargetInsects)
             return false;
 
-        if (HasHalvingTaunt(hitter) && System.Array.Exists(damageTag, t => t == DamageTag.Attack))
+        if (!workedOut && HasHalvingTaunt(hitter) && System.Array.Exists(damageTag, t => t == DamageTag.Attack))
             damageDealt *= 0.5f;
 
         // melee attacks roll their miss check upstream in ReceiveAttack (so the counter
         // can be gated on the same result); here we only handle non-melee attacks
         // a damage over time tick that counts as an attack never misses
-        if (System.Array.Exists(damageTag, t => t == DamageTag.Attack)
+        if (!workedOut && System.Array.Exists(damageTag, t => t == DamageTag.Attack)
             && !System.Array.Exists(damageTag, t => t == DamageTag.Melee)
             && !System.Array.Exists(damageTag, t => t == DamageTag.DoT))
         {
@@ -954,6 +959,12 @@ public abstract class Entity : MonoBehaviour
             onHitMult = 1;
         }
 
+        if (workedOut)
+        {
+            modifiedDamage = damageDealt;
+            elementalMultiplier = dotMultiplier = passiveDamageMult = skillDamageMult = minionDamageMult = coordinatedDamageMult = counterDamageMult = onHitMult = 1f;
+        }
+
         finalDamage = modifiedDamage * elementalMultiplier * dotMultiplier * passiveDamageMult * skillDamageMult * minionDamageMult * coordinatedDamageMult * counterDamageMult * onHitMult
             * Mathf.Max(0f, 1f + damageTakenBonus);
 
@@ -969,7 +980,7 @@ public abstract class Entity : MonoBehaviour
         // forceCrit lets a caller pre-roll one shared crit check and guarantee the outcome here
         // instead of letting each Damage call roll its own (e.g. Carrot's eruption: one roll,
         // applied identically to every insect it hits)
-        if (canCrit || forceCrit || System.Array.Exists(damageTag, t => t == DamageTag.SpecialCanCrit))
+        if (!workedOut && (canCrit || forceCrit || System.Array.Exists(damageTag, t => t == DamageTag.SpecialCanCrit)))
         {
             // DoT hits get criticalDotChance stacked on top (Critical Rot). criticalReactionChance
             // has no reader yet - ordinary attacks pass canCrit=true too, so it can't just piggyback
@@ -999,7 +1010,7 @@ public abstract class Entity : MonoBehaviour
         {
             float hers = Mathf.Round(finalDamage * guardian.GuardShare);
             finalDamage -= hers;
-            guardian.TakeShare(hers, source);
+            guardian.TakeShare(hers, damageType, elementalType, source, damageTag);
         }
 
         // the saguaro's passive (Tommy, 2026-12-03): an insect's physical damage on a plant next to him, after this

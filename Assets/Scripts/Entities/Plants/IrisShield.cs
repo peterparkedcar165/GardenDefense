@@ -6,7 +6,6 @@ using UnityEngine;
 // attack". direct is every hit an insect makes but its damage over time (a proposal of the prompt). the numbers are in IrisData
 public partial class Iris
 {
-    private static readonly DamageTag[] ShareTags = { DamageTag.Redirected };
     // Attack and Counter (Tommy, 2026-12-31: "it should also be tagged attack and counter damage"), and Melee as she is a melee plant
     // (Tommy, same day), so it never misses, sets off on hit effects and drinks with lifesteal like the other melee plants' attacks. not
     // passive damage any more, as it is in her Attack path now (Claude's reading)
@@ -83,14 +82,21 @@ public partial class Iris
         finally { _sharingHeal = false; }
     }
 
-    // her part of a hit, already cut by the plant's armor, as true damage (Tommy, 2026-12-30), so her own armor does nothing to it. no
-    // element, as the Saguaro's: the insect's was counted with the plant's part. it was rolled with that too, crit and all, so it isn't
-    // again, and nobody takes it for her. each time brings her next Sun nearer and is heard
-    public void TakeShare(float amount, Entity source)
+    // her part of a hit, already cut by the plant's armor, so her own does nothing to it, as with true damage (Tommy, 2026-12-30). it was
+    // rolled with the plant's part too, crit and all, so it isn't again, and nobody takes it for her. it has the type and tags of the
+    // hit on the plant (Tommy, 2026-12-31: "all damages types and tags dealt to the protected plant should also be dealt to the iris when
+    // its redirected"), so a Calendula's wisps on her answer a magic one; its element too, and that her armor still doesn't cut it, are
+    // Claude's readings. each time brings her next Sun nearer and is heard
+    public void TakeShare(float amount, DamageType type, ElementalType element, Entity source, DamageTag[] tags)
     {
         CutSunCooldown();
         PlayBlock();
-        Damage(amount, DamageType.True, ElementalType.Neutral, source, false, ShareTags);
+        int count = tags?.Length ?? 0;
+        DamageTag[] hers = new DamageTag[count + 1];
+        if (count > 0) System.Array.Copy(tags, hers, count);
+        hers[count] = DamageTag.Redirected;
+        NextHitWorkedOut = true;
+        Damage(amount, type, element, source, false, hers);
     }
 
     // Tommy's block sound (2026-12-30: "new sound for iris when she blocks"), each time she takes damage off another plant. at most once
