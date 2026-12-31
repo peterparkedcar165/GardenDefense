@@ -107,7 +107,7 @@ MonoBehaviour:
     clips: []
   skillSound:
     clips: []
-  baseMovementSpeed: 1.5
+  baseMovementSpeed: 3
   homeRegenPercent: 0.04
   baseRegenPercent: 0.01
   moveCooldown: 15
@@ -142,6 +142,7 @@ MonoBehaviour:
   guardWatchRange: 4
   guardTurnDegrees: 45
   guardTurnSeconds: 0.5
+  guardAttackerDegrees: 30
   hitBackPerArmor: 0.01
   path1ArmorPerLevel: 8
   path1MaxHealthPerLevel: 30
@@ -154,6 +155,8 @@ MonoBehaviour:
   waterweightFallDamageResistanceShred: 0.15
   baseGuardShare: 0.5
   path2GuardSharePerLevel: 0.05
+  baseArmorGiven: 0.5
+  path2ArmorGivenPerLevel: 0.1
   blockSound:
     clips:
     - clip: {fileID: 8300000, guid: 5b7e0c4a93d84f16a2c9d17f6e30b8c5, type: 3}

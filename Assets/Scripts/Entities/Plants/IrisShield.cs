@@ -17,6 +17,26 @@ public partial class Iris
     // 2026-12-31: "every armor point is one % for the retaliation")
     public float HitBackShare => Mathf.Max(0f, armor) * (IrisStats?.hitBackPerArmor ?? 0.01f);
 
+    // of her own Armor, what the plant she protects gets on top of its own (Tommy, 2026-12-31: "when protecting a plant, 50% of the
+    // iris' armor is given to it", "+10% armor given per level"). she keeps hers (Claude's reading), whatever it is at the moment
+    public float ArmorGiven => (IrisStats?.baseArmorGiven ?? 0.5f) + (IrisStats?.path2ArmorGivenPerLevel ?? 0.1f) * effectivePath2Level;
+
+    // who has some of it now, and how much
+    private Plant _armored;
+    private int _armorGiven;
+
+    // hers changes with her level, her mulches and what is on her, so it is looked at every frame, and taken back as she leaves
+    private void GiveArmor()
+    {
+        Plant to = Ward;
+        int gives = to != null && IsAlive ? Mathf.RoundToInt(Mathf.Max(0f, armor) * ArmorGiven) : 0;
+        if (to == _armored && gives == _armorGiven) return;
+        if (_armored != null) _armored.armorAdder -= _armorGiven;
+        _armored = to;
+        _armorGiven = gives;
+        if (to != null) to.armorAdder += gives;
+    }
+
     // until her shield can be heard again
     private float _blockSoundAt;
 
@@ -95,6 +115,7 @@ public partial class Iris
     public void HitBack(Entity source, float power)
     {
         if (_hittingBack || !IsAlive || power <= 0f || source is not Insect attacker || attacker == null || !attacker.IsAlive) return;
+        RememberHit(attacker);
         _hittingBack = true;
         try { attacker.Damage(power * HitBackShare, damageType, elementalType, this, false, HitBackTags); }
         finally { _hittingBack = false; }

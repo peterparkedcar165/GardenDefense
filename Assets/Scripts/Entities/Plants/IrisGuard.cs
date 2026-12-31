@@ -97,6 +97,7 @@ public partial class Iris
         if (_ward != null) _ward.PushAside(Vector2.zero, SlideSeconds);
         _ward = null;
         _wardTile = null;
+        GiveArmor();
     }
 
     // ---------- Move ----------
@@ -348,10 +349,12 @@ public partial class Iris
             if (to.sqrMagnitude > 0.01f)
             {
                 float there = Mathf.Atan2(to.y, to.x) * Mathf.Rad2Deg;
-                if (Mathf.Abs(Mathf.DeltaAngle(_side, there)) <= (IrisStats?.guardTurnDegrees ?? 45f)) _turnedFor = 0f;
+                float off = _enemyAttacks ? IrisStats?.guardAttackerDegrees ?? 30f : IrisStats?.guardTurnDegrees ?? 45f;
+                if (Mathf.Abs(Mathf.DeltaAngle(_side, there)) <= off) _turnedFor = 0f;
                 else _turnedFor += dt;
-                // at once as she gets there, later only when the enemy has really gone round (a proposal of the prompt)
-                if (_arrived || _turnedFor >= (IrisStats?.guardTurnSeconds ?? 0.5f))
+                // at once as she gets there and for one that attacks the plant (Tommy, 2026-12-31: "she also should be repositioning
+                // for insects that attack the plant"), else only when the enemy has really gone round (a proposal of the prompt)
+                if (_arrived || _turnedFor > (_enemyAttacks ? 0f : IrisStats?.guardTurnSeconds ?? 0.5f))
                 {
                     _side = there;
                     _turnedFor = 0f;
@@ -388,8 +391,17 @@ public partial class Iris
     // an insect nearly right above or below her doesn't turn her
     private const float TurnBeyond = 0.15f;
     private Insect _enemy;
-    // that one goes for her or for the plant she is beside, it isn't just near
+    // that one attacks her or the plant she is beside, it isn't just near
+    private bool _enemyAttacks;
+    // some insect is after her or that plant right now
     private bool _aggroed;
+    // when an insect last hit either of them. a mildly aggressive one forgets the plant with its bite, until it may bite again, and a
+    // ranged one between its shots, so she turned to whoever was nearest the moment she was needed. it counts as attacking all that time
+    private readonly Dictionary<Insect, float> _hitUs = new Dictionary<Insect, float>();
+    private float _lastHitOnUs = float.NegativeInfinity;
+    private const float AttackerFor = Insect.PlantBiteCooldown;
+    // tiles another attacker has to be nearer than the one she stands against, so she doesn't go to and fro between two (Claude's number)
+    private const float NearerBy = 0.5f;
     private float _nextLook;
     private Vector2 _heading;
 
@@ -400,20 +412,33 @@ public partial class Iris
         if (_nextLook > 0f && _enemy != null && _enemy.IsAlive) return;
         if (_nextLook > 0f && _enemy == null) return;
         _nextLook = LookEvery;
+        if (_hitUs.Count > 0 && Time.time - _lastHitOnUs > AttackerFor) _hitUs.Clear();
         Vector2 from = Ward != null ? _wardTile.transform.position : transform.position;
         float near = IrisStats?.guardWatchRange ?? 4f;
         Plant prey = Ward != null ? _ward : this;
         Insect attacker = null, any = null;
         float attackerFar = float.MaxValue, anyFar = near;
+        _aggroed = false;
         foreach (Insect insect in Insect.allInsects)
         {
             if (insect == null || !insect.IsAlive || insect.isBurrowed) continue;
             float far = Vector2.Distance(from, insect.GetAimPoint());
             if (far <= anyFar) { any = insect; anyFar = far; }
-            if (far < attackerFar && Attacks(insect, prey)) { attacker = insect; attackerFar = far; }
+            bool after = Attacks(insect, prey);
+            _aggroed |= after;
+            if (!after && !(_hitUs.TryGetValue(insect, out float at) && Time.time - at <= AttackerFor)) continue;
+            if (insect == _enemy) far -= NearerBy;
+            if (far < attackerFar) { attacker = insect; attackerFar = far; }
         }
         _enemy = attacker != null ? attacker : any;
-        _aggroed = attacker != null;
+        _enemyAttacks = attacker != null;
+    }
+
+    private void RememberHit(Insect insect)
+    {
+        _hitUs[insect] = _lastHitOnUs = Time.time;
+        // seen at the next frame, not at the next look
+        _nextLook = 0f;
     }
 
     private static bool Attacks(Insect insect, Plant plant) =>
@@ -555,6 +580,7 @@ public partial class Iris
             SetOut();
         }
         LookAfterHerself();
+        GiveArmor();
         float dt = Time.deltaTime;
         bool walks = false;
         // held where she is by a stun or the ice

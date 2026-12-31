@@ -3,8 +3,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "IrisData", menuName = "Scriptable Objects/PlantData/Iris")]
 public class IrisData : PlantData
 {
-    [Tooltip("tiles she walks a second (a proposal of GD - Iris Paladin Prompt)")]
-    public float baseMovementSpeed = 1.5f;
+    [Tooltip("tiles she walks a second: 3 since 2026-12-31 (Tommy: \"increase her walking movement speed to twice\"), 1.5 before")]
+    public float baseMovementSpeed = 3f;
     [Tooltip("of her Max Health she regenerates a second while she is on her own tile (Tommy, 2026-12-31), e.g. 0.04 = 4%")]
     public float homeRegenPercent = 0.04f;
     [Tooltip("the same anywhere else")]
@@ -29,9 +29,11 @@ public class IrisData : PlantData
     public float shieldShakeFrameTime = 0.02f;
     [Tooltip("tiles within which she turns to an insect that attacks neither her nor the plant she guards")]
     public float guardWatchRange = 4f;
-    [Tooltip("she changes sides once the enemy is more than this many degrees off, for guardTurnSeconds")]
+    [Tooltip("she changes sides once an insect that only passes is more than this many degrees off, for guardTurnSeconds")]
     public float guardTurnDegrees = 45f;
     public float guardTurnSeconds = 0.5f;
+    [Tooltip("and for one that attacks the plant once it is this many degrees off, at once (Tommy, 2026-12-31, that she does; the number is Claude's)")]
+    public float guardAttackerDegrees = 30f;
 
     [Header("Her own tile (Tommy, 2026-12-31)")]
     [Tooltip("her emblem, flat on the tile she is planted on, under her while she is there and on its own while she is away")]
@@ -59,6 +61,9 @@ public class IrisData : PlantData
     [Tooltip("of each direct hit on the plant, after its armor, what she takes of it as true damage, e.g. 0.5 = 50%")]
     [Range(0f, 1f)] public float baseGuardShare = 0.5f;
     public float path2GuardSharePerLevel = 0.05f;
+    [Tooltip("of her own Armor, what the plant gets on top of its own while she protects it, e.g. 0.5 = 50% (Tommy, 2026-12-31)")]
+    public float baseArmorGiven = 0.5f;
+    public float path2ArmorGivenPerLevel = 0.1f;
     [Tooltip("each time she takes damage off another plant (Tommy, 2026-12-30)")]
     public SoundEffect blockSound;
     [Tooltip("at most once every this many seconds")]
