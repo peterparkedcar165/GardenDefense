@@ -129,7 +129,7 @@ public partial class Iris
         if (tile == occupiedTile) return _wardTile != null;
         if (CanGuard(Plant.GetPlantOnTile(tile)))
         {
-            GroundWalk.Flood(Tile.At(transform.position) ?? occupiedTile, occupiedTile);
+            GroundWalk.Flood(Underfoot);
             return GroundWalk.Reached(tile);
         }
         return TransplantFertilizerEffect.IsActive && Time.time >= _replantAt && HasRoomOn(tile);
@@ -181,54 +181,59 @@ public partial class Iris
     }
 
     // ---------- the way ----------
-    // tile by tile, straight or slanting, over ground of her own level: around obstacles, water and fires, and past pots and other
-    // plants (GroundWalk)
-    private readonly List<Tile> _route = new List<Tile>();
+    // the places she walks to one after the other, straight from each to the next (WalkRoute)
+    private readonly List<Vector2> _route = new List<Vector2>();
     private int _step;
-    // where she was when she set out
+    // where she was when she set out, on which tile, and how long the way was then
     private Vector2 _setOutFrom;
+    private Tile _setOutOn;
+    private float _wayLength, _nextWayLook;
 
     private Tile Goal => _wardTile != null ? _wardTile : occupiedTile;
 
-    private bool FindWay()
+    // the tile she stands on. on her way her feet say it, her middle can already be over the next one
+    private Tile Underfoot => _place == Place.Walking ? GroundUnder(transform.position) : StandsOn != null ? StandsOn : occupiedTile;
+
+    private Tile GroundUnder(Vector2 at)
     {
-        Tile start = Tile.At(transform.position) ?? Goal;
-        Tile goal = Goal;
-        GroundWalk.Flood(start, occupiedTile);
-        if (!GroundWalk.Reached(goal)) return false;
-        _route.Clear();
-        for (Tile at = goal; at != start && at != null; at = GroundWalk.Before(at)) _route.Add(at);
-        _route.Reverse();
-        if (_route.Count == 0) _route.Add(goal);
-        // from beside a plant she goes round that first
-        else if (Passes(start)) _route.Insert(0, start);
-        _setOutFrom = transform.position;
-        _step = 0;
-        return true;
+        Tile under = Tile.At(at + Vector2.down * WalkRoute.FeetDown);
+        if (under != null && !GroundWalk.Closed(under, GroundWalk.LevelOf(occupiedTile))) return under;
+        Tile over = Tile.At(at);
+        return over != null ? over : occupiedTile;
     }
 
     // to the plant, or home. a plant she can no longer reach she gives up. home she always gets: with no way left she goes straight
     // (Claude's pick)
     private void SetOut()
     {
-        if (_wardTile != null && !FindWay()) LetGo();
-        if (_wardTile == null && !FindWay())
-        {
-            _route.Clear();
-            _route.Add(occupiedTile);
-            _step = 0;
-        }
-        _ground = Tile.At(transform.position);
+        Tile ground = Underfoot;
+        Vector2 from = transform.position;
+        if (_wardTile != null && !WalkRoute.Find(from, ground, _wardTile, StandOut, occupiedTile, _route)) LetGo();
+        if (_wardTile == null && !WalkRoute.Find(from, ground, occupiedTile, 0f, occupiedTile, _route)) _route.Add(occupiedTile.transform.position);
+        _step = 0;
+        _setOutFrom = from;
+        _setOutOn = ground;
+        _wayLength = WalkRoute.Length(from, _route, ground, Goal, occupiedTile);
+        _nextWayLook = Time.time + WayLook;
+        _ground = ground;
         SetPlace(Place.Walking);
     }
 
+    // how often she looks whether something was put in her way or taken out of it, in seconds
+    private const float WayLook = 0.25f;
+
     private void Walk(float dt)
     {
+        if (Time.time >= _nextWayLook)
+        {
+            _nextWayLook = Time.time + WayLook;
+            if (Mathf.Abs(WalkRoute.Length(_setOutFrom, _route, _setOutOn, Goal, occupiedTile) - _wayLength) > 0.01f) SetOut();
+        }
         Vector2 at = transform.position;
         float left = MovementSpeed * dt;
         while (left > 0f && _step < _route.Count)
         {
-            Vector2 to = PointOn(_step);
+            Vector2 to = _route[_step];
             float far = Vector2.Distance(at, to);
             if (far > 0.0001f) _heading = (to - at) / far;
             if (far > left) { at += _heading * left; break; }
@@ -240,57 +245,11 @@ public partial class Iris
         if (_step >= _route.Count) Arrive();
     }
 
-    // the middle of each tile, beside what stands on it, and on the plant's tile her place on the side she comes from
-    private Vector2 PointOn(int step)
-    {
-        Vector2 middle = _route[step].transform.position;
-        if (step < _route.Count - 1) return Passes(_route[step]) ? middle + PastSide(step) : middle;
-        if (_wardTile == null) return middle;
-        Vector2 before = step > 0 ? PointOn(step - 1) : (Vector2)transform.position;
-        Vector2 side = before - middle;
-        // already on it, as when she is sent out from beside it
-        return side.sqrMagnitude < 0.0001f ? middle : middle + side.normalized * StandOut;
-    }
-
-    // something stands on the tile that isn't hers
-    private bool Passes(Tile tile) => tile != occupiedTile && GroundWalk.Taken(tile);
-
-    // how far from the middle of the tile she passes what stands on it, in tiles
-    private const float PassBy = 0.35f;
-
-    // on which side she passes what stands on a tile of her route: the one with the shortest way from where she comes from to the next
-    // tile that keeps clear of it, where she has footing. of two alike the upper one, behind it (Claude's pick)
-    private Vector2 PastSide(int step)
-    {
-        Tile tile = _route[step];
-        Vector2 middle = tile.transform.position;
-        Vector2 from = (step > 0 ? PointOn(step - 1) : _setOutFrom) - middle, to = (Vector2)_route[step + 1].transform.position - middle;
-        Vector2 best = Vector2.up * PassBy;
-        float least = float.MaxValue;
-        for (float a = 0f; a < 360f; a += 15f)
-        {
-            Vector2 at = Toward(a) * PassBy;
-            if (!HasFooting(tile, at)) continue;
-            float near = Mathf.Min(FromMiddle(from, at), FromMiddle(at, to));
-            float cost = Vector2.Distance(from, at) + Vector2.Distance(at, to) + 3f * Mathf.Max(0f, PassBy - near) - 0.1f * at.y;
-            if (cost < least) { best = at; least = cost; }
-        }
-        return best;
-    }
-
-    // how near a straight walk from one place to another comes to the middle they are counted from
-    private static float FromMiddle(Vector2 a, Vector2 b)
-    {
-        Vector2 way = b - a;
-        float along = way.sqrMagnitude > 0.0001f ? Mathf.Clamp01(-Vector2.Dot(a, way) / way.sqrMagnitude) : 0f;
-        return (a + way * along).magnitude;
-    }
-
     private void PutAt(Vector2 at)
     {
         transform.position = new Vector3(at.x, at.y, transform.position.z);
         if (_place != Place.Walking) return;
-        Tile under = Tile.At(at);
+        Tile under = GroundUnder(at);
         if (under == _ground) return;
         _ground = under;
         SortUnderTrees();
@@ -329,22 +288,19 @@ public partial class Iris
     // this near to her place, in tiles, she is there
     private const float NearlyThere = 0.02f;
 
-    // her feet under her middle, and how far they reach to each side, in tiles, as her sheets are drawn
-    private const float FeetDown = 0.4f, FeetAside = 0.35f;
+    private const float FeetDown = WalkRoute.FeetDown, FeetAside = WalkRoute.FeetAside;
 
-    // whether she would stand on firm ground that far from the middle of a plant's tile: on that tile or on ground she can walk on, not
+    // whether she would stand on firm ground that far from the middle of the plant's tile: on that tile or on ground she can walk on, not
     // on an obstacle, in water or over a cliff's edge (Tommy, 2026-12-31: "make sure that she doesn't walk around and step on obstacles
     // or fall off cliffs")
-    private bool HasFooting(Vector2 off) => HasFooting(_wardTile, off);
-
-    private static bool HasFooting(Tile tile, Vector2 off)
+    private bool HasFooting(Vector2 off)
     {
-        Vector2 feet = (Vector2)tile.transform.position + off + Vector2.down * FeetDown;
-        int level = GroundWalk.LevelOf(tile);
+        Vector2 feet = (Vector2)_wardTile.transform.position + off + Vector2.down * FeetDown;
+        int level = GroundWalk.LevelOf(_wardTile);
         for (int side = -1; side <= 1; side++)
         {
             Tile under = Tile.At(feet + Vector2.right * (side * FeetAside));
-            if (under != tile && GroundWalk.Closed(under, level)) return false;
+            if (under != _wardTile && GroundWalk.Closed(under, level)) return false;
         }
         return true;
     }
@@ -836,7 +792,7 @@ public partial class Iris
         foreach (Plant plant in _open)
             if (plant != null) plant.ClearHighlight();
         _open.Clear();
-        GroundWalk.Flood(Tile.At(transform.position) ?? occupiedTile, occupiedTile);
+        GroundWalk.Flood(Underfoot);
         foreach (Plant plant in allPlants)
         {
             if (plant == null || plant == this || !plant.IsAlive || plant.occupiedTile == null) continue;
