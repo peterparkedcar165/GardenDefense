@@ -1657,7 +1657,7 @@
      "kind": "plants",
      "id": "Rhodiola",
      "name": "Rhodiola Rosea",
-     "detail": "<b>Verdant Empowerment</b> (skill tree): the plant her <b>Resurrection</b> brings back, <color=#00FF00><b>+15%</b></color> <color=#00FF00><b><link=\"kw:Total Attack Damage\">Total Attack Damage</link></b></color> and <color=#00FF00><b>+15%</b></color> <color=#00FF00><b>Total <link=\"kw:Attack Speed\">Attack Speed</link></b></color> for <color=#00FF00><b>8s</b></color>"
+     "detail": "<b>Verdant Empowerment</b> (Plant Growth): the plant her <b>Resurrection</b> brings back, <color=#00FF00><b>+15%</b></color> <color=#00FF00><b><link=\"kw:Total Attack Damage\">Total Attack Damage</link></b></color> and <color=#00FF00><b>+15%</b></color> <color=#00FF00><b>Total <link=\"kw:Attack Speed\">Attack Speed</link></b></color> for <color=#00FF00><b>8s</b></color>"
     }
    ],
    "more": 0
@@ -1677,7 +1677,7 @@
      "kind": "plants",
      "id": "Calendula",
      "name": "Calendula",
-     "detail": "her skill, on the plant her golden wisp guards, for <color=#00FF00><b>15s</b></color>: <color=#00FF00><b>+10%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>, <color=#FF69B4><b>+12 <link=\"kw:Magic Armor\">Magic Armor</link></b></color>, her light, and its single target attacks add a <color=#6495ED><b><link=\"kw:Coordinated\">Coordinated</link></b></color> <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> hit of <color=#00FF00><b>15%</b></color> of her <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> <color=#FF80C0><b><link=\"kw:On-Hit\">On-Hit</link></b></color>; an insect that hits it with <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage takes a <color=#00FF00><b>36</b></color> <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> bolt from the wisp. Each Floral Glow level: <color=#00FF00><b>+2s</b></color>, <color=#00FF00><b>+3%</b></color> of her <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color>, <color=#00FF00><b>+5%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>; at max level a second wisp doubles the <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> and the bolts. <b>Igniting Glow</b> (skill tree): the hit applies a <color=#FF8000><b><link=\"kw:Fire Primer\">Fire Primer</link></b></color>"
+     "detail": "her skill, on the plant her golden wisp guards, for <color=#00FF00><b>15s</b></color>: <color=#00FF00><b>+10%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>, <color=#FF69B4><b>+12 <link=\"kw:Magic Armor\">Magic Armor</link></b></color>, her light, and its single target attacks add a <color=#6495ED><b><link=\"kw:Coordinated\">Coordinated</link></b></color> <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> hit of <color=#00FF00><b>15%</b></color> of her <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color> <color=#FF80C0><b><link=\"kw:On-Hit\">On-Hit</link></b></color>; an insect that hits it with <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage takes a <color=#00FF00><b>36</b></color> <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> bolt from the wisp. Each Floral Glow level: <color=#00FF00><b>+2s</b></color>, <color=#00FF00><b>+3%</b></color> of her <color=#00FF00><b><link=\"kw:Attack Damage\">Attack Damage</link></b></color>, <color=#00FF00><b>+5%</b></color> <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color>; at max level a second wisp doubles the <color=#FF69B4><b><link=\"kw:Magic Armor\">Magic Armor</link></b></color> and the bolts. <b>Igniting Glow</b> (Plant Growth): the hit applies a <color=#FF8000><b><link=\"kw:Fire Primer\">Fire Primer</link></b></color>"
     }
    ],
    "more": 0
@@ -1698,7 +1698,7 @@
      "kind": "plants",
      "id": "Iris",
      "name": "Iris",
-     "detail": "<b>Bogged Barrier</b> (skill tree): her regeneration's overheal fills it, up to <color=#00FF00><b>10%</b></color> of her <color=#FF0000><b><link=\"kw:Max Health\">Max Health</link></b></color> (<color=#00FF00><b>26</b></color>); <color=#00FF00><b>+35%</b></color> <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and <color=#00FF00><b>+35%</b></color> <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color>; it lasts <color=#00FF00><b>1.5s</b></color> after each top up"
+     "detail": "<b>Bogged Barrier</b> (Plant Growth): her regeneration's overheal fills it, up to <color=#00FF00><b>10%</b></color> of her <color=#FF0000><b><link=\"kw:Max Health\">Max Health</link></b></color> (<color=#00FF00><b>26</b></color>); <color=#00FF00><b>+35%</b></color> <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and <color=#00FF00><b>+35%</b></color> <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color>; it lasts <color=#00FF00><b>1.5s</b></color> after each top up"
     }
    ],
    "more": 0
@@ -2046,7 +2046,7 @@
      "kind": "plants",
      "id": "Gloriosa",
      "name": "Gloriosa",
-     "detail": "its skill's Cinderwisps, on the plant they latch onto: <color=#00FF00><b>5</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> every <color=#00FF00><b>0.25s</b></color> and <color=#00FF00><b>+4%</b></color> <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color>, lingering <color=#00FF00><b>5s</b></color> after the wisp leaves; each skill level <color=#00FF00><b>+2</b></color> heal, <color=#00FF00><b>+1%</b></color> and <color=#00FF00><b>+1s</b></color>"
+     "detail": "its skill's Cinderwisps, on the plant they latch onto: <color=#00FF00><b>5</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color> every <color=#00FF00><b>0.25s</b></color> and <color=#00FF00><b>+4%</b></color> <color=#FF8000><b><link=\"kw:Fire Damage\">Fire Damage</link></b></color>, lingering <color=#00FF00><b>5s</b></color> after the wisp leaves; each Skill level <color=#00FF00><b>+2</b></color> heal, <color=#00FF00><b>+1%</b></color> and <color=#00FF00><b>+1s</b></color>"
     }
    ],
    "more": 0
@@ -2088,7 +2088,7 @@
      "kind": "plants",
      "id": "Hellebore",
      "name": "Hellebore",
-     "detail": "her skill, on a plant she picks anywhere: a <color=#00FF00><b>40</b></color> <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> for <color=#00FF00><b>12s</b></color>, attackers take <color=#00FF00><b>16</b></color> damage per hit; each skill level <color=#00FF00><b>+20</b></color> shield, <color=#00FF00><b>+4s</b></color> and <color=#00FF00><b>+8</b></color> damage; at max level the shield regrows <color=#00FF00><b>6%</b></color> per second, and she gives it on her own to a plant under <color=#00FF00><b>25%</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>"
+     "detail": "her skill, on a plant she picks anywhere: a <color=#00FF00><b>40</b></color> <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> for <color=#00FF00><b>12s</b></color>, attackers take <color=#00FF00><b>16</b></color> damage per hit; each Skill level <color=#00FF00><b>+20</b></color> shield, <color=#00FF00><b>+4s</b></color> and <color=#00FF00><b>+8</b></color> damage; at max level the shield regrows <color=#00FF00><b>6%</b></color> per second, and she gives it on her own to a plant under <color=#00FF00><b>25%</b></color> <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>"
     }
    ],
    "more": 0
@@ -2108,7 +2108,7 @@
      "kind": "plants",
      "id": "Kelp",
      "name": "Kelp",
-     "detail": "her skill's bubble, on every plant it passes, herself included: <color=#00FF00><b>20</b></color> <b>Air</b> (of <color=#00FF00><b>100</b></color>) at once, then <color=#00FF00><b>2</b></color> per second, for <color=#00FF00><b>12s</b></color>; each skill level <color=#00FF00><b>+4</b></color>, <color=#00FF00><b>+0.5</b></color> and <color=#00FF00><b>+2s</b></color>; at max level also <color=#00FF00><b>+100%</b></color> <b>Sun Yield</b>"
+     "detail": "her skill's bubble, on every plant it passes, herself included: <color=#00FF00><b>20</b></color> <b>Air</b> (of <color=#00FF00><b>100</b></color>) at once, then <color=#00FF00><b>2</b></color> per second, for <color=#00FF00><b>12s</b></color>; each Skill level <color=#00FF00><b>+4</b></color>, <color=#00FF00><b>+0.5</b></color> and <color=#00FF00><b>+2s</b></color>; at max level also <color=#00FF00><b>+100%</b></color> <b>Sun Yield</b>"
     }
    ],
    "more": 0
@@ -2141,7 +2141,7 @@
      "kind": "plants",
      "id": "Zinnia",
      "name": "Zinnia",
-     "detail": "her skill, Artificial Sun: plants in its light, for <color=#00FF00><b>30s</b></color>: the same <color=#00FF00><b>+12%</b></color> and <color=#FF4040><b>-12%</b></color>, <color=#00FF00><b>8%</b></color> more each per skill level"
+     "detail": "her skill, Artificial Sun: plants in its light, for <color=#00FF00><b>30s</b></color>: the same <color=#00FF00><b>+12%</b></color> and <color=#FF4040><b>-12%</b></color>, <color=#00FF00><b>8%</b></color> more each per Skill level"
     }
    ],
    "more": 0
@@ -2630,7 +2630,7 @@
      "kind": "plants",
      "id": "Sunflower",
      "name": "Sunflower",
-     "detail": "<b>Heatstroke</b> (skill tree): insects inside her <color=#FF8000><b><link=\"kw:Sunray\">Sunray</link></b></color> are <color=#00FF00><b>25%</b></color> slower, until <color=#00FF00><b>0.35s</b></color> after they leave it"
+     "detail": "<b>Heatstroke</b> (Plant Growth): insects inside her <color=#FF8000><b><link=\"kw:Sunray\">Sunray</link></b></color> are <color=#00FF00><b>25%</b></color> slower, until <color=#00FF00><b>0.35s</b></color> after they leave it"
     }
    ],
    "more": 0
@@ -2682,7 +2682,7 @@
      "kind": "plants",
      "id": "Calendula",
      "name": "Calendula",
-     "detail": "<b>Guiding Light</b> (skill tree): insects in her light (<color=#00FF00><b>2</b></color>, as far as her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>): <color=#00CED1><b>-20 <link=\"kw:Armor\">Armor</link></b></color> and <color=#FF69B4><b>-20 <link=\"kw:Magic Armor\">Magic Armor</link></b></color>; with <b>Borrowed Light</b>, also in that light around the plant under her <color=#FF8000><b><link=\"kw:Floral Glow\">Floral Glow</link></b></color>"
+     "detail": "<b>Guiding Light</b> (Plant Growth): insects in her light (<color=#00FF00><b>2</b></color>, as far as her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color>): <color=#00CED1><b>-20 <link=\"kw:Armor\">Armor</link></b></color> and <color=#FF69B4><b>-20 <link=\"kw:Magic Armor\">Magic Armor</link></b></color>; with <b>Borrowed Light</b>, also in that light around the plant under her <color=#FF8000><b><link=\"kw:Floral Glow\">Floral Glow</link></b></color>"
     }
    ],
    "more": 0
@@ -2723,7 +2723,7 @@
      "kind": "plants",
      "id": "Iris",
      "name": "Iris",
-     "detail": "her <b>Geyser</b>: every insect within <color=#00FF00><b>2</b></color> of it, launched <color=#00FF00><b>3.5</b></color> high (<color=#00FF00><b>+1</b></color> per Skill level); <b>Tidal Surge</b> (skill tree): its critical hits launch them with <color=#00FF00><b>35%</b></color> more force"
+     "detail": "her <b>Geyser</b>: every insect within <color=#00FF00><b>2</b></color> of it, launched <color=#00FF00><b>3.5</b></color> high (<color=#00FF00><b>+1</b></color> per Skill level); <b>Tidal Surge</b> (Plant Growth): its critical hits launch them with <color=#00FF00><b>35%</b></color> more force"
     },
     {
      "kind": "plants",
@@ -2756,7 +2756,7 @@
      "kind": "plants",
      "id": "Iris",
      "name": "Iris",
-     "detail": "<b>Lingering Mire</b> (skill tree): her <b>Geyser</b> stays for <color=#00FF00><b>6s</b></color>; ground insects in it are <color=#00FF00><b>50%</b></color> slower (flyers are not)"
+     "detail": "<b>Lingering Mire</b> (Plant Growth): her <b>Geyser</b> stays for <color=#00FF00><b>6s</b></color>; ground insects in it are <color=#00FF00><b>50%</b></color> slower (flyers are not)"
     }
    ],
    "more": 0
@@ -2836,7 +2836,7 @@
      "kind": "plants",
      "id": "Snowdrop",
      "name": "Snowdrop",
-     "detail": "the Snowdrop's attacks on an unmarked insect: <color=#00FF00><b>6</b></color> + <color=#00FF00><b>0.5%</b></color> of its <color=#FF0000><b><link=\"kw:Max Health\">Max Health</link></b></color> as <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage, marked for <color=#00FF00><b>8s</b></color> (<color=#00FF00><b>+3</b></color> and <color=#00FF00><b>+0.2%</b></color> per Snow Mark level); a hit from the bonded plant detonates it for the same (<color=#00FF00><b>6</b></color> + <color=#00FF00><b>2%</b></color> when it is an attack) and uses it up. <b>Chilling Grasp</b> (skill tree): marked insects are <color=#00FF00><b>25%</b></color> slower"
+     "detail": "the Snowdrop's attacks on an unmarked insect: <color=#00FF00><b>6</b></color> + <color=#00FF00><b>0.5%</b></color> of its <color=#FF0000><b><link=\"kw:Max Health\">Max Health</link></b></color> as <color=#00FFFF><b><link=\"kw:Ice\">Ice</link></b></color> <color=#FFB6C1><b><link=\"kw:Magic\">Magic</link></b></color> damage, marked for <color=#00FF00><b>8s</b></color> (<color=#00FF00><b>+3</b></color> and <color=#00FF00><b>+0.2%</b></color> per Snow Mark level); a hit from the bonded plant detonates it for the same (<color=#00FF00><b>6</b></color> + <color=#00FF00><b>2%</b></color> when it is an attack) and uses it up. <b>Chilling Grasp</b> (Plant Growth): marked insects are <color=#00FF00><b>25%</b></color> slower"
     }
    ],
    "more": 0
@@ -2997,7 +2997,7 @@
      "kind": "plants",
      "id": "NeriumOleander",
      "name": "Oleander",
-     "detail": "her skill, Oleander Sprout: insects within her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> (<color=#00FF00><b>3</b></color>) of the sprout while it stands (<color=#00FF00><b>15s</b></color>): <color=#00FF00><b>4%</b></color> less <color=#A020F0><b><link=\"kw:Poison Resistance\">Poison Resistance</link></b></color>; each skill level <color=#00FF00><b>+1%</b></color> and <color=#00FF00><b>+3s</b></color>"
+     "detail": "her skill, Oleander Sprout: insects within her <color=#00FF00><b><link=\"kw:Attack Range\">Attack Range</link></b></color> (<color=#00FF00><b>3</b></color>) of the sprout while it stands (<color=#00FF00><b>15s</b></color>): <color=#00FF00><b>4%</b></color> less <color=#A020F0><b><link=\"kw:Poison Resistance\">Poison Resistance</link></b></color>; each Skill level <color=#00FF00><b>+1%</b></color> and <color=#00FF00><b>+3s</b></color>"
     }
    ],
    "more": 0
@@ -3017,7 +3017,7 @@
      "kind": "plants",
      "id": "Stargazer",
      "name": "Stargazer",
-     "detail": "every <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> hit it deals, its own <color=#FF8000><b><link=\"kw:Burn\">Burn</link></b></color> ticks included: <color=#00FF00><b>1</b></color> stack, each <color=#00FF00><b>+1%</b></color> <color=#FF8000><b><link=\"kw:Burn\">Burn</link></b></color> damage taken, up to <color=#00FF00><b>500</b></color> stacks, for <color=#00FF00><b>8s</b></color> (refreshed by every hit); its Fire Wave adds <color=#00FF00><b>5</b></color> stacks more. Each Special level <color=#00FF00><b>+1</b></color> stack per hit and <color=#00FF00><b>+5%</b></color> duration; each skill level <color=#00FF00><b>+1</b></color> Fire Wave stack"
+     "detail": "every <color=#FF8000><b><link=\"kw:Fire\">Fire</link></b></color> hit it deals, its own <color=#FF8000><b><link=\"kw:Burn\">Burn</link></b></color> ticks included: <color=#00FF00><b>1</b></color> stack, each <color=#00FF00><b>+1%</b></color> <color=#FF8000><b><link=\"kw:Burn\">Burn</link></b></color> damage taken, up to <color=#00FF00><b>500</b></color> stacks, for <color=#00FF00><b>8s</b></color> (refreshed by every hit); its Fire Wave adds <color=#00FF00><b>5</b></color> stacks more. Each Special level <color=#00FF00><b>+1</b></color> stack per hit and <color=#00FF00><b>+5%</b></color> duration; each Skill level <color=#00FF00><b>+1</b></color> Fire Wave stack"
     }
    ],
    "more": 0
