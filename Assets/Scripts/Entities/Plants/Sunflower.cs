@@ -509,17 +509,17 @@ public class Sunflower : Shooter
     {
         if (sunrayPrefab == null) return default;
         float lead = channelDuration + SunraySpawnExtraDelay + (SFData?.sunraySpawnLeadTime ?? 0.1f) + SunrayAimAhead;
-        if (!BestSpot(lead, out Vector3 at, out float score)) return default;
+        if (!BestSpot(lead, null, out Vector3 at, out float score)) return default;
         return AutoCastPlan.At(at, score, () => Cast(at, true));
     }
 
     // how far into the beam the insects are led to
     private const float SunrayAimAhead = 0.5f;
 
-    // the best circle for the insects she sees, where they will be so many seconds from now
-    private bool BestSpot(float ahead, out Vector3 at, out float score) =>
+    // the best circle for the insects she sees, and those she saw before, where they will be so many seconds from now
+    private bool BestSpot(float ahead, HashSet<Insect> sawBefore, out Vector3 at, out float score) =>
         AutoCastAim.BestCircle(this, transform.position, 0f, skillAoERadius, _ => ahead,
-            insect => AutoCastAim.SeenInRange(insect, this) ? 1f : 0f, out at, out score);
+            insect => (sawBefore != null && sawBefore.Contains(insect)) || AutoCastAim.SeenInRange(insect, this) ? 1f : 0f, out at, out score);
 
     // the channel starts the instant the player casts, even mid attack: the Skill pose cuts the
     // Attack pose off (Attack to Skill has no exit time), while the attack's orbs keep charging
@@ -561,6 +561,16 @@ public class Sunflower : Shooter
     // insects as they are by then, and the max level bonus' random insect. a spot the player picked stays theirs (Claude's reading)
     private IEnumerator ChannelAndSpawn(Vector3 position, bool gameAims)
     {
+        // the insects she cast it at still count when they have walked out of her range by then, which is short, so the beam doesn't
+        // leave them for a lone one that just came into it (Claude's pick)
+        HashSet<Insect> castAt = null;
+        if (gameAims)
+        {
+            castAt = new HashSet<Insect>();
+            foreach (Insect insect in Insect.allInsects)
+                if (insect != null && insect.IsAlive && AutoCastAim.SeenInRange(insect, this)) castAt.Add(insect);
+        }
+
         yield return WaitUnfrozen(channelDuration);
         yield return WaitUnfrozen(SunraySpawnExtraDelay);
 
@@ -570,8 +580,8 @@ public class Sunflower : Shooter
         if (IsPath3Maxed && RandomInsectOutside(position) != null) SfxPlayer.Play(SFData?.sunraySpawnSound, position);
         yield return WaitUnfrozen(SFData?.sunraySpawnLeadTime ?? 0.1f);
 
-        // with no insect left that she sees it comes down where it was meant to when she cast (Claude's pick)
-        if (gameAims && BestSpot(SunrayAimAhead, out Vector3 best, out _)) position = best;
+        // with none of them left it comes down where it was meant to when she cast (Claude's pick)
+        if (gameAims && BestSpot(SunrayAimAhead, castAt, out Vector3 best, out _)) position = best;
         SpawnSunray(position);
 
         Insect other = IsPath3Maxed ? RandomInsectOutside(position) : null;
