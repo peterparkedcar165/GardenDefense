@@ -15,7 +15,10 @@ public static class GroundWalk
     public static bool Closed(Tile tile, int level) => tile == null || tile.tileType == TileType.Water || tile.tileType == TileType.Obstacle
         || tile.tileType == TileType.Heat || tile.isHeatSource || LevelOf(tile) != level || (!tile.isHighground && LightMask.HighAt(tile.transform.position));
 
-    // something stands on it: she can go up to it, but not across
+    // a plant or a pot stands on it: she walks past that, close to the edge of the tile (Iris.PastSide), but goes round over free
+    // ground when that is less than a tile longer (Claude's pick). they closed the tile to her at first (Tommy, 2026-12-31: "it could
+    // just walk past the acorn right next to it")
+    private const float PastSomething = 1f;
     public static bool Taken(Tile tile) => tile.isOccupied || tile.sharer != null || tile.tileType == TileType.Potted || tile.tileType == TileType.WaterPotted;
 
     private static Tile Beside(Tile tile, int dx, int dy)
@@ -25,8 +28,8 @@ public static class GroundWalk
     }
 
     // every tile that can be reached from this one, each with the one before it on the shortest way there, until the next Flood.
-    // through: also across what stands
-    public static void Flood(Tile start, bool through)
+    // own: her own tile, which stays taken while she is away but has nothing on it
+    public static void Flood(Tile start, Tile own = null)
     {
         _cameFrom.Clear();
         _far.Clear();
@@ -43,7 +46,7 @@ public static class GroundWalk
                 if (_far[_edge[i]] < _far[_edge[next]]) next = i;
             Tile at = _edge[next];
             _edge.RemoveAt(next);
-            if (at != start && !through && Taken(at)) continue;
+            float past = at != start && at != own && Taken(at) ? PastSomething : 0f;
             for (int dx = -1; dx <= 1; dx++)
                 for (int dy = -1; dy <= 1; dy++)
                 {
@@ -52,11 +55,11 @@ public static class GroundWalk
                     if (Closed(to, level)) continue;
                     if (dx != 0 && dy != 0)
                     {
-                        // slanting only with room on both sides
+                        // slanting only with ground on both sides
                         Tile a = Beside(at, dx, 0), b = Beside(at, 0, dy);
-                        if (Closed(a, level) || Closed(b, level) || (!through && (Taken(a) || Taken(b)))) continue;
+                        if (Closed(a, level) || Closed(b, level)) continue;
                     }
-                    float far = _far[at] + (dx != 0 && dy != 0 ? 1.4142f : 1f);
+                    float far = _far[at] + (dx != 0 && dy != 0 ? 1.4142f : 1f) + past;
                     if (_far.TryGetValue(to, out float known) && known <= far) continue;
                     if (!_far.ContainsKey(to)) _edge.Add(to);
                     _far[to] = far;

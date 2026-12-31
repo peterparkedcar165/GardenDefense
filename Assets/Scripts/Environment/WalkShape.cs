@@ -4,8 +4,8 @@ using UnityEngine;
 // what is red in the range circle of a plant that walks in it, the Iris, pixel by pixel on the sight grid (LightMask): cliffs up to
 // their drawn edge and obstacles by their drawn shape, the same shapes that stop a shooter's line (Tommy, 2026-12-31: "draw the
 // shape of the cliff edges just like the way you do for shooters and cliffs/obstacles"), and ground there is no way to. what lies
-// behind them isn't red when she can walk round. other plants in her way don't count here, and water stays as it is, though she
-// can't go in it (Claude's readings). SightShade shows it
+// behind them isn't red when she can walk round. water stays as it is, though she can't go in it (Claude's reading). SightShade
+// shows it
 public sealed class WalkShape
 {
     // Side pixels each way from its lower left corner in the world, 255 where it is red
@@ -47,7 +47,7 @@ public sealed class WalkShape
         Vector2Int first = LightMask.PixelAt((Vector2)_start.transform.position - Vector2.one * _reach + Vector2.one * (0.5f / LightMask.PixelsPerUnit));
         Corner = LightMask.CornerOf(first);
         int level = GroundWalk.LevelOf(_start);
-        GroundWalk.Flood(_start, true);
+        GroundWalk.Flood(_start);
 
         // whole cells first: open where she can get to, shut where she could walk but has no way to, other for all the rest
         int cell = LightMask.PixelsPerUnit;
