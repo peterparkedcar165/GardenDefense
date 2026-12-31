@@ -16,6 +16,9 @@ public class CursorIcon : MonoBehaviour
     [SerializeField] private Image icon;
     [SerializeField] private Sprite shovelSprite;
     [SerializeField] private float alpha = 0.5f;
+    // the picked plant hanging on the pointer wherever it can't be placed (Tommy, 2026-12-30: "a very transparent sprite of
+    // the plant that follows the cursor"); 0.2 is Claude's number
+    [SerializeField] private float pointerAlpha = 0.2f;
     [SerializeField] private Canvas canvas;
     [SerializeField] private GameObject rangePreviewPrefab;
     private Transform rangePreviewCircle;
@@ -35,6 +38,8 @@ public class CursorIcon : MonoBehaviour
         rectTransform = icon.GetComponent<RectTransform>();
         canvasRect = canvas.GetComponent<RectTransform>();
         icon.enabled = false;
+        // it follows the pointer now, so it must never be what the pointer is over
+        icon.raycastTarget = false;
         cam = Camera.main;
         if (rangePreviewPrefab != null)
         {
@@ -101,7 +106,7 @@ public class CursorIcon : MonoBehaviour
             }
             else
             {
-                icon.enabled = false;
+                ShowOnPointer(cachedPlant, cachedRenderer, worldPosition);
                 HideRangePreview();
             }
         }
@@ -132,7 +137,7 @@ public class CursorIcon : MonoBehaviour
             }
             else
             {
-                icon.enabled = false;
+                ShowOnPointer(transplanting, transplantRenderer, worldPosition);
                 HideRangePreview();
             }
         }
@@ -324,6 +329,22 @@ public class CursorIcon : MonoBehaviour
     {
         if (rangePreviewCircle != null) rangePreviewCircle.gameObject.SetActive(false);
         if (darkRangePreviewCircle != null) darkRangePreviewCircle.gameObject.SetActive(false);
+    }
+
+    // the picked plant, very faint, standing on the pointer the way it would stand on a tile, so over a tile it can go on it
+    // seems to snap into place: there the preview above takes over (Tommy, 2026-12-30). the plant being moved does the same
+    // (Claude's reading)
+    private void ShowOnPointer(Plant plant, SpriteRenderer sr, Vector2 pointer)
+    {
+        if (plant == null || sr == null || sr.sprite == null)
+        {
+            icon.enabled = false;
+            return;
+        }
+        Vector2 visualOffset = sr.bounds.center - plant.transform.position;
+        Show(sr.sprite, cam.WorldToScreenPoint(pointer + visualOffset));
+        MatchSizeToRenderer(sr);
+        icon.color = new Color(1f, 1f, 1f, pointerAlpha);
     }
 
     private void Show(Sprite sprite, Vector2 screenPos)
