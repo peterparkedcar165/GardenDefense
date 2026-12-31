@@ -1123,8 +1123,13 @@ public abstract class Entity : MonoBehaviour
             healedPlant.RegisterHeal(healSource);
         OnHeal?.Invoke(new EntityEventData { target = this, source = source, position = transform.position, damage = actual, amount = actual, healTags = tags, isCrit = isCrit });
         UpdateHealthBar();
-        HealIndicator.Spawn(GetIndicatorPosition(), actual, isCrit);
-        HealParticleEffect.Spawn(this, GetVisualCenter(), actual);
+        // one that rounds to +0 shows neither number nor motes (Tommy, 2026-12-31: "healing that would show +0 due to a decimal number
+        // should not show at all"). it still heals
+        if (Mathf.RoundToInt(actual) > 0)
+        {
+            HealIndicator.Spawn(GetIndicatorPosition(), actual, isCrit);
+            HealParticleEffect.Spawn(this, GetVisualCenter(), actual);
+        }
     }
 
     // a lifesteal heal is tagged so lifesap's tooltip can count it
