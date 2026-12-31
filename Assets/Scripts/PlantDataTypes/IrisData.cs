@@ -51,7 +51,7 @@ public class IrisData : PlantData
     public float path3AegisShieldPerLevel = 0.05f;
     [Tooltip("seconds longer a Skill level")]
     public float path3SkillDurationPerLevel = 1f;
-    [Tooltip("Fire Resistance both have while it lasts, e.g. 0.35 = 35%")]
+    [Tooltip("Fire Resistance each has while its shield holds, e.g. 0.35 = 35%")]
     public float aegisFireResistance = 0.35f;
     [Tooltip("max level: Waterweight on whatever hits either of them")]
     public float waterweightDuration = 8f;

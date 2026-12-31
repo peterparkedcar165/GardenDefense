@@ -1713,7 +1713,7 @@
     "Buff",
     "Shield"
    ],
-   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> from the Iris's skill, on her and on the plant she protects. Raises <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color>, also after the shield breaks, and doubles the Iris's own regeneration.",
+   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> from the Iris's skill, on her and on the plant she protects. Raises <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and doubles the Iris's own regeneration while it holds.",
    "sources": [
     {
      "kind": "plants",
@@ -2723,7 +2723,7 @@
      "kind": "plants",
      "id": "Iris",
      "name": "Iris",
-     "detail": "at max Skill level: insects that hit her or the plant she protects while her <b>Tidal Aegis</b> is on it, <color=#00CED1><b>-20 <link=\"kw:Armor\">Armor</link></b></color> and <color=#00FF00><b>-15%</b></color> <color=#A0522D><b>Fall Damage Resistance</b></color> for <color=#00FF00><b>8s</b></color>"
+     "detail": "at max Skill level: insects that hit her or the plant she protects while her <b>Tidal Aegis</b> shields it, <color=#00CED1><b>-20 <link=\"kw:Armor\">Armor</link></b></color> and <color=#00FF00><b>-15%</b></color> <color=#A0522D><b>Fall Damage Resistance</b></color> for <color=#00FF00><b>8s</b></color>"
     }
    ],
    "more": 0

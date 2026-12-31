@@ -30,7 +30,7 @@ public class AegisLook : MonoBehaviour
         SpriteRenderer body = _on != null ? _on.MainRenderer : null;
         if (body == null) { Destroy(gameObject); return; }
         _age += Time.deltaTime;
-        if (_gone > 0f || _aegis.ShieldLeft <= 0f) _gone += Time.deltaTime;
+        if (_gone > 0f || !_on.activeEffects.Contains(_aegis)) _gone += Time.deltaTime;
         if (_gone >= Goes) { Destroy(gameObject); return; }
 
         float comes = Mathf.Clamp01(_age / ComesIn), settles = Mathf.Clamp01((_age - ComesIn) / Settles), goes = Mathf.Clamp01(_gone / Goes);

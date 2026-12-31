@@ -35,7 +35,7 @@ public partial class Iris : Plant
     // of her Max Health a second: 4% on her own tile, 1% anywhere else (Tommy, 2026-12-31)
     private float HomeRegenPercent => IrisStats?.homeRegenPercent ?? 0.04f;
     private float AwayRegenPercent => IrisStats?.baseRegenPercent ?? 0.01f;
-    // doubled while her Tidal Aegis lasts (Tommy, 2026-12-31)
+    // doubled while the shield of her Tidal Aegis holds (Tommy, 2026-12-31)
     private float RegenPercentPerSecond => (IsHome ? HomeRegenPercent : AwayRegenPercent) * (HasEffect<TidalAegisEffect>() ? AegisRegeneration : 1f);
     // of her Max Health: under the first she goes home, from the second on she has rested enough
     private float RestBelow => IrisStats?.restBelowHealth ?? 0.15f;
@@ -47,7 +47,7 @@ public partial class Iris : Plant
 
     // read live every UpdateStats, like her other numbers that grow with a path
     public float PathMaxHealthBonus => (IrisStats?.path1MaxHealthPerLevel ?? 30f) * effectivePath1Level;
-    // times her own regeneration while it lasts ("doubled", Tommy, and so her text says)
+    // times her own regeneration while it holds ("doubled", Tommy, and so her text says)
     private const float AegisRegeneration = 2f;
     // of her Max Health, the shield her skill gives each of them
     private float AegisShare => (IrisStats?.baseAegisShield ?? 0.25f) + (IrisStats?.path3AegisShieldPerLevel ?? 0.05f) * effectivePath3Level;
@@ -179,6 +179,8 @@ public partial class Iris : Plant
     private void GiveAegis(Plant to)
     {
         TidalAegisEffect aegis = new TidalAegisEffect(to, skillDuration, 1, this, maxHealth * AegisShare, IrisStats?.aegisFireResistance ?? 0.35f);
+        // one from before gives way, whatever is left of it
+        to.RemoveEffect<TidalAegisEffect>();
         to.ApplyEffect(aegis);
         AegisLook.Show(to, aegis, IrisStats?.homeEmblem, _restMaterial);
     }
@@ -246,7 +248,7 @@ public partial class Iris : Plant
     public override string GetAttackDescription() =>
         $"The <color=#4FC3F7><b>{DisplayName}</b></color> does not <b>Attack</b>. Instead, she retaliates <color={PlantData.ElementalColor(elementalType)}><b>{HitBackShare * 100f:F0}%</b></color> of the damage dealt from enemies' direct <b>Melee</b> attacks against her or her <color=#4FC3F7><b>Protected</b></color> ally as {PlantData.DamageTypeLabel(damageType)}.\n\n" +
         $"When standing in her own tile, she regenerates <color=green><b>{maxHealth * HomeRegenPercent:0.#}</b></color> <color=red><b>Health</b></color> every second. Otherwise, she regenerates <color=green><b>{maxHealth * AwayRegenPercent:0.#}</b></color>.\n\n" +
-        $"Under <color=green><b>{maxHealth * RestBelow:F0}</b></color> <color=red><b>Health</b></color>, <color=grey><b>Shields</b></color> included, she returns to her tile to rest, until she heals back to at least <color=green><b>{maxHealth * RestUntil:F0}</b></color>.";
+        $"Under <color=green><b>{maxHealth * RestBelow:F0}</b></color> <color=red><b>Health</b></color>, she returns to her tile to rest, until she heals back to at least <color=green><b>{maxHealth * RestUntil:F0}</b></color>.";
 
     public override string GetPassiveDescription() =>
         $"The <color=#4FC3F7><b>{DisplayName}</b></color> can be repositioned to <color=#4FC3F7><b>Protect</b></color> a plant in range.\n\n" +
@@ -262,7 +264,7 @@ public partial class Iris : Plant
         string desc = details
             ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> does not <b>Attack</b>. Instead, she retaliates <color={PlantData.ElementalColor(elementalType)}><b>[{(IrisStats?.hitBackPerArmor ?? 0.03f) * 100f:0.##}% per Armor]</b></color> of the damage dealt from enemies' direct <b>Melee</b> attacks against her or her <color=#4FC3F7><b>Protected</b></color> ally as {PlantData.DamageTypeLabel(damageType)}.\n\n" +
               $"When standing in her own tile, she regenerates <color=green><b>{HomeRegenPercent * 100f:0.##}%</b></color> of her <color=red><b>Max Health</b></color> every second. Otherwise, she regenerates <color=green><b>{AwayRegenPercent * 100f:0.##}%</b></color>.\n\n" +
-              $"Under <color=green><b>{RestBelow * 100f:F0}%</b></color> <color=red><b>Health</b></color>, <color=grey><b>Shields</b></color> included, she returns to her tile to rest, until she heals back to at least <color=green><b>{RestUntil * 100f:F0}%</b></color>."
+              $"Under <color=green><b>{RestBelow * 100f:F0}%</b></color> <color=red><b>Health</b></color>, she returns to her tile to rest, until she heals back to at least <color=green><b>{RestUntil * 100f:F0}%</b></color>."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=#00CED1><b>Armor</b></color> by <color=green><b>{armorpl}</b></color> per level. [<color=green><b>+{armorpl * effectivePath1Level}</b></color>]\n\n" +
@@ -294,7 +296,7 @@ public partial class Iris : Plant
     // what it does is Tommy's (2026-12-31), the wording Claude's
     public override string GetSkillDesription() =>
         $"The <color=#4FC3F7><b>{DisplayName}</b></color> grants herself and the plant she is <color=#4FC3F7><b>Protecting</b></color> a <color=grey><b>Shield</b></color> of <color=green><b>{maxHealth * AegisShare:F0}</b></color> for <color=green><b>{skillDuration:0.#}</b></color> seconds.\n\n" +
-        $"During this time, her self regeneration is doubled, and both gain <color=green><b>{(IrisStats?.aegisFireResistance ?? 0.35f) * 100f:F0}%</b></color> <color=orange><b>Fire Resistance</b></color>.";
+        $"While <color=grey><b>Shielded</b></color>, her self regeneration is doubled, and both gain <color=green><b>{(IrisStats?.aegisFireResistance ?? 0.35f) * 100f:F0}%</b></color> <color=orange><b>Fire Resistance</b></color>.";
 
     public override string GetPath3Description(bool details = false)
     {
@@ -302,13 +304,13 @@ public partial class Iris : Plant
         float secondspl = IrisStats?.path3SkillDurationPerLevel ?? 1f;
         string desc = details
             ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> grants herself and the plant she is <color=#4FC3F7><b>Protecting</b></color> a <color=grey><b>Shield</b></color> of <color=green><b>[({(IrisStats?.baseAegisShield ?? 0.25f) * 100f:F0}%) + ({shieldpl:0.##}%/Lvl.)]</b></color> of her <color=red><b>Max Health</b></color> for <color=green><b>[({data.baseSkillDuration:0.#}) + ({secondspl:0.##}/Lvl.)]</b></color> seconds.\n\n" +
-              $"During this time, her self regeneration is doubled, and both gain <color=green><b>{(IrisStats?.aegisFireResistance ?? 0.35f) * 100f:F0}%</b></color> <color=orange><b>Fire Resistance</b></color>."
+              $"While <color=grey><b>Shielded</b></color>, her self regeneration is doubled, and both gain <color=green><b>{(IrisStats?.aegisFireResistance ?? 0.35f) * 100f:F0}%</b></color> <color=orange><b>Fire Resistance</b></color>."
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase the <color=grey><b>Shield</b></color> by <color=green><b>{shieldpl:0.##}%</b></color> of her <color=red><b>Max Health</b></color> per level. [<color=green><b>+{shieldpl * effectivePath3Level:0.##}%</b></color>]\n\n" +
                $"Increase its duration by <color=green><b>{Seconds(secondspl)}</b></color> per level. [<color=green><b>+{secondspl * effectivePath3Level:0.##}s</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, $"During this time, insects that hit either of them are inflicted with <color=#4FC3F7><b>Waterweight</b></color> for <color=green><b>{IrisStats?.waterweightDuration ?? 8f:F0}</b></color> seconds, reducing <color=#00CED1><b>Armor</b></color> by <color=red><b>{IrisStats?.waterweightArmorShred ?? 20f:F0}</b></color> and <color=#A0522D><b>Fall Damage Resistance</b></color> by <color=red><b>{(IrisStats?.waterweightFallDamageResistanceShred ?? 0.15f) * 100f:F0}%</b></color>.")}\n\n" +
+               $"{Level5Section(path3Level, $"Insects that hit either of them while <color=grey><b>Shielded</b></color> are inflicted with <color=#4FC3F7><b>Waterweight</b></color> for <color=green><b>{IrisStats?.waterweightDuration ?? 8f:F0}</b></color> seconds, reducing <color=#00CED1><b>Armor</b></color> by <color=red><b>{IrisStats?.waterweightArmorShred ?? 20f:F0}</b></color> and <color=#A0522D><b>Fall Damage Resistance</b></color> by <color=red><b>{(IrisStats?.waterweightFallDamageResistanceShred ?? 0.15f) * 100f:F0}%</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }
