@@ -60,13 +60,19 @@ public static class SfxPlayer
 
     private static void PlayClip(SoundClip entry, Vector3 position, float pitchScale = 1f)
     {
-        if (entry == null || entry.clip == null) return;
+        if (entry != null) Play(entry.clip, position, entry.volume, Random.Range(entry.minPitch, entry.maxPitch) * pitchScale);
+    }
+
+    // one clip on its own, for a sound that isn't in a slot (a projectile's hit)
+    public static void Play(AudioClip clip, Vector3 position, float volume, float pitch)
+    {
+        if (clip == null) return;
 
         AudioSource source = GetFreeVoice();
         source.transform.position = position;
-        source.clip = entry.clip;
-        source.pitch = Random.Range(entry.minPitch, entry.maxPitch) * pitchScale;
-        source.volume = entry.volume;
+        source.clip = clip;
+        source.pitch = pitch;
+        source.volume = volume;
         source.spatialBlend = 0f;
         source.outputAudioMixerGroup =
             GameManager.instance != null && GameManager.instance.audioSource != null
