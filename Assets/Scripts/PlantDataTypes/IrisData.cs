@@ -15,8 +15,10 @@ public class IrisData : PlantData
     public float guardStepIn = 0.25f;
     [Tooltip("tiles the plant is pushed the other way")]
     public float guardPushAside = 0.12f;
-    [Tooltip("about how long both slide when she changes sides")]
+    [Tooltip("about how long the plant slides when she pushes it")]
     public float guardSlideSeconds = 0.2f;
+    [Tooltip("how fast she walks round the plant to its other side, of her walking speed, e.g. 0.5 = half (Claude's number)")]
+    public float guardRoundSpeed = 0.5f;
     [Tooltip("tiles within which she turns to an insect that attacks nobody she guards")]
     public float guardWatchRange = 4f;
     [Tooltip("she changes sides once the enemy is more than this many degrees off, for guardTurnSeconds")]

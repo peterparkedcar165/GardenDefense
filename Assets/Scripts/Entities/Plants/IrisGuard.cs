@@ -328,7 +328,18 @@ public partial class Iris
     // a plant that can't be pushed (the Waterlily, drawn on her own place) leaves her to step out as much further (Claude's pick)
     private float StandOut => (IrisStats?.guardStepIn ?? 0.25f) + (_ward != null && !_ward.CanBePushed ? PushedAside : 0f);
 
-    private void StandBetween(float dt)
+    // seconds she takes to get going and to stop, about, as she walks round the plant
+    private const float WalkEase = 0.1f;
+    // this near to her place, in tiles, she is there
+    private const float NearlyThere = 0.02f;
+
+    private static Vector2 Toward(float degrees) => new Vector2(Mathf.Cos(degrees * Mathf.Deg2Rad), Mathf.Sin(degrees * Mathf.Deg2Rad));
+
+    // she walks from one side of the plant to the other, and pushes it once she is there (Tommy, 2026-12-30: "she should be walking,
+    // rather than quickly rotating. it should be a smooth walk from the iris from one corner to the other, and then the plant simply
+    // gets slightly pushed"). until then it stays where it is. she goes round it the shorter way, not through it (Claude's pick).
+    // true while she walks
+    private bool StandBetween(float dt)
     {
         Vector2 middle = _wardTile.transform.position;
         if (_enemy != null)
@@ -340,25 +351,33 @@ public partial class Iris
                 if (Mathf.Abs(Mathf.DeltaAngle(_side, there)) <= (IrisStats?.guardTurnDegrees ?? 45f)) _turnedFor = 0f;
                 else _turnedFor += dt;
                 // at once as she gets there, later only when the enemy has really gone round (a proposal of the prompt)
-                if (_arrived || _turnedFor >= (IrisStats?.guardTurnSeconds ?? 0.5f)) { _side = there; _turnedFor = 0f; }
+                if (_arrived || _turnedFor >= (IrisStats?.guardTurnSeconds ?? 0.5f))
+                {
+                    _side = there;
+                    _turnedFor = 0f;
+                    // one heading for the whole walk, so she doesn't change from walking forward to back halfway round
+                    Vector2 way = Toward(_side) - Toward(_angle);
+                    if (way.sqrMagnitude > 0.0001f) _heading = way.normalized;
+                }
             }
         }
         _arrived = false;
-        // SmoothDamp is nearly there after about three times the time it is given
-        _angle = Mathf.SmoothDampAngle(_angle, _side, ref _angleSpeed, SlideSeconds / 3f, Mathf.Infinity, dt);
-        Vector2 way = new Vector2(Mathf.Cos(_angle * Mathf.Deg2Rad), Mathf.Sin(_angle * Mathf.Deg2Rad));
-        PutAt(middle + way * StandOut);
-        _ward.PushAside(-way * PushedAside, SlideSeconds);
+        float speed = MovementSpeed * (IrisStats?.guardRoundSpeed ?? 0.5f) / Mathf.Max(0.01f, StandOut) * Mathf.Rad2Deg;
+        _angle = Mathf.SmoothDampAngle(_angle, _side, ref _angleSpeed, WalkEase, speed, dt);
+        PutAt(middle + Toward(_angle) * StandOut);
+        bool walks = Mathf.Abs(Mathf.DeltaAngle(_angle, _side)) * Mathf.Deg2Rad * StandOut > NearlyThere;
+        if (!walks) _ward.PushAside(-Toward(_side) * PushedAside, SlideSeconds);
         SortBesideWard();
+        return walks;
     }
 
-    // behind the plant with the enemy above them, in front of it with the enemy below. what is lower is drawn in front anyway, so
+    // behind the plant while she is above it, in front of it while she is below. what is lower is drawn in front anyway, so
     // she only leaves her usual order where that would go wrong
     private void SortBesideWard()
     {
         SpriteRenderer mine = MainRenderer, its = _ward.MainRenderer;
         if (mine == null || its == null) return;
-        bool behind = Mathf.Sin(_side * Mathf.Deg2Rad) > 0.05f;
+        bool behind = Mathf.Sin(_angle * Mathf.Deg2Rad) > 0.05f;
         bool already = its.sortingOrder == _restOrder && (behind ? mine.bounds.center.y > its.bounds.center.y : mine.bounds.center.y < its.bounds.center.y);
         int order = already ? _restOrder : its.sortingOrder + (behind ? -1 : 1);
         if (mine.sortingOrder != order) mine.sortingOrder = order;
@@ -480,8 +499,9 @@ public partial class Iris
         else if (dt > 0f)
         {
             LookForEnemy(dt);
-            if (_place == Place.Walking) { Walk(dt); walks = _place == Place.Walking; }
-            else if (_place == Place.Guarding) StandBetween(dt);
+            // still walking as she gets to the plant: she may go on round it
+            if (_place == Place.Walking) { Walk(dt); walks = _place != Place.Home; }
+            else if (_place == Place.Guarding) walks = StandBetween(dt);
             Face();
             Animate(walks);
         }

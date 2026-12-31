@@ -113,6 +113,7 @@ MonoBehaviour:
   guardStepIn: 0.25
   guardPushAside: 0.12
   guardSlideSeconds: 0.2
+  guardRoundSpeed: 0.5
   guardWatchRange: 4
   guardTurnDegrees: 45
   guardTurnSeconds: 0.5
