@@ -7,15 +7,16 @@ using UnityEngine;
 public partial class Iris
 {
     private static readonly DamageTag[] ShareTags = { DamageTag.Redirected };
-    // Attack and Counter (Tommy, 2026-12-31: "it should also be tagged attack and counter damage"). not passive damage any more, as it
-    // is in her Attack path now (Claude's reading). so it can miss, sets off on hit effects and drinks with lifesteal like any attack
-    private static readonly DamageTag[] HitBackTags = { DamageTag.Attack, DamageTag.Counter };
+    // Attack and Counter (Tommy, 2026-12-31: "it should also be tagged attack and counter damage"), and Melee as she is a melee plant
+    // (Tommy, same day), so it never misses, sets off on hit effects and drinks with lifesteal like the other melee plants' attacks. not
+    // passive damage any more, as it is in her Attack path now (Claude's reading)
+    private static readonly DamageTag[] HitBackTags = { DamageTag.Attack, DamageTag.Melee, DamageTag.Counter };
 
     // of a hit on the plant she guards, how much she takes
     public float GuardShare => Mathf.Clamp01((IrisStats?.baseGuardShare ?? 0.5f) + (IrisStats?.path2GuardSharePerLevel ?? 0.05f) * effectivePath2Level);
-    // of the whole hit, before anyone's armor, how much she hits back with: 1% for each point of the Armor she has right now (Tommy,
-    // 2026-12-31: "every armor point is one % for the retaliation")
-    public float HitBackShare => Mathf.Max(0f, armor) * (IrisStats?.hitBackPerArmor ?? 0.01f);
+    // of the whole hit, before anyone's armor, how much she hits back with: 3% for each point of the Armor she has right now (Tommy,
+    // 2026-12-31: "make the retaliation 3% per armor yes", 1% earlier that day)
+    public float HitBackShare => Mathf.Max(0f, armor) * (IrisStats?.hitBackPerArmor ?? 0.03f);
 
     // of her own Armor, what the plant she protects gets on top of its own (Tommy, 2026-12-31: "when protecting a plant, 50% of the
     // iris' armor is given to it", "+10% armor given per level"). she keeps hers (Claude's reading), whatever it is at the moment
@@ -105,17 +106,19 @@ public partial class Iris
     {
         // a hit on herself, with nobody's part in it
         if (hit.target != this || Has(hit.tags, DamageTag.DoT) || Has(hit.tags, DamageTag.Redirected)) return;
-        HitBack(hit.source, hit.amount);
+        HitBack(hit.source, hit.amount, hit.tags);
     }
 
     // hitting back can't set off another hit back (an insect that hits back when hit)
     private static bool _hittingBack;
 
     // power: the whole hit. for one on her plant once that hit is through (Entity.Damage), as it may kill the insect
-    public void HitBack(Entity source, float power)
+    public void HitBack(Entity source, float power, DamageTag[] tags)
     {
         if (_hittingBack || !IsAlive || power <= 0f || source is not Insect attacker || attacker == null || !attacker.IsAlive) return;
         RememberHit(attacker);
+        // only one that hit up close (Tommy, 2026-12-31: "please specify direct melee"), a ranged insect gets nothing back
+        if (!Has(tags, DamageTag.Melee)) return;
         _hittingBack = true;
         try { attacker.Damage(power * HitBackShare, damageType, elementalType, this, false, HitBackTags); }
         finally { _hittingBack = false; }

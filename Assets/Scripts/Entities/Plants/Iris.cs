@@ -37,7 +37,7 @@ public partial class Iris : Plant
     public const DamageType GeyserDamageType = DamageType.Magic;
 
     // tiles a second
-    public float MovementSpeed => IrisStats?.baseMovementSpeed ?? 3f;
+    public float MovementSpeed => IrisStats?.baseMovementSpeed ?? 1.8f;
 
     // of her Max Health a second: 4% on her own tile, 1% anywhere else (Tommy, 2026-12-31)
     private float HomeRegenPercent => IrisStats?.homeRegenPercent ?? 0.04f;
@@ -244,7 +244,7 @@ public partial class Iris : Plant
     // every other plant's paths, not Guard and Sun any more, now that guarding is in the passive (Claude's reading)
     // every form of "Protect" wears the water color (Tommy, 2026-12-31: "any iteration of protect should be water colored")
     public override string GetAttackDescription() =>
-        $"The <color=#4FC3F7><b>{DisplayName}</b></color> does not <b>Attack</b>. Instead, she retaliates <color={PlantData.ElementalColor(elementalType)}><b>{HitBackShare * 100f:F0}%</b></color> of the damage dealt from enemies' direct attacks against her or her <color=#4FC3F7><b>Protected</b></color> ally as {PlantData.DamageTypeLabel(damageType)}.\n\n" +
+        $"The <color=#4FC3F7><b>{DisplayName}</b></color> does not <b>Attack</b>. Instead, she retaliates <color={PlantData.ElementalColor(elementalType)}><b>{HitBackShare * 100f:F0}%</b></color> of the damage dealt from enemies' direct <b>Melee</b> attacks against her or her <color=#4FC3F7><b>Protected</b></color> ally as {PlantData.DamageTypeLabel(damageType)}.\n\n" +
         $"When standing in her own tile, she regenerates <color=green><b>{maxHealth * HomeRegenPercent:0.#}</b></color> <color=red><b>Health</b></color> every second. Otherwise, she regenerates <color=green><b>{maxHealth * AwayRegenPercent:0.#}</b></color>.\n\n" +
         $"Under <color=green><b>{maxHealth * RestBelow:F0}</b></color> <color=red><b>Health</b></color>, she returns to her tile to rest, until she heals back to at least <color=green><b>{maxHealth * RestUntil:F0}</b></color>.";
 
@@ -260,7 +260,7 @@ public partial class Iris : Plant
         int armorpl = IrisStats?.path1ArmorPerLevel ?? 8;
         float hppl = IrisStats?.path1MaxHealthPerLevel ?? 30f;
         string desc = details
-            ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> does not <b>Attack</b>. Instead, she retaliates <color={PlantData.ElementalColor(elementalType)}><b>[{(IrisStats?.hitBackPerArmor ?? 0.01f) * 100f:0.##}% per Armor]</b></color> of the damage dealt from enemies' direct attacks against her or her <color=#4FC3F7><b>Protected</b></color> ally as {PlantData.DamageTypeLabel(damageType)}.\n\n" +
+            ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> does not <b>Attack</b>. Instead, she retaliates <color={PlantData.ElementalColor(elementalType)}><b>[{(IrisStats?.hitBackPerArmor ?? 0.03f) * 100f:0.##}% per Armor]</b></color> of the damage dealt from enemies' direct <b>Melee</b> attacks against her or her <color=#4FC3F7><b>Protected</b></color> ally as {PlantData.DamageTypeLabel(damageType)}.\n\n" +
               $"When standing in her own tile, she regenerates <color=green><b>{HomeRegenPercent * 100f:0.##}%</b></color> of her <color=red><b>Max Health</b></color> every second. Otherwise, she regenerates <color=green><b>{AwayRegenPercent * 100f:0.##}%</b></color>.\n\n" +
               $"Under <color=green><b>{RestBelow * 100f:F0}%</b></color> <color=red><b>Health</b></color>, she returns to her tile to rest, until she heals back to at least <color=green><b>{RestUntil * 100f:F0}%</b></color>."
             : GetAttackDescription();

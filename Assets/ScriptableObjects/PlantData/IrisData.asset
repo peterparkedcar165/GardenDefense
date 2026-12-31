@@ -15,7 +15,7 @@ MonoBehaviour:
   plantPrefab: {fileID: -2484804716350021914, guid: b28a384ec7715f24a801e47675e72dc9, type: 3}
   icon: {fileID: 5851266055579650531, guid: 54f0f78254a94e29e45ca7a37fa10116, type: 3}
   portraitSprite: {fileID: 5851266055579650531, guid: 54f0f78254a94e29e45ca7a37fa10116, type: 3}
-  attackStyle: 4
+  attackStyle: 2
   skillIcon: {fileID: 0}
   plantName: Iris
   displayName: Iris
@@ -107,7 +107,7 @@ MonoBehaviour:
     clips: []
   skillSound:
     clips: []
-  baseMovementSpeed: 3
+  baseMovementSpeed: 1.8
   homeRegenPercent: 0.04
   baseRegenPercent: 0.01
   moveCooldown: 15
@@ -143,7 +143,7 @@ MonoBehaviour:
   guardTurnDegrees: 45
   guardTurnSeconds: 0.5
   guardAttackerDegrees: 30
-  hitBackPerArmor: 0.01
+  hitBackPerArmor: 0.03
   path1ArmorPerLevel: 8
   path1MaxHealthPerLevel: 30
   restBelowHealth: 0.15

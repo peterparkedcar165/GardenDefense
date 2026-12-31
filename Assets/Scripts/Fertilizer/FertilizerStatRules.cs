@@ -73,8 +73,8 @@ public static class FertilizerStatRules
     // 2026-11-30), the same field the live plant's IsMeleeAttacker reads
     public static bool IsMeleePlant(PlantData plant) => plant != null && plant.attackStyle == AttackStyle.Melee;
 
-    // whether a plant in the loadout attacks: Attack Damage and Attack Speed never roll, and the mulches that are only of use to
-    // an attack never drop, for a garden of plants that don't (the Iris; Tommy, 2026-12-30: "no attack")
+    // whether a plant in the loadout attacks by itself: Attack Damage and Attack Speed never roll, and Quick Sap, which is made of
+    // the two, never drops, for a garden of plants that don't (the Iris; Tommy, 2026-12-30: "no attack")
     public static bool AnyAttacks(IEnumerable<PlantData> loadout)
     {
         if (loadout != null)

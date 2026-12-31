@@ -1008,7 +1008,7 @@ public abstract class Entity : MonoBehaviour
             && !System.Array.Exists(damageTag, t => t == DamageTag.Redirected)
             && Saguaro.TryTakeFor(guarded, finalDamage, source))
         {
-            if (guardian != null) guardian.HitBack(source, wholeHit);
+            if (guardian != null) guardian.HitBack(source, wholeHit, damageTag);
             return true;
         }
 
@@ -1058,7 +1058,7 @@ public abstract class Entity : MonoBehaviour
         if (striker is null && System.Array.Exists(damageTag, t => t == DamageTag.Attack))
             OnHit?.Invoke(evtData);
         OnEntityHit?.Invoke(evtData);
-        if (guardian != null) guardian.HitBack(source, wholeHit);
+        if (guardian != null) guardian.HitBack(source, wholeHit, damageTag);
         if (health <= 0 && !_deathStarted)
         {
             _deathStarted = true;

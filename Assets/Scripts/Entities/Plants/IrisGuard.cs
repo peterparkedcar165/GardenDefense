@@ -43,6 +43,10 @@ public partial class Iris
     public override Tile StandsOn => _place == Place.Home ? occupiedTile : _place == Place.Guarding ? _wardTile : _ground;
     protected override Tile ClickTile => _place == Place.Home ? occupiedTile : null;
 
+    // her range is where she can pick a plant, and she walks round what is in the way, so no part of it is out of sight (Claude's
+    // reading; a Melee plant's would be)
+    public override bool NeedsLineOfSight => false;
+
     // while she guards, insects go for the plant and not for her
     public override bool CanBeTargetedBy(Insect insect) => _place != Place.Guarding;
 
