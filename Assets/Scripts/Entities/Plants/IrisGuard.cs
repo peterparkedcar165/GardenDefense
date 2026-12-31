@@ -111,6 +111,9 @@ public partial class Iris
     }
 
     // ---------- Move ----------
+    // no cooldown on it (Tommy, 2026-12-31). a new tile of her own by the Transplant fertilizer still waits the fertilizer's, from this
+    // time on (Claude's reading)
+    private float _replantAt;
     public override bool MovesItself => true;
     public override bool MovesToPlants => true;
     public override bool TransplantReady => base.TransplantReady && !_resting;
@@ -129,7 +132,7 @@ public partial class Iris
             GroundWalk.Flood(Tile.At(transform.position) ?? occupiedTile, occupiedTile);
             return GroundWalk.Reached(tile);
         }
-        return TransplantFertilizerEffect.IsActive && HasRoomOn(tile);
+        return TransplantFertilizerEffect.IsActive && Time.time >= _replantAt && HasRoomOn(tile);
     }
 
     private bool HasRoomOn(Tile tile) => tile.HasRoomFor(this);
@@ -146,8 +149,6 @@ public partial class Iris
     public override void TriggerTransplant(Tile destination)
     {
         if (!TransplantReady || !CanMoveTo(destination)) return;
-        float cooldown = IrisStats?.moveCooldown ?? 15f;
-        if (TransplantFertilizerEffect.IsActive) cooldown = Mathf.Min(cooldown, TransplantFertilizerEffect.CooldownSeconds);
         _backTo = null;
         if (destination == occupiedTile)
         {
@@ -158,6 +159,7 @@ public partial class Iris
         else
         {
             base.TriggerTransplant(destination);
+            _replantAt = Time.time + TransplantFertilizerEffect.CooldownSeconds;
             // on her new tile at once, as every plant the fertilizer moves
             _place = Place.Home;
             if (_ownCollider != null) _ownCollider.enabled = true;
@@ -166,7 +168,7 @@ public partial class Iris
             SortUnderTrees();
             SetGroundShadow();
         }
-        transplantCooldownTimer = cooldown;
+        transplantCooldownTimer = IrisStats?.moveCooldown ?? 0f;
     }
 
     private void GoTo(Plant plant)

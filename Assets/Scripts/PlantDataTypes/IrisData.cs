@@ -11,8 +11,8 @@ public class IrisData : PlantData
     public float baseRegenPercent = 0.01f;
 
     [Header("Guarding a plant (Tommy, 2026-12-30; the numbers are proposals of GD - Iris Paladin Prompt)")]
-    [Tooltip("seconds before the player can move her again")]
-    public float moveCooldown = 15f;
+    [Tooltip("seconds before the player can move her again: none (Tommy, 2026-12-31)")]
+    public float moveCooldown = 0f;
     [Tooltip("tiles she stands from the middle of the plant's tile, towards the enemy")]
     public float guardStepIn = 0.25f;
     [Tooltip("tiles the plant is pushed the other way")]

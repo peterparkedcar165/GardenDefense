@@ -110,7 +110,7 @@ MonoBehaviour:
   baseMovementSpeed: 1.8
   homeRegenPercent: 0.04
   baseRegenPercent: 0.01
-  moveCooldown: 15
+  moveCooldown: 0
   guardStepIn: 0.25
   guardPushAside: 0.12
   guardSlideSeconds: 0.2
