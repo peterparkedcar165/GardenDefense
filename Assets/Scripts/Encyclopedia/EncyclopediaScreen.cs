@@ -19,7 +19,7 @@ using static EncyclopediaUI;
 // a tab back, from Plants to the main menu. NEW leaves an entry once it is opened, for as long as the game runs. players
 // see it as Discoveries (Tommy, 2026-11-29: Encyclopedia implies a book, and there is no book); the code keeps the
 // Encyclopedia name
-public class EncyclopediaScreen : MonoBehaviour
+public partial class EncyclopediaScreen : MonoBehaviour
 {
     // Stats after Weather (round 2, Claude's placement, proposal)
     private static readonly string[] TabIds = { "plants", "insects", "elements", "tags", "effects", "mulches", "fertilizers", "weather", "stats" };
@@ -165,6 +165,8 @@ public class EncyclopediaScreen : MonoBehaviour
     // a tab back, from the first to wherever the screen was opened from
     public void Back()
     {
+        // Escape out of the search field stays on the page
+        if (Typing) { field.DeactivateInputField(); return; }
         HideTip();
         int i = Array.IndexOf(TabIds, tab);
         if (i > 0) Go(TabIds[i - 1]);
@@ -219,7 +221,8 @@ public class EncyclopediaScreen : MonoBehaviour
         TopLeft(left.rectTransform, 40f, 236f, 780f, 812f);
         TallPanelLook.Apply(left);
         left.color = Hex(LeftWood);
-        gridScroll = Scroll("Grid", 85f, 274f, 690f, 734f);
+        gridScroll = Scroll("Grid", FindX, FindY, FindW, FindBottom - FindY);
+        BuildFind();
 
         SkillTreeStyle st = SkillTreeStyle.Instance;
         rightWood = Img(screen, "Right Panel", st.woodPanel, Color.white, Image.Type.Tiled);
@@ -375,6 +378,8 @@ public class EncyclopediaScreen : MonoBehaviour
 
     private void Update()
     {
+        if (field != null && field.isFocused) typedFrame = Time.frameCount;
+        if (Typing) return;
         if (KeyBindings.Pressed(KeyAction.DiscoveriesBack) && !SceneTransition.IsTransitioning) Return();
         Keyboard kb = Keyboard.current;
         bool held = kb != null && (kb.leftShiftKey.isPressed || kb.rightShiftKey.isPressed);
@@ -432,6 +437,7 @@ public class EncyclopediaScreen : MonoBehaviour
         string pick = Sel(t);
         if (pick != null && !IsTitle(pick)) MarkOpened(t, Entries(t).Find(x => x.id == pick));
         HideTip();
+        DrawFind();
         RenderLeft();
         RenderDetail();
         DrawTabs();
@@ -561,7 +567,10 @@ public class EncyclopediaScreen : MonoBehaviour
         {
             string id = TabIds[i];
             bool on = tab == id;
-            PlankButton plank = Plank(tabsBox, TabLabels[i], Hex(on ? "#62B83C" : "#F0B42A"), Hex(on ? "#1D3D12" : "#4A2814"), widths[i], 1f, () => Go(id));
+            Color face = Hex(on ? "#62B83C" : "#F0B42A");
+            // nothing on it for what's searched (EncyclopediaFind)
+            if (search.Length > 0 && !Entries(id).Any(Searched)) face = Mul(face, 0.55f);
+            PlankButton plank = Plank(tabsBox, TabLabels[i], face, Hex(on ? "#1D3D12" : "#4A2814"), widths[i], 1f, () => Go(id));
             TopLeft(plank.Rect, x, on ? -4f : 0f, widths[i], 40f);
             if (TabHasNew(id))
             {
@@ -626,13 +635,15 @@ public class EncyclopediaScreen : MonoBehaviour
         float y = leftAt ?? (tab == lastLeftTab && gridScroll.content != null ? gridScroll.content.anchoredPosition.y : 0f);
         lastLeftTab = tab;
         picked = null;
+        firstShown = null;
         gridContent = NewContent(gridScroll);
-        if (IsList(tab)) RenderList();
+        if (Finding && Found(tab, Entries(tab)).Count == 0) NothingFound();
+        else if (IsList(tab)) RenderList();
         else if (tab == "elements") RenderElements();
         else
         {
             List<EncyEntry> list = Entries(tab);
-            if (tab == "plants")
+            if (tab == "plants" && !Finding)
             {
                 List<EncyEntry> shown = new List<EncyEntry>();
                 for (int i = 0; i < list.Count; i += 5)
@@ -642,11 +653,13 @@ public class EncyclopediaScreen : MonoBehaviour
                 }
                 list = shown;
             }
+            list = Shown(tab, list);
+            firstShown = list.FirstOrDefault(e => !IsLocked(e));
             for (int i = 0; i < list.Count; i++) Card(list[i], (i % 5) * 138f, (i / 5) * 176f + 8f, 1.5f);
             int rows = (list.Count + 4) / 5;
             gridContent.sizeDelta = new Vector2(0f, rows * 176f + 8f);
         }
-        KeepScroll(gridScroll, y, picked);
+        KeepScroll(gridScroll, y, findMoved ? null : picked);
     }
 
     // the Elements tab (Tommy): the Elemental Primers title, the elements 6 a row 20 under it (Tommy 2026-12-22: all six
@@ -659,14 +672,17 @@ public class EncyclopediaScreen : MonoBehaviour
         const float elementScale = 1.125f, gapX = 12f, gapY = 12f;
         const int perRow = 6;
         float elW = CardW * elementScale, elH = CardH * elementScale;
-        List<EncyEntry> list = Entries(tab);
+        List<EncyEntry> list = Shown(tab, Entries(tab));
+        firstShown = list.FirstOrDefault();
         List<EncyEntry> elements = list.Where(e => ((EncyElement)e).kind == "element").ToList();
         List<EncyEntry> reactions = list.Where(e => ((EncyElement)e).kind != "element").ToList();
         int across = Mathf.Clamp(elements.Count, 1, perRow);
         float bx = (690f - across * elW - (across - 1) * gapX) / 2f;
         float elTop = 4f + 58f + 20f;
         float bottom = elTop + Mathf.Ceil(elements.Count / (float)perRow) * (elH + gapY) - gapY;
-        TopLeft(LeftTitle(gridContent, "Elemental Primers"), 0f, 4f, 690f, 58f);
+        // a search or a filter can leave only reactions, whose title then goes first
+        if (elements.Count == 0 && reactions.Count > 0) bottom = 4f - 20f;
+        else TopLeft(LeftTitle(gridContent, "Elemental Primers"), 0f, 4f, 690f, 58f);
         for (int i = 0; i < elements.Count; i++) Card(elements[i], bx + (i % perRow) * (elW + gapX), elTop + (i / perRow) * (elH + gapY), elementScale);
         if (reactions.Count > 0)
         {
@@ -848,9 +864,11 @@ public class EncyclopediaScreen : MonoBehaviour
         bool big = tab == "mulches" || tab == "fertilizers";
         float rowGap = big ? 8f : 6f;
         bool first = true;
-        foreach ((string header, List<EncyEntry> items) in Groups(tab))
+        foreach ((string header, List<EncyEntry> all) in Groups(tab))
         {
+            List<EncyEntry> items = Shown(tab, all);
             if (items.Count == 0) continue;
+            firstShown ??= items[0];
             if (header != null)
             {
                 // a title on the name plate (Tommy): 4 under the top, otherwise 20 clear of the row above (its row gap
@@ -1863,6 +1881,7 @@ public class EncyclopediaScreen : MonoBehaviour
             right = detailScroll.content != null ? detailScroll.content.anchoredPosition.y : 0f,
         });
         if (trail.Count > TrailMax) trail.RemoveAt(0);
+        ShowOnLeft(t, id);
         Go(t, id);
     }
 
@@ -1874,12 +1893,14 @@ public class EncyclopediaScreen : MonoBehaviour
         trail.RemoveAt(trail.Count - 1);
         tab = p.tab;
         if (p.pick != null) sel[p.tab] = p.pick;
+        ShowOnLeft(p.tab, p.pick);
         rarity = p.rarity;
         HideTip();
         leftAt = p.left;
         rightAt = p.right;
         try
         {
+            DrawFind();
             RenderLeft();
             RenderDetail();
             DrawTabs();

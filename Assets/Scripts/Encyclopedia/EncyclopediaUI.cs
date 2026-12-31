@@ -138,6 +138,15 @@ public static class EncyclopediaUI
         return face;
     }
 
+    // a text of its own, without a shadow (the search field's, which moves it as the player writes)
+    public static TextMeshProUGUI Bare(Transform parent, string name, float size, Color color)
+    {
+        TextMeshProUGUI t = NewRect(name, parent).gameObject.AddComponent<TextMeshProUGUI>();
+        Style(t, size, TextAlignmentOptions.TopLeft, false);
+        t.color = color;
+        return t;
+    }
+
     // a text that wraps and takes the room its row or column has left
     public static TextMeshProUGUI Para(Transform parent, string s, float size, Color color, Color shadow, float shadowPx = 2f)
     {
