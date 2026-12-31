@@ -325,7 +325,7 @@ for path in sorted(glob.glob(os.path.join(PLANTS, '*.cs'))):
             else:
                 problems.append((cls, name, 'block bodied with %d returns' % len(rets)))
     sections = []
-    for n, key, title, getter in ((1, 'attack', 'Attack', 'GetAttackDescription'), (2, 'passive', 'Passive', 'GetPassiveDescription'),
+    for n, key, title, getter in ((1, 'attack', 'Attack', 'GetAttackDescription'), (2, 'passive', 'Special', 'GetPassiveDescription'),
                                   (3, 'skill', 'Skill', 'GetSkillDesription')):
         # a plant whose path has a name of its own (the Iris's Guard and Sun)
         named = re.search(r'Path%dTitle\s*=>\s*"([^"]+)"' % n, code)

@@ -30,7 +30,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "{GetName()} heals himself for <color=green><b>{maxHealth * BaseRegenPercent:0.#}</b></color> <color=red><b>Health</b></color> per second. After not being damaged for <color=green><b>{RegenBoostDelay:F0}s</b></color>, the healing increases to <color=green><b>{maxHealth * BoostedRegenPercent:0.#}</b></color> per second.\\n\\nIf {GetName()} is being targeted by a <color=#A0522D><b>Physical</b></color> damaging insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>+{DefensiveArmor:F0} Armor</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\\n\\nWhile in <color=orange><b>Guard Stance</b></color>, his attacks become an omnidirectional <color=green><b>Buckler Bash</b></color> dealing <color={PlantData.ElementalColor(elementalType)}><b>{armor * BashDamagePercent:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.\\n\\n{PlantData.RetainAggroLine()}",
      "details": "{GetName()} heals himself for <color=green><b>{BaseRegenPercent * 100f:0.#}%</b></color> <color=red><b>Health</b></color> per second. After not being damaged for <color=green><b>{RegenBoostDelay:F0}s</b></color>, the healing increases to <color=green><b>{BoostedRegenPercent * 100f:F0}%</b></color> per second.\\n\\nIf {GetName()} is being targeted by a <color=#A0522D><b>Physical</b></color> damaging insect, he changes into <color=orange><b>Guard Stance</b></color>, during which he gains <color=#00CED1><b>[({AcornData?.baseDefensiveArmor ?? 20f:F0}) + ({armorpl:F0}/Lvl.)] Armor</b></color>, while losing <color=green><b>{DefensiveAttackSpeedPenalty * 100f:F0}% Attack Speed</b></color> and <color=green><b>{DefensiveAttackRangePenalty * 100f:F0}% Attack Range</b></color>.\\n\\nWhile in <color=orange><b>Guard Stance</b></color>, his attacks become an omnidirectional <color=green><b>Buckler Bash</b></color> dealing <color={PlantData.ElementalColor(elementalType)}><b>[({(AcornData?.baseBashDamagePercent ?? 0.5f) * 100f:F0}%) + ({bashDmgPl * 100f:F0}%/Lvl.) Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}.\\n\\n{PlantData.RetainAggroLine()}",
@@ -92,7 +92,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Generates <color=yellow><b>{_sunGenerated}</b></color> <color=yellow>Sun</color> every <color=green><b>{SunGenInterval:F1}s</b></color>. Each projectile or melee attack hit by a plant within her radius reduces the timer by <color=green><b>{_sunTimerReductionBase:F1}s</b></color> [<color=#FFB6C1><b>+{_sunTimerReductionMP:F2}s</b></color>].",
      "details": "Generates <color=yellow><b>[({(AData?.baseSunGenerated ?? 6)}) + ({sunpl}/Lvl.)]</b></color> <color=yellow>Sun</color> every <color=green><b>{passiveCooldown:F0}</b></color> seconds. Each projectile or melee attack hit by a plant within her radius reduces the timer by <color=green><b>[({(AData?.baseSunTimerReduction ?? 0.3f):F1}) + ({sunTimerpl:F1}/Lvl.)]</b></color> seconds <color=#FFB6C1>[+{mpMult * 100f:F1}% Magic Power]</color>.",
@@ -150,7 +150,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "A droplet that lands on a target without a puddle of hers makes one where it lands, <color=green><b>{PuddleStartRadius * 2f:0.#}</b></color> tile across. Each further droplet on that target grows it by <color=green><b>{PuddleGrowthPerHit * 2f:0.#}</b></color>, up to <color=green><b>{PuddleMaxRadius * 2f:0.#}</b></color> tiles across, and renews its <color=green><b>{PuddleDuration:0.#}s</b></color>. Puddles stay where they are made. She keeps up to <color=green><b>{MaxPuddles}</b></color> at once; a new one dries up the oldest.\\n\\nPlants and friendly minions in a puddle are <color={AloeGellifiedEffect.TextColor}><b>Aloe Gellified</b></color>, given every <color=green><b>{AloeGellifiedEffect.RenewEvery:0.##}s</b></color> for <color=green><b>{AloeGellifiedEffect.Lasts:0.##}s</b></color>: they heal <color=green><b>{PuddleHealPerSecond:0.#}</b></color> [<color=#FFB6C1><b>+{PuddleHealBonus:0.#}</b></color>] Health a second, and plants cool by <color=#4FC3F7><b>{PuddleCoolingPerSecond:0.#}</b></color> degrees a second, down to <color=green><b>10</b></color>. Several of her puddles count once; another Aloe Vera's puddles add their own.",
      "details": "A droplet that lands on a target without a puddle of hers makes one where it lands, <color=green><b>{PuddleStartRadius * 2f:0.#}</b></color> tile across. Each further droplet on that target grows it by <color=green><b>{PuddleGrowthPerHit * 2f:0.#}</b></color>, up to <color=green><b>{PuddleMaxRadius * 2f:0.#}</b></color> tiles across, and renews its <color=green><b>{PuddleDuration:0.#}s</b></color>. Puddles stay where they are made. She keeps up to <color=green><b>{MaxPuddles}</b></color> at once; a new one dries up the oldest.\\n\\nPlants and friendly minions in a puddle are <color={AloeGellifiedEffect.TextColor}><b>Aloe Gellified</b></color>, given every <color=green><b>{AloeGellifiedEffect.RenewEvery:0.##}s</b></color> for <color=green><b>{AloeGellifiedEffect.Lasts:0.##}s</b></color>: they heal <color=green><b>[({PuddleBaseHeal:0.#}) + ({PuddleHealPerLevel:0.#}/Lvl.) + <color=#FFB6C1>{PuddleHealMagicPowerScaling * 100f:0.#}% Magic Power</color> + <color=#FFB6C1>{PuddleHealMaxHealthScaling * 100f:0.#}% Max Health</color>]</b></color> Health a second, and plants cool by <color=#4FC3F7><b>[({AVData?.puddleCoolingPerSecond ?? 1.5f:0.#}) + ({PuddleCoolingPerLevel:0.#}/Lvl.)]</b></color> degrees a second, down to <color=green><b>10</b></color>. Several of her puddles count once; another Aloe Vera's puddles add their own.",
@@ -211,7 +211,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Dealing Wind Damage applies <color=green><b>{InitialErosionStacks}</b></color> stacks of <color=#E0E0E0><b>Wind Erosion</b></color> for <color=green><b>{ErosionDuration * ErosionProcChance:F1}s</b></color>, reducing <color=#00CED1><b>Armor</b></color> and <color=#9370DB><b>Magic Resist</b></color> by <color=red><b>{(int)ErosionReductionPerStack}</b></color> per stack. If the target is already afflicted with <color=#E0E0E0><b>Wind Erosion</b></color>, adds <color=green><b>1</b></color> stack instead.",
      "details": "Dealing Wind Damage applies <color=green><b>[({baseStacks}) + ({spl}/Lvl.)]</b></color> stacks of <color=#E0E0E0><b>Wind Erosion</b></color> for <color=green><b>{ErosionDuration * ErosionProcChance:F1}</b></color> seconds, reducing <color=#00CED1><b>Armor</b></color> and <color=#9370DB><b>Magic Resist</b></color> by <color=red><b>{(int)baseRed}</b></color> per stack. If the target is already afflicted with <color=#E0E0E0><b>Wind Erosion</b></color>, adds <color=green><b>1</b></color> stack instead.",
@@ -273,7 +273,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "{GetName()} gains <color=green><b>{ElementalAffinityBonusBase * 100f:F0}%</b></color> [<color=#FFB6C1><b>+{ElementalAffinityBonusMP * 100f:F0}%</b></color>] base <color=green><b>Elemental Affinity</b></color> and <color=green><b>{GrassDamageBonusBase * 100f:F0}%</b></color> [<color=#FFB6C1><b>+{GrassDamageBonusMP * 100f:F0}%</b></color>] base <color=green><b>Grass Damage</b></color>.\\n\\nPlants within her mist are granted <color=#4FC3F7><b>Blooming Vapor</b></color>, increasing their <color=green><b>Elemental Affinity</b></color> by <color=green><b>{BlessingAffinity * 100f:F0}%</b></color> and <color=green><b>Grass Damage</b></color> by <color=green><b>{BlessingGrassDamage * 100f:F0}%</b></color> ({BlessingShare * 100f:F0}% of her own). Their <color=green><b>Germinate</b></color> triggers detonate <color=green><b>{GerminateSpeedupBonus:F1}s</b></color> earlier.",
      "details": "{GetName()} gains <color=green><b>[({(BData?.baseElementalAffinityBonus ?? 0.24f) * 100f:F0}%) + ({eapl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{mpMult * 100f:F0}% Magic Power</color>]</b></color> base <color=green><b>Elemental Affinity</b></color> and <color=green><b>[({(BData?.baseGrassDamageBonus ?? 0.2f) * 100f:F0}%) + ({gdpl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{mpMult * 100f:F0}% Magic Power</color>]</b></color> base <color=green><b>Grass Damage</b></color>.\\n\\nPlants within her mist are granted <color=#4FC3F7><b>Blooming Vapor</b></color>, increasing their <color=green><b>Elemental Affinity</b></color> and <color=green><b>Grass Damage</b></color> by <color=green><b>[({(BData?.baseBlessingShare ?? 0.85f) * 100f:F0}%) + ({sharepl * 100f:F0}%/Lvl.)]</b></color> of her own, and making their <color=green><b>Germinate</b></color> triggers detonate <color=green><b>[({(BData?.baseGerminateSpeedup ?? 0.5f):F1}s) + ({gspl:F1}s/Lvl.)]</b></color> earlier.",
@@ -336,7 +336,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Each stack of <color=#B2EBF2><b>Talon Focus</b></color> deals an additional <color=green><b>{PassiveDamagePerStack:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} on hit.",
      "details": "Each stack of <color=#B2EBF2><b>Talon Focus</b></color> deals an additional <color=green><b>[({BOPData?.basePassiveDamagePerStack ?? 3f:F0}) + ({dmgpl:F0}/Lvl.)]</b></color> {PlantData.DamageTypeLabel(damageType)} on hit.",
@@ -395,7 +395,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Illuminates the surrounding area allowing plants to gain vision on insects. Her <color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>{LightShare * 100f:F0}%</b></color> of her <color=green><b>Attack Range</b></color>.\\n\\nThe {GetName()} is watched over by one of her <color=#FFD700><b>Golden Wisps</b></color>, which grants her <color=green><b>+{WispMagicArmor}</b></color> <color=#FF69B4><b>Magic Armor</b></color>. Whenever the {GetName()} receives direct <color=#FFB6C1><b>Magic Damage</b></color>, the wisp retaliates, dealing <color=green><b>{BoltDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.",
      "details": "Illuminates the surrounding area allowing plants to gain vision on insects. Her <color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>[({(CData?.baseLightShare ?? 1f) * 100f:F0}%) + ({lightpl * 100f:F0}%/Lvl.)]</b></color> of her <color=green><b>Attack Range</b></color>.\\n\\nThe {GetName()} is watched over by one of her <color=#FFD700><b>Golden Wisps</b></color>, which grants her <color=green><b>+[({CData?.baseWispMagicArmor ?? 12f:F0}) + ({mrpl:F0}/Lvl.)]</b></color> <color=#FF69B4><b>Magic Armor</b></color>. Whenever the {GetName()} receives direct <color=#FFB6C1><b>Magic Damage</b></color>, the wisp retaliates, dealing <color=green><b>[({CData?.baseBoltDamage ?? 36f:F0}) + ({boltpl:F0}/Lvl.)]</b></color> {PlantData.DamageTypeLabel(damageType)}.",
@@ -458,7 +458,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Select a tile to form a <color=#B87333><b>Soil Bond</b></color> with the plant there. The bonded plant shares its targeting range with the {GetName()}. Every time the plant hits an attack, it reduces time before the {GetName()}'s next attack by <color=green><b>{CountdownBonus:F2}</b></color> seconds. In return, the bonded plant gains Attack Range equal to <color=green><b>{SoilBondEffect.RangeBonusFraction * 100f:F0}%</b></color> of the {GetName()}'s own.",
      "details": "Select a tile to form a <color=#B87333><b>Soil Bond</b></color> with the plant there. The bonded plant shares its targeting range with the {GetName()}. Every time the plant hits an attack, it reduces time before the {GetName()}'s next attack by <color=green><b>[({GData?.bondCountdownBonus ?? 0.3f:F2}) + ({cbpl:F2}/Lvl.)]</b></color> seconds. In return, the bonded plant gains Attack Range equal to <color=green><b>{SoilBondEffect.RangeBonusFraction * 100f:F0}%</b></color> of the {GetName()}'s own.",
@@ -518,10 +518,10 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Every <color=green><b>1%</b></color> of <color=#FFD700><b>Critical Chance</b></color> above <color=green><b>100%</b></color> will be converted to <color=green><b>{currentConversion:F1}%</b></color> <color=#FFD700><b>Critical Damage</b></color>.\\n\\nThe Cattail's shots against <color=#B2EBF2>flying</color> insects will knock them <color=#A0522D><b>Grounded</b></color> for <color=green><b>{GroundDuration:F1}</b></color> seconds.\\n\\nCurrent <color=#FFD700><b>Critical Damage</b></color> Bonus: <color=green><b>{_overcritBonus * 100f:F1}%</b></color>",
-     "details": "Every <color=green><b>1%</b></color> of <color=#FFD700><b>Critical Chance</b></color> above <color=green><b>100%</b></color> will be converted to <color=green><b>[({baseConv:F1}) + ({convpl:F1}/Lvl.)]%</b></color> <color=#FFD700><b>Critical Damage</b></color>.\\n\\nThe Cattail's shots against <color=#B2EBF2>flying</color> insects will knock them <color=#A0522D><b>Grounded</b></color> for <color=green><b>[({CData?.groundDuration ?? 6f:F1}) + ({grndpl:F1}/Lvl.)]</b></color> seconds.\\n\\nPassive Base <color=#FFD700><b>Critical Chance</b></color> bonus: <color=green><b>[({(CData?.baseCritChanceBonus ?? 0.1f) * 100f:F0}%) + ({critpl * 100f:F0}%/Lvl.)]</b></color>.",
+     "details": "Every <color=green><b>1%</b></color> of <color=#FFD700><b>Critical Chance</b></color> above <color=green><b>100%</b></color> will be converted to <color=green><b>[({baseConv:F1}) + ({convpl:F1}/Lvl.)]%</b></color> <color=#FFD700><b>Critical Damage</b></color>.\\n\\nThe Cattail's shots against <color=#B2EBF2>flying</color> insects will knock them <color=#A0522D><b>Grounded</b></color> for <color=green><b>[({CData?.groundDuration ?? 6f:F1}) + ({grndpl:F1}/Lvl.)]</b></color> seconds.\\n\\nSpecial Base <color=#FFD700><b>Critical Chance</b></color> bonus: <color=green><b>[({(CData?.baseCritChanceBonus ?? 0.1f) * 100f:F0}%) + ({critpl * 100f:F0}%/Lvl.)]</b></color>.",
      "upgrades": [
       "Increase Base <color=#FFD700><b>Critical Chance</b></color> by <color=green><b>{critpl * 100f:F0}%</b></color> per level. [<color=green><b>+{critpl * effectivePath2Level * 100f:F0}%</b></color>]",
       "Increase <color=#A0522D><b>Grounded</b></color> duration by <color=green><b>{grndpl:F1}</b></color> seconds per level. [<color=green><b>+{grndpl * effectivePath2Level:F1}</b></color>]",
@@ -578,7 +578,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "The {GetName()}'s attack chains up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color>-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.\\n\\nThe {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing <color=#FFB6C1><b>{(InterceptBase + InterceptBonus) * 100f:F0}%</b></color> of the original damage.\\n\\nCooldown: <color=green><b>{InterceptCooldown:0.##}s</b></color>",
      "details": "The {GetName()}'s attack chains up to <color=green><b>{Chains}</b></color> subsequent insects within a <color=green><b>{ChainJump / Tile.CellSize:0.##}</b></color>-radius <color=#FF80C0><b>On-Hit</b></color>. Each chain deals <color=green><b>{ChainFalloff * 100f:F0}%</b></color> reduced damage.\\n\\nThe {GetName()} intercepts insects' projectiles before they hit their target, turning them into his own and returning them to the sender, dealing <color=#FFB6C1><b>[{InterceptBase * 100f:0.##}% + {InterceptMpScaling * 100f:0.##}% per Magic Power]</b></color> of the original damage.\\n\\nCooldown: <color=green><b>{InterceptCooldown:0.##}s</b></color>",
@@ -632,14 +632,14 @@
       "Increase <color=green><b>Base Shroomlet Attack Damage</b></color> by <color=green><b>{sadpl:F0}</b></color> per level. [<color=green><b>+{sadpl * effectivePath1Level:F0}</b></color>]",
       "Increase <color=green><b>Base Shroomlet Attack Speed</b></color> by <color=green><b>{saspl:F2}</b></color> per level. [<color=green><b>+{saspl * effectivePath1Level:F2}</b></color>]"
      ],
-     "maxBonus": "Each attack hit reduces the <color=green><b>Passive Cooldown</b></color> by <color=green><b>1s</b></color>.",
+     "maxBonus": "Each attack hit reduces the <color=green><b>Special Cooldown</b></color> by <color=green><b>1s</b></color>.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetAttackDescription"
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Conjures a Ghost Shroomlet every <color=green><b>{passiveCooldown:F1}s</b></color> (up to <color=green><b>{ShroomletTarget}</b></color>) that holds position until an enemy comes into sight, then engages with {PlantData.DamageTypeLabel(damageType)} attacks dealing <color={PlantData.ElementalColor(elementalType)}><b>{ShroomletAttackDamage:F0}</b></color> damage. Each Shroomlet has <color=green><b>{ShroomletHealth:F0}</b></color> HP.",
      "details": "Conjures a Ghost Shroomlet every <color=green><b>[({data.basePassiveCooldown:F1}) - ({cdpl:F1}/Lvl.)]</b></color> seconds (up to <color=green><b>[({GData?.baseShroomletCount ?? 1}) + ({spl}/Lvl.)]</b></color>) that holds position until an enemy comes into sight, then engages with {PlantData.DamageTypeLabel(damageType)} attacks dealing <color={PlantData.ElementalColor(elementalType)}><b>[({GData?.shroomletBaseAttackDamage ?? 8f:F0}) + ({sadpl2:F0}/Lvl.)]</b></color> damage (<color=green><b>[({GData?.shroomletBaseHealth ?? 50f:F0}) + ({shpl:F0}/Lvl.)]</b></color> HP).",
@@ -702,7 +702,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Targets injured plants before insects. Embers heal plants for <color=green><b>{HealAmountBase:F0}</b></color> [<color=#FFB6C1><b>+{HealAmountMP:F0}</b></color>] health and increase temperature by <color=orange><b>{TemperatureAmountBase:F1}</b></color> [<color=#FFB6C1><b>+{TemperatureAmountMP:F1}</b></color>] until comfort. Plants within <color=green><b>{GData?.auraRadius ?? 1.5f:F1}</b></color> radius receive half the effect.",
      "details": "Targets injured plants before insects. Embers heal plants for <color=green><b>[({GData?.healAmount ?? 25f:F0}) + ({healpl:F0}/Lvl.) + <color=#FFB6C1>{healMP * 100f:F0}% Magic Power</color>]</b></color> health and increase temperature by <color=orange><b>[({GData?.temperatureAmount ?? 2f:F1}) + ({temppl:F1}/Lvl.) + <color=#FFB6C1>{tempMP * 100f:0.#}% Magic Power</color>]</b></color> until comfort. Plants within <color=green><b>{GData?.auraRadius ?? 1.5f:F1}</b></color> radius receive half the effect.",
@@ -765,7 +765,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Dealing damage inflicts <color=#88FF88>Fungal Glow</color>, causing the insect to emit a faint light for <color=green><b>{FungalGlowDuration:F0}s</b></color>. When a glowing insect takes <color=#4FC3F7><b>Water</b></color> damage, the duration is refreshed. Whenever an insect affected by <color=#88FF88>Fungal Glow</color> dies, the {GetName()} generates <color=yellow><b>{DeathSunGeneration}</b></color> <color=yellow>Sun</color>.",
      "details": "Dealing damage inflicts <color=#88FF88>Fungal Glow</color>, causing the insect to emit a faint light for <color=green><b>[({GMData?.fungalGlowDuration ?? 6f:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds. When a glowing insect takes <color=#4FC3F7><b>Water</b></color> damage, the duration is refreshed. Whenever an insect affected by <color=#88FF88>Fungal Glow</color> dies, the {GetName()} generates <color=yellow><b>[({GMData?.deathSunGeneration ?? 3f:F0}) + ({sunpl:F0}/Lvl.)]</b></color> <color=yellow>Sun</color>.",
@@ -825,7 +825,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Each attack hit reduces skill cooldown by <color=green><b>{CDRPerHit:F1}s</b></color>. {DisplayName} gains <color=#00CED1><b>{GrownArmor:F0}</b></color> Base Armor [<color=#FFB6C1><b>+{(HData?.selfArmorMP ?? 0.14f) * 100f:F0}% Magic Power</b></color>]. Plants within attack range (excluding herself) gain <color=#9B30D0><b>Hellebore's Protection</b></color>: increasing their Armor by <color=green><b>{AuraShare * 100f:F0}%</b></color> of {DisplayName}'s Armor (<color=#00CED1><b>{(int)AuraArmor}</b></color>).",
      "details": "Each attack hit reduces skill cooldown by <color=green><b>[({HData?.passiveCDRPerHit ?? 0.5f:F1}) + ({cdrpl:F1}/Lvl.)]</b></color> seconds. {DisplayName} gains <color=#00CED1><b>[({HData?.selfArmorBase ?? 14}) + ({armorpl}/Lvl.)]</b></color> Base Armor [<color=#FFB6C1><b>+{armorMP * 100f:F0}% Magic Power</b></color>]. Plants within attack range (excluding herself) gain <color=#9B30D0><b>Hellebore's Protection</b></color>: increasing their Armor by <color=green><b>[({(HData?.auraShareBase ?? 0.5f) * 100f:F0}%) + ({auraShpl * 100f:F0}%/Lvl.)]</b></color> of {DisplayName}'s Armor.",
@@ -887,7 +887,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Plants within the spiraling wind are blessed with <color=#00FFFF><b>Snow Ward</b></color>, granting a rampant <color=#00CED1><b>Shield</b></color> of <color=green><b>{(int)ShieldRampPerSecond}</b></color>/s [<color=#FFB6C1><b>+{ShieldRampMPBonus:F0}</b></color>], up to <color=#00CED1><b>{ShieldMaxCap:F0}</b></color> [<color=#FFB6C1><b>+{ShieldMaxMPBonus:F0}</b></color>], cooling them from the hot weather by <color=green><b>{CoolingPerSecond:F1}</b></color>/s, and protecting them against the negative effects of <color=#E8D9A8><b>Sandstorm</b></color>.\\n\\nThe effect lingers for <color=green><b>{SnowWardLingerText}</b></color>. <color=#00CED1><b>Shield</b></color> ramp and cap scale with {GetName()}'s <color=#FF6B81><b>Heals & Shield Bonus</b></color>.{CannotStackNote}",
      "details": "Plants within the spiraling wind are blessed with <color=#00FFFF><b>Snow Ward</b></color>, granting a rampant <color=#00CED1><b>Shield</b></color> of <color=green><b>[({HData?.baseShieldRampPerSecond ?? 4f:F0}) + ({ramppl:F0}/Lvl.) + <color=#FFB6C1>{(HData?.shieldRampMagicPowerScaling ?? 0.1f) * 100f:F0}% Magic Power</color>]</b></color>/s, up to <color=#00CED1><b>[({HData?.baseShieldMax ?? 40f:F0}) + ({maxpl:F0}/Lvl.) + <color=#FFB6C1>{(HData?.shieldMaxMagicPowerScaling ?? 0.5f) * 100f:F0}% Magic Power</color>]</b></color>, cooling them from the hot weather by <color=green><b>[({HData?.baseCoolingPerSecond ?? 1f:F1}) + ({coolpl:F1}/Lvl.)]</b></color>/s, and protecting them against the negative effects of <color=#E8D9A8><b>Sandstorm</b></color>.\\n\\nThe effect lingers for <color=green><b>{SnowWardLingerText}</b></color>. <color=#00CED1><b>Shield</b></color> ramp and cap scale with {GetName()}'s <color=#FF6B81><b>Heals & Shield Bonus</b></color>.{CannotStackNote}",
@@ -906,7 +906,7 @@
      "title": "Skill",
      "method": "GetPath3Description",
      "overview": "Conjures a blizzard blowing toward a targeted location for <color=green><b>{skillDuration:F0}s</b></color>, dealing <color=green><b>{BlizzardDamagePerSecond:F0}</b></color> [<color=#FFB6C1><b>+{BlizzardDamageMPBonus:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} per second to insects within it, and afflicting plants within it with <color=#00FFFF><b>Snow Ward</b></color>, granting <color=#00CED1><b>Shield</b></color> of <color=green><b>{(int)(ShieldRampPerSecond * BlizzardPowerMultiplier)}</b></color>/s and cooling of <color=green><b>{(CoolingPerSecond * BlizzardPowerMultiplier):F1}</b></color>/s.",
-     "details": "Conjures a blizzard blowing toward a targeted location for <color=green><b>{skillDuration:F0}s</b></color>, dealing <color=green><b>[({HData?.baseBlizzardDamagePerSecond ?? 20f:F0}) + ({dmgpl:F0}/Lvl.) + <color=#FFB6C1>{(HData?.blizzardDamageMagicPowerScaling ?? 0.5f) * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} per second to insects within it, and afflicting plants within it with the same <color=#00FFFF><b>Snow Ward</b></color> as her Passive, with its <color=#00CED1><b>Shield</b></color> regenerating at <color=green><b>[({HData?.baseBlizzardPowerMultiplier ?? 1.5f:F1}x) + ({powpl:F1}/Lvl.)]</b></color> the rate (its cap is unaffected).",
+     "details": "Conjures a blizzard blowing toward a targeted location for <color=green><b>{skillDuration:F0}s</b></color>, dealing <color=green><b>[({HData?.baseBlizzardDamagePerSecond ?? 20f:F0}) + ({dmgpl:F0}/Lvl.) + <color=#FFB6C1>{(HData?.blizzardDamageMagicPowerScaling ?? 0.5f) * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} per second to insects within it, and afflicting plants within it with the same <color=#00FFFF><b>Snow Ward</b></color> as her Special, with its <color=#00CED1><b>Shield</b></color> regenerating at <color=green><b>[({HData?.baseBlizzardPowerMultiplier ?? 1.5f:F1}x) + ({powpl:F1}/Lvl.)]</b></color> the rate (its cap is unaffected).",
      "upgrades": [
       "Increase damage by <color=green><b>{dmgpl:F0}</b></color> per second per level. [<color=green><b>+{dmgpl * effectivePath3Level:F0}</b></color>]",
       "Increase power multiplier by <color=green><b>{powpl:F1}x</b></color> per level. [<color=green><b>+{powpl * effectivePath3Level:F1}x</b></color>]",
@@ -956,7 +956,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "The <color=#4FC3F7><b>{DisplayName}</b></color> can be repositioned to <b>Protect</b> a plant in range.\\n\\nWhen <b>Protecting</b> a plant, <color=green><b>{GuardShare * 100f:F0}%</b></color> of direct damage taken by the plant will be redirected to the <color=#4FC3F7><b>{DisplayName}</b></color> as {PlantData.DamageTypeLabel(DamageType.True)}.\\n\\nThe <color=#4FC3F7><b>{DisplayName}</b></color> generates <color=green><b>{SunMade}</b></color> <color=yellow>Sun</color> every <color=green><b>{SunInterval:F1}</b></color> seconds. Taking damage from <b>Protecting</b> a plant reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutPerShare ?? 1f)}</b></color>.",
      "details": "The <color=#4FC3F7><b>{DisplayName}</b></color> can be repositioned to <b>Protect</b> a plant in range.\\n\\nWhen <b>Protecting</b> a plant, <color=green><b>[({(IrisStats?.baseGuardShare ?? 0.5f) * 100f:F0}%) + ({sharepl:F0}%/Lvl.)]</b></color> of direct damage taken by the plant will be redirected to the <color=#4FC3F7><b>{DisplayName}</b></color> as {PlantData.DamageTypeLabel(DamageType.True)}.\\n\\nThe <color=#4FC3F7><b>{DisplayName}</b></color> generates <color=green><b>[({IrisStats?.baseSunGenerated ?? 8}) + ({sunpl}/Lvl.)]</b></color> <color=yellow>Sun</color> every <color=green><b>{SunInterval:F1}</b></color> seconds. Taking damage from <b>Protecting</b> a plant reduces the cooldown by <color=green><b>{Seconds(IrisStats?.sunCutPerShare ?? 1f)}</b></color>.",
@@ -1016,7 +1016,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Hitting a target releases air bubbles, granting plants within range <color=green><b>{OxygenReplenishPerHit:F1}</b></color> <color=#4FC3F7><b>Oxygen</b></color>. For every <color=green><b>{OxygenRequirementPerSun:F0}</b></color> <color=#4FC3F7><b>Oxygen</b></color> provided, Kelp produces <color=yellow><b>{SunPerThreshold}</b></color> <color=yellow>Sun</color>.",
      "details": "Hitting a target releases air bubbles, granting plants within range <color=green><b>[({KData?.baseOxygenReplenish ?? 5f:F1}) + ({oxypl:F1}/Lvl.)]</b></color> <color=#4FC3F7><b>Oxygen</b></color>. For every <color=green><b>[({KData?.baseOxygenRequirement ?? 100f:F0}) - ({reqpl:F0}/Lvl.)]</b></color> <color=#4FC3F7><b>Oxygen</b></color> provided, Kelp produces <color=yellow><b>1</b></color> <color=yellow>Sun</color>.",
@@ -1083,7 +1083,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Can share a tile with another plant.\\n\\nLeaves his tile to fight insects on the ground within <color=green><b>{attackRange:0.#}</b></color> tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him. The one he is fighting stops to fight back once it sees him.\\n\\nGains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.12f, look?.path2EvasionPerLevel ?? 0.02f)} <color=green><b>Evasion</b></color> and {Share(PassiveStealth, look?.passiveStealth ?? 0.12f, look?.path2StealthPerLevel ?? 0.02f)} <color=green><b>Stealth</b></color>, the chance to stay unseen after he attacks. Both are doubled while he is in darkness.\\n\\n<color=green><b>Lethal Strike:</b></color> every <color=green><b>{passiveCooldown:0.#}</b></color> seconds, teleports behind the strongest flying insect within <color=green><b>{LethalRange:0.#}</b></color> tiles, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * LethalDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} as an attack from behind, and grounds it for <color=green><b>{LethalGroundSeconds:0.#}</b></color> seconds. Carriers drop the insect they are carrying.",
      "details": "Can share a tile with another plant.\\n\\nLeaves his tile to fight insects on the ground within <color=green><b>{attackRange:0.#}</b></color> tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him. The one he is fighting stops to fight back once it sees him.\\n\\nGains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.12f, look?.path2EvasionPerLevel ?? 0.02f)} <color=green><b>Evasion</b></color> and {Share(PassiveStealth, look?.passiveStealth ?? 0.12f, look?.path2StealthPerLevel ?? 0.02f)} <color=green><b>Stealth</b></color>, the chance to stay unseen after he attacks. Both are doubled while he is in darkness.\\n\\n<color=green><b>Lethal Strike:</b></color> every <color=green><b>[({data?.basePassiveCooldown ?? 10f:0.#}) - ({LethalCooldownPerLevel:0.#}/Lvl.)]</b></color> seconds, teleports behind the strongest flying insect within <color=green><b>{LethalRange:0.#}</b></color> tiles, dealing <color={PlantData.ElementalColor(elementalType)}><b>[(({(look?.lethalDamage ?? 1.5f) * 100f:F0}%) + ({(look?.path2LethalDamagePerLevel ?? 0.2f) * 100f:F0}%/Lvl.)) Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} as an attack from behind, and grounds it for <color=green><b>{LethalGroundSeconds:0.#}</b></color> seconds. Carriers drop the insect they are carrying.",
@@ -1149,7 +1149,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "The {GetName()} and nearby other plants are granted <color=#B2EBF2><b>Tailwind</b></color>, which grants <color=green><b>+{AttackSpeedBonusBase * 100f:F0}%</b></color> [<color=#FFB6C1><b>+{AttackSpeedBonusMP * 100f:F0}%</b></color>] <color=green><b>Attack Speed</b></color> and <color=green><b>+{ProjectileSpeedBonusBase * 100f:F0}%</b></color> [<color=#FFB6C1><b>+{ProjectileSpeedBonusMP * 100f:F0}%</b></color>] <color=green><b>Projectile Speed</b></color>.",
      "details": "Plants within range, including herself, gain <color=#B2EBF2><b>Tailwind</b></color>: <color=green><b>[({MGData?.baseAttackSpeedBonus ?? 0.15f:F0}%) + ({aspl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{asMP * 100f:F0}% Magic Power</color>]</b></color> Attack Speed and <color=green><b>[({MGData?.baseProjectileSpeedBonus ?? 0.15f:F0}%) + ({pspl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{psMP * 100f:F0}% Magic Power</color>]</b></color> Projectile Speed.",
@@ -1210,7 +1210,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Allies within <color=green><b>Attack Range</b></color> are granted <color=#2ECC71><b>Oleandic Ward</b></color> for <color=green><b>{WardDuration:F1}</b></color> seconds.\\n\\n<color=#2ECC71><b><u>Oleandic Ward</u></b></color>\\nCleanses a random debuff, and locks them out of receiving that debuff while the effect is active. Grants a weak heal of <color=green><b>{WardHealAmount:F0}</b></color> on application, and regenerates <color=green><b>{WardRegenPerLock:F0}</b></color> Health per second for every debuff currently locked.",
      "details": "Allies within <color=green><b>Attack Range</b></color> are granted <color=#2ECC71><b>Oleandic Ward</b></color> for <color=green><b>[({OleanderData?.baseWardDuration ?? 6f:F0}) + ({durpl:F0}/Lvl.)]</b></color> seconds.\\n\\n<color=#2ECC71><b><u>Oleandic Ward</u></b></color>\\nCleanses a random debuff, and locks them out of receiving that debuff while the effect is active. Grants a weak heal of <color=green><b>{WardHealAmount:F0}</b></color> on application, and regenerates <color=green><b>{WardRegenPerLock:F0}</b></color> Health per second for every debuff currently locked.",
@@ -1269,7 +1269,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Target a <color=green><b>Shooter</b></color> plant to form a <color=#B266FF><b>Psionic Bond</b></color>. When the targeted ally shoots, the {GetName()} unleashes a coordinated <color=#B266FF><b>Psionic OldCarrot</b></color>, behaving identically to the Attack, but dealing <color={PlantData.ElementalColor(elementalType)}><b>{PsionicDamageFlat:F0}</b></color> [<color=#FFB6C1><b>+{PsionicDamageMP:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} per hit.\\n\\nCooldown: <color=green><b>{PsionicCooldown:F1}</b></color> seconds.",
      "details": "Target a <color=green><b>Shooter</b></color> plant to form a <color=#B266FF><b>Psionic Bond</b></color>. When the targeted ally shoots, the {GetName()} unleashes a coordinated <color=#B266FF><b>Psionic OldCarrot</b></color>, behaving identically to the Attack, but dealing <color={PlantData.ElementalColor(elementalType)}><b>[({GData?.psionicDamageBase ?? 30f:F0}) + ({dmgpl:F0}/Lvl.) + <color=#FFB6C1>{(GData?.psionicDamageMPScaling ?? 0.5f) * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageTypeLabel(damageType)} per hit.\\n\\nCooldown: <color=green><b>[({GData?.psionicCooldownBase ?? 3f:F1}) - ({cdpl:F1}/Lvl.)]</b></color> seconds.",
@@ -1277,7 +1277,7 @@
       "Decrease Psionic OldCarrot cooldown by <color=green><b>{cdpl:F1}s</b></color> per level. [<color=green><b>-{cdpl * effectivePath2Level:F1}s</b></color>]",
       "Increase Psionic OldCarrot damage by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath2Level:F0}</b></color>]"
      ],
-     "maxBonus": "While bonded, both the {GetName()} and the bonded plant gain <color=green><b>{BondMaxLevelBonus * 100f:F0}%</b></color> Attack Speed and <color=green><b>{BondMaxLevelBonus * 100f:F0}%</b></color> Passive Cooldown Reduction.",
+     "maxBonus": "While bonded, both the {GetName()} and the bonded plant gain <color=green><b>{BondMaxLevelBonus * 100f:F0}%</b></color> Attack Speed and <color=green><b>{BondMaxLevelBonus * 100f:F0}%</b></color> Special Cooldown Reduction.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetPassiveDescription"
@@ -1330,7 +1330,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "The {GetName()} can be placed on any unobstructed tile, and detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\\n\\nAttacks inflict <color=purple><b>Neurotoxin</b></color> <color=#FF80C0><b>On-Hit</b></color> for <color=green><b>{NeurotoxinDuration:0.##}</b></color> seconds, dealing <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinBaseDamage:F0}</b></color> [<color=#FFB6C1><b>+{NeurotoxinMagicPowerDamage:F0}</b></color>] {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>{NeurotoxinHealthShare * 100f:0.##}%</b></color> of the target's <color=red><b>Current Health</b></color> {NeurotoxinPace}.\\n\\nWhen an insect affected with <color=purple><b>Neurotoxin</b></color> dies, it spreads to the nearest insect within a <color=green><b>{ContagionRange:0.##}</b></color> radius.",
      "details": "The {GetName()} can be placed on any unobstructed tile, and detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\\n\\nAttacks inflict <color=purple><b>Neurotoxin</b></color> <color=#FF80C0><b>On-Hit</b></color> for <color=green><b>{NeurotoxinDuration:0.##}</b></color> seconds, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({PSData?.baseNeurotoxinDamage ?? 24f:F0}) + ({dmgpl:F0}/Lvl.) + </b></color><color=#FFB6C1><b>{NeurotoxinMagicPowerScaling * 100f:0.#}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> {NeurotoxinPace}.\\n\\nWhen an insect affected with <color=purple><b>Neurotoxin</b></color> dies, it spreads to the nearest insect within a <color=green><b>{ContagionRange:0.##}</b></color> radius.",
@@ -1393,7 +1393,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Whenever the {GetName()} would get healed from her attacks, she fills up her {GoldenSapLabel} by <color=#FFD700><b>{SapConversion * 100f:F0}%</b></color> of the healing, and grants herself {BurgeonLabel}, regenerating <color=green><b>{BurgeonHealPerSecond:F0}</b></color> health per second for <color=green><b>{BurgeonDuration:F0}</b></color> seconds and granting <color=#00CED1><b>+{BurgeonArmorBase:F0}</b></color> [<color=#FFB6C1><b>+{BurgeonArmorMP:F0}</b></color>] <color=#00CED1><b>Armor</b></color>.\\n\\nIf the {GetName()} heals a plant while she is blessed by {BurgeonLabel}, she applies the buff at equal strength onto that plant.",
      "details": "Whenever the {GetName()} would get healed from her attacks, she fills up her {GoldenSapLabel} by <color=#FFD700><b>[({(RData?.sapConversion ?? 1f) * 100f:F0}%) + ({convpl * 100f:F0}%/Lvl.)]</b></color> of the healing, and grants herself {BurgeonLabel}, regenerating <color=green><b>[({RData?.burgeonHealPerSecond ?? 12f:F0}) + ({burgpl:F0}/Lvl.)]</b></color> health per second for <color=green><b>{BurgeonDuration:F0}</b></color> seconds and granting <color=#00CED1><b>[({RData?.burgeonBaseArmor ?? 16f:F0}) + ({armorpl:F0}/Lvl.)] Armor</b></color>, multiplied by <color=#FFB6C1><b>(100% + 1% per Magic Power)</b></color>.\\n\\nIf the {GetName()} heals a plant while she is blessed by {BurgeonLabel}, she applies the buff at equal strength onto that plant.",
@@ -1457,7 +1457,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Every <color=green><b>{TauntInterval:0.##}s</b></color>, while above <color=green><b>{TauntMinHealth * 100f:F0}%</b></color> health, he <color=green><b>Taunts</b></color> insects within his attack range for <color=green><b>{TauntDuration:0.##}s</b></color>.\\n\\n{PlantData.DamageTypeLabel(DamageType.Physical)} dealt to plants next to him is given to him: the plant's <color=#00CED1><b>Armor</b></color> reduces it first, then he takes what's left as {PlantData.DamageTypeLabel(IsPath2Maxed ? DamageType.Physical : DamageType.True)}.\\n\\nTaking {PlantData.DamageTypeLabel(DamageType.Physical)} cuts <color=green><b>{CooldownCutOnHit:0.##}s</b></color> off his attack cooldown and hits the attacker back for <color=purple><b>{RetaliationDamage:F0}</b></color> {PlantData.DamageTypeLabel(damageType)}.\\n\\n{PlantData.RetainAggroLine()}",
      "details": "Every <color=green><b>{TauntInterval:0.##}s</b></color>, while above <color=green><b>{TauntMinHealth * 100f:F0}%</b></color> health, he <color=green><b>Taunts</b></color> insects within his attack range for <color=green><b>{TauntDuration:0.##}s</b></color>.\\n\\n{PlantData.DamageTypeLabel(DamageType.Physical)} dealt to plants next to him is given to him: the plant's <color=#00CED1><b>Armor</b></color> reduces it first, then he takes what's left as {PlantData.DamageTypeLabel(IsPath2Maxed ? DamageType.Physical : DamageType.True)}.\\n\\nTaking {PlantData.DamageTypeLabel(DamageType.Physical)} cuts <color=green><b>{CooldownCutOnHit:0.##}s</b></color> off his attack cooldown and hits the attacker back for <color=purple><b>[{RetaliationArmorPercent * 100f:F0}% Armor]</b></color> {PlantData.DamageTypeLabel(damageType)}.\\n\\n{PlantData.RetainAggroLine()}",
@@ -1521,7 +1521,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Bond with a plant, excluding other <color=#00FFFF><b>Snowdrops</b></color> or other plants already bound.\\n\\nAttacks against unmarked targets deal <color=#00FFFF><b>{SnowMarkFlatDamage:F0}</b></color> + <color=#00FFFF><b>{(SnowMarkPercent - SnowMarkPercentMP) * 100f:F1}%</b></color> [<color=#FFB6C1><b>+{SnowMarkPercentMP * 100f:F1}%</b></color>] of its <color=red><b>Max Health</b></color> as {PlantData.DamageTypeLabel(damageType)}, and apply <color=#00FFFF><b>Snow Mark</b></color> for <color=green><b>{SnowMarkDuration:F0}s</b></color> <color=#FF80C0><b>On-Hit</b></color>.\\n\\nThe bonded plant will target at highest priority the <color=#00FFFF><b>Snow Marked</b></color> insect. Direct damage inflicted by the bonded plant against the <color=#00FFFF><b>Marked</b></color> insect detonates the <color=#00FFFF><b>Snow Mark</b></color>, dealing <color=#00FFFF><b>{SnowMarkFlatDamage:F0}</b></color> + <color=#00FFFF><b>{SnowMarkPercent * 100f:F1}%</b></color> of the target's <color=red><b>Max Health</b></color> as {PlantData.DamageTypeLabel(damageType)}. If the detonation was dealt by an <color=#00FFFF><b>Attack</b></color>, deal <color=#00FFFF><b>{SnowMarkPercent * 400f:F1}%</b></color> <color=red><b>Max Health</b></color> instead.\\n\\n<color=#00FFFF><b>Snow Mark</b></color> deals <color=green><b>{MarkShieldMultiplier * 100f:F0}%</b></color> damage to <color=grey><b>Shields</b></color>.",
      "details": "Bond with a plant, excluding other <color=#00FFFF><b>Snowdrops</b></color> or other plants already bound.\\n\\nAttacks against unmarked targets deal <color=#00FFFF><b>[({SData?.snowMarkFlatDamageBase ?? 12f:F0}) + ({flatpl:F0}/Lvl.)]</b></color> + <color=#00FFFF><b>[({(SData?.snowMarkDamagePercentBase ?? 0.02f) * 100f:F1}%) + ({pctpl * 100f:F1}%/Lvl.) + <color=#FFB6C1>{(SData?.snowMarkDamagePercentMP ?? 0.01f) * 100f:F0}% Magic Power</color>]</b></color> of its <color=red><b>Max Health</b></color> as {PlantData.DamageTypeLabel(damageType)}, and apply <color=#00FFFF><b>Snow Mark</b></color> for <color=green><b>{SnowMarkDuration:F0}s</b></color> <color=#FF80C0><b>On-Hit</b></color>.\\n\\nThe bonded plant will target at highest priority the <color=#00FFFF><b>Snow Marked</b></color> insect. Direct damage inflicted by the bonded plant against the <color=#00FFFF><b>Marked</b></color> insect detonates the <color=#00FFFF><b>Snow Mark</b></color>, dealing the same bonus as <color=red><b>Max Health</b></color> {PlantData.DamageTypeLabel(damageType)}. If the detonation was dealt by an <color=#00FFFF><b>Attack</b></color>, deal quadruple that <color=red><b>Max Health</b></color> percentage instead.\\n\\n<color=#00FFFF><b>Snow Mark</b></color> deals <color=green><b>[({(SData?.markShieldMultiplierBase ?? 2f) * 100f:F0}%) + ({(SData?.markShieldMultiplierPerLevel ?? 0.4f) * 100f:F0}%/Lvl.)]</b></color> damage to <color=grey><b>Shields</b></color>.",
@@ -1580,7 +1580,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Dealing <color=orange><b>Fire Damage</b></color> applies <color=green><b>{StacksPerHit}</b></color> stack{(StacksPerHit == 1 ? \"\" : \"s\")} of <color=#FF6B1A>Flammable</color> to the target for <color=green><b>{FlammableDuration:F1}s</b></color>, increasing the <color=orange>Burn</color> damage it takes by <color=green><b>{FlammableBonusPerStack * 100f:F0}%</b></color> per stack. <color=orange>Burn</color> effects caused by the {GetName()} last <color=green><b>{BurnDurationBonus * 100f:F0}%</b></color> longer.",
      "details": "Dealing <color=orange><b>Fire Damage</b></color> applies <color=green><b>[({SData?.baseStacksPerHit ?? 1}) + ({spl}/Lvl.)]</b></color> stack{(StacksPerHit == 1 ? \"\" : \"s\")} of <color=#FF6B1A>Flammable</color> to the target for <color=green><b>[({passiveDuration:F1}) + ({ppl * 100f:F0}%/Lvl.)]</b></color> seconds, increasing the <color=orange>Burn</color> damage it takes by <color=green><b>{FlammableBonusPerStack * 100f:F0}%</b></color> per stack. <color=orange>Burn</color> effects caused by the {GetName()} last <color=green><b>[({(SData?.baseBurnDurationBonus ?? 0.5f) * 100f:F0}%) + ({bdpl * 100f:F0}%/Lvl.)]</b></color> longer.",
@@ -1644,7 +1644,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "The <color=orange><b>{DisplayName}</b></color> periodically generates <color=green><b>{sunGenerated}</b></color> <color=yellow>Sun</color> every <color=green><b>{SunGenInterval:F1}</b></color> seconds. Attacks reduce the cooldown by <color=green><b>{cooldownReductionPerHit:F2}</b></color> seconds <color=#FF80C0><b>On-Hit</b></color>.",
      "details": "The <color=orange><b>{DisplayName}</b></color> periodically generates <color=green><b>[({SFData?.baseSunGenerated ?? 10}) + ({sunpl}/Lvl.)]</b></color> <color=yellow>Sun</color> every <color=green><b>{data.basePassiveCooldown:F0}</b></color> seconds. Attacks reduce the cooldown by <color=green><b>[({SFData?.baseCooldownReductionPerHit ?? 0.35f:F2}) + ({cdrpl:F2}/Lvl.)]</b></color> seconds <color=#FF80C0><b>On-Hit</b></color>.",
@@ -1704,7 +1704,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Illuminate the surrounding area allowing plants to see insects.\\n\\n<color=green><b>Base Illumination Range</b></color> is equal to <color=green><b>Attack Range</b></color>.\\n\\nThe radius of the orbital may be toggled from <color=green><b>1</b></color> to <color=green><b>{MaxOrbitRadius}</b></color>.\\n\\nFor each integer of radius above 1, increase <color=orange><b>Attack</b></color> and <color=orange><b>Skill</b></color> damage by <color=green><b>{DistanceBonusDamagePerRadius * 100f:0.#}%</b></color>.\\n\\nEach insect an orbiting petal (<color=orange><b>Attack</b></color> or <color=orange><b>Skill</b></color>) hits reduces its damage by <color=green><b>10%</b></color>, down to a minimum of <color=green><b>50%</b></color> - resetting back to full the moment it completes a lap.",
      "details": null,
@@ -1764,7 +1764,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "{SplashLine()}\\n\\n{SoakLine()}",
      "details": "Attacks deal <color={PlantData.ElementalColor(elementalType)}><b>[{SplashDamageRatio * 100f:F0}% <color=green><b>Attack Damage</b></color>]</b></color> {PlantData.DamageTypeLabel(damageType)} to the <color=green><b>{SplashTargets}</b></color> nearest insects around the target within a <color=green><b>[({WLData?.baseAoERange ?? 0.75f:F2}) + ({aoepl:F2}/Lvl.)]</b></color> radius.\\n\\nDealing damage with attacks and splash damage inflicts a stacking <color=#4FC3F7><b>Soaked</b></color> for <color=green><b>[({WLData?.baseSoakDuration ?? 4f:F1}) + ({soakpl:F1}/Lvl.)]</b></color> [<color=#FFB6C1><b>+{(WLData?.soakDurationMP ?? 1f):F1}s per 100 Magic Power</b></color>] seconds, slowing by <color=green><b>{SoakedEffect.baseSoakSlowness * 100f:F0}%</b></color> + <color=green><b>{SoakedEffect.soakSlownessPerLevel * 100f:F0}%</b></color> per stack, up to <color=#4FC3F7><b>{MaxSoakStacks}</b></color> stacks. <color=#4FC3F7><b>Soaked</b></color> insects are grounded.",
@@ -1824,7 +1824,7 @@
     },
     {
      "key": "passive",
-     "title": "Passive",
+     "title": "Special",
      "method": "GetPath2Description",
      "overview": "Plants within her attack radius gain <color=orange><b>Zinnia's Warmth</b></color>, increasing <color=orange><b>Fire Damage</b></color> by <color=green><b>{FireDamageBonusBase * 100f:F0}%</b></color> [<color=#FFB6C1><b>+{FireDamageBonusMP * 100f:F0}%</b></color>] and <color=#FFB6C1><b>Magic Power</b></color> by <color=green><b>{MagicPowerBonus:F0}</b></color>.",
      "details": "Plants within her attack radius gain <color=orange><b>Zinnia's Warmth</b></color>, increasing <color=orange><b>Fire Damage</b></color> by <color=green><b>[({(ZData?.baseFireDamageBonus ?? 0f) * 100f:F0}%) + ({fdpl * 100f:F0}%/Lvl.) + <color=#FFB6C1>{fdMult * 100f:F0}% Magic Power</color>]</b></color> and <color=#FFB6C1><b>Magic Power</b></color> by <color=green><b>[({(ZData?.baseMagicPowerBonus ?? 0f):F0}) + ({mppl:F0}/Lvl.)]</b></color>.",
@@ -1847,7 +1847,7 @@
       "Increase intensity by <color=green><b>{sipl}</b></color> per level. [<color=green><b>{SunIntensity}</b></color>]",
       "Increase warming by <color=green><b>{heatpl:F1}</b></color> per second per level. [<color=green><b>+{heatpl * effectivePath3Level:F1}</b></color>]"
      ],
-     "maxBonus": "<color=orange><b>Fire</b></color> plants illuminated by the <color=orange><b>Artificial Sun</b></color> benefit from an additional <color=green><b>Passive</b></color> level bonus.",
+     "maxBonus": "<color=orange><b>Fire</b></color> plants illuminated by the <color=orange><b>Artificial Sun</b></color> benefit from an additional <color=green><b>Special</b></color> level bonus.",
      "maxBonusDetails": null,
      "extra": [
       "{exposureBreakdown}"

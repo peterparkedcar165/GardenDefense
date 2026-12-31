@@ -8,7 +8,7 @@ import glob, json, os, re, struct, sys, zlib
 page, out = sys.argv[1], sys.argv[2]
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
 DATA = 'Assets/ScriptableObjects/PlantData/'
-BONUS = ['Auto', 'Attack', 'Passive', 'Skill', 'Hidden']
+BONUS = ['Auto', 'Attack', 'Special', 'Skill', 'Hidden']
 COLOURS = {'green': '#00FF00', 'red': '#FF0000', 'purple': '#A020F0', 'orange': '#FF8000', 'yellow': '#FFEB04', 'white': '#FFFFFF', 'blue': '#0000FF', 'black': '#000000', 'grey': '#808080', 'gray': '#808080'}
 
 def text(path):

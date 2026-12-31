@@ -735,7 +735,7 @@ async function markDeleted(f) {
 }
 
 // ---------------------------------------------------------------- plant view
-const SECTION_TITLES = { attack: ["Attack", "Path 1"], passive: ["Passive", "Path 2"], skill: ["Skill", "Path 3"], growth: ["Plant Growth", "Growth tree"] };
+const SECTION_TITLES = { attack: ["Attack", "Path 1"], passive: ["Special", "Path 2"], skill: ["Skill", "Path 3"], growth: ["Plant Growth", "Growth tree"] };
 let GROWTH = null;
 function plantSections(plant) {
   if (plant.sections) return plant.sections;
@@ -822,7 +822,7 @@ function appendGrowth(c, plant) {
     p.textContent = GROWTH ? "No growth tree for this plant yet." : "The growth tree could not be loaded.";
     box.append(p); c.append(box); return;
   }
-  const PATH = ["", "Attack", "Passive", "Skill"];
+  const PATH = ["", "Attack", "Special", "Skill"];
   tree.steps.forEach((step, si) => {
     const choice = step.nodes.length > 1;
     const sh = document.createElement("div"); sh.className = "step-head";

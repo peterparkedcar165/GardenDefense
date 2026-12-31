@@ -86,7 +86,7 @@
      "note": "player is expected to select the acorn knight again, and then place it on a grass tile"
     },
     {
-     "text": "Awesome! So, since I'm a <b><color=green>Grass</color></b> element plant, I can be placed on <b><color=green>Grass Tiles</color></b>.\nOn top of that, we <b><color=green>Grass</color></b> element plants get a bonus point in our <b>Passive Tree</b> which increases the effectiveness of what makes us unique!",
+     "text": "Awesome! So, since I'm a <b><color=green>Grass</color></b> element plant, I can be placed on <b><color=green>Grass Tiles</color></b>.\nOn top of that, we <b><color=green>Grass</color></b> element plants get a bonus point in our <b>Special Tree</b> which increases the effectiveness of what makes us unique!",
      "wait": "",
      "note": ""
     },
@@ -123,7 +123,7 @@
      "note": "the player is expected to hover over the statspanel then next tutorial proceeds"
     },
     {
-     "text": "Below that, you'll see the <b>Attack</b>, <b>Passive</b> and <b>Skill</b> paths! Hover over any of them to see that intricacies of what I have to offer!",
+     "text": "Below that, you'll see the <b>Attack</b>, <b>Special</b> and <b>Skill</b> paths! Hover over any of them to see that intricacies of what I have to offer!",
      "wait": "HoverPlantPath",
      "note": "the player is expected to hover over either the attack, or passive, or skill tree, once at least one is done, proceed tutorial"
     },
@@ -133,7 +133,7 @@
      "note": "the player is expected to upgrade the attack path, once done, proceed tutorial, during this time, CANNOT upgrade anything else."
     },
     {
-     "text": "Great! Now that the <b>Attack</b> tree is upgraded, I'm a little bit more powerful!\n\nIf you look below, you'll notice that the <b>Passive Tree</b> has an extra level. Remember? It's because you placed me on a <b><color=green>Grass Tile</color></b>!",
+     "text": "Great! Now that the <b>Attack</b> tree is upgraded, I'm a little bit more powerful!\n\nIf you look below, you'll notice that the <b>Special Tree</b> has an extra level. Remember? It's because you placed me on a <b><color=green>Grass Tile</color></b>!",
      "wait": "",
      "note": "player can click on the panel to close the tutorial."
     }
@@ -197,7 +197,7 @@
      "note": ""
     },
     {
-     "text": "Here's where I shine! So, you know how every plant has a passive?\n\nYeah, well mine allows me to raise my buckler, entering a <color=orange><b>Guard Stance</b></color> whenever I sense that an insect sees me as their target!",
+     "text": "Here's where I shine! So, you know how every plant has a Special?\n\nYeah, well mine allows me to raise my buckler, entering a <color=orange><b>Guard Stance</b></color> whenever I sense that an insect sees me as their target!",
      "wait": "",
      "note": ""
     },
@@ -207,7 +207,7 @@
      "note": ""
     },
     {
-     "text": "So, when the <b>Soldier Ant</b> attacks a plant, he hits once, then continues on its way.\nAnother cool thing about my <b>passive</b> is that insects that target me won't leave after hitting me. I'm able to hold their attention while other plants tear them down!",
+     "text": "So, when the <b>Soldier Ant</b> attacks a plant, he hits once, then continues on its way.\nAnother cool thing about my <b>Special</b> is that insects that target me won't leave after hitting me. I'm able to hold their attention while other plants tear them down!",
      "wait": "",
      "note": ""
     }
@@ -234,7 +234,7 @@
      "note": "player is expected to select the sunflower and place her on any dirt tile, once done, proceed tutorial"
     },
     {
-     "text": "See, unlike the <b><color=green>Acorn Knight</color></b>, I'm a <b><color=orange>Fire</color></b> plant, so I can't be placed on <b><color=green>Grass Tiles</color></b>.\n\nWe <b><color=orange>Fire</color></b> plants do however benefit from a <b><color=orange>Sunny Weather</color></b>. So, we get an extra <b>Passive</b> point whenever we're exposed to the <b><color=orange>sun</color></b>!",
+     "text": "See, unlike the <b><color=green>Acorn Knight</color></b>, I'm a <b><color=orange>Fire</color></b> plant, so I can't be placed on <b><color=green>Grass Tiles</color></b>.\n\nWe <b><color=orange>Fire</color></b> plants do however benefit from a <b><color=orange>Sunny Weather</color></b>. So, we get an extra <b>Special</b> point whenever we're exposed to the <b><color=orange>sun</color></b>!",
      "wait": "",
      "note": ""
     },
@@ -244,7 +244,7 @@
      "note": ""
     },
     {
-     "text": "As for my <b>passive</b>, I produce <b><color=orange>Sun</color></b> as time passes, so you'll be able to place and upgrade more plants as long as I'm on the field!\n\nLanding shots with my fireballs also <b>reduces</b> the cooldown on my <b><color=orange>sun</color></b> generation!",
+     "text": "As for my <b>Special</b>, I produce <b><color=orange>Sun</color></b> as time passes, so you'll be able to place and upgrade more plants as long as I'm on the field!\n\nLanding shots with my fireballs also <b>reduces</b> the cooldown on my <b><color=orange>sun</color></b> generation!",
      "wait": "",
      "note": ""
     },
@@ -303,7 +303,7 @@
      "note": ""
     },
     {
-     "text": "My <b>passive</b> makes it so that my attacks inflict <b><color=#4FC3F7>Soaked</color></b> on insects, which <b><color=#87CEEB>Slows</color></b> them down but also <b>grounds</b> flying insects!",
+     "text": "My <b>Special</b> makes it so that my attacks inflict <b><color=#4FC3F7>Soaked</color></b> on insects, which <b><color=#87CEEB>Slows</color></b> them down but also <b>grounds</b> flying insects!",
      "wait": "",
      "note": ""
     },
@@ -399,7 +399,7 @@
      "note": ""
     },
     {
-     "text": "My <b>passive</b> turns that healing into <b><color=#FFD700>Golden Sap</color></b>, and I save it up for my friends!\n\nWhenever a plant near me gets badly hurt, I stop attacking and spend my <b><color=#FFD700>Golden Sap</color></b> to heal it.",
+     "text": "My <b>Special</b> turns that healing into <b><color=#FFD700>Golden Sap</color></b>, and I save it up for my friends!\n\nWhenever a plant near me gets badly hurt, I stop attacking and spend my <b><color=#FFD700>Golden Sap</color></b> to heal it.",
      "wait": "",
      "note": ""
     },
@@ -433,7 +433,7 @@
      "note": ""
     },
     {
-     "text": "Oh, and I'm a <b><color=#7FD8BE>Unique</color></b> plant, so there can only be one of me in your garden at a time.\n\nWe <b><color=purple>Poison</color></b> plants also love the <b>moonlight</b>: on a clear night, we get an extra <b>Passive</b> point!",
+     "text": "Oh, and I'm a <b><color=#7FD8BE>Unique</color></b> plant, so there can only be one of me in your garden at a time.\n\nWe <b><color=purple>Poison</color></b> plants also love the <b>moonlight</b>: on a clear night, we get an extra <b>Special</b> point!",
      "wait": "",
      "note": ""
     },
@@ -443,7 +443,7 @@
      "note": ""
     },
     {
-     "text": "My <b>passive</b> leaves <b><color=purple>Neurotoxin</color></b> in their heads, which keeps hurting them for a while. The more <b><color=red>Health</color></b> they have left, the more it hurts!\n\nAnd when an insect dies with it, it spreads to the next one nearby.",
+     "text": "My <b>Special</b> leaves <b><color=purple>Neurotoxin</color></b> in their heads, which keeps hurting them for a while. The more <b><color=red>Health</color></b> they have left, the more it hurts!\n\nAnd when an insect dies with it, it spreads to the next one nearby.",
      "wait": "",
      "note": ""
     },
@@ -482,7 +482,7 @@
      "note": ""
     },
     {
-     "text": "When it gets dark, most plants only notice insects that are close to them, or standing in the light.\n\nThat's where my <b>passive</b> comes in: my lantern lights up everything around me, so the others can see what they're shooting at!",
+     "text": "When it gets dark, most plants only notice insects that are close to them, or standing in the light.\n\nThat's where my <b>Special</b> comes in: my lantern lights up everything around me, so the others can see what they're shooting at!",
      "wait": "",
      "note": ""
     },
@@ -521,7 +521,7 @@
      "note": ""
     },
     {
-     "text": "See, we <b><color=#4FC3F7>Water</color></b> plants get an extra <b>Passive</b> point when we're in or right next to <b><color=#4FC3F7>Water</color></b>. A bit of <b>Rain</b> does the trick, too!",
+     "text": "See, we <b><color=#4FC3F7>Water</color></b> plants get an extra <b>Special</b> point when we're in or right next to <b><color=#4FC3F7>Water</color></b>. A bit of <b>Rain</b> does the trick, too!",
      "wait": "",
      "note": ""
     },
@@ -570,7 +570,7 @@
      "note": ""
     },
     {
-     "text": "We <b><color=#B2EBF2>Wind</color></b> plants love the breeze up there. Standing on <b>high ground</b> gives us an extra <b>Passive</b> point!",
+     "text": "We <b><color=#B2EBF2>Wind</color></b> plants love the breeze up there. Standing on <b>high ground</b> gives us an extra <b>Special</b> point!",
      "wait": "",
      "note": ""
     },
@@ -580,7 +580,7 @@
      "note": ""
     },
     {
-     "text": "And here's my favorite trick, my <b>passive</b>: when an insect shoots at a plant near me, I catch the shot in the air and send it right back, even stronger!\n\nI do need a few seconds between catches, though.",
+     "text": "And here's my favorite trick, my <b>Special</b>: when an insect shoots at a plant near me, I catch the shot in the air and send it right back, even stronger!\n\nI do need a few seconds between catches, though.",
      "wait": "",
      "note": ""
     },
@@ -614,7 +614,7 @@
      "note": ""
     },
     {
-     "text": "I hurl cursed snowballs at insects, dealing <b><color=#00FFFF>Ice</color></b> <b><color=#FFB6C1>Magic Damage</color></b>.\n\nMy <b>passive</b> also leaves a <b><color=#00FFFF>Snow Mark</color></b> on them. That means they're mine.",
+     "text": "I hurl cursed snowballs at insects, dealing <b><color=#00FFFF>Ice</color></b> <b><color=#FFB6C1>Magic Damage</color></b>.\n\nMy <b>Special</b> also leaves a <b><color=#00FFFF>Snow Mark</color></b> on them. That means they're mine.",
      "wait": "",
      "note": ""
     },
@@ -673,7 +673,7 @@
      "note": ""
     },
     {
-     "text": "Flying doesn't save them, either. Every few seconds my <b>passive</b> puts me behind the strongest one nearby, and my <b><color=green>Lethal Strike</color></b> drops it to the ground.",
+     "text": "Flying doesn't save them, either. Every few seconds my <b>Special</b> puts me behind the strongest one nearby, and my <b><color=green>Lethal Strike</color></b> drops it to the ground.",
      "wait": "",
      "note": ""
     },
@@ -722,7 +722,7 @@
      "note": ""
     },
     {
-     "text": "My <b>passive</b> leaves a puddle where my droplets land. Plants standing in it keep healing and cooling down!",
+     "text": "My <b>Special</b> leaves a puddle where my droplets land. Plants standing in it keep healing and cooling down!",
      "wait": "",
      "note": ""
     },
@@ -766,7 +766,7 @@
      "note": ""
     },
     {
-     "text": "My <b>passive</b>? Nobody picks on the little ones. When a plant right next to me takes <b><color=#A0522D>Physical Damage</color></b>, I take it instead, and whoever hits me gets hit right back.\n\nI also <b><color=green>Taunt</color></b> the insects around me, so they come to me first.",
+     "text": "My <b>Special</b>? Nobody picks on the little ones. When a plant right next to me takes <b><color=#A0522D>Physical Damage</color></b>, I take it instead, and whoever hits me gets hit right back.\n\nI also <b><color=green>Taunt</color></b> the insects around me, so they come to me first.",
      "wait": "",
      "note": ""
     },
@@ -805,7 +805,7 @@
      "note": ""
     },
     {
-     "text": "My <b>passive</b> is called <b><color=#00FFFF>Snow Ward</color></b>. Plants in my wind slowly build up a <b><color=#00CED1>Shield</color></b>, stay cool in the heat, and don't feel a <b><color=#E8D9A8>Sandstorm</color></b> at all!\n\nSo go ahead, place the others close to me.",
+     "text": "My <b>Special</b> is called <b><color=#00FFFF>Snow Ward</color></b>. Plants in my wind slowly build up a <b><color=#00CED1>Shield</color></b>, stay cool in the heat, and don't feel a <b><color=#E8D9A8>Sandstorm</color></b> at all!\n\nSo go ahead, place the others close to me.",
      "wait": "",
      "note": ""
     },
@@ -849,12 +849,12 @@
      "note": ""
     },
     {
-     "text": "My <b>passive</b>, <b><color=orange>Zinnia's Warmth</color></b>, gives the plants around me more <b><color=orange>Fire Damage</color></b> and <b><color=#FFB6C1>Magic Power</color></b>, as long as they stay close!",
+     "text": "My <b>Special</b>, <b><color=orange>Zinnia's Warmth</color></b>, gives the plants around me more <b><color=orange>Fire Damage</color></b> and <b><color=#FFB6C1>Magic Power</color></b>, as long as they stay close!",
      "wait": "",
      "note": ""
     },
     {
-     "text": "And my skill? My very own <b><color=orange>Artificial Sun</color></b>! <b><color=orange>Fire</color></b> plants in its light get their extra <b>Passive</b> point, even at night!\n\nIt's warm, too, so careful on hot days.",
+     "text": "And my skill? My very own <b><color=orange>Artificial Sun</color></b>! <b><color=orange>Fire</color></b> plants in its light get their extra <b>Special</b> point, even at night!\n\nIt's warm, too, so careful on hot days.",
      "wait": "",
      "note": ""
     }
@@ -893,7 +893,7 @@
      "note": ""
     },
     {
-     "text": "My <b>passive</b> shares my power with the plants in my mist: their <b>Elemental Reactions</b> get stronger, they deal more <b><color=green>Grass</color></b> damage, and their <b><color=green>Germinate</color></b> goes off sooner.",
+     "text": "My <b>Special</b> shares my power with the plants in my mist: their <b>Elemental Reactions</b> get stronger, they deal more <b><color=green>Grass</color></b> damage, and their <b><color=green>Germinate</color></b> goes off sooner.",
      "wait": "",
      "note": ""
     },
@@ -927,7 +927,7 @@
      "note": ""
     },
     {
-     "text": "I'm a <b><color=#7FD8BE>Unique</color></b> plant, so there can only be one of me in your garden at a time.\n\nAnd like every <b><color=#B2EBF2>Wind</color></b> plant, I get an extra <b>Passive</b> point on <b>high ground</b>!",
+     "text": "I'm a <b><color=#7FD8BE>Unique</color></b> plant, so there can only be one of me in your garden at a time.\n\nAnd like every <b><color=#B2EBF2>Wind</color></b> plant, I get an extra <b>Special</b> point on <b>high ground</b>!",
      "wait": "",
      "note": ""
     },
@@ -937,7 +937,7 @@
      "note": ""
     },
     {
-     "text": "With my <b>passive</b>, <b><color=#B2EBF2>Talon Focus</color></b> makes every hit hurt more, too.\n\nIt fades when I run out of insects to hit, so keep them coming!",
+     "text": "With my <b>Special</b>, <b><color=#B2EBF2>Talon Focus</color></b> makes every hit hurt more, too.\n\nIt fades when I run out of insects to hit, so keep them coming!",
      "wait": "",
      "note": ""
     },
@@ -981,7 +981,7 @@
      "note": ""
     },
     {
-     "text": "My <b>passive</b> makes every insect I hurt glow for a while, so it can't hide in the dark.\n\nAnd whenever a glowing insect dies, we get a bit of <b><color=orange>Sun</color></b>!",
+     "text": "My <b>Special</b> makes every insect I hurt glow for a while, so it can't hide in the dark.\n\nAnd whenever a glowing insect dies, we get a bit of <b><color=orange>Sun</color></b>!",
      "wait": "",
      "note": ""
     },
@@ -1020,7 +1020,7 @@
      "note": ""
     },
     {
-     "text": "My <b>passive</b>, <b><color=#2ECC71>Oleandic Ward</color></b>, looks after the plants around me. It removes a <b>debuff</b>, keeps it from coming back for a while, and heals them a little!",
+     "text": "My <b>Special</b>, <b><color=#2ECC71>Oleandic Ward</color></b>, looks after the plants around me. It removes a <b>debuff</b>, keeps it from coming back for a while, and heals them a little!",
      "wait": "",
      "note": ""
     },
@@ -1059,7 +1059,7 @@
      "note": ""
     },
     {
-     "text": "My <b>passive</b> makes insects <b><color=#FF6B1A>Flammable</color></b>, so a <b><color=orange>Burn</color></b> hurts them more and more. And when I'm the one who starts the <b><color=orange>Burn</color></b>, it lasts longer, too!",
+     "text": "My <b>Special</b> makes insects <b><color=#FF6B1A>Flammable</color></b>, so a <b><color=orange>Burn</color></b> hurts them more and more. And when I'm the one who starts the <b><color=orange>Burn</color></b>, it lasts longer, too!",
      "wait": "",
      "note": ""
     },
@@ -1103,7 +1103,7 @@
      "note": ""
     },
     {
-     "text": "My <b>passive</b> is a <b><color=#B87333>Soil Bond</color></b>. Click on me, then on the <b>Bond</b> button, and pick a plant that shoots!\n\nI can attack whatever it can reach, and its hits let me attack sooner. In return, it gets a bit of my range.",
+     "text": "My <b>Special</b> is a <b><color=#B87333>Soil Bond</color></b>. Click on me, then on the <b>Bond</b> button, and pick a plant that shoots!\n\nI can attack whatever it can reach, and its hits let me attack sooner. In return, it gets a bit of my range.",
      "wait": "",
      "note": ""
     },
@@ -1142,7 +1142,7 @@
      "note": ""
     },
     {
-     "text": "My embers deal <b><color=orange>Fire</color></b> <b><color=#FFB6C1>Magic Damage</color></b> to insects. But with my <b>passive</b>, they heal plants and warm them up instead!\n\nIf a plant near me is hurt, I always take care of it first.",
+     "text": "My embers deal <b><color=orange>Fire</color></b> <b><color=#FFB6C1>Magic Damage</color></b> to insects. But with my <b>Special</b>, they heal plants and warm them up instead!\n\nIf a plant near me is hurt, I always take care of it first.",
      "wait": "",
      "note": ""
     },
@@ -1176,12 +1176,12 @@
      "note": ""
     },
     {
-     "text": "I shoot thorns that deal <b><color=purple>Poison</color></b> <b><color=#FFB6C1>Magic Damage</color></b>.\n\nWith my <b>passive</b>, every hit I land makes my skill ready sooner!",
+     "text": "I shoot thorns that deal <b><color=purple>Poison</color></b> <b><color=#FFB6C1>Magic Damage</color></b>.\n\nWith my <b>Special</b>, every hit I land makes my skill ready sooner!",
      "wait": "",
      "note": ""
     },
     {
-     "text": "My <b>passive</b> also gives me extra <b><color=#00CED1>Armor</color></b>, and I share some of it with the plants around me.",
+     "text": "My <b>Special</b> also gives me extra <b><color=#00CED1>Armor</color></b>, and I share some of it with the plants around me.",
      "wait": "",
      "note": ""
     },
@@ -1220,7 +1220,7 @@
      "note": ""
     },
     {
-     "text": "My <b>passive</b> wears insects down with <b><color=#E0E0E0>Wind Erosion</color></b>. The more I hit them, the less <b><color=#00CED1>Armor</color></b> and <b><color=#FF69B4>Magic Armor</color></b> they have left!",
+     "text": "My <b>Special</b> wears insects down with <b><color=#E0E0E0>Wind Erosion</color></b>. The more I hit them, the less <b><color=#00CED1>Armor</color></b> and <b><color=#FF69B4>Magic Armor</color></b> they have left!",
      "wait": "",
      "note": ""
     },
@@ -1259,7 +1259,7 @@
      "note": ""
     },
     {
-     "text": "Underwater, plants slowly run out of <b><color=#4FC3F7>Oxygen</color></b>, and get hurt once it's all gone!\n\nWith my <b>passive</b>, every hit I land gives <b><color=#4FC3F7>Oxygen</color></b> to the plants around me. The more I give, the more <b><color=orange>Sun</color></b> we get, too!",
+     "text": "Underwater, plants slowly run out of <b><color=#4FC3F7>Oxygen</color></b>, and get hurt once it's all gone!\n\nWith my <b>Special</b>, every hit I land gives <b><color=#4FC3F7>Oxygen</color></b> to the plants around me. The more I give, the more <b><color=orange>Sun</color></b> we get, too!",
      "wait": "",
      "note": ""
     },
