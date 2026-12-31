@@ -1,8 +1,13 @@
 using UnityEngine;
 using System.Collections.Generic;
 
+// the Iris's skill until Tommy gave her another (Tidal Aegis, 2026-12-31). nobody casts it now, it is kept in case another plant can use it
 public class Geyser : MonoBehaviour
 {
+    private const DamageType GeyserDamageType = DamageType.Magic;
+    // these two were nodes of her Plant Growth
+    private const bool TidalSurge = false, LingeringMire = false;
+    private const float TidalSurgeCritKnockUpBonus = 0.35f;
     private Plant source;
     private float radius;
     private bool lingeringMire;
@@ -21,8 +26,8 @@ public class Geyser : MonoBehaviour
         this.radius = radius;
         transform.localScale = new Vector3(radius * 2f, radius * 2f, 1f);
 
-        bool tidalSurge = SkillTreeManager.HasUnlock(source, Iris.TidalSurgeUnlock);
-        lingeringMire = SkillTreeManager.HasUnlock(source, Iris.LingeringMireUnlock);
+        bool tidalSurge = TidalSurge;
+        lingeringMire = LingeringMire;
 
         List<Insect> snapshot = new List<Insect>(Insect.allInsects);
         foreach (Insect insect in snapshot)
@@ -35,10 +40,10 @@ public class Geyser : MonoBehaviour
             bool crit = false;
             void OnCrit(Entity attacker, Entity target) { if (attacker == source && target == insect) crit = true; }
             if (tidalSurge) Entity.OnCriticalHit += OnCrit;
-            insect.Damage(damage, Iris.GeyserDamageType, source.elementalType, source, true, GeyserTags);
+            insect.Damage(damage, GeyserDamageType, source.elementalType, source, true, GeyserTags);
             if (tidalSurge) Entity.OnCriticalHit -= OnCrit;
 
-            float force = (tidalSurge && crit) ? knockUpForce * (1f + Iris.TidalSurgeCritKnockUpBonus) : knockUpForce;
+            float force = (tidalSurge && crit) ? knockUpForce * (1f + TidalSurgeCritKnockUpBonus) : knockUpForce;
             insect.ApplyEffect(new KnockUpEffect(insect, 30f, 1, source, force));
         }
 

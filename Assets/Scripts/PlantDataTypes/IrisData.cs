@@ -45,9 +45,17 @@ public class IrisData : PlantData
     [Range(0f, 1f)] public float restBelowHealth = 0.15f;
     [Range(0f, 1f)] public float restUntilHealth = 0.5f;
 
-    [Header("Geyser (her skill until Tommy decides the new one)")]
-    public float baseKnockUpHeight;
-    public float baseGeyserDamage;
+    [Header("Skill, path 3: Tidal Aegis, lasting baseSkillDuration (Tommy, 2026-12-31: what it does and the 35%; the other numbers are Claude's)")]
+    [Tooltip("of the Iris's Max Health, the shield she and the plant she protects each get, e.g. 0.25 = 25%")]
+    public float baseAegisShield = 0.25f;
+    public float path3AegisShieldPerLevel = 0.05f;
+    [Tooltip("seconds longer a Skill level")]
+    public float path3SkillDurationPerLevel = 1f;
+    [Tooltip("times her own regeneration while it lasts (Tommy: doubled)")]
+    public float aegisRegeneration = 2f;
+    [Tooltip("Fire Resistance both have while it lasts, e.g. 0.35 = 35%")]
+    public float aegisFireResistance = 0.35f;
+    [Tooltip("max level: Waterweight on whatever hits either of them")]
     public float waterweightDuration = 8f;
     public float waterweightArmorShred = 20f;
     public float waterweightFallDamageResistanceShred = 0.15f;
@@ -69,9 +77,4 @@ public class IrisData : PlantData
     public float sunCutPerShare = 1f;
     [Tooltip("max level: of any healing she or the plant receives, what the other gets as well, e.g. 0.35 = 35%")]
     public float healShare = 0.35f;
-
-    [Header("Path 3 Scaling")]
-    public float path3GeyserDamagePerLevel = 15f;
-    public float path3KnockUpPerLevel = 1f;
-    public float path3GeyserRadiusPerLevel = 0.15f;
 }

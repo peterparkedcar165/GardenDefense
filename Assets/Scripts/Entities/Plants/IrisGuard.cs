@@ -602,7 +602,8 @@ public partial class Iris
     }
 
     // ---------- resting ----------
-    // under 15% Health she goes back to her own tile, the moment she drops under it, and until 50% (Tommy, 2026-12-31), when she goes
+    // under 15% Health, her shields counted, she goes back to her own tile, the moment she drops under it, and until 50% Health (Tommy,
+    // 2026-12-31), when she goes
     // back to the plant she left (a proposal of the prompt), or the one that stands there by then. neither walk needs her Move
     private bool IsHome => _place == Place.Home;
 
@@ -610,7 +611,8 @@ public partial class Iris
     {
         if (!_resting)
         {
-            if (health >= maxHealth * RestBelow) { GoBack(); return; }
+            CastInNeed();
+            if (!IsLow(this)) { GoBack(); return; }
             _resting = true;
             if (Picking) PlantSelector.instance.CancelTransplantMode();
             if (_wardTile != null) _backTo = _wardTile;
@@ -618,6 +620,7 @@ public partial class Iris
             if (_place != Place.Home) SetOut();
             return;
         }
+        CastInNeed();
         if (health < maxHealth * RestUntil) return;
         _resting = false;
         GoBack();

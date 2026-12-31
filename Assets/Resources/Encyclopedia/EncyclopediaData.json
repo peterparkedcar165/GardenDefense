@@ -1704,6 +1704,27 @@
    "more": 0
   },
   {
+   "id": "TidalAegis",
+   "name": "Tidal Aegis",
+   "color": "#4FC3F7",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff",
+    "Shield"
+   ],
+   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> from the Iris's skill, on her and on the plant she protects. Raises <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color>, also after the shield breaks, and doubles the Iris's own regeneration.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Iris",
+     "name": "Iris",
+     "detail": "her skill: <color=#00FF00><b>25%</b></color> of her <color=#FF0000><b><link=\"kw:Max Health\">Max Health</link></b></color> (<color=#00FF00><b>65</b></color>; <color=#00FF00><b>+5%</b></color> per Skill level) for <color=#00FF00><b>8s</b></color> (<color=#00FF00><b>+1s</b></color> per Skill level); <color=#00FF00><b>+35%</b></color> <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color>"
+    }
+   ],
+   "more": 0
+  },
+  {
    "id": "IceBeam",
    "name": "Ice Beam",
    "color": "#00FFFF",
@@ -2702,7 +2723,7 @@
      "kind": "plants",
      "id": "Iris",
      "name": "Iris",
-     "detail": "at max Skill level, her <b>Geyser</b>: insects caught in it, <color=#00CED1><b>-20 <link=\"kw:Armor\">Armor</link></b></color> and <color=#00FF00><b>-15%</b></color> <color=#A0522D><b>Fall Damage Resistance</b></color> for <color=#00FF00><b>8s</b></color>"
+     "detail": "at max Skill level: insects that hit her or the plant she protects while her <b>Tidal Aegis</b> is on it, <color=#00CED1><b>-20 <link=\"kw:Armor\">Armor</link></b></color> and <color=#00FF00><b>-15%</b></color> <color=#A0522D><b>Fall Damage Resistance</b></color> for <color=#00FF00><b>8s</b></color>"
     }
    ],
    "more": 0
@@ -2721,12 +2742,6 @@
    "sources": [
     {
      "kind": "plants",
-     "id": "Iris",
-     "name": "Iris",
-     "detail": "her <b>Geyser</b>: every insect within <color=#00FF00><b>2</b></color> of it, launched <color=#00FF00><b>3.5</b></color> high (<color=#00FF00><b>+1</b></color> per Skill level); <b>Tidal Surge</b> (Plant Growth): its critical hits launch them with <color=#00FF00><b>35%</b></color> more force"
-    },
-    {
-     "kind": "plants",
      "id": "Carrot",
      "name": "Carrot",
      "detail": "its eruption: burrowed insects it hits, launched <color=#00FF00><b>0.46</b></color> high; at max Upheaval level, a critical strike launches every insect it hits. Its <b>Fault Line</b> carrots: every insect they hit, launched <color=#00FF00><b>1.84</b></color> high and pushed aside"
@@ -2736,27 +2751,6 @@
      "id": "Saguaro",
      "name": "Saguaro",
      "detail": "his <b>Home Run</b>: the slam launches the walking insects in the half circle he aims (his attack range), up for <color=#00FF00><b>1.5s</b></color>; <color=#00FF00><b>0.8s</b></color> later his swing knocks them up again like a batted ball, flying <color=#00FF00><b>1.2s</b></color> to where they land hard"
-    }
-   ],
-   "more": 0
-  },
-  {
-   "id": "Mire",
-   "name": "Mire",
-   "color": "#6B8E23",
-   "isNew": false,
-   "type": "Debuff",
-   "tags": [
-    "Debuff",
-    "Slow"
-   ],
-   "desc": "Reduces <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> while the insect stands in the mire.",
-   "sources": [
-    {
-     "kind": "plants",
-     "id": "Iris",
-     "name": "Iris",
-     "detail": "<b>Lingering Mire</b> (Plant Growth): her <b>Geyser</b> stays for <color=#00FF00><b>6s</b></color>; ground insects in it are <color=#00FF00><b>50%</b></color> slower (flyers are not)"
     }
    ],
    "more": 0
@@ -4149,12 +4143,6 @@
     },
     {
      "kind": "plants",
-     "id": "Iris",
-     "name": "Iris",
-     "detail": "Geyser"
-    },
-    {
-     "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
      "detail": "Cyclone"
@@ -4497,12 +4485,6 @@
      "id": "Calendula",
      "name": "Calendula",
      "detail": "Floral Glow's Fire hit"
-    },
-    {
-     "kind": "plants",
-     "id": "Iris",
-     "name": "Iris",
-     "detail": "Geyser"
     },
     {
      "kind": "plants",
@@ -4859,12 +4841,6 @@
    "sources": [
     {
      "kind": "plants",
-     "id": "Iris",
-     "name": "Iris",
-     "detail": "Geyser"
-    },
-    {
-     "kind": "plants",
      "id": "Carrot",
      "name": "Carrot",
      "detail": "its eruption, Fault Line"
@@ -5067,6 +5043,12 @@
      "kind": "effects",
      "id": "BoggedBarrier",
      "name": "Bogged Barrier",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "TidalAegis",
+     "name": "Tidal Aegis",
      "detail": ""
     },
     {
@@ -5342,12 +5324,6 @@
      "kind": "effects",
      "id": "KnockedUp",
      "name": "Knocked Up",
-     "detail": ""
-    },
-    {
-     "kind": "effects",
-     "id": "Mire",
-     "name": "Mire",
      "detail": ""
     },
     {
@@ -5702,12 +5678,6 @@
     },
     {
      "kind": "effects",
-     "id": "Mire",
-     "name": "Mire",
-     "detail": ""
-    },
-    {
-     "kind": "effects",
      "id": "Windswept",
      "name": "Windswept",
      "detail": ""
@@ -5798,6 +5768,12 @@
      "kind": "effects",
      "id": "BoggedBarrier",
      "name": "Bogged Barrier",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "TidalAegis",
+     "name": "Tidal Aegis",
      "detail": ""
     },
     {
@@ -6689,7 +6665,7 @@
     "Insects"
    ],
    "desc": "Reduces the damage it takes from landing hard.",
-   "how": "Fall damage on it is <color=#00FF00><b>x (1 - Fall Damage Resistance)</b></color>, after the <color=#A0522D><b>Fall Damage</b></color> of the plant that made it fall. Insects start at <color=#00FF00><b>0%</b></color>, and below <color=#00FF00><b>0%</b></color> they take extra. <b>Waterweight</b>, from the Iris's Geyser at max Skill level, lowers it by <color=#00FF00><b>15%</b></color> for <color=#00FF00><b>8</b></color> seconds, so the insect's falls hit <color=#00FF00><b>15%</b></color> harder, and takes <color=#00FF00><b>20</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> away.",
+   "how": "Fall damage on it is <color=#00FF00><b>x (1 - Fall Damage Resistance)</b></color>, after the <color=#A0522D><b>Fall Damage</b></color> of the plant that made it fall. Insects start at <color=#00FF00><b>0%</b></color>, and below <color=#00FF00><b>0%</b></color> they take extra. <b>Waterweight</b>, from the Iris's skill at max level, lowers it by <color=#00FF00><b>15%</b></color> for <color=#00FF00><b>8</b></color> seconds, so the insect's falls hit <color=#00FF00><b>15%</b></color> harder, and takes <color=#00FF00><b>20</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> away.",
    "tag": ""
   },
   {

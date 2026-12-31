@@ -158,7 +158,7 @@ public static class TutorialContent
         new TutorialPage("I don't attack anyone. Click on me, press <b>Move</b>, and pick a plant close by: I'll walk over and stand right in front of it!\n\nI can't jump, so it has to be on the same ground as I am."),
         new TutorialPage("While I guard a plant, I take part of every hit meant for it. And whoever bites my shield gets hit right back!\n\nIf I get badly hurt, I go home to rest, and then I come back."),
         new TutorialPage("I make <b><color=orange>Sun</color></b> as time passes, too, and every blow I take for a friend makes the next batch come sooner!"),
-        new TutorialPage("My <b>Skill</b> makes a <b>geyser</b> erupt under the insects' feet, throwing them all up in the air!"),
+        new TutorialPage("My <b>Skill</b> puts a <b>Shield</b> on me and on the friend I'm guarding! While it lasts, I heal twice as fast, and <b><color=orange>Fire</color></b> hurts us both less."),
     };
 
     public static readonly TutorialPage[] PlantDandelion =

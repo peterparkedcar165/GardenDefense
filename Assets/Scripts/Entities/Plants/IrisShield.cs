@@ -110,6 +110,7 @@ public partial class Iris
 
     private void OnAnyEntityHit(EntityEventData hit)
     {
+        WeighDown(hit);
         // a hit on herself, with nobody's part in it
         if (hit.target != this || Has(hit.tags, DamageTag.DoT) || Has(hit.tags, DamageTag.Redirected)) return;
         HitBack(hit.source, hit.amount, hit.tags);

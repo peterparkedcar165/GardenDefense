@@ -1,15 +1,12 @@
 using UnityEngine;
-using System.Collections;
 
 // HER KIT (Tommy, 2026-12-30, GD - Iris Paladin Prompt): a bodyguard. she has no attack, regenerates, walks up to another plant
 // and takes part of the direct damage it would take, hits back, and makes Sun, sooner for every blow she takes off it. what belongs
 // to which path, their numbers and both their texts are Tommy's since 2026-12-31. the walking
-// and standing beside a plant are in IrisGuard.cs. her skill isn't decided yet: the Geyser stays as it was, its texts and numbers
-// with it ("skill is still WIP"). the share of a hit she takes and what she hits back with are in IrisShield.cs. what is still marked as a proposal is Claude's, for him to tune
+// and standing beside a plant are in IrisGuard.cs. her skill, Tidal Aegis, is
+// Tommy's too (2026-12-31, the Geyser before). the share of a hit she takes and what she hits back with are in IrisShield.cs. what is still marked as a proposal is Claude's, for him to tune
 public partial class Iris : Plant
 {
-    [SerializeField] private GameObject geyserPrefab;
-
     private float regenTickTimer = 0f;
     private const float RegenTickInterval = 1f;
 
@@ -28,13 +25,9 @@ public partial class Iris : Plant
     private const float FruitfulBloomSunYield = 0.15f;
     private const float FruitfulBloomCooldownCut = 2f;
     private static readonly HealTag[] RegenTags = { HealTag.Regeneration };
-    // Tidal Surge: a Geyser crit knocks insects this much higher (see Geyser.cs), and any assist
-    // credit (see Insect.attackerSet) cuts the Skill cooldown by this many seconds
-    public const float TidalSurgeCritKnockUpBonus = 0.35f;
+    // Tidal Surge: an insect she had a hand in dying (see Insect.attackerSet) cuts the Skill cooldown by this many seconds. until her
+    // skill changed (2026-12-31) it made the Geyser's crits throw higher, too
     private const float TidalSurgeAssistCooldownReduction = 1f;
-
-    // she is Physical now (Tommy), her Geyser's damage stays Magic
-    public const DamageType GeyserDamageType = DamageType.Magic;
 
     // tiles a second
     public float MovementSpeed => IrisStats?.baseMovementSpeed ?? 1.8f;
@@ -42,7 +35,8 @@ public partial class Iris : Plant
     // of her Max Health a second: 4% on her own tile, 1% anywhere else (Tommy, 2026-12-31)
     private float HomeRegenPercent => IrisStats?.homeRegenPercent ?? 0.04f;
     private float AwayRegenPercent => IrisStats?.baseRegenPercent ?? 0.01f;
-    private float RegenPercentPerSecond => IsHome ? HomeRegenPercent : AwayRegenPercent;
+    // doubled while her Tidal Aegis lasts (Tommy, 2026-12-31)
+    private float RegenPercentPerSecond => (IsHome ? HomeRegenPercent : AwayRegenPercent) * (HasEffect<TidalAegisEffect>() ? IrisStats?.aegisRegeneration ?? 2f : 1f);
     // of her Max Health: under the first she goes home, from the second on she has rested enough
     private float RestBelow => IrisStats?.restBelowHealth ?? 0.15f;
     private float RestUntil => IrisStats?.restUntilHealth ?? 0.5f;
@@ -53,12 +47,8 @@ public partial class Iris : Plant
 
     // read live every UpdateStats, like her other numbers that grow with a path
     public float PathMaxHealthBonus => (IrisStats?.path1MaxHealthPerLevel ?? 30f) * effectivePath1Level;
-    private float GeyserRadius =>
-        skillRadius + (IrisStats?.path3GeyserRadiusPerLevel ?? 0.15f) * effectivePath3Level;
-    private float KnockUpHeight => ScaleCC(((IrisStats?.baseKnockUpHeight ?? 0f) + (IrisStats?.path3KnockUpPerLevel ?? 1f) * effectivePath3Level) * skillDuration);
-    private float KnockUpForce => Mathf.Sqrt(2f * Insect.gravity * KnockUpHeight);
-    private float GeyserDamage =>
-        (IrisStats?.baseGeyserDamage ?? 0f) + (IrisStats?.path3GeyserDamagePerLevel ?? 15f) * effectivePath3Level + skillDamageMultiplier * magicPower;
+    // of her Max Health, the shield her skill gives each of them
+    private float AegisShare => (IrisStats?.baseAegisShield ?? 0.25f) + (IrisStats?.path3AegisShieldPerLevel ?? 0.05f) * effectivePath3Level;
 
     protected override void Awake()
     {
@@ -96,7 +86,7 @@ public partial class Iris : Plant
     }
 
     // Tidal Surge: scoring an assist (she hit the insect at some point, but didn't land the
-    // killing blow herself) cuts the Geyser's cooldown
+    // killing blow herself) cuts her skill's cooldown
     private void OnAnyEntityKilled(EntityEventData data)
     {
         if (!SkillTreeManager.HasUnlock(this, TidalSurgeUnlock)) return;
@@ -169,48 +159,53 @@ public partial class Iris : Plant
         else if (barrier != null) barrier.duration = Mathf.Max(barrier.duration, BoggedBarrierEffect.Lasts);
     }
 
+    // ---------- her skill: Tidal Aegis ----------
+    // "shields herself and her protected plant for X seconds, during this time her self regeneration is doubled, and increase fire
+    // resistance by 35%" (Tommy, 2026-12-31). the plant only while she stands beside it
     public override void ActivateSkill()
     {
-        SkillTargetingManager.instance.BeginTargeting(GeyserRadius, OnTargetConfirmed);
+        if (SkillReady) CastAegis();
     }
 
-    // auto cast (Tommy, 2026-12-24, GD - Auto Cast Prompt): the best circle anywhere on the field, flyers counting double,
-    // led to where the insects will be when the geyser bursts (a second, half that in rain, as SpawnGeyser waits) and a
-    // moment more. 3 insects (IrisData.autoCastMinScore 3)
-    public override AutoCastPlan PlanAutoCast()
-    {
-        if (geyserPrefab == null) return default;
-        bool isRaining = WeatherManager.instance != null && WeatherManager.instance.HasWeather(WeatherType.Rain);
-        float lead = (isRaining ? 0.5f : 1f) + 0.25f;
-        if (!AutoCastAim.BestCircle(this, transform.position, 0f, GeyserRadius, _ => lead,
-                insect => insect.isFlying ? 2f : 1f, out Vector3 at, out float score))
-            return default;
-        return AutoCastPlan.At(at, score, () => OnTargetConfirmed(at));
-    }
-
-    private void OnTargetConfirmed(Vector3 position)
+    private void CastAegis()
     {
         skillCooldownTimer = skillCooldown;
-        StartCoroutine(SpawnGeyser(position));
+        GiveAegis(this);
+        if (Ward != null) GiveAegis(Ward);
     }
 
-    private IEnumerator SpawnGeyser(Vector3 position)
+    private void GiveAegis(Plant to)
     {
-        bool isRaining = WeatherManager.instance != null && WeatherManager.instance.HasWeather(WeatherType.Rain);
-        yield return WaitUnfrozen(isRaining ? 0.5f : 1f);
-        if (geyserPrefab == null) yield break;
-        GameObject obj = Instantiate(geyserPrefab, position, Quaternion.identity);
-        obj.GetComponent<Geyser>()?.Initialize(position, GeyserRadius, skillDuration, GeyserDamage, KnockUpForce, this);
-        if (IsPath3Maxed)
-        {
-            foreach (Insect insect in new System.Collections.Generic.List<Insect>(Insect.allInsects))
-            {
-                if (insect == null || !insect.IsAlive) continue;
-                if (Vector3.Distance(position, insect.transform.position) <= GeyserRadius)
-                    insect.ApplyEffect(new WaterweightEffect(insect, IrisStats?.waterweightDuration ?? 8f, 1, this,
-                        IrisStats?.waterweightArmorShred ?? 20f, IrisStats?.waterweightFallDamageResistanceShred ?? 0.15f));
-            }
-        }
+        TidalAegisEffect aegis = new TidalAegisEffect(to, skillDuration, 1, this, maxHealth * AegisShare, IrisStats?.aegisFireResistance ?? 0.35f);
+        to.ApplyEffect(aegis);
+        AegisLook.Show(to, aegis, IrisStats?.homeEmblem, _restMaterial);
+    }
+
+    // auto cast: "this will be used the moment either she or her protected plant reach 15%" (Tommy, 2026-12-31), shields counted
+    public override AutoCastPlan PlanAutoCast() => InNeed ? AutoCastPlan.Now(1f, CastAegis) : default;
+
+    // while she rests she is under it for a while anyway, so then only with an insect after her (Claude's pick)
+    private bool InNeed => (IsLow(this) && (!_resting || _aggroed)) || (Ward != null && IsLow(Ward));
+
+    // under 15% of its Max Health, with what is left of its shields (Tommy, same day: "for the 15% health threshold, take into account
+    // shields")
+    private bool IsLow(Plant plant) => plant.health + plant.TotalShield < plant.maxHealth * RestBelow;
+
+    // looked at every frame before she thinks of going home, not only every quarter second as the AutoCaster does: "if the skill is
+    // available, she should not be heading back home, she should pop the shield before"
+    private void CastInNeed()
+    {
+        if (GameSettings.AutoCast && SkillReady && InNeed && AutoCaster.LevelRunning) TryAutoCast(true);
+    }
+
+    // max Skill level: whatever hits one of the two while it has her Tidal Aegis gets Waterweight, the Geyser's bonus from before
+    // (Claude's proposal). a hit is every direct one, its shield may take all of it. on the plant it is counted once, not for her share too
+    private void WeighDown(EntityEventData hit)
+    {
+        if (!IsPath3Maxed || hit.target is not Plant struck || hit.source is not Insect attacker || attacker == null || !attacker.IsAlive) return;
+        if (Has(hit.tags, DamageTag.DoT) || Has(hit.tags, DamageTag.Redirected) || struck.GetEffect<TidalAegisEffect>()?.source != this) return;
+        attacker.ApplyEffect(new WaterweightEffect(attacker, IrisStats?.waterweightDuration ?? 8f, 1, this,
+            IrisStats?.waterweightArmorShred ?? 20f, IrisStats?.waterweightFallDamageResistanceShred ?? 0.15f));
     }
 
     public override void UpdateStats()
@@ -233,7 +228,10 @@ public partial class Iris : Plant
         health += IrisStats?.path1MaxHealthPerLevel ?? 30f;
         UpdateHealthBar();
     }
-    public override void OnPath3Upgrade(int level) { }
+    public override void OnPath3Upgrade(int level)
+    {
+        baseSkillDuration = data.baseSkillDuration + (IrisStats?.path3SkillDurationPerLevel ?? 1f) * level;
+    }
 
     public override string GetName() => TitleName("#4FC3F7");
     // a proposal of the prompt, word for word
@@ -246,7 +244,7 @@ public partial class Iris : Plant
     public override string GetAttackDescription() =>
         $"The <color=#4FC3F7><b>{DisplayName}</b></color> does not <b>Attack</b>. Instead, she retaliates <color={PlantData.ElementalColor(elementalType)}><b>{HitBackShare * 100f:F0}%</b></color> of the damage dealt from enemies' direct <b>Melee</b> attacks against her or her <color=#4FC3F7><b>Protected</b></color> ally as {PlantData.DamageTypeLabel(damageType)}.\n\n" +
         $"When standing in her own tile, she regenerates <color=green><b>{maxHealth * HomeRegenPercent:0.#}</b></color> <color=red><b>Health</b></color> every second. Otherwise, she regenerates <color=green><b>{maxHealth * AwayRegenPercent:0.#}</b></color>.\n\n" +
-        $"Under <color=green><b>{maxHealth * RestBelow:F0}</b></color> <color=red><b>Health</b></color>, she returns to her tile to rest, until she heals back to at least <color=green><b>{maxHealth * RestUntil:F0}</b></color>.";
+        $"Under <color=green><b>{maxHealth * RestBelow:F0}</b></color> <color=red><b>Health</b></color>, <color=grey><b>Shields</b></color> included, she returns to her tile to rest, until she heals back to at least <color=green><b>{maxHealth * RestUntil:F0}</b></color>.";
 
     public override string GetPassiveDescription() =>
         $"The <color=#4FC3F7><b>{DisplayName}</b></color> can be repositioned to <color=#4FC3F7><b>Protect</b></color> a plant in range.\n\n" +
@@ -262,7 +260,7 @@ public partial class Iris : Plant
         string desc = details
             ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> does not <b>Attack</b>. Instead, she retaliates <color={PlantData.ElementalColor(elementalType)}><b>[{(IrisStats?.hitBackPerArmor ?? 0.03f) * 100f:0.##}% per Armor]</b></color> of the damage dealt from enemies' direct <b>Melee</b> attacks against her or her <color=#4FC3F7><b>Protected</b></color> ally as {PlantData.DamageTypeLabel(damageType)}.\n\n" +
               $"When standing in her own tile, she regenerates <color=green><b>{HomeRegenPercent * 100f:0.##}%</b></color> of her <color=red><b>Max Health</b></color> every second. Otherwise, she regenerates <color=green><b>{AwayRegenPercent * 100f:0.##}%</b></color>.\n\n" +
-              $"Under <color=green><b>{RestBelow * 100f:F0}%</b></color> <color=red><b>Health</b></color>, she returns to her tile to rest, until she heals back to at least <color=green><b>{RestUntil * 100f:F0}%</b></color>."
+              $"Under <color=green><b>{RestBelow * 100f:F0}%</b></color> <color=red><b>Health</b></color>, <color=grey><b>Shields</b></color> included, she returns to her tile to rest, until she heals back to at least <color=green><b>{RestUntil * 100f:F0}%</b></color>."
             : GetAttackDescription();
         return $"Attack:\n\n{desc}\n\n{UpgradesBreak}" +
                $"Increase <color=#00CED1><b>Armor</b></color> by <color=green><b>{armorpl}</b></color> per level. [<color=green><b>+{armorpl * effectivePath1Level}</b></color>]\n\n" +
@@ -291,26 +289,25 @@ public partial class Iris : Plant
                ShiftHint(details);
     }
 
-    public override string GetSkillDesription()
-    {
-        float dmgpl    = IrisStats?.path3GeyserDamagePerLevel  ?? 15f;
-        return $"Target a location. After a brief delay, a geyser erupts, dealing <color={PlantData.ElementalColor(elementalType)}><b>{(IrisStats?.baseGeyserDamage ?? 0f) + dmgpl * effectivePath3Level:F0}</b></color> [<color=#FFB6C1><b>+{skillDamageMultiplier * magicPower:F0}</b></color>] {PlantData.DamageTypeLabel(GeyserDamageType)} and knocking all insects airborne by <color=green><b>{KnockUpHeight:F0}</b></color> units.";
-    }
+    // what it does is Tommy's (2026-12-31), the wording Claude's
+    private string SkillText(string shield, string lasts) =>
+        $"The <color=#4FC3F7><b>{DisplayName}</b></color> grants herself and the plant she is <color=#4FC3F7><b>Protecting</b></color> a <color=grey><b>Shield</b></color> of <color=green><b>{shield}</b></color> for <color=green><b>{lasts}</b></color> seconds.\n\n" +
+        $"During this time, her self regeneration is {(Mathf.Approximately(IrisStats?.aegisRegeneration ?? 2f, 2f) ? "doubled" : $"multiplied by <color=green><b>{IrisStats.aegisRegeneration:0.##}</b></color>")}, and both gain <color=green><b>{(IrisStats?.aegisFireResistance ?? 0.35f) * 100f:F0}%</b></color> <color=orange><b>Fire Resistance</b></color>.";
+
+    public override string GetSkillDesription() => SkillText($"{maxHealth * AegisShare:F0}", $"{skillDuration:0.#}");
 
     public override string GetPath3Description(bool details = false)
     {
-        float dmgpl    = IrisStats?.path3GeyserDamagePerLevel  ?? 15f;
-        float knockpl  = IrisStats?.path3KnockUpPerLevel        ?? 1f;
-        float radiuspl = IrisStats?.path3GeyserRadiusPerLevel   ?? 0.15f;
+        float shieldpl = (IrisStats?.path3AegisShieldPerLevel ?? 0.05f) * 100f;
+        float secondspl = IrisStats?.path3SkillDurationPerLevel ?? 1f;
         string desc = details
-            ? $"Target a location. After a brief delay, a geyser erupts, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({IrisStats?.baseGeyserDamage:F0}) + ({dmgpl:F0}/Lvl.) + <color=#FFB6C1>{skillDamageMultiplier * 100f:F0}% Magic Power</color>]</b></color> {PlantData.DamageTypeLabel(GeyserDamageType)} and knocking all insects airborne by <color=green><b>[({IrisStats?.baseKnockUpHeight:F0}) + ({knockpl:F0}/Lvl.)]</b></color> units within radius <color=green><b>[({data.baseSkillRadius:F2}) + ({radiuspl:F2}/Lvl.)]</b></color>."
+            ? SkillText($"[({(IrisStats?.baseAegisShield ?? 0.25f) * 100f:F0}%) + ({shieldpl:0.##}%/Lvl.)]</b></color> of her <color=red><b>Max Health", $"[({data.baseSkillDuration:0.#}) + ({secondspl:0.##}/Lvl.)]")
             : GetSkillDesription();
         return $"Skill:\n\n{desc}\n\n{UpgradesBreak}" +
-               $"Increase the flat component of geyser damage by <color=green><b>{dmgpl:F0}</b></color> per level. [<color=green><b>+{dmgpl * effectivePath3Level:F0}</b></color>]\n\n" +
-               $"Increase the knock-up height by <color=green><b>{knockpl:F0}</b></color> per level. [<color=green><b>+{knockpl * effectivePath3Level:F0}</b></color>]\n\n" +
-               $"Increase the radius of the geyser by <color=green><b>{radiuspl:F2}</b></color> per level. [<color=green><b>+{radiuspl * effectivePath3Level:F2}</b></color>]\n\n" +
+               $"Increase the <color=grey><b>Shield</b></color> by <color=green><b>{shieldpl:0.##}%</b></color> of her <color=red><b>Max Health</b></color> per level. [<color=green><b>+{shieldpl * effectivePath3Level:0.##}%</b></color>]\n\n" +
+               $"Increase its duration by <color=green><b>{Seconds(secondspl)}</b></color> per level. [<color=green><b>+{secondspl * effectivePath3Level:0.##}s</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, $"Successful <color=#4FC3F7><b>Geyser</b></color> hits inflict <color=#4FC3F7><b>Waterweight</b></color> for <color=green><b>{IrisStats?.waterweightDuration ?? 8f:F0}</b></color> seconds, reducing <color=#00CED1><b>Armor</b></color> by <color=red><b>{IrisStats?.waterweightArmorShred ?? 20f:F0}</b></color> and <color=#A0522D><b>Fall Damage Resistance</b></color> by <color=red><b>{(IrisStats?.waterweightFallDamageResistanceShred ?? 0.15f) * 100f:F0}%</b></color>.")}\n\n" +
+               $"{Level5Section(path3Level, $"During this time, insects that hit either of them are inflicted with <color=#4FC3F7><b>Waterweight</b></color> for <color=green><b>{IrisStats?.waterweightDuration ?? 8f:F0}</b></color> seconds, reducing <color=#00CED1><b>Armor</b></color> by <color=red><b>{IrisStats?.waterweightArmorShred ?? 20f:F0}</b></color> and <color=#A0522D><b>Fall Damage Resistance</b></color> by <color=red><b>{(IrisStats?.waterweightFallDamageResistanceShred ?? 0.15f) * 100f:F0}%</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }

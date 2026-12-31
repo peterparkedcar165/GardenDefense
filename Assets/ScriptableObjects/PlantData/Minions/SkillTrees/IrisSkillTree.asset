@@ -100,7 +100,7 @@ MonoBehaviour:
     ranksToUnlockNext: 3
   - nodes:
     - id: node8_path3adder
-      nodeName: Geyser Insight
+      nodeName: Aegis Insight
       description: <color=green><b>+1 Bonus Skill Tree Level</b></color>
       maxRank: 1
       costPerRank: 2
@@ -123,15 +123,15 @@ MonoBehaviour:
   - nodes:
     - id: node10a_tidalsurge
       nodeName: Tidal Surge
-      description: <color=green><b>Geyser</b></color> critical hits knock insects up with <color=green><b>35%</b></color> more force. Scoring an assist on an insect reduces <color=green><b>Geyser</b></color> cooldown by <color=green><b>1</b></color> second.
+      description: Scoring an assist on an insect reduces <color=green><b>Skill Cooldown</b></color> by <color=green><b>1</b></color> second.
       maxRank: 1
       costPerRank: 2
       effects: []
       unlockId: iris_tidal_surge
       modifiesSkill: 1
     - id: node10b_lingeringmire
-      nodeName: Lingering Mire
-      description: After detonating, the <color=green><b>Geyser</b></color> remains for <color=green><b>6</b></color> seconds, slowing down ground insects by <color=green><b>50%</b></color>.
+      nodeName: Lingering Tide
+      description: When the <color=grey><b>Shields</b></color> of her <b>Skill</b> run out of time, what is left of them heals the plants that had them.
       maxRank: 1
       costPerRank: 2
       effects: []

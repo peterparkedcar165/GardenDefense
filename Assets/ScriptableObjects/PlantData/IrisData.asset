@@ -93,14 +93,14 @@ MonoBehaviour:
   basePassiveDuration: 0
   baseSkillCooldown: 90
   path3CooldownReductionPerLevel: 2
-  baseSkillDuration: 1
+  baseSkillDuration: 8
   channelDuration: 0
-  baseSkillRadius: 2
-  baseSkillDamageMultiplier: 0.95
+  baseSkillRadius: 0
+  baseSkillDamageMultiplier: 0
   baseSkillHealth: 0
   basePassiveDamage: 0
   baseSkillDamage: 0
-  autoCastMinScore: 3
+  autoCastMinScore: 1
   attackSound:
     clips: []
   hitSound:
@@ -145,8 +145,11 @@ MonoBehaviour:
   path1MaxHealthPerLevel: 30
   restBelowHealth: 0.15
   restUntilHealth: 0.5
-  baseKnockUpHeight: 3.5
-  baseGeyserDamage: 85
+  baseAegisShield: 0.25
+  path3AegisShieldPerLevel: 0.05
+  path3SkillDurationPerLevel: 1
+  aegisRegeneration: 2
+  aegisFireResistance: 0.35
   waterweightDuration: 8
   waterweightArmorShred: 20
   waterweightFallDamageResistanceShred: 0.15
@@ -166,6 +169,3 @@ MonoBehaviour:
   path2SunPerLevel: 2
   sunCutPerShare: 1
   healShare: 0.35
-  path3GeyserDamagePerLevel: 15
-  path3KnockUpPerLevel: 1
-  path3GeyserRadiusPerLevel: 0.15
