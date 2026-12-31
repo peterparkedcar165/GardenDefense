@@ -329,7 +329,7 @@ public class Zinnia : Aura
                $"Increase intensity by <color=green><b>{sipl}</b></color> per level. [<color=green><b>{SunIntensity}</b></color>]\n\n" +
                $"Increase warming by <color=green><b>{heatpl:F1}</b></color> per second per level. [<color=green><b>+{heatpl * effectivePath3Level:F1}</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, $"<color=orange><b>Fire</b></color> plants illuminated by the <color=orange><b>Artificial Sun</b></color> benefit from an additional <color=green><b>Passive</b></color> level bonus.")}\n\n" +
+               $"{Level5Section(path3Level, $"<color=orange><b>Fire</b></color> plants illuminated by the <color=orange><b>Artificial Sun</b></color> benefit from an additional <color=green><b>Special</b></color> level bonus.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }

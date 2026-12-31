@@ -283,7 +283,7 @@ public class GhostFungus : Shooter
                $"Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{adpl:F0}</b></color> per level. [<color=green><b>+{adpl * effectivePath1Level:F0}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Shroomlet Attack Damage</b></color> by <color=green><b>{sadpl:F0}</b></color> per level. [<color=green><b>+{sadpl * effectivePath1Level:F0}</b></color>]\n\n" +
                $"Increase <color=green><b>Base Shroomlet Attack Speed</b></color> by <color=green><b>{saspl:F2}</b></color> per level. [<color=green><b>+{saspl * effectivePath1Level:F2}</b></color>]\n\n" +
-               $"{Level5Section(path1Level, "Each attack hit reduces the <color=green><b>Passive Cooldown</b></color> by <color=green><b>1s</b></color>.")}\n\n" +
+               $"{Level5Section(path1Level, "Each attack hit reduces the <color=green><b>Special Cooldown</b></color> by <color=green><b>1s</b></color>.")}\n\n" +
                $"Level: [<color=green><b>{path1Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath1Level - path1Level})</b></color>\n\n" +
                ShiftHint(details);
     }

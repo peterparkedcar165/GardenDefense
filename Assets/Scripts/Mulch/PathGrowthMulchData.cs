@@ -18,6 +18,8 @@ public class PathGrowthMulchData : MulchData
     public override string GetDescription(MulchItem item)
     {
         int n = levels.GetInt(item.rarity);
-        return $"{Green("+" + n)} Bonus {path} Tree Level{(n == 1 ? "" : "s")}";
+        // the second path is called Special (Tommy, 2026-12-31)
+        string tree = path == GrowthPath.Passive ? "Special" : path.ToString();
+        return $"{Green("+" + n)} Bonus {tree} Tree Level{(n == 1 ? "" : "s")}";
     }
 }
