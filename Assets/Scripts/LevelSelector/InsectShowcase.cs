@@ -435,7 +435,7 @@ public class InsectShowcase : MonoBehaviour
         Image box = NewImage("Ability", cardTip, style.insetBox, style.panel, true);
         string ability = insect.GetAbilityDescription();
         float by = BoxPad - 2f;
-        by += AddText(box.rectTransform, "Ability", BoxPad, by, inner - 2f * BoxPad, style.label, style.textSize, false) + 1f;
+        by += AddText(box.rectTransform, "Special", BoxPad, by, inner - 2f * BoxPad, style.label, style.textSize, false) + 1f;
         by += string.IsNullOrEmpty(ability)
             ? AddText(box.rectTransform, "None", BoxPad, by, inner - 2f * BoxPad, style.mutedText, style.textSize, false)
             : AddText(box.rectTransform, Glossary.Link(ability), BoxPad, by, inner - 2f * BoxPad, style.text, style.textSize, true);

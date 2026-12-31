@@ -2370,7 +2370,7 @@ public abstract class Insect : Entity, IAttackable
     {
         string brief = GetShortDescription();
         string ability = GetAbilityDescription();
-        return (brief.Length > 0 ? brief + "\n\n" : "") + "<b>Ability:</b> " + (string.IsNullOrEmpty(ability) ? "None" : ability)
+        return (brief.Length > 0 ? brief + "\n\n" : "") + "<b>Special:</b> " + (string.IsNullOrEmpty(ability) ? "None" : ability)
             + TraitLines() + AggressivityLine();
     }
 
@@ -2382,7 +2382,7 @@ public abstract class Insect : Entity, IAttackable
         return new[]
         {
             GetShortDescription(),
-            "<b>Ability:</b> " + (string.IsNullOrEmpty(ability) ? "None" : ability),
+            "<b>Special:</b> " + (string.IsNullOrEmpty(ability) ? "None" : ability),
             (TraitLines() + AggressivityLine()).Trim(),
         };
     }

@@ -1562,7 +1562,8 @@ public partial class EncyclopediaScreen : MonoBehaviour
         };
         StatGrid(w, stats.Select(s => (s.Item1, s.Item2, s.Item3, "#00FF00")), panel);
         RectTransform ability = Box(w, panel, Pad);
-        Title(ability, "Ability", sh);
+        // called Special as the plants' second path is (Tommy, 2026-12-31: "insects should also be special")
+        Title(ability, "Special", sh);
         Desc(ability, e.ability, sh);
         if (e.res.Count == 0) return;
         RectTransform resist = Box(w, panel, Pad);
