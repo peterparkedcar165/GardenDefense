@@ -170,4 +170,4 @@ MonoBehaviour:
   baseSunGenerated: 8
   path2SunPerLevel: 2
   sunCutPerShare: 1
-  healShare: 0.35
+  healShare: 0.25

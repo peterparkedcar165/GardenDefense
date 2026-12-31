@@ -76,7 +76,7 @@ public partial class Iris
         if (other == null) return;
         // hers in the Stats window, without her Healing Bonus, so it is 35% and no more. what the other has of Healing Received counts.
         // a share of regeneration is regeneration too
-        float share = heal.amount * (IrisStats?.healShare ?? 0.35f) / Mathf.Max(0.01f, 1f + healingBonus);
+        float share = heal.amount * (IrisStats?.healShare ?? 0.25f) / Mathf.Max(0.01f, 1f + healingBonus);
         _sharingHeal = true;
         try { other.Heal(share, this, heal.healTags); }
         finally { _sharingHeal = false; }

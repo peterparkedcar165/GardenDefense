@@ -288,7 +288,7 @@ public partial class Iris : Plant
                $"Increase <color=yellow><b>Sun Generated</b></color> by <color=green><b>{sunpl}</b></color> per level. [<color=green><b>+{sunpl * effectivePath2Level}</b></color>]\n\n" +
                $"Increase <color=#00CED1><b>Armor Given</b></color> by <color=green><b>{givenpl:F0}%</b></color> per level. [<color=green><b>+{givenpl * effectivePath2Level:F0}%</b></color>]\n\n" +
                $"Increase <color=green><b>Damage Redirection</b></color> by <color=green><b>{sharepl:F0}%</b></color> per level. [<color=green><b>+{sharepl * effectivePath2Level:F0}%</b></color>]\n\n" +
-               $"{Level5Section(path2Level, $"When <color=#4FC3F7><b>Protecting</b></color> a plant, <color=green><b>{(IrisStats?.healShare ?? 0.35f) * 100f:F0}%</b></color> of the <b>Healing</b> received on either the <color=#4FC3F7><b>{DisplayName}</b></color> or the <color=#4FC3F7><b>Protected</b></color> plant is also given to the other.")}\n\n" +
+               $"{Level5Section(path2Level, $"When <color=#4FC3F7><b>Protecting</b></color> a plant, <color=green><b>{(IrisStats?.healShare ?? 0.25f) * 100f:F0}%</b></color> of the <b>Healing</b> received on either the <color=#4FC3F7><b>{DisplayName}</b></color> or the <color=#4FC3F7><b>Protected</b></color> plant is also given to the other.")}\n\n" +
                $"Level: [<color=green><b>{path2Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath2Level - path2Level})</b></color>\n\n" +
                ShiftHint(details);
     }

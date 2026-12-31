@@ -79,6 +79,6 @@ public class IrisData : PlantData
     public int path2SunPerLevel = 2;
     [Tooltip("seconds off the cooldown each time she takes damage off her plant, however often that is")]
     public float sunCutPerShare = 1f;
-    [Tooltip("max level: of any healing she or the plant receives, what the other gets as well, e.g. 0.35 = 35%")]
-    public float healShare = 0.35f;
+    [Tooltip("max level: of any healing she or the plant receives, what the other gets as well, 0.25 = 25% (Tommy, 2026-12-31; 35% before)")]
+    public float healShare = 0.25f;
 }
