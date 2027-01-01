@@ -160,6 +160,7 @@ MonoBehaviour:
   cutDamage: 1
   path3CutDamagePerLevel: 0.1
   caughtDamage: 0.35
+  caughtSoundQuieter: 0.05
   cuttingAlpha: 0.2
   executionerHealth: 0.1
   shadowDamage: 0.5

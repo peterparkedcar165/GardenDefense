@@ -63,6 +63,8 @@ public class LeafAssassinData : PlantData
     public float path3CutDamagePerLevel = 0.1f;
     [Tooltip("max level: what the other insects he dashes through take of a strike's damage")]
     public float caughtDamage = 0.35f;
+    [Tooltip("and how much quieter than his hit sound they are, taken off its volume")]
+    [Range(0f, 1f)] public float caughtSoundQuieter = 0.05f;
     [Tooltip("how much of him the player sees between two strikes while he is selected, 0 otherwise; for each strike he is all there")]
     [Range(0f, 1f)] public float cuttingAlpha = 0.2f;
 

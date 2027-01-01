@@ -7,8 +7,9 @@ public static class SfxPlayer
 {
     public static void Play(SoundEffect sfx, Vector3 position) => Play(sfx, position, 1f);
 
-    // pitchScale: every clip's pitch times this (the waterlily's charge sound sped up with the game, Tommy 2026-12-24)
-    public static void Play(SoundEffect sfx, Vector3 position, float pitchScale)
+    // pitchScale: every clip's pitch times this (the waterlily's charge sound sped up with the game, Tommy 2026-12-24). quieter: taken
+    // off every clip's volume (the insects the Leaf Assassin catches on his way, Tommy, 2027-01-01)
+    public static void Play(SoundEffect sfx, Vector3 position, float pitchScale, float quieter = 0f)
     {
         if (sfx == null || sfx.clips == null) return;
         // every alwaysPlay clip, plus one random pick among the rest. clips with nothing assigned
@@ -18,10 +19,10 @@ public static class SfxPlayer
         foreach (SoundClip entry in sfx.clips)
         {
             if (entry == null || entry.clip == null) continue;
-            if (entry.alwaysPlay) PlayClip(entry, position, pitchScale);
+            if (entry.alwaysPlay) PlayClip(entry, position, pitchScale, quieter);
             else if (Random.Range(0, ++pool) == 0) pick = entry;
         }
-        if (pick != null) PlayClip(pick, position, pitchScale);
+        if (pick != null) PlayClip(pick, position, pitchScale, quieter);
     }
 
     // reused one shot sources instead of a new object per sound. a source is only picked again
@@ -58,9 +59,9 @@ public static class SfxPlayer
         return made;
     }
 
-    private static void PlayClip(SoundClip entry, Vector3 position, float pitchScale = 1f)
+    private static void PlayClip(SoundClip entry, Vector3 position, float pitchScale = 1f, float quieter = 0f)
     {
-        if (entry != null) Play(entry.clip, position, entry.volume, Random.Range(entry.minPitch, entry.maxPitch) * pitchScale);
+        if (entry != null) Play(entry.clip, position, Mathf.Max(0f, entry.volume - quieter), Random.Range(entry.minPitch, entry.maxPitch) * pitchScale);
     }
 
     // one clip on its own, for a sound that isn't in a slot (a projectile's hit)

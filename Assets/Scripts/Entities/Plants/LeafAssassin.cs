@@ -906,7 +906,9 @@ public class LeafAssassin : Aura
     // max level (Tommy, 2027-01-01: "Other insects than the main target caught in the way take 35% damage."): the ones he touches on his
     // way, from where he appears to where he fades out, each once a strike, for that share of it, a backstab like all of them then.
     // flyers on the way to a flyer, the others on the ground. they are attacks of his like the strike: they can crit, set off his on
-    // hit effects at that share, and a kill is his. no shake and no second hit sound, and not for the shadows (Claude's reading)
+    // hit effects at that share, and a kill is his. each plays his hit sound too, a little quieter (Tommy, 2027-01-01: "the
+    // extra targets from the skill maxlevelbonus should also play the sound, but at -0.05 volume"), so not the one of Entity.Damage
+    // (SilentHit). no shake, and not for the shadows (Claude's reading)
     private static readonly DamageTag[] CaughtTags = { DamageTag.Attack, DamageTag.SkillDamage, DamageTag.Melee, DamageTag.AoE, DamageTag.SilentHit };
     // how far from his middle he still touches one, over its own size (Claude's number)
     private const float CaughtReach = 0.2f;
@@ -932,7 +934,12 @@ public class LeafAssassin : Aura
             if (!Strikable(insect)) continue;
             _caught.Add(insect);
             onHitEffectiveness = full * CaughtDamage;
-            try { insect.Damage(attackDamage * CutDamage * BehindDamage * CaughtDamage, damageType, elementalType, this, true, CaughtTags); }
+            Vector3 at = insect.transform.position;
+            try
+            {
+                if (insect.Damage(attackDamage * CutDamage * BehindDamage * CaughtDamage, damageType, elementalType, this, true, CaughtTags) && data != null)
+                    SfxPlayer.Play(data.hitSound, at, 1f, LeafStats?.caughtSoundQuieter ?? 0.05f);
+            }
             finally { onHitEffectiveness = full; }
         }
     }
