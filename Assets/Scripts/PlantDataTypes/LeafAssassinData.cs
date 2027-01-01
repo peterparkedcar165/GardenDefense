@@ -39,7 +39,7 @@ public class LeafAssassinData : PlantData
     public float path2EvasionPerLevel = 0.02f;
     public float passiveStealth = 0.12f;
     public float path2StealthPerLevel = 0.02f;
-    [Tooltip("where no light reaches him: times his passive's Evasion and Stealth, and the Critical Chance of his Attack levels")]
+    [Tooltip("where no light reaches him: times his passive's Evasion and Stealth, and all of his Critical Chance")]
     public float darknessMultiplier = 2f;
 
     [Header("Lethal Strike (every Base Passive Cooldown)")]

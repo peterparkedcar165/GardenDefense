@@ -94,6 +94,16 @@ public class PixelButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         Apply();
     }
 
+    // blue instead of the style's wood, whatever plant is shown next (the Iris's Protect, Tommy, 2027-01-01)
+    private bool blue;
+
+    public void SetBlue(bool value)
+    {
+        if (blue == value) return;
+        blue = value;
+        Apply();
+    }
+
     public void OnPointerEnter(PointerEventData eventData) { hovered = true; Apply(); }
     public void OnPointerExit(PointerEventData eventData) { hovered = false; pressed = false; Apply(); }
 
@@ -120,6 +130,7 @@ public class PixelButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         PlantInfoPanelStyle.ButtonLook colors =
             look == Look.Max ? style.max
             : look == Look.Locked ? (artApplied ? style.upgradeLocked : style.locked)
+            : blue ? (down ? style.bluePressed : hovered && Clickable ? style.blueHover : style.blueNormal)
             : down ? (artApplied ? style.upgradePressed : style.pressed)
             : hovered && Clickable ? (artApplied ? style.upgradeHover : style.hover)
             : artApplied ? style.upgradeNormal : style.normal;

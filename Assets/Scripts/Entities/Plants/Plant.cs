@@ -947,6 +947,9 @@ public abstract class Plant : Entity, IAttackable
     public virtual bool CanMoveTo(Tile tile) => tile != null && System.Array.IndexOf(allowedTiles, tile.tileType) != -1;
     // what its Move button says while the player picks, and while it can't be moved whatever its cooldown (null: it can)
     public virtual string MovePrompt => "Pick a tile";
+    // the button's own word, and whether it is blue instead of the side buttons' wood (the Iris's Protect, Tommy, 2027-01-01)
+    public virtual string MoveWord => "Move";
+    public virtual bool MoveIsBlue => false;
     public virtual string MoveHeld => null;
 
     [Header("Paths")]

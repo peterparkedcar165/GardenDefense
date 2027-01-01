@@ -130,6 +130,10 @@ public class PlantInfoPanelStyle : ScriptableObject
     public ButtonLook hover = new ButtonLook("#FFDBA2", "#FFF1D6", "#4A2814", "#FFC939");
     [Tooltip("pointer down, with the pressed sprite")]
     public ButtonLook pressed = new ButtonLook("#FFB973", "#FFF1D6", "#4A2814", "#FFC939");
+    [Tooltip("a blue side button (the Iris's Protect, Tommy, 2027-01-01). the speed button's blues, Claude's pick")]
+    public ButtonLook blueNormal = new ButtonLook("#4CA6EB", "#F0FAFF", "#183A66", "#FFC939");
+    public ButtonLook blueHover = new ButtonLook("#77C8FF", "#F0FAFF", "#183A66", "#FFC939");
+    public ButtonLook bluePressed = new ButtonLook("#3784C6", "#F0FAFF", "#183A66", "#FFC939");
     [Tooltip("path not unlocked yet, or can't afford")]
     public ButtonLook locked = new ButtonLook("#8D8D8D", "#9C9C9C", "#3A3A3A", "#9B9B9B");
     [Tooltip("path at 5/5")]

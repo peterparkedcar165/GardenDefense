@@ -1116,21 +1116,25 @@ public class PlantUpgradeUI : EntityInfoPanel
             && PlantSelector.instance.transplantingPlant == selectedPlant;
         bool ready = selectedPlant.TransplantReady;
         transplantButton.interactable = ready && !targeting;
-        // ShownNoPrice for "Pick a tile", ShownMaxPrice for "Move", else the whole seconds left
+        if (transplantLook == null) transplantLook = transplantButton.GetComponent<PixelButton>();
+        if (transplantLook != null) transplantLook.SetBlue(selectedPlant.MoveIsBlue);
+        string word = selectedPlant.MoveWord;
+        // ShownNoPrice for "Pick a tile", ShownMaxPrice for its word ("Move"), else the whole seconds left
         // and -1 for what a plant that can't be moved right now says instead (the Iris while she rests)
         string held = targeting || ready ? null : selectedPlant.MoveHeld;
         int state = targeting ? ShownNoPrice : ready ? ShownMaxPrice : held != null ? -1 : Mathf.CeilToInt(selectedPlant.transplantCooldownTimer);
-        if (transplantCooldownText != null && (state != shownTransplant || !transplantShown))
+        if (transplantCooldownText != null && (state != shownTransplant || word != shownMoveWord))
         {
-            transplantShown = true;
+            shownMoveWord = word;
             shownTransplant = state;
             transplantCooldownText.text = targeting ? selectedPlant.MovePrompt
-                : ready ? "Move"
-                : held ?? $"Move {state}s";
+                : ready ? word
+                : held ?? $"{word} {state}s";
         }
     }
 
-    private bool transplantShown;
+    private string shownMoveWord;
+    private PixelButton transplantLook;
 
     private void RefreshBondButton()
     {
