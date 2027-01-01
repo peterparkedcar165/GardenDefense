@@ -16,5 +16,5 @@ public class ThousandCutsEffect : StatusEffect
     }
 
     public override string GetName() => "<color=green>Thousand Cuts</color>";
-    public override string GetDescription() => "Strikes one insect after another from behind, anywhere within his Attack Range, in place of his normal attacks.";
+    public override string GetDescription() => "Strikes one insect after another, anywhere within his Attack Range, in place of his normal attacks.";
 }

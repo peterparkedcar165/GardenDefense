@@ -54,14 +54,14 @@ public class LeafTrail : MonoBehaviour
     }
 
     // him past an insect he has just dashed through: he goes on a little, with this picture, and fades out (Tommy, 2027-01-01)
-    public static void FadeOut(SpriteRenderer body, Material normal, Sprite picture, Vector3 at, bool right, float tiles, int order)
+    public static void FadeOut(SpriteRenderer body, Material normal, Sprite picture, Vector3 at, bool right, Vector3 way, int order)
     {
         // as high as he was drawn himself, not under it like the others
         LeafTrail trail = Make(body, normal, picture, at, right, 1f, order + 1, false);
         if (trail == null) return;
         trail.fadesOut = true;
         trail.from = at;
-        trail.way = (right ? Vector3.right : Vector3.left) * tiles;
+        trail.way = way;
         trail.seconds = FadeOutSeconds;
         trail.Show();
     }

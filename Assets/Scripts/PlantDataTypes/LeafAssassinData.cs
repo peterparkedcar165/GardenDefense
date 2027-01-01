@@ -114,8 +114,10 @@ public class LeafAssassinData : PlantData
     public StabStep[] lethalStab;
     [Tooltip("tiles behind the insect: where he appears, and where he is as he stabs")]
     public float dashFrom = 1.2f, dashTo = 0.55f;
-    [Tooltip("Thousand Cuts only, where he dashes through the insect: tiles behind it as his strike lands, and tiles past it where he starts to fade")]
+    [Tooltip("Thousand Cuts only, where he dashes through the insect: tiles before it as his strike lands, and tiles past it where he starts to fade")]
     public float cutDashTo = 0.3f, cutDashPast = 1f;
+    [Tooltip("Thousand Cuts only: how many degrees up or down his slanting dashes go, 0 for straight ones only")]
+    public float cutDashSlant = 35f;
     [Tooltip("game pixels the screen jumps as a stab lands, and the seconds it takes to settle. the Acorn Knight's shield has 4 and 0.2")]
     public float stabShakePixels = 2f, stabShakeSeconds = 0.2f;
 

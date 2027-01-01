@@ -1,7 +1,7 @@
 using UnityEngine;
 
-// a shadow of the Leaf Assassin, his Plant Growth 10.1 Shadow Clones (Tommy, 2026-12-30): dark, it appears behind another insect as
-// he appears behind his, dashes through it with him, and fades past it. LeafAssassin.SendShadow sends it and ShadowStrike is its hit
+// a shadow of the Leaf Assassin, his Plant Growth 10.1 Shadow Clones (Tommy, 2026-12-30): dark, it appears beside another insect as
+// he appears beside his, dashes through it with him, and fades past it. LeafAssassin.SendShadow sends it and ShadowStrike is its hit
 public class LeafShadow : MonoBehaviour
 {
     // how dark it is, over his own colours, how much of it shows, and how long it takes to fade (Claude's numbers)
@@ -13,14 +13,16 @@ public class LeafShadow : MonoBehaviour
     private SpriteRenderer drawn;
     private Sprite[] pictures;
     private LeafAssassinData.StabStep[] steps;
-    private float scale, side, age, stabAt, endAt;
+    private float scale, age, stabAt, endAt;
     private Vector3 lift;
+    private Vector2 way;
     private bool stabbed, passes;
     private Vector3 passFrom, passTo;
+    private Vector2 struckFrom;   // its place on the ground, up to its strike
     private float slide;
 
-    // steps, scale: his own strike's. lift: how high his body is over the ground he stands on
-    public static void Send(LeafAssassin owner, SpriteRenderer body, Material normal, Insect insect, Sprite[] pictures,
+    // way: where it dashes. steps, scale: his own strike's. lift: how high his body is over the ground he stands on
+    public static void Send(LeafAssassin owner, SpriteRenderer body, Material normal, Insect insect, Vector2 way, Sprite[] pictures,
         LeafAssassinData.StabStep[] steps, float scale, Vector3 lift, int order)
     {
         if (steps == null || steps.Length == 0) return;
@@ -35,14 +37,14 @@ public class LeafShadow : MonoBehaviour
         shadow.steps = steps;
         shadow.scale = scale;
         shadow.lift = lift;
-        shadow.side = insect.FacesRight ? 1f : -1f;
+        shadow.way = way;
         shadow.stabAt = LeafAssassin.SecondsOf(steps, LeafAssassin.StabFrame) * scale;
         shadow.endAt = LeafAssassin.SecondsOf(steps, int.MaxValue) * scale;
         shadow.drawn = go.AddComponent<SpriteRenderer>();
         shadow.drawn.sharedMaterial = normal != null ? normal : body.sharedMaterial;
         shadow.drawn.sortingLayerID = body.sortingLayerID;
         shadow.drawn.sortingOrder = insect.isFlying ? order + 1 : order;
-        shadow.drawn.flipX = insect.FacesRight;
+        shadow.drawn.flipX = way.x > 0f;
         shadow.GoAlong();
         shadow.Draw();
     }
@@ -62,8 +64,8 @@ public class LeafShadow : MonoBehaviour
                 {
                     stabbed = passes = true;
                     passFrom = transform.position;
-                    passTo = passFrom + Vector3.right * (owner.PassPoint(insect, side, out slide).x - (passFrom.x - lift.x));
-                    owner.ShadowStrike(insect);
+                    passTo = passFrom + (Vector3)(owner.PassPoint(insect, way, out slide) - struckFrom);
+                    owner.ShadowStrike(insect, way);
                 }
             }
         }
@@ -74,7 +76,7 @@ public class LeafShadow : MonoBehaviour
 
     private void GoAlong()
     {
-        Vector2 at = owner.DashPoint(insect, side, stabAt > 0f ? Mathf.Clamp01(age / stabAt) : 1f, true, out float height);
+        Vector2 at = struckFrom = owner.DashPoint(insect, way, stabAt > 0f ? Mathf.Clamp01(age / stabAt) : 1f, true, out float height);
         transform.position = new Vector3(at.x, at.y + height, owner.transform.position.z) + lift;
     }
 
@@ -83,7 +85,7 @@ public class LeafShadow : MonoBehaviour
     {
         float left = 1f - Mathf.Clamp01((age - endAt) / FadeSeconds);
         transform.position = Vector3.Lerp(passFrom, passTo, endAt > stabAt ? (age - stabAt) / (endAt - stabAt) : 1f)
-            + Vector3.right * (side * slide * (1f - left * left * left));
+            + (Vector3)way * (slide * (1f - left * left * left));
     }
 
     private void Draw()

@@ -597,7 +597,8 @@ public class LeafAssassin : Aura
     private float DamageShare(Insect insect) => IsBehind(insect) ? BehindDamage : 1f;
 
     // whether he is at its back, the way it is drawn facing. right above or below it that says nothing, so there it goes by its road,
-    // and one that is in a fight with him has turned to him (Claude's reading). Lethal Strike and Thousand Cuts always put him there
+    // and one that is in a fight with him has turned to him (Claude's reading). Lethal Strike always puts him there, Thousand Cuts goes by
+    // its dash (CutShare)
     private const float BesideIt = 0.2f;
     private bool IsBehind(Insect insect)
     {
@@ -669,7 +670,7 @@ public class LeafAssassin : Aura
         _cameFrom = transform.position;
         _cameFromHome = _place == Place.Home;
         SetPlace(Place.Out);
-        Appear(flyer, LeafStats?.lethalStab, 1f);
+        Appear(flyer, LeafStats?.lethalStab, 1f, FromBehind(flyer));
         return true;
     }
 
@@ -693,7 +694,7 @@ public class LeafAssassin : Aura
         if (!Dash(dt))
         {
             Insect other = LethalTarget();
-            if (other != null) Appear(other, LeafStats?.lethalStab, 1f);
+            if (other != null) Appear(other, LeafStats?.lethalStab, 1f, FromBehind(other));
             else EndDash();
         }
         if (_dash == null) AfterLethal();
@@ -731,7 +732,7 @@ public class LeafAssassin : Aura
 
     private void StabFlyer(Insect flyer)
     {
-        Stab(flyer, LethalDamage, LethalTags);
+        Stab(flyer, LethalDamage * BehindDamage, LethalTags);
         if (flyer != null && flyer.IsAlive)
         {
             DropPassenger(flyer);
@@ -763,7 +764,8 @@ public class LeafAssassin : Aura
     private LeafAssassinData.StabStep[] _dash;   // null while he is in none
     private static readonly LeafAssassinData.StabStep[] NoSteps = new LeafAssassinData.StabStep[0];
     private Insect _dashAt;
-    private float _dashTime, _dashScale, _dashSide;
+    private float _dashTime, _dashScale;
+    private Vector2 _dashWay;   // where it goes, 1 long
     private bool _stabbed;
     // from his strike on through the insect, and how far his image slides on from there as it fades
     private Vector2 _passFrom, _passTo;
@@ -781,8 +783,38 @@ public class LeafAssassin : Aura
         _dashSound = LeafStats != null ? HeldSound.Play(LeafStats.dashSound, transform) : null;
     }
 
-    // a puff of leaves where he was, and he is behind the insect. scale: how much longer its steps last
-    private void Appear(Insect insect, LeafAssassinData.StabStep[] steps, float scale)
+    // always behind it (Tommy, 2026-12-29), the way it is drawn facing and not the way its path goes: those two differ near a
+    // corner, on a road up or down, and when it has turned to one it fights
+    private static Vector2 FromBehind(Insect insect) => insect.FacesRight ? Vector2.right : Vector2.left;
+
+    // a strike of Thousand Cuts begins on the side of the insect he was on before it, and ends on the other (Tommy, 2027-01-01: "if he
+    // was on the left side of the insect and dashes to it, its going to begin on the left, and then since he slides through them , he is
+    // now in this new position on the right side"). some go slanting, from above it or below (Tommy: "make it so that he can also spawn
+    // diagonally and dash diagonally, just for cool looks"): where he was, or either when he was about level with it, and never over a
+    // cliff. right above or below it he goes on the way he looks (Claude's numbers and reading)
+    private const float StraightCuts = 0.33f, LevelWithIt = 0.5f;
+
+    private Vector2 CutWay(Insect insect, Vector2 from, bool looksRight)
+    {
+        Vector2 off = from - (Vector2)insect.transform.position;
+        float side = Mathf.Abs(off.x) > 0.05f ? -Mathf.Sign(off.x) : looksRight ? 1f : -1f;
+        Vector2 straight = new Vector2(side, 0f);
+        if (Random.value < StraightCuts) return straight;
+        float above = Mathf.Abs(off.y) > LevelWithIt ? Mathf.Sign(off.y) : Random.value < 0.5f ? 1f : -1f;
+        float slant = (LeafStats?.cutDashSlant ?? 35f) * Mathf.Deg2Rad;
+        Vector2 slanting = new Vector2(side * Mathf.Cos(slant), -above * Mathf.Sin(slant));
+        if (insect.isFlying) return slanting;
+        float before = LeafStats?.dashFrom ?? 1.2f, past = (LeafStats?.cutDashPast ?? 1f) + LeafTrail.FadeOutTiles;
+        return RoomToward(insect, -slanting, before) >= before && RoomToward(insect, slanting, past) >= past ? slanting : straight;
+    }
+
+    // what a strike of Thousand Cuts deals for where it comes from: from its back what all his attacks from behind do, and at max level
+    // every one does (Tommy, 2027-01-01: "they no longer are considered ALWAYS backstabs, it will depend on where he is", and the max
+    // level's "All strikes are considered backstabs.")
+    private float CutShare(Insect insect, Vector2 way) => IsPath3Maxed || way.x > 0f == insect.FacesRight ? BehindDamage : 1f;
+
+    // a puff of leaves where he was, and he is beside the insect, to dash at it this way. scale: how much longer its steps last
+    private void Appear(Insect insect, LeafAssassinData.StabStep[] steps, float scale, Vector2 way)
     {
         // between two strikes of Thousand Cuts he has faded out already, past the last insect
         if (_place != Place.Cutting || _lastCut == null || (_dash != null && !_stabbed)) DashOff(insect);
@@ -793,59 +825,57 @@ public class LeafAssassin : Aura
         _dashScale = scale;
         _stabbed = false;
         _landedAt = _strikeUntil = -10f;
-        // always behind it (Tommy, 2026-12-29), the way it is drawn facing and not the way its path goes: those two differ near a
-        // corner, on a road up or down, and when it has turned to one it fights
-        _faceRight = insect.FacesRight;
-        _dashSide = _faceRight ? 1f : -1f;
+        _dashWay = way;
+        _faceRight = way.x > 0f;
         GoAlong(0f);
         LeaveStart();
         SoundDash();
         Puff(_run.Position + Vector2.up * (_run.Hop + BodyHeight), TeleportPuff);
     }
 
-    // how far behind it its own ground goes on, up to this far
-    private static float RoomBehind(Insect insect, float side, float far)
+    // how far its own ground goes on from it that way, up to this far
+    private static float RoomToward(Insect insect, Vector2 way, float far)
     {
         Vector2 at = insect.transform.position;
         bool high = IsHigh(at);
         for (float off = 0.05f; off < far; off += 0.05f)
-            if (IsHigh(at + new Vector2(-side * off, 0f)) != high) return Mathf.Max(0f, off - 0.05f);
+            if (IsHigh(at + way * off) != high) return Mathf.Max(0f, off - 0.05f);
         return far;
     }
 
-    // where a dash at this insect is, at its back and at its height. side: the way it looks. share: how much of the way to it is done.
-    // through: a strike of Thousand Cuts, which lands closer to it as he goes on
-    public Vector2 DashPoint(Insect insect, float side, float share, bool through, out float height)
+    // where a dash at this insect is, at its height. way: where he dashes. share: how much of the way to it is done. through: a strike
+    // of Thousand Cuts, which lands closer to it as he goes on
+    public Vector2 DashPoint(Insect insect, Vector2 way, float share, bool through, out float height)
     {
         height = insect.isFlying ? Mathf.Max(0.2f, insect.GetAimPoint().y - insect.transform.position.y - 0.2f) : 0f;
         float from = LeafStats?.dashFrom ?? 1.2f, to = through ? LeafStats?.cutDashTo ?? 0.3f : LeafStats?.dashTo ?? 0.55f;
         if (!insect.isFlying)
         {
-            // on its ground all the way: beside a cliff he appears closer behind it, and his dash is shorter (Claude's numbers)
-            from = RoomBehind(insect, side, from);
+            // on its ground all the way: beside a cliff he appears closer to it, and his dash is shorter (Claude's numbers)
+            from = RoomToward(insect, -way, from);
             to = Mathf.Min(to, from, Mathf.Max(0.25f, from - 0.2f));
         }
-        return (Vector2)insect.transform.position + new Vector2(-side * Mathf.Lerp(from, to, share), 0f);
+        return (Vector2)insect.transform.position - way * Mathf.Lerp(from, to, share);
     }
 
     // where a strike of Thousand Cuts takes him, through the insect and past it. slide: how much further his image goes as it fades.
     // on the insect's ground too: before a cliff he stops, just past it at the least (Claude's numbers)
-    public Vector2 PassPoint(Insect insect, float side, out float slide)
+    public Vector2 PassPoint(Insect insect, Vector2 way, out float slide)
     {
         float past = LeafStats?.cutDashPast ?? 1f;
         slide = LeafTrail.FadeOutTiles;
         if (!insect.isFlying)
         {
-            float room = RoomBehind(insect, -side, past + slide);
+            float room = RoomToward(insect, way, past + slide);
             past = Mathf.Min(past, Mathf.Max(0.3f, room));
             slide = Mathf.Clamp(room - past, 0f, slide);
         }
-        return (Vector2)insect.transform.position + new Vector2(side * past, 0f);
+        return (Vector2)insect.transform.position + way * past;
     }
 
     private void GoAlong(float share)
     {
-        Vector2 at = DashPoint(_dashAt, _dashSide, share, _place == Place.Cutting, out float height);
+        Vector2 at = DashPoint(_dashAt, _dashWay, share, _place == Place.Cutting, out float height);
         GoTo(at, height);
     }
 
@@ -872,7 +902,7 @@ public class LeafAssassin : Aura
                 if (_place == Place.Cutting)
                 {
                     _passFrom = _run.Position;
-                    _passTo = PassPoint(_dashAt, _dashSide, out _passSlide);
+                    _passTo = PassPoint(_dashAt, _dashWay, out _passSlide);
                     Cut(_dashAt);
                 }
                 else StabFlyer(_dashAt);
@@ -884,7 +914,7 @@ public class LeafAssassin : Aura
         if (cutting) GoTo(Vector2.Lerp(_passFrom, _passTo, end > until ? Mathf.Clamp01((_dashTime - until) / (end - until)) : 1f), _run.Hop);
         if (_dashTime >= end)
         {
-            // gone again: he fades out as he dashes on, while he is behind the next one already
+            // gone again: he fades out as he dashes on, while he is at the next one already
             if (cutting) FadeOut();
             _dash = null;
         }
@@ -895,7 +925,7 @@ public class LeafAssassin : Aura
     {
         if (_body == null || LeafStats == null) return;
         LeafTrail.FadeOut(_body, NormalSpriteMaterial, DashPicture(LeafStats.dashStabFrames),
-            _body.transform.position + Vector3.up * (_run.Hop - _shownHop), _faceRight, _passSlide, _run.InAir ? _restOrder + 1 : _restOrder);
+            _body.transform.position + Vector3.up * (_run.Hop - _shownHop), _faceRight, _dashWay * _passSlide, _run.InAir ? _restOrder + 1 : _restOrder);
     }
 
     // an attack, so Entity.Damage plays his hit sound when it lands, and it can crit (Tommy, 2026-12-29: "all of his attacks should be
@@ -904,7 +934,7 @@ public class LeafAssassin : Aura
     {
         // the screen shakes for each one that lands (Tommy, 2026-12-29: "each strike skill strike and lethal strike should shake the
         // screen for half of the acorn shield's")
-        if (insect.Damage(attackDamage * times * BehindDamage, damageType, elementalType, this, true, tags))
+        if (insect.Damage(attackDamage * times, damageType, elementalType, this, true, tags))
             ScreenShake.Bump(LeafStats?.stabShakePixels ?? 2f, LeafStats?.stabShakeSeconds ?? 0.2f);
     }
 
@@ -957,7 +987,7 @@ public class LeafAssassin : Aura
 
     // ---------- his skill, Thousand Cuts ----------
     // he teleports behind one insect after another in his circle and strikes it (Tommy: "keeps teleporting behind randomly
-    // chosen insects within a radius"), always from behind, flyers too. he is seen for each strike and gone between
+    // chosen insects within a radius"), flyers too, and since 2027-01-01 from the side he was on (CutWay). he is seen for each strike and gone between
     // two (Tommy, 2026-12-29: "he appears and dashes and slashes on the targets randomly"; he was gone all through it). the same one
     // twice in a row only when it is alone. it lasts his Skill Duration, however many strikes that is (Tommy, 2026-12-29:
     // "let's make it duration based", after a strike counter that evening), which is the time of the ThousandCutsEffect his cast
@@ -1062,8 +1092,10 @@ public class LeafAssassin : Aura
         float scale = Mathf.Min(_nextCut / StabInterval, _nextCut / Mathf.Max(0.01f, SecondsOf(steps, int.MaxValue)));
         // the insect was gone before this strike's stab: its shadow is on its way already
         bool again = _dash != null && !_stabbed;
-        Appear(insect, steps, scale);
-        if (!again) SendShadow(insect, steps, scale);
+        Vector2 was = _run.Position;
+        bool looked = _faceRight;
+        Appear(insect, steps, scale, CutWay(insect, was, looked));
+        if (!again) SendShadow(insect, was, looked, steps, scale);
         return true;
     }
 
@@ -1081,32 +1113,33 @@ public class LeafAssassin : Aura
     private void Cut(Insect insect)
     {
         _lastCut = insect;
-        Stab(insect, CutDamage, CutTags);
+        Stab(insect, CutDamage * CutShare(insect, _dashWay), CutTags);
     }
 
     // ---------- Plant Growth 10.1 and 10.2 ----------
     // Shadow Clones (Tommy, 2026-12-30: "for both shadow clones and death mark, i want both", ideas of Claude's): with each strike of
-    // Thousand Cuts a shadow of him strikes another insect in his circle, at the same moment and as he does, from behind, for half the
+    // Thousand Cuts a shadow of him strikes another insect in his circle, at the same moment and as he does, from where he was, for half the
     // damage. with only one insect there is no other, so no shadow comes (Claude's reading). it is his attack too: it can crit and
     // sets off his on hit effects at half (Claude's reading), and a kill of it is his. no shake and no second hit sound of his for it
     private static readonly DamageTag[] ShadowTags = { DamageTag.Attack, DamageTag.SkillDamage, DamageTag.Melee, DamageTag.SingleTarget, DamageTag.SilentHit };
 
-    private void SendShadow(Insect struck, LeafAssassinData.StabStep[] steps, float scale)
+    private void SendShadow(Insect struck, Vector2 was, bool looked, LeafAssassinData.StabStep[] steps, float scale)
     {
         if (_body == null || LeafStats == null || !SkillTreeManager.HasUnlock(this, ShadowClonesUnlock)) return;
         _inRadius.Clear();
         foreach (Insect insect in Insect.allInsects)
             if (insect != struck && Strikable(insect) && InHisCircle(insect)) _inRadius.Add(insect);
         if (_inRadius.Count == 0) return;
-        LeafShadow.Send(this, _body, NormalSpriteMaterial, _inRadius[Random.Range(0, _inRadius.Count)], LeafStats.dashStabFrames, steps, scale,
+        Insect other = _inRadius[Random.Range(0, _inRadius.Count)];
+        LeafShadow.Send(this, _body, NormalSpriteMaterial, other, CutWay(other, was, looked), LeafStats.dashStabFrames, steps, scale,
             _body.transform.position - transform.position - Vector3.up * _shownHop, _restOrder);
     }
 
-    public void ShadowStrike(Insect insect)
+    public void ShadowStrike(Insect insect, Vector2 way)
     {
         float full = onHitEffectiveness;
         onHitEffectiveness = full * ShadowDamage;
-        try { insect.Damage(attackDamage * CutDamage * BehindDamage * ShadowDamage, damageType, elementalType, this, true, ShadowTags); }
+        try { insect.Damage(attackDamage * CutDamage * CutShare(insect, way) * ShadowDamage, damageType, elementalType, this, true, ShadowTags); }
         finally { onHitEffectiveness = full; }
     }
 
@@ -1482,10 +1515,10 @@ public class LeafAssassin : Aura
     private string SkillText(bool details)
     {
         string lasts = Green(details ? $"[({data?.baseSkillDuration ?? 3f:0.#}) + ({CutSecondsPerLevel:0.#}/Lvl.)]s" : $"{skillDuration:0.#}s");
-        string damage = InColour(details ? $"[(({(LeafStats?.cutDamage ?? 1f) * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage x {BehindDamage * 100f:F0}%]" : $"{attackDamage * CutDamage * BehindDamage:F0}");
+        string damage = InColour(details ? $"[(({(LeafStats?.cutDamage ?? 1f) * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage]" : $"{attackDamage * CutDamage:F0}");
         string wait = Green(details ? $"[({LeafStats?.relocateCooldown ?? 30f:0.#}) - ({MoveCooldownPerLevel:0.#}/Lvl.)]" : $"{RelocateCooldown:0.#}");
-        return $"Gains {Green("Thousand Cuts")} for {lasts}. During it he vanishes and strikes every {Green($"{CutInterval:0.###}s")}. Before each strike he teleports behind a random insect within {Green($"{attackRange:0.#}")} tiles of his tile, flying or not, " +
-               $"and deals {damage} {PlantData.DamageTypeLabel(damageType)} as an attack from behind.\n\n" +
+        return $"Gains {Green("Thousand Cuts")} for {lasts}. During it he vanishes and strikes every {Green($"{CutInterval:0.###}s")}. Before each strike he teleports to a random insect within {Green($"{attackRange:0.#}")} tiles of his tile, flying or not, " +
+               $"and deals {damage} {PlantData.DamageTypeLabel(damageType)}.\n\n" +
                "Nothing can target or hurt him until he is back on his tile.\n\n" +
                $"With no insect within reach he waits on his tile for the next one. When {Green("Thousand Cuts")} ends, he goes back to his normal attacks.\n\n" +
                $"{Green("Move:")} can be sent to another tile every {wait} seconds.";
@@ -1498,7 +1531,7 @@ public class LeafAssassin : Aura
                $"Increase {Green("Skill Duration")} by {Green($"{CutSecondsPerLevel:0.##}s")} per level. [{Green($"+{CutSecondsPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"Reduce {Green("Move")} cooldown by {Green($"{MoveCooldownPerLevel:0.##}s")} per level. [{Green($"-{MoveCooldownPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, $"Scoring a kill allows the {DisplayName} to strike {Green($"{StrikesPerKill}")} times more.")}\n\n" +
+               $"{Level5Section(path3Level, $"Scoring a kill allows the {DisplayName} to strike {Green($"{StrikesPerKill}")} times more.\n\nAll strikes are considered backstabs.")}\n\n" +
                LevelLine(path3Level, effectivePath3Level) + ShiftHint(details);
     }
 }

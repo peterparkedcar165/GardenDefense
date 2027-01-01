@@ -1833,7 +1833,7 @@
    "tags": [
     "Buff"
    ],
-   "desc": "Strikes one insect after another from behind, anywhere within his Attack Range, in place of his normal attacks. Nothing can target or hurt him while he strikes.",
+   "desc": "Strikes one insect after another, anywhere within his Attack Range, in place of his normal attacks. Nothing can target or hurt him while he strikes.",
    "sources": [
     {
      "kind": "plants",
