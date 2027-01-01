@@ -1542,7 +1542,7 @@
       "Increase duration by <color=green><b>{durpl:F0}</b></color> second per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]",
       "Increase Attack Speed by <color=green><b>{aspl:F1}</b></color> per level. [<color=green><b>+{aspl * effectivePath3Level:F1}</b></color>]"
      ],
-     "maxBonus": "The <color=#00FFFF><b>Ice Beam</b></color> pierces all targets and extends infinitely.",
+     "maxBonus": "<color=#00FFFF><b>Ice Beam</b></color> extends infinitely and can hit up to <color=green><b>{IceBeamMostHits}</b></color> insects.",
      "maxBonusDetails": null,
      "extra": [],
      "overviewFrom": "GetSkillDesription"
