@@ -1425,7 +1425,7 @@ public class LeafAssassin : Aura
         string behind = Green(details ? $"[({first * 100f:F0}%) + ({each * 100f:F0}%/Lvl.)]" : $"{BehindDamage * 100f:F0}%");
         return $"The {InColour(DisplayName)} may share a tile with another plant, and may leave his tile to chase after his targets.\n\n" +
                $"Strikes his target twice, dealing {damage} {PlantData.DamageTypeLabel(damageType)} on each hit.\n\n" +
-               $"He may {Green("Backstab")} his targets, dealing {behind} damage.\n\n" +
+               $"He may <color=#6A5ACD><b>Backstab</b></color> his targets, dealing {behind} damage.\n\n" +
                $"When in <color=#6A5ACD><b>Darkness</b></color>, his <color=#FFD700><b>Critical Chance</b></color> is doubled.";
     }
 
@@ -1437,7 +1437,7 @@ public class LeafAssassin : Aura
                $"Increase {Green("Base Attack Damage")} by {Green($"{damage:0.#}")} per level. [{Green($"+{damage * effectivePath1Level:0.#}")}]\n\n" +
                $"Increase {Green("Base Attack Speed")} by {Green($"{speed:F2}")} per level. [{Green($"+{speed * effectivePath1Level:F2}")}]\n\n" +
                $"Increase <color=#FFD700><b>Critical Chance</b></color> by {Green($"{CritPerLevel * 100f:0.#}%")} per level. [{Green($"+{CritPerLevel * effectivePath1Level * 100f:0.#}%")}]\n\n" +
-               $"Increase {Green("Backstab")} damage by {Green($"{behind * 100f:F0}%")} per level. [{Green($"+{behind * effectivePath1Level * 100f:F0}%")}]\n\n" +
+               $"Increase <color=#6A5ACD><b>Backstab</b></color> damage by {Green($"{behind * 100f:F0}%")} per level. [{Green($"+{behind * effectivePath1Level * 100f:F0}%")}]\n\n" +
                $"{Level5Section(path1Level, $"Kills and assists turn him {Green("Invisible")} for {Green($"{InvisibleSeconds:0.#}")} seconds. No insect sees or targets him while it lasts.")}\n\n" +
                LevelLine(path1Level, effectivePath1Level) + ShiftHint(details);
     }
@@ -1497,7 +1497,7 @@ public class LeafAssassin : Aura
                $"Increase {Green("Skill Duration")} by {Green($"{CutSecondsPerLevel:0.##}s")} per level. [{Green($"+{CutSecondsPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"Reduce {Green("Move")} cooldown by {Green($"{MoveCooldownPerLevel:0.##}s")} per level. [{Green($"-{MoveCooldownPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, $"All strikes are considered {Green("Backstabs")}.\n\nOther insects than the main target caught in the way take {InColour(details ? $"{CaughtDamage * 100f:F0}%" : $"{attackDamage * CutDamage * BehindDamage * CaughtDamage:F0}")} damage.")}\n\n" +
+               $"{Level5Section(path3Level, $"All strikes are considered <color=#6A5ACD><b>Backstabs</b></color>.\n\nOther insects than the main target caught in the way take {InColour(details ? $"{CaughtDamage * 100f:F0}%" : $"{attackDamage * CutDamage * BehindDamage * CaughtDamage:F0}")} damage.")}\n\n" +
                LevelLine(path3Level, effectivePath3Level) + ShiftHint(details);
     }
 }
