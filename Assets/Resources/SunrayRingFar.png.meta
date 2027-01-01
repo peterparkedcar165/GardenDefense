@@ -174,8 +174,8 @@ TextureImporter:
         serializedVersion: 2
         x: 0
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -194,10 +194,10 @@ TextureImporter:
       name: SunrayRingFar_1
       rect:
         serializedVersion: 2
-        x: 72
+        x: 84
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -216,10 +216,10 @@ TextureImporter:
       name: SunrayRingFar_2
       rect:
         serializedVersion: 2
-        x: 144
+        x: 168
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -238,10 +238,10 @@ TextureImporter:
       name: SunrayRingFar_3
       rect:
         serializedVersion: 2
-        x: 216
+        x: 252
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -260,10 +260,10 @@ TextureImporter:
       name: SunrayRingFar_4
       rect:
         serializedVersion: 2
-        x: 288
+        x: 336
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -282,10 +282,10 @@ TextureImporter:
       name: SunrayRingFar_5
       rect:
         serializedVersion: 2
-        x: 360
+        x: 420
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -304,10 +304,10 @@ TextureImporter:
       name: SunrayRingFar_6
       rect:
         serializedVersion: 2
-        x: 432
+        x: 504
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -326,10 +326,10 @@ TextureImporter:
       name: SunrayRingFar_7
       rect:
         serializedVersion: 2
-        x: 504
+        x: 588
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -348,10 +348,10 @@ TextureImporter:
       name: SunrayRingFar_8
       rect:
         serializedVersion: 2
-        x: 576
+        x: 672
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -370,10 +370,10 @@ TextureImporter:
       name: SunrayRingFar_9
       rect:
         serializedVersion: 2
-        x: 648
+        x: 756
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -392,10 +392,10 @@ TextureImporter:
       name: SunrayRingFar_10
       rect:
         serializedVersion: 2
-        x: 720
+        x: 840
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -414,10 +414,10 @@ TextureImporter:
       name: SunrayRingFar_11
       rect:
         serializedVersion: 2
-        x: 792
+        x: 924
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -436,10 +436,10 @@ TextureImporter:
       name: SunrayRingFar_12
       rect:
         serializedVersion: 2
-        x: 864
+        x: 1008
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -458,10 +458,10 @@ TextureImporter:
       name: SunrayRingFar_13
       rect:
         serializedVersion: 2
-        x: 936
+        x: 1092
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -480,10 +480,10 @@ TextureImporter:
       name: SunrayRingFar_14
       rect:
         serializedVersion: 2
-        x: 1008
+        x: 1176
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -502,10 +502,10 @@ TextureImporter:
       name: SunrayRingFar_15
       rect:
         serializedVersion: 2
-        x: 1080
+        x: 1260
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -524,10 +524,10 @@ TextureImporter:
       name: SunrayRingFar_16
       rect:
         serializedVersion: 2
-        x: 1152
+        x: 1344
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -546,10 +546,10 @@ TextureImporter:
       name: SunrayRingFar_17
       rect:
         serializedVersion: 2
-        x: 1224
+        x: 1428
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -568,10 +568,10 @@ TextureImporter:
       name: SunrayRingFar_18
       rect:
         serializedVersion: 2
-        x: 1296
+        x: 1512
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -590,10 +590,10 @@ TextureImporter:
       name: SunrayRingFar_19
       rect:
         serializedVersion: 2
-        x: 1368
+        x: 1596
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -612,10 +612,10 @@ TextureImporter:
       name: SunrayRingFar_20
       rect:
         serializedVersion: 2
-        x: 1440
+        x: 1680
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -634,10 +634,10 @@ TextureImporter:
       name: SunrayRingFar_21
       rect:
         serializedVersion: 2
-        x: 1512
+        x: 1764
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -656,10 +656,10 @@ TextureImporter:
       name: SunrayRingFar_22
       rect:
         serializedVersion: 2
-        x: 1584
+        x: 1848
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -678,10 +678,10 @@ TextureImporter:
       name: SunrayRingFar_23
       rect:
         serializedVersion: 2
-        x: 1656
+        x: 1932
         y: 0
-        width: 72
-        height: 36
+        width: 84
+        height: 56
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}

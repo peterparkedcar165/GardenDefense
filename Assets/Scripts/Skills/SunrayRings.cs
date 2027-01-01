@@ -9,14 +9,14 @@ using UnityEngine.Rendering;
 // the beam and the near half over it, always on the same frame
 public class SunrayRings : MonoBehaviour
 {
-    // his numbers, from the bars of his page, as fields on the Sunray prefab. pixels are 64 a tile. the ring's shape (19 x 6 to
-    // 68 x 30 pixels) and its 2 pixel line are in the art. half as fast since the first look in the game, 4 pulses a second and 0.35 s
+    // his numbers, from the bars of his page, as fields on the Sunray prefab. pixels are 64 a tile. the ring's shape (27 x 16 to
+    // 76 x 50 pixels) and its 3 pixel line are in the art. half as fast since the first look in the game, 4 pulses a second and 0.35 s
     // before (Tommy, 2027-01-01: "the animation should be half as fast, but also the time between each ring's spawn should be doubled")
     [System.Serializable]
     public class Numbers
     {
         [Tooltip("pixels from one ring to the next up the beam, and from the Sunray's spot to the lowest one. it grows with the area")]
-        public float distance = 57f;
+        public float distance = 90f;
         [Tooltip("pulses a second, the first one as the beam appears")]
         public float pulsesPerSecond = 2f;
         [Tooltip("seconds from one ring going off to the next one above it. 0 = all at the same moment")]

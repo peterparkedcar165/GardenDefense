@@ -60,7 +60,7 @@ MonoBehaviour:
     fadeShare: 0.3
     frameSeconds: 0.13
   rings:
-    distance: 57
+    distance: 90
     pulsesPerSecond: 2
     secondsBetweenRings: 0
     secondsToEdge: 0.7
