@@ -253,7 +253,7 @@ MonoBehaviour:
   dashTo: 0.55
   cutDashTo: 0.3
   cutDashPast: 1
-  cutDashSlant: 35
+  cutDashAngle: 40
   stabShakePixels: 2
   stabShakeSeconds: 0.2
   leaf: {fileID: 21300000, guid: 2633e4a708eb583a84cfb31534f27bcb, type: 3}

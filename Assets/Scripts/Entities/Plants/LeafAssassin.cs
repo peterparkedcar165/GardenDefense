@@ -789,23 +789,19 @@ public class LeafAssassin : Aura
 
     // a strike of Thousand Cuts begins on the side of the insect he was on before it, and ends on the other (Tommy, 2027-01-01: "if he
     // was on the left side of the insect and dashes to it, its going to begin on the left, and then since he slides through them , he is
-    // now in this new position on the right side"). some go slanting, from above it or below (Tommy: "make it so that he can also spawn
-    // diagonally and dash diagonally, just for cool looks"): where he was, or either when he was about level with it, and never over a
-    // cliff. right above or below it he goes on the way he looks (Claude's numbers and reading)
-    private const float StraightCuts = 0.33f, LevelWithIt = 0.5f;
-
+    // now in this new position on the right side"). each at its own angle, just for cool looks (Tommy: "it could be any
+    // angle within 40, randomized, he spawns at a random point at the same distance radius but at a random angle, and then always
+    // moves straight towards the target"), level where that would take him over a cliff. right above or below it he goes on the way
+    // he looks (Claude's reading)
     private Vector2 CutWay(Insect insect, Vector2 from, bool looksRight)
     {
         Vector2 off = from - (Vector2)insect.transform.position;
         float side = Mathf.Abs(off.x) > 0.05f ? -Mathf.Sign(off.x) : looksRight ? 1f : -1f;
-        Vector2 straight = new Vector2(side, 0f);
-        if (Random.value < StraightCuts) return straight;
-        float above = Mathf.Abs(off.y) > LevelWithIt ? Mathf.Sign(off.y) : Random.value < 0.5f ? 1f : -1f;
-        float slant = (LeafStats?.cutDashSlant ?? 35f) * Mathf.Deg2Rad;
-        Vector2 slanting = new Vector2(side * Mathf.Cos(slant), -above * Mathf.Sin(slant));
-        if (insect.isFlying) return slanting;
+        float most = LeafStats?.cutDashAngle ?? 40f, angle = Random.Range(-most, most) * Mathf.Deg2Rad;
+        Vector2 way = new Vector2(side * Mathf.Cos(angle), Mathf.Sin(angle));
+        if (insect.isFlying) return way;
         float before = LeafStats?.dashFrom ?? 1.2f, past = (LeafStats?.cutDashPast ?? 1f) + LeafTrail.FadeOutTiles;
-        return RoomToward(insect, -slanting, before) >= before && RoomToward(insect, slanting, past) >= past ? slanting : straight;
+        return RoomToward(insect, -way, before) >= before && RoomToward(insect, way, past) >= past ? way : new Vector2(side, 0f);
     }
 
     // what a strike of Thousand Cuts deals for where it comes from: from its back what all his attacks from behind do, and at max level
