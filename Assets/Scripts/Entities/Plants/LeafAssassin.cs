@@ -791,13 +791,13 @@ public class LeafAssassin : Aura
     // was on the left side of the insect and dashes to it, its going to begin on the left, and then since he slides through them , he is
     // now in this new position on the right side"). each at its own angle, just for cool looks (Tommy: "it could be any
     // angle within 40, randomized, he spawns at a random point at the same distance radius but at a random angle, and then always
-    // moves straight towards the target"), level where that would take him over a cliff. right above or below it he goes on the way
+    // moves straight towards the target", and later "make the slant limit 60"), level where that would take him over a cliff. right above or below it he goes on the way
     // he looks (Claude's reading)
     private Vector2 CutWay(Insect insect, Vector2 from, bool looksRight)
     {
         Vector2 off = from - (Vector2)insect.transform.position;
         float side = Mathf.Abs(off.x) > 0.05f ? -Mathf.Sign(off.x) : looksRight ? 1f : -1f;
-        float most = LeafStats?.cutDashAngle ?? 40f, angle = Random.Range(-most, most) * Mathf.Deg2Rad;
+        float most = LeafStats?.cutDashAngle ?? 60f, angle = Random.Range(-most, most) * Mathf.Deg2Rad;
         Vector2 way = new Vector2(side * Mathf.Cos(angle), Mathf.Sin(angle));
         if (insect.isFlying) return way;
         float before = LeafStats?.dashFrom ?? 1.2f, past = (LeafStats?.cutDashPast ?? 1f) + LeafTrail.FadeOutTiles;

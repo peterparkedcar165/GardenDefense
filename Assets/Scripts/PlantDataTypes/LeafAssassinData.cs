@@ -117,7 +117,7 @@ public class LeafAssassinData : PlantData
     [Tooltip("Thousand Cuts only, where he dashes through the insect: tiles before it as his strike lands, and tiles past it where he starts to fade")]
     public float cutDashTo = 0.3f, cutDashPast = 1f;
     [Tooltip("Thousand Cuts only: each strike comes at a random angle, up to this many degrees up or down")]
-    [Range(0f, 80f)] public float cutDashAngle = 40f;
+    [Range(0f, 80f)] public float cutDashAngle = 60f;
     [Tooltip("game pixels the screen jumps as a stab lands, and the seconds it takes to settle. the Acorn Knight's shield has 4 and 0.2")]
     public float stabShakePixels = 2f, stabShakeSeconds = 0.2f;
 
