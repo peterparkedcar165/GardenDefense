@@ -475,6 +475,7 @@ public class LeafAssassin : Aura
     private readonly List<Insect> _gone = new List<Insect>();
 
     public bool Invisible => HasEffect<InvisibleEffect>();
+    private void TurnInvisible() { if (!Invisible) ApplyEffect(new InvisibleEffect(this, InvisibleSeconds, 1, this)); }
     private bool SeenBy(Insect insect) => insect != null && _noticedBy.ContainsKey(insect) && !Invisible;
     public override bool CanBeTargetedBy(Insect insect) => _place == Place.Out && SeenBy(insect);
     // Tommy, 2026-12-29: "insects that keep fighting him won't attack until he comes back from lethal strike"
@@ -482,7 +483,7 @@ public class LeafAssassin : Aura
 
     private void GetNoticedBy(Insect insect)
     {
-        if (insect == null || !insect.IsAlive || Invisible || _noticedBy.ContainsKey(insect) || _slippedFrom.Contains(insect)) return;
+        if (insect == null || !insect.IsAlive || Invisible || _noticedBy.ContainsKey(insect)) return;
         if (Random.value < stealth) return;
         // those that died since
         _gone.Clear();
@@ -527,7 +528,6 @@ public class LeafAssassin : Aura
 
     private IEnumerator DoubleStrike(Insect target)
     {
-        _slippedFrom.Clear();
         float speed = Mathf.Max(1f, SwingSeconds / Mathf.Max(0.01f, attackCooldown));
         // whether he is behind it counts from the start of the attack, for both strikes (a proposal of the prompt)
         float share = DamageShare(target);
@@ -637,7 +637,7 @@ public class LeafAssassin : Aura
         bool kill = ReferenceEquals(death.source, this);
         if (!kill && !insect.attackerSet.Contains(this)) return;
         _noticedBy.Remove(insect);
-        if (IsPath1Maxed && IsAlive && !Invisible) ApplyEffect(new InvisibleEffect(this, InvisibleSeconds, 1, this));
+        if (IsPath1Maxed && IsAlive) TurnInvisible();
         if (!kill) return;
         if (IsPath2Maxed && insect == _felled && insect.HurtByFall && Time.time <= _felledUntil) passiveCooldownTimer = 0f;
         if (IsPath3Maxed && IsAlive) LengthenCuts();
@@ -1198,22 +1198,13 @@ public class LeafAssassin : Aura
     }
 
     // ---------- Plant Growth 5.1 and 5.2 ----------
-    // Slip Away (Tommy, 2026-12-30: "instead of shared cover, do slip away", an idea of Claude's): when he evades an attack, the insect
-    // that made it loses sight of him, turns away and walks on, so he can hit it from behind again. the next attack of his that ends
-    // lets it notice him again. an attack he is in the middle of doesn't, it began before that (Claude's reading)
-    private readonly HashSet<Insect> _slippedFrom = new HashSet<Insect>();
-
+    // Slip Away (Tommy, 2026-12-30: "instead of shared cover, do slip away"; 2027-01-01: "Evading an attack renders the Leaf Ranger
+    // Invisible for 6 seconds", until then only the insect that made the attack lost sight of him). as long as his max level's
+    // Invisible, and as there one during it doesn't begin it again (Claude's reading)
     protected override void OnEvaded(Entity attacker)
     {
         base.OnEvaded(attacker);
-        if (attacker is not Insect insect || !SkillTreeManager.HasUnlock(this, SlipAwayUnlock)) return;
-        if (_noticedBy.TryGetValue(insect, out NoticeEye eye))
-        {
-            if (eye != null) Destroy(eye.gameObject);
-            // the one he holds is let go with it (HoldTarget)
-            _noticedBy.Remove(insect);
-        }
-        if (_swing != null) _slippedFrom.Add(insect);
+        if (IsAlive && SkillTreeManager.HasUnlock(this, SlipAwayUnlock)) TurnInvisible();
     }
 
     // Executioner: a hit of his that leaves an insect under a tenth of its Health finishes it, bosses aside

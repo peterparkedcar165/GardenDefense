@@ -60,7 +60,7 @@ MonoBehaviour:
   - nodes:
     - id: node5a_focusedstrikes
       nodeName: Slip Away
-      description: When he evades an attack, the insect that made it loses sight of him and walks on.
+      description: Evading an attack renders the Leaf Assassin <color=green><b>Invisible</b></color> for <color=green><b>6</b></color> seconds.
       maxRank: 1
       costPerRank: 2
       effects: []

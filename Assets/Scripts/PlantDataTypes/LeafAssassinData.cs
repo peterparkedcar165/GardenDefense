@@ -32,7 +32,7 @@ public class LeafAssassinData : PlantData
     public float behindDamage = 1.2f;
     public float path1BehindDamagePerLevel = 0.2f;
     public float path1CriticalChancePerLevel = 0.03f;
-    [Tooltip("max level: how long a kill or an assist turns him Invisible")]
+    [Tooltip("max level: how long a kill or an assist turns him Invisible. evading an attack too, with Slip Away (its text says 6)")]
     public float invisibleSeconds = 6f;
 
     [Header("Path 2 Scaling")]
