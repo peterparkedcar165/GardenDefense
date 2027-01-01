@@ -72,8 +72,8 @@ public class LeafAssassinData : PlantData
     public float executionerHealth = 0.1f;
     [Tooltip("10.1 Shadow Clones: what a shadow's strike deals of the damage of his own")]
     public float shadowDamage = 0.5f;
-    [Tooltip("10.2 Death Mark: how many more strikes a kill during Thousand Cuts gives him")]
-    public int strikesPerKill = 3;
+    [Tooltip("10.2 Killing Spree: how many more strikes a kill during Thousand Cuts gives him")]
+    public int strikesPerKill = 2;
 
     // his idle is the Animator's (LeafAssassin_Idle); these are put over it. facing left, 64 pixels a tile
     [Header("His body")]

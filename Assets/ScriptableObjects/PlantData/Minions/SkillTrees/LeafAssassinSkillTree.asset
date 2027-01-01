@@ -127,11 +127,11 @@ MonoBehaviour:
       unlockId: leafassassin_shadow_clones
       modifiesSkill: 1
     - id: node10b_trueflight
-      nodeName: Death Mark
-      description: Scoring a kill allows the Leaf Assassin to strike <color=green><b>3</b></color> times more.
+      nodeName: Killing Spree
+      description: Scoring a kill allows the Leaf Assassin to strike <color=green><b>2</b></color> times more.
       maxRank: 1
       costPerRank: 2
       effects: []
-      unlockId: leafassassin_death_mark
+      unlockId: leafassassin_killing_spree
       modifiesSkill: 1
     ranksToUnlockNext: 1

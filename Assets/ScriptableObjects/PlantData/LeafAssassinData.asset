@@ -164,7 +164,7 @@ MonoBehaviour:
   cuttingAlpha: 0.2
   executionerHealth: 0.1
   shadowDamage: 0.5
-  strikesPerKill: 3
+  strikesPerKill: 2
   runFrames:
   - {fileID: 3119725029817595707, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}
   - {fileID: 3988984066150480891, guid: 47c1627eaa10502cb820c1161fe687d5, type: 3}

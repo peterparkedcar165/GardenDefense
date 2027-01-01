@@ -17,7 +17,7 @@ public class LeafAssassin : Aura
     public const string SlipAwayUnlock        = "leafassassin_slip_away";
     public const string ExecutionerUnlock     = "leafassassin_executioner";
     public const string ShadowClonesUnlock    = "leafassassin_shadow_clones";
-    public const string DeathMarkUnlock       = "leafassassin_death_mark";
+    public const string KillingSpreeUnlock    = "leafassassin_killing_spree";
     public const string InstantSkillUnlock    = "leafassassin_instant_skill";
 
     // ---------- his numbers ----------
@@ -44,9 +44,9 @@ public class LeafAssassin : Aura
     private float LethalCooldownPerLevel => LeafStats?.path2LethalCooldownPerLevel ?? 1f;
     private float LethalGroundSeconds => LeafStats?.lethalGroundSeconds ?? 3f;
     private float CutSecondsPerLevel => LeafStats?.path3SkillDurationPerLevel ?? 0.5f;
-    // Plant Growth 10.2 (Tommy, 2026-12-29: "Scoring a kill allows the Leaf Assassin to strike 3 times more", his max level's until
-    // 2027-01-01: "change 10.2 death mark to the current +3 hits on kills")
-    private int   StrikesPerKill   => LeafStats?.strikesPerKill ?? 3;
+    // Plant Growth 10.2, Killing Spree (Tommy, 2027-01-01: "make it 2 more strike, change it to Killing Spree"; 3 and his max level's
+    // before, 2026-12-29: "Scoring a kill allows the Leaf Assassin to strike 3 times more")
+    private int   StrikesPerKill   => LeafStats?.strikesPerKill ?? 2;
     // max level: what the insects in the way of a strike take of it
     private float CaughtDamage     => LeafStats?.caughtDamage ?? 0.35f;
     private float CutInterval      => LeafStats?.cutInterval ?? 0.25f;
@@ -640,7 +640,7 @@ public class LeafAssassin : Aura
         if (IsPath1Maxed && IsAlive) TurnInvisible();
         if (!kill) return;
         if (IsPath2Maxed && insect == _felled && insect.HurtByFall && Time.time <= _felledUntil) passiveCooldownTimer = 0f;
-        if (IsAlive && SkillTreeManager.HasUnlock(this, DeathMarkUnlock)) LengthenCuts();
+        if (IsAlive && SkillTreeManager.HasUnlock(this, KillingSpreeUnlock)) LengthenCuts();
     }
 
     // ---------- his passive ----------
@@ -1055,7 +1055,7 @@ public class LeafAssassin : Aura
         return true;
     }
 
-    // Plant Growth 10.2: a kill while Thousand Cuts runs, by a strike or anything else of his, makes it as much longer as 3 more strikes take
+    // Plant Growth 10.2: a kill while Thousand Cuts runs, by a strike or anything else of his, makes it as much longer as 2 more strikes take
     // (Claude's reading), so its timer shows them
     private void LengthenCuts()
     {
