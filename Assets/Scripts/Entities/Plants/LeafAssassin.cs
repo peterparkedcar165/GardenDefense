@@ -40,7 +40,8 @@ public class LeafAssassin : Aura
     // where no light reaches him (Tommy, 2026-12-29: "when in darkness/non-illuminated, double these numbers", his passive's Evasion and
     // Stealth, and his Critical Chance). where he is himself, so out on the road too, as the Silverfish has it
     private bool InDarkness        => DarknessManager.instance != null && !DarknessManager.instance.IsIlluminated(transform.position);
-    private float LethalRange      => LeafStats?.lethalRange ?? 4f;
+    // as far as he hunts (Tommy, 2027-01-01: "matches attack range"; 4 tiles of its own until then)
+    private float LethalRange      => attackRange;
     private float LethalDamage     => (LeafStats?.lethalDamage ?? 1.5f) + (LeafStats?.path2LethalDamagePerLevel ?? 0.2f) * effectivePath2Level;
     private float LethalCooldownPerLevel => LeafStats?.path2LethalCooldownPerLevel ?? 1f;
     private float LethalGroundSeconds => LeafStats?.lethalGroundSeconds ?? 3f;

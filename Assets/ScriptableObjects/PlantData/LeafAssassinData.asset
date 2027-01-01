@@ -149,7 +149,6 @@ MonoBehaviour:
   passiveStealth: 0.12
   path2StealthPerLevel: 0.02
   darknessMultiplier: 2
-  lethalRange: 4
   lethalDamage: 1.5
   path2LethalDamagePerLevel: 0.2
   path2LethalCooldownPerLevel: 1

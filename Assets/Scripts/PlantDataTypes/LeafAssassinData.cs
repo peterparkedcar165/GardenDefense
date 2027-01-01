@@ -43,8 +43,6 @@ public class LeafAssassinData : PlantData
     public float darknessMultiplier = 2f;
 
     [Header("Lethal Strike (every Base Passive Cooldown)")]
-    [Tooltip("a flying insect within this many tiles of his tile")]
-    public float lethalRange = 4f;
     [Tooltip("times his Attack Damage, before what an attack from behind deals on top")]
     public float lethalDamage = 1.5f;
     public float path2LethalDamagePerLevel = 0.2f;
