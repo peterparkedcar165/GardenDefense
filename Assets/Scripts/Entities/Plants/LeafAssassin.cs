@@ -27,6 +27,7 @@ public class LeafAssassin : Aura
     // as much faster or slower than its number as his Movement Speed is than its base (Claude's pick)
     private float RelocateSpeed    => (LeafStats?.relocateSpeed ?? 6f) * (baseMovementSpeed > 0f ? movementSpeed / baseMovementSpeed : 1f);
     // his Attack Range is the circle he hunts in round his tile (Tommy, 2026-12-29: "attack range means the circle he hunts in").
+    // 5 tiles at every level (Tommy, 2027-01-01: "set the base attack range to 5, and remove the scaling from the attack tree").
     // how far his blades reach from where he stands is its own number
     private float StrikeReach      => LeafStats?.strikeReach ?? 1.25f;
     // what his attacks from behind deal of his damage in all, 120%, +20% a level (Tommy, 2026-12-29: "for the attack bonus damage,
@@ -989,7 +990,6 @@ public class LeafAssassin : Aura
         if (data == null) return;
         baseAttackDamage = data.baseAttackDamage + (LeafStats?.path1AttackDamagePerLevel ?? 4f) * level;
         baseAttackSpeed  = data.baseAttackSpeed  + (LeafStats?.path1AttackSpeedPerLevel  ?? 0.05f) * level;
-        baseAttackRange  = data.baseAttackRange  + (LeafStats?.path1AttackRangePerLevel  ?? 0.2f) * level;
     }
 
     public override void OnPath2Upgrade(int level)
@@ -1406,18 +1406,18 @@ public class LeafAssassin : Aura
         float first = LeafStats?.behindDamage ?? 1.2f, each = LeafStats?.path1BehindDamagePerLevel ?? 0.2f;
         string damage = InColour(details ? $"[{StrikeShare * 100f:F0}% Attack Damage]" : $"{attackDamage * StrikeShare:F0}");
         string behind = Green(details ? $"[({first * 100f:F0}%) + ({each * 100f:F0}%/Lvl.)]" : $"{BehindDamage * 100f:F0}%");
-        return $"Strikes his target twice with his leaf blades, dealing {damage} {PlantData.DamageTypeLabel(damageType)} with each strike.\n\n" +
-               $"Attacks from behind deal {behind} damage.";
+        return $"The Leaf Assassin leaves his tile to chase after his targets.\n\n" +
+               $"Strikes his target twice, dealing {damage} {PlantData.DamageTypeLabel(damageType)} on each hit.\n\n" +
+               $"He may Backstab his targets, dealing {behind} damage.";
     }
 
     public override string GetPath1Description(bool details = false)
     {
         float damage = LeafStats?.path1AttackDamagePerLevel ?? 4f, speed = LeafStats?.path1AttackSpeedPerLevel ?? 0.05f;
-        float behind = LeafStats?.path1BehindDamagePerLevel ?? 0.2f, range = LeafStats?.path1AttackRangePerLevel ?? 0.2f;
+        float behind = LeafStats?.path1BehindDamagePerLevel ?? 0.2f;
         return $"Attack:\n\n{AttackText(details)}\n\n{UpgradesBreak}" +
                $"Increase {Green("Base Attack Damage")} by {Green($"{damage:0.#}")} per level. [{Green($"+{damage * effectivePath1Level:0.#}")}]\n\n" +
                $"Increase {Green("Base Attack Speed")} by {Green($"{speed:F2}")} per level. [{Green($"+{speed * effectivePath1Level:F2}")}]\n\n" +
-               $"Increase {Green("Base Attack Range")} by {Green($"{range:0.##}")} per level. [{Green($"+{range * effectivePath1Level:0.##}")}]\n\n" +
                $"Increase <color=#FFD700><b>Critical Chance</b></color> by {Green($"{CritPerLevel * 100f:0.#}%")} per level, doubled while he is in darkness. [{Green($"+{CritPerLevel * effectivePath1Level * 100f:0.#}%")}]\n\n" +
                $"Increase Backstab damage by {Green($"{behind * 100f:F0}%")} per level. [{Green($"+{behind * effectivePath1Level * 100f:F0}%")}]\n\n" +
                $"{Level5Section(path1Level, $"Kills and assists turn him {Green("Invisible")} for {Green($"{InvisibleSeconds:0.#}")} seconds. No insect sees or targets him while it lasts.")}\n\n" +

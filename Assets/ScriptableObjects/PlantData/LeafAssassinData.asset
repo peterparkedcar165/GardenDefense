@@ -38,7 +38,7 @@ MonoBehaviour:
   baseAttackDamage: 44
   baseMagicPower: 0
   baseAttackSpeed: 0.9
-  baseAttackRange: 3
+  baseAttackRange: 5
   baseAttackChargeTime: 0
   baseArmor: 24
   baseMagicArmor: 12
@@ -140,7 +140,6 @@ MonoBehaviour:
   swingLead: 0.06
   path1AttackDamagePerLevel: 6
   path1AttackSpeedPerLevel: 0.05
-  path1AttackRangePerLevel: 0.2
   behindDamage: 1.2
   path1BehindDamagePerLevel: 0.2
   path1CriticalChancePerLevel: 0.03
