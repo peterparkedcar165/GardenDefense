@@ -648,7 +648,9 @@ public class LeafAssassin : Aura
     // ---------- his passive ----------
     public override void UpdateStats()
     {
-        float dark = InDarkness ? LeafStats?.darknessMultiplier ?? 2f : 1f;
+        // Invisible counts like Darkness, and both at once are still twice (Tommy, 2027-01-01: "for the passive and skill darkness bonus,
+        // add "or while Invisible"")
+        float dark = InDarkness || Invisible ? LeafStats?.darknessMultiplier ?? 2f : 1f;
         baseEvasion = PassiveEvasion * dark;
         baseStealth = PassiveStealth * dark;
         baseCriticalChance = (data != null ? data.baseCriticalChance : 0.05f) + CritPerLevel * effectivePath1Level;
@@ -1426,7 +1428,7 @@ public class LeafAssassin : Aura
         return $"The {InColour(DisplayName)} may share a tile with another plant, and may leave his tile to chase after his targets.\n\n" +
                $"Strikes his target twice, dealing {damage} {PlantData.DamageTypeLabel(damageType)} on each hit.\n\n" +
                $"He may <color=#6A5ACD><b>Backstab</b></color> his targets, dealing {behind} damage.\n\n" +
-               $"When in <color=#6A5ACD><b>Darkness</b></color>, his <color=#FFD700><b>Critical Chance</b></color> is doubled.";
+               $"When in <color=#6A5ACD><b>Darkness</b></color> or while {Green("Invisible")}, his <color=#FFD700><b>Critical Chance</b></color> is doubled.";
     }
 
     public override string GetPath1Description(bool details = false)
@@ -1458,7 +1460,7 @@ public class LeafAssassin : Aura
                $"Cooldown: {Green(details ? $"[({data?.basePassiveCooldown ?? 10f:0.#}) - ({LethalCooldownPerLevel:0.#}/Lvl.)]" : $"{passiveCooldown:0.#}")} seconds\n\n" +
                $"Gains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.12f, look?.path2EvasionPerLevel ?? 0.02f)} {Green("Evasion")}, and " +
                $"{Share(PassiveStealth, look?.passiveStealth ?? 0.12f, look?.path2StealthPerLevel ?? 0.02f)} {Green("Stealth")}.\n\n" +
-               $"When in <color=#6A5ACD><b>Darkness</b></color>, his {Green("Evasion")} and {Green("Stealth")} are doubled.";
+               $"When in <color=#6A5ACD><b>Darkness</b></color> or while {Green("Invisible")}, his {Green("Evasion")} and {Green("Stealth")} are doubled.";
     }
 
     public override string GetPath2Description(bool details = false)
