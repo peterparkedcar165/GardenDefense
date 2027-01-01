@@ -62,9 +62,8 @@ public class GerminateBulb : MonoBehaviour
         return bulb;
     }
 
-    // over the Snowdrop's Snow Mark, which sits in the same place (Tommy, 2026-12-28; SnowMarkLook), and over the flames of a Burn
-    // ("renders under germinate since germinate is transparent", Tommy, 2027-01-01; BurnFlames, one step over the body)
-    private const int OrderAbove = 3;
+    // over the Snowdrop's Snow Mark, which sits in the same place (Tommy, 2026-12-28; SnowMarkLook)
+    private const int OrderAbove = 2;
 
     // an empty sprite on the entity's middle, this many steps over its body, for the bulb and the Snow Mark
     public static SpriteRenderer StickTo(Entity target, string name, int orderAbove, out SpriteRenderer body)

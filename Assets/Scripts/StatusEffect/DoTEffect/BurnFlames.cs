@@ -21,6 +21,9 @@ public class BurnFlames : MonoBehaviour
 
     private static BurnFlames instance;
     private static Sprite[] frames;
+    // the flames over a target stand on the Snow Mark's order, which is one over the body, and there is no free order between the two (the
+    // bulb and the health bar are right above). their material draws one step earlier, so they are still under the mark
+    private static Material under;
     private readonly List<Flame> live = new List<Flame>(), spare = new List<Flame>();
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -28,6 +31,7 @@ public class BurnFlames : MonoBehaviour
     {
         instance = null;
         frames = null;
+        under = null;
     }
 
     // one target's burning: where its flames start and how many there are. a Burn keeps one and feeds it time while it lasts
@@ -79,10 +83,12 @@ public class BurnFlames : MonoBehaviour
             bool turned = body.flipX != body.transform.lossyScale.x < 0f;
             Vector3 from = body.transform.position + new Vector3((turned ? -middle.x : middle.x) + at.x, middle.y + at.y, 0f)
                 + Vector3.left * HitShake.ShiftOf(body.transform);
-            // behind it if it starts in the upper half, in front of it in the lower half, under the Snow Mark and Germinate's bulb
-            // (SnowMarkLook, GerminateBulb). set here, once, when it appears. under the tree tops it stays under them
-            if (group != null && group.enabled) Add(from, group.sortingLayerID, group.sortingOrder, body.gameObject.layer);
-            else Add(from, body.sortingLayerID, body.sortingOrder + (at.y > 0f ? -1 : 1), body.gameObject.layer);
+            // behind it if it starts in the upper half, in front of it in the lower half, under the Snow Mark and Germinate's bulb ("renders
+            // under germinate since germinate is transparent", Tommy, 2027-01-01; SnowMarkLook, GerminateBulb). set here, once, when it
+            // appears. under the tree tops it stays under them
+            bool over = at.y <= 0f;
+            if (group != null && group.enabled) Add(from, group.sortingLayerID, group.sortingOrder, false, body.gameObject.layer);
+            else Add(from, body.sortingLayerID, body.sortingOrder + (over ? 1 : -1), over, body.gameObject.layer);
         }
     }
 
@@ -93,7 +99,7 @@ public class BurnFlames : MonoBehaviour
         return same != null && same.TryGetComponent(out SpriteRenderer rests) && rests.sprite != null ? rests.sprite : body.sprite;
     }
 
-    private static void Add(Vector3 from, int layer, int order, int objectLayer)
+    private static void Add(Vector3 from, int layer, int order, bool over, int objectLayer)
     {
         if (frames == null || frames.Length == 0)
         {
@@ -114,7 +120,11 @@ public class BurnFlames : MonoBehaviour
         {
             flame = new Flame { drawn = new GameObject("Flame").AddComponent<SpriteRenderer>() };
             flame.drawn.transform.SetParent(instance.transform, false);
-            if (style.material != null) flame.drawn.sharedMaterial = style.material;
+        }
+        if (style.material != null)
+        {
+            if (under == null) under = new Material(style.material) { renderQueue = style.material.renderQueue - 1 };
+            flame.drawn.sharedMaterial = over ? under : style.material;
         }
         flame.from = from;
         flame.age = 0f;
