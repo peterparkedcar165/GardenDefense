@@ -766,12 +766,12 @@ public class Rhodiola : Shooter
 
     // where the crystal at the tip of her staff is right now: the tip in the frame she's showing
     // (RhodiolaStaffTips, read off every frame of her idle, attack and heal), or gemPixel for a frame not in it,
-    // through her sprite's pivot and pixels per unit, mirrored when she faces right (flipX). her drain's orb
-    // lands on it; her heal ray leaves from the crystal's point (GemPointWorldPosition)
+    // through her sprite's pivot and pixels per unit, mirrored when she faces right (flipX). her drain's orb lands on the
+    // crystal's point and her heal ray leaves from it (GemPointWorldPosition)
     [Tooltip("the crystal's middle for a frame RhodiolaStaffTips doesn't know, art px from the frame's top left (her unflipped art faces left)")]
     [SerializeField] private Vector2 gemPixel = new Vector2(20f, 6f);
 
-    public Vector3 StaffTipPosition => GemWorldPosition();
+    public Vector3 StaffTipPosition => GemPointWorldPosition();
     public SpriteRenderer BodyRenderer => GetMainRenderer();
 
     private Vector3 GemWorldPosition() => StaffArtPoint(false);

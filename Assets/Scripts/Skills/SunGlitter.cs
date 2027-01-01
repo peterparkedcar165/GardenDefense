@@ -42,7 +42,7 @@ public class SunGlitter
     // held: moves along with the anchor. fades: weaker with whatever it came from (Tick)
     public void Add(Vector2 at, Vector2 speed, float life, bool big, bool inFront, bool held = false, bool fades = false)
     {
-        Sprite[] cells = SunArt.Sheet("SunGlitter");
+        Sprite[] cells = GlowArt.Sheet("Sunflower/SunGlitter");
         if (cells.Length < 2 || life <= 0f) return;
         List<Speck> spare = inFront ? spareFront : spareBack;
         Speck speck;
@@ -53,7 +53,7 @@ public class SunGlitter
         }
         else
         {
-            speck = new Speck { front = inFront, drawn = SunArt.Make("Glitter", inFront ? front : back, sortingLayer, objectLayer) };
+            speck = new Speck { front = inFront, drawn = GlowArt.Make("Glitter", inFront ? front : back, sortingLayer, objectLayer) };
             speck.drawn.sortingOrder = inFront ? frontOrder : backOrder;
         }
         speck.at = at;
@@ -88,7 +88,7 @@ public class SunGlitter
     {
         // its picture is 5 pixels across, so its middle is in the middle of a pixel
         Vector2 at = speck.held ? anchor + speck.at : speck.at;
-        Vector2 world = corner + new Vector2(Mathf.Floor(at.x) + 0.5f, Mathf.Floor(at.y) + 0.5f) / SunArt.PixelsPerTile;
+        Vector2 world = corner + new Vector2(Mathf.Floor(at.x) + 0.5f, Mathf.Floor(at.y) + 0.5f) / GlowArt.PixelsPerTile;
         speck.drawn.transform.localPosition = (Vector3)world - Flat((speck.front ? front : back).position);
         float way = speck.age / speck.life;
         speck.drawn.color = new Color(1f, 1f, 1f, Mathf.Min(1f, way / FadeIn, (1f - way) / FadeOut) * (speck.fades ? fade : 1f));

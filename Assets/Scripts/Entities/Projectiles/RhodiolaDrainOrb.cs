@@ -1,10 +1,12 @@
 using UnityEngine;
 
 // her drain's orb (Tommy, 2026-11-27: Resources/RhodiolaDrainOrb, the glowing in and out orb, 17 frames at 130 ms):
-// it leaves the insect she hit and arcs to the crystal at the tip of her staff, following the tip wherever her
+// it leaves the insect she hit and arcs to the very point of the crystal on her staff (Tommy, 2027-01-01: "the part where it
+// bursts on the staff should be at the very tip of it"; the crystal's middle before), following it wherever her
 // animation takes it (a hop into her heal, the staff swung out sideways), and only lands there, never on her body.
 // landing runs onArrive (her heal, her sap, her Rejuvenating Burgeon) and pops the orb into a ring of sparkles
-// flying outward (Burst); the same ring bursts from the insect as the orb rises off it. Spreading Regrowth's smaller
+// flying outward (Burst); the same ring bursts from the insect as the orb rises off it, and with both a ring of light opens
+// (OpenRing). Spreading Regrowth's smaller
 // motes (Tommy, 2026-12-03) are the same orb flying to another ally's middle instead (target: a plant, or a friendly insect
 // since 2026-12-27). if the one it flies to dies or is uprooted first (her, for her own orb), it still flies to where that
 // one last was and bursts there (Tommy, 2026-12-03; it used to fade out where it was); onArrive finds nothing to heal
@@ -99,7 +101,7 @@ public class RhodiolaDrainOrb : MonoBehaviour
         orb.TakeGlitter(trailSource);
         // her hit on the insect (Tommy, 2026-11-27): the same ring of sparkles as the landing on her staff bursts out
         // where the orb rises. world space, so they stay on the insect's spot as the orb flies off
-        if (burstAtStart) orb.Burst();
+        if (burstAtStart) { orb.Burst(); orb.OpenRing(); }
         orb._end = orb.Destination;
         orb._hit = from;
         orb._riseHeight = Mathf.Max(0f, riseHeight);
@@ -119,9 +121,11 @@ public class RhodiolaDrainOrb : MonoBehaviour
     }
 
     // in front of every plant and insect (Tommy, 2026-11-29): the orb and its glitter and sparkles on the air layer, over
-    // the Plants layer (plants and insects), the glitter just under the orb
+    // the Plants layer (plants and insects), the glitter under the ring of light, its sparkles and the orb
     private const string SortingLayer = "Non-Colliders_Air";
-    private const int OrbOrder = 60;
+    private const int OrbOrder = 62;
+    private const int SparkOrder = 61;
+    private const int RingOrder = 60;
     private const int GlitterOrder = 59;
 
     // copies the trail source and keeps only its top particle systems, moved onto the orb (their own scaling is
@@ -228,8 +232,33 @@ public class RhodiolaDrainOrb : MonoBehaviour
             if (Here && _owner != null && _owner.data is RhodiolaData numbers) SfxPlayer.Play(numbers.moteArriveSound, transform.position);
             _onArrive?.Invoke();
             Burst();
+            OpenRing();
             ReleaseGlitter();
             Destroy(gameObject);
+        }
+    }
+
+    // the ring of light (Tommy, 2027-01-01, GD - Rhodiola Ring Prompt: "a small ring that appears when she deals damage with her attack,
+    // and when the mote returns to her staff", "a green holy light ring, magical"): it opens once where the orb is right now and
+    // stays there, with sparkles of its own flying out of its middle. only for her own orb, not Spreading Regrowth's motes (Claude's
+    // proposal)
+    private const float RingSeconds = 0.35f;
+    private const int RingSparks = 10;
+    private const float RingSparkDrag = 1f;
+    private const float RingSparkBig = 0.4f;    // the share of them that are big
+
+    private void OpenRing()
+    {
+        if (_hasTarget) return;
+        int layer = UnityEngine.SortingLayer.NameToID(SortingLayer);
+        Vector2 at = transform.position;
+        RhodiolaLights.OpenRing("Rhodiola/RhodiolaRing", at, RingSeconds, layer, RingOrder);
+        for (int i = 0; i < RingSparks; i++)
+        {
+            float a = Random.value * 2f * Mathf.PI;
+            Vector2 speed = new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * Random.Range(20f, 80f);   // game pixels a second
+            RhodiolaLights.AddSpark(Random.value < RingSparkBig ? RhodiolaLights.Spark.Big : RhodiolaLights.Spark.Small, at * GlowArt.PixelsPerTile,
+                speed, Random.Range(0.4f, 0.9f), RingSparkDrag, layer, SparkOrder);
         }
     }
 

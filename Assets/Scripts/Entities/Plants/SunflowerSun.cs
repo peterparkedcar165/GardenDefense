@@ -44,7 +44,7 @@ public class SunflowerSun : MonoBehaviour
     public static void Begin(Plant owner, Animator body, SpriteRenderer drawnBody, SoundEffect summonSound, SoundEffect throwSound)
     {
         if (owner == null || body == null || drawnBody == null || body.runtimeAnimatorController == null) return;
-        Sprite[] charge = SunArt.Sheet("SunCharge"), fly = SunArt.Sheet("SunFly");
+        Sprite[] charge = GlowArt.Sheet("Sunflower/SunCharge"), fly = GlowArt.Sheet("Sunflower/SunFly");
         if (charge.Length < ChargeFrames || fly.Length < FlyFrames) return;
         float length = 0f;
         foreach (AnimationClip clip in body.runtimeAnimatorController.animationClips)
@@ -62,7 +62,7 @@ public class SunflowerSun : MonoBehaviour
         sun.clipLength = length;
         sun.corner = owner.transform.position + new Vector3(Spot.x, Spot.y, 0f);
         sun.group = sun.gameObject.AddComponent<SortingGroup>();
-        sun.ball = SunArt.Make("Ball", sun.transform, drawnBody.sortingLayerID, sun.gameObject.layer);
+        sun.ball = GlowArt.Make("Ball", sun.transform, drawnBody.sortingLayerID, sun.gameObject.layer);
         sun.ball.enabled = false;
         sun.glitter = new SunGlitter(sun.corner, sun.transform, -1, sun.transform, 1, drawnBody.sortingLayerID, sun.gameObject.layer);
         sun.StandWithHer();
@@ -127,7 +127,7 @@ public class SunflowerSun : MonoBehaviour
         ball.flipX = right;
         ball.sprite = charge[Mathf.Min(ChargeFrames - 1, (int)(way * ChargeFrames))];
         ball.transform.position = at;
-        glitter.anchor = (at - corner) * SunArt.PixelsPerTile;
+        glitter.anchor = (at - corner) * GlowArt.PixelsPerTile;
 
         for (int due = Mathf.FloorToInt(DrawnIn * Mathf.Clamp01(way / DrawnInUntil)); drawnIn < due; drawnIn++)
         {
@@ -198,7 +198,7 @@ public class SunflowerSun : MonoBehaviour
     private float Rise(Vector2 from)
     {
         float up = Mathf.Round(FlySpeed * flying + FlyGrowth * flying * flying), launch = LaunchFrames / LaunchRate;
-        ball.transform.position = corner + new Vector3(from.x, from.y + up, 0f) / SunArt.PixelsPerTile;
+        ball.transform.position = corner + new Vector3(from.x, from.y + up, 0f) / GlowArt.PixelsPerTile;
         ball.sprite = fly[flying < launch ? Mathf.Min(LaunchFrames - 1, (int)(flying * LaunchRate)) : LaunchFrames + (int)((flying - launch) * FlyRate) % (FlyFrames - LaunchFrames)];
         return up;
     }

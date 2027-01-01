@@ -82,26 +82,26 @@ public class SunrayLight : MonoBehaviour
     private int shown;
 
     public static int LevelOf(float area) => Mathf.Clamp(Mathf.RoundToInt((area - BaseArea) / AreaPerLevel), 0, Levels - 1);
-    public static Sprite[] BeamFrames(float area) => SunArt.Sheet($"SunrayBeam_L{LevelOf(area)}");
+    public static Sprite[] BeamFrames(float area) => GlowArt.Sheet($"Sunflower/SunrayBeam_L{LevelOf(area)}");
 
     // the nearest point on the pixel grid
-    public static Vector3 OnGrid(Vector3 at) => new Vector3(Mathf.Round(at.x * SunArt.PixelsPerTile), Mathf.Round(at.y * SunArt.PixelsPerTile), 0f) / SunArt.PixelsPerTile
+    public static Vector3 OnGrid(Vector3 at) => new Vector3(Mathf.Round(at.x * GlowArt.PixelsPerTile), Mathf.Round(at.y * GlowArt.PixelsPerTile), 0f) / GlowArt.PixelsPerTile
         + new Vector3(0f, 0f, at.z);
 
     // its pictures loaded ahead, as she casts, so they don't load on the frame the beam appears
     public static void Load(float area)
     {
         BeamFrames(area);
-        SunArt.Sheet($"SunrayFall_L{LevelOf(area)}");
-        SunArt.Sheet($"SunrayLand_L{LevelOf(area)}");
-        SunArt.Sheet("SunGlitter");
+        GlowArt.Sheet($"Sunflower/SunrayFall_L{LevelOf(area)}");
+        GlowArt.Sheet($"Sunflower/SunrayLand_L{LevelOf(area)}");
+        GlowArt.Sheet("Sunflower/SunGlitter");
     }
 
     // area: the radius of what it burns, height: how far up the beam goes, in tiles
     public static SunrayLight Begin(Transform sunray, SpriteRenderer beam, Numbers numbers, float area, float height)
     {
         if (beam == null || numbers == null || numbers.distance <= 0f || numbers.speed <= 0f || numbers.landing <= 0f) return null;
-        Sprite[] fall = SunArt.Sheet($"SunrayFall_L{LevelOf(area)}"), land = SunArt.Sheet($"SunrayLand_L{LevelOf(area)}");
+        Sprite[] fall = GlowArt.Sheet($"Sunflower/SunrayFall_L{LevelOf(area)}"), land = GlowArt.Sheet($"Sunflower/SunrayLand_L{LevelOf(area)}");
         if (fall.Length < Frames * 2 || land.Length < Frames * 2) return null;
 
         SunrayLight light = new GameObject("Sunray Light") { layer = beam.gameObject.layer }.AddComponent<SunrayLight>();
@@ -109,7 +109,7 @@ public class SunrayLight : MonoBehaviour
         light.sunray = sunray;
         light.fallFrames = fall;
         light.landFrames = land;
-        light.tip = height * SunArt.PixelsPerTile;
+        light.tip = height * GlowArt.PixelsPerTile;
         light.grown = area / BaseArea;
         light.sortingLayer = beam.sortingLayerID;
         light.back = light.Group("Behind the beam", Beside, beam);
@@ -149,7 +149,7 @@ public class SunrayLight : MonoBehaviour
         if (sunray == null) return;
         Vector3 at = OnGrid(sunray.position);
         transform.position = new Vector3(at.x, at.y, 0f);
-        spot = new Vector2(Mathf.Round(at.x * SunArt.PixelsPerTile), Mathf.Round(at.y * SunArt.PixelsPerTile));
+        spot = new Vector2(Mathf.Round(at.x * GlowArt.PixelsPerTile), Mathf.Round(at.y * GlowArt.PixelsPerTile));
     }
 
     private void Show(float seconds)
@@ -173,8 +173,8 @@ public class SunrayLight : MonoBehaviour
         if (air > 0f)
         {
             Camera view = Camera.main;
-            float top = view != null ? (view.transform.position.y + view.orthographicSize + 1f) * SunArt.PixelsPerTile - spot.y : tip;
-            float bottom = view != null ? (view.transform.position.y - view.orthographicSize - 1f) * SunArt.PixelsPerTile - spot.y : 0f;
+            float top = view != null ? (view.transform.position.y + view.orthographicSize + 1f) * GlowArt.PixelsPerTile - spot.y : tip;
+            float bottom = view != null ? (view.transform.position.y - view.orthographicSize - 1f) * GlowArt.PixelsPerTile - spot.y : 0f;
             for (int ring = landed; ; ring++)
             {
                 float height = ring * numbers.distance - numbers.speed * age;
@@ -226,8 +226,8 @@ public class SunrayLight : MonoBehaviour
     {
         if (shown == backDrawn.Count)
         {
-            backDrawn.Add(SunArt.Make("Ring", back, sortingLayer, gameObject.layer));
-            nearDrawn.Add(SunArt.Make("Ring", near, sortingLayer, gameObject.layer));
+            backDrawn.Add(GlowArt.Make("Ring", back, sortingLayer, gameObject.layer));
+            nearDrawn.Add(GlowArt.Make("Ring", near, sortingLayer, gameObject.layer));
         }
         Put(backDrawn[shown], back, sheet[frame], at, mirrored, strength, order);
         Put(nearDrawn[shown], near, sheet[Frames + frame], at, mirrored, strength, order);
@@ -240,7 +240,7 @@ public class SunrayLight : MonoBehaviour
         drawn.flipX = mirrored;
         drawn.color = new Color(1f, 1f, 1f, strength);
         drawn.sortingOrder = order;
-        drawn.transform.localPosition = (Vector3)(at / SunArt.PixelsPerTile) - group.position;
+        drawn.transform.localPosition = (Vector3)(at / GlowArt.PixelsPerTile) - group.position;
         drawn.enabled = true;
     }
 }

@@ -1,8 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// where the crystal at the tip of Rhodiola's staff is in every frame of her animations (Tommy, 2026-11-27: her
-// drain's orb lands on it, and her channel's life energy leaves from it, wherever the frame has the staff).
+// where the crystal at the tip of Rhodiola's staff is in every frame of her animations, wherever the frame has the staff
+// (Tommy, 2026-11-27), its middle here and its point below.
 // art pixels from the frame's top left, read off the crystal's pale highlight in each frame of rhodiola_idle,
 // rhodiola_attack (17 frames of 64x64) and rhodiola_heal (38 frames of 72x72). generated from the sheets: if
 // the art changes, these need reading off again
@@ -85,7 +85,7 @@ public static class RhodiolaStaffTips
     };
 
     // the point of the crystal in the same frames (its far end along the staff, the last bright pixel), where her heal
-    // ray leaves the staff (Tommy, 2026-11-27: the ray's spiral starts at the tip of the gemstone). read off the same
+    // ray leaves the staff (Tommy, 2026-11-27) and her drain's orb lands (Tommy, 2027-01-01). read off the same
     // sheets: from the wood under the crystal toward it, the crystal's pixel furthest along that way
     private static readonly Dictionary<string, Vector2> Points = new Dictionary<string, Vector2>
     {
