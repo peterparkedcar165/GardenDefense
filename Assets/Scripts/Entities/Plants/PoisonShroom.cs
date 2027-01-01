@@ -19,7 +19,7 @@ public class PoisonShroom : Shooter
     // the attack damage, but it's going to be a flat amount, which also scales with magic power. starts at 16 per tick, + 8 per
     // level"; 24 and 12 since the day after), and what his Magic Power adds to it (15% of it, Claude's number, proposal).
     // Passive Damage raises all of a tick
-    private float NeurotoxinBaseDamage => ((PSData?.baseNeurotoxinDamage ?? 24f) + (PSData?.path2NeurotoxinDamagePerLevel ?? 12f) * effectivePath2Level) * (1f + passiveDamage);
+    private float NeurotoxinBaseDamage => ((PSData?.baseNeurotoxinDamage ?? 24f) + (PSData?.path2NeurotoxinDamagePerLevel ?? 8f) * effectivePath2Level) * (1f + passiveDamage);
     private float NeurotoxinMagicPowerScaling => PSData?.neurotoxinMagicPowerScaling ?? 0.15f;
     private float NeurotoxinMagicPowerDamage => magicPower * NeurotoxinMagicPowerScaling * (1f + passiveDamage);
     public float NeurotoxinTickDamage => NeurotoxinBaseDamage + NeurotoxinMagicPowerDamage;
@@ -645,7 +645,7 @@ public class PoisonShroom : Shooter
 
     public override string GetPath2Description(bool details = false)
     {
-        float dmgpl     = PSData?.path2NeurotoxinDamagePerLevel ?? 12f;
+        float dmgpl     = PSData?.path2NeurotoxinDamagePerLevel ?? 8f;
         float shareBase = PSData?.baseNeurotoxinHealthShare ?? 0.012f;
         float sharepl   = PSData?.path2NeurotoxinHealthSharePerLevel ?? 0.004f;
         string desc = details
