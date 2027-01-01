@@ -61,9 +61,9 @@ MonoBehaviour:
     frameSeconds: 0.13
   rings:
     distance: 57
-    pulsesPerSecond: 4
+    pulsesPerSecond: 2
     secondsBetweenRings: 0
-    secondsToEdge: 0.35
+    secondsToEdge: 0.7
     fadeShare: 0.5
 --- !u!1 &5574478284886899954
 GameObject:
