@@ -526,7 +526,7 @@
      "note": ""
     },
     {
-     "text": "I don't attack anyone. Click on me, press <b>Move</b>, and pick a plant close by: I'll walk over and stand right in front of it!\n\nI can't jump, so it has to be on the same ground as I am.",
+     "text": "I don't attack anyone. Click on me, press <b><color=#4FC3F7>Protect</color></b>, and pick a plant close by: I'll walk over and stand right in front of it!\n\nI can't jump, so it has to be on the same ground as I am.",
      "wait": "",
      "note": ""
     },
