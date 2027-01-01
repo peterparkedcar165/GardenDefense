@@ -49,7 +49,7 @@
  },
  {
   "cls": "Iris",
-  "src": "Assets/Sprites/Plants/iris/iris_idle.png",
+  "src": "Assets/Sprites/Plants/iris/iris_idle_open.png",
   "x": 34,
   "y": 36,
   "w": 61,

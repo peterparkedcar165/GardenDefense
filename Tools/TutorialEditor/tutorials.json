@@ -505,13 +505,13 @@
    "id": "plant_iris",
    "level": 7,
    "speaker": "Iris",
-   "trigger": "The first time Iris is brought to a level (Level 7 at the earliest), right after a fertilizer is picked. One introduction a level start: with several new plants, the one unlocked last goes first.",
+   "trigger": "The first time Guardian Iris is brought to a level (Level 7 at the earliest), right after a fertilizer is picked. One introduction a level start: with several new plants, the one unlocked last goes first.",
    "pauses": false,
    "site": "PlantTutorials.TryShow",
    "comment": "her kit since 2026-12-30 (GD - Iris Paladin Prompt): the wording is Claude's",
    "pages": [
     {
-     "text": "Hey there! I'm <b><color=#4FC3F7>Iris</color></b>. I'm a paladin, so I stand between my friends and whatever wants to take a bite out of them!",
+     "text": "Hey there! I'm the <b><color=#4FC3F7>Guardian Iris</color></b>. I'm a paladin, so I stand between my friends and whatever wants to take a bite out of them!",
      "wait": "",
      "note": ""
     },
@@ -546,7 +546,7 @@
      "note": ""
     }
    ],
-   "title": "Iris introduction",
+   "title": "Guardian Iris introduction",
    "tile": "<b><color=#8B4513>Dirt Tile</color></b>"
   },
   {
@@ -1522,7 +1522,7 @@
   },
   {
    "cls": "Iris",
-   "name": "Iris",
+   "name": "Guardian Iris",
    "element": "Water",
    "color": "#4FC3F7",
    "unlock": 7,

@@ -927,7 +927,7 @@
   },
   {
    "id": "Iris",
-   "name": "Iris",
+   "name": "Guardian Iris",
    "file": "Assets/Scripts/Entities/Plants/Iris.cs",
    "element": "Water",
    "damageType": "Physical",
@@ -935,9 +935,7 @@
    "deprecated": false,
    "nameTemplate": "{TitleName(\"#4FC3F7\")}",
    "overview": "A devoted paladin who leaves her own bed to stand beside another plant, taking its blows on her shield and turning them into sunlight.",
-   "blockGetters": [
-    "GetSkillDesription"
-   ],
+   "blockGetters": [],
    "sections": [
     {
      "key": "attack",
