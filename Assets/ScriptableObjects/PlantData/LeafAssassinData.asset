@@ -161,7 +161,7 @@ MonoBehaviour:
   caughtDamage: 0.35
   caughtSoundQuieter: 0.05
   cuttingAlpha: 0.2
-  executionerHealth: 0.1
+  executionerHealth: 0.15
   shadowDamage: 0.5
   strikesPerKill: 2
   runFrames:

@@ -54,7 +54,7 @@ public class LeafAssassin : Aura
     private float CutInterval      => LeafStats?.cutInterval ?? 0.25f;
     private float CutDamage        => (LeafStats?.cutDamage ?? 1f) + CutDamagePerLevel * effectivePath3Level;
     private float CutDamagePerLevel => LeafStats?.path3CutDamagePerLevel ?? 0.1f;
-    private float ExecutionerHealth => LeafStats?.executionerHealth ?? 0.1f;
+    private float ExecutionerHealth => LeafStats?.executionerHealth ?? 0.15f;
     private float ShadowDamage      => LeafStats?.shadowDamage ?? 0.5f;
 
     // his Movement Speed (Tommy, 2026-12-29: "the leaf assassin should have a movement speed stat"), worked out as an insect's is:
@@ -1210,7 +1210,7 @@ public class LeafAssassin : Aura
         if (IsAlive && SkillTreeManager.HasUnlock(this, SlipAwayUnlock)) TurnInvisible();
     }
 
-    // Executioner: a hit of his that leaves an insect under a tenth of its Health finishes it, bosses aside
+    // Executioner: a hit of his that leaves an insect under 15% of its Health finishes it, bosses aside (Tommy, 2027-01-01: "5.2 executioner threshold up to 15%"; 10% before)
     private void OnAnyEntityHit(EntityEventData hit)
     {
         if (!ReferenceEquals(hit.source, this) || hit.target is not Insect insect || !insect.IsAlive) return;

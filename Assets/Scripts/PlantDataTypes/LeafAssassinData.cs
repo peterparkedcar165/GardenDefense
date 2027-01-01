@@ -68,7 +68,7 @@ public class LeafAssassinData : PlantData
 
     [Header("Plant Growth")]
     [Tooltip("5.2 Executioner: a hit that leaves an insect under this share of its Health finishes it")]
-    public float executionerHealth = 0.1f;
+    public float executionerHealth = 0.15f;
     [Tooltip("10.1 Shadow Clones: what a shadow's strike deals of the damage of his own")]
     public float shadowDamage = 0.5f;
     [Tooltip("10.2 Killing Spree: how many more strikes a kill during Thousand Cuts gives him")]

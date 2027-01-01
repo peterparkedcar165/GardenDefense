@@ -68,7 +68,7 @@ MonoBehaviour:
       bonusIn: 2
     - id: node5b_verdantfocus
       nodeName: Executioner
-      description: A hit of his that leaves an insect under <color=green><b>10%</b></color> <color=red><b>Health</b></color> finishes it. Bosses are safe from it.
+      description: A hit of his that leaves an insect under <color=green><b>15%</b></color> <color=red><b>Health</b></color> finishes it. Bosses are safe from it.
       maxRank: 1
       costPerRank: 2
       effects: []
