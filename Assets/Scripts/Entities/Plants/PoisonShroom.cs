@@ -173,10 +173,12 @@ public class PoisonShroom : Shooter
     private static readonly DamageTag[] CrowdTags = { DamageTag.Attack, DamageTag.SingleTarget, DamageTag.SilentHit };
 
     // CROWD CONTROL, a Plant Growth choice (Tommy, 2026-12-26: "Attacks now also hit the two nearest insects in a 1.25-radius"):
-    // the two nearest his target as he unleashes it, a ring closing on each. they are hit as hard as it and in the same
-    // moment, with all that a hit of his brings (on hit effects, Neurotoxin, the afterimage)
+    // the two nearest his target as he unleashes it, a ring closing on each. they are hit in the same moment for half of his
+    // damage (Tommy, 2027-01-01: "the two extra targets take 50% damage"; all of it before), with all that a hit of his brings
+    // (on hit effects, Neurotoxin, the afterimage), none of that halved (Claude's reading)
     private const int CrowdTargets = 2;
     private const float CrowdRadius = 1.25f;
+    private const float CrowdDamage = 0.5f;
 
     // PSYCHIC SENSE, the other half of his passive (Tommy, 2026-12-25: "detects the presence of foes through his psychic powers,
     // allowing him to attack past obstacles", "this makes it so that he can target anybody within his attack range"): he needs
@@ -264,7 +266,7 @@ public class PoisonShroom : Shooter
         foreach (Insect other in crowd)
         {
             if (other == insect || !Exposed(other)) continue;
-            other.Damage(attackDamage, damageType, elementalType, this, true, landed ? CrowdTags : MindTags);
+            other.Damage(attackDamage * CrowdDamage, damageType, elementalType, this, true, landed ? CrowdTags : MindTags);
             landed = true;
         }
     }

@@ -60,7 +60,7 @@ MonoBehaviour:
   - nodes:
     - id: node5a_fieldlingering
       nodeName: Crowd Control
-      description: Attacks now also hit the <color=green><b>two</b></color> nearest insects in a <color=green><b>1.25</b></color>-radius.
+      description: Attacks now also hit the <color=green><b>two</b></color> nearest insects in a <color=green><b>1.25</b></color>-radius for <color=green><b>50%</b></color> of the damage.
       maxRank: 1
       costPerRank: 2
       effects: []
