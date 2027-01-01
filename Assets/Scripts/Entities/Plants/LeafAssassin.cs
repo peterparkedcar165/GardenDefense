@@ -1468,7 +1468,7 @@ public class LeafAssassin : Aura
         return $"Special:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
                $"Increase {Green("Evasion")} by {Green($"{evade * 100f:F0}%")} per level. [{Green($"+{evade * effectivePath2Level * 100f:F0}%")}]\n\n" +
                $"Increase {Green("Stealth")} by {Green($"{hide * 100f:F0}%")} per level. [{Green($"+{hide * effectivePath2Level * 100f:F0}%")}]\n\n" +
-               $"Increase {Green("Special Damage")} by {Green($"{lethal * 100f:F0}%")} of Attack Damage per level. [{Green($"+{lethal * effectivePath2Level * 100f:F0}%")}]\n\n" +
+               $"Increase {Green("Attack Damage")} scaling by {Green($"{lethal * 100f:F0}%")} per level. [{Green($"+{lethal * effectivePath2Level * 100f:F0}%")}]\n\n" +
                $"Reduce {Green("Special Cooldown")} by {Green($"{LethalCooldownPerLevel:0.##}s")} per level. [{Green($"-{LethalCooldownPerLevel * effectivePath2Level:0.##}s")}]\n\n" +
                $"{Level5Section(path2Level, "Kills through the strike reset its cooldown.")}\n\n" +
                LevelLine(path2Level, effectivePath2Level) + ShiftHint(details);
