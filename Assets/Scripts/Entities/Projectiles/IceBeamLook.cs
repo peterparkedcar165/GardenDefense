@@ -5,7 +5,7 @@ using UnityEngine;
 // where it runs. three parts at their own size, whatever the hit's width is: the origin with its ball on the ball in his hands,
 // the middle repeated up to where the beam stops, cut to length there, and the splash. all three play their Start when a target
 // appears, then their Loop for as long as there is one, a change of target included, and their End where the beam last was once
-// there is none. at his skill's max level the beam goes through every insect on its line, and the splash plays on each of them as
+// there is none. at his skill's max level the beam goes on through the insects on its line, and the splash plays on each one it hits as
 // well as where the beam stops (Tommy, 2026-12-28), with its own Start, Loop and End as the beam reaches and leaves it. little snow,
 // snowflakes and bits come off it. drawn like his body, just over it and the insects. not under him, so nothing that looks through
 // his children finds it; it goes when he does

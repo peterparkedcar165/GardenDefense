@@ -1779,7 +1779,7 @@
      "kind": "plants",
      "id": "Snowdrop",
      "name": "Snowdrop",
-     "detail": "the Snowdrop's skill, on the Snowdrop, for <color=#00FF00><b>6s</b></color>: <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> fixed at <color=#00FF00><b>2.5</b></color> (<color=#00FF00><b>+1s</b></color> and <color=#00FF00><b>+0.3</b></color> per Ice Beam level); at max Ice Beam level it pierces all targets and extends infinitely, up to the first obstacle"
+     "detail": "the Snowdrop's skill, on the Snowdrop, for <color=#00FF00><b>8s</b></color>: <color=#00FF00><b><link=\"kw:Attack Speed\">Attack Speed</link></b></color> fixed at <color=#00FF00><b>2.5</b></color> (<color=#00FF00><b>+1s</b></color> and <color=#00FF00><b>+0.3</b></color> per Ice Beam level); at max Ice Beam level it extends infinitely, up to the first obstacle, and can hit up to <color=#00FF00><b>3</b></color> insects"
     }
    ],
    "more": 0

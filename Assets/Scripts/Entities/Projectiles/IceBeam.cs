@@ -36,6 +36,8 @@ public class IceBeam : MonoBehaviour
     }
 
     private readonly List<Insect> _currentHits = new List<Insect>();
+    // how far along the beam each of them is, the insect it is aimed at counting as the nearest
+    private readonly List<float> _hitOrder = new List<float>();
 
     private IceBeamLook _look;
     // whether it can be seen yet: his hits wait for it. without the art there is nothing to wait for
@@ -64,9 +66,10 @@ public class IceBeam : MonoBehaviour
     // insect within beamWidth, and resizes the visual: it stops at the first one in the way, or reaches the target otherwise.
     // call every frame while the beam is active.
     // targetHeight: how far the aim point sits above the target's feet (a flying insect's body is about 2 up).
-    // piercesAll: his skill's max level (Tommy, 2026-12-28: "The ice beam pierces all targets and extends infinitely", and
-    // "the beam will still stop at obstacles"): it hits every insect on its line and runs on past them to the first obstacle
-    public void UpdateBeam(Vector3 targetPosition, float maxRange, float targetHeight = 0f, bool piercesAll = false)
+    // pierces: his skill's max level (Tommy, 2027-01-01: "Ice Beam extends infinitely and can hit up to 3 insects.", it hit every
+    // insect on its line before; 2026-12-28: "the beam will still stop at obstacles"): it runs on past them to the first obstacle
+    // and hits up to mostHits of the insects it touches: target, the one it is aimed at, then the nearest ones (claude's reading)
+    public void UpdateBeam(Vector3 targetPosition, float maxRange, float targetHeight = 0f, bool pierces = false, int mostHits = 1, Insect target = null)
     {
         Vector3 origin = transform.position;
         Vector3 toTarget = targetPosition - origin;
@@ -82,7 +85,7 @@ public class IceBeam : MonoBehaviour
         // ball in his hands to its middle
         float range = Mathf.Max(maxRange, toTarget.magnitude);
         range = Mathf.Min(range, ClearLength(origin, direction, range, toTarget.magnitude, targetHeight));
-        if (piercesAll) range = Mathf.Min(range, LineOfSight.MaxDistance);
+        if (pierces) range = Mathf.Min(range, LineOfSight.MaxDistance);
 
         // every hostile insect within beamWidth of the beam's CURRENT facing line - may not be
         // the same insects the beam was aimed at a moment ago if it's still mid-turn, which is
@@ -90,6 +93,7 @@ public class IceBeam : MonoBehaviour
         // along the line matters: it is tracked as the scan goes (this runs every frame, and a new
         // list plus a sort every frame only ever used its first entry)
         _currentHits.Clear();
+        _hitOrder.Clear();
         Insect first = null;
         float firstAlong = float.MaxValue;
         foreach (Insect insect in Insect.allInsects)
@@ -106,8 +110,8 @@ public class IceBeam : MonoBehaviour
             // one that pierces hits every body it touches, as a projectile would: it is aimed at its target's middle, so the
             // middles of the ones behind are hardly ever right on its line (Tommy, 2026-12-28: "not properly hitting insects behind
             // its main target"). one that doesn't still only stops at an insect whose middle is in its way
-            if (perp > beamWidth * 0.5f + (piercesAll ? insect.VisualHitboxRadius : 0f)) continue;
-            if (piercesAll) _currentHits.Add(insect);
+            if (perp > beamWidth * 0.5f + (pierces ? insect.VisualHitboxRadius : 0f)) continue;
+            if (pierces) AddHit(insect, insect == target ? -1f : along, mostHits);
             else if (along < firstAlong)
             {
                 firstAlong = along;
@@ -122,12 +126,25 @@ public class IceBeam : MonoBehaviour
         // unlimited (Path2 max removes the cap entirely) and a literal infinite-length sprite
         // would break the visual. a piercing one runs its whole range: to an obstacle, or LineOfSight.MaxDistance (40 tiles),
         // past every map's edge
-        float beamLength = piercesAll ? range : first != null ? firstAlong : Mathf.Min(range, toTarget.magnitude);
+        float beamLength = pierces ? range : first != null ? firstAlong : Mathf.Min(range, toTarget.magnitude);
 
         if (_look == null) _look = IceBeamLook.Create(_owner);
-        // one that pierces splashes on every insect it goes through too, not only where it stops
-        if (_look != null) _look.Shine(origin, direction, beamLength, piercesAll ? _currentHits : null);
+        // one that pierces splashes on every insect it hits too, not only where it stops
+        if (_look != null) _look.Shine(origin, direction, beamLength, pierces ? _currentHits : null);
         ShakeWhile(Shows && _currentHits.Count > 0);
+    }
+
+    // keeps the first mostHits of them, the nearest first
+    private void AddHit(Insect insect, float order, int mostHits)
+    {
+        int at = _hitOrder.Count;
+        while (at > 0 && _hitOrder[at - 1] > order) at--;
+        if (at >= mostHits) return;
+        _currentHits.Insert(at, insect);
+        _hitOrder.Insert(at, order);
+        if (_currentHits.Count <= mostHits) return;
+        _currentHits.RemoveAt(mostHits);
+        _hitOrder.RemoveAt(mostHits);
     }
 
     // line of sight (Tommy, 2026-11-27): the beam stops at the first obstacle in its way, like his shots (from low

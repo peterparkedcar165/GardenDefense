@@ -24,6 +24,7 @@ public class Snowdrop : Shooter
     // what the marking hit and the detonation do to a shield (Tommy, 2026-12-07: 200%, +40% a Passive level; the shield
     // only, health takes the normal hit), see DamageMark
     public float MarkShieldMultiplier => (SData?.markShieldMultiplierBase ?? 2f) + (SData?.markShieldMultiplierPerLevel ?? 0.4f) * effectivePath2Level;
+    private int IceBeamMostHits => SData?.iceBeamMostHits ?? 3;
     private float IceBeamAttackSpeed => (SData?.iceBeamAttackSpeed ?? 3f) + (SData?.iceBeamAttackSpeedPerLevel ?? 0.4f) * effectivePath3Level;
 
     private static readonly DamageTag[] bonusTags = { DamageTag.Coordinated, DamageTag.OnHit, DamageTag.NoPrimer, DamageTag.PassiveDamage };
@@ -215,10 +216,10 @@ public class Snowdrop : Shooter
             // Path2 max removes that cap entirely (Mathf.Infinity, not just the current
             // target's own distance - otherwise anything standing behind that target would
             // get excluded from the piercing scan even though piercing should still reach it).
-            // Path3 max: it pierces everything on its line and goes on to the first obstacle (Tommy, 2026-12-28, in
-            // place of the bonded partner's 35% Attack Speed)
+            // Path3 max: it goes on to the first obstacle and hits up to 3 insects on its line (Tommy, 2027-01-01; all of them
+            // since 2026-12-28, in place of the bonded partner's 35% Attack Speed)
             float range = IsPath2Maxed || IsPath3Maxed ? Mathf.Infinity : attackRange;
-            beam.UpdateBeam(aimPoint, range, targetInsect != null ? aimPoint.y - targetInsect.transform.position.y : 0f, IsPath3Maxed);
+            beam.UpdateBeam(aimPoint, range, targetInsect != null ? aimPoint.y - targetInsect.transform.position.y : 0f, IsPath3Maxed, IceBeamMostHits, targetInsect);
         }
         wasActive = on;
     }
@@ -696,8 +697,8 @@ public class Snowdrop : Shooter
             boundPartner.forcedPriorityTarget = FindCurrentMark();
     }
 
-    // the insect with his mark that his partner goes for first. several can carry one at once (his second shot's, and all the
-    // Ice Beam goes through at its max level since 2026-12-28), so one the partner can reach comes before the ones it can't
+    // the insect with his mark that his partner goes for first. several can carry one at once (his second shot's, and the
+    // ones his Ice Beam hits at its max level), so one the partner can reach comes before the ones it can't
     private Insect FindCurrentMark()
     {
         Insect marked = null;
@@ -852,7 +853,7 @@ public class Snowdrop : Shooter
                $"Increase duration by <color=green><b>{durpl:F0}</b></color> second per level. [<color=green><b>+{durpl * effectivePath3Level:F0}</b></color>]\n\n" +
                $"Increase Attack Speed by <color=green><b>{aspl:F1}</b></color> per level. [<color=green><b>+{aspl * effectivePath3Level:F1}</b></color>]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, "The <color=#00FFFF><b>Ice Beam</b></color> pierces all targets and extends infinitely.")}\n\n" +
+               $"{Level5Section(path3Level, $"<color=#00FFFF><b>Ice Beam</b></color> extends infinitely and can hit up to <color=green><b>{IceBeamMostHits}</b></color> insects.")}\n\n" +
                $"Level: [<color=green><b>{path3Level}/{pathLevelCap}</b></color>] <color=green><b>(+{effectivePath3Level - path3Level})</b></color>\n\n" +
                ShiftHint(details);
     }

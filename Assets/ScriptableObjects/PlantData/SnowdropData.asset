@@ -139,6 +139,7 @@ MonoBehaviour:
   iceBeamDurationPerLevel: 1
   iceBeamAttackSpeed: 2.5
   iceBeamAttackSpeedPerLevel: 0.3
+  iceBeamMostHits: 3
   iceBeamSound:
     begin: {fileID: 0}
     loop: {fileID: 8300000, guid: 81a7af61c22b41858ec178225a292f5d, type: 3}

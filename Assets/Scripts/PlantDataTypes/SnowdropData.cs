@@ -25,6 +25,8 @@ public class SnowdropData : PlantData
     public float iceBeamDurationPerLevel         = 1f;
     public float iceBeamAttackSpeed              = 3f;
     public float iceBeamAttackSpeedPerLevel      = 0.4f;
+    // how many insects one beam hits at once at the Skill's max level (Tommy, 2027-01-01)
+    public int iceBeamMostHits                   = 3;
 
     [Tooltip("loops while his beam is on screen (Tommy, 2026-12-28: magic ice beam loop), fading in and out with it. one loop, also with two beams")]
     public SoundLoopParts iceBeamSound;
