@@ -60,7 +60,7 @@ MonoBehaviour:
   - nodes:
     - id: node5a_focusedstrikes
       nodeName: Slip Away
-      description: Evading an attack renders the Leaf Assassin <color=green><b>Invisible</b></color> for <color=green><b>6</b></color> seconds.
+      description: Evading an attack renders the <color=green><b>Leaf Assassin</b></color> <color=green><b>Invisible</b></color> for <color=green><b>6</b></color> seconds.
       maxRank: 1
       costPerRank: 2
       effects: []
@@ -128,7 +128,7 @@ MonoBehaviour:
       modifiesSkill: 1
     - id: node10b_trueflight
       nodeName: Killing Spree
-      description: Scoring a kill allows the Leaf Assassin to strike <color=green><b>2</b></color> times more.
+      description: Scoring a kill allows the <color=green><b>Leaf Assassin</b></color> to strike <color=green><b>2</b></color> times more.
       maxRank: 1
       costPerRank: 2
       effects: []

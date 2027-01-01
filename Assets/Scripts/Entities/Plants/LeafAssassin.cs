@@ -1416,7 +1416,7 @@ public class LeafAssassin : Aura
         float first = LeafStats?.behindDamage ?? 1.2f, each = LeafStats?.path1BehindDamagePerLevel ?? 0.2f;
         string damage = InColour(details ? $"[{StrikeShare * 100f:F0}% Attack Damage]" : $"{attackDamage * StrikeShare:F0}");
         string behind = Green(details ? $"[({first * 100f:F0}%) + ({each * 100f:F0}%/Lvl.)]" : $"{BehindDamage * 100f:F0}%");
-        return $"The Leaf Assassin may share a tile with another plant, and may leave his tile to chase after his targets.\n\n" +
+        return $"The {InColour(DisplayName)} may share a tile with another plant, and may leave his tile to chase after his targets.\n\n" +
                $"Strikes his target twice, dealing {damage} {PlantData.DamageTypeLabel(damageType)} on each hit.\n\n" +
                $"He may {Green("Backstab")} his targets, dealing {behind} damage.\n\n" +
                $"When in <color=#6A5ACD><b>Darkness</b></color>, his <color=#FFD700><b>Critical Chance</b></color> is doubled.";
