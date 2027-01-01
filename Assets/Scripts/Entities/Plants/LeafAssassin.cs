@@ -1479,9 +1479,9 @@ public class LeafAssassin : Aura
     private string SkillText(bool details)
     {
         string lasts = Green(details ? $"[({data?.baseSkillDuration ?? 3f:0.#}) + ({CutSecondsPerLevel:0.#}/Lvl.)]" : $"{skillDuration:0.#}");
-        // at max level every strike is a backstab, so there the number is what each of them deals
-        float backstab = IsPath3Maxed ? BehindDamage : 1f;
-        string damage = InColour(details ? $"[(({(LeafStats?.cutDamage ?? 1f) * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage{(IsPath3Maxed ? $" x {BehindDamage * 100f:F0}%" : "")}]" : $"{attackDamage * CutDamage * backstab:F0}");
+        // without what a backstab adds, at max level too, where every strike is one (Tommy, 2027-01-01: "remove the backstab multiplier,
+        // just so that the player knows the real damage before the backstab multipliers")
+        string damage = InColour(details ? $"[(({(LeafStats?.cutDamage ?? 1f) * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage]" : $"{attackDamage * CutDamage:F0}");
         string wait = Green(details ? $"[({LeafStats?.relocateCooldown ?? 30f:0.#}) - ({MoveCooldownPerLevel:0.#}/Lvl.)]" : $"{RelocateCooldown:0.#}");
         return $"For the next {lasts} seconds, the {InColour(DisplayName)} vanishes then teleports to random insects dealing {damage} {PlantData.DamageTypeLabel(damageType)} every {Green($"{CutInterval:0.###}")} seconds.\n\n" +
                $"{Green("Relocate:")} The {InColour(DisplayName)} can be relocated. (Cooldown: {wait} seconds)";
@@ -1494,7 +1494,7 @@ public class LeafAssassin : Aura
                $"Increase {Green("Skill Duration")} by {Green($"{CutSecondsPerLevel:0.##}s")} per level. [{Green($"+{CutSecondsPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"Reduce {Green("Relocate")} cooldown by {Green($"{MoveCooldownPerLevel:0.##}s")} per level. [{Green($"-{MoveCooldownPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, $"All strikes are considered <color=#6A5ACD><b>Backstabs</b></color>.\n\nOther insects than the main target caught in the way take {InColour(details ? $"{CaughtDamage * 100f:F0}%" : $"{attackDamage * CutDamage * BehindDamage * CaughtDamage:F0}")} damage.")}\n\n" +
+               $"{Level5Section(path3Level, $"All strikes are considered <color=#6A5ACD><b>Backstabs</b></color>.\n\nOther insects than the main target caught in the way take {InColour(details ? $"{CaughtDamage * 100f:F0}%" : $"{attackDamage * CutDamage * CaughtDamage:F0}")} damage.")}\n\n" +
                LevelLine(path3Level, effectivePath3Level) + ShiftHint(details);
     }
 }
