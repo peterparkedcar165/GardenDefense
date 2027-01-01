@@ -18,7 +18,7 @@ MonoBehaviour:
   attackStyle: 2
   skillIcon: {fileID: 0}
   plantName: Iris
-  displayName: Iris
+  displayName: Guardian Iris
   voicePitchSemitones: 3
   role: 0
   elementalType: 1

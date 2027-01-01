@@ -994,7 +994,7 @@
   },
   {
    "id": "Iris",
-   "name": "Iris",
+   "name": "Guardian Iris",
    "element": "Water",
    "locked": true,
    "isNew": false,
@@ -1691,12 +1691,12 @@
    "tags": [
     "Buff"
    ],
-   "desc": "Standing beside another plant, the Iris takes part of the direct damage dealt to it, gives it part of her <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color>, and retaliates against direct <b>Melee</b> attacks on it.",
+   "desc": "Standing beside another plant, the Guardian Iris takes part of the direct damage dealt to it, gives it part of her <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color>, and retaliates against direct <b>Melee</b> attacks on it.",
    "sources": [
     {
      "kind": "plants",
      "id": "Iris",
-     "name": "Iris",
+     "name": "Guardian Iris",
      "detail": "on herself, for as long as she stands beside the plant: she takes <color=#00FF00><b>50%</b></color> of its direct damage (<color=#00FF00><b>+5%</b></color> per Special level), never its damage over time, and each hit she takes for it brings her next <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> <color=#00FF00><b>1s</b></color> closer"
     }
    ],
@@ -1711,13 +1711,13 @@
    "tags": [
     "Buff"
    ],
-   "desc": "Guarded by an Iris standing beside it: gains part of her <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color>, and part of the direct damage it would take is redirected to her.",
+   "desc": "Guarded by a Guardian Iris standing beside it: gains part of her <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color>, and part of the direct damage it would take is redirected to her.",
    "sources": [
     {
      "kind": "plants",
      "id": "Iris",
-     "name": "Iris",
-     "detail": "the plant she is <color=#4FC3F7><b>Protecting</b></color>, one Iris to a plant: <color=#00FF00><b>25%</b></color> of her <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> (<color=#00FF00><b>+6</b></color> at base, hers is <color=#00FF00><b>24</b></color>; <color=#00FF00><b>+10%</b></color> per Special level), and <color=#00FF00><b>50%</b></color> of its direct damage goes to her (<color=#00FF00><b>+5%</b></color> per Special level)"
+     "name": "Guardian Iris",
+     "detail": "the plant she is <color=#4FC3F7><b>Protecting</b></color>, one Guardian Iris to a plant: <color=#00FF00><b>25%</b></color> of her <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> (<color=#00FF00><b>+6</b></color> at base, hers is <color=#00FF00><b>24</b></color>; <color=#00FF00><b>+10%</b></color> per Special level), and <color=#00FF00><b>50%</b></color> of its direct damage goes to her (<color=#00FF00><b>+5%</b></color> per Special level)"
     }
    ],
    "more": 0
@@ -1732,12 +1732,12 @@
     "Buff",
     "Shield"
    ],
-   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> made of the <color=#00FF00><b><link=\"kw:Healing\">Healing</link></b></color> that would overheal the Iris. Raises <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color> while it holds.",
+   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> made of the <color=#00FF00><b><link=\"kw:Healing\">Healing</link></b></color> that would overheal the Guardian Iris. Raises <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color> while it holds.",
    "sources": [
     {
      "kind": "plants",
      "id": "Iris",
-     "name": "Iris",
+     "name": "Guardian Iris",
      "detail": "<b>Bogged Barrier</b> (Plant Growth): her regeneration's overheal fills it, up to <color=#00FF00><b>10%</b></color> of her <color=#FF0000><b><link=\"kw:Max Health\">Max Health</link></b></color> (<color=#00FF00><b>26</b></color>); <color=#00FF00><b>+35%</b></color> <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and <color=#00FF00><b>+35%</b></color> <color=#4FC3F7><b><link=\"kw:Water Resistance\">Water Resistance</link></b></color>; it lasts <color=#00FF00><b>1.5s</b></color> after each top up"
     }
    ],
@@ -1753,12 +1753,12 @@
     "Buff",
     "Shield"
    ],
-   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> from the Iris's skill, on her and on the plant she protects. Raises <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and doubles the Iris's own regeneration while it holds.",
+   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> from the Guardian Iris's skill, on her and on the plant she protects. Raises <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and doubles the Guardian Iris's own regeneration while it holds.",
    "sources": [
     {
      "kind": "plants",
      "id": "Iris",
-     "name": "Iris",
+     "name": "Guardian Iris",
      "detail": "her skill: <color=#00FF00><b>25%</b></color> of her <color=#FF0000><b><link=\"kw:Max Health\">Max Health</link></b></color> (<color=#00FF00><b>65</b></color>; <color=#00FF00><b>+5%</b></color> per Skill level) for <color=#00FF00><b>8s</b></color> (<color=#00FF00><b>+1s</b></color> per Skill level); <color=#00FF00><b>+35%</b></color> <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color>"
     }
    ],
@@ -2762,7 +2762,7 @@
     {
      "kind": "plants",
      "id": "Iris",
-     "name": "Iris",
+     "name": "Guardian Iris",
      "detail": "at max Skill level: insects that hit her or the plant she protects while her <b>Tidal Aegis</b> shields it, <color=#00CED1><b>-20 <link=\"kw:Armor\">Armor</link></b></color> and <color=#00FF00><b>-15%</b></color> <color=#A0522D><b>Fall Damage Resistance</b></color> for <color=#00FF00><b>8s</b></color>"
     }
    ],
@@ -3815,7 +3815,7 @@
     {
      "kind": "plants",
      "id": "Iris",
-     "name": "Iris",
+     "name": "Guardian Iris",
      "detail": "retaliation"
     },
     {
@@ -4315,7 +4315,7 @@
     {
      "kind": "plants",
      "id": "Iris",
-     "name": "Iris",
+     "name": "Guardian Iris",
      "detail": "retaliation"
     },
     {
@@ -4824,7 +4824,7 @@
     {
      "kind": "plants",
      "id": "Iris",
-     "name": "Iris",
+     "name": "Guardian Iris",
      "detail": "retaliation"
     },
     {
@@ -4952,7 +4952,7 @@
     {
      "kind": "plants",
      "id": "Iris",
-     "name": "Iris",
+     "name": "Guardian Iris",
      "detail": "her regeneration"
     },
     {
@@ -6371,7 +6371,7 @@
     "Insects"
    ],
    "desc": "How fast an insect, or the Leaf Assassin, moves.",
-   "how": "In tiles per second. Slows lower an insect's and haste effects raise it. It never drops below <color=#00FF00><b>0</b></color>. Two plants have it: the Leaf Assassin, as how fast he runs to an insect and back to his tile (he runs faster when he is moved to another tile), and the Iris, as how fast she walks to the plant she guards and back.",
+   "how": "In tiles per second. Slows lower an insect's and haste effects raise it. It never drops below <color=#00FF00><b>0</b></color>. Two plants have it: the Leaf Assassin, as how fast he runs to an insect and back to his tile (he runs faster when he is moved to another tile), and the Guardian Iris, as how fast she walks to the plant she guards and back.",
    "tag": ""
   },
   {
@@ -6432,7 +6432,7 @@
     "Plants"
    ],
    "desc": "Seconds between two uses of a Special that runs on a timer.",
-   "how": "The Sunflower's and the Iris's Specials run on one for now: they make their <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> every <color=#00FF00><b>25</b></color> seconds. Flat and percent reductions come off the base, never below <color=#00FF00><b>20%</b></color> of it: the Sunflower's Radiant Efficiency node in Plant Growth takes <color=#00FF00><b>1</b></color> second off per level, so <color=#00FF00><b>5</b></color> levels make it <color=#00FF00><b>20</b></color> seconds. <color=#FFD700><b>Sun Generation Cooldown</b></color> then changes that time by a share.",
+   "how": "The Sunflower's and the Guardian Iris's Specials run on one for now: they make their <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> every <color=#00FF00><b>25</b></color> seconds. Flat and percent reductions come off the base, never below <color=#00FF00><b>20%</b></color> of it: the Sunflower's Radiant Efficiency node in Plant Growth takes <color=#00FF00><b>1</b></color> second off per level, so <color=#00FF00><b>5</b></color> levels make it <color=#00FF00><b>20</b></color> seconds. <color=#FFD700><b>Sun Generation Cooldown</b></color> then changes that time by a share.",
    "tag": ""
   },
   {
@@ -6444,7 +6444,7 @@
     "Plants"
    ],
    "desc": "More <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> from its kills and from the <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> it makes.",
-   "how": "An insect it kills drops its <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> <color=#00FF00><b>x (1 + Sun Yield)</b></color>, rounded up: a Soldier Ant's <color=#00FF00><b>6</b></color> with <color=#00FF00><b>+25%</b></color> gives <color=#00FF00><b>8</b></color>. <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> the plant makes is raised the same way: a Sunflower's <color=#00FF00><b>10</b></color> becomes <color=#00FF00><b>13</b></color>. <b><link=\"kw:Greedy Growth\">Greedy Growth</link></b> gives every plant <color=#00FF00><b>+25%</b></color>, the Kelp's Air Bubble at max Skill level gives <color=#00FF00><b>+100%</b></color> while it lasts, and the Iris's Fruitful Bloom in Plant Growth gives her <color=#00FF00><b>+15%</b></color>.",
+   "how": "An insect it kills drops its <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> <color=#00FF00><b>x (1 + Sun Yield)</b></color>, rounded up: a Soldier Ant's <color=#00FF00><b>6</b></color> with <color=#00FF00><b>+25%</b></color> gives <color=#00FF00><b>8</b></color>. <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> the plant makes is raised the same way: a Sunflower's <color=#00FF00><b>10</b></color> becomes <color=#00FF00><b>13</b></color>. <b><link=\"kw:Greedy Growth\">Greedy Growth</link></b> gives every plant <color=#00FF00><b>+25%</b></color>, the Kelp's Air Bubble at max Skill level gives <color=#00FF00><b>+100%</b></color> while it lasts, and the Guardian Iris's Fruitful Bloom in Plant Growth gives her <color=#00FF00><b>+15%</b></color>.",
    "tag": ""
   },
   {
@@ -6456,7 +6456,7 @@
     "Plants"
    ],
    "desc": "Changes the time between two batches of the <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> it makes. Lower is better.",
-   "how": "The time between two batches of <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> is <color=#00FF00><b>x (1 + Sun Generation Cooldown)</b></color>: at <color=#00FF00><b>-10%</b></color>, the <color=#00FF00><b>25</b></color> seconds of the Sunflower and the Iris (their <color=#00FF00><b>Special Cooldown</b></color>) become <color=#00FF00><b>22.5</b></color>. It never goes below <color=#00FF00><b>-80%</b></color>. A <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll it.",
+   "how": "The time between two batches of <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> is <color=#00FF00><b>x (1 + Sun Generation Cooldown)</b></color>: at <color=#00FF00><b>-10%</b></color>, the <color=#00FF00><b>25</b></color> seconds of the Sunflower and the Guardian Iris (their <color=#00FF00><b>Special Cooldown</b></color>) become <color=#00FF00><b>22.5</b></color>. It never goes below <color=#00FF00><b>-80%</b></color>. A <b><link=\"kw:Wild Mulch\">Wild Mulch</link></b> can roll it.",
    "tag": ""
   },
   {
@@ -6717,7 +6717,7 @@
     "Insects"
    ],
    "desc": "Reduces the damage it takes from landing hard.",
-   "how": "Fall damage on it is <color=#00FF00><b>x (1 - Fall Damage Resistance)</b></color>, after the <color=#A0522D><b>Fall Damage</b></color> of the plant that made it fall. Insects start at <color=#00FF00><b>0%</b></color>, and below <color=#00FF00><b>0%</b></color> they take extra. <b>Waterweight</b>, from the Iris's skill at max level, lowers it by <color=#00FF00><b>15%</b></color> for <color=#00FF00><b>8</b></color> seconds, so the insect's falls hit <color=#00FF00><b>15%</b></color> harder, and takes <color=#00FF00><b>20</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> away.",
+   "how": "Fall damage on it is <color=#00FF00><b>x (1 - Fall Damage Resistance)</b></color>, after the <color=#A0522D><b>Fall Damage</b></color> of the plant that made it fall. Insects start at <color=#00FF00><b>0%</b></color>, and below <color=#00FF00><b>0%</b></color> they take extra. <b>Waterweight</b>, from the Guardian Iris's skill at max level, lowers it by <color=#00FF00><b>15%</b></color> for <color=#00FF00><b>8</b></color> seconds, so the insect's falls hit <color=#00FF00><b>15%</b></color> harder, and takes <color=#00FF00><b>20</b></color> <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> away.",
    "tag": ""
   },
   {
