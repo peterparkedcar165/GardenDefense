@@ -20,7 +20,7 @@ MonoBehaviour:
   insectPrefab: {fileID: 2279086888993795066, guid: 5f57359772fd400e803f7b306ac85cde, type: 3}
   widgetHeightOffset: 0
   baseMaxHealth: 220
-  baseAttackDamage: 38
+  baseAttackDamage: 44
   baseMagicPower: 0
   baseAttackSpeed: 0.4
   baseAttackRange: 2.5

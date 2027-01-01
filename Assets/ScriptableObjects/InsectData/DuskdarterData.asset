@@ -18,7 +18,7 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: 5c27bc1c42ada5743ac64172910a5a25, type: 3}
   insectPrefab: {fileID: 2279086888993795066, guid: 4f58dbcc84527e3449982adc5291021a, type: 3}
   baseMaxHealth: 500
-  baseAttackDamage: 25
+  baseAttackDamage: 29
   baseMagicPower: 0
   baseAttackSpeed: 1
   baseAttackRange: 0.3
