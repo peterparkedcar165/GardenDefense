@@ -23,6 +23,25 @@ public abstract class TextIndicator : MonoBehaviour
     protected bool realTime = false;
     private float age;
 
+    // the dark outline: the font's black outline, thicker (Tommy, 2026-12-24: "crit damages to also have a darker outline"; 0.5, was
+    // 0.3; the font's own is 0.159). since 2027-01-01 every indicator wears it ("for all text indicators like mulches and status
+    // effects and elemental reaction, please add a dark outline, just like we have for crit damages") but a damage number that is no
+    // crit, so crits still stand out (Claude's reading). all of them share one font, so one material too
+    private const float DarkOutlineWidth = 0.5f;
+    private static Material fontMaterial, darkMaterial;
+
+    protected void SetDarkOutline(bool dark)
+    {
+        if (fontMaterial == null) fontMaterial = tmpText.font != null ? tmpText.font.material : tmpText.fontSharedMaterial;
+        if (fontMaterial == null) return;
+        if (dark && darkMaterial == null)
+        {
+            darkMaterial = new Material(fontMaterial) { name = "Indicator Dark Outline" };
+            darkMaterial.SetFloat(ShaderUtilities.ID_OutlineWidth, DarkOutlineWidth);
+        }
+        tmpText.fontSharedMaterial = dark ? darkMaterial : fontMaterial;
+    }
+
     // overridable initial upward speed range, rolled once in Awake - a subclass (e.g.
     // DamageIndicator) can give itself a faster launch than the default float-up pace
     protected virtual float MinVerticalSpeed => 0.25f;
@@ -32,6 +51,7 @@ public abstract class TextIndicator : MonoBehaviour
     {
         tmpText = GetComponent<TMP_Text>();
         tmpText.raycastTarget = false;
+        SetDarkOutline(true);
 
         // the spawn jitter decides which side it lands on, and horizontalDrift always pushes
         // further that same way - so this never drifts back the opposite way across center
