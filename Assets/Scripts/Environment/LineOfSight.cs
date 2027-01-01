@@ -22,25 +22,26 @@ public static class LineOfSight
     // whether a point is up on high ground (where an ember bounces off an insect from, say)
     public static bool HighAt(Vector2 p) => LightMask.HighAt(p);
 
-    // is the straight line from one point to another clear. fromHigh: a look from high ground
-    public static bool Sees(Vector2 from, Vector2 to, bool fromHigh)
+    // is the straight line from one point to another clear. fromHigh: a look from high ground. insect: an insect's look, which doesn't
+    // go through between two touching obstacles either (Tommy, 2027-01-01, LightMask.PaintBarriers)
+    public static bool Sees(Vector2 from, Vector2 to, bool fromHigh, bool insect = false)
     {
         float dist = Vector2.Distance(from, to);
         if (dist < 1e-4f) return true;
-        return LightMask.Clear(from, to, LightMask.OwnCell(from), LightMask.LevelOf(from, fromHigh)) >= dist - 1e-4f;
+        return LightMask.Clear(from, to, LightMask.OwnCell(from), LightMask.LevelOf(from, fromHigh), insect) >= dist - 1e-4f;
     }
 
     // is the line from a spot on the ground up to a flying insect clear: it rises to the insect's body, so only its part
     // lower than Projectile.FliesOverHeight can be blocked, as Plant.InSight has it. between a flyer and what stands on the
     // ground it is the same line whichever of the two looks. fromHigh: the spot is on high ground
-    public static bool SeesFlyer(Vector2 from, Insect flyer, bool fromHigh)
+    public static bool SeesFlyer(Vector2 from, Insect flyer, bool fromHigh, bool insect = false)
     {
         Vector2 toward = (Vector2)flyer.transform.position - from;
         float ground = toward.magnitude;
         if (ground < 0.001f) return true;
         float height = flyer.GetAimPoint().y - flyer.transform.position.y;
         float lowPart = height > Projectile.FliesOverHeight ? ground * Projectile.FliesOverHeight / height : ground;
-        return Sees(from, from + toward / ground * lowPart, fromHigh);
+        return Sees(from, from + toward / ground * lowPart, fromHigh, insect);
     }
 
     // is the line between two bodies clear, each this high over the ground under it: only the part of it no higher than

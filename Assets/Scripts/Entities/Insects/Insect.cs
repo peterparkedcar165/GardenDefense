@@ -1730,7 +1730,8 @@ public abstract class Insect : Entity, IAttackable
     // and the obstacles standing on low ground hide what is behind them from an insect down there, a LowCollider one aside).
     // with one of the two in the air it is the plants' look at a flyer, from the one on the ground: only the low part of the
     // line can be blocked. between two up there nothing is. a taunt pulls it only while it sees the taunter (Taunter). a lobber
-    // sees past everything, as a lobber plant does, and the jumping spider leaps over it
+    // sees past everything, as a lobber plant does, and the jumping spider leaps over it. two obstacles that touch are a barrier, no
+    // insect looks through between them, a plant still does where there is a gap (Tommy, 2027-01-01, LightMask.PaintBarriers)
     protected virtual bool NeedsLineOfSight => !IsLobber;
 
     // flying, or carried by one that does
@@ -1761,9 +1762,9 @@ public abstract class Insect : Entity, IAttackable
         Vector2 there = other.Position;
         Insect above = other is Insect { InTheAir: true } up ? up : null;
         if (InTheAir)
-            return above != null || LineOfSight.SeesFlyer(there, this, other is Plant plant ? plant.OnHighground : LineOfSight.HighAt(there));
+            return above != null || LineOfSight.SeesFlyer(there, this, other is Plant plant ? plant.OnHighground : LineOfSight.HighAt(there), true);
         Vector2 here = transform.position;
-        return above != null ? LineOfSight.SeesFlyer(here, above, LineOfSight.HighAt(here)) : ClearOnFoot(there);
+        return above != null ? LineOfSight.SeesFlyer(here, above, LineOfSight.HighAt(here), true) : ClearOnFoot(there);
     }
 
     // both on the ground. on high ground (a flyer knocked down up there, no road leads over it) it would see down past the
@@ -1772,8 +1773,8 @@ public abstract class Insect : Entity, IAttackable
     {
         Vector2 here = transform.position;
         bool high = LineOfSight.HighAt(here);
-        if (!LineOfSight.Sees(here, there, high)) return false;
-        return !high || this is IShooterInsect || LineOfSight.Sees(there, here, LineOfSight.HighAt(there));
+        if (!LineOfSight.Sees(here, there, high, true)) return false;
+        return !high || this is IShooterInsect || LineOfSight.Sees(there, here, LineOfSight.HighAt(there), true);
     }
 
     // who a taunt on it makes it go for now, null for nobody: the first taunt it follows. while it follows none of those on it

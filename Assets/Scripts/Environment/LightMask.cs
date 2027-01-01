@@ -15,7 +15,8 @@ using UnityEngine;
 // gaps under SealPixels * 2 across between obstacles are sealed (Tommy: narrow gaps blocked), and gaps under
 // BridgePixels * 2 between obstacles in neighbouring cells, side by side or corner to corner (Tommy, 2026-11-29: no
 // seeing through the cracks between obstacles). a line from inside an obstacle's own cell (a lamp tile) isn't stopped by
-// that cell. rebuilt when an obstacle or cliff changes (Version)
+// that cell. an insect's look is also stopped by the barrier between two obstacles in touching cells, however wide the drawn gap
+// (Tommy, 2027-01-01, PaintBarriers); a plant's isn't. rebuilt when an obstacle or cliff changes (Version)
 public static class LightMask
 {
     public const int PixelsPerUnit = 64;
@@ -47,6 +48,10 @@ public static class LightMask
     private static int[] _sealDist, _sealBack, _sealNear, _sealWide;
     // which cells hold a sight blocking obstacle (the grid's origin is on a cell corner, PixelsPerUnit pixels a cell)
     private static bool[] _obstacleCell;
+    // the barriers between touching obstacles, which only an insect's look stops at: LowBarrier and HighBarrier, for obstacles
+    // standing on low and on high ground
+    private static byte[] _barrier;
+    private const byte LowBarrier = 1, HighBarrier = 2;
     // which cells are high ground by their tiles with no raised ground drawn on them (StopsWalker)
     private static bool[] _highCell;
     private static int _cw, _ch;
@@ -60,6 +65,7 @@ public static class LightMask
         _upper = null;
         _sealDist = _sealBack = _sealNear = _sealWide = null;
         _obstacleCell = null;
+        _barrier = null;
         _ids.Clear();
         _high.Clear();
         _high.Add(false);
@@ -102,12 +108,14 @@ public static class LightMask
             _owner = new ushort[w * h];
             _raised = new bool[w * h];
             _upper = new bool[w * h];
+            _barrier = new byte[w * h];
         }
         else
         {
             System.Array.Clear(_owner, 0, _owner.Length);
             System.Array.Clear(_raised, 0, _raised.Length);
             System.Array.Clear(_upper, 0, _upper.Length);
+            System.Array.Clear(_barrier, 0, _barrier.Length);
         }
         _cw = (w + PixelsPerUnit - 1) / PixelsPerUnit;
         _ch = (h + PixelsPerUnit - 1) / PixelsPerUnit;
@@ -122,6 +130,7 @@ public static class LightMask
             if (cx >= 0 && cy >= 0 && cx < _cw && cy < _ch) _highCell[cy * _cw + cx] = true;
         }
 
+        _barrierCells.Clear();
         int next = 1;
         foreach (ObstacleZone zone in Object.FindObjectsByType<ObstacleZone>(FindObjectsInactive.Exclude))
         {
@@ -134,12 +143,14 @@ public static class LightMask
             {
                 int cx = Mathf.FloorToInt(tile.transform.position.x - _origin.x), cy = Mathf.FloorToInt(tile.transform.position.y - _origin.y);
                 if (cx >= 0 && cy >= 0 && cx < _cw && cy < _ch) _obstacleCell[cy * _cw + cx] = true;
+                _barrierCells[new Vector2Int(cx, cy)] = tile.isHighground;
             }
             if (zone.art != null) PaintArt(zone, id);
             else PaintCollider(zone, id);
         }
         _highOf = _high.ToArray();
         Seal();
+        PaintBarriers();
 
         List<CliffBuilder.RaisedCell> cells = new List<CliffBuilder.RaisedCell>();
         foreach (CliffBuilder cliffs in Object.FindObjectsByType<CliffBuilder>(FindObjectsInactive.Exclude))
@@ -216,6 +227,27 @@ public static class LightMask
             bool crack = !narrow && dist[i] <= bridge && wide[i] > bridge && BetweenNeighbours(i % _w, i / _w);
             if (narrow || crack) _owner[i] = _owner[near[i]];
         }
+    }
+
+    // "if two obstacle tiles are next to eachother or touching, [they] create a barrier so insects cannot see through them" (Tommy,
+    // 2027-01-01): a line from the middle of one obstacle's cell to the middle of the other's, side by side or corner to corner, both
+    // on ground of the same height. three pixels wide, so no slanted look slips between two of them. what is drawn of the obstacles
+    // stops a look by itself, so a look past their outer side stays as it was
+    private static readonly Dictionary<Vector2Int, bool> _barrierCells = new Dictionary<Vector2Int, bool>();
+    private static readonly Vector2Int[] BarrierWays = { new Vector2Int(1, 0), new Vector2Int(0, 1), new Vector2Int(1, 1), new Vector2Int(-1, 1) };
+
+    private static void PaintBarriers()
+    {
+        foreach (KeyValuePair<Vector2Int, bool> cell in _barrierCells)
+            foreach (Vector2Int way in BarrierWays)
+            {
+                if (!_barrierCells.TryGetValue(cell.Key + way, out bool high) || high != cell.Value) continue;
+                int x = cell.Key.x * PixelsPerUnit + PixelsPerUnit / 2, y = cell.Key.y * PixelsPerUnit + PixelsPerUnit / 2;
+                for (int step = 0; step <= PixelsPerUnit; step++, x += way.x, y += way.y)
+                    for (int dy = -1; dy <= 1; dy++)
+                        for (int dx = -1; dx <= 1; dx++)
+                            if (Inside(x + dx, y + dy)) _barrier[(y + dy) * _w + x + dx] |= high ? HighBarrier : LowBarrier;
+            }
     }
 
     private static bool ObstacleCell(int cx, int cy) => cx >= 0 && cy >= 0 && cx < _cw && cy < _ch && _obstacleCell[cy * _cw + cx];
@@ -366,11 +398,12 @@ public static class LightMask
         return zone != null && _ids.TryGetValue(zone, out int id) ? id : 0;
     }
 
-    // does a pixel stop a line starting on this ground (level), the obstacle skip aside
-    private static bool Stops(int x, int y, int skip, int level)
+    // does a pixel stop a line starting on this ground (level), the obstacle skip aside. barriers: an insect's look
+    private static bool Stops(int x, int y, int skip, int level, bool barriers = false)
     {
         if ((uint)x >= (uint)_w || (uint)y >= (uint)_h) return false;
         int i = y * _w + x;
+        if (barriers && (_barrier[i] & (level == Low ? LowBarrier : HighBarrier)) != 0) return true;
         int id = _owner[i];
         bool obstacle = id != 0 && id != skip;
         switch (level)
@@ -395,7 +428,7 @@ public static class LightMask
 
     // how far a straight line from origin along dir (normalised) gets before a pixel stops it, out to maxDistance (all
     // of it when nothing does). a line through a pixel corner is stopped only when both pixels beside it stop it
-    public static float March(Vector2 origin, Vector2 dir, float maxDistance, int skip, int level)
+    public static float March(Vector2 origin, Vector2 dir, float maxDistance, int skip, int level, bool barriers = false)
     {
         Ensure();
         if (_owner == null || maxDistance <= 0f) return maxDistance;
@@ -416,7 +449,7 @@ public static class LightMask
             {
                 tIn = tMaxX;
                 if (tIn > max) break;
-                if (Stops(x + stepX, y, skip, level) && Stops(x, y + stepY, skip, level)) return tIn / PixelsPerUnit;
+                if (Stops(x + stepX, y, skip, level, barriers) && Stops(x, y + stepY, skip, level, barriers)) return tIn / PixelsPerUnit;
                 x += stepX; y += stepY;
                 tMaxX += tDeltaX; tMaxY += tDeltaY;
             }
@@ -439,18 +472,18 @@ public static class LightMask
                 if (x < -1 || y < -1 || x > _w || y > _h) break;
                 continue;
             }
-            if (Stops(x, y, skip, level)) return tIn / PixelsPerUnit;
+            if (Stops(x, y, skip, level, barriers)) return tIn / PixelsPerUnit;
         }
         return maxDistance;
     }
 
     // how far the straight line from a toward b gets before something stops it (the whole way when nothing does)
-    public static float Clear(Vector2 a, Vector2 b, int skip, int level)
+    public static float Clear(Vector2 a, Vector2 b, int skip, int level, bool barriers = false)
     {
         Vector2 d = b - a;
         float dist = d.magnitude;
         if (dist < 1e-5f) return dist;
-        return March(a, d / dist, dist, skip, level);
+        return March(a, d / dist, dist, skip, level, barriers);
     }
 
     // the way out of what stopped a line at a point, for a ricochet (the leaf arrow, Tommy 2026-12-08): the
