@@ -1776,6 +1776,7 @@ public partial class EncyclopediaScreen : MonoBehaviour
         { "Attack Stance", "Acorn Knight" }, { "Guard Stance", "Acorn Knight" }, { "Buckler", "Acorn Knight" }, { "Buckler Bash", "Acorn Knight" },
         { "Golden Sap", "Rhodiola Rosea" }, { "Sunray", "Sunflower" }, { "Floral Glow", "Calendula" }, { "Calendula's Ember", "Calendula" },
         { "Sunny Day", "Sunny" }, { "Rainy Day", "Rain" }, { "Snowy Day", "Snow" },
+        { "Protect", "Protecting" },
     };
     // a name on more than one tab opens the first of these that has it: a status effect before its reaction, a stat
     // before its damage tag

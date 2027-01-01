@@ -24,17 +24,32 @@ public partial class Iris
     // who has some of it now, and how much
     private Plant _armored;
     private int _armorGiven;
+    // for the texts of the two status effects below
+    public int ArmorGivenNow => _armorGiven;
+    public float HealShare => IrisStats?.healShare ?? 0.25f;
+    public float SunCut => IrisStats?.sunCutPerShare ?? 1f;
 
-    // hers changes with her level, her mulches and what is on her, so it is looked at every frame, and taken back as she leaves
+    // hers changes with her level, her mulches and what is on her, so it is looked at every frame, and taken back as she leaves. with it
+    // come and go the two status effects that show she protects it (Tommy, 2027-01-01): Protecting on her, Protected on the plant
     private void GiveArmor()
     {
-        Plant to = Ward;
-        int gives = to != null && IsAlive ? Mathf.RoundToInt(Mathf.Max(0f, armor) * ArmorGiven) : 0;
+        Plant to = IsAlive ? Ward : null;
+        int gives = to != null ? Mathf.RoundToInt(Mathf.Max(0f, armor) * ArmorGiven) : 0;
         if (to == _armored && gives == _armorGiven) return;
-        if (_armored != null) _armored.armorAdder -= _armorGiven;
+        bool another = to != _armored;
+        if (_armored != null)
+        {
+            _armored.armorAdder -= _armorGiven;
+            if (another) _armored.RemoveEffect<ProtectedEffect>(this);
+        }
+        if (another) RemoveEffect<ProtectingEffect>();
         _armored = to;
         _armorGiven = gives;
-        if (to != null) to.armorAdder += gives;
+        if (to == null) return;
+        to.armorAdder += gives;
+        if (!another) return;
+        to.ApplyEffect(new ProtectedEffect(to, this));
+        ApplyEffect(new ProtectingEffect(this, to));
     }
 
     // until her shield can be heard again
@@ -76,7 +91,7 @@ public partial class Iris
         if (other == null) return;
         // hers in the Stats window, without her Healing Bonus, so it is 25% and no more. what the other has of Healing Received counts.
         // a share of regeneration is regeneration too
-        float share = heal.amount * (IrisStats?.healShare ?? 0.25f) / Mathf.Max(0.01f, 1f + healingBonus);
+        float share = heal.amount * HealShare / Mathf.Max(0.01f, 1f + healingBonus);
         _sharingHeal = true;
         try { other.Heal(share, this, heal.healTags); }
         finally { _sharingHeal = false; }

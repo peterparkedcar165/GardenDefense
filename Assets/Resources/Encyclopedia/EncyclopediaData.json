@@ -1683,6 +1683,46 @@
    "more": 0
   },
   {
+   "id": "Protecting",
+   "name": "Protecting",
+   "color": "#4FC3F7",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Standing beside another plant, the Iris takes part of the direct damage dealt to it, gives it part of her <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color>, and retaliates against direct <b>Melee</b> attacks on it.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Iris",
+     "name": "Iris",
+     "detail": "on herself, for as long as she stands beside the plant: she takes <color=#00FF00><b>50%</b></color> of its direct damage (<color=#00FF00><b>+5%</b></color> per Special level), never its damage over time, and each hit she takes for it brings her next <color=#FFFF00><b><link=\"kw:Sun\">Sun</link></b></color> <color=#00FF00><b>1s</b></color> closer; at max Attack level she also takes the status effects insects would inflict on it; at max Special level <color=#00FF00><b>25%</b></color> of the <color=#00FF00><b><link=\"kw:Healing\">Healing</link></b></color> either of the two receives is also given to the other"
+    }
+   ],
+   "more": 0
+  },
+  {
+   "id": "Protected",
+   "name": "Protected",
+   "color": "#4FC3F7",
+   "isNew": false,
+   "type": "Buff",
+   "tags": [
+    "Buff"
+   ],
+   "desc": "Guarded by an Iris standing beside it: gains part of her <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color>, and part of the direct damage it would take is redirected to her.",
+   "sources": [
+    {
+     "kind": "plants",
+     "id": "Iris",
+     "name": "Iris",
+     "detail": "the plant she is <color=#4FC3F7><b>Protecting</b></color>, one Iris to a plant: <color=#00FF00><b>50%</b></color> of her <color=#00CED1><b><link=\"kw:Armor\">Armor</link></b></color> (<color=#00FF00><b>+12</b></color> at base, hers is <color=#00FF00><b>24</b></color>; <color=#00FF00><b>+10%</b></color> per Special level), and <color=#00FF00><b>50%</b></color> of its direct damage goes to her (<color=#00FF00><b>+5%</b></color> per Special level); at max Attack level the status effects insects would inflict on it do too; at max Special level <color=#00FF00><b>25%</b></color> of the <color=#00FF00><b><link=\"kw:Healing\">Healing</link></b></color> either of the two receives is also given to the other"
+    }
+   ],
+   "more": 0
+  },
+  {
    "id": "BoggedBarrier",
    "name": "Bogged Barrier",
    "color": "#4FC3F7",
@@ -1713,7 +1753,7 @@
     "Buff",
     "Shield"
    ],
-   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> from the Iris's skill, on her and on the plant she protects. Raises <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and doubles the Iris's own regeneration while it holds.",
+   "desc": "A <color=#00CED1><b><link=\"kw:Shield\">Shield</link></b></color> from the Iris's skill, on her and on the plant she is <color=#4FC3F7><b>Protecting</b></color>. Raises <color=#FF8000><b><link=\"kw:Fire Resistance\">Fire Resistance</link></b></color> and doubles the Iris's own regeneration while it holds.",
    "sources": [
     {
      "kind": "plants",
@@ -2723,7 +2763,7 @@
      "kind": "plants",
      "id": "Iris",
      "name": "Iris",
-     "detail": "at max Skill level: insects that hit her or the plant she protects while her <b>Tidal Aegis</b> shields it, <color=#00CED1><b>-20 <link=\"kw:Armor\">Armor</link></b></color> and <color=#00FF00><b>-15%</b></color> <color=#A0522D><b>Fall Damage Resistance</b></color> for <color=#00FF00><b>8s</b></color>"
+     "detail": "at max Skill level: insects that hit her or the plant she is <color=#4FC3F7><b>Protecting</b></color> while her <b>Tidal Aegis</b> shields it, <color=#00CED1><b>-20 <link=\"kw:Armor\">Armor</link></b></color> and <color=#00FF00><b>-15%</b></color> <color=#A0522D><b>Fall Damage Resistance</b></color> for <color=#00FF00><b>8s</b></color>"
     }
    ],
    "more": 0
@@ -5037,6 +5077,18 @@
      "kind": "effects",
      "id": "FloralGlow",
      "name": "Floral Glow",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Protecting",
+     "name": "Protecting",
+     "detail": ""
+    },
+    {
+     "kind": "effects",
+     "id": "Protected",
+     "name": "Protected",
      "detail": ""
     },
     {

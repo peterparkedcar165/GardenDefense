@@ -30,6 +30,7 @@ public static class Glossary
     {
         ("Critical Chance", "Crit Chance"), ("Critical Damage", "Crit Damage"), ("Taunt", "Taunted"), ("Shields", "Shield"),
         ("Burning", "Burn"), ("Knocking Up", "Knocked Up"), ("DoT", "Damage Over Time"),
+        ("Protect", "Protecting"),
     };
 
     private static bool Ready()

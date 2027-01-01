@@ -127,7 +127,7 @@ public partial class Iris : Plant
     // the cooldown restriction"). hits on herself don't count
     private void CutSunCooldown()
     {
-        if (passiveCooldownTimer > 0f) passiveCooldownTimer -= IrisStats?.sunCutPerShare ?? 1f;
+        if (passiveCooldownTimer > 0f) passiveCooldownTimer -= SunCut;
     }
 
     private void Regenerate(float baseHeal)
