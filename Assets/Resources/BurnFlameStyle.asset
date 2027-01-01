@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c655779dab213bdb76f69cbf842ceb24, type: 3}
+  m_Name: BurnFlameStyle
+  m_EditorClassIdentifier: Assembly-CSharp::BurnFlameStyle
+  material: {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
+  flamesASecond: 10
+  forPixels: 110
+  seconds: 1
+  rise: 14
+  size: 0.65
+  sizeVariation: 0.6
+  sizeAtEnd: 0.35
+  fadeIn: 0.15
+  fadeOut: 0.2
+  frameSeconds: 0.13
+  ovalWidth: 0.9
+  ovalHeight: 0.8
+  clearMiddle: 0.1

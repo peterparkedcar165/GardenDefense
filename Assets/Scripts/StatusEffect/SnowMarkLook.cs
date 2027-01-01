@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // the Snow Mark on a marked insect (Tommy's art, 2026-12-28): his loop, resting on the insect's middle as Germinate's bulb does and
-// under that one (Tommy, 2026-12-28; it stood over the health bar at first), at its own size, for as long as the mark lasts. its
+// under that one (Tommy, 2026-12-28; it stood over the health bar at first), over the flames of a Burn, at its own size, for as long as the mark lasts. its
 // frame goes by the clock, so a mark that is renewed plays on. seen while the insect's sprite is, at its fade
 public class SnowMarkLook : MonoBehaviour
 {
@@ -10,7 +10,7 @@ public class SnowMarkLook : MonoBehaviour
     private Sprite[] frames;
     private float frameTime;
 
-    public static SnowMarkLook Attach(Entity target, Sprite[] frames, float frameTime, string name = "SnowMark", int orderAbove = 1)
+    public static SnowMarkLook Attach(Entity target, Sprite[] frames, float frameTime, string name = "SnowMark", int orderAbove = 2)
     {
         if (target == null || frames == null || frames.Length == 0) return null;
         SpriteRenderer drawn = GerminateBulb.StickTo(target, name, orderAbove, out SpriteRenderer body);
