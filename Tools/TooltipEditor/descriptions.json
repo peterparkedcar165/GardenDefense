@@ -1063,12 +1063,11 @@
      "key": "attack",
      "title": "Attack",
      "method": "GetPath1Description",
-     "overview": "Strikes his target twice with his leaf blades, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * StrikeShare:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} with each strike.\\n\\nAttacks from behind deal <color=green><b>{BehindDamage * 100f:F0}%</b></color> damage.",
-     "details": "Strikes his target twice with his leaf blades, dealing <color={PlantData.ElementalColor(elementalType)}><b>[{StrikeShare * 100f:F0}% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} with each strike.\\n\\nAttacks from behind deal <color=green><b>[({first * 100f:F0}%) + ({each * 100f:F0}%/Lvl.)]</b></color> damage.",
+     "overview": "The Leaf Assassin leaves his tile to chase after his targets.\\n\\nStrikes his target twice, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * StrikeShare:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} on each hit.\\n\\nHe may Backstab his targets, dealing <color=green><b>{BehindDamage * 100f:F0}%</b></color> damage.",
+     "details": "The Leaf Assassin leaves his tile to chase after his targets.\\n\\nStrikes his target twice, dealing <color={PlantData.ElementalColor(elementalType)}><b>[{StrikeShare * 100f:F0}% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} on each hit.\\n\\nHe may Backstab his targets, dealing <color=green><b>[({first * 100f:F0}%) + ({each * 100f:F0}%/Lvl.)]</b></color> damage.",
      "upgrades": [
       "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{damage:0.#}</b></color> per level. [<color=green><b>+{damage * effectivePath1Level:0.#}</b></color>]",
       "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{speed:F2}</b></color> per level. [<color=green><b>+{speed * effectivePath1Level:F2}</b></color>]",
-      "Increase <color=green><b>Base Attack Range</b></color> by <color=green><b>{range:0.##}</b></color> per level. [<color=green><b>+{range * effectivePath1Level:0.##}</b></color>]",
       "Increase <color=#FFD700><b>Critical Chance</b></color> by <color=green><b>{CritPerLevel * 100f:0.#}%</b></color> per level, doubled while he is in darkness. [<color=green><b>+{CritPerLevel * effectivePath1Level * 100f:0.#}%</b></color>]",
       "Increase Backstab damage by <color=green><b>{behind * 100f:F0}%</b></color> per level. [<color=green><b>+{behind * effectivePath1Level * 100f:F0}%</b></color>]"
      ],
