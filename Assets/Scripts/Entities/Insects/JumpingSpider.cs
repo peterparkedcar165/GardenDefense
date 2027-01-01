@@ -66,6 +66,8 @@ public class JumpingSpider : Insect
     {
         if (isDying) return;
 
+        // an Iris it goes for who stands beside her plant by now: the plant
+        _leapTarget = Iris.InPlaceOf(_leapTarget);
         bool ccActive = HasEffect<HardCrowdControl>();
 
         // cc while airborne: strip immunity so the fall deals damage on landing
@@ -88,7 +90,7 @@ public class JumpingSpider : Insect
         // taunted by the thing it's already attacking: nothing changes, it just keeps attacking
         if (_leapState != LeapState.Leaping)
         {
-            IAttackable taunter = GetEffect<TauntEffect>()?.taunter;
+            IAttackable taunter = Iris.InPlaceOf(GetEffect<TauntEffect>()?.taunter);
             if ((taunter as UnityEngine.Object) != null && taunter != _leapTarget)
             {
                 _leapTarget = taunter;

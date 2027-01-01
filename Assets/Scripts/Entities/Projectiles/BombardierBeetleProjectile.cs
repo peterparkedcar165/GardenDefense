@@ -97,6 +97,15 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
         flightElapsed = 0f;
         while (flightElapsed < travelDuration)
         {
+            // the Iris it was thrown at stands beside her plant by now: it comes down on the plant, in the same time and arc
+            Entity meant = Iris.InPlaceOf(primaryTarget);
+            if (meant != primaryTarget)
+            {
+                primaryTarget = meant;
+                targetPos = meant.transform.position;
+                float done = Mathf.Min(0.95f, flightElapsed / travelDuration);
+                startPos = (transform.position - targetPos * done) / (1f - done);
+            }
             flightElapsed += Time.deltaTime;
             float t = Mathf.Clamp01(flightElapsed / travelDuration);
             transform.position = Vector3.Lerp(startPos, targetPos, t);

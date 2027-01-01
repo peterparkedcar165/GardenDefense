@@ -53,14 +53,25 @@ public partial class Iris
     protected override Vector2 SightMiddle => occupiedTile != null ? (Vector2)occupiedTile.transform.position : base.SightMiddle;
     protected override bool SightFromHigh => occupiedTile != null ? occupiedTile.isHighground : base.SightFromHigh;
 
-    // while she guards, insects go for the plant and not for her
+    // while she guards, insects go for the plant and not for her (Tommy, 2027-01-01: "make it so that an iris can never be single
+    // targetted if she is protecting, the target is always the plant that is protected")
     public override bool CanBeTargetedBy(Insect insect) => _place != Place.Guarding;
+
+    // who is meant by one aimed at: for an Iris who protects a plant, that plant, whoever went for her before she stood beside it, a
+    // taunt of hers too. whatever keeps hold of a target or has a shot on its way to one asks here. everyone else is meant as they are
+    public static T InPlaceOf<T>(T aimedAt) where T : class =>
+        aimedAt is Iris iris && iris != null && iris.Ward is T ward ? ward : aimedAt;
 
     // and what hits an area hits the plant, of which she takes her part, and not her a second time (a proposal of the prompt)
     public override bool Damage(float damageDealt, DamageType damageType, ElementalType elementalType, Entity source, bool canCrit, DamageTag[] damageTag, bool forceCrit = false, float? onHitEffectivenessOverride = null, Insect striker = null)
     {
-        if (Ward != null && source is Insect && Has(damageTag, DamageTag.AoE) && !Has(damageTag, DamageTag.DoT) && !Has(damageTag, DamageTag.Redirected))
-            return false;
+        if (Ward != null && source is Insect && !Has(damageTag, DamageTag.DoT) && !Has(damageTag, DamageTag.Redirected))
+        {
+            if (Has(damageTag, DamageTag.AoE)) return false;
+            // an attack on her alone that got here all the same is one on the plant
+            if (Has(damageTag, DamageTag.Attack))
+                return Ward.Damage(damageDealt, damageType, elementalType, source, canCrit, damageTag, forceCrit, onHitEffectivenessOverride, striker);
+        }
         return base.Damage(damageDealt, damageType, elementalType, source, canCrit, damageTag, forceCrit, onHitEffectivenessOverride, striker);
     }
 

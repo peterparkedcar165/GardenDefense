@@ -83,6 +83,8 @@ public class WoodAnt : Ant, IShooterInsect
 
         if (channeling)
         {
+            // an Iris who got to her plant meanwhile: the spray is for the plant
+            lockedTarget = Iris.InPlaceOf(lockedTarget);
             if (HasEffect<HardCrowdControl>())
             {
                 // cut off: it starts over from its attack speed's wait

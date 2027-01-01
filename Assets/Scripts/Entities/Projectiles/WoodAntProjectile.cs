@@ -110,6 +110,8 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
             FlyBack();
             return;
         }
+        Entity meant = Iris.InPlaceOf(target);
+        if (meant != target) TurnTo(meant);
         elapsed += Time.deltaTime;
         if (follows && Entity.IsLiving(target)) end = new Vector3(target.transform.position.x, target.transform.position.y, 0f);
         float t = Mathf.Clamp01(elapsed / travelTime);
@@ -125,6 +127,18 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         flying = false;
         Hit();
         Destroy(gameObject);
+    }
+
+    // from where it is now on to another one: the Iris it was sprayed at stands beside her plant by now, so it is the plant's
+    private void TurnTo(Entity other)
+    {
+        target = other;
+        start = transform.position;
+        end = new Vector3(other.transform.position.x, other.transform.position.y, 0f);
+        if (visual != null) launchHeight = visual.localPosition.y;
+        travelTime = Mathf.Max(0.05f, Vector3.Distance(start, end) / speed);
+        elapsed = 0f;
+        StartLine(start);
     }
 
     private void StartLine(Vector2 from)

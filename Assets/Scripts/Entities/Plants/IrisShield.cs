@@ -72,6 +72,7 @@ public partial class Iris
     // effect and stays on the plant. null when the one who would get it isn't alive any more
     public static Entity TakerOfEffects(Entity struck)
     {
+        struck = InPlaceOf(struck);
         Iris protector = struck is Plant plant ? ProtectorOf(plant) : null;
         Entity taker = protector != null && protector.IsPath1Maxed ? protector : struck;
         return IsLiving(taker) ? taker : null;

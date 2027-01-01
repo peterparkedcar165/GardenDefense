@@ -99,6 +99,13 @@ public class BombardierBeetle : Insect, IShooterInsect
 
         if (isCharging)
         {
+            // an Iris who got to her plant meanwhile: the bomb is for the plant
+            Entity meant = Iris.InPlaceOf(lockedTarget);
+            if (meant != lockedTarget)
+            {
+                lockedTarget = meant;
+                lockedPosition = meant.transform.position;
+            }
             chargeTimer -= Time.deltaTime;
             if (chargeTimer <= 0f && !WaitsFor(lockedTarget))
                 FireProjectile();

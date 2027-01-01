@@ -496,6 +496,8 @@ public abstract class Insect : Entity, IAttackable
     // next approach instead of beelining back to the same one forever
     private IAttackable GetWeightedPlantTarget()
     {
+        // an Iris it went for stands beside a plant by now: that plant, not any other
+        _cachedWeightedTarget = Iris.InPlaceOf(_cachedWeightedTarget);
         // cachedPlant != null uses Plant's own (UnityEngine.Object) overloaded operator, which
         // correctly detects an already-destroyed GameObject - cachedPlant.IsAlive alone does NOT
         // catch this, since IsAlive is just "health > 0" on the stale managed wrapper, which keeps
@@ -1779,14 +1781,14 @@ public abstract class Insect : Entity, IAttackable
     protected IAttackable Taunter()
     {
         foreach (StatusEffect effect in activeEffects)
-            if (effect is TauntEffect taunt && Follows(taunt)) return taunt.taunter;
+            if (effect is TauntEffect taunt && Follows(taunt)) return Iris.InPlaceOf(taunt.taunter);
         return null;
     }
 
     // whether a taunt on it moves it now: its taunter is still there and in its sight. the friendly that holds it (EngagedEffect)
     // has looked for itself. a taunt it doesn't follow gives way to another (TauntEffect, AcornKnightShield)
     public bool Follows(TauntEffect taunt) =>
-        (taunt.taunter as UnityEngine.Object) != null && (taunt is EngagedEffect || StillSees(taunt.taunter));
+        (taunt.taunter as UnityEngine.Object) != null && (taunt is EngagedEffect || StillSees(Iris.InPlaceOf(taunt.taunter)));
 
     // moves this insect between the enemy pool (allInsects) and the friendly pool. friendlies
     // are out of allInsects so every plant/AoE that iterates it ignores them (no friendly fire)
