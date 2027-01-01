@@ -5,7 +5,9 @@ using UnityEngine.Rendering;
 // rings of gold flames that pulse out from the foot of the sunray to the edge of what it burns (Tommy, 2027-01-01, GD - Sunray
 // Flames Prompt: "the particles appear at the middle, and then spread outwards up until they reach the end of the radius and
 // disappear", "make the particles spawn in a circular pulsing manner rather than just random scatter"). an object of its own beside
-// the sunray, so the flames already out can finish their way while the beam shrinks
+// the sunray, and a flame that is out needs nothing from it any more: it goes its way from where it started and fades by itself,
+// whether the beam moves on, shrinks or is gone (Tommy, 2027-01-01: "make sure that the particles are independent from the sunray
+// itself, so they disappear on their own rather than relying on the sunray")
 public class SunrayFlames : MonoBehaviour
 {
     // his numbers, from the bars of his page, as fields on the Sunray prefab. pixels are 64 a tile
@@ -45,6 +47,7 @@ public class SunrayFlames : MonoBehaviour
     {
         public float born;
         public bool turned;
+        public Vector3 spot;   // where the sunray was as it appeared
         public readonly List<SpriteRenderer> flames = new List<SpriteRenderer>();
         public readonly List<int> firstFrame = new List<int>();
         public readonly List<float> size = new List<float>();
@@ -98,7 +101,7 @@ public class SunrayFlames : MonoBehaviour
     // no new rings. the flames already out go on to the edge, and this is gone with the last of them
     public void Stop() => stopped = true;
 
-    // after the sunray has moved, so the flames go with one that homes
+    // after the sunray has moved, so a new ring starts where one that homes is now
     private void LateUpdate()
     {
         age += Time.deltaTime;
@@ -151,6 +154,7 @@ public class SunrayFlames : MonoBehaviour
         }
         ring.born = born;
         ring.turned = turned;
+        ring.spot = transform.position;
         for (int i = 0; i < ring.flames.Count; i++)
         {
             ring.firstFrame[i] = Random.Range(0, frames.Length);
@@ -176,11 +180,13 @@ public class SunrayFlames : MonoBehaviour
         float scale = Mathf.Lerp(numbers.sizeAtStart, numbers.sizeAtEdge, way);
         Color colour = new Color(1f, 1f, 1f, numbers.fadeShare > 0f ? Mathf.Clamp01((1f - way) / numbers.fadeShare) : 1f);
         int step = numbers.frameSeconds > 0f ? (int)(lived / numbers.frameSeconds) : 0;
+        // this object is where the sunray is, the ring stays where it started
+        Vector2 back = ring.spot - transform.position;
         for (int i = 0; i < ring.flames.Count; i++)
         {
             SpriteRenderer flame = ring.flames[i];
             Vector2 to = Way(ring, i);
-            Vector2 at = Vector2.Lerp(Vector2.Scale(to, inner), to * outer, way);
+            Vector2 at = back + Vector2.Lerp(Vector2.Scale(to, inner), to * outer, way);
             bool over = to.y < 0f;
             // it always stands upright. the lower on the screen is in front: the ones behind the beam sort by where they stand, as
             // plants do, the ones over it by their order inside their group
