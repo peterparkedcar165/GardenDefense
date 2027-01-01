@@ -62,7 +62,7 @@ public partial class Iris
         return IsLiving(taker) ? taker : null;
     }
 
-    // max Passive level: of any healing she or her plant receives, 35% also goes to the other (Tommy, 2026-12-31). what they really got,
+    // max Passive level: of any healing she or her plant receives, 25% also goes to the other (Tommy, 2026-12-31). what they really got,
     // so nothing for a heal past full health (Claude's reading). it "should not stack with itself": while one is given, no heal is
     // shared again, not even one that heal sets off
     private static bool _sharingHeal;
@@ -74,7 +74,7 @@ public partial class Iris
         if (ward == null) return;
         Plant other = heal.target == this ? ward : heal.target == ward ? this : null;
         if (other == null) return;
-        // hers in the Stats window, without her Healing Bonus, so it is 35% and no more. what the other has of Healing Received counts.
+        // hers in the Stats window, without her Healing Bonus, so it is 25% and no more. what the other has of Healing Received counts.
         // a share of regeneration is regeneration too
         float share = heal.amount * (IrisStats?.healShare ?? 0.25f) / Mathf.Max(0.01f, 1f + healingBonus);
         _sharingHeal = true;
@@ -99,8 +99,10 @@ public partial class Iris
         Damage(amount, type, element, source, false, hers);
     }
 
-    // Tommy's block sound (2026-12-30: "new sound for iris when she blocks"), each time she takes damage off another plant. at most once
-    // every blockSoundEvery seconds, so a swarm doesn't pile it up (a proposal of the prompt), by the real clock, not the game's speed
+    // Tommy's block sound (2026-12-30: "new sound for iris when she blocks"), each time she takes damage off another plant, and each time
+    // she hits back, protecting a plant or not (Tommy, 2027-01-01: "its the sound that should be played for the counter attack"). a hit on
+    // her plant that she answers does both at once and is heard once. at most once every blockSoundEvery seconds, so a swarm doesn't pile
+    // it up (a proposal of the prompt), by the real clock, not the game's speed
     private void PlayBlock()
     {
         if (IrisStats == null || Time.unscaledTime < _blockSoundAt) return;
@@ -126,6 +128,7 @@ public partial class Iris
         RememberHit(attacker);
         // only one that hit up close (Tommy, 2026-12-31: "please specify direct melee"), a ranged insect gets nothing back
         if (!Has(tags, DamageTag.Melee)) return;
+        PlayBlock();
         _hittingBack = true;
         try { attacker.Damage(power * HitBackShare, damageType, elementalType, this, false, HitBackTags); }
         finally { _hittingBack = false; }
