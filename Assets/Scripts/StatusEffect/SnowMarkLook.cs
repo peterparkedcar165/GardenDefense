@@ -2,8 +2,7 @@ using UnityEngine;
 
 // the Snow Mark on a marked insect (Tommy's art, 2026-12-28): his loop, resting on the insect's middle as Germinate's bulb does and
 // under that one (Tommy, 2026-12-28; it stood over the health bar at first), at its own size, for as long as the mark lasts. its
-// frame goes by the clock, so a mark that is renewed plays on. seen while the insect's sprite is, at its fade. the Leaf Assassin's
-// Death Mark is shown the same way, over this one
+// frame goes by the clock, so a mark that is renewed plays on. seen while the insect's sprite is, at its fade
 public class SnowMarkLook : MonoBehaviour
 {
     private SpriteRenderer sr;

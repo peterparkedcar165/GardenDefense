@@ -44,14 +44,16 @@ public class LeafAssassin : Aura
     private float LethalCooldownPerLevel => LeafStats?.path2LethalCooldownPerLevel ?? 1f;
     private float LethalGroundSeconds => LeafStats?.lethalGroundSeconds ?? 3f;
     private float CutSecondsPerLevel => LeafStats?.path3SkillDurationPerLevel ?? 0.5f;
-    // max level (Tommy, 2026-12-29: "Scoring a kill allows the Leaf Assassin to strike 3 times more", instead of twice as fast)
-    private int   StrikesPerKill   => LeafStats?.maxedStrikesPerKill ?? 3;
+    // Plant Growth 10.2 (Tommy, 2026-12-29: "Scoring a kill allows the Leaf Assassin to strike 3 times more", his max level's until
+    // 2027-01-01: "change 10.2 death mark to the current +3 hits on kills")
+    private int   StrikesPerKill   => LeafStats?.strikesPerKill ?? 3;
+    // max level: what the insects in the way of a strike take of it
+    private float CaughtDamage     => LeafStats?.caughtDamage ?? 0.35f;
     private float CutInterval      => LeafStats?.cutInterval ?? 0.25f;
     private float CutDamage        => (LeafStats?.cutDamage ?? 1f) + CutDamagePerLevel * effectivePath3Level;
     private float CutDamagePerLevel => LeafStats?.path3CutDamagePerLevel ?? 0.1f;
     private float ExecutionerHealth => LeafStats?.executionerHealth ?? 0.1f;
     private float ShadowDamage      => LeafStats?.shadowDamage ?? 0.5f;
-    private float DeathMarkShare    => LeafStats?.deathMarkShare ?? 0.25f;
 
     // his Movement Speed (Tommy, 2026-12-29: "the leaf assassin should have a movement speed stat"), worked out as an insect's is:
     // tiles a second as he runs to an insect and home. the only plant that has one
@@ -168,7 +170,6 @@ public class LeafAssassin : Aura
         base.OnDestroy();
         Entity.OnEntityDied -= OnAnyEntityDied;
         Entity.OnEntityHit -= OnAnyEntityHit;
-        DropDeathMarks();
         Unnotice();
     }
 
@@ -211,7 +212,6 @@ public class LeafAssassin : Aura
             case Place.Out:     FightOnThePath(dt, held); break;
             case Place.Cutting: if (!held) KeepCutting(dt); break;
         }
-        EndDeathMarks();
         HoldTarget();
         DrawHop(_run.Hop);
         FollowGround();
@@ -640,7 +640,7 @@ public class LeafAssassin : Aura
         if (IsPath1Maxed && IsAlive) TurnInvisible();
         if (!kill) return;
         if (IsPath2Maxed && insect == _felled && insect.HurtByFall && Time.time <= _felledUntil) passiveCooldownTimer = 0f;
-        if (IsPath3Maxed && IsAlive) LengthenCuts();
+        if (IsAlive && SkillTreeManager.HasUnlock(this, DeathMarkUnlock)) LengthenCuts();
     }
 
     // ---------- his passive ----------
@@ -817,6 +817,8 @@ public class LeafAssassin : Aura
         _dashTime = 0f;
         _dashScale = scale;
         _stabbed = false;
+        _caught.Clear();
+        _dashFlies = insect.isFlying;
         _landedAt = _strikeUntil = -10f;
         _dashWay = way;
         _faceRight = way.x > 0f;
@@ -858,9 +860,14 @@ public class LeafAssassin : Aura
         if (!_stabbed && !Strikable(_dashAt)) return false;
         _dashTime += dt;
         float until = SecondsOf(_dash, StabFrame) * _dashScale, end = SecondsOf(_dash, int.MaxValue) * _dashScale;
+        Vector2 before = _run.Position;
         if (!_stabbed)
         {
             GoAlong(until > 0f ? Mathf.Clamp01(_dashTime / until) : 1f);
+            CatchInTheWay(before);
+            if (_dash == null) return true;
+            // what he did to the others can have killed it as well
+            if (!Strikable(_dashAt)) return false;
             if (_dashTime >= until)
             {
                 _stabbed = true;
@@ -876,7 +883,13 @@ public class LeafAssassin : Aura
         if (_dash == null || !_stabbed) return true;
         bool cutting = _place == Place.Cutting;
         // on through it, also when the strike killed it
-        if (cutting) GoTo(Vector2.Lerp(_passFrom, _passTo, end > until ? Mathf.Clamp01((_dashTime - until) / (end - until)) : 1f), _run.Hop);
+        if (cutting)
+        {
+            before = _run.Position;
+            GoTo(Vector2.Lerp(_passFrom, _passTo, end > until ? Mathf.Clamp01((_dashTime - until) / (end - until)) : 1f), _run.Hop);
+            CatchInTheWay(before);
+            if (_dash == null) return true;
+        }
         if (_dashTime >= end)
         {
             // gone again: he fades out as he dashes on, while he is at the next one already
@@ -884,6 +897,40 @@ public class LeafAssassin : Aura
             _dash = null;
         }
         return true;
+    }
+
+    // max level (Tommy, 2027-01-01: "Other insects than the main target caught in the way take 35% damage."): the ones he touches on his
+    // way, from where he appears to where he fades out, each once a strike, for that share of it, a backstab like all of them then.
+    // flyers on the way to a flyer, the others on the ground. they are attacks of his like the strike: they can crit, set off his on
+    // hit effects at that share, and a kill is his. no shake and no second hit sound, and not for the shadows (Claude's reading)
+    private static readonly DamageTag[] CaughtTags = { DamageTag.Attack, DamageTag.SkillDamage, DamageTag.Melee, DamageTag.AoE, DamageTag.SilentHit };
+    // how far from his middle he still touches one, over its own size (Claude's number)
+    private const float CaughtReach = 0.2f;
+    private readonly HashSet<Insect> _caught = new HashSet<Insect>();
+    private readonly List<Insect> _inTheWay = new List<Insect>();
+    private bool _dashFlies;
+
+    private void CatchInTheWay(Vector2 from)
+    {
+        if (_place != Place.Cutting || !IsPath3Maxed) return;
+        Vector2 way = _run.Position - from;
+        _inTheWay.Clear();
+        foreach (Insect insect in Insect.allInsects)
+        {
+            if (insect == _dashAt || !Strikable(insect) || insect.isFlying != _dashFlies || _caught.Contains(insect)) continue;
+            Vector2 off = (Vector2)insect.transform.position - from;
+            float along = way.sqrMagnitude > 0f ? Mathf.Clamp01(Vector2.Dot(off, way) / way.sqrMagnitude) : 0f;
+            if ((off - way * along).magnitude <= insect.VisualHitboxRadius + CaughtReach) _inTheWay.Add(insect);
+        }
+        float full = onHitEffectiveness;
+        foreach (Insect insect in _inTheWay)
+        {
+            if (!Strikable(insect)) continue;
+            _caught.Add(insect);
+            onHitEffectiveness = full * CaughtDamage;
+            try { insect.Damage(attackDamage * CutDamage * BehindDamage * CaughtDamage, damageType, elementalType, this, true, CaughtTags); }
+            finally { onHitEffectiveness = full; }
+        }
     }
 
     private void FadeOut()
@@ -1008,7 +1055,7 @@ public class LeafAssassin : Aura
         return true;
     }
 
-    // max level: a kill while Thousand Cuts runs, by a strike or anything else of his, makes it as much longer as 3 more strikes take
+    // Plant Growth 10.2: a kill while Thousand Cuts runs, by a strike or anything else of his, makes it as much longer as 3 more strikes take
     // (Claude's reading), so its timer shows them
     private void LengthenCuts()
     {
@@ -1082,7 +1129,7 @@ public class LeafAssassin : Aura
     }
 
     // ---------- Plant Growth 10.1 and 10.2 ----------
-    // Shadow Clones (Tommy, 2026-12-30: "for both shadow clones and death mark, i want both", ideas of Claude's): with each strike of
+    // Shadow Clones (Tommy, 2026-12-30, an idea of Claude's): with each strike of
     // Thousand Cuts a shadow of him strikes another insect in his circle, at the same moment and as he does, from where he was, for half the
     // damage. with only one insect there is no other, so no shadow comes (Claude's reading). it is his attack too: it can crit and
     // sets off his on hit effects at half (Claude's reading), and a kill of it is his. no shake and no second hit sound of his for it
@@ -1106,61 +1153,6 @@ public class LeafAssassin : Aura
         onHitEffectiveness = full * ShadowDamage;
         try { insect.Damage(attackDamage * CutDamage * CutShare(insect, way) * ShadowDamage, damageType, elementalType, this, true, ShadowTags); }
         finally { onHitEffectiveness = full; }
-    }
-
-    // Death Mark (Tommy, 2026-12-30, with Shadow Clones): every insect the strikes of Thousand Cuts hit is marked, and when it ends
-    // each takes a quarter of the damage they dealt to it again, all at once. its armor and resistances count then as they do for a
-    // strike, and the strikes' crits are in it. it isn't an attack: no on hit effects, and no crit of its own (Claude's reading)
-    private static readonly DamageTag[] MarkTags = { DamageTag.SkillDamage, DamageTag.SingleTarget };
-    private readonly Dictionary<Insect, DeathMarkEffect> _marks = new Dictionary<Insect, DeathMarkEffect>();
-    private readonly List<DeathMarkEffect> _ending = new List<DeathMarkEffect>();
-
-    private void MarkForDeath(Insect insect, EntityEventData hit)
-    {
-        if (_ending.Count > 0 || !HasTag(hit.tags, DamageTag.SkillDamage) || !SkillTreeManager.HasUnlock(this, DeathMarkUnlock)) return;
-        if (!_marks.TryGetValue(insect, out DeathMarkEffect mark))
-        {
-            mark = _marks[insect] = new DeathMarkEffect(insect, this, DeathMarkShare);
-            insect.ApplyEffect(mark);
-        }
-        mark.Add(hit.damage, hit.amount * (hit.isCrit ? criticalDamage * (1f + insect.bonusCritDamageReceived) : 1f));
-    }
-
-    // his skill is over, also while he waits at home with no insect near
-    private void EndDeathMarks()
-    {
-        if (_marks.Count == 0 || _place == Place.Cutting || HasEffect<ThousandCutsEffect>()) return;
-        _ending.AddRange(_marks.Values);
-        _marks.Clear();
-        bool any = false;
-        foreach (DeathMarkEffect mark in _ending)
-        {
-            Insect insect = mark.target as Insect;
-            if (insect == null || !insect.IsAlive) continue;
-            insect.RemoveEffect<DeathMarkEffect>(this);
-            if (insect.team == Team.Friendly) continue;
-            Vector3 at = insect.GetAimPoint();
-            if (!insect.Damage(mark.Blow, damageType, elementalType, this, false, MarkTags)) continue;
-            any = true;
-            Sprite streak = LeafStats != null ? LeafStats.slashStreak : null;
-            LeafSlash.Show(at, streak, _body, false, false, MarkSlash);
-            LeafSlash.Show(at, streak, _body, true, false, MarkSlash);
-        }
-        _ending.Clear();
-        if (!any) return;
-        // one hit sound and one shake for all of them (Claude's pick)
-        if (data != null) SfxPlayer.Play(data.hitSound, transform.position);
-        ScreenShake.Bump(LeafStats?.stabShakePixels ?? 2f, LeafStats?.stabShakeSeconds ?? 0.2f);
-    }
-
-    // how much bigger than a strike's its two crossing streaks are (Claude's number)
-    private const float MarkSlash = 1.3f;
-
-    private void DropDeathMarks()
-    {
-        foreach (DeathMarkEffect mark in _marks.Values)
-            if (mark.target != null) mark.target.RemoveEffect<DeathMarkEffect>(this);
-        _marks.Clear();
     }
 
     private void BackHome()
@@ -1213,7 +1205,6 @@ public class LeafAssassin : Aura
         if (!ReferenceEquals(hit.source, this) || hit.target is not Insect insect || !insect.IsAlive) return;
         if (!insect.IsBoss && insect.health > 0f && insect.health <= insect.maxHealth * ExecutionerHealth
             && SkillTreeManager.HasUnlock(this, ExecutionerUnlock)) insect.Kill(this);
-        else MarkForDeath(insect, hit);
     }
 
     // ---------- how he looks ----------
@@ -1471,7 +1462,9 @@ public class LeafAssassin : Aura
     private string SkillText(bool details)
     {
         string lasts = Green(details ? $"[({data?.baseSkillDuration ?? 3f:0.#}) + ({CutSecondsPerLevel:0.#}/Lvl.)]s" : $"{skillDuration:0.#}s");
-        string damage = InColour(details ? $"[(({(LeafStats?.cutDamage ?? 1f) * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage]" : $"{attackDamage * CutDamage:F0}");
+        // at max level every strike is a backstab, so there the number is what each of them deals
+        float backstab = IsPath3Maxed ? BehindDamage : 1f;
+        string damage = InColour(details ? $"[(({(LeafStats?.cutDamage ?? 1f) * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage{(IsPath3Maxed ? $" x {BehindDamage * 100f:F0}%" : "")}]" : $"{attackDamage * CutDamage * backstab:F0}");
         string wait = Green(details ? $"[({LeafStats?.relocateCooldown ?? 30f:0.#}) - ({MoveCooldownPerLevel:0.#}/Lvl.)]" : $"{RelocateCooldown:0.#}");
         return $"Gains {Green("Thousand Cuts")} for {lasts}. During it he vanishes and strikes every {Green($"{CutInterval:0.###}s")}. Before each strike he teleports to a random insect within {Green($"{attackRange:0.#}")} tiles of his tile, flying or not, " +
                $"and deals {damage} {PlantData.DamageTypeLabel(damageType)}.\n\n" +
@@ -1482,12 +1475,13 @@ public class LeafAssassin : Aura
 
     public override string GetPath3Description(bool details = false)
     {
+        string caught = InColour(details ? $"{CaughtDamage * 100f:F0}%" : $"{attackDamage * CutDamage * BehindDamage * CaughtDamage:F0}");
         return $"Skill:\n\n{SkillText(details)}\n\n{UpgradesBreak}" +
                $"Increase damage by {Green($"{CutDamagePerLevel * 100f:F0}%")} of Attack Damage per level. [{Green($"+{CutDamagePerLevel * effectivePath3Level * 100f:F0}%")}]\n\n" +
                $"Increase {Green("Skill Duration")} by {Green($"{CutSecondsPerLevel:0.##}s")} per level. [{Green($"+{CutSecondsPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"Reduce {Green("Move")} cooldown by {Green($"{MoveCooldownPerLevel:0.##}s")} per level. [{Green($"-{MoveCooldownPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, $"Scoring a kill allows the {DisplayName} to strike {Green($"{StrikesPerKill}")} times more.\n\nAll strikes are considered backstabs.")}\n\n" +
+               $"{Level5Section(path3Level, $"All strikes are considered Backstabs.\n\nOther insects than the main target caught in the way take {caught} damage.")}\n\n" +
                LevelLine(path3Level, effectivePath3Level) + ShiftHint(details);
     }
 }

@@ -62,8 +62,8 @@ public class LeafAssassinData : PlantData
     [Tooltip("times his Attack Damage, before what an attack from behind deals on top")]
     public float cutDamage = 1f;
     public float path3CutDamagePerLevel = 0.1f;
-    [Tooltip("max level: how many more strikes a kill during Thousand Cuts gives him")]
-    public int maxedStrikesPerKill = 3;
+    [Tooltip("max level: what the other insects he dashes through take of a strike's damage")]
+    public float caughtDamage = 0.35f;
     [Tooltip("how much of him the player sees between two strikes while he is selected, 0 otherwise; for each strike he is all there")]
     [Range(0f, 1f)] public float cuttingAlpha = 0.2f;
 
@@ -72,8 +72,8 @@ public class LeafAssassinData : PlantData
     public float executionerHealth = 0.1f;
     [Tooltip("10.1 Shadow Clones: what a shadow's strike deals of the damage of his own")]
     public float shadowDamage = 0.5f;
-    [Tooltip("10.2 Death Mark: how much of the damage the skill's strikes dealt to an insect it takes again when the skill ends")]
-    public float deathMarkShare = 0.25f;
+    [Tooltip("10.2 Death Mark: how many more strikes a kill during Thousand Cuts gives him")]
+    public int strikesPerKill = 3;
 
     // his idle is the Animator's (LeafAssassin_Idle); these are put over it. facing left, 64 pixels a tile
     [Header("His body")]
@@ -125,6 +125,4 @@ public class LeafAssassinData : PlantData
     public Sprite leaf;
     public Sprite noticeEye;
     public Sprite slashStreak;
-    [Tooltip("10.2 Death Mark, on each insect his skill struck")]
-    public Sprite deathMark;
 }
