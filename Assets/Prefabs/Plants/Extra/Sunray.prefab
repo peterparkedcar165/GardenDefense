@@ -27,7 +27,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 2.87801, y: -1.3024, z: 0}
-  m_LocalScale: {x: 2, y: 40, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3774358700434331285}
@@ -46,25 +46,24 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sunray
   shakePixels: 0.5
-  flames:
-    flamesInRing: 28
-    ringsPerSecond: 5
-    secondsToEdge: 0.4
-    size: 1
-    sizeVariation: 0.1
-    sizeAtStart: 0.9
-    sizeAtEdge: 0.45
-    innerWidth: 24
-    innerHeight: 8
-    reach: 50
-    fadeShare: 0.3
-    frameSeconds: 0.13
-  rings:
-    distance: 90
-    pulsesPerSecond: 2
-    secondsBetweenRings: 0
-    secondsToEdge: 0.7
-    fadeShare: 0.5
+  rays:
+    distance: 165
+    speed: 990
+    turns: 1.8
+    airFade: 0.2
+    landing: 0.39
+    fallingASecond: 40
+    fallingOval: {x: 45, y: 30}
+    fallingBig: 0.35
+    fallingSpeed: 445
+    fallingOut: {x: 3, y: 11}
+    fallingLife: {x: 0.3, y: 0.75}
+    landingCount: 18
+    landingBig: 0.5
+    landingFrom: {x: 22, y: 15}
+    landingEdge: {x: 46, y: 34}
+    landingWay: {x: 0.94, y: 1.3}
+    landingLife: {x: 0.35, y: 0.65}
 --- !u!1 &5574478284886899954
 GameObject:
   m_ObjectHideFlags: 0
@@ -91,7 +90,7 @@ Transform:
   m_GameObject: {fileID: 5574478284886899954}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.01, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -541,6 +541,7 @@ public class Sunflower : Shooter
         // attack lockout - kept in sync manually on the data asset, see BeginChannel
         PlayBodyAnimation(BodySkillTrigger, bodySkillClipLength, channelDuration, interrupt: true);
         BeginChannel();   // can't attack until the sunray appears (set channelDuration in data)
+        SunrayLight.Load(skillAoERadius);
         StartCoroutine(ChannelAndSpawn(position, gameAims));
     }
 
@@ -548,10 +549,6 @@ public class Sunflower : Shooter
     // lockout and the skill animation both finish on their own schedule same as before, this
     // just delays the spawn on top of that
     private const float SunraySpawnExtraDelay = 1f;
-    // tiles: the beam's width at its prefab's own size, and how much narrower the beam is than the damage
-    // area's diameter
-    private const float SunrayBaseBeamWidth = 1f;
-    private const float SunrayBeamNarrower = 1f;
 
     // the damage area across, in tiles, at this Skill level (SunflowerData)
     private float SunrayDiameter(float level) =>
@@ -603,18 +600,10 @@ public class Sunflower : Shooter
 
     private void SpawnSunray(Vector3 position)
     {
-        // the beam starts 1 tile narrower than the damage area's base diameter (Tommy, 2026-11-26: a diameter
-        // of 2 draws a 1 tile beam, 3 a 2 tile beam) and grows by its own Visual Width Per Level, the damage
-        // area by Diameter Per Level. its prefab is 1 tile wide, so the scale is the width in tiles; the
-        // thinnest beam is 0.1 tile
-        float beamWidth = (SFData?.baseSunrayDiameter ?? 2f) - SunrayBeamNarrower
-            + (SFData?.path3VisualWidthPerLevel ?? 0.1f) * effectivePath3Level;
-        float visualScale = Mathf.Max(0.1f, beamWidth) / SunrayBaseBeamWidth;
-
         GameObject obj = Instantiate(sunrayPrefab, position, Quaternion.identity);
         Sunray sunray = obj.GetComponent<Sunray>();
         if (sunray != null)
-            sunray.Initialize(sunrayDamagePerSecond, skillAoERadius, skillDuration, this, visualScale,
+            sunray.Initialize(sunrayDamagePerSecond, skillAoERadius, skillDuration, this,
                 SFData?.sunrayLoopSound, SFData?.sunrayEndSound, SFData?.sunrayEndLeadTime ?? 0.2f);
     }
 

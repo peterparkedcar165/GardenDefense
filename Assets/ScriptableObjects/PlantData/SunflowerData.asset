@@ -131,7 +131,6 @@ MonoBehaviour:
   path3SkillDurationPerLevel: 0.5
   baseSunrayDiameter: 1.5
   path3DiameterPerLevel: 0.1
-  path3VisualWidthPerLevel: 0.05
   sunraySpawnSound:
     clips:
     - clip: {fileID: 8300000, guid: 8c1d281c2537c854481083de9a319de7, type: 3}

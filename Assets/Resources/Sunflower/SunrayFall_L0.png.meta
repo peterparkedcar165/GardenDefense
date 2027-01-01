@@ -1,0 +1,1375 @@
+fileFormatVersion: 2
+guid: 041f7f9adcc5e3d6ccefbbcb345e8beb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 897038338848283017
+    second: SunrayFall_L0_0
+  - first:
+      213: 145697452196884426
+    second: SunrayFall_L0_1
+  - first:
+      213: 897257735079656485
+    second: SunrayFall_L0_2
+  - first:
+      213: 525754559089752
+    second: SunrayFall_L0_3
+  - first:
+      213: 997674624510927187
+    second: SunrayFall_L0_4
+  - first:
+      213: 1133680221434791381
+    second: SunrayFall_L0_5
+  - first:
+      213: 18055382506520859
+    second: SunrayFall_L0_6
+  - first:
+      213: 1021779388669860771
+    second: SunrayFall_L0_7
+  - first:
+      213: 237625968302697834
+    second: SunrayFall_L0_8
+  - first:
+      213: 801603001277706056
+    second: SunrayFall_L0_9
+  - first:
+      213: 1041428160917967103
+    second: SunrayFall_L0_10
+  - first:
+      213: 145488007692238343
+    second: SunrayFall_L0_11
+  - first:
+      213: 750935043588961761
+    second: SunrayFall_L0_12
+  - first:
+      213: 656461702628477622
+    second: SunrayFall_L0_13
+  - first:
+      213: 1144545467383313100
+    second: SunrayFall_L0_14
+  - first:
+      213: 240702562128036324
+    second: SunrayFall_L0_15
+  - first:
+      213: 39755060516050107
+    second: SunrayFall_L0_16
+  - first:
+      213: 1033081702221553081
+    second: SunrayFall_L0_17
+  - first:
+      213: 875782665081816683
+    second: SunrayFall_L0_18
+  - first:
+      213: 814592760127916590
+    second: SunrayFall_L0_19
+  - first:
+      213: 421126717659392217
+    second: SunrayFall_L0_20
+  - first:
+      213: 550230707731709408
+    second: SunrayFall_L0_21
+  - first:
+      213: 584497874637134187
+    second: SunrayFall_L0_22
+  - first:
+      213: 466228881857286679
+    second: SunrayFall_L0_23
+  - first:
+      213: 180755650703315871
+    second: SunrayFall_L0_24
+  - first:
+      213: 1109531311925914906
+    second: SunrayFall_L0_25
+  - first:
+      213: 338802936243352710
+    second: SunrayFall_L0_26
+  - first:
+      213: 66805597597530420
+    second: SunrayFall_L0_27
+  - first:
+      213: 261981485005856150
+    second: SunrayFall_L0_28
+  - first:
+      213: 859573792822999984
+    second: SunrayFall_L0_29
+  - first:
+      213: 118153545730818098
+    second: SunrayFall_L0_30
+  - first:
+      213: 482777291427772481
+    second: SunrayFall_L0_31
+  - first:
+      213: 901731747007290225
+    second: SunrayFall_L0_32
+  - first:
+      213: 1099915536512416563
+    second: SunrayFall_L0_33
+  - first:
+      213: 238375553781281645
+    second: SunrayFall_L0_34
+  - first:
+      213: 620293851549206957
+    second: SunrayFall_L0_35
+  - first:
+      213: 6830635747857848
+    second: SunrayFall_L0_36
+  - first:
+      213: 1069425996590766458
+    second: SunrayFall_L0_37
+  - first:
+      213: 444238900005229539
+    second: SunrayFall_L0_38
+  - first:
+      213: 793249527152482528
+    second: SunrayFall_L0_39
+  - first:
+      213: 7307290030468129
+    second: SunrayFall_L0_40
+  - first:
+      213: 743146050363510571
+    second: SunrayFall_L0_41
+  - first:
+      213: 47485557783705922
+    second: SunrayFall_L0_42
+  - first:
+      213: 475321327094743606
+    second: SunrayFall_L0_43
+  - first:
+      213: 484131471697550004
+    second: SunrayFall_L0_44
+  - first:
+      213: 290958410932997448
+    second: SunrayFall_L0_45
+  - first:
+      213: 755164603444861165
+    second: SunrayFall_L0_46
+  - first:
+      213: 782240871995285450
+    second: SunrayFall_L0_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SunrayFall_L0_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 234
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b5625c6897a8029ff98fd35e375b2f6
+      internalID: 897038338848283017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 234
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04c90c45700d1d897a6f84532be8de2d
+      internalID: 145697452196884426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 234
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c78858717ee34ee6334900860c899e0
+      internalID: 897257735079656485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 234
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 704d992034bd802ca800ee78c4ef1fda
+      internalID: 525754559089752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 234
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74e5ae41fc66cc8f31c426b715b8799
+      internalID: 997674624510927187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 234
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcd8e4e499f7135a3b3e7502abaf835c
+      internalID: 1133680221434791381
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 234
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 051b5849a641fc48d2258a04e996bc21
+      internalID: 18055382506520859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 234
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e210564965007417d0db6ac96b7db9e4
+      internalID: 1021779388669860771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 234
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7dc41b4eb451cd3c92195e8ffec72f3
+      internalID: 237625968302697834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 234
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 312c9a0cbc6af4d94a64e10e223c8561
+      internalID: 801603001277706056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 234
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5243c30b0ea0c5e69a3b1aae43aabb99
+      internalID: 1041428160917967103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_11
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 234
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a2d76a081d0b57b92808681906a253
+      internalID: 145488007692238343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 156
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dfd55f5532da0b482946a94506f6d17
+      internalID: 750935043588961761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_13
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 156
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 962feba3783b0b430a24e12fff757646
+      internalID: 656461702628477622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_14
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 156
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a2efbbcc144dc7fd145f1f29e36c6ed
+      internalID: 1144545467383313100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 156
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 880bb0c773e2e247ee53796097b12558
+      internalID: 240702562128036324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_16
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 156
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82973bd57db0eba36026e8120a9753a7
+      internalID: 39755060516050107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_17
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 156
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4c28f6a29c5120c6f54968c18e452e1
+      internalID: 1033081702221553081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_18
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 156
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a89d4028ed42b09dbe9cb169b28f22c
+      internalID: 875782665081816683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_19
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 156
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96b1334fe8197e6ae7c24a97ef12c0dc
+      internalID: 814592760127916590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 156
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b692c675d7af75d55463a560a95019f
+      internalID: 421126717659392217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_21
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 156
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 433a3507f9b918414f384fad50525958
+      internalID: 550230707731709408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_22
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 156
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77d21c0c78e3a34fb2c49c8ae57de892
+      internalID: 584497874637134187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_23
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 156
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c77db9678e15c1942d7e90800c82fb7
+      internalID: 466228881857286679
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 78
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337a828496aa07ae7876d23b73c39a7d
+      internalID: 180755650703315871
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_25
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 78
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c275f1406366177cdb03be35c9c3716
+      internalID: 1109531311925914906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_26
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 78
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b85745dda2c52bf1b3f5c5c2347cddca
+      internalID: 338802936243352710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_27
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 78
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78d7bceccef718bc88a2653659324667
+      internalID: 66805597597530420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_28
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 78
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 970e07ddb7a81b5d0f2aea1383d4cca0
+      internalID: 261981485005856150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_29
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 78
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c88eef3d28e8cd07e6a3eec413ac06f9
+      internalID: 859573792822999984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_30
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 78
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51f5ab8feb49c5deddb77121891521f8
+      internalID: 118153545730818098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_31
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 78
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beb04d1e7c62bd729f8aeb95343fc955
+      internalID: 482777291427772481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_32
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 78
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac499ec7785f90cb3e556c756fb15024
+      internalID: 901731747007290225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_33
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 78
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d18dcdb3da8c90ff6753cc30acf9ab3c
+      internalID: 1099915536512416563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_34
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 78
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa4a0723533c694cc3052454f1d8bc5
+      internalID: 238375553781281645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_35
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 78
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5048c6a21fa0d166995d8b216979a0d1
+      internalID: 620293851549206957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f60a6ddfb3593bf50e04a874ab9dee51
+      internalID: 6830635747857848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_37
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3371ed2b02187dc03922429fcaf1764f
+      internalID: 1069425996590766458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_38
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aaaf4330917e0fd16bdeaf26db9eb10e
+      internalID: 444238900005229539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_39
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45c9692c513851781b3ebcd813b42f51
+      internalID: 793249527152482528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_40
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8435bf05009fc3606d94e9dd016abe8b
+      internalID: 7307290030468129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_41
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3e7b0e2db762e706df9c3e3cdf1ebbd
+      internalID: 743146050363510571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_42
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1236abe415449655ade3724e662b87e1
+      internalID: 47485557783705922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_43
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44c92f73c6e6afa33a5e853d1ca8489d
+      internalID: 475321327094743606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 095382773afbf87a3578ac4e19dc3655
+      internalID: 484131471697550004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_45
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd68fc351a6ab0d1d1b376d413f141af
+      internalID: 290958410932997448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_46
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 935718eef4c3c3e356625c7d82039d97
+      internalID: 755164603444861165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayFall_L0_47
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 64
+        height: 78
+      alignment: 9
+      pivot: {x: 0.5, y: 0.3076923}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc2202522e754013933c2cbf72319748
+      internalID: 782240871995285450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3527c40b39d47bb91c6c44c4a0c00cb
+      internalID: 4383248966414449320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 336d6048f146384499cf20fb91b5535d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SunrayFall_L0_0: 897038338848283017
+      SunrayFall_L0_1: 145697452196884426
+      SunrayFall_L0_2: 897257735079656485
+      SunrayFall_L0_3: 525754559089752
+      SunrayFall_L0_4: 997674624510927187
+      SunrayFall_L0_5: 1133680221434791381
+      SunrayFall_L0_6: 18055382506520859
+      SunrayFall_L0_7: 1021779388669860771
+      SunrayFall_L0_8: 237625968302697834
+      SunrayFall_L0_9: 801603001277706056
+      SunrayFall_L0_10: 1041428160917967103
+      SunrayFall_L0_11: 145488007692238343
+      SunrayFall_L0_12: 750935043588961761
+      SunrayFall_L0_13: 656461702628477622
+      SunrayFall_L0_14: 1144545467383313100
+      SunrayFall_L0_15: 240702562128036324
+      SunrayFall_L0_16: 39755060516050107
+      SunrayFall_L0_17: 1033081702221553081
+      SunrayFall_L0_18: 875782665081816683
+      SunrayFall_L0_19: 814592760127916590
+      SunrayFall_L0_20: 421126717659392217
+      SunrayFall_L0_21: 550230707731709408
+      SunrayFall_L0_22: 584497874637134187
+      SunrayFall_L0_23: 466228881857286679
+      SunrayFall_L0_24: 180755650703315871
+      SunrayFall_L0_25: 1109531311925914906
+      SunrayFall_L0_26: 338802936243352710
+      SunrayFall_L0_27: 66805597597530420
+      SunrayFall_L0_28: 261981485005856150
+      SunrayFall_L0_29: 859573792822999984
+      SunrayFall_L0_30: 118153545730818098
+      SunrayFall_L0_31: 482777291427772481
+      SunrayFall_L0_32: 901731747007290225
+      SunrayFall_L0_33: 1099915536512416563
+      SunrayFall_L0_34: 238375553781281645
+      SunrayFall_L0_35: 620293851549206957
+      SunrayFall_L0_36: 6830635747857848
+      SunrayFall_L0_37: 1069425996590766458
+      SunrayFall_L0_38: 444238900005229539
+      SunrayFall_L0_39: 793249527152482528
+      SunrayFall_L0_40: 7307290030468129
+      SunrayFall_L0_41: 743146050363510571
+      SunrayFall_L0_42: 47485557783705922
+      SunrayFall_L0_43: 475321327094743606
+      SunrayFall_L0_44: 484131471697550004
+      SunrayFall_L0_45: 290958410932997448
+      SunrayFall_L0_46: 755164603444861165
+      SunrayFall_L0_47: 782240871995285450
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

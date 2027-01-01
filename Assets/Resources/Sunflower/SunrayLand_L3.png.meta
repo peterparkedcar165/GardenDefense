@@ -1,0 +1,1375 @@
+fileFormatVersion: 2
+guid: 2d0e514463c15b400188c919c95b5281
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 216681056278871304
+    second: SunrayLand_L3_0
+  - first:
+      213: 455258614409032093
+    second: SunrayLand_L3_1
+  - first:
+      213: 613976218795752048
+    second: SunrayLand_L3_2
+  - first:
+      213: 149924546131018036
+    second: SunrayLand_L3_3
+  - first:
+      213: 34052588351217978
+    second: SunrayLand_L3_4
+  - first:
+      213: 586543809700799180
+    second: SunrayLand_L3_5
+  - first:
+      213: 233912372096488434
+    second: SunrayLand_L3_6
+  - first:
+      213: 1076237643570316816
+    second: SunrayLand_L3_7
+  - first:
+      213: 1043195216918655111
+    second: SunrayLand_L3_8
+  - first:
+      213: 1145471810420718441
+    second: SunrayLand_L3_9
+  - first:
+      213: 1027571783922402761
+    second: SunrayLand_L3_10
+  - first:
+      213: 1019531406995129599
+    second: SunrayLand_L3_11
+  - first:
+      213: 827794057587861451
+    second: SunrayLand_L3_12
+  - first:
+      213: 886486915810914414
+    second: SunrayLand_L3_13
+  - first:
+      213: 261088758369204546
+    second: SunrayLand_L3_14
+  - first:
+      213: 603225434150093257
+    second: SunrayLand_L3_15
+  - first:
+      213: 225205689955238158
+    second: SunrayLand_L3_16
+  - first:
+      213: 26217024426172530
+    second: SunrayLand_L3_17
+  - first:
+      213: 392730612964738957
+    second: SunrayLand_L3_18
+  - first:
+      213: 1043149405254275470
+    second: SunrayLand_L3_19
+  - first:
+      213: 315371281523622558
+    second: SunrayLand_L3_20
+  - first:
+      213: 984602543372130653
+    second: SunrayLand_L3_21
+  - first:
+      213: 954664460172446610
+    second: SunrayLand_L3_22
+  - first:
+      213: 316706678773811592
+    second: SunrayLand_L3_23
+  - first:
+      213: 89738271279408509
+    second: SunrayLand_L3_24
+  - first:
+      213: 81418380544715583
+    second: SunrayLand_L3_25
+  - first:
+      213: 147863529436777582
+    second: SunrayLand_L3_26
+  - first:
+      213: 763820291635965991
+    second: SunrayLand_L3_27
+  - first:
+      213: 549974245526593447
+    second: SunrayLand_L3_28
+  - first:
+      213: 936021621069352808
+    second: SunrayLand_L3_29
+  - first:
+      213: 529000507481108176
+    second: SunrayLand_L3_30
+  - first:
+      213: 639692526234740820
+    second: SunrayLand_L3_31
+  - first:
+      213: 166172407005561322
+    second: SunrayLand_L3_32
+  - first:
+      213: 816093628465282176
+    second: SunrayLand_L3_33
+  - first:
+      213: 11727439168827925
+    second: SunrayLand_L3_34
+  - first:
+      213: 306388008779885714
+    second: SunrayLand_L3_35
+  - first:
+      213: 56662164695750901
+    second: SunrayLand_L3_36
+  - first:
+      213: 796585854219164567
+    second: SunrayLand_L3_37
+  - first:
+      213: 924652649517269259
+    second: SunrayLand_L3_38
+  - first:
+      213: 91876874267919174
+    second: SunrayLand_L3_39
+  - first:
+      213: 1049824740455588247
+    second: SunrayLand_L3_40
+  - first:
+      213: 970252614666641809
+    second: SunrayLand_L3_41
+  - first:
+      213: 733576537202240161
+    second: SunrayLand_L3_42
+  - first:
+      213: 346561268038999332
+    second: SunrayLand_L3_43
+  - first:
+      213: 961113374180676710
+    second: SunrayLand_L3_44
+  - first:
+      213: 573705831134524991
+    second: SunrayLand_L3_45
+  - first:
+      213: 1045871132991877272
+    second: SunrayLand_L3_46
+  - first:
+      213: 997720880218499954
+    second: SunrayLand_L3_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SunrayLand_L3_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 826
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e64bd1b3253443fa12895ff30f2440ee
+      internalID: 216681056278871304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_1
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 826
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62391ab7c561d8410cbee691bf9cac01
+      internalID: 455258614409032093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_2
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 826
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e865f7b661f0f24f9c19f9ac02eb6848
+      internalID: 613976218795752048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_3
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 826
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b95f636da74cf39796ecf7e1f0ed75d
+      internalID: 149924546131018036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_4
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 826
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ecfa6b42469fbe93eeb0ccef01c4aa1
+      internalID: 34052588351217978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_5
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 826
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 640a176f8771c7875a3027040f9cce6f
+      internalID: 586543809700799180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_6
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 708
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a69651537aa1a50ea089333b2891b3b
+      internalID: 233912372096488434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_7
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 708
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc136a7511d5850422d0aad929589969
+      internalID: 1076237643570316816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_8
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 708
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ca7888ce61f9ad4eb8edbcb34725e67
+      internalID: 1043195216918655111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_9
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 708
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a256eb5175cea88b7bbf16a47dcc094f
+      internalID: 1145471810420718441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_10
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 708
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f3027b048395cfedaf1fec9a0cf4a30
+      internalID: 1027571783922402761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_11
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 708
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32c40872435306700adb37bed2699ebd
+      internalID: 1019531406995129599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 590
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03d6204e7111c88dccb8aa4f59ef0bd2
+      internalID: 827794057587861451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_13
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 590
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de5da332081388ce146976c7a4f7fafc
+      internalID: 886486915810914414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_14
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 590
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b05238b39fefecdbfe04b0b6ad5cc3e8
+      internalID: 261088758369204546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_15
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 590
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef2e976858a9468584f0da7ef27f8f64
+      internalID: 603225434150093257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_16
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 590
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84ad7e114ea762eaabc60a9b682d90f4
+      internalID: 225205689955238158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_17
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 590
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d7e79a02ba34b48ab818107fd37861a
+      internalID: 26217024426172530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 472
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c92b0c4c80df406484c871cf68b903e
+      internalID: 392730612964738957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_19
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 472
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6a7e1b6bfad4697bec7a48ea79f868d
+      internalID: 1043149405254275470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_20
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 472
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e8090f2c563e360d2e11698ed22a942
+      internalID: 315371281523622558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_21
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 472
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 356e86fbb0469aad1183c27640a9b42b
+      internalID: 984602543372130653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_22
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 472
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e2b8cf3c5d28151110f51d235561bfe
+      internalID: 954664460172446610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_23
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 472
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dae4017bc88814d9bd35db628266004
+      internalID: 316706678773811592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 354
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85b0ee7b12ce5b4b4fca6f71e94a6296
+      internalID: 89738271279408509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_25
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 354
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75d0027296986963404b3fda14a0ad34
+      internalID: 81418380544715583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_26
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 354
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89199eee70c738d880189ff6a1f7aa6b
+      internalID: 147863529436777582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_27
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 354
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: caf22eeff8363479e2fe8d05c49adcfa
+      internalID: 763820291635965991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_28
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 354
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cc5435fa543933ab0a6aa8c94624265
+      internalID: 549974245526593447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_29
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 354
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5bd85f096dc39f487a99c50db18fc12
+      internalID: 936021621069352808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_30
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 236
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dc30365ad7935b8db1b4fe91164f5b5
+      internalID: 529000507481108176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_31
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 236
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e57ee30d007d40b95be86cb665a4678
+      internalID: 639692526234740820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_32
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 236
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b45246fcdf896a6409176a20f91aaa
+      internalID: 166172407005561322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_33
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 236
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e001a104f5d53461666f782620795cd
+      internalID: 816093628465282176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_34
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 236
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b19b05d320997a68fc7b95890f7fa1f
+      internalID: 11727439168827925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_35
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 236
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 398084d7253fd949c442ed8f78aab6ad
+      internalID: 306388008779885714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 118
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b94fd32d4c1e1d9e83b880ec6546887a
+      internalID: 56662164695750901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_37
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 118
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1e8d42a8df9413066c33d898dc3611c
+      internalID: 796585854219164567
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_38
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 118
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93b120217a1153ea1ab50fa68a6310df
+      internalID: 924652649517269259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_39
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 118
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09c61a81bc2404cc55605efcaf3e5886
+      internalID: 91876874267919174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_40
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 118
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b17306ec37853ce6b81379d3f7e51968
+      internalID: 1049824740455588247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_41
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 118
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f789d6f880efb8c409d969addaadb0b6
+      internalID: 970252614666641809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_42
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e30faef2ec5b07d29d1a34e78cf5a62
+      internalID: 733576537202240161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_43
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 0
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18b4b02e4314f660bf425402abc0d89b
+      internalID: 346561268038999332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_44
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 0
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ec9eaa34578104b31b75e29790f6186
+      internalID: 961113374180676710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_45
+      rect:
+        serializedVersion: 2
+        x: 492
+        y: 0
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0900c596b9e443d07402639c20ded249
+      internalID: 573705831134524991
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_46
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 0
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e5c234289b80509adcc18f72996ab3c
+      internalID: 1045871132991877272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunrayLand_L3_47
+      rect:
+        serializedVersion: 2
+        x: 820
+        y: 0
+        width: 164
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08023352c0bdccd6618d595b63dc5aa4
+      internalID: 997720880218499954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3527c40b39d47bb91c6c44c4a0c00cb
+      internalID: 4383248966414449320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 336d6048f146384499cf20fb91b5535d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SunrayLand_L3_0: 216681056278871304
+      SunrayLand_L3_1: 455258614409032093
+      SunrayLand_L3_2: 613976218795752048
+      SunrayLand_L3_3: 149924546131018036
+      SunrayLand_L3_4: 34052588351217978
+      SunrayLand_L3_5: 586543809700799180
+      SunrayLand_L3_6: 233912372096488434
+      SunrayLand_L3_7: 1076237643570316816
+      SunrayLand_L3_8: 1043195216918655111
+      SunrayLand_L3_9: 1145471810420718441
+      SunrayLand_L3_10: 1027571783922402761
+      SunrayLand_L3_11: 1019531406995129599
+      SunrayLand_L3_12: 827794057587861451
+      SunrayLand_L3_13: 886486915810914414
+      SunrayLand_L3_14: 261088758369204546
+      SunrayLand_L3_15: 603225434150093257
+      SunrayLand_L3_16: 225205689955238158
+      SunrayLand_L3_17: 26217024426172530
+      SunrayLand_L3_18: 392730612964738957
+      SunrayLand_L3_19: 1043149405254275470
+      SunrayLand_L3_20: 315371281523622558
+      SunrayLand_L3_21: 984602543372130653
+      SunrayLand_L3_22: 954664460172446610
+      SunrayLand_L3_23: 316706678773811592
+      SunrayLand_L3_24: 89738271279408509
+      SunrayLand_L3_25: 81418380544715583
+      SunrayLand_L3_26: 147863529436777582
+      SunrayLand_L3_27: 763820291635965991
+      SunrayLand_L3_28: 549974245526593447
+      SunrayLand_L3_29: 936021621069352808
+      SunrayLand_L3_30: 529000507481108176
+      SunrayLand_L3_31: 639692526234740820
+      SunrayLand_L3_32: 166172407005561322
+      SunrayLand_L3_33: 816093628465282176
+      SunrayLand_L3_34: 11727439168827925
+      SunrayLand_L3_35: 306388008779885714
+      SunrayLand_L3_36: 56662164695750901
+      SunrayLand_L3_37: 796585854219164567
+      SunrayLand_L3_38: 924652649517269259
+      SunrayLand_L3_39: 91876874267919174
+      SunrayLand_L3_40: 1049824740455588247
+      SunrayLand_L3_41: 970252614666641809
+      SunrayLand_L3_42: 733576537202240161
+      SunrayLand_L3_43: 346561268038999332
+      SunrayLand_L3_44: 961113374180676710
+      SunrayLand_L3_45: 573705831134524991
+      SunrayLand_L3_46: 1045871132991877272
+      SunrayLand_L3_47: 997720880218499954
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

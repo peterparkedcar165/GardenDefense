@@ -20,18 +20,14 @@ public class SunflowerData : PlantData
     [Header("Path 3 Scaling")]
     public float path3SunrayDPSPerLevel = 15f;
     public float path3SkillDurationPerLevel = 0.5f;
-    // the Sunray's size is its damage area's diameter (Tommy, 2026-11-26: diameter, not radius), in tiles;
-    // the beam drawn is always 1 tile narrower (a diameter of 2 draws a 1 tile beam, 3 a 2 tile beam). the
-    // base PlantData.baseSkillRadius isn't used for Sunflower
-    [Tooltip("the Sunray's damage area across, in tiles, at Skill level 0; its beam is 1 tile narrower")]
-    public float baseSunrayDiameter = 2f;
-    [Tooltip("tiles the damage area's diameter grows a Skill level (the beam grows as much)")]
+    // the Sunray's size is its damage area's diameter (Tommy, 2026-11-26: diameter, not radius), in tiles. its beam and its rings are
+    // drawn for each Skill level's area, 1.5 to 2.1 across (SunrayLight, Tommy, 2027-01-01), so other numbers here need new pictures.
+    // the base PlantData.baseSkillRadius isn't used for Sunflower
+    [Tooltip("the Sunray's damage area across, in tiles, at Skill level 0. its pictures are drawn for 1.5")]
+    public float baseSunrayDiameter = 1.5f;
+    [Tooltip("tiles the damage area's diameter grows a Skill level. its pictures are drawn for 0.1")]
     [UnityEngine.Serialization.FormerlySerializedAs("path3RadiusPerLevel")]
     public float path3DiameterPerLevel = 0.1f;
-    [Tooltip("tiles the beam drawn grows a Skill level (it starts 1 tile narrower than Base Sunray Diameter); set it to " +
-        "Diameter Per Level to keep the beam exactly 1 tile narrower than the damage area at every level")]
-    [UnityEngine.Serialization.FormerlySerializedAs("path3VisualRadiusPerLevel")]
-    public float path3VisualWidthPerLevel = 0.1f;
 
     [Header("Sunray Audio")]
     [Tooltip("played this many seconds before the sunray actually appears (not the skill activation sound)")]

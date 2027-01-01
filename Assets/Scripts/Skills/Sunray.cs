@@ -26,15 +26,10 @@ public class Sunray : MonoBehaviour
     [SerializeField] private float shakePixels = 0.5f;
     private int _shake;
 
-    [Header("Flames")]
-    [Tooltip("the rings of flames that pulse out from its foot. pixels are 64 a tile, for a Sunray at Skill level 0")]
-    [SerializeField] private SunrayFlames.Numbers flames = new SunrayFlames.Numbers();
-    private SunrayFlames _flames;
-
-    [Header("Rings")]
-    [Tooltip("the drawn rings that pulse out all the way up the beam. pixels are 64 a tile, for a Sunray at Skill level 0")]
-    [SerializeField] private SunrayRings.Numbers rings = new SunrayRings.Numbers();
-    private SunrayRings _rings;
+    [Header("Light")]
+    [Tooltip("the rings of light that fall down the beam and spread on the ground. pixels are 64 a tile, for a Sunray at Skill level 0")]
+    [SerializeField] private SunrayLight.Numbers rays = new SunrayLight.Numbers();
+    private SunrayLight _light;
 
     private static readonly DamageTag[] damageTags = new DamageTag[] { DamageTag.SkillDamage, DamageTag.AoE, DamageTag.DoT };
 
@@ -53,102 +48,62 @@ public class Sunray : MonoBehaviour
     // insects hit this tick, cleared and refilled every tick instead of a new list
     private readonly List<Insect> _inRange = new List<Insect>();
 
-    private void Awake()
-    {
-        targetScale = transform.localScale;
-        SetUpBeam();
-    }
+    private void Awake() => targetScale = transform.localScale;
 
-    // Tommy's animated beam (2026-11-26, Downloads/gd_sunray_beam: Resources/SunrayBeam, 32 frames of 64 px,
-    // the light flowing down, a seamless loop, played at 144 fps). the Visual used to stretch one 16 px sprite 2 by
-    // 40 times; now it undoes the root's stretch (so the pixels stay square) and tiles the frame up the
-    // beam's whole height instead (FitBeamHeight). the frames are imported at 20 px a tile, so their 20 px of light are
-    // exactly as wide as the old beam (its 16 px at 32 a tile, times the root's 2: 1 tile); it grows wider with the
-    // skill's radius (Initialize scales the root). the frames step on game time, so the beam pauses with the game
+    // Tommy's animated beam: 32 frames of 64 pixels' height, the light flowing down, a seamless loop, tiled up to the beam's whole
+    // height. drawn for each Skill level's area since 2027-01-01 (GD - Sunray Light Prompt, "no mixels": one drawing was stretched to
+    // every size before), so it is never scaled, and it stands on the 1/64 tile grid. the frames step on game time, so the beam pauses
+    // with the game
     // Tommy: 144 (the sheet was made for 30, so the light flows about 5 times as fast, a loop every 0.22 s;
     // a screen slower than 144 Hz shows only some of the frames)
     private const float BeamFps = 144f;
-    private static Sprite[] beamFrames;
+    private Sprite[] beamFrames;
     private SpriteRenderer beam;
-    // the beam's own scale under the root's 2 by 40 stretch: kept every frame (something set it 3.2 times
-    // bigger after it was made, Tommy saw a 3 tile beam; LateUpdate logs it if it happens again)
-    private Vector3 beamScale = Vector3.one;
     private bool beamScaleReported;
     private float beamTime;
     private int beamFrame = -1;
     // how tall the beam stands, in tiles, however wide it is (Tommy, 2026-12-26: "increase the height of the sunray's sprite, i
     // know we have it repeat multiple times but make it more, such that it can fit the entire height of the screen, and even
-    // further"). it was 20 for a beam a tile wide and shrank with the width, so today's thinner ones were 10 to 15. 40 is twice
-    // the tallest view there is (20 in the cave and snow levels, 17 or less in the others; Claude's number), so its top is off
-    // the screen wherever its foot is
+    // further"). 40 is twice the tallest view there is (20 in the cave and snow levels, 17 or less in the others; Claude's number),
+    // so its tip, where the rings of light come in, is off the screen wherever its foot is
     private const float BeamHeight = 40f;
 
     private void SetUpBeam()
     {
-        if (beamFrames == null || beamFrames.Length == 0)
-        {
-            beamFrames = Resources.LoadAll<Sprite>("SunrayBeam");
-            System.Array.Sort(beamFrames, (a, b) => FrameNumber(a).CompareTo(FrameNumber(b)));
-        }
-        if (beamFrames.Length == 0) return;
         Transform visual = transform.Find("Visual");
         SpriteRenderer sr = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
-        if (sr == null) return;
-        Vector3 stretch = transform.localScale;
-        if (Mathf.Approximately(stretch.x, 0f) || Mathf.Approximately(stretch.y, 0f)) return;
-        beamScale = new Vector3(1f / stretch.x, 1f / stretch.y, 1f);
-        visual.localScale = beamScale;
+        beamFrames = SunrayLight.BeamFrames(aoeRadius);
+        if (beamFrames.Length == 0 || sr == null) return;
         sr.sprite = beamFrames[0];
         sr.drawMode = SpriteDrawMode.Tiled;
         sr.tileMode = SpriteTileMode.Continuous;
         // it stands at its foot, so it comes down in front of the plants behind it. it sorted by its middle until 2026-12-26, so
         // the plants up to 5 or 7 tiles behind its foot were drawn over it, and as tall as it is now all of them would be
         sr.spriteSortPoint = SpriteSortPoint.Pivot;
+        Vector2 frame = beamFrames[0].bounds.size;
+        sr.size = new Vector2(frame.x, Mathf.Ceil(BeamHeight / frame.y) * frame.y);
         beam = sr;
         beamFrame = 0;
-        FitBeamHeight(1f);
+        PlaceBeam("spawn");
     }
 
-    // whole frames stacked up from the beam's foot to BeamHeight, drawn at this many times their size
-    private void FitBeamHeight(float scale)
-    {
-        if (beam == null || scale <= 0f) return;
-        Vector2 frame = beamFrames[0].bounds.size;
-        beam.size = new Vector2(frame.x, Mathf.Ceil(BeamHeight / (frame.y * scale)) * frame.y);
-    }
-
-    // what the beam was built at, in world units (Tommy, 2026-11-26: a 3 tile beam at diameter 2; to find why)
-    private void LogSize(float radius, float scale)
-    {
-        string beamInfo = beam != null
-            ? $"sprite {(beam.sprite != null ? beam.sprite.name + " " + beam.sprite.rect.size + " ppu " + beam.sprite.pixelsPerUnit : "none")}, size {beam.size}, " +
-              $"visual lossy {beam.transform.lossyScale}, world bounds {beam.bounds.size}"
-            : "no animated beam (old sprite)";
-        Debug.Log($"[Sunray] radius {radius} (diameter {radius * 2f}), visual scale {scale}, root scale {transform.localScale}; {beamInfo}");
-    }
-
-    // SunrayBeam_12 -> 12
-    private static int FrameNumber(Sprite s)
-    {
-        int cut = s.name.LastIndexOf('_');
-        return cut >= 0 && int.TryParse(s.name.Substring(cut + 1), out int n) ? n : 0;
-    }
-
-    // the beam back at its own scale, saying once what had changed it
-    private void KeepBeamScale(string when)
+    // on the pixel grid, its foot on the sunray's spot (it hung 0.4 tiles under it until 2027-01-01, a proposal of the prompt), at its
+    // own size: something once set it 3.2 times bigger after it was made (Tommy saw a 3 tile beam), which is logged if it happens again
+    private void PlaceBeam(string when)
     {
         if (beam == null) return;
         Transform v = beam.transform;
-        if (v.localScale == beamScale) return;
+        v.position = SunrayLight.OnGrid(transform.position);
+        if (v.localScale == Vector3.one) return;
         if (!beamScaleReported)
         {
             beamScaleReported = true;
-            Debug.Log($"[Sunray] the beam's scale was {v.localScale} at {when}, not {beamScale}; set back");
+            Debug.Log($"[Sunray] the beam's scale was {v.localScale} at {when}, not 1; set back");
         }
-        v.localScale = beamScale;
+        v.localScale = Vector3.one;
     }
 
-    private void LateUpdate() => KeepBeamScale("a frame");
+    private void LateUpdate() => PlaceBeam("a frame");
 
     private void Update()
     {
@@ -160,13 +115,11 @@ public class Sunray : MonoBehaviour
         beam.sprite = beamFrames[frame];
     }
 
-    // visualScaleMultiplier is aoeRadius relative to the plant's base (level 0) skill radius, so
-    // the beam's rendered width grows proportionally with the actual hit radius as Path3 levels
-    // up, rather than always rendering at its authored default size regardless of level
+    // aoeRadius also picks the pictures: the beam and its rings are drawn for each Skill level's area (SunrayLight.LevelOf)
     // the spawn sound itself is played by the caller shortly before this object is even
     // instantiated (see Sunflower.SpawnSunray) - this only owns the sunray's own lifetime, so it
     // just picks up the loop/end sounds
-    public void Initialize(float damagePerSecond, float aoeRadius, float duration, Plant source, float visualScaleMultiplier = 1f,
+    public void Initialize(float damagePerSecond, float aoeRadius, float duration, Plant source,
         SoundEffect loopSound = null, SoundEffect endSound = null, float endLeadTime = 0.2f)
     {
         this.damagePerSecond = damagePerSecond;
@@ -176,13 +129,8 @@ public class Sunray : MonoBehaviour
         this.endSound = endSound;
         this.endLeadTime = endLeadTime;
 
-        targetScale *= visualScaleMultiplier;
-        transform.localScale = targetScale;
-        KeepBeamScale("spawn");
-        FitBeamHeight(visualScaleMultiplier);
-        LogSize(aoeRadius, visualScaleMultiplier);
-        _flames = SunrayFlames.Begin(transform, beam, flames, aoeRadius, visualScaleMultiplier);
-        _rings = SunrayRings.Begin(transform, beam, rings, aoeRadius, BeamHeight);
+        SetUpBeam();
+        _light = SunrayLight.Begin(transform, beam, rays, aoeRadius, BeamHeight);
 
         if (source is Sunflower sunflower)
         {
@@ -221,20 +169,18 @@ public class Sunray : MonoBehaviour
         _shake = 0;
     }
 
-    // gone some other way (its scene unloading): its shake ends with it, and its flames and rings
+    // gone some other way (its scene unloading): its shake ends with it, and its light
     private void OnDestroy()
     {
         EndShake();
-        EndPulses();
+        EndLight();
     }
 
-    // no new flames or rings once the beam starts to shrink. the ones already out finish their way
-    private void EndPulses()
+    // the rings of light in the air fade as the beam shrinks, the ones on the ground finish
+    private void EndLight()
     {
-        if (_flames != null) _flames.Stop();
-        _flames = null;
-        if (_rings != null) _rings.Stop();
-        _rings = null;
+        if (_light != null) _light.Stop();
+        _light = null;
     }
 
     private IEnumerator SunrayRoutine()
@@ -312,7 +258,7 @@ public class Sunray : MonoBehaviour
             SfxPlayer.Play(endSound, transform.position);
         }
         EndShake();
-        EndPulses();
+        EndLight();
 
         // mechanical illumination ends the instant the skill's duration is up, independent of
         // however long the visual fade-out animation below takes to finish - LightFader.FadeOut
