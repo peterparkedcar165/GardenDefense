@@ -27,9 +27,9 @@ public class LeafAssassinData : PlantData
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 4f;
     public float path1AttackSpeedPerLevel = 0.05f;
-    [Tooltip("what his attacks from behind deal, in all: 1.2 is 120%")]
-    public float behindDamage = 1.2f;
-    public float path1BehindDamagePerLevel = 0.2f;
+    [Tooltip("what his attacks from behind deal, in all: 1.25 is 125%")]
+    public float behindDamage = 1.25f;
+    public float path1BehindDamagePerLevel = 0.1f;
     public float path1CriticalChancePerLevel = 0.03f;
     [Tooltip("max level: how long a kill or an assist turns him Invisible. evading an attack too, with Slip Away (its text says 6)")]
     public float invisibleSeconds = 6f;
@@ -45,7 +45,7 @@ public class LeafAssassinData : PlantData
     [Header("Lethal Strike (every Base Passive Cooldown)")]
     [Tooltip("times his Attack Damage, before what an attack from behind deals on top")]
     public float lethalDamage = 1.5f;
-    public float path2LethalDamagePerLevel = 0.2f;
+    public float path2LethalDamagePerLevel = 0.1f;
     [Tooltip("seconds each Passive level takes off Base Passive Cooldown")]
     public float path2LethalCooldownPerLevel = 1f;
     public float lethalGroundSeconds = 3f;

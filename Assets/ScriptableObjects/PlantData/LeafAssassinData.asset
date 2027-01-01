@@ -35,7 +35,7 @@ MonoBehaviour:
   skillTree: {fileID: 11400000, guid: 1dcfd0f9c7e046b580ee7e432e13517c, type: 2}
   fertilizerPossibleStats: 
   baseMaxHealth: 350
-  baseAttackDamage: 44
+  baseAttackDamage: 54
   baseMagicPower: 0
   baseAttackSpeed: 0.9
   baseAttackRange: 5
@@ -140,8 +140,8 @@ MonoBehaviour:
   swingLead: 0.06
   path1AttackDamagePerLevel: 6
   path1AttackSpeedPerLevel: 0.05
-  behindDamage: 1.2
-  path1BehindDamagePerLevel: 0.2
+  behindDamage: 1.25
+  path1BehindDamagePerLevel: 0.1
   path1CriticalChancePerLevel: 0.03
   invisibleSeconds: 6
   passiveEvasion: 0.12
@@ -150,7 +150,7 @@ MonoBehaviour:
   path2StealthPerLevel: 0.02
   darknessMultiplier: 2
   lethalDamage: 1.5
-  path2LethalDamagePerLevel: 0.2
+  path2LethalDamagePerLevel: 0.1
   path2LethalCooldownPerLevel: 1
   lethalGroundSeconds: 3
   path3SkillDurationPerLevel: 0.5
