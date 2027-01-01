@@ -1087,7 +1087,7 @@
      "upgrades": [
       "Increase <color=green><b>Evasion</b></color> by <color=green><b>{evade * 100f:F0}%</b></color> per level. [<color=green><b>+{evade * effectivePath2Level * 100f:F0}%</b></color>]",
       "Increase <color=green><b>Stealth</b></color> by <color=green><b>{hide * 100f:F0}%</b></color> per level. [<color=green><b>+{hide * effectivePath2Level * 100f:F0}%</b></color>]",
-      "Increase <color=green><b>Special Damage</b></color> by <color=green><b>{lethal * 100f:F0}%</b></color> of Attack Damage per level. [<color=green><b>+{lethal * effectivePath2Level * 100f:F0}%</b></color>]",
+      "Increase <color=green><b>Attack Damage</b></color> scaling by <color=green><b>{lethal * 100f:F0}%</b></color> per level. [<color=green><b>+{lethal * effectivePath2Level * 100f:F0}%</b></color>]",
       "Reduce <color=green><b>Special Cooldown</b></color> by <color=green><b>{LethalCooldownPerLevel:0.##}s</b></color> per level. [<color=green><b>-{LethalCooldownPerLevel * effectivePath2Level:0.##}s</b></color>]"
      ],
      "maxBonus": "Kills through the strike reset its cooldown.",

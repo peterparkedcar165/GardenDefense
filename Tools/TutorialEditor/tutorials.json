@@ -678,7 +678,7 @@
      "note": ""
     },
     {
-     "text": "My <b>Skill</b> is <b><color=green>Thousand Cuts</color></b>. I vanish, and cut down one insect after another. Nothing can touch me until I'm done.\n\nAnd if you need me elsewhere, use my Move button. I'll run there.",
+     "text": "My <b>Skill</b> is <b><color=green>Thousand Cuts</color></b>. I vanish, and cut down one insect after another. Nothing can touch me until I'm done.\n\nAnd if you need me elsewhere, use my <b><color=#6A5ACD>Relocate</color></b> button. I'll run there.",
      "wait": "",
      "note": ""
     }
