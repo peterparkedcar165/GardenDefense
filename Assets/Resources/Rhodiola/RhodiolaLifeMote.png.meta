@@ -1,0 +1,4287 @@
+fileFormatVersion: 2
+guid: 507d96f3936d8332e4088fd5448ceeb4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 559610089909723175
+    second: RhodiolaLifeMote_0
+  - first:
+      213: 816813259269443270
+    second: RhodiolaLifeMote_1
+  - first:
+      213: 1013260576239735215
+    second: RhodiolaLifeMote_2
+  - first:
+      213: 906283871686221770
+    second: RhodiolaLifeMote_3
+  - first:
+      213: 1091301991983587666
+    second: RhodiolaLifeMote_4
+  - first:
+      213: 523908637967851488
+    second: RhodiolaLifeMote_5
+  - first:
+      213: 157181422774146146
+    second: RhodiolaLifeMote_6
+  - first:
+      213: 1131159914132963653
+    second: RhodiolaLifeMote_7
+  - first:
+      213: 763863463103479675
+    second: RhodiolaLifeMote_8
+  - first:
+      213: 691647333706217270
+    second: RhodiolaLifeMote_9
+  - first:
+      213: 652751777963480403
+    second: RhodiolaLifeMote_10
+  - first:
+      213: 835989622754965363
+    second: RhodiolaLifeMote_11
+  - first:
+      213: 765975691063948277
+    second: RhodiolaLifeMote_12
+  - first:
+      213: 938198645045964674
+    second: RhodiolaLifeMote_13
+  - first:
+      213: 1070671647355543204
+    second: RhodiolaLifeMote_14
+  - first:
+      213: 566739568488737010
+    second: RhodiolaLifeMote_15
+  - first:
+      213: 287766046460419642
+    second: RhodiolaLifeMote_16
+  - first:
+      213: 531598069425626733
+    second: RhodiolaLifeMote_17
+  - first:
+      213: 629886579397207088
+    second: RhodiolaLifeMote_18
+  - first:
+      213: 138644645954156362
+    second: RhodiolaLifeMote_19
+  - first:
+      213: 933114373391949495
+    second: RhodiolaLifeMote_20
+  - first:
+      213: 85279742576143688
+    second: RhodiolaLifeMote_21
+  - first:
+      213: 791698508763345366
+    second: RhodiolaLifeMote_22
+  - first:
+      213: 78631826122461237
+    second: RhodiolaLifeMote_23
+  - first:
+      213: 351435732141845836
+    second: RhodiolaLifeMote_24
+  - first:
+      213: 1002461787333032987
+    second: RhodiolaLifeMote_25
+  - first:
+      213: 234447159031104216
+    second: RhodiolaLifeMote_26
+  - first:
+      213: 444293444945507719
+    second: RhodiolaLifeMote_27
+  - first:
+      213: 973759832524826378
+    second: RhodiolaLifeMote_28
+  - first:
+      213: 112607858647656280
+    second: RhodiolaLifeMote_29
+  - first:
+      213: 34852962300381007
+    second: RhodiolaLifeMote_30
+  - first:
+      213: 680610478833425946
+    second: RhodiolaLifeMote_31
+  - first:
+      213: 298647633342182519
+    second: RhodiolaLifeMote_32
+  - first:
+      213: 835229222534659945
+    second: RhodiolaLifeMote_33
+  - first:
+      213: 699831868975778317
+    second: RhodiolaLifeMote_34
+  - first:
+      213: 394553381395583653
+    second: RhodiolaLifeMote_35
+  - first:
+      213: 864057421544562179
+    second: RhodiolaLifeMote_36
+  - first:
+      213: 595894518887243927
+    second: RhodiolaLifeMote_37
+  - first:
+      213: 799941104255021139
+    second: RhodiolaLifeMote_38
+  - first:
+      213: 634594603053884139
+    second: RhodiolaLifeMote_39
+  - first:
+      213: 399516220467342793
+    second: RhodiolaLifeMote_40
+  - first:
+      213: 62350334176410108
+    second: RhodiolaLifeMote_41
+  - first:
+      213: 64095134741649855
+    second: RhodiolaLifeMote_42
+  - first:
+      213: 370054877483664723
+    second: RhodiolaLifeMote_43
+  - first:
+      213: 713016518736267885
+    second: RhodiolaLifeMote_44
+  - first:
+      213: 1019044268073189469
+    second: RhodiolaLifeMote_45
+  - first:
+      213: 1119150797221806121
+    second: RhodiolaLifeMote_46
+  - first:
+      213: 327032109603398784
+    second: RhodiolaLifeMote_47
+  - first:
+      213: 314338030718679618
+    second: RhodiolaLifeMote_48
+  - first:
+      213: 271505763771605173
+    second: RhodiolaLifeMote_49
+  - first:
+      213: 1116100541469123195
+    second: RhodiolaLifeMote_50
+  - first:
+      213: 1118140176206465711
+    second: RhodiolaLifeMote_51
+  - first:
+      213: 166150460706669565
+    second: RhodiolaLifeMote_52
+  - first:
+      213: 962755623657084341
+    second: RhodiolaLifeMote_53
+  - first:
+      213: 636214758657646526
+    second: RhodiolaLifeMote_54
+  - first:
+      213: 286177159445941620
+    second: RhodiolaLifeMote_55
+  - first:
+      213: 107110207065578430
+    second: RhodiolaLifeMote_56
+  - first:
+      213: 995281720159747758
+    second: RhodiolaLifeMote_57
+  - first:
+      213: 1080433903516882652
+    second: RhodiolaLifeMote_58
+  - first:
+      213: 530564363645756808
+    second: RhodiolaLifeMote_59
+  - first:
+      213: 803078747043504934
+    second: RhodiolaLifeMote_60
+  - first:
+      213: 290624661122276172
+    second: RhodiolaLifeMote_61
+  - first:
+      213: 596510923036360701
+    second: RhodiolaLifeMote_62
+  - first:
+      213: 6304070771044605
+    second: RhodiolaLifeMote_63
+  - first:
+      213: 61667904118235199
+    second: RhodiolaLifeMote_64
+  - first:
+      213: 8018518318234544
+    second: RhodiolaLifeMote_65
+  - first:
+      213: 689378703019212929
+    second: RhodiolaLifeMote_66
+  - first:
+      213: 339522777501396544
+    second: RhodiolaLifeMote_67
+  - first:
+      213: 617456338444930772
+    second: RhodiolaLifeMote_68
+  - first:
+      213: 100329237078906324
+    second: RhodiolaLifeMote_69
+  - first:
+      213: 922427485575585100
+    second: RhodiolaLifeMote_70
+  - first:
+      213: 407845707493409473
+    second: RhodiolaLifeMote_71
+  - first:
+      213: 539151500274526632
+    second: RhodiolaLifeMote_72
+  - first:
+      213: 1072819921924281865
+    second: RhodiolaLifeMote_73
+  - first:
+      213: 494166162312891701
+    second: RhodiolaLifeMote_74
+  - first:
+      213: 1134805383408121107
+    second: RhodiolaLifeMote_75
+  - first:
+      213: 1102411262533471445
+    second: RhodiolaLifeMote_76
+  - first:
+      213: 743098384490224250
+    second: RhodiolaLifeMote_77
+  - first:
+      213: 1024624463812910944
+    second: RhodiolaLifeMote_78
+  - first:
+      213: 671903345191963320
+    second: RhodiolaLifeMote_79
+  - first:
+      213: 293843352022619742
+    second: RhodiolaLifeMote_80
+  - first:
+      213: 924802849999198985
+    second: RhodiolaLifeMote_81
+  - first:
+      213: 497773940880393460
+    second: RhodiolaLifeMote_82
+  - first:
+      213: 971813366494935990
+    second: RhodiolaLifeMote_83
+  - first:
+      213: 427137343717991049
+    second: RhodiolaLifeMote_84
+  - first:
+      213: 256504333717390021
+    second: RhodiolaLifeMote_85
+  - first:
+      213: 1024802321872167464
+    second: RhodiolaLifeMote_86
+  - first:
+      213: 175311832617979444
+    second: RhodiolaLifeMote_87
+  - first:
+      213: 496604770595744721
+    second: RhodiolaLifeMote_88
+  - first:
+      213: 392921677055861535
+    second: RhodiolaLifeMote_89
+  - first:
+      213: 278095972581056781
+    second: RhodiolaLifeMote_90
+  - first:
+      213: 1047046410473985936
+    second: RhodiolaLifeMote_91
+  - first:
+      213: 294380604596068918
+    second: RhodiolaLifeMote_92
+  - first:
+      213: 81554380755777782
+    second: RhodiolaLifeMote_93
+  - first:
+      213: 387867520543935933
+    second: RhodiolaLifeMote_94
+  - first:
+      213: 1127560254365763519
+    second: RhodiolaLifeMote_95
+  - first:
+      213: 258789885091982214
+    second: RhodiolaLifeMote_96
+  - first:
+      213: 782825024765474083
+    second: RhodiolaLifeMote_97
+  - first:
+      213: 782169300654329859
+    second: RhodiolaLifeMote_98
+  - first:
+      213: 1076049136103230868
+    second: RhodiolaLifeMote_99
+  - first:
+      213: 531492087275902145
+    second: RhodiolaLifeMote_100
+  - first:
+      213: 76857561700197372
+    second: RhodiolaLifeMote_101
+  - first:
+      213: 418761635239116656
+    second: RhodiolaLifeMote_102
+  - first:
+      213: 621699978675111442
+    second: RhodiolaLifeMote_103
+  - first:
+      213: 1099831485652124441
+    second: RhodiolaLifeMote_104
+  - first:
+      213: 389449400848942767
+    second: RhodiolaLifeMote_105
+  - first:
+      213: 734174572936228082
+    second: RhodiolaLifeMote_106
+  - first:
+      213: 977613987723526974
+    second: RhodiolaLifeMote_107
+  - first:
+      213: 1048289752481234725
+    second: RhodiolaLifeMote_108
+  - first:
+      213: 22247991089081025
+    second: RhodiolaLifeMote_109
+  - first:
+      213: 117489850438426505
+    second: RhodiolaLifeMote_110
+  - first:
+      213: 1038888521497794551
+    second: RhodiolaLifeMote_111
+  - first:
+      213: 1070326082063397329
+    second: RhodiolaLifeMote_112
+  - first:
+      213: 865835062697090669
+    second: RhodiolaLifeMote_113
+  - first:
+      213: 552127349218551524
+    second: RhodiolaLifeMote_114
+  - first:
+      213: 989598525020146275
+    second: RhodiolaLifeMote_115
+  - first:
+      213: 718709444562443429
+    second: RhodiolaLifeMote_116
+  - first:
+      213: 126333320886686951
+    second: RhodiolaLifeMote_117
+  - first:
+      213: 1121163145055607876
+    second: RhodiolaLifeMote_118
+  - first:
+      213: 231627531674152803
+    second: RhodiolaLifeMote_119
+  - first:
+      213: 574829212457601883
+    second: RhodiolaLifeMote_120
+  - first:
+      213: 697377942749775182
+    second: RhodiolaLifeMote_121
+  - first:
+      213: 8854444320411151
+    second: RhodiolaLifeMote_122
+  - first:
+      213: 147664612362398959
+    second: RhodiolaLifeMote_123
+  - first:
+      213: 507790969595936944
+    second: RhodiolaLifeMote_124
+  - first:
+      213: 879494247531763206
+    second: RhodiolaLifeMote_125
+  - first:
+      213: 978984344067989889
+    second: RhodiolaLifeMote_126
+  - first:
+      213: 485099356730180810
+    second: RhodiolaLifeMote_127
+  - first:
+      213: 620896745283968459
+    second: RhodiolaLifeMote_128
+  - first:
+      213: 51047968718329354
+    second: RhodiolaLifeMote_129
+  - first:
+      213: 686407706628589516
+    second: RhodiolaLifeMote_130
+  - first:
+      213: 14903463114000407
+    second: RhodiolaLifeMote_131
+  - first:
+      213: 129977565309393912
+    second: RhodiolaLifeMote_132
+  - first:
+      213: 708797905175419932
+    second: RhodiolaLifeMote_133
+  - first:
+      213: 358830154074082796
+    second: RhodiolaLifeMote_134
+  - first:
+      213: 876608017051039030
+    second: RhodiolaLifeMote_135
+  - first:
+      213: 325596004268139538
+    second: RhodiolaLifeMote_136
+  - first:
+      213: 596831384534482783
+    second: RhodiolaLifeMote_137
+  - first:
+      213: 88532408750884534
+    second: RhodiolaLifeMote_138
+  - first:
+      213: 498783865598642379
+    second: RhodiolaLifeMote_139
+  - first:
+      213: 739734853071500761
+    second: RhodiolaLifeMote_140
+  - first:
+      213: 64109403338030399
+    second: RhodiolaLifeMote_141
+  - first:
+      213: 848258043233944473
+    second: RhodiolaLifeMote_142
+  - first:
+      213: 1036465962323426848
+    second: RhodiolaLifeMote_143
+  - first:
+      213: 1065450692564748299
+    second: RhodiolaLifeMote_144
+  - first:
+      213: 523080415325483407
+    second: RhodiolaLifeMote_145
+  - first:
+      213: 712543688321172566
+    second: RhodiolaLifeMote_146
+  - first:
+      213: 627277830768042248
+    second: RhodiolaLifeMote_147
+  - first:
+      213: 639438571387602486
+    second: RhodiolaLifeMote_148
+  - first:
+      213: 450599233660985561
+    second: RhodiolaLifeMote_149
+  - first:
+      213: 1135547406028609237
+    second: RhodiolaLifeMote_150
+  - first:
+      213: 468039829275015569
+    second: RhodiolaLifeMote_151
+  - first:
+      213: 311715411028309764
+    second: RhodiolaLifeMote_152
+  - first:
+      213: 530337663937292648
+    second: RhodiolaLifeMote_153
+  - first:
+      213: 219144356053354895
+    second: RhodiolaLifeMote_154
+  - first:
+      213: 1027729530730402391
+    second: RhodiolaLifeMote_155
+  - first:
+      213: 436928828958918009
+    second: RhodiolaLifeMote_156
+  - first:
+      213: 6208762443319998
+    second: RhodiolaLifeMote_157
+  - first:
+      213: 906723603979310724
+    second: RhodiolaLifeMote_158
+  - first:
+      213: 1097029564670394689
+    second: RhodiolaLifeMote_159
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 437
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ca05a953d0f824c0f8ee8edc689037
+      internalID: 559610089909723175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_1
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 437
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9686ab083c2afaba455c598105d9d128
+      internalID: 816813259269443270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_2
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 437
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3b7febc17bf89206ceba19ed34e9015
+      internalID: 1013260576239735215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_3
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 437
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed47b09239a6bf64b1aa623e8e3ab770
+      internalID: 906283871686221770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_4
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 437
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7854f51cc9cb030765be10f6e79c9256
+      internalID: 1091301991983587666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_5
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 437
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57abaf02895668532e482781f678979e
+      internalID: 523908637967851488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_6
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 437
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3140d8ff64db5e49b2824c9dc9af32d4
+      internalID: 157181422774146146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_7
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 437
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: effbb0744fc64f9fc9f288e48aaf0a95
+      internalID: 1131159914132963653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 414
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e22370ce51d42e5e76888c0a2fb57436
+      internalID: 763863463103479675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_9
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 414
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e2c74b3e6e81d8ba61c07842aa9d261
+      internalID: 691647333706217270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_10
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 414
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb10ee5b8c7b1bb04e97c7f5e200c824
+      internalID: 652751777963480403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_11
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 414
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8455b41b522b33eaf09d663879effa19
+      internalID: 835989622754965363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_12
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 414
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec92568d87218dd44d8731f56607c7d7
+      internalID: 765975691063948277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_13
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 414
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fbfc25206e81f36fb7317bed6f762d3
+      internalID: 938198645045964674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_14
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 414
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5950328fd5b10ecc764c7d0996362b76
+      internalID: 1070671647355543204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_15
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 414
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdafbf208ec6ec76b3469182cf8e72ec
+      internalID: 566739568488737010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 391
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 971356e346df0c7b51ab8324c369a45d
+      internalID: 287766046460419642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_17
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 391
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 080e2447f782a9b7c800ec1ed2c984fc
+      internalID: 531598069425626733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_18
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 391
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78235ca15051ba026fdf4b0b03b45ba4
+      internalID: 629886579397207088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_19
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 391
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8703e0c8b6a4710bbbefe7c26c8e320a
+      internalID: 138644645954156362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_20
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 391
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f8a57b7828fcdecad25d6e944462c0f
+      internalID: 933114373391949495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_21
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 391
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2390415ed82d98bdef64a9c39f8e862e
+      internalID: 85279742576143688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_22
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 391
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebbc4cf6c8c6287e66deef6cac3b2289
+      internalID: 791698508763345366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_23
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 391
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06f442b5ec2f7bf5aa91428b5f2b8b6b
+      internalID: 78631826122461237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 368
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31d7fa7e06afcfc731efcf10d351d1f4
+      internalID: 351435732141845836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_25
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 368
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65de8a2fa4f807342cb56c18c895e965
+      internalID: 1002461787333032987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_26
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 368
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6638701490af46c1090c5380a2416b56
+      internalID: 234447159031104216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_27
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 368
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76f2c8743e7e945bf6d5401f93505a31
+      internalID: 444293444945507719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_28
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 368
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1e48a4d8bca76aeb66f4888b13c46a9
+      internalID: 973759832524826378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_29
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 368
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11df9a6498ad3b49dec0cc9ff6ca5269
+      internalID: 112607858647656280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_30
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 368
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ba45d3e00e9de8ded821a70e610aa6a
+      internalID: 34852962300381007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_31
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 368
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f7852ae3e54892ccfa2b430fc20ff66
+      internalID: 680610478833425946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 345
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c86c2885823407066220857aecc9ad7
+      internalID: 298647633342182519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_33
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 345
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a09920510100f2009c8f94fbab6a51f5
+      internalID: 835229222534659945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_34
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 345
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d5a9ccf293c8328bf17c1f04c487b78
+      internalID: 699831868975778317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_35
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 345
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9e66e9711b6f15508eecde667be76db
+      internalID: 394553381395583653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_36
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 345
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a5db5be98ccabe6715f3282a1daaf20
+      internalID: 864057421544562179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_37
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 345
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d691efb916dbb2396c910b1f3c0336b
+      internalID: 595894518887243927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_38
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 345
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6b5f3228aacb18bc6309afcbed28f04
+      internalID: 799941104255021139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_39
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 345
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5462f08c80e42fcd94d992c60888f50f
+      internalID: 634594603053884139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 322
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f7187cee2ad67ca8f4bbbe3c8203c79
+      internalID: 399516220467342793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_41
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 322
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf406f77a4bdba7cfc8a24bc1f05d6df
+      internalID: 62350334176410108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_42
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 322
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1a264a5dc1cf48e9961a75628f6e465
+      internalID: 64095134741649855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_43
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 322
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e939a3a86e86704ff9218f568089fc3
+      internalID: 370054877483664723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_44
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 322
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 041cb55d4c17f01aecef580fd1a87dbb
+      internalID: 713016518736267885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_45
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 322
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d1f17049558e47bf5b2f8b630105882
+      internalID: 1019044268073189469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_46
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 322
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9524c5b0f856b3d71a2bd98fb2c52d00
+      internalID: 1119150797221806121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_47
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 322
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1565dadab21f123f1bd80225bd76a8cb
+      internalID: 327032109603398784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 299
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1b09542ac2fdd6d865be8265791340c
+      internalID: 314338030718679618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_49
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 299
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54654d7eacb5cc834e3b0d001fd815a9
+      internalID: 271505763771605173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_50
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 299
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aeceb174285da210573da43b8de911fc
+      internalID: 1116100541469123195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_51
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 299
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3b66e1d95b9f362506bec8399195fdb
+      internalID: 1118140176206465711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_52
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 299
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b52f22ed7c8ef8af204f83ce181f896
+      internalID: 166150460706669565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_53
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 299
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d89ff760c878a8f46aa92c630d08391
+      internalID: 962755623657084341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_54
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 299
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc74b819997bd78b0cdad08b8f5e52a9
+      internalID: 636214758657646526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_55
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 299
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 206c3feb1057201e9ab096adb1f67aa7
+      internalID: 286177159445941620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 276
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45ee3389f897ff180476bd17dd372cd0
+      internalID: 107110207065578430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_57
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 276
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27026aaf2c5f617563f731f3bb177806
+      internalID: 995281720159747758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_58
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 276
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 050fa76cf038db2287b5f86262638e24
+      internalID: 1080433903516882652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_59
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 276
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df0b255716851e549a053d7627f62a24
+      internalID: 530564363645756808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_60
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 276
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a80cfdb0e9311fbabc2b7528cb489ff
+      internalID: 803078747043504934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_61
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 276
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38cef1cad40f8bd3c4f6d724a32d84b3
+      internalID: 290624661122276172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_62
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 276
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b44424a9b5f3bfb7dd916bf8e786d05
+      internalID: 596510923036360701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_63
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 276
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3936f55602e6ba65cde66efcbb5a9646
+      internalID: 6304070771044605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 253
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e15b1ae7e66634de7d573e9571786f1
+      internalID: 61667904118235199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_65
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 253
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41fecef9df1bbd2470bd24923df746c5
+      internalID: 8018518318234544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_66
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 253
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8e72a2bf813416521443b304da812b3
+      internalID: 689378703019212929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_67
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 253
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3231161b419239db5b408b72193b0187
+      internalID: 339522777501396544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_68
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 253
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8825d7318a9e882722f4f31fd639093b
+      internalID: 617456338444930772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_69
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 253
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aac9780cb913b4dd64d7738d0a22ef8
+      internalID: 100329237078906324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_70
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 253
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bae9f50ba751ec216a829196f1fe0c27
+      internalID: 922427485575585100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_71
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 253
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27e2d2f3fbf1e0c16cfd07c3d35c117d
+      internalID: 407845707493409473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 230
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddb8a6590a4cc1a8f79267998849c486
+      internalID: 539151500274526632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_73
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 230
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d586abb3b5046a024612b7dfe4d8a3d
+      internalID: 1072819921924281865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_74
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 230
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b2244186767d5708de66fb6612cea4f
+      internalID: 494166162312891701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_75
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 230
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4f044f821be3f738ae01e0123812e1d
+      internalID: 1134805383408121107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_76
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 230
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f9465951d17da9afc61e5a8e256142c
+      internalID: 1102411262533471445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_77
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 230
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e37487610521ee768879b7c073494125
+      internalID: 743098384490224250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_78
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 230
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2aa816edb87d77b6d50558884e85ba67
+      internalID: 1024624463812910944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_79
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 230
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa9de5399f55ac9aca154791803b0ffc
+      internalID: 671903345191963320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 207
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72ec53f582cc9efcc74bd5a2715a538d
+      internalID: 293843352022619742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_81
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 207
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b83dbd9a9152a3eb20a8543281477bb
+      internalID: 924802849999198985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_82
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 207
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 318afbacde7a636acaa84c77805ec42f
+      internalID: 497773940880393460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_83
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 207
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e68e93d703512bc890b04a1f8d995f4
+      internalID: 971813366494935990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_84
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 207
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70c18be480fc87ffc3f00f24ce65877c
+      internalID: 427137343717991049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_85
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 207
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f62ef4db7ee977c095c6d433cfe7ac06
+      internalID: 256504333717390021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_86
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 207
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 432275fdf276da5bd8cd9a436d60e35a
+      internalID: 1024802321872167464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_87
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 207
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8a91fc2423ddbefc1ca049828a4e131
+      internalID: 175311832617979444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_88
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 184
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2a156d8174bfcf347115ae004023419
+      internalID: 496604770595744721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_89
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 184
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a50dc059b612fa82a9e986f9622d9f78
+      internalID: 392921677055861535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_90
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 184
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71b63a7a049f81dacbb746fbbcd6ffb8
+      internalID: 278095972581056781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_91
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 184
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd3d83199755d5f619f98742908919d
+      internalID: 1047046410473985936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_92
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 184
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23f8ef832c9f97d3385ffaf179809635
+      internalID: 294380604596068918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_93
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 184
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0c707cd0c808fba44b9b3b33aba6d1f
+      internalID: 81554380755777782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_94
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 184
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10274d8eabfa082657e26132557aa28
+      internalID: 387867520543935933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_95
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 184
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 072fea5e64ec73183733d6c64dc558bc
+      internalID: 1127560254365763519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 161
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1db498b655893fbc03e8e4c845343a01
+      internalID: 258789885091982214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_97
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 161
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71bc6ec8e0058334c5cc3a468b3e8e3d
+      internalID: 782825024765474083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_98
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 161
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92f56a8be41f9137525dd3942c0b5db0
+      internalID: 782169300654329859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_99
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 161
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3a32b427fa503abf1cf639e1639b291
+      internalID: 1076049136103230868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_100
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 161
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24b7e50bea8bf364c314412e2b2304a9
+      internalID: 531492087275902145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_101
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 161
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b0a5ad92780e45d265d6164e32919fc
+      internalID: 76857561700197372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_102
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 161
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2313e8f10e2a2d75a7b8a63d64784c35
+      internalID: 418761635239116656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_103
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 161
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bbe176347d415f82a593baca2164df3
+      internalID: 621699978675111442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_104
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 138
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 310b428c1d4ef00c326dc6407a72482c
+      internalID: 1099831485652124441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_105
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 138
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22988014b04383868d44c2b9c1daf055
+      internalID: 389449400848942767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_106
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 138
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6d5c911301f74ce9d4a1f58d298c414
+      internalID: 734174572936228082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_107
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 138
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 955c62c1d7c2a301299244e89fe83675
+      internalID: 977613987723526974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_108
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 138
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 785dc872c65e8c1d27b4601c8bae2660
+      internalID: 1048289752481234725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_109
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 138
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 926d7a02a40bd797c8dda40f8cfb51be
+      internalID: 22247991089081025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_110
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 138
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64e7b44dd3e4473b2b03e9a8b52761e1
+      internalID: 117489850438426505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_111
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 138
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e4a354ecd286b96f1a89145431677a7
+      internalID: 1038888521497794551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_112
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 115
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6dd1cf34607b6bf3c39d53c4471cfde
+      internalID: 1070326082063397329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_113
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 115
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a9db3509ee9653cd15cba39d300936d
+      internalID: 865835062697090669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_114
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 115
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 873db03b395626bff7eb1361e4b470df
+      internalID: 552127349218551524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_115
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 115
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bff8a385e0d551a51d11802712f3776
+      internalID: 989598525020146275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_116
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 115
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2782209518f4e81d7960d8d3faed61d
+      internalID: 718709444562443429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_117
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 115
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b7b6bcdfcbd369fd8f09ff03c81fa6e
+      internalID: 126333320886686951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_118
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 115
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c942b69237262fd3e50349044065d7ed
+      internalID: 1121163145055607876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_119
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 115
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efd83c51d1ed50742e1c44c1993de383
+      internalID: 231627531674152803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_120
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 92
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aafd4e78e68798d75b09bfc3881378e3
+      internalID: 574829212457601883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_121
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 92
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed4a4bbfd65ae4a1982631ff648deeb2
+      internalID: 697377942749775182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_122
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 92
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2010e8f40783b6ee0166e63101e5b852
+      internalID: 8854444320411151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_123
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 92
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a6c6b53dc63386b54988ea95e4e4edc
+      internalID: 147664612362398959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_124
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 92
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bb6219d895b6216e60033462abff107
+      internalID: 507790969595936944
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_125
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 92
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0af9eb02200af5b27cfd4a4ecfe4729
+      internalID: 879494247531763206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_126
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 92
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a3c01c46d02efe73aee57dd6e292290
+      internalID: 978984344067989889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_127
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 92
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 544390ca9d483ed1a057710d3fc7449e
+      internalID: 485099356730180810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_128
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 69
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 081589f50838a7bb8db4ec78c5de94fd
+      internalID: 620896745283968459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_129
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 69
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4d781bf155fdb5c577535f60c78619
+      internalID: 51047968718329354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_130
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 69
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3c547fd64623d6ff81357a7c321c30d
+      internalID: 686407706628589516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_131
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 69
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59b5d98329e9f860c23580dcd474ea48
+      internalID: 14903463114000407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_132
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 69
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47265da0eae778819cde0c62d500879a
+      internalID: 129977565309393912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_133
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 69
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70dd3120ffde378feb659e5320853385
+      internalID: 708797905175419932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_134
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 69
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4e9ed7df4cf6cd8816eeafa00e19937
+      internalID: 358830154074082796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_135
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 69
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50343d0b0c568e012fa796be36ff314a
+      internalID: 876608017051039030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_136
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 46
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9150e32c1641a88ec880f322133c80
+      internalID: 325596004268139538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_137
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 46
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d55dc5fa75a5e38274e1b89ff8728919
+      internalID: 596831384534482783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_138
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 46
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75c9231f1f2c76cb10930a0a74c75176
+      internalID: 88532408750884534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_139
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 46
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e5004fb75a4de17045bebd451a74d1a
+      internalID: 498783865598642379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_140
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 46
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4492c03e06e1fb91f2f4ac791ef1cd6
+      internalID: 739734853071500761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_141
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 46
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2b07cf4bb004e0b0b28953fe65558c3
+      internalID: 64109403338030399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_142
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 46
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fbf525ed02d58036b61b7c3eb622f41
+      internalID: 848258043233944473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_143
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 46
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 847a98f65c44ea8b738af985f3e819fd
+      internalID: 1036465962323426848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_144
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 23
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9b35d0496825d2d27c73c0d258f11da
+      internalID: 1065450692564748299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_145
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 23
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ff29beaba63113f2b93b6230b899e2
+      internalID: 523080415325483407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_146
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 23
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c11ee9b7971d6eb2b4cc7045b21da502
+      internalID: 712543688321172566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_147
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 23
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f648ba307fa1dd5bfb8c03ee90511a45
+      internalID: 627277830768042248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_148
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 23
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4c5ceac41e40e9648d253ab978658f7
+      internalID: 639438571387602486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_149
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 23
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f9adb7ca35680ac706b189c026cc03d
+      internalID: 450599233660985561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_150
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 23
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae537974abf19e4d299fa9832da78fee
+      internalID: 1135547406028609237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_151
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 23
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5184107fc60c20d98143507f593e167d
+      internalID: 468039829275015569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_152
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b498cec5b0cc4377e039771e0bb6272
+      internalID: 311715411028309764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_153
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 0
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70c684c46766911fa06b1c2df2ec3835
+      internalID: 530337663937292648
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_154
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 0
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9afcfb618d53113b1124fd242b523c4
+      internalID: 219144356053354895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_155
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 0
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e1ca54205d72276ad3e55d2352d1ba8
+      internalID: 1027729530730402391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_156
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 0
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f00d33e39da145b6b339a6219e71ede
+      internalID: 436928828958918009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_157
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 0
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74969b78bc39e59e4dfca06877968ed8
+      internalID: 6208762443319998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_158
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 0
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61e23c641a2f520e8672a9403e751eda
+      internalID: 906723603979310724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaLifeMote_159
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 0
+        width: 23
+        height: 23
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edb24f2534d920186f4724186ad4a33a
+      internalID: 1097029564670394689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3527c40b39d47bb91c6c44c4a0c00cb
+      internalID: 4383248966414449320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 336d6048f146384499cf20fb91b5535d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RhodiolaLifeMote_0: 559610089909723175
+      RhodiolaLifeMote_1: 816813259269443270
+      RhodiolaLifeMote_2: 1013260576239735215
+      RhodiolaLifeMote_3: 906283871686221770
+      RhodiolaLifeMote_4: 1091301991983587666
+      RhodiolaLifeMote_5: 523908637967851488
+      RhodiolaLifeMote_6: 157181422774146146
+      RhodiolaLifeMote_7: 1131159914132963653
+      RhodiolaLifeMote_8: 763863463103479675
+      RhodiolaLifeMote_9: 691647333706217270
+      RhodiolaLifeMote_10: 652751777963480403
+      RhodiolaLifeMote_11: 835989622754965363
+      RhodiolaLifeMote_12: 765975691063948277
+      RhodiolaLifeMote_13: 938198645045964674
+      RhodiolaLifeMote_14: 1070671647355543204
+      RhodiolaLifeMote_15: 566739568488737010
+      RhodiolaLifeMote_16: 287766046460419642
+      RhodiolaLifeMote_17: 531598069425626733
+      RhodiolaLifeMote_18: 629886579397207088
+      RhodiolaLifeMote_19: 138644645954156362
+      RhodiolaLifeMote_20: 933114373391949495
+      RhodiolaLifeMote_21: 85279742576143688
+      RhodiolaLifeMote_22: 791698508763345366
+      RhodiolaLifeMote_23: 78631826122461237
+      RhodiolaLifeMote_24: 351435732141845836
+      RhodiolaLifeMote_25: 1002461787333032987
+      RhodiolaLifeMote_26: 234447159031104216
+      RhodiolaLifeMote_27: 444293444945507719
+      RhodiolaLifeMote_28: 973759832524826378
+      RhodiolaLifeMote_29: 112607858647656280
+      RhodiolaLifeMote_30: 34852962300381007
+      RhodiolaLifeMote_31: 680610478833425946
+      RhodiolaLifeMote_32: 298647633342182519
+      RhodiolaLifeMote_33: 835229222534659945
+      RhodiolaLifeMote_34: 699831868975778317
+      RhodiolaLifeMote_35: 394553381395583653
+      RhodiolaLifeMote_36: 864057421544562179
+      RhodiolaLifeMote_37: 595894518887243927
+      RhodiolaLifeMote_38: 799941104255021139
+      RhodiolaLifeMote_39: 634594603053884139
+      RhodiolaLifeMote_40: 399516220467342793
+      RhodiolaLifeMote_41: 62350334176410108
+      RhodiolaLifeMote_42: 64095134741649855
+      RhodiolaLifeMote_43: 370054877483664723
+      RhodiolaLifeMote_44: 713016518736267885
+      RhodiolaLifeMote_45: 1019044268073189469
+      RhodiolaLifeMote_46: 1119150797221806121
+      RhodiolaLifeMote_47: 327032109603398784
+      RhodiolaLifeMote_48: 314338030718679618
+      RhodiolaLifeMote_49: 271505763771605173
+      RhodiolaLifeMote_50: 1116100541469123195
+      RhodiolaLifeMote_51: 1118140176206465711
+      RhodiolaLifeMote_52: 166150460706669565
+      RhodiolaLifeMote_53: 962755623657084341
+      RhodiolaLifeMote_54: 636214758657646526
+      RhodiolaLifeMote_55: 286177159445941620
+      RhodiolaLifeMote_56: 107110207065578430
+      RhodiolaLifeMote_57: 995281720159747758
+      RhodiolaLifeMote_58: 1080433903516882652
+      RhodiolaLifeMote_59: 530564363645756808
+      RhodiolaLifeMote_60: 803078747043504934
+      RhodiolaLifeMote_61: 290624661122276172
+      RhodiolaLifeMote_62: 596510923036360701
+      RhodiolaLifeMote_63: 6304070771044605
+      RhodiolaLifeMote_64: 61667904118235199
+      RhodiolaLifeMote_65: 8018518318234544
+      RhodiolaLifeMote_66: 689378703019212929
+      RhodiolaLifeMote_67: 339522777501396544
+      RhodiolaLifeMote_68: 617456338444930772
+      RhodiolaLifeMote_69: 100329237078906324
+      RhodiolaLifeMote_70: 922427485575585100
+      RhodiolaLifeMote_71: 407845707493409473
+      RhodiolaLifeMote_72: 539151500274526632
+      RhodiolaLifeMote_73: 1072819921924281865
+      RhodiolaLifeMote_74: 494166162312891701
+      RhodiolaLifeMote_75: 1134805383408121107
+      RhodiolaLifeMote_76: 1102411262533471445
+      RhodiolaLifeMote_77: 743098384490224250
+      RhodiolaLifeMote_78: 1024624463812910944
+      RhodiolaLifeMote_79: 671903345191963320
+      RhodiolaLifeMote_80: 293843352022619742
+      RhodiolaLifeMote_81: 924802849999198985
+      RhodiolaLifeMote_82: 497773940880393460
+      RhodiolaLifeMote_83: 971813366494935990
+      RhodiolaLifeMote_84: 427137343717991049
+      RhodiolaLifeMote_85: 256504333717390021
+      RhodiolaLifeMote_86: 1024802321872167464
+      RhodiolaLifeMote_87: 175311832617979444
+      RhodiolaLifeMote_88: 496604770595744721
+      RhodiolaLifeMote_89: 392921677055861535
+      RhodiolaLifeMote_90: 278095972581056781
+      RhodiolaLifeMote_91: 1047046410473985936
+      RhodiolaLifeMote_92: 294380604596068918
+      RhodiolaLifeMote_93: 81554380755777782
+      RhodiolaLifeMote_94: 387867520543935933
+      RhodiolaLifeMote_95: 1127560254365763519
+      RhodiolaLifeMote_96: 258789885091982214
+      RhodiolaLifeMote_97: 782825024765474083
+      RhodiolaLifeMote_98: 782169300654329859
+      RhodiolaLifeMote_99: 1076049136103230868
+      RhodiolaLifeMote_100: 531492087275902145
+      RhodiolaLifeMote_101: 76857561700197372
+      RhodiolaLifeMote_102: 418761635239116656
+      RhodiolaLifeMote_103: 621699978675111442
+      RhodiolaLifeMote_104: 1099831485652124441
+      RhodiolaLifeMote_105: 389449400848942767
+      RhodiolaLifeMote_106: 734174572936228082
+      RhodiolaLifeMote_107: 977613987723526974
+      RhodiolaLifeMote_108: 1048289752481234725
+      RhodiolaLifeMote_109: 22247991089081025
+      RhodiolaLifeMote_110: 117489850438426505
+      RhodiolaLifeMote_111: 1038888521497794551
+      RhodiolaLifeMote_112: 1070326082063397329
+      RhodiolaLifeMote_113: 865835062697090669
+      RhodiolaLifeMote_114: 552127349218551524
+      RhodiolaLifeMote_115: 989598525020146275
+      RhodiolaLifeMote_116: 718709444562443429
+      RhodiolaLifeMote_117: 126333320886686951
+      RhodiolaLifeMote_118: 1121163145055607876
+      RhodiolaLifeMote_119: 231627531674152803
+      RhodiolaLifeMote_120: 574829212457601883
+      RhodiolaLifeMote_121: 697377942749775182
+      RhodiolaLifeMote_122: 8854444320411151
+      RhodiolaLifeMote_123: 147664612362398959
+      RhodiolaLifeMote_124: 507790969595936944
+      RhodiolaLifeMote_125: 879494247531763206
+      RhodiolaLifeMote_126: 978984344067989889
+      RhodiolaLifeMote_127: 485099356730180810
+      RhodiolaLifeMote_128: 620896745283968459
+      RhodiolaLifeMote_129: 51047968718329354
+      RhodiolaLifeMote_130: 686407706628589516
+      RhodiolaLifeMote_131: 14903463114000407
+      RhodiolaLifeMote_132: 129977565309393912
+      RhodiolaLifeMote_133: 708797905175419932
+      RhodiolaLifeMote_134: 358830154074082796
+      RhodiolaLifeMote_135: 876608017051039030
+      RhodiolaLifeMote_136: 325596004268139538
+      RhodiolaLifeMote_137: 596831384534482783
+      RhodiolaLifeMote_138: 88532408750884534
+      RhodiolaLifeMote_139: 498783865598642379
+      RhodiolaLifeMote_140: 739734853071500761
+      RhodiolaLifeMote_141: 64109403338030399
+      RhodiolaLifeMote_142: 848258043233944473
+      RhodiolaLifeMote_143: 1036465962323426848
+      RhodiolaLifeMote_144: 1065450692564748299
+      RhodiolaLifeMote_145: 523080415325483407
+      RhodiolaLifeMote_146: 712543688321172566
+      RhodiolaLifeMote_147: 627277830768042248
+      RhodiolaLifeMote_148: 639438571387602486
+      RhodiolaLifeMote_149: 450599233660985561
+      RhodiolaLifeMote_150: 1135547406028609237
+      RhodiolaLifeMote_151: 468039829275015569
+      RhodiolaLifeMote_152: 311715411028309764
+      RhodiolaLifeMote_153: 530337663937292648
+      RhodiolaLifeMote_154: 219144356053354895
+      RhodiolaLifeMote_155: 1027729530730402391
+      RhodiolaLifeMote_156: 436928828958918009
+      RhodiolaLifeMote_157: 6208762443319998
+      RhodiolaLifeMote_158: 906723603979310724
+      RhodiolaLifeMote_159: 1097029564670394689
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -11,7 +11,7 @@ public class Rhodiola : Shooter
     // no Twin Pod (Tommy, 2026-12-25: projectile attacks only): her attack is a flick of instant damage, not a projectile
     public override bool FiresTwinShots => false;
 
-    // the mote of life energy (RhodiolaProjectile): its trail goes on her drain's orb
+    // the old seed of life energy (RhodiolaProjectile): its sparkles are the ones that burst as her drain's orb rises and lands
     [FormerlySerializedAs("healProjectilePrefab")]
     [SerializeField] private GameObject lifeMotePrefab;
 
@@ -772,7 +772,6 @@ public class Rhodiola : Shooter
     [SerializeField] private Vector2 gemPixel = new Vector2(20f, 6f);
 
     public Vector3 StaffTipPosition => GemPointWorldPosition();
-    public SpriteRenderer BodyRenderer => GetMainRenderer();
 
     private Vector3 GemWorldPosition() => StaffArtPoint(false);
     // the crystal's point, its far end along the staff (RhodiolaStaffTips.TryGetPoint), or its middle for a frame not in it

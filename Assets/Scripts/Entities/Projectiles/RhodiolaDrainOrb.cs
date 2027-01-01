@@ -1,6 +1,7 @@
 using UnityEngine;
 
-// her drain's orb (Tommy, 2026-11-27: Resources/RhodiolaDrainOrb, the glowing in and out orb, 17 frames at 130 ms):
+// her drain's orb, the life mote: a glowing blossom that turns and breathes, with a smooth trail of sparkles (Tommy, 2027-01-01,
+// GD - Rhodiola Life Mote Prompt: "give me a new Life Mote, im not a fan of the current one i have"; RhodiolaTrail).
 // it leaves the insect she hit and arcs to the very point of the crystal on her staff (Tommy, 2027-01-01: "the part where it
 // bursts on the staff should be at the very tip of it"; the crystal's middle before), following it wherever her
 // animation takes it (a hop into her heal, the staff swung out sideways), and only lands there, never on her body.
@@ -12,8 +13,11 @@ using UnityEngine;
 // one last was and bursts there (Tommy, 2026-12-03; it used to fade out where it was); onArrive finds nothing to heal
 public class RhodiolaDrainOrb : MonoBehaviour
 {
-    private const float FrameSeconds = 0.13f;
-    private static Sprite[] _frames;
+    // its pictures: a row for every size from SmallestPixels to BiggestPixels across, a column for every step of its turn. eight
+    // steps are a fifth of a turn, and it has five petals, so it goes on turning. each is drawn as it is, never scaled or turned
+    private const int SmallestPixels = 3, BiggestPixels = 22, TurnSteps = 8;
+    private const float TurnStepsASecond = 20f;
+    private Sprite[] _blossom;
 
     private Rhodiola _owner;
     // the ally it flies to, or none for her staff's tip
@@ -35,6 +39,8 @@ public class RhodiolaDrainOrb : MonoBehaviour
     }
     private System.Action _onArrive;
     private SpriteRenderer _renderer;
+    // where it really is. it is drawn on the game pixel this is in
+    private Vector3 _at;
     private Vector3 _start;
     private float _arcHeight;
     private float _t;
@@ -60,13 +66,15 @@ public class RhodiolaDrainOrb : MonoBehaviour
     // the shortest line it paces its way by, so a very close insect's orb still takes a moment
     private const float MinLength = 0.3f;
 
-    // its size along the way: 75% of the orb's art (Tommy), times half at both ends and full in the middle. a mote
-    // launched smaller (sizeScale) takes that share of it
-    private const float SizeScale = 0.75f;
-    private float _size = SizeScale;
+    // its size along the way, in game pixels: it grows out of the insect to 60% as it rises, is full size halfway and 60% again as
+    // it lands, breathing in and out all the way. a mote launched smaller (sizeScale) takes that share of it (Claude's proposal)
+    private const float FullPixels = 19f, EndShare = 0.6f, GrowsFaster = 1.6f;
+    private const float Breath = 0.14f, BreathsASecond = 1.6f;
+    private const float AgeStep = 1f / 30f;
+    private float _share = 1f;
 
-    // the trailing glitter: the old seed's particle systems (trailSource, Rhodiola's life mote prefab, with
-    // Tommy's tuned fly and trail particles), riding with the orb and left to fade where it lands
+    // the sparkles of its bursts (Burst): the old seed's particle systems (trailSource, Rhodiola's life mote prefab), riding with
+    // the orb and left to fade where it lands. they trail nothing of their own any more
     private ParticleSystem[] _glitter;
 
     // from: where it rises (the insect's middle). riseHeight, riseTime: its rise straight up first. startSpeed,
@@ -79,12 +87,8 @@ public class RhodiolaDrainOrb : MonoBehaviour
         float arcPerUnit, float minArc, GameObject trailSource, System.Action onArrive,
         Entity target = null, float sizeScale = 1f, bool burstAtStart = true)
     {
-        if (_frames == null)
-        {
-            _frames = Resources.LoadAll<Sprite>("RhodiolaDrainOrb");
-            System.Array.Sort(_frames, (a, b) => FrameIndex(a).CompareTo(FrameIndex(b)));
-        }
-        if (owner == null || _frames.Length == 0) { onArrive?.Invoke(); return; }
+        Sprite[] blossom = GlowArt.Sheet("Rhodiola/RhodiolaLifeMote");
+        if (owner == null || blossom.Length < (BiggestPixels - SmallestPixels + 1) * TurnSteps) { onArrive?.Invoke(); return; }
 
         GameObject go = new GameObject("RhodiolaDrainOrb");
         go.layer = LayerMask.NameToLayer("Ignore Raycast");
@@ -94,10 +98,10 @@ public class RhodiolaDrainOrb : MonoBehaviour
         orb._target = target;
         orb._hasTarget = target != null;
         orb._lastDestination = from;
-        orb._size = SizeScale * Mathf.Max(0.01f, sizeScale);
-        orb._start = from;
-        go.transform.position = from;
-        go.transform.localScale = Vector3.one * (0.5f * orb._size);
+        orb._share = Mathf.Max(0.01f, sizeScale);
+        orb._blossom = blossom;
+        orb._start = orb._at = from;
+        go.transform.position = GlowArt.PixelMiddle(from * GlowArt.PixelsPerTile);
         orb.TakeGlitter(trailSource);
         // her hit on the insect (Tommy, 2026-11-27): the same ring of sparkles as the landing on her staff bursts out
         // where the orb rises. world space, so they stay on the insect's spot as the orb flies off
@@ -113,9 +117,8 @@ public class RhodiolaDrainOrb : MonoBehaviour
         orb._speedUpTime = Mathf.Max(0f, speedUpTime);
 
         orb._renderer = go.AddComponent<SpriteRenderer>();
-        orb._renderer.sprite = _frames[0];
-        SpriteRenderer body = owner.BodyRenderer;
-        if (body != null) orb._renderer.sharedMaterial = body.sharedMaterial;
+        orb._renderer.sprite = blossom[0];
+        if (GlowArt.Glow != null) orb._renderer.sharedMaterial = GlowArt.Glow;
         orb._renderer.sortingLayerName = SortingLayer;
         orb._renderer.sortingOrder = OrbOrder;
     }
@@ -128,8 +131,8 @@ public class RhodiolaDrainOrb : MonoBehaviour
     private const int RingOrder = 60;
     private const int GlitterOrder = 59;
 
-    // copies the trail source and keeps only its top particle systems, moved onto the orb (their own scaling is
-    // Local, so the orb's size doesn't change them); the rest of the copy goes
+    // copies the trail source and keeps only its top particle systems, moved onto the orb; the rest of the copy goes. they make no
+    // sparkles by themselves (Tommy, 2027-01-01: its trail is RhodiolaTrail's now), only the bursts they are told to
     private void TakeGlitter(GameObject trailSource)
     {
         if (trailSource == null) return;
@@ -148,6 +151,11 @@ public class RhodiolaDrainOrb : MonoBehaviour
         _glitter = taken.ToArray();
         foreach (ParticleSystem ps in _glitter)
         {
+            foreach (ParticleSystem any in ps.GetComponentsInChildren<ParticleSystem>(true))
+            {
+                ParticleSystem.EmissionModule makes = any.emission;
+                makes.enabled = false;
+            }
             foreach (ParticleSystemRenderer r in ps.GetComponentsInChildren<ParticleSystemRenderer>(true))
             {
                 r.sortingLayerName = SortingLayer;
@@ -165,9 +173,8 @@ public class RhodiolaDrainOrb : MonoBehaviour
         foreach (ParticleSystem ps in _glitter)
         {
             if (ps == null) continue;
-            // not SetParent(null, true): keeping the world size would rewrite the system's localScale to the orb's
-            // (half size at the tip), and these systems scale Local, drawing their sparkles by that localScale, so
-            // every sparkle snapped smaller as the orb landed (Tommy). as Projectile.OnBeforeDestroy does
+            // not SetParent(null, true): these systems scale Local, drawing their sparkles by their own localScale, which that
+            // would rewrite (every sparkle snapped smaller as the orb landed once, Tommy). as Projectile.OnBeforeDestroy does
             Transform t = ps.transform;
             Vector3 worldPos = t.position;
             Quaternion worldRot = t.rotation;
@@ -181,16 +188,53 @@ public class RhodiolaDrainOrb : MonoBehaviour
         _glitter = null;
     }
 
-    private static int FrameIndex(Sprite s)
+    // the blossom on the game pixel it is in, as big as it is this far along its way, and the sparkles it left since it was at
+    // before. along: 0 to 1, the share of its full size
+    private void Show(float along, Vector3 before)
     {
-        int cut = s.name.LastIndexOf('_');
-        return cut >= 0 && int.TryParse(s.name.Substring(cut + 1), out int i) ? i : 0;
+        float age = Mathf.Floor(_age / AgeStep) * AgeStep;
+        float breath = 1f + Breath * Mathf.Sin(2f * Mathf.PI * BreathsASecond * age);
+        int size = Mathf.Clamp(Mathf.RoundToInt(FullPixels * _share * along * breath), SmallestPixels, BiggestPixels);
+        int turn = Mathf.RoundToInt(TurnStepsASecond * age) % TurnSteps;
+        _renderer.sprite = _blossom[(size - SmallestPixels) * TurnSteps + turn];
+        transform.position = GlowArt.PixelMiddle(_at * GlowArt.PixelsPerTile);
+        LeaveSparkles(before);
+    }
+
+    // its trail (GD - Rhodiola Life Mote Prompt): so many a second, each from where it was at that moment and not from where it is
+    // this frame, or they would come in clumps. they drift off every way round it and take a little of its own speed along
+    private const float SparklesASecond = 50f;
+    private const float SparkleTurn = 2.4f;         // radians from one to the next
+    private const float SparkleFrom = 2.25f;        // game pixels round its middle
+    private const float SparkleTakes = 0.25f;       // the share of the mote's own speed
+    private const float SparkleSpeedMin = 2.5f, SparkleSpeedMax = 6f;   // game pixels a second
+    private const float SparkleLifeMin = 0.63f, SparkleLifeMax = 1.17f;
+    private float _sparklesDue;
+    private int _sparkles;
+
+    private void LeaveSparkles(Vector3 before)
+    {
+        float dt = Time.deltaTime;
+        if (dt <= 0f) return;
+        int layer = UnityEngine.SortingLayer.NameToID(SortingLayer);
+        Vector2 from = before * GlowArt.PixelsPerTile, to = _at * GlowArt.PixelsPerTile, speed = (to - from) / dt;
+        float had = _sparklesDue;
+        _sparklesDue += SparklesASecond * dt;
+        for (int i = 1; i <= _sparklesDue; i++)
+        {
+            float born = (i - had) / SparklesASecond, a = _sparkles++ * SparkleTurn;
+            Vector2 way = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
+            RhodiolaTrail.Add(Vector2.Lerp(from, to, born / dt) + way * (SparkleFrom * Mathf.Sqrt(Random.value)),
+                speed * SparkleTakes + way * Random.Range(SparkleSpeedMin, SparkleSpeedMax),
+                Random.Range(SparkleLifeMin, SparkleLifeMax), Random.value < 0.5f, born, layer, GlitterOrder);
+        }
+        _sparklesDue -= Mathf.Floor(_sparklesDue);
     }
 
     private void Update()
     {
         _age += Time.deltaTime;
-        _renderer.sprite = _frames[Mathf.FloorToInt(_age / FrameSeconds) % _frames.Length];
+        Vector3 before = _at;
 
         // a curve from where it rose to the followed tip, bowed up in the middle: as the tip moves the curve bends
         // with it, and at the end the orb is on the tip
@@ -204,11 +248,11 @@ public class RhodiolaDrainOrb : MonoBehaviour
             _riseAge += dt;
             float k = _riseTime > 0f ? Mathf.Clamp01(_riseAge / _riseTime) : 1f;
             float eased = 1f - (1f - k) * (1f - k);
-            transform.position = _hit + Vector3.up * (_riseHeight * eased);
-            if (k < 1f) return;
+            _at = _hit + Vector3.up * (_riseHeight * eased);
+            if (k < 1f) { Show(EndShare * Mathf.Min(1f, GrowsFaster * k), before); return; }
             // the flight starts from the top of the rise, its arc measured from there
             _flying = true;
-            _start = transform.position;
+            _start = _at;
             _arcHeight = Mathf.Max(_minArc, Vector2.Distance(_start, _end) * _arcPerUnit);
             _speed = _startSpeed;
         }
@@ -220,9 +264,8 @@ public class RhodiolaDrainOrb : MonoBehaviour
         Vector3 end = _end;
         Vector3 control = (_start + end) * 0.5f + Vector3.up * _arcHeight;
         float u = 1f - _t;
-        transform.position = u * u * _start + 2f * u * _t * control + _t * _t * end;
-        // half size as it leaves the insect, full size halfway, half size again as it reaches her (Tommy), all at 75%
-        transform.localScale = Vector3.one * ((0.5f + 0.5f * Mathf.Sin(Mathf.PI * _t)) * _size);
+        _at = u * u * _start + 2f * u * _t * control + _t * _t * end;
+        Show(EndShare + (1f - EndShare) * Mathf.Sin(Mathf.PI * _t), before);
 
         if (_t >= 1f) _landWait += dt;
         if (_t >= 1f && (((Vector2)(tip - _end)).sqrMagnitude <= LandGap * LandGap || _landWait >= MaxLandWait))
