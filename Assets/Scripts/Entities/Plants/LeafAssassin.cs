@@ -38,7 +38,7 @@ public class LeafAssassin : Aura
     private float PassiveStealth   => (LeafStats?.passiveStealth ?? 0.12f) + (LeafStats?.path2StealthPerLevel ?? 0.02f) * effectivePath2Level;
     private float CritPerLevel     => LeafStats?.path1CriticalChancePerLevel ?? 0.03f;
     // where no light reaches him (Tommy, 2026-12-29: "when in darkness/non-illuminated, double these numbers", his passive's Evasion and
-    // Stealth and the Critical Chance of his Attack levels). where he is himself, so out on the road too, as the Silverfish has it
+    // Stealth, and his Critical Chance). where he is himself, so out on the road too, as the Silverfish has it
     private bool InDarkness        => DarknessManager.instance != null && !DarknessManager.instance.IsIlluminated(transform.position);
     private float LethalRange      => LeafStats?.lethalRange ?? 4f;
     private float LethalDamage     => (LeafStats?.lethalDamage ?? 1.5f) + (LeafStats?.path2LethalDamagePerLevel ?? 0.2f) * effectivePath2Level;
@@ -650,7 +650,10 @@ public class LeafAssassin : Aura
         float dark = InDarkness ? LeafStats?.darknessMultiplier ?? 2f : 1f;
         baseEvasion = PassiveEvasion * dark;
         baseStealth = PassiveStealth * dark;
-        baseCriticalChance = (data != null ? data.baseCriticalChance : 0.05f) + CritPerLevel * effectivePath1Level * dark;
+        baseCriticalChance = (data != null ? data.baseCriticalChance : 0.05f) + CritPerLevel * effectivePath1Level;
+        // all of it, whatever it comes from (Tommy, 2027-01-01: "When in Darkness, his Critical Chance is doubled."; only what his
+        // Attack levels give until then)
+        criticalChanceTotalMultiplier = dark;
         baseMovementSpeed = LeafStats?.baseMovementSpeed ?? 3f;
         movementSpeed = Mathf.Max(0f, baseMovementSpeed + movementSpeedAdder + baseMovementSpeed * movementSpeedMultiplier);
         base.UpdateStats();
@@ -1406,9 +1409,10 @@ public class LeafAssassin : Aura
         float first = LeafStats?.behindDamage ?? 1.2f, each = LeafStats?.path1BehindDamagePerLevel ?? 0.2f;
         string damage = InColour(details ? $"[{StrikeShare * 100f:F0}% Attack Damage]" : $"{attackDamage * StrikeShare:F0}");
         string behind = Green(details ? $"[({first * 100f:F0}%) + ({each * 100f:F0}%/Lvl.)]" : $"{BehindDamage * 100f:F0}%");
-        return $"The Leaf Assassin leaves his tile to chase after his targets.\n\n" +
+        return $"The Leaf Assassin may share a tile with another plant, and may leave his tile to chase after his targets.\n\n" +
                $"Strikes his target twice, dealing {damage} {PlantData.DamageTypeLabel(damageType)} on each hit.\n\n" +
-               $"He may Backstab his targets, dealing {behind} damage.";
+               $"He may {Green("Backstab")} his targets, dealing {behind} damage.\n\n" +
+               $"When in <color=#6A5ACD><b>Darkness</b></color>, his <color=#FFD700><b>Critical Chance</b></color> is doubled.";
     }
 
     public override string GetPath1Description(bool details = false)
@@ -1418,8 +1422,8 @@ public class LeafAssassin : Aura
         return $"Attack:\n\n{AttackText(details)}\n\n{UpgradesBreak}" +
                $"Increase {Green("Base Attack Damage")} by {Green($"{damage:0.#}")} per level. [{Green($"+{damage * effectivePath1Level:0.#}")}]\n\n" +
                $"Increase {Green("Base Attack Speed")} by {Green($"{speed:F2}")} per level. [{Green($"+{speed * effectivePath1Level:F2}")}]\n\n" +
-               $"Increase <color=#FFD700><b>Critical Chance</b></color> by {Green($"{CritPerLevel * 100f:0.#}%")} per level, doubled while he is in darkness. [{Green($"+{CritPerLevel * effectivePath1Level * 100f:0.#}%")}]\n\n" +
-               $"Increase Backstab damage by {Green($"{behind * 100f:F0}%")} per level. [{Green($"+{behind * effectivePath1Level * 100f:F0}%")}]\n\n" +
+               $"Increase <color=#FFD700><b>Critical Chance</b></color> by {Green($"{CritPerLevel * 100f:0.#}%")} per level. [{Green($"+{CritPerLevel * effectivePath1Level * 100f:0.#}%")}]\n\n" +
+               $"Increase {Green("Backstab")} damage by {Green($"{behind * 100f:F0}%")} per level. [{Green($"+{behind * effectivePath1Level * 100f:F0}%")}]\n\n" +
                $"{Level5Section(path1Level, $"Kills and assists turn him {Green("Invisible")} for {Green($"{InvisibleSeconds:0.#}")} seconds. No insect sees or targets him while it lasts.")}\n\n" +
                LevelLine(path1Level, effectivePath1Level) + ShiftHint(details);
     }
@@ -1439,7 +1443,7 @@ public class LeafAssassin : Aura
         return $"Can share a tile with another plant.\n\n" +
                $"Leaves his tile to fight insects on the ground within {Green($"{attackRange:0.#}")} tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him. The one he is fighting stops to fight back once it sees him.\n\n" +
                $"Gains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.12f, look?.path2EvasionPerLevel ?? 0.02f)} {Green("Evasion")} and " +
-               $"{Share(PassiveStealth, look?.passiveStealth ?? 0.12f, look?.path2StealthPerLevel ?? 0.02f)} {Green("Stealth")}, the chance to stay unseen after he attacks. Both are doubled while he is in darkness.\n\n" +
+               $"{Share(PassiveStealth, look?.passiveStealth ?? 0.12f, look?.path2StealthPerLevel ?? 0.02f)} {Green("Stealth")}, the chance to stay unseen after he attacks. Both are doubled while he is in <color=#6A5ACD><b>Darkness</b></color>.\n\n" +
                $"{Green("Lethal Strike:")} every {Green(details ? $"[({data?.basePassiveCooldown ?? 10f:0.#}) - ({LethalCooldownPerLevel:0.#}/Lvl.)]" : $"{passiveCooldown:0.#}")} seconds, teleports behind the strongest flying insect within {Green($"{LethalRange:0.#}")} tiles, " +
                $"dealing {damage} {PlantData.DamageTypeLabel(damageType)} as an attack from behind, and grounds it for {Green($"{LethalGroundSeconds:0.#}")} seconds. Carriers drop the insect they are carrying.";
     }
@@ -1480,7 +1484,7 @@ public class LeafAssassin : Aura
                $"Increase {Green("Skill Duration")} by {Green($"{CutSecondsPerLevel:0.##}s")} per level. [{Green($"+{CutSecondsPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"Reduce {Green("Move")} cooldown by {Green($"{MoveCooldownPerLevel:0.##}s")} per level. [{Green($"-{MoveCooldownPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, $"All strikes are considered Backstabs.\n\nOther insects than the main target caught in the way take {InColour(details ? $"{CaughtDamage * 100f:F0}%" : $"{attackDamage * CutDamage * BehindDamage * CaughtDamage:F0}")} damage.")}\n\n" +
+               $"{Level5Section(path3Level, $"All strikes are considered {Green("Backstabs")}.\n\nOther insects than the main target caught in the way take {InColour(details ? $"{CaughtDamage * 100f:F0}%" : $"{attackDamage * CutDamage * BehindDamage * CaughtDamage:F0}")} damage.")}\n\n" +
                LevelLine(path3Level, effectivePath3Level) + ShiftHint(details);
     }
 }

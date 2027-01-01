@@ -19,5 +19,5 @@ public class Silverfish : Insect
 
     public override string GetAbilityDescription() =>
         "<color=green><b>Silver Ellusivity</b></color>: doubles the total " +
-        "<color=green><b>Evasion</b></color> stat while in darkness.";
+        "<color=green><b>Evasion</b></color> stat while in <color=#6A5ACD><b>Darkness</b></color>.";
 }

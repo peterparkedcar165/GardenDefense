@@ -46,7 +46,7 @@ public class Duskdarter : FlyingInsect, ICarrierInsect
     // Taunt's colour is a proposal: nothing coloured the word before
     public override string GetAbilityDescription() =>
         "May pick up an insect, allowing it to travel at a quicker rate while flying. Gains " +
-        $"<color=green><b>{(DDData?.darkMovementSpeedBonus ?? 0.25f) * 100f:F0}%</b></color> <color=green><b>Movement Speed</b></color> when in darkness. " +
+        $"<color=green><b>{(DDData?.darkMovementSpeedBonus ?? 0.25f) * 100f:F0}%</b></color> <color=green><b>Movement Speed</b></color> when in <color=#6A5ACD><b>Darkness</b></color>. " +
         "Immune to plant-based <color=#FF8C00><b>Taunt</b></color> effects.";
 
     protected override void Update()
