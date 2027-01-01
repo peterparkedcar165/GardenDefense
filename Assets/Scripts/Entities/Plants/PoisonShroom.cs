@@ -42,10 +42,10 @@ public class PoisonShroom : Shooter
 
     // MIND CONTROL, his skill (Tommy, 2026-12-25, GD - Poison Shroom Mind Control Prompt; it was the poison field, whose
     // PoisonField, PoisonBlob and prefabs nothing uses any more): how many insects can be under it at once (Tommy, 2026-12-26:
-    // 3, SkillHeld), and what the one he takes gets: Attack Damage per Skill level (proposal), and Max Health (Tommy,
+    // 3, SkillHeld), and what the one he takes gets: Attack Damage per Skill level (20%, Tommy 2027-01-01; 10% before), and Max Health (Tommy,
     // 2026-12-27: "change the max health bonus to 50% + 25% per level")
     public int MaxControlled => Mathf.Max(1, PSData?.maxControlled ?? 2);
-    public float ControlledAttackBonus => (PSData?.path3ControlledAttackPerLevel ?? 0.1f) * effectivePath3Level;
+    public float ControlledAttackBonus => (PSData?.path3ControlledAttackPerLevel ?? 0.2f) * effectivePath3Level;
     public float ControlledHealthBonus => (PSData?.baseControlledHealthBonus ?? 0.5f) + (PSData?.path3ControlledHealthPerLevel ?? 0.25f) * effectivePath3Level;
 
     // reused by FindTarget on every call (cleared first) so targeting makes no garbage; only
@@ -677,7 +677,7 @@ public class PoisonShroom : Shooter
 
     public override string GetPath3Description(bool details = false)
     {
-        float adpl = PSData?.path3ControlledAttackPerLevel ?? 0.1f;
+        float adpl = PSData?.path3ControlledAttackPerLevel ?? 0.2f;
         float hppl = PSData?.path3ControlledHealthPerLevel ?? 0.25f;
         string desc = details
             ? $"Take over an insect's mind, granting it <color=green><b>[({(PSData?.baseControlledHealthBonus ?? 0.5f) * 100f:F0}%) + ({hppl * 100f:F0}%/Lvl.)]</b></color> <color=red><b>Max Health</b></color>. For the remainder of its lifetime, it walks backwards along the path and fights for the garden."

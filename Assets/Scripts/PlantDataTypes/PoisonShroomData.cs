@@ -42,7 +42,7 @@ public class PoisonShroomData : PlantData
     [Tooltip("how many insects can be under Mind Control at once, every Poison Shroom's counted together; with that many the skill can't be cast (Tommy, 2026-12-28: 2; it was 3)")]
     public int maxControlled = 2;
     [Tooltip("Attack Damage the insect he turns gets per Skill level (Claude's number, proposal: 10%)")]
-    public float path3ControlledAttackPerLevel = 0.1f;
+    public float path3ControlledAttackPerLevel = 0.2f;
     [Tooltip("Max Health the insect he turns gets whatever his Skill level (Tommy, 2026-12-27: 50%)")]
     public float baseControlledHealthBonus = 0.5f;
     [Tooltip("Max Health it gets on top per Skill level (Tommy, 2026-12-27: 25%, it was 10%)")]
