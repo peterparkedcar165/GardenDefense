@@ -1478,16 +1478,13 @@ public class LeafAssassin : Aura
 
     private string SkillText(bool details)
     {
-        string lasts = Green(details ? $"[({data?.baseSkillDuration ?? 3f:0.#}) + ({CutSecondsPerLevel:0.#}/Lvl.)]s" : $"{skillDuration:0.#}s");
+        string lasts = Green(details ? $"[({data?.baseSkillDuration ?? 3f:0.#}) + ({CutSecondsPerLevel:0.#}/Lvl.)]" : $"{skillDuration:0.#}");
         // at max level every strike is a backstab, so there the number is what each of them deals
         float backstab = IsPath3Maxed ? BehindDamage : 1f;
         string damage = InColour(details ? $"[(({(LeafStats?.cutDamage ?? 1f) * 100f:F0}%) + ({CutDamagePerLevel * 100f:F0}%/Lvl.)) Attack Damage{(IsPath3Maxed ? $" x {BehindDamage * 100f:F0}%" : "")}]" : $"{attackDamage * CutDamage * backstab:F0}");
         string wait = Green(details ? $"[({LeafStats?.relocateCooldown ?? 30f:0.#}) - ({MoveCooldownPerLevel:0.#}/Lvl.)]" : $"{RelocateCooldown:0.#}");
-        return $"Gains {Green("Thousand Cuts")} for {lasts}. During it he vanishes and strikes every {Green($"{CutInterval:0.###}s")}. Before each strike he teleports to a random insect within {Green($"{attackRange:0.#}")} tiles of his tile, flying or not, " +
-               $"and deals {damage} {PlantData.DamageTypeLabel(damageType)}.\n\n" +
-               "Nothing can target or hurt him until he is back on his tile.\n\n" +
-               $"With no insect within reach he waits on his tile for the next one. When {Green("Thousand Cuts")} ends, he goes back to his normal attacks.\n\n" +
-               $"{Green("Move:")} can be sent to another tile every {wait} seconds.";
+        return $"For the next {lasts} seconds, the {InColour(DisplayName)} vanishes then teleports to random insects dealing {damage} {PlantData.DamageTypeLabel(damageType)} every {Green($"{CutInterval:0.###}")} seconds.\n\n" +
+               $"{Green("Relocate:")} The {InColour(DisplayName)} can be relocated. (Cooldown: {wait} seconds)";
     }
 
     public override string GetPath3Description(bool details = false)
@@ -1495,7 +1492,7 @@ public class LeafAssassin : Aura
         return $"Skill:\n\n{SkillText(details)}\n\n{UpgradesBreak}" +
                $"Increase damage by {Green($"{CutDamagePerLevel * 100f:F0}%")} of Attack Damage per level. [{Green($"+{CutDamagePerLevel * effectivePath3Level * 100f:F0}%")}]\n\n" +
                $"Increase {Green("Skill Duration")} by {Green($"{CutSecondsPerLevel:0.##}s")} per level. [{Green($"+{CutSecondsPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
-               $"Reduce {Green("Move")} cooldown by {Green($"{MoveCooldownPerLevel:0.##}s")} per level. [{Green($"-{MoveCooldownPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
+               $"Reduce {Green("Relocate")} cooldown by {Green($"{MoveCooldownPerLevel:0.##}s")} per level. [{Green($"-{MoveCooldownPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
                $"{Level5Section(path3Level, $"All strikes are considered <color=#6A5ACD><b>Backstabs</b></color>.\n\nOther insects than the main target caught in the way take {InColour(details ? $"{CaughtDamage * 100f:F0}%" : $"{attackDamage * CutDamage * BehindDamage * CaughtDamage:F0}")} damage.")}\n\n" +
                LevelLine(path3Level, effectivePath3Level) + ShiftHint(details);
