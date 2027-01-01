@@ -999,7 +999,7 @@ public class LeafAssassin : Aura
     public override void OnPath1Upgrade(int level)
     {
         if (data == null) return;
-        baseAttackDamage = data.baseAttackDamage + (LeafStats?.path1AttackDamagePerLevel ?? 4f) * level;
+        baseAttackDamage = data.baseAttackDamage + (LeafStats?.path1AttackDamagePerLevel ?? 8f) * level;
         baseAttackSpeed  = data.baseAttackSpeed  + (LeafStats?.path1AttackSpeedPerLevel  ?? 0.05f) * level;
     }
 
@@ -1431,7 +1431,7 @@ public class LeafAssassin : Aura
 
     public override string GetPath1Description(bool details = false)
     {
-        float damage = LeafStats?.path1AttackDamagePerLevel ?? 4f, speed = LeafStats?.path1AttackSpeedPerLevel ?? 0.05f;
+        float damage = LeafStats?.path1AttackDamagePerLevel ?? 8f, speed = LeafStats?.path1AttackSpeedPerLevel ?? 0.05f;
         float behind = LeafStats?.path1BehindDamagePerLevel ?? 0.1f;
         return $"Attack:\n\n{AttackText(details)}\n\n{UpgradesBreak}" +
                $"Increase {Green("Base Attack Damage")} by {Green($"{damage:0.#}")} per level. [{Green($"+{damage * effectivePath1Level:0.#}")}]\n\n" +

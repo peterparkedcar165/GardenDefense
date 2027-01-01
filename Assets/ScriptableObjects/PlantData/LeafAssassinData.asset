@@ -138,7 +138,7 @@ MonoBehaviour:
       maxPitch: 1.05
       alwaysPlay: 0
   swingLead: 0.06
-  path1AttackDamagePerLevel: 6
+  path1AttackDamagePerLevel: 8
   path1AttackSpeedPerLevel: 0.05
   behindDamage: 1.25
   path1BehindDamagePerLevel: 0.1

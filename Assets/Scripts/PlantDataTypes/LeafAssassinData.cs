@@ -25,7 +25,7 @@ public class LeafAssassinData : PlantData
     public float swingLead = 0.06f;
 
     [Header("Path 1 Scaling")]
-    public float path1AttackDamagePerLevel = 4f;
+    public float path1AttackDamagePerLevel = 8f;
     public float path1AttackSpeedPerLevel = 0.05f;
     [Tooltip("what his attacks from behind deal, in all: 1.25 is 125%")]
     public float behindDamage = 1.25f;
