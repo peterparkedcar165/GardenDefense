@@ -18,8 +18,8 @@ public partial class Iris
     public float HitBackShare => Mathf.Max(0f, armor) * (IrisStats?.hitBackPerArmor ?? 0.03f);
 
     // of her own Armor, what the plant she protects gets on top of its own (Tommy, 2026-12-31: "when protecting a plant, 50% of the
-    // iris' armor is given to it", "+10% armor given per level"). she keeps hers (Claude's reading), whatever it is at the moment
-    public float ArmorGiven => (IrisStats?.baseArmorGiven ?? 0.5f) + (IrisStats?.path2ArmorGivenPerLevel ?? 0.1f) * effectivePath2Level;
+    // iris' armor is given to it", "+10% armor given per level"; 2027-01-01: "make it start at 25%"). she keeps hers (Claude's reading), whatever it is at the moment
+    public float ArmorGiven => (IrisStats?.baseArmorGiven ?? 0.25f) + (IrisStats?.path2ArmorGivenPerLevel ?? 0.1f) * effectivePath2Level;
 
     // who has some of it now, and how much
     private Plant _armored;

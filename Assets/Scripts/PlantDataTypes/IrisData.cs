@@ -68,8 +68,8 @@ public class IrisData : PlantData
     [Tooltip("of each direct hit on the plant, after its armor, what she takes of it as true damage, e.g. 0.5 = 50%")]
     [Range(0f, 1f)] public float baseGuardShare = 0.5f;
     public float path2GuardSharePerLevel = 0.05f;
-    [Tooltip("of her own Armor, what the plant gets on top of its own while she protects it, e.g. 0.5 = 50% (Tommy, 2026-12-31)")]
-    public float baseArmorGiven = 0.5f;
+    [Tooltip("of her own Armor, what the plant gets on top of its own while she protects it, e.g. 0.25 = 25% (Tommy, 2027-01-01, 50% before)")]
+    public float baseArmorGiven = 0.25f;
     public float path2ArmorGivenPerLevel = 0.1f;
     [Tooltip("each time she takes damage off another plant (Tommy, 2026-12-30), and each time she hits back (Tommy, 2027-01-01)")]
     public SoundEffect blockSound;

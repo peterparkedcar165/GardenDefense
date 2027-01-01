@@ -157,7 +157,7 @@ MonoBehaviour:
   waterweightFallDamageResistanceShred: 0.15
   baseGuardShare: 0.5
   path2GuardSharePerLevel: 0.05
-  baseArmorGiven: 0.5
+  baseArmorGiven: 0.25
   path2ArmorGivenPerLevel: 0.1
   blockSound:
     clips:
