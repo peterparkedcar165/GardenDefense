@@ -98,14 +98,14 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0f;
     }
 
-    // the Garden Health bonus on a won level's exp (Tommy, 2026-11-29): +100% for a perfect garden, none from 100, -50%
-    // under 100. perfect is 200 or more whatever the maximum (Tommy, 2026-11-30, GD - Nursery Round 2 Prompt: "perfect is
+    // the Garden Health bonus on a won level's exp (Tommy, 2026-11-29): +100% for a perfect garden, none below it (-50%
+    // under 100 until 2027-01-01, Tommy: "remove the exp penalty for when garden health is under 100"). perfect is 200 or more whatever the maximum (Tommy, 2026-11-30, GD - Nursery Round 2 Prompt: "perfect is
     // >200"), so the Garden Health bought in the nursery (225, 250) is a cushion. 180 since 2026-12-09 (Tommy: "let's make
     // the perfect score be 180 health rather than 200"), so a fresh garden can lose 20 and stay perfect. a level starting
     // under 180 is perfect when whole
     public const int PerfectGardenHealth = 180;
     public float GardenHealthExpShare =>
-        playerHealth >= Mathf.Min(PerfectGardenHealth, playerMaxHealth) ? 1f : playerHealth >= 100 ? 0f : -0.5f;
+        playerHealth >= Mathf.Min(PerfectGardenHealth, playerMaxHealth) ? 1f : 0f;
 
     // leaving a level from its end screens: its menus closed, the fade on real time, time running again as the next
     // scene loads

@@ -218,7 +218,7 @@ public class ProceduralLevel : SpawnManager
         List<Plant.ExpGain> gains = Plant.CommitLostLevelExp(save);
         VictoryScreen.Result result = VictoryScreen.Collect(number, gains, save);
         result.lost = true;
-        // a loss has no Garden Health part, neither its bonus nor its cut
+        // a loss has no Garden Health part
         result.healthShare = 0f;
         result.progress = level != null ? level.Progress : 0f;
         if (save) SaveManager.instance?.SaveLostLevelExp();

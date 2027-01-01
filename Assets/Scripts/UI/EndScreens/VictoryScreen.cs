@@ -399,7 +399,7 @@ public class VictoryScreen : MonoBehaviour
         TopLeft(c.bar.root, 0f, 218f, col, 30f);
         c.total = LabelAt(column, "+0 EXP", 20f, ExpGreen, col / 2f, 256f, col);
 
-        string share = (r.healthBonus >= 0 && result.healthShare >= 0f ? "+" : "") + Mathf.RoundToInt(result.healthShare * 100f) + "%";
+        string share = "+" + Mathf.RoundToInt(result.healthShare * 100f) + "%";
         if (!result.lost)
             c.health = BuildPopup(column, col, r.healthBonus, "(" + share + " Garden Health)", tight);
         if (r.firstClearBonus > 0)
@@ -419,13 +419,12 @@ public class VictoryScreen : MonoBehaviour
         return c;
     }
 
-    // a bonus popup: its amount (green, red for the penalty) over its bracket, under the total
+    // a bonus popup: its amount over its bracket, under the total
     private static Popup BuildPopup(RectTransform column, float col, int amount, string bracket, bool tight)
     {
         RectTransform box = NewRect("Popup", column);
         Centred(box, col / 2f, 256f + 26f, col + 40f, 52f);
-        string words = (amount < 0 ? "-" + (-amount) : "+" + amount) + " EXP";
-        LabelAt(box, words, 20f, amount < 0 ? Penalty : ExpGreen, (col + 40f) / 2f, 0f, col + 40f);
+        LabelAt(box, "+" + amount + " EXP", 20f, ExpGreen, (col + 40f) / 2f, 0f, col + 40f);
         TextMeshProUGUI b = LabelAt(box, bracket, 20f, Cream, (col + 40f) / 2f, 26f, col + 40f);
         if (tight) Spacing(b, -1f);
         CanvasGroup group = box.gameObject.AddComponent<CanvasGroup>();
@@ -761,8 +760,6 @@ public class VictoryScreen : MonoBehaviour
             + (c.firstClear != null ? r.firstClearBonus * EaseOut((t - firstIn) / CountLength) : 0f)
             + (c.wisdom != null ? r.wisdomBonus * EaseOut((t - wisdomIn) / CountLength) : 0f);
         SetText(c.total, "+" + Mathf.Max(0, Mathf.RoundToInt(total)) + " EXP");
-        bool penalty = r.healthBonus < 0 && t >= healthIn && t < healthIn + 500f;
-        c.total.color = penalty ? Penalty : ExpGreen;
         float swell = Mathf.Max(c.health != null ? Swell(t - healthIn) : 0f, c.firstClear != null ? Swell(t - firstIn) : 0f, c.wisdom != null ? Swell(t - wisdomIn) : 0f);
         Holder(c.total).localScale = Vector3.one * (1f + 0.15f * swell);
 
