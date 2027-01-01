@@ -756,13 +756,18 @@ public class LeafAssassin : Aura
     // ---------- his dash and stab ----------
     // Tommy's animation, for Lethal Strike and Thousand Cuts (GD - Leaf Assassin Dash and Stab Prompt, 2026-12-29): he appears behind
     // an insect, dashes at it and stabs. he goes along with it until then, a flyer at its height, and the strike lands as the 4th
-    // picture shows. the seconds are the game's, so they stop when it is paused
+    // picture shows. the seconds are the game's, so they stop when it is paused. in Thousand Cuts he doesn't stop behind it: he dashes
+    // on through it and fades out past it (Tommy, 2027-01-01: "make him dash past through the insect and then fade out", and "but dont
+    // change lethal strike")
     public const int StabFrame = 4;
     private LeafAssassinData.StabStep[] _dash;   // null while he is in none
     private static readonly LeafAssassinData.StabStep[] NoSteps = new LeafAssassinData.StabStep[0];
     private Insect _dashAt;
     private float _dashTime, _dashScale, _dashSide;
     private bool _stabbed;
+    // from his strike on through the insect, and how far his image slides on from there as it fades
+    private Vector2 _passFrom, _passTo;
+    private float _passSlide;
 
     // his dash is heard from when he appears, in place of the swing (Tommy, 2026-12-29: "sound that plays when dashing, aka the
     // passive against a flyer or the skill on every hit"). it is longer than a strike of Thousand Cuts, so each dash fades out the
@@ -779,7 +784,8 @@ public class LeafAssassin : Aura
     // a puff of leaves where he was, and he is behind the insect. scale: how much longer its steps last
     private void Appear(Insect insect, LeafAssassinData.StabStep[] steps, float scale)
     {
-        DashOff(insect);
+        // between two strikes of Thousand Cuts he has faded out already, past the last insect
+        if (_place != Place.Cutting || _lastCut == null || (_dash != null && !_stabbed)) DashOff(insect);
         Puff((Vector2)transform.position + Vector2.up * (_run.Hop + BodyHeight), TeleportPuff);
         _dash = steps ?? NoSteps;
         _dashAt = insect;
@@ -807,11 +813,12 @@ public class LeafAssassin : Aura
         return far;
     }
 
-    // where a dash at this insect is, at its back and at its height. side: the way it looks. share: how much of the way to it is done
-    public Vector2 DashPoint(Insect insect, float side, float share, out float height)
+    // where a dash at this insect is, at its back and at its height. side: the way it looks. share: how much of the way to it is done.
+    // through: a strike of Thousand Cuts, which lands closer to it as he goes on
+    public Vector2 DashPoint(Insect insect, float side, float share, bool through, out float height)
     {
         height = insect.isFlying ? Mathf.Max(0.2f, insect.GetAimPoint().y - insect.transform.position.y - 0.2f) : 0f;
-        float from = LeafStats?.dashFrom ?? 1.2f, to = LeafStats?.dashTo ?? 0.55f;
+        float from = LeafStats?.dashFrom ?? 1.2f, to = through ? LeafStats?.cutDashTo ?? 0.3f : LeafStats?.dashTo ?? 0.55f;
         if (!insect.isFlying)
         {
             // on its ground all the way: beside a cliff he appears closer behind it, and his dash is shorter (Claude's numbers)
@@ -821,12 +828,32 @@ public class LeafAssassin : Aura
         return (Vector2)insect.transform.position + new Vector2(-side * Mathf.Lerp(from, to, share), 0f);
     }
 
+    // where a strike of Thousand Cuts takes him, through the insect and past it. slide: how much further his image goes as it fades.
+    // on the insect's ground too: before a cliff he stops, just past it at the least (Claude's numbers)
+    public Vector2 PassPoint(Insect insect, float side, out float slide)
+    {
+        float past = LeafStats?.cutDashPast ?? 1f;
+        slide = LeafTrail.FadeOutTiles;
+        if (!insect.isFlying)
+        {
+            float room = RoomBehind(insect, -side, past + slide);
+            past = Mathf.Min(past, Mathf.Max(0.3f, room));
+            slide = Mathf.Clamp(room - past, 0f, slide);
+        }
+        return (Vector2)insect.transform.position + new Vector2(side * past, 0f);
+    }
+
     private void GoAlong(float share)
     {
-        Vector2 before = _run.Position;
-        _run.Hover(DashPoint(_dashAt, _dashSide, share, out float height), height);
-        transform.position = At(_run.Position);
-        _trail += Vector2.Distance(before, _run.Position);
+        Vector2 at = DashPoint(_dashAt, _dashSide, share, _place == Place.Cutting, out float height);
+        GoTo(at, height);
+    }
+
+    private void GoTo(Vector2 at, float height)
+    {
+        _trail += Vector2.Distance(_run.Position, at);
+        _run.Hover(at, height);
+        transform.position = At(at);
     }
 
     // goes on with it for this long, and out of it at its end (_dash null). false when the insect is gone before the stab
@@ -835,23 +862,40 @@ public class LeafAssassin : Aura
         if (_dash == null) return true;
         if (!_stabbed && !Strikable(_dashAt)) return false;
         _dashTime += dt;
+        float until = SecondsOf(_dash, StabFrame) * _dashScale, end = SecondsOf(_dash, int.MaxValue) * _dashScale;
         if (!_stabbed)
         {
-            float until = SecondsOf(_dash, StabFrame) * _dashScale;
             GoAlong(until > 0f ? Mathf.Clamp01(_dashTime / until) : 1f);
             if (_dashTime >= until)
             {
                 _stabbed = true;
-                if (_place == Place.Cutting) Cut(_dashAt); else StabFlyer(_dashAt);
+                if (_place == Place.Cutting)
+                {
+                    _passFrom = _run.Position;
+                    _passTo = PassPoint(_dashAt, _dashSide, out _passSlide);
+                    Cut(_dashAt);
+                }
+                else StabFlyer(_dashAt);
             }
         }
-        if (_dash != null && _stabbed && _dashTime >= SecondsOf(_dash, int.MaxValue) * _dashScale)
+        if (_dash == null || !_stabbed) return true;
+        bool cutting = _place == Place.Cutting;
+        // on through it, also when the strike killed it
+        if (cutting) GoTo(Vector2.Lerp(_passFrom, _passTo, end > until ? Mathf.Clamp01((_dashTime - until) / (end - until)) : 1f), _run.Hop);
+        if (_dashTime >= end)
         {
-            // gone again in Thousand Cuts. after the last strike his image stays a moment, after the others he dashes off (DashOff)
-            if (_place == Place.Cutting && LastCut) LeaveImage();
+            // gone again: he fades out as he dashes on, while he is behind the next one already
+            if (cutting) FadeOut();
             _dash = null;
         }
         return true;
+    }
+
+    private void FadeOut()
+    {
+        if (_body == null || LeafStats == null) return;
+        LeafTrail.FadeOut(_body, NormalSpriteMaterial, DashPicture(LeafStats.dashStabFrames),
+            _body.transform.position + Vector3.up * (_run.Hop - _shownHop), _faceRight, _passSlide, _run.InAir ? _restOrder + 1 : _restOrder);
     }
 
     // an attack, so Entity.Damage plays his hit sound when it lands, and it can crit (Tommy, 2026-12-29: "all of his attacks should be
@@ -928,7 +972,6 @@ public class LeafAssassin : Aura
     private ThousandCutsEffect _cuts;
     // no strike begins with less than this left, so rounding adds none
     private const float CutSecondsSlack = 0.01f;
-    private bool LastCut => _cutSeconds - _nextCut <= CutSecondsSlack;
     private Insect _lastCut;
 
     // not on his way to a new tile, and not again before he is back
@@ -1194,8 +1237,8 @@ public class LeafAssassin : Aura
     private bool _posed;
 
     // his afterimages (Tommy, 2026-12-29: "afterimages of the leafranger himself", as he runs and "whenever he uses his skill"; the
-    // dash of Lethal Strike leaves them too, Claude's pick): one every so many tiles he runs, closer together as he dashes, and one
-    // where he goes from to appear behind an insect
+    // dash of Lethal Strike leaves them too, Claude's pick): one every so many tiles he runs, closer together as he dashes at a
+    // flyer, and one where he goes from to appear behind an insect
     private const float TrailEvery = 0.35f, DashTrailEvery = 0.2f;
     private int _imageFrame = -1;
 
@@ -1210,7 +1253,7 @@ public class LeafAssassin : Aura
     }
 
     // where he blinks from he is seen dashing off toward the insect, up to the stab, while he is already behind it (LeafTrail.Dash):
-    // for Lethal Strike and every strike of Thousand Cuts, whose time stays as it is
+    // for Lethal Strike and the first strike of Thousand Cuts, whose time stays as it is. after the others he fades out (FadeOut)
     private void DashOff(Insect insect)
     {
         if (_body == null || LeafStats == null) return;
@@ -1259,7 +1302,7 @@ public class LeafAssassin : Aura
         // in Thousand Cuts he is there for each strike, and between two only the player who has him selected sees a little of him
         SetSeen(_place == Place.Cutting ? _dash != null ? 1f : IsSelected ? CuttingAlpha : 0f : Invisible ? InvisibleAlpha : 1f);
         // now that he is posed where he is
-        if (_trail >= (_dash != null ? DashTrailEvery : TrailEvery)) { _trail = 0f; LeaveImage(); }
+        if (_trail >= (_dash != null && _place != Place.Cutting ? DashTrailEvery : TrailEvery)) { _trail = 0f; LeaveImage(); }
         SyncOutline();
         KeepCircleOnTile();
     }

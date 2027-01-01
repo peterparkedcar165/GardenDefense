@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // a shadow of the Leaf Assassin, his Plant Growth 10.1 Shadow Clones (Tommy, 2026-12-30): dark, it appears behind another insect as
-// he appears behind his, dashes at it and stabs with him, and fades. LeafAssassin.SendShadow sends it and ShadowStrike is its hit
+// he appears behind his, dashes through it with him, and fades past it. LeafAssassin.SendShadow sends it and ShadowStrike is its hit
 public class LeafShadow : MonoBehaviour
 {
     // how dark it is, over his own colours, how much of it shows, and how long it takes to fade (Claude's numbers)
@@ -15,7 +15,9 @@ public class LeafShadow : MonoBehaviour
     private LeafAssassinData.StabStep[] steps;
     private float scale, side, age, stabAt, endAt;
     private Vector3 lift;
-    private bool stabbed;
+    private bool stabbed, passes;
+    private Vector3 passFrom, passTo;
+    private float slide;
 
     // steps, scale: his own strike's. lift: how high his body is over the ground he stands on
     public static void Send(LeafAssassin owner, SpriteRenderer body, Material normal, Insect insect, Sprite[] pictures,
@@ -56,17 +58,32 @@ public class LeafShadow : MonoBehaviour
             else
             {
                 GoAlong();
-                if (age >= stabAt) { stabbed = true; owner.ShadowStrike(insect); }
+                if (age >= stabAt)
+                {
+                    stabbed = passes = true;
+                    passFrom = transform.position;
+                    passTo = passFrom + Vector3.right * (owner.PassPoint(insect, side, out slide).x - (passFrom.x - lift.x));
+                    owner.ShadowStrike(insect);
+                }
             }
         }
+        if (passes) PassOn();
         if (age >= endAt + FadeSeconds) { Destroy(gameObject); return; }
         Draw();
     }
 
     private void GoAlong()
     {
-        Vector2 at = owner.DashPoint(insect, side, stabAt > 0f ? Mathf.Clamp01(age / stabAt) : 1f, out float height);
+        Vector2 at = owner.DashPoint(insect, side, stabAt > 0f ? Mathf.Clamp01(age / stabAt) : 1f, true, out float height);
         transform.position = new Vector3(at.x, at.y + height, owner.transform.position.z) + lift;
+    }
+
+    // on through the insect as he does, and a little further as it fades
+    private void PassOn()
+    {
+        float left = 1f - Mathf.Clamp01((age - endAt) / FadeSeconds);
+        transform.position = Vector3.Lerp(passFrom, passTo, endAt > stabAt ? (age - stabAt) / (endAt - stabAt) : 1f)
+            + Vector3.right * (side * slide * (1f - left * left * left));
     }
 
     private void Draw()

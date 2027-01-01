@@ -13,11 +13,17 @@ public class LeafTrail : MonoBehaviour
     // at its end and how many tiles it goes (Claude's numbers)
     private const float DashFrameSeconds = 0.05f, DashSeconds = 0.25f, DashFade = 0.12f, DashTiles = 0.8f;
 
+    // the one that fades out past an insect he dashed through in Thousand Cuts (FadeOut): how long it takes and how many tiles it
+    // slides on, slower and slower (Claude's numbers)
+    private const float FadeOutSeconds = 0.25f;
+    public const float FadeOutTiles = 0.7f;
+
     private SpriteRenderer drawn;
     private Color colour;
     private float age, seconds, strength;
     private Sprite[] dash;   // null for a still one
     private int dashFrames;
+    private bool fadesOut;
     private Vector3 from, way;
 
     // his body as it is drawn now. normal: its own material, without the flash of a hit
@@ -44,6 +50,19 @@ public class LeafTrail : MonoBehaviour
         trail.from = at;
         trail.way = (right ? Vector3.right : Vector3.left) * DashTiles;
         trail.seconds = DashSeconds;
+        trail.Show();
+    }
+
+    // him past an insect he has just dashed through: he goes on a little, with this picture, and fades out (Tommy, 2027-01-01)
+    public static void FadeOut(SpriteRenderer body, Material normal, Sprite picture, Vector3 at, bool right, float tiles, int order)
+    {
+        // as high as he was drawn himself, not under it like the others
+        LeafTrail trail = Make(body, normal, picture, at, right, 1f, order + 1, false);
+        if (trail == null) return;
+        trail.fadesOut = true;
+        trail.from = at;
+        trail.way = (right ? Vector3.right : Vector3.left) * tiles;
+        trail.seconds = FadeOutSeconds;
         trail.Show();
     }
 
@@ -84,6 +103,12 @@ public class LeafTrail : MonoBehaviour
             drawn.sprite = dash[Mathf.Min((int)(age / DashFrameSeconds), dashFrames - 1)];
             transform.position = from + way * (age / seconds);
             now.a *= Mathf.Clamp01((seconds - age) / DashFade);
+        }
+        else if (fadesOut)
+        {
+            float left = 1f - age / seconds;
+            transform.position = from + way * (1f - left * left * left);
+            now.a *= left;
         }
         else now.a *= strength * (1f - age / seconds);
         drawn.color = now;
