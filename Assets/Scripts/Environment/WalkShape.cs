@@ -4,8 +4,8 @@ using UnityEngine;
 // what is red in the range circle of a plant that walks in it, the Iris, pixel by pixel on the sight grid (LightMask): cliffs up to
 // their drawn edge and obstacles by their drawn shape, the same shapes that stop a shooter's line (Tommy, 2026-12-31: "draw the
 // shape of the cliff edges just like the way you do for shooters and cliffs/obstacles"), and ground there is no way to. what lies
-// behind them isn't red when she can walk round. water stays as it is, though she can't go in it (Claude's reading). SightShade
-// shows it
+// behind them isn't red when she can walk round. water is red too, every tile of it (Tommy, 2027-01-01: "iris CANNOT walk on water,
+// therefore cannot protect a plant on a water tile"; it stayed clear before). SightShade shows it
 public sealed class WalkShape
 {
     // Side pixels each way from its lower left corner in the world, 255 where it is red
@@ -49,7 +49,7 @@ public sealed class WalkShape
         int level = GroundWalk.LevelOf(_start);
         GroundWalk.Flood(_start);
 
-        // whole cells first: open where she can get to, shut where she could walk but has no way to, other for all the rest
+        // whole cells first: open where she can get to, shut where she could walk but has no way to and on water, other for all the rest
         int cell = LightMask.PixelsPerUnit;
         int cx0 = Mathf.FloorToInt((float)first.x / cell), cy0 = Mathf.FloorToInt((float)first.y / cell);
         int wide = Mathf.FloorToInt((float)(first.x + side - 1) / cell) - cx0 + 1, high = Mathf.FloorToInt((float)(first.y + side - 1) / cell) - cy0 + 1;
@@ -59,7 +59,8 @@ public sealed class WalkShape
             {
                 Vector2 middle = LightMask.CornerOf(new Vector2Int((cx0 + x) * cell, (cy0 + y) * cell)) + Vector2.one * 0.5f;
                 Tile tile = Tile.allTiles.TryGetValue(Tile.TileKey(middle), out Tile there) ? there : null;
-                cells[y * wide + x] = GroundWalk.Reached(tile) ? Ground.Open : GroundWalk.Closed(tile, level) ? Ground.Other : Ground.Shut;
+                bool water = tile != null && tile.tileType == TileType.Water;
+                cells[y * wide + x] = GroundWalk.Reached(tile) ? Ground.Open : !water && GroundWalk.Closed(tile, level) ? Ground.Other : Ground.Shut;
             }
 
         for (int y = 0; y < side; y++)
