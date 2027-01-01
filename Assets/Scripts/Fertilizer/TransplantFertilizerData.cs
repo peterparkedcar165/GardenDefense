@@ -1,5 +1,7 @@
 using UnityEngine;
 
+// offered nowhere since 2027-01-01 (Tommy: "let's remove Transplant as an available fertilizer"), kept in case it comes back: it is in
+// neither MulchRegistry.fertilizers nor any level's list.
 // every plant can relocate itself for free, once every cooldownSeconds. see PlantUpgradeUI's
 // Transplant button, PlantSelector.transplantMode, Tile.OnMouseDown and Plant.TriggerTransplant
 [CreateAssetMenu(fileName = "TransplantFertilizer", menuName = "Scriptable Objects/Fertilizer/Transplant")]

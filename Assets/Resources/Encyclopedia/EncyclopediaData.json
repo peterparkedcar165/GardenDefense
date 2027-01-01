@@ -607,12 +607,6 @@
    "body": "Grants an additional <b><color=#FF4DCC>Epic</color></b> Mulch at the end of every <b><color=#00FF00>5</color></b> waves."
   },
   {
-   "key": "Transplant",
-   "title": "Transplant",
-   "color": "#FFFFFF",
-   "body": "Gain the ability to relocate a plant for free. Cooldown <b><color=#00FF00>60</color></b> seconds per plant."
-  },
-  {
    "key": "Sunny Day",
    "title": "Sunny Day",
    "color": "#FF8000",
@@ -6170,13 +6164,6 @@
    "color": "#B2EBF2",
    "isNew": true,
    "desc": "Grants an additional <b><color=#FF4DCC><link=\"kw:Epic\">Epic</link></color></b> Mulch at the end of every <b><color=#00FF00>5</color></b> waves."
-  },
-  {
-   "id": "Transplant",
-   "name": "Transplant",
-   "color": "#FFFFFF",
-   "isNew": false,
-   "desc": "Gain the ability to relocate a plant for free. Cooldown <b><color=#00FF00>60</color></b> seconds per plant."
   },
   {
    "id": "SunnyDay",
