@@ -655,6 +655,11 @@ public partial class Iris
     private const int EmblemOrder = -3;
     private SpriteRenderer _homeMark;
     private Tile _homeMarkTile;
+    // while she is selected it has the white outline of a selected plant too, wherever she is (Tommy, 2027-01-01: "when an iris is
+    // selected, the sigil at her original tile should also be highlighted in white"). a ring round it, as the emblem is see through and
+    // the copies behind a plant would shine through it. as wide as a plant's, in pixels of the map
+    private const int HomeRingWidth = 3;
+    private SpriteRenderer _homeRing;
 
     private void ShowHomeMark(bool show)
     {
@@ -674,6 +679,13 @@ public partial class Iris
             if (_restMaterial != null) _homeMark.sharedMaterial = _restMaterial;
             _homeMark.sortingLayerName = EmblemLayer;
             _homeMark.sortingOrder = EmblemOrder;
+            _homeRing = new GameObject("IrisEmblemOutline").AddComponent<SpriteRenderer>();
+            _homeRing.transform.SetParent(_homeMark.transform, false);
+            _homeRing.sprite = PixelMask.Rim(emblem, HomeRingWidth, solid: true);
+            Material outline = GetOutlineMaterial();
+            if (outline != null) _homeRing.sharedMaterial = outline;
+            _homeRing.sortingLayerName = EmblemLayer;
+            _homeRing.sortingOrder = EmblemOrder;
         }
         if (_homeMarkTile != occupiedTile)
         {
@@ -683,6 +695,7 @@ public partial class Iris
         Color color = Picking && _wardTile != null ? PickColor : Color.white;
         color.a = IrisStats.homeEmblemOpacity;
         _homeMark.color = color;
+        _homeRing.enabled = IsSelected;
     }
 
     // ---------- clicked beside a plant ----------

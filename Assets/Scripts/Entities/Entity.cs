@@ -1661,7 +1661,7 @@ public abstract class Entity : MonoBehaviour
     public float OutlineReach => _isHighlighted ? _outlineReach : 0f;
 
     private static Material _outlineMaterial;
-    private static Material GetOutlineMaterial()
+    protected static Material GetOutlineMaterial()
     {
         if (_outlineMaterial != null) return _outlineMaterial;
         Shader shader = Shader.Find("Custom/SpriteSilhouette");

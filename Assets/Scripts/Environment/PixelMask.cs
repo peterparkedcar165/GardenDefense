@@ -27,7 +27,7 @@ public static class PixelMask
     private static readonly Dictionary<Sprite, Edge> Edges = new Dictionary<Sprite, Edge>();
     private static readonly Dictionary<Texture2D, Color32[]> TexturePixels = new Dictionary<Texture2D, Color32[]>();
     private static readonly Dictionary<Sprite, Rect> Boxes = new Dictionary<Sprite, Rect>();
-    private static readonly Dictionary<(Sprite, int, int, int), Sprite> Rims = new Dictionary<(Sprite, int, int, int), Sprite>();
+    private static readonly Dictionary<(Sprite, int, int, int, bool), Sprite> Rims = new Dictionary<(Sprite, int, int, int, bool), Sprite>();
     private static readonly Dictionary<Sprite, Spread> Spreads = new Dictionary<Sprite, Spread>();
     private static readonly Dictionary<Sprite, Picture> Pictures = new Dictionary<Sprite, Picture>();
     // the last sprite SpriteAlpha read: the afterimage and the highlight of an insect that is hit ask for the same one
@@ -294,19 +294,20 @@ public static class PixelMask
     // full strength on its inner side and weaker by the pixel further out (the Poison Shroom's highlight as he attacks and the
     // one of the insect he hits, LitHighlight). gap: the pixels left free between the two. grid: for art much finer than the rim
     // is wide (the painted insects), so many of its pixels across make one of the rim's, width and gap counted in those, and the
-    // rim is smooth like that art. made once per sprite. null when its pixels can't be read (tightly packed or rotated)
-    public static Sprite Rim(Sprite sprite, int width, int gap = 0, int grid = 1)
+    // rim is smooth like that art. solid: full strength all the way out, like a plant's outline. made once per sprite. null when its
+    // pixels can't be read (tightly packed or rotated)
+    public static Sprite Rim(Sprite sprite, int width, int gap = 0, int grid = 1, bool solid = false)
     {
         if (sprite == null || width <= 0) return null;
         grid = Mathf.Max(1, grid);
-        if (Rims.TryGetValue((sprite, width, gap, grid), out Sprite cached)) return cached;
+        if (Rims.TryGetValue((sprite, width, gap, grid, solid), out Sprite cached)) return cached;
         byte[] alpha = SpriteAlpha(sprite, out RectInt region);
-        Sprite rim = alpha != null ? BuildRim(sprite, region, alpha, width, gap, grid) : null;
-        Rims[(sprite, width, gap, grid)] = rim;
+        Sprite rim = alpha != null ? BuildRim(sprite, region, alpha, width, gap, grid, solid) : null;
+        Rims[(sprite, width, gap, grid, solid)] = rim;
         return rim;
     }
 
-    private static Sprite BuildRim(Sprite sprite, RectInt region, byte[] alpha, int width, int gap, int grid)
+    private static Sprite BuildRim(Sprite sprite, RectInt region, byte[] alpha, int width, int gap, int grid, bool solid)
     {
         // how much of each of the rim's pixels the sprite draws. a quarter of it is enough, so a thin leg isn't lost on a coarse
         // grid
@@ -337,7 +338,7 @@ public static class PixelMask
             }
         Color32[] pixels = new Color32[w * h];
         for (int i = 0; i < pixels.Length; i++)
-            pixels[i] = new Color32(255, 255, 255, (byte)(away[i] > gap && away[i] <= reach ? 255 * (reach + 1 - away[i]) / width : 0));
+            pixels[i] = new Color32(255, 255, 255, (byte)(away[i] <= gap || away[i] > reach ? 0 : solid ? 255 : 255 * (reach + 1 - away[i]) / width));
         Texture2D tex = new Texture2D(w, h, TextureFormat.RGBA32, false) { name = sprite.name + " Rim", filterMode = grid > 1 ? FilterMode.Bilinear : FilterMode.Point, wrapMode = TextureWrapMode.Clamp };
         tex.SetPixels32(pixels);
         tex.Apply(false, true);
