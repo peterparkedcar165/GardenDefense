@@ -36,7 +36,7 @@ MonoBehaviour:
   baseAttackDamage: 0
   baseMagicPower: 0
   baseAttackSpeed: 0
-  baseAttackRange: 3
+  baseAttackRange: 4
   baseAttackChargeTime: 0
   baseArmor: 24
   baseMagicArmor: 24
