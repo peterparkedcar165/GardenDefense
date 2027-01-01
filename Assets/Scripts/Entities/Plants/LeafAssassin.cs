@@ -1383,6 +1383,12 @@ public class LeafAssassin : Aura
     protected override bool WidgetHidden =>
         Untouchable || (_place == Place.Home && !IsSelected && occupiedTile != null && occupiedTile.isOccupied);
 
+    // Lethal Strike coming back, under his health bar, both always shown now, full while it is ready (Tommy, 2027-01-01: "he should also
+    // get that special bar underneath his health bar to show the cooldown"), as the Dandelion's Intercept has it. the style's blue, as
+    // his grass green would look like a second health bar (Claude's pick)
+    protected override bool GetPassiveBarVisible() => true;
+    protected override bool PassiveBarAlwaysShown => true;
+
     // his circle stays round his tile wherever he is
     public override bool ShowDarkCircle => false;
 
@@ -1447,12 +1453,11 @@ public class LeafAssassin : Aura
         string damage = InColour(details
             ? $"[(({(look?.lethalDamage ?? 1.5f) * 100f:F0}%) + ({(look?.path2LethalDamagePerLevel ?? 0.2f) * 100f:F0}%/Lvl.)) Attack Damage]"
             : $"{attackDamage * LethalDamage:F0}");
-        return $"Can share a tile with another plant.\n\n" +
-               $"Leaves his tile to fight insects on the ground within {Green($"{attackRange:0.#}")} tiles of it. An insect does not see him until he attacks it, and only those that see him can attack him. The one he is fighting stops to fight back once it sees him.\n\n" +
-               $"Gains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.12f, look?.path2EvasionPerLevel ?? 0.02f)} {Green("Evasion")} and " +
-               $"{Share(PassiveStealth, look?.passiveStealth ?? 0.12f, look?.path2StealthPerLevel ?? 0.02f)} {Green("Stealth")}, the chance to stay unseen after he attacks. Both are doubled while he is in <color=#6A5ACD><b>Darkness</b></color>.\n\n" +
-               $"{Green("Lethal Strike:")} every {Green(details ? $"[({data?.basePassiveCooldown ?? 10f:0.#}) - ({LethalCooldownPerLevel:0.#}/Lvl.)]" : $"{passiveCooldown:0.#}")} seconds, teleports behind the strongest flying insect within {Green($"{LethalRange:0.#}")} tiles, " +
-               $"dealing {damage} {PlantData.DamageTypeLabel(damageType)} as an attack from behind, and grounds it for {Green($"{LethalGroundSeconds:0.#}")} seconds. Carriers drop the insect they are carrying.";
+        return $"Whenever the {InColour(DisplayName)} detects a flying insect, he blinks behind them and unleashes a {Green("Lethal Strike")}, dealing {damage} {PlantData.DamageTypeLabel(damageType)} and knocking it down.\n\n" +
+               $"Cooldown: {Green(details ? $"[({data?.basePassiveCooldown ?? 10f:0.#}) - ({LethalCooldownPerLevel:0.#}/Lvl.)]" : $"{passiveCooldown:0.#}")} seconds\n\n" +
+               $"Gains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.12f, look?.path2EvasionPerLevel ?? 0.02f)} {Green("Evasion")}, and " +
+               $"{Share(PassiveStealth, look?.passiveStealth ?? 0.12f, look?.path2StealthPerLevel ?? 0.02f)} {Green("Stealth")}.\n\n" +
+               $"When in <color=#6A5ACD><b>Darkness</b></color>, his {Green("Evasion")} and {Green("Stealth")} are doubled.";
     }
 
     public override string GetPath2Description(bool details = false)
