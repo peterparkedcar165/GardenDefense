@@ -660,14 +660,14 @@ public class Rhodiola : Shooter
     }
 
     // the heal beam's sound (SegmentedLoop), made the first time she heals. it is the beam's alone: it begins as the beam
-    // shoots out and fades with it, silent while the spiral grows on her staff before it and shrinks away after it (Tommy,
+    // shoots out and fades with it, silent while the circle on her staff opens before it and shuts after it (Tommy,
     // 2026-12-27: "should only begin and play while the beam is active, not while it's charging the animation/uncharging
-    // the animation"; it began with the spiral until then, and its ending played on after the beam)
+    // the animation"; it began with the charging until then, and its ending played on after the beam)
     private SegmentedLoop _healSound;
     private SegmentedLoop HealSound => _healSound != null ? _healSound : _healSound = SegmentedLoop.On(transform);
 
-    // her heal ray (RhodiolaHealRay, Tommy 2026-11-27): a spiral at the point of the crystal on her staff and a beam
-    // from there to the ally, while she channels. made the first time she needs it
+    // her heal ray (RhodiolaHealRay, Tommy 2026-11-27 and 2027-01-01): a circle at the point of the crystal on her staff and a
+    // beam from there to the middle of the ally's body, while she channels. made the first time she needs it
     private RhodiolaHealRay _healRay;
     private bool _rayBegun;
     private RhodiolaHealRay HealRay
@@ -725,12 +725,12 @@ public class Rhodiola : Shooter
         if (_bloomRay == null)
             _bloomRay = RhodiolaHealRay.Create(this, GetMainRenderer(), () =>
             {
-                if (_bloomFrom != null) _bloomFromPoint = _bloomFrom.VisualCenter;
+                if (_bloomFrom != null) _bloomFromPoint = _bloomFrom.BodyCenter;
                 return _bloomFromPoint;
             }, false);
         if (_bloomRay != null)
         {
-            _bloomFromPoint = healed.VisualCenter;
+            _bloomFromPoint = healed.BodyCenter;
             _bloomRay.Begin(next);
         }
     }

@@ -489,6 +489,27 @@ public abstract class Plant : Entity, IAttackable
         return _visualCenterRenderer != null ? _visualCenterRenderer.transform.position : base.GetVisualCenter();
     }
 
+    // its feet are the lowest pixel drawn of it as its prefab stands, so no frame of its animation moves them, and they are counted
+    // from its sprite's own place, so they rise with a floating plant. a plant under twice BodyMiddlePixels high has its middle
+    // half way up (Claude's proposal). measured once and kept
+    private float? _bodyCentreLift;
+
+    protected override Vector3 GetBodyCenter()
+    {
+        Vector3 at = GetVisualCenter();
+        SpriteRenderer drawn = _visualCenterRenderer;
+        if (drawn == null) return at;
+        if (!_bodyCentreLift.HasValue)
+        {
+            Transform same = selfPrefab == null ? null : drawn.transform == transform ? selfPrefab.transform : selfPrefab.transform.Find(drawn.name);
+            if (same == null || !same.TryGetComponent(out SpriteRenderer stands) || stands.sprite == null) stands = drawn;
+            Rect box = PixelMask.DrawnBox(stands.sprite);
+            float scale = Mathf.Abs(stands.transform.lossyScale.y);
+            _bodyCentreLift = box.yMin * scale + Mathf.Min(BodyMiddlePixels / 64f, box.height * scale * 0.5f);
+        }
+        return at + Vector3.up * _bodyCentreLift.Value;
+    }
+
     // its ghost goes in its own place on its tile. null when it leaves none
     private DeadPlantRecord StoreDeadRecord()
     {

@@ -1204,8 +1204,15 @@ public abstract class Entity : MonoBehaviour
         return transform.position;
     }
 
-    // the same, for things outside that aim at the sprite (Rhodiola's heal ray)
+    // the same, for things outside that aim at the sprite
     public Vector3 VisualCenter => GetVisualCenter();
+
+    // the middle of its body, where the middle of its picture is a plant's face (Tommy, 2027-01-01, for Rhodiola's heal: "make sure
+    // that the destination will be at the plant's middle of the body, not the face"): this many game pixels over a plant's feet
+    // (Plant.GetBodyCenter), and the middle of the picture for everything else
+    public const float BodyMiddlePixels = 16f;
+    protected virtual Vector3 GetBodyCenter() => GetVisualCenter();
+    public Vector3 BodyCenter => GetBodyCenter();
 
     // a floating plant lifts its body off the spot it stands on (the Poison Shroom's bob; Tommy, 2026-12-25: "all visuals
     // that follow the poison shroom should actually follow it"). BodyLift is how far it is lifted right now, for a visual
