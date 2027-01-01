@@ -18,7 +18,7 @@ public class PoisonShroomData : PlantData
     [Header("Path 2 Scaling (Neurotoxin)")]
     [Tooltip("Magic Damage of a Neurotoxin tick, one a second (quicker with Plant Growth), whatever his Attack Damage (Tommy, 2027-01-01: 24 + 8 a level, it was 36 + 18)")]
     public float baseNeurotoxinDamage = 24f;
-    [Tooltip("added to it per Passive level (Tommy, 2026-12-27: 12, it was 8)")]
+    [Tooltip("added to it per Special level (Tommy, 2027-01-01: 8, it was 18)")]
     public float path2NeurotoxinDamagePerLevel = 8f;
     [Tooltip("share of his Magic Power a tick deals on top (Tommy, 2026-12-26: it scales with magic power; 15% is Claude's number, proposal, the same as the Sunflower's Sunray and the Dandelion's Cyclone)")]
     public float neurotoxinMagicPowerScaling = 0.15f;

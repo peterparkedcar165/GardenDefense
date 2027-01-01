@@ -17,7 +17,7 @@ public class PoisonShroom : Shooter
 
     // a tick's flat part (Tommy, 2026-12-26: "the neurotoxin damage will no longer be based on
     // the attack damage, but it's going to be a flat amount, which also scales with magic power. starts at 16 per tick, + 8 per
-    // level"; 24 and 12 since the day after), and what his Magic Power adds to it (15% of it, Claude's number, proposal).
+    // level"; 24 and 12 the day after, then 36 and 18, and 24 and 8 since 2027-01-01), and what his Magic Power adds to it (15% of it, Claude's number, proposal).
     // Passive Damage raises all of a tick
     private float NeurotoxinBaseDamage => ((PSData?.baseNeurotoxinDamage ?? 24f) + (PSData?.path2NeurotoxinDamagePerLevel ?? 8f) * effectivePath2Level) * (1f + passiveDamage);
     private float NeurotoxinMagicPowerScaling => PSData?.neurotoxinMagicPowerScaling ?? 0.15f;
