@@ -1063,13 +1063,13 @@
      "key": "attack",
      "title": "Attack",
      "method": "GetPath1Description",
-     "overview": "The <color={PlantData.ElementalColor(elementalType)}><b>{DisplayName}</b></color> may share a tile with another plant, and may leave his tile to chase after his targets.\\n\\nStrikes his target twice, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * StrikeShare:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} on each hit.\\n\\nHe may <color=green><b>Backstab</b></color> his targets, dealing <color=green><b>{BehindDamage * 100f:F0}%</b></color> damage.\\n\\nWhen in <color=#6A5ACD><b>Darkness</b></color>, his <color=#FFD700><b>Critical Chance</b></color> is doubled.",
-     "details": "The <color={PlantData.ElementalColor(elementalType)}><b>{DisplayName}</b></color> may share a tile with another plant, and may leave his tile to chase after his targets.\\n\\nStrikes his target twice, dealing <color={PlantData.ElementalColor(elementalType)}><b>[{StrikeShare * 100f:F0}% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} on each hit.\\n\\nHe may <color=green><b>Backstab</b></color> his targets, dealing <color=green><b>[({first * 100f:F0}%) + ({each * 100f:F0}%/Lvl.)]</b></color> damage.\\n\\nWhen in <color=#6A5ACD><b>Darkness</b></color>, his <color=#FFD700><b>Critical Chance</b></color> is doubled.",
+     "overview": "The <color={PlantData.ElementalColor(elementalType)}><b>{DisplayName}</b></color> may share a tile with another plant, and may leave his tile to chase after his targets.\\n\\nStrikes his target twice, dealing <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * StrikeShare:F0}</b></color> {PlantData.DamageTypeLabel(damageType)} on each hit.\\n\\nHe may <color=#6A5ACD><b>Backstab</b></color> his targets, dealing <color=green><b>{BehindDamage * 100f:F0}%</b></color> damage.\\n\\nWhen in <color=#6A5ACD><b>Darkness</b></color>, his <color=#FFD700><b>Critical Chance</b></color> is doubled.",
+     "details": "The <color={PlantData.ElementalColor(elementalType)}><b>{DisplayName}</b></color> may share a tile with another plant, and may leave his tile to chase after his targets.\\n\\nStrikes his target twice, dealing <color={PlantData.ElementalColor(elementalType)}><b>[{StrikeShare * 100f:F0}% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)} on each hit.\\n\\nHe may <color=#6A5ACD><b>Backstab</b></color> his targets, dealing <color=green><b>[({first * 100f:F0}%) + ({each * 100f:F0}%/Lvl.)]</b></color> damage.\\n\\nWhen in <color=#6A5ACD><b>Darkness</b></color>, his <color=#FFD700><b>Critical Chance</b></color> is doubled.",
      "upgrades": [
       "Increase <color=green><b>Base Attack Damage</b></color> by <color=green><b>{damage:0.#}</b></color> per level. [<color=green><b>+{damage * effectivePath1Level:0.#}</b></color>]",
       "Increase <color=green><b>Base Attack Speed</b></color> by <color=green><b>{speed:F2}</b></color> per level. [<color=green><b>+{speed * effectivePath1Level:F2}</b></color>]",
       "Increase <color=#FFD700><b>Critical Chance</b></color> by <color=green><b>{CritPerLevel * 100f:0.#}%</b></color> per level. [<color=green><b>+{CritPerLevel * effectivePath1Level * 100f:0.#}%</b></color>]",
-      "Increase <color=green><b>Backstab</b></color> damage by <color=green><b>{behind * 100f:F0}%</b></color> per level. [<color=green><b>+{behind * effectivePath1Level * 100f:F0}%</b></color>]"
+      "Increase <color=#6A5ACD><b>Backstab</b></color> damage by <color=green><b>{behind * 100f:F0}%</b></color> per level. [<color=green><b>+{behind * effectivePath1Level * 100f:F0}%</b></color>]"
      ],
      "maxBonus": "Kills and assists turn him <color=green><b>Invisible</b></color> for <color=green><b>{InvisibleSeconds:0.#}</b></color> seconds. No insect sees or targets him while it lasts.",
      "maxBonusDetails": null,
@@ -1108,7 +1108,7 @@
       "Increase <color=green><b>Skill Duration</b></color> by <color=green><b>{CutSecondsPerLevel:0.##}s</b></color> per level. [<color=green><b>+{CutSecondsPerLevel * effectivePath3Level:0.##}s</b></color>]",
       "Reduce <color=green><b>Move</b></color> cooldown by <color=green><b>{MoveCooldownPerLevel:0.##}s</b></color> per level. [<color=green><b>-{MoveCooldownPerLevel * effectivePath3Level:0.##}s</b></color>]"
      ],
-     "maxBonus": "All strikes are considered <color=green><b>Backstabs</b></color>.\\n\\nOther insects than the main target caught in the way take <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * CutDamage * BehindDamage * CaughtDamage:F0}</b></color> damage.",
+     "maxBonus": "All strikes are considered <color=#6A5ACD><b>Backstabs</b></color>.\\n\\nOther insects than the main target caught in the way take <color={PlantData.ElementalColor(elementalType)}><b>{attackDamage * CutDamage * BehindDamage * CaughtDamage:F0}</b></color> damage.",
      "maxBonusDetails": null,
      "extra": [
       "{LevelLine(path3Level, effectivePath3Level)}"
