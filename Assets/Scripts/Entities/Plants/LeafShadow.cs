@@ -19,7 +19,6 @@ public class LeafShadow : MonoBehaviour
     private bool stabbed, passes;
     private Vector3 passFrom, passTo;
     private Vector2 struckFrom;   // its place on the ground, up to its strike
-    private float slide;
 
     // way: where it dashes. steps, scale: his own strike's. lift: how high his body is over the ground he stands on
     public static void Send(LeafAssassin owner, SpriteRenderer body, Material normal, Insect insect, Vector2 way, Sprite[] pictures,
@@ -64,7 +63,7 @@ public class LeafShadow : MonoBehaviour
                 {
                     stabbed = passes = true;
                     passFrom = transform.position;
-                    passTo = passFrom + (Vector3)(owner.PassPoint(insect, way, out slide) - struckFrom);
+                    passTo = passFrom + (Vector3)(owner.PassPoint(insect, way) - struckFrom);
                     owner.ShadowStrike(insect, way);
                 }
             }
@@ -85,7 +84,7 @@ public class LeafShadow : MonoBehaviour
     {
         float left = 1f - Mathf.Clamp01((age - endAt) / FadeSeconds);
         transform.position = Vector3.Lerp(passFrom, passTo, endAt > stabAt ? (age - stabAt) / (endAt - stabAt) : 1f)
-            + (Vector3)way * (slide * (1f - left * left * left));
+            + (Vector3)way * (LeafTrail.FadeOutTiles * (1f - left * left * left));
     }
 
     private void Draw()
