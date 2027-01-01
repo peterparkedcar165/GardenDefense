@@ -2596,7 +2596,7 @@
      "kind": "plants",
      "id": "LeafAssassin",
      "name": "Leaf Assassin",
-     "detail": "his <b>Lethal Strike</b>: <color=#00FF00><b>3s</b></color>"
+     "detail": "his <b>Special</b>: <color=#00FF00><b>3s</b></color>"
     }
    ],
    "more": 0
@@ -3724,7 +3724,7 @@
      "kind": "plants",
      "id": "LeafAssassin",
      "name": "Leaf Assassin",
-     "detail": "also Thousand Cuts, Lethal Strike"
+     "detail": "also Thousand Cuts, his Special"
     },
     {
      "kind": "plants",
@@ -4457,7 +4457,7 @@
      "kind": "plants",
      "id": "LeafAssassin",
      "name": "Leaf Assassin",
-     "detail": "Lethal Strike"
+     "detail": "his Special"
     },
     {
      "kind": "plants",

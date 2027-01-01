@@ -660,7 +660,7 @@ public class LeafAssassin : Aura
         base.UpdateStats();
     }
 
-    // Lethal Strike (Tommy): "every X seconds he teleports behind a flying insect, deals massive damage and knocks it down". the
+    // Lethal Strike, a name no text says since 2027-01-01 (Tommy: "we're removing the words "lethal strike""). Tommy: "every X seconds he teleports behind a flying insect, deals massive damage and knocks it down". the
     // strongest flyer round his tile, always from behind, and then he blinks back (AfterLethal). it waits, ready, while
     // there is none. the insect doesn't notice him for it (Claude's reading)
     private Vector2 _cameFrom;
@@ -1438,7 +1438,7 @@ public class LeafAssassin : Aura
                $"Increase {Green("Base Attack Speed")} by {Green($"{speed:F2}")} per level. [{Green($"+{speed * effectivePath1Level:F2}")}]\n\n" +
                $"Increase <color=#FFD700><b>Critical Chance</b></color> by {Green($"{CritPerLevel * 100f:0.#}%")} per level. [{Green($"+{CritPerLevel * effectivePath1Level * 100f:0.#}%")}]\n\n" +
                $"Increase <color=#6A5ACD><b>Backstab</b></color> damage by {Green($"{behind * 100f:F0}%")} per level. [{Green($"+{behind * effectivePath1Level * 100f:F0}%")}]\n\n" +
-               $"{Level5Section(path1Level, $"Kills and assists turn him {Green("Invisible")} for {Green($"{InvisibleSeconds:0.#}")} seconds. No insect sees or targets him while it lasts.")}\n\n" +
+               $"{Level5Section(path1Level, $"Participating in a kill grants {Green("Invisibility")} for {Green($"{InvisibleSeconds:0.#}")} seconds.")}\n\n" +
                LevelLine(path1Level, effectivePath1Level) + ShiftHint(details);
     }
 
@@ -1454,7 +1454,7 @@ public class LeafAssassin : Aura
         string damage = InColour(details
             ? $"[(({(look?.lethalDamage ?? 1.5f) * 100f:F0}%) + ({(look?.path2LethalDamagePerLevel ?? 0.2f) * 100f:F0}%/Lvl.)) Attack Damage]"
             : $"{attackDamage * LethalDamage:F0}");
-        return $"Whenever the {InColour(DisplayName)} detects a flying insect, he blinks behind them and unleashes a {Green("Lethal Strike")}, dealing {damage} {PlantData.DamageTypeLabel(damageType)} and knocking it down.\n\n" +
+        return $"Whenever the {InColour(DisplayName)} detects a flying insect, he blinks behind it and strikes, dealing {damage} {PlantData.DamageTypeLabel(damageType)} and knocking it down.\n\n" +
                $"Cooldown: {Green(details ? $"[({data?.basePassiveCooldown ?? 10f:0.#}) - ({LethalCooldownPerLevel:0.#}/Lvl.)]" : $"{passiveCooldown:0.#}")} seconds\n\n" +
                $"Gains {Share(PassiveEvasion, look?.passiveEvasion ?? 0.12f, look?.path2EvasionPerLevel ?? 0.02f)} {Green("Evasion")}, and " +
                $"{Share(PassiveStealth, look?.passiveStealth ?? 0.12f, look?.path2StealthPerLevel ?? 0.02f)} {Green("Stealth")}.\n\n" +
@@ -1468,9 +1468,9 @@ public class LeafAssassin : Aura
         return $"Special:\n\n{PassiveText(details)}\n\n{UpgradesBreak}" +
                $"Increase {Green("Evasion")} by {Green($"{evade * 100f:F0}%")} per level. [{Green($"+{evade * effectivePath2Level * 100f:F0}%")}]\n\n" +
                $"Increase {Green("Stealth")} by {Green($"{hide * 100f:F0}%")} per level. [{Green($"+{hide * effectivePath2Level * 100f:F0}%")}]\n\n" +
-               $"Increase {Green("Lethal Strike")} damage by {Green($"{lethal * 100f:F0}%")} of Attack Damage per level. [{Green($"+{lethal * effectivePath2Level * 100f:F0}%")}]\n\n" +
-               $"Reduce {Green("Lethal Strike")} cooldown by {Green($"{LethalCooldownPerLevel:0.##}s")} per level. [{Green($"-{LethalCooldownPerLevel * effectivePath2Level:0.##}s")}]\n\n" +
-               $"{Level5Section(path2Level, $"A {Green("Lethal Strike")} that kills, by its hit or by the fall, is ready again at once.")}\n\n" +
+               $"Increase {Green("Special Damage")} by {Green($"{lethal * 100f:F0}%")} of Attack Damage per level. [{Green($"+{lethal * effectivePath2Level * 100f:F0}%")}]\n\n" +
+               $"Reduce {Green("Special Cooldown")} by {Green($"{LethalCooldownPerLevel:0.##}s")} per level. [{Green($"-{LethalCooldownPerLevel * effectivePath2Level:0.##}s")}]\n\n" +
+               $"{Level5Section(path2Level, "Kills through the strike reset its cooldown.")}\n\n" +
                LevelLine(path2Level, effectivePath2Level) + ShiftHint(details);
     }
 
