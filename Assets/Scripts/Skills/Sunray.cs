@@ -26,6 +26,11 @@ public class Sunray : MonoBehaviour
     [SerializeField] private float shakePixels = 0.5f;
     private int _shake;
 
+    [Header("Flames")]
+    [Tooltip("the rings of flames that pulse out from its foot. pixels are 64 a tile, for a Sunray at Skill level 0")]
+    [SerializeField] private SunrayFlames.Numbers flames = new SunrayFlames.Numbers();
+    private SunrayFlames _flames;
+
     private static readonly DamageTag[] damageTags = new DamageTag[] { DamageTag.SkillDamage, DamageTag.AoE, DamageTag.DoT };
 
 
@@ -171,6 +176,7 @@ public class Sunray : MonoBehaviour
         KeepBeamScale("spawn");
         FitBeamHeight(visualScaleMultiplier);
         LogSize(aoeRadius, visualScaleMultiplier);
+        _flames = SunrayFlames.Begin(transform, beam, flames, aoeRadius, visualScaleMultiplier);
 
         if (source is Sunflower sunflower)
         {
@@ -209,8 +215,19 @@ public class Sunray : MonoBehaviour
         _shake = 0;
     }
 
-    // gone some other way (its scene unloading): its shake ends with it
-    private void OnDestroy() => EndShake();
+    // gone some other way (its scene unloading): its shake ends with it, and its flames
+    private void OnDestroy()
+    {
+        EndShake();
+        EndFlames();
+    }
+
+    // no new rings of flames once the beam starts to shrink. the flames already out finish their way
+    private void EndFlames()
+    {
+        if (_flames != null) _flames.Stop();
+        _flames = null;
+    }
 
     private IEnumerator SunrayRoutine()
     {
@@ -287,6 +304,7 @@ public class Sunray : MonoBehaviour
             SfxPlayer.Play(endSound, transform.position);
         }
         EndShake();
+        EndFlames();
 
         // mechanical illumination ends the instant the skill's duration is up, independent of
         // however long the visual fade-out animation below takes to finish - LightFader.FadeOut

@@ -46,6 +46,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sunray
   shakePixels: 0.5
+  flames:
+    flamesInRing: 28
+    ringsPerSecond: 5
+    secondsToEdge: 0.4
+    size: 1
+    sizeVariation: 0.1
+    sizeAtStart: 0.9
+    sizeAtEdge: 0.45
+    innerWidth: 24
+    innerHeight: 8
+    reach: 50
+    fadeShare: 0.3
+    frameSeconds: 0.13
 --- !u!1 &5574478284886899954
 GameObject:
   m_ObjectHideFlags: 0
