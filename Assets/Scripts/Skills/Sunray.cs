@@ -13,9 +13,6 @@ public class Sunray : MonoBehaviour
 
     private Vector3 targetScale;
 
-    private ParticleSystem sunParticles;
-    private float baseShapeRadius;
-
     private SoundEffect endSound;
     private float endLeadTime;
     private AudioSource activeLoop;
@@ -49,8 +46,6 @@ public class Sunray : MonoBehaviour
     private void Awake()
     {
         targetScale = transform.localScale;
-        sunParticles = GetComponentInChildren<ParticleSystem>();
-        if (sunParticles != null) baseShapeRadius = sunParticles.shape.radius;
         SetUpBeam();
     }
 
@@ -119,10 +114,7 @@ public class Sunray : MonoBehaviour
             ? $"sprite {(beam.sprite != null ? beam.sprite.name + " " + beam.sprite.rect.size + " ppu " + beam.sprite.pixelsPerUnit : "none")}, size {beam.size}, " +
               $"visual lossy {beam.transform.lossyScale}, world bounds {beam.bounds.size}"
             : "no animated beam (old sprite)";
-        string particles = sunParticles != null
-            ? $"particles start size {sunParticles.main.startSize.constant}, shape radius {sunParticles.shape.radius}, scaling {sunParticles.main.scalingMode}"
-            : "no particles";
-        Debug.Log($"[Sunray] radius {radius} (diameter {radius * 2f}), visual scale {scale}, root scale {transform.localScale}; {beamInfo}; {particles}");
+        Debug.Log($"[Sunray] radius {radius} (diameter {radius * 2f}), visual scale {scale}, root scale {transform.localScale}; {beamInfo}");
     }
 
     // SunrayBeam_12 -> 12
@@ -179,15 +171,6 @@ public class Sunray : MonoBehaviour
         KeepBeamScale("spawn");
         FitBeamHeight(visualScaleMultiplier);
         LogSize(aoeRadius, visualScaleMultiplier);
-
-        // the particle system's own scaling mode is Local (ignores parent/hierarchy scale), so
-        // the edge shape it spawns particles along doesn't track the beam's width above on its
-        // own - keep it in sync manually with the same multiplier
-        if (sunParticles != null)
-        {
-            var shape = sunParticles.shape;
-            shape.radius = baseShapeRadius * visualScaleMultiplier;
-        }
 
         if (source is Sunflower sunflower)
         {
@@ -313,13 +296,6 @@ public class Sunray : MonoBehaviour
         // leaving this object disabled forever instead of unregistered and destroyed
         DarknessManager.UnregisterLightSource(transform);
 
-        // detach the particles before the shrink below starts squashing this transform's own
-        // scale to 0 - same reasoning as Projectile.OnBeforeDestroy(): a child particle system
-        // using Local scaling mode reads the parent's scale as its own particle-size multiplier,
-        // so left attached it would visibly squash/deform along with the beam instead of just
-        // finishing its own fade naturally
-        DetachParticles();
-
         // shrink X to 0 and fade light out together
         var fader = GetComponent<LightFader>();
         if (fader != null) fader.FadeOut(shrinkDuration, destroyOnComplete: true);
@@ -333,26 +309,6 @@ public class Sunray : MonoBehaviour
             transform.localScale = new Vector3(scaleX, targetScale.y, targetScale.z);
             yield return null;
         }
-    }
-
-    // reparenting with worldPositionStays: false leaves localScale untouched (SetParent(null, true)
-    // would rewrite it to cancel out the parent's scale, snapping particle size the instant it
-    // detaches), so position/rotation have to be restored manually instead - same pattern as
-    // Projectile.OnBeforeDestroy()
-    private void DetachParticles()
-    {
-        if (sunParticles == null) return;
-
-        Transform t = sunParticles.transform;
-        Vector3 worldPos = t.position;
-        Quaternion worldRot = t.rotation;
-
-        t.SetParent(null, false);
-        t.position = worldPos;
-        t.rotation = worldRot;
-
-        sunParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
-        Destroy(sunParticles.gameObject, sunParticles.main.startLifetime.constantMax);
     }
 
     private Insect FindNearestInsect()
