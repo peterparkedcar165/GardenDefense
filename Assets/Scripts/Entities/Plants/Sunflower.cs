@@ -541,6 +541,8 @@ public class Sunflower : Shooter
         // attack lockout - kept in sync manually on the data asset, see BeginChannel
         PlayBodyAnimation(BodySkillTrigger, bodySkillClipLength, channelDuration, interrupt: true);
         BeginChannel();   // can't attack until the sunray appears (set channelDuration in data)
+        // the little sun she gathers and throws up, one for a cast, with one or two sunrays (Tommy, 2027-01-01)
+        SunflowerSun.Begin(this, bodyAnimator, GetMainRenderer(), SFData?.sunSummonSound, SFData?.sunThrowSound);
         SunrayLight.Load(skillAoERadius);
         StartCoroutine(ChannelAndSpawn(position, gameAims));
     }

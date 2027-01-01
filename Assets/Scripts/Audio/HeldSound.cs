@@ -9,11 +9,12 @@ public class HeldSound : MonoBehaviour
 
     private AudioSource source;
     private Transform owner;
-    private bool held;
-    private float volume, fadeLength, fadeLeft = -1f;
+    private bool held, owned, followsGame;
+    private float volume, pitch, madeFor = 1f, fadeLength, fadeLeft = -1f;
 
-    // speed: how fast it plays, at the same pitch (SoundStretch)
-    public static HeldSound Play(SoundEffect sfx, Transform owner, float speed = 1f)
+    // owner: null for a sound that only ends when it is over or asked to. speed: how fast it plays, at the same pitch (SoundStretch).
+    // followsGame: if the game's speed changes while it plays it keeps up, the rest of it by its pitch
+    public static HeldSound Play(SoundEffect sfx, Transform owner, float speed = 1f, bool followsGame = false)
     {
         if (sfx == null || sfx.clips == null) return null;
         SoundClip pick = null;
@@ -24,13 +25,16 @@ public class HeldSound : MonoBehaviour
 
         HeldSound sound = new GameObject("HeldSound").AddComponent<HeldSound>();
         sound.owner = owner;
+        sound.owned = owner != null;
+        sound.followsGame = followsGame;
         sound.volume = pick.volume;
         AudioSource made = sound.source = sound.gameObject.AddComponent<AudioSource>();
         made.playOnAwake = false;
         AudioClip atSpeed = SoundStretch.At(pick.clip, speed);
         made.clip = atSpeed != null ? atSpeed : pick.clip;
+        if (atSpeed != null) sound.madeFor = speed;
         made.volume = pick.volume;
-        made.pitch = Random.Range(pick.minPitch, pick.maxPitch);
+        made.pitch = sound.pitch = Random.Range(pick.minPitch, pick.maxPitch);
         made.spatialBlend = 0f;
         if (GameManager.instance != null && GameManager.instance.audioSource != null)
             made.outputAudioMixerGroup = GameManager.instance.audioSource.outputAudioMixerGroup;
@@ -54,7 +58,8 @@ public class HeldSound : MonoBehaviour
             else source.UnPause();
         }
         if (held) return;
-        if (owner == null) FadeOut(OwnerGoneFade);
+        if (owned && owner == null) FadeOut(OwnerGoneFade);
+        if (followsGame) source.pitch = pitch * Mathf.Clamp(Time.timeScale, 0.5f, 4f) / madeFor;
         if (fadeLeft >= 0f)
         {
             fadeLeft -= Time.unscaledDeltaTime;

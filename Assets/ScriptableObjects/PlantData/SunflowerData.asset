@@ -154,3 +154,17 @@ MonoBehaviour:
       maxPitch: 1.1
       alwaysPlay: 0
   sunrayEndLeadTime: 0.3
+  sunSummonSound:
+    clips:
+    - clip: {fileID: 8300000, guid: 612d54ed205eb7f32212555552311938, type: 3}
+      volume: 0.1
+      minPitch: 1
+      maxPitch: 1
+      alwaysPlay: 0
+  sunThrowSound:
+    clips:
+    - clip: {fileID: 8300000, guid: caa99709621c693238d75948dcc2804e, type: 3}
+      volume: 0.2
+      minPitch: 1
+      maxPitch: 1
+      alwaysPlay: 0

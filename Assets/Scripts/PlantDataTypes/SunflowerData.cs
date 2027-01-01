@@ -40,4 +40,11 @@ public class SunflowerData : PlantData
     public SoundEffect sunrayEndSound;
     [Tooltip("how long before the sunray expires the loop sound stops and the end sound plays")]
     public float sunrayEndLeadTime = 0.2f;
+
+    // the little sun she throws up as she casts (Tommy, 2027-01-01, SunflowerSun). both play as fast as the game runs
+    [Header("Little Sun Audio")]
+    [Tooltip("as the ball appears in front of her")]
+    public SoundEffect sunSummonSound;
+    [Tooltip("swells just before her leaves go up, so it is loud as the ball leaves")]
+    public SoundEffect sunThrowSound;
 }

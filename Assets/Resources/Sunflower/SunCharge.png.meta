@@ -1,0 +1,1375 @@
+fileFormatVersion: 2
+guid: 9e7ac58ac327e71f52f6a953af4db4d1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 655722342521459326
+    second: SunCharge_0
+  - first:
+      213: 60392870711406581
+    second: SunCharge_1
+  - first:
+      213: 921195508276703277
+    second: SunCharge_2
+  - first:
+      213: 754163434923375547
+    second: SunCharge_3
+  - first:
+      213: 262752152665081417
+    second: SunCharge_4
+  - first:
+      213: 629196135009922922
+    second: SunCharge_5
+  - first:
+      213: 527224026926220212
+    second: SunCharge_6
+  - first:
+      213: 846705192008888301
+    second: SunCharge_7
+  - first:
+      213: 959030348063323458
+    second: SunCharge_8
+  - first:
+      213: 921052536531531733
+    second: SunCharge_9
+  - first:
+      213: 171419556012863448
+    second: SunCharge_10
+  - first:
+      213: 525094212011512165
+    second: SunCharge_11
+  - first:
+      213: 82715821513718109
+    second: SunCharge_12
+  - first:
+      213: 348349692247518673
+    second: SunCharge_13
+  - first:
+      213: 688954246121847783
+    second: SunCharge_14
+  - first:
+      213: 915339787424071037
+    second: SunCharge_15
+  - first:
+      213: 983998063976828668
+    second: SunCharge_16
+  - first:
+      213: 341563531738860627
+    second: SunCharge_17
+  - first:
+      213: 1095636906393552403
+    second: SunCharge_18
+  - first:
+      213: 1030239957798075521
+    second: SunCharge_19
+  - first:
+      213: 190905593671287026
+    second: SunCharge_20
+  - first:
+      213: 647529647624856111
+    second: SunCharge_21
+  - first:
+      213: 136330406187648482
+    second: SunCharge_22
+  - first:
+      213: 181003727695085558
+    second: SunCharge_23
+  - first:
+      213: 879692194668468106
+    second: SunCharge_24
+  - first:
+      213: 1148484298455521594
+    second: SunCharge_25
+  - first:
+      213: 823387762223831729
+    second: SunCharge_26
+  - first:
+      213: 322319185988233470
+    second: SunCharge_27
+  - first:
+      213: 1107627524003200699
+    second: SunCharge_28
+  - first:
+      213: 84215370694935682
+    second: SunCharge_29
+  - first:
+      213: 307407275650691583
+    second: SunCharge_30
+  - first:
+      213: 58269622120970441
+    second: SunCharge_31
+  - first:
+      213: 34121594939766901
+    second: SunCharge_32
+  - first:
+      213: 301134245723388437
+    second: SunCharge_33
+  - first:
+      213: 760778545898979511
+    second: SunCharge_34
+  - first:
+      213: 469276655758722345
+    second: SunCharge_35
+  - first:
+      213: 488474248764141607
+    second: SunCharge_36
+  - first:
+      213: 125222959526311547
+    second: SunCharge_37
+  - first:
+      213: 734935381270328838
+    second: SunCharge_38
+  - first:
+      213: 1075648139277793086
+    second: SunCharge_39
+  - first:
+      213: 399779527507595269
+    second: SunCharge_40
+  - first:
+      213: 461578171462780897
+    second: SunCharge_41
+  - first:
+      213: 62309150469629195
+    second: SunCharge_42
+  - first:
+      213: 937457938610255841
+    second: SunCharge_43
+  - first:
+      213: 308577221760374218
+    second: SunCharge_44
+  - first:
+      213: 856489410012612948
+    second: SunCharge_45
+  - first:
+      213: 46497154789629873
+    second: SunCharge_46
+  - first:
+      213: 142210162541704910
+    second: SunCharge_47
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SunCharge_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 180
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed751b881f45551616e5537081bd50d7
+      internalID: 655722342521459326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 180
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40ca8bab5b1753e1380cef92275bbf69
+      internalID: 60392870711406581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 180
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 616f64888a108a106b405b294ab142ca
+      internalID: 921195508276703277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 180
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 691b0ac51c5c883b37d10eb8bb0d4f74
+      internalID: 754163434923375547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 180
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88b6d467f12cdc45388e5f711ec776a6
+      internalID: 262752152665081417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 180
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71e95577504865c292dc219a6a6b142f
+      internalID: 629196135009922922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 180
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbec1089f6ae9b53643c99f67fa06bc9
+      internalID: 527224026926220212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 180
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a378dd99161c9b6432e5df72ededa2c3
+      internalID: 846705192008888301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 180
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 147dd1fe1ed8495d7ab7e13481c52cd3
+      internalID: 959030348063323458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 180
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4161e88c8bda8b24eedb66c0b9930b8d
+      internalID: 921052536531531733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 180
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 792132b6a5b0b867f9062edeb167d710
+      internalID: 171419556012863448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_11
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 180
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daed1039011770a054ea52b548730b56
+      internalID: 525094212011512165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 120
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d1d993fa6cd15543088d529e4f5ec3d
+      internalID: 82715821513718109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_13
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 120
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aef0d741f843f89cb99e1dfb73f597a9
+      internalID: 348349692247518673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_14
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 120
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 420981496adafb5304f909e588d6c823
+      internalID: 688954246121847783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_15
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 120
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcd0080ddeb5964a107072df42dc7ff1
+      internalID: 915339787424071037
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_16
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 120
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feb103abc297587a5cc21027c623b0ed
+      internalID: 983998063976828668
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_17
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 120
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab74f891878d836da233aec6f12c19c0
+      internalID: 341563531738860627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_18
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 120
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b9d5693a9e6b599b3f7efeb58f2244d
+      internalID: 1095636906393552403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_19
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 120
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72d0afbcb144ed575c9e698c3018545e
+      internalID: 1030239957798075521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 120
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fcacfd863130a6b0227795934991ff2
+      internalID: 190905593671287026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_21
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 120
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 113cac02300167e09aca890d7597846d
+      internalID: 647529647624856111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_22
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 120
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 430000598838422868ea128d0bd82ed8
+      internalID: 136330406187648482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_23
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 120
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f24e073c88f5f4133666b7e50834bc18
+      internalID: 181003727695085558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 60
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cde6d49bb35644cefdd03da8037c733
+      internalID: 879692194668468106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_25
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 60
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd6bde0d0cd8ebb4119d41268c93d161
+      internalID: 1148484298455521594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_26
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 60
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2c123e00dff93d3f99af3334c69bdf4
+      internalID: 823387762223831729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_27
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 60
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c78303d86f84a25b97499e61b6bbc2a9
+      internalID: 322319185988233470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_28
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 60
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d550e696b55c865d84d528e70e00cd93
+      internalID: 1107627524003200699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_29
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 60
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 025ce7f61a275eeb717bc1bb2de6ba18
+      internalID: 84215370694935682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_30
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 60
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 092eb1188ce1bf2819f6987fd5552226
+      internalID: 307407275650691583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_31
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 60
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7914800ca6acf62200cb5e51c5a0bd77
+      internalID: 58269622120970441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_32
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 60
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3dc6cce3436a08b172855e2b6c645b3
+      internalID: 34121594939766901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_33
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 60
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b3948b3d869a4a94db4828cb41e5864
+      internalID: 301134245723388437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_34
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 60
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a13b2a17a830e5fae131ee36acd1437
+      internalID: 760778545898979511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_35
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 60
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43fe85459de122ea03b954d92bc0fc71
+      internalID: 469276655758722345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58b2f98c522cafc36b7308137b22a538
+      internalID: 488474248764141607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_37
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fa4b30b030b1f7d36440c3b87eddfd7
+      internalID: 125222959526311547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_38
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f440e37b2b2d64e93d11719eb46c5f2
+      internalID: 734935381270328838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_39
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e4f7cba213d488c7370955cb39404b1
+      internalID: 1075648139277793086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_40
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6949b288bf100bb8cc462e4e161f8d2b
+      internalID: 399779527507595269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_41
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05c8bf3c475af92333308945ec5c7045
+      internalID: 461578171462780897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_42
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfe62c242acf52dca90d38c29e293c4d
+      internalID: 62309150469629195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_43
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9b1a4cd22c1642c0c41ffd2524589f3
+      internalID: 937457938610255841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_44
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 907c7c9b4679aff6b19496b09b559f6d
+      internalID: 308577221760374218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_45
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f6533e973db511f7f22eaddbf375275
+      internalID: 856489410012612948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_46
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dba1050cfa7b4de7a48559084a703eb9
+      internalID: 46497154789629873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SunCharge_47
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 64
+        height: 60
+      alignment: 9
+      pivot: {x: 0.5, y: 0.4833333}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d65359d6bb8beb90d8eafca583d81c7
+      internalID: 142210162541704910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3527c40b39d47bb91c6c44c4a0c00cb
+      internalID: 4383248966414449320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 336d6048f146384499cf20fb91b5535d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SunCharge_0: 655722342521459326
+      SunCharge_1: 60392870711406581
+      SunCharge_2: 921195508276703277
+      SunCharge_3: 754163434923375547
+      SunCharge_4: 262752152665081417
+      SunCharge_5: 629196135009922922
+      SunCharge_6: 527224026926220212
+      SunCharge_7: 846705192008888301
+      SunCharge_8: 959030348063323458
+      SunCharge_9: 921052536531531733
+      SunCharge_10: 171419556012863448
+      SunCharge_11: 525094212011512165
+      SunCharge_12: 82715821513718109
+      SunCharge_13: 348349692247518673
+      SunCharge_14: 688954246121847783
+      SunCharge_15: 915339787424071037
+      SunCharge_16: 983998063976828668
+      SunCharge_17: 341563531738860627
+      SunCharge_18: 1095636906393552403
+      SunCharge_19: 1030239957798075521
+      SunCharge_20: 190905593671287026
+      SunCharge_21: 647529647624856111
+      SunCharge_22: 136330406187648482
+      SunCharge_23: 181003727695085558
+      SunCharge_24: 879692194668468106
+      SunCharge_25: 1148484298455521594
+      SunCharge_26: 823387762223831729
+      SunCharge_27: 322319185988233470
+      SunCharge_28: 1107627524003200699
+      SunCharge_29: 84215370694935682
+      SunCharge_30: 307407275650691583
+      SunCharge_31: 58269622120970441
+      SunCharge_32: 34121594939766901
+      SunCharge_33: 301134245723388437
+      SunCharge_34: 760778545898979511
+      SunCharge_35: 469276655758722345
+      SunCharge_36: 488474248764141607
+      SunCharge_37: 125222959526311547
+      SunCharge_38: 734935381270328838
+      SunCharge_39: 1075648139277793086
+      SunCharge_40: 399779527507595269
+      SunCharge_41: 461578171462780897
+      SunCharge_42: 62309150469629195
+      SunCharge_43: 937457938610255841
+      SunCharge_44: 308577221760374218
+      SunCharge_45: 856489410012612948
+      SunCharge_46: 46497154789629873
+      SunCharge_47: 142210162541704910
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
