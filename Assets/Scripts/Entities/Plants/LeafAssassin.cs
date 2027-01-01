@@ -1475,13 +1475,12 @@ public class LeafAssassin : Aura
 
     public override string GetPath3Description(bool details = false)
     {
-        string caught = InColour(details ? $"{CaughtDamage * 100f:F0}%" : $"{attackDamage * CutDamage * BehindDamage * CaughtDamage:F0}");
         return $"Skill:\n\n{SkillText(details)}\n\n{UpgradesBreak}" +
                $"Increase damage by {Green($"{CutDamagePerLevel * 100f:F0}%")} of Attack Damage per level. [{Green($"+{CutDamagePerLevel * effectivePath3Level * 100f:F0}%")}]\n\n" +
                $"Increase {Green("Skill Duration")} by {Green($"{CutSecondsPerLevel:0.##}s")} per level. [{Green($"+{CutSecondsPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"Reduce {Green("Move")} cooldown by {Green($"{MoveCooldownPerLevel:0.##}s")} per level. [{Green($"-{MoveCooldownPerLevel * effectivePath3Level:0.##}s")}]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, $"All strikes are considered Backstabs.\n\nOther insects than the main target caught in the way take {caught} damage.")}\n\n" +
+               $"{Level5Section(path3Level, $"All strikes are considered Backstabs.\n\nOther insects than the main target caught in the way take {InColour(details ? $"{CaughtDamage * 100f:F0}%" : $"{attackDamage * CutDamage * BehindDamage * CaughtDamage:F0}")} damage.")}\n\n" +
                LevelLine(path3Level, effectivePath3Level) + ShiftHint(details);
     }
 }
