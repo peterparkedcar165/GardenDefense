@@ -46,7 +46,7 @@ public partial class Iris : Plant
     protected override Color? PassiveBarColor => PlantWidget.Style != null ? PlantWidget.Style.sunBarColor : (Color?)null;
 
     // read live every UpdateStats, like her other numbers that grow with a path
-    public float PathMaxHealthBonus => (IrisStats?.path1MaxHealthPerLevel ?? 30f) * effectivePath1Level;
+    public float PathMaxHealthBonus => (IrisStats?.path1MaxHealthPerLevel ?? 15f) * effectivePath1Level;
     // times her own regeneration while it holds ("doubled", Tommy, and so her text says)
     private const float AegisRegeneration = 2f;
     // of her Max Health, the shield her skill gives each of them
@@ -228,8 +228,8 @@ public partial class Iris : Plant
     // what she has now is topped up here, by one level's worth
     public override void OnPath1Upgrade(int level)
     {
-        baseArmor = data.baseArmor + level * (IrisStats?.path1ArmorPerLevel ?? 8);
-        health += IrisStats?.path1MaxHealthPerLevel ?? 30f;
+        baseArmor = data.baseArmor + level * (IrisStats?.path1ArmorPerLevel ?? 6);
+        health += IrisStats?.path1MaxHealthPerLevel ?? 15f;
         UpdateHealthBar();
     }
     public override void OnPath3Upgrade(int level)
@@ -259,8 +259,8 @@ public partial class Iris : Plant
 
     public override string GetPath1Description(bool details = false)
     {
-        int armorpl = IrisStats?.path1ArmorPerLevel ?? 8;
-        float hppl = IrisStats?.path1MaxHealthPerLevel ?? 30f;
+        int armorpl = IrisStats?.path1ArmorPerLevel ?? 6;
+        float hppl = IrisStats?.path1MaxHealthPerLevel ?? 15f;
         string desc = details
             ? $"The <color=#4FC3F7><b>{DisplayName}</b></color> does not <b>Attack</b>. Instead, she retaliates <color={PlantData.ElementalColor(elementalType)}><b>[{(IrisStats?.hitBackPerArmor ?? 0.03f) * 100f:0.##}% per Armor]</b></color> of the damage dealt from enemies' direct <b>Melee</b> attacks against her or her <color=#4FC3F7><b>Protected</b></color> ally as {PlantData.DamageTypeLabel(damageType)}.\n\n" +
               $"When standing in her own tile, she regenerates <color=green><b>{HomeRegenPercent * 100f:0.##}%</b></color> of her <color=red><b>Max Health</b></color> every second. Otherwise, she regenerates <color=green><b>{AwayRegenPercent * 100f:0.##}%</b></color>.\n\n" +

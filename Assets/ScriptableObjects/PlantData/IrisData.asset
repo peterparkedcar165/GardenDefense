@@ -141,8 +141,8 @@ MonoBehaviour:
   guardWatchRange: 4
   guardAttackerDegrees: 30
   hitBackPerArmor: 0.03
-  path1ArmorPerLevel: 8
-  path1MaxHealthPerLevel: 30
+  path1ArmorPerLevel: 6
+  path1MaxHealthPerLevel: 15
   restBelowHealth: 0.15
   restUntilHealth: 0.5
   baseAegisShield: 0.25

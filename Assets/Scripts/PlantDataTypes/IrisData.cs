@@ -38,8 +38,9 @@ public class IrisData : PlantData
     [Header("Attack, path 1: she has none and hits back instead (Tommy, 2026-12-31)")]
     [Tooltip("of the whole melee hit, before armor, what she hits the attacker back with for each point of her Armor, e.g. 0.03 = 3%")]
     public float hitBackPerArmor = 0.03f;
-    public int path1ArmorPerLevel = 8;
-    public float path1MaxHealthPerLevel = 30f;
+    // 8 Armor and 30 Max Health until 2027-01-01 (Tommy)
+    public int path1ArmorPerLevel = 6;
+    public float path1MaxHealthPerLevel = 15f;
 
     [Header("Resting (Tommy, 2026-12-31: under 15% of her Max Health she goes home, until she is back to 50%)")]
     [Range(0f, 1f)] public float restBelowHealth = 0.15f;
