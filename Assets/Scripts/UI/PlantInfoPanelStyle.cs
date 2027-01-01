@@ -134,6 +134,11 @@ public class PlantInfoPanelStyle : ScriptableObject
     public ButtonLook blueNormal = new ButtonLook("#4CA6EB", "#F0FAFF", "#183A66", "#FFC939");
     public ButtonLook blueHover = new ButtonLook("#77C8FF", "#F0FAFF", "#183A66", "#FFC939");
     public ButtonLook bluePressed = new ButtonLook("#3784C6", "#F0FAFF", "#183A66", "#FFC939");
+    [Tooltip("a purple side button (Relocate, Tommy, 2027-01-01: \"purple like the darkness color\"). lighter than Darkness's #6A5ACD, " +
+        "as the button's grey art darkens it to about that")]
+    public ButtonLook purpleNormal = new ButtonLook("#A68DFF", "#F6F1FF", "#2A2152", "#FFC939");
+    public ButtonLook purpleHover = new ButtonLook("#C9B8FF", "#F6F1FF", "#2A2152", "#FFC939");
+    public ButtonLook purplePressed = new ButtonLook("#8F78E6", "#F6F1FF", "#2A2152", "#FFC939");
     [Tooltip("path not unlocked yet, or can't afford")]
     public ButtonLook locked = new ButtonLook("#8D8D8D", "#9C9C9C", "#3A3A3A", "#9B9B9B");
     [Tooltip("path at 5/5")]

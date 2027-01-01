@@ -131,7 +131,7 @@ public partial class Iris
     public override string MovePrompt => "Pick a plant";
     // (Tommy, 2027-01-01: "for the iris, instead of "Move" button, do "Protect" and make the button blue")
     public override string MoveWord => "Protect";
-    public override bool MoveIsBlue => true;
+    public override PixelButton.Tint MoveTint => PixelButton.Tint.Blue;
     public override string MoveHeld => _resting ? "Resting" : null;
 
     // a plant inside her Attack Range, measured from her own tile wherever she is, that she can walk to, however long the way round is

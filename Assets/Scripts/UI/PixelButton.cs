@@ -94,13 +94,14 @@ public class PixelButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         Apply();
     }
 
-    // blue instead of the style's wood, whatever plant is shown next (the Iris's Protect, Tommy, 2027-01-01)
-    private bool blue;
+    // another colour than the style's wood, for the plant shown (the Iris's blue Protect and the purple Relocate, Tommy, 2027-01-01)
+    public enum Tint { Wood, Blue, Purple }
+    private Tint tint = Tint.Wood;
 
-    public void SetBlue(bool value)
+    public void SetTint(Tint value)
     {
-        if (blue == value) return;
-        blue = value;
+        if (tint == value) return;
+        tint = value;
         Apply();
     }
 
@@ -130,7 +131,8 @@ public class PixelButton : MonoBehaviour, IPointerEnterHandler, IPointerExitHand
         PlantInfoPanelStyle.ButtonLook colors =
             look == Look.Max ? style.max
             : look == Look.Locked ? (artApplied ? style.upgradeLocked : style.locked)
-            : blue ? (down ? style.bluePressed : hovered && Clickable ? style.blueHover : style.blueNormal)
+            : tint == Tint.Blue ? (down ? style.bluePressed : hovered && Clickable ? style.blueHover : style.blueNormal)
+            : tint == Tint.Purple ? (down ? style.purplePressed : hovered && Clickable ? style.purpleHover : style.purpleNormal)
             : down ? (artApplied ? style.upgradePressed : style.pressed)
             : hovered && Clickable ? (artApplied ? style.upgradeHover : style.hover)
             : artApplied ? style.upgradeNormal : style.normal;

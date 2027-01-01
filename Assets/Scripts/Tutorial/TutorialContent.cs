@@ -191,7 +191,7 @@ public static class TutorialContent
         new TutorialPage("When insects on the ground come near my tile, I slip out onto the path and strike them with both blades.\n\nThey don't see me coming, and what doesn't see me takes <b><color=green>more damage</color></b>."),
         new TutorialPage("If a small eye opens over an insect, it has noticed me, and now it stops to fight back.\n\nThat's fine. I'm hard to hit, and nothing goes after me once I'm back on my tile."),
         new TutorialPage("Flying doesn't save them, either. Every few seconds my <b>Special</b> puts me behind the strongest one nearby, and my strike drops it to the ground."),
-        new TutorialPage("My <b>Skill</b> is <b><color=green>Thousand Cuts</color></b>. I vanish, and cut down one insect after another. Nothing can touch me until I'm done.\n\nAnd if you need me elsewhere, use my Move button. I'll run there."),
+        new TutorialPage("My <b>Skill</b> is <b><color=green>Thousand Cuts</color></b>. I vanish, and cut down one insect after another. Nothing can touch me until I'm done.\n\nAnd if you need me elsewhere, use my <b><color=#6A5ACD>Relocate</color></b> button. I'll run there."),
     };
 
     public static readonly TutorialPage[] PlantAloeVera =
