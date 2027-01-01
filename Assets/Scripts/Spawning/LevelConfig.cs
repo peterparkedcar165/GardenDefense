@@ -35,6 +35,11 @@ public class LevelConfig : ScriptableObject
     [Tooltip("the per-wave health scaling stops at this multiplier; 0 or less = no cap. the +1 armor and " +
         "magic armor per wave stops at the same wave")]
     public float maxHealthMultiplier = 3f;
+    // Tommy, 2027-01-01: 15% fewer insects in Levels 6 to 10 with 15% more health each, and the same sun, money and exp in all
+    [Tooltip("every insect's Max Health (and starting shield) in this level, on top of the per-wave scaling and its cap. 1 = as it is")]
+    public float insectHealthMultiplier = 1f;
+    [Tooltip("the sun, money and exp of every kill in this level. 1 = as they are. parts of a whole are kept for the next kill")]
+    public float killRewardMultiplier = 1f;
 
     // Tommy, 2026-12-28: "i would love everything to be done in sub groups". with two entrances a group was split over both
     [Tooltip("for a level with several entrances: a sub wave's insects all come in through the same one, and the next sub wave through the next one. off: every insect picks one at random")]

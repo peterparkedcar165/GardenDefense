@@ -790,8 +790,9 @@ public abstract class Insect : Entity, IAttackable
         return multiplier;
     }
 
+    // the level's own multiplier comes on top, the cap doesn't touch it (LevelConfig.insectHealthMultiplier)
     private static float WaveHealthMultiplier(int waveNumber) =>
-        Mathf.Min(UncappedWaveHealthMultiplier(waveNumber), HealthMultiplierCap());
+        Mathf.Min(UncappedWaveHealthMultiplier(waveNumber), HealthMultiplierCap()) * (ProceduralLevel.CurrentConfig?.insectHealthMultiplier ?? 1f);
 
     // the first wave whose health multiplier reaches the cap (wave 15 with a cap of 3), or
     // int.MaxValue when there is no cap
@@ -2126,18 +2127,35 @@ public abstract class Insect : Entity, IAttackable
     [System.NonSerialized] public int mulchWave;
     [System.NonSerialized] public bool mulchCounted;
 
+    // what a kill pays in this level (LevelConfig.killRewardMultiplier). the drops are small whole numbers, so the part of a whole
+    // that is left over waits for the next kill instead of being rounded up or away each time
+    private static float _sunLeftOver, _currencyLeftOver;
+
+    private static int PaidInLevel(int reward, ref float leftOver)
+    {
+        float multiplier = ProceduralLevel.CurrentConfig?.killRewardMultiplier ?? 1f;
+        if (Mathf.Approximately(multiplier, 1f)) return reward;
+        float whole = reward * multiplier + leftOver;
+        int paid = Mathf.FloorToInt(whole + 0.001f);
+        leftOver = whole - paid;
+        return paid;
+    }
+
+    // sun a kill gives, in this level (the Sunflower's Sun Mark pays its bonus through it too)
+    public static int SunInLevel(int sun) => PaidInLevel(sun, ref _sunLeftOver);
+
     private int SunReward(Entity source)
     {
         float yieldAdder = source != null ? source.sunYieldAdder : 0f;
         float yieldMult  = source != null ? source.sunYieldMultiplier : 0f;
-        return Mathf.CeilToInt(sunDrop + sunDropAdder + yieldAdder + sunDrop * sunDropMultiplier + sunDrop * yieldMult);
+        return SunInLevel(Mathf.CeilToInt(sunDrop + sunDropAdder + yieldAdder + sunDrop * sunDropMultiplier + sunDrop * yieldMult));
     }
 
     private int CurrencyReward(Entity source)
     {
         float yieldAdder = source != null ? source.currencyYieldAdder : 0f;
         float yieldMult  = source != null ? source.currencyYieldMultiplier : 0f;
-        return Mathf.CeilToInt(currencyDrop + currencyDropAdder + yieldAdder + currencyDrop * currencyDropMultiplier + currencyDrop * yieldMult);
+        return PaidInLevel(Mathf.CeilToInt(currencyDrop + currencyDropAdder + yieldAdder + currencyDrop * currencyDropMultiplier + currencyDrop * yieldMult), ref _currencyLeftOver);
     }
 
     public override void Kill(Entity source)
@@ -2267,7 +2285,7 @@ public abstract class Insect : Entity, IAttackable
 
         foreach (Plant plant in attackerSet)
         {
-            plant.GainExp(expReward);
+            plant.GainExp(PaidInLevel(expReward, ref plant.killExpLeftOver));
         }
     }
 

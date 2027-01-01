@@ -1909,6 +1909,9 @@ public abstract class Plant : Entity, IAttackable
         transplantCooldownTimer = TransplantFertilizerEffect.CooldownSeconds;
     }
 
+    // the part of a whole exp still owed to it by a level that pays more a kill (Insect.PaidInLevel)
+    [System.NonSerialized] public float killExpLeftOver;
+
     public void GainExp(int amount)
     {
         int gained = (int)(amount * (1 + expBoost));

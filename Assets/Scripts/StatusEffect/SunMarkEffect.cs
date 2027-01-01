@@ -15,7 +15,7 @@ public class SunMarkEffect : StatusEffect
     {
         if (target is Insect insect)
         {
-            int bonus = Mathf.CeilToInt(insect.sunDrop * 0.27f);
+            int bonus = Insect.SunInLevel(Mathf.CeilToInt(insect.sunDrop * 0.27f));
             GameManager.instance?.AddSun(bonus);
             SunIndicator.SpawnBonus(target.transform.position + new Vector3(0.25f, 0.5f, 0f), bonus);
         }
