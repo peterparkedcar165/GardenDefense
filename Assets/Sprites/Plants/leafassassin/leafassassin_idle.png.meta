@@ -428,12 +428,12 @@ TextureImporter:
       name: leafassassin_portrait
       rect:
         serializedVersion: 2
-        x: 10
+        x: 11
         y: 4
-        width: 54
-        height: 54
+        width: 51
+        height: 51
       alignment: 9
-      pivot: {x: 0.40740741, y: 0.51851852}
+      pivot: {x: 0.41176471, y: 0.54901961}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

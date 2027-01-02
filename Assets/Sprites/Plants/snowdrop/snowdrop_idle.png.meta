@@ -278,12 +278,12 @@ TextureImporter:
       name: snowdrop_portrait
       rect:
         serializedVersion: 2
-        x: 37
+        x: 31
         y: 32
-        width: 51
-        height: 51
+        width: 63
+        height: 63
       alignment: 9
-      pivot: {x: 0.52941176, y: 0.62745098}
+      pivot: {x: 0.52380952, y: 0.50793651}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []

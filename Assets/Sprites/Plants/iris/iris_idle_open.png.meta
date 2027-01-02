@@ -428,12 +428,12 @@ TextureImporter:
       name: iris_portrait
       rect:
         serializedVersion: 2
-        x: 34
+        x: 32
         y: 31
-        width: 61
-        height: 61
+        width: 64
+        height: 64
       alignment: 9
-      pivot: {x: 0.49180328, y: 0.52459016}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
