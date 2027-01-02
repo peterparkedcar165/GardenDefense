@@ -35,8 +35,8 @@ public class SnowdropData : PlantData
     [Tooltip("as the player bonds him with a plant, once, when he dives into the snow and the roots come up")]
     public SoundEffect bondSound;
 
-    // his art (Tommy, 2026-12-28, GD - Snowdrop Animations Prompt). his body's clips are in his controller; these are the frames
-    // his scripts play. everything runs at 10 frames a second, only his idle at 6 (Tommy)
+    // his body's clips are in his controller (Tommy's art, 2026-12-28, GD - Snowdrop Animations Prompt). they run at 10 frames a second, only
+    // his idle at 6 (Tommy). what is made of ice is worked out as it plays (SnowdropLights, 2027-01-02)
     [Header("Look")]
     public float animationFrameTime = 0.1f;
     // where things leave him, in pixels from the top left of his 128 px frame as he faces left: the snowball out of one hand and
@@ -45,31 +45,7 @@ public class SnowdropData : PlantData
     public Vector2 secondThrowPixel = new Vector2(39f, 80f);
     public Vector2 beamBallPixel    = new Vector2(57f, 85f);
 
-    [Header("Look - Snowball")]
-    public Sprite[] snowballStart;
-    public Sprite[] snowballLoop;
-    public Sprite[] snowballEnd;
-    public Sprite[] snowballSnow;
-    public Sprite[] snowballSparkle;
-
-    // one part of the beam: played once as it appears, over and over, and once as it goes
-    [System.Serializable]
-    public struct BeamPart
-    {
-        public Sprite[] start, loop, end;
-        public bool Ready => start != null && start.Length > 0 && loop != null && loop.Length > 0 && end != null && end.Length > 0;
-    }
-
-    [Header("Look - Ice Beam")]
-    public BeamPart beamOrigin;
-    public BeamPart beamMiddle;
-    public BeamPart beamImpact;
-    public Sprite[] beamSnow;
-    public Sprite beamSnowflake;
-    public Sprite beamCyanBit;
-
     [Header("Look - Snow Mark")]
-    public Sprite[] snowMarkLoop;
     // the mark's icon for wherever status icons show. nothing in the game shows them yet
     public Sprite snowMarkIcon;
 }

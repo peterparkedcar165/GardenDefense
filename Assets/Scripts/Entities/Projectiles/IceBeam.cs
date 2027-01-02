@@ -7,7 +7,7 @@ using System.Collections.Generic;
 // continuously rotates to track his current target and keeps its length up to date; actual
 // damage is only dealt when Snowdrop's own attack cooldown fires (DealDamage), using whatever
 // the beam is touching at that exact moment - so DPS still matches his attack speed, even
-// though the visual itself is continuous. what it looks like is IceBeamLook's (Tommy's art, 2026-12-28), at its own size: beamWidth
+// though the visual itself is continuous. what it looks like is IceBeamLook's, at its own size: beamWidth
 // is only what it hits
 public class IceBeam : MonoBehaviour
 {
@@ -40,10 +40,10 @@ public class IceBeam : MonoBehaviour
     private readonly List<float> _hitOrder = new List<float>();
 
     private IceBeamLook _look;
-    // whether it can be seen yet: his hits wait for it. without the art there is nothing to wait for
+    // whether it has reached what it hits yet: his hits wait for it
     public bool Shows => _look == null || _look.Shows;
 
-    // off: no target, or he can't attack. its look plays its end on its own
+    // off: no target, or he can't attack. the beam is gone at once
     private void OnDisable()
     {
         _currentHits.Clear();
@@ -84,7 +84,9 @@ public class IceBeam : MonoBehaviour
         // it always reaches the target it is given: that one was picked by how far its edge is from him, this is measured from the
         // ball in his hands to its middle
         float range = Mathf.Max(maxRange, toTarget.magnitude);
-        range = Mathf.Min(range, ClearLength(origin, direction, range, toTarget.magnitude, targetHeight));
+        float clear = ClearLength(origin, direction, range, toTarget.magnitude, targetHeight);
+        bool obstacle = clear < range;
+        range = Mathf.Min(range, clear);
         if (pierces) range = Mathf.Min(range, LineOfSight.MaxDistance);
 
         // every hostile insect within beamWidth of the beam's CURRENT facing line - may not be
@@ -129,8 +131,8 @@ public class IceBeam : MonoBehaviour
         float beamLength = pierces ? range : first != null ? firstAlong : Mathf.Min(range, toTarget.magnitude);
 
         if (_look == null) _look = IceBeamLook.Create(_owner);
-        // one that pierces splashes on every insect it hits too, not only where it stops
-        if (_look != null) _look.Shine(origin, direction, beamLength, pierces ? _currentHits : null);
+        // what it hits is seen on every insect, and on the obstacle it stops at if that is what stops it
+        if (_look != null) _look.Shine(origin, direction, beamLength, _currentHits, obstacle && beamLength >= range && (pierces || first == null));
         ShakeWhile(Shows && _currentHits.Count > 0);
     }
 

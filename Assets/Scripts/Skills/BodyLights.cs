@@ -26,6 +26,7 @@ public class BodyLights : MonoBehaviour
                 NeurotoxinLight.Forget();
                 MindControlledLight.Forget();
                 HealLight.Forget();
+                SnowMarkLight.Forget();
                 shared = new GameObject("BodyLights") { layer = LayerMask.NameToLayer("Ignore Raycast") }.AddComponent<BodyLights>();
             }
             return shared;

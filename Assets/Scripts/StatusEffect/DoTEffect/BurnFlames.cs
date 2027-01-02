@@ -83,8 +83,8 @@ public class BurnFlames : MonoBehaviour
             bool turned = body.flipX != body.transform.lossyScale.x < 0f;
             Vector3 from = body.transform.position + new Vector3((turned ? -middle.x : middle.x) + at.x, middle.y + at.y, 0f)
                 + Vector3.left * HitShake.ShiftOf(body.transform);
-            // behind it if it starts in the upper half, in front of it in the lower half, under the Snow Mark and Germinate's bulb ("renders
-            // under germinate since germinate is transparent", Tommy, 2027-01-01; SnowMarkLook, GerminateBulb). set here, once, when it
+            // behind it if it starts in the upper half, in front of it in the lower half, under Germinate's bulb ("renders
+            // under germinate since germinate is transparent", Tommy, 2027-01-01; GerminateBulb). set here, once, when it
             // appears. under the tree tops it stays under them
             bool over = at.y <= 0f;
             if (group != null && group.enabled) Add(from, group.sortingLayerID, group.sortingOrder, false, body.gameObject.layer);

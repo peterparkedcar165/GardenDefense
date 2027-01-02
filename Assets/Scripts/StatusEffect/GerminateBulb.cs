@@ -62,11 +62,11 @@ public class GerminateBulb : MonoBehaviour
         return bulb;
     }
 
-    // over the Snowdrop's Snow Mark, which sits in the same place (Tommy, 2026-12-28; SnowMarkLook)
+    // over what burns on the insect (BurnFlames)
     private const int OrderAbove = 2;
 
-    // an empty sprite on the entity's middle, this many steps over its body, for the bulb and the Snow Mark
-    public static SpriteRenderer StickTo(Entity target, string name, int orderAbove, out SpriteRenderer body)
+    // an empty sprite on the entity's middle, this many steps over its body
+    private static SpriteRenderer StickTo(Entity target, string name, int orderAbove, out SpriteRenderer body)
     {
         body = BodyOf(target);
         Transform parent = body != null ? body.transform : target.transform;

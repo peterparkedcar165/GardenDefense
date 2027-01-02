@@ -81,7 +81,7 @@ public class Snowdrop : Shooter
 
     // tracked ourselves rather than read back off iceBeam.gameObject.activeSelf, so a stale or
     // unexpected read of Unity's own active-state can never silently skip the SetActive call. each beam's GameObject is on while it
-    // has a target; what it looks like ends on its own after that (IceBeamLook)
+    // has a target, and its look goes with it (IceBeamLook)
     private bool _beamWasActive;
     private bool _beam2WasActive;
 
@@ -96,6 +96,7 @@ public class Snowdrop : Shooter
     {
         base.Awake();
         LoadData();
+        SnowdropLights.Load();
         if (iceBeam != null) iceBeam.gameObject.SetActive(false);
         if (iceBeam2 != null) iceBeam2.gameObject.SetActive(false);
         _beamWasActive = false;
@@ -158,6 +159,7 @@ public class Snowdrop : Shooter
         if (_chargeSound != null && IsStunned) _chargeSound.FadeOut(0.1f);
 
         ResyncBond();
+        ShowBond();
         UpdateBondHighlight();
     }
 
@@ -206,7 +208,7 @@ public class Snowdrop : Shooter
                 targetInsect = target.GetComponent<Insect>();
             }
             Vector3 aimPoint = targetInsect != null ? targetInsect.GetAimPoint() : target.transform.position;
-            beam.transform.position = ArtPoint(SData?.beamBallPixel ?? new Vector2(57f, 85f));
+            beam.transform.position = BallSpot;
             // just turned on this frame - snap to the target instantly rather than smoothly
             // sweeping in from whatever direction it was left facing last time
             if (!wasActive) beam.SnapToTarget(aimPoint);
@@ -335,7 +337,38 @@ public class Snowdrop : Shooter
                 break;
         }
         ShowMove();
+        GatherSnow(pace);
     }
+
+    // snow gathers in the hand that throws next until the ball leaves it, as fast as he throws (Tommy's Snowball 1, 2027-01-02, GD - Snowdrop
+    // Ice Prompt), and only if one will
+    private const float GatherFrom = 0.34f, GatherTo = 0.04f, GatherASecond = 46f;
+    // over his body
+    private const int GatherOrder = 4;
+    private readonly SnowdropLights.Point[] _hands = { new SnowdropLights.Point(), new SnowdropLights.Point() };
+    private float _gatherDue;
+
+    private void GatherSnow(float pace)
+    {
+        SpriteRenderer body = MainRenderer;
+        if (!_throwDue || body == null || _move is not (Move.FireStart or Move.FireLoop)) return;
+        float left = ((_move == Move.FireStart ? MoveFrames[(int)Move.FireStart] : ThrowApart) - _moveFrame) * FrameTime;
+        if (left > GatherFrom || left < GatherTo) return;
+        int next = 1 - _hand;
+        _hands[next].at = (Vector2)HandSpot(next) * GlowArt.PixelsPerTile;
+        for (_gatherDue += GatherASecond * pace * Time.deltaTime; _gatherDue >= 1f; _gatherDue--)
+            SnowdropLights.DrawIn(_hands[next], Random.value >= 0.4f, Random.Range(8f, 20f), Random.Range(0.5f, 1.6f), Random.Range(0.2f, 0.8f),
+                Random.Range(0.15f, 0.3f) / pace, body.sortingLayerID, body.sortingOrder + GatherOrder);
+    }
+
+    // where his hand lets a snowball go, 0 or 1, and where the ball in his hands is that his beam comes from
+    private Vector3 HandSpot(int hand) => ArtPoint(hand == 0 ? SData?.firstThrowPixel ?? new Vector2(55f, 78f) : SData?.secondThrowPixel ?? new Vector2(39f, 80f));
+    public Vector3 BallSpot => ArtPoint(SData?.beamBallPixel ?? new Vector2(57f, 85f));
+
+    // how many seconds into his wind up he is, -1 when he isn't winding up (IceCharge)
+    public float ChargeTime => _move == Move.ChargeStart ? _moveFrame * FrameTime
+        : _move == Move.BeamStart ? (MoveFrames[(int)Move.ChargeStart] + _moveFrame) * FrameTime : -1f;
+    private IceCharge _charge;
 
     // with no target while his beam lasts he goes back to his idle, and up again for the next one (Tommy, 2026-12-28), both by his
     // skill's end: the ball shrinks and his hands come down into the idle's pose, and backwards for up, 3 frames each. he waits
@@ -441,8 +474,7 @@ public class Snowdrop : Shooter
 
         proj.SetTarget(targetObj);
         proj.Initialize(target, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
-        if (proj is SnowdropProjectile snowball)
-            snowball.ThrownFrom(ArtPoint(_hand == 0 ? SData?.firstThrowPixel ?? new Vector2(55f, 78f) : SData?.secondThrowPixel ?? new Vector2(39f, 80f)));
+        if (proj is SnowdropProjectile snowball) snowball.ThrownFrom(HandSpot(_hand));
     }
 
     // same selection rule as the plant's normal targeting, just leaving out one specific insect
@@ -537,6 +569,7 @@ public class Snowdrop : Shooter
         float percentMultiplier = isAttack ? 4f : 1f;
         float bonus = SnowMarkFlatDamage + insect.maxHealth * SnowMarkPercent * percentMultiplier;
         SoundMark(insect);
+        SnowMarkLight.SetOff(insect);
         DamageMark(insect, bonus);
         insect.RemoveEffect<SnowMarkEffect>();
     }
@@ -583,6 +616,7 @@ public class Snowdrop : Shooter
         float windUp = (MoveFrames[(int)Move.ChargeStart] + MoveFrames[(int)Move.BeamStart]) * FrameTime;
         ApplyEffect(new ChannelingEffect(this, windUp + 0.2f, 1, this));
         StartMove(Move.ChargeStart);
+        (_charge ??= new IceCharge(this)).Begin();
         // as fast as the game, as the wind up is, but always at its own pitch (Tommy, 2026-12-28)
         if (data != null) _chargeSound = HeldSound.Play(data.skillSound, transform, Mathf.Clamp(Time.timeScale, 0.5f, 4f));
     }
@@ -641,8 +675,33 @@ public class Snowdrop : Shooter
         boundSharer = targetPlant.SharesTile;
         // his bind plays once (a proposal of the prompt); an attack or his skill cuts it short
         _bondSoundDue = true;
-        if (_move is Move.Idle or Move.SkillEnd or Move.Bind) StartMove(Move.Bind);
+        if (_move is Move.Idle or Move.SkillEnd or Move.Bind)
+        {
+            StartMove(Move.Bind);
+            _bondWaits = true;
+        }
         else SoundBond();
+    }
+
+    // how the bond looks (Tommy's Snow Bond 1, 2027-01-02, GD - Snowdrop Ice Prompt): it grows from his feet to the other plant's once the roots
+    // come up in his bind, or at once when that doesn't play or is cut short, and when the bond links up again by itself (claude's
+    // reading). it fades once there is no one at the other end
+    private const float BondGrowsAt = 0.55f;
+    private bool _bondWaits;
+    private SnowBondLight _bondLight;
+
+    private void ShowBond()
+    {
+        if (_bondWaits && (_move != Move.Bind || _moveFrame * FrameTime >= BondGrowsAt)) _bondWaits = false;
+        Plant to = boundPartner != null && boundPartner.IsAlive && !_bondWaits ? boundPartner : null;
+        if (_bondLight != null && !ReferenceEquals(_bondLight.To, to)) EndBondLight();
+        if (_bondLight == null && to != null) _bondLight = new SnowBondLight(this, to);
+    }
+
+    private void EndBondLight()
+    {
+        _bondLight?.End();
+        _bondLight = null;
     }
 
     // a bond the player makes is heard once (Tommy, 2026-12-28), as he dives into the snow and the roots come up, half a second
@@ -756,6 +815,7 @@ public class Snowdrop : Shooter
     {
         base.OnDestroy();
         Entity.OnEntityKilled -= OnAnyEntityKilled;
+        EndBondLight();
         Unbind();
         if (_bondHighlighted != null)
         {

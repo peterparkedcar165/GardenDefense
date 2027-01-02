@@ -1,251 +1,210 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// what the Snowdrop's Ice Beam looks like (Tommy's art, 2026-12-28, GD - Snowdrop Animations Prompt), told every frame by IceBeam
-// where it runs. three parts at their own size, whatever the hit's width is: the origin with its ball on the ball in his hands,
-// the middle repeated up to where the beam stops, cut to length there, and the splash. all three play their Start when a target
-// appears, then their Loop for as long as there is one, a change of target included, and their End where the beam last was once
-// there is none. at his skill's max level the beam goes on through the insects on its line, and the splash plays on each one it hits as
-// well as where the beam stops (Tommy, 2026-12-28), with its own Start, Loop and End as the beam reaches and leaves it. little snow,
-// snowflakes and bits come off it. drawn like his body, just over it and the insects. not under him, so nothing that looks through
-// his children finds it; it goes when he does
-public class IceBeamLook : MonoBehaviour
+// what the Snowdrop's Ice Beam looks like (Tommy's Ice Beam 1, 2027-01-02, GD - Snowdrop Ice Prompt; three drawn parts before), told every frame
+// by IceBeam where it runs: the beam from the ball in his hands to where it stops, with flakes, sparkles and mist along it, and on every
+// insect it hits, and on the obstacle that stops it, snowflakes that fly off, spray, rings and a star that flickers. gone at once when
+// it ends, what came off it goes on by itself. over him and the insects. SnowdropLights runs it
+public class IceBeamLook : IceShow
 {
-    // the art's cell: 32 wide, 64 high, the ball and the splash in its middle, so half a cell of beam belongs to each end
-    private const float HalfCell = 16f / 64f;
-    private const float CellHeight = 1f;
-    // over his body's own sorting order: the middle, then the origin, the splash, and what comes off them
-    private const int OrderAbove = 1;
+    private const float OutSeconds = 0.1f;
+    // what comes off it is for this much of it, in game pixels: with more as many more, but never more than so many times
+    private const float For = 200f, MostTimes = 3f;
+    private const float BlowASecond = 160f, FallASecond = 80f, MistASecond = 20f;
+    private const float ThrownASecond = 22f, SprayASecond = 30f, RingEvery = 0.32f, RingSeconds = 0.34f, FlickersASecond = 18f;
+    // over his body's own sorting order
+    private const int MistOrder = 1, BeamOrder = 2, SprayOrder = 3, RingOrder = 4, StarOrder = 5, BitOrder = 6;
 
-    private enum Phase { Off, Start, Loop, End }
-    private Phase _phase = Phase.Off;
-    private float _clock;
+    // where it hits: an insect, or the obstacle it stops at (on is null)
+    private class Spot
+    {
+        public Insect on;
+        public bool hit;
+        public Vector2 at;
+        public IcePiece star, ring, lastRing;
+        public IceCloud spray;
+        public float age, thrownDue, sprayDue, flicker, big, turn, bright;
+    }
 
-    private Plant _owner;
-    private SnowdropData _art;
-    private SpriteRenderer _middle, _origin, _impact;
-    private Vector3 _from;
-    private Vector2 _direction = Vector2.left;
+    private readonly Plant _owner;
+    private readonly float _showsAfter;
+    private readonly List<Spot> _spots = new List<Spot>();
+    private readonly Stack<Spot> _spare = new Stack<Spot>();
+    private IcePiece _beam;
+    private IceCloud _mist;
+    private bool _on, _running;
+    private float _age, _blowDue, _fallDue, _mistDue;
+    private Vector2 _from, _way = Vector2.left;
     private float _length;
+    private int _layer, _order;
 
-    // the bits coming off the beam (Claude's numbers): one every MoteEvery seconds on a short beam, up to four times as many on a
-    // long one, used again once gone
-    private const float MoteEvery = 0.12f, MoteTiles = 3f;
-    private class Mote { public SpriteRenderer look; public Sprite[] frames; public float age, life; public Vector3 speed; }
-    private readonly List<Mote> _motes = new List<Mote>();
-    private float _moteClock;
-    private int _moteKind;
-    private Sprite[] _flake, _bit;
+    // his hits wait for it (Snowdrop.AttackHeld)
+    public bool Shows => _on && _age >= _showsAfter;
 
-    private float FrameTime => Mathf.Max(0.01f, _art.animationFrameTime);
+    public static IceBeamLook Create(Plant owner) => owner != null ? new IceBeamLook(owner) : null;
 
-    // past the first frame of its Start, which is empty: his hits wait for it (Snowdrop.AttackHeld)
-    public bool Shows => _phase == Phase.Loop || (_phase == Phase.Start && _clock >= FrameTime);
-
-    // the splashes on the insects it goes through, used again once over
-    private class Splash { public SpriteRenderer look; public Insect on; public Phase phase; public float clock; public Vector3 at; public bool hit; }
-    private readonly List<Splash> _splashes = new List<Splash>();
-
-    public static IceBeamLook Create(Plant owner)
+    private IceBeamLook(Plant owner)
     {
-        SnowdropData art = owner != null ? owner.data as SnowdropData : null;
-        if (art == null || !art.beamOrigin.Ready || !art.beamMiddle.Ready || !art.beamImpact.Ready) return null;
-        IceBeamLook look = new GameObject("IceBeamLook").AddComponent<IceBeamLook>();
-        look._owner = owner;
-        look._art = art;
-        look._middle = look.MakeRenderer("Middle", OrderAbove);
-        look._middle.drawMode = SpriteDrawMode.Tiled;
-        look._middle.tileMode = SpriteTileMode.Continuous;
-        look._origin = look.MakeRenderer("Origin", OrderAbove + 1);
-        look._impact = look.MakeRenderer("Impact", OrderAbove + 2);
-        if (art.beamSnowflake != null) look._flake = new[] { art.beamSnowflake };
-        if (art.beamCyanBit != null) look._bit = new[] { art.beamCyanBit };
-        return look;
+        _owner = owner;
+        _showsAfter = Mathf.Max(0.01f, (owner.data as SnowdropData)?.animationFrameTime ?? 0.1f);
     }
 
-    private SpriteRenderer MakeRenderer(string part, int above)
+    // the beam runs from here, this way, this far, hits these insects and ends on an obstacle or not. every frame while it has a target
+    public void Shine(Vector3 from, Vector2 way, float length, List<Insect> hits, bool onObstacle)
     {
-        GameObject go = new GameObject(part);
-        go.transform.SetParent(transform, false);
-        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
-        SpriteRenderer body = _owner.MainRenderer;
-        // his own material, never his hit flash's (he may be mid flash right now)
-        if (_owner.NormalSpriteMaterial != null) sr.sharedMaterial = _owner.NormalSpriteMaterial;
-        if (body != null)
+        _from = (Vector2)from * GlowArt.PixelsPerTile;
+        _way = way;
+        _length = length * GlowArt.PixelsPerTile;
+        if (!_on)
         {
-            sr.sortingLayerID = body.sortingLayerID;
-            sr.sortingOrder = body.sortingOrder + above;
+            _on = true;
+            _age = _blowDue = _fallDue = _mistDue = 0f;
+            SpriteRenderer body = _owner.MainRenderer;
+            _layer = body != null ? body.sortingLayerID : 0;
+            _order = body != null ? body.sortingOrder : 0;
         }
-        sr.enabled = false;
-        return sr;
+        foreach (Spot spot in _spots) spot.hit = false;
+        foreach (Insect insect in hits) Hit(insect, _from + way * Vector2.Dot((Vector2)insect.GetAimPoint() * GlowArt.PixelsPerTile - _from, way));
+        if (onObstacle) Hit(null, _from + way * _length);
+        for (int i = _spots.Count - 1; i >= 0; i--)
+            if (!_spots[i].hit) Leave(i);
+        if (_running) return;
+        _running = true;
+        SnowdropLights.Add(this);
     }
 
-    // the beam runs from here, this way, this far, through these insects if it pierces. every frame while it has a target
-    public void Shine(Vector3 from, Vector2 direction, float length, List<Insect> through)
+    private void Hit(Insect insect, Vector2 at)
     {
-        _from = from;
-        _direction = direction;
-        _length = length;
-        SplashOn(through);
-        if (_phase == Phase.Start || _phase == Phase.Loop) return;
-        _phase = Phase.Start;
-        _clock = 0f;
+        Spot own = null;
+        foreach (Spot spot in _spots)
+            if (ReferenceEquals(spot.on, insect)) { own = spot; break; }
+        if (own == null)
+        {
+            own = _spare.Count > 0 ? _spare.Pop() : new Spot();
+            own.on = insect;
+            own.age = own.thrownDue = own.sprayDue = own.flicker = 0f;
+            _spots.Add(own);
+        }
+        own.hit = true;
+        own.at = at;
     }
 
-    // one splash an insect, on the beam where it crosses it. the ones the beam has left end where they were
-    private void SplashOn(List<Insect> through)
+    // the beam isn't on it any more
+    private void Leave(int which)
     {
-        foreach (Splash splash in _splashes) splash.hit = false;
-        if (through != null)
-            foreach (Insect insect in through)
-            {
-                Splash own = null, free = null;
-                foreach (Splash splash in _splashes)
-                {
-                    if (splash.phase == Phase.Off) free = splash;
-                    else if (splash.phase != Phase.End && splash.on == insect) { own = splash; break; }
-                }
-                if (own == null)
-                {
-                    own = free;
-                    if (own == null) _splashes.Add(own = new Splash { look = MakeRenderer("Splash", OrderAbove + 2) });
-                    own.on = insect;
-                    own.phase = Phase.Start;
-                    own.clock = 0f;
-                }
-                own.hit = true;
-                own.at = _from + (Vector3)_direction * Vector2.Dot(insect.GetAimPoint() - _from, _direction);
-            }
-        foreach (Splash splash in _splashes)
-            if (!splash.hit) End(ref splash.phase, ref splash.clock);
+        Spot spot = _spots[which];
+        SnowdropLights.Give(ref spot.star);
+        SnowdropLights.Give(ref spot.ring);
+        SnowdropLights.Give(ref spot.lastRing);
+        spot.spray?.LetGo();
+        spot.spray = null;
+        spot.on = null;
+        _spots.RemoveAt(which);
+        _spare.Push(spot);
     }
 
     // no target any more
     public void Finish()
     {
-        SplashOn(null);
-        End(ref _phase, ref _clock);
-        if (_phase == Phase.Off) ShowParts(false);
-    }
-
-    private void End(ref Phase phase, ref float clock)
-    {
-        if (phase != Phase.Start && phase != Phase.Loop) return;
-        // still in its first, empty frame: there is nothing to end
-        phase = phase == Phase.Start && clock < FrameTime ? Phase.Off : Phase.End;
-        clock = 0f;
-    }
-
-    // its Start runs into its Loop, its End is over
-    private void Step(SnowdropData.BeamPart part, ref Phase phase, ref float clock)
-    {
-        if (phase == Phase.Start && clock >= part.start.Length * FrameTime)
-        {
-            phase = Phase.Loop;
-            clock -= part.start.Length * FrameTime;
-        }
-        else if (phase == Phase.End && clock >= part.end.Length * FrameTime) phase = Phase.Off;
+        _on = false;
+        SnowdropLights.Give(ref _beam);
+        _mist?.LetGo();
+        _mist = null;
+        for (int i = _spots.Count - 1; i >= 0; i--) Leave(i);
     }
 
     // after he has moved and turned this frame
-    private void LateUpdate()
+    public override bool Step(float seconds)
     {
-        if (_owner == null) { Destroy(gameObject); return; }
-        MoveMotes();
-        foreach (Splash splash in _splashes) Show(splash);
-        if (_phase == Phase.Off) return;
+        if (_on && _owner == null) Finish();
+        if (!_on) return _running = false;
+        float out01 = Mathf.Clamp01(_age / OutSeconds);
+        out01 = 1f - (1f - out01) * (1f - out01);
+        _beam ??= SnowdropLights.Take(_layer, _order + BeamOrder);
+        _beam.Beam(_from, _from + _way * _length, out01, _age);
+        Shed(Seen(_length * out01), seconds);
+        // it has to get there first
+        if (out01 >= 1f)
+            foreach (Spot spot in _spots) Show(spot, seconds);
+        _age += seconds;
+        return true;
+    }
 
-        Step(_art.beamOrigin, ref _phase, ref _clock);
-        if (_phase == Phase.Off)
+    // how much of it can be seen: one that goes on without end leaves the map, and nothing has to come off it out there
+    private float Seen(float length)
+    {
+        Camera view = Camera.main;
+        if (view == null) return length;
+        Vector2 half = new Vector2(view.orthographicSize * view.aspect, view.orthographicSize) * GlowArt.PixelsPerTile, middle = (Vector2)view.transform.position * GlowArt.PixelsPerTile;
+        for (int i = 0; i < 2; i++)
         {
-            ShowParts(false);
-            return;
+            if (Mathf.Abs(_way[i]) < 0.0001f) continue;
+            float edge = (middle[i] + Mathf.Sign(_way[i]) * half[i] - _from[i]) / _way[i];
+            if (edge > 0f) length = Mathf.Min(length, edge);
         }
-        ShowParts(true);
-        _origin.sprite = Frame(_art.beamOrigin, _phase, _clock);
-        _middle.sprite = Frame(_art.beamMiddle, _phase, _clock);
-        _impact.sprite = Frame(_art.beamImpact, _phase, _clock);
-        Place();
-        if (_phase == Phase.Loop) DropMotes();
-        _clock += Time.deltaTime;
+        return length;
     }
 
-    private void Show(Splash splash)
+    private void Shed(float length, float seconds)
     {
-        if (splash.phase != Phase.Off) Step(_art.beamImpact, ref splash.phase, ref splash.clock);
-        splash.look.enabled = splash.phase != Phase.Off;
-        if (splash.phase == Phase.Off) return;
-        splash.look.sprite = Frame(_art.beamImpact, splash.phase, splash.clock);
-        splash.look.flipY = _direction.x > 0f;
-        splash.look.transform.SetPositionAndRotation(splash.at, Turned);
-        splash.clock += Time.deltaTime;
+        float share = Mathf.Min(MostTimes, length / For) * seconds;
+        Vector2 across = new Vector2(-_way.y, _way.x);
+        for (_blowDue += BlowASecond * share; _blowDue >= 1f; _blowDue--)
+            SnowdropLights.Blow(Random.value >= 0.3f, _from + _way * (Random.Range(0f, 0.9f) * length) + across * (Random.Range(2f, 11f) * (Random.value < 0.5f ? -1f : 1f)),
+                _way * Random.Range(120f, 260f) + new Vector2(0f, Random.Range(-10f, 6f)), Random.Range(0.3f, 1f), Random.Range(0.2f, 0.5f), _layer, _order + BitOrder);
+        for (_fallDue += FallASecond * share; _fallDue >= 1f; _fallDue--)
+            SnowdropLights.Fall(_from + _way * (Random.value * length) + new Vector2(Random.Range(-2f, 2f), Random.Range(-6f, 6f)), _layer, _order + BitOrder);
+        _mist ??= SnowdropLights.Cloud(_layer, _order + MistOrder);
+        _mist.way = _way;
+        for (_mistDue += MistASecond * share; _mistDue >= 1f; _mistDue--)
+            _mist.puffs.Add(_from + _way * (Random.value * length) + new Vector2(0f, -5f), _way * 20f + new Vector2(0f, -Random.Range(14f, 34f)), 1.6f, Random.Range(4f, 8f),
+                Random.Range(0.5f, 0.95f), 0.55f);
     }
 
-    private void ShowParts(bool shown)
+    private void Show(Spot spot, float seconds)
     {
-        _origin.enabled = _impact.enabled = shown;
-        _middle.enabled = shown && _length > 2f * HalfCell;
-    }
-
-    private Sprite Frame(SnowdropData.BeamPart part, Phase phase, float clock)
-    {
-        int frame = Mathf.FloorToInt(clock / FrameTime);
-        if (phase == Phase.Loop) return part.loop[frame % part.loop.Length];
-        Sprite[] frames = phase == Phase.Start ? part.start : part.end;
-        return frames[Mathf.Clamp(frame, 0, frames.Length - 1)];
-    }
-
-    // the parts are drawn going left, so they are turned half round from the way the beam goes, and upside down again when it goes
-    // right, which keeps the light on top of the snow as on his body, mirrored the same way
-    private Quaternion Turned => Quaternion.Euler(0f, 0f, Mathf.Atan2(_direction.y, _direction.x) * Mathf.Rad2Deg - 180f);
-
-    private void Place()
-    {
-        Quaternion turned = Turned;
-        _origin.flipY = _middle.flipY = _impact.flipY = _direction.x > 0f;
-        Vector3 along = _direction;
-        _origin.transform.SetPositionAndRotation(_from, turned);
-        _impact.transform.SetPositionAndRotation(_from + along * _length, turned);
-        float middle = _length - 2f * HalfCell;
-        if (middle <= 0f) return;
-        _middle.transform.SetPositionAndRotation(_from + along * (_length * 0.5f), turned);
-        _middle.size = new Vector2(middle, CellHeight);
-    }
-
-    private void DropMotes()
-    {
-        _moteClock += Time.deltaTime * Mathf.Clamp(_length / MoteTiles, 1f, 4f);
-        if (_moteClock < MoteEvery) return;
-        _moteClock = 0f;
-        Sprite[] frames = _moteKind == 0 ? _art.beamSnow : _moteKind == 1 ? _flake : _bit;
-        int kind = _moteKind;
-        _moteKind = (_moteKind + 1) % 3;
-        if (frames == null || frames.Length == 0) return;
-
-        Mote mote = null;
-        foreach (Mote m in _motes)
-            if (!m.look.enabled) { mote = m; break; }
-        if (mote == null) _motes.Add(mote = new Mote { look = MakeRenderer("Mote", OrderAbove + 3) });
-        Vector3 across = new Vector3(-_direction.y, _direction.x);
-        mote.look.transform.position = _from + (Vector3)_direction * Random.Range(0f, _length) + across * Random.Range(-0.1f, 0.1f);
-        mote.frames = frames;
-        mote.age = 0f;
-        // the snow falls in its own frames; a flake floats down and a bit flies off, each gone before long
-        mote.life = kind == 0 ? frames.Length * FrameTime : kind == 1 ? 0.6f : 0.35f;
-        mote.speed = kind == 0 ? Vector3.zero : kind == 1 ? new Vector3(Random.Range(-0.2f, 0.2f), -0.35f) : across * (Random.value < 0.5f ? -0.8f : 0.8f);
-        mote.look.sprite = frames[0];
-        mote.look.enabled = true;
-    }
-
-    private void MoveMotes()
-    {
-        foreach (Mote mote in _motes)
+        int order = _order;
+        float angle = Mathf.Atan2(_way.y, _way.x);
+        // back along the beam
+        for (spot.thrownDue += ThrownASecond * seconds; spot.thrownDue >= 1f; spot.thrownDue--)
         {
-            if (!mote.look.enabled) continue;
-            mote.age += Time.deltaTime;
-            if (mote.age >= mote.life) { mote.look.enabled = false; continue; }
-            mote.look.transform.position += mote.speed * Time.deltaTime;
-            mote.look.sprite = mote.frames[Mathf.Min(Mathf.FloorToInt(mote.age / FrameTime), mote.frames.Length - 1)];
+            float a = angle + Mathf.PI + Random.Range(-1.35f, 1.35f), fast = Random.Range(40f, 150f);
+            SnowdropLights.Throw(spot.at - _way * 8f, new Vector2(Mathf.Cos(a) * fast, Mathf.Sin(a) * fast * 0.8f + 26f), 1.5f, 58f, Random.Range(0.53f, 1.08f),
+                Random.Range(0.7f, 1.4f), _layer, order + BitOrder);
         }
+        // and on along it
+        spot.spray ??= SnowdropLights.Cloud(_layer, order + SprayOrder);
+        for (spot.sprayDue += SprayASecond * seconds; spot.sprayDue >= 1f; spot.sprayDue--)
+        {
+            float a = angle + Random.Range(-1.1f, 1.1f), fast = Random.Range(50f, 130f);
+            spot.spray.puffs.Add(spot.at + new Vector2(0f, Random.Range(-4f, 4f)), new Vector2(Mathf.Cos(a) * fast, Mathf.Sin(a) * fast + 10f), 3f, Random.Range(4f, 8f),
+                Random.Range(0.25f, 0.5f), 0.9f);
+        }
+
+        float since = Mathf.Repeat(spot.age, RingEvery);
+        spot.ring ??= SnowdropLights.Take(_layer, order + RingOrder);
+        Ring(spot.ring, spot.at, since);
+        // the one before is still there for a moment
+        spot.lastRing ??= SnowdropLights.Take(_layer, order + RingOrder);
+        if (spot.age >= RingEvery && since + RingEvery < RingSeconds) Ring(spot.lastRing, spot.at, since + RingEvery);
+        else spot.lastRing.Hide();
+
+        spot.flicker -= seconds;
+        if (spot.flicker <= 0f)
+        {
+            spot.flicker = Mathf.Max(0f, spot.flicker + 1f / FlickersASecond);
+            spot.big = 20f * (0.85f + 0.25f * Random.value);
+            spot.turn = Random.Range(0f, Mathf.PI * 2f);
+            spot.bright = 0.16f + 0.2f * Random.value;
+        }
+        spot.star ??= SnowdropLights.Take(_layer, order + StarOrder);
+        spot.star.Star(spot.at, spot.big, 6f, spot.turn, spot.bright);
+        spot.age += seconds;
+    }
+
+    private static void Ring(IcePiece ring, Vector2 at, float since)
+    {
+        float v = since / RingSeconds;
+        ring.Ring(at, 4.8f + 15.2f * (1f - (1f - v) * (1f - v)), Mathf.Lerp(3.5f, 1.1f, v), v);
     }
 }
