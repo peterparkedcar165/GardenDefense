@@ -1,11 +1,12 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// the look of his snowball (Tommy's Snowball 1, 2027-01-02, GD - Snowdrop Ice Prompt): a ball of snow with light round it, soft snow that stays
-// behind it and flakes off it, and as it hits a puff, a ring, a star and flakes. SnowdropProjectile starts it and says what it hits
+// the look of his attack (Tommy's Snowball 1, saved anew on 2027-01-02, GD - Snowdrop Ice Prompt): a small shard of ice that points where it flies,
+// with a snowflake of light that spins on it, a little soft snow that stays behind it and flakes off it, and as it hits a puff, a ring, a star and
+// flakes. it was a ball of snow until then. SnowdropProjectile starts it and says what it hits
 public class SnowballLight : IceShow
 {
-    private const float DustASecond = 48f, FlakesASecond = 60f, Round = 6.4f;
+    private const float DustASecond = 48f, FlakesASecond = 60f, Round = 3.2f;
     private const int HitPuffs = 9, HitFlakes = 10;
     private const float HitRadius = 13f;
     private static readonly Stack<SnowballLight> spare = new Stack<SnowballLight>();
@@ -13,12 +14,14 @@ public class SnowballLight : IceShow
     private Transform _ball;
     private IcePiece _drawn;
     private IceCloud _dust;
-    private Vector2 _last;
-    private float _dustDue, _flakesDue;
+    // where it was, and the way it flies
+    private Vector2 _last, _way;
+    private float _dustDue, _flakesDue, _age;
     // the soft snow is under it, the flakes and what goes off as it hits over it
     private int _layer, _order;
 
-    public static SnowballLight Fly(Transform ball, int sortingLayer, int order)
+    // way: where it sets off to
+    public static SnowballLight Fly(Transform ball, Vector2 way, int sortingLayer, int order)
     {
         SnowballLight light = spare.Count > 0 ? spare.Pop() : new SnowballLight();
         light._ball = ball;
@@ -27,7 +30,8 @@ public class SnowballLight : IceShow
         light._dust = SnowdropLights.Cloud(sortingLayer, order);
         light._drawn = SnowdropLights.Take(sortingLayer, order + 1);
         light._last = (Vector2)ball.position * GlowArt.PixelsPerTile;
-        light._dustDue = light._flakesDue = 0f;
+        light._way = way.sqrMagnitude > 0.0001f ? way.normalized : Vector2.right;
+        light._dustDue = light._flakesDue = light._age = 0f;
         SnowdropLights.Add(light);
         return light;
     }
@@ -59,15 +63,15 @@ public class SnowballLight : IceShow
         Vector2 at = (Vector2)_ball.position * GlowArt.PixelsPerTile, went = at - _last;
         if (went.sqrMagnitude > 0.0001f)
         {
-            Vector2 way = went.normalized;
+            Vector2 way = _way = went.normalized;
             for (_dustDue += DustASecond * seconds; _dustDue >= 1f; _dustDue--)
                 _dust.puffs.Add(at - went * Random.value - way * 3f + new Vector2(Random.Range(-2f, 2f), Random.Range(-2f, 2f)),
-                    way * 40f + new Vector2(0f, Random.Range(-10f, 6f)), 2f, Random.Range(4.8f, 8.8f), Random.Range(0.25f, 0.5f), 0.85f);
+                    way * 40f + new Vector2(0f, Random.Range(-10f, 6f)), 2f, Random.Range(2.4f, 4.4f), Random.Range(0.25f, 0.5f), 0.85f);
             for (_flakesDue += FlakesASecond * seconds; _flakesDue >= 1f; _flakesDue--)
                 SnowdropLights.Fall(at - went * Random.value + Random.insideUnitCircle * Round, way * Random.Range(10f, 60f), Random.Range(0.4f, 0.9f), _layer, _order + 2);
             _last = at;
         }
-        _drawn.Ball(at);
+        _drawn.Shot(at, _way, _age += seconds);
         return true;
     }
 }

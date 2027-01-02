@@ -1,14 +1,14 @@
 using UnityEngine;
 
-// one piece of the Snowdrop's ice: a spot of light, a star, a ring, a snowflake, his snowball, soft snow, his beam or the threads of his bond
+// one piece of the Snowdrop's ice: a spot of light, a star, a ring, a snowflake, his shot, soft snow, his beam or the threads of his bond
 // (Tommy, 2027-01-02, GD - Snowdrop Ice Prompt). a flat square on the game's pixels whose shader works the picture out (SnowdropIce.hlsl, his
 // numbers). all of them wear the same material, their numbers go with the square. SnowdropLights lends them. places are in game pixels in
 // the world
 public class IcePiece
 {
-    private const float SpotKind = 0f, StarKind = 1f, RingKind = 2f, FlakeKind = 3f, BallKind = 4f, FogKind = 5f, BeamKind = 6f, ThreadsKind = 7f;
+    private const float SpotKind = 0f, StarKind = 1f, RingKind = 2f, FlakeKind = 3f, ShotKind = 4f, FogKind = 5f, BeamKind = 6f, ThreadsKind = 7f;
     // how much room his shader wants round each, for its glow
-    private const float Glow = 6f, BallReach = 16f, BeamRoom = 28f, ThreadRoom = 18f;
+    private const float Glow = 6f, ShotReach = 18f, BeamRoom = 28f, ThreadRoom = 18f;
 
     private static readonly int QuadId = Shader.PropertyToID("_Quad"), FromId = Shader.PropertyToID("_From"), LookId = Shader.PropertyToID("_Look");
     private static readonly int MoreId = Shader.PropertyToID("_More"), PuffsId = Shader.PropertyToID("_Puffs");
@@ -52,7 +52,8 @@ public class IcePiece
     public void Flake(Vector2 at, float radius, float turn, float thick, float strong, float flat, float grown) =>
         Round(at, radius + Glow, FlakeKind, 0f, new Vector4(radius, turn, thick, strong), new Vector4(flat, grown, 0f, 0f));
 
-    public void Ball(Vector2 at) => Round(at, BallReach, BallKind, 0f, default, default);
+    // way: where it flies, of length 1. t: seconds that run on, its snowflake spins by them
+    public void Shot(Vector2 at, Vector2 way, float t) => Round(at, ShotReach, ShotKind, t, new Vector4(way.x, way.y, 0f, 0f), default);
 
     private void Round(Vector2 at, float reach, float kind, float number, Vector4 first, Vector4 second)
     {

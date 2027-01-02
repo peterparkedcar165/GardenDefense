@@ -23,11 +23,12 @@ float SnNoise(float2 p)
     return lerp(lerp(SnHash(i), SnHash(i + float2(1.0, 0.0)), f.x), lerp(SnHash(i + float2(0.0, 1.0)), SnHash(i + float2(1.0, 1.0)), f.x), f.y);
 }
 
-// his ice, screen colours: white, light, middle, deep, and the light it adds
+// his ice, screen colours: white, light, middle, deep, outline, and the light it adds
 #define SN_W (float3(255.0, 255.0, 255.0) / 255.0)
 #define SN_L (float3(182.5, 231.8, 255.0) / 255.0)
 #define SN_M (float3(89.3, 186.7, 249.9) / 255.0)
 #define SN_D (float3(42.1, 115.2, 201.2) / 255.0)
+#define SN_O (float3(14.5, 45.0, 92.0) / 255.0)
 #define SN_G (float3(76.4, 194.8, 255.0) / 255.0)
 float3 SnColour(float hot) { return hot > 0.72 ? SN_W : hot > 0.45 ? SN_L : hot > 0.25 ? SN_M : SN_D; }
 
@@ -107,11 +108,10 @@ float4 IceRing(float2 px, float radius, float wide, float t)
     return SnLight(0.0, SnHalo(max(0.0, off - half1), 0.7 * (t < 0.7 ? 1.0 : 1.0 - (t - 0.7) / 0.3) * (1.0 - t * 0.5)), 0.0);
 }
 
-// a snowflake of light. turn: in radians. thick: of its arms. strong: 0 to 1. flat: 1 upright, 0.5 lying on the ground. grown: 0 to 1
-// quad: radius + 6 to every side
-float4 IceFlake(float2 px, float radius, float turn, float thick, float strong, float flat1, float grown)
+// a snowflake of light: how solid, glow, how white
+float3 SnFlake(float2 px, float radius, float turn, float thick, float strong, float flat1, float grown)
 {
-    if (strong <= 0.03 || grown <= 0.0) return float4(0.0, 0.0, 0.0, 0.0);
+    if (strong <= 0.03 || grown <= 0.0) return float3(0.0, 0.0, 0.0);
     float2 p = float2(px.x, -px.y), squash = float2(1.0, flat1);
     float s = 99.0, reach = radius * grown, w = thick, hot = 1.0, thin = max(1.0, thick * 0.8);
     for (int n = 0; n < 6; n++)
@@ -133,16 +133,33 @@ float4 IceFlake(float2 px, float radius, float turn, float thick, float strong, 
             }
         }
     }
-    return s <= 0.0 ? SnLight(strong, 0.0, s < -w * 0.22 ? hot : hot * 0.55) : SnLight(0.0, SnHalo(s, 0.85 * strong), 0.0);
+    return s <= 0.0 ? float3(strong, 0.0, s < -w * 0.22 ? hot : hot * 0.55) : float3(0.0, SnHalo(s, 0.85 * strong), 0.0);
+}
+// turn: in radians. thick: of its arms. strong: 0 to 1. flat: 1 upright, 0.5 lying on the ground. grown: 0 to 1
+// quad: radius + 6 to every side
+float4 IceFlake(float2 px, float radius, float turn, float thick, float strong, float flat1, float grown)
+{
+    float3 s = SnFlake(px, radius, turn, thick, strong, flat1, grown);
+    return SnLight(s.x, s.y, s.z);
 }
 
-// his snowball, 16 px across, with the light round it. quad: 16 px to every side
-float4 IceBall(float2 px)
+// what he throws (Tommy's new Snowball 1, 2027-01-02): a shard of ice, 15 px long, that points where it flies, with a snowflake of light
+// that spins on it, 14 px across, and cold light round both. way: where it flies, y up, of length 1. quad: 18 px to every side
+float4 IceShot(float2 px, float2 way, float t)
 {
-    float r = length(px + float2(0.01, 0.0)), lit = (px.y * 0.85 - px.x * 0.5) / 8.0;
-    if (r > 8.35) return IceSpot(px, 14.0, 0.5);
-    float3 c = r > 7.2 ? (lit > 0.1 ? SN_L : lit > -0.45 ? SN_M : SN_D) : lit > -0.15 ? SN_W : lit > -0.5 ? SN_L : SN_M;
-    return float4(SnToLinear(c), 1.0);
+    float4 c = SnOver(float4(0.0, 0.0, 0.0, 0.0), 0.0, SnSpot(px, 10.4, 0.45), 0.0);
+    // the shard, lit from the top left. its back end is 7 px behind the middle
+    float2 from = px + floor(way * 6.84 + 0.5) + float2(0.01, 0.0);
+    float along = dot(from, way), across = (from.x * way.y - from.y * way.x) * (0.6 * way.y + 0.8 * way.x > 0.0 ? -1.0 : 1.0), u = clamp(along / 15.2, 0.0, 1.0);
+    float half1 = 2.0 * (u < 0.3 ? lerp(0.75, 1.0, u / 0.3) : 1.0 - (u - 0.3) / 0.7);
+    if (along >= -1.0 && along <= 15.8 && abs(across) <= half1 + 1.0)
+    {
+        bool in1 = abs(across) <= half1 && along >= 0.0 && along <= 15.2;
+        c = float4(!in1 ? SN_O : across > half1 * 0.3 ? SN_W : across > half1 * -0.25 ? SN_L : across > half1 * -0.7 ? SN_M : SN_D, 1.0);
+    }
+    float3 flake = SnFlake(px, 7.0, t * 12.0, 1.6, 1.0, 1.0, 1.0);
+    c = SnOver(c, flake.x, flake.y, flake.z);
+    return c.a > 0.0 ? SnMix(c.rgb, c.a) : float4(0.0, 0.0, 0.0, 0.0);
 }
 
 // soft snow: round puffs that run into each other, torn at the edge. here: this pixel, in whole game pixels of the world, y up.

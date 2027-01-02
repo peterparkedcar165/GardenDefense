@@ -1,7 +1,7 @@
 using UnityEngine;
 
-// his snowball. it looks as Tommy's Snowball 1 since 2027-01-02 (GD - Snowdrop Ice Prompt; drawn frames and particles before): SnowballLight
-// shows the ball, what comes off it and how it breaks. the prefab's own picture only says what it is drawn with
+// his shot, a shard of ice. it looks as Tommy's Snowball 1 since 2027-01-02 (GD - Snowdrop Ice Prompt; drawn frames and particles before):
+// SnowballLight shows the shard, what comes off it and how it breaks. the prefab's own picture only says what it is drawn with
 public class SnowdropProjectile : Projectile
 {
     private static readonly DamageTag[] attackTags = { DamageTag.Projectile, DamageTag.Attack, DamageTag.SingleTarget };
@@ -29,7 +29,7 @@ public class SnowdropProjectile : Projectile
         _hadTarget = trackedInsect != null;
         _gapShown = false;
         ShowGap();
-        if (visual.TryGetComponent(out SpriteRenderer ball)) _light = SnowballLight.Fly(visual, ball.sortingLayerID, ball.sortingOrder);
+        if (visual.TryGetComponent(out SpriteRenderer ball)) _light = SnowballLight.Fly(visual, _aimedAt - transform.position - _handGap, ball.sortingLayerID, ball.sortingOrder);
     }
 
     // the gap closes in step with the way left to the target, or to the spot when there was none. once its target is gone the gap

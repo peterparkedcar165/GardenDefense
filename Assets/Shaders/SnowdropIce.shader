@@ -1,4 +1,4 @@
-// the Snowdrop's ice (Tommy, 2027-01-02, GD - Snowdrop Ice Prompt): his snowball, his Snow Mark, his Ice Beam and his Snow Bond. made as the
+// the Snowdrop's ice (Tommy, 2027-01-02, GD - Snowdrop Ice Prompt): his shot, a shard of ice with a snowflake on it, his Snow Mark, his Ice Beam and his Snow Bond. made as the
 // Dandelion's lightning is: every game pixel is worked out (SnowdropIce.hlsl, his numbers) on a flat square. the square's numbers come with
 // its renderer, so all of them share one material (IcePiece). his small flakes and sparkles have a shader of their own (SnowdropIceBit)
 Shader "GardenDefense/SnowdropIce"
@@ -7,7 +7,7 @@ Shader "GardenDefense/SnowdropIce"
     {
         _MainTex("Diffuse", 2D) = "white" {}
 
-        // across and up in game pixels, which it is (0 a spot of light, 1 a star, 2 a ring, 3 a snowflake, 4 his snowball, 5 soft snow, 6 his
+        // across and up in game pixels, which it is (0 a spot of light, 1 a star, 2 a ring, 3 a snowflake, 4 his shot, 5 soft snow, 6 his
         // beam, 7 the threads of his bond), and its age: 0 to 1 for a star or a ring, else in seconds
         [HideInInspector] _Quad("Quad", Vector) = (33,33,4,0)
         // where the square's corner is in the world, in game pixels, and what it lies along
@@ -82,7 +82,7 @@ Shader "GardenDefense/SnowdropIce"
                 else [branch] if (_Quad.z < 1.5) drawn = IceStar(px, _Look.x, _Look.y, _Look.z, _Quad.w);
                 else [branch] if (_Quad.z < 2.5) drawn = IceRing(px, _Look.x, _Look.y, _Quad.w);
                 else [branch] if (_Quad.z < 3.5) drawn = IceFlake(px, _Look.x, _Look.y, _Look.z, _Look.w, _More.x, _More.y);
-                else [branch] if (_Quad.z < 4.5) drawn = IceBall(px);
+                else [branch] if (_Quad.z < 4.5) drawn = IceShot(px, _Look.xy, _Quad.w);
                 else [branch] if (_Quad.z < 5.5) drawn = IceFog(here, _Puffs, (int)(_Look.x + 0.5), _Quad.w, _Look.y);
                 // both ends are told as places, and the middle of a pixel is half a one on
                 else [branch] if (_Quad.z < 6.5) drawn = IceBeam(here + 0.5, _Look.xy, _Look.zw, _More.x, _Quad.w);
