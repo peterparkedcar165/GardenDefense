@@ -5,9 +5,9 @@ using UnityEngine.Rendering;
 // one of the Calendula's golden wisps (Tommy, 2026-12-01, GD - Calendula Rework Prompt). her own one circles her for as long as
 // she lives; the one she sends with Floral Glow flies to a plant, circles it while it guards it and fades when the guard
 // ends. both shoot her backfire bolts (CalendulaBolt). its look is Tommy's winged petal wisp flapping (calendula_wisp_flap.png,
-// 9 frames of 32 by 32, 2026-12-23), one art pixel to one game pixel; the bolts keep the old placeholder, Gloriosa's fiery
-// wisp recoloured golden (goldenWisp.png). it sheds golden embers as it flies (Tommy, 2026-12-01), more while it flies to a
-// plant than while it circles one
+// 9 frames of 32 by 32, 2026-12-23), one art pixel to one game pixel, with a soft golden glow behind it and golden sparkles that it
+// sheds, more while it flies to a plant than while it circles one (Tommy, 2027-01-01, GD - Calendula Wisp Light Prompt: "the
+// wisp will remain my current one")
 public class CalendulaWisp : MonoBehaviour
 {
     // every wisp there is, a fading one too, and what draws it: they wear the friends' green line (Tommy, 2026-12-28,
@@ -29,7 +29,7 @@ public class CalendulaWisp : MonoBehaviour
     private Plant anchor;
     private SpriteRenderer sprite;
     // how it's drawn among everything else (Tommy, 2026-12-05: drawn behind a plant above it, which made no sense): the wisp
-    // and its embers sit in one sorting group placed where the wisp's spot on the ground would sort, the middle of the plant
+    // and its light sit in one sorting group placed where the wisp's spot on the ground would sort, the middle of the plant
     // it circles moved by how near or far its circle is there, so it sorts against every plant by height on the screen like
     // they do, in front of its plant on the near half of the circle and behind it on the far half
     private SortingGroup sorter;
@@ -38,35 +38,30 @@ public class CalendulaWisp : MonoBehaviour
     private float travelSpeed;
     private System.Action<CalendulaWisp, Plant> onArrive;
     private float fade = -1f;
-    // its wing flap, looped at frameTime a frame from a random frame (Claude's pick, so two wisps don't flap together), and
-    // the look its bolts wear
+    // its wing flap, looped at frameTime a frame from a random frame (Claude's pick, so two wisps don't flap together)
     private Sprite[] frames;
     private float frameTime;
     private float frameClock;
-    private Sprite boltLook;
 
-    // its embers: art pixel squares in golds that drift up a little, then shrink and fade (the look and the numbers,
-    // CalendulaData's wisp ember fields, are Claude's, proposal). they live in the world, so they stay where they were
-    // shed; a fading wisp sheds no more and goes once its last ember has
-    private struct Ember
+    // its glow, this many game pixels across, its middle so many under the wisp's
+    private const int GlowSquare = 30, GlowUnder = 2;
+    private static Material glowLook;
+    private PixelLight glow;
+    private float glowTime;
+
+    // its sparkles, in game pixels: they live in the world, so they stay where they were shed and only rise a little. each grows and
+    // shrinks again. a fading wisp sheds no more and goes once its last one has
+    private struct Sparkle
     {
-        public SpriteRenderer sprite;
-        // where it is in the world (it sits in the wisp's sorting group, which moves with the wisp)
-        public Vector3 at;
-        public Vector3 drift;
-        public float age, life, pixels;
+        public SpriteRenderer drawn;
+        public Vector2 at;
+        public float rises, age, life, strength;
     }
-    private readonly List<Ember> embers = new List<Ember>();
-    private readonly Stack<SpriteRenderer> emberPool = new Stack<SpriteRenderer>();
-    private float emberDebt;
-    // her lantern flame's golds, read off her art (Tommy, 2026-12-01: golden fire)
-    private static readonly Color[] EmberColours =
-    {
-        new Color32(0xFF, 0xD5, 0x4F, 0xFF), new Color32(0xF5, 0xBD, 0x3C, 0xFF), new Color32(0xFA, 0xB3, 0x1A, 0xFF), new Color32(0xEE, 0xAA, 0x30, 0xFF),
-    };
-    // world units: how far from its middle an ember starts, and how fast it drifts up
-    private const float EmberSpread = 0.06f;
-    private const float EmberRise = 0.25f;
+    private const float SparklesASecond = 6f, SparklesFlying = 18f;
+    private const int SparkleHangs = 3, SparkleOrder = 2;
+    private readonly List<Sparkle> sparkles = new List<Sparkle>();
+    private readonly Stack<SpriteRenderer> spareSparkles = new Stack<SpriteRenderer>();
+    private float sparkleDebt;
 
     public Plant Anchor => anchor;
     public bool Travelling => travelling;
@@ -77,8 +72,8 @@ public class CalendulaWisp : MonoBehaviour
     // where on its circle it is, in radians (a second wisp circles opposite the first)
     public void SetAngle(float radians) => angle = radians;
 
-    // flap: its frames (none, and it wears the bolt look still); boltLook: what its bolts look like
-    public static CalendulaWisp Create(Calendula owner, Sprite[] flap, float flapFrameTime, Sprite boltLook, Vector3 at)
+    // flap: its frames. still: what it looks like without them
+    public static CalendulaWisp Create(Calendula owner, Sprite[] flap, float flapFrameTime, Sprite still, Vector3 at)
     {
         bool flaps = flap != null && flap.Length > 0 && flap[0] != null;
         GameObject go = new GameObject("Golden Wisp");
@@ -92,7 +87,6 @@ public class CalendulaWisp : MonoBehaviour
         drawn.transform.SetParent(sorting.transform, false);
         drawn.transform.localScale = Vector3.one * (flaps ? 1f : WispScale);
         wisp.sprite = drawn.AddComponent<SpriteRenderer>();
-        wisp.boltLook = boltLook;
         if (flaps)
         {
             wisp.frames = flap;
@@ -101,9 +95,11 @@ public class CalendulaWisp : MonoBehaviour
             wisp.sprite.sprite = flap[0];
             wisp.Animate(0f);
         }
-        else wisp.sprite.sprite = boltLook;
-        // over its own embers inside its group
+        else wisp.sprite.sprite = still;
+        // over its glow inside its group, and under its sparkles
         wisp.sprite.sortingOrder = 1;
+        if (glowLook == null) glowLook = Resources.Load<Material>("WispGlow");
+        if (glowLook != null) wisp.glow = new PixelLight("Glow", sorting.transform, glowLook, 0, 0);
         wisp.angle = Random.Range(0f, Mathf.PI * 2f);
         wisp.Sort(owner);
         live.Add(wisp);
@@ -173,7 +169,7 @@ public class CalendulaWisp : MonoBehaviour
 
     // its sorting group on the plant's layer and order, where its spot on the ground sorts: the plant's sort point (its sprite's
     // middle, or its own sorting group's place when it has one, under tree tops) moved by the wisp's height off its circle,
-    // so the near half sorts in front of the plant and the far half behind it; its look and embers drawn where they are
+    // so the near half sorts in front of the plant and the far half behind it; its look and its light drawn where they are
     private void Sort(Plant plant)
     {
         if (sorter == null) return;
@@ -192,11 +188,12 @@ public class CalendulaWisp : MonoBehaviour
         }
         sorter.transform.position = new Vector3(at.x, sortY, at.z);
         sprite.transform.position = at;
+        DrawGlow(at);
     }
 
     private void Update()
     {
-        UpdateEmbers();
+        UpdateSparkles();
         Animate(Time.deltaTime);
         if (fade >= 0f)
         {
@@ -204,7 +201,7 @@ public class CalendulaWisp : MonoBehaviour
             float a = Mathf.Clamp01(1f - fade / FadeTime);
             sprite.color = new Color(1f, 1f, 1f, a);
             Sort(anchor);
-            if (fade >= FadeTime && embers.Count == 0) Destroy(gameObject);
+            if (fade >= FadeTime && sparkles.Count == 0) Destroy(gameObject);
             return;
         }
         // a wisp goes with its Calendula, and with the plant it flies to or guards
@@ -231,92 +228,73 @@ public class CalendulaWisp : MonoBehaviour
         // drawn in front of the plant on the near half of its circle, behind it on the far half, and against the plants round
         // it by where it is
         Sort(anchor);
-        ShedEmbers();
+        ShedSparkles();
     }
 
-    private CalendulaData Numbers => owner != null ? owner.data as CalendulaData : null;
-
-    private void ShedEmbers()
+    private void DrawGlow(Vector3 at)
     {
-        CalendulaData d = Numbers;
-        float rate = travelling ? (d?.wispEmbersFlyingPerSecond ?? 30f) : (d?.wispEmbersPerSecond ?? 10f);
-        emberDebt += Mathf.Max(0f, rate) * Time.deltaTime;
-        while (emberDebt >= 1f)
-        {
-            emberDebt -= 1f;
-            EmitEmber(d);
-        }
+        if (glow == null) return;
+        glowTime += Time.deltaTime;
+        float there = fade >= 0f ? Mathf.Clamp01(1f - fade / FadeTime) : 1f;
+        glow.Draw(new Vector2(Mathf.Round(at.x * GlowArt.PixelsPerTile), Mathf.Round(at.y * GlowArt.PixelsPerTile) - GlowUnder) - Vector2.one * (GlowSquare / 2), Vector2.one * GlowSquare, glowTime, there);
+        if (there <= 0f) glow.drawn.enabled = false;
     }
 
-    private void EmitEmber(CalendulaData d)
+    private void ShedSparkles()
     {
-        SpriteRenderer sr = emberPool.Count > 0 ? emberPool.Pop() : null;
-        if (sr == null)
+        sparkleDebt += (travelling ? SparklesFlying : SparklesASecond) * Time.deltaTime;
+        while (sparkleDebt >= 1f)
         {
-            GameObject go = new GameObject("Wisp Ember");
-            sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = Calendula.PixelSprite();
-            // in the wisp's sorting group, just behind the wisp
-            if (sorter != null) go.transform.SetParent(sorter.transform, false);
-            sr.sortingOrder = 0;
-        }
-        sr.gameObject.SetActive(true);
-        float pixels = Mathf.Max(1f, d?.wispEmberPixels ?? 2f) + (Random.value < 0.35f ? 1f : 0f);
-        sr.transform.localScale = Vector3.one * pixels;
-        sr.color = EmberColours[Random.Range(0, EmberColours.Length)];
-        Vector3 shed = transform.position + (Vector3)(Random.insideUnitCircle * EmberSpread);
-        sr.transform.position = shed;
-        embers.Add(new Ember
-        {
-            sprite = sr,
-            at = shed,
-            drift = new Vector3(Random.Range(-0.08f, 0.08f), EmberRise * Random.Range(0.6f, 1.2f), 0f),
-            age = 0f,
-            life = Mathf.Max(0.05f, d?.wispEmberTime ?? 0.6f) * Random.Range(0.8f, 1.2f),
-            pixels = pixels,
-        });
-    }
-
-    // whole until halfway, then it shrinks and fades out
-    private void UpdateEmbers()
-    {
-        for (int i = embers.Count - 1; i >= 0; i--)
-        {
-            Ember ember = embers[i];
-            ember.age += Time.deltaTime;
-            if (ember.age >= ember.life || ember.sprite == null)
+            sparkleDebt -= 1f;
+            SpriteRenderer drawn = spareSparkles.Count > 0 ? spareSparkles.Pop() : GlowArt.Make("Sparkle", sorter.transform, 0, sorter.gameObject.layer);
+            drawn.sortingOrder = SparkleOrder;
+            drawn.enabled = false;
+            sparkles.Add(new Sparkle
             {
-                if (ember.sprite != null)
-                {
-                    ember.sprite.gameObject.SetActive(false);
-                    emberPool.Push(ember.sprite);
-                }
-                embers.RemoveAt(i);
-                continue;
+                drawn = drawn,
+                at = (Vector2)transform.position * GlowArt.PixelsPerTile + new Vector2(Random.Range(-13f, 13f), Random.Range(-13f, 11f)),
+                rises = Random.Range(1f, 7f),
+                life = Random.Range(0.4f, 0.9f),
+                strength = Random.Range(0.5f, 1f),
+            });
+        }
+    }
+
+    // placed anew every frame, as they sit in the wisp's sorting group, which moves with it
+    private void UpdateSparkles()
+    {
+        for (int i = sparkles.Count - 1; i >= 0; i--)
+        {
+            Sparkle one = sparkles[i];
+            one.age += Time.deltaTime;
+            one.at.y += one.rises * Time.deltaTime;
+            sparkles[i] = one;
+            if (one.age >= one.life)
+            {
+                one.drawn.enabled = false;
+                spareSparkles.Push(one.drawn);
+                sparkles.RemoveAt(i);
             }
-            float t = ember.age / ember.life;
-            float late = Mathf.Clamp01((t - 0.5f) / 0.5f);
-            ember.at += ember.drift * Time.deltaTime;
-            ember.sprite.transform.position = ember.at;
-            ember.sprite.transform.localScale = Vector3.one * (ember.pixels * Mathf.Lerp(1f, 0.5f, late));
-            Color c = ember.sprite.color;
-            c.a = 1f - late;
-            ember.sprite.color = c;
-            embers[i] = ember;
+        }
+    }
+
+    // after the group has its place for this frame
+    private void LateUpdate()
+    {
+        if (sparkles.Count == 0) return;
+        Sprite[] cells = GlowArt.Sheet("Calendula/WispSparkles");
+        foreach (Sparkle one in sparkles)
+        {
+            float z = one.strength * Mathf.Sin(Mathf.PI * one.age / one.life);
+            one.drawn.enabled = z > 0f;
+            if (z > 0f) GlowArt.Glide(one.drawn, cells, z <= 0.4f ? 0 : z <= 0.75f ? 1 : 2, one.at, SparkleHangs);
         }
     }
 
     private void OnDestroy()
     {
         live.Remove(this);
+        glow?.Gone();
         if (sorter != null) Destroy(sorter.gameObject);
-        foreach (Ember ember in embers)
-            if (ember.sprite != null) Destroy(ember.sprite.gameObject);
-        embers.Clear();
-        while (emberPool.Count > 0)
-        {
-            SpriteRenderer sr = emberPool.Pop();
-            if (sr != null) Destroy(sr.gameObject);
-        }
     }
 }

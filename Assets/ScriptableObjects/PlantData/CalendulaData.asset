@@ -130,10 +130,6 @@ MonoBehaviour:
   baseBoltDamage: 36
   backfireDelay: 0.5
   boltSpeed: 4.69
-  wispEmbersPerSecond: 10
-  wispEmbersFlyingPerSecond: 30
-  wispEmberTime: 0.6
-  wispEmberPixels: 2
   path2AttackRangePerLevel: 0.1
   path2LightSharePerLevel: 0.05
   path2WispMagicArmorPerLevel: 6

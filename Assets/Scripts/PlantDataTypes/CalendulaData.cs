@@ -28,16 +28,6 @@ public class CalendulaData : PlantData
     [Tooltip("tiles a second what her wisps shoot flies, 300 pixels (Tommy, 2027-01-01; 9 before)")]
     public float boltSpeed = 4.69f;
 
-    [Header("Golden wisps: the embers they shed")]
-    [Tooltip("embers a second a wisp sheds while it circles a plant")]
-    public float wispEmbersPerSecond = 10f;
-    [Tooltip("embers a second a wisp sheds while it flies to the plant it will guard")]
-    public float wispEmbersFlyingPerSecond = 30f;
-    [Tooltip("seconds an ember lasts")]
-    public float wispEmberTime = 0.6f;
-    [Tooltip("an ember's size in art pixels; about a third of them are one pixel bigger")]
-    public float wispEmberPixels = 2f;
-
     [Header("Path 2 Scaling")]
     public float path2AttackRangePerLevel = 0.2f;
     public float path2LightSharePerLevel = 0.05f;

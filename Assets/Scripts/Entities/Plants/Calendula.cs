@@ -496,19 +496,6 @@ public class Calendula : Aura
         finally { EndGroupedHit(); }
     }
 
-    private static Sprite _sparkSprite;
-
-    // a 1 by 1 white sprite at 64 per unit, one art pixel, tinted and scaled by what uses it (her wisps' embers)
-    internal static Sprite PixelSprite()
-    {
-        if (_sparkSprite != null) return _sparkSprite;
-        Texture2D white = new Texture2D(1, 1) { filterMode = FilterMode.Point };
-        white.SetPixel(0, 0, Color.white);
-        white.Apply();
-        _sparkSprite = Sprite.Create(white, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 64f);
-        return _sparkSprite;
-    }
-
     // ---------- passive: the backfire ----------
 
     // an insect's direct Magic hit (not damage over time) on her, or on the plant her sent wisp guards: that wisp shoots a
