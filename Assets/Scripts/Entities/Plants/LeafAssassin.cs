@@ -615,6 +615,7 @@ public class LeafAssassin : Aura
     {
         if (!InStrikeReach(insect)) return;
         ShowStrike(insect, StrikePose / speed, up);
+        if (share > 1f) LeafLights.Backstab(insect, _faceRight, up);
         float full = onHitEffectiveness;
         onHitEffectiveness = full * StrikeShare;
         try { insect.Damage(attackDamage * StrikeShare * share, damageType, elementalType, this, true, AttackTags); }

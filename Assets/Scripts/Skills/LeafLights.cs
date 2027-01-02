@@ -13,20 +13,22 @@ public class LeafLights : MonoBehaviour
     private const int Hangs = 3;
     // over every body and the smoke, under the health bars
     private const string Layer = "Plants";
-    private const int RingOrder = 41, CutOrder = 42, StarOrder = 43, SparkOrder = 44;
+    private const int RingOrder = 41, CutOrder = 42, StarOrder = 43, ShardOrder = 44, SparkOrder = 45;
     // what his sparks lose of their speed a second, and how much faster they fall each second
     private const float Drag = 3.2f, Falls = 140f;
 
-    private enum Kind { Cut, Star, Ring }
+    private enum Kind { Cut, Star, Ring, Shard }
 
     private struct Flash
     {
         public Kind kind;
         public LeafPiece piece;
-        // the pixel it is round, and a cut's two ends from there
+        // the pixel it is round, and a cut's two ends from there. a: the way a shard flies, 1 long
         public Vector2 middle, a, b;
-        // size: how thick a cut is, or how far a star reaches
+        // size: how thick a cut is, how far a star reaches, or how big a shard is
         public float size, points, turn, age, life;
+        // a shard's: how fast and how long it is, and how far over the middle it starts
+        public float speed, length, up;
     }
 
     private struct Spark
@@ -75,6 +77,27 @@ public class LeafLights : MonoBehaviour
         all.Cut(middle, a, b, 4f, 0.24f);
         all.Star(middle, 25f, 4f, Turned(second ? 1.5f : 0.5f, fromLeft), 0.22f);
         all.Burst(middle, 24, b - a, 0.6f, 230f);
+    }
+
+    // on top of that for a strike from behind (Tommy: "add some extra particle options for when a backstab is dealt"): a bigger star, and shards and more
+    // sparks that fly out of the insect's front, away from him
+    public static void Backstab(Insect insect, bool fromLeft, bool second)
+    {
+        if (!BodySpot.Shows(insect)) return;
+        LeafLights all = Shared;
+        float away = fromLeft ? 1f : -1f;
+        Vector2 middle = Pixel(insect.GetAimPoint(), -4f * away);
+        all.Star(middle, 34f, 8f, Turned(second ? 1.2f : 0.2f, fromLeft), 0.28f);
+        for (int i = 0; i < 5; i++)
+        {
+            float g = Random.Range(-0.62f, 0.62f);
+            all.Add(new Flash
+            {
+                kind = Kind.Shard, middle = middle, a = new Vector2(Mathf.Cos(g) * away, Mathf.Sin(g)), life = 0.41f, size = Random.Range(0.6f, 1f),
+                speed = Random.Range(150f, 420f), length = Random.Range(5f, 13f), up = Random.Range(-5f, 5f)
+            }, ShardOrder);
+        }
+        all.Burst(middle + new Vector2(6f * away, 0f), 9, new Vector2(away, 0f), 0.5f, 380f);
     }
 
     // his Special, as it strikes a flyer. it stays there while the flyer falls
@@ -200,7 +223,12 @@ public class LeafLights : MonoBehaviour
         float v = one.age / one.life;
         if (one.kind == Kind.Cut) one.piece.Cut(one.middle, one.a, one.b, one.size, v);
         else if (one.kind == Kind.Star) one.piece.Star(one.middle, one.size, one.points, one.turn, v);
-        else one.piece.Ring(one.middle, Mathf.Lerp(9.6f, 32f, 1f - Mathf.Pow(1f - v, 2.2f)), Mathf.Lerp(4f, 1.2f, v), v);
+        else if (one.kind == Kind.Ring) one.piece.Ring(one.middle, Mathf.Lerp(9.6f, 32f, 1f - Mathf.Pow(1f - v, 2.2f)), Mathf.Lerp(4f, 1.2f, v), v);
+        else
+        {
+            Vector2 head = one.a * (8f + one.speed * (1f - Mathf.Exp(-5f * one.age)) / 5f) + new Vector2(0f, one.up - 60f * one.age * one.age);
+            one.piece.Shard(one.middle, head - one.a * (one.length * (1f - 0.6f * v)), head, Mathf.Max(1f, 2.4f * one.size * (1f - 0.7f * v)), 1f - v * v * v);
+        }
     }
 
     private bool Move(ref Spark one, float seconds)

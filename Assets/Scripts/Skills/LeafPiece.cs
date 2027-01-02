@@ -1,13 +1,13 @@
 using UnityEngine;
 
-// one piece of the Leaf Assassin's cuts: a straight cut, a star, a ring or the shadow of Thousand Cuts on the ground (Tommy, 2027-01-02, GD - Leaf
+// one piece of the Leaf Assassin's cuts: a straight cut, a star, a ring, a shard or the shadow of Thousand Cuts on the ground (Tommy, 2027-01-02, GD - Leaf
 // Assassin Cuts Prompt). a flat square on the game's pixels whose shader works the picture out (LeafAssassinCuts.hlsl, his numbers). all of
 // them wear the same material, their numbers go with the square. LeafLights lends them. places are in game pixels in the world
 public class LeafPiece
 {
-    private const float CutKind = 0f, StarKind = 1f, RingKind = 2f, ShadowKind = 3f;
-    // how much room his shader wants round each. a cut's square is turned along it, so it gets a pixel more than he says
-    private const float Glow = 6f, CutRoom = 6f, ShadowRoom = 11f;
+    private const float CutKind = 0f, StarKind = 1f, RingKind = 2f, ShardKind = 3f, ShadowKind = 4f;
+    // how much room his shader wants round each. a cut's and a shard's square is turned along it, so it gets a pixel more than he says
+    private const float Glow = 6f, CutRoom = 6f, ShardRoom = 8f, ShadowRoom = 11f;
 
     private static readonly int QuadId = Shader.PropertyToID("_Quad"), FromId = Shader.PropertyToID("_From");
     private static readonly int LookId = Shader.PropertyToID("_Look"), MoreId = Shader.PropertyToID("_More");
@@ -35,13 +35,18 @@ public class LeafPiece
     public void Hide() => drawn.enabled = false;
 
     // middle: the pixel a and b are counted from. t, here and below: 0 to 1 over its life
-    public void Cut(Vector2 middle, Vector2 a, Vector2 b, float thick, float t)
+    public void Cut(Vector2 middle, Vector2 a, Vector2 b, float thick, float t) => Along(middle, a, b, thick, thick * 0.5f + CutRoom, CutKind, t);
+
+    // tail, head: counted from the middle as well. strong: 0 to 1
+    public void Shard(Vector2 middle, Vector2 tail, Vector2 head, float thick, float strong) => Along(middle, tail, head, thick, ShardRoom, ShardKind, strong);
+
+    private void Along(Vector2 middle, Vector2 a, Vector2 b, float thick, float room, float kind, float number)
     {
         Vector2 way = b - a;
-        float whole = way.magnitude, room = thick * 0.5f + CutRoom;
+        float whole = way.magnitude;
         way = whole > 0.001f ? way / whole : Vector2.right;
         Vector2 up = new Vector2(-way.y, way.x);
-        Draw(middle + a - (way + up) * room, new Vector2(Mathf.Ceil(whole + 2f * room), 2f * Mathf.Ceil(room)), way, CutKind, t,
+        Draw(middle + a - (way + up) * room, new Vector2(Mathf.Ceil(whole + 2f * room), 2f * Mathf.Ceil(room)), way, kind, number,
             new Vector4(a.x, a.y, b.x, b.y), new Vector4(middle.x, middle.y, thick, 0f));
     }
 

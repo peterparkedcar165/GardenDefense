@@ -123,6 +123,14 @@ float4 LeafCut(float2 here, float2 a, float2 b, float thick, float t)
     return s <= 0.0 ? LaLight(strong, 0.0, s < -across * 0.22 ? 1.0 : 0.55) : LaLight(0.0, LaHalo(s, 0.85 * strong), 0.0);
 }
 
+// one shard that flies out of a backstab. here, tail, head: in game pixels, y up, here whole. thick: in px. strong: 0 to 1
+// quad: both ends and 7 px more to every side
+float4 LeafShard(float2 here, float2 tail, float2 head, float thick, float strong)
+{
+    float s = LaLine(here, tail, head) - thick * 0.5;
+    return s <= 0.0 ? LaLight(strong, 0.0, s < -thick * 0.22 ? 1.0 : 0.55) : LaLight(0.0, LaHalo(s, 0.85 * strong), 0.0);
+}
+
 // leaf_bits.png: bit: the sheet here, its plain numbers
 float4 LeafBit(float4 bit)
 {
