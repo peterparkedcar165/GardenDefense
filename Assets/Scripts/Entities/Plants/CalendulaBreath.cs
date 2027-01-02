@@ -8,7 +8,10 @@ using UnityEngine;
 // she had as she blew, and no more come. it waits while she is Frozen Solid
 public class CalendulaBreath : MonoBehaviour
 {
-    private const int OrderAboveHer = 5, Embers = 30, MaxHitSounds = 3;
+    private const int OrderAboveHer = 5, MaxHitSounds = 3;
+    // embers for her first 30 degrees. a wider cone has more of them, as it has more flames (Tommy, 2027-01-01: "having a wider angle
+    // should also mean having more particles to blow when she attacks")
+    private const float EmbersADegree = 30f / 30f;
     // a frame longer than this looks at the flames in between too, so at high game speed none jumps over an insect
     private const float LongestStep = 1f / 60f;
     // an insect's body is a circle round the middle of it, this much of its drawn width (the prompt's proposal)
@@ -26,7 +29,7 @@ public class CalendulaBreath : MonoBehaviour
     private float aim, cone, reach, travel, breath, seed, since, began, emberDebt;
     // how long she has been blowing: she stops as she dies
     private float blown;
-    private int flames, attack, sounds, layer, order;
+    private int flames, embers, attack, sounds, layer, order;
     private float damage;
 
     // mouth: where the fire comes out, on her hand. body: the middle of who she blows at. both in game pixels, in the world. travel: how
@@ -52,6 +55,7 @@ public class CalendulaBreath : MonoBehaviour
         one.began = t;
         one.since = one.emberDebt = one.blown = 0f;
         one.flames = CalendulaFire.FlameCount(cone);
+        one.embers = Mathf.RoundToInt(EmbersADegree * cone);
         one.damage = damage;
         one.attack = attack;
         one.sounds = 0;
@@ -146,7 +150,7 @@ public class CalendulaBreath : MonoBehaviour
     // they only look nice, they don't hurt
     private void ThrowEmbers(float seconds)
     {
-        emberDebt = Mathf.Min(Embers, emberDebt + Embers * seconds / breath);
+        emberDebt = Mathf.Min(embers, emberDebt + embers * seconds / breath);
         while (emberDebt >= 1f)
         {
             emberDebt -= 1f;

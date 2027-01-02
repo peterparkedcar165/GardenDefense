@@ -64,7 +64,7 @@ Shader "GardenDefense/CalendulaFire"
                 float4 _Flow;
                 float4 _From;
                 // x and y, radius, heat
-                float4 _Fire[64];
+                float4 _Fire[128];
             CBUFFER_END
 
             #include "CalendulaFire.hlsl"

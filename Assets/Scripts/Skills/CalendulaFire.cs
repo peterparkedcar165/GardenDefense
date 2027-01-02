@@ -1,12 +1,14 @@
 using UnityEngine;
 
-// the Calendula's fire, as round pieces that run into each other (Tommy's Golden breath and Projectile 1, 2027-01-01, GD - Calendula
+// the Calendula's fire, as round pieces that run into each other (Tommy's Golden breath and Projectile 2, 2027-01-01, GD - Calendula
 // Fire Prompt). each piece is a Vector4: x and y in game pixels (64 a tile, y up), its radius in pixels, its heat. CalendulaFire.hlsl
 // draws a list of them, and the breath's list is also what hurts: one list for the eye and for the damage, so they can't disagree.
 // only maths in here: no objects, no garbage. t is always seconds since her attack started, so nothing grows without end
 public static class CalendulaFire
 {
-    public const int Most = 64;
+    // 64 until 2027-01-01, which a cone of 48 degrees filled already (Tommy: "having a wider angle should also mean having more particles
+    // to blow when she attacks")
+    public const int Most = 128;
     // how much of a flame's radius hurts
     public const float HurtShare = 0.6f;
 
@@ -99,15 +101,17 @@ public static class CalendulaFire
 
     // ---------- what her wisps shoot ----------
 
-    public const float BoltSize = 6f, BoltTail = 13f, BurstSize = 16f, BurstTime = 0.42f, FlashTime = 0.16f;
+    public const float BoltSize = 12f, BoltTail = 13f, BurstSize = 20f, BurstTime = 0.42f, FlashTime = 0.16f;
 
-    // the fire behind the petal. way: where it flies, one long. flown: how far it has come
-    public static int Bolt(Vector4[] fire, int n, Vector2 at, Vector2 way, float flown)
+    // the ball of fire and its tail. way: where it flies, one long. flown: how far it has come. t: seconds, running on
+    public static int Bolt(Vector4[] fire, int n, Vector2 at, Vector2 way, float flown, float t)
     {
-        for (int j = 0; j < 5 && n < fire.Length; j++)
+        float z = BoltSize / 2f;
+        if (n < fire.Length) fire[n++] = new Vector4(at.x, at.y, z * 1.25f, 1.25f);
+        for (int j = 1; j <= 5 && n < fire.Length; j++)
         {
-            float l = Mathf.Min(flown, j * BoltTail / 5f);
-            fire[n++] = new Vector4(at.x - way.x * l, at.y - way.y * l, BoltSize * 0.5f * (1f - j / 5f), 0.8f - 0.12f * j);
+            float q = j / 5f, l = Mathf.Min(flown, q * BoltTail);
+            fire[n++] = new Vector4(at.x - way.x * l, at.y - way.y * l - Mathf.Sin(j * 1.9f + t * 30f) * q * z * 0.55f, z * (1.05f - 0.8f * q), 1f - 0.55f * q);
         }
         return n;
     }

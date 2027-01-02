@@ -4,18 +4,14 @@ using UnityEngine;
 // what the Calendula's golden wisps shoot: at an insect that hit her (or the plant her sent wisp guards) with direct Magic damage, which
 // it flies after and deals Fire Magic counter damage when it reaches it (Tommy, 2026-12-01), and a wisp's normal attack (Petals' max
 // level), the same with the attack tags. it fizzles if the insect dies on the way, and goes with the Calendula. it breaks on an obstacle
-// or a cliff in its way unless it has climbed higher than they are, like every shot (Tommy, 2026-12-28). it is a golden burning petal
-// since 2027-01-01 (Tommy, GD - Calendula Fire Prompt: "the projectile's color should also be golden. saved projectile 1 for calendula"):
-// the petal, the fire under it, embers behind it, a flash as it leaves the wisp and a burst as it hits or breaks
+// or a cliff in its way unless it has climbed higher than they are, like every shot (Tommy, 2026-12-28). it is a golden ball of
+// fire since 2027-01-01 (Tommy, GD - Calendula Fire Prompt: "the projectile's color should also be golden", his Projectile 2; a burning
+// petal for an evening): its tail wags behind it, with embers, a flash as it leaves the wisp and a burst as it hits or breaks
 public class CalendulaBolt : MonoBehaviour
 {
     private const float HitDistance = 0.12f;
-    // the petal: a quarter turn so many times a second, and how far its cell hangs left of it and under it
-    private const float TurnsASecond = 18f;
-    private const int Turns = 4, PetalHangs = 4;
-    private const float EmbersASecond = 44f, FlashAhead = 7f;
-    private const int BurstEmbers = 12;
-    private static readonly Vector2 Flow = new Vector2(0f, 46f);
+    private const float EmbersASecond = 44f, FlashAhead = 7f, Ragged = 0.8f;
+    private const int BurstEmbers = 15;
     // made once and shared by every bolt: nothing writes into them
     private static readonly DamageTag[] Tags = { DamageTag.Counter, DamageTag.PassiveDamage, DamageTag.Projectile, DamageTag.SingleTarget };
     // a wisp's normal attack: an attack, and coordinated damage (Tommy, 2026-12-02)
@@ -27,7 +23,6 @@ public class CalendulaBolt : MonoBehaviour
     private float damage;
     private float speed;
     private DamageTag[] tags = Tags;
-    private SpriteRenderer petal;
     private FireLight fire;
     // which way it flies, one long, its seconds, and how many game pixels it has come
     private Vector2 way;
@@ -43,11 +38,7 @@ public class CalendulaBolt : MonoBehaviour
     {
         CalendulaBolt bolt = null;
         while (bolt == null && spare.Count > 0) bolt = spare.Pop();
-        if (bolt == null)
-        {
-            bolt = new GameObject("Backfire Bolt").AddComponent<CalendulaBolt>();
-            bolt.petal = GlowArt.Make("Petal", bolt.transform, sortingLayer, bolt.gameObject.layer);
-        }
+        if (bolt == null) bolt = new GameObject("Backfire Bolt").AddComponent<CalendulaBolt>();
         bolt.gameObject.SetActive(true);
         bolt.transform.position = at;
         bolt.owner = owner;
@@ -57,8 +48,6 @@ public class CalendulaBolt : MonoBehaviour
         bolt.tags = tags ?? Tags;
         bolt.layer = sortingLayer;
         bolt.order = sortingOrder;
-        bolt.petal.sortingLayerID = sortingLayer;
-        bolt.petal.sortingOrder = sortingOrder + 2;
         bolt.clock = bolt.flown = bolt.emberDebt = 0f;
         bolt.height = BodyHeight;
         bolt.ground = bolt.firedFrom = circled != null ? circled.transform.position : at;
@@ -116,9 +105,7 @@ public class CalendulaBolt : MonoBehaviour
     private void Draw()
     {
         if (fire == null) return;
-        GlowArt.Glide(petal, GlowArt.Sheet("Calendula/CalendulaPetal"), Mathf.FloorToInt(clock * TurnsASecond) % Turns, Pixel, PetalHangs);
-        petal.enabled = true;
-        fire.Draw(CalendulaFire.Bolt(fire.kind.list, 0, Pixel - fire.From, way, flown), Flow, 1f, clock);
+        fire.Draw(CalendulaFire.Bolt(fire.kind.list, 0, Pixel - fire.From, way, flown, clock), Vector2.zero, Ragged, clock);
     }
 
     private void Shed()
@@ -141,7 +128,6 @@ public class CalendulaBolt : MonoBehaviour
     private void Gone()
     {
         FireLights.Give(ref fire);
-        petal.enabled = false;
         owner = null;
         target = null;
         gameObject.SetActive(false);

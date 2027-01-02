@@ -5,7 +5,7 @@
 #ifndef CALENDULA_FIRE
 #define CALENDULA_FIRE
 
-#define CF_MOST 64
+#define CF_MOST 128
 #define CF_GLOW 2.0
 #define CF_STEPS 5.0
 

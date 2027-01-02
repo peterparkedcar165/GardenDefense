@@ -28,7 +28,6 @@ public class CalendulaGather : BodyShow
     public static void Load()
     {
         FireKind.Calendula.Load();
-        GlowArt.Sheet("Calendula/CalendulaPetal");
         if (litLook == null) litLook = Resources.Load<Material>("CalendulaLit");
     }
 
