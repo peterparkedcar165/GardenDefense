@@ -14,8 +14,9 @@ using UnityEngine;
 public class RhodiolaDrainOrb : MonoBehaviour
 {
     // its pictures: a row for every size from SmallestPixels to BiggestPixels across, a column for every step of its turn. eight
-    // steps are a fifth of a turn, and it has five petals, so it goes on turning. each is drawn as it is, never scaled or turned
-    private const int SmallestPixels = 3, BiggestPixels = 22, TurnSteps = 8;
+    // steps are a fifth of a turn, and it has five petals, so it goes on turning. each is drawn as it is, never scaled or turned. the
+    // ones over 22 pixels are made with the same formula (Claude, 2027-01-02)
+    private const int SmallestPixels = 3, BiggestPixels = 28, TurnSteps = 8;
     private const float TurnStepsASecond = 20f;
     private Sprite[] _blossom;
 
@@ -67,8 +68,9 @@ public class RhodiolaDrainOrb : MonoBehaviour
     private const float MinLength = 0.3f;
 
     // its size along the way, in game pixels: it grows out of the insect to 60% as it rises, is full size halfway and 60% again as
-    // it lands, breathing in and out all the way. a mote launched smaller (sizeScale) takes that share of it (Claude's proposal)
-    private const float FullPixels = 19f, EndShare = 0.6f, GrowsFaster = 1.6f;
+    // it lands, breathing in and out all the way. a mote launched smaller (sizeScale) takes that share of it (Claude's proposal).
+    // Tommy, 2027-01-02: "increase the rhodiola's life mote's size by 30%", 19 pixels before
+    private const float FullPixels = 19f * 1.3f, EndShare = 0.6f, GrowsFaster = 1.6f;
     private const float Breath = 0.14f, BreathsASecond = 1.6f;
     private const float AgeStep = 1f / 30f;
     private float _share = 1f;
