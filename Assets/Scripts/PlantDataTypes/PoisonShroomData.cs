@@ -22,10 +22,10 @@ public class PoisonShroomData : PlantData
     public float path2NeurotoxinDamagePerLevel = 8f;
     [Tooltip("share of his Magic Power a tick deals on top (Tommy, 2026-12-26: it scales with magic power; 15% is Claude's number, proposal, the same as the Sunflower's Sunray and the Dandelion's Cyclone)")]
     public float neurotoxinMagicPowerScaling = 0.15f;
-    [Tooltip("share of the insect's CURRENT health every Neurotoxin tick deals on top (Tommy, 2026-12-26: 1.2%)")]
-    public float baseNeurotoxinHealthShare = 0.012f;
-    [Tooltip("added to that share per Passive level (Tommy, 2026-12-26: 0.4%)")]
-    public float path2NeurotoxinHealthSharePerLevel = 0.004f;
+    [Tooltip("share of the insect's CURRENT health every Neurotoxin tick deals on top (Tommy, 2027-01-02: 0.9%, it was 1.2%)")]
+    public float baseNeurotoxinHealthShare = 0.009f;
+    [Tooltip("added to that share per Special level (Tommy, 2027-01-02: 0.3%, it was 0.4%)")]
+    public float path2NeurotoxinHealthSharePerLevel = 0.003f;
 
     [Header("Contagion (part of his Passive)")]
     [Tooltip("how many of the nearest insects a dying insect's Neurotoxin spreads to (Tommy, 2026-12-26: 1; his Passive's text says the nearest insect, so change it too if this goes up)")]

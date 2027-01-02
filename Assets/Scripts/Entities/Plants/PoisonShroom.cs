@@ -26,7 +26,7 @@ public class PoisonShroom : Shooter
 
     // and the share of the insect's current health a tick deals on top (Tommy, 2026-12-25: "it was supposed to be the Current
     // Health damage"; the numbers are his, 2026-12-26)
-    public float NeurotoxinHealthShare => ((PSData?.baseNeurotoxinHealthShare ?? 0.012f) + (PSData?.path2NeurotoxinHealthSharePerLevel ?? 0.004f) * effectivePath2Level) * (1f + passiveDamage);
+    public float NeurotoxinHealthShare => ((PSData?.baseNeurotoxinHealthShare ?? 0.009f) + (PSData?.path2NeurotoxinHealthSharePerLevel ?? 0.003f) * effectivePath2Level) * (1f + passiveDamage);
 
     // CONTAGION, part of his passive at every level (Tommy, 2026-12-27: "inject the maxlevelbonus into the main passive, written
     // last"; it was his Passive's max level for two days): how far and to how many insects a dying insect's Neurotoxin spreads
@@ -625,8 +625,8 @@ public class PoisonShroom : Shooter
     public override string GetPath2Description(bool details = false)
     {
         float dmgpl     = PSData?.path2NeurotoxinDamagePerLevel ?? 8f;
-        float shareBase = PSData?.baseNeurotoxinHealthShare ?? 0.012f;
-        float sharepl   = PSData?.path2NeurotoxinHealthSharePerLevel ?? 0.004f;
+        float shareBase = PSData?.baseNeurotoxinHealthShare ?? 0.009f;
+        float sharepl   = PSData?.path2NeurotoxinHealthSharePerLevel ?? 0.003f;
         string desc = details
             ? $"The {GetName()} can be placed on any unobstructed tile, and detects the presence of foes through his psychic powers, allowing him to attack past obstacles.\n\nAttacks inflict <color=purple><b>Neurotoxin</b></color> <color=#FF80C0><b>On-Hit</b></color> for <color=green><b>{NeurotoxinDuration:0.##}</b></color> seconds, dealing <color={PlantData.ElementalColor(elementalType)}><b>[({PSData?.baseNeurotoxinDamage ?? 24f:F0}) + ({dmgpl:F0}/Lvl.) + </b></color><color=#FFB6C1><b>{NeurotoxinMagicPowerScaling * 100f:0.#}% Magic Power</b></color><color={PlantData.ElementalColor(elementalType)}><b>]</b></color> {PlantData.DamageTypeLabel(damageType)} plus <color={PlantData.ElementalColor(elementalType)}><b>[({shareBase * 100f:0.##}%) + ({sharepl * 100f:0.##}%/Lvl.)]</b></color> of the target's <color=red><b>Current Health</b></color> {NeurotoxinPace}.\n\nWhen an insect affected with <color=purple><b>Neurotoxin</b></color> dies, it spreads to the nearest insect within a <color=green><b>{ContagionRange:0.##}</b></color> radius."
             : GetPassiveDescription();

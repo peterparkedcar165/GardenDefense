@@ -2929,7 +2929,7 @@
      "kind": "plants",
      "id": "PoisonShroom",
      "name": "Poison Shroom",
-     "detail": "his Special: his attacks put Neurotoxin on the insect for <color=#00FF00><b>6s</b></color>. Every second it deals <color=#00FF00><b>24</b></color> (+8 per Special level, +12% of his <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color>), plus <color=#00FF00><b>1.2%</b></color> (+0.4% per Special level) of the insect's current <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>; at max Attack level its ticks count as attacks and apply <b>On-Hit</b> effects; when the insect dies, it spreads to the nearest insect within <color=#00FF00><b>1.5</b></color> tiles; at max Skill level the insects under his Mind Control inflict it too; with Mind Torture (Plant Growth), its duration stacks instead of starting again"
+     "detail": "his Special: his attacks put Neurotoxin on the insect for <color=#00FF00><b>6s</b></color>. Every second it deals <color=#00FF00><b>24</b></color> (+8 per Special level, +12% of his <color=#FFB6C1><b><link=\"kw:Magic Power\">Magic Power</link></b></color>), plus <color=#00FF00><b>0.9%</b></color> (+0.3% per Special level) of the insect's current <color=#FF0000><b><link=\"kw:Health\">Health</link></b></color>; at max Attack level its ticks count as attacks and apply <b>On-Hit</b> effects; when the insect dies, it spreads to the nearest insect within <color=#00FF00><b>1.5</b></color> tiles; at max Skill level the insects under his Mind Control inflict it too; with Mind Torture (Plant Growth), its duration stacks instead of starting again"
     }
    ],
    "more": 0

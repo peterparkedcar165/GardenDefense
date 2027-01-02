@@ -127,8 +127,8 @@ MonoBehaviour:
   baseNeurotoxinDamage: 24
   path2NeurotoxinDamagePerLevel: 8
   neurotoxinMagicPowerScaling: 0.12
-  baseNeurotoxinHealthShare: 0.012
-  path2NeurotoxinHealthSharePerLevel: 0.004
+  baseNeurotoxinHealthShare: 0.009
+  path2NeurotoxinHealthSharePerLevel: 0.003
   contagionTargets: 1
   contagionRange: 1.5
   maxPassivePrimerCooldown: 4
