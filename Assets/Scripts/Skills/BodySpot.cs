@@ -68,6 +68,14 @@ public class BodySpot
     public static float Warped(SpriteRenderer body) => copied.TryGetValue(body, out float much) ? much : 0f;
     public static void Forget() => copied.Clear();
 
+    // how wide a body is drawn as it stands, in game pixels
+    public static float Wide(Entity body)
+    {
+        SpriteRenderer drawn = body.MainRenderer, stands = body.Standing;
+        if (drawn == null || stands == null) return 0f;
+        return PixelMask.DrawnBox(stands.sprite).width * Mathf.Abs(drawn.transform.lossyScale.x) * GlowArt.PixelsPerTile;
+    }
+
     public BodySpot(Transform all)
     {
         front = NewSide("Front", all);
@@ -223,6 +231,7 @@ public class BodySpot
         PixelLight light = Light(look, inFront, order, low, high - low, a, b);
         light.Read(Body, low);
         light.drawn.color = new Color(1f, 1f, 1f, Body.color.a);
+        light.look.SetColor(FlashId, on != null ? on.HitColor : Color.clear);
         corner = low;
         return light;
     }
@@ -246,7 +255,6 @@ public class BodySpot
         Material tint = on.SpriteTint;
         look.SetColor(SpriteTintId, tint != null ? tint.GetColor(TintColorId) : Color.white);
         look.SetVector(SpriteTintById, tint != null ? new Vector4(tint.GetFloat(TintAmountId) * _tintShare, tint.GetFloat(TintLiftId), 0f, 0f) : Vector4.zero);
-        look.SetColor(FlashId, on.HitColor);
     }
 
     // the copy stands in for the body, or the body is drawn itself again

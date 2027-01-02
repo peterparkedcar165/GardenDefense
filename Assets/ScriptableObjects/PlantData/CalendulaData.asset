@@ -122,18 +122,6 @@ MonoBehaviour:
     clips: []
   baseConeAngle: 30
   blowFlameTime: 0.4
-  chargeSparksPerSecond: 28
-  chargeSparkTime: 0.2
-  chargeSparkPixels: 2
-  handFlameSize: 0.25
-  handFlameFlicker: 0.2
-  handFlameFlickerSpeed: 8
-  breathFlamesPerSecond: 160
-  breathFlameSize: 0.25
-  breathEmbersPerSecond: 24
-  breathEmberTime: 0.4
-  breathEmberSize: 0.08
-  breathFadeTime: 0.6
   path1AttackDamagePerLevel: 2
   path1AttackSpeedPerLevel: 0.02
   path1ConeAnglePerLevel: 3
@@ -141,7 +129,7 @@ MonoBehaviour:
   baseWispMagicArmor: 12
   baseBoltDamage: 36
   backfireDelay: 0.5
-  boltSpeed: 9
+  boltSpeed: 4.69
   wispEmbersPerSecond: 10
   wispEmbersFlyingPerSecond: 30
   wispEmberTime: 0.6

@@ -3,8 +3,8 @@ using System.Collections;
 using System.Collections.Generic;
 
 // the Calendula, her kit reworked by Tommy (2026-12-01, GD - Calendula Rework Prompt). attack: she gathers flame in her hand
-// and blows it forward, every insect in a cone aimed at her target (75 degrees, +5 a path 1 level, as long as her attack
-// range) taking full damage. passive: her light reaches her attack range (+5% a path 2 level) and a golden wisp circles her,
+// and blows it forward in a cone aimed at her target, as long as her attack range: every insect a flame touches takes full
+// damage, once a breath (CalendulaBreath; Tommy, 2027-01-01). passive: her light reaches her attack range (+5% a path 2 level) and a golden wisp circles her,
 // giving her Magic Armor and shooting a bolt back at any insect that hits her with direct Magic damage. skill (Floral
 // Glow): she sends a second wisp to guard a plant, which gets her light, her wisp's Magic Armor, her backfire, the fire on
 // its attacks and Attack Speed. her burst and her targeting see walls: a Shooter (PlantData.attackStyle). max levels (Tommy,
@@ -20,16 +20,8 @@ public class Calendula : Aura
     // 2026-12-23), at wispFlapFrameTime seconds a frame (his 130 ms)
     [SerializeField] private Sprite[] wispFlapFrames;
     [SerializeField] private float wispFlapFrameTime = 0.13f;
-    // the look of the bolts her wisps shoot: Gloriosa's fiery wisp recoloured golden (Tommy's placeholder, goldenWisp.png),
-    // which the wisps wore too until his wing flap
+    // the placeholder they wore before it (goldenWisp.png), only for a wisp without the flap
     [SerializeField] private Sprite goldenWispSprite;
-    // what the bolts look like now (Tommy, 2026-12-25: "the same sprite as the tansy's fireball projectile"): the Tansy
-    // fireball's frames (calendulaProjectile.png, its CalendulaProjectilesClip), played by CalendulaBolt; the golden wisp
-    // sprite above is only the fallback
-    [SerializeField] private Sprite[] wispBoltFrames;
-    public Sprite[] WispBoltFrames => wispBoltFrames;
-    // her breath's flames: her old fire particle recoloured to her lantern's golds (goldenFireParticle.png, Tommy 2026-12-01)
-    [SerializeField] private Sprite goldenFlameSprite;
 
     [Header("The Blow")]
     // her attack clip (calendula_attack_blow, Tommy's 17 frames at 130 ms) and the frame she blows on (frame 11, counted
@@ -133,6 +125,7 @@ public class Calendula : Aura
     {
         base.Awake();
         LoadData();
+        CalendulaGather.Load();
 
         // LoadData already applied any skill tree path1LevelAdder/path2LevelAdder/
         // path3LevelAdder ("+1 Effective X Point" nodes) and recomputed
@@ -213,9 +206,8 @@ public class Calendula : Aura
         return _floralGlowTargets;
     }
 
-    // reused lists and tags for the ticks and the attack sweep below, instead of new ones each time
+    // reused lists and tags for the ticks below, instead of new ones each time
     private readonly List<Insect> _guidingLightInsects = new List<Insect>();
-    private readonly List<Insect> _sweepInsects = new List<Insect>();
     private readonly HashSet<Plant> _radiantHealed = new HashSet<Plant>();
     private static readonly HealTag[] RegenTags = { HealTag.Regeneration };
 
@@ -322,8 +314,6 @@ public class Calendula : Aura
 
         UpdateWispAttacks();
         TrackAttackTarget();
-        UpdateCharge();
-        UpdateHandFlame();
         UpdateLock();
         UpdateLockHighlight();
     }
@@ -335,8 +325,6 @@ public class Calendula : Aura
         foreach (CalendulaWisp wisp in _ownWisps)
             if (wisp != null) wisp.Vanish();
         VanishSentWisps();
-        ClearSparks();
-        if (_handFlame != null) Destroy(_handFlame.gameObject);
         if (_lockHighlighted != null) _lockHighlighted.ClearHighlight();
     }
 
@@ -368,7 +356,7 @@ public class Calendula : Aura
     // the flame goes out on the blow frame, so the attack sound plays there too
     protected override bool PlaysOwnAttackSound => true;
 
-    // how long the blown flame takes to reach the end of the cone: its particles and its damage sweep (Tommy, 2026-12-01:
+    // how long a blown flame takes to reach the end of its way (Tommy, 2026-12-01:
     // slower than the 0.3 s it was, as it is blown and not propelled; it was 0.7 s until 2026-12-27, when he wanted "the fire
     // to move faster, and the damage to be dealt faster too"; the 0.4 is Claude's number)
     private float FlameTime => Mathf.Max(0.05f, CData?.blowFlameTime ?? 0.4f);
@@ -400,47 +388,43 @@ public class Calendula : Aura
         return world;
     }
 
+    // the flame in her lantern and her free hand on a frame of the clip, in game pixels in the world. past the blow her hand stays there
+    public Vector2 LanternPixel(int frame) => ArtPoint(FrameAnchor(LanternPixels, frame)) * GlowArt.PixelsPerTile;
+    public Vector2 HandPixel(int frame) => ArtPoint(FrameAnchor(HandPixels, frame)) * GlowArt.PixelsPerTile;
+
     private static Vector2 FrameAnchor(Vector2[] table, int frame) => table[Mathf.Clamp(frame, 0, table.Length - 1)];
 
     // the clip plays, and on its blow frame the flame goes out at the target (where it is then, or the way it was when
-    // the attack began if it died). while she gathers it, sparks fly from her lantern to her hand, until her hand comes up
-    // in front of her mouth
+    // the attack began if it died). while she gathers it, fire streams from her lantern to her hand (CalendulaGather)
     private void Attack(Insect target)
     {
         Attack();
         FaceAttackTarget(target.gameObject);
-        Vector2 aim = ((Vector2)target.transform.position - (Vector2)transform.position).normalized;
         float clipLength = Mathf.Max(1, attackClipFrames) / Mathf.Max(0.01f, attackClipFrameRate);
         float speed = Mathf.Max(1f, clipLength / Mathf.Max(0.01f, attackCooldown));
         PlayBodyAnimation(BodyAttackTrigger, clipLength, clipLength / speed);
         float frameRate = Mathf.Max(0.01f, attackClipFrameRate) * speed;
         float blowDelay = Mathf.Max(0, blowFrame) / frameRate;
         float breathTime = Mathf.Max(1, blowEndFrame - blowFrame) / frameRate;
-        float gatherTime = Mathf.Clamp(chargeEndFrame, 0, blowFrame) / frameRate;
-        _chargeStart = Time.time;
-        _chargeFrameRate = frameRate;
-        _chargeUntil = Time.time + gatherTime;
-        _sparksLanded = 0;
-        _sparksExpected = Mathf.Max(1, Mathf.FloorToInt((CData?.chargeSparksPerSecond ?? 28f) * gatherTime));
-        _breathStart = -1f;
-        _blowDue = Time.time + blowDelay;
+        // in the clip's own seconds: its fire goes as much faster as the clip does
+        float clipRate = Mathf.Max(0.01f, attackClipFrameRate);
+        _gatherFire ??= new CalendulaGather(this);
+        _gatherFire.Begin(speed, clipRate, Mathf.Clamp(chargeEndFrame, 0, blowFrame) / clipRate, Mathf.Max(0, blowFrame) / clipRate, Mathf.Max(1, blowEndFrame - blowFrame) / clipRate);
+        _windingUp = true;
         _attackTarget = target;
-        _attackTargetLast = target.transform.position;
+        Remember(target);
         BeginAttackWindup(blowDelay, () =>
         {
-            _chargeUntil = -1f;
-            if (!IsAlive) { _blowDue = -1f; return; }
+            if (!IsAlive) { _windingUp = false; return; }
             // where it is now if she still sees it; if it died or slipped out of her sight, the insect her targeting
             // picks now; with none, where she last saw it
             TrackAttackTarget();
-            _blowDue = -1f;
+            _windingUp = false;
             Insect aimed = _attackTarget;
             if (aimed != null && SeesTarget(aimed)) FaceAttackTarget(aimed.gameObject);
             else FacePoint(_attackTargetLast);
             _attackTarget = null;
-            Vector2 to = (Vector2)_attackTargetLast - (Vector2)transform.position;
-            if (to.sqrMagnitude > 0.0001f) aim = to.normalized;
-            Blow(aim, _attackTargetLast, breathTime);
+            Blow(breathTime);
         });
     }
 
@@ -448,7 +432,16 @@ public class Calendula : Aura
     // attack at the target's last known location"): kept up while it lives and she sees it (her sight lines and the dark,
     // as her targeting; out of her range still counts), then left where she last saw it
     private Insect _attackTarget;
-    private Vector3 _attackTargetLast;
+    private Vector3 _attackTargetLast, _attackBodyLast;
+    // from when she begins to gather until she blows
+    private bool _windingUp;
+    private CalendulaGather _gatherFire;
+
+    private void Remember(Insect insect)
+    {
+        _attackTargetLast = insect.transform.position;
+        _attackBodyLast = insect.GetAimPoint();
+    }
 
     private bool SeesTarget(Insect insect)
     {
@@ -461,12 +454,12 @@ public class Calendula : Aura
     // range, she turns to that one and blows at it (Tommy, 2026-12-02); with none, the last place stays
     private void TrackAttackTarget()
     {
-        if (_attackTarget != null && SeesTarget(_attackTarget)) { _attackTargetLast = _attackTarget.transform.position; return; }
-        if (_blowDue < 0f || !IsAlive) return;
+        if (_attackTarget != null && SeesTarget(_attackTarget)) { Remember(_attackTarget); return; }
+        if (!_windingUp || !_gatherFire.Burns || !IsAlive) return;
         Insect next = FindTarget();
         if (next == null || !next.IsAlive || ReferenceEquals(next, _attackTarget)) return;
         _attackTarget = next;
-        _attackTargetLast = next.transform.position;
+        Remember(next);
         FaceAttackTarget(next.gameObject);
     }
 
@@ -478,156 +471,34 @@ public class Calendula : Aura
         if (body != null && Mathf.Abs(dx) >= 0.05f) body.flipX = dx > 0f;
     }
 
-    // she breathes golden fire out of the flame on her hand (Tommy), aimed from there at the target's place, for as long as
-    // she blows (CalendulaBreath), the flame shrinking away as she does; the damage cone is hers, from where she stands,
-    // and spreads as the fire does
-    private void Blow(Vector2 aim, Vector3 at, float breathTime)
+    // she breathes golden fire out of the flame on her hand (Tommy), aimed from the top of it at the target's body, for as long as she
+    // blows, and what its flames touch is hurt (CalendulaBreath)
+    private const float FlameTop = 9f;
+
+    private void Blow(float breathTime)
     {
         if (data != null) SfxPlayer.Play(data.attackSound, transform.position);
-        float cone = ConeAngle;
-        Vector3 flame = HandFlamePoint(blowFrame);
-        Vector2 fromFlame = (Vector2)at - (Vector2)flame;
-        Vector2 flameAim = fromFlame.sqrMagnitude > 0.0001f ? fromFlame.normalized : aim;
-        _breathStart = Time.time;
-        _breathTime = breathTime;
-        _handFlameHeld = _handFlameSize;
-        _breathOrigin = flame;
-        CalendulaBreath.Blow(this, goldenFlameSprite, flame, flameAim, cone, attackRange, FlameTime, breathTime, CData, MainRenderer);
+        float clipRate = Mathf.Max(0.01f, attackClipFrameRate);
         // the breath is one attack the moment she blows, whatever it hits and whenever (Echo Seed, Tommy, 2026-12-02)
-        int breath = RaiseGroupedAttack();
-        StartCoroutine(SweepAttackDamage(attackDamage, damageType, elementalType, aim, cone, breath));
+        CalendulaBreath.Blow(this, HandPixel(blowFrame) + Vector2.up * FlameTop, (Vector2)_attackBodyLast * GlowArt.PixelsPerTile, ConeAngle, attackRange, FlameTime, breathTime,
+            Mathf.Max(0, blowFrame) / clipRate, attackDamage, RaiseGroupedAttack(), MainRenderer);
     }
 
-    // ---------- the flame on her hand ----------
+    private static readonly DamageTag[] SweepTags       = { DamageTag.AoE, DamageTag.Attack };
+    private static readonly DamageTag[] SweepTagsSilent = { DamageTag.AoE, DamageTag.Attack, DamageTag.SilentHit };
 
-    // Tommy, 2026-12-01: "as the flames gather onto her hand, she should have one flame particle on her hand that grows
-    // from it. and then stops when it stops, and then when she blows, it gets smaller until there are no more particles to
-    // be produced from the blow"; "the flame particle will reside above her hand, and then the particles will emerge from
-    // that point". her golden flame (the breath's sprite) sits on top of her hand, following it frame by frame: it shows
-    // when the first spark lands and grows with every one that does, to handFlameSize once they all have, holds while she
-    // brings her hand to her mouth, and shrinks to nothing over her breath, which comes out of it. an attack that never
-    // blows (a stun cuts it) lets it fade
-    private SpriteRenderer _handFlame;
-    private float _handFlameSize, _handFlameHeld;
-    private int _sparksLanded, _sparksExpected = 1;
-    private float _blowDue = -1f, _breathStart = -1f, _breathTime = 0.25f;
-    // where the breath comes out: the flame shrinks there, in place
-    private Vector3 _breathOrigin;
-    // its share of its full size once the first spark lands, how fast it catches up with what has landed, and how long an
-    // attack that never blew takes to let it go
-    private const float HandFlameFirst = 0.35f;
-    private const float HandFlameCatchUp = 30f;
-    // where on the noise this Calendula's flicker reads, so two of them don't flicker as one
-    private float _flickerSeed;
-    private const float HandFlameFade = 0.25f;
-
-    private float HandFlameFull => Mathf.Max(0.02f, CData?.handFlameSize ?? 0.25f);
-
-    // the flame's middle: its bottom on her hand
-    private Vector3 HandFlamePoint(int frame) =>
-        ArtPoint(FrameAnchor(HandPixels, frame)) + Vector3.up * (Mathf.Max(_handFlameSize, HandFlameFull * HandFlameFirst) * 0.5f);
-
-    private int HandFrame => _breathStart >= 0f ? blowFrame : Mathf.Clamp(ChargeFrame, 0, blowFrame);
-
-    private void UpdateHandFlame()
+    // a flame of her breath touched an insect: the blow's full damage (no falloff, Tommy), marked as this breath's, so it belongs to the one
+    // attack. only the first few of a breath are heard. it can come after she is gone
+    public void BreathHit(Insect insect, float damage, int breath, bool heard)
     {
-        float size;
-        if (_breathStart >= 0f)
-        {
-            float t = (Time.time - _breathStart) / Mathf.Max(0.01f, _breathTime);
-            size = _handFlameHeld * Mathf.Clamp01(1f - t);
-            if (t >= 1f)
-            {
-                _breathStart = -1f;
-                _sparksLanded = 0;
-            }
-        }
-        else if (!IsAlive || (_blowDue > 0f && Time.time > _blowDue + 0.2f))
-        {
-            size = Mathf.MoveTowards(_handFlameSize, 0f, HandFlameFull / HandFlameFade * Time.deltaTime);
-            if (size <= 0f)
-            {
-                _blowDue = -1f;
-                _sparksLanded = 0;
-            }
-        }
-        else if (_sparksLanded > 0 && _sparks.Count == 0 && !(_chargeUntil > 0f && Time.time < _chargeUntil))
-        {
-            // the last spark has landed: it's full, and it stops growing (Tommy, 2026-12-01)
-            size = HandFlameFull;
-        }
-        else
-        {
-            // each spark that lands grows it a step, in a blink
-            float landed = _sparksExpected > 1 ? Mathf.Clamp01((_sparksLanded - 1f) / (_sparksExpected - 1f)) : 1f;
-            float target = _sparksLanded == 0 ? 0f : HandFlameFull * Mathf.Lerp(HandFlameFirst, 1f, landed);
-            size = Mathf.Lerp(_handFlameSize, target, Mathf.Min(1f, Time.deltaTime * HandFlameCatchUp));
-        }
-        _handFlameSize = size;
-
-        if (size <= 0.005f)
-        {
-            if (_handFlame != null) _handFlame.enabled = false;
-            return;
-        }
-        if (_handFlame == null)
-        {
-            GameObject go = new GameObject("Hand Flame");
-            _handFlame = go.AddComponent<SpriteRenderer>();
-            _handFlame.sprite = goldenFlameSprite != null ? goldenFlameSprite : PixelSprite();
-            _flickerSeed = Random.Range(0f, 100f);
-        }
-        _handFlame.enabled = true;
-        float lookHeight = Mathf.Max(0.001f, _handFlame.sprite.bounds.size.y);
-        // at full size on her hand it flickers up and down (Tommy, 2026-12-01: "to give it life"): taller and shorter, a
-        // little narrower and wider, on smooth noise, its bottom staying on her hand. not while she blows
-        float stretch = 1f;
-        if (_breathStart < 0f)
-        {
-            float full = Mathf.Clamp01((size / HandFlameFull - 0.9f) / 0.1f);
-            float speed = CData?.handFlameFlickerSpeed ?? 8f;
-            float noise = 0.7f * (Mathf.PerlinNoise(Time.time * speed, _flickerSeed) * 2f - 1f)
-                        + 0.3f * (Mathf.PerlinNoise(Time.time * speed * 2.7f, _flickerSeed + 31f) * 2f - 1f);
-            stretch = 1f + full * (CData?.handFlameFlicker ?? 0.2f) * noise;
-        }
-        float scale = size / lookHeight;
-        _handFlame.transform.localScale = new Vector3(scale * (1f - (stretch - 1f) * 0.4f), scale * stretch, 1f);
-        _handFlame.transform.position = _breathStart >= 0f ? _breathOrigin : HandFlamePoint(HandFrame) + Vector3.up * (size * (stretch - 1f) * 0.5f);
-        SpriteRenderer body = MainRenderer;
-        if (body != null)
-        {
-            _handFlame.sortingLayerID = body.sortingLayerID;
-            _handFlame.sortingOrder = body.sortingOrder + 2;
-        }
+        BeginGroupedHit(breath);
+        try { insect.Damage(damage, damageType, elementalType, this, true, heard ? SweepTags : SweepTagsSilent); }
+        finally { EndGroupedHit(); }
     }
 
-    // ---------- the charge: sparks from the lantern to her hand ----------
-
-    // Tommy, 2026-12-01: "while she is charging her attacks, i want to see fire particles starting from the lantern,
-    // moving towards her hand". each spark leaves the lantern's edge on the clip's current frame and flies to the flame on
-    // her hand, following it as it moves, in a small arc; it shrinks and goes into the flame, which grows. chargeSparkPixels
-    // art pixel squares, a third of them a pixel bigger (Tommy, 2026-12-01: a tiny bit larger than the 1 and 2 they were),
-    // in golds and oranges, the palest left out as it was lost in the lantern's own gold (Claude's look, proposal)
-    private struct Spark
-    {
-        public SpriteRenderer sprite;
-        public Vector3 from;
-        public float age, life, arc, pixels;
-        public Vector2 jitter;
-    }
-    private readonly List<Spark> _sparks = new List<Spark>();
-    private readonly Stack<SpriteRenderer> _sparkPool = new Stack<SpriteRenderer>();
-    private float _chargeStart, _chargeFrameRate = 1f, _chargeUntil = -1f, _sparkDebt;
     private static Sprite _sparkSprite;
-    // her lantern flame's golds (Tommy, 2026-12-01: golden fire), as her breath's embers
-    private static Color[] SparkColours => CalendulaBreath.EmberColours;
-    // how much faster the sparks still in the air finish once her hand starts to move
-    private const float SparkHurry = 3f;
 
-    // art pixels a spark starts out from the lantern's middle, towards her hand
-    private const float LanternEdge = 2.5f;
-
-    // a 1 by 1 white sprite at 64 per unit, one art pixel, tinted and scaled by what uses it (her sparks, her wisps' embers)
+    // a 1 by 1 white sprite at 64 per unit, one art pixel, tinted and scaled by what uses it (her wisps' embers)
     internal static Sprite PixelSprite()
     {
         if (_sparkSprite != null) return _sparkSprite;
@@ -636,173 +507,6 @@ public class Calendula : Aura
         white.Apply();
         _sparkSprite = Sprite.Create(white, new Rect(0, 0, 1, 1), new Vector2(0.5f, 0.5f), 64f);
         return _sparkSprite;
-    }
-
-    private int ChargeFrame => Mathf.FloorToInt((Time.time - _chargeStart) * _chargeFrameRate);
-
-    private void UpdateCharge()
-    {
-        bool charging = _chargeUntil > 0f && Time.time < _chargeUntil && IsAlive;
-        if (charging)
-        {
-            _sparkDebt += (CData?.chargeSparksPerSecond ?? 28f) * Time.deltaTime;
-            while (_sparkDebt >= 1f)
-            {
-                _sparkDebt -= 1f;
-                EmitSpark();
-            }
-        }
-        else _sparkDebt = 0f;
-
-        if (_sparks.Count == 0) return;
-        Vector3 hand = HandFlamePoint(Mathf.Min(ChargeFrame, blowFrame));
-        SpriteRenderer body = MainRenderer;
-        for (int i = _sparks.Count - 1; i >= 0; i--)
-        {
-            Spark spark = _sparks[i];
-            spark.age += Time.deltaTime * (charging ? 1f : SparkHurry);
-            if (spark.age >= spark.life || spark.sprite == null)
-            {
-                if (spark.sprite != null)
-                {
-                    spark.sprite.gameObject.SetActive(false);
-                    _sparkPool.Push(spark.sprite);
-                    // it landed in the flame on her hand
-                    _sparksLanded++;
-                }
-                _sparks.RemoveAt(i);
-                continue;
-            }
-            float t = spark.age / spark.life;
-            float eased = t * t * (3f - 2f * t);
-            Vector3 goal = hand + (Vector3)(spark.jitter * (1f - t));
-            spark.sprite.transform.position = Vector3.Lerp(spark.from, goal, eased) + Vector3.up * Mathf.Sin(t * Mathf.PI) * spark.arc;
-            float size = t < 0.75f ? 1f : Mathf.Lerp(1f, 0.4f, (t - 0.75f) / 0.25f);
-            spark.sprite.transform.localScale = Vector3.one * (spark.pixels * size);
-            if (body != null) spark.sprite.sortingOrder = body.sortingOrder + 1;
-            _sparks[i] = spark;
-        }
-    }
-
-    private void EmitSpark()
-    {
-        SpriteRenderer body = MainRenderer;
-        SpriteRenderer sr = _sparkPool.Count > 0 ? _sparkPool.Pop() : null;
-        if (sr == null)
-        {
-            GameObject go = new GameObject("Charge Spark");
-            sr = go.AddComponent<SpriteRenderer>();
-            sr.sprite = PixelSprite();
-        }
-        sr.gameObject.SetActive(true);
-        if (body != null)
-        {
-            sr.sortingLayerID = body.sortingLayerID;
-            sr.sortingOrder = body.sortingOrder + 1;
-        }
-        float pixels = Mathf.Max(1f, CData?.chargeSparkPixels ?? 2f) + (Random.value < 0.35f ? 1f : 0f);
-        sr.transform.localScale = Vector3.one * pixels;
-        sr.color = SparkColours[Random.Range(0, SparkColours.Length)];
-        // from the lantern's edge on her hand's side rather than its middle, where it was lost in the lantern's gold
-        int frame = Mathf.Min(ChargeFrame, blowFrame);
-        Vector2 lanternPixel = FrameAnchor(LanternPixels, frame);
-        Vector2 outward = FrameAnchor(HandPixels, frame) - lanternPixel;
-        outward = outward.sqrMagnitude > 0.01f ? outward.normalized * LanternEdge : Vector2.zero;
-        Vector3 lantern = ArtPoint(lanternPixel + outward + new Vector2(Random.Range(-1f, 1f), Random.Range(-1f, 1f)));
-        sr.transform.position = lantern;
-        _sparks.Add(new Spark
-        {
-            sprite = sr,
-            from = lantern,
-            age = 0f,
-            life = (CData?.chargeSparkTime ?? 0.2f) * Random.Range(0.85f, 1.15f),
-            arc = Random.Range(0.04f, 0.14f),
-            pixels = pixels,
-            jitter = new Vector2(Random.Range(-1.5f, 1.5f), Random.Range(-1.5f, 1.5f)) / 64f,
-        });
-    }
-
-    private void ClearSparks()
-    {
-        foreach (Spark spark in _sparks)
-            if (spark.sprite != null) Destroy(spark.sprite.gameObject);
-        _sparks.Clear();
-        while (_sparkPool.Count > 0)
-        {
-            SpriteRenderer sr = _sparkPool.Pop();
-            if (sr != null) Destroy(sr.gameObject);
-        }
-    }
-
-    // one blow can hit many insects at once - past this many, further hits still land normally
-    // but stop adding another overlapping copy of the hit sound on top of the rest
-    private const int MaxHitSoundsPerSweep = 3;
-    private static readonly DamageTag[] SweepTags       = { DamageTag.AoE, DamageTag.Attack };
-    private static readonly DamageTag[] SweepTagsSilent = { DamageTag.AoE, DamageTag.Attack, DamageTag.SilentHit };
-
-    // the flame spreads out along the cone over FlameTime, fast at first and slowing as her breath fire does
-    // (CalendulaBreath.Reach): every frame, any insect inside the cone and the growing
-    // radius takes the blow's full damage (no falloff, Tommy), once. the damage values are taken when she blows
-    private IEnumerator SweepAttackDamage(float damage, DamageType dmgType, ElementalType elemType, Vector2 aim, float cone, int breath)
-    {
-        HashSet<Insect> hit = new HashSet<Insect>();
-        int soundsPlayed = 0;
-        float elapsed = 0f;
-        float halfCone = cone * 0.5f;
-
-        void DamageInsect(Insect insect)
-        {
-            hit.Add(insect);
-            bool playSound = soundsPlayed < MaxHitSoundsPerSweep;
-            if (playSound) soundsPlayed++;
-            // each hit marked as this breath's, so it belongs to the one attack
-            BeginGroupedHit(breath);
-            try { insect.Damage(damage, dmgType, elemType, this, true, playSound ? SweepTags : SweepTagsSilent); }
-            finally { EndGroupedHit(); }
-        }
-
-        bool InCone(Insect insect, Vector3 center, float radius)
-        {
-            Vector2 to = insect.transform.position - center;
-            if (to.sqrMagnitude > radius * radius) return false;
-            return to.sqrMagnitude < 0.0001f || Vector2.Angle(aim, to) <= halfCone;
-        }
-
-        // still a snapshot each frame (a hit can kill and remove an insect mid loop), copied into
-        // one reused list. overlapping sweeps share it safely: each fills and finishes its loop
-        // before it yields
-        List<Insect> insects = _sweepInsects;
-        float flameTime = FlameTime;
-        while (elapsed < flameTime)
-        {
-            float radius = CalendulaBreath.Reach(elapsed / flameTime) * attackRange;
-            Vector3 center = transform.position;
-            insects.Clear();
-            insects.AddRange(Insect.allInsects);
-            for (int i = 0; i < insects.Count; i++)
-            {
-                Insect insect = insects[i];
-                if (insect == null || !insect.IsAlive || hit.Contains(insect)) continue;
-                if (!InCone(insect, center, radius) || !InSight(insect)) continue;
-                DamageInsect(insect);
-            }
-            insects.Clear();
-            yield return null;
-            elapsed += Time.deltaTime;
-        }
-
-        // catch anyone the flame should have reached by now but a frame gap missed
-        Vector3 origin = transform.position;
-        insects.Clear();
-        insects.AddRange(Insect.allInsects);
-        for (int i = 0; i < insects.Count; i++)
-        {
-            Insect insect = insects[i];
-            if (insect == null || !insect.IsAlive || hit.Contains(insect)) continue;
-            if (!InCone(insect, origin, attackRange) || !InSight(insect)) continue;
-            DamageInsect(insect);
-        }
-        insects.Clear();
     }
 
     // ---------- passive: the backfire ----------
@@ -833,7 +537,7 @@ public class Calendula : Aura
         if (!IsAlive || wisp == null || wisp.Gone || hitPlant == null || !hitPlant.IsAlive) yield break;
         if (attacker == null || !attacker.IsAlive) yield break;
         if (hitPlant != this && hitPlant != _guarded) yield break;
-        wisp.FireBolt(attacker, BoltDamage, CData?.boltSpeed ?? 9f);
+        wisp.FireBolt(attacker, BoltDamage, CData?.boltSpeed ?? 4.69f);
     }
 
     // ---------- skill: Floral Glow, the sent wisp ----------
@@ -1115,7 +819,7 @@ public class Calendula : Aura
         Insect target = anchor == this ? FindTarget() : NearestInsectTo(anchor);
         if (target == null) return;
         wisp.attackTimer = 0f;
-        wisp.FireBolt(target, attackDamage * WispDamageShare, CData?.boltSpeed ?? 9f, CalendulaBolt.AttackTags);
+        wisp.FireBolt(target, attackDamage * WispDamageShare, CData?.boltSpeed ?? 4.69f, CalendulaBolt.AttackTags);
     }
 
     // the insect nearest the plant, within her attack range of it, that she could target (the dark, burrowed) and the plant

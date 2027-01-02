@@ -1,243 +1,172 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// the Calendula's blown fire (Tommy, 2026-12-01: "golden fire", "trailing particles too, as if she's really breathing fire,
-// rather than exploding the fire"). for as long as she blows (the clip's blowing frames) flames leave her hand in a
-// stream; each flies out along her cone, fast out of her hand and slowing as it goes (Reach, the curve her damage sweep
-// follows too) to the end of her range in FlameTime, grows then shrinks and fades, and sheds smaller flames behind it that
-// hang where they fell, drift up a little and fade. every flame is the particle her old fire burst used, recoloured to her
-// lantern's golds (Tommy, 2026-12-01: "use the particles that we used to have for the calendula, but then just recolor it
-// to golden"; goldenFireParticle.png from brightFireParticle2.png), as big as those were. the stream, the trail and the
-// numbers (CalendulaData's breath fields) are Claude's, proposal. one per blow, on its own object, so a blow finishes even
-// if she dies mid breath (she only stops breathing out)
+// the Calendula's golden breath (Tommy, 2027-01-01, GD - Calendula Fire Prompt: "would love to make it so that the fire particles ARE what
+// determine if the insect takes damage or not, in game"). its flames come from CalendulaFire.Flame, and the same list is drawn and hurts:
+// an insect takes the blow's damage in the first frame a flame that still burns touches its body, once a breath, whichever flame it was.
+// where there is no flame there is no damage. on its own once she has blown: if she dies the flames that are out burn on, with the damage
+// she had as she blew, and no more come. it waits while she is Frozen Solid
 public class CalendulaBreath : MonoBehaviour
 {
-    // how far along the cone a flame is at t, 0 to 1 of its life: fast out of her hand, slowing towards the end, as blown
-    // air does
-    public static float Reach(float t)
-    {
-        t = Mathf.Clamp01(t);
-        return 1f - (1f - t) * (1f - t);
-    }
+    private const int OrderAboveHer = 5, Embers = 30, MaxHitSounds = 3;
+    // a frame longer than this looks at the flames in between too, so at high game speed none jumps over an insect
+    private const float LongestStep = 1f / 60f;
+    // an insect's body is a circle round the middle of it, this much of its drawn width (the prompt's proposal)
+    private const float BodyShare = 0.25f;
 
-    // her lantern flame's golds, read off her art: her charge sparks and her wisps' embers come in them
-    public static readonly Color[] EmberColours =
-    {
-        new Color32(0xFF, 0xD5, 0x4F, 0xFF), new Color32(0xF5, 0xBD, 0x3C, 0xFF), new Color32(0xFA, 0xB3, 0x1A, 0xFF), new Color32(0xEE, 0xAA, 0x30, 0xFF),
-    };
-
-    // drawn this far over her body, over the plants and insects it passes
-    private const int OrderAboveHer = 5;
-
-    private struct Flame
-    {
-        public SpriteRenderer sprite;
-        public Vector2 dir;
-        public float reach, age, life, peak, wobble, phase, emberDebt;
-    }
-
-    private struct Ember
-    {
-        public SpriteRenderer sprite;
-        public Vector3 drift;
-        public float age, life, size;
-    }
-
-    // shared by every breath: the squares go back here when they're done
-    private static readonly Stack<SpriteRenderer> Pool = new Stack<SpriteRenderer>();
+    private static readonly Stack<CalendulaBreath> spare = new Stack<CalendulaBreath>();
+    private static readonly List<Insect> near = new List<Insect>();
+    private static readonly bool[] hurting = new bool[CalendulaFire.Most];
 
     private Calendula owner;
-    private Vector3 origin;
-    private Vector2 aim;
-    private float cone, range, flameTime, breathTime;
-    private float flamesPerSecond, flameSize, embersPerSecond, emberTime, emberSize, fadeTime;
-    // world units a second a flame that has reached its end rises while it fades out
-    private const float FadeRise = 0.12f;
-    // the flame sprite and its height in world units at scale 1: sizes below are heights in world units
-    private Sprite look;
-    private float lookHeight = 1f;
-    private int layer, order;
-    private float age, flameDebt = 1f;
-    private readonly List<Flame> flames = new List<Flame>();
-    private readonly List<Ember> embers = new List<Ember>();
+    private FireLight fire;
+    private readonly HashSet<Insect> hit = new HashSet<Insect>();
+    private Vector2 from, stood;
+    private bool stoodHigh;
+    private float aim, cone, reach, travel, breath, seed, since, began, emberDebt;
+    // how long she has been blowing: she stops as she dies
+    private float blown;
+    private int flames, attack, sounds, layer, order;
+    private float damage;
 
-    public static void Blow(Calendula owner, Sprite flame, Vector3 origin, Vector2 aim, float cone, float range, float flameTime, float breathTime,
-        CalendulaData numbers, SpriteRenderer body)
+    // mouth: where the fire comes out, on her hand. body: the middle of who she blows at. both in game pixels, in the world. travel: how
+    // long a flame takes to the end of it. breath: how long she blows. t: her attack's seconds as she does. attack: the one the hits belong to
+    public static void Blow(Calendula owner, Vector2 mouth, Vector2 body, float cone, float range, float travel, float breath, float t, float damage, int attack, SpriteRenderer her)
     {
-        GameObject go = new GameObject("Calendula Breath");
-        go.transform.position = origin;
-        CalendulaBreath breath = go.AddComponent<CalendulaBreath>();
-        breath.owner = owner;
-        breath.origin = origin;
-        breath.aim = aim.sqrMagnitude > 0.0001f ? aim.normalized : Vector2.left;
-        breath.cone = Mathf.Max(1f, cone);
-        breath.range = Mathf.Max(0.1f, range);
-        breath.flameTime = Mathf.Max(0.05f, flameTime);
-        breath.breathTime = Mathf.Max(0.02f, breathTime);
-        breath.flamesPerSecond = Mathf.Max(1f, numbers?.breathFlamesPerSecond ?? 160f);
-        breath.flameSize = Mathf.Max(0.02f, numbers?.breathFlameSize ?? 0.25f);
-        breath.embersPerSecond = Mathf.Max(0f, numbers?.breathEmbersPerSecond ?? 24f);
-        breath.emberTime = Mathf.Max(0.05f, numbers?.breathEmberTime ?? 0.4f);
-        breath.emberSize = Mathf.Max(0.01f, numbers?.breathEmberSize ?? 0.08f);
-        breath.fadeTime = Mathf.Max(0.05f, numbers?.breathFadeTime ?? 0.6f);
-        // without the flame sprite, golden pixel squares
-        breath.look = flame != null ? flame : Calendula.PixelSprite();
-        breath.lookHeight = Mathf.Max(0.001f, breath.look.bounds.size.y);
-        breath.layer = body != null ? body.sortingLayerID : 0;
-        breath.order = (body != null ? body.sortingOrder : 0) + OrderAboveHer;
+        CalendulaBreath one = null;
+        while (one == null && spare.Count > 0) one = spare.Pop();
+        if (one == null) one = new GameObject("Calendula Breath") { layer = LayerMask.NameToLayer("Ignore Raycast") }.AddComponent<CalendulaBreath>();
+        one.gameObject.SetActive(true);
+        Vector2 to = body - mouth;
+        one.owner = owner;
+        one.from = mouth;
+        one.stood = owner.transform.position;
+        one.stoodHigh = owner.OnHighground;
+        one.aim = Mathf.Atan2(to.y, to.x);
+        one.cone = cone;
+        // as far as who she aims at, when its body is farther from her hand than her range (the prompt's proposal)
+        one.reach = Mathf.Max(range * GlowArt.PixelsPerTile, to.magnitude);
+        one.travel = travel;
+        one.breath = breath;
+        one.seed = Random.Range(0, 91);
+        one.began = t;
+        one.since = one.emberDebt = one.blown = 0f;
+        one.flames = CalendulaFire.FlameCount(cone);
+        one.damage = damage;
+        one.attack = attack;
+        one.sounds = 0;
+        one.hit.Clear();
+        one.layer = her != null ? her.sortingLayerID : 0;
+        one.order = (her != null ? her.sortingOrder : 0) + OrderAboveHer;
+        one.fire = FireLights.Take(FireKind.Calendula, mouth, one.layer, one.order);
     }
 
     private void Update()
     {
-        float dt = Time.deltaTime;
-        age += dt;
-        bool breathing = age <= breathTime && owner != null && owner.IsAlive;
-        if (breathing)
+        float seconds = Time.deltaTime;
+        bool alive = owner != null && owner.IsAlive;
+        if (fire == null || seconds <= 0f || alive && owner.IsFrozenSolid) return;
+        near.Clear();
+        foreach (Insect insect in Insect.allInsects)
+            if (insect != null && insect.IsAlive && insect.team != Team.Friendly && !insect.isBurrowed && !hit.Contains(insect)) near.Add(insect);
+        int steps = Mathf.Max(1, Mathf.CeilToInt(seconds / LongestStep - 0.01f));
+        for (int i = 0; i < steps; i++)
         {
-            flameDebt += flamesPerSecond * dt;
-            while (flameDebt >= 1f)
-            {
-                flameDebt -= 1f;
-                EmitFlame();
-            }
+            since += seconds / steps;
+            if (alive) blown = since;
+            Burn(Flames(), alive);
         }
-        UpdateFlames(dt);
-        UpdateEmbers(dt);
-        if (!breathing && flames.Count == 0 && embers.Count == 0) Destroy(gameObject);
-    }
+        near.Clear();
+        if (alive && since <= breath + seconds) ThrowEmbers(seconds);
 
-    private SpriteRenderer Take(int sortingOrder)
-    {
-        SpriteRenderer sr = null;
-        while (sr == null && Pool.Count > 0) sr = Pool.Pop();
-        if (sr == null)
+        // the last flame is out
+        if (since > breath + travel * 0.72f + 0.45f)
         {
-            GameObject go = new GameObject("Breath Flame");
-            sr = go.AddComponent<SpriteRenderer>();
+            FireLights.Give(ref fire);
+            gameObject.SetActive(false);
+            spare.Push(this);
+            return;
         }
-        sr.sprite = look;
-        sr.gameObject.SetActive(true);
-        sr.sortingLayerID = layer;
-        sr.sortingOrder = sortingOrder;
-        return sr;
+        // anew: a hit can have started something else that draws a fire
+        fire.Draw(Flames(), new Vector2(Mathf.Cos(aim), Mathf.Sin(aim)) * 90f + new Vector2(0f, 22f), 1f, began + since);
     }
 
-    private static void Give(SpriteRenderer sr)
+    // the flames that burn right now, in the list, and which of them hurt
+    private int Flames()
     {
-        if (sr == null) return;
-        sr.gameObject.SetActive(false);
-        Pool.Push(sr);
-    }
-
-    private void EmitFlame()
-    {
-        // anywhere in the cone, more of them down its middle
-        float spread = (Random.value + Random.value - 1f) * cone * 0.5f;
-        float angle = (Mathf.Atan2(aim.y, aim.x) * Mathf.Rad2Deg + spread) * Mathf.Deg2Rad;
-        SpriteRenderer sr = Take(order);
-        sr.transform.position = origin;
-        sr.transform.localScale = Vector3.one * (flameSize * 0.5f / lookHeight);
-        sr.color = Color.white;
-        flames.Add(new Flame
+        Vector4[] list = FireKind.Calendula.list;
+        int count = 0;
+        for (int q = 0; q < flames; q++)
         {
-            sprite = sr,
-            dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)),
-            reach = range * Random.Range(0.85f, 1f),
-            age = 0f,
-            life = flameTime * Random.Range(0.9f, 1f),
-            peak = flameSize * Random.Range(0.8f, 1.2f),
-            wobble = Random.Range(0.5f, 1.5f) / 64f,
-            phase = Random.Range(0f, Mathf.PI * 2f),
-            emberDebt = Random.value,
-        });
+            if (q / (float)flames * breath > blown) break;
+            if (!CalendulaFire.Flame(q, flames, since, from - fire.From, aim, cone, reach, travel, breath, seed, out Vector4 flame, out bool hurts)) continue;
+            hurting[count] = hurts;
+            list[count++] = flame;
+        }
+        return count;
     }
 
-    private void UpdateFlames(float dt)
+    private void Burn(int count, bool alive)
     {
-        for (int i = flames.Count - 1; i >= 0; i--)
+        Vector4[] list = FireKind.Calendula.list;
+        for (int i = near.Count - 1; i >= 0; i--)
         {
-            Flame flame = flames[i];
-            flame.age += dt;
-            // it fades out slowly (Tommy, 2026-12-01: "a lot slower"; it was the last quarter of its way, about 0.18 s): from
-            // three quarters of its way over fadeTime, hanging where it stopped and rising a little once it has
-            float fadeStart = flame.life * 0.75f;
-            if (flame.age >= fadeStart + fadeTime || flame.sprite == null)
-            {
-                Give(flame.sprite);
-                flames.RemoveAt(i);
-                continue;
-            }
-            float t = Mathf.Min(1f, flame.age / flame.life);
-            float stopped = Mathf.Max(0f, flame.age - flame.life);
-            // a flicker across its way, growing as it goes
-            Vector2 side = new Vector2(-flame.dir.y, flame.dir.x);
-            Vector3 at = origin + (Vector3)(flame.dir * (flame.reach * Reach(t)) + side * (Mathf.Sin(flame.phase + flame.age * 18f) * flame.wobble * t))
-                + Vector3.up * (stopped * FadeRise);
-            flame.sprite.transform.position = at;
-            // half its size out of her hand (so it shows from the start), biggest a third of the way, small again at the end
-            float size = t < 0.35f ? Mathf.Lerp(flameSize * 0.5f, flame.peak, t / 0.35f) : Mathf.Lerp(flame.peak, flameSize * 0.35f, (t - 0.35f) / 0.65f);
-            flame.sprite.transform.localScale = Vector3.one * (size / lookHeight);
-            flame.sprite.color = new Color(1f, 1f, 1f, flame.age < fadeStart ? 1f : 1f - (flame.age - fadeStart) / fadeTime);
-
-            // its trail only while it travels
-            if (stopped > 0f)
-            {
-                flames[i] = flame;
-                continue;
-            }
-            flame.emberDebt += embersPerSecond * dt;
-            while (flame.emberDebt >= 1f)
-            {
-                flame.emberDebt -= 1f;
-                EmitEmber(at, flame.dir);
-            }
-            flames[i] = flame;
+            Insect insect = near[i];
+            if (insect == null || !insect.IsAlive) { near.RemoveAt(i); continue; }
+            if (!Touched(list, count, (Vector2)insect.GetAimPoint() * GlowArt.PixelsPerTile - fire.From, BodySpot.Wide(insect) * BodyShare) || !Reached(insect, alive)) continue;
+            near.RemoveAt(i);
+            hit.Add(insect);
+            owner.BreathHit(insect, damage, attack, sounds++ < MaxHitSounds);
+            // it can have drawn over the list
+            count = Flames();
         }
     }
 
-    private void EmitEmber(Vector3 at, Vector2 dir)
+    private static bool Touched(Vector4[] list, int count, Vector2 middle, float radius)
     {
-        SpriteRenderer sr = Take(order - 1);
-        float size = emberSize * Random.Range(0.75f, 1.25f);
-        sr.transform.localScale = Vector3.one * (size / lookHeight);
-        sr.color = Color.white;
-        sr.transform.position = at + (Vector3)(Random.insideUnitCircle * (1.5f / 64f));
-        embers.Add(new Ember
+        for (int i = 0; i < count; i++)
         {
-            sprite = sr,
-            drift = (Vector3)(dir * Random.Range(0.05f, 0.2f)) + Vector3.up * Random.Range(0.1f, 0.3f),
-            age = 0f,
-            life = emberTime * Random.Range(0.75f, 1.25f),
-            size = size,
-        });
+            if (!hurting[i]) continue;
+            float far = list[i].z * CalendulaFire.HurtShare + radius;
+            if (((Vector2)list[i] - middle).sqrMagnitude <= far * far) return true;
+        }
+        return false;
     }
 
-    // whole until 40% of its life, then it shrinks and fades out
-    private void UpdateEmbers(float dt)
+    // fire doesn't hurt through a cliff or a boulder (Plant.InSight, and the same line from where she stood once she is gone)
+    private bool Reached(Insect insect, bool alive)
     {
-        for (int i = embers.Count - 1; i >= 0; i--)
+        if (alive) return owner.InSight(insect);
+        Vector2 at = insect.transform.position;
+        float high = insect.isFlying ? insect.GetAimPoint().y - at.y : 0f;
+        if (high > Projectile.FliesOverHeight) at = Vector2.Lerp(stood, at, Projectile.FliesOverHeight / high);
+        return !LineOfSight.Blocked(stood, at, stoodHigh, stood, out _);
+    }
+
+    // they only look nice, they don't hurt
+    private void ThrowEmbers(float seconds)
+    {
+        emberDebt = Mathf.Min(Embers, emberDebt + Embers * seconds / breath);
+        while (emberDebt >= 1f)
         {
-            Ember ember = embers[i];
-            ember.age += dt;
-            if (ember.age >= ember.life || ember.sprite == null)
-            {
-                Give(ember.sprite);
-                embers.RemoveAt(i);
-                continue;
-            }
-            float late = Mathf.Clamp01((ember.age / ember.life - 0.4f) / 0.6f);
-            ember.sprite.transform.position += ember.drift * dt;
-            ember.sprite.transform.localScale = Vector3.one * (ember.size * Mathf.Lerp(1f, 0.5f, late) / lookHeight);
-            ember.sprite.color = new Color(1f, 1f, 1f, 1f - late);
-            embers[i] = ember;
+            emberDebt -= 1f;
+            float a = aim + cone * 0.6f * (Random.value + Random.value - 1f) * Mathf.Deg2Rad;
+            FireLights.Throw(FireKind.Calendula, from, new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * Random.Range(150f, 520f), 3.2f, 50f, Random.Range(0.5f, 1.2f), 0.2f, layer, order + 1);
         }
     }
 
-    private void OnDestroy()
+    private void OnDestroy() => FireLights.Give(ref fire);
+
+    // what hurts right now, in the Scene view: red circles, and the bodies they look for in white
+    private void OnDrawGizmos()
     {
-        foreach (Flame flame in flames) Give(flame.sprite);
-        foreach (Ember ember in embers) Give(ember.sprite);
-        flames.Clear();
-        embers.Clear();
+        if (fire == null) return;
+        int count = Flames();
+        Gizmos.color = Color.red;
+        for (int i = 0; i < count; i++)
+            if (hurting[i]) Gizmos.DrawWireSphere(((Vector2)FireKind.Calendula.list[i] + fire.From) / GlowArt.PixelsPerTile, FireKind.Calendula.list[i].z * CalendulaFire.HurtShare / GlowArt.PixelsPerTile);
+        Gizmos.color = Color.white;
+        foreach (Insect insect in Insect.allInsects)
+            if (insect != null && insect.IsAlive) Gizmos.DrawWireSphere(insect.GetAimPoint(), BodySpot.Wide(insect) * BodyShare / GlowArt.PixelsPerTile);
     }
 }

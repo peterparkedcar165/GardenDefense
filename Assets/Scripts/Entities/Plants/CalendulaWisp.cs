@@ -59,8 +59,11 @@ public class CalendulaWisp : MonoBehaviour
     private readonly List<Ember> embers = new List<Ember>();
     private readonly Stack<SpriteRenderer> emberPool = new Stack<SpriteRenderer>();
     private float emberDebt;
-    // her lantern flame's golds, as her breath's embers (Tommy, 2026-12-01: golden fire)
-    private static Color[] EmberColours => CalendulaBreath.EmberColours;
+    // her lantern flame's golds, read off her art (Tommy, 2026-12-01: golden fire)
+    private static readonly Color[] EmberColours =
+    {
+        new Color32(0xFF, 0xD5, 0x4F, 0xFF), new Color32(0xF5, 0xBD, 0x3C, 0xFF), new Color32(0xFA, 0xB3, 0x1A, 0xFF), new Color32(0xEE, 0xAA, 0x30, 0xFF),
+    };
     // world units: how far from its middle an ember starts, and how fast it drifts up
     private const float EmberSpread = 0.06f;
     private const float EmberRise = 0.25f;
@@ -140,7 +143,7 @@ public class CalendulaWisp : MonoBehaviour
         // on the plants' layer over them, as the wisp was drawn on the near half of its circle
         int layer = sorter != null ? sorter.sortingLayerID : sprite.sortingLayerID;
         int order = sorter != null ? sorter.sortingOrder + 2 : sprite.sortingOrder;
-        CalendulaBolt.Create(owner, boltLook != null ? boltLook : sprite.sprite, transform.position, anchor, insect, damage, speed, layer, order, tags);
+        CalendulaBolt.Create(owner, transform.position, anchor, insect, damage, speed, layer, order, tags);
     }
 
     private float Bob => Mathf.Sin(angle * 2.3f) * BobAmount;
