@@ -121,7 +121,7 @@ MonoBehaviour:
     clips: []
   attackHitDelay: 0.4
   baseNeurotoxinDuration: 6
-  path1AttackDamagePerLevel: 6
+  path1AttackDamagePerLevel: 4
   path1AttackSpeedPerLevel: 0.04
   path1AttackRangePerLevel: 0.14
   baseNeurotoxinDamage: 24
