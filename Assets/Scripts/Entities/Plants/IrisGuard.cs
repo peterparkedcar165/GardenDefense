@@ -525,10 +525,10 @@ public partial class Iris
     // a hit on her plant and a hit on herself. the red tint stays. a tick of damage over time shakes her a little as it did, a hit
     // during the shake doesn't start it over (the prompt's proposals), and walking she shakes as a whole, there is no sheet for that
     // (Claude's pick)
-    protected override void ShakeFromHit(bool tick)
+    protected override void ShakeFromHit(bool tick, float pixels)
     {
         Sprite[] one = IrisStats?.shieldShakeRest;
-        if (tick || !Stands || one == null || one.Length == 0) { base.ShakeFromHit(tick); return; }
+        if (tick || !Stands || one == null || one.Length == 0) { base.ShakeFromHit(tick, pixels); return; }
         if (_shieldShake < 0f) _shieldShake = 0f;
         // her shield lights up with it, and the next hit starts that again (Tommy, 2027-01-01, GD - Iris Light Prompt). walking there is
         // none, as there is no shake of the shield (Claude's reading)

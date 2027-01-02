@@ -622,7 +622,7 @@ public abstract class Entity : MonoBehaviour
         // the plant's Stats window: only the health it lost, by damage type (PlantStats)
         if (this is Plant hurtPlant && hurtPlant.Stats != null) hurtPlant.Stats.Took(healthBefore - health, damageType);
         RefreshCombatState();
-        TriggerHitFlash(System.Array.Exists(damageTag, t => t == DamageTag.DoT));
+        TriggerHitFlash(System.Array.Exists(damageTag, t => t == DamageTag.DoT), finalDamage, damageType, false);
         if (this is Insect soundInsect && soundInsect.data != null && !System.Array.Exists(damageTag, t => t == DamageTag.DoT))
             SfxPlayer.Play(soundInsect.data.hitSound, transform.position);
         UpdateHealthBar();
@@ -1045,7 +1045,7 @@ public abstract class Entity : MonoBehaviour
         if (this is Plant hurt && hurt.Stats != null) hurt.Stats.Took(removed, damageType);
         RefreshCombatState();
         source.RefreshCombatState();
-        TriggerHitFlash(System.Array.Exists(damageTag, t => t == DamageTag.DoT));
+        TriggerHitFlash(System.Array.Exists(damageTag, t => t == DamageTag.DoT), finalDamage, damageType, isCrit);
         // the plant's own hits only: its summon bites in its name, not with its attack's sound
         if (source is Plant impactPlant && impactPlant.data != null && System.Array.Exists(damageTag, t => t == DamageTag.Attack)
             && !System.Array.Exists(damageTag, t => t == DamageTag.SilentHit || t == DamageTag.MinionDamage))
@@ -1666,8 +1666,8 @@ public abstract class Entity : MonoBehaviour
         }
     }
 
-    // the red tint, and the shake that goes with it (HitShake), a smaller one for a tick of damage over time
-    private void TriggerHitFlash(bool tick)
+    // the red tint, and the shake that goes with it (HitShake), as hard as the hit was
+    private void TriggerHitFlash(bool tick, float damage, DamageType type, bool crit)
     {
         if (_flashRenderer == null)
             _flashRenderer = GetComponentInChildren<SpriteRenderer>();
@@ -1676,10 +1676,10 @@ public abstract class Entity : MonoBehaviour
         _brightFor = 0f;
         _flashMaterial.SetColor(FlashColorId, Color.red);
         _flashCoroutine = StartCoroutine(HitFlash());
-        ShakeFromHit(tick);
+        ShakeFromHit(tick, HitShake.PixelsOf(this, damage, type, tick, crit));
     }
 
-    protected virtual void ShakeFromHit(bool tick) => HitShake.Hit(this, tick);
+    protected virtual void ShakeFromHit(bool tick, float pixels) => HitShake.Hit(this, tick, pixels);
 
     // the hit it just took begins in a colour of its own, for so many seconds, and goes on in the red from where that is by then (the
     // Acorn Knight's sword)

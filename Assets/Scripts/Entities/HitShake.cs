@@ -3,19 +3,25 @@ using System.Collections.Generic;
 
 // a plant or an insect shakes from side to side as it is hit, along with the red tint (Tommy, 2026-12-26: "i would like to
 // keep the red tint, but i would also like to use the shake you use, for both plants and insects", "DoT should make them
-// shake a little bit only"). set off by Entity.TriggerHitFlash. a direct hit starts its shake again, and a tick never cuts
-// short or weakens a direct hit's, and a hit a shield took whole shakes as well (the prompt's proposals).
+// shake a little bit only"), and harder or softer by the damage (Tommy, 2027-01-02: "i'd love to make the shake be softer and harder
+// based on the type/amount of damage taken", PixelsOf). set off by Entity.TriggerHitFlash. a hit as strong as the shake is right now
+// starts it again, a weaker one or a tick never cuts it short, and a hit a shield took whole shakes as well (the prompt's proposals).
 // only the drawing moves: the shift is put on the body after everything has moved (this LateUpdate comes before all others,
 // so the outlines, the afterimage and the pink edge that copy the body follow it) and taken off again before anything reads
 // where it is, the physics too. it is on top of whatever else moves the body, and never adds up
 [DefaultExecutionOrder(-10000)]
 public class HitShake : MonoBehaviour
 {
-    // Tommy's numbers: how many pixels it goes each way, 64 to a tile whatever the art, and for how many seconds. half of the
-    // 2 and 1 it began with (Tommy, 2026-12-26: "reduce the shaking on the entity hit by half, for both dot and other hits").
+    // how many pixels it goes each way, 64 to a tile whatever the art. a hit that takes a tenth of its full health goes 1, which is what
+    // every hit was before (Tommy, 2026-12-26: "reduce the shaking on the entity hit by half, for both dot and other hits", to 1 and
+    // 0.5), down to half of that for a scratch and up with the share of its full health, to the most at 40%. a physical hit is harder, a
+    // magic one softer, a critical one harder still; a tick of damage over time is half a hit, and never goes far (Claude's numbers)
+    private const float Least = 0.5f, PerHealth = 5f, FullShare = 0.4f, Most = 3f, MostTick = 1f;
+    private const float PhysicalShare = 1.25f, MagicShare = 0.75f, CritShare = 1.5f, TickShare = 0.5f;
+    // for how many seconds: 0.24 at 1 pixel, as it was, and longer the harder it is, 0.4 at the most. a tick's stays Tommy's 0.12. what
+    // is over 1 pixel dies down to that by the end (Claude's numbers)
+    private const float HitTime = 0.16f, TimePerPixel = 0.08f, TickTime = 0.12f, Settled = 1f;
     // it moves in steps of half a pixel, or a tick's would round away. Speed is how fast it swings, in radians a second
-    private const float HitPixels = 1f, HitTime = 0.24f;
-    private const float TickPixels = 0.5f, TickTime = 0.12f;
     private const float Speed = 70f, PixelsPerTile = 64f, Step = 0.5f;
 
     // how far each shaking body is moved right now, for what follows a body but stays still (the health bar, PlantWidget)
@@ -34,7 +40,21 @@ public class HitShake : MonoBehaviour
     private readonly List<Transform> held = new List<Transform>();
     private readonly List<Vector3> heldBy = new List<Vector3>();
 
-    public static void Hit(Entity entity, bool tick)
+    // how hard a hit shakes what it lands on. damage: what it took in the end, its shields' part too
+    public static float PixelsOf(Entity entity, float damage, DamageType type, bool tick, bool crit)
+    {
+        float share = Mathf.Min(FullShare, Mathf.Max(0f, damage) / Mathf.Max(1f, entity.maxHealth));
+        float pixels = Least + PerHealth * share;
+        if (type == DamageType.Physical) pixels *= PhysicalShare;
+        else if (type == DamageType.Magic) pixels *= MagicShare;
+        if (crit) pixels *= CritShare;
+        return tick ? Mathf.Clamp(pixels * TickShare, Least, MostTick) : Mathf.Clamp(pixels, Least, Most);
+    }
+
+    // how far it goes right now
+    private float Far => Mathf.Lerp(far, Mathf.Min(far, Settled), length > 0f ? age / length : 1f);
+
+    public static void Hit(Entity entity, bool tick, float pixels)
     {
         if (!(entity is Plant) && !(entity is Insect)) return;
         if (!entity.TryGetComponent(out HitShake shake))
@@ -42,9 +62,13 @@ public class HitShake : MonoBehaviour
             shake = entity.gameObject.AddComponent<HitShake>();
             shake.entity = entity;
         }
-        else if (tick && shake.enabled && shake.far > TickPixels) return;
-        shake.far = tick ? TickPixels : HitPixels;
-        shake.length = tick ? TickTime : HitTime;
+        else if (shake.enabled && shake.age < shake.length)
+        {
+            float now = shake.Far;
+            if (now > pixels || (tick && now >= pixels && shake.length - shake.age > TickTime)) return;
+        }
+        shake.far = pixels;
+        shake.length = tick ? TickTime : HitTime + TimePerPixel * pixels;
         shake.age = 0f;
         shake.enabled = true;
     }
@@ -58,7 +82,7 @@ public class HitShake : MonoBehaviour
     {
         TakeOff();
         if (age >= length) { enabled = false; return; }
-        float pixels = Mathf.Round(Mathf.Sin(age * Speed) * far / Step) * Step;
+        float pixels = Mathf.Round(Mathf.Sin(age * Speed) * Far / Step) * Step;
         age += Time.unscaledDeltaTime;
         if (pixels != 0f) PutOn(pixels / PixelsPerTile);
     }
