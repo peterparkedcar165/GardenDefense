@@ -2519,7 +2519,7 @@
      "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
-     "detail": "his <b>Cyclone</b>, as it ends: each insect it carried, once it's down: <color=#00FF00><b>1s</b></color>"
+     "detail": "his <b>tornado</b>, as it ends: each insect it carried, once it's down: <color=#00FF00><b>1s</b></color>"
     },
     {
      "kind": "effects",
@@ -2741,7 +2741,7 @@
      "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
-     "detail": "on himself as he charges his <b>Cyclone</b>: <color=#00FF00><b>1s</b></color>"
+     "detail": "on himself as he charges his <b>tornado</b>: <color=#00FF00><b>1s</b></color>"
     }
    ],
    "more": 0
@@ -2823,13 +2823,13 @@
     "Debuff",
     "Slow"
    ],
-   "desc": "Reduces <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> while the insect is inside a cyclone.",
+   "desc": "Reduces <color=#00FF00><b><link=\"kw:Movement Speed\">Movement Speed</link></b></color> while the insect is inside a tornado.",
    "sources": [
     {
      "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
-     "detail": "his <b>Cyclone</b>: <color=#D2A679><b><link=\"kw:Heavy\">Heavy</link></b></color> insects inside it, <color=#00FF00><b>40%</b></color> slower"
+     "detail": "his <b>tornado</b>: <color=#D2A679><b><link=\"kw:Heavy\">Heavy</link></b></color> insects inside it, <color=#00FF00><b>40%</b></color> slower"
     }
    ],
    "more": 0
@@ -2850,7 +2850,7 @@
      "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
-     "detail": "his <b>Cyclone</b>, as it ends: each walking insect it carried hops to the nearest tile it can stand on (<color=#00FF00><b>0.35s</b></color>), is <color=#FFD700><b><link=\"kw:Stunned\">Stunned</link></b></color> there for <color=#00FF00><b>1s</b></color>, then walks on to the next waypoint of its path it can reach, never one further along than where it was heading"
+     "detail": "his <b>tornado</b>, as it ends: each walking insect it carried hops to the nearest tile it can stand on (<color=#00FF00><b>0.35s</b></color>), is <color=#FFD700><b><link=\"kw:Stunned\">Stunned</link></b></color> there for <color=#00FF00><b>1s</b></color>, then walks on to the next waypoint of its path it can reach, never one further along than where it was heading"
     },
     {
      "kind": "plants",
@@ -3096,7 +3096,7 @@
      "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
-     "detail": "his <b>Cyclone</b>: every insect inside it but the <color=#D2A679><b><link=\"kw:Heavy\">Heavy</link></b></color> ones is carried along in it while it lasts, a flying one grounded meanwhile and <color=#00FF00><b>4s</b></color> after; they come down on the nearest tile they can stand on when it ends"
+     "detail": "his <b>tornado</b>: every insect inside it but the <color=#D2A679><b><link=\"kw:Heavy\">Heavy</link></b></color> ones is carried along in it while it lasts, a flying one grounded meanwhile and <color=#00FF00><b>4s</b></color> after; they come down on the nearest tile they can stand on when it ends"
     }
    ],
    "more": 0
@@ -4522,7 +4522,7 @@
      "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
-     "detail": "Cyclone"
+     "detail": "Tornado"
     },
     {
      "kind": "plants",

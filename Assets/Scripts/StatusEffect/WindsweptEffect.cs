@@ -17,7 +17,7 @@ public class WindsweptEffect : StatusEffect
 
     public override string GetName() => "<color=#B2EBF2>Windswept</color>";
     public override string GetDescription() =>
-        $"Caught in a cyclone: <color=green><b>Movement Speed</b></color> reduced by <color=green><b>{slowness * 100f:F0}%</b></color> while inside.";
+        $"Caught in a tornado: <color=green><b>Movement Speed</b></color> reduced by <color=green><b>{slowness * 100f:F0}%</b></color> while inside.";
 
     public override void OnApply()
     {

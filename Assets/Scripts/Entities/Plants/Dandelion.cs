@@ -675,14 +675,13 @@ public class Dandelion : Shooter
 
     public override string GetName() => TitleName(WindColor);
 
-    // the names Tommy gave them (2026-12-04); Discoveries heads the skill with its name
+    // the names Tommy gave them (2026-12-04). his skill has none since 2027-01-02, it was Cyclone (Tommy: "tornado, and no skill name")
     public override string GetPath1Name() => "Wand Bolt";
     public override string GetPath2Name() => "Intercept";
-    public override string GetPath3Name() => "Cyclone";
 
     // Tommy's text (2026-12-04, the tooltip editor)
     public override string GetDescription() =>
-        $"A skilled apprentice from the [INSERT SCHOOL NAME] Academy, the {GetName()}'s wand shoots beams that leap from insect to insect, catches projectiles and returns them to senders, and he summons a cyclone that carries insects back the way they came.";
+        $"A skilled apprentice from the [INSERT SCHOOL NAME] Academy, the {GetName()}'s wand shoots beams that leap from insect to insect, catches projectiles and returns them to senders, and he summons a tornado that carries insects back the way they came.";
 
     public override string GetAttackDescription() => AttackText(false);
 
@@ -760,7 +759,7 @@ public class Dandelion : Shooter
         float durpl = DData?.path3SkillDurationPerLevel ?? 2f;
         float dmgpl = DData?.path3CycloneDamagePerLevel ?? 3f;
         return $"Skill:\n\n{SkillText(details)}\n\n{UpgradesBreak}" +
-               $"Increase cyclone lifetime by {Num($"{durpl:0.##}s")} per level. [{Num($"+{durpl * effectivePath3Level:0.##}s")}]\n\n" +
+               $"Increase tornado lifetime by {Num($"{durpl:0.##}s")} per level. [{Num($"+{durpl * effectivePath3Level:0.##}s")}]\n\n" +
                $"Increase the damage by {Num($"{dmgpl:0.##}")} per level. [{Num($"+{dmgpl * effectivePath3Level:0.##}")}]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
                $"{Level5Section(path3Level, $"Lightning strikes within the tornado are considered {Num("Attack")}, benefitting from <color=#FF80C0><b>On-Hit</b></color> effects.")}\n\n" +

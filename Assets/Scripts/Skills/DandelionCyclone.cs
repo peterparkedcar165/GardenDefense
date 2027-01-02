@@ -531,7 +531,7 @@ public class CycloneDropEffect : HomeRunFlightEffect
     }
 
     public override string GetName() => "<color=#B2EBF2>Dropped</color>";
-    public override string GetDescription() => $"Set down by a cyclone. Once down, it is Stunned for {_stun:0.##} {(Mathf.Approximately(_stun, 1f) ? "second" : "seconds")}, then walks on to the next waypoint of its path.";
+    public override string GetDescription() => $"Set down by a tornado. Once down, it is Stunned for {_stun:0.##} {(Mathf.Approximately(_stun, 1f) ? "second" : "seconds")}, then walks on to the next waypoint of its path.";
 
     // landed: stunned there (only when the hop ran its course, not when it was cleansed or cut short)
     public override void OnNaturalExpire()

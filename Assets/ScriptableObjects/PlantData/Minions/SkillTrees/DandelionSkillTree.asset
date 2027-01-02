@@ -77,7 +77,7 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node7_instantskill
-      nodeName: Ready Cyclone
+      nodeName: Ready Tornado
       description: Automatically unlocks Skill.
       maxRank: 1
       costPerRank: 2
@@ -86,7 +86,7 @@ MonoBehaviour:
     ranksToUnlockNext: 1
   - nodes:
     - id: node6_skillcooldown
-      nodeName: Swift Cyclone
+      nodeName: Swift Tornado
       description: Reduce <color=green><b>Skill Cooldown</b></color> by <color=green><b>2</b></color> seconds per level.
       maxRank: 5
       costPerRank: 1
@@ -120,7 +120,7 @@ MonoBehaviour:
   - nodes:
     - id: node10a_tailwind
       nodeName: Hurricane
-      description: The <color=green><b>Cyclone</b></color> is <color=green><b>35%</b></color> larger and lasts <color=green><b>50%</b></color> longer.
+      description: The <color=green><b>tornado</b></color> is <color=green><b>35%</b></color> larger and lasts <color=green><b>50%</b></color> longer.
       maxRank: 1
       costPerRank: 2
       effects: []
@@ -128,7 +128,7 @@ MonoBehaviour:
       modifiesSkill: 1
     - id: node10b_seedbomb
       nodeName: Elemental Vortex
-      description: 'The first <color=#B2EBF2><b>Windshear</b></color> inside the <color=green><b>Cyclone</b></color> gives it that element: it deals that element''s damage and applies its primer to every insect inside.'
+      description: 'The first <color=#B2EBF2><b>Windshear</b></color> inside the <color=green><b>tornado</b></color> gives it that element: it deals that element''s damage and applies its primer to every insect inside.'
       maxRank: 1
       costPerRank: 2
       effects: []

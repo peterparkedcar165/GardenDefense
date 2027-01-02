@@ -168,7 +168,7 @@ public static class TutorialContent
         new TutorialPage("We <b><color=#B2EBF2>Wind</color></b> plants love the breeze up there. Standing on <b>high ground</b> gives us an extra <b>Special</b> point!"),
         new TutorialPage("My wand casts a beam that deals <b><color=#B2EBF2>Wind</color></b> <b><color=#FFB6C1>Magic Damage</color></b>, then leaps over to another insect nearby!"),
         new TutorialPage("And here's my favorite trick, my <b>Special</b>: when an insect shoots at a plant near me, I catch the shot in the air and send it right back, even stronger!\n\nI do need a few seconds between catches, though."),
-        new TutorialPage("My <b>Skill</b> summons a <b>cyclone</b> that sucks insects in and carries them back the way they came! Bosses are too heavy for that, so it only <b><color=#87CEEB>slows</color></b> them down."),
+        new TutorialPage("My <b>Skill</b> summons a <b>tornado</b> that sucks insects in and carries them back the way they came! Some insects are heavier so they only get <b><color=#87CEEB>slowed</color></b> down."),
     };
 
     // a sinister ice warlock (Tommy, 2026-12-28; he was shy before), and a kid, younger than the acorn knight (Tommy, the same day,
