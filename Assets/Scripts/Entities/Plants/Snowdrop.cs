@@ -733,8 +733,8 @@ public class Snowdrop : Shooter
     // Snow Mark (if any)
     private void ResyncBond()
     {
-        // the Leaf Assassin takes his bond along when he moves to another tile
-        if (boundSharer && boundPartner != null && boundPartner.occupiedTile != null) boundTile = boundPartner.occupiedTile;
+        // the Leaf Assassin takes his bond along when he moves to another tile, unless it was just broken (ToggleBond takes the tile away)
+        if (boundTile != null && boundSharer && boundPartner != null && boundPartner.occupiedTile != null) boundTile = boundPartner.occupiedTile;
         Plant current = boundTile != null ? Plant.GetPlantOnTile(boundTile, boundSharer) : null;
 
         bool boundPartnerGone = boundPartner == null;
