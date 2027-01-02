@@ -1,5 +1,4 @@
-// the dandelion's cyclone slowing the insects too heavy to carry off (Tommy, 2026-12-04: medium ones are pulled in, heavy
-// ones only slowed): a flat share off its movement speed while it stands in the cyclone, refreshed every frame it does
+// the dandelion's cyclone slowing the insects too heavy to carry off (Insect.IsHeavy): a flat share off its movement speed while it stands in the cyclone, refreshed every frame it does
 // (DandelionCyclone)
 public class WindsweptEffect : StatusEffect
 {

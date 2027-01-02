@@ -4,16 +4,18 @@ using UnityEngine;
 // the dandelion's cyclone (Tommy, 2026-12-04, his apprentice wizard kit). it forms where the player cast it while he charges
 // it, already sweeping insects up and hurting them (Tommy); then, off the path, it goes straight to the nearest point of a
 // path, and back along the path from there, towards the entrance, at a constant speed (DandelionData.cycloneSpeed), for its time.
-// insects in it take Wind Magic damage (which puts his Wind primer on them, as any Wind hit does). it gathers every insect
-// but a boss (Tommy, 2026-12-05): each is carried along inside it (airborne, an immobilize: flyers grounded); a boss is only
-// slowed (it went by weight before: light ones and flyers carried, medium ones pulled in, heavy ones and elites slowed).
+// it doesn't hurt by itself: every half second one lightning bolt strikes one insect in it, picked at random, and chains between all
+// the insects caught in it, never to one outside (Tommy, 2027-01-01: "instead of the tornado dealing damage, it will be the
+// lightning bolts. they will strike every 0.5 seconds, and they will chain between all the insects caught in the tornado. the
+// chains should not target insects outside of the tornado", "only one insect is the main target (chosen absolutely
+// randomly)"). Dandelion.StrikeInCyclone deals each hit. it gathers every insect but the heavy ones: each is carried along inside
+// it (airborne, an immobilize: flyers grounded); a heavy one is only slowed (Tommy, 2027-01-01, Insect.IsHeavy; only a boss
+// was since 2026-12-05), and is struck like the others (proposal).
 // when it ends, the ones it carried come down on a valid
 // tile by the saguaro's rule and walk on to the next waypoint of their path (InsectLanding).
-// numbers not set by Tommy are Claude's (proposal): the charge, the radius, the damage, the pull and the slow
+// numbers not set by Tommy are Claude's (proposal): the charge, the radius, the pull and the slow
 public class DandelionCyclone : MonoBehaviour
 {
-    private static readonly DamageTag[] Tags = { DamageTag.AoE, DamageTag.SkillDamage };
-
     // how fast a carried insect circles inside it, radians a second, how far from the middle, and how high a walking one
     // is lifted (under the height a fall hurts from: Insect.ApplyGravity, 3 a second)
     private const float OrbitSpeed = 5f;
@@ -37,15 +39,14 @@ public class DandelionCyclone : MonoBehaviour
     private float chargeTime, chargeLeft, travelLeft, speed, radius, tickInterval, tickTimer, slowness, pullSpeed;
     // how long what it carried is stunned once down (DandelionData.cycloneDropStun)
     private float dropStun = 1f;
-    private bool primerWithoutCooldown;
     // how big its funnel is drawn, 1.35 with plant growth 10.1 Hurricane (Tommy, 2026-12-05: 35% bigger and 50% longer, its
     // reach and time come in already grown, Dandelion.CycloneSize); his first Hurricane carried medium insects and pulled
     // heavy ones, then for a moment pulled bosses in
     private float scale = 1f;
     // plant growth 10.2 Elemental Vortex (Tommy, 2026-12-05): the first Windshear that goes off on an insect inside it gives
-    // it the element that Windshear used up, for the rest of its life: its damage is that element (still Magic, same
-    // numbers), which puts that element's primer on the insects it hits (each primer's own rules and internal cooldowns),
-    // it keeps its Wind touch, so it goes on setting off Windshear, and it's tinted that element's colour
+    // it the element that Windshear used up, for the rest of its life: its bolts are that element (still Magic, same
+    // numbers), so they put that element's primer on every insect they hit (each primer's own internal cooldown), and a Wind
+    // touch too, so it goes on setting off Windshear, and it's tinted that element's colour
     private bool elementalVortex;
     private ElementalType? vortexElement;
     private Color vortexTint = Color.white;
@@ -55,6 +56,19 @@ public class DandelionCyclone : MonoBehaviour
     // each carried insect's place round the middle: how far out (in the funnel's rings) and at what angle
     private readonly Dictionary<Insect, Vector2> orbit = new Dictionary<Insect, Vector2>();
     private readonly List<Insect> insectSnapshot = new List<Insect>();
+    // every insect in it this frame, carried or slowed: who the lightning can hit
+    private readonly List<Insect> inside = new List<Insect>();
+
+    // the strike that runs: who it was on its way to already, who it is on its way to now and how long until it is there, how
+    // many jumps it made and from where the last one left
+    private readonly HashSet<Insect> reached = new HashSet<Insect>();
+    private Insect bound;
+    private bool striking;
+    private float jumpLeft, jumpTime;
+    private int jumps;
+    private Vector3 boltEnd;
+    // a strike is always over before the next one: this long at most for all its jumps, and this long for one
+    private const float StrikeTime = 0.4f, LongestJump = 0.05f;
     private ParticleSystem funnel;
     private bool ended;
 
@@ -261,7 +275,7 @@ public class DandelionCyclone : MonoBehaviour
     // a cyclone forming at `at`: its way is from there to the nearest point of a path (however far), then back along it;
     // with no path on the map it stays where it formed
     public static DandelionCyclone Create(Dandelion by, Vector3 at, float chargeTime, float travelTime, float speed,
-        float radius, float tickInterval, float slowness, float pullSpeed, bool primerWithoutCooldown, float scale = 1f,
+        float radius, float tickInterval, float slowness, float pullSpeed, float scale = 1f,
         bool elementalVortex = false)
     {
         GameObject made = new GameObject("Dandelion Cyclone");
@@ -276,7 +290,6 @@ public class DandelionCyclone : MonoBehaviour
         cyclone.tickInterval = Mathf.Max(0.05f, tickInterval);
         cyclone.slowness = slowness;
         cyclone.pullSpeed = pullSpeed;
-        cyclone.primerWithoutCooldown = primerWithoutCooldown;
         cyclone.scale = Mathf.Max(0.1f, scale);
         cyclone.elementalVortex = elementalVortex;
         if (elementalVortex) WindPrimer.OnWindshearReaction += cyclone.OnWindshear;
@@ -291,8 +304,8 @@ public class DandelionCyclone : MonoBehaviour
     private void OnWindshear(Insect insect, ElementalType used)
     {
         if (ended || vortexElement.HasValue || insect == null || used == ElementalType.Wind || used == ElementalType.Neutral) return;
-        bool inside = carried.Contains(insect) || (insect.transform.position - transform.position).sqrMagnitude <= radius * radius;
-        if (!inside) return;
+        bool isIn = carried.Contains(insect) || (insect.transform.position - transform.position).sqrMagnitude <= radius * radius;
+        if (!isIn) return;
         vortexElement = used;
         vortexTint = PlantData.ElementColor(used);
     }
@@ -307,7 +320,7 @@ public class DandelionCyclone : MonoBehaviour
             return;
         }
 
-        // forming: it grows where it was cast, already taking insects in and hurting them (Tommy, 2026-12-04)
+        // forming: it grows where it was cast, already taking insects in and striking them (Tommy, 2026-12-04)
         if (chargeLeft > 0f)
         {
             chargeLeft -= Time.deltaTime;
@@ -356,7 +369,6 @@ public class DandelionCyclone : MonoBehaviour
         tickTimer += Time.deltaTime;
         bool tick = tickTimer >= tickInterval;
         if (tick) tickTimer -= tickInterval;
-        float damage = source.CycloneDamagePerSecond * tickInterval;
         Vector3 centre = transform.position;
         float radiusSq = radius * radius;
 
@@ -364,6 +376,7 @@ public class DandelionCyclone : MonoBehaviour
         carried.RemoveAll(i => i == null || !i.IsAlive || i.team == Team.Friendly || i.isBurrowed || i.carriedBy != null);
         insectSnapshot.Clear();
         insectSnapshot.AddRange(Insect.allInsects);
+        inside.Clear();
         foreach (Insect insect in insectSnapshot)
         {
             if (insect == null || !insect.IsAlive || insect.team == Team.Friendly || insect.isBurrowed || insect.carriedBy != null) continue;
@@ -371,8 +384,8 @@ public class DandelionCyclone : MonoBehaviour
             Vector2 apart = insect.transform.position - centre;
             if (!held && apart.sqrMagnitude > radiusSq) continue;
 
-            // every insect but a boss is carried
-            bool lifted = !insect.IsBoss;
+            // every insect but a heavy one is carried
+            bool lifted = !insect.IsHeavy;
             if (!held && lifted)
             {
                 carried.Add(insect);
@@ -382,8 +395,69 @@ public class DandelionCyclone : MonoBehaviour
             if (held) Carry(insect, centre);
             else Slow(insect);
 
-            if (tick && insect.IsAlive) Hit(insect, damage);
+            if (insect.IsAlive) inside.Add(insect);
         }
+        RunStrike();
+        if (tick) Strike();
+    }
+
+    // one strike: down on one insect in it, each as likely as the next whatever its size, place or health (Tommy, 2027-01-01),
+    // then from each to the nearest one it hasn't hit yet, until every insect in it was hit once. no line of sight, no end to
+    // the jumps. none when nothing is in it
+    private void Strike()
+    {
+        if (inside.Count == 0) return;
+        reached.Clear();
+        jumps = 0;
+        jumpTime = Mathf.Min(LongestJump, StrikeTime / inside.Count);
+        jumpLeft = 0f;
+        striking = true;
+        // down from the middle of its top (Claude's pick)
+        boltEnd = transform.position + Vector3.up * (FunnelHeight * scale * transform.localScale.y);
+        source.PlayStrikeSound(boltEnd);
+        Leap(inside[Random.Range(0, inside.Count)]);
+    }
+
+    private void RunStrike()
+    {
+        if (!striking) return;
+        jumpLeft -= Time.deltaTime;
+        while (striking && jumpLeft <= 0f) Land();
+    }
+
+    // the bolt leaves for this one
+    private void Leap(Insect next)
+    {
+        bound = next;
+        reached.Add(next);
+        jumpLeft += jumpTime;
+        Vector3 from = boltEnd;
+        boltEnd = next.GetAimPoint();
+        source.ShowStrike(from, boltEnd);
+    }
+
+    // it is there: it hurts, unless that one died, burrowed or left the tornado meanwhile, and goes on from there to the nearest one
+    // that is in it now and wasn't hit yet
+    private void Land()
+    {
+        if (bound != null && bound.IsAlive && inside.Contains(bound))
+        {
+            boltEnd = bound.GetAimPoint();
+            source.StrikeInCyclone(bound, jumps, vortexElement ?? source.elementalType);
+        }
+        jumps++;
+        Insect nearest = null;
+        float nearestSq = float.MaxValue;
+        foreach (Insect insect in inside)
+        {
+            if (insect == null || !insect.IsAlive || reached.Contains(insect)) continue;
+            float apart = ((Vector2)(insect.GetAimPoint() - boltEnd)).sqrMagnitude;
+            if (apart >= nearestSq) continue;
+            nearestSq = apart;
+            nearest = insect;
+        }
+        if (nearest != null) Leap(nearest);
+        else striking = false;
     }
 
     // where an offset from its middle lies on the funnel's rings: how far out and at what angle
@@ -431,8 +505,8 @@ public class DandelionCyclone : MonoBehaviour
     // pulled towards its middle along its own path, so the pull never drags it through anything: only when the middle is
     // behind it (it walks into the middle by itself otherwise)
     // the further from its middle, the weaker the pull (Tommy, 2026-12-04): full at the middle, falling off in a straight
-    // line to nothing at its edge (proposal). nothing calls it since 2026-12-05 (it carries every insect but a boss, which
-    // it only slows), kept in case a pull comes back
+    // line to nothing at its edge (proposal). nothing calls it since 2026-12-05 (it carries every insect but the heavy
+    // ones, which it only slows), kept in case a pull comes back
     private void Pull(Insect insect, Vector3 centre)
     {
         Vector3 at = insect.transform.position;
@@ -447,20 +521,6 @@ public class DandelionCyclone : MonoBehaviour
         insect.PullBackTowardPreviousWaypoint(pullSpeed * strength);
     }
 
-    // its damage, Wind Magic. at max Skill level its Wind primer skips the insect's Wind internal cooldown and leaves it as
-    // it was, so other plants' Wind hits still wait on it
-    // with Elemental Vortex's element: that element's damage, then the Wind touch its Wind hit would have given (Windshear
-    // with any other primer there)
-    private void Hit(Insect insect, float damage)
-    {
-        float kept = insect.windInternalCooldown;
-        if (primerWithoutCooldown) insect.windInternalCooldown = 0f;
-        ElementalType element = vortexElement ?? source.elementalType;
-        insect.Damage(damage, source.damageType, element, source, false, Tags);
-        if (element != ElementalType.Wind && insect != null && insect.IsAlive) insect.ApplyWindTouch(source);
-        if (primerWithoutCooldown && insect != null) insect.windInternalCooldown = kept;
-    }
-
     // over: what it carried comes down, each on the valid tile nearest it, stays there stunned for a second (Tommy,
     // 2026-12-06: still immobilized for an extra second, not moving right away), then walks on to the next waypoint along
     // its path from there that it can reach (Tommy, 2026-12-04: the next available one, not the nearest), and on from there
@@ -468,6 +528,7 @@ public class DandelionCyclone : MonoBehaviour
     {
         if (ended) return;
         ended = true;
+        striking = false;
         Dictionary<(Transform[], int), InsectLanding.WalkBack> walks = new Dictionary<(Transform[], int), InsectLanding.WalkBack>();
         // kept apart from walks: these are keyed by the one waypoint they lead to, walks by the one an insect was heading for
         Dictionary<(Transform[], int), InsectLanding.WalkBack> onward = new Dictionary<(Transform[], int), InsectLanding.WalkBack>();

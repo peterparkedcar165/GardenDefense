@@ -8,7 +8,8 @@ using UnityEngine;
 // added up (DandelionBeam is how it looks). his passive, Intercept, catches an insect's projectile in his attack range once
 // it's within 1 tile of its target, whoever it's aimed at, and sends it back at its shooter as his own (Interceptable,
 // ReturnedShot). his skill charges a cyclone that goes back along the path towards the entrance, carrying every insect
-// in it but a boss, which it slows (DandelionCyclone). numbers not set by Tommy are Claude's (proposal), on DandelionData
+// in it but the heavy ones, which it slows, while lightning chains between all of them every half second (DandelionCyclone).
+// numbers not set by Tommy are Claude's (proposal), on DandelionData
 public class Dandelion : Shooter
 {
     // no Twin Pod (Tommy, 2026-12-25: projectile attacks only): his attack is a wand beam, not a projectile
@@ -124,11 +125,12 @@ public class Dandelion : Shooter
     private bool HasHurricane => SkillTreeManager.HasUnlock(this, HurricaneUnlock);
     private float CycloneSize => HasHurricane ? HurricaneSize : 1f;
     private float CycloneDuration => skillDuration * (HasHurricane ? HurricaneDuration : 1f);
-    // flat, + 6 a Skill level, + 15% magic power (Tommy, 2026-12-05)
-    private float CycloneBaseDamage => (DData?.cycloneBaseDamage ?? 18f) + (DData?.path3CycloneDamagePerLevel ?? 6f) * effectivePath3Level;
-    private float CycloneMpPercent => DData?.cycloneMagicPowerPercent ?? 0.15f;
+    // a strike of its lightning: flat, more a Skill level, + 7.5% magic power
+    private float CycloneBaseDamage => (DData?.cycloneBaseDamage ?? 9f) + (DData?.path3CycloneDamagePerLevel ?? 3f) * effectivePath3Level;
+    private float CycloneMpPercent => DData?.cycloneMagicPowerPercent ?? 0.075f;
     private float CycloneSlow => DData?.cycloneSlow ?? 0.4f;
-    public float CycloneDamagePerSecond => CycloneBaseDamage + magicPower * CycloneMpPercent;
+    private float CycloneStrikeInterval => DData?.cycloneTickInterval ?? 0.5f;
+    private float CycloneStrikeDamage => CycloneBaseDamage + magicPower * CycloneMpPercent;
 
     protected override void Awake()
     {
@@ -724,8 +726,39 @@ public class Dandelion : Shooter
         float charge = CycloneChargeTime;
         ApplyEffect(new ChannelingEffect(this, charge, 1, this));
         DandelionCyclone.Create(this, at, charge, CycloneDuration, CycloneSpeed, CycloneRadius,
-            DData?.cycloneTickInterval ?? 0.5f, CycloneSlow, DData?.cyclonePullSpeed ?? 0.8f, IsPath3Maxed,
-            CycloneSize, SkillTreeManager.HasUnlock(this, ElementalVortexUnlock));
+            CycloneStrikeInterval, CycloneSlow, DData?.cyclonePullSpeed ?? 0.8f, CycloneSize, SkillTreeManager.HasUnlock(this, ElementalVortexUnlock));
+    }
+
+    // the lightning inside his cyclone landing on one of the insects caught in it (DandelionCyclone.Strike picks them). chain: 0 for the
+    // one it struck, then counting up with each jump. they go by the rules of his chains (Tommy, 2027-01-01: "normally, only the first
+    // target is dealt full damage, and would benefit from the on-hit effect"): each 10% weaker, added up, all of them full with his
+    // Special maxed. at his skill's max level the strike is an Attack, so it has On-Hit effects, and with his attack maxed too its chains
+    // are ("if the attack is also maxed, the chains on the lightning strikes from the tornado will also trigger on-hit effects"). what
+    // isn't an Attack can't crit, as the cyclone couldn't. Claude's number: a chain never does less than a tenth, as it has no last jump
+    private static readonly DamageTag[] StrikeTags = { DamageTag.SingleTarget, DamageTag.SkillDamage };
+    private static readonly DamageTag[] StrikeAttackTags = { DamageTag.Attack, DamageTag.SingleTarget, DamageTag.SkillDamage };
+    private const float LeastStrikeShare = 0.1f;
+
+    public void StrikeInCyclone(Insect insect, int chain, ElementalType element)
+    {
+        bool attack = IsPath3Maxed && (chain == 0 || IsPath1Maxed);
+        float share = chain == 0 || IsPath2Maxed ? 1f : Mathf.Max(LeastStrikeShare, 1f - ChainFalloff * chain);
+        insect.Damage(CycloneStrikeDamage * share, damageType, element, this, attack, attack ? StrikeAttackTags : StrikeTags);
+        // Elemental Vortex's element: the Wind touch a Wind hit would have given (Windshear with any primer there)
+        if (element != ElementalType.Wind && insect != null && insect.IsAlive) insect.ApplyWindTouch(this);
+    }
+
+    // his attack's sound, once a strike (proposal)
+    public void PlayStrikeSound(Vector3 at)
+    {
+        if (data != null) SfxPlayer.Play(data.attackSound, at);
+    }
+
+    // a jump of it, as his wand's beam looks
+    public void ShowStrike(Vector3 from, Vector3 to)
+    {
+        DandelionBeam.Play(from, to, GetMainRenderer(), DData?.beamSeedSprite);
+        PlayBeamGlints(to, DData?.targetGlints ?? 10, DData?.targetGlintSpread ?? 0.15f);
     }
 
     // upgrades
@@ -820,25 +853,29 @@ public class Dandelion : Shooter
 
     public override string GetSkillDesription() => SkillText(false);
 
-    // Tommy's text (2026-12-04, the tooltip editor); held shift shows the damage as its flat part and its share of Magic Power
+    // Tommy's text (2027-01-01); held shift shows the damage as its flat part and its share of Magic Power. Heavy is a word with a
+    // tooltip (the gloss in EncyclopediaData.json), its colour Claude's pick
+    private const string HeavyColor = "#D2A679";
+
     private string SkillText(bool details)
     {
         string damage = details
-            ? Wind($"{CycloneBaseDamage:F0}") + $" <color=#FFB6C1><b>[+{CycloneMpPercent * 100f:F0}% Magic Power]</b></color>"
-            : Wind($"{CycloneDamagePerSecond:F0}");
-        return $"Summons a cyclone at the targeted location, which pulls in insects and deals {damage} {PlantData.DamageTypeLabel(damageType)} per second. The cyclone then moves backwards along the path for {Num($"{CycloneDuration:0.##}")} seconds.\n\n" +
-               $"Bosses are instead Slowed by {Num($"{CycloneSlow * 100f:F0}%")}.";
+            ? Wind($"{CycloneBaseDamage:0.##}") + $" <color=#FFB6C1><b>[+{CycloneMpPercent * 100f:0.##}% Magic Power]</b></color>"
+            : Wind($"{CycloneStrikeDamage:F0}");
+        return $"Conjures a tornado at the targeted location, pulling in insects caught in its path, and then moving backwards along the path for {Num($"{CycloneDuration:0.##}")} seconds.\n\n" +
+               $"Insects caught within the tornado are struck with lightning bolts every {Num($"{CycloneStrikeInterval:0.##}")} seconds, dealing {damage} {PlantData.DamageTypeLabel(damageType)}.\n\n" +
+               $"<color={HeavyColor}><b>Heavy</b></color> insects are instead Slowed by {Num($"{CycloneSlow * 100f:F0}%")}.";
     }
 
     public override string GetPath3Description(bool details = false)
     {
         float durpl = DData?.path3SkillDurationPerLevel ?? 2f;
-        float dmgpl = DData?.path3CycloneDamagePerLevel ?? 6f;
+        float dmgpl = DData?.path3CycloneDamagePerLevel ?? 3f;
         return $"Skill:\n\n{SkillText(details)}\n\n{UpgradesBreak}" +
                $"Increase cyclone lifetime by {Num($"{durpl:0.##}s")} per level. [{Num($"+{durpl * effectivePath3Level:0.##}s")}]\n\n" +
-               $"Increase the damage by {Num($"{dmgpl:0.##}")} per second per level. [{Num($"+{dmgpl * effectivePath3Level:0.##}")}]\n\n" +
+               $"Increase the damage by {Num($"{dmgpl:0.##}")} per level. [{Num($"+{dmgpl * effectivePath3Level:0.##}")}]\n\n" +
                $"{SkillCooldownLine()}\n\n" +
-               $"{Level5Section(path3Level, "The cyclone's Wind primer ignores the insect's Wind internal cooldown.")}\n\n" +
+               $"{Level5Section(path3Level, $"Lightning strikes within the tornado are considered {Num("Attack")}, benefitting from <color=#FF80C0><b>On-Hit</b></color> effects.")}\n\n" +
                $"Level: [{Num($"{path3Level}/{pathLevelCap}")}] {Num($"(+{effectivePath3Level - path3Level})")}\n\n" +
                ShiftHint(details);
     }

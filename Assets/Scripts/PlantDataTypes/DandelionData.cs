@@ -80,12 +80,14 @@ public class DandelionData : PlantData
     // insect's speed; it was the worker ant's, 0.6)
     public float cycloneSpeed = 0.6f;
     public float cycloneRadius = 1.5f;
-    // its damage every second, dealt in ticks: a flat amount plus a share of magic power (Tommy, 2026-12-05: 18, + 6 a Skill
-    // level, + 15% magic power; 12, + 4 before; at first 30% attack damage + 10% magic power)
-    public float cycloneBaseDamage = 18f;
-    public float cycloneMagicPowerPercent = 0.15f;
+    // the damage of one strike of its lightning to the insect it lands on: a flat amount plus a share of magic power. half of what it
+    // did a second to every insect in it, as it strikes twice a second since Tommy's lightning (2027-01-01; proposal: the same
+    // damage over time as before, less on its chains)
+    public float cycloneBaseDamage = 9f;
+    public float cycloneMagicPowerPercent = 0.075f;
+    // seconds between two strikes (Tommy, 2027-01-01: 0.5)
     public float cycloneTickInterval = 0.5f;
-    // medium and heavy insects inside are this much slower; medium ones are also pulled back towards its middle at this speed
+    // heavy insects inside are this much slower (Tommy: 40%). the pull is unused (DandelionCyclone.Pull)
     public float cycloneSlow = 0.4f;
     public float cyclonePullSpeed = 0.8f;
     // when it ends, what it carried stays put this many seconds once down, a Stun (Tommy, 2026-12-06: immobilized for an
@@ -97,7 +99,7 @@ public class DandelionData : PlantData
     [Header("Path 3 Scaling")]
     // the cyclone's lifetime (Skill Duration) rises this much a level (Tommy, 2026-12-05: 12 s base, + 2 a level)
     public float path3SkillDurationPerLevel = 2f;
-    public float path3CycloneDamagePerLevel = 6f;
+    public float path3CycloneDamagePerLevel = 3f;
 
     [Header("Wind Glints")]
     [Tooltip("the wind glints of a catch, just for show. empty uses the ground mulches' glint (MulchGlitter)")]

@@ -283,6 +283,12 @@
    "body": "Not illuminated by the weather or a plant."
   },
   {
+   "key": "Heavy",
+   "title": "Heavy",
+   "color": "#D2A679",
+   "body": "Queen Ant, Snail, Bombardier Beetle"
+  },
+  {
    "key": "Physical",
    "title": "Physical Damage",
    "color": "#A0522D",
@@ -2823,7 +2829,7 @@
      "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
-     "detail": "his <b>Cyclone</b>: medium and heavy insects inside it (elites are heavy), <color=#00FF00><b>40%</b></color> slower; medium ones are also pulled back along their path towards its middle, harder the nearer they are to it"
+     "detail": "his <b>Cyclone</b>: <color=#D2A679><b><link=\"kw:Heavy\">Heavy</link></b></color> insects inside it, <color=#00FF00><b>40%</b></color> slower"
     }
    ],
    "more": 0
@@ -3090,7 +3096,7 @@
      "kind": "plants",
      "id": "Dandelion",
      "name": "Dandelion",
-     "detail": "his <b>Cyclone</b>: light insects and every flying insect inside it are carried along in it while it lasts, a flying one grounded meanwhile and <color=#00FF00><b>4s</b></color> after; they come down on the nearest tile they can stand on when it ends"
+     "detail": "his <b>Cyclone</b>: every insect inside it but the <color=#D2A679><b><link=\"kw:Heavy\">Heavy</link></b></color> ones is carried along in it while it lasts, a flying one grounded meanwhile and <color=#00FF00><b>4s</b></color> after; they come down on the nearest tile they can stand on when it ends"
     }
    ],
    "more": 0
@@ -4172,12 +4178,6 @@
      "id": "Calendula",
      "name": "Calendula",
      "detail": "her breath"
-    },
-    {
-     "kind": "plants",
-     "id": "Dandelion",
-     "name": "Dandelion",
-     "detail": "Cyclone"
     },
     {
      "kind": "plants",

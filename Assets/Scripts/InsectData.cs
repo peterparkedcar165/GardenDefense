@@ -1,8 +1,9 @@
 using UnityEngine;
 
-// how the wind takes an insect (Tommy, 2026-12-04, for the dandelion's cyclone): light ones are carried off, medium ones
-// pulled in, heavy ones only slowed. flyers are carried whatever their weight, and elites count as heavy (Insect.Weight).
-// the cyclone stopped reading it on 2026-12-05 (Tommy: it gathers every insect but a boss, threatType Boss)
+// how the wind takes an insect, for the dandelion's cyclone: a heavy one is only slowed, every other is carried off (Tommy,
+// 2027-01-01, Insect.IsHeavy). heavy are the three he named, Queen Ant, Snail and Bombardier Beetle, which is what the
+// word's tooltip says (the gloss in EncyclopediaData.json): a new heavy insect must be added there. light and medium are
+// the same to it
 public enum InsectWeight { Light, Medium, Heavy }
 
 [CreateAssetMenu(fileName = "InsectData", menuName = "Scriptable Objects/Insect Data")]
@@ -76,8 +77,8 @@ public class InsectData : ScriptableObject
     public float baseFlightHeight = 1.5f;
 
     [Header("Weight")]
-    [Tooltip("how the dandelion's cyclone takes it: light is carried off, medium pulled in, heavy only slowed. flyers are " +
-        "carried whatever this says, elites count as heavy")]
+    [Tooltip("heavy is only slowed by the dandelion's cyclone, light and medium are carried off. a new heavy insect must be added " +
+        "to the Heavy tooltip too (Discoveries' glossary)")]
     public InsectWeight weight = InsectWeight.Medium;
 
     [Header("Other")]
