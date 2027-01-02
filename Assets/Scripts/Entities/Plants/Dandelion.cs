@@ -224,7 +224,7 @@ public class Dandelion : Shooter
         if (insect == null || !insect.IsAlive) return;
         FaceAttackTarget(insect.gameObject);
         Vector3 wand = SnapWandPoint();
-        if (data != null) SfxPlayer.Play(data.attackSound, wand);
+        PlayBoltSound(wand, false);
         insect = FirstInTheWay(wand, insect) ?? insect;
         DandelionBeam beam = DandelionBeam.Play((Vector2)wand * GlowArt.PixelsPerTile, insect, 0, this, Color.white);
         insect.Damage(attackDamage, damageType, elementalType, this, true, HitTags);
@@ -366,6 +366,7 @@ public class Dandelion : Shooter
             if (next == null) yield break;
             hit.Add(next);
             Vector3 nextAim = next.GetAimPoint();
+            PlayBoltSound(tip / GlowArt.PixelsPerTile, true);
             lastBeam = DandelionBeam.Play(tip, next, n, this, Color.white);
             // at his passive's level 5 chains deal full damage (Tommy, 2026-12-05)
             float share = IsPath2Maxed ? 1f : Mathf.Max(0f, 1f - ChainFalloff * n);
@@ -639,10 +640,13 @@ public class Dandelion : Shooter
         if (element != ElementalType.Wind && insect != null && insect.IsAlive) insect.ApplyWindTouch(this);
     }
 
-    // his attack's sound, once a strike (proposal)
-    public void PlayStrikeSound(Vector3 at)
+    // his attack's sound as a bolt leaves, his own or the tornado's, and at half its volume for every bounce, those of a projectile he
+    // sent back too (Tommy, 2027-01-02: "each bounce of the dandelion's attack should also play the attack sound but at half the
+    // volume. this also works for the lightning bolt from the tornado, but also the chain bounces for the passive maxlevelbonus")
+    private const float BounceVolume = 0.5f;
+    public void PlayBoltSound(Vector3 at, bool bounce)
     {
-        if (data != null) SfxPlayer.Play(data.attackSound, at);
+        if (data != null) SfxPlayer.Play(data.attackSound, at, 1f, 0f, bounce ? BounceVolume : 1f);
     }
 
     // upgrades
@@ -682,10 +686,10 @@ public class Dandelion : Shooter
 
     public override string GetAttackDescription() => AttackText(false);
 
-    // Tommy's text (2026-12-04, the tooltip editor); held shift shows the damage as its share of Attack Damage.
-    // the damage type label alone, no element: the number's color shows it (Tommy)
+    // Tommy's text (2026-12-04, the tooltip editor; a lightning bolt since 2027-01-02, Tommy); held shift shows the damage as its share
+    // of Attack Damage. the damage type label alone, no element: the number's color shows it (Tommy)
     private string AttackText(bool details) =>
-        $"The {GetName()} casts a magical beam from his wand, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {PlantData.DamageTypeLabel(damageType)} to the first target hit.";
+        $"The {GetName()} casts a lightning bolt from his wand, dealing {(details ? Wind("[100% Attack Damage]") : Wind($"{attackDamage:F0}"))} {PlantData.DamageTypeLabel(damageType)} to the first target hit.";
 
     public override string GetPath1Description(bool details = false)
     {

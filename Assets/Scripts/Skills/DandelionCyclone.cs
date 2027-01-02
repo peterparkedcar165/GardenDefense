@@ -418,7 +418,6 @@ public class DandelionCyclone : MonoBehaviour
         striking = true;
         // from somewhere near its top
         boltEnd = look.StrikeFrom(strikes++);
-        source.PlayStrikeSound(boltEnd / GlowArt.PixelsPerTile);
         Leap(inside[Random.Range(0, inside.Count)]);
     }
 
@@ -435,6 +434,7 @@ public class DandelionCyclone : MonoBehaviour
         bound = next;
         reached.Add(next);
         jumpLeft += jumpTime;
+        source.PlayBoltSound(boltEnd / GlowArt.PixelsPerTile, jumps > 0);
         // the lightning of his attack (Tommy), in the element's colour with Elemental Vortex (proposal)
         boltEnd = DandelionBeam.Play(boltEnd, next, jumps, null, vortexTint, jumpTime).Tip;
     }
