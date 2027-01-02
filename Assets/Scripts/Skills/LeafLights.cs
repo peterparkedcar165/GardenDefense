@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// the Leaf Assassin's cuts in the world (Tommy, 2027-01-02, GD - Leaf Assassin Cuts Prompt, his Double strike 1, Blink strike 1 and Thousand cuts 1:
+// the Leaf Assassin's cuts in the world (Tommy, 2027-01-02, GD - Leaf Assassin Cuts Prompt, his Double strike 1, Backstab 2, Blink strike 1 and Thousand cuts 1:
 // "for the colors, we're making them all violet"): each strike's cut, its star and its sparks stay where it landed, and the shadow of smoke
 // is round his tile while Thousand Cuts run (LeafShade). places and speeds are in game pixels, up is up. one a level, game time,
 // everything kept and used again
@@ -79,7 +79,7 @@ public class LeafLights : MonoBehaviour
         all.Burst(middle, 24, b - a, 0.6f, 230f);
     }
 
-    // on top of that for a strike from behind (Tommy: "add some extra particle options for when a backstab is dealt"): a bigger star, and shards and more
+    // on top of that for a strike from behind (Tommy: "add some extra particle options for when a backstab is dealt", his Backstab 2): a bigger star, and shards and more
     // sparks that fly out of the insect's front, away from him
     public static void Backstab(Insect insect, bool fromLeft, bool second)
     {
@@ -87,8 +87,8 @@ public class LeafLights : MonoBehaviour
         LeafLights all = Shared;
         float away = fromLeft ? 1f : -1f;
         Vector2 middle = Pixel(insect.GetAimPoint(), -4f * away);
-        all.Star(middle, 34f, 8f, Turned(second ? 1.2f : 0.2f, fromLeft), 0.28f);
-        for (int i = 0; i < 5; i++)
+        all.Star(middle, 46f, 8f, Turned(second ? 1.2f : 0.2f, fromLeft), 0.28f);
+        for (int i = 0; i < 14; i++)
         {
             float g = Random.Range(-0.62f, 0.62f);
             all.Add(new Flash
@@ -97,7 +97,7 @@ public class LeafLights : MonoBehaviour
                 speed = Random.Range(150f, 420f), length = Random.Range(5f, 13f), up = Random.Range(-5f, 5f)
             }, ShardOrder);
         }
-        all.Burst(middle + new Vector2(6f * away, 0f), 9, new Vector2(away, 0f), 0.5f, 380f);
+        all.Burst(middle + new Vector2(6f * away, 0f), 24, new Vector2(away, 0f), 0.5f, 380f);
     }
 
     // his Special, as it strikes a flyer. it stays there while the flyer falls
