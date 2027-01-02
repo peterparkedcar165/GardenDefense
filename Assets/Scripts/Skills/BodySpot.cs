@@ -3,7 +3,7 @@ using UnityEngine;
 
 // what is drawn on one body right now, over it and behind it (BodyLights). everything is asked for anew every frame: squares of light and
 // sparkles (LightSpot), and on the body itself the Poison Shroom's hold (Glow, Grip, Skin), the colours of elemental reactions (React, and
-// Green for Germinate) and the Acorn Knight's gold (Gold). what nobody asks for any more goes. it is sorted a hair in front of the body or
+// Green for Germinate), the Acorn Knight's gold (Gold) and how Scorch chars it (Scorch). what nobody asks for any more goes. it is sorted a hair in front of the body or
 // behind it, so whatever stands in front of the body covers it too, and it is hidden while the body is (fog, darkness, under the ground). once the body is gone the rest plays on where it was
 public class BodySpot : LightSpot
 {
@@ -21,7 +21,7 @@ public class BodySpot : LightSpot
     private static readonly int SkinId = Shader.PropertyToID("_Skin"), VeinsFromId = Shader.PropertyToID("_VeinsFrom");
     private static readonly int ReactId = Shader.PropertyToID("_React"), ReactIceId = Shader.PropertyToID("_ReactIce"), ReactCrackId = Shader.PropertyToID("_ReactCrack");
     private static readonly int ReactGlassId = Shader.PropertyToID("_ReactGlass"), ReactCoatId = Shader.PropertyToID("_ReactCoat"), ReactLightId = Shader.PropertyToID("_ReactLight");
-    private static readonly int GreenId = Shader.PropertyToID("_Green"), GoldId = Shader.PropertyToID("_Gold"), GoldFromId = Shader.PropertyToID("_GoldFrom");
+    private static readonly int GreenId = Shader.PropertyToID("_Green"), ScorchId = Shader.PropertyToID("_Scorch"), GoldId = Shader.PropertyToID("_Gold"), GoldFromId = Shader.PropertyToID("_GoldFrom");
     private static readonly int TintColorId = Shader.PropertyToID("_TintColor"), TintAmountId = Shader.PropertyToID("_TintAmount"), TintLiftId = Shader.PropertyToID("_TintLift");
 
     // the bodies a copy stands in for right now, and how far it is pushed out of its shape, 0 to 1
@@ -50,6 +50,7 @@ public class BodySpot : LightSpot
     private float _reactionSeed;
     private bool _golden;
     private float _gold, _shine, _green;
+    private Vector4 _scorch;
     private Vector2 _goldFrom;
     // where the shine is when there is none
     private const float NoShine = 9999f;
@@ -97,6 +98,7 @@ public class BodySpot : LightSpot
         _reactions = null;
         _golden = false;
         _gold = _green = 0f;
+        _scorch = Vector4.zero;
         _shine = NoShine;
         if (Body == null) return;
         Insect insect = on as Insect;
@@ -184,6 +186,9 @@ public class BodySpot : LightSpot
     // it is green (GerminateBody in Germinate.hlsl), 0 to 1, the most that is asked for
     public void Green(float strong) => _green = Mathf.Max(_green, strong);
 
+    // it chars from its edges (ScorchBody in ShooterInsects.hlsl). age: seconds since it caught fire. strong: 0 to 1. seed: a whole number of its own
+    public void Scorch(float age, float strong, float seed) => _scorch = new Vector4(age, strong, seed, 1f);
+
     // it is golden (AcornBody in AcornEffects.hlsl), the most that is asked for. shine: where a shine that runs over it is, in pixels to the
     // side it doesn't face. from: the pixel its feet are in
     public void Gold(float golden, float? shine, Vector2 from)
@@ -203,7 +208,7 @@ public class BodySpot : LightSpot
         base.Finish();
     }
 
-    private bool Coloured => _reactions != null || _golden || _green > 0f;
+    private bool Coloured => _reactions != null || _golden || _green > 0f || _scorch.w > 0f;
 
     private static Material MindBody => mindBody != null ? mindBody : mindBody = Resources.Load<Material>(MindBodyLook);
 
@@ -256,6 +261,7 @@ public class BodySpot : LightSpot
             look.SetVector(ReactLightId, _reactions.light);
         }
         look.SetFloat(GreenId, _green);
+        look.SetVector(ScorchId, _scorch);
         look.SetVector(GoldId, new Vector4(_gold, _shine, 0f, _golden ? 1f : 0f));
         if (_golden) look.SetVector(GoldFromId, new Vector4(_goldFrom.x - low.x, _goldFrom.y - low.y, -Faces, 0f));
         Sprite sprite = Body.sprite;

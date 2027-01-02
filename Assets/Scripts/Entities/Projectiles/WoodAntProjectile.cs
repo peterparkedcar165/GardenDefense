@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// the Wood Ant's acid spray (Tommy, 2026-11-30, GD - Wood Ant Prompt; the Poison Shroom's projectile sprite, Tommy): a
+// the Wood Ant's acid spray (Tommy, 2026-11-30, GD - Wood Ant Prompt; drawn by AcidShot since 2027-01-02): a
 // freestanding projectile like the Bombardier Beetle's (the Projectile base class is plant only), but straight, no lob. its
 // root slides along the ground from the ant to the plant, the blob going from the abdomen's height to the plant's middle
 // above its shadow. on arrival, if the plant is still alive: the ant's damage (Poison Magic) and Corrosion (a share of its
@@ -16,8 +16,8 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     // a turned ant's spray at another insect: its own attack, and the skill's and a minion's damage (Tommy, 2026-12-27),
     // credited to the plant that turned it (Tommy, 2026-12-25; Entity.Damage's striker)
     private static readonly DamageTag[] MinionTags = { DamageTag.Attack, DamageTag.Projectile, DamageTag.SingleTarget, DamageTag.SkillDamage, DamageTag.MinionDamage };
-    // how high the blob ends, at the plant's middle
-    private const float TargetHeight = 0.25f;
+    // how high it ends, over the feet of a plant or the buckler (ShooterPiece.HitSpot)
+    private const float TargetHeight = ShooterPiece.HitHeight / GlowArt.PixelsPerTile;
 
     [SerializeField] private Transform visual;
 
@@ -38,20 +38,14 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     // short of something the ant sees. on the way back, from where the dandelion let it go
     private Vector2 lineFrom, lineAt;
     private bool lineHigh;
+    // what is drawn of it, until it has hit something
+    private AcidShot glow;
 
     // caught by the dandelion: on its way back at the ant
     private ReturnedShot returned;
     private InterceptPull held;
     private float speed, height;
     private Vector3 shooterLastSeen;
-
-    // the blob's sprite, for the charge on the ant's abdomen
-    public static Sprite SpriteOf(GameObject prefab)
-    {
-        WoodAntProjectile spray = prefab != null ? prefab.GetComponent<WoodAntProjectile>() : null;
-        SpriteRenderer drawn = spray != null && spray.visual != null ? spray.visual.GetComponent<SpriteRenderer>() : null;
-        return drawn != null ? drawn.sprite : null;
-    }
 
     public void Initialize(Vector3 from, float fromHeight, Entity at, float damage, DamageType damageType, ElementalType elementalType,
         Entity source, float speed, float corrosionDuration, float corrosionInitialShare, float corrosionPerSecond)
@@ -67,7 +61,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         friendly = source is Insect sender && sender.team == Team.Friendly;
         Insect foe = at is AcornKnightShield ? null : at as Insect;
         follows = foe != null;
-        endHeight = follows ? Mathf.Max(TargetHeight, foe.GetAimPoint().y - foe.transform.position.y) : TargetHeight;
+        endHeight = follows ? Mathf.Max(TargetHeight, foe.GetAimPoint().y - foe.transform.position.y) : HeightOn(at);
         this.speed = Mathf.Max(0.01f, speed);
         this.corrosionDuration = corrosionDuration;
         this.corrosionInitialShare = corrosionInitialShare;
@@ -78,7 +72,20 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         StartLine(source != null ? source.transform.position : start);
         transform.position = start;
         Place(0f);
+        ShooterPiece.TakeOver(Drawn, false);
+        Insect ant = source as Insect;
+        Vector2 ball = new Vector2(start.x, start.y + launchHeight), spot = new Vector2(end.x, end.y + endHeight);
+        glow = visual != null ? AcidShot.Fly(Drawn, transform, ant, ball * GlowArt.PixelsPerTile, spot - ball, ant != null ? ant.FacesRight : spot.x > ball.x) : null;
         if (!Interceptable.live.Contains(this)) Interceptable.live.Add(this);
+    }
+
+    private static float HeightOn(Entity on) => on.Feet.y - on.transform.position.y + TargetHeight;
+
+    // the splash where it ends. on: whom it came to, held before the hit that may kill it, or none
+    private void Splash(BodySpot on, bool landed)
+    {
+        glow?.Hit(on, landed);
+        glow = null;
     }
 
     private void OnDestroy() => Interceptable.live.Remove(this);
@@ -95,6 +102,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     public void Catch(ReturnedShot shot)
     {
         returned = shot;
+        if (glow != null) glow.held = true;
         height = visual != null ? visual.localPosition.y : launchHeight;
         Vector2 heading = (Vector2)(end - start);
         held = new InterceptPull(transform, Drawn, shot, source as Insect,
@@ -120,6 +128,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         if (Stopped(Vector2.Lerp(lineFrom, end, t), heightFrom))
         {
             flying = false;
+            Splash(null, false);
             Destroy(gameObject);
             return;
         }
@@ -136,6 +145,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         start = transform.position;
         end = new Vector3(other.transform.position.x, other.transform.position.y, 0f);
         if (visual != null) launchHeight = visual.localPosition.y;
+        endHeight = HeightOn(other);
         travelTime = Mathf.Max(0.05f, Vector3.Distance(start, end) / speed);
         elapsed = 0f;
         StartLine(start);
@@ -166,12 +176,19 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
 
     private void Hit()
     {
-        if (!Entity.IsLiving(target)) return;
+        if (!Entity.IsLiving(target))
+        {
+            Splash(null, false);
+            return;
+        }
         Insect turned = friendly ? source as Insect : null;
         // the ant may have died while its spray flew: still the plant's it fought for
         Entity credit = turned is not null ? turned.DamageCredit : source;
+        BodySpot on = glow != null ? BodyLights.Hold(target) : null;
+        bool landed = target.Damage(damage, damageType, elementalType, credit, false, friendly ? MinionTags : Tags, striker: turned);
+        Splash(on, landed);
         // a miss leaves no Corrosion on it (until 2026-12-27 it did)
-        if (!target.Damage(damage, damageType, elementalType, credit, false, friendly ? MinionTags : Tags, striker: turned)) return;
+        if (!landed) return;
         if (corrosionDuration > 0f && Iris.TakerOfEffects(target) is Entity corroded)
             corroded.ApplyEffect(new CorrosionEffect(corroded, corrosionDuration, 1, credit, corrosionInitialShare, corrosionPerSecond, false)
                 { minion = turned });
@@ -192,6 +209,7 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
         {
             held.Release();
             held = null;
+            if (glow != null) glow.held = false;
             if (visual != null) height = visual.localPosition.y;
             StartLine(transform.position);
         }
@@ -237,7 +255,9 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
 
     private void HitBack(Insect insect)
     {
+        BodySpot on = glow != null && insect != null ? BodyLights.Hold(insect) : null;
         bool landed = returned.Hit(insect, damage, damageType, elementalType, false);
+        Splash(on, landed);
         if (landed && insect != null && insect.IsAlive && corrosionDuration > 0f && returned.by != null)
             insect.ApplyEffect(new CorrosionEffect(insect, corrosionDuration, 1, returned.by, corrosionInitialShare, corrosionPerSecond, false));
         returned.ChainFrom(insect);
@@ -246,6 +266,8 @@ public class WoodAntProjectile : MonoBehaviour, IInterceptable
     private void Finish()
     {
         flying = false;
+        // it broke on something, or where it was headed there is no one any more
+        Splash(null, false);
         returned?.Burst(DrawnPosition);
         Destroy(gameObject);
     }

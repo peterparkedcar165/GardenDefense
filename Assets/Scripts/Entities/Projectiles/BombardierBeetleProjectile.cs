@@ -40,6 +40,10 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
     // where the beetle was when the bomb was caught, for a way back with no one left to aim at
     private Vector3 senderLastSeen;
     private InterceptPull held;
+    // what is drawn of it, and the circle on the ground where it will hit, with how long the beetle charged
+    private BombLight glow;
+    private BombTarget circle;
+    private float charged;
     // reused copy of the insect list for the returned burst, so a kill mid loop is safe
     private readonly List<Insect> insectSnapshot = new List<Insect>();
 
@@ -67,11 +71,31 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
 
         transform.position = start;
         flying = true;
+        ShooterPiece.TakeOver(Drawn, true);
+        Insect beetle = source as Insect;
+        Vector2 way = (Vector2)(target - start) + Vector2.up * (Mathf.PI * arcPeakHeight);
+        glow = visual != null ? BombLight.Fly(Drawn, beetle, (Vector2)start * GlowArt.PixelsPerTile, way, beetle != null ? beetle.FacesRight : way.x > 0f) : null;
         if (!Interceptable.live.Contains(this)) Interceptable.live.Add(this);
         StartCoroutine(FlyRoutine());
     }
 
     private void OnDestroy() => Interceptable.live.Remove(this);
+
+    // the circle the beetle showed while it charged this long
+    public void Bring(BombTarget target, float chargeTime)
+    {
+        circle = target;
+        charged = chargeTime;
+        ShowCircle();
+    }
+
+    private void ShowCircle() => circle?.Show(this, targetPos, splashRadius, (charged + flightElapsed) / Mathf.Max(0.01f, charged + travelDuration));
+
+    private void DropCircle()
+    {
+        circle?.Stop();
+        circle = null;
+    }
 
     public Vector3 GroundPosition => transform.position;
     public Vector3 DrawnPosition => visual != null ? visual.position : transform.position;
@@ -85,6 +109,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
     public void Catch(ReturnedShot shot)
     {
         returned = shot;
+        DropCircle();
         held = new InterceptPull(transform, Drawn, shot, source as Insect,
             (Vector2)(targetPos - startPos) / Mathf.Max(0.01f, travelDuration), speed);
         senderLastSeen = source != null ? source.transform.position : transform.position;
@@ -115,6 +140,7 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
                 vp.y = Mathf.Sin(t * Mathf.PI) * arcPeakHeight;
                 visual.localPosition = vp;
             }
+            ShowCircle();
             yield return null;
         }
 
@@ -126,6 +152,8 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
 
     private void Impact()
     {
+        DropCircle();
+        glow?.Blast(targetPos, splashRadius);
         if (Entity.IsLiving(primaryTarget))
             DealDamage(primaryTarget, primaryDamage, DamageTag.SingleTarget);
 
@@ -150,6 +178,13 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
         }
     }
 
+    // a star on what it hit. on: held for it before the hit, which may kill it
+    private void Star(BodySpot on, bool landed)
+    {
+        if (landed && glow != null) glow.Hit(on);
+        else BodyLights.Release(ref on);
+    }
+
     private void DealDamage(Entity hit, float damage, DamageTag rangeTag)
     {
         // the two tag sets are made once and shared (nothing writes into them)
@@ -164,8 +199,11 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
             // the beetle may have died while its bomb flew: still the plant's it fought for
             if (turned is not null) credit = turned.DamageCredit;
         }
+        BodySpot on = BodyLights.Hold(hit);
+        bool landed = hit.Damage(damage, damageType, elementalType, credit, false, tags, striker: turned);
+        Star(on, landed);
         // a miss leaves no Scorch on it (until 2026-12-27 it did)
-        if (!hit.Damage(damage, damageType, elementalType, credit, false, tags, striker: turned)) return;
+        if (!landed) return;
 
         if (Iris.TakerOfEffects(hit) is Entity scorched && Random.value < scorchChance)
             scorched.ApplyEffect(new ScorchEffect(scorched, scorchDuration, 1, credit, scorchDPS, scorchHealthPercent) { minion = turned });
@@ -236,9 +274,10 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
     private void ReturnedImpact(Vector3 at, Insect primary)
     {
         Entity owner = returned.by;
+        glow?.Blast(at, splashRadius);
         if (primary != null && primary.IsAlive)
         {
-            if (returned.Hit(primary, primaryDamage, damageType, elementalType, false)) ScorchInsect(primary, owner);
+            if (HitBack(primary, primaryDamage, false)) ScorchInsect(primary, owner);
         }
 
         insectSnapshot.Clear();
@@ -247,10 +286,18 @@ public class BombardierBeetleProjectile : MonoBehaviour, IInterceptable
         {
             if (insect == null || !insect.IsAlive || insect == primary || insect.team == Team.Friendly) continue;
             if (Vector2.Distance(insect.transform.position, at) > splashRadius) continue;
-            if (returned.Hit(insect, splashDamage, damageType, elementalType, true)) ScorchInsect(insect, owner);
+            if (HitBack(insect, splashDamage, true)) ScorchInsect(insect, owner);
         }
 
         if (primary != null) returned.ChainFrom(primary);
+    }
+
+    private bool HitBack(Insect insect, float damage, bool splash)
+    {
+        BodySpot on = BodyLights.Hold(insect);
+        bool landed = returned.Hit(insect, damage, damageType, elementalType, splash);
+        Star(on, landed);
+        return landed;
     }
 
     private void ScorchInsect(Insect insect, Entity owner)

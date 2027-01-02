@@ -45,7 +45,8 @@ public class BurnFlames : MonoBehaviour
         // the part of a flame still owed. a Burn that lands again goes on at a random part, so it neither skips nor doubles any
         private float due;
 
-        public Fire(Entity target)
+        // flamesASecond: on a target of the style's size, for one that hasn't as many as a Burn (ScorchLight)
+        public Fire(Entity target, float? flamesASecond = null)
         {
             body = target.MainRenderer;
             if (body == null) return;
@@ -59,7 +60,7 @@ public class BurnFlames : MonoBehaviour
             BurnFlameStyle style = BurnFlameStyle.Instance;
             middle = box.center * scale;
             oval = new Vector2(size.x * style.ovalWidth, size.y * style.ovalHeight) * 0.5f;
-            aSecond = style.flamesASecond * (size.x + size.y) * PixelsPerTile / Mathf.Max(1f, style.forPixels);
+            aSecond = (flamesASecond ?? style.flamesASecond) * (size.x + size.y) * PixelsPerTile / Mathf.Max(1f, style.forPixels);
         }
 
         // no new flames while it can't be seen (fog, darkness)

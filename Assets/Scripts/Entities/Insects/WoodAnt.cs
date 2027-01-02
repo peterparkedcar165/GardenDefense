@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // the Wood Ant (Tommy, 2026-11-30, GD - Wood Ant Prompt): a ranged acid sprayer, the Acorn Knight's counter. it walks its
-// path, and when a plant is in range and in sight it stops and channels, an acid blob growing on its abdomen for WoodAntData.channelTime,
+// path, and when a plant is in range and in sight it stops and channels, a ball of acid growing at its abdomen for WoodAntData.channelTime (WoodAntCharge),
 // then sprays it at the plant: Poison Magic damage and Corrosion (WoodAntProjectile). it stays rooted a beat, then walks on,
 // or channels again once its attack speed allows if a plant is still in range. a stun, freeze, knock up or any other hard
 // crowd control while it channels cuts the spray off (proposal). like the Bombardier Beetle it never melees
@@ -21,11 +21,20 @@ public class WoodAnt : Ant, IShooterInsect
     public Entity ShotTarget => channeling ? lockedTarget : lastSpray != null ? lastSpray.FlyingAt : null;
     // a taunt held it in place last frame, so it walks on once the taunt ends between sprays
     private bool heldByTaunt;
-    // the acid blob on its abdomen while it channels, the spray's own sprite
-    private Transform charge;
+    // the ball of acid while it channels, and the dots to whom it aims at (Tommy, 2027-01-02, GD - Wood Ant and Bombardier Effects Prompt)
+    private WoodAntCharge glow;
 
-    // where the abdomen's tip is on the sprite, in the visual's own units, facing left (its head is on the left)
-    private const float AbdomenX = 0.7f, AbdomenY = -0.05f;
+    // where the end of its abdomen is, from the middle of its picture, in game pixels: to the side it doesn't face, and up
+    private const float AbdomenBack = 22f, AbdomenUp = -2f;
+    // the middle of the ball, in game pixels in the world. it goes with its body
+    public Vector2 Ball
+    {
+        get
+        {
+            Vector2 body = (visual != null ? visual.position : transform.position) * GlowArt.PixelsPerTile;
+            return ShooterPiece.Middle(body + new Vector2(_facingRight ? -AbdomenBack : AbdomenBack, AbdomenUp));
+        }
+    }
 
     private float ChannelTime => WData != null ? WData.channelTime : 2.5f;
     private float PostFireDelay => WData != null ? WData.postFireDelay : 0.35f;
@@ -138,8 +147,9 @@ public class WoodAnt : Ant, IShooterInsect
         channeling = false;
         Entity target = Entity.IsLiving(lockedTarget) ? lockedTarget : team == Team.Friendly ? FoeInAttackRange() : NearestPlantInRange();
         lockedTarget = null;
-        float launchHeight = charge != null ? charge.position.y - transform.position.y : 0.3f;
-        Vector3 launch = charge != null ? new Vector3(charge.position.x, transform.position.y, 0f) : transform.position;
+        Vector2 ball = Ball / GlowArt.PixelsPerTile;
+        float launchHeight = ball.y - transform.position.y;
+        Vector3 launch = new Vector3(ball.x, transform.position.y, 0f);
         StopChannel();
         if (target != null) Spray(launch, launchHeight, target);
         postFireTimer = PostFireDelay;
@@ -165,42 +175,19 @@ public class WoodAnt : Ant, IShooterInsect
             d != null ? d.corrosionArmorPerSecond : 1f);
     }
 
-    // the blob grows from a fifth of the spray's size to all of it over the channel, pulsing faster as the spray nears, so
-    // the player can see it coming and stun it
+    // progress: 0 to 1. the ball grows with it and pulses faster as the spray nears, so the player can see it coming and stun it
     private void ShowCharge(float progress)
     {
-        if (charge == null)
-        {
-            Sprite sprite = WData != null ? WoodAntProjectile.SpriteOf(WData.projectilePrefab) : null;
-            if (sprite == null || visual == null) return;
-            GameObject blob = new GameObject("Acid Charge");
-            blob.transform.SetParent(visual, false);
-            SpriteRenderer drawn = blob.AddComponent<SpriteRenderer>();
-            drawn.sprite = sprite;
-            SpriteRenderer body = visual.GetComponent<SpriteRenderer>();
-            if (body != null)
-            {
-                // the ant's own one, not the flash of a hit nor the purple of Mind Control
-                drawn.sharedMaterial = NormalSpriteMaterial != null ? NormalSpriteMaterial : body.sharedMaterial;
-                drawn.sortingLayerID = body.sortingLayerID;
-                drawn.sortingOrder = body.sortingOrder + 1;
-            }
-            charge = blob.transform;
-        }
-        charge.localPosition = new Vector3(_facingRight ? -AbdomenX : AbdomenX, AbdomenY, 0f);
-        float pulse = 1f + 0.12f * Mathf.Sin(Time.time * Mathf.Lerp(6f, 22f, progress));
-        // its full size is the spray's own size in the world, whatever the ant's scale
-        float toWorld = visual.lossyScale.x != 0f ? 1f / Mathf.Abs(visual.lossyScale.x) : 1f;
-        charge.localScale = Vector3.one * Mathf.Lerp(0.2f, 1f, Mathf.Clamp01(progress)) * pulse * toWorld;
+        glow ??= WoodAntCharge.On(this);
+        glow.Show(progress, lockedTarget);
     }
 
     private void StopChannel()
     {
         channeling = false;
         lockedTarget = null;
-        if (charge == null) return;
-        Destroy(charge.gameObject);
-        charge = null;
+        glow?.Stop();
+        glow = null;
     }
 
     public override string GetAbilityDescription()

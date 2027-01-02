@@ -33,6 +33,8 @@ public class HitShake : MonoBehaviour
 
     private Entity entity;
     private float age, length, far;
+    // how far something else moves it to the side right now (Nudge)
+    private float nudge;
     // the body the shift is on, where it was and where it was put
     private Transform moved;
     private Vector3 before, after;
@@ -73,6 +75,21 @@ public class HitShake : MonoBehaviour
         shake.enabled = true;
     }
 
+    // moves the drawing of a body to the side, in pixels to the right, until it is told otherwise, on top of a hit's shake: the Bombardier Beetle trembles as it
+    // charges, and it and the Wood Ant give a start as they shoot (Tommy, 2027-01-02, GD - Wood Ant and Bombardier Effects Prompt)
+    public static void Nudge(Entity entity, float pixels)
+    {
+        if (entity == null) return;
+        if (!entity.TryGetComponent(out HitShake shake))
+        {
+            if (pixels == 0f) return;
+            shake = entity.gameObject.AddComponent<HitShake>();
+            shake.entity = entity;
+        }
+        shake.nudge = pixels;
+        if (pixels != 0f) shake.enabled = true;
+    }
+
     private void FixedUpdate() => TakeOff();
     private void Update() => TakeOff();
     private void OnDisable() => TakeOff();
@@ -81,9 +98,14 @@ public class HitShake : MonoBehaviour
     private void LateUpdate()
     {
         TakeOff();
-        if (age >= length) { enabled = false; return; }
-        float pixels = Mathf.Round(Mathf.Sin(age * Speed) * Far / Step) * Step;
-        age += Time.unscaledDeltaTime;
+        bool shakes = age < length;
+        if (!shakes && nudge == 0f) { enabled = false; return; }
+        float pixels = nudge;
+        if (shakes)
+        {
+            pixels += Mathf.Round(Mathf.Sin(age * Speed) * Far / Step) * Step;
+            age += Time.unscaledDeltaTime;
+        }
         if (pixels != 0f) PutOn(pixels / PixelsPerTile);
     }
 

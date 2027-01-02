@@ -21,6 +21,45 @@ public class BombardierBeetle : Insect, IShooterInsect
     // a taunt held it in place last frame, so it walks on once the taunt ends between shots
     private bool heldByTaunt;
     private Vector3 lockedPosition;
+    // the light at its tail while it charges, and the circle on the ground where the bomb will hit, which goes on with the bomb (Tommy, 2027-01-02, GD - Wood Ant
+    // and Bombardier Effects Prompt)
+    private BeetleCharge glow;
+    private BombTarget circle;
+
+    // where the tip of its tail is, from the middle of its picture, in game pixels: to the side it doesn't face
+    private const float TailBack = 34f;
+    // in game pixels in the world. it goes with its body
+    public Vector2 Tail
+    {
+        get
+        {
+            Vector2 body = (visual != null ? visual.position : transform.position) * GlowArt.PixelsPerTile;
+            return ShooterPiece.Middle(body + new Vector2(_facingRight ? -TailBack : TailBack, 0f));
+        }
+    }
+
+    private float ChargeTime => BData != null ? BData.attackChargeTime : 0.75f;
+    private float SplashRadius => BData != null ? BData.splashRadius : 1f;
+
+    private void ShowCharge()
+    {
+        float whole = Mathf.Max(0.01f, ChargeTime), past = Mathf.Min(whole, whole - chargeTimer);
+        float flight = Vector3.Distance(Tail / GlowArt.PixelsPerTile, lockedPosition) / Mathf.Max(0.01f, BData != null ? BData.projectileSpeed : 4f);
+        glow ??= BeetleCharge.On(this);
+        glow.Show(past / whole);
+        circle ??= BombTarget.Begin();
+        circle.Show(this, lockedPosition, SplashRadius, past / (whole + flight));
+    }
+
+    // cut off: both go at once
+    private void StopCharge()
+    {
+        glow?.Stop();
+        glow = null;
+        circle?.Stop();
+        circle = null;
+    }
+
     private float PostFireDelay => BData != null ? BData.postFireDelay : 0.35f;
 
     // it stands for the rest of its shot and the beat after it, and for good while a taunt holds it
@@ -50,7 +89,11 @@ public class BombardierBeetle : Insect, IShooterInsect
     protected override void Update()
     {
         base.Update();
-        if (isDying) return;
+        if (isDying)
+        {
+            StopCharge();
+            return;
+        }
         TickAttack();
     }
 
@@ -62,6 +105,7 @@ public class BombardierBeetle : Insect, IShooterInsect
         if (friend && isCharging && lockedTarget is not Insect)
         {
             isCharging = false;
+            StopCharge();
             lockedTarget = null;
             fireCooldownTimer = 0f;
             attackMovementPaused = false;
@@ -107,6 +151,7 @@ public class BombardierBeetle : Insect, IShooterInsect
                 lockedPosition = meant.transform.position;
             }
             chargeTimer -= Time.deltaTime;
+            ShowCharge();
             if (chargeTimer <= 0f && !WaitsFor(lockedTarget))
                 FireProjectile();
             return;
@@ -127,7 +172,7 @@ public class BombardierBeetle : Insect, IShooterInsect
         lockedTarget = candidate;
         lockedPosition = candidate.transform.position;
         isCharging = true;
-        chargeTimer = BData != null ? BData.attackChargeTime : 0.75f;
+        chargeTimer = ChargeTime;
 
         // grounded: the charge visibly roots it in place. carried: it keeps moving with its
         // carrier and fires anyway, per spec. uses attackMovementPaused (not movementPaused) so
@@ -187,6 +232,7 @@ public class BombardierBeetle : Insect, IShooterInsect
             lockedPosition = foe.PredictPosition(flight);
         }
         SpawnProjectile(lockedPosition, lockedTarget);
+        StopCharge();
         lockedTarget = null;
 
         // attackMovementPaused (if it was ever set) stays true through this delay too - only
@@ -200,10 +246,9 @@ public class BombardierBeetle : Insect, IShooterInsect
         GameObject prefab = BData != null ? BData.projectilePrefab : null;
         if (prefab == null) return;
 
-        // spawns from the visual (the actual sprite, which can sit above the root due to hover/
-        // knock-up/etc.), not the root transform - the root stays the anchor for all targeting
-        // and range logic above, this only affects where the thrown projectile visually emerges
-        Vector3 launchPosition = visual != null ? visual.position : transform.position;
+        // from the tip of its tail (Tommy, 2027-01-02; the middle of its picture until then), which goes up and down with its picture. the root
+        // stays the anchor for all targeting and range logic above, this only affects where the bomb comes from
+        Vector3 launchPosition = Tail / GlowArt.PixelsPerTile;
 
         GameObject obj = Instantiate(prefab, launchPosition, Quaternion.identity);
         BombardierBeetleProjectile proj = obj.GetComponent<BombardierBeetleProjectile>();
@@ -211,7 +256,7 @@ public class BombardierBeetle : Insect, IShooterInsect
         lastBomb = proj;
 
         float splashPercent       = BData != null ? BData.splashDamagePercent  : 0.5f;
-        float splashRadius        = BData != null ? BData.splashRadius        : 1f;
+        float splashRadius        = SplashRadius;
         float scorchChance        = BData != null ? BData.scorchChance        : 0.5f;
         float scorchDuration      = BData != null ? BData.scorchDuration      : 8f;
         float scorchDPS           = BData != null ? BData.scorchDPS           : 16f;
@@ -222,6 +267,8 @@ public class BombardierBeetle : Insect, IShooterInsect
             attackDamage, attackDamage * splashPercent, splashRadius,
             scorchChance, scorchDuration, scorchDPS, scorchHealthPercent,
             attackDamageType, attackElementalType, this, projSpeed);
+        proj.Bring(circle, ChargeTime);
+        circle = null;
     }
 
     public override string GetAbilityDescription() =>

@@ -32,6 +32,8 @@ public class BodyLights : MonoBehaviour
                 SnowMarkLight.Forget();
                 ReactionLight.Forget();
                 StunLight.Forget();
+                ScorchLight.Forget();
+                AcidGround.Forget();
                 shared = new GameObject("BodyLights") { layer = LayerMask.NameToLayer("Ignore Raycast") }.AddComponent<BodyLights>();
             }
             return shared;

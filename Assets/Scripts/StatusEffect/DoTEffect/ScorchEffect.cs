@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // same shape/logic as BurnEffect (water weather quartering the duration, source.burnDurationBonus
-// extension, particles/light) minus the parts that only ever make sense for a plant-sourced
+// extension, light) minus the parts that only ever make sense for a plant-sourced
 // effect landing on an insect: no elemental affinity scaling and no Flammable amplification,
 // since Scorch's source is always an insect and its target is always a plant. flat Fire Magic
 // damage plus a percent-max-health component per second (both tunable per-source, e.g. from
@@ -16,7 +16,6 @@ public class ScorchEffect : DoTEffect
     public float healthPercentPerSecond = 0.04f;
     private LightFader _scorchFader;
     private const float ScorchLightRadius = 1.25f;
-    private ParticleSystem _scorchParticles;
 
     // the fully-resolved starting duration (after burnDurationBonus/weather above), captured
     // once so external "reduce Scorch by X% of its original duration" hooks (e.g. Aloe Vera's
@@ -67,55 +66,8 @@ public class ScorchEffect : DoTEffect
             DarknessManager.RegisterLightSource(_scorchFader.transform, ScorchLightRadius);
         }
 
-        SpawnScorchParticles();
-    }
-
-    private void SpawnScorchParticles()
-    {
-        Transform visualRoot = target.transform.Find("Visual") ?? target.transform;
-
-        // reuse the existing system on a Scorch refresh so we never stack plumes
-        Transform existing = visualRoot.Find("ScorchParticles");
-        if (existing != null)
-        {
-            _scorchParticles = existing.GetComponent<ParticleSystem>();
-            if (_scorchParticles != null) { _scorchParticles.Play(); return; }
-        }
-
-        // no dedicated Scorch particle art yet - reuses Burn's prefab as a placeholder
-        GameObject prefab = Resources.Load<GameObject>("BurnParticles");
-        if (prefab == null) return;
-
-        GameObject fx = Object.Instantiate(prefab, visualRoot.position, Quaternion.identity);
-        fx.name = "ScorchParticles";   // named so a refresh can find and reuse it
-        fx.transform.SetParent(visualRoot);
-        fx.transform.localPosition = Vector3.zero;
-        // keep its own scale at 1 so the target's scale can't distort particle size or speed
-        fx.transform.localScale = Vector3.one;
-        _scorchParticles = fx.GetComponent<ParticleSystem>();
-    }
-
-    // scorch ended: stop emitting and let the embers fade. kept parented and idle so the
-    // next Scorch reuses it instead of spawning a second system
-    private void StopScorchParticles()
-    {
-        if (_scorchParticles == null) return;
-        _scorchParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
-        _scorchParticles = null;
-    }
-
-    // target died: unparent so the embers outlive it, then stop and clean up
-    private void ReleaseScorchParticles()
-    {
-        if (_scorchParticles == null) return;
-        _scorchParticles.transform.SetParent(null);
-        // unparenting rewrites localScale to preserve world size; force it back to 1
-        // so Local scaling mode keeps the embers at full size (no shrink pop)
-        _scorchParticles.transform.localScale = Vector3.one;
-        _scorchParticles.Stop(true, ParticleSystemStopBehavior.StopEmitting);
-        float life = _scorchParticles.main.startLifetime.constantMax;
-        Object.Destroy(_scorchParticles.gameObject, life);
-        _scorchParticles = null;
+        // small flames, smoke, and the body chars (Tommy, 2027-01-02, GD - Wood Ant and Bombardier Effects Prompt; Burn's old embers until then)
+        ScorchLight.On(target);
     }
 
     private LightFader GetOrCreateScorchFader()
@@ -164,8 +116,6 @@ public class ScorchEffect : DoTEffect
 
     public override void OnExpire()
     {
-        StopScorchParticles();
-
         if (_scorchFader != null)
         {
             DarknessManager.UnregisterLightSource(_scorchFader.transform);
@@ -175,8 +125,6 @@ public class ScorchEffect : DoTEffect
 
     public override void OnTargetDied()
     {
-        ReleaseScorchParticles();
-
         if (_scorchFader == null) return;
         DarknessManager.UnregisterLightSource(_scorchFader.transform);
         _scorchFader.transform.SetParent(null);

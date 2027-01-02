@@ -102,6 +102,7 @@ public class ProceduralLevel : SpawnManager
         // the looks of elemental reactions, so the first one of a level doesn't stop it for a moment
         ReactionLight.Load();
         GerminatePiece.Load();
+        ShooterPiece.Load();
         FertilizerSelectionUI.instance?.Configure(config.fertilizers);
         FertilizerManager.instance?.ResetForLevel();
         MulchManager.instance?.ResetForLevel();
