@@ -67,6 +67,12 @@ public class BodySpot
     // how much of its shape it has lost to the copy, 0 to 1
     public static float Warped(SpriteRenderer body) => copied.TryGetValue(body, out float much) ? much : 0f;
     public static void Forget() => copied.Clear();
+    // whether the player can see it, for what is drawn where it is but not on it
+    public static bool Shows(Insect insect)
+    {
+        SpriteRenderer body = insect != null ? insect.MainRenderer : null;
+        return body != null && body.enabled && body.gameObject.activeInHierarchy && !insect.HiddenInDark;
+    }
 
     // how wide a body is drawn as it stands, in game pixels
     public static float Wide(Entity body)

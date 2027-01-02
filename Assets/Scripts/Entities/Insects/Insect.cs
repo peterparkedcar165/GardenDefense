@@ -1034,9 +1034,11 @@ public abstract class Insect : Entity, IAttackable
             verticalVelocity += gravity * Time.deltaTime;
             Vector3 pos = visual.localPosition;
             pos.y -= verticalVelocity * Time.deltaTime;
+            bool fell = false;
             if (pos.y <= 0.4f)
             {
                 pos.y = 0.4f;
+                fell = verticalVelocity >= 3f;
                 // a body knocked up by the hit that killed it lands without hurting anything (Tommy, 2026-12-11)
                 if (verticalVelocity >= 3f && !FallDamageImmune && !isDying)
                 {
@@ -1057,6 +1059,9 @@ public abstract class Insect : Entity, IAttackable
                 verticalVelocity = 0f;
             }
             visual.localPosition = pos;
+            // dust for every one that falls hard enough to be hurt, whatever brought it down (Tommy, 2027-01-02), also those no fall hurts and
+            // the dead (a proposal of GD - Leaf Assassin Cuts Prompt)
+            if (fell) FallDust.Raise(this);
         }
         else
         {
