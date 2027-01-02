@@ -149,7 +149,7 @@ MonoBehaviour:
       minPitch: 0.95
       maxPitch: 1.05
       alwaysPlay: 0
-  prisonTrappedExtraSize: 0.15
+  prisonTrappedExtraSize: 0.4375
   prisonBubbleTransparency: 0.65
   path1AttackDamagePerLevel: 5
   path1AttackRangePerLevel: 0.2

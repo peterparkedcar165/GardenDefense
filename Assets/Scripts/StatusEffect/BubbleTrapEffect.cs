@@ -122,7 +122,7 @@ public class BubblePrisonEffect : Airborne
             foreach (SpriteRenderer part in visual.GetComponentsInChildren<SpriteRenderer>())
                 if (part.sortingLayerID == insectSR.sortingLayerID && part.sortingOrder > front) front = part.sortingOrder;
             WaterlilyData data = (source as Plant)?.data as WaterlilyData;
-            _bubble = InsectBubble.Round(insect, insectSR, front + 1, data != null ? data.prisonTrappedExtraSize : 0.15f,
+            _bubble = InsectBubble.Round(insect, insectSR, front + 1, data != null ? data.prisonTrappedExtraSize : 0.4375f,
                 1f - Mathf.Clamp01(data != null ? data.prisonBubbleTransparency : 0.65f));
         }
 

@@ -45,8 +45,8 @@ public class WaterlilyData : PlantData
     public float prisonAnchorFromBottom = 0.1f;
     [Tooltip("played as her Bubble Prison lands, with its splash (Tommy, 2026-12-25: a water splash, cut to start at the impact)")]
     public SoundEffect prisonLandSound;
-    [Tooltip("the bubble round a trapped insect is this much bigger than the insect's drawn body, its wider side: 0.15 = 15% (Tommy, 2026-12-22)")]
-    public float prisonTrappedExtraSize = 0.15f;
+    [Tooltip("the bubble round a trapped insect is this much bigger than the insect's drawn body, its wider side: 0.15 = 15%. the bubble is 25% bigger than it was with that (Tommy, 2027-01-02): 1.15 x 1.25 = 1.4375")]
+    public float prisonTrappedExtraSize = 0.4375f;
     [Tooltip("how see through the bubbles round trapped insects are, drawn in front of them (Tommy, 2027-01-01: 65%). 0 = as solid as they get, 1 = only the outline and the shine. the big bubble has its own (prisonProjectileTransparency)")]
     [Range(0f, 1f)]
     public float prisonBubbleTransparency = 0.65f;
