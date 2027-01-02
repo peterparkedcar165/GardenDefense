@@ -141,6 +141,7 @@ public class LeafAssassin : Aura
     {
         base.Awake();
         LoadData();
+        LeafLights.Load();
         _collider = GetComponent<Collider2D>();
         _body = GetMainRenderer();
         if (_body != null) { _restSprite = _body.sprite; _restOrder = _body.sortingOrder; }
@@ -620,14 +621,14 @@ public class LeafAssassin : Aura
         finally { onHitEffectiveness = full; }
     }
 
-    // his strike pose and the streak across the insect, and the swing if there was nobody to swing at until now
+    // his strike pose and the cut across the insect (LeafLights), and the swing if there was nobody to swing at until now
     private void ShowStrike(Insect insect, float seconds, bool up)
     {
         _strikeUntil = Time.time + seconds;
         _landedAt = -10f;
         Vector3 at = insect.GetAimPoint();
         if (Mathf.Abs(at.x - transform.position.x) > 0.05f) _faceRight = at.x > transform.position.x;
-        LeafSlash.Show(at, LeafStats != null ? LeafStats.slashStreak : null, _body, _faceRight, up);
+        LeafLights.DoubleStrike(insect, _faceRight, up);
         if (!_swung) Swing();
     }
 
@@ -710,7 +711,7 @@ public class LeafAssassin : Aura
     // Tommy, 2026-12-29: "after using lethal strike, he must blink back to his original position, UNLESS he finds a new target closer
     // to him at his current position that at his original position". the insect he was after stays his target, and he looks for
     // another only when it is gone (Claude's reading): nearer to where he is now, he drops down here and goes for it, and otherwise
-    // he is back where he was, with a puff of leaves at both ends
+    // he is back where he was
     private void AfterLethal()
     {
         bool another = !Strikable(_target) || !CanReachInsect(_target);
@@ -728,17 +729,16 @@ public class LeafAssassin : Aura
             return;
         }
         LeaveImage();
-        Puff(_run.Position + Vector2.up * (_run.Hop + BodyHeight), TeleportPuff);
         _run.Stand(_cameFrom);
         transform.position = At(_cameFrom);
         _trail = 0f;
-        Puff(_cameFrom + Vector2.up * BodyHeight, TeleportPuff);
         if (_cameFromHome) SetPlace(Place.Home);
         if (_target != null) FaceAttackTarget(_target.gameObject);
     }
 
     private void StabFlyer(Insect flyer)
     {
+        LeafLights.FlyerStrike(flyer, _dashWay);
         Stab(flyer, LethalDamage * BehindDamage, LethalTags);
         if (flyer != null && flyer.IsAlive)
         {
@@ -813,12 +813,11 @@ public class LeafAssassin : Aura
     // level's "All strikes are considered backstabs.")
     private float CutShare(Insect insect, Vector2 way) => IsPath3Maxed || way.x > 0f == insect.FacesRight ? BehindDamage : 1f;
 
-    // a puff of leaves where he was, and he is beside the insect, to dash at it this way. scale: how much longer its steps last
+    // he is gone from where he was, and beside the insect, to dash at it this way. scale: how much longer its steps last
     private void Appear(Insect insect, LeafAssassinData.StabStep[] steps, float scale, Vector2 way)
     {
         // between two strikes of Thousand Cuts he has faded out already, past the last insect
         if (_place != Place.Cutting || _lastCut == null || (_dash != null && !_stabbed)) DashOff(insect);
-        Puff((Vector2)transform.position + Vector2.up * (_run.Hop + BodyHeight), TeleportPuff);
         _dash = steps ?? NoSteps;
         _dashAt = insect;
         _dashTime = 0f;
@@ -832,7 +831,6 @@ public class LeafAssassin : Aura
         GoAlong(0f);
         LeaveStart();
         SoundDash();
-        Puff(_run.Position + Vector2.up * (_run.Hop + BodyHeight), TeleportPuff);
     }
 
     // where a dash at this insect is, at its height. way: where he dashes. share: how much of the way to it is done. through: a strike
@@ -1045,10 +1043,16 @@ public class LeafAssassin : Aura
     {
         if (occupiedTile == null || SkillHeld || NextCut() == null) return;
         ApplyEffect(new ThousandCutsEffect(this, skillDuration, 1, this));
+        LeafLights.Shade(this);
         GoOnCutting();
         skillCooldownTimer = skillCooldown;
         if (data != null) SfxPlayer.Play(data.skillSound, transform.position);
     }
+
+    // for the shadow of smoke round his tile (LeafShade): whether his Thousand Cuts run, waiting for an insect or not, and as far as his range circle
+    // shows, in tiles. its last strike may land, and make it longer, just after its time is over
+    public bool CutsRun => HasEffect<ThousandCutsEffect>() || (_place == Place.Cutting && !IsStunned && !IsChanneling);
+    public float CutsRadius => RangeCircleRadius(occupiedTile.transform.position, attackRange);
 
     // while his Thousand Cuts run and an insect is in his circle. false when he can't
     private bool GoOnCutting()
@@ -1138,6 +1142,7 @@ public class LeafAssassin : Aura
     private void Cut(Insect insect)
     {
         _lastCut = insect;
+        LeafLights.Through(insect, _dashWay);
         Stab(insect, CutDamage * CutShare(insect, _dashWay), CutTags);
     }
 
@@ -1162,6 +1167,7 @@ public class LeafAssassin : Aura
 
     public void ShadowStrike(Insect insect, Vector2 way)
     {
+        LeafLights.Through(insect, way);
         float full = onHitEffectiveness;
         onHitEffectiveness = full * ShadowDamage;
         try { insect.Damage(attackDamage * CutDamage * CutShare(insect, way) * ShadowDamage, damageType, elementalType, this, true, ShadowTags); }
@@ -1174,7 +1180,6 @@ public class LeafAssassin : Aura
         if (_cutSeconds <= CutSecondsSlack) RemoveEffect<ThousandCutsEffect>();
         _cutSeconds = 0f;
         EndDash();
-        Puff((Vector2)transform.position + Vector2.up * BodyHeight, TeleportPuff);
         if (_goingTo != null) Arrive();
         SetPlace(Place.Home);
         _run.Stand(HomePoint(occupiedTile));
@@ -1222,10 +1227,7 @@ public class LeafAssassin : Aura
 
     // ---------- how he looks ----------
     // his idle plays on his Animator, and everything else is put over it here, after it: the strike, the leap, the landing and the run
-    private const int LandPuff = 7, TeleportPuff = 5;
-    // his body's middle over the ground: his Visual's height on the prefab, which puts his feet as low as the other plants' (Tommy,
-    // 2026-12-29: "make them stand properly like the other plants")
-    private const float BodyHeight = 0.2f;
+    private const int LandPuff = 7;
     private float _shownHop, _trail, _runTime, _landedAt = -10f, _strikeUntil = -10f, _seen = 1f;
     private bool _posed;
 

@@ -1,7 +1,7 @@
 using UnityEngine;
 
-// a puff of leaves where the Leaf Assassin lands and teleports (a proposal of GD - Leaf Assassin Prompt, 2026-12-29): a few small
-// leaves that burst out of a point, turn, sink and fade. an object of its own that is gone after half a second
+// a puff of leaves where the Leaf Assassin lands from a leap (a proposal of GD - Leaf Assassin Prompt, 2026-12-29; where he teleports there is
+// none since 2027-01-02): a few small leaves that burst out of a point, turn, sink and fade. an object of its own that is gone after half a second
 public class LeafPuff : MonoBehaviour
 {
     // Claude's numbers

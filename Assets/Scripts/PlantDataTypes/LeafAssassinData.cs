@@ -123,5 +123,4 @@ public class LeafAssassinData : PlantData
     [Header("Small things")]
     public Sprite leaf;
     public Sprite noticeEye;
-    public Sprite slashStreak;
 }
