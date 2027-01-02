@@ -1258,10 +1258,11 @@ public class LeafAssassin : Aura
             Mathf.Abs(across) > 0.05f ? across > 0f : _faceRight, _place != Place.Cutting && Invisible ? InvisibleAlpha : 1f, _run.InAir ? _restOrder + 1 : _restOrder);
     }
 
-    // his body as it was last drawn. none while he is gone between two strikes, and one a frame at most
+    // his body as it was last drawn. none while he is gone between two strikes, and one a frame at most. none while he is Invisible
+    // either: each starts right under him and showed through him, so he seemed to blink as he ran (Tommy, 2027-01-02)
     private void LeaveImage()
     {
-        if (_imageFrame == Time.frameCount || (_place == Place.Cutting && Faded)) return;
+        if (_imageFrame == Time.frameCount || (_place == Place.Cutting ? Faded : Invisible)) return;
         _imageFrame = Time.frameCount;
         LeafTrail.Leave(_body, NormalSpriteMaterial);
     }
