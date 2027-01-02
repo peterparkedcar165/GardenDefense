@@ -380,7 +380,7 @@ public class PoisonShroom : Shooter
     public override void OnPath1Upgrade(int level)
     {
         baseAttackDamage = data.baseAttackDamage + level * (PSData?.path1AttackDamagePerLevel ?? 4f);
-        baseAttackSpeed  = data.baseAttackSpeed  + level * (PSData?.path1AttackSpeedPerLevel  ?? 0.06f);
+        baseAttackSpeed  = data.baseAttackSpeed  + level * (PSData?.path1AttackSpeedPerLevel  ?? 0.04f);
         baseAttackRange  = data.baseAttackRange  + level * (PSData?.path1AttackRangePerLevel  ?? 0.1f);
     }
 
@@ -602,7 +602,7 @@ public class PoisonShroom : Shooter
     public override string GetPath1Description(bool details = false)
     {
         float adpl    = PSData?.path1AttackDamagePerLevel ?? 4f;
-        float aspl    = PSData?.path1AttackSpeedPerLevel ?? 0.06f;
+        float aspl    = PSData?.path1AttackSpeedPerLevel ?? 0.04f;
         float rangepl = PSData?.path1AttackRangePerLevel ?? 0.1f;
         string desc = details
             ? $"Attacks the mind of a targeted insect using psychic powers, dealing <color={PlantData.ElementalColor(elementalType)}><b>[100% Attack Damage]</b></color> {PlantData.DamageTypeLabel(damageType)}."
