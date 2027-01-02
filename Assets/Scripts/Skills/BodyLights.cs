@@ -49,6 +49,13 @@ public class BodyLights : MonoBehaviour
         return spot;
     }
 
+    // the same spot for one more, whatever became of the body
+    public static BodySpot Hold(BodySpot spot)
+    {
+        spot.holders++;
+        return spot;
+    }
+
     public static void Release(ref BodySpot spot)
     {
         if (spot != null) spot.holders--;

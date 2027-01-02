@@ -7,8 +7,6 @@ using UnityEngine;
 public class DandelionData : PlantData
 {
     [Header("Wand Bolt")]
-    [Tooltip("the dandelion seeds that come off his beam (his old pollen seed), just for show")]
-    public Sprite beamSeedSprite;
     // chains to baseChains + path2ChainsPerLevel per Passive level more insects (Tommy: 1 + a level; on the Passive path
     // since 2026-12-04, it was the Attack path's)
     public int baseChains = 1;
@@ -113,21 +111,4 @@ public class DandelionData : PlantData
     public Vector2 pulseGlitterLifetime = new Vector2(0.5f, 0.9f);
     [Tooltip("world size of a glint, min and max")]
     public Vector2 pulseGlitterSize = new Vector2(0.07f, 0.12f);
-
-    [Header("Beam Glints")]
-    [Tooltip("glints on his wand's point as a beam leaves it and on each insect a beam hits (Tommy, 2026-12-04), in the laser's colours (its cyan and its white core): each a colour between these two")]
-    public Color beamGlitterColorA = new Color32(0x2F, 0xEF, 0xDF, 0xFF);
-    public Color beamGlitterColorB = new Color32(0xD3, 0xFF, 0xFE, 0xFF);
-    [Tooltip("glints on his wand's point for each beam he shoots")]
-    public int wandGlints = 6;
-    [Tooltip("glints on each insect a beam hits, his target and each chain's")]
-    public int targetGlints = 10;
-    [Tooltip("how far from the wand's point a glint may start, world units")]
-    public float wandGlintSpread = 0.06f;
-    [Tooltip("how far from the insect's middle a glint may start, world units")]
-    public float targetGlintSpread = 0.15f;
-    [Tooltip("seconds a beam glint lasts, min and max")]
-    public Vector2 beamGlitterLifetime = new Vector2(0.35f, 0.6f);
-    [Tooltip("world size of a beam glint, min and max")]
-    public Vector2 beamGlitterSize = new Vector2(0.05f, 0.09f);
 }

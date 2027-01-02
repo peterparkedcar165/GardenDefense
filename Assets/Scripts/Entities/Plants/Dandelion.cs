@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // the dandelion, an apprentice wizard of the wind (Tommy, 2026-12-04, GD - Dandelion Wizard Prompt; he/him). his attack is
-// an instant beam of Wind Magic from his wand (Tommy: still projectile damage, and still a shooter, so it needs a clear line
-// to its target) that chains on to 1 + Attack level more insects within 2 tiles, each chain a beam too and 10% weaker,
-// added up (DandelionBeam is how it looks). his passive, Intercept, catches an insect's projectile in his attack range once
+// an instant bolt of Wind Magic from his wand (Tommy: still projectile damage, and still a shooter, so it needs a clear line
+// to its target) that chains on to 1 + Attack level more insects within 2 tiles, each chain a bolt too and 10% weaker,
+// added up (DandelionBeam is how it looks: lightning since 2027-01-01, a laser before). his passive, Intercept, catches an insect's projectile in his attack range once
 // it's within 1 tile of its target, whoever it's aimed at, and sends it back at its shooter as his own (Interceptable,
 // ReturnedShot). his skill charges a cyclone that goes back along the path towards the entrance, carrying every insect
 // in it but the heavy ones, which it slows, while lightning chains between all of them every half second (DandelionCyclone).
@@ -136,6 +136,7 @@ public class Dandelion : Shooter
     {
         base.Awake();
         LoadData();
+        DandelionLights.Load();
 
         // free skill readiness on placement - deliberately bypasses UnlockPath3() (which spends
         // sun and adds to totalSunSpent) so this can't be abused for an inflated uproot refund
@@ -190,7 +191,12 @@ public class Dandelion : Shooter
         float speed = Mathf.Max(1f, AttackClipLength / Mathf.Max(0.01f, attackCooldown));
         PlayBodyAnimation(BodyAttackTrigger, AttackClipLength, AttackClipLength / speed);
         _flickRoutine = StartCoroutine(ReleaseAfter(AttackReleaseTime / speed));
+        (_gather ??= new WandGather(this)).Begin(speed);
     }
+
+    // light gathers at his wand's tip until the bolt leaves, and only if it will
+    private WandGather _gather;
+    public bool Gathers => _flickRoutine != null && !IsStunned && !IsChanneling && !AttackHeld;
 
     private IEnumerator ReleaseAfter(float seconds)
     {
@@ -219,12 +225,9 @@ public class Dandelion : Shooter
         Vector3 wand = SnapWandPoint();
         if (data != null) SfxPlayer.Play(data.attackSound, wand);
         insect = FirstInTheWay(wand, insect) ?? insect;
-        Vector3 aim = insect.GetAimPoint();
-        DandelionBeam beam = DandelionBeam.Play(wand, aim, GetMainRenderer(), DData?.beamSeedSprite);
-        PlayBeamGlints(wand, DData?.wandGlints ?? 6, DData?.wandGlintSpread ?? 0.06f);
-        PlayBeamGlints(aim, DData?.targetGlints ?? 10, DData?.targetGlintSpread ?? 0.15f);
+        DandelionBeam beam = DandelionBeam.Play((Vector2)wand * GlowArt.PixelsPerTile, insect, 0, this, Color.white);
         insect.Damage(attackDamage, damageType, elementalType, this, true, HitTags);
-        StartCoroutine(ChainRoutine(insect, beam, aim, attackDamage, damageType, elementalType, IsPath1Maxed ? ChainAttackTags : ChainTags));
+        StartCoroutine(ChainRoutine(insect, beam, attackDamage, damageType, elementalType, IsPath1Maxed ? ChainAttackTags : ChainTags));
         SpendCounterspell();
     }
 
@@ -330,26 +333,28 @@ public class Dandelion : Shooter
     public void ChainFrom(Insect from)
     {
         if (from == null || _dealingChainHit) return;
-        StartCoroutine(ChainRoutine(from, null, from.GetAimPoint(), attackDamage, damageType, elementalType,
+        StartCoroutine(ChainRoutine(from, null, attackDamage, damageType, elementalType,
             IsPath1Maxed ? ChainAttackTags : ChainTags));
     }
 
     // jump after jump: each to the nearest insect not hit yet within the jump range of the last one hit, with a clear line
     // between them (only its part no higher than an obstacle, Tommy 2026-12-28), each 10% less of the first hit's damage, added up. each chain's
-    // beam leaves the moment the last beam has shot out all the way (DandelionBeam.Landed), from that beam's tip, so one's
-    // end touches the next one's start (Tommy, 2026-12-04). lastBeam: the beam that hit from, null if none did (a returned
-    // projectile); tip: where that beam ended, or from's middle
-    private IEnumerator ChainRoutine(Insect from, DandelionBeam lastBeam, Vector3 tip, float damage, DamageType type,
+    // bolt leaves the moment the last one has shot out all the way (DandelionBeam.Landed), from that one's tip, so one's
+    // end touches the next one's start (Tommy, 2026-12-04). lastBeam: the bolt that hit from, null if none did (a returned
+    // projectile), then the first leaves from the middle of from
+    private IEnumerator ChainRoutine(Insect from, DandelionBeam lastBeam, float damage, DamageType type,
         ElementalType element, DamageTag[] tags)
     {
         int chains = Chains;
         if (chains <= 0) yield break;
         HashSet<Insect> hit = new HashSet<Insect> { from };
+        Vector2 tip = lastBeam == null ? DandelionBeam.MiddleOf(from) : default;
         Vector3 ground = from.transform.position;
         float height = from.GetAimPoint().y - ground.y;
         for (int n = 1; n <= chains; n++)
         {
             while (lastBeam != null && !lastBeam.Landed) yield return null;
+            if (lastBeam != null) tip = lastBeam.Tip;
             // the last one hit, where it is now if it's still there, for the search
             if (from != null)
             {
@@ -360,13 +365,11 @@ public class Dandelion : Shooter
             if (next == null) yield break;
             hit.Add(next);
             Vector3 nextAim = next.GetAimPoint();
-            lastBeam = DandelionBeam.Play(tip, nextAim, GetMainRenderer(), DData?.beamSeedSprite);
-            PlayBeamGlints(nextAim, DData?.targetGlints ?? 10, DData?.targetGlintSpread ?? 0.15f);
+            lastBeam = DandelionBeam.Play(tip, next, n, this, Color.white);
             // at his passive's level 5 chains deal full damage (Tommy, 2026-12-05)
             float share = IsPath2Maxed ? 1f : Mathf.Max(0f, 1f - ChainFalloff * n);
             from = next;
             ground = next.transform.position;
-            tip = nextAim;
             height = nextAim.y - ground.y;
             // nothing the chain hit sets off (its on hit effects) can start more chains (Tommy, 2026-12-05)
             _dealingChainHit = true;
@@ -531,36 +534,7 @@ public class Dandelion : Shooter
         _glints.Emit(burst, Mathf.Max(1, DData?.catchGlints ?? 18));
     }
 
-    // glints in his beam's colours (Tommy, 2026-12-04): on his wand's point as a beam leaves it and on each insect a beam
-    // hits. each starts somewhere within the spread and drifts gently outwards (proposal)
-    private ParticleSystem _beamGlints;
-    private bool _beamGlintsTried;
-    private static readonly Vector2 BeamGlintSpeed = new Vector2(0.15f, 0.5f);
-
-    private void PlayBeamGlints(Vector3 at, int count, float spread)
-    {
-        if (count <= 0) return;
-        if (_beamGlints == null)
-        {
-            if (_beamGlintsTried) return;
-            _beamGlintsTried = true;
-            DandelionData d = DData;
-            if (d == null) return;
-            _beamGlints = MakeGlints("BeamGlints", d.beamGlitterColorA, d.beamGlitterColorB, d.beamGlitterLifetime, d.beamGlitterSize);
-            if (_beamGlints == null) return;
-        }
-        ParticleSystem.EmitParams glint = new ParticleSystem.EmitParams { applyShapeToPosition = false };
-        for (int i = 0; i < count; i++)
-        {
-            Vector2 offset = Random.insideUnitCircle * spread;
-            Vector2 outwards = offset.sqrMagnitude > 0.000001f ? offset.normalized : Vector2.up;
-            glint.position = new Vector3(at.x + offset.x, at.y + offset.y, at.z);
-            glint.velocity = outwards * Random.Range(BeamGlintSpeed.x, BeamGlintSpeed.y);
-            _beamGlints.Emit(glint, 1);
-        }
-    }
-
-    // a glint system made in code, emitting only when told to (Emit): the catch's and the beam's
+    // a glint system made in code, emitting only when told to (Emit)
     private ParticleSystem MakeGlints(string name, Color colorA, Color colorB, Vector2 lifetime, Vector2 size)
     {
         DandelionData d = DData;
@@ -752,13 +726,6 @@ public class Dandelion : Shooter
     public void PlayStrikeSound(Vector3 at)
     {
         if (data != null) SfxPlayer.Play(data.attackSound, at);
-    }
-
-    // a jump of it, as his wand's beam looks
-    public void ShowStrike(Vector3 from, Vector3 to)
-    {
-        DandelionBeam.Play(from, to, GetMainRenderer(), DData?.beamSeedSprite);
-        PlayBeamGlints(to, DData?.targetGlints ?? 10, DData?.targetGlintSpread ?? 0.15f);
     }
 
     // upgrades

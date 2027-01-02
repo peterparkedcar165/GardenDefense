@@ -60,13 +60,13 @@ public class DandelionCyclone : MonoBehaviour
     private readonly List<Insect> inside = new List<Insect>();
 
     // the strike that runs: who it was on its way to already, who it is on its way to now and how long until it is there, how
-    // many jumps it made and from where the last one left
+    // many jumps it made and where the last one ended, in game pixels in the world
     private readonly HashSet<Insect> reached = new HashSet<Insect>();
     private Insect bound;
     private bool striking;
     private float jumpLeft, jumpTime;
     private int jumps;
-    private Vector3 boltEnd;
+    private Vector2 boltEnd;
     // a strike is always over before the next one: this long at most for all its jumps, and this long for one
     private const float StrikeTime = 0.4f, LongestJump = 0.05f;
     private ParticleSystem funnel;
@@ -413,8 +413,9 @@ public class DandelionCyclone : MonoBehaviour
         jumpLeft = 0f;
         striking = true;
         // down from the middle of its top (Claude's pick)
-        boltEnd = transform.position + Vector3.up * (FunnelHeight * scale * transform.localScale.y);
-        source.PlayStrikeSound(boltEnd);
+        Vector3 from = transform.position + Vector3.up * (FunnelHeight * scale * transform.localScale.y);
+        boltEnd = (Vector2)from * GlowArt.PixelsPerTile;
+        source.PlayStrikeSound(from);
         Leap(inside[Random.Range(0, inside.Count)]);
     }
 
@@ -431,9 +432,8 @@ public class DandelionCyclone : MonoBehaviour
         bound = next;
         reached.Add(next);
         jumpLeft += jumpTime;
-        Vector3 from = boltEnd;
-        boltEnd = next.GetAimPoint();
-        source.ShowStrike(from, boltEnd);
+        // the lightning of his attack (Tommy), in the element's colour with Elemental Vortex (proposal)
+        boltEnd = DandelionBeam.Play(boltEnd, next, jumps, null, vortexTint, jumpTime).Tip;
     }
 
     // it is there: it hurts, unless that one died, burrowed or left the tornado meanwhile, and goes on from there to the nearest one
@@ -442,7 +442,7 @@ public class DandelionCyclone : MonoBehaviour
     {
         if (bound != null && bound.IsAlive && inside.Contains(bound))
         {
-            boltEnd = bound.GetAimPoint();
+            boltEnd = DandelionBeam.MiddleOf(bound);
             source.StrikeInCyclone(bound, jumps, vortexElement ?? source.elementalType);
         }
         jumps++;
@@ -451,7 +451,7 @@ public class DandelionCyclone : MonoBehaviour
         foreach (Insect insect in inside)
         {
             if (insect == null || !insect.IsAlive || reached.Contains(insect)) continue;
-            float apart = ((Vector2)(insect.GetAimPoint() - boltEnd)).sqrMagnitude;
+            float apart = ((Vector2)insect.GetAimPoint() * GlowArt.PixelsPerTile - boltEnd).sqrMagnitude;
             if (apart >= nearestSq) continue;
             nearestSq = apart;
             nearest = insect;

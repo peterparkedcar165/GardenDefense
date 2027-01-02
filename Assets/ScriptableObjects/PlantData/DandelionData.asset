@@ -115,7 +115,6 @@ MonoBehaviour:
     clips: []
   skillSound:
     clips: []
-  beamSeedSprite: {fileID: 4763742732995841216, guid: 4dcf6cf0589d49747a8139a85cbc0b0c, type: 3}
   baseChains: 1
   chainJumpRange: 3
   chainFalloff: 0.1
@@ -161,11 +160,3 @@ MonoBehaviour:
   catchGlints: 18
   pulseGlitterLifetime: {x: 0.5, y: 0.9}
   pulseGlitterSize: {x: 0.07, y: 0.12}
-  beamGlitterColorA: {r: 0.18431373, g: 0.9372549, b: 0.8745098, a: 1}
-  beamGlitterColorB: {r: 0.827451, g: 1, b: 0.99607843, a: 1}
-  wandGlints: 6
-  targetGlints: 10
-  wandGlintSpread: 0.06
-  targetGlintSpread: 0.15
-  beamGlitterLifetime: {x: 0.35, y: 0.6}
-  beamGlitterSize: {x: 0.05, y: 0.09}
