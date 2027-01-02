@@ -9,7 +9,7 @@ Shader "GardenDefense/LeafAssassinSmoke"
         _MainTex("Diffuse", 2D) = "white" {}
 
         // how many puffs, its seconds, and how solid they are
-        [HideInInspector] _Smoke("Smoke", Vector) = (0,0,0.8,0)
+        [HideInInspector] _Smoke("Smoke", Vector) = (0,0,0.4,0)
 
         [HideInInspector] _Color("Tint", Color) = (1,1,1,1)
         [HideInInspector] _RendererColor("RendererColor", Color) = (1,1,1,1)

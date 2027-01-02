@@ -158,14 +158,15 @@ float4 SmokeShadow(float2 px, float radius, float grow, float left, float t)
     float n = clamp(((one + two) * 0.5 - 0.28) / 0.44, 0.0, 1.0), edge = front + (n - 0.5) * 18.0 - r;
     if (edge < 0.0 || (left < 1.0 && n > left * 1.25 - 0.05)) return float4(0.0, 0.0, 0.0, 0.0);
     float wall = clamp(1.0 - edge / 50.0, 0.0, 1.0);
-    float a = 0.8 * LaStep((0.5 + 0.4 * n + 0.35 * wall * (0.4 + 0.6 * n)) * min(1.0, 0.2 + edge / 14.0));
+    // half as dark since 2027-01-02 (Tommy), 0.8 before
+    float a = 0.4 * LaStep((0.5 + 0.4 * n + 0.35 * wall * (0.4 + 0.6 * n)) * min(1.0, 0.2 + edge / 14.0));
     if (a <= 0.0) return float4(0.0, 0.0, 0.0, 0.0);
     float lit = (two - under) * 4.5 + n * 0.7 + wall * 0.25;
     return LaMix(LA_SMOKE * ((lit > 1.02 ? 66.0 : lit > 0.72 ? 42.0 : lit > 0.42 ? 28.0 : 18.0) * a), a);
 }
 
 // one puff of its smoke. here: this pixel, in whole game pixels of the world, y up. puff: x, y (counted the same way), radius, strength, from
-// LeafSmoke. solid: 0.8, and 0.77 for the wisps in it. quad: its radius to every side
+// LeafSmoke. solid: 0.4, and 0.385 for the wisps in it. quad: its radius to every side
 float4 SmokePuff(float2 here, float4 puff, float t, float solid)
 {
     float2 d = here + 0.5 - puff.xy;

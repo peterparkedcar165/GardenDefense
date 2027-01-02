@@ -12,8 +12,8 @@ public class LeafShade
     private const string GroundLayer = "Colliders", FrontLayer = "Plants";
     private const int ShadowOrder = -8, BackOrder = -7, WispOrder = -6, FrontOrder = 40;
     private const float TearSeconds = 0.6f;
-    // by LeafSmoke's layers
-    private static readonly float[] Solid = { 0.8f, 0.77f, 0.8f };
+    // by LeafSmoke's layers. half of what they were (Tommy, 2027-01-02: "half as dark"), as the shadow's own in LeafAssassinCuts.hlsl
+    private static readonly float[] Solid = { 0.4f, 0.385f, 0.4f };
 
     private static readonly int PuffsId = Shader.PropertyToID("_Puffs"), SmokeId = Shader.PropertyToID("_Smoke");
     // one list for all of them, filled and handed to the shader at once
