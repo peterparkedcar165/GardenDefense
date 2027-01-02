@@ -322,8 +322,6 @@ public class Sunflower : Shooter
     private IEnumerator FormBall(int which, float delay)
     {
         yield return WaitUnfrozen(delay);
-        SpriteRenderer body = GetMainRenderer();
-        if (which == 0) _charge.Side(body != null && body.flipX);
         float charge = AttackChargeTime;
         for (float t = 0f; t < charge;)
         {
@@ -353,11 +351,11 @@ public class Sunflower : Shooter
 
     protected override void TwinShot(GameObject other) => _twinTarget = other != null ? other.GetComponent<Insect>() : null;
 
-    // one shot out of a ball (its middle, in game pixels). it goes over the ground from beside her, and is as high over it as the ball was
+    // one shot out of a ball (its middle, in game pixels), from right there, as before the fireball
     private void Launch(Vector2 ball, Insect at, Vector3 aim)
     {
         Vector2 middle = ball / GlowArt.PixelsPerTile;
-        GameObject made = Instantiate(projectilePrefab, new Vector3(middle.x, transform.position.y, transform.position.z), Quaternion.identity);
+        GameObject made = Instantiate(projectilePrefab, new Vector3(middle.x, middle.y, transform.position.z), Quaternion.identity);
         SunflowerProjectile shot = made.GetComponent<SunflowerProjectile>();
         if (shot == null) return;
         if (at != null) shot.SetTarget(at.gameObject);

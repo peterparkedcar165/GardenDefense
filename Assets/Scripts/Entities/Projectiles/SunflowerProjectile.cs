@@ -28,7 +28,7 @@ public class SunflowerProjectile : Projectile
         _drawn.enabled = false;
     }
 
-    // from the middle of its ball, while it is over the ground she stands on
+    // from the middle of its ball
     public void LeaveFrom(Vector2 ball)
     {
         PlaceVisualAndShadow();

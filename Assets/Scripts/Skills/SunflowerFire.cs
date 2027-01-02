@@ -12,15 +12,6 @@ public static class SunflowerFire
     private static float Ease(float z) { z = Mathf.Clamp01(z); return z * z * (3f - 2f * z); }
     private static float Hash(float n) { float s = Mathf.Sin(n * 127.1f + 11.7f) * 43758.5f; return s - Mathf.Floor(s); }
 
-    // where ball number i of count forms, from her feet in game pixels, when she faces left (mirror x when she faces right): one next to
-    // her face, more of them in a fan over her, from the side she faces to the other
-    public static Vector2 Spot(int i, int count)
-    {
-        if (count < 2) return new Vector2(-27f, 38f);
-        float a = Mathf.PI * (1f - i / (float)(count - 1));
-        return new Vector2(Mathf.Cos(a) * 29f, 38f + Mathf.Sin(a) * 34f);
-    }
-
     // two flames that turn round each other, thicken and close into the ball. g: 0 to 1 over her charge. t: seconds, running on.
     // which: 0, 1, 2... for each ball, so they don't turn alike
     public static int Forming(Vector4[] fire, int n, Vector2 at, float g, float t, int which)

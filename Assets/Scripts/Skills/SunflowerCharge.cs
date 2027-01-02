@@ -3,8 +3,8 @@ using UnityEngine;
 
 // the fireballs the Sunflower forms (Tommy, 2027-01-01, GD - Sunflower Fireball Attack Prompt: "i want the formation of the fireball to be
 // the same logic, like a fireball forming in a circle motion"): two flames that turn round each other and close into the ball, embers drawn
-// into it, and its light on her. one ball next to her face, or three or four in a fan over her, each in its own place. where the pieces
-// are is SunflowerFire.cs. she says how far each has come (Sunflower.FormBall), and it waits with her while she is Frozen Solid. in front
+// into it, and its light on her. one ball in front of her, or one to her left, one in front and one to her right (Places). where the
+// pieces are is SunflowerFire.cs. she says how far each has come (Sunflower.FormBall), and it waits with her while she is Frozen Solid. in front
 // of her and behind her book. one each, used again for every attack
 public class SunflowerCharge : BodyShow
 {
@@ -15,6 +15,11 @@ public class SunflowerCharge : BodyShow
     private static readonly Vector2 Flow = new Vector2(0f, 30f);
     private static readonly int[] LightIds = { Shader.PropertyToID("_Light0"), Shader.PropertyToID("_Light1"), Shader.PropertyToID("_Light2"), Shader.PropertyToID("_Light3") };
     private static Material litLook;
+    // where they form and leave from, in game pixels from the spot she stands on: where her charge circles were before the fireball
+    // (Tommy, 2027-01-02: "make it so that the projectiles spawn at their old location before the change"). whichever way she faces, and
+    // the 4th of her Plant Growth is the first one's place again, as it was
+    private static readonly Vector2 InFront = new Vector2(0f, -12.8f);
+    private static readonly Vector2[] Places = { new Vector2(-22.4f, 6.4f), InFront, new Vector2(22.4f, 6.4f) };
 
     private struct Ball
     {
@@ -35,7 +40,6 @@ public class SunflowerCharge : BodyShow
     private BodySpot _on;
     private Vector2 _from;
     private int _count, _left;
-    private bool _right;
     private float _t;
 
     public SunflowerCharge(Sunflower her) => this.her = her;
@@ -59,9 +63,6 @@ public class SunflowerCharge : BodyShow
         BodyLights.Add(this);
     }
 
-    // the side she faces as the first one starts: all of them stay on it if she turns (the prompt's proposal)
-    public void Side(bool right) => _right = right;
-
     // charged: how far through its charge ball number which is, 0 to 1
     public void Form(int which, float charged)
     {
@@ -78,11 +79,7 @@ public class SunflowerCharge : BodyShow
     }
 
     // the middle of a ball, in game pixels in the world
-    public Vector2 Middle(int which)
-    {
-        Vector2 spot = SunflowerFire.Spot(which, _count);
-        return (Vector2)her.Feet * GlowArt.PixelsPerTile + new Vector2(_right ? -spot.x : spot.x, spot.y);
-    }
+    public Vector2 Middle(int which) => (Vector2)her.BodySpot * GlowArt.PixelsPerTile + (_count < 2 ? InFront : Places[which % Places.Length]);
 
     public override bool Step(float seconds)
     {
