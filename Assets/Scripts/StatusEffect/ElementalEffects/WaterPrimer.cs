@@ -26,13 +26,12 @@ public class WaterPrimer : ElementalDebuff
 
         if (insect.HasEffect<IcePrimer>())
         {
-            if (insect.freezeInternalCooldown <= 0)
+            if (insect.freezeInternalCooldown <= 0 && !ReactionFlights.Coming<FreezeEffect>(insect))
             {
                 Entity reactionSource = ReactionSource(insect.GetEffect<IcePrimer>());
                 insect.RemoveEffect<WaterPrimer>();
                 insect.RemoveEffect<IcePrimer>();
-                insect.freezeInternalCooldown = 5f;
-                insect.ApplyEffect(new FreezeEffect(insect, 3f * (1f + reactionSource.elementalAffinity), 1, reactionSource));
+                ReactionFlights.Begin(insect, ElementalType.Water, ElementalType.Ice, new FreezeEffect(insect, 3f * (1f + reactionSource.elementalAffinity), 1, reactionSource));
             }
         }
         else if (insect.HasEffect<PoisonPrimer>())
@@ -40,24 +39,23 @@ public class WaterPrimer : ElementalDebuff
             Entity reactionSource = ReactionSource(insect.GetEffect<PoisonPrimer>());
             insect.RemoveEffect<WaterPrimer>();
             insect.RemoveEffect<PoisonPrimer>();
-            insect.ApplyEffect(new SludgeEffect(insect, 4f, 1, reactionSource));
+            ReactionFlights.Begin(insect, ElementalType.Water, ElementalType.Poison, new SludgeEffect(insect, 4f, 1, reactionSource));
         }
         else if (insect.HasEffect<FirePrimer>())
         {
             Entity reactionSource = ReactionSource(insect.GetEffect<FirePrimer>());
             insect.RemoveEffect<WaterPrimer>();
             insect.RemoveEffect<FirePrimer>();
-            insect.ApplyEffect(new SteamEffect(insect, 8f, 1, reactionSource));
+            ReactionFlights.Begin(insect, ElementalType.Fire, ElementalType.Water, new SteamEffect(insect, 8f, 1, reactionSource));
         }
         else if (insect.HasEffect<GrassPrimer>())
         {
-            if (insect.germinateInternalCooldown <= 0)
+            if (insect.germinateInternalCooldown <= 0 && !ReactionFlights.Coming<GerminateEffect>(insect))
             {
                 Entity reactionSource = ReactionSource(insect.GetEffect<GrassPrimer>());
                 insect.RemoveEffect<WaterPrimer>();
                 insect.RemoveEffect<GrassPrimer>();
-                insect.germinateInternalCooldown = 2f;
-                insect.ApplyEffect(new GerminateEffect(insect, 2f, 1, reactionSource));
+                ReactionFlights.Begin(insect, ElementalType.Water, ElementalType.Grass, new GerminateEffect(insect, 2f, 1, reactionSource));
             }
         }
     }

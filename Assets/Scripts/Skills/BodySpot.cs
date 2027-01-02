@@ -3,7 +3,8 @@ using UnityEngine;
 using UnityEngine.Rendering;
 
 // what is drawn on one body right now, over it and behind it (BodyLights). everything is asked for anew every frame: a square of light
-// whose shader works it out (Light), a sparkle of a sheet (Spark), and the Poison Shroom's hold on the body itself (Glow, Grip, Skin).
+// whose shader works it out (Light), a sparkle of a sheet (Spark), and on the body itself the Poison Shroom's hold (Glow, Grip, Skin) and the
+// colours of elemental reactions (React).
 // what nobody asks for any more goes. it is sorted a hair in front of the body or behind it, so whatever stands in front of the body
 // covers it too, and it is hidden while the body is (fog, darkness, under the ground). once the body is gone the rest plays on where it was
 public class BodySpot
@@ -12,7 +13,7 @@ public class BodySpot
     private const float InFront = 0.003f, Behind = 0.003f;
     private const string MindBodyLook = "MindBody";
     // the kinds of MindBody.shader, and how far round the picture each has to reach, in game pixels: 6 and the warp's 3, or the warp's
-    private const float GlowKind = 0f, CopyKind = 1f, SkinKind = 2f;
+    private const float GlowKind = 0f, CopyKind = 1f, SkinKind = 2f, ReactKind = 3f;
     private const int GlowRoom = 10, CopyRoom = 4;
     // in front of it from the back: its copy, what lies on its skin, then what the shows ask for
     private const int GlowOrder = 10, CopyOrder = 0, SkinOrder = 1;
@@ -20,6 +21,8 @@ public class BodySpot
     private static readonly int SpriteTintId = Shader.PropertyToID("_SpriteTint"), SpriteTintById = Shader.PropertyToID("_SpriteTintBy");
     private static readonly int FlashId = Shader.PropertyToID("_Flash"), HoldId = Shader.PropertyToID("_Hold"), MiddleId = Shader.PropertyToID("_Middle");
     private static readonly int SkinId = Shader.PropertyToID("_Skin"), VeinsFromId = Shader.PropertyToID("_VeinsFrom");
+    private static readonly int ReactId = Shader.PropertyToID("_React"), ReactIceId = Shader.PropertyToID("_ReactIce"), ReactCrackId = Shader.PropertyToID("_ReactCrack");
+    private static readonly int ReactGlassId = Shader.PropertyToID("_ReactGlass"), ReactCoatId = Shader.PropertyToID("_ReactCoat"), ReactLightId = Shader.PropertyToID("_ReactLight");
     private static readonly int TintColorId = Shader.PropertyToID("_TintColor"), TintAmountId = Shader.PropertyToID("_TintAmount"), TintLiftId = Shader.PropertyToID("_TintLift");
 
     // the bodies a copy stands in for right now, and how far it is pushed out of its shape, 0 to 1
@@ -64,6 +67,8 @@ public class BodySpot
     private float _glow, _grip, _gripTime, _purple, _tintShare;
     private bool _held, _skin;
     private Vector3 _skinNumbers;
+    private ReactionNumbers _reactions;
+    private float _reactionSeed;
 
     // it isn't drawn right now, and not by a copy that stands in for it either
     public static bool IsOff(SpriteRenderer body) => body.forceRenderingOff && !copied.ContainsKey(body);
@@ -117,6 +122,7 @@ public class BodySpot
         _glow = _grip = _gripTime = _purple = 0f;
         _tintShare = 1f;
         _held = _skin = false;
+        _reactions = null;
         if (Body == null) return;
         Insect insect = on as Insect;
         // what was on it as it died plays on over it
@@ -216,11 +222,18 @@ public class BodySpot
         _skinNumbers = new Vector3(seconds, there, pulse);
     }
 
+    // the colours of the elemental reactions on it (ReactionBody in ElementReactions.hlsl), worked out already. seed: a whole number of its own
+    public void React(ReactionNumbers numbers, float seed)
+    {
+        _reactions = numbers;
+        _reactionSeed = seed;
+    }
+
     // ---------- at the end of the frame ----------
 
     public void Finish()
     {
-        if (Body != null && (_glow > 0.02f || _held || _skin)) DrawMind();
+        if (Body != null && (_glow > 0.02f || _held || _skin || _reactions != null)) DrawMind();
         StandIn(Body != null && _held && MindBody != null);
         foreach (LightSlot slot in lights)
         {
@@ -244,6 +257,8 @@ public class BodySpot
         if (MindBody == null || Body.sprite == null) return;
         if (_glow > 0.02f) Over(false, GlowOrder, GlowRoom, GlowKind);
         if (_held) Over(true, CopyOrder, CopyRoom, CopyKind);
+        // the whole body in their colours, veins and all, over it
+        else if (_reactions != null) Over(true, SkinOrder, 0, ReactKind);
         else if (_skin) Over(true, SkinOrder, CopyRoom, SkinKind);
     }
 
@@ -276,6 +291,15 @@ public class BodySpot
         look.SetVector(HoldId, new Vector4(_grip, _gripTime, _purple, 0f));
         if (kind == GlowKind) return;
         look.SetVector(SkinId, new Vector4(_skinNumbers.x, _skinNumbers.y, _skinNumbers.z, _skin ? 1f : 0f));
+        look.SetVector(ReactId, new Vector4(Size.x * 0.5f, Size.y * 0.5f, _reactionSeed, _reactions != null ? 1f : 0f));
+        if (_reactions != null)
+        {
+            look.SetVector(ReactIceId, _reactions.ice);
+            look.SetVector(ReactCrackId, _reactions.crack);
+            look.SetVector(ReactGlassId, _reactions.glass);
+            look.SetVector(ReactCoatId, _reactions.coat);
+            look.SetVector(ReactLightId, _reactions.light);
+        }
         Sprite sprite = Body.sprite;
         Vector3 big = Body.transform.lossyScale;
         Vector2 cell = (Vector2)_box.center * sprite.pixelsPerUnit + sprite.pivot;

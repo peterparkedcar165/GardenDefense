@@ -27,6 +27,7 @@ public class BodyLights : MonoBehaviour
                 MindControlledLight.Forget();
                 HealLight.Forget();
                 SnowMarkLight.Forget();
+                ReactionLight.Forget();
                 shared = new GameObject("BodyLights") { layer = LayerMask.NameToLayer("Ignore Raycast") }.AddComponent<BodyLights>();
             }
             return shared;
@@ -34,6 +35,9 @@ public class BodyLights : MonoBehaviour
     }
 
     public static void Add(BodyShow show) => Shared.shows.Add(show);
+
+    // where a show puts what it draws beside a body and not on it
+    public static Transform Group => Shared.transform;
 
     // the spot on a body, from now until whoever asked for it lets go of it (Release)
     public static BodySpot Hold(Entity on)

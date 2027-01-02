@@ -749,6 +749,7 @@ public abstract class Entity : MonoBehaviour
             NextHitShieldMultiplier = 3f;
             try { Damage(brittleDamage, damageType, ElementalType.Grass, source, false, ReactionHitTags); }
             finally { NextHitShieldMultiplier = 1f; }
+            ReactionLight.BrittleHit(this);
             // Botanical Alchemy: every bonus hit pays the plant that applied the Brittle
             MulchManager.ReactionEvent(brittle, brittle.source, transform.position);
         }
@@ -1007,7 +1008,11 @@ public abstract class Entity : MonoBehaviour
                 OnCriticalHit?.Invoke(source, this);
                 // Botanical Alchemy: every crit a Fractured insect takes pays the plant that applied the Fracture
                 FractureEffect fracture = GetEffect<FractureEffect>();
-                if (fracture != null) MulchManager.ReactionEvent(fracture, fracture.source, transform.position);
+                if (fracture != null)
+                {
+                    ReactionLight.Crit(this);
+                    MulchManager.ReactionEvent(fracture, fracture.source, transform.position);
+                }
             }
         }
 
@@ -2108,6 +2113,8 @@ public abstract class Entity : MonoBehaviour
 
         activeEffects.Add(effect);
         effect.OnApply();
+        // what Freeze, Frostbite, Fracture, Brittle, Steam, Sludge and Corrosion look like, wherever they come from
+        ReactionLight.Applied(this, effect);
         // Discoveries: a reaction is found the first time it happens on an insect (Tommy, 2026-11-30)
         if (this is Insect) EncyclopediaFinds.EffectApplied(effect);
         // Botanical Alchemy: an elemental reaction landing pays the plant that set it off

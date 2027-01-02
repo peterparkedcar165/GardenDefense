@@ -2,6 +2,9 @@ using UnityEngine;
 
 public class FreezeEffect : HardCrowdControl, IElementalAffinityEffect
 {
+    // seconds until Water and Ice freeze the same insect again, counted from the touch of the two (Tommy, 2027-01-02)
+    public const float WaitForNext = 5f;
+
     private float physicalResistBonus;
     private float physicalArmorBonus;
 

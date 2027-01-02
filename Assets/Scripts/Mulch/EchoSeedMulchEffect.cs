@@ -10,7 +10,8 @@ using UnityEngine;
 // its damage in that frame both count. primers aren't doubled, so reactions don't cascade
 // (proposal: Tommy's rule is "applies its on hit effects twice"). the plant's other on hit effects
 // (waterlily's splash, Plant.RepeatOnHitEffects) happen again repeatDelay seconds later
-// (Tommy, 2026-11-22: splash twice, with a little delay)
+// (Tommy, 2026-11-22: splash twice, with a little delay). a reaction its attack sets off begins a moment later (ReactionFlights): it counts
+// with the attack that set it off, and its second one comes as it begins
 public class EchoSeedMulchEffect : MulchEffect
 {
     private readonly EchoSeedMulchData typedData;
@@ -34,6 +35,8 @@ public class EchoSeedMulchEffect : MulchEffect
     // the insects echoed in this very frame, so debuffs their hit puts on after its damage are echoed too
     private int echoNowFrame = -1;
     private readonly HashSet<Entity> echoNow = new HashSet<Entity>();
+    // reactions on their way that come a second time as they begin
+    private readonly List<StatusEffect> coming = new List<StatusEffect>();
 
     public EchoSeedMulchEffect(EchoSeedMulchData data, MulchItem item) : base(item)
     {
@@ -46,6 +49,7 @@ public class EchoSeedMulchEffect : MulchEffect
         listening = true;
         Entity.OnHit += HandleHit;
         Entity.OnEffectApplied += HandleEffect;
+        ReactionFlights.OnSetOff += Record;
         Plant.OnGroupedAttack += HandleGroupedAttack;
     }
 
@@ -55,6 +59,8 @@ public class EchoSeedMulchEffect : MulchEffect
         listening = false;
         Entity.OnHit -= HandleHit;
         Entity.OnEffectApplied -= HandleEffect;
+        ReactionFlights.OnSetOff -= Record;
+        coming.Clear();
         Plant.OnGroupedAttack -= HandleGroupedAttack;
     }
 
@@ -159,6 +165,13 @@ public class EchoSeedMulchEffect : MulchEffect
 
     private void HandleEffect(StatusEffect effect)
     {
+        if (effect == null || !ReferenceEquals(effect, ReactionFlights.Landing)) Record(effect);
+        // counted as it was set off
+        else if (coming.Remove(effect) && OwnerAlive) Echo(effect);
+    }
+
+    private void Record(StatusEffect effect)
+    {
         if (echoing || !OwnerAlive || effect == null || effect.source != Owner) return;
         if (effect.target is not Insect || effect.effectType != StatusEffect.Type.negative) return;
         // what an insect under his Mind Control inflicts comes from its own hit, not from the Poison Shroom's attack
@@ -180,6 +193,13 @@ public class EchoSeedMulchEffect : MulchEffect
     private void Echo(StatusEffect effect)
     {
         if (effect.target == null || effect.target.health <= 0f) return;
+        if (ReactionFlights.Coming(effect))
+        {
+            // without those whose insect died before they began
+            coming.RemoveAll(one => !ReactionFlights.Coming(one));
+            coming.Add(effect);
+            return;
+        }
         // a direct copy (no reflection), with its own tick timer (StatusEffect.CopyForEcho)
         StatusEffect copy = effect.CopyForEcho();
         // the copy's duration was already scaled by the duration stats when the original landed

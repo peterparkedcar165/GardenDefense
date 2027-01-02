@@ -1,14 +1,17 @@
 // a body the Poison Shroom's mind works on (Tommy, 2027-01-01, GD - Poison Shroom Confusion Prompt), drawn from the picture it shows
 // this frame (BodyPicture.hlsl): the glow round its shape, a copy of it with its rows pushed about and turned purple, which stands in
-// for the body itself, and Neurotoxin's veins over its skin (GD - Poison Shroom Mind Effects Prompt), on the copy or on the body. the copy wears the tint and the red of a hit that the body has on (SpriteHitFlash, SpriteLitTint). lit as the
-// body is. Tommy's numbers are in MindLight.hlsl and MindEffects.hlsl, and it is set up by BodySpot
+// for the body itself, and Neurotoxin's veins over its skin (GD - Poison Shroom Mind Effects Prompt), on the copy or on the body. and the
+// colours elemental reactions give a body (2027-01-02, GD - Elemental Reactions Prompt), on the copy, or drawn over the body where nothing
+// holds it. the copy and those wear the tint and the red of a hit that the body has on (SpriteHitFlash, SpriteLitTint). lit as the body is.
+// Tommy's numbers are in MindLight.hlsl, MindEffects.hlsl and ElementReactions.hlsl, and it is set up by BodySpot
 Shader "GardenDefense/MindBody"
 {
     Properties
     {
         _MainTex("Diffuse", 2D) = "white" {}
 
-        // across and up in game pixels, which of them it is (0 the glow, 1 the copy, 2 only the veins), and seconds
+        // across and up in game pixels, which of them it is (0 the glow, 1 the copy, 2 only the veins, 3 the body in the
+        // colours of its reactions), and seconds
         [HideInInspector] _Quad("Quad", Vector) = (84,84,0,0)
         // the pixel the middle of the body is in, from the square's corner, and how strong the glow is
         [HideInInspector] _Middle("Middle", Vector) = (42,42,0,0)
@@ -19,6 +22,15 @@ Shader "GardenDefense/MindBody"
         // the map of the veins, numbers and no picture, and where its middle is in the body's picture and how big a pixel of that is drawn
         [HideInInspector] _Veins("Veins", 2D) = "white" {}
         [HideInInspector] _VeinsFrom("Veins From", Vector) = (32,32,1,1)
+        // elemental reactions: half of what is drawn of it, wide and high, its own number, and 1 with any. the cracks are numbers and no
+        // picture. then what ReactionBody of ElementReactions.hlsl is told
+        [HideInInspector] _React("React", Vector) = (32,32,0,0)
+        [HideInInspector] _Cracks("Cracks", 2D) = "black" {}
+        [HideInInspector] _ReactIce("React Ice", Vector) = (0,0,0,0)
+        [HideInInspector] _ReactCrack("React Crack", Vector) = (0,0,0,0)
+        [HideInInspector] _ReactGlass("React Glass", Vector) = (0,0,0,0)
+        [HideInInspector] _ReactCoat("React Coat", Vector) = (0,0,0,0)
+        [HideInInspector] _ReactLight("React Light", Vector) = (0,0,0,0)
         // the picture (BodyPicture.hlsl)
         [HideInInspector] _Sheet("Sheet", 2D) = "black" {}
         [HideInInspector] _Cell("Cell", Vector) = (0,0,64,64)
@@ -84,6 +96,12 @@ Shader "GardenDefense/MindBody"
                 float4 _Hold;
                 float4 _Skin;
                 float4 _VeinsFrom;
+                float4 _React;
+                float4 _ReactIce;
+                float4 _ReactCrack;
+                float4 _ReactGlass;
+                float4 _ReactCoat;
+                float4 _ReactLight;
                 BODY_PICTURE
                 half4 _SpriteTint;
                 float4 _SpriteTintBy;
@@ -103,6 +121,19 @@ Shader "GardenDefense/MindBody"
             }
 
             float4 Picture(float2 here) { return BodyPictureAt(BODY_CELL(here), _Cell, _SheetSize.xy); }
+
+            TEXTURE2D(_Cracks);
+
+            // for ElementReactions.hlsl, which counts from the body's middle: whether the picture is there, and the cracks
+            float Solid(float2 p) { return Picture(p + _Middle.xy + 0.5).a > 0.157 ? 1.0 : 0.0; }
+            float4 Cracks(float2 p)
+            {
+                float2 at = p + float2(64.0, 63.0);
+                return any(at < 0.0) || any(at > 127.0) ? float4(0.0, 0.0, 0.0, 0.0) : LOAD_TEXTURE2D(_Cracks, int2(at));
+            }
+            #define ER_ALPHA(p) Solid(p)
+            #define ER_CRACKS(p) Cracks(p)
+            #include "ElementReactions.hlsl"
 
             // how far the row this many pixels up in the square is pushed to the right
             float Pushed(float up) { return _Hold.x <= 0.0 ? 0.0 : MindWarp(64.0 - (up - _Middle.y), _Hold.y, _Hold.x); }
@@ -160,20 +191,23 @@ Shader "GardenDefense/MindBody"
                 float2 from = here - float2(Pushed(floor(here.y)), 0.0);
                 float4 own = Picture(from);
                 if (own.a <= 0.0) discard;
-                if (_Quad.z > 1.5)
+                if (_Quad.z > 1.5 && _Quad.z < 2.5)
                 {
                     float4 skin = Veins(float4(LinearToSRGB(own.rgb), own.a), from);
                     skin.a *= input.color.a;
                     return half4(Lit(input, SRGBToLinear(skin.rgb)) * skin.a, skin.a);
                 }
                 own.rgb = SpriteTinted(own.rgb * input.color.rgb, _SpriteTint.rgb, _SpriteTintBy.x, _SpriteTintBy.y);
-                float3 plain = LinearToSRGB(own.rgb), drawn = MindTint(plain, _Hold.z);
+                float3 plain = LinearToSRGB(own.rgb), drawn = _Hold.z > 0.0 ? MindTint(plain, _Hold.z) : plain;
                 if (_Skin.w > 0.5)
                 {
                     float4 skin = Veins(float4(plain, own.a), from);
                     drawn = lerp(drawn, skin.rgb, saturate(skin.a / own.a));
                 }
                 drawn = lerp(SRGBToLinear(drawn), _Flash.rgb, _Flash.a);
+                // last of all, over the red of a hit too
+                [branch] if (_React.w > 0.5)
+                    drawn = SRGBToLinear(ReactionBody(LinearToSRGB(drawn), floor(from) - _Middle.xy, _React.xy, _Quad.w, _React.z, _ReactIce, _ReactCrack, _ReactGlass, _ReactCoat, _ReactLight));
                 half a = own.a * input.color.a;
                 return half4(Lit(input, drawn) * a, a);
             }

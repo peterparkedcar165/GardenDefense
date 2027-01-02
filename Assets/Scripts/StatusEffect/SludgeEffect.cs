@@ -33,6 +33,8 @@ public class SludgeEffect : StatusEffect
         if (hasDoT)
         {
             target.RemoveEffect<SludgeEffect>();
+            // it stays to be seen for a while
+            ReactionLight.SludgeUsedUp(target);
             // Botanical Alchemy: used up on the spot, which pays the plant that applied it
             MulchManager.ReactionEvent(this, source, target.transform.position);
         }

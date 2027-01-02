@@ -85,9 +85,22 @@ public class PlantWidget : MonoBehaviour
 
     // an icon just above the bars and drawn in front of them, up even while the bars are hidden (an insect's primer:
     // Tommy, 2026-12-18, "always" on top of its health bar). a sprite renderer of its own, not part of the canvas, so
-    // hiding the bars leaves it up. the newest one set shows; each goes by the key it was set with
-    private readonly List<KeyValuePair<object, Sprite>> topIcons = new List<KeyValuePair<object, Sprite>>();
-    private SpriteRenderer topIcon;
+    // hiding the bars leaves it up. the newest one set shows; each goes by the key it was set with. they fade in and out (Tommy,
+    // 2027-01-02: "when elemental primers get consumed or when they appear, they should fade in and out"), so one that is
+    // cleared is still drawn for a moment
+    public const float IconFadeSeconds = 0.2f;
+    private class TopIcon
+    {
+        public object key;
+        public Sprite sprite;
+        public SpriteRenderer drawn;
+        // 0 to 1
+        public float shown;
+        public bool leaves;
+    }
+    private readonly List<TopIcon> topIcons = new List<TopIcon>();
+    private readonly Stack<SpriteRenderer> spareIcons = new Stack<SpriteRenderer>();
+    private Transform topIconGroup;
     private float topIconScale = 1f;
     private int topIconGap = 1;
     private bool topIconAllowed = true;
@@ -308,56 +321,104 @@ public class PlantWidget : MonoBehaviour
     // pixels between the widget's top and the icon's bottom
     public void SetTopIcon(object key, Sprite sprite, float scale, int gapPixels)
     {
-        topIcons.RemoveAll(entry => entry.Key == key);
-        topIcons.Add(new KeyValuePair<object, Sprite>(key, sprite));
         topIconScale = scale;
         topIconGap = Mathf.Max(0, gapPixels);
-        RefreshTopIcon();
+        if (sprite == null || Style == null) return;
+        // the same picture is still going: a renewed primer, which keeps it as it is
+        TopIcon icon = topIcons.Find(one => one.key == key || (one.leaves && one.sprite == sprite));
+        if (icon != null) topIcons.Remove(icon);
+        else icon = new TopIcon { drawn = NewTopIcon() };
+        icon.key = key;
+        icon.sprite = icon.drawn.sprite = sprite;
+        icon.leaves = false;
+        topIcons.Add(icon);
     }
 
+    // it fades out from here. one that was never seen is gone at once
     public void ClearTopIcon(object key)
     {
-        if (topIcons.RemoveAll(entry => entry.Key == key) > 0) RefreshTopIcon();
+        TopIcon icon = topIcons.Find(one => one.key == key && !one.leaves);
+        if (icon == null) return;
+        icon.key = null;
+        icon.leaves = true;
+        if (icon.shown <= 0f || !topIconAllowed) DropTopIcon(icon);
     }
 
-    // false hides the icon without forgetting it (the owner dying, or hidden in the dark)
+    // it is there at once (a tutorial about it pauses the game)
+    public void FinishTopIcon(object key)
+    {
+        TopIcon icon = topIcons.Find(one => one.key == key);
+        if (icon != null) icon.shown = 1f;
+    }
+
+    // false hides the icon without forgetting it (the owner dying, or hidden in the dark). one on its way out is gone then
     public void SetTopIconAllowed(bool allowed)
     {
         if (topIconAllowed == allowed) return;
         topIconAllowed = allowed;
-        RefreshTopIcon();
+        for (int i = topIcons.Count - 1; i >= 0; i--)
+        {
+            if (!allowed && topIcons[i].leaves) DropTopIcon(topIcons[i]);
+            else topIcons[i].drawn.enabled = allowed && topIcons[i].shown > 0f;
+        }
     }
 
-    private void RefreshTopIcon()
+    private void DropTopIcon(TopIcon icon)
     {
-        Sprite sprite = topIcons.Count > 0 ? topIcons[topIcons.Count - 1].Value : null;
-        bool show = sprite != null && topIconAllowed && Style != null;
-        if (topIcon == null)
+        topIcons.Remove(icon);
+        icon.drawn.enabled = false;
+        spareIcons.Push(icon.drawn);
+    }
+
+    private SpriteRenderer NewTopIcon()
+    {
+        if (spareIcons.Count > 0) return spareIcons.Pop();
+        if (topIconGroup == null)
         {
-            if (!show) return;
-            GameObject go = new GameObject("TopIcon");
-            go.transform.SetParent(transform, false);
-            // it sorts on its own, so an insect drawn under the tree tops (a sorting group on the insect) still has it
+            topIconGroup = new GameObject("TopIcons").transform;
+            topIconGroup.SetParent(transform, false);
+            // they sort on their own, so an insect drawn under the tree tops (a sorting group on the insect) still has them
             // in front of its bar
-            UnityEngine.Rendering.SortingGroup group = go.AddComponent<UnityEngine.Rendering.SortingGroup>();
+            UnityEngine.Rendering.SortingGroup group = topIconGroup.gameObject.AddComponent<UnityEngine.Rendering.SortingGroup>();
             group.sortAtRoot = true;
             group.sortingLayerName = Style.sortingLayer;
             group.sortingOrder = Style.sortingOrder + 1;
-            topIcon = go.AddComponent<SpriteRenderer>();
-            topIcon.sortingLayerName = Style.sortingLayer;
-            topIcon.sortingOrder = Style.sortingOrder + 1;
         }
-        topIcon.sprite = sprite;
-        if (topIcon.enabled != show) topIcon.enabled = show;
+        SpriteRenderer made = new GameObject("TopIcon").AddComponent<SpriteRenderer>();
+        made.transform.SetParent(topIconGroup, false);
+        made.sortingLayerName = Style.sortingLayer;
+        made.enabled = false;
+        return made;
+    }
+
+    // the newest one fades in, the others out. true while any can be seen
+    private bool FadeTopIcons()
+    {
+        bool any = false, newest = true;
+        float step = Time.deltaTime / IconFadeSeconds;
+        for (int i = topIcons.Count - 1; i >= 0; i--)
+        {
+            TopIcon icon = topIcons[i];
+            bool shows = !icon.leaves && newest;
+            if (shows) newest = false;
+            icon.shown = Mathf.MoveTowards(icon.shown, shows ? 1f : 0f, step);
+            if (icon.leaves && icon.shown <= 0f) { DropTopIcon(icon); continue; }
+            bool drawn = topIconAllowed && icon.shown > 0f;
+            if (icon.drawn.enabled != drawn) icon.drawn.enabled = drawn;
+            if (!drawn) continue;
+            any = true;
+            icon.drawn.sortingOrder = i;
+            icon.drawn.color = new Color(1f, 1f, 1f, Mathf.SmoothStep(0f, 1f, icon.shown));
+        }
+        return any;
     }
 
     // the icon's drawn part centred on the bar, its lowest drawn pixel topIconGap art pixels above the widget's highest
     // one. the drawn part comes from the sprite's tight mesh, so the blank margins round each icon (not the same on
     // every element's) don't count
-    private void PlaceTopIcon()
+    private void PlaceTopIcon(SpriteRenderer drawn)
     {
-        Sprite sprite = topIcon.sprite;
-        if (sprite == null) return;
+        Sprite sprite = drawn.sprite;
         // a canvas unit is this many world units, so the icon's local scale is its world scale over it
         float unit = Mathf.Max(1, Style.pixelScale) / PixelsPerUnit;
         float scale = topIconScale / unit;
@@ -376,7 +437,7 @@ public class PlantWidget : MonoBehaviour
         }
         if (float.IsPositiveInfinity(minY)) { minX = maxX = 0f; minY = sprite.bounds.min.y; }
         Vector3 local = new Vector3(-(minX + maxX) * 0.5f * scale, topEdge + topIconGap - minY * scale, 0f);
-        Transform icon = topIcon.transform;
+        Transform icon = drawn.transform;
         if (icon.localScale != localScale) icon.localScale = localScale;
         if (icon.localPosition != local) icon.localPosition = local;
     }
@@ -576,7 +637,7 @@ public class PlantWidget : MonoBehaviour
         MeasureSpriteTop();
         // the top icon keeps the widget placed while the bars are hidden
         bool barsShown = canvas != null && canvas.enabled;
-        bool iconShown = topIcon != null && topIcon.enabled;
+        bool iconShown = FadeTopIcons();
         if (Style == null || canvas == null || (!barsShown && !iconShown)) return;
         if (layoutDirty || builtWidth != Width) Layout();
 
@@ -604,7 +665,9 @@ public class PlantWidget : MonoBehaviour
         Vector3 placed = new Vector3(pos.x + shift.x - HitShake.ShiftOf(owner), pos.y + shift.y + heightPixels / ppu, pos.z);
         if (transform.position != placed) transform.position = placed;
 
-        if (iconShown) PlaceTopIcon();
+        if (iconShown)
+            foreach (TopIcon icon in topIcons)
+                if (icon.drawn.enabled) PlaceTopIcon(icon.drawn);
         if (!barsShown) return;
 
         float totalDisplay = maxHealth + shield;

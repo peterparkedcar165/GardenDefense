@@ -37,47 +37,50 @@ public class WindPrimer : ElementalDebuff
         {
             insect.RemoveEffect<FirePrimer>();
             insect.RemoveEffect<WindPrimer>();
-            insect.StartCoroutine(WindshearDelay(insect, source, ElementalType.Fire));
+            ReactionFlights.BeginWindshear(insect, ElementalType.Fire, source, BurstDamage(source));
             return;
         }
         if (insect.HasEffect<IcePrimer>())
         {
             insect.RemoveEffect<IcePrimer>();
             insect.RemoveEffect<WindPrimer>();
-            insect.StartCoroutine(WindshearDelay(insect, source, ElementalType.Ice));
+            ReactionFlights.BeginWindshear(insect, ElementalType.Ice, source, BurstDamage(source));
             return;
         }
         if (insect.HasEffect<WaterPrimer>())
         {
             insect.RemoveEffect<WaterPrimer>();
             insect.RemoveEffect<WindPrimer>();
-            insect.StartCoroutine(WindshearDelay(insect, source, ElementalType.Water));
+            ReactionFlights.BeginWindshear(insect, ElementalType.Water, source, BurstDamage(source));
             return;
         }
         if (insect.HasEffect<PoisonPrimer>())
         {
             insect.RemoveEffect<PoisonPrimer>();
             insect.RemoveEffect<WindPrimer>();
-            insect.StartCoroutine(WindshearDelay(insect, source, ElementalType.Poison));
+            ReactionFlights.BeginWindshear(insect, ElementalType.Poison, source, BurstDamage(source));
             return;
         }
         if (insect.HasEffect<GrassPrimer>())
         {
             insect.RemoveEffect<GrassPrimer>();
             insect.RemoveEffect<WindPrimer>();
-            insect.StartCoroutine(WindshearDelay(insect, source, ElementalType.Grass));
+            ReactionFlights.BeginWindshear(insect, ElementalType.Grass, source, BurstDamage(source));
             return;
         }
 
         insect.RemoveEffect<WindPrimer>();
     }
 
-    private static IEnumerator WindshearDelay(Insect target, Entity source, ElementalType primerElement)
+    // the balls have touched it (ReactionFlights): it goes off now. halfDamage: of each hit, worked out as the two primers met
+    public static void Windshear(Insect target, Entity source, ElementalType primerElement, float halfDamage) =>
+        target.StartCoroutine(WindshearDelay(target, source, primerElement, halfDamage));
+
+    private static IEnumerator WindshearDelay(Insect target, Entity source, ElementalType primerElement, float halfDamage)
     {
         StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Windshear", new Color(0.85f, 1f, 0.85f), true);
         OnWindshearReaction?.Invoke(target, primerElement);
         Vector3 at = target.transform.position;
-        float halfDamage = BurstDamage(source);
 
         // Botanical Alchemy: setting Windshear off pays the Wind plant, and so does each of its two hits (Tommy,
         // 2026-11-23), at most the cap for this one reaction
@@ -85,6 +88,7 @@ public class WindPrimer : ElementalDebuff
         MulchManager.PayReaction(source, at, ref applied);
 
         yield return FirstBurstWait;
+        if (target != null && target.IsAlive) ReactionLight.Windshear(target, primerElement);
         Burst(target, halfDamage, ElementalType.Wind, source, ref burstPayouts);
         yield return SecondBurstWait;
         Burst(target, halfDamage, primerElement, source, ref burstPayouts);

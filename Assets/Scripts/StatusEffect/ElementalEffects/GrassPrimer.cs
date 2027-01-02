@@ -18,28 +18,27 @@ public class GrassPrimer : ElementalDebuff
         {
             insect.RemoveEffect<GrassPrimer>();
             insect.RemoveEffect<FirePrimer>();
-            insect.ApplyEffect(new BurnEffect(insect, 6f, 1, source));
+            ReactionFlights.Begin(insect, ElementalType.Fire, ElementalType.Grass, new BurnEffect(insect, 6f, 1, source));
         }
         else if (insect.HasEffect<IcePrimer>())
         {
             insect.RemoveEffect<GrassPrimer>();
             insect.RemoveEffect<IcePrimer>();
-            insect.ApplyEffect(new BrittleEffect(insect, 8f, 1, source));
+            ReactionFlights.Begin(insect, ElementalType.Ice, ElementalType.Grass, new BrittleEffect(insect, 8f, 1, source));
         }
         else if (insect.HasEffect<PoisonPrimer>())
         {
             insect.RemoveEffect<GrassPrimer>();
             insect.RemoveEffect<PoisonPrimer>();
-            insect.ApplyEffect(new PoisonedEffect(insect, 8f, 1, source));
+            ReactionFlights.Begin(insect, ElementalType.Grass, ElementalType.Poison, new PoisonedEffect(insect, 8f, 1, source));
         }
         else if (insect.HasEffect<WaterPrimer>())
         {
-            if (insect.germinateInternalCooldown <= 0)
+            if (insect.germinateInternalCooldown <= 0 && !ReactionFlights.Coming<GerminateEffect>(insect))
             {
                 insect.RemoveEffect<GrassPrimer>();
                 insect.RemoveEffect<WaterPrimer>();
-                insect.germinateInternalCooldown = 2f;
-                insect.ApplyEffect(new GerminateEffect(insect, 2f, 1, source));
+                ReactionFlights.Begin(insect, ElementalType.Water, ElementalType.Grass, new GerminateEffect(insect, 2f, 1, source));
             }
         }
     }

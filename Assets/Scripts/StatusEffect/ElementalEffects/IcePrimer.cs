@@ -18,28 +18,27 @@ public class IcePrimer : ElementalDebuff
         {
             insect.RemoveEffect<IcePrimer>();
             insect.RemoveEffect<FirePrimer>();
-            insect.ApplyEffect(new FractureEffect(insect, 8f, 1, source));
+            ReactionFlights.Begin(insect, ElementalType.Fire, ElementalType.Ice, new FractureEffect(insect, 8f, 1, source));
         }
         else if (insect.HasEffect<GrassPrimer>())
         {
             insect.RemoveEffect<IcePrimer>();
             insect.RemoveEffect<GrassPrimer>();
-            insect.ApplyEffect(new BrittleEffect(insect, 8f, 1, source));
+            ReactionFlights.Begin(insect, ElementalType.Ice, ElementalType.Grass, new BrittleEffect(insect, 8f, 1, source));
         }
         else if (insect.HasEffect<PoisonPrimer>())
         {
             insect.RemoveEffect<IcePrimer>();
             insect.RemoveEffect<PoisonPrimer>();
-            insect.ApplyEffect(new FrostbiteEffect(insect, 6f, 1, source));
+            ReactionFlights.Begin(insect, ElementalType.Ice, ElementalType.Poison, new FrostbiteEffect(insect, 6f, 1, source));
         }
         else if (insect.HasEffect<WaterPrimer>())
         {
-            if (insect.freezeInternalCooldown <= 0)
+            if (insect.freezeInternalCooldown <= 0 && !ReactionFlights.Coming<FreezeEffect>(insect))
             {
                 insect.RemoveEffect<IcePrimer>();
                 insect.RemoveEffect<WaterPrimer>();
-                insect.freezeInternalCooldown = 5f;
-                insect.ApplyEffect(new FreezeEffect(insect, 3f * (1f + source.elementalAffinity), 1, source));
+                ReactionFlights.Begin(insect, ElementalType.Water, ElementalType.Ice, new FreezeEffect(insect, 3f * (1f + source.elementalAffinity), 1, source));
             }
         }
     }

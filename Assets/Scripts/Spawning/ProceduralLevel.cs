@@ -99,6 +99,8 @@ public class ProceduralLevel : SpawnManager
         WaterReflections.Create(config);
         // a thin green line round every plant, a red one round every insect (Tommy, 2026-12-27)
         FriendFoeOutlines.Create(GetInsectPrefabs());
+        // the looks of elemental reactions, so the first one of a level doesn't stop it for a moment
+        ReactionLight.Load();
         FertilizerSelectionUI.instance?.Configure(config.fertilizers);
         FertilizerManager.instance?.ResetForLevel();
         MulchManager.instance?.ResetForLevel();

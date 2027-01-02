@@ -89,6 +89,7 @@ public class CorrosionEffect : StatusEffect
         double increment = RatePerSecond;
         totalArmorReduction += increment;
         target.armorAdder -= (float)increment;
+        ReactionLight.ArmorTaken(target);
         // Botanical Alchemy: every armor drop pays the plant that applied it (the reaction's only)
         if (reaction) MulchManager.ReactionEvent(this, source, target.transform.position);
     }

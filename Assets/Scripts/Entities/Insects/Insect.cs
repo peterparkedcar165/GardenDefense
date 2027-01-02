@@ -1137,6 +1137,12 @@ public abstract class Insect : Entity, IAttackable
         if (_widget != null) _widget.ClearTopIcon(key);
     }
 
+    // it is there at once, without fading in
+    public void FinishTopIcon(object key)
+    {
+        if (_widget != null) _widget.FinishTopIcon(key);
+    }
+
     protected virtual Vector3 AimPointOffset => Vector3.zero;
 
     private void SyncAimPoint()
