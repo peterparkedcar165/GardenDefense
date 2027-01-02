@@ -45,13 +45,16 @@ public class BurnEffect : DoTEffect, IElementalAffinityEffect
         return $"Deal <color=orange><b>{total:F0}</b></color> <color=orange>Fire</color> <color=#FFB6C1>Magic</color> damage per second.";
     }
 
+    public override void ShowName() =>
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Burn", new Color(1f, 0.4f, 0f), IsReaction);
+
     public override void OnApply()
     {
         base.OnApply();
         cachedMaxHealth = target.maxHealth;
         damagePerSecond = (healthPerSecond * cachedMaxHealth + flatPerSecond) * (1f + 0.33f * cachedelementalAffinity);
 
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Burn", new Color(1f, 0.4f, 0f), IsReaction);
+        if (!NameIsShown) ShowName();
 
         if (DarknessManager.instance != null)
         {

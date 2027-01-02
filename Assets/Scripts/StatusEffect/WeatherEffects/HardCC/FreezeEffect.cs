@@ -31,10 +31,13 @@ public class FreezeEffect : HardCrowdControl, IElementalAffinityEffect
         $"Target is completely frozen in place for <color=green><b>{duration:F1}s</b></color>. " +
         $"Armor increased by <color=green><b>{physicalArmorBonus:F0}</b></color>.";
 
+    public override void ShowName() =>
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Freeze", new Color(0f, 1f, 1f), IsReaction);
+
     public override void OnApply()
     {
         base.OnApply(); // sets the internal cooldown via InternalCooldownAfterExpiry
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Freeze", new Color(0f, 1f, 1f), IsReaction);
+        if (!NameIsShown) ShowName();
 
         Insect insect = (Insect)target;
         insect.armorAdder += physicalArmorBonus;

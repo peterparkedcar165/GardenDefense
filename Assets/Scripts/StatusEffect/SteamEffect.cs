@@ -19,9 +19,12 @@ public class SteamEffect : StatusEffect
         $"Reduce <color=#4FC3F7><b>Water Resistance</b></color> and <color=orange><b>Fire Resistance</b></color> by <color=red><b>{resistShred * 100f:F0}%</b></color>.\n" +
         $"Reduce <color=#FF6B81><b>Healing Received</b></color> by <color=red><b>{healingReduction * 100f:F0}%</b></color>.";
 
+    public override void ShowName() =>
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Steam", new Color(0.25f, 0.75f, 1f), IsReaction);
+
     public override void OnApply()
     {
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Steam", new Color(0.25f, 0.75f, 1f), IsReaction);
+        if (!NameIsShown) ShowName();
 
         Insect insect = (Insect)target;
         insect.fireResistanceAdder  -= resistShred;

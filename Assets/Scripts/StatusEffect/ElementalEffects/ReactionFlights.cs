@@ -20,8 +20,8 @@ public class ReactionFlight
 
 // when an elemental reaction begins (Tommy, 2027-01-02: "when two primers meet, the consume the primers, then the animation goes, and only when the
 // balls have touched the entity will the elemental reaction begin"). the primers are used up as the second one lands, the two balls fly in
-// for ReactionMeeting.Seconds of game time, and only then is the reaction put on, with its name, damage, Sun and Discoveries find. all
-// eleven reactions of primers go through here. it is made as they meet, so the plant that set it off may be gone by the time it begins, and an
+// for ReactionMeeting.Seconds of game time, and only then is the reaction put on, with its damage, Sun and Discoveries find. its name
+// comes as the primers go (Tommy, 2027-01-02). all eleven reactions of primers go through here. it is made as they meet, so the plant that set it off may be gone by the time it begins, and an
 // insect that dies before that has none. what no primers made (a Wood Ant's spray, what a mulch doubles or spreads) starts at once
 // without it
 public class ReactionFlights : MonoBehaviour
@@ -41,6 +41,7 @@ public class ReactionFlights : MonoBehaviour
     public static void Begin(Insect insect, ElementalType first, ElementalType second, StatusEffect reaction)
     {
         Begin(insect, first, second).reaction = reaction;
+        reaction.ShowName();
         OnSetOff?.Invoke(reaction);
     }
 
@@ -50,6 +51,7 @@ public class ReactionFlights : MonoBehaviour
         ReactionFlight flight = Begin(insect, ElementalType.Wind, used);
         flight.source = source;
         flight.windshear = damage;
+        WindPrimer.ShowWindshear(insect);
     }
 
     private static ReactionFlight Begin(Insect insect, ElementalType first, ElementalType second)

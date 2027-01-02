@@ -34,12 +34,15 @@ public class PoisonedEffect : DoTEffect, IElementalAffinityEffect
 
     public float DamagePerTickOn(Entity t) => PerTickOn(t, cachedElementalAffinity, ticks.baseInterval);
 
+    public override void ShowName() =>
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Poisoned", new Color(0.6f, 0.1f, 0.8f), IsReaction);
+
     public override void OnApply()
     {
         // uses up a Sludge on the insect like every other damage over time (it never did before)
         base.OnApply();
         if (!spread) cachedElementalAffinity = source?.elementalAffinity ?? 0f;
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Poisoned", new Color(0.6f, 0.1f, 0.8f), IsReaction);
+        if (!NameIsShown) ShowName();
         if (bubbles == null) bubbles = PoisonBubbles.Attach(target);
     }
 

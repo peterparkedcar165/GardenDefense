@@ -65,6 +65,11 @@ public class StatusEffect
         this.source = source;
     }
 
+    // its name over its target, as it begins. a reaction of two primers has shown it already, as they were used up (ReactionFlights; Tommy,
+    // 2027-01-02: "the elemental reaction indicator should appear when the primers are consumed, and not when the reaction goes off")
+    public virtual void ShowName() {}
+    protected bool NameIsShown => ReferenceEquals(ReactionFlights.Landing, this);
+
     public virtual void OnApply() {}
     public virtual void OnTick(float deltaTime) {}
     public virtual void OnExpire() {}

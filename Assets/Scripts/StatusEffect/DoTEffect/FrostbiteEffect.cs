@@ -30,13 +30,16 @@ public class FrostbiteEffect : DoTEffect
                $"Reduces Movement Speed by <color=green>{movementSlow * 100f:F0}%</color>.";
     }
 
+    public override void ShowName() =>
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Frostbite", new Color(0f, 1f, 1f), IsReaction);
+
     public override void OnApply()
     {
         base.OnApply();
         cachedMaxHealth = target.maxHealth;
         damagePerSecond = (healthPerSecond * cachedMaxHealth + flatPerSecond) * (1f + 0.33f * cachedelementalAffinity);
 
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Frostbite", new Color(0f, 1f, 1f), IsReaction);
+        if (!NameIsShown) ShowName();
 
         if (target is Insect insect)
             insect.movementSpeedMultiplier -= movementSlow;

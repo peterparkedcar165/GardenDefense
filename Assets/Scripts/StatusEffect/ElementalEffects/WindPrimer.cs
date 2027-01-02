@@ -72,13 +72,16 @@ public class WindPrimer : ElementalDebuff
         insect.RemoveEffect<WindPrimer>();
     }
 
+    // its name, as the two primers are used up
+    public static void ShowWindshear(Insect target) =>
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Windshear", new Color(0.85f, 1f, 0.85f), true);
+
     // the balls have touched it (ReactionFlights): it goes off now. halfDamage: of each hit, worked out as the two primers met
     public static void Windshear(Insect target, Entity source, ElementalType primerElement, float halfDamage) =>
         target.StartCoroutine(WindshearDelay(target, source, primerElement, halfDamage));
 
     private static IEnumerator WindshearDelay(Insect target, Entity source, ElementalType primerElement, float halfDamage)
     {
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Windshear", new Color(0.85f, 1f, 0.85f), true);
         OnWindshearReaction?.Invoke(target, primerElement);
         Vector3 at = target.transform.position;
 

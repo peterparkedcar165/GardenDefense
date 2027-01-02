@@ -63,9 +63,12 @@ public class CorrosionEffect : StatusEffect
         }
     }
 
+    public override void ShowName() =>
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Corrosion", new Color(0.6f, 0.1f, 0.8f), IsReaction);
+
     public override void OnApply()
     {
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Corrosion", new Color(0.6f, 0.1f, 0.8f), IsReaction);
+        if (!NameIsShown) ShowName();
 
         // restores whatever total was inherited from a previous instance (see OnReapply) - the old
         // instance's own OnExpire already reverted its share right before this ran

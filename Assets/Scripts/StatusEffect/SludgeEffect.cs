@@ -16,9 +16,12 @@ public class SludgeEffect : StatusEffect
     public override string GetName() => "<color=purple>Sludge</color>";
     public override string GetDescription() => $"Increase duration of <color=#9400D3><b>DoT</b></color> effects by <color=green><b>{bonusDuration:F1}s</b></color>.";
 
+    public override void ShowName() =>
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Sludge", new Color(0.6f, 0.1f, 0.8f), IsReaction);
+
     public override void OnApply()
     {
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Sludge", new Color(0.6f, 0.1f, 0.8f), IsReaction);
+        if (!NameIsShown) ShowName();
 
         bool hasDoT = false;
         foreach (StatusEffect effect in target.activeEffects)

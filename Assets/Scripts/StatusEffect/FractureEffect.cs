@@ -17,9 +17,12 @@ public class FractureEffect : StatusEffect
     public override string GetDescription() =>
         $"Increases <color=#FFD700><b>Critical Damage</b></color> taken by <color=red><b>{critDamageReceivedBonus * 100f:F0}%</b></color>.";
 
+    public override void ShowName() =>
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Fracture", new Color(0f, 1f, 1f), IsReaction);
+
     public override void OnApply()
     {
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Fracture", new Color(0f, 1f, 1f), IsReaction);
+        if (!NameIsShown) ShowName();
         target.bonusCritDamageReceivedAdder += critDamageReceivedBonus;
     }
 

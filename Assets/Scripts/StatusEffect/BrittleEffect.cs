@@ -23,9 +23,12 @@ public class BrittleEffect : StatusEffect
         $"Reduce <color=#00CED1><b>Shield Toughness</b></color> by <color=red><b>{shieldToughnessReduction * 100:F0}%</b></color>. " +
         $"(11 × (1 + <color=green><b>{cachedelementalAffinity * 100:F0}% Elemental Affinity</b></color>))";
 
+    public override void ShowName() =>
+        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Brittle", Color.green, IsReaction);
+
     public override void OnApply()
     {
-        StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Brittle", Color.green, IsReaction);
+        if (!NameIsShown) ShowName();
         target.shieldToughnessAdder -= shieldToughnessReduction;
     }
 
