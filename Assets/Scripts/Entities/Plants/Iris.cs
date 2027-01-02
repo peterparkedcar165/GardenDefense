@@ -57,6 +57,7 @@ public partial class Iris : Plant
         base.Awake();
         LoadData();
         WakeGuard();
+        IrisStrike.Load();
         // Fruitful Bloom: her Sun Yield and her Sun's cooldown, for good like any other node's stat
         if (!BuildingPreview && SkillTreeManager.HasUnlock(this, FruitfulBloomUnlock))
         {

@@ -33,6 +33,7 @@ public class IrisData : PlantData
     [Header("Her own tile (Tommy, 2026-12-31)")]
     [Tooltip("her emblem, flat on the tile she is planted on, under her while she is there and on its own while she is away")]
     public Sprite homeEmblem;
+    [Tooltip("0.5 is Tommy's: the whole sigil gets fainter under it")]
     [Range(0f, 1f)] public float homeEmblemOpacity = 0.5f;
 
     [Header("Attack, path 1: she has none and hits back instead (Tommy, 2026-12-31)")]

@@ -516,6 +516,8 @@ public partial class Iris
     // what the animator shows under it, and what was put over that
     private Sprite _underShake, _shakeShown;
 
+    private IrisBlock _block;
+
     private bool Stands => _shownState == IdleState || _shownState == GuardState;
 
     // while she stands, beside a plant or at home (Tommy, 2026-12-31), a hit knocks her shield against her and nothing else of her moves (Tommy, 2026-12-30: "can you make a shield
@@ -526,8 +528,12 @@ public partial class Iris
     protected override void ShakeFromHit(bool tick)
     {
         Sprite[] one = IrisStats?.shieldShakeRest;
-        if (tick || !Stands || one == null || one.Length == 0) base.ShakeFromHit(tick);
-        else if (_shieldShake < 0f) _shieldShake = 0f;
+        if (tick || !Stands || one == null || one.Length == 0) { base.ShakeFromHit(tick); return; }
+        if (_shieldShake < 0f) _shieldShake = 0f;
+        // her shield lights up with it, and the next hit starts that again (Tommy, 2027-01-01, GD - Iris Light Prompt). walking there is
+        // none, as there is no shake of the shield (Claude's reading)
+        SpriteRenderer body = MainRenderer;
+        if (body != null) _block = IrisBlock.Hit(_block, this, body.flipX);
     }
 
     // over the frame the animator put up, before the outlines and reflections copy it. the Guard clip goes on underneath and each frame
@@ -663,53 +669,30 @@ public partial class Iris
     // her emblem lies flat on it at half opacity (Tommy, 2026-12-31: "this is going to be the emblem that's going to be rendered under the
     // iris where she is placed", "we'll leave it at opacity 50%, on the tile she belongs"), all the while she is planted: under her at
     // home and on its own while she is away. until then a faint copy of her shimmered there while she was gone. while she picks another
-    // plant from beside one it is lit in the light blue of those she can go to, since a click there calls her back
+    // plant from beside one it is lit in the light blue of those she can go to, since a click there calls her back. since 2027-01-01 it is
+    // a sigil of light with the emblem in it (Tommy, GD - Iris Light Prompt, IrisSigil)
     // over the ground, the raised ground, the dirt patch and a Flower Pot, and under boulders, trees, shadows and all that stands or walks
     private const string EmblemLayer = "Colliders";
     private const int EmblemOrder = -3;
-    private SpriteRenderer _homeMark;
-    private Tile _homeMarkTile;
+    private IrisSigil _homeMark;
     // while she is selected it has the white outline of a selected plant too, wherever she is (Tommy, 2027-01-01: "when an iris is
     // selected, the sigil at her original tile should also be highlighted in white"). a ring round it, as the emblem is see through and
     // the copies behind a plant would shine through it. as wide as a plant's, in pixels of the map
     private const int HomeRingWidth = 3;
-    private SpriteRenderer _homeRing;
 
     private void ShowHomeMark(bool show)
     {
         Sprite emblem = IrisStats?.homeEmblem;
         if (!show || emblem == null)
         {
-            if (_homeMark != null) Destroy(_homeMark.gameObject);
+            if (_homeMark != null) _homeMark.End();
             _homeMark = null;
-            _homeMarkTile = null;
             return;
         }
         if (_homeMark == null)
-        {
-            _homeMark = new GameObject("IrisEmblem").AddComponent<SpriteRenderer>();
-            _homeMark.sprite = emblem;
-            // lit like her own body
-            if (_restMaterial != null) _homeMark.sharedMaterial = _restMaterial;
-            _homeMark.sortingLayerName = EmblemLayer;
-            _homeMark.sortingOrder = EmblemOrder;
-            _homeRing = new GameObject("IrisEmblemOutline").AddComponent<SpriteRenderer>();
-            _homeRing.transform.SetParent(_homeMark.transform, false);
-            _homeRing.sprite = PixelMask.Rim(emblem, HomeRingWidth, solid: true);
-            Material outline = GetOutlineMaterial();
-            if (outline != null) _homeRing.sharedMaterial = outline;
-            _homeRing.sortingLayerName = EmblemLayer;
-            _homeRing.sortingOrder = EmblemOrder;
-        }
-        if (_homeMarkTile != occupiedTile)
-        {
-            _homeMarkTile = occupiedTile;
-            _homeMark.transform.position = occupiedTile.transform.position;
-        }
-        Color color = Picking && _wardTile != null ? PickColor : Color.white;
-        color.a = IrisStats.homeEmblemOpacity;
-        _homeMark.color = color;
-        _homeRing.enabled = IsSelected;
+            _homeMark = IrisSigil.Lay(emblem, EmblemLayer, EmblemOrder, PixelMask.Rim(emblem, HomeRingWidth, solid: true), GetOutlineMaterial());
+        _homeMark.Show(occupiedTile.transform.position, _place == Place.Home ? MainRenderer : null, IsFrozenSolid,
+            Picking && _wardTile != null ? PickColor : Color.white, IrisStats.homeEmblemOpacity, IsSelected);
     }
 
     // ---------- clicked beside a plant ----------

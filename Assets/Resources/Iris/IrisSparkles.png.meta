@@ -1,0 +1,3871 @@
+fileFormatVersion: 2
+guid: a6f3b57acdc377f702af4031b9d60311
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 581924401816937186
+    second: IrisSparkles_0
+  - first:
+      213: 849239785599560715
+    second: IrisSparkles_1
+  - first:
+      213: 1066476321150639589
+    second: IrisSparkles_2
+  - first:
+      213: 462269751174867276
+    second: IrisSparkles_3
+  - first:
+      213: 524504161224973542
+    second: IrisSparkles_4
+  - first:
+      213: 379059442551484898
+    second: IrisSparkles_5
+  - first:
+      213: 999416940451847602
+    second: IrisSparkles_6
+  - first:
+      213: 729214596471183693
+    second: IrisSparkles_7
+  - first:
+      213: 214901848724468804
+    second: IrisSparkles_8
+  - first:
+      213: 932440455639345137
+    second: IrisSparkles_9
+  - first:
+      213: 479300623868197207
+    second: IrisSparkles_10
+  - first:
+      213: 1041116434583574627
+    second: IrisSparkles_11
+  - first:
+      213: 117542021068756834
+    second: IrisSparkles_12
+  - first:
+      213: 926392331219937674
+    second: IrisSparkles_13
+  - first:
+      213: 915983648636752524
+    second: IrisSparkles_14
+  - first:
+      213: 202637545534343524
+    second: IrisSparkles_15
+  - first:
+      213: 195995643094513329
+    second: IrisSparkles_16
+  - first:
+      213: 303482149880233978
+    second: IrisSparkles_17
+  - first:
+      213: 135521346355791242
+    second: IrisSparkles_18
+  - first:
+      213: 425313343924975083
+    second: IrisSparkles_19
+  - first:
+      213: 466846785280191788
+    second: IrisSparkles_20
+  - first:
+      213: 706632074682272019
+    second: IrisSparkles_21
+  - first:
+      213: 511427718176198821
+    second: IrisSparkles_22
+  - first:
+      213: 104182749171991693
+    second: IrisSparkles_23
+  - first:
+      213: 884146335438351041
+    second: IrisSparkles_24
+  - first:
+      213: 964965127084973339
+    second: IrisSparkles_25
+  - first:
+      213: 24921944320019940
+    second: IrisSparkles_26
+  - first:
+      213: 63028394557154368
+    second: IrisSparkles_27
+  - first:
+      213: 968505646085635846
+    second: IrisSparkles_28
+  - first:
+      213: 709328947573172345
+    second: IrisSparkles_29
+  - first:
+      213: 201008450048974846
+    second: IrisSparkles_30
+  - first:
+      213: 119418079479033428
+    second: IrisSparkles_31
+  - first:
+      213: 710459237374399296
+    second: IrisSparkles_32
+  - first:
+      213: 412769536361825731
+    second: IrisSparkles_33
+  - first:
+      213: 1127294333585691813
+    second: IrisSparkles_34
+  - first:
+      213: 1143885911043881028
+    second: IrisSparkles_35
+  - first:
+      213: 48786368348261482
+    second: IrisSparkles_36
+  - first:
+      213: 586766543022389665
+    second: IrisSparkles_37
+  - first:
+      213: 1055811436786153541
+    second: IrisSparkles_38
+  - first:
+      213: 538177025488781591
+    second: IrisSparkles_39
+  - first:
+      213: 684545301213365196
+    second: IrisSparkles_40
+  - first:
+      213: 822307830633597653
+    second: IrisSparkles_41
+  - first:
+      213: 336193167903981937
+    second: IrisSparkles_42
+  - first:
+      213: 378616800566716401
+    second: IrisSparkles_43
+  - first:
+      213: 579169271171592097
+    second: IrisSparkles_44
+  - first:
+      213: 157527542090572982
+    second: IrisSparkles_45
+  - first:
+      213: 600065029205872166
+    second: IrisSparkles_46
+  - first:
+      213: 163878306640926853
+    second: IrisSparkles_47
+  - first:
+      213: 502511112453619860
+    second: IrisSparkles_48
+  - first:
+      213: 867644315368855771
+    second: IrisSparkles_49
+  - first:
+      213: 566611017867902220
+    second: IrisSparkles_50
+  - first:
+      213: 285501081116159777
+    second: IrisSparkles_51
+  - first:
+      213: 382139338623456845
+    second: IrisSparkles_52
+  - first:
+      213: 1099316939764061927
+    second: IrisSparkles_53
+  - first:
+      213: 113724191572144873
+    second: IrisSparkles_54
+  - first:
+      213: 765735859919436346
+    second: IrisSparkles_55
+  - first:
+      213: 42002030691813338
+    second: IrisSparkles_56
+  - first:
+      213: 665212873758059525
+    second: IrisSparkles_57
+  - first:
+      213: 796298747606614834
+    second: IrisSparkles_58
+  - first:
+      213: 931830923293824504
+    second: IrisSparkles_59
+  - first:
+      213: 916945859853020349
+    second: IrisSparkles_60
+  - first:
+      213: 525210740818428259
+    second: IrisSparkles_61
+  - first:
+      213: 197187348657204713
+    second: IrisSparkles_62
+  - first:
+      213: 399641342905837173
+    second: IrisSparkles_63
+  - first:
+      213: 1107481184377545826
+    second: IrisSparkles_64
+  - first:
+      213: 804658739957442617
+    second: IrisSparkles_65
+  - first:
+      213: 630958893210740271
+    second: IrisSparkles_66
+  - first:
+      213: 63786907066643986
+    second: IrisSparkles_67
+  - first:
+      213: 190558154849405969
+    second: IrisSparkles_68
+  - first:
+      213: 627980928261147805
+    second: IrisSparkles_69
+  - first:
+      213: 342150509936645438
+    second: IrisSparkles_70
+  - first:
+      213: 614031726671999587
+    second: IrisSparkles_71
+  - first:
+      213: 1077620169552158395
+    second: IrisSparkles_72
+  - first:
+      213: 605616229972879872
+    second: IrisSparkles_73
+  - first:
+      213: 738519280628923754
+    second: IrisSparkles_74
+  - first:
+      213: 719163157073716571
+    second: IrisSparkles_75
+  - first:
+      213: 327080288262344574
+    second: IrisSparkles_76
+  - first:
+      213: 86509238424823211
+    second: IrisSparkles_77
+  - first:
+      213: 602734755625854315
+    second: IrisSparkles_78
+  - first:
+      213: 333653738887735562
+    second: IrisSparkles_79
+  - first:
+      213: 519361287290051742
+    second: IrisSparkles_80
+  - first:
+      213: 6990263393913686
+    second: IrisSparkles_81
+  - first:
+      213: 430823635338013841
+    second: IrisSparkles_82
+  - first:
+      213: 1112815302212749309
+    second: IrisSparkles_83
+  - first:
+      213: 1150855492337007160
+    second: IrisSparkles_84
+  - first:
+      213: 360182391671707629
+    second: IrisSparkles_85
+  - first:
+      213: 1100313029869022149
+    second: IrisSparkles_86
+  - first:
+      213: 717452100931855911
+    second: IrisSparkles_87
+  - first:
+      213: 526618877623444794
+    second: IrisSparkles_88
+  - first:
+      213: 811171973703196423
+    second: IrisSparkles_89
+  - first:
+      213: 920357640973007415
+    second: IrisSparkles_90
+  - first:
+      213: 444977549091236079
+    second: IrisSparkles_91
+  - first:
+      213: 635280962727719132
+    second: IrisSparkles_92
+  - first:
+      213: 16094307962438903
+    second: IrisSparkles_93
+  - first:
+      213: 1027990853190403782
+    second: IrisSparkles_94
+  - first:
+      213: 834626030391951743
+    second: IrisSparkles_95
+  - first:
+      213: 1146252462473525829
+    second: IrisSparkles_96
+  - first:
+      213: 314334901657637422
+    second: IrisSparkles_97
+  - first:
+      213: 296725183805637122
+    second: IrisSparkles_98
+  - first:
+      213: 213305135804773964
+    second: IrisSparkles_99
+  - first:
+      213: 488640519996555437
+    second: IrisSparkles_100
+  - first:
+      213: 626969131400826664
+    second: IrisSparkles_101
+  - first:
+      213: 1033650110234350064
+    second: IrisSparkles_102
+  - first:
+      213: 1068519816141639890
+    second: IrisSparkles_103
+  - first:
+      213: 967471123084089906
+    second: IrisSparkles_104
+  - first:
+      213: 845193625647881891
+    second: IrisSparkles_105
+  - first:
+      213: 600197056231384915
+    second: IrisSparkles_106
+  - first:
+      213: 1128202455653479767
+    second: IrisSparkles_107
+  - first:
+      213: 125349013185379086
+    second: IrisSparkles_108
+  - first:
+      213: 767960713459583279
+    second: IrisSparkles_109
+  - first:
+      213: 1083622281899990949
+    second: IrisSparkles_110
+  - first:
+      213: 698557174500753652
+    second: IrisSparkles_111
+  - first:
+      213: 485480158263203647
+    second: IrisSparkles_112
+  - first:
+      213: 34520794317052025
+    second: IrisSparkles_113
+  - first:
+      213: 588570036454388533
+    second: IrisSparkles_114
+  - first:
+      213: 697887295691490368
+    second: IrisSparkles_115
+  - first:
+      213: 724131236176137827
+    second: IrisSparkles_116
+  - first:
+      213: 15548910914612524
+    second: IrisSparkles_117
+  - first:
+      213: 731351510604498605
+    second: IrisSparkles_118
+  - first:
+      213: 1113108111362801055
+    second: IrisSparkles_119
+  - first:
+      213: 1059223894768960734
+    second: IrisSparkles_120
+  - first:
+      213: 592126636018347209
+    second: IrisSparkles_121
+  - first:
+      213: 792468623107720980
+    second: IrisSparkles_122
+  - first:
+      213: 161207438311452971
+    second: IrisSparkles_123
+  - first:
+      213: 910916821232118218
+    second: IrisSparkles_124
+  - first:
+      213: 1117408697381291568
+    second: IrisSparkles_125
+  - first:
+      213: 1062680455959146138
+    second: IrisSparkles_126
+  - first:
+      213: 891268780796765184
+    second: IrisSparkles_127
+  - first:
+      213: 1001660101644978669
+    second: IrisSparkles_128
+  - first:
+      213: 10302792512442900
+    second: IrisSparkles_129
+  - first:
+      213: 894147152938038505
+    second: IrisSparkles_130
+  - first:
+      213: 962764382922669525
+    second: IrisSparkles_131
+  - first:
+      213: 985209095911543654
+    second: IrisSparkles_132
+  - first:
+      213: 44872395700012483
+    second: IrisSparkles_133
+  - first:
+      213: 440969711853885934
+    second: IrisSparkles_134
+  - first:
+      213: 831842514026398488
+    second: IrisSparkles_135
+  - first:
+      213: 1113981984475635576
+    second: IrisSparkles_136
+  - first:
+      213: 986285888029420569
+    second: IrisSparkles_137
+  - first:
+      213: 371136489328633204
+    second: IrisSparkles_138
+  - first:
+      213: 414031263486354369
+    second: IrisSparkles_139
+  - first:
+      213: 924728374152805642
+    second: IrisSparkles_140
+  - first:
+      213: 331335869631496541
+    second: IrisSparkles_141
+  - first:
+      213: 1143309524438108288
+    second: IrisSparkles_142
+  - first:
+      213: 77529133203743696
+    second: IrisSparkles_143
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: IrisSparkles_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96a8856fcc17e1b610c510b55c7e23b2
+      internalID: 581924401816937186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_1
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e00882be50ec7c137c283d7374c4c5d5
+      internalID: 849239785599560715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_2
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c279735f7458aee41f325e5c3a87d4b2
+      internalID: 1066476321150639589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_3
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49991cb84d044766386b1d6041ddab28
+      internalID: 462269751174867276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_4
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f4810ba9e02ef99d8caf039854edff4
+      internalID: 524504161224973542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_5
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cc545192b1319762321caef595bdc2c
+      internalID: 379059442551484898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_6
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c9f50efe9697b0572a8965879e8cc2a
+      internalID: 999416940451847602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_7
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c1dc86a918ecac27f3896e6357448c9
+      internalID: 729214596471183693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_8
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62d92b7c6070ffa861cbb5f03ba133d1
+      internalID: 214901848724468804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_9
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23fda5bf0bafd4a638fa417cbe8d5d56
+      internalID: 932440455639345137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_10
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74650bdba37377fdc7bfc3e6eecc347
+      internalID: 479300623868197207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_11
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40939762ebf3bac7f647b73423c4a0c8
+      internalID: 1041116434583574627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_12
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d06dc52d38cabb7e203c92e006e33d25
+      internalID: 117542021068756834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_13
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83955486455b743c2535e4eb7d603a6d
+      internalID: 926392331219937674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_14
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79b024973a7cb36d9fc9840e43468cb8
+      internalID: 915983648636752524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_15
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91f177330038c7b19e72565460a93102
+      internalID: 202637545534343524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc4faf8bea21b4398ab8b4808e2878c0
+      internalID: 195995643094513329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_17
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27ece4b44c06a577cdc007c6417c166a
+      internalID: 303482149880233978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_18
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5abb6b25c1d430fa20a8ab862d7cb038
+      internalID: 135521346355791242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_19
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4a571973da98c17024fb05927f66d56
+      internalID: 425313343924975083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_20
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4a59c21d9dccaa16fc19d2c39596577
+      internalID: 466846785280191788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_21
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e601ca0b5c7301734a1811bdae40172
+      internalID: 706632074682272019
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_22
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bfed17f88fb7c578683b2245ee86e65
+      internalID: 511427718176198821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_23
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b334a0f0d46c9d25466978fee0d71b4a
+      internalID: 104182749171991693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_24
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9592cba679a408f1adafa8e69ab97259
+      internalID: 884146335438351041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_25
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5366b0b422698f45dc409224bcba9738
+      internalID: 964965127084973339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_26
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 456474778762f0b3e080980e7d3d262b
+      internalID: 24921944320019940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_27
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bae212182d3294f5384c7aa9557873e
+      internalID: 63028394557154368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_28
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a084f44300cf0901b806c5f353e31f3a
+      internalID: 968505646085635846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_29
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d388f6c2dc04eba7c78435d356254c9
+      internalID: 709328947573172345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_30
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e68d43fe7c8b14fe637f136c75080aed
+      internalID: 201008450048974846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_31
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0339845f8adfd3829a0437c1c77a50c1
+      internalID: 119418079479033428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63203a498982d4ef4cc4717f6c8e5630
+      internalID: 710459237374399296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_33
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ac62c067472d20fecd20aa6986c8206
+      internalID: 412769536361825731
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_34
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82724139992cc4b14af5acbd3f792a4d
+      internalID: 1127294333585691813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_35
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5548c057f033eeb35b431694457eb289
+      internalID: 1143885911043881028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_36
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ef97bf36886ee40abc7426e5a12cb3
+      internalID: 48786368348261482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_37
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3fe47d2c66495b3d55e8f19ac594cfab
+      internalID: 586766543022389665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_38
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e19fedf040b1716add173beb21dbbaf
+      internalID: 1055811436786153541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_39
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 458e1dd1f244f5a07c2338e88594e667
+      internalID: 538177025488781591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_40
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85d536170ea9b0b079856295fd6ea90e
+      internalID: 684545301213365196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_41
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53a98d2f82a139630c292a28bedc69c3
+      internalID: 822307830633597653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_42
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bbd82f0e4951ae6106ecf6cb7672716
+      internalID: 336193167903981937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_43
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12fa90cb7ec377afd9eedc6dea461ef2
+      internalID: 378616800566716401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_44
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24d23f8e91b3347223d2c02caf36ca8c
+      internalID: 579169271171592097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_45
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da4228560af91aa73cf03a94ee0cc5b8
+      internalID: 157527542090572982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_46
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d2b16310dc12253447b29815ffa4ca4
+      internalID: 600065029205872166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_47
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4acb53d5363fcf768964fd0afd8fe916
+      internalID: 163878306640926853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c132ef7e1c699f010cc83bec534611d
+      internalID: 502511112453619860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_49
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d314bb5a4b0f9cae89ce65bba7ff8205
+      internalID: 867644315368855771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_50
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd16a4e52f0e3e64af4613b3a985feae
+      internalID: 566611017867902220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_51
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a20d185bdcda064624947ddd582b456b
+      internalID: 285501081116159777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_52
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f46e568c5c6a3119d06b170f2983feb7
+      internalID: 382139338623456845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_53
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b781300d136cf1098fe902c33f0e5b9
+      internalID: 1099316939764061927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_54
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c5a2fc782a8d51e880d084454cf55a3
+      internalID: 113724191572144873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_55
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd4a79e00c2a1d9e16dd9a2a485bd8f9
+      internalID: 765735859919436346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_56
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cca08957c92ab032b35144e48e6137a
+      internalID: 42002030691813338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_57
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52007838374cb6ea73b15dc708ddaf25
+      internalID: 665212873758059525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_58
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 270b7e847780a37470b626bd07963a2b
+      internalID: 796298747606614834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_59
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd7ca3ac33901166c4334a0008ecb4df
+      internalID: 931830923293824504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_60
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9286426317831967119edc1e10d22a6
+      internalID: 916945859853020349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_61
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bd20f221a6f4ded9aac6b0473af4f57
+      internalID: 525210740818428259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_62
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13ab908f8b10177818b347355486dd89
+      internalID: 197187348657204713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_63
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 261cc9791fcc6b59b6ec0bceb696d22e
+      internalID: 399641342905837173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21ed2771c3d15fd4f80efbedfe3a44ed
+      internalID: 1107481184377545826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_65
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ec67da4581134134bca38981e06cad7
+      internalID: 804658739957442617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_66
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba5eb6b2628dd73e03b0bc17f57a6058
+      internalID: 630958893210740271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_67
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e3bffc8a7883a1274a7aeb0b1c4fb24
+      internalID: 63786907066643986
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_68
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c72f3046f6f937ac214d85939119e2b
+      internalID: 190558154849405969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_69
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b38ca646ef1edaae549a09fa8c6ad31d
+      internalID: 627980928261147805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_70
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 518ada941f7656ef10e2cc249ea83e33
+      internalID: 342150509936645438
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_71
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 820397a5225034c573059f7f1191865a
+      internalID: 614031726671999587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_72
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acbce1eaaee758b17bb51fe00d23766f
+      internalID: 1077620169552158395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_73
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbed40c5afc1977fdbcb92816683df60
+      internalID: 605616229972879872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_74
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa764878113e54025ed5ca3df2b9f83d
+      internalID: 738519280628923754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_75
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d266d4e84a2f0a69dfefaee863674edb
+      internalID: 719163157073716571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_76
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66ad77d9d6ba409c9debc1e4cdd44c5b
+      internalID: 327080288262344574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_77
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77f061c4c35fee82f6a22d4d6dd0e53d
+      internalID: 86509238424823211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_78
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebfce7bd0826683a40d0e42ae9c13023
+      internalID: 602734755625854315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_79
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff479bf701b5e5747c7c42099f7b8441
+      internalID: 333653738887735562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15d82564ca320201bc855c63d85dce3c
+      internalID: 519361287290051742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_81
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ec76f13db3eac304bff6c61388525fc
+      internalID: 6990263393913686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_82
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28bcdce9e68a818742339d41cf528459
+      internalID: 430823635338013841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_83
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8a2916f1204000055a99ff1d6d42aef
+      internalID: 1112815302212749309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_84
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f9b3298a854673f598b0ddf6ce07e08
+      internalID: 1150855492337007160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_85
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 773f4b2ea0429afd21bf5a630c46a663
+      internalID: 360182391671707629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_86
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f2c554076109d883867cbc8973c3c6c
+      internalID: 1100313029869022149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_87
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be446ce8e5c389ebffc3bb46fd08ff19
+      internalID: 717452100931855911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_88
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43ecf9fa660b3dbe76ef28e6ac479bde
+      internalID: 526618877623444794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_89
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba3243584fa0bfa8d166eaba5e6b5930
+      internalID: 811171973703196423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_90
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 582f4aa0282bc0033db6711ac7d1344f
+      internalID: 920357640973007415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_91
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c3fba649db875d756d8383855eab031
+      internalID: 444977549091236079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_92
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b3fb24689aaf603e9b617e4310a7993
+      internalID: 635280962727719132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_93
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f534f64f640ad806de70765210bf8cd3
+      internalID: 16094307962438903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_94
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79ea4b1dd0ac35df8fdd975593f95c65
+      internalID: 1027990853190403782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_95
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af90dc0064f7841bf99518ecc405bfc2
+      internalID: 834626030391951743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdea49d8f5fc4fd3db3df40837de8c71
+      internalID: 1146252462473525829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_97
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50a7478156e02ede7df94434b94b1320
+      internalID: 314334901657637422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_98
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb097616e0199d820d7ec2148e1237cd
+      internalID: 296725183805637122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_99
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fda2d41f14aebe168b9cb6fb1a673736
+      internalID: 213305135804773964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_100
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a961a391e5d6b8be6e1addd120ccad16
+      internalID: 488640519996555437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_101
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1e2940e27daacb24cc6b1e4d179b987
+      internalID: 626969131400826664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_102
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bbd1271c9f5d3e9a73506d2eb61eba6
+      internalID: 1033650110234350064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_103
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1373d1ea74476beff55710d263459bc7
+      internalID: 1068519816141639890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_104
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c6f325f993c5327e07745222b841468
+      internalID: 967471123084089906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_105
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd720f86c0f24fec7adf34daca35d04c
+      internalID: 845193625647881891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_106
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c65909464e4ac1d5499dc73427c757cd
+      internalID: 600197056231384915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_107
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 633c7c3613f3942c6d505c4563e7d85c
+      internalID: 1128202455653479767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_108
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 427384215a47f0307baf094ef9d83df4
+      internalID: 125349013185379086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_109
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48c62b456d3921ee752c6471a3a8a471
+      internalID: 767960713459583279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_110
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6540071d0891bac0111da62aed316f9c
+      internalID: 1083622281899990949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_111
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0856c78140d27e7902114592cfbb04fd
+      internalID: 698557174500753652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_112
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98945e274bff4576fffda9eb8fb78ba1
+      internalID: 485480158263203647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_113
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c75298e2635725d7b74973f2f4fd3f7a
+      internalID: 34520794317052025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_114
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ad989d79aa271451f92ad6f06fbe629
+      internalID: 588570036454388533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_115
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 907da4a76cef19b367d5af94798dd10d
+      internalID: 697887295691490368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_116
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ee281d363d96a3487d20def19d534d
+      internalID: 724131236176137827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_117
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 745c085a9bbdbad2c90a63f4f2883130
+      internalID: 15548910914612524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_118
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53b74b08265f36a722eaf15eccb51ce1
+      internalID: 731351510604498605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_119
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b1f3dc474d8d82347e43175469756b2
+      internalID: 1113108111362801055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_120
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13ba461381e50542946635964678bcbf
+      internalID: 1059223894768960734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_121
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db187aa198b1da871c84d2848f6a64a6
+      internalID: 592126636018347209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_122
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b0b89c6ea60758b1dd88f048be14b36
+      internalID: 792468623107720980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_123
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4a05e367c178891c714dd724ee8a7e9
+      internalID: 161207438311452971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_124
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f66b842041a764c97a655748a1d42673
+      internalID: 910916821232118218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_125
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e271be117e840b3d92a5eb0ae3798ff
+      internalID: 1117408697381291568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_126
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f78346af97caaaf2133c6d0f5f2d8177
+      internalID: 1062680455959146138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_127
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f9cff9206179aa6283edf2665da4015
+      internalID: 891268780796765184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_128
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3918e93c48e1bcd5f71b31113cf62e8d
+      internalID: 1001660101644978669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_129
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3e5eb76511df3249efbc9a5fd3fa0d2
+      internalID: 10302792512442900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_130
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01c3fab5c888f9c71209e8a8b3e2f8f3
+      internalID: 894147152938038505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_131
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a1cb5773a3a02de1e653532f6e5f26
+      internalID: 962764382922669525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_132
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f87414a6d295f59dcdecb3b1e843be
+      internalID: 985209095911543654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_133
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd24aa003004395ce83eb4410eddda1f
+      internalID: 44872395700012483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_134
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f801e6bb3327fa00d1326a64e88f7e89
+      internalID: 440969711853885934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_135
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb8a7462403c2d86c22aa6ff1882121c
+      internalID: 831842514026398488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_136
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3222d4a5d795582b597c8435a1719b2
+      internalID: 1113981984475635576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_137
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7df26b476e838ff476f00984e63c19a9
+      internalID: 986285888029420569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_138
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8134597371170b91eb760b27dd6dec47
+      internalID: 371136489328633204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_139
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 215bc6a7ab51a6c3e3640eb642e21aa6
+      internalID: 414031263486354369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_140
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bcd697c5668ff7efa7c3eec880565a3
+      internalID: 924728374152805642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_141
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2860e80fda0da52fc5048262cb23e611
+      internalID: 331335869631496541
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_142
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d55b8c228a0933713c1e086bbaaf8f6a
+      internalID: 1143309524438108288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: IrisSparkles_143
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05e1fe5d8938c19c1ed4087d95e2e5c9
+      internalID: 77529133203743696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3527c40b39d47bb91c6c44c4a0c00cb
+      internalID: 4383248966414449320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 336d6048f146384499cf20fb91b5535d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      IrisSparkles_0: 581924401816937186
+      IrisSparkles_1: 849239785599560715
+      IrisSparkles_2: 1066476321150639589
+      IrisSparkles_3: 462269751174867276
+      IrisSparkles_4: 524504161224973542
+      IrisSparkles_5: 379059442551484898
+      IrisSparkles_6: 999416940451847602
+      IrisSparkles_7: 729214596471183693
+      IrisSparkles_8: 214901848724468804
+      IrisSparkles_9: 932440455639345137
+      IrisSparkles_10: 479300623868197207
+      IrisSparkles_11: 1041116434583574627
+      IrisSparkles_12: 117542021068756834
+      IrisSparkles_13: 926392331219937674
+      IrisSparkles_14: 915983648636752524
+      IrisSparkles_15: 202637545534343524
+      IrisSparkles_16: 195995643094513329
+      IrisSparkles_17: 303482149880233978
+      IrisSparkles_18: 135521346355791242
+      IrisSparkles_19: 425313343924975083
+      IrisSparkles_20: 466846785280191788
+      IrisSparkles_21: 706632074682272019
+      IrisSparkles_22: 511427718176198821
+      IrisSparkles_23: 104182749171991693
+      IrisSparkles_24: 884146335438351041
+      IrisSparkles_25: 964965127084973339
+      IrisSparkles_26: 24921944320019940
+      IrisSparkles_27: 63028394557154368
+      IrisSparkles_28: 968505646085635846
+      IrisSparkles_29: 709328947573172345
+      IrisSparkles_30: 201008450048974846
+      IrisSparkles_31: 119418079479033428
+      IrisSparkles_32: 710459237374399296
+      IrisSparkles_33: 412769536361825731
+      IrisSparkles_34: 1127294333585691813
+      IrisSparkles_35: 1143885911043881028
+      IrisSparkles_36: 48786368348261482
+      IrisSparkles_37: 586766543022389665
+      IrisSparkles_38: 1055811436786153541
+      IrisSparkles_39: 538177025488781591
+      IrisSparkles_40: 684545301213365196
+      IrisSparkles_41: 822307830633597653
+      IrisSparkles_42: 336193167903981937
+      IrisSparkles_43: 378616800566716401
+      IrisSparkles_44: 579169271171592097
+      IrisSparkles_45: 157527542090572982
+      IrisSparkles_46: 600065029205872166
+      IrisSparkles_47: 163878306640926853
+      IrisSparkles_48: 502511112453619860
+      IrisSparkles_49: 867644315368855771
+      IrisSparkles_50: 566611017867902220
+      IrisSparkles_51: 285501081116159777
+      IrisSparkles_52: 382139338623456845
+      IrisSparkles_53: 1099316939764061927
+      IrisSparkles_54: 113724191572144873
+      IrisSparkles_55: 765735859919436346
+      IrisSparkles_56: 42002030691813338
+      IrisSparkles_57: 665212873758059525
+      IrisSparkles_58: 796298747606614834
+      IrisSparkles_59: 931830923293824504
+      IrisSparkles_60: 916945859853020349
+      IrisSparkles_61: 525210740818428259
+      IrisSparkles_62: 197187348657204713
+      IrisSparkles_63: 399641342905837173
+      IrisSparkles_64: 1107481184377545826
+      IrisSparkles_65: 804658739957442617
+      IrisSparkles_66: 630958893210740271
+      IrisSparkles_67: 63786907066643986
+      IrisSparkles_68: 190558154849405969
+      IrisSparkles_69: 627980928261147805
+      IrisSparkles_70: 342150509936645438
+      IrisSparkles_71: 614031726671999587
+      IrisSparkles_72: 1077620169552158395
+      IrisSparkles_73: 605616229972879872
+      IrisSparkles_74: 738519280628923754
+      IrisSparkles_75: 719163157073716571
+      IrisSparkles_76: 327080288262344574
+      IrisSparkles_77: 86509238424823211
+      IrisSparkles_78: 602734755625854315
+      IrisSparkles_79: 333653738887735562
+      IrisSparkles_80: 519361287290051742
+      IrisSparkles_81: 6990263393913686
+      IrisSparkles_82: 430823635338013841
+      IrisSparkles_83: 1112815302212749309
+      IrisSparkles_84: 1150855492337007160
+      IrisSparkles_85: 360182391671707629
+      IrisSparkles_86: 1100313029869022149
+      IrisSparkles_87: 717452100931855911
+      IrisSparkles_88: 526618877623444794
+      IrisSparkles_89: 811171973703196423
+      IrisSparkles_90: 920357640973007415
+      IrisSparkles_91: 444977549091236079
+      IrisSparkles_92: 635280962727719132
+      IrisSparkles_93: 16094307962438903
+      IrisSparkles_94: 1027990853190403782
+      IrisSparkles_95: 834626030391951743
+      IrisSparkles_96: 1146252462473525829
+      IrisSparkles_97: 314334901657637422
+      IrisSparkles_98: 296725183805637122
+      IrisSparkles_99: 213305135804773964
+      IrisSparkles_100: 488640519996555437
+      IrisSparkles_101: 626969131400826664
+      IrisSparkles_102: 1033650110234350064
+      IrisSparkles_103: 1068519816141639890
+      IrisSparkles_104: 967471123084089906
+      IrisSparkles_105: 845193625647881891
+      IrisSparkles_106: 600197056231384915
+      IrisSparkles_107: 1128202455653479767
+      IrisSparkles_108: 125349013185379086
+      IrisSparkles_109: 767960713459583279
+      IrisSparkles_110: 1083622281899990949
+      IrisSparkles_111: 698557174500753652
+      IrisSparkles_112: 485480158263203647
+      IrisSparkles_113: 34520794317052025
+      IrisSparkles_114: 588570036454388533
+      IrisSparkles_115: 697887295691490368
+      IrisSparkles_116: 724131236176137827
+      IrisSparkles_117: 15548910914612524
+      IrisSparkles_118: 731351510604498605
+      IrisSparkles_119: 1113108111362801055
+      IrisSparkles_120: 1059223894768960734
+      IrisSparkles_121: 592126636018347209
+      IrisSparkles_122: 792468623107720980
+      IrisSparkles_123: 161207438311452971
+      IrisSparkles_124: 910916821232118218
+      IrisSparkles_125: 1117408697381291568
+      IrisSparkles_126: 1062680455959146138
+      IrisSparkles_127: 891268780796765184
+      IrisSparkles_128: 1001660101644978669
+      IrisSparkles_129: 10302792512442900
+      IrisSparkles_130: 894147152938038505
+      IrisSparkles_131: 962764382922669525
+      IrisSparkles_132: 985209095911543654
+      IrisSparkles_133: 44872395700012483
+      IrisSparkles_134: 440969711853885934
+      IrisSparkles_135: 831842514026398488
+      IrisSparkles_136: 1113981984475635576
+      IrisSparkles_137: 986285888029420569
+      IrisSparkles_138: 371136489328633204
+      IrisSparkles_139: 414031263486354369
+      IrisSparkles_140: 924728374152805642
+      IrisSparkles_141: 331335869631496541
+      IrisSparkles_142: 1143309524438108288
+      IrisSparkles_143: 77529133203743696
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

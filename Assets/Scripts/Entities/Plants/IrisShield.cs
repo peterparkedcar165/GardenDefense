@@ -146,7 +146,15 @@ public partial class Iris
         if (!Has(tags, DamageTag.Melee)) return;
         PlayBlock();
         _hittingBack = true;
-        try { attacker.Damage(power * HitBackShare, damageType, elementalType, this, false, HitBackTags); }
-        finally { _hittingBack = false; }
+        // held before the hit, which can be its end: a star and sparkles where it lands (Tommy, 2027-01-01, GD - Iris Light Prompt)
+        BodySpot on = BodyLights.Hold(attacker);
+        bool landed = false;
+        try { landed = attacker.Damage(power * HitBackShare, damageType, elementalType, this, false, HitBackTags); }
+        finally
+        {
+            _hittingBack = false;
+            if (landed) IrisStrike.Hit(this, on);
+            else BodyLights.Release(ref on);
+        }
     }
 }
