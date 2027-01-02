@@ -418,6 +418,7 @@ public abstract class Insect : Entity, IAttackable
     private const float StillDelay = 0.1f;
 
     protected override SpriteRenderer GetMainRenderer() => _spriteRenderer != null ? _spriteRenderer : base.GetMainRenderer();
+    protected override GameObject MadeFrom => data != null ? data.insectPrefab : null;
 
     // the sprites of its own that it can show, its prefab's as well: what is made of them once can be ready before one of them
     // walks in (FriendFoeOutlines)

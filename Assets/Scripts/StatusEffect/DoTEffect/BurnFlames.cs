@@ -53,7 +53,7 @@ public class BurnFlames : MonoBehaviour
             due = Random.value;
             // what is drawn of it, without the empty border of its frame, on the art it rests in, so it doesn't change with every
             // frame of an animation
-            Rect box = PixelMask.DrawnBox(RestArt(target, body));
+            Rect box = PixelMask.DrawnBox(target.Standing.sprite);
             Vector2 scale = new Vector2(Mathf.Abs(body.transform.lossyScale.x), Mathf.Abs(body.transform.lossyScale.y));
             Vector2 size = box.size * scale;
             BurnFlameStyle style = BurnFlameStyle.Instance;
@@ -90,13 +90,6 @@ public class BurnFlames : MonoBehaviour
             if (group != null && group.enabled) Add(from, group.sortingLayerID, group.sortingOrder, false, body.gameObject.layer);
             else Add(from, body.sortingLayerID, body.sortingOrder + (over ? 1 : -1), over, body.gameObject.layer);
         }
-    }
-
-    private static Sprite RestArt(Entity target, SpriteRenderer body)
-    {
-        GameObject prefab = target is Plant plant ? plant.selfPrefab : target is Insect insect && insect.data != null ? insect.data.insectPrefab : null;
-        Transform same = prefab == null ? null : body.transform == target.transform ? prefab.transform : prefab.transform.Find(body.name);
-        return same != null && same.TryGetComponent(out SpriteRenderer rests) && rests.sprite != null ? rests.sprite : body.sprite;
     }
 
     private static void Add(Vector3 from, int layer, int order, bool over, int objectLayer)

@@ -128,6 +128,7 @@ public class Rhodiola : Shooter
     {
         base.Awake();
         LoadData();
+        RhodiolaDrift.Load();
 
         // free skill readiness on placement - deliberately bypasses UnlockPath3() (which spends
         // sun and adds to totalSunSpent) so this can't be abused for an inflated uproot refund

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // her drain's orb, the life mote: a glowing blossom that turns and breathes, with a smooth trail of sparkles (Tommy, 2027-01-01,
-// GD - Rhodiola Life Mote Prompt: "give me a new Life Mote, im not a fan of the current one i have"; RhodiolaTrail).
+// GD - Rhodiola Life Mote Prompt: "give me a new Life Mote, im not a fan of the current one i have"; RhodiolaDrift).
 // it leaves the insect she hit and arcs to the very point of the crystal on her staff (Tommy, 2027-01-01: "the part where it
 // bursts on the staff should be at the very tip of it"; the crystal's middle before), following it wherever her
 // animation takes it (a hop into her heal, the staff swung out sideways), and only lands there, never on her body.
@@ -132,7 +132,7 @@ public class RhodiolaDrainOrb : MonoBehaviour
     private const int GlitterOrder = 59;
 
     // copies the trail source and keeps only its top particle systems, moved onto the orb; the rest of the copy goes. they make no
-    // sparkles by themselves (Tommy, 2027-01-01: its trail is RhodiolaTrail's now), only the bursts they are told to
+    // sparkles by themselves (Tommy, 2027-01-01: its trail is RhodiolaDrift's now), only the bursts they are told to
     private void TakeGlitter(GameObject trailSource)
     {
         if (trailSource == null) return;
@@ -224,7 +224,7 @@ public class RhodiolaDrainOrb : MonoBehaviour
         {
             float born = (i - had) / SparklesASecond, a = _sparkles++ * SparkleTurn;
             Vector2 way = new Vector2(Mathf.Cos(a), Mathf.Sin(a));
-            RhodiolaTrail.Add(Vector2.Lerp(from, to, born / dt) + way * (SparkleFrom * Mathf.Sqrt(Random.value)),
+            RhodiolaDrift.Trail(Vector2.Lerp(from, to, born / dt) + way * (SparkleFrom * Mathf.Sqrt(Random.value)),
                 speed * SparkleTakes + way * Random.Range(SparkleSpeedMin, SparkleSpeedMax),
                 Random.Range(SparkleLifeMin, SparkleLifeMax), Random.value < 0.5f, born, layer, GlitterOrder);
         }

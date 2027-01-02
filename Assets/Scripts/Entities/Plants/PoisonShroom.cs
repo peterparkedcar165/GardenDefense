@@ -135,6 +135,7 @@ public class PoisonShroom : Shooter
     // follow it"): how much higher it floats than a standing plant's, bob and all, for what goes round it or flies to it
     // (Calendula's wisps), and his Visual for what is stuck onto him
     public override Vector3 BodyLift => base.BodyLift + new Vector3(0f, _floatHeight + _floatBob, 0f);
+    protected override float HeldUp => _floatHeight;
     public override Transform BodyTransform => _floatBody != null ? _floatBody : transform;
     // he is mirrored in the water at his shadow, so his reflection hangs as far under it as he floats over it
     public override float? GroundLine => _floatShadow != null ? _floatShadow.localPosition.y : (float?)null;

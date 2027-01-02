@@ -1214,6 +1214,43 @@ public abstract class Entity : MonoBehaviour
     protected virtual Vector3 GetBodyCenter() => GetVisualCenter();
     public Vector3 BodyCenter => GetBodyCenter();
 
+    // its body as it stands, to measure it by: its prefab's, where nothing it does moves it, or its own when it has none
+    protected virtual GameObject MadeFrom => null;
+    private SpriteRenderer _standing;
+    public SpriteRenderer Standing
+    {
+        get
+        {
+            if (_standing != null) return _standing;
+            SpriteRenderer body = MainRenderer;
+            GameObject prefab = MadeFrom;
+            Transform same = prefab == null || body == null ? null : body.transform == transform ? prefab.transform : prefab.transform.Find(body.name);
+            return _standing = same != null && same.TryGetComponent(out SpriteRenderer stands) && stands.sprite != null ? stands : body;
+        }
+    }
+
+    // its feet on the ground, the lowest pixel drawn of it as it stands, in the middle (Tommy, 2027-01-01, for the blossom under a
+    // plant with Rejuvenating Burgeon). under it for one that floats, flies or hops. measured once and kept
+    private Vector3? _feet;
+    protected virtual Vector3 GroundSpot => transform.position;
+    // how far its prefab already holds it over the ground (the Poison Shroom floats)
+    protected virtual float HeldUp => 0f;
+    public Vector3 Feet
+    {
+        get
+        {
+            if (!_feet.HasValue)
+            {
+                SpriteRenderer stands = Standing;
+                if (stands == null) return GroundSpot;
+                Transform root = MadeFrom != null && stands != MainRenderer ? MadeFrom.transform : transform;
+                Vector3 from = stands.transform.position - root.position;
+                _feet = new Vector3(from.x, from.y + PixelMask.DrawnBox(stands.sprite).yMin * Mathf.Abs(stands.transform.lossyScale.y) - HeldUp, 0f);
+            }
+            return GroundSpot + _feet.Value;
+        }
+    }
+
     // a floating plant lifts its body off the spot it stands on (the Poison Shroom's bob; Tommy, 2026-12-25: "all visuals
     // that follow the poison shroom should actually follow it"). BodyLift is how far it is lifted right now, for a visual
     // that follows the entity by its position (Calendula's wisps, Tansy's fireballs); BodyTransform is what carries the

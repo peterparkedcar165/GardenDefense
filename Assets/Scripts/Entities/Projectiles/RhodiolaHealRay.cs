@@ -5,8 +5,8 @@ using UnityEngine;
 // beam of pictures before). while she channels into an ally a circle opens at the point of the crystal on her staff, then two
 // threads of light shoot from there to the middle of the ally's body, a circle opens on it, and rings open there as long as she
 // heals. when the heal ends the last light runs over to the ally and both circles shut. all on game time.
-// the beam and the circles are worked out for every game pixel by their shader (RhodiolaHealLight), each on a flat quad that is never
-// turned; the rings and the sparkles are in the world and on their own once they are out (RhodiolaLights). it follows the crystal
+// the beam and the circles are worked out for every game pixel by their shader (RhodiolaHealLight), each on a flat square that is never
+// turned (PixelLight); the rings and the sparkles are in the world and on their own once they are out (RhodiolaLights). it follows the crystal
 // every frame, wherever her animation has it, over her and the plants on her sorting layer. not parented to her, so nothing that
 // looks through her children finds it; it goes when she does
 public class RhodiolaHealRay : MonoBehaviour
@@ -27,46 +27,13 @@ public class RhodiolaHealRay : MonoBehaviour
     // in game pixels: room round the beam for its wave and its glow, and a circle's quad with the circle in its middle pixel
     private const int BeamRoom = 14, CircleSize = 33;
 
-    private static readonly int QuadId = Shader.PropertyToID("_Quad"), EndsId = Shader.PropertyToID("_Ends"), LitId = Shader.PropertyToID("_Lit");
+    private static readonly int EndsId = Shader.PropertyToID("_Ends"), LitId = Shader.PropertyToID("_Lit");
     private static Material lightLook;
-    private static Sprite flat;
-
-    // one piece of its light: a flat square stretched over whole game pixels, with its own copy of the material for its numbers
-    private class Quad
-    {
-        public readonly SpriteRenderer drawn;
-        private readonly Material look;
-
-        public Quad(string name, Transform group, int sortingLayer, int order)
-        {
-            drawn = new GameObject(name) { layer = group.gameObject.layer }.AddComponent<SpriteRenderer>();
-            drawn.transform.SetParent(group, false);
-            look = new Material(lightLook) { name = name };
-            drawn.sprite = flat;
-            drawn.sharedMaterial = look;
-            drawn.sortingLayerID = sortingLayer;
-            drawn.sortingOrder = order;
-            drawn.enabled = false;
-        }
-
-        // corner: its bottom left, in game pixels in the world. ends is counted from there
-        public void Draw(Vector2 corner, Vector2 size, float side, float seconds, Vector4 ends, Vector4 lit)
-        {
-            drawn.transform.position = corner / GlowArt.PixelsPerTile;
-            drawn.transform.localScale = new Vector3(size.x / GlowArt.PixelsPerTile, size.y / GlowArt.PixelsPerTile, 1f);
-            look.SetVector(QuadId, new Vector4(size.x, size.y, side, seconds));
-            look.SetVector(EndsId, ends);
-            look.SetVector(LitId, lit);
-            drawn.enabled = true;
-        }
-
-        public void Gone() => Destroy(look);
-    }
 
     // a circle that stays: it opens from as wide as it is, waits, and shuts from as wide as it got
     private class Circle
     {
-        private readonly Quad quad;
+        private readonly PixelLight quad;
         private readonly float side, opens;
         private readonly bool eased;
         private float from, age;
@@ -74,7 +41,7 @@ public class RhodiolaHealRay : MonoBehaviour
         public float wide;
 
         // side: 1 on her staff, -1 on the ally (they turn opposite ways). eased: it opens fast at first
-        public Circle(Quad quad, float side, float opens, bool eased)
+        public Circle(PixelLight quad, float side, float opens, bool eased)
         {
             this.quad = quad;
             this.side = side;
@@ -100,7 +67,9 @@ public class RhodiolaHealRay : MonoBehaviour
             if (wide <= 0f) { quad.drawn.enabled = false; return; }
             Vector2 corner = new Vector2(Mathf.Floor(place.x), Mathf.Floor(place.y)) - Vector2.one * (CircleSize / 2);
             float middle = CircleSize * 0.5f;
-            quad.Draw(corner, Vector2.one * CircleSize, side, seconds, new Vector4(middle, middle), new Vector4(wide, 0f));
+            quad.look.SetVector(EndsId, new Vector4(middle, middle));
+            quad.look.SetVector(LitId, new Vector4(wide, 0f));
+            quad.Draw(corner, Vector2.one * CircleSize, side, seconds);
         }
     }
 
@@ -110,7 +79,7 @@ public class RhodiolaHealRay : MonoBehaviour
     // none where a beam starts from a plant (Widespread Bloom's, from the one she heals on to the next): that one shoots at Begin
     private Circle _staffCircle;
     private Circle _allyCircle;
-    private Quad _beam;
+    private PixelLight _beam;
 
     // seconds since this heal's light began, what all of it moves by
     private float _clock;
@@ -132,12 +101,6 @@ public class RhodiolaHealRay : MonoBehaviour
     private static bool Load()
     {
         if (lightLook == null) lightLook = Resources.Load<Material>("RhodiolaHealLight");
-        if (flat == null)
-        {
-            Texture2D white = Texture2D.whiteTexture;
-            flat = Sprite.Create(white, new Rect(0f, 0f, white.width, white.height), Vector2.zero, white.width, 0, SpriteMeshType.FullRect);
-            flat.name = "RhodiolaHealLight";
-        }
         return lightLook != null;
     }
 
@@ -158,18 +121,18 @@ public class RhodiolaHealRay : MonoBehaviour
         return ray;
     }
 
-    private readonly System.Collections.Generic.List<Quad> _quads = new System.Collections.Generic.List<Quad>();
+    private readonly System.Collections.Generic.List<PixelLight> _quads = new System.Collections.Generic.List<PixelLight>();
 
-    private Quad NewQuad(string name, int above)
+    private PixelLight NewQuad(string name, int above)
     {
-        Quad quad = new Quad(name, transform, _layer, _order + above);
+        PixelLight quad = new PixelLight(name, transform, lightLook, _layer, _order + above);
         _quads.Add(quad);
         return quad;
     }
 
     private void OnDestroy()
     {
-        foreach (Quad quad in _quads) quad.Gone();
+        foreach (PixelLight quad in _quads) quad.Gone();
     }
 
     private bool Showing => _healing || _beamOn || _allyCircle.wide > 0f || (_staffCircle != null && _staffCircle.wide > 0f);
@@ -280,7 +243,9 @@ public class RhodiolaHealRay : MonoBehaviour
         Vector2 corner = new Vector2(Mathf.Floor(low.x) - BeamRoom, Mathf.Floor(low.y) - BeamRoom);
         Vector2 size = new Vector2(Mathf.Ceil(high.x) + BeamRoom, Mathf.Ceil(high.y) + BeamRoom) - corner;
         Vector2 a = from - corner, b = to - corner;
-        _beam.Draw(corner, size, 0f, _clock, new Vector4(a.x, a.y, b.x, b.y), new Vector4(tail, head));
+        _beam.look.SetVector(EndsId, new Vector4(a.x, a.y, b.x, b.y));
+        _beam.look.SetVector(LitId, new Vector4(tail, head));
+        _beam.Draw(corner, size, 0f, _clock);
 
         // sparkles off the lit part of it, drifting its way and up
         if (head <= tail) return;

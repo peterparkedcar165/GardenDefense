@@ -14,20 +14,26 @@ public class RejuvenatingBurgeonEffect : RegenerationEffect
         this.armorBonus = armorBonus;
     }
 
+    // the blossom on the ground under its target (BurgeonBlossom; Tommy, 2027-01-01) opens, pulses and ends with it
+    public float HealEvery => TickInterval;
+
     public override void OnApply()
     {
         target.armorAdder += armorBonus;
+        BurgeonBlossom.Hold(this);
     }
 
     public override void OnExpire()
     {
         target.armorAdder -= armorBonus;
+        BurgeonBlossom.Release(this);
     }
 
     protected override void HealTick(float share)
     {
         float amount = healingPerSecond * share;
         HealTarget(amount);
+        BurgeonBlossom.Healed(this);
         // the heal goes on after rhodiola dies or is uprooted; only a living rhodiola gets anything
         // back ("is" skips unity's destroyed check, so test it with != null as well): with her passive at max
         // level, her burgeon on any plant, herself included, fills her golden sap (Tommy, 2026-11-27)
