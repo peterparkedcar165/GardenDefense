@@ -1,0 +1,4703 @@
+fileFormatVersion: 2
+guid: dc28cb3bf9b3266130dffc3deb49c48d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1076441652334299330
+    second: GelBits_0
+  - first:
+      213: 424970414300697319
+    second: GelBits_1
+  - first:
+      213: 199282081669496090
+    second: GelBits_2
+  - first:
+      213: 606953584888308824
+    second: GelBits_3
+  - first:
+      213: 659026919954232532
+    second: GelBits_4
+  - first:
+      213: 232815747835801025
+    second: GelBits_5
+  - first:
+      213: 805816414304314521
+    second: GelBits_6
+  - first:
+      213: 829968262361088830
+    second: GelBits_7
+  - first:
+      213: 367796529228869574
+    second: GelBits_8
+  - first:
+      213: 521940576496928244
+    second: GelBits_9
+  - first:
+      213: 96273125840422435
+    second: GelBits_10
+  - first:
+      213: 127172559865899103
+    second: GelBits_11
+  - first:
+      213: 1055785766497591309
+    second: GelBits_12
+  - first:
+      213: 764834966797104928
+    second: GelBits_13
+  - first:
+      213: 27187117364582013
+    second: GelBits_14
+  - first:
+      213: 81310206173292745
+    second: GelBits_15
+  - first:
+      213: 269811991905266931
+    second: GelBits_16
+  - first:
+      213: 215355039591889682
+    second: GelBits_17
+  - first:
+      213: 37545892249677423
+    second: GelBits_18
+  - first:
+      213: 563610480749599477
+    second: GelBits_19
+  - first:
+      213: 27872714625447827
+    second: GelBits_20
+  - first:
+      213: 336141089396618913
+    second: GelBits_21
+  - first:
+      213: 670218908843519879
+    second: GelBits_22
+  - first:
+      213: 969561102400423718
+    second: GelBits_23
+  - first:
+      213: 1119489555976231467
+    second: GelBits_24
+  - first:
+      213: 564248116581318736
+    second: GelBits_25
+  - first:
+      213: 517688161080218153
+    second: GelBits_26
+  - first:
+      213: 973234681530300421
+    second: GelBits_27
+  - first:
+      213: 369151484388394076
+    second: GelBits_28
+  - first:
+      213: 482084971726267321
+    second: GelBits_29
+  - first:
+      213: 1061142491697969760
+    second: GelBits_30
+  - first:
+      213: 367437264825764733
+    second: GelBits_31
+  - first:
+      213: 873472297255482315
+    second: GelBits_32
+  - first:
+      213: 31151530232897618
+    second: GelBits_33
+  - first:
+      213: 6049833178140168
+    second: GelBits_34
+  - first:
+      213: 503494029912620143
+    second: GelBits_35
+  - first:
+      213: 232430899144479691
+    second: GelBits_36
+  - first:
+      213: 232853655989341307
+    second: GelBits_37
+  - first:
+      213: 1075104313438337729
+    second: GelBits_38
+  - first:
+      213: 168318552122047370
+    second: GelBits_39
+  - first:
+      213: 1001979321562141398
+    second: GelBits_40
+  - first:
+      213: 495683551816282870
+    second: GelBits_41
+  - first:
+      213: 549682497747100175
+    second: GelBits_42
+  - first:
+      213: 807220215808147937
+    second: GelBits_43
+  - first:
+      213: 822578264437201927
+    second: GelBits_44
+  - first:
+      213: 432205103637840437
+    second: GelBits_45
+  - first:
+      213: 511810270523234058
+    second: GelBits_46
+  - first:
+      213: 1074670052710560266
+    second: GelBits_47
+  - first:
+      213: 1014731940926661118
+    second: GelBits_48
+  - first:
+      213: 281190753847668782
+    second: GelBits_49
+  - first:
+      213: 221151287825333869
+    second: GelBits_50
+  - first:
+      213: 734650942423228369
+    second: GelBits_51
+  - first:
+      213: 912495168674068675
+    second: GelBits_52
+  - first:
+      213: 450617689667906516
+    second: GelBits_53
+  - first:
+      213: 503356068659348510
+    second: GelBits_54
+  - first:
+      213: 954810334607904812
+    second: GelBits_55
+  - first:
+      213: 108280747201963404
+    second: GelBits_56
+  - first:
+      213: 611177559160521011
+    second: GelBits_57
+  - first:
+      213: 525976400244099485
+    second: GelBits_58
+  - first:
+      213: 46965472279583050
+    second: GelBits_59
+  - first:
+      213: 600265551216757407
+    second: GelBits_60
+  - first:
+      213: 974187999988617535
+    second: GelBits_61
+  - first:
+      213: 990843479829271939
+    second: GelBits_62
+  - first:
+      213: 69311874004450062
+    second: GelBits_63
+  - first:
+      213: 701059236572492337
+    second: GelBits_64
+  - first:
+      213: 384580568892729974
+    second: GelBits_65
+  - first:
+      213: 499482964238449900
+    second: GelBits_66
+  - first:
+      213: 1014712489800267816
+    second: GelBits_67
+  - first:
+      213: 297887603783661341
+    second: GelBits_68
+  - first:
+      213: 76400042517509841
+    second: GelBits_69
+  - first:
+      213: 656423471201661232
+    second: GelBits_70
+  - first:
+      213: 32974579804426536
+    second: GelBits_71
+  - first:
+      213: 298974239033594271
+    second: GelBits_72
+  - first:
+      213: 908864662441258532
+    second: GelBits_73
+  - first:
+      213: 1017912897024342216
+    second: GelBits_74
+  - first:
+      213: 1118143507581139041
+    second: GelBits_75
+  - first:
+      213: 728478120059554962
+    second: GelBits_76
+  - first:
+      213: 641791741918949753
+    second: GelBits_77
+  - first:
+      213: 422838126315816647
+    second: GelBits_78
+  - first:
+      213: 439237239888912008
+    second: GelBits_79
+  - first:
+      213: 1130717137200496440
+    second: GelBits_80
+  - first:
+      213: 118395205633675621
+    second: GelBits_81
+  - first:
+      213: 475275262364979988
+    second: GelBits_82
+  - first:
+      213: 982280437957540636
+    second: GelBits_83
+  - first:
+      213: 652029164249809301
+    second: GelBits_84
+  - first:
+      213: 87062171091945603
+    second: GelBits_85
+  - first:
+      213: 575231079494106760
+    second: GelBits_86
+  - first:
+      213: 676401276108558264
+    second: GelBits_87
+  - first:
+      213: 429633550651621860
+    second: GelBits_88
+  - first:
+      213: 147781726538076831
+    second: GelBits_89
+  - first:
+      213: 384157510069426969
+    second: GelBits_90
+  - first:
+      213: 405864900407129763
+    second: GelBits_91
+  - first:
+      213: 746431979790033070
+    second: GelBits_92
+  - first:
+      213: 1065052203266125941
+    second: GelBits_93
+  - first:
+      213: 959012484255763763
+    second: GelBits_94
+  - first:
+      213: 566353621597145823
+    second: GelBits_95
+  - first:
+      213: 1025747765108003754
+    second: GelBits_96
+  - first:
+      213: 190951059989118940
+    second: GelBits_97
+  - first:
+      213: 674778454478994836
+    second: GelBits_98
+  - first:
+      213: 466551479102755494
+    second: GelBits_99
+  - first:
+      213: 1084468081195724050
+    second: GelBits_100
+  - first:
+      213: 74842515537370809
+    second: GelBits_101
+  - first:
+      213: 629319548235276897
+    second: GelBits_102
+  - first:
+      213: 139600902118750510
+    second: GelBits_103
+  - first:
+      213: 938708069661680605
+    second: GelBits_104
+  - first:
+      213: 1112395092568679380
+    second: GelBits_105
+  - first:
+      213: 70099712501986619
+    second: GelBits_106
+  - first:
+      213: 1035294318286676246
+    second: GelBits_107
+  - first:
+      213: 1117447032314820516
+    second: GelBits_108
+  - first:
+      213: 403956909932941966
+    second: GelBits_109
+  - first:
+      213: 69323436666101081
+    second: GelBits_110
+  - first:
+      213: 654532970749372705
+    second: GelBits_111
+  - first:
+      213: 71349376363404735
+    second: GelBits_112
+  - first:
+      213: 754621482227127433
+    second: GelBits_113
+  - first:
+      213: 330919218300136722
+    second: GelBits_114
+  - first:
+      213: 806779491194542865
+    second: GelBits_115
+  - first:
+      213: 271921324875209938
+    second: GelBits_116
+  - first:
+      213: 296270311981022036
+    second: GelBits_117
+  - first:
+      213: 242237209122990008
+    second: GelBits_118
+  - first:
+      213: 885138841914396976
+    second: GelBits_119
+  - first:
+      213: 100363292963563402
+    second: GelBits_120
+  - first:
+      213: 675958106235810190
+    second: GelBits_121
+  - first:
+      213: 842768851678098003
+    second: GelBits_122
+  - first:
+      213: 1097358892089985118
+    second: GelBits_123
+  - first:
+      213: 870903807696520869
+    second: GelBits_124
+  - first:
+      213: 897744288490618701
+    second: GelBits_125
+  - first:
+      213: 1070738180558466682
+    second: GelBits_126
+  - first:
+      213: 705423626125880632
+    second: GelBits_127
+  - first:
+      213: 252751513919398784
+    second: GelBits_128
+  - first:
+      213: 1040007147984042308
+    second: GelBits_129
+  - first:
+      213: 132306634230814538
+    second: GelBits_130
+  - first:
+      213: 686436950022124190
+    second: GelBits_131
+  - first:
+      213: 1039105437590466083
+    second: GelBits_132
+  - first:
+      213: 613808146209663901
+    second: GelBits_133
+  - first:
+      213: 67888903384550372
+    second: GelBits_134
+  - first:
+      213: 251745407326740237
+    second: GelBits_135
+  - first:
+      213: 424523467900476710
+    second: GelBits_136
+  - first:
+      213: 1101697944567501095
+    second: GelBits_137
+  - first:
+      213: 1147552754163501073
+    second: GelBits_138
+  - first:
+      213: 728032728081053129
+    second: GelBits_139
+  - first:
+      213: 42950355761880830
+    second: GelBits_140
+  - first:
+      213: 568919787545360260
+    second: GelBits_141
+  - first:
+      213: 686131375435906167
+    second: GelBits_142
+  - first:
+      213: 815360277349235177
+    second: GelBits_143
+  - first:
+      213: 1074964267507493576
+    second: GelBits_144
+  - first:
+      213: 332512460046196718
+    second: GelBits_145
+  - first:
+      213: 144838315699759883
+    second: GelBits_146
+  - first:
+      213: 8850654742681089
+    second: GelBits_147
+  - first:
+      213: 1072211101931016054
+    second: GelBits_148
+  - first:
+      213: 75969542754997145
+    second: GelBits_149
+  - first:
+      213: 369288553797026928
+    second: GelBits_150
+  - first:
+      213: 818461409580528460
+    second: GelBits_151
+  - first:
+      213: 641458094953611656
+    second: GelBits_152
+  - first:
+      213: 1011751196420187079
+    second: GelBits_153
+  - first:
+      213: 522154594563790161
+    second: GelBits_154
+  - first:
+      213: 810809911811962207
+    second: GelBits_155
+  - first:
+      213: 691337037707978570
+    second: GelBits_156
+  - first:
+      213: 1091225810101152901
+    second: GelBits_157
+  - first:
+      213: 414063086252946685
+    second: GelBits_158
+  - first:
+      213: 717657419938274310
+    second: GelBits_159
+  - first:
+      213: 839616611081553809
+    second: GelBits_160
+  - first:
+      213: 239206396222666267
+    second: GelBits_161
+  - first:
+      213: 249323461666044670
+    second: GelBits_162
+  - first:
+      213: 248406676511741414
+    second: GelBits_163
+  - first:
+      213: 833646852309282540
+    second: GelBits_164
+  - first:
+      213: 99506626850181182
+    second: GelBits_165
+  - first:
+      213: 321824406171221639
+    second: GelBits_166
+  - first:
+      213: 307911502336054993
+    second: GelBits_167
+  - first:
+      213: 30342029474920964
+    second: GelBits_168
+  - first:
+      213: 593796822102344665
+    second: GelBits_169
+  - first:
+      213: 693555892153444832
+    second: GelBits_170
+  - first:
+      213: 928909023246320548
+    second: GelBits_171
+  - first:
+      213: 31550566971150121
+    second: GelBits_172
+  - first:
+      213: 542387445258078094
+    second: GelBits_173
+  - first:
+      213: 905251941178299964
+    second: GelBits_174
+  - first:
+      213: 131769290375858519
+    second: GelBits_175
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GelBits_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 70
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f32701bad37bd3e752f3e1f4899ea8
+      internalID: 1076441652334299330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_1
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 70
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d593161954cb11551420e76dce84694
+      internalID: 424970414300697319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_2
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 70
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6539adba8fdcfe0386e9c7eb095b087
+      internalID: 199282081669496090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_3
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 70
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4960ce832b11fd1e93477c3c6c6337c
+      internalID: 606953584888308824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_4
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 70
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d50655436f6ac7d9b563ca77992f0f3
+      internalID: 659026919954232532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_5
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 70
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a45a62b9f10316065c06d6b93470dbeb
+      internalID: 232815747835801025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_6
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 70
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3d694852e9f67dc9010528a18fa7cc3
+      internalID: 805816414304314521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_7
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 70
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e631a16d99dd29b6ac6349dbe3fa80e2
+      internalID: 829968262361088830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_8
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 70
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16d20a8e3439808fec9c7cdf9a1ad57f
+      internalID: 367796529228869574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_9
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 70
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51f2524df7f181f2710c0f9e0025aff6
+      internalID: 521940576496928244
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_10
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 70
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1051d53c1fffb367e7400097e624574
+      internalID: 96273125840422435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_11
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 70
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dcf91093e41608ee6fd86afc802b81f
+      internalID: 127172559865899103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_12
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 70
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 075f291fb07316c19a0d4ad7fa50b906
+      internalID: 1055785766497591309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_13
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 70
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 883da859aff0a67fd4c190627c863f25
+      internalID: 764834966797104928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_14
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 70
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a76a05777f363185c001632f9f9d87
+      internalID: 27187117364582013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_15
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 70
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e557436ecbc7717fe239ced3a4f0a57
+      internalID: 81310206173292745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 63
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b969011743e252ac759900704ae01c3
+      internalID: 269811991905266931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_17
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 63
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cfdb159cd66e103bba979a883c90970
+      internalID: 215355039591889682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_18
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 63
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b4956f2093824ecf9c9a3e52ee4739e
+      internalID: 37545892249677423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_19
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 63
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f4898dbdf5eb0ff8a5d108005562bd9
+      internalID: 563610480749599477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_20
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 63
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b93ba11862ee7401155e3d39e1ce04a9
+      internalID: 27872714625447827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_21
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 63
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ee5143e81db26670c6705e454ec3390
+      internalID: 336141089396618913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_22
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 63
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea8ff521c93ee501b792eec419432e3
+      internalID: 670218908843519879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_23
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 63
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4033ea7982d05532f3c4c1285575a8a
+      internalID: 969561102400423718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_24
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 63
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4331eafd54699f29e745dfaba88f1b4b
+      internalID: 1119489555976231467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_25
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 63
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e181aa6668f6183ed9fa96da5816e94c
+      internalID: 564248116581318736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_26
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 63
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 855b44890edd3a3db1302dfaa6217383
+      internalID: 517688161080218153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_27
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 63
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c2970452cacae9842c60c6f41b0433d
+      internalID: 973234681530300421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_28
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 63
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0b41e972fd555c92f7c6f6be0f3bf09
+      internalID: 369151484388394076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_29
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 63
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27abd0a966b9c8d2b1481ca21127fcc5
+      internalID: 482084971726267321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_30
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 63
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4ba3acb2522ed5e1ce29d3e9cbe648
+      internalID: 1061142491697969760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_31
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 63
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e82f8f578714918aa36c9f06e230bd1d
+      internalID: 367437264825764733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5557346ddfbfb3aca53d1acc7edba6c3
+      internalID: 873472297255482315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_33
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d814d9c7314679ded78fc5243be2f1e6
+      internalID: 31151530232897618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_34
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa35314cca2fa9226859c85b54636181
+      internalID: 6049833178140168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_35
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 327047fd5c464de9bd132c51c2300c80
+      internalID: 503494029912620143
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_36
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c647e3075ca1394042046059429fed01
+      internalID: 232430899144479691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_37
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 485e41d47f6da9c5491e113dc4059ce9
+      internalID: 232853655989341307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_38
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcbe51ad0248ce0ad0ae8a06eb5ffcca
+      internalID: 1075104313438337729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_39
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c6abf3159ca1329335400a332956442
+      internalID: 168318552122047370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_40
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3513805acb1ff6fee2973ad52a2d36fb
+      internalID: 1001979321562141398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_41
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2c05a05b7951f1e18ae283fa8ac97a2
+      internalID: 495683551816282870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_42
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 383aa3dd67232d84c7cee86187694f8f
+      internalID: 549682497747100175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_43
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8032a15072d6cc5efb10a6d6d32f080
+      internalID: 807220215808147937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_44
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d705c27ba5073a07d4319d6a225f0f12
+      internalID: 822578264437201927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_45
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c419b6f6c858fe81dcfddc1d4614092
+      internalID: 432205103637840437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_46
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4e9d1fef8430f3017d815f45812bceb
+      internalID: 511810270523234058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_47
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 56
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff962e6a38fb5a03ca00c0847983980e
+      internalID: 1074670052710560266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed4cde7d854a719aaa41e477bc99fa8b
+      internalID: 1014731940926661118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_49
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31232c4b4b08fc2dd8185dbb1572b567
+      internalID: 281190753847668782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_50
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7a084c6249098d1a8246061ae141e72
+      internalID: 221151287825333869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_51
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b00926779a5d1b2c8cfe8c46c1bf78d3
+      internalID: 734650942423228369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_52
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f915c3b066781728aaea232bf98131f1
+      internalID: 912495168674068675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_53
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1df0af71bde8a008f69351a747c4eb4e
+      internalID: 450617689667906516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_54
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f86573aba422da798dff1a31b174b906
+      internalID: 503356068659348510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_55
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b9b10195eaf785ee3330ddb0a3b368b
+      internalID: 954810334607904812
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_56
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13fea53245e7de8e3650adddec2c632a
+      internalID: 108280747201963404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_57
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6bc428aaab41965a81d9d98af3d8bfc
+      internalID: 611177559160521011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_58
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 819274e36a28762652c8ca67e96c001b
+      internalID: 525976400244099485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_59
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e802d5df6ff9cad41b5f2b0f37f31c5
+      internalID: 46965472279583050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_60
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a1131191b46384e91877e0c12388cbe
+      internalID: 600265551216757407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_61
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19911da0b198c7b032574463ff31d730
+      internalID: 974187999988617535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_62
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb2450a81df7b7d60f12e68df002953a
+      internalID: 990843479829271939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_63
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 49
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0e68a61879e6b793b9f3c554acf29c2
+      internalID: 69311874004450062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a5f2605a5cef4652be076a4288419b3
+      internalID: 701059236572492337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_65
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f9a73a29ad3e0615f5f55d7e78d4ab1
+      internalID: 384580568892729974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_66
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4908e90d6962104ad888b12f812e0b9d
+      internalID: 499482964238449900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_67
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 183b7935f9108dc251bdf608b751f1da
+      internalID: 1014712489800267816
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_68
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70dbd63ae5593a3dfc502f0b59fbbeb5
+      internalID: 297887603783661341
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_69
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8487e50c930d078f698c7141cfd77ec6
+      internalID: 76400042517509841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_70
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 873959e4ce37032786f813cf079690cf
+      internalID: 656423471201661232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_71
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e50f02ab99d57c4b07295ccb5e02b80
+      internalID: 32974579804426536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_72
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4448af5368e351892c77a6a185af74a
+      internalID: 298974239033594271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_73
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e744f6da0fe8b0127839ef5db2cbaee5
+      internalID: 908864662441258532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_74
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 698e146c2886ec3de4a43e282697be01
+      internalID: 1017912897024342216
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_75
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 350d9a15da799fb2fdb154f391b7e215
+      internalID: 1118143507581139041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_76
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b67e660b0884ea6d761554f1d1357b82
+      internalID: 728478120059554962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_77
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2432d56b098f4b5e13d53ad9f197c206
+      internalID: 641791741918949753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_78
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 660b93f140a839b2bebef35edfda829f
+      internalID: 422838126315816647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_79
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 42
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f0f9cb1bd155ca6cd0f4e6836ed98da
+      internalID: 439237239888912008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b99eb1005267b46f8b6c7920d06269a
+      internalID: 1130717137200496440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_81
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84732bcc92ef4ce288dc18e56c8f0149
+      internalID: 118395205633675621
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_82
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d62e1cbddab74cc5d779d6adf2762e8
+      internalID: 475275262364979988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_83
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30cb50b34aaa061b6ba7e011981c714a
+      internalID: 982280437957540636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_84
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e494f6cc18fb2481ebfb442722adc99d
+      internalID: 652029164249809301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_85
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 592c7a7bdc8d034af80f49ec4dad80f1
+      internalID: 87062171091945603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_86
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c407c2cf62273e0c6ce68eb067ef8f5
+      internalID: 575231079494106760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_87
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 983b05f22d87e40f1e5cea678b1f0180
+      internalID: 676401276108558264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_88
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20c84b22be9a38fb96bac95e815938d1
+      internalID: 429633550651621860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_89
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39685e401fda9868c4918888b6e750ed
+      internalID: 147781726538076831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_90
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8efeec5ea980bb05cca406fb862b52c
+      internalID: 384157510069426969
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_91
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4b52f2d811344cb56c1480415945370
+      internalID: 405864900407129763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_92
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7bad94f87c7cc185c434cd8a7aa653e
+      internalID: 746431979790033070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_93
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa3fd938c4308ed23e6fccf86330cb94
+      internalID: 1065052203266125941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_94
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ef11ac826f91d4e18131459205a02f5
+      internalID: 959012484255763763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_95
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 35
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc0235818bf40f1323f940e86e40c6ee
+      internalID: 566353621597145823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24ba53b704aadb8cb5afc05f69f29f81
+      internalID: 1025747765108003754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_97
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0da7fc933c3eeca31e4acd1bd5fd6c1
+      internalID: 190951059989118940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_98
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e2e5911dbd99c6a032a2f4e390c0e27
+      internalID: 674778454478994836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_99
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65e430242b36e01e5db1723e674a194c
+      internalID: 466551479102755494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_100
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10d131b24f8395b81c61e0a3cdb5cb6e
+      internalID: 1084468081195724050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_101
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5333b16db297ddd8bae460efc86ddca
+      internalID: 74842515537370809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_102
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ab495e6d6fc699ecdef8529d694f963
+      internalID: 629319548235276897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_103
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d1ae3b533c47cb0fc89586dcf3a2cbd
+      internalID: 139600902118750510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_104
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab4fce6f815db260dba40d452c618c88
+      internalID: 938708069661680605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_105
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b367554d5daf84eb39ac99478da83b65
+      internalID: 1112395092568679380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_106
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a914db9422d706607093dce51743cae0
+      internalID: 70099712501986619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_107
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a3b2a85c57ce34693564ab0a7844b48
+      internalID: 1035294318286676246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_108
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b9c1f43a5af801ce7e2a845d027f74b
+      internalID: 1117447032314820516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_109
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a78ccc33f5a7a4702e615d1d32b9b50c
+      internalID: 403956909932941966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_110
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35674ae440f13c5d369181dd574d5dac
+      internalID: 69323436666101081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_111
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 28
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f9231255513f6fff78fc86072bb2856
+      internalID: 654532970749372705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_112
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ca49a14528716a6c37c82582376a8ec
+      internalID: 71349376363404735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_113
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1da53483c621bbe78efc3e9b0204e9a8
+      internalID: 754621482227127433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_114
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4045f1cd4fcfe60228cf0c4862fb9e04
+      internalID: 330919218300136722
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_115
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38a2a12d2683e4808516394bb92260ad
+      internalID: 806779491194542865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_116
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709db3ae9e0e3bd35d036d1ddbc3118e
+      internalID: 271921324875209938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_117
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd3e361f72b61e96ab4e54d533198a68
+      internalID: 296270311981022036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_118
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce71516ed23fc1a7e80bd6990f3b3786
+      internalID: 242237209122990008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_119
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed8181a17197e81929c4f6f67a03f928
+      internalID: 885138841914396976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_120
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2099595afc4dceffbab8678ee3c84dfc
+      internalID: 100363292963563402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_121
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 412ad7fb789b6fc723445bf3da4eef16
+      internalID: 675958106235810190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_122
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66f8bbb7e1f9c7872bcd97e8cd152cbe
+      internalID: 842768851678098003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_123
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca8dfb2e82bb7072e81e5e0a9675f794
+      internalID: 1097358892089985118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_124
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f7b6ae890a8222de3e8c9815cdac041
+      internalID: 870903807696520869
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_125
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae41d019c23965d3605fd7993423601d
+      internalID: 897744288490618701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_126
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de3547baf3e690f7df917d998d991984
+      internalID: 1070738180558466682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_127
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 21
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ab29e5e2cfcf026106c7e87f16cf695
+      internalID: 705423626125880632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_128
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88cdf251e2984dd2f2102d675de7e6d6
+      internalID: 252751513919398784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_129
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a29022b36b5ff7c331ab7da8c270332
+      internalID: 1040007147984042308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_130
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9567fd7e4c450a57a97c62b91dae9cbf
+      internalID: 132306634230814538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_131
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6fa826dec1b540dc0110b212cb31def
+      internalID: 686436950022124190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_132
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c886e18fe89bdbbd71b84e58e477dd0
+      internalID: 1039105437590466083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_133
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 102a0277e47fdd4d593df9b091dc5aaa
+      internalID: 613808146209663901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_134
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd71c9b52e61826122abc4c5f79de1c0
+      internalID: 67888903384550372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_135
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d33d96ca1eb5fa8d728af8dc0b845d3d
+      internalID: 251745407326740237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_136
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22fb350cb39e7a1f72a5954632ec5763
+      internalID: 424523467900476710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_137
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e147e28e7828131219515313a02a5b94
+      internalID: 1101697944567501095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_138
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f408f476d6e6e88fd9af191e997bc5bf
+      internalID: 1147552754163501073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_139
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f1ade633a7cadeca0468bf912a0470c
+      internalID: 728032728081053129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_140
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad88f18898069773cb6c3c508f44e2bb
+      internalID: 42950355761880830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_141
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14e429637b9b22c8a507f88d3186303c
+      internalID: 568919787545360260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_142
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a7ed5fa9d8a7447a776135c1a7b05a7
+      internalID: 686131375435906167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_143
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 14
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec889201f8e49d8792a1903f762d9bc3
+      internalID: 815360277349235177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_144
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2497da6ab106c5d24bfb7df48b0efb25
+      internalID: 1074964267507493576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_145
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31b9f7453fe6bf4ecdda3635ae3d2d8c
+      internalID: 332512460046196718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_146
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79fd9fdacf3e2c423e419895b02d9913
+      internalID: 144838315699759883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_147
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb76585a516dfc8e16e6f529b6ee9282
+      internalID: 8850654742681089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_148
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d05c0eddba40e50ef8c948511b6b476
+      internalID: 1072211101931016054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_149
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fa322949e3aec539c9244863a25b796
+      internalID: 75969542754997145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_150
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4f049de8051ed715f4614d4c965fdfc
+      internalID: 369288553797026928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_151
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f50187d4fbd7722495b4eda1cda41dd4
+      internalID: 818461409580528460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_152
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c2c51e5dbd52184dde0be2d99a12946
+      internalID: 641458094953611656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_153
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb1c10e9add94fb92805e4665ea8f726
+      internalID: 1011751196420187079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_154
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8aef3b2fe5607a481333149371a11930
+      internalID: 522154594563790161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_155
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09f6da23ba494a69c9c0fa040e5563ee
+      internalID: 810809911811962207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_156
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cb966f96746f30cdbd1531ebcbe0f06
+      internalID: 691337037707978570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_157
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aca2c66be28488f3c8d161728dcbb9ed
+      internalID: 1091225810101152901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_158
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26e8c5bb4d491963867397d6511bf6ab
+      internalID: 414063086252946685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_159
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 7
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4db8ba40cec1d1a745f0af6996c39f2b
+      internalID: 717657419938274310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_160
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bc37b6313623806b67c3b6038f11c25
+      internalID: 839616611081553809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_161
+      rect:
+        serializedVersion: 2
+        x: 7
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9628411f62b24d623ddd40af22566f18
+      internalID: 239206396222666267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_162
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a34f2d71a8388680de032dbfab5e45
+      internalID: 249323461666044670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_163
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fea730578b73847073017c0fd3fedc2b
+      internalID: 248406676511741414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_164
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 276a055367feb481574143090997088b
+      internalID: 833646852309282540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_165
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c665511de5ab3f949d2be138d8e5736
+      internalID: 99506626850181182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_166
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8e4f802f55c791a5056f8efca1befb4
+      internalID: 321824406171221639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_167
+      rect:
+        serializedVersion: 2
+        x: 49
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 685e354a22e2d3f344120b8b4eedd178
+      internalID: 307911502336054993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_168
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dccf1ebc2d89ac06431dcd40cb7bdf64
+      internalID: 30342029474920964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_169
+      rect:
+        serializedVersion: 2
+        x: 63
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5432468453f0c2824f05f85547e75e59
+      internalID: 593796822102344665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_170
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 307720ece305290d297c4cd4d5a03117
+      internalID: 693555892153444832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_171
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2d0226dd8ceb601f99453c71728acd6
+      internalID: 928909023246320548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_172
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2909bb778bacaf8690e3fe203a1186d8
+      internalID: 31550566971150121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_173
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 294fdc29903a1b3dde237b16924ee0f8
+      internalID: 542387445258078094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_174
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 166f8366ccf68ae1858d80423426cdc7
+      internalID: 905251941178299964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GelBits_175
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 0
+        width: 7
+        height: 7
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e85792deddb1fb5126b37ba2549601
+      internalID: 131769290375858519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3527c40b39d47bb91c6c44c4a0c00cb
+      internalID: 4383248966414449320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 336d6048f146384499cf20fb91b5535d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GelBits_0: 1076441652334299330
+      GelBits_1: 424970414300697319
+      GelBits_2: 199282081669496090
+      GelBits_3: 606953584888308824
+      GelBits_4: 659026919954232532
+      GelBits_5: 232815747835801025
+      GelBits_6: 805816414304314521
+      GelBits_7: 829968262361088830
+      GelBits_8: 367796529228869574
+      GelBits_9: 521940576496928244
+      GelBits_10: 96273125840422435
+      GelBits_11: 127172559865899103
+      GelBits_12: 1055785766497591309
+      GelBits_13: 764834966797104928
+      GelBits_14: 27187117364582013
+      GelBits_15: 81310206173292745
+      GelBits_16: 269811991905266931
+      GelBits_17: 215355039591889682
+      GelBits_18: 37545892249677423
+      GelBits_19: 563610480749599477
+      GelBits_20: 27872714625447827
+      GelBits_21: 336141089396618913
+      GelBits_22: 670218908843519879
+      GelBits_23: 969561102400423718
+      GelBits_24: 1119489555976231467
+      GelBits_25: 564248116581318736
+      GelBits_26: 517688161080218153
+      GelBits_27: 973234681530300421
+      GelBits_28: 369151484388394076
+      GelBits_29: 482084971726267321
+      GelBits_30: 1061142491697969760
+      GelBits_31: 367437264825764733
+      GelBits_32: 873472297255482315
+      GelBits_33: 31151530232897618
+      GelBits_34: 6049833178140168
+      GelBits_35: 503494029912620143
+      GelBits_36: 232430899144479691
+      GelBits_37: 232853655989341307
+      GelBits_38: 1075104313438337729
+      GelBits_39: 168318552122047370
+      GelBits_40: 1001979321562141398
+      GelBits_41: 495683551816282870
+      GelBits_42: 549682497747100175
+      GelBits_43: 807220215808147937
+      GelBits_44: 822578264437201927
+      GelBits_45: 432205103637840437
+      GelBits_46: 511810270523234058
+      GelBits_47: 1074670052710560266
+      GelBits_48: 1014731940926661118
+      GelBits_49: 281190753847668782
+      GelBits_50: 221151287825333869
+      GelBits_51: 734650942423228369
+      GelBits_52: 912495168674068675
+      GelBits_53: 450617689667906516
+      GelBits_54: 503356068659348510
+      GelBits_55: 954810334607904812
+      GelBits_56: 108280747201963404
+      GelBits_57: 611177559160521011
+      GelBits_58: 525976400244099485
+      GelBits_59: 46965472279583050
+      GelBits_60: 600265551216757407
+      GelBits_61: 974187999988617535
+      GelBits_62: 990843479829271939
+      GelBits_63: 69311874004450062
+      GelBits_64: 701059236572492337
+      GelBits_65: 384580568892729974
+      GelBits_66: 499482964238449900
+      GelBits_67: 1014712489800267816
+      GelBits_68: 297887603783661341
+      GelBits_69: 76400042517509841
+      GelBits_70: 656423471201661232
+      GelBits_71: 32974579804426536
+      GelBits_72: 298974239033594271
+      GelBits_73: 908864662441258532
+      GelBits_74: 1017912897024342216
+      GelBits_75: 1118143507581139041
+      GelBits_76: 728478120059554962
+      GelBits_77: 641791741918949753
+      GelBits_78: 422838126315816647
+      GelBits_79: 439237239888912008
+      GelBits_80: 1130717137200496440
+      GelBits_81: 118395205633675621
+      GelBits_82: 475275262364979988
+      GelBits_83: 982280437957540636
+      GelBits_84: 652029164249809301
+      GelBits_85: 87062171091945603
+      GelBits_86: 575231079494106760
+      GelBits_87: 676401276108558264
+      GelBits_88: 429633550651621860
+      GelBits_89: 147781726538076831
+      GelBits_90: 384157510069426969
+      GelBits_91: 405864900407129763
+      GelBits_92: 746431979790033070
+      GelBits_93: 1065052203266125941
+      GelBits_94: 959012484255763763
+      GelBits_95: 566353621597145823
+      GelBits_96: 1025747765108003754
+      GelBits_97: 190951059989118940
+      GelBits_98: 674778454478994836
+      GelBits_99: 466551479102755494
+      GelBits_100: 1084468081195724050
+      GelBits_101: 74842515537370809
+      GelBits_102: 629319548235276897
+      GelBits_103: 139600902118750510
+      GelBits_104: 938708069661680605
+      GelBits_105: 1112395092568679380
+      GelBits_106: 70099712501986619
+      GelBits_107: 1035294318286676246
+      GelBits_108: 1117447032314820516
+      GelBits_109: 403956909932941966
+      GelBits_110: 69323436666101081
+      GelBits_111: 654532970749372705
+      GelBits_112: 71349376363404735
+      GelBits_113: 754621482227127433
+      GelBits_114: 330919218300136722
+      GelBits_115: 806779491194542865
+      GelBits_116: 271921324875209938
+      GelBits_117: 296270311981022036
+      GelBits_118: 242237209122990008
+      GelBits_119: 885138841914396976
+      GelBits_120: 100363292963563402
+      GelBits_121: 675958106235810190
+      GelBits_122: 842768851678098003
+      GelBits_123: 1097358892089985118
+      GelBits_124: 870903807696520869
+      GelBits_125: 897744288490618701
+      GelBits_126: 1070738180558466682
+      GelBits_127: 705423626125880632
+      GelBits_128: 252751513919398784
+      GelBits_129: 1040007147984042308
+      GelBits_130: 132306634230814538
+      GelBits_131: 686436950022124190
+      GelBits_132: 1039105437590466083
+      GelBits_133: 613808146209663901
+      GelBits_134: 67888903384550372
+      GelBits_135: 251745407326740237
+      GelBits_136: 424523467900476710
+      GelBits_137: 1101697944567501095
+      GelBits_138: 1147552754163501073
+      GelBits_139: 728032728081053129
+      GelBits_140: 42950355761880830
+      GelBits_141: 568919787545360260
+      GelBits_142: 686131375435906167
+      GelBits_143: 815360277349235177
+      GelBits_144: 1074964267507493576
+      GelBits_145: 332512460046196718
+      GelBits_146: 144838315699759883
+      GelBits_147: 8850654742681089
+      GelBits_148: 1072211101931016054
+      GelBits_149: 75969542754997145
+      GelBits_150: 369288553797026928
+      GelBits_151: 818461409580528460
+      GelBits_152: 641458094953611656
+      GelBits_153: 1011751196420187079
+      GelBits_154: 522154594563790161
+      GelBits_155: 810809911811962207
+      GelBits_156: 691337037707978570
+      GelBits_157: 1091225810101152901
+      GelBits_158: 414063086252946685
+      GelBits_159: 717657419938274310
+      GelBits_160: 839616611081553809
+      GelBits_161: 239206396222666267
+      GelBits_162: 249323461666044670
+      GelBits_163: 248406676511741414
+      GelBits_164: 833646852309282540
+      GelBits_165: 99506626850181182
+      GelBits_166: 321824406171221639
+      GelBits_167: 307911502336054993
+      GelBits_168: 30342029474920964
+      GelBits_169: 593796822102344665
+      GelBits_170: 693555892153444832
+      GelBits_171: 928909023246320548
+      GelBits_172: 31550566971150121
+      GelBits_173: 542387445258078094
+      GelBits_174: 905251941178299964
+      GelBits_175: 131769290375858519
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

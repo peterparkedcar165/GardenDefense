@@ -35,10 +35,17 @@ public class AloePuddle : MonoBehaviour
     private float dryFromAlpha = 1f;
     // share of its time it stays at full alpha (AloeVeraData.puddleFadeStart, Tommy 2026-12-19: fades from about 70%)
     private float fadeStart = 0.7f;
-    private SpriteRenderer sr;
-    // its copy over the pots (AloeArt.OverPotsOrder), drawn only inside the pots' masks (PotMask)
-    private SpriteRenderer overPots;
-    private Color baseColor;
+    // what it looks like, and how solid that is right now
+    private PuddleGel gel;
+    private float shownAlpha = 1f;
+
+    public const string Layer = AloeLights.GroundLayer;
+    public const int Order = 20;
+    // the puddle again over the flower and water pots (Tommy, 2026-12-22: over the pots, still under the plants), shown
+    // only where a pot is (PotMask): on the Plants layer over the pots (-4 and lower) and under the range circles (-1) and
+    // the plants (0). the puddle itself stays under the insects and the plants' shadows
+    public const string OverPotsLayer = "Plants";
+    public const int OverPotsOrder = -3;
 
     // her numbers, kept from the last frame she was alive
     private float healPerSecond;
@@ -113,14 +120,10 @@ public class AloePuddle : MonoBehaviour
         puddle.shownRadius = radius * 0.5f;
         AloeVeraData data = owner != null ? owner.data as AloeVeraData : null;
         puddle.fadeStart = data != null ? data.puddleFadeStart : 0.7f;
-        puddle.sr = AloeArt.AddRenderer(go, AloeArt.PuddleFor(data), owner, AloeArt.PuddleLayer, AloeArt.PuddleOrder);
-        GameObject over = new GameObject("OverPots");
-        over.transform.SetParent(go.transform, false);
-        puddle.overPots = AloeArt.AddRenderer(over, puddle.sr.sprite, owner, AloeArt.OverPotsLayer, AloeArt.OverPotsOrder);
-        puddle.overPots.maskInteraction = SpriteMaskInteraction.VisibleInsideMask;
-        puddle.baseColor = puddle.sr.color;
+        puddle.gel = new PuddleGel(at);
+        puddle.gel.Hit(true);
         puddle.ReadOwner();
-        puddle.Draw();
+        puddle.Draw(0f, true);
         all.Add(puddle);
         return puddle;
     }
@@ -158,13 +161,14 @@ public class AloePuddle : MonoBehaviour
         radius = Mathf.Min(radius + by, maxRadius);
         duration = newDuration;
         timeLeft = newDuration;
+        gel.Hit(false);
     }
 
     public void DryUp()
     {
         if (Drying) return;
         dryTimer = 0f;
-        dryFromAlpha = sr != null ? sr.color.a : baseColor.a;
+        dryFromAlpha = shownAlpha;
     }
 
     private void ReadOwner()
@@ -175,14 +179,11 @@ public class AloePuddle : MonoBehaviour
         debuffDepletionRate = owner.PuddleDebuffDepletionRate;
     }
 
-    private void Draw()
-    {
-        float s = shownRadius * 2f;
-        transform.localScale = new Vector3(s, s, 1f);
-    }
+    private void Draw(float seconds, bool lies) => gel.Step(seconds, shownRadius * GlowArt.PixelsPerTile, shownAlpha, lies);
 
     private void OnDestroy()
     {
+        gel?.End();
         all.Remove(this);
         if (all.Count == 0)
         {
@@ -202,9 +203,8 @@ public class AloePuddle : MonoBehaviour
         if (Drying)
         {
             dryTimer += Time.deltaTime;
-            Color c = baseColor;
-            c.a = dryFromAlpha * Mathf.Clamp01(1f - dryTimer / DryTime);
-            SetColor(c);
+            shownAlpha = dryFromAlpha * Mathf.Clamp01(1f - dryTimer / DryTime);
+            Draw(Time.deltaTime, false);
             if (dryTimer >= DryTime) Destroy(gameObject);
             return;
         }
@@ -220,20 +220,11 @@ public class AloePuddle : MonoBehaviour
         }
 
         shownRadius = Mathf.MoveTowards(shownRadius, radius, GrowSpeed * Time.deltaTime);
-        Draw();
         // full for the first fadeStart of its time, then evenly down to nothing by its end (Tommy, 2026-12-19); a hit that
         // grows or renews it sets its time back, so it's full again
         float fadeSeconds = Mathf.Max(0.0001f, (1f - fadeStart) * duration);
-        Color col = baseColor;
-        col.a *= Mathf.Clamp01(timeLeft / fadeSeconds);
-        SetColor(col);
-    }
-
-    // the puddle and its copy over the pots fade together
-    private void SetColor(Color c)
-    {
-        sr.color = c;
-        if (overPots != null) overPots.color = c;
+        shownAlpha = Mathf.Clamp01(timeLeft / fadeSeconds);
+        Draw(Time.deltaTime, true);
     }
 
     // what every puddle does, once a frame for all of them together

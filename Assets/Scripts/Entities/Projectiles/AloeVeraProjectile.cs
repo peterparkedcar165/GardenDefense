@@ -15,7 +15,9 @@ public class AloeVeraProjectile : MonoBehaviour
     // burst (below), not once per insect
     private static readonly DamageTag[] BurstTags = { DamageTag.AoE, DamageTag.Attack, DamageTag.Projectile, DamageTag.SilentHit };
 
-    private Transform visual;
+    // what it looks like (Tommy's art, 2027-01-02)
+    private DropletGel gel;
+    private Vector2 way;
     private Vector3 from, to;
     private float flightTime, elapsed, peak, endHeight;
     private float aoERadius;
@@ -28,8 +30,8 @@ public class AloeVeraProjectile : MonoBehaviour
     private AloeVera source;
     // what it was lobbed at, for the puddle
     private Entity target;
-    // the splash's look, kept from the start in case she is gone by the time it lands
-    private AloeVeraData splashData;
+    // her numbers, kept from the start in case she is gone by the time it lands
+    private AloeVeraData herData;
 
     [Header("Arc Shape")]
     [Tooltip("the highest the arc goes, for the longest lob; shorter lobs go lower")]
@@ -63,13 +65,9 @@ public class AloeVeraProjectile : MonoBehaviour
         // ending up at a flyer's height: the arc still climbs over it
         this.endHeight = Mathf.Max(0f, endHeight);
 
-        splashData = source != null ? source.data as AloeVeraData : null;
-        visual = transform.Find("Visual");
-        if (visual != null)
-        {
-            SpriteRenderer sr = visual.GetComponent<SpriteRenderer>();
-            if (sr != null) sr.sortingOrder = Projectile.LobbedOrder;
-        }
+        herData = source != null ? source.data as AloeVeraData : null;
+        way = ((Vector2)(to - from)).normalized;
+        gel = new DropletGel();
     }
 
     // the ground point moves straight and evenly from her to the landing, the droplet rides a parabola over it
@@ -79,16 +77,19 @@ public class AloeVeraProjectile : MonoBehaviour
         elapsed += Time.deltaTime;
         float t = Mathf.Clamp01(elapsed / flightTime);
         transform.position = Vector3.Lerp(from, to, t);
-        if (visual != null) visual.localPosition = new Vector3(0f, endHeight * t + 4f * peak * t * (1f - t), 0f);
+        Vector2 ground = (Vector2)transform.position * GlowArt.PixelsPerTile;
+        gel.Fly(ground, (endHeight * t + 4f * peak * t * (1f - t)) * GlowArt.PixelsPerTile, t, way, Time.deltaTime);
         if (t < 1f) return;
 
-        AloeSplash.Play(transform.position, aoERadius, splashData, visual != null ? visual.GetComponent<SpriteRenderer>() : null);
+        AloeLights.Burst(ground, endHeight * GlowArt.PixelsPerTile, aoERadius * GlowArt.PixelsPerTile);
         Explode();
         if (source != null) AloePuddle.BurstLanded(source, target, transform.position);
         // her hit sound once a burst (Tommy, 2026-12-11: newDrop)
-        if (splashData != null) SfxPlayer.Play(splashData.hitSound, transform.position);
+        if (herData != null) SfxPlayer.Play(herData.hitSound, transform.position);
         Destroy(gameObject);
     }
+
+    private void OnDestroy() => gel?.End();
 
     // hidden passive: every plant this heal touches (single target or splash alike) has its
     // Scorch cut short by a fixed fraction of Scorch's own original duration
@@ -146,7 +147,7 @@ public class AloeVeraProjectile : MonoBehaviour
             float reach = aimed.BaseHitboxRadius + DirectHitSlack;
             if (((Vector2)(aimed.transform.position - transform.position)).sqrMagnitude <= reach * reach)
             {
-                float seconds = splashData != null ? splashData.directHitGroundDuration : 3f;
+                float seconds = herData != null ? herData.directHitGroundDuration : 3f;
                 aimed.ApplyEffect(new GroundedEffect(aimed, seconds, 1, by));
             }
         }

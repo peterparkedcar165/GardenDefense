@@ -14,8 +14,6 @@ public class AloeTsunami : MonoBehaviour
     // a walking insect's push for each tile of knockback: momentum fades at 5 a second (Insect.Move), so it slides
     // about speed / 5 tiles
     private const float PushPerTile = 5f;
-    private const float FadeTime = 0.25f;
-    private const float SprayEvery = 0.06f;
     // its hit sound plays as it reaches an insect or plant, but no more often than this (proposal)
     private const float HitSoundEvery = 0.1f;
     private float lastHitSound = -1f;
@@ -38,9 +36,8 @@ public class AloeTsunami : MonoBehaviour
     private ElementalType elementalType;
 
     private float travelled;
-    private float fade = -1f;
-    private float sprayTimer;
-    private SpriteRenderer sr;
+    // what it looks like (Tommy's art, 2027-01-02). it plays on by itself once the wave is over
+    private TsunamiGel gel;
     private readonly HashSet<Entity> reached = new HashSet<Entity>();
     private readonly List<Insect> insectSnapshot = new List<Insect>();
     private readonly List<Plant> plantSnapshot = new List<Plant>();
@@ -71,10 +68,7 @@ public class AloeTsunami : MonoBehaviour
         wave.elementalType = source.elementalType;
         // she is behind the wave, not in it
         wave.reached.Add(source);
-        wave.sr = AloeArt.AddRenderer(go, AloeArt.Wave, source, AloeArt.WaveLayer, AloeArt.WaveOrder);
-        go.transform.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg);
-        // the sprite is three tiles across
-        go.transform.localScale = new Vector3(1f, wave.width / 3f, 1f);
+        wave.gel = new TsunamiGel(wave.origin * GlowArt.PixelsPerTile, dir, wave.width * GlowArt.PixelsPerTile, wave.speed * GlowArt.PixelsPerTile);
         return wave;
     }
 
@@ -89,21 +83,13 @@ public class AloeTsunami : MonoBehaviour
 
     private void Update()
     {
-        if (fade >= 0f)
-        {
-            fade += Time.deltaTime;
-            Color c = sr.color;
-            c.a = Mathf.Clamp01(1f - fade / FadeTime);
-            sr.color = c;
-            if (fade >= FadeTime) Destroy(gameObject);
-            return;
-        }
-
         travelled = Mathf.Min(length, travelled + speed * Time.deltaTime);
         transform.position = origin + dir * travelled;
         Reach();
-        Spray();
-        if (travelled >= length) fade = 0f;
+        gel.Roll(travelled * GlowArt.PixelsPerTile);
+        if (travelled < length) return;
+        gel.Crash();
+        Destroy(gameObject);
     }
 
     private void Reach()
@@ -118,6 +104,7 @@ public class AloeTsunami : MonoBehaviour
             if (!Swept(insect.transform.position)) continue;
             reached.Add(insect);
             HitSound(insect.transform.position);
+            TsunamiGel.Reach(insect);
             if (sourceAlive) insect.Damage(damage, damageType, elementalType, source, false, WaveTags);
             else insect.Damage(damage, damageType, elementalType, WaveTags);
             if (insect == null) continue;
@@ -147,6 +134,7 @@ public class AloeTsunami : MonoBehaviour
             if (!Swept(plant.transform.position)) continue;
             reached.Add(plant);
             HitSound(plant.transform.position);
+            TsunamiGel.Reach(plant);
             if (cleansing) Cleanse(plant);
             float overflow = sourceAlive ? source.HealCatchingOverflow(plant, heal) : 0f;
             if (!sourceAlive) plant.Heal(heal, null);
@@ -191,18 +179,5 @@ public class AloeTsunami : MonoBehaviour
                 effects.RemoveAt(i);
                 effect.OnExpire();
             }
-    }
-
-    // spray thrown up along the crest as it rolls
-    private void Spray()
-    {
-        if (data == null) return;
-        sprayTimer += Time.deltaTime;
-        while (sprayTimer >= SprayEvery)
-        {
-            sprayTimer -= SprayEvery;
-            Vector2 side = new Vector2(-dir.y, dir.x) * Random.Range(-width * 0.5f, width * 0.5f);
-            AloeSplash.Play(transform.position + (Vector3)side, 0.4f, data, sr, 3);
-        }
     }
 }

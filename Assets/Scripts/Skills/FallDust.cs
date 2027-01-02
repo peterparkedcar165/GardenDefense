@@ -45,12 +45,18 @@ public class FallDust : MonoBehaviour
         if (!BodySpot.Shows(insect)) return;
         Tile tile = Tile.At(insect.transform.position);
         if (tile != null && tile.tileType == TileType.Water) return;
+        Shared.Land(LowestOf(insect), BodySpot.Wide(insect) * 0.5f);
+    }
+
+    // the lowest pixel of its body where it is right now, in the middle of it: its feet when it stands on the ground
+    public static Vector2 LowestOf(Insect insect)
+    {
         SpriteRenderer body = insect.MainRenderer, stands = insect.Standing;
         Rect box = PixelMask.DrawnBox(stands != null ? stands.sprite : body.sprite);
         Transform at = body.transform;
         Vector3 big = at.lossyScale;
         Vector2 feet = at.position + new Vector3((body.flipX ? -box.center.x : box.center.x) * big.x, box.yMin * Mathf.Abs(big.y), 0f);
-        Shared.Land(feet * GlowArt.PixelsPerTile, box.width * Mathf.Abs(big.x) * GlowArt.PixelsPerTile * 0.5f);
+        return feet * GlowArt.PixelsPerTile;
     }
 
     private void Land(Vector2 feet, float wide)

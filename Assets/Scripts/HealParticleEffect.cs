@@ -16,7 +16,8 @@ public static class HealParticleEffect
     private static Vector2 Colour(Entity giver, HealTag[] tags)
     {
         if (Entity.HasHealTag(tags, HealTag.Lifesteal)) return Lifesteal;
-        if (giver is not Plant plant) return Green;
+        // the Aloe Vera's heals are green like her gel, not the blue of a Water plant (a proposal of GD - Aloe Vera Gel Prompt, 2027-01-02)
+        if (giver is not Plant plant || plant is AloeVera) return Green;
         return plant.elementalType switch
         {
             ElementalType.Fire => Fire,
