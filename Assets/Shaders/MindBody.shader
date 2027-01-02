@@ -2,8 +2,8 @@
 // this frame (BodyPicture.hlsl): the glow round its shape, a copy of it with its rows pushed about and turned purple, which stands in
 // for the body itself, and Neurotoxin's veins over its skin (GD - Poison Shroom Mind Effects Prompt), on the copy or on the body. and the
 // colours elemental reactions give a body (2027-01-02, GD - Elemental Reactions Prompt), on the copy, or drawn over the body where nothing
-// holds it, as does the gold of the Acorn Knight and his buckler (GD - Acorn Knight Effects Prompt). the copy and those wear the tint and the red of a hit that the body has on (SpriteHitFlash, SpriteLitTint). lit as the body is.
-// Tommy's numbers are in MindLight.hlsl, MindEffects.hlsl, ElementReactions.hlsl and AcornEffects.hlsl, and it is set up by BodySpot
+// holds it, as does the gold of the Acorn Knight and his buckler (GD - Acorn Knight Effects Prompt) and the green of a Germinate that beats (GD - Germinate Prompt). the copy and those wear the tint and the red of a hit that the body has on (SpriteHitFlash, SpriteLitTint). lit as the body is.
+// Tommy's numbers are in MindLight.hlsl, MindEffects.hlsl, ElementReactions.hlsl, AcornEffects.hlsl and Germinate.hlsl, and it is set up by BodySpot
 Shader "GardenDefense/MindBody"
 {
     Properties
@@ -11,7 +11,7 @@ Shader "GardenDefense/MindBody"
         _MainTex("Diffuse", 2D) = "white" {}
 
         // across and up in game pixels, which of them it is (0 the glow, 1 the copy, 2 only the veins, 3 the body in the
-        // colours of its reactions or golden), and seconds
+        // colours of its reactions, golden or green), and seconds
         [HideInInspector] _Quad("Quad", Vector) = (84,84,0,0)
         // the pixel the middle of the body is in, from the square's corner, and how strong the glow is
         [HideInInspector] _Middle("Middle", Vector) = (42,42,0,0)
@@ -31,6 +31,8 @@ Shader "GardenDefense/MindBody"
         [HideInInspector] _ReactGlass("React Glass", Vector) = (0,0,0,0)
         [HideInInspector] _ReactCoat("React Coat", Vector) = (0,0,0,0)
         [HideInInspector] _ReactLight("React Light", Vector) = (0,0,0,0)
+        // how green Germinate makes it
+        [HideInInspector] _Green("Green", Float) = 0
         // golden: how much, where the shine is, and 1 with any. and where its feet are, from the square's corner, and 1 if it faces left, -1 right
         [HideInInspector] _Gold("Gold", Vector) = (0,9999,0,0)
         [HideInInspector] _GoldFrom("Gold From", Vector) = (0,0,1,0)
@@ -105,6 +107,7 @@ Shader "GardenDefense/MindBody"
                 float4 _ReactGlass;
                 float4 _ReactCoat;
                 float4 _ReactLight;
+                float _Green;
                 float4 _Gold;
                 float4 _GoldFrom;
                 BODY_PICTURE
@@ -140,6 +143,7 @@ Shader "GardenDefense/MindBody"
             #define ER_CRACKS(p) Cracks(p)
             #include "ElementReactions.hlsl"
             #include "AcornEffects.hlsl"
+            #include "Germinate.hlsl"
 
             // how far the row this many pixels up in the square is pushed to the right
             float Pushed(float up) { return _Hold.x <= 0.0 ? 0.0 : MindWarp(64.0 - (up - _Middle.y), _Hold.y, _Hold.x); }
@@ -211,6 +215,7 @@ Shader "GardenDefense/MindBody"
                     drawn = lerp(drawn, skin.rgb, saturate(skin.a / own.a));
                 }
                 drawn = lerp(SRGBToLinear(drawn), _Flash.rgb, _Flash.a);
+                [branch] if (_Green > 0.0) drawn = SRGBToLinear(GerminateBody(LinearToSRGB(drawn), _Green));
                 [branch] if (_Gold.w > 0.5)
                 {
                     float2 on = floor(from) - _GoldFrom.xy;

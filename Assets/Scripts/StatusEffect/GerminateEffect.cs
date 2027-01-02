@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class GerminateEffect : StatusEffect
 {
-    public static GameObject bloomPrefab;
-
     // seconds until Water and Grass germinate on the same insect again, counted as Freeze's
     public const float WaitForNext = 2f;
 
@@ -14,8 +12,8 @@ public class GerminateEffect : StatusEffect
     private readonly int maxAoeTargets;
     private float cachedelementalAffinity;
     private bool detonated;
-    // the bulb stuck on the insect while it lasts (Tommy, 2026-12-24: his rotating bulb), gone as it ends and the bloom goes off
-    private GerminateBulb bulb;
+    // its light while it waits (Tommy, 2027-01-02, GD - Germinate Prompt: it beats faster and faster, in place of his turning bulb)
+    private GerminateBeat beat;
 
     // removed without blooming (a Fire hit burns it away, Entity.Damage)
     public void CancelBloom() => detonated = true;
@@ -51,130 +49,51 @@ public class GerminateEffect : StatusEffect
     public override void OnApply()
     {
         StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), "Germinate", new Color(0.3f, 1f, 0.2f), IsReaction);
-        bulb = GerminateBulb.Attach(target);
+        beat = new GerminateBeat(target, duration);
     }
 
-    private void RemoveBulb()
+    private void StopBeating()
     {
-        if (bulb != null) bulb.Remove();
-        bulb = null;
+        beat?.Stop();
+        beat = null;
     }
 
     // the seed outlives its insect (Tommy, 2026-12-25: "the flowers should not be destroyed IF the target with the germinate
-    // dies, it should linger"): when an insect dies with it still on, the seed stays where the insect died, turning, and blooms
-    // there when its time is up, as it would have on the insect (GerminateBulb.Linger). a killing Fire hit burns it away first
-    // (Entity.Damage), so that one never lingers
+    // dies, it should linger"): when an insect dies with it still on, the seed stays where the insect died, beating on, and blooms
+    // there when its time is up, as it would have on the insect. a killing Fire hit burns it away first (Entity.Damage), so that one
+    // never lingers
     public override void OnTargetDied()
     {
-        if (detonated || target == null) { RemoveBulb(); return; }
+        if (detonated || target == null) { StopBeating(); return; }
         detonated = true;
-        Vector3 spot = target.transform.position;
-        GerminateBulb.Linger(bulb, spot, Mathf.Max(0f, duration), () => Bloom(spot, null));
-        bulb = null;
+        GerminateSpot spot = new GerminateSpot(target);
+        beat?.Linger();
+        GerminateBloom.Later(Mathf.Max(0f, duration), () =>
+        {
+            StopBeating();
+            Bloom(spot, null);
+        });
     }
 
     public override void OnTick(float deltaTime) { }
 
-    // the bloom (Tommy, 2026-12-25): his two green flowers (Sprites/Effects/GerminateFlowers on the GerminateParticle material,
-    // one of the two at random for each) burst from the middle, each at its own size (50 to 100% of their 32 px), turn and
-    // speed (50 to 100% of the top speed), slowing evenly to a stop, so they come to rest from halfway out to the circle's edge.
-    // the top speed is half the first one (Tommy, 2026-12-25: halved; halved again for "still too fast", then that reverted), so
-    // the burst takes twice as long (0.54 s) for the fastest still to reach the edge; the damage rides them out (GerminateBloom).
-    // their opacity starts at 0.5 and falls to 0 from halfway through the burst (Claude's pick), and once the burst is over they
-    // shrink to nothing over 0.33 s. 80 flowers (Tommy: "add more particles"; it was 40, how many more is Claude's pick)
-    public const float BloomBurstSeconds = 0.54f;
-    private const float BloomShrinkSeconds = 0.33f, BloomFadeFrom = 0.5f, BloomFlowerSize = 0.5f, BloomOpacity = 0.5f;
-    private const int BloomFlowers = 80;
-
-    private static void ShapeBloom(ParticleSystem ps, float radius)
-    {
-        float lifetime = BloomBurstSeconds + BloomShrinkSeconds;
-        float burstShare = BloomBurstSeconds / lifetime;
-        var main = ps.main;
-        main.startLifetime = lifetime;
-        // a speed falling evenly to nothing over the burst covers half of start speed x burst, so the fastest end at the edge
-        float topSpeed = 2f * radius / BloomBurstSeconds;
-        main.startSpeed = new ParticleSystem.MinMaxCurve(0.5f * topSpeed, topSpeed);
-        main.startSize = new ParticleSystem.MinMaxCurve(0.5f * BloomFlowerSize, BloomFlowerSize);
-        main.startColor = Color.white;
-        main.startRotation3D = false;
-        main.startRotation = new ParticleSystem.MinMaxCurve(0f, 2f * Mathf.PI);
-
-        var emission = ps.emission;
-        emission.rateOverTime = 0f;
-        emission.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)BloomFlowers) });
-
-        // all from the middle
-        var shape = ps.shape;
-        shape.radius = 0.02f;
-        shape.radiusThickness = 1f;
-
-        var limit = ps.limitVelocityOverLifetime;
-        limit.enabled = false;
-
-        float fallRate = 1f / burstShare;
-        var velocity = ps.velocityOverLifetime;
-        velocity.enabled = true;
-        velocity.x = velocity.y = velocity.z = new ParticleSystem.MinMaxCurve(0f);
-        velocity.speedModifier = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(
-            new Keyframe(0f, 1f, -fallRate, -fallRate),
-            new Keyframe(burstShare, 0f, -fallRate, 0f),
-            new Keyframe(1f, 0f, 0f, 0f)));
-
-        float shrinkRate = 1f / (1f - burstShare);
-        var size = ps.sizeOverLifetime;
-        size.enabled = true;
-        size.size = new ParticleSystem.MinMaxCurve(1f, new AnimationCurve(
-            new Keyframe(0f, 1f, 0f, 0f),
-            new Keyframe(burstShare, 1f, 0f, -shrinkRate),
-            new Keyframe(1f, 0f, -shrinkRate, 0f)));
-
-        // the fade begins halfway through the burst (Tommy, 2026-12-25: "should begin sooner"; it began as the burst ended)
-        var colour = ps.colorOverLifetime;
-        colour.enabled = true;
-        Gradient fade = new Gradient();
-        fade.SetKeys(
-            new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-            new[] { new GradientAlphaKey(BloomOpacity, 0f), new GradientAlphaKey(BloomOpacity, burstShare * BloomFadeFrom), new GradientAlphaKey(0f, 1f) });
-        colour.color = new ParticleSystem.MinMaxGradient(fade);
-
-        // one of the two flowers each, kept for its whole life (frame over time is a share of the sheet: a random constant)
-        var sheet = ps.textureSheetAnimation;
-        sheet.enabled = true;
-        sheet.mode = ParticleSystemAnimationMode.Grid;
-        sheet.numTilesX = 2;
-        sheet.numTilesY = 1;
-        sheet.animation = ParticleSystemAnimationType.WholeSheet;
-        sheet.frameOverTime = new ParticleSystem.MinMaxCurve(0f, 0.9999f);
-        sheet.startFrame = 0f;
-        sheet.cycleCount = 1;
-    }
-
-    readonly DamageTag[] damageTags = new DamageTag[] { DamageTag.AoE, DamageTag.ElementalDebuff };
     public override void OnExpire()
     {
-        // the bulb goes as it ends, whether it blooms or a Fire hit burns it away
-        RemoveBulb();
+        // it stops as it ends, whether it blooms or a Fire hit burns it away. not the seed of an insect that died
+        if (target != null && !(detonated && target.health <= 0f)) StopBeating();
         // detonates once. a germination chain primer can set off a new germinate on this same
         // insect while this one is still expiring, and that replacement calls OnExpire again
         if (target == null || detonated) return;
         detonated = true;
-        Bloom(target.transform.position, target as Insect);
+        Bloom(new GerminateSpot(target), target as Insect);
     }
 
-    // the flowers burst from origin and the damage spreads out with them (GerminateBloom): the carrier, if it is still there,
-    // takes it at once, every other insect when the flowers reach it, capped at maxAoeTargets, the first reached (the nearest)
-    private void Bloom(Vector3 origin, Insect carrier)
+    // the carrier, if it is still there, takes the damage at once, every other insect when the wave touches it, the first maxAoeTargets of
+    // them (GerminateBloom)
+    private void Bloom(GerminateSpot at, Insect carrier)
     {
-        PlayBloomSound(origin);
-        GameObject burst = null;
-        if (bloomPrefab != null)
-        {
-            burst = Object.Instantiate(bloomPrefab, origin, Quaternion.identity);
-            ParticleSystem ps = burst.GetComponent<ParticleSystem>();
-            if (ps != null) ShapeBloom(ps, aoeRadius);
-        }
-        GerminateBloom.Begin(burst, origin, aoeRadius, BloomBurstSeconds, ComputeDamage(), source, carrier, maxAoeTargets, damageTags);
+        PlayBloomSound(at.wave / GlowArt.PixelsPerTile);
+        GerminateBloom.Begin(at, aoeRadius, ComputeDamage(), source, carrier, maxAoeTargets);
     }
 
     // the bloom's sound (Tommy, 2026-12-26: his germinate.wav, volume 0.15; pitch 0.95 to 1.05, Claude's pick), as long as the

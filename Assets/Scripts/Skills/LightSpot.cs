@@ -80,6 +80,22 @@ public class LightSpot
     // a sparkle of a sheet with a picture for every quarter of a pixel (GlowArt.Glide). at: game pixels in the world
     public SpriteRenderer Spark(Sprite[] cells, int row, Vector2 at, int hangs, bool inFront, int order, Material look = null)
     {
+        SpriteRenderer spark = Next(inFront, order, look);
+        GlowArt.Glide(spark, cells, row, at, hangs);
+        return spark;
+    }
+
+    // one picture as it is. corner: the pixel its bottom left one is on, in the world
+    public SpriteRenderer Picture(Sprite picture, Vector2 corner, bool inFront, int order, Material look = null)
+    {
+        SpriteRenderer drawn = Next(inFront, order, look);
+        drawn.sprite = picture;
+        drawn.transform.position = corner / GlowArt.PixelsPerTile;
+        return drawn;
+    }
+
+    private SpriteRenderer Next(bool inFront, int order, Material look)
+    {
         Side side = inFront ? front : behind;
         if (side.used == side.sparks.Count) side.sparks.Add(GlowArt.Make("Spark", side.group.transform, 0, side.group.gameObject.layer));
         SpriteRenderer spark = side.sparks[side.used++];
@@ -87,7 +103,6 @@ public class LightSpot
         if (spark.sharedMaterial != look) spark.sharedMaterial = look;
         spark.sortingOrder = order;
         spark.color = Color.white;
-        GlowArt.Glide(spark, cells, row, at, hangs);
         spark.enabled = Seen;
         return spark;
     }

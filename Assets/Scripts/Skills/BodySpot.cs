@@ -2,9 +2,9 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // what is drawn on one body right now, over it and behind it (BodyLights). everything is asked for anew every frame: squares of light and
-// sparkles (LightSpot), and on the body itself the Poison Shroom's hold (Glow, Grip, Skin), the colours of elemental reactions (React) and
-// the Acorn Knight's gold (Gold). what nobody asks for any more goes. it is sorted a hair in front of the body or behind it, so whatever stands in front of the body
-// covers it too, and it is hidden while the body is (fog, darkness, under the ground). once the body is gone the rest plays on where it was
+// sparkles (LightSpot), and on the body itself the Poison Shroom's hold (Glow, Grip, Skin), the colours of elemental reactions (React, and
+// Green for Germinate) and the Acorn Knight's gold (Gold). what nobody asks for any more goes. it is sorted a hair in front of the body or
+// behind it, so whatever stands in front of the body covers it too, and it is hidden while the body is (fog, darkness, under the ground). once the body is gone the rest plays on where it was
 public class BodySpot : LightSpot
 {
     // over the body, and behind it and its friend or foe outline
@@ -21,7 +21,7 @@ public class BodySpot : LightSpot
     private static readonly int SkinId = Shader.PropertyToID("_Skin"), VeinsFromId = Shader.PropertyToID("_VeinsFrom");
     private static readonly int ReactId = Shader.PropertyToID("_React"), ReactIceId = Shader.PropertyToID("_ReactIce"), ReactCrackId = Shader.PropertyToID("_ReactCrack");
     private static readonly int ReactGlassId = Shader.PropertyToID("_ReactGlass"), ReactCoatId = Shader.PropertyToID("_ReactCoat"), ReactLightId = Shader.PropertyToID("_ReactLight");
-    private static readonly int GoldId = Shader.PropertyToID("_Gold"), GoldFromId = Shader.PropertyToID("_GoldFrom");
+    private static readonly int GreenId = Shader.PropertyToID("_Green"), GoldId = Shader.PropertyToID("_Gold"), GoldFromId = Shader.PropertyToID("_GoldFrom");
     private static readonly int TintColorId = Shader.PropertyToID("_TintColor"), TintAmountId = Shader.PropertyToID("_TintAmount"), TintLiftId = Shader.PropertyToID("_TintLift");
 
     // the bodies a copy stands in for right now, and how far it is pushed out of its shape, 0 to 1
@@ -49,7 +49,7 @@ public class BodySpot : LightSpot
     private ReactionNumbers _reactions;
     private float _reactionSeed;
     private bool _golden;
-    private float _gold, _shine;
+    private float _gold, _shine, _green;
     private Vector2 _goldFrom;
     // where the shine is when there is none
     private const float NoShine = 9999f;
@@ -96,7 +96,7 @@ public class BodySpot : LightSpot
         _held = _skin = false;
         _reactions = null;
         _golden = false;
-        _gold = 0f;
+        _gold = _green = 0f;
         _shine = NoShine;
         if (Body == null) return;
         Insect insect = on as Insect;
@@ -104,8 +104,8 @@ public class BodySpot : LightSpot
         if (Rhodiola.Alive(on))
             Seen = Body.enabled && Body.sprite != null && Body.gameObject.activeInHierarchy && Body.color.a > 0.004f
                 && (insect != null ? !insect.HiddenInDark : !IsOff(Body));
-        Middle = MiddleOf(_box);
-        Size = SizeOf(_box);
+        Middle = MiddleOf(Body, _box);
+        Size = SizeOf(Body, _box);
         Faces = Body.flipX ? 1 : -1;
         Head = insect != null ? HeadOf(insect) : Middle;
         MindAfterimage.SortInFront(front.group, Body, InFront);
@@ -113,25 +113,37 @@ public class BodySpot : LightSpot
     }
 
     // the pixel the middle of a box of its sprite's own space is in, and how wide and high that is drawn
-    private Vector2 MiddleOf(Rect box)
+    private static Vector2 MiddleOf(SpriteRenderer body, Rect box)
     {
-        Vector2 middle = new Vector2(Body.flipX ? -box.center.x : box.center.x, Body.flipY ? -box.center.y : box.center.y);
-        Vector2 world = Body.transform.TransformPoint(middle) * GlowArt.PixelsPerTile;
+        Vector2 middle = new Vector2(body.flipX ? -box.center.x : box.center.x, body.flipY ? -box.center.y : box.center.y);
+        Vector2 world = body.transform.TransformPoint(middle) * GlowArt.PixelsPerTile;
         return new Vector2(Mathf.Floor(world.x), Mathf.Floor(world.y));
     }
 
-    private Vector2 SizeOf(Rect box)
+    private static Vector2 SizeOf(SpriteRenderer body, Rect box)
     {
-        Vector3 big = Body.transform.lossyScale;
+        Vector3 big = body.transform.lossyScale;
         return new Vector2(box.width * Mathf.Abs(big.x), box.height * Mathf.Abs(big.y)) * GlowArt.PixelsPerTile;
+    }
+
+    // the same of a body nothing is on: the box of what is drawn of it as it stands, where it is right now
+    public static bool BoxOf(Entity on, out Vector2 middle, out Vector2 size)
+    {
+        middle = size = default;
+        SpriteRenderer body = on.MainRenderer, stands = on.Standing;
+        if (body == null || stands == null || stands.sprite == null) return false;
+        Rect box = PixelMask.DrawnBox(stands.sprite);
+        middle = MiddleOf(body, box);
+        size = SizeOf(body, box);
+        return true;
     }
 
     private Vector2 HeadOf(Insect insect)
     {
         Sprite picture = insect.HeadPicture;
         Rect box = picture != null ? PixelMask.DrawnBox(picture) : _box;
-        Vector2 size = SizeOf(box), share = insect.HeadShare;
-        return MiddleOf(box) + new Vector2(Mathf.Round(Faces * share.x * size.x), Mathf.Round(share.y * size.y));
+        Vector2 size = SizeOf(Body, box), share = insect.HeadShare;
+        return MiddleOf(Body, box) + new Vector2(Mathf.Round(Faces * share.x * size.x), Mathf.Round(share.y * size.y));
     }
 
     // ---------- what the shows ask for ----------
@@ -169,6 +181,9 @@ public class BodySpot : LightSpot
         _reactionSeed = seed;
     }
 
+    // it is green (GerminateBody in Germinate.hlsl), 0 to 1, the most that is asked for
+    public void Green(float strong) => _green = Mathf.Max(_green, strong);
+
     // it is golden (AcornBody in AcornEffects.hlsl), the most that is asked for. shine: where a shine that runs over it is, in pixels to the
     // side it doesn't face. from: the pixel its feet are in
     public void Gold(float golden, float? shine, Vector2 from)
@@ -183,10 +198,12 @@ public class BodySpot : LightSpot
 
     public override void Finish()
     {
-        if (Body != null && (_glow > 0.02f || _held || _skin || _reactions != null || _golden)) DrawMind();
+        if (Body != null && (_glow > 0.02f || _held || _skin || Coloured)) DrawMind();
         StandIn(Body != null && _held && MindBody != null);
         base.Finish();
     }
+
+    private bool Coloured => _reactions != null || _golden || _green > 0f;
 
     private static Material MindBody => mindBody != null ? mindBody : mindBody = Resources.Load<Material>(MindBodyLook);
 
@@ -196,7 +213,7 @@ public class BodySpot : LightSpot
         if (_glow > 0.02f) Over(false, GlowOrder, GlowRoom, GlowKind);
         if (_held) Over(true, CopyOrder, CopyRoom, CopyKind);
         // the whole body in its new colours, veins and all, over it
-        else if (_reactions != null || _golden) Over(true, SkinOrder, 0, ColourKind);
+        else if (Coloured) Over(true, SkinOrder, 0, ColourKind);
         else if (_skin) Over(true, SkinOrder, CopyRoom, SkinKind);
     }
 
@@ -238,6 +255,7 @@ public class BodySpot : LightSpot
             look.SetVector(ReactCoatId, _reactions.coat);
             look.SetVector(ReactLightId, _reactions.light);
         }
+        look.SetFloat(GreenId, _green);
         look.SetVector(GoldId, new Vector4(_gold, _shine, 0f, _golden ? 1f : 0f));
         if (_golden) look.SetVector(GoldFromId, new Vector4(_goldFrom.x - low.x, _goldFrom.y - low.y, -Faces, 0f));
         Sprite sprite = Body.sprite;

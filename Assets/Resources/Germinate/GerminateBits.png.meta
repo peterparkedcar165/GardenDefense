@@ -1,0 +1,5119 @@
+fileFormatVersion: 2
+guid: 03d7b83409b03410664e099a6edb816d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 163326553923941083
+    second: GerminateBits_0
+  - first:
+      213: 461409923958393433
+    second: GerminateBits_1
+  - first:
+      213: 496990294124531181
+    second: GerminateBits_2
+  - first:
+      213: 647221330097901001
+    second: GerminateBits_3
+  - first:
+      213: 549390977773686569
+    second: GerminateBits_4
+  - first:
+      213: 883488241187504480
+    second: GerminateBits_5
+  - first:
+      213: 576836762864022137
+    second: GerminateBits_6
+  - first:
+      213: 1023383141172370984
+    second: GerminateBits_7
+  - first:
+      213: 144811300027479801
+    second: GerminateBits_8
+  - first:
+      213: 839222831694499894
+    second: GerminateBits_9
+  - first:
+      213: 912089329016133572
+    second: GerminateBits_10
+  - first:
+      213: 24831070001310762
+    second: GerminateBits_11
+  - first:
+      213: 296368745630731367
+    second: GerminateBits_12
+  - first:
+      213: 686103977442970687
+    second: GerminateBits_13
+  - first:
+      213: 849733116221002641
+    second: GerminateBits_14
+  - first:
+      213: 309661585083164167
+    second: GerminateBits_15
+  - first:
+      213: 334106282764297010
+    second: GerminateBits_16
+  - first:
+      213: 140195650254329040
+    second: GerminateBits_17
+  - first:
+      213: 1129171715524397288
+    second: GerminateBits_18
+  - first:
+      213: 297230954091246624
+    second: GerminateBits_19
+  - first:
+      213: 229650702275909524
+    second: GerminateBits_20
+  - first:
+      213: 425025170840778005
+    second: GerminateBits_21
+  - first:
+      213: 403732422606609984
+    second: GerminateBits_22
+  - first:
+      213: 750137302487249260
+    second: GerminateBits_23
+  - first:
+      213: 1026144012965743431
+    second: GerminateBits_24
+  - first:
+      213: 261414807976440910
+    second: GerminateBits_25
+  - first:
+      213: 587836276855099746
+    second: GerminateBits_26
+  - first:
+      213: 993062124223436073
+    second: GerminateBits_27
+  - first:
+      213: 174290000714762690
+    second: GerminateBits_28
+  - first:
+      213: 667401812899340624
+    second: GerminateBits_29
+  - first:
+      213: 58910434582158872
+    second: GerminateBits_30
+  - first:
+      213: 669790050071472361
+    second: GerminateBits_31
+  - first:
+      213: 1079128394724287121
+    second: GerminateBits_32
+  - first:
+      213: 252181250084644263
+    second: GerminateBits_33
+  - first:
+      213: 413797576982040851
+    second: GerminateBits_34
+  - first:
+      213: 1061740912278185003
+    second: GerminateBits_35
+  - first:
+      213: 1117693282411496972
+    second: GerminateBits_36
+  - first:
+      213: 142168246745290955
+    second: GerminateBits_37
+  - first:
+      213: 200302380204803056
+    second: GerminateBits_38
+  - first:
+      213: 776617150315424528
+    second: GerminateBits_39
+  - first:
+      213: 483061844293061864
+    second: GerminateBits_40
+  - first:
+      213: 967852087221231815
+    second: GerminateBits_41
+  - first:
+      213: 627399999077549642
+    second: GerminateBits_42
+  - first:
+      213: 1057408858764484324
+    second: GerminateBits_43
+  - first:
+      213: 475847514676216754
+    second: GerminateBits_44
+  - first:
+      213: 294718895608005756
+    second: GerminateBits_45
+  - first:
+      213: 832400536863449584
+    second: GerminateBits_46
+  - first:
+      213: 353666457620610835
+    second: GerminateBits_47
+  - first:
+      213: 259924277340122396
+    second: GerminateBits_48
+  - first:
+      213: 769571354662313136
+    second: GerminateBits_49
+  - first:
+      213: 461553036136622001
+    second: GerminateBits_50
+  - first:
+      213: 411909691052334774
+    second: GerminateBits_51
+  - first:
+      213: 886353226180761550
+    second: GerminateBits_52
+  - first:
+      213: 1128503365131415380
+    second: GerminateBits_53
+  - first:
+      213: 403962948525144218
+    second: GerminateBits_54
+  - first:
+      213: 370129591991186160
+    second: GerminateBits_55
+  - first:
+      213: 369714412240282838
+    second: GerminateBits_56
+  - first:
+      213: 921486174147939914
+    second: GerminateBits_57
+  - first:
+      213: 665473017215382435
+    second: GerminateBits_58
+  - first:
+      213: 947356738340835817
+    second: GerminateBits_59
+  - first:
+      213: 982012808859217075
+    second: GerminateBits_60
+  - first:
+      213: 229915156709149060
+    second: GerminateBits_61
+  - first:
+      213: 138420019828785905
+    second: GerminateBits_62
+  - first:
+      213: 1049513048959457122
+    second: GerminateBits_63
+  - first:
+      213: 212581041204990756
+    second: GerminateBits_64
+  - first:
+      213: 319151930799858125
+    second: GerminateBits_65
+  - first:
+      213: 834450720481962
+    second: GerminateBits_66
+  - first:
+      213: 855758242652691451
+    second: GerminateBits_67
+  - first:
+      213: 2525666044190311
+    second: GerminateBits_68
+  - first:
+      213: 237504496869148850
+    second: GerminateBits_69
+  - first:
+      213: 940845912771399166
+    second: GerminateBits_70
+  - first:
+      213: 627537026757546233
+    second: GerminateBits_71
+  - first:
+      213: 918528876229755299
+    second: GerminateBits_72
+  - first:
+      213: 1056485244357697956
+    second: GerminateBits_73
+  - first:
+      213: 70564257222180064
+    second: GerminateBits_74
+  - first:
+      213: 94730815478532028
+    second: GerminateBits_75
+  - first:
+      213: 590425236698638801
+    second: GerminateBits_76
+  - first:
+      213: 366039791502200681
+    second: GerminateBits_77
+  - first:
+      213: 97976375460621558
+    second: GerminateBits_78
+  - first:
+      213: 676913383644105592
+    second: GerminateBits_79
+  - first:
+      213: 520015550491141308
+    second: GerminateBits_80
+  - first:
+      213: 1102963293117004755
+    second: GerminateBits_81
+  - first:
+      213: 213723478131427568
+    second: GerminateBits_82
+  - first:
+      213: 626654693076663997
+    second: GerminateBits_83
+  - first:
+      213: 106451040609807284
+    second: GerminateBits_84
+  - first:
+      213: 986077020995253714
+    second: GerminateBits_85
+  - first:
+      213: 283167364760341420
+    second: GerminateBits_86
+  - first:
+      213: 422434899664683904
+    second: GerminateBits_87
+  - first:
+      213: 216142154469226689
+    second: GerminateBits_88
+  - first:
+      213: 605864502820022185
+    second: GerminateBits_89
+  - first:
+      213: 1141905290405024550
+    second: GerminateBits_90
+  - first:
+      213: 1072883653254883090
+    second: GerminateBits_91
+  - first:
+      213: 862579417388249603
+    second: GerminateBits_92
+  - first:
+      213: 990359648586883560
+    second: GerminateBits_93
+  - first:
+      213: 595133721094250659
+    second: GerminateBits_94
+  - first:
+      213: 735099439226141218
+    second: GerminateBits_95
+  - first:
+      213: 515080109813685825
+    second: GerminateBits_96
+  - first:
+      213: 302461339890274180
+    second: GerminateBits_97
+  - first:
+      213: 216546326170931447
+    second: GerminateBits_98
+  - first:
+      213: 487890138093789446
+    second: GerminateBits_99
+  - first:
+      213: 282187664307672686
+    second: GerminateBits_100
+  - first:
+      213: 636114002879523484
+    second: GerminateBits_101
+  - first:
+      213: 911486183749427329
+    second: GerminateBits_102
+  - first:
+      213: 839450413978784657
+    second: GerminateBits_103
+  - first:
+      213: 791161659411554285
+    second: GerminateBits_104
+  - first:
+      213: 220696068149434125
+    second: GerminateBits_105
+  - first:
+      213: 1083350181614243889
+    second: GerminateBits_106
+  - first:
+      213: 822241302935798177
+    second: GerminateBits_107
+  - first:
+      213: 122703828184046319
+    second: GerminateBits_108
+  - first:
+      213: 382159547025774236
+    second: GerminateBits_109
+  - first:
+      213: 155518561248916102
+    second: GerminateBits_110
+  - first:
+      213: 44415053142178545
+    second: GerminateBits_111
+  - first:
+      213: 874766138095258720
+    second: GerminateBits_112
+  - first:
+      213: 684655286465973959
+    second: GerminateBits_113
+  - first:
+      213: 482663632980635351
+    second: GerminateBits_114
+  - first:
+      213: 1061948715753356044
+    second: GerminateBits_115
+  - first:
+      213: 782762412033669154
+    second: GerminateBits_116
+  - first:
+      213: 214608577957402313
+    second: GerminateBits_117
+  - first:
+      213: 461431860793535404
+    second: GerminateBits_118
+  - first:
+      213: 275787062884421847
+    second: GerminateBits_119
+  - first:
+      213: 849725442624710233
+    second: GerminateBits_120
+  - first:
+      213: 480546281247440864
+    second: GerminateBits_121
+  - first:
+      213: 166167259558695181
+    second: GerminateBits_122
+  - first:
+      213: 1124384742497565433
+    second: GerminateBits_123
+  - first:
+      213: 1114233190467864225
+    second: GerminateBits_124
+  - first:
+      213: 1056454009732360144
+    second: GerminateBits_125
+  - first:
+      213: 398763403336776323
+    second: GerminateBits_126
+  - first:
+      213: 1028608513573754147
+    second: GerminateBits_127
+  - first:
+      213: 333597793893451884
+    second: GerminateBits_128
+  - first:
+      213: 876311274090925825
+    second: GerminateBits_129
+  - first:
+      213: 599813129791565054
+    second: GerminateBits_130
+  - first:
+      213: 833069448387773642
+    second: GerminateBits_131
+  - first:
+      213: 689715486201062407
+    second: GerminateBits_132
+  - first:
+      213: 86918723452140971
+    second: GerminateBits_133
+  - first:
+      213: 762752575659590127
+    second: GerminateBits_134
+  - first:
+      213: 64494321364229939
+    second: GerminateBits_135
+  - first:
+      213: 928400704761619641
+    second: GerminateBits_136
+  - first:
+      213: 635550655820845378
+    second: GerminateBits_137
+  - first:
+      213: 509913314272111882
+    second: GerminateBits_138
+  - first:
+      213: 386961610629328764
+    second: GerminateBits_139
+  - first:
+      213: 517508329286536894
+    second: GerminateBits_140
+  - first:
+      213: 1092725763609442598
+    second: GerminateBits_141
+  - first:
+      213: 490788155029917089
+    second: GerminateBits_142
+  - first:
+      213: 61705226279969510
+    second: GerminateBits_143
+  - first:
+      213: 934002459537146584
+    second: GerminateBits_144
+  - first:
+      213: 887726111599125537
+    second: GerminateBits_145
+  - first:
+      213: 921159125840811978
+    second: GerminateBits_146
+  - first:
+      213: 617680802248069879
+    second: GerminateBits_147
+  - first:
+      213: 157564988438091060
+    second: GerminateBits_148
+  - first:
+      213: 495123503126038228
+    second: GerminateBits_149
+  - first:
+      213: 859931666803902746
+    second: GerminateBits_150
+  - first:
+      213: 293093780551294476
+    second: GerminateBits_151
+  - first:
+      213: 536043843321709574
+    second: GerminateBits_152
+  - first:
+      213: 702366533827758170
+    second: GerminateBits_153
+  - first:
+      213: 719027709338532332
+    second: GerminateBits_154
+  - first:
+      213: 279150446825142072
+    second: GerminateBits_155
+  - first:
+      213: 249336728468209647
+    second: GerminateBits_156
+  - first:
+      213: 415103564698385570
+    second: GerminateBits_157
+  - first:
+      213: 890617689285682203
+    second: GerminateBits_158
+  - first:
+      213: 852695123918087138
+    second: GerminateBits_159
+  - first:
+      213: 593032894781228735
+    second: GerminateBits_160
+  - first:
+      213: 582367413293110669
+    second: GerminateBits_161
+  - first:
+      213: 75322074004880187
+    second: GerminateBits_162
+  - first:
+      213: 536555921766873707
+    second: GerminateBits_163
+  - first:
+      213: 230788587812169258
+    second: GerminateBits_164
+  - first:
+      213: 281180652500888846
+    second: GerminateBits_165
+  - first:
+      213: 578549279175802056
+    second: GerminateBits_166
+  - first:
+      213: 663331464871161076
+    second: GerminateBits_167
+  - first:
+      213: 739547558994820372
+    second: GerminateBits_168
+  - first:
+      213: 203356624943979483
+    second: GerminateBits_169
+  - first:
+      213: 25609598171236130
+    second: GerminateBits_170
+  - first:
+      213: 901957320521027277
+    second: GerminateBits_171
+  - first:
+      213: 1126643538876329041
+    second: GerminateBits_172
+  - first:
+      213: 1022542367031165610
+    second: GerminateBits_173
+  - first:
+      213: 836051006789063169
+    second: GerminateBits_174
+  - first:
+      213: 875273802686885909
+    second: GerminateBits_175
+  - first:
+      213: 750915336087333218
+    second: GerminateBits_176
+  - first:
+      213: 773058446877972669
+    second: GerminateBits_177
+  - first:
+      213: 207002158550451483
+    second: GerminateBits_178
+  - first:
+      213: 653484326713596068
+    second: GerminateBits_179
+  - first:
+      213: 975884114451359484
+    second: GerminateBits_180
+  - first:
+      213: 519780101500089245
+    second: GerminateBits_181
+  - first:
+      213: 132677355139799459
+    second: GerminateBits_182
+  - first:
+      213: 151222191210890373
+    second: GerminateBits_183
+  - first:
+      213: 690667455621631989
+    second: GerminateBits_184
+  - first:
+      213: 17444188787809701
+    second: GerminateBits_185
+  - first:
+      213: 1058075658662625271
+    second: GerminateBits_186
+  - first:
+      213: 64503097980034481
+    second: GerminateBits_187
+  - first:
+      213: 754958949860113100
+    second: GerminateBits_188
+  - first:
+      213: 1131653016917929039
+    second: GerminateBits_189
+  - first:
+      213: 505254261895861318
+    second: GerminateBits_190
+  - first:
+      213: 940454662694974189
+    second: GerminateBits_191
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GerminateBits_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab5cf31d626546182d40d416e512a732
+      internalID: 163326553923941083
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_1
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4207c7304447ecacf70f9568fa68ed2
+      internalID: 461409923958393433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_2
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0ad345786aeb01de678e70a210aa482
+      internalID: 496990294124531181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_3
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 974fea4aaf81e6547d6e0e393d556fc6
+      internalID: 647221330097901001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_4
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f44b1f36ce186719256c0a6267317b0
+      internalID: 549390977773686569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_5
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfba6d48d9b4d5dd3428c4e77549dd80
+      internalID: 883488241187504480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_6
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 143daac5136f3042983db11d7c59bb9f
+      internalID: 576836762864022137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_7
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9ad931f99396bd9e30068be9fe1cba2
+      internalID: 1023383141172370984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_8
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a2ba8c8cb4a2b75111e39f166ab8d1c
+      internalID: 144811300027479801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_9
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 700ae9cadfaf3b1aa91036b7d53b6600
+      internalID: 839222831694499894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_10
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eab71d063b5847b28d6db7e2efe46b13
+      internalID: 912089329016133572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_11
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93e1957bce36cf63fedf3ce0bdb81e9b
+      internalID: 24831070001310762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_12
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 741768b7a662a66b18c82cdccfde7d55
+      internalID: 296368745630731367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_13
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81acc4f1885bc28265f857e8bd3c1045
+      internalID: 686103977442970687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_14
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e6ebf65a16c3f94b41e610a62825979
+      internalID: 849733116221002641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_15
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fd40f91e3dbd419780e989d595b7f64
+      internalID: 309661585083164167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7be46868ae24bd3cdf2c4bb1e921ebb1
+      internalID: 334106282764297010
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_17
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 438b34164f72e3cbecbadc99d781848e
+      internalID: 140195650254329040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_18
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ea426045eb2e4e93e3c267a141b8fb0
+      internalID: 1129171715524397288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_19
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db4777a9e90b7c43bf35f3dd810d5f34
+      internalID: 297230954091246624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_20
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb3e99b8dbe57b77608f7b58380c6195
+      internalID: 229650702275909524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_21
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bb9b95e7debb1fe743702966eea755c
+      internalID: 425025170840778005
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_22
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74d895f2d200e187e1f665c9624f90bc
+      internalID: 403732422606609984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_23
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57f16bd157fc207e36d03f0e6c88d2eb
+      internalID: 750137302487249260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_24
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 388ab7a0b9b7c051b2a12de936567bbf
+      internalID: 1026144012965743431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_25
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41034a6f41edb2615f0e6f9b248bcf43
+      internalID: 261414807976440910
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_26
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9f4e6095a35e9cf2e87ba09c4f9d6216
+      internalID: 587836276855099746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_27
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1e3e496cdea0927ca7b06e366cca81d
+      internalID: 993062124223436073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_28
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c81d778b58f42df5b96395b9437e753
+      internalID: 174290000714762690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_29
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 655f288d73529df2987654a06339b8f3
+      internalID: 667401812899340624
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_30
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9198d4547e567e81f21905c1e816755d
+      internalID: 58910434582158872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_31
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b4e2a9b540372d389aa7c5e5190f2b4
+      internalID: 669790050071472361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b074e92d13d9df9292bd4b1f3f6b2cf2
+      internalID: 1079128394724287121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_33
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d4e6a9045e11a269e8b6677897ac65a
+      internalID: 252181250084644263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_34
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab2c1b1f2564b074eda72929d1239ad1
+      internalID: 413797576982040851
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_35
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdf2d403eec667a06d522b13587c51a6
+      internalID: 1061740912278185003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_36
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d15021f6335d23061e3da16a64125b18
+      internalID: 1117693282411496972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_37
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c782fad8d984870cc9272b58421c87ab
+      internalID: 142168246745290955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_38
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10c964a8ddf306b281ae4d1a68d83bfa
+      internalID: 200302380204803056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_39
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf6749314f77e6c146dc0ba882f33730
+      internalID: 776617150315424528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_40
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7bbad3c27a72be2e219133f13612771
+      internalID: 483061844293061864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_41
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4c0827df8bcab5c3bc7d7da79461d46
+      internalID: 967852087221231815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_42
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87bb08b76956a68ff0df594f82f2ddf6
+      internalID: 627399999077549642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_43
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e31754a3ca7c84cd49d60997809737c
+      internalID: 1057408858764484324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_44
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f693c7c31e428ae993cedc26fc9ef4d0
+      internalID: 475847514676216754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_45
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ae63d8698d7ca0b05c84bc1965df1b4
+      internalID: 294718895608005756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_46
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 53bf3419246cc9a7b1a9c878b9cdb0d2
+      internalID: 832400536863449584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_47
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0acb1c50e9553e645420b1bccc06178
+      internalID: 353666457620610835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8ce3190d80a610271c08e65b68715b6
+      internalID: 259924277340122396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_49
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96653d15d9ad8791abbee26ed9847156
+      internalID: 769571354662313136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_50
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e129e9b502a9f4922f127853090cd89
+      internalID: 461553036136622001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_51
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f022e372788baac40504764a73482e8
+      internalID: 411909691052334774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_52
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab999aeaab9036fdc198ea1e3671b2bb
+      internalID: 886353226180761550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_53
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca894993234945fec8cbd989a76b061f
+      internalID: 1128503365131415380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_54
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de6d1f498dd16f5a1c40e455e15f540a
+      internalID: 403962948525144218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_55
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76a34045fb04a51b6dcc05a7b43a61f4
+      internalID: 370129591991186160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_56
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64ca5c0aa68c26328b2cf065b41ec2dd
+      internalID: 369714412240282838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_57
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1f9e2d76708eddbdc7c6ce32b5318a8
+      internalID: 921486174147939914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_58
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93d74b251671e4fce91378d91298f4ce
+      internalID: 665473017215382435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_59
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4ac707eb7aa34275c7990deda41f3c6
+      internalID: 947356738340835817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_60
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47ec0f74185b2456a39bd32248dbc49b
+      internalID: 982012808859217075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_61
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb7fc79eeb615275e19fac6caf34ff25
+      internalID: 229915156709149060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_62
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e9cf431adef305652bb32024d957623
+      internalID: 138420019828785905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_63
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f2f8b10a5b73107fd9c4d083c6e04a2
+      internalID: 1049513048959457122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 672e3f5ffd1e96305f1c8f8db462a234
+      internalID: 212581041204990756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_65
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff4ea15edfbbd5f882918b574a02b088
+      internalID: 319151930799858125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_66
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 565f18bf8441cdb9270e75a3ed1d316a
+      internalID: 834450720481962
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_67
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d29ccbbe4d54d36d1e13ec0095dc151b
+      internalID: 855758242652691451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_68
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13b1626a6608ed75b0d1c8a3b0e6f951
+      internalID: 2525666044190311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_69
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff45e974e706c79493c16fc08cbbf720
+      internalID: 237504496869148850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_70
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7190be34cd375c21415a91b1fb22949
+      internalID: 940845912771399166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_71
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95f88b5203d026b00286e82317433d1c
+      internalID: 627537026757546233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_72
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a056c1d0e3a321eae93e04de3ab9ac7
+      internalID: 918528876229755299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_73
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69e875259bbc985bb8495364bb1ad2f3
+      internalID: 1056485244357697956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_74
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90d69e07d544f1e5c62c7f632c70fddf
+      internalID: 70564257222180064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_75
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c9b962bf19bfa9ef8a49596ffe0fda4
+      internalID: 94730815478532028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_76
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8cae3ceacc5df72ccae6405133f9a13
+      internalID: 590425236698638801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_77
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4bf101d61aebedd9128d89b5e09a06b
+      internalID: 366039791502200681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_78
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96601dd2f5e35a9d753f6f3c0c8e6021
+      internalID: 97976375460621558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_79
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 185a3de0ea22cf3b02e9ba6e8f8a7b19
+      internalID: 676913383644105592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4118de3e65bf1c6cbfea28fa9bb8741b
+      internalID: 520015550491141308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_81
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc5a46e86a18a12cc0cf0724df1a389c
+      internalID: 1102963293117004755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_82
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c558b966160db44baf5a3462254a248e
+      internalID: 213723478131427568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_83
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c66b5cf498205f6bf1d96531c42304e3
+      internalID: 626654693076663997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_84
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd0daaf6e99d3a5e8370dfb752a1d1f
+      internalID: 106451040609807284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_85
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ded5840c95734eb81053d0dd4129fe7f
+      internalID: 986077020995253714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_86
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19e8c0ee3eece4d472299ac3cd1a6631
+      internalID: 283167364760341420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_87
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2998ce92ca30d60ef05ffbc7cfba717b
+      internalID: 422434899664683904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_88
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2ac5a8d4c354a15bab7bc228f453e27
+      internalID: 216142154469226689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_89
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ed3b3286b319142deba09a2c7da2732
+      internalID: 605864502820022185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_90
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf4f51cd9b6cd7a9cd39c749318e768b
+      internalID: 1141905290405024550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_91
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9640efca9457f6f1c745165a1f3a7da6
+      internalID: 1072883653254883090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_92
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c1e50b51a4d2f85c43a2db4926b4222
+      internalID: 862579417388249603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_93
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 543e1b881efd68a2aeccebe60406ac99
+      internalID: 990359648586883560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_94
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea2378c0003db2d41fc91539afe788ff
+      internalID: 595133721094250659
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_95
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a93f5aa80ff85026352af55a5021cb22
+      internalID: 735099439226141218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6dd6647ed071e9729865df559be925a
+      internalID: 515080109813685825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_97
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c6d1145e415f2bf54b90cb40473919a
+      internalID: 302461339890274180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_98
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b683d6080e82b56161b2e2a7d4c5f31a
+      internalID: 216546326170931447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_99
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07944d5be6ea66a72d58ca00bd2ec47d
+      internalID: 487890138093789446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_100
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef5c4992f31e0e8257e21facb242a963
+      internalID: 282187664307672686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_101
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d161a7dde253bf6d9492b8fbc3e9186
+      internalID: 636114002879523484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_102
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afb5c33dc2920e32dc36b5bb6f486122
+      internalID: 911486183749427329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_103
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad6e54aebdaa215d14a67db096871720
+      internalID: 839450413978784657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_104
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f66a37b4ef415d35c318c941d61f6778
+      internalID: 791161659411554285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_105
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8f4459b59c37cf5cd76bb9a9d14f580
+      internalID: 220696068149434125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_106
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df4ef9ab13ba750d494d582ed1c2f151
+      internalID: 1083350181614243889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_107
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 404efe1a5cb038bbdf6711fc97cdc8a0
+      internalID: 822241302935798177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_108
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 588b3973e56ad3ddb8b8b1a65c03e674
+      internalID: 122703828184046319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_109
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efa211c83fc640d2e0b5f282ba7b941b
+      internalID: 382159547025774236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_110
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 810ce6d36c7b6bbf36135318162568c5
+      internalID: 155518561248916102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_111
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03dafa683288766ddc7bb94ad209fb95
+      internalID: 44415053142178545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_112
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 739b85b0aeb08561b00e224d19de10a1
+      internalID: 874766138095258720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_113
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01dc41aea85f7cae9073cbcc21c5aed9
+      internalID: 684655286465973959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_114
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4494878ecc85dce718c88c1a12206e02
+      internalID: 482663632980635351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_115
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bd285a4ca6b5f38da86d966fcaae5f2
+      internalID: 1061948715753356044
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_116
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c756f95b40b5f30bcc6ceb98724cb8
+      internalID: 782762412033669154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_117
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08598b28a1c22c3a57b33508097270ff
+      internalID: 214608577957402313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_118
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e99d71ad91821f64a6e873ab13417cbf
+      internalID: 461431860793535404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_119
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3c005c1247df4396814c8e9b1761b09
+      internalID: 275787062884421847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_120
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da8688ed853f15f96e488e7c5d457fa9
+      internalID: 849725442624710233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_121
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 780dcd7104b853837c387c73a4482b4e
+      internalID: 480546281247440864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_122
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d781fee70ea64b5025edabe010ad54c
+      internalID: 166167259558695181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_123
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 690e76f4e6824da0ebb50dd2d399d23d
+      internalID: 1124384742497565433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_124
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aff835200d97a6cd5a57d3241c8bd93
+      internalID: 1114233190467864225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_125
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a033ee6910830db7206fae6e6d7054c
+      internalID: 1056454009732360144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_126
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef2d063a5b1528782630326c688ed290
+      internalID: 398763403336776323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_127
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59bcf3907a449304bac3caa8eebdd4ab
+      internalID: 1028608513573754147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_128
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f95dc2d900df50c223d1fb01a379d929
+      internalID: 333597793893451884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_129
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21a746dfbae0dbb7f4f9b4640f24dddf
+      internalID: 876311274090925825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_130
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06589edd9b729ee1ca4dc0972d4aeb36
+      internalID: 599813129791565054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_131
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 955eda9a21cc8405e5a0928e71640e47
+      internalID: 833069448387773642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_132
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fe884eedd42fab41a8fd8126b73372b
+      internalID: 689715486201062407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_133
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9deba07157b6de6a71f8064a4fc1ce02
+      internalID: 86918723452140971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_134
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b63d8b5f56d40345e7b2efa67862933c
+      internalID: 762752575659590127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_135
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8455a21fb81feb5f4770ffee32c26c4
+      internalID: 64494321364229939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_136
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e4d75debec51b73c976863922edf4cd
+      internalID: 928400704761619641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_137
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 092ab9c947eb4e84375db842684c3250
+      internalID: 635550655820845378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_138
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acd78cd749d427e3604cbbd7778d1ca7
+      internalID: 509913314272111882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_139
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ebc06e23c9032a128982a4b154cfea
+      internalID: 386961610629328764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_140
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6b04af7565759d72beeb9ab09a90a13
+      internalID: 517508329286536894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_141
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cbbbdd691cb9a217790c1a1f9d8769d
+      internalID: 1092725763609442598
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_142
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7548b5968788401f6235ce94a783aa35
+      internalID: 490788155029917089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_143
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7cc08942924bd1b867333a424c1a3d2
+      internalID: 61705226279969510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_144
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 253949601a181b3819ff7d190d37d640
+      internalID: 934002459537146584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_145
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b5cfb8341c7ad4cf609c8ad0e8a2652
+      internalID: 887726111599125537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_146
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd0c6088205b60470edba568a4cbe5e4
+      internalID: 921159125840811978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_147
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a5179180a83affcf3921cc908a80114
+      internalID: 617680802248069879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_148
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0364b2b4eb9dd9ced846efc9cbae49a1
+      internalID: 157564988438091060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_149
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e73c1e590825d734014a8a969f01498
+      internalID: 495123503126038228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_150
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97a5f09d3c68f4b5233734dc1997a399
+      internalID: 859931666803902746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_151
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c8e905154d5aa2628ca29b3fae1d7c7
+      internalID: 293093780551294476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_152
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b0c6dc89eb2c2eb1a7f559c864dc01e
+      internalID: 536043843321709574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_153
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ff608b53649d5940c08b75b20e4e2bc
+      internalID: 702366533827758170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_154
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e1e027783da2d3b0e2f9115781dd556
+      internalID: 719027709338532332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_155
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4aac153e590fdbebf2061ca269c0833a
+      internalID: 279150446825142072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_156
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b1d513a58caac3eee795639dd4b0227
+      internalID: 249336728468209647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_157
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e694098b1c321640884917cefc9938c
+      internalID: 415103564698385570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_158
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d7f8d0d68351d668c23c066d28fe9e5
+      internalID: 890617689285682203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_159
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 122f55840983d99a0b20c6c7efead62e
+      internalID: 852695123918087138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_160
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89734e1326af4da7fbb96d18c84e0047
+      internalID: 593032894781228735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_161
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dcf108d19658f45c0f23dc43048c995
+      internalID: 582367413293110669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_162
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50cb6d2305c7602d4ade209c369f75db
+      internalID: 75322074004880187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_163
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 666ae5acbf6bf319075b15651838ef60
+      internalID: 536555921766873707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_164
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3bf9ff09b444d2874ffba28ffc4f408
+      internalID: 230788587812169258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_165
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a63e56db18b2da34e5cd55c45860a39
+      internalID: 281180652500888846
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_166
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3d0c289a9c503b02fe20c0c348cc9cd
+      internalID: 578549279175802056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_167
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff1ff8920c730333ea7c4141e16dd6ee
+      internalID: 663331464871161076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_168
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ad48822473fe9ef3d9b35924f339e52
+      internalID: 739547558994820372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_169
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 675cccbb76865ecb1c7e80f446160b0d
+      internalID: 203356624943979483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_170
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b677cfe1ba6aa923b53005837eb62ca7
+      internalID: 25609598171236130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_171
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb8457e19dd43ed09d6a55897873643e
+      internalID: 901957320521027277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_172
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eea719c66df7c20348d9c7a04b8b3e27
+      internalID: 1126643538876329041
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_173
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a9cbe394e99ee89fabb1fe279c6c37c
+      internalID: 1022542367031165610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_174
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 050ff57dbecaec2f975041b7801f1d40
+      internalID: 836051006789063169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_175
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4df5c4d244b287abd07c0466d309f4a
+      internalID: 875273802686885909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_176
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20d901ccb7efe60d4f516ba2372355b5
+      internalID: 750915336087333218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_177
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ff3be1bac582955a8e5a62194b2388f
+      internalID: 773058446877972669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_178
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 255e98cebb34cdb44ebcdc31035c87c2
+      internalID: 207002158550451483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_179
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adfaadcf932f2f0225e6bc110826d1fc
+      internalID: 653484326713596068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_180
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f68f2504441cbd81f7d726f028e667dd
+      internalID: 975884114451359484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_181
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe8e705a053f9e7302341e7576c6b5ba
+      internalID: 519780101500089245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_182
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14eee60215740085f1a351e373d88902
+      internalID: 132677355139799459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_183
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e1a729f424c46d06d7ea826ec2829dd
+      internalID: 151222191210890373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_184
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b69839511fe9c154f229fdee9b4d2c1d
+      internalID: 690667455621631989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_185
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62d86567da0b5adbb2c8da3df58ab8c8
+      internalID: 17444188787809701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_186
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5330d07a66bec5ac0a4699c9dd25898
+      internalID: 1058075658662625271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_187
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02578beafa74243fdf95b0ac097b9add
+      internalID: 64503097980034481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_188
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 318478d875c2875ad30938c113631103
+      internalID: 754958949860113100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_189
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad8adaa73a7ed2298b941b4d8d00b2ec
+      internalID: 1131653016917929039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_190
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9ee38033a180b3be9581c2149dd8d45
+      internalID: 505254261895861318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GerminateBits_191
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a53de98af0384768826452a02b6f26a
+      internalID: 940454662694974189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3527c40b39d47bb91c6c44c4a0c00cb
+      internalID: 4383248966414449320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 336d6048f146384499cf20fb91b5535d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GerminateBits_0: 163326553923941083
+      GerminateBits_1: 461409923958393433
+      GerminateBits_2: 496990294124531181
+      GerminateBits_3: 647221330097901001
+      GerminateBits_4: 549390977773686569
+      GerminateBits_5: 883488241187504480
+      GerminateBits_6: 576836762864022137
+      GerminateBits_7: 1023383141172370984
+      GerminateBits_8: 144811300027479801
+      GerminateBits_9: 839222831694499894
+      GerminateBits_10: 912089329016133572
+      GerminateBits_11: 24831070001310762
+      GerminateBits_12: 296368745630731367
+      GerminateBits_13: 686103977442970687
+      GerminateBits_14: 849733116221002641
+      GerminateBits_15: 309661585083164167
+      GerminateBits_16: 334106282764297010
+      GerminateBits_17: 140195650254329040
+      GerminateBits_18: 1129171715524397288
+      GerminateBits_19: 297230954091246624
+      GerminateBits_20: 229650702275909524
+      GerminateBits_21: 425025170840778005
+      GerminateBits_22: 403732422606609984
+      GerminateBits_23: 750137302487249260
+      GerminateBits_24: 1026144012965743431
+      GerminateBits_25: 261414807976440910
+      GerminateBits_26: 587836276855099746
+      GerminateBits_27: 993062124223436073
+      GerminateBits_28: 174290000714762690
+      GerminateBits_29: 667401812899340624
+      GerminateBits_30: 58910434582158872
+      GerminateBits_31: 669790050071472361
+      GerminateBits_32: 1079128394724287121
+      GerminateBits_33: 252181250084644263
+      GerminateBits_34: 413797576982040851
+      GerminateBits_35: 1061740912278185003
+      GerminateBits_36: 1117693282411496972
+      GerminateBits_37: 142168246745290955
+      GerminateBits_38: 200302380204803056
+      GerminateBits_39: 776617150315424528
+      GerminateBits_40: 483061844293061864
+      GerminateBits_41: 967852087221231815
+      GerminateBits_42: 627399999077549642
+      GerminateBits_43: 1057408858764484324
+      GerminateBits_44: 475847514676216754
+      GerminateBits_45: 294718895608005756
+      GerminateBits_46: 832400536863449584
+      GerminateBits_47: 353666457620610835
+      GerminateBits_48: 259924277340122396
+      GerminateBits_49: 769571354662313136
+      GerminateBits_50: 461553036136622001
+      GerminateBits_51: 411909691052334774
+      GerminateBits_52: 886353226180761550
+      GerminateBits_53: 1128503365131415380
+      GerminateBits_54: 403962948525144218
+      GerminateBits_55: 370129591991186160
+      GerminateBits_56: 369714412240282838
+      GerminateBits_57: 921486174147939914
+      GerminateBits_58: 665473017215382435
+      GerminateBits_59: 947356738340835817
+      GerminateBits_60: 982012808859217075
+      GerminateBits_61: 229915156709149060
+      GerminateBits_62: 138420019828785905
+      GerminateBits_63: 1049513048959457122
+      GerminateBits_64: 212581041204990756
+      GerminateBits_65: 319151930799858125
+      GerminateBits_66: 834450720481962
+      GerminateBits_67: 855758242652691451
+      GerminateBits_68: 2525666044190311
+      GerminateBits_69: 237504496869148850
+      GerminateBits_70: 940845912771399166
+      GerminateBits_71: 627537026757546233
+      GerminateBits_72: 918528876229755299
+      GerminateBits_73: 1056485244357697956
+      GerminateBits_74: 70564257222180064
+      GerminateBits_75: 94730815478532028
+      GerminateBits_76: 590425236698638801
+      GerminateBits_77: 366039791502200681
+      GerminateBits_78: 97976375460621558
+      GerminateBits_79: 676913383644105592
+      GerminateBits_80: 520015550491141308
+      GerminateBits_81: 1102963293117004755
+      GerminateBits_82: 213723478131427568
+      GerminateBits_83: 626654693076663997
+      GerminateBits_84: 106451040609807284
+      GerminateBits_85: 986077020995253714
+      GerminateBits_86: 283167364760341420
+      GerminateBits_87: 422434899664683904
+      GerminateBits_88: 216142154469226689
+      GerminateBits_89: 605864502820022185
+      GerminateBits_90: 1141905290405024550
+      GerminateBits_91: 1072883653254883090
+      GerminateBits_92: 862579417388249603
+      GerminateBits_93: 990359648586883560
+      GerminateBits_94: 595133721094250659
+      GerminateBits_95: 735099439226141218
+      GerminateBits_96: 515080109813685825
+      GerminateBits_97: 302461339890274180
+      GerminateBits_98: 216546326170931447
+      GerminateBits_99: 487890138093789446
+      GerminateBits_100: 282187664307672686
+      GerminateBits_101: 636114002879523484
+      GerminateBits_102: 911486183749427329
+      GerminateBits_103: 839450413978784657
+      GerminateBits_104: 791161659411554285
+      GerminateBits_105: 220696068149434125
+      GerminateBits_106: 1083350181614243889
+      GerminateBits_107: 822241302935798177
+      GerminateBits_108: 122703828184046319
+      GerminateBits_109: 382159547025774236
+      GerminateBits_110: 155518561248916102
+      GerminateBits_111: 44415053142178545
+      GerminateBits_112: 874766138095258720
+      GerminateBits_113: 684655286465973959
+      GerminateBits_114: 482663632980635351
+      GerminateBits_115: 1061948715753356044
+      GerminateBits_116: 782762412033669154
+      GerminateBits_117: 214608577957402313
+      GerminateBits_118: 461431860793535404
+      GerminateBits_119: 275787062884421847
+      GerminateBits_120: 849725442624710233
+      GerminateBits_121: 480546281247440864
+      GerminateBits_122: 166167259558695181
+      GerminateBits_123: 1124384742497565433
+      GerminateBits_124: 1114233190467864225
+      GerminateBits_125: 1056454009732360144
+      GerminateBits_126: 398763403336776323
+      GerminateBits_127: 1028608513573754147
+      GerminateBits_128: 333597793893451884
+      GerminateBits_129: 876311274090925825
+      GerminateBits_130: 599813129791565054
+      GerminateBits_131: 833069448387773642
+      GerminateBits_132: 689715486201062407
+      GerminateBits_133: 86918723452140971
+      GerminateBits_134: 762752575659590127
+      GerminateBits_135: 64494321364229939
+      GerminateBits_136: 928400704761619641
+      GerminateBits_137: 635550655820845378
+      GerminateBits_138: 509913314272111882
+      GerminateBits_139: 386961610629328764
+      GerminateBits_140: 517508329286536894
+      GerminateBits_141: 1092725763609442598
+      GerminateBits_142: 490788155029917089
+      GerminateBits_143: 61705226279969510
+      GerminateBits_144: 934002459537146584
+      GerminateBits_145: 887726111599125537
+      GerminateBits_146: 921159125840811978
+      GerminateBits_147: 617680802248069879
+      GerminateBits_148: 157564988438091060
+      GerminateBits_149: 495123503126038228
+      GerminateBits_150: 859931666803902746
+      GerminateBits_151: 293093780551294476
+      GerminateBits_152: 536043843321709574
+      GerminateBits_153: 702366533827758170
+      GerminateBits_154: 719027709338532332
+      GerminateBits_155: 279150446825142072
+      GerminateBits_156: 249336728468209647
+      GerminateBits_157: 415103564698385570
+      GerminateBits_158: 890617689285682203
+      GerminateBits_159: 852695123918087138
+      GerminateBits_160: 593032894781228735
+      GerminateBits_161: 582367413293110669
+      GerminateBits_162: 75322074004880187
+      GerminateBits_163: 536555921766873707
+      GerminateBits_164: 230788587812169258
+      GerminateBits_165: 281180652500888846
+      GerminateBits_166: 578549279175802056
+      GerminateBits_167: 663331464871161076
+      GerminateBits_168: 739547558994820372
+      GerminateBits_169: 203356624943979483
+      GerminateBits_170: 25609598171236130
+      GerminateBits_171: 901957320521027277
+      GerminateBits_172: 1126643538876329041
+      GerminateBits_173: 1022542367031165610
+      GerminateBits_174: 836051006789063169
+      GerminateBits_175: 875273802686885909
+      GerminateBits_176: 750915336087333218
+      GerminateBits_177: 773058446877972669
+      GerminateBits_178: 207002158550451483
+      GerminateBits_179: 653484326713596068
+      GerminateBits_180: 975884114451359484
+      GerminateBits_181: 519780101500089245
+      GerminateBits_182: 132677355139799459
+      GerminateBits_183: 151222191210890373
+      GerminateBits_184: 690667455621631989
+      GerminateBits_185: 17444188787809701
+      GerminateBits_186: 1058075658662625271
+      GerminateBits_187: 64503097980034481
+      GerminateBits_188: 754958949860113100
+      GerminateBits_189: 1131653016917929039
+      GerminateBits_190: 505254261895861318
+      GerminateBits_191: 940454662694974189
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

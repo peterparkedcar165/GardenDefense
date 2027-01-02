@@ -11,7 +11,6 @@ public class GameManager : MonoBehaviour
     public int totalSunGenerated;
     public int totalSunSpent;
     public int playerHealth;
-    [SerializeField] private GameObject germinateBloomPrefab;
     [System.NonSerialized] public int playerMaxHealth = 200;
     public float BonusSunGain;
     public AudioSource audioSource;
@@ -27,7 +26,6 @@ public class GameManager : MonoBehaviour
     protected void Awake()
     {
         instance = this;
-        GerminateEffect.bloomPrefab = germinateBloomPrefab;
     }
 
     public void AddSun(int amount)

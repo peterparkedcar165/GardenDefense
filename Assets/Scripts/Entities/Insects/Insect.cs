@@ -1755,7 +1755,7 @@ public abstract class Insect : Entity, IAttackable
     protected virtual bool NeedsLineOfSight => !IsLobber;
 
     // flying, or carried by one that does
-    private bool InTheAir => isFlying || carriedBy != null;
+    public bool InTheAir => isFlying || carriedBy != null;
 
     // `target` is read many times a frame: it looks at the same one once a frame
     private IAttackable _lookedAt;
