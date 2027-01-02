@@ -7,9 +7,9 @@ public interface IInterceptable
 {
     // where it is over the ground
     Vector3 GroundPosition { get; }
-    // where it is drawn, for the wind flash of the catch and his hold beam
+    // where it is drawn
     Vector3 DrawnPosition { get; }
-    // its own sprite (not its shadow), outlined in his laser colour while he holds it (InterceptHighlight)
+    // its own sprite (not its shadow), which glows once he caught it (HeldShot) and his hold beam goes to
     SpriteRenderer Drawn { get; }
     // still on its way to a plant, not caught and not landed yet
     bool CanBeCaught { get; }
@@ -98,11 +98,11 @@ public class ReturnedShot
         return true;
     }
 
-    // where it ends, hit or not: the puff of wind glints he makes when he catches one (Tommy, 2026-12-04). the insects'
-    // projectiles have no landing particles of their own to play with it
+    // where it ends, hit or not: the same sparkles as where he caught it (Tommy, 2026-12-04; wind glints until 2027-01-01). the
+    // insects' projectiles have no landing particles of their own to play with it
     public void Burst(Vector3 at)
     {
-        if (by != null) by.PlayCatchGlints(at);
+        if (by != null) DandelionLights.Burst((Vector2)at * GlowArt.PixelsPerTile, by);
     }
 
     // once it is an Attack (his passive's level 5) the one it hit is where his usual Wind chains start (only its own hit is in its element)

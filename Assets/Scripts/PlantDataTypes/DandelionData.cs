@@ -58,8 +58,6 @@ public class DandelionData : PlantData
     public float interceptFollowDistance = 0.2f;
     // how big the copied movement is against the wand's own, 1 the same (Tommy, 2026-12-05, the Intercept Motion page: 2.85)
     public float interceptFollowSize = 2.85f;
-    // the outline round a projectile he holds: his laser's colour (Tommy, 2026-12-04), its cyan
-    public Color interceptHighlightColor = new Color32(0x2F, 0xEF, 0xDF, 0xFF);
     // the returned damage before magic power, a share of the original (Tommy, 2026-12-06: 2, 200%; it was 1)
     public float interceptBaseShare = 2f;
     // the returned damage rises by this much per point of magic power (Tommy, 2026-12-06: 2%; it was 1%)
@@ -96,17 +94,4 @@ public class DandelionData : PlantData
     // the cyclone's lifetime (Skill Duration) rises this much a level (Tommy, 2026-12-05: 12 s base, + 2 a level)
     public float path3SkillDurationPerLevel = 2f;
     public float path3CycloneDamagePerLevel = 3f;
-
-    [Header("Wind Glints")]
-    [Tooltip("the wind glints of a catch, just for show. empty uses the ground mulches' glint (MulchGlitter)")]
-    public Material pulseGlitterMaterial;
-    [Tooltip("each glint gets a colour between these two (Wind's #B2EBF2 and a mint white)")]
-    public Color pulseGlitterColorA = new Color(0.698f, 0.922f, 0.949f);
-    public Color pulseGlitterColorB = new Color(0.92f, 1f, 0.96f);
-    [Tooltip("glints a catch throws out")]
-    public int catchGlints = 18;
-    [Tooltip("seconds a glint lasts, min and max")]
-    public Vector2 pulseGlitterLifetime = new Vector2(0.5f, 0.9f);
-    [Tooltip("world size of a glint, min and max")]
-    public Vector2 pulseGlitterSize = new Vector2(0.07f, 0.12f);
 }

@@ -436,10 +436,9 @@ public class Dandelion : Shooter
         }
     }
 
-    // while he holds it (Tommy, 2026-12-04): he faces it, it is outlined in his laser's colour (and stays so on its way
-    // back), drawn over everything, carried on its way and slowed to a stop, then thrown back (InterceptPull), his old
-    // laser runs from his wand's point to it
-    // (DandelionHoldBeam), and he doesn't attack until it flies back
+    // while he holds it (Tommy, 2026-12-04): he faces it, it glows in the colours of his lightning (and goes on glowing on its way
+    // back: HeldShot), drawn over everything, carried on its way and slowed to a stop, then thrown back (InterceptPull), a psychic
+    // beam runs from his wand's point to it (DandelionHoldBeam), and he doesn't attack until it flies back
     private void Catch(IInterceptable shot)
     {
         _interceptCharges--;
@@ -457,10 +456,7 @@ public class Dandelion : Shooter
         // his pull back and flick (Tommy, 2026-12-05, gd_dandelion_intercept), at the speed that puts its forward snap
         // (frame 9) on the hold's end, when the projectile is thrown
         PlayBodyAnimation(BodyInterceptTrigger, InterceptClipLength, InterceptClipLength * Mathf.Max(0.05f, hold) / InterceptSnapTime);
-        // the outline stays on for good, on its way back too (Tommy, 2026-12-04), and goes with the projectile
-        InterceptHighlight.Apply(shot.Drawn, DData != null ? DData.interceptHighlightColor : LaserColor, float.PositiveInfinity);
-        DandelionHoldBeam.Play(this, shot, hold, GetMainRenderer());
-        PlayCatchGlints(at);
+        DandelionLights.Hold(this, shot.Drawn, hold);
         StatusIndicator.Spawn(at + Vector3.up * 0.2f, "Intercepted", WindTint);
     }
 
@@ -478,8 +474,6 @@ public class Dandelion : Shooter
     private const float InterceptClipLength = 1.42f;
     private const float InterceptSnapTime = 1.03f;
 
-    // the laser's cyan, for an outline with no data
-    private static readonly Color LaserColor = new Color32(0x2F, 0xEF, 0xDF, 0xFF);
     private MonoBehaviour _held;
     private IInterceptable _heldShot;
     private float _holdUntil = float.MinValue;
@@ -513,84 +507,6 @@ public class Dandelion : Shooter
         if (sender != null && sender.IsAlive) return sender.gameObject;
         Insect other = ReturnTarget();
         return other != null ? other.gameObject : null;
-    }
-
-    // a puff of wind glints where he catches it (proposal), made in code like Begonia's range glitter; a projectile he
-    // sent back puffs the same where it ends (Tommy, 2026-12-04: ReturnedShot.Burst)
-    private ParticleSystem _glints;
-    private bool _glintsTried;
-
-    public void PlayCatchGlints(Vector3 at)
-    {
-        if (_glints == null)
-        {
-            if (_glintsTried) return;
-            _glintsTried = true;
-            DandelionData d = DData;
-            if (d == null) return;
-            _glints = MakeGlints("CatchGlints", d.pulseGlitterColorA, d.pulseGlitterColorB, d.pulseGlitterLifetime, d.pulseGlitterSize);
-            if (_glints == null) return;
-        }
-        ParticleSystem.EmitParams burst = new ParticleSystem.EmitParams { position = at, applyShapeToPosition = true };
-        _glints.Emit(burst, Mathf.Max(1, DData?.catchGlints ?? 18));
-    }
-
-    // a glint system made in code, emitting only when told to (Emit)
-    private ParticleSystem MakeGlints(string name, Color colorA, Color colorB, Vector2 lifetime, Vector2 size)
-    {
-        DandelionData d = DData;
-        Material material = d != null ? d.pulseGlitterMaterial : null;
-        if (material == null)
-        {
-            MulchRegistry registry = MulchIcon.Registry;
-            if (registry != null) material = registry.glitterMaterial;
-        }
-        if (material == null) return null;
-
-        GameObject go = new GameObject(name);
-        go.transform.SetParent(transform, false);
-        ParticleSystem glints = go.AddComponent<ParticleSystem>();
-        glints.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-
-        // the system's own emission is off
-        ParticleSystem.MainModule main = glints.main;
-        main.loop = true;
-        main.playOnAwake = false;
-        main.duration = 1f;
-        main.startLifetime = new ParticleSystem.MinMaxCurve(lifetime.x, Mathf.Max(lifetime.x, lifetime.y));
-        main.startSpeed = new ParticleSystem.MinMaxCurve(0.4f, 1f);
-        main.startSize = new ParticleSystem.MinMaxCurve(size.x, Mathf.Max(size.x, size.y));
-        main.startColor = new ParticleSystem.MinMaxGradient(colorA, colorB);
-        main.gravityModifier = 0f;
-        main.simulationSpace = ParticleSystemSimulationSpace.World;
-        main.scalingMode = ParticleSystemScalingMode.Local;
-        main.maxParticles = 128;
-        ParticleSystem.EmissionModule emission = glints.emission;
-        emission.enabled = false;
-
-        // a catch throws them out of a small ring round it
-        ParticleSystem.ShapeModule shape = glints.shape;
-        shape.enabled = true;
-        shape.shapeType = ParticleSystemShapeType.Circle;
-        shape.radius = 0.15f;
-        shape.radiusThickness = 1f;
-        shape.arc = 360f;
-
-        // each glint appears quickly, then fades to nothing
-        ParticleSystem.ColorOverLifetimeModule color = glints.colorOverLifetime;
-        color.enabled = true;
-        Gradient fade = new Gradient();
-        fade.SetKeys(
-            new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-            new[] { new GradientAlphaKey(0f, 0f), new GradientAlphaKey(1f, 0.15f), new GradientAlphaKey(1f, 0.45f), new GradientAlphaKey(0f, 1f) });
-        color.color = fade;
-
-        ParticleSystemRenderer renderer = go.GetComponent<ParticleSystemRenderer>();
-        renderer.sharedMaterial = material;
-        renderer.renderMode = ParticleSystemRenderMode.Billboard;
-        renderer.sortingLayerName = "Non-Colliders_Air";
-        glints.Play();
-        return glints;
     }
 
     // cyclone

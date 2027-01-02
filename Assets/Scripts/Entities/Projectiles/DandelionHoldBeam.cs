@@ -1,129 +1,93 @@
 using UnityEngine;
 
-// the dandelion's old laser (Resources/DandelionWindBeam: the rhodiola's heal beam in wind colour, his first placeholder)
-// from the point of his wand to a projectile he caught, all the while he holds it (Tommy, 2026-12-04). it follows his wand
-// and the projectile every frame, its frames looping, shoots out in ExtendTime and fades once the hold is over. gone at
-// once if he or the projectile is. drawn behind him (Tommy, 2027-01-01: "make the beam appear behind him in order layer rather
-// than in front"; over everything in Non-Colliders_Air before), and so behind every other plant it crosses, over the insects
-public class DandelionHoldBeam : MonoBehaviour
+// the dandelion's psychic beam from the point of his wand to a projectile he caught, all the while he holds it (Tommy, 2027-01-01, GD -
+// Dandelion Hold Prompt: "his passive interception is a sort of psychic levitating beam", "please make it smooth like in game. but also it
+// should be a beam", in the colours of his lightning). it follows his wand, a hair behind so it slides, and the projectile every frame,
+// shoots out in ExtendTime and fades once the hold is over, as he throws it (DandelionLights.Throw). there is a star at the tip of his
+// wand, and specks run along it to the projectile. gone at once if he or the projectile is. drawn behind him (Tommy, 2027-01-01: "make the
+// beam appear behind him in order layer rather than in front"), and so behind every other plant it crosses, over the insects.
+// DandelionLights runs it
+public class DandelionHoldBeam
 {
-    private const float FrameTime = 0.04f;
-    private const float ExtendTime = 0.06f;
-    private const float FadeTime = 0.15f;
-    // the frames are 24 px tall at 64 px a unit
-    private const float BeamHeight = 24f / 64f;
-    // drawn at half its thickness across, its length as before (Tommy, 2026-12-05, like his attack beam); a tiled sprite
-    // drawn shorter would be cut, so it's the renderer that is squashed
-    private const float Thickness = 0.5f;
+    private const float ExtendTime = 0.06f, FadeTime = 0.15f, WandLag = 0.035f;
+    private const float SpecksASecond = 26f, SpecksFrom = 0.8f, SpeckOff = 5f, SpeckSpeed = 0.9f;
+    private const int StarSquare = 31;
 
-    private static Sprite[] _frames;
+    private readonly Dandelion by;
+    private readonly SpriteRenderer shot;
+    private readonly float hold;
+    private PsychicPiece beam, star;
+    private Vector2 from;
+    private float age, due;
+    private bool thrown;
+    private int layer, order;
 
-    private Dandelion _by;
-    private MonoBehaviour _shotBody;
-    private IInterceptable _shot;
-    private SpriteRenderer _beam, _look;
-    private float _hold, _age, _frameTimer;
-    private int _frame;
-
-    private static bool Load()
+    // the beam from his wand to the shot for `hold` seconds
+    public DandelionHoldBeam(Dandelion by, SpriteRenderer shot, float hold)
     {
-        if (_frames == null)
-        {
-            _frames = Resources.LoadAll<Sprite>("DandelionWindBeam");
-            System.Array.Sort(_frames, (a, b) => FrameIndex(a).CompareTo(FrameIndex(b)));
-        }
-        return _frames.Length > 0;
+        this.by = by;
+        this.shot = shot;
+        this.hold = hold;
+        from = Wand;
+        beam = DandelionLights.TakePsychic();
+        star = DandelionLights.TakePsychic();
     }
 
-    private static int FrameIndex(Sprite s)
-    {
-        int cut = s.name.LastIndexOf('_');
-        return cut >= 0 && int.TryParse(s.name.Substring(cut + 1), out int i) ? i : 0;
-    }
+    private Vector2 Wand => (Vector2)by.WandTip * GlowArt.PixelsPerTile;
 
-    // the beam from his wand to the shot for `hold` seconds. look: his sprite, whose material it is drawn with
-    public static void Play(Dandelion by, IInterceptable shot, float hold, SpriteRenderer look)
+    // false once it is over
+    public bool Step(float seconds)
     {
-        MonoBehaviour body = shot as MonoBehaviour;
-        if (by == null || body == null || !Load()) return;
-        GameObject go = new GameObject("DandelionHoldBeam");
-        DandelionHoldBeam beam = go.AddComponent<DandelionHoldBeam>();
-        beam._by = by;
-        beam._shot = shot;
-        beam._shotBody = body;
-        beam._hold = hold;
-
-        GameObject drawn = new GameObject("Beam");
-        drawn.layer = LayerMask.NameToLayer("Ignore Raycast");
-        drawn.transform.SetParent(go.transform, false);
-        drawn.transform.localScale = new Vector3(1f, Thickness, 1f);
-        SpriteRenderer sr = drawn.AddComponent<SpriteRenderer>();
-        if (look != null)
-        {
-            // never his hit flash's material (he may be mid flash right now): the default sprite material then
-            Material m = look.sharedMaterial;
-            if (m != null && m.shader != null && m.shader.name != "Custom/SpriteHitFlash") sr.sharedMaterial = m;
-        }
-        sr.drawMode = SpriteDrawMode.Tiled;
-        sr.tileMode = SpriteTileMode.Continuous;
-        sr.sprite = _frames[0];
-        beam._beam = sr;
-        beam._look = look;
-        beam.SortBehind();
-        beam.Place();
-    }
-
-    private void LateUpdate()
-    {
-        if (_by == null || !_by.IsAlive || _shotBody == null)
-        {
-            Destroy(gameObject);
-            return;
-        }
+        if (!Entity.IsLiving(by) || shot == null) return End();
         // held still while he is Frozen Solid: no fade, no flicker, kept till he thaws (Tommy, 2026-12-10)
-        float dt = _by.IsFrozenSolid ? 0f : Time.deltaTime;
-        _age += dt;
-        _frameTimer += dt;
-        while (_frameTimer >= FrameTime)
+        if (by.IsFrozenSolid) seconds = 0f;
+        age += seconds;
+        from += (Wand - from) * (1f - Mathf.Exp(-seconds / WandLag));
+        Vector2 to = (Vector2)shot.bounds.center * GlowArt.PixelsPerTile;
+        if (!thrown && age >= hold)
         {
-            _frameTimer -= FrameTime;
-            _frame = (_frame + 1) % _frames.Length;
-            _beam.sprite = _frames[_frame];
+            thrown = true;
+            DandelionLights.Throw(to, by);
         }
-        float fade = Mathf.Clamp01((_age - _hold) / FadeTime);
-        _beam.color = new Color(1f, 1f, 1f, 1f - fade);
+        float strong = 1f - Mathf.Clamp01((age - hold) / FadeTime);
+        if (strong <= 0f) return End();
+        float still = 1f - Mathf.Clamp01(age / ExtendTime);
         SortBehind();
-        Place();
-        if (fade >= 1f) Destroy(gameObject);
+        beam.Sort(layer, order - 1);
+        star.Sort(layer, order);
+        beam.Beam(from, to, 1f - still * still, strong, age);
+        star.Star(from, StarSquare, 7f + 2f * Mathf.Sin(20f * age), 4f, 2f * age, 0.3f);
+        if (thrown) return true;
+        for (due += seconds * SpecksASecond; due >= 1f; due--)
+        {
+            Vector2 way = to - from, off = new Vector2(Random.Range(-SpeckOff, SpeckOff), Random.Range(-SpeckOff, SpeckOff));
+            DandelionLights.Sparkle(from + way * Random.Range(0f, SpecksFrom) + off, way * SpeckSpeed, 0f, 0f, Random.Range(0.3f, 0.6f), Random.Range(0.3f, 0.9f), by, layer, order);
+        }
+        return true;
+    }
+
+    private bool End()
+    {
+        DandelionLights.Give(ref beam);
+        DandelionLights.Give(ref star);
+        return false;
     }
 
     // under his sprite and the outline behind it, or under all of him where he is sorted as one (beneath a tree's top,
     // Plant.SortUnderTrees)
     private void SortBehind()
     {
-        UnityEngine.Rendering.SortingGroup group = _by.GetComponent<UnityEngine.Rendering.SortingGroup>();
+        UnityEngine.Rendering.SortingGroup group = by.GetComponent<UnityEngine.Rendering.SortingGroup>();
+        SpriteRenderer him = by.MainRenderer;
         if (group != null && group.enabled)
         {
-            _beam.sortingLayerID = group.sortingLayerID;
-            _beam.sortingOrder = group.sortingOrder - 1;
+            layer = group.sortingLayerID;
+            order = group.sortingOrder - 1;
         }
-        else if (_look != null)
+        else if (him != null)
         {
-            _beam.sortingLayerID = _look.sortingLayerID;
-            _beam.sortingOrder = _look.sortingOrder - 2;
+            layer = him.sortingLayerID;
+            order = him.sortingOrder - 2;
         }
-    }
-
-    // from the point of his wand, as far towards the shot as it has shot out (fast out, soft landing)
-    private void Place()
-    {
-        Vector3 from = _by.WandTip, to = _shot.DrawnPosition;
-        from.z = 0f;
-        to.z = 0f;
-        Vector2 d = to - from;
-        float t = Mathf.Clamp01(_age / ExtendTime);
-        float eased = 1f - (1f - t) * (1f - t);
-        _beam.transform.SetPositionAndRotation(from, Quaternion.Euler(0f, 0f, Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg));
-        _beam.size = new Vector2(Mathf.Max(0.0001f, d.magnitude * eased), BeamHeight);
     }
 }

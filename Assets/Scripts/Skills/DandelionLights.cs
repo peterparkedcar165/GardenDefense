@@ -3,12 +3,13 @@ using UnityEngine;
 
 // the dandelion's lightning in the world (Tommy, 2027-01-01, GD - Dandelion Lightning Prompt): it runs his bolts (DandelionBeam) and the light
 // that gathers at his wand (WandGather), shows what is left where a bolt lands (a star, small arcs over the insect, dandelion seeds), and
-// moves the seeds and the sparkles, which are on their own once they are out. it lends out the pieces all of it is drawn with. places and
-// speeds are in game pixels. one a level, game time, everything kept and used again. after BodyLights, so every body is where it is drawn
+// moves the seeds and the sparkles, which are on their own once they are out. the same for the psychic hold of his Intercept (GD - Dandelion
+// Hold Prompt): the beam (DandelionHoldBeam), the glow on the shot (HeldShot), and the ring and the star as he throws it. it lends out the
+// pieces all of it is drawn with. places and speeds are in game pixels. one a level, game time, everything kept and used again. after BodyLights, so every body is where it is drawn
 [DefaultExecutionOrder(210)]
 public class DandelionLights : MonoBehaviour
 {
-    private const string SeedSheet = "Dandelion/DandelionSeeds", SparkleSheet = "Dandelion/WindSparkles";
+    private const string SeedSheet = "Dandelion/DandelionSeeds", SparkleSheet = "Dandelion/WindSparkles", PsychicSheet = "Dandelion/PsychicSparkles";
     // ten rows for each of the three shapes of a seed, one for how bright it is
     private const int SeedLights = 10, SeedShapes = 3, SeedHangs = 6, SparkleHangs = 3;
 
@@ -16,9 +17,13 @@ public class DandelionLights : MonoBehaviour
     private const float StarRadius = 21f, StarPoints = 5f, StarTurn = 0.4f, StarSeconds = 0.22f;
     private const int StarSquare = 55, SeedsALanding = 3;
 
+    // as he throws a shot back, and where one ends or is caught
+    private const float ThrowRadius = 18f, ThrowPoints = 6f, ThrowStarSeconds = 0.2f, RingSeconds = 0.3f;
+    private const int ThrowSquare = 49, ThrowSparkles = 10, BurstSparkles = 12;
+
     // in the air, over every insect and plant: a projectile he holds is there too, on 3
     public const int BoltOrder = 5, StarOrder = 7;
-    private const int ArcOrder = 6, BitOrder = 8;
+    private const int RingOrder = 4, ArcOrder = 6, BitOrder = 8;
     private static int air;
     public static int Air => air != 0 ? air : air = SortingLayer.NameToID("Non-Colliders_Air");
 
@@ -46,6 +51,14 @@ public class DandelionLights : MonoBehaviour
         public int which;
     }
 
+    private struct Thrown
+    {
+        public PsychicPiece ring, star;
+        public Vector2 at;
+        public float since;
+        public Dandelion by;
+    }
+
     private static DandelionLights shared;
     private readonly List<DandelionBeam> bolts = new List<DandelionBeam>();
     private readonly List<WandGather> gathers = new List<WandGather>();
@@ -53,6 +66,10 @@ public class DandelionLights : MonoBehaviour
     private readonly List<Bit> bits = new List<Bit>();
     private readonly Stack<SpriteRenderer> spareBits = new Stack<SpriteRenderer>();
     private readonly Stack<WindPiece> sparePieces = new Stack<WindPiece>();
+    private readonly List<DandelionHoldBeam> beams = new List<DandelionHoldBeam>();
+    private readonly List<HeldShot> shots = new List<HeldShot>();
+    private readonly List<Thrown> throws = new List<Thrown>();
+    private readonly Stack<PsychicPiece> sparePsychic = new Stack<PsychicPiece>();
     private float clock;
     private int landed;
 
@@ -67,6 +84,8 @@ public class DandelionLights : MonoBehaviour
         WindPiece.Load();
         GlowArt.Sheet(SeedSheet);
         GlowArt.Sheet(SparkleSheet);
+        PsychicPiece.Load();
+        GlowArt.Sheet(PsychicSheet);
     }
 
     public static void Add(DandelionBeam bolt) => Shared.bolts.Add(bolt);
@@ -90,6 +109,57 @@ public class DandelionLights : MonoBehaviour
             shared.sparePieces.Push(piece);
         }
         piece = null;
+    }
+
+    public static PsychicPiece TakePsychic()
+    {
+        DandelionLights all = Shared;
+        return all.sparePsychic.Count > 0 ? all.sparePsychic.Pop() : new PsychicPiece(all.transform);
+    }
+
+    public static void Give(ref PsychicPiece piece)
+    {
+        if (piece != null && shared != null)
+        {
+            piece.PutAway();
+            shared.sparePsychic.Push(piece);
+        }
+        piece = null;
+    }
+
+    // ---------- his hold ----------
+
+    // he caught this shot, and holds it for so many seconds
+    public static void Hold(Dandelion by, SpriteRenderer shot, float seconds)
+    {
+        if (by == null || shot == null) return;
+        Shared.beams.Add(new DandelionHoldBeam(by, shot, seconds));
+        Shared.shots.Add(new HeldShot(by, shot));
+        Burst((Vector2)shot.bounds.center * GlowArt.PixelsPerTile, by);
+    }
+
+    // he throws it back from here
+    public static void Throw(Vector2 at, Dandelion by)
+    {
+        PsychicPiece ring = TakePsychic(), star = TakePsychic();
+        ring.Sort(Air, RingOrder);
+        star.Sort(Air, RingOrder);
+        Shared.throws.Add(new Thrown { ring = ring, star = star, at = at, by = by });
+        for (int i = 0; i < ThrowSparkles; i++)
+            Sparkle(at, EveryWay(30f, 130f), 3f, 0f, Random.Range(0.25f, 0.5f), Random.Range(0.4f, 1f), by, Air, BitOrder);
+    }
+
+    // sparkles where he catches one, and where it ends once he threw it back
+    public static void Burst(Vector2 at, Dandelion by)
+    {
+        for (int i = 0; i < BurstSparkles; i++)
+            Sparkle(at, EveryWay(40f, 150f) + new Vector2(0f, 20f), 3f, 120f, Random.Range(0.25f, 0.55f), Random.Range(0.4f, 1f), by, Air, BitOrder);
+    }
+
+    private static Vector2 EveryWay(float slowest, float fastest)
+    {
+        float a = Random.Range(0f, Mathf.PI * 2f);
+        return new Vector2(Mathf.Cos(a), Mathf.Sin(a)) * Random.Range(slowest, fastest);
     }
 
     // ---------- where a bolt lands ----------
@@ -130,6 +200,10 @@ public class DandelionLights : MonoBehaviour
     public static void DrawIn(WandGather into, float angle, float far, float turns, float life, float strong) =>
         Shared.Add(new Bit { cells = GlowArt.Sheet(SparkleSheet), into = into, angle = angle, far = far, turns = turns, life = life, strong = strong, waits = into.By }, Air, BitOrder);
 
+    // one of his hold. drag: the share of its speed that it loses a second. falls: how much faster it falls each second
+    public static void Sparkle(Vector2 at, Vector2 speed, float drag, float falls, float life, float strong, Dandelion by, int sortingLayer, int order) =>
+        Shared.Add(new Bit { cells = GlowArt.Sheet(PsychicSheet), at = at, speed = speed, drag = drag, falls = falls, life = life, strong = strong, waits = by }, sortingLayer, order);
+
     // ---------- every frame ----------
 
     private void LateUpdate()
@@ -137,6 +211,18 @@ public class DandelionLights : MonoBehaviour
         float seconds = Time.deltaTime;
         if (seconds <= 0f) return;
         clock += seconds;
+        for (int i = beams.Count - 1; i >= 0; i--)
+            if (!beams[i].Step(seconds)) beams.RemoveAt(i);
+        for (int i = shots.Count - 1; i >= 0; i--)
+            if (!shots[i].Step(seconds)) shots.RemoveAt(i);
+        for (int i = throws.Count - 1; i >= 0; i--)
+        {
+            Thrown one = throws[i];
+            if (Show(ref one, seconds)) { throws[i] = one; continue; }
+            Give(ref one.ring);
+            Give(ref one.star);
+            throws.RemoveAt(i);
+        }
         for (int i = gathers.Count - 1; i >= 0; i--)
             if (!gathers[i].Step(seconds)) gathers.RemoveAt(i);
         for (int i = bolts.Count - 1; i >= 0; i--)
@@ -173,6 +259,17 @@ public class DandelionLights : MonoBehaviour
         if (one.since < StarSeconds) one.star.Star(one.on.Middle, StarSquare, StarRadius, StarPoints, StarTurn, one.since / StarSeconds);
         else if (one.star != null) Give(ref one.star);
         one.arcs.Arcs(one.on.Middle + new Vector2(0.5f, 0.5f), one.since, one.clock + one.since, one.which);
+        return true;
+    }
+
+    // where he threw it from: it stays there
+    private static bool Show(ref Thrown one, float seconds)
+    {
+        if (one.since >= RingSeconds) return false;
+        one.ring.Ring(one.at, one.since);
+        if (one.since < ThrowStarSeconds) one.star.Star(one.at, ThrowSquare, ThrowRadius, ThrowPoints, 0.4f, one.since / ThrowStarSeconds);
+        else one.star.Hide();
+        if (one.by == null || !one.by.IsFrozenSolid) one.since += seconds;
         return true;
     }
 
