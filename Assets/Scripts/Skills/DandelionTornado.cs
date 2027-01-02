@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // how the dandelion's cyclone looks (Tommy, 2027-01-01, GD - Dandelion Tornado Prompt: "his skill should be a tornado, out of particles", his
-// Tornado 1): specks, streaks, leaves, seeds and dust going round a funnel, and more of them drawn in from the edge of its reach. the
+// Tornado 1): specks, streaks, seeds and dust (no leaves, Tommy, 2027-01-02) going round a funnel, and more of them drawn in from the edge of its reach. the
 // shader works out every one of them from its number and the time (DandelionTornado.hlsl, his numbers), so all there is here is one mesh
 // for every cyclone. it is drawn twice: the far half under the insects it carries, the near half over them. with Hurricane all of it
 // is drawn a second time, as thick at its size; the particles are never scaled. its shadow lies on the ground, and lightning that is
@@ -10,7 +10,7 @@ using UnityEngine;
 public class DandelionTornado : MonoBehaviour
 {
     // TN_ALL in DandelionTornado.hlsl
-    private const int Bits = 8640;
+    private const int Bits = 8544;
     private const float LeaveSeconds = 0.8f;
     // what is drawn again with Hurricane: another set of particles, and how many of them
     private const float SecondSeed = 500f, SecondShare = 0.35f;

@@ -14,16 +14,15 @@
 #define TN_STREAK 25
 #define TN_DRAWN 220
 #define TN_TAIL 14
-#define TN_LEAVES 96
 #define TN_SEEDS 44
 #define TN_DUST 70
-#define TN_ALL 8640
+#define TN_ALL 8544
 
 // the sheet: cells of 13 x 13, 16 columns (quarter pixel steps), these rows
 #define TN_COLUMNS 16.0
 #define TN_ROWS 43.0
 #define TN_ROW_STREAK 20.0
-#define TN_ROW_LEAF 24.0
+// rows 24 to 35 are leaves, which are not drawn (Tommy, 2027-01-02: "i don't want leaves")
 #define TN_ROW_SEED 36.0
 #define TN_ROW_DUST 39.0
 
@@ -115,7 +114,7 @@ TornadoBitOut TornadoBit(int number, float part, float t, float grown, float gon
         {
             if (j > 0.5) return o;
             if (kind < 0.16) { row = TN_ROW_SEED + third; shape = 13.0; }
-            else if (kind < 0.32) { float way = floor(t * 4.0 + i); row = TN_ROW_LEAF + third * 4.0 + way - 4.0 * floor(way / 4.0); shape = 13.0; }
+            else if (kind < 0.32) return o;
             else row = TN_ROW_DUST + 3.0;
         }
         else if (j < 0.5) row = TnHash(i + 450.0 + seed) > 0.55 ? 10.0 : 11.0;
@@ -130,17 +129,6 @@ TornadoBitOut TornadoBit(int number, float part, float t, float grown, float gon
             row = TN_ROW_STREAK + 3.0;
             solid *= (1.0 - (j - 1.0) / n) * 0.75;
         }
-    }
-    else if (number < TN_ALL - TN_DUST - TN_SEEDS)
-    {
-        i = float(number - (TN_ALL - TN_DUST - TN_SEEDS - TN_LEAVES));
-        if (i >= floor(float(TN_LEAVES) * share + 0.5)) return o;
-        float3 p = TnRising(i, 80.0 + seed, 1.9, t);
-        at = TnFunnel(p.x, p.y, t, grown, apart, p.z * 1.06, size).xyz;
-        float way = floor(t * 5.0 + i);
-        row = TN_ROW_LEAF + (i - 3.0 * floor(i / 3.0)) * 4.0 + way - 4.0 * floor(way / 4.0);
-        shape = 13.0;
-        solid = all * TnEnds(p.x);
     }
     else if (number < TN_ALL - TN_DUST)
     {
