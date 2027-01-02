@@ -2,6 +2,10 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
+// the Waterlily's skill: a big bubble that grows over her head, flies to the aimed spot and traps what it lands on. since 2027-01-01 (Tommy, GD -
+// Waterlily Water Prompt: "the size of the bubble should be equal to its area of effect") it is worked out by WaterlilyWater.hlsl at every
+// size, drops are drawn into it as it grows and fall from it as it flies, and where it lands it bursts, with two rings along the ground,
+// drops and little bubbles
 public class BubblePrison : MonoBehaviour
 {
     private float trapRadius;
@@ -9,7 +13,6 @@ public class BubblePrison : MonoBehaviour
     private float damageTakenBonus;
     private Plant source;
     private Vector3 targetPosition;
-    private Transform visual;
     private Transform shadow;
     private const float travelSpeed = 4f;
     private const float minTravelTime = 1f;
@@ -24,132 +27,116 @@ public class BubblePrison : MonoBehaviour
     [Tooltip("seconds the jolt takes to settle (0: a single frame)")]
     [SerializeField] private float landShakeSeconds = 0.2f;
 
-    // her skill (Tommy, 2026-12-22): the bubble grows over her head while she charges, from nothing to full size, scaled
-    // (Charge, then SetGrowth as the cast goes on), and fires once it is full (Fire). it sits at her ground spot, its
-    // drawn bubble lifted to her head, so its shadow grows on the ground under her and travels along the ground. gone
-    // if she dies or is removed before it fires
+    // her skill (Tommy, 2026-12-22): the bubble grows over her head while she charges, from nothing to full size (Charge, then
+    // SetGrowth as the cast goes on), and fires once it is full (Fire). it sits at her ground spot, its drawn bubble lifted to
+    // her head, so its shadow grows on the ground under her and travels along the ground. gone if she dies or is removed before
+    // it fires
     private bool fired;
+    private float grown;
 
-    // its look, Tommy's big bubble (2026-12-18), from her data: its hold frames loop the whole time at half her
-    // animation speed (prisonFrameTime); the appear frames aren't used, the growth is scale only. at full size the
-    // drawn bubble, its ground shadow and the targeting circle are exactly as wide (Tommy, 2026-12-22), each measured by
-    // its drawn pixels (PixelMask.DrawnBox), the shadow keeping its flatness. it is 15% see through, flat
-    // (prisonProjectileTransparency; the bar for the bubbles round trapped insects doesn't touch it). without those
-    // frames it keeps the old 16 px bubble at scale 4
-    private Sprite[] holdFrames;
-    private float frameTime = 0.1f;
-    private SpriteRenderer visualRenderer;
-    // while it charges it is drawn just over her cast's white glow (DrawOver); its own order back once it fires
-    private int ownOrder, ownLayer;
-    private bool drawingOver;
-    private Vector3 fullVisualScale, fullShadowScale;
-
-    // the point of the drawn bubble that sits on its spot, towards its bottom (Tommy, 2026-12-22: not its middle;
-    // prisonAnchorFromBottom of its drawn height up from its bottom edge), in the sprite's own units round its pivot.
-    // that spot (anchor, local to the prison) is over her head while it grows, so it grows upward from there, then
-    // goes down to the target with the shadow under it. the old bubble keeps its middle there
-    private Vector2 spriteAnchor;
+    // half as wide as the aiming circle, in game pixels. the bubble, its shadow and the rings on the ground all go by it
+    private float radius;
+    // the point of the bubble that sits on its spot, as a share of its height from its bottom (Tommy, 2026-12-22: not its
+    // middle). that spot (anchor, local to the prison) is over her head while it grows, so it grows upward from there, then goes
+    // down to the target with the shadow under it
+    private float anchorShare = 0.1f;
     private Vector3 anchor;
 
-    // the splash when it lands (Tommy, 2026-12-22: lots of water particles), her bubble's hit burst (little bubbles)
-    // played three times, kept from the start so it still splashes if she dies while it flies: a ring thrown out along
-    // the ground to the trap radius, bubbles floating up over the trap area (they're bubbles: they float, they don't
-    // fall like drops), and bubbles evenly round the big bubble's outline where it pops, showing its roundness
-    private GameObject splashPrefab;
+    private WaterPiece bubble;
+    private float solid = 0.65f;
+    private int ownLayer, ownOrder, groundLayer, groundOrder;
+    private int layer, order;
+    private Vector3 fullShadowScale;
+    private float clock, drawnInDebt, fallDebt;
     private SoundEffect landSound;
-    private int splashRing = 150, splashFloat = 100, splashOutline = 80;
-    private const float RingLifetime = 0.7f;
-    private static Gradient _fade;
-    // the drawn bubble's box in its sprite's units (PixelMask.DrawnBox), for where its outline is when it pops
-    private Rect drawnBox;
 
-    // at the start of her cast: the bubble at her ground spot, drawn at chargePoint (the bubble over her head), size 0
+    // the picture's numbers, Tommy's
+    private const float Wobble = 0.02f, Turns = 5f;
+    private const float DrawnInASecond = 46f, DrawnInUntil = 0.75f, FallASecond = 32f;
+    private const float PopSeconds = 0.3f, SecondSplash = 0.72f, SecondSplashAfter = 0.14f;
+    private const float DropsAtStart = 60f, BubblesAtStart = 36f, StartRadius = 64f;
+
+    // the middle of the drawn bubble, in game pixels in the world
+    private Vector2 Middle => (Vector2)(transform.position + anchor) * GlowArt.PixelsPerTile + Vector2.up * (radius * grown * (1f - 2f * anchorShare));
+    // the spot over her head while it grows
+    private Vector2 Head => (Vector2)(transform.position + anchor) * GlowArt.PixelsPerTile;
+
+    // at the start of her cast: the bubble at her ground spot, drawn at chargePoint (over her head), size 0. it is drawn over her until
+    // it fires
     public void Charge(Vector3 target, float trapRadius, Vector3 chargePoint, Plant source)
     {
         this.targetPosition = target;
         this.trapRadius = trapRadius;
         this.source = source;
-        visual = transform.Find("Visual");
-        shadow = transform.Find("Shadow");
         int ignoreLayer = LayerMask.NameToLayer("Ignore Raycast");
         foreach (Transform t in GetComponentsInChildren<Transform>(true))
             t.gameObject.layer = ignoreLayer;
 
-        fullVisualScale = visual != null ? visual.localScale : Vector3.one;
-        fullShadowScale = shadow != null ? shadow.localScale : Vector3.one;
-        WaterlilyData data = source != null ? source.data as WaterlilyData : null;
-        visualRenderer = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
-        if (source is Waterlily lily) splashPrefab = lily.SplashParticlePrefab;
-        if (data != null) landSound = data.prisonLandSound;
-        if (data != null)
+        float width = SkillTargetingManager.instance != null ? SkillTargetingManager.instance.CircleWidth(trapRadius) : 2f * trapRadius;
+        radius = width * 0.5f * GlowArt.PixelsPerTile;
+
+        // the old picture is off, it says where the bubble is sorted among the insects
+        Transform visual = transform.Find("Visual");
+        SpriteRenderer old = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
+        if (old != null)
         {
-            splashRing = Mathf.Max(0, data.prisonSplashRingParticles);
-            splashFloat = Mathf.Max(0, data.prisonSplashFloatParticles);
-            splashOutline = Mathf.Max(0, data.prisonSplashOutlineParticles);
+            ownLayer = old.sortingLayerID;
+            ownOrder = old.sortingOrder;
         }
-        if (data != null && data.prisonHoldFrames != null && data.prisonHoldFrames.Length > 0 && visualRenderer != null)
+        if (visual != null) visual.gameObject.SetActive(false);
+
+        shadow = transform.Find("Shadow");
+        SpriteRenderer shade = shadow != null ? shadow.GetComponent<SpriteRenderer>() : null;
+        if (shadow != null) fullShadowScale = shadow.localScale;
+        if (shade != null)
         {
-            holdFrames = data.prisonHoldFrames;
-            frameTime = Mathf.Max(0.01f, data.prisonFrameTime);
-            visualRenderer.sprite = holdFrames[0];
-            FitToCircle();
-            Rect drawn = PixelMask.DrawnBox(holdFrames[0]);
-            drawnBox = drawn;
-            spriteAnchor = new Vector2(drawn.center.x, drawn.yMin + drawn.height * Mathf.Clamp01(data.prisonAnchorFromBottom));
-            Color tint = visualRenderer.color;
-            tint.a = 1f - Mathf.Clamp01(data.prisonProjectileTransparency);
-            visualRenderer.color = tint;
-            StartCoroutine(Animate());
+            groundLayer = shade.sortingLayerID;
+            groundOrder = shade.sortingOrder;
+            FitShadow(shade, width);
         }
 
-        Vector3 lift = chargePoint - transform.position;
-        anchor = new Vector3(lift.x, lift.y, visual != null ? visual.localPosition.z : 0f);
+        if (source != null && source.data is WaterlilyData data)
+        {
+            landSound = data.prisonLandSound;
+            anchorShare = Mathf.Clamp01(data.prisonAnchorFromBottom);
+            solid = 1f - Mathf.Clamp01(data.prisonProjectileTransparency);
+        }
+
+        SpriteRenderer her = source != null ? source.MainRenderer : null;
+        layer = her != null ? her.sortingLayerID : ownLayer;
+        order = her != null ? her.sortingOrder + 1 : ownOrder;
+        bubble = WaterDrops.Take(layer, order);
+        anchor = (Vector2)(chargePoint - transform.position);
         SetGrowth(0f);
     }
 
-    // the drawn bubble placed so its anchor point is on the anchor spot, at its present scale
-    private void PlaceVisual()
+    // the shadow at full size as wide as the aiming circle, by its drawn pixels (PixelMask.DrawnBox), keeping its flatness (Tommy,
+    // 2026-12-22)
+    private void FitShadow(SpriteRenderer shade, float width)
     {
-        if (visual == null) return;
-        Vector3 scale = visual.localScale;
-        visual.localPosition = new Vector3(anchor.x - spriteAnchor.x * scale.x, anchor.y - spriteAnchor.y * scale.y, anchor.z);
+        float drawn = PixelMask.DrawnBox(shade.sprite).width;
+        if (drawn <= 0f || width <= 0f) return;
+        Vector3 was = shadow.localScale;
+        float x = width / Mathf.Max(0.0001f, Mathf.Abs(transform.lossyScale.x)) / drawn;
+        float flatness = Mathf.Abs(was.x) > 0.0001f ? was.y / Mathf.Abs(was.x) : 1f;
+        fullShadowScale = new Vector3(x, x * flatness, was.z);
     }
 
     // how far it has grown, 0 to 1, as her cast goes on
     public void SetGrowth(float grown)
     {
-        grown = Mathf.Clamp01(grown);
-        if (visual != null) visual.localScale = fullVisualScale * grown;
-        if (shadow != null) shadow.localScale = fullShadowScale * grown;
-        PlaceVisual();
+        this.grown = Mathf.Clamp01(grown);
+        if (shadow != null) shadow.localScale = fullShadowScale * this.grown;
     }
 
-    // drawn just in front of this renderer while it charges (Tommy, 2026-12-24: her cast's white circle behind the bubble;
-    // they were on the same layer and order, so either could come out on top)
-    public void DrawOver(SpriteRenderer under)
-    {
-        if (visualRenderer == null || under == null) return;
-        if (!drawingOver)
-        {
-            ownLayer = visualRenderer.sortingLayerID;
-            ownOrder = visualRenderer.sortingOrder;
-            drawingOver = true;
-        }
-        visualRenderer.sortingLayerID = under.sortingLayerID;
-        visualRenderer.sortingOrder = under.sortingOrder + 1;
-    }
-
-    // full size: it flies to the target and traps what it lands on, sorted again as it always was among the insects
+    // full size: it flies to the target and traps what it lands on, sorted among the insects from then on
     public void Fire(float duration, float damageTakenBonus)
     {
         if (fired) return;
         fired = true;
-        if (drawingOver && visualRenderer != null)
-        {
-            visualRenderer.sortingLayerID = ownLayer;
-            visualRenderer.sortingOrder = ownOrder;
-            drawingOver = false;
-        }
+        layer = ownLayer;
+        order = ownOrder;
+        bubble?.Sort(layer, order);
         this.duration = duration;
         this.damageTakenBonus = damageTakenBonus;
         SetGrowth(1f);
@@ -161,36 +148,24 @@ public class BubblePrison : MonoBehaviour
         if (!fired && (source == null || !source.IsAlive)) Destroy(gameObject);
     }
 
-    // the full size scales: the drawn bubble (its full hold frame) and its shadow as wide as the targeting circle
-    private void FitToCircle()
+    // once it has its place and its size for this frame. it waits while she is Frozen Solid, until it has left her
+    private void LateUpdate()
     {
-        float width = SkillTargetingManager.instance != null ? SkillTargetingManager.instance.CircleWidth(trapRadius) : 2f * trapRadius;
-        if (width <= 0f) return;
-        float rootScale = Mathf.Max(0.0001f, Mathf.Abs(transform.lossyScale.x));
-
-        float bubble = PixelMask.DrawnBox(holdFrames[0]).width;
-        if (bubble > 0f) fullVisualScale = Vector3.one * (width / rootScale / bubble);
-
-        SpriteRenderer shadowRenderer = shadow != null ? shadow.GetComponent<SpriteRenderer>() : null;
-        float drawn = shadowRenderer != null ? PixelMask.DrawnBox(shadowRenderer.sprite).width : 0f;
-        if (drawn <= 0f) return;
-        Vector3 was = shadow.localScale;
-        float x = width / rootScale / drawn;
-        float flatness = Mathf.Abs(was.x) > 0.0001f ? was.y / Mathf.Abs(was.x) : 1f;
-        fullShadowScale = new Vector3(x, x * flatness, was.z);
+        float seconds = Time.deltaTime;
+        if (bubble == null || seconds <= 0f || !fired && source != null && source.IsFrozenSolid) return;
+        clock += seconds;
+        bubble.Bubble(Middle, radius * grown, Wobble, Turns * clock, solid);
+        if (!fired && grown < DrawnInUntil)
+            for (drawnInDebt += DrawnInASecond * seconds; drawnInDebt >= 1f; drawnInDebt -= 1f)
+                WaterDrops.DrawIn(Head + Vector2.up * (radius * Mathf.Lerp(0.35f, 0.85f, grown)), Random.Range(0f, Mathf.PI * 2f), Random.Range(0.6f, 1.1f) * radius + 14f,
+                    Random.Range(0.6f, 1.8f), Random.Range(0.3f, 0.5f), layer, order + 1);
+        if (fired)
+            for (fallDebt += FallASecond * seconds; fallDebt >= 1f; fallDebt -= 1f)
+                WaterDrops.Throw(Middle + new Vector2(Random.Range(-0.5f, 0.5f), -Random.Range(0.5f, 0.9f)) * radius, new Vector2(0f, -20f), 0f, 300f,
+                    Random.Range(0.3f, 0.7f), layer, order + 1);
     }
 
-    private IEnumerator Animate()
-    {
-        float elapsed = 0f;
-        while (true)
-        {
-            Sprite sprite = holdFrames[Mathf.FloorToInt(elapsed / frameTime) % holdFrames.Length];
-            if (visualRenderer.sprite != sprite) visualRenderer.sprite = sprite;
-            yield return null;
-            elapsed += Time.deltaTime;
-        }
-    }
+    private void OnDestroy() => WaterDrops.Give(ref bubble);
 
     private IEnumerator BubbleRoutine()
     {
@@ -204,7 +179,7 @@ public class BubblePrison : MonoBehaviour
         {
             transform.position = Vector3.MoveTowards(transform.position, targetPosition, speed * Time.deltaTime);
 
-            if (visual is not null && totalDistance > 0f)
+            if (totalDistance > 0f)
             {
                 float progress = 1f - (Vector3.Distance(transform.position, targetPosition) / totalDistance);
                 float arcY;
@@ -213,7 +188,6 @@ public class BubblePrison : MonoBehaviour
                 else
                     arcY = Mathf.Cos((progress - arcRiseEnd) / (1f - arcRiseEnd) * Mathf.PI * 0.5f) * arcPeakHeight;
                 anchor = new Vector3(Mathf.Lerp(start.x, 0f, progress), arcY + Mathf.Lerp(start.y, 0f, progress), start.z);
-                PlaceVisual();
             }
 
             yield return null;
@@ -221,7 +195,6 @@ public class BubblePrison : MonoBehaviour
 
         transform.position = targetPosition;
         anchor = new Vector3(0f, 0f, start.z);
-        PlaceVisual();
 
         // impact: traps what it lands on, no damage (Tommy, 2026-11-28: the impact damage is gone), splashes and jolts the
         // screen, whether it caught anything or not
@@ -234,133 +207,25 @@ public class BubblePrison : MonoBehaviour
         Destroy(gameObject);
     }
 
+    // it bursts where it was, two rings open along the ground under the insects, drops fly out over its area and lie where they come
+    // down, and little bubbles rise from it
     private void Splash()
     {
-        if (splashPrefab == null) return;
-        Vector3 at = transform.position;
+        Vector2 spot = (Vector2)transform.position * GlowArt.PixelsPerTile;
+        WaterDrops.Pop(Middle, radius, PopSeconds, layer, order);
+        WaterDrops.Splash(spot, radius, 0f, groundLayer, groundOrder);
+        WaterDrops.Splash(spot, radius * SecondSplash, SecondSplashAfter, groundLayer, groundOrder);
 
-        // the ring: out along the ground, stopping at the trap radius
-        if (splashRing > 0)
+        float area = radius / StartRadius * (radius / StartRadius);
+        for (int i = Mathf.RoundToInt(DropsAtStart * area); i > 0; i--)
         {
-            ParticleSystem ring = SplashSystem(at, splashRing);
-            if (ring != null)
-            {
-                var main = ring.main;
-                main.startSize = new ParticleSystem.MinMaxCurve(0.12f, 0.3f);
-                ParticleRadiusFit.FitBurstToRadius(ring, trapRadius, RingLifetime);
-                ring.Play();
-            }
+            float q = Random.Range(0f, Mathf.PI * 2f), x = Mathf.Cos(q), y = Mathf.Sin(q), speed = Random.Range(0.3f, 1f) * 3f * radius;
+            WaterDrops.ThrowOnGround(spot + new Vector2(x * 0.5f, y * 0.25f) * radius, new Vector2(x * speed, y * speed * 0.4f + Random.Range(50f, 170f)), 1.4f, 420f,
+                Random.Range(0.6f, 1.1f), spot.y + y * 0.5f * radius - 6f, layer, order + 1);
         }
-
-        // floating: little bubbles all over the area, drifting a little and rising slowly as they fade
-        if (splashFloat > 0)
-        {
-            ParticleSystem floating = SplashSystem(at, splashFloat);
-            if (floating != null)
-            {
-                Float(floating, new ParticleSystem.MinMaxCurve(1f, 1.8f), new ParticleSystem.MinMaxCurve(0.05f, 0.3f), -0.08f);
-                var main = floating.main;
-                main.startDelay = new ParticleSystem.MinMaxCurve(0f, 0.25f);
-                main.startSize = new ParticleSystem.MinMaxCurve(0.08f, 0.22f);
-                var shape = floating.shape;
-                shape.enabled = true;
-                shape.shapeType = ParticleSystemShapeType.Circle;
-                shape.radius = Mathf.Max(0.05f, trapRadius * 0.8f);
-                shape.radiusThickness = 1f;
-                shape.arc = 360f;
-                shape.arcMode = ParticleSystemShapeMultiModeValue.Random;
-                floating.Play();
-            }
-        }
-
-        // the outline: little bubbles evenly round where the big bubble was drawn, drifting outward and up
-        if (splashOutline > 0 && visual != null)
-        {
-            Vector3 middle;
-            float radius;
-            if (drawnBox.width > 0f)
-            {
-                middle = visual.TransformPoint(drawnBox.center);
-                radius = drawnBox.width * 0.5f * Mathf.Abs(visual.lossyScale.x);
-            }
-            else
-            {
-                Bounds drawn = visualRenderer != null ? visualRenderer.bounds : new Bounds(at, Vector3.one * trapRadius * 2f);
-                middle = drawn.center;
-                radius = drawn.extents.x;
-            }
-            middle.z = at.z;
-            ParticleSystem outline = SplashSystem(middle, splashOutline);
-            if (outline != null)
-            {
-                Float(outline, new ParticleSystem.MinMaxCurve(0.9f, 1.5f), new ParticleSystem.MinMaxCurve(0.2f, 0.6f), -0.06f);
-                var main = outline.main;
-                main.startSize = new ParticleSystem.MinMaxCurve(0.1f, 0.22f);
-                var shape = outline.shape;
-                shape.enabled = true;
-                shape.shapeType = ParticleSystemShapeType.Circle;
-                shape.radius = Mathf.Max(0.05f, radius);
-                shape.radiusThickness = 0f;
-                shape.arc = 360f;
-                shape.arcMode = ParticleSystemShapeMultiModeValue.BurstSpread;
-                outline.Play();
-            }
-        }
-    }
-
-    // bubbles that float: rising slowly (a little gravity turned upward), wobbling side to side, fading from halfway
-    private static void Float(ParticleSystem ps, ParticleSystem.MinMaxCurve lifetime, ParticleSystem.MinMaxCurve speed, float gravity)
-    {
-        var main = ps.main;
-        main.startLifetime = lifetime;
-        main.startSpeed = speed;
-        main.gravityModifier = gravity;
-        var limit = ps.limitVelocityOverLifetime;
-        limit.enabled = false;
-        var noise = ps.noise;
-        noise.enabled = true;
-        noise.separateAxes = false;
-        noise.strength = 0.3f;
-        noise.frequency = 0.6f;
-        noise.scrollSpeed = 0.4f;
-        noise.damping = true;
-        noise.quality = ParticleSystemNoiseQuality.Low;
-        var color = ps.colorOverLifetime;
-        color.enabled = true;
-        color.color = new ParticleSystem.MinMaxGradient(Fade());
-    }
-
-    // one copy of her bubble's hit burst at the spot, stopped and emptied so it can be set up, bursting count droplets
-    // at once, gone once they have all faded
-    private ParticleSystem SplashSystem(Vector3 at, int count)
-    {
-        GameObject obj = Instantiate(splashPrefab, at, Quaternion.identity);
-        ParticleSystem ps = obj.GetComponent<ParticleSystem>();
-        if (ps == null) { Destroy(obj); return null; }
-        ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
-        var main = ps.main;
-        main.maxParticles = Mathf.Max(main.maxParticles, count);
-        var emission = ps.emission;
-        emission.enabled = true;
-        emission.rateOverTime = 0f;
-        emission.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)Mathf.Min(count, short.MaxValue)) });
-        // the prefab halves its droplets' speed here (speed modifier 0.5), which would stop the ring at half the trap
-        // radius and keep the spray near the ground; nothing else in it moves them
-        var velocity = ps.velocityOverLifetime;
-        velocity.enabled = false;
-        Destroy(obj, main.duration + 2.5f);
-        return ps;
-    }
-
-    // full until halfway through a droplet's life, then fading out, like the ring's (ParticleRadiusFit)
-    private static Gradient Fade()
-    {
-        if (_fade != null) return _fade;
-        _fade = new Gradient();
-        _fade.SetKeys(
-            new[] { new GradientColorKey(Color.white, 0f), new GradientColorKey(Color.white, 1f) },
-            new[] { new GradientAlphaKey(1f, 0f), new GradientAlphaKey(1f, 0.5f), new GradientAlphaKey(0f, 1f) });
-        return _fade;
+        for (int i = Mathf.RoundToInt(BubblesAtStart * area); i > 0; i--)
+            WaterDrops.Bubble(spot + new Vector2(Random.Range(-0.85f, 0.85f), Random.Range(0f, 0.5f)) * radius, new Vector2(0f, Random.Range(6f, 30f)), 0f,
+                Random.Range(0.8f, 1.8f), 1f, Random.Range(0f, 0.5f), layer, order + 1);
     }
 
     private void ImpactInsects()

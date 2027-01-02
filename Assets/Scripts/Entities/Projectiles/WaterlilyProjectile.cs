@@ -1,12 +1,10 @@
 using UnityEngine;
 using System.Collections.Generic;
 
-// the waterlily's bubble. its look (Tommy, 2026-12-11, gd_waterlily_pack) is played in code from her data's frames: it
-// leaves her mouth at once, its appear frames playing as it goes (Appear, frame by frame with her attack; Tommy,
-// 2026-12-22: it moves right away, it held still at her mouth until they were done), then its travel frames loop, and it
-// pops wherever it ends (a hit, a blocker, its range), the pop left to play out on its own. it homes on its target like
-// any shot (Tommy, 2026-12-18: she's no longer a Lobber, no rise and no lobbed descent), its height meeting the target's
-// on the way, at full speed and at the normal projectile order.
+// the waterlily's bubble. since 2027-01-01 it is the one she blew at her mouth (WaterlilyMouth), worked out by WaterlilyWater.hlsl (Tommy, GD -
+// Waterlily Water Prompt), with little bubbles behind it, and it bursts wherever it ends (a hit, a blocker, its range). it
+// homes on its target like any shot (Tommy, 2026-12-18: she's no longer a Lobber, no rise and no lobbed descent), its height
+// meeting the target's on the way, at full speed and at the normal projectile order.
 // at her attack path's max level it is lobbed (Tommy, 2026-12-22, Waterlily.LobsBubbles): it rises and comes down onto
 // its target as it did from 2026-11-27 to 2026-12-18, drawn over what it flies over and passing over blockers (she needs
 // no clear line then), but it rises from her mouth at once, with no hold there
@@ -14,11 +12,6 @@ public class WaterlilyProjectile : Projectile
 {
     // made once and shared by every hit: nothing writes into it
     private static readonly DamageTag[] HitTags = { DamageTag.SingleTarget, DamageTag.Attack, DamageTag.Projectile };
-
-    private Transform bubble1, bubble2, bubble3;
-    private float bobPhase1, bobPhase2, bobPhase3;
-    private const float bobSpeed = 6f;
-    private const float bobAmplitude = 0.12f;
 
     // lobbed: its travel speed eases from 0 up to full projectile speed from the moment it leaves her mouth, so it
     // barely drifts toward the target while the visual rises straight up and eases to a stop at the top. once the rise
@@ -49,30 +42,26 @@ public class WaterlilyProjectile : Projectile
     private bool _targetLost;
     private bool _reachedDestination;
 
-    // the look: its frames, how long each shows, and how long its appear frames still play
-    private Sprite[] _appearFrames, _travelFrames, _popFrames;
-    private float _frameTime = 0.1f, _appearFrameTime = 0.1f;
-    private float _appearLeft, _animTimer;
+    // the look: the old picture's renderer is off and says where the bubble is sorted
+    private const float Turns = 5f, BubblesASecond = 26f, Behind = 6.6f;
     private SpriteRenderer _visualRenderer;
+    private WaterPiece _bubble;
+    private float _age, _turn, _debt;
+    private bool _burst;
+
+    private Vector2 Pixel => (Vector2)visual.position * GlowArt.PixelsPerTile;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        _visualRenderer = visual.GetComponent<SpriteRenderer>();
+        if (_visualRenderer != null) _visualRenderer.enabled = false;
+    }
 
     public override void Initialize(Vector3 target, float projectileDamage, float projectileSpeed, float maxRange, int piercing, DamageType damageType, ElementalType elementalType, Shooter source)
     {
         base.Initialize(target, projectileDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, source);
-        bubble1 = transform.Find("Bubble1");
-        bubble2 = transform.Find("Bubble2");
-        bubble3 = transform.Find("Bubble3");
-        bobPhase1 = 0f;
-        bobPhase2 = Mathf.PI * 0.66f;
-        bobPhase3 = Mathf.PI * 1.33f;
-
         WaterlilyData data = source != null ? source.data as WaterlilyData : null;
-        _appearFrames = data != null ? data.bubbleAppearFrames : null;
-        _travelFrames = data != null ? data.bubbleTravelFrames : null;
-        _popFrames = data != null ? data.bubblePopFrames : null;
-        _frameTime = Mathf.Max(0.01f, data != null ? data.animationFrameTime : 0.1f);
-        _visualRenderer = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
-        ShowFrame(_travelFrames, 0);
-
         _lobbed = source is Waterlily lily && lily.LobsBubbles;
         if (_lobbed) BeginLob(data, target);
     }
@@ -101,64 +90,63 @@ public class WaterlilyProjectile : Projectile
         if (_visualRenderer != null) _visualRenderer.sortingOrder = LobbedOrder;
     }
 
-    // its appear frames after the empty first one, frameTime each (her attack's own frames), while it already flies; then
-    // its travel frames
-    public void Appear(float frameTime)
+    // from the middle of the bubble at her mouth, so nothing jumps as it leaves. turned: how far its light has turned. its way goes on from
+    // the same place on the ground as before
+    public void LeaveFrom(Vector2 ball, float turned)
     {
-        if (_appearFrames == null || _appearFrames.Length < 2) return;
-        _appearFrameTime = Mathf.Max(0.01f, frameTime);
-        _appearLeft = (_appearFrames.Length - 1) * _appearFrameTime;
-        _animTimer = 0f;
-        ShowFrame(_appearFrames, 1);
+        PlaceVisualAndShadow();
+        VisualHeightOffset += ball.y / GlowArt.PixelsPerTile - visual.position.y;
+        PlaceVisualAndShadow();
+        // a lobbed one still rises to the same height
+        if (_lobbed) _riseHeight += _startHeight - VisualHeightOffset;
+        _startHeight = VisualHeightOffset;
+        _turn = turned;
+        if (_visualRenderer != null) _bubble = WaterDrops.Take(_visualRenderer.sortingLayerID, _visualRenderer.sortingOrder);
+        Draw();
     }
 
-    private void ShowFrame(Sprite[] frames, int index)
+    private void Draw() => _bubble?.Bubble(Pixel, WaterlilyMouth.Radius, WaterlilyMouth.Wobble, _turn + Turns * _age, WaterlilyMouth.Solid);
+
+    private void Shed()
     {
-        if (_visualRenderer == null || frames == null || frames.Length == 0) return;
-        _visualRenderer.sprite = frames[Mathf.Clamp(index, 0, frames.Length - 1)];
+        Vector2 way = VisualHeading, side = new Vector2(-way.y, way.x);
+        for (_debt += BubblesASecond * Time.deltaTime; _debt >= 1f; _debt -= 1f)
+            WaterDrops.Bubble(Pixel - way * (Behind + Random.Range(-5.5f, 5.5f)) + side * Random.Range(-6.6f, 6.6f), way * -Random.Range(0f, 18f) + Vector2.up * Random.Range(4f, 22f), 0f,
+                Random.Range(0.4f, 1f), 1f, 0f, _visualRenderer.sortingLayerID, _visualRenderer.sortingOrder);
     }
 
-    private void Animate()
+    private void Burst()
     {
-        _animTimer += Time.deltaTime;
-        if (_appearLeft > 0f)
-        {
-            _appearLeft -= Time.deltaTime;
-            if (_appearLeft > 0f) { ShowFrame(_appearFrames, 1 + Mathf.FloorToInt(_animTimer / _appearFrameTime)); return; }
-            _animTimer = 0f;
-        }
-        if (_travelFrames != null && _travelFrames.Length > 0)
-            ShowFrame(_travelFrames, Mathf.FloorToInt(_animTimer / _frameTime) % _travelFrames.Length);
+        if (_visualRenderer != null) WaterDrops.AttackBurst(Pixel, _visualRenderer.sortingLayerID, _visualRenderer.sortingOrder);
     }
 
-    // wherever it ends, it pops there (its pop frames play out on their own)
+    // as it hits, and as it breaks on an obstacle
+    protected override void PlayHitParticles()
+    {
+        _burst = true;
+        Burst();
+    }
+
+    // wherever else it ends, it bursts there too
     protected override void OnBeforeDestroy()
     {
-        if (_popFrames != null && _popFrames.Length > 0)
-            SpriteStripPlayer.PlayOnce(_popFrames, _frameTime, visual != null ? visual.position : transform.position, _visualRenderer);
+        if (!_burst) Burst();
+        WaterDrops.Give(ref _bubble);
         base.OnBeforeDestroy();
     }
 
+    private void OnDestroy() => WaterDrops.Give(ref _bubble);
+
     protected override void Update()
     {
-        Animate();
+        _burst = false;
         base.Update();
-        bobPhase1 += bobSpeed * Time.deltaTime;
-        bobPhase2 += bobSpeed * Time.deltaTime;
-        bobPhase3 += bobSpeed * Time.deltaTime;
-        SetBobY(bubble1, bobPhase1);
-        SetBobY(bubble2, bobPhase2);
-        SetBobY(bubble3, bobPhase3);
+        // it is gone
+        if (_bubble == null || Time.deltaTime <= 0f) return;
+        _age += Time.deltaTime;
+        Shed();
+        Draw();
     }
-
-    private void SetBobY(Transform bubble, float phase)
-    {
-        if (bubble == null) return;
-        Vector3 pos = bubble.localPosition;
-        pos.y = Mathf.Sin(phase) * bobAmplitude;
-        bubble.localPosition = pos;
-    }
-
 
     // the splash is an on hit effect of this hit now (Waterlily.Splash, called from
     // Entity.HandleOnHitEffects while the damage below lands), so an echo seed can repeat it
@@ -269,15 +257,4 @@ public class WaterlilyProjectile : Projectile
         _destination = trackedInsect.transform.position;
         _destinationHeight = trackedInsect.GetAimPoint().y - trackedInsect.transform.position.y;
     }
-
-    // the hit burst travels out exactly as far as her splash radius, with the same fit Calendula's
-    // fire burst uses for her attack range. keeps the burst's own authored lifetime
-    protected override void ConfigureHitParticles(ParticleSystem ps)
-    {
-        if (source is Waterlily waterlily)
-            ParticleRadiusFit.FitBurstToRadius(ps, waterlily.AoERange, ps.main.startLifetime.constantMax);
-    }
-
-    // particle-trail detach-before-destroy is now handled generically by the base class
-    // (Projectile.OnBeforeDestroy), for every child particle system automatically
 }

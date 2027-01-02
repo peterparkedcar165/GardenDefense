@@ -8,21 +8,28 @@ public class PixelLight
     private static readonly int QuadId = Shader.PropertyToID("_Quad");
     private static Sprite flat;
 
+    // a white square a unit wide, by its bottom left corner
+    public static Sprite Flat
+    {
+        get
+        {
+            if (flat != null) return flat;
+            Texture2D white = Texture2D.whiteTexture;
+            flat = Sprite.Create(white, new Rect(0f, 0f, white.width, white.height), Vector2.zero, white.width, 0, SpriteMeshType.FullRect);
+            flat.name = "PixelLight";
+            return flat;
+        }
+    }
+
     public readonly SpriteRenderer drawn;
     public readonly Material look;
 
     public PixelLight(string name, Transform group, Material light, int sortingLayer, int order)
     {
-        if (flat == null)
-        {
-            Texture2D white = Texture2D.whiteTexture;
-            flat = Sprite.Create(white, new Rect(0f, 0f, white.width, white.height), Vector2.zero, white.width, 0, SpriteMeshType.FullRect);
-            flat.name = "PixelLight";
-        }
         drawn = new GameObject(name) { layer = group.gameObject.layer }.AddComponent<SpriteRenderer>();
         drawn.transform.SetParent(group, false);
         look = new Material(light) { name = name };
-        drawn.sprite = flat;
+        drawn.sprite = Flat;
         drawn.sharedMaterial = look;
         drawn.sortingLayerID = sortingLayer;
         drawn.sortingOrder = order;

@@ -120,33 +120,17 @@ public class Waterlily : Shooter
     {
         bool targetHere = target != null && target.IsAlive;
         Vector3 center = targetHere ? target.transform.position : groundPoint;
-        PlaySplashBurst(targetHere ? target.GetAimPoint() : aimPoint);
+        SpriteRenderer body = MainRenderer;
+        if (body != null) WaterDrops.AttackBurst((Vector2)(targetHere ? target.GetAimPoint() : aimPoint) * GlowArt.PixelsPerTile, body.sortingLayerID, body.sortingOrder + 1);
         if (targetHere) ApplyStackingSoak(target);
         Splash(target, center, targetHere ? target.Lift : 0f);
-    }
-
-    // her bubble's hit burst prefab (off her projectile prefab), also the Bubble Prison's landing splash
-    public GameObject SplashParticlePrefab =>
-        projectilePrefab != null && projectilePrefab.GetComponent<Projectile>() is Projectile bubble ? bubble.HitParticlePrefab : null;
-
-    // the bubble's own hit burst (off her projectile prefab), fitted to her splash radius like the
-    // bubble fits it (WaterlilyProjectile.ConfigureHitParticles)
-    private void PlaySplashBurst(Vector3 position)
-    {
-        if (projectilePrefab == null) return;
-        Projectile bubble = projectilePrefab.GetComponent<Projectile>();
-        if (bubble == null || bubble.HitParticlePrefab == null) return;
-
-        GameObject obj = Instantiate(bubble.HitParticlePrefab, position, Quaternion.identity);
-        ParticleSystem ps = obj.GetComponent<ParticleSystem>();
-        if (ps != null) ParticleRadiusFit.FitBurstToRadius(ps, AoERange, ps.main.startLifetime.constantMax);
-        float lifetime = ps != null ? ps.main.duration + ps.main.startLifetime.constantMax : 2f;
-        Destroy(obj, lifetime);
     }
 
     protected override void Awake()
     {
         base.Awake();
+        WaterDrops.Load();
+        _mouth = new WaterlilyMouth(this);
         LoadData();
         baseAoERange   = WLData?.baseAoERange ?? 0.75f;
         skillAoERadius = data.baseSkillRadius;
@@ -172,6 +156,7 @@ public class Waterlily : Shooter
     protected override void OnDestroy()
     {
         base.OnDestroy();
+        _mouth?.Stop();
         Entity.OnEntityHit -= OnAnyEntityHit;
     }
 
@@ -211,9 +196,25 @@ public class Waterlily : Shooter
     }
 
     // her look (Tommy, 2026-12-11, gd_waterlily_pack): her attack clip plays (sped up only when her attack cooldown is
-    // shorter than it), and on its bubble frame the bubble leaves her mouth, growing as it flies. the target
+    // shorter than it), and on its bubble frame the bubble leaves her mouth. the target
     // is picked again then: the one she aimed at if it still lives, else whatever she would pick now, else the spot she
     // aimed at
+    // since 2027-01-01 that bubble already grows at her mouth until then (WaterlilyMouth; Tommy, GD - Waterlily Water Prompt), and ripples
+    // open in her pond
+    private WaterlilyMouth _mouth;
+
+    private void LateUpdate() => _mouth.Step(Time.deltaTime);
+
+    // the middle of her mouth in the world, as her body shows it now
+    public Vector3 MouthPoint => ArtPoint(WLData?.mouthPixel ?? new Vector2(40f, 73f));
+
+    // one ripple in the water round her, on the line her reflection starts at
+    public void Ripple(float size)
+    {
+        Vector2 at = transform.position;
+        WaterDrops.Ripple((at + Vector2.up * (GroundLine ?? 0f)) * GlowArt.PixelsPerTile, size, WaterReflections.GroundAt(at));
+    }
+
     private const string BodyAttackTrigger = "Attack";
     private const string BodySkillTrigger = "Skill";
     private static readonly int SkillStateHash = Animator.StringToHash("Skill");
@@ -227,19 +228,21 @@ public class Waterlily : Shooter
         PlayBodyAnimation(BodyAttackTrigger, clipLength, clipLength / speed);
         float frameTime = FrameTime / speed;
         float delay = Mathf.Max(0, WLData?.attackBubbleFrame ?? 4) * frameTime;
+        _mouth.Begin(delay * speed, speed);
         BeginAttackWindup(delay, () =>
         {
             if (!IsAlive) return;
             GameObject primary = aimed != null && aimed.GetComponent<Insect>() is Insect still && still.IsAlive ? aimed : FindTarget();
             Vector3 at = primary != null ? PredictTargetPosition(primary) : target;
             if (primary != null) FaceAttackTarget(primary);
-            FireBubble(primary, at, frameTime);
+            _mouth.Leave();
+            FireBubble(primary, at);
 
             // Twin Pod: this attack's bubble once more, at the twin's insect
             Insect twin = _twinTarget;
             _twinTarget = null;
             if (twin != null && twin.IsAlive && twin.gameObject != primary)
-                FireBubble(twin.gameObject, PredictTargetPosition(twin.gameObject), frameTime);
+                FireBubble(twin.gameObject, PredictTargetPosition(twin.gameObject));
 
             // skill tree node 10.1: an extra bubble at the next-most-valid target under the same
             // targeting rule, excluding whichever insect the primary shot already picked
@@ -247,7 +250,7 @@ public class Waterlily : Shooter
             {
                 GameObject secondary = FindSecondTarget(primary);
                 if (secondary != null)
-                    FireBubble(secondary, PredictTargetPosition(secondary), frameTime);
+                    FireBubble(secondary, PredictTargetPosition(secondary));
             }
         });
     }
@@ -315,17 +318,18 @@ public class Waterlily : Shooter
         }
     }
 
-    // the bubble starts at her mouth and flies at once, its appear frames playing with her attack's (frameTime each)
-    private void FireBubble(GameObject targetObj, Vector3 targetPos, float frameTime)
+    // the bubble she blew at her mouth flies at once, from where it is
+    private void FireBubble(GameObject targetObj, Vector3 targetPos)
     {
-        Vector3 mouth = ArtPoint(WLData?.mouthPixel ?? new Vector2(40f, 73f));
+        Vector3 mouth = MouthPoint;
+        mouth.x = _mouth.Middle.x / GlowArt.PixelsPerTile;
         GameObject projectile = Instantiate(projectilePrefab, mouth, Quaternion.identity);
         WaterlilyProjectile bubble = projectile.GetComponent<WaterlilyProjectile>();
         if (bubble != null)
         {
             bubble.SetTarget(targetObj);
             bubble.Initialize(targetPos, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
-            bubble.Appear(frameTime);
+            bubble.LeaveFrom(_mouth.Middle, _mouth.Turned);
         }
     }
 
@@ -400,23 +404,9 @@ public class Waterlily : Shooter
     // her skill sound plays as the charge begins (OnTargetConfirmed), not when the aim begins
     protected override bool PlaysSkillSoundOnCast => true;
 
-    // her cast clip's white glow over her head (the SkillParticles child, its own renderer), which the charging bubble is
-    // drawn in front of
     // her reflection starts at her base, pixel 46 from the top of her 64 (Tommy, 2026-12-27, GD - Water Reflections Prompt): the
     // front of her pad lies in the water lower than that
     public override float? GroundLine => -14f / 64f;
-
-    private SpriteRenderer _castGlow;
-    private SpriteRenderer CastGlow
-    {
-        get
-        {
-            if (_castGlow != null) return _castGlow;
-            foreach (SpriteRenderer sr in GetComponentsInChildren<SpriteRenderer>(true))
-                if (sr.gameObject.name == "SkillParticles") { _castGlow = sr; break; }
-            return _castGlow;
-        }
-    }
 
     // how long she charges the bubble before it fires: her data's Channel Duration (Tommy, 2026-12-24), or with none set
     // the cast clip's release frame at its own speed (17 frames, 1.7 s)
@@ -431,6 +421,9 @@ public class Waterlily : Shooter
 
     // the bubble at her ground spot, drawn over her head (skillBubblePixel), growing with the time she has charged (only
     // time she isn't Frozen Solid counts, like WaitUnfrozen), then fired at full size
+    private static readonly float[] SkillRipples = { 0.05f, 0.33f, 0.61f, 0.89f };
+    private const float SkillRippleSize = 44f;
+
     private System.Collections.IEnumerator ChargePrison(Vector3 position, float chargeTime)
     {
         GameObject obj = Instantiate(bubbleTrapPrefab, transform.position, Quaternion.identity);
@@ -438,14 +431,15 @@ public class Waterlily : Shooter
         if (bubble != null)
         {
             bubble.Charge(position, skillAoERadius, ArtPoint(WLData?.skillBubblePixel ?? new Vector2(64f, 32f)), this);
-            bubble.DrawOver(CastGlow);
         }
+        int ripples = 0;
         for (float t = 0f; t < chargeTime;)
         {
             yield return null;
             if (!IsAlive) break;
             if (!IsFrozenSolid) t += Time.deltaTime;
             if (bubble != null) bubble.SetGrowth(t / chargeTime);
+            for (; ripples < SkillRipples.Length && t >= SkillRipples[ripples] * chargeTime; ripples++) Ripple(SkillRippleSize);
         }
         RemoveEffect<ChannelingEffect>();
         if (bubble == null) yield break;

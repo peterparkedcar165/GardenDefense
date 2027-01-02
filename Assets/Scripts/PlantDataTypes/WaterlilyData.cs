@@ -25,10 +25,10 @@ public class WaterlilyData : PlantData
     // her look (Tommy, 2026-12-11, gd_waterlily_pack): 64 px frames like every plant (Tommy: "base 64x64"), the middle of
     // the pack's 128 px frames, centred on her body; the pixels below are in the pack's 128 px frame, as its README gives them
     [Header("Look")]
-    [Tooltip("seconds a frame of her animations and of her bubble's (Tommy's 6_Lily.gif: 0.1)")]
+    [Tooltip("seconds a frame of her animations (Tommy's 6_Lily.gif: 0.1)")]
     public float animationFrameTime = 0.1f;
     public int attackClipFrames = 10;
-    [Tooltip("the attack frame, counted from 0, her bubble leaves her mouth on; it flies at once, showing its appear frames, one an attack frame")]
+    [Tooltip("the attack frame, counted from 0, her bubble leaves her mouth on. it grows there until then")]
     public int attackBubbleFrame = 4;
     [Tooltip("her mouth in the pack's 128 px frame, from the top left (its README)")]
     public Vector2 mouthPixel = new Vector2(40, 73);
@@ -37,35 +37,19 @@ public class WaterlilyData : PlantData
     public int skillReleaseFrame = 17;
     [Tooltip("the middle of that bubble in the pack's 128 px frame, from the top left")]
     public Vector2 skillBubblePixel = new Vector2(64, 32);
-    [Tooltip("her bubble: appearing at her mouth (the first frame empty), flying (looping), popping")]
-    public Sprite[] bubbleAppearFrames;
-    public Sprite[] bubbleTravelFrames;
-    public Sprite[] bubblePopFrames;
-    [Tooltip("the Bubble Prison, Tommy's big bubble (2026-12-18), 128 px frames at 64 PPU: held (looping) while it grows over her head, flies and round each insect it traps, bursting when a prison ends. the appear frames aren't used since 2026-12-22: it grows by scale (Tommy)")]
-    public Sprite[] prisonAppearFrames;
-    public Sprite[] prisonHoldFrames;
-    public Sprite[] prisonPopFrames;
-    [Tooltip("seconds a frame of the Bubble Prison's hold frames, growing, flying and round trapped insects (Tommy, 2026-12-22: half speed, 0.2, was animationFrameTime 0.1). the pop keeps animationFrameTime")]
-    public float prisonFrameTime = 0.2f;
-    [Tooltip("how see through the flying Bubble Prison is, always (Tommy, 2026-12-22: 15% flat). 0 = opaque. the bubbles round trapped insects have their own bar below")]
+    [Tooltip("how see through the big bubble is while it grows and flies (Tommy, 2027-01-01: 35%, was 15%). 0 = as solid as it gets. the bubbles round trapped insects have their own bar below")]
     [Range(0f, 1f)]
-    public float prisonProjectileTransparency = 0.15f;
+    public float prisonProjectileTransparency = 0.35f;
     [Tooltip("the point of the flying Bubble Prison that sits on its spot (over her head while it grows, then on its way and on the target, its shadow under it), as a share of the drawn bubble's height from its bottom: 0 = its bottom edge, 0.5 = its middle (Tommy, 2026-12-22: towards the bottom, not the middle; 0.1 is Claude's pick)")]
     [Range(0f, 1f)]
     public float prisonAnchorFromBottom = 0.1f;
-    [Tooltip("little bubbles the Bubble Prison throws out along the ground when it lands, spreading to its trap radius (Tommy, 2026-12-22: lots of water particles; 150 is Claude's pick). her bubble's hit burst, scaled up")]
-    public int prisonSplashRingParticles = 150;
-    [Tooltip("little bubbles that float up over the trap area when it lands, drifting as they rise (Tommy, 2026-12-22: bubbles float, they don't fall like drops; 100 is Claude's pick)")]
-    public int prisonSplashFloatParticles = 100;
-    [Tooltip("little bubbles round the big bubble's outline where it pops, evenly spaced, so the burst shows its roundness, drifting outward and up (Tommy, 2026-12-22; 80 is Claude's pick)")]
-    public int prisonSplashOutlineParticles = 80;
     [Tooltip("played as her Bubble Prison lands, with its splash (Tommy, 2026-12-25: a water splash, cut to start at the impact)")]
     public SoundEffect prisonLandSound;
     [Tooltip("the bubble round a trapped insect is this much bigger than the insect's drawn body, its wider side: 0.15 = 15% (Tommy, 2026-12-22)")]
     public float prisonTrappedExtraSize = 0.15f;
-    [Tooltip("how see through the bubbles round trapped insects are (drawn in front of them), and their pops: 0 = as drawn, 1 = invisible (Tommy, 2026-12-22). the flying Bubble Prison has its own (prisonProjectileTransparency)")]
+    [Tooltip("how see through the bubbles round trapped insects are, drawn in front of them (Tommy, 2027-01-01: 65%). 0 = as solid as they get, 1 = only the outline and the shine. the big bubble has its own (prisonProjectileTransparency)")]
     [Range(0f, 1f)]
-    public float prisonBubbleTransparency = 0f;
+    public float prisonBubbleTransparency = 0.65f;
 
     [Header("Path 1 Scaling")]
     public float path1AttackDamagePerLevel = 5f;

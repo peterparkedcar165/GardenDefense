@@ -140,48 +140,8 @@ MonoBehaviour:
   skillClipFrames: 22
   skillReleaseFrame: 17
   skillBubblePixel: {x: 64, y: 32}
-  bubbleAppearFrames:
-  - {fileID: -6838774036449285155, guid: 33d939e539177389aae355dc25a62006, type: 3}
-  - {fileID: 3371506417893999618, guid: 33d939e539177389aae355dc25a62006, type: 3}
-  - {fileID: 8606676934973404413, guid: 33d939e539177389aae355dc25a62006, type: 3}
-  - {fileID: 2096358646986223217, guid: 33d939e539177389aae355dc25a62006, type: 3}
-  bubbleTravelFrames:
-  - {fileID: -4467719449792717713, guid: b1fa657698d8f1452b000574fe1a1526, type: 3}
-  - {fileID: -685481896515218276, guid: b1fa657698d8f1452b000574fe1a1526, type: 3}
-  - {fileID: 4236113333508666454, guid: b1fa657698d8f1452b000574fe1a1526, type: 3}
-  - {fileID: -8735870175479000617, guid: b1fa657698d8f1452b000574fe1a1526, type: 3}
-  bubblePopFrames:
-  - {fileID: -4532160379473252246, guid: 61bcfeefba88d1e9dc08ca7f2e848d83, type: 3}
-  - {fileID: 3981756075572129962, guid: 61bcfeefba88d1e9dc08ca7f2e848d83, type: 3}
-  - {fileID: 3648154512445325591, guid: 61bcfeefba88d1e9dc08ca7f2e848d83, type: 3}
-  - {fileID: -1192911013168832244, guid: 61bcfeefba88d1e9dc08ca7f2e848d83, type: 3}
-  - {fileID: -5378318696584076413, guid: 61bcfeefba88d1e9dc08ca7f2e848d83, type: 3}
-  prisonAppearFrames:
-  - {fileID: 8668927115792590672, guid: 4854277e3977490e9f380ee7770c3585, type: 3}
-  - {fileID: -4423876120007428097, guid: 4854277e3977490e9f380ee7770c3585, type: 3}
-  - {fileID: -4390830815589462315, guid: 4854277e3977490e9f380ee7770c3585, type: 3}
-  - {fileID: -1354789992198706695, guid: 4854277e3977490e9f380ee7770c3585, type: 3}
-  - {fileID: 3748659926441775064, guid: 4854277e3977490e9f380ee7770c3585, type: 3}
-  - {fileID: -7727282520664072501, guid: 4854277e3977490e9f380ee7770c3585, type: 3}
-  prisonHoldFrames:
-  - {fileID: -6327693175298356300, guid: 3c0059d4a5124ba7b827b8b633c78542, type: 3}
-  - {fileID: 2047848499240012986, guid: 3c0059d4a5124ba7b827b8b633c78542, type: 3}
-  - {fileID: 2327590524401187229, guid: 3c0059d4a5124ba7b827b8b633c78542, type: 3}
-  prisonPopFrames:
-  - {fileID: -1564792026778421629, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
-  - {fileID: -5558638972626050084, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
-  - {fileID: -2215803797830433441, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
-  - {fileID: 8362209804676351249, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
-  - {fileID: -5481803085665272715, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
-  - {fileID: 2451766701667338698, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
-  - {fileID: 8211054040992140963, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
-  - {fileID: -8570621147696561347, guid: d61cd4c747e041769251ea4d798656cb, type: 3}
-  prisonFrameTime: 0.2
-  prisonProjectileTransparency: 0.15
+  prisonProjectileTransparency: 0.35
   prisonAnchorFromBottom: 0.1
-  prisonSplashRingParticles: 150
-  prisonSplashFloatParticles: 100
-  prisonSplashOutlineParticles: 80
   prisonLandSound:
     clips:
     - clip: {fileID: 8300000, guid: 88c1dbd46ac64dd0abe442e717003397, type: 3}
@@ -190,7 +150,7 @@ MonoBehaviour:
       maxPitch: 1.05
       alwaysPlay: 0
   prisonTrappedExtraSize: 0.15
-  prisonBubbleTransparency: 0.502
+  prisonBubbleTransparency: 0.65
   path1AttackDamagePerLevel: 5
   path1AttackRangePerLevel: 0.2
   path1AttackSpeedPerLevel: 0.03

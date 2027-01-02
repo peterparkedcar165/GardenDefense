@@ -80,6 +80,17 @@ public class WaterReflections : MonoBehaviour
     private WaterObstacles obstacles;
     private WaterStars stars;
 
+    // for what else lies in the water (the Waterlily's ripples; Tommy, 2027-01-01): its layer, and the order of what is mirrored in it. false
+    // while the level's water has none
+    private static WaterReflections shown;
+    public static bool Shown(out int sortingLayer, out int sortingOrder)
+    {
+        bool there = shown != null && shown.built && shown.isOn;
+        sortingLayer = there ? shown.layer : 0;
+        sortingOrder = there ? shown.order + 1 : 0;
+        return there;
+    }
+
     public static WaterReflections Create(LevelConfig config)
     {
         if (config == null) return null;
@@ -92,6 +103,7 @@ public class WaterReflections : MonoBehaviour
         WaterReflections made = new GameObject("WaterReflections").AddComponent<WaterReflections>();
         made.style = style;
         made.biome = config.CurrentBiome;
+        shown = made;
         return made;
     }
 
