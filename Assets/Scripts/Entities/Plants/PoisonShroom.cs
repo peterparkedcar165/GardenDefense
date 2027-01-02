@@ -48,10 +48,6 @@ public class PoisonShroom : Shooter
     public float ControlledAttackBonus => (PSData?.path3ControlledAttackPerLevel ?? 0.2f) * effectivePath3Level;
     public float ControlledHealthBonus => (PSData?.baseControlledHealthBonus ?? 0.5f) + (PSData?.path3ControlledHealthPerLevel ?? 0.25f) * effectivePath3Level;
 
-    // reused by FindTarget on every call (cleared first) so targeting makes no garbage; only
-    // read during that call, never handed out or kept
-    private readonly List<Insect> _freshScratch = new List<Insect>(), _allScratch = new List<Insect>();
-
     // skill tree node unlock ids. since 2026-12-26 5.1 and 5.2 are Tommy's Crowd Control (Shoot) and Mind Torture
     // (NeurotoxinEffect.stacks), in place of two nodes of the poison field, which did nothing since Mind Control replaced it.
     // 10.1 and 10.2 are Claude's proposals (Tommy: "10.1 something with skill", "10.2 something with skill"), Hive Mind
@@ -313,41 +309,6 @@ public class PoisonShroom : Shooter
         _eyes.color = new Color(1f, 1f, 1f, lit);
     }
 
-    // whom his mind goes for (Claude's pick, proposal, 2026-12-25; before Toxin stacked he spread his spores the same way): his
-    // forced target first; then an insect without his Neurotoxin, so it gets round the crowd; when they all have it, any of
-    // them. his targeting mode picks among them
-    protected override GameObject FindTarget()
-    {
-        if (forcedPriorityTarget != null && forcedPriorityTarget.IsAlive)
-        {
-            GameObject forced = base.FindTarget();
-            if (forced != null && forced == forcedPriorityTarget.gameObject) return forced;
-        }
-
-        List<Insect> fresh = _freshScratch, all = _allScratch;
-        fresh.Clear();
-        all.Clear();
-        foreach (Insect insect in Insect.allInsects)
-        {
-            if (insect == null || !insect.IsAlive || insect.carriedBy != null) continue;
-            float distance = insect.SeenDistance(Vector3.Distance(transform.position, insect.transform.position));
-            if (!IsWithinAttackRange(insect, distance) || !IsValidNightTarget(insect, distance) || !InSight(insect)) continue;
-            all.Add(insect);
-            // one that runs out before a hit unleashed now lands is as good as none
-            NeurotoxinEffect own = FindOwnNeurotoxin(insect);
-            if (own == null || own.duration <= HitDelay) fresh.Add(insect);
-        }
-        if (all.Count == 0) return null;
-        return PickByTargeting(fresh.Count > 0 ? fresh : all);
-    }
-
-    private NeurotoxinEffect FindOwnNeurotoxin(Insect insect)
-    {
-        foreach (StatusEffect e in insect.activeEffects)
-            if (e is NeurotoxinEffect neurotoxin && neurotoxin.source == this) return neurotoxin;
-        return null;
-    }
-
     // Contagion: an insect with his Neurotoxin died (NeurotoxinEffect.OnTargetDied). it spreads to the nearest insects within
     // his contagion range of it, each getting it for its full duration as the spore puff carrying it lands (ContagionPuff,
     // placeholder art)
@@ -362,19 +323,6 @@ public class PoisonShroom : Shooter
                 if (this == null || receiver == null || !receiver.IsAlive) return;
                 receiver.ApplyEffect(new NeurotoxinEffect(receiver, NeurotoxinDuration, this));
             });
-    }
-
-    private GameObject PickByTargeting(List<Insect> candidates)
-    {
-        switch (targeting)
-        {
-            case TARGETING.Nearest:   return FindNearest(candidates);
-            case TARGETING.Last:      return FindLast(candidates);
-            case TARGETING.Strongest: return FindStrongest(candidates);
-            case TARGETING.Fastest:   return FindFastest(candidates);
-            case TARGETING.Slowest:   return FindSlowest(candidates);
-            default:                  return FindBySharedTargeting(candidates);
-        }
     }
 
     public override void OnPath1Upgrade(int level)
