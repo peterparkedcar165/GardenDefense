@@ -508,7 +508,7 @@ public abstract class Projectile : MonoBehaviour
     // assigned yet. this prefab plays on its own (Play On Awake, non-looping) but doesn't
     // self-destroy (Stop Action: None), so it has to be cleaned up manually once it's done, sized
     // to whatever duration/lifetime are actually set on it
-    protected void PlayHitParticles()
+    protected virtual void PlayHitParticles()
     {
         if (hitParticlePrefab == null) return;
 

@@ -141,25 +141,6 @@ public class Sunflower : Shooter
         bookSpriteRenderer.color = Color.Lerp(Color.white, boostedGlow, _bookCharge);
     }
 
-    [Header("Attack Charge Circle")]
-    [SerializeField] private GameObject attackCircle;
-    [SerializeField] private Animator circleAnimator;
-    // the circle clip's own authored Length in seconds, as shown in the Animation window - set
-    // this to match whatever that value actually is, so the whole clip is stretched or
-    // compressed to fit exactly inside AttackChargeTime (see Plant.BeginAnimatedAttackCharge).
-    // shared by the single circle above and the three max-level circles below, since they're all
-    // built from the same animation
-    [SerializeField] private float circleClipLength = 0.5f;
-
-    [Header("Max Level Side Circles")]
-    // attackCircle above doubles as the middle circle once Path1 is maxed - left and right are
-    // two more pre-placed child objects (same SpriteRenderer + Animator setup), positioned by
-    // hand in the Editor. firing order is always left, then middle, then right
-    [SerializeField] private GameObject leftCircle;
-    [SerializeField] private GameObject rightCircle;
-
-    private const string AttackChargeTrigger = "AttackCharge";
-
     private SunflowerData SFData => data as SunflowerData;
     private float SunMarkDuration => passiveDuration;
     private float SunGenInterval  => passiveCooldown * (1f + sunGenerationCooldown);
@@ -179,6 +160,7 @@ public class Sunflower : Shooter
     {
         base.Awake();
         LoadData();
+        SunflowerCharge.Load();
         basePassiveDuration  = 6f;
         passiveCooldownTimer = data.basePassiveCooldown;
         Entity.OnEntityHit += OnAnyEntityHit;
@@ -264,7 +246,7 @@ public class Sunflower : Shooter
     }
 
     // triple shot at max Path 1 fires 3 projectiles from a single Shoot() call, so the attack
-    // sound is played per projectile (in FireProjectile) instead of the usual once-per-Shoot()
+    // sound is played per projectile (in FireBall) instead of the usual once-per-Shoot()
     protected override bool PlaysOwnAttackSound => true;
 
     // her passive bar is her sun generation cooldown, so it's sun colored (PlantWidgetStyle.sunBarColor)
@@ -298,23 +280,17 @@ public class Sunflower : Shooter
         return target;
     }
 
-    // the attack is committed to (cooldown reset, FindTarget already resolved) the moment
-    // Shoot() is called, same as always - only the actual firing is deferred now, until an
-    // Animation Event calls back into OnAttackChargeFireFrame(). below the Path1 max-level bonus,
-    // the single attackCircle charges and the one bolt spawns from it; at max level, each of the
-    // three circles STARTS its own charge staggered by boltDelay - left starts immediately,
-    // middle (attackCircle) starts boltDelay later, right starts boltDelay after that - rather
-    // than waiting for the previous one to actually finish firing first. since every circle takes
-    // the same AttackChargeTime to charge, this still fires them boltDelay apart in the end, just
-    // without any of them sitting frozen on a finished pose waiting for their turn. the target is
-    // locked in right here (not re-resolved at fire time), so it keeps firing at the same insect
-    // through the whole sequence regardless of range - and since all three charges share the same
-    // captured lockedTarget/lastKnownPosition variables, whichever one first notices the target
-    // died and finds a replacement updates it for whichever circles haven't fired yet too
-    // the body's Attack pose starts the instant Shoot() commits (see PlayBodyAnimation above),
-    // but the circle itself only appears this many seconds later - a small beat so the pose
-    // visibly leads the charge-up orb instead of both popping in on the same frame
+    // the attack is committed to (cooldown reset, FindTarget already resolved) the moment Shoot() is called; each of its fireballs
+    // forms first (SunflowerCharge) and is fired when it is whole. one below the Path1 max level bonus, and with it three, or four, each
+    // starting boltDelay after the one before. the target is locked in right here (not picked again as they fire), so they go on at the
+    // same insect whatever its range, and whichever first notices that it died finds another for the rest too.
+    // the body's Attack pose starts the instant Shoot() commits, the first ball this many seconds later, a small beat so the pose
+    // visibly leads it
     private const float BallSpawnDelay = 0.1f;
+    private SunflowerCharge _charge;
+    private Insect _lockedTarget;
+    // where it was last, for when it dies and there is nobody else
+    private Vector3 _lockedPlace;
 
     protected override void Shoot(Vector3 target)
     {
@@ -322,92 +298,52 @@ public class Sunflower : Shooter
         // when it actually finishes - so if one full charge-to-fire cycle ever takes longer than
         // the cooldown between shots (easily true right after a skill channel, where the timer
         // has been quietly building up the whole 1.5s), a second Shoot() can fire before the
-        // first one's animation/circle has resolved. without this guard that retriggers the
+        // first one has resolved. without this guard that retriggers the
         // Attack pose on top of the still-playing one instead of just skipping this tick
         if (_attackInProgress) return;
 
         PlayBodyAnimation(BodyAttackTrigger, bodyAttackClipLength, AttackChargeTime);
-        Insect lockedTarget = _currentTarget;
+        _lockedTarget = _currentTarget;
+        _lockedPlace = _lockedTarget != null ? _lockedTarget.GetAimPoint() : transform.position;
 
         int shotCount = IsPath1Maxed ? (SkillTreeManager.HasUnlock(this, ExtraProjectileUnlock) ? 4 : 3) : 1;
         _attackInProgress = true;
         _pendingAttackShots = shotCount;
 
-        if (IsPath1Maxed)
-        {
-            GameObject[] sequence = { leftCircle, attackCircle, rightCircle };
-            Vector3 lastKnownPosition = lockedTarget != null ? lockedTarget.GetAimPoint() : transform.position;
-            // 0.3s at base Attack Speed, scaling inversely with it - the stagger between each
-            // circle's own charge starting, same 1/attackSpeed relationship attackCooldown uses
-            float boltDelay = 0.3f * (data.baseAttackSpeed / attackSpeed);
-
-            for (int shotIndex = 0; shotIndex < shotCount; shotIndex++)
-            {
-                int capturedIndex = shotIndex;
-                System.Action startCircle = () =>
-                {
-                    GameObject circle = sequence.Length > 0 ? sequence[capturedIndex % sequence.Length] : null;
-                    if (circle != null) circle.SetActive(true);
-                    Animator anim = circle != null ? circle.GetComponent<Animator>() : null;
-
-                    BeginAnimatedAttackCharge(anim, AttackChargeTrigger, circleClipLength, () =>
-                    {
-                        if (lockedTarget == null || !lockedTarget.IsAlive)
-                        {
-                            GameObject replacement = FindTarget();
-                            Insect replacementInsect = replacement != null ? replacement.GetComponent<Insect>() : null;
-                            if (replacementInsect != null) lockedTarget = replacementInsect;
-                        }
-                        if (lockedTarget != null && lockedTarget.IsAlive)
-                            lastKnownPosition = lockedTarget.GetAimPoint();
-
-                        Vector3 spawnPosition = circle != null ? circle.transform.position : transform.position;
-                        FireProjectile(lockedTarget, spawnPosition, circle, lastKnownPosition);
-                    });
-                };
-
-                float startDelay = BallSpawnDelay + capturedIndex * boltDelay;
-                StartCoroutine(InvokeAfter(startDelay, startCircle));
-            }
-        }
-        else
-        {
-            Vector3 lastKnownPosition = lockedTarget != null ? lockedTarget.GetAimPoint() : transform.position;
-
-            StartCoroutine(InvokeAfter(BallSpawnDelay, () =>
-            {
-                if (attackCircle != null) attackCircle.SetActive(true);
-                BeginAnimatedAttackCharge(circleAnimator, AttackChargeTrigger, circleClipLength, () =>
-                {
-                    if (lockedTarget == null || !lockedTarget.IsAlive)
-                    {
-                        GameObject replacement = FindTarget();
-                        Insect replacementInsect = replacement != null ? replacement.GetComponent<Insect>() : null;
-                        if (replacementInsect != null) lockedTarget = replacementInsect;
-                    }
-                    if (lockedTarget != null && lockedTarget.IsAlive)
-                        lastKnownPosition = lockedTarget.GetAimPoint();
-
-                    Vector3 spawnPosition = attackCircle != null ? attackCircle.transform.position : transform.position;
-                    FireProjectile(lockedTarget, spawnPosition, attackCircle, lastKnownPosition);
-                });
-            }));
-        }
+        _charge ??= new SunflowerCharge(this);
+        _charge.Begin(shotCount);
+        // 0.3s at base Attack Speed, scaling inversely with it, the same 1/attackSpeed relationship attackCooldown uses
+        float boltDelay = 0.3f * (data.baseAttackSpeed / attackSpeed);
+        for (int i = 0; i < shotCount; i++) StartCoroutine(FormBall(i, BallSpawnDelay + i * boltDelay));
     }
 
-    // runs action after delay seconds. the orbs no longer wait for the body to leave its Skill
-    // pose: a skill only cuts the attack's animation short, the attack itself carries on
-    private IEnumerator InvokeAfter(float delay, System.Action action)
+    // one ball: it forms over AttackChargeTime, then it is fired. a skill cast only cuts the attack's pose short, the balls go on. it waits
+    // while she is Frozen Solid, as WaitUnfrozen does
+    private IEnumerator FormBall(int which, float delay)
     {
         yield return WaitUnfrozen(delay);
-        action?.Invoke();
+        SpriteRenderer body = GetMainRenderer();
+        if (which == 0) _charge.Side(body != null && body.flipX);
+        float charge = AttackChargeTime;
+        for (float t = 0f; t < charge;)
+        {
+            _charge.Form(which, t / charge);
+            yield return null;
+            if (!IsFrozenSolid) t += Time.deltaTime;
+        }
+        Vector2 ball = _charge.Middle(which);
+        _charge.Leave(which);
+
+        if (_lockedTarget == null || !_lockedTarget.IsAlive)
+        {
+            GameObject replacement = FindTarget();
+            Insect insect = replacement != null ? replacement.GetComponent<Insect>() : null;
+            if (insect != null) _lockedTarget = insect;
+        }
+        if (_lockedTarget != null && _lockedTarget.IsAlive) _lockedPlace = _lockedTarget.GetAimPoint();
+        FireBall(ball);
     }
 
-    // sourceCircle (if any) is deactivated the instant its bolt actually fires. fires at
-    // lockedTarget directly rather than re-resolving FindTarget() here, so it keeps homing on the
-    // same insect regardless of range. both the single-shot and max-level sequence pass the
-    // target's last known position as a fallback, so a target that died mid-charge still fires
-    // there instead of the attack silently doing nothing
     // Twin Pod (Tommy, 2026-12-25): her attack charges before it fires, so it can't start again at once; instead each of
     // this attack's petals fires once more at the twin's insect as it goes
     private Insect _twinTarget;
@@ -417,33 +353,30 @@ public class Sunflower : Shooter
 
     protected override void TwinShot(GameObject other) => _twinTarget = other != null ? other.GetComponent<Insect>() : null;
 
-    private void FireTwinPetal(Vector3 spawnPosition)
+    // one shot out of a ball (its middle, in game pixels). it goes over the ground from beside her, and is as high over it as the ball was
+    private void Launch(Vector2 ball, Insect at, Vector3 aim)
     {
-        if (_twinTarget == null || !_twinTarget.IsAlive || projectilePrefab == null) return;
-        GameObject projectile = Instantiate(projectilePrefab, spawnPosition, Quaternion.identity);
-        SunflowerProjectile petal = projectile.GetComponent<SunflowerProjectile>();
-        if (petal == null) return;
-        petal.SetTarget(_twinTarget.gameObject);
-        petal.Initialize(_twinTarget.GetAimPoint(), attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
+        Vector2 middle = ball / GlowArt.PixelsPerTile;
+        GameObject made = Instantiate(projectilePrefab, new Vector3(middle.x, transform.position.y, transform.position.z), Quaternion.identity);
+        SunflowerProjectile shot = made.GetComponent<SunflowerProjectile>();
+        if (shot == null) return;
+        if (at != null) shot.SetTarget(at.gameObject);
+        shot.Initialize(aim, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
+        shot.LeaveFrom(middle);
     }
 
-    private void FireProjectile(Insect lockedTarget, Vector3 spawnPosition, GameObject sourceCircle = null, Vector3? fallbackPosition = null)
+    // at the locked target wherever it is, or where it was last when it died as the ball formed
+    private void FireBall(Vector2 ball)
     {
-        if (sourceCircle != null) sourceCircle.SetActive(false);
-        FireTwinPetal(spawnPosition);
-
-        bool targetAlive = lockedTarget != null && lockedTarget.IsAlive;
-        if (!targetAlive && fallbackPosition == null) { NotifyAttackShotFired(); return; }
-
-        GameObject projectile = Instantiate(projectilePrefab, spawnPosition, Quaternion.identity);
-        SunflowerProjectile petal = projectile.GetComponent<SunflowerProjectile>();
-        if (petal != null)
-        {
-            Vector3 aimPoint = targetAlive ? lockedTarget.GetAimPoint() : fallbackPosition.Value;
-            if (targetAlive) petal.SetTarget(lockedTarget.gameObject);
-            petal.Initialize(aimPoint, attackDamage, projectileSpeed, maxRange, piercing, damageType, elementalType, this);
-        }
-        if (data != null) SfxPlayer.Play(data.attackSound, spawnPosition);
+        if (projectilePrefab == null) { NotifyAttackShotFired(); return; }
+        if (_twinTarget != null && _twinTarget.IsAlive) Launch(ball, _twinTarget, _twinTarget.GetAimPoint());
+        Insect at = _lockedTarget != null && _lockedTarget.IsAlive ? _lockedTarget : null;
+        Launch(ball, at, _lockedPlace);
+        SpriteRenderer body = GetMainRenderer();
+        int layer = body != null ? body.sortingLayerID : 0, order = (body != null ? body.sortingOrder : 0) + 1;
+        FireLights.Play(FireLights.Puff.SunflowerFlash, ball, default, 0f, layer, order);
+        FireLights.Play(FireLights.Puff.SunflowerRing, ball, default, 0f, layer, order);
+        if (data != null) SfxPlayer.Play(data.attackSound, ball / GlowArt.PixelsPerTile);
         NotifyAttackShotFired();
     }
 
