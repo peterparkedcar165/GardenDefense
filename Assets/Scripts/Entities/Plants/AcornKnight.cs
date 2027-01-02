@@ -23,7 +23,7 @@ public class AcornKnight : Aura
     [SerializeField] private int bashStrikeFrame = 3;
     [SerializeField] private int throwClipFrames = 11;
     [SerializeField] private int shieldReleaseFrame = 5;
-    // the shield bash's ring, a child of the Visual. mirrored with the body by hand, since facing
+    // the shield bash's ring, a child of the Visual. no clip shows it since 2027-01-01 (AcornHit in its place, Tommy). mirrored with the body by hand, since facing
     // only flips the body's own SpriteRenderer
     [SerializeField] private SpriteRenderer shieldFxRenderer;
     private const string BodyAttackTrigger = "Attack";
@@ -183,6 +183,7 @@ public class AcornKnight : Aura
     protected override void Awake()
     {
         base.Awake();
+        AcornHit.Load();
         LoadData();
 
         OnPath1Upgrade(effectivePath1Level);
@@ -413,6 +414,8 @@ public class AcornKnight : Aura
             BeginAttackWindup(smackDelay, () =>
             {
                 Insect bashed = StrikeTarget(target);
+                // the star at his shield (Tommy, 2027-01-01, AcornHit), whether it lands on anything or not (the prompt's proposal)
+                AcornHit.Shield(this, Feet, GetMainRenderer() != null && GetMainRenderer().flipX);
                 if (bashed != null && bashed.IsAlive) Bash(bashed);
             });
             return;
@@ -445,13 +448,13 @@ public class AcornKnight : Aura
         PlaySwordSwish();
         target = StrikeTarget(target);
         if (target != null && target.IsAlive) facingSign = FacingSignTowards(target);
-        SwordStrike(target, facingSign, DownStrikeDamagePercent);
+        SwordStrike(target, facingSign, DownStrikeDamagePercent, true);
 
         yield return WaitUnfrozen(Mathf.Max(0, upStrikeFrame - downStrikeFrame) * frame);
         PlaySwordSwish();
         target = StrikeTarget(target);
         if (target != null && target.IsAlive) facingSign = FacingSignTowards(target);
-        SwordStrike(target, facingSign, UpStrikeDamagePercent);
+        SwordStrike(target, facingSign, UpStrikeDamagePercent, false);
 
         _swordSetRoutine = null;
     }
@@ -478,12 +481,16 @@ public class AcornKnight : Aura
         return facingSign == 0f ? 1f : facingSign;
     }
 
+    // the flash of an insect his sword hits, before the red of any hit (Tommy, 2027-01-01, GD - Acorn Knight Hits Prompt)
+    private static readonly Color HitGold = new Color32(255, 214, 120, 255);
+    private const float HitGoldAmount = 0.7f, HitGoldTime = 0.07f;
+
     // one sword strike, dealing damageShare of Attack Damage (the down and up strikes split it):
     // every insect in reach on that side, the target first, then the rest closest to it first,
     // with falloff per extra insect bottoming out at SwingMinDamageMultiplier. each strike is its own attack
     // (Echo Seed counts it), and its on hit effects are as strong as its share of Attack Damage (Tommy, 2026-12-02: the
     // down swing's 60%, the up swing's 40%): his on hit effectiveness is scaled only while its hits land, then put back
-    private void SwordStrike(Insect target, float facingSign, float damageShare)
+    private void SwordStrike(Insect target, float facingSign, float damageShare, bool down)
     {
         _swordSwingTimer = SwingDuration;
         List<Insect> hits = InsectsInReach(target, facingSign);
@@ -497,7 +504,11 @@ public class AcornKnight : Aura
                 Insect insect = hits[i];
                 if (insect == null || !insect.IsAlive) continue;
                 float falloff = Mathf.Max(SwingMinDamageMultiplier, 1f - ConeFalloffPerTarget * i);
-                insect.Damage(attackDamage * damageShare * falloff, damageType, elementalType, this, false, SwordHitTags);
+                // held before the hit, which can be its end: a star and sparks where it lands, and its first moment golden (Tommy, 2027-01-01)
+                BodySpot on = BodyLights.Hold(insect);
+                if (!insect.Damage(attackDamage * damageShare * falloff, damageType, elementalType, this, false, SwordHitTags)) { BodyLights.Release(ref on); continue; }
+                AcornHit.Sword(on, i, down, facingSign > 0f);
+                insect.BrightHit(HitGold, HitGoldAmount, HitGoldTime);
             }
         }
         finally { onHitEffectiveness = fullOnHit; }
@@ -516,7 +527,10 @@ public class AcornKnight : Aura
             Insect insect = hits[i];
             if (insect == null || !insect.IsAlive) continue;
             float falloff = Mathf.Max(BashMinDamageMultiplier, 1f - ConeFalloffPerTarget * i);
-            insect.Damage(armor * BashDamagePercent * falloff, damageType, elementalType, this, false, BashHitTags);
+            BodySpot on = BodyLights.Hold(insect);
+            bool landed = insect.Damage(armor * BashDamagePercent * falloff, damageType, elementalType, this, false, BashHitTags);
+            if (landed && i > 0) AcornHit.Bashed(on, BodyCenter);
+            else BodyLights.Release(ref on);
 
             if (insect.IsAlive && IsPath2Maxed)
                 insect.ApplyEffect(new StunEffect(insect, BashStunDuration, 1, this));

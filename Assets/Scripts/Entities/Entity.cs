@@ -1673,11 +1673,24 @@ public abstract class Entity : MonoBehaviour
             _flashRenderer = GetComponentInChildren<SpriteRenderer>();
         if (_flashRenderer == null || !EnsureHitFlashMaterial()) return;
         if (_flashCoroutine != null) StopCoroutine(_flashCoroutine);
+        _brightFor = 0f;
+        _flashMaterial.SetColor(FlashColorId, Color.red);
         _flashCoroutine = StartCoroutine(HitFlash());
         ShakeFromHit(tick);
     }
 
     protected virtual void ShakeFromHit(bool tick) => HitShake.Hit(this, tick);
+
+    // the hit it just took begins in a colour of its own, for so many seconds, and goes on in the red from where that is by then (the
+    // Acorn Knight's sword)
+    private float _brightFor;
+    public void BrightHit(Color colour, float amount, float seconds)
+    {
+        if (_flashCoroutine == null || _flashMaterial == null) return;
+        _brightFor = seconds;
+        _flashMaterial.SetColor(FlashColorId, colour);
+        _flashMaterial.SetFloat(FlashAmountId, amount);
+    }
 
     private IEnumerator HitFlash()
     {
@@ -1689,7 +1702,12 @@ public abstract class Entity : MonoBehaviour
         while (elapsed < 0.3f)
         {
             elapsed += Time.unscaledDeltaTime;
-            _flashMaterial.SetFloat("_FlashAmount", Mathf.Lerp(0.15f, 0f, elapsed / 0.3f));
+            if (elapsed >= _brightFor)
+            {
+                if (_brightFor > 0f) _flashMaterial.SetColor(FlashColorId, Color.red);
+                _brightFor = 0f;
+                _flashMaterial.SetFloat(FlashAmountId, Mathf.Lerp(0.15f, 0f, elapsed / 0.3f));
+            }
             yield return null;
         }
 
