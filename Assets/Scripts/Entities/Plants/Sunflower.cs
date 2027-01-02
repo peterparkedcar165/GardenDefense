@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEngine.Rendering;
 
 public class Sunflower : Shooter
 {
@@ -70,6 +71,12 @@ public class Sunflower : Shooter
     // smoothed 0-1 "how charged" value, drives the sprite tint
     private float _bookCharge;
 
+    // the book is sorted with her, a hair in front of her body: a Sunray whose foot is in front of her is over both (Tommy, 2027-01-02:
+    // "sunray should render above the sunflower's book"). before, it was over everything that stood around her
+    private SortingGroup _bookSorter;
+    private Vector3 _bookAt;
+    private const float BookInFront = 0.02f;
+
     private const float BookBaseHeight = -0.1f;
     private const float BookBaseXLeft = -0.35f;
     private const float BookBaseXRight = 0.35f;
@@ -93,6 +100,7 @@ public class Sunflower : Shooter
     {
         yield return WaitUnfrozen(delay);
         if (bookAnimator != null) bookAnimator.enabled = false;
+        if (bookTransform != null) _bookAt = bookTransform.localPosition;
         _bookAnimatorDisableRoutine = null;
     }
 
@@ -104,14 +112,33 @@ public class Sunflower : Shooter
         bool facingRight = mainRenderer != null && mainRenderer.flipX;
         float targetX = facingRight ? BookBaseXRight : BookBaseXLeft;
 
-        Vector3 local = bookTransform.localPosition;
+        Vector3 local = _bookAt;
         // pushed aside with her (Plant.Aside)
         Vector3 aside = AsideInside;
         float newX = Mathf.Lerp(local.x - aside.x, targetX, bookXLerpSpeed * Time.deltaTime);
         float bobY = BookBaseHeight + Mathf.Sin(Time.time * bookBobSpeed) * bookBobAmplitude;
-        bookTransform.localPosition = new Vector3(newX + aside.x, bobY + aside.y, local.z);
+        _bookAt = new Vector3(newX + aside.x, bobY + aside.y, local.z);
+        SortBook(mainRenderer);
+        bookTransform.position = transform.TransformPoint(_bookAt);
 
         if (bookSpriteRenderer != null) bookSpriteRenderer.flipX = newX > 0f;
+    }
+
+    private void SortBook(SpriteRenderer body)
+    {
+        if (body == null) return;
+        if (_bookSorter == null)
+        {
+            _bookSorter = new GameObject("Book Sorting") { layer = gameObject.layer }.AddComponent<SortingGroup>();
+            _bookSorter.transform.SetParent(transform, false);
+            bookTransform.SetParent(_bookSorter.transform, true);
+        }
+        // her own layer and order, not those of a group she is in under tree tops: the book is in that one with her
+        _bookSorter.sortingLayerID = body.sortingLayerID;
+        _bookSorter.sortingOrder = body.sortingOrder;
+        Vector3 at = transform.position;
+        float sortY = body.spriteSortPoint == SpriteSortPoint.Pivot ? body.transform.position.y : body.bounds.center.y;
+        _bookSorter.transform.position = new Vector3(at.x, sortY - BookInFront, at.z);
     }
 
     // GetPassiveBarFill() (Plant.cs) is already a smooth, continuously-rising ratio while the
@@ -169,6 +196,7 @@ public class Sunflower : Shooter
         // otherwise auto-play its one state (no idle to sit on) the moment she spawns - force it
         // off here so it only ever plays during PlayBookGenerateAnimation's own window
         if (bookAnimator != null) bookAnimator.enabled = false;
+        if (bookTransform != null) _bookAt = bookTransform.localPosition;
 
         // LoadData already applied any skill tree path1LevelAdder/path2LevelAdder/
         // path3LevelAdder ("+1 Effective X Point" nodes) and recomputed
