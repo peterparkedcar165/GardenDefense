@@ -1,16 +1,17 @@
 using UnityEngine;
 
-// what the Poison Shroom's psychic light is drawn with (Tommy, 2027-01-01, GD - Poison Shroom Confusion Prompt): the pieces of
-// MindLight.shader, his sparkles, and the curves of MindLight.hlsl that are needed out here too, with its numbers
+// what the Poison Shroom's psychic light is drawn with (Tommy, 2027-01-01, GD - Poison Shroom Confusion Prompt, GD - Poison Shroom Mind
+// Effects Prompt): the pieces of MindLight.shader and his sparkles
 public static class MindLook
 {
     // the pieces, in the order of MindLight.shader
-    public const float RingClosing = 0f, RingOpening = 1f, Burst = 2f;
+    public const float RingClosing = 0f, RingOpening = 1f, Burst = 2f, NeurotoxinRing = 3f, CastSpiral = 4f, CastClosing = 5f, CastOpening = 6f, CastThread = 7f,
+        ControlledSpiral = 8f, ControlledWave = 9f;
 
     private const string SparkleSheet = "PoisonShroom/MindSparkles";
     private const int Lights = 10, SparkleHangs = 2;
 
-    private static readonly int LookId = Shader.PropertyToID("_Look");
+    private static readonly int LookId = Shader.PropertyToID("_Look"), EndsId = Shader.PropertyToID("_Ends");
     private static Material light;
 
     private static Material MindLight => light != null ? light : light = Resources.Load<Material>("MindLight");
@@ -20,16 +21,27 @@ public static class MindLook
     {
         _ = MindLight;
         GlowArt.Sheet(SparkleSheet);
+        NeurotoxinLight.Load();
     }
 
     public static float Ease(float z) => Mathf.SmoothStep(0f, 1f, z);
 
-    // one piece, round the middle of the body. wide, high: of its square, odd. time, which, hit, size: as its function in the shader has them
+    // one piece, round the middle of the body. wide, high: of its square, odd. time, hit, size: as its function in the shader has them. which:
+    // as well, or the seconds since it began
     public static PixelLight Draw(BodySpot on, float piece, int order, int wide, int high, float time, float which, float hit, float size, Vector2 moved = default, bool inFront = true)
     {
         if (MindLight == null) return null;
         PixelLight made = on.Round(MindLight, inFront, order, wide, high, piece, time, moved);
         made.look.SetVector(LookId, new Vector4(which, hit, size, 0f));
+        return made;
+    }
+
+    // the threads of a cast. corner, size: of their square. from, to: their ends, from that corner
+    public static PixelLight Thread(BodySpot on, int order, Vector2 corner, Vector2 size, Vector2 from, Vector2 to, float time)
+    {
+        if (MindLight == null) return null;
+        PixelLight made = on.Light(MindLight, true, order, corner, size, CastThread, time);
+        made.look.SetVector(EndsId, new Vector4(from.x, from.y, to.x, to.y));
         return made;
     }
 

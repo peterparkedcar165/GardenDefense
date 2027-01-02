@@ -1,6 +1,7 @@
-// the Poison Shroom's psychic light (Tommy, 2027-01-01, GD - Poison Shroom Confusion Prompt): the rings that close on an insect and open
-// on him, and the burst of a hit. made as RhodiolaHealLight was, with the same blend and the same lights: every game pixel is worked out
-// (MindLight.hlsl, Tommy's numbers) on a flat square that is never turned (PixelLight, MindLook)
+// the Poison Shroom's psychic light (Tommy, 2027-01-01, GD - Poison Shroom Confusion Prompt, GD - Poison Shroom Mind Effects Prompt): the
+// rings that close on an insect and open on him, the burst of a hit, the ring of a Neurotoxin tick, the spiral, the rings and the threads of
+// Mind Control's cast, and the spiral and the wave of an insect under it. made as RhodiolaHealLight was, with the same blend and the same lights: every game pixel is worked out
+// (MindLight.hlsl and MindEffects.hlsl, Tommy's numbers) on a flat square that is never turned (PixelLight, MindLook)
 Shader "GardenDefense/MindLight"
 {
     Properties
@@ -9,8 +10,10 @@ Shader "GardenDefense/MindLight"
 
         // across and up in game pixels, which piece it is (the order of MindLook), and its seconds
         [HideInInspector] _Quad("Quad", Vector) = (93,93,0,0)
-        // which of its kind, seconds until the hit, how big
+        // which of its kind, or the seconds since it began, seconds until the hit, how big
         [HideInInspector] _Look("Look", Vector) = (0,0.4,1,0)
+        // the two ends of the threads, in game pixels from the square's bottom left corner
+        [HideInInspector] _Ends("Ends", Vector) = (0,0,0,0)
 
         [HideInInspector] _Color("Tint", Color) = (1,1,1,1)
         [HideInInspector] _RendererColor("RendererColor", Color) = (1,1,1,1)
@@ -60,9 +63,10 @@ Shader "GardenDefense/MindLight"
                 half4 _Color;
                 float4 _Quad;
                 float4 _Look;
+                float4 _Ends;
             CBUFFER_END
 
-            #include "MindLight.hlsl"
+            #include "MindEffects.hlsl"
 
             Varyings LightVertex(Attributes input)
             {
@@ -91,7 +95,14 @@ Shader "GardenDefense/MindLight"
                 float4 drawn;
                 if (_Quad.z < 0.5) drawn = MindRingClosing(px, _Look.x, _Quad.w, _Look.y, _Look.z);
                 else if (_Quad.z < 1.5) drawn = MindRingOpening(px, _Look.x, _Quad.w);
-                else drawn = MindBurst(px, _Quad.w, _Look.z);
+                else if (_Quad.z < 2.5) drawn = MindBurst(px, _Quad.w, _Look.z);
+                else if (_Quad.z < 3.5) drawn = NeurotoxinRing(px, _Look.x, _Quad.w);
+                else if (_Quad.z < 4.5) drawn = MindCastSpiral(px, _Quad.w);
+                else if (_Quad.z < 5.5) drawn = MindCastRingClosing(px, _Look.x, _Quad.w);
+                else if (_Quad.z < 6.5) drawn = MindCastRingOpening(px, _Look.x, _Quad.w);
+                else if (_Quad.z < 7.5) drawn = MindCastThread(floor(input.uv * _Quad.xy) + 0.5, _Ends.xy, _Ends.zw, _Quad.w);
+                else if (_Quad.z < 8.5) drawn = MindControlledSpiral(px, _Quad.w);
+                else drawn = MindControlledWave(px, _Look.x, _Quad.w);
                 // most of the square is empty
                 if (dot(drawn, float4(1.0, 1.0, 1.0, 1.0)) <= 0.0) discard;
                 return half4(Lit(input, drawn.rgb * input.color.rgb), drawn.a) * input.color.a;

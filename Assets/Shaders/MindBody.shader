@@ -1,19 +1,24 @@
 // a body the Poison Shroom's mind works on (Tommy, 2027-01-01, GD - Poison Shroom Confusion Prompt), drawn from the picture it shows
-// this frame (BodyPicture.hlsl): the glow round its shape, and a copy of it with its rows pushed about and turned purple, which stands in
-// for the body itself. the copy wears the tint and the red of a hit that the body has on (SpriteHitFlash, SpriteLitTint). lit as the
-// body is. Tommy's numbers are in MindLight.hlsl, and it is set up by BodySpot
+// this frame (BodyPicture.hlsl): the glow round its shape, a copy of it with its rows pushed about and turned purple, which stands in
+// for the body itself, and Neurotoxin's veins over its skin (GD - Poison Shroom Mind Effects Prompt), on the copy or on the body. the copy wears the tint and the red of a hit that the body has on (SpriteHitFlash, SpriteLitTint). lit as the
+// body is. Tommy's numbers are in MindLight.hlsl and MindEffects.hlsl, and it is set up by BodySpot
 Shader "GardenDefense/MindBody"
 {
     Properties
     {
         _MainTex("Diffuse", 2D) = "white" {}
 
-        // across and up in game pixels, which of them it is (0 the glow, 1 the copy), and seconds
+        // across and up in game pixels, which of them it is (0 the glow, 1 the copy, 2 only the veins), and seconds
         [HideInInspector] _Quad("Quad", Vector) = (84,84,0,0)
         // the pixel the middle of the body is in, from the square's corner, and how strong the glow is
         [HideInInspector] _Middle("Middle", Vector) = (42,42,0,0)
         // how strong his hold is, its seconds, and how purple it makes the body
         [HideInInspector] _Hold("Hold", Vector) = (0,0,0,0)
+        // Neurotoxin: its seconds, how much of it is there, the pulse of a tick, and 1 with it
+        [HideInInspector] _Skin("Skin", Vector) = (0,0,0,0)
+        // the map of the veins, numbers and no picture, and where its middle is in the body's picture and how big a pixel of that is drawn
+        [HideInInspector] _Veins("Veins", 2D) = "white" {}
+        [HideInInspector] _VeinsFrom("Veins From", Vector) = (32,32,1,1)
         // the picture (BodyPicture.hlsl)
         [HideInInspector] _Sheet("Sheet", 2D) = "black" {}
         [HideInInspector] _Cell("Cell", Vector) = (0,0,64,64)
@@ -77,14 +82,25 @@ Shader "GardenDefense/MindBody"
                 float4 _Quad;
                 float4 _Middle;
                 float4 _Hold;
+                float4 _Skin;
+                float4 _VeinsFrom;
                 BODY_PICTURE
                 half4 _SpriteTint;
                 float4 _SpriteTintBy;
                 half4 _Flash;
             CBUFFER_END
 
-            #include "MindLight.hlsl"
+            #include "MindEffects.hlsl"
             #include "SpriteTint.hlsl"
+
+            TEXTURE2D(_Veins);
+
+            // the veins over this pixel of the picture, as a screen colour. the map turns with the picture, its middle on the body's
+            float4 Veins(float4 own, float2 here)
+            {
+                int2 at = clamp(int2(floor((BODY_CELL(here) - _VeinsFrom.xy) * _VeinsFrom.zw)) + 64, 0, 127);
+                return NeurotoxinSkin(own, LOAD_TEXTURE2D(_Veins, at).rgb, _Skin.x, _Skin.y, _Skin.z);
+            }
 
             float4 Picture(float2 here) { return BodyPictureAt(BODY_CELL(here), _Cell, _SheetSize.xy); }
 
@@ -141,10 +157,22 @@ Shader "GardenDefense/MindBody"
                     return half4(Lit(input, glow.rgb * input.color.rgb), glow.a) * input.color.a;
                 }
 
-                float4 own = Picture(here - float2(Pushed(floor(here.y)), 0.0));
+                float2 from = here - float2(Pushed(floor(here.y)), 0.0);
+                float4 own = Picture(from);
                 if (own.a <= 0.0) discard;
+                if (_Quad.z > 1.5)
+                {
+                    float4 skin = Veins(float4(LinearToSRGB(own.rgb), own.a), from);
+                    skin.a *= input.color.a;
+                    return half4(Lit(input, SRGBToLinear(skin.rgb)) * skin.a, skin.a);
+                }
                 own.rgb = SpriteTinted(own.rgb * input.color.rgb, _SpriteTint.rgb, _SpriteTintBy.x, _SpriteTintBy.y);
-                float3 drawn = MindTint(LinearToSRGB(own.rgb), _Hold.z);
+                float3 plain = LinearToSRGB(own.rgb), drawn = MindTint(plain, _Hold.z);
+                if (_Skin.w > 0.5)
+                {
+                    float4 skin = Veins(float4(plain, own.a), from);
+                    drawn = lerp(drawn, skin.rgb, saturate(skin.a / own.a));
+                }
                 drawn = lerp(SRGBToLinear(drawn), _Flash.rgb, _Flash.a);
                 half a = own.a * input.color.a;
                 return half4(Lit(input, drawn) * a, a);

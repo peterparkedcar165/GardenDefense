@@ -276,11 +276,11 @@ public class PoisonShroom : Shooter
     // his sprite, turned with it. drawn for open eyes, so not on the frames of his idle he blinks on (blinkFrames, 8 to 10)
     private const float EyeFlashTime = 0.5f;
     [SerializeField] private Sprite eyeFlashSprite;
-    // the ring of Mind Control (Tommy's art, MindRing)
-    [SerializeField] private Sprite ringSprite;
     [SerializeField] private Sprite[] blinkFrames;
     private SpriteRenderer _eyes;
     private float _eyeFlashLeft;
+    // seconds since he cast Mind Control: his eyes shine through the cast as well (Tommy, 2027-01-01, MindCast.Eyes)
+    private float _castAge = float.MaxValue;
 
     private void FlashEyes()
     {
@@ -301,14 +301,15 @@ public class PoisonShroom : Shooter
     {
         if (_eyes == null) return;
         _eyeFlashLeft = Mathf.Max(0f, _eyeFlashLeft - Time.deltaTime);
+        if (_castAge < float.MaxValue && !IsFrozenSolid) _castAge += Time.deltaTime;
+        float lit = Mathf.Max(Mathf.Sin(Mathf.Clamp01(_eyeFlashLeft / EyeFlashTime) * Mathf.PI), MindCast.Eyes(_castAge));
         SpriteRenderer body = MainRenderer;
-        _eyes.enabled = _eyeFlashLeft > 0f && body != null && body.enabled
+        _eyes.enabled = lit > 0.001f && body != null && body.enabled
             && (blinkFrames == null || System.Array.IndexOf(blinkFrames, body.sprite) < 0);
         if (!_eyes.enabled) return;
         _eyes.flipX = body.flipX;
         _eyes.sortingLayerID = body.sortingLayerID;
         _eyes.sortingOrder = body.sortingOrder + 1;
-        float lit = Mathf.Sin(Mathf.Clamp01(_eyeFlashLeft / EyeFlashTime) * Mathf.PI);
         _eyes.color = new Color(1f, 1f, 1f, lit);
     }
 
@@ -474,7 +475,7 @@ public class PoisonShroom : Shooter
     // whether it will still be in his range as his last ring closes, walking on as it does now: auto cast leaves one that is on
     // its way out alone, or it would turn outside his circle. one cast at by hand is taken all the same (Claude's pick)
     private bool StaysInMindsReach(Insect insect) =>
-        IsWithinAttackRange(insect, insect.SeenDistance(Vector3.Distance(transform.position, insect.PredictPosition(MindRing.SkillLength))));
+        IsWithinAttackRange(insect, insect.SeenDistance(Vector3.Distance(transform.position, insect.PredictPosition(MindCast.HisAt))));
 
     // the one nearest the aim, by its feet or its body, or none
     private Insect PickAt(Vector3 at)
@@ -552,19 +553,9 @@ public class PoisonShroom : Shooter
     private IEnumerator TakeOver(List<Insect> insects)
     {
         _taking.AddRange(insects);
-        List<MindRing> own = new List<MindRing>();
-        for (int i = 0; i < MindRing.SkillRings; i++)
-            own.Add(MindRing.Open(this, ringSprite, i * MindRing.SkillStagger));
-        // each insect's, in the order of the insects
-        List<List<MindRing>> closing = new List<List<MindRing>>();
-        foreach (Insect insect in insects)
-        {
-            List<MindRing> rings = new List<MindRing>();
-            for (int i = 0; i < MindRing.SkillRings; i++)
-                rings.Add(MindRing.Close(this, insect, ringSprite, MindRing.CloseLength, i * MindRing.SkillStagger));
-            closing.Add(rings);
-        }
-        for (float t = 0f; t < MindRing.SkillLength;)
+        MindCast light = MindCast.Begin(this, insects);
+        _castAge = 0f;
+        for (float t = 0f; t < MindCast.HisAt;)
         {
             yield return null;
             if (!IsAlive)
@@ -575,14 +566,13 @@ public class PoisonShroom : Shooter
             for (int i = insects.Count - 1; i >= 0; i--)
             {
                 if (Exposed(insects[i])) continue;
-                MindRing.Stop(closing[i]);
-                closing.RemoveAt(i);
+                light.Drop(insects[i]);
                 _taking.Remove(insects[i]);
                 insects.RemoveAt(i);
             }
             if (insects.Count == 0)
             {
-                MindRing.Stop(own);
+                _castAge = float.MaxValue;
                 skillCooldownTimer = 0f;
                 yield break;
             }

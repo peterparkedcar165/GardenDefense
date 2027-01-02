@@ -53,6 +53,7 @@ public class NeurotoxinEffect : DoTEffect
     {
         if (brought <= 0f) brought = duration;
         base.OnApply();
+        NeurotoxinLight.Hold(target);
     }
 
     // an echo of it (Echo Seed) is one more hit's: it adds what a hit brings, not the whole stack once more
@@ -71,6 +72,7 @@ public class NeurotoxinEffect : DoTEffect
     // one tick, or the share of one left at a natural expiry (the shared DoT timing, OverTimeTicker)
     protected override void DealTick(float share)
     {
+        NeurotoxinLight.Ticked(target);
         // the health share is read from what it has at each tick, so it tapers off as the target dies
         float finalDamage = (damagePerTick + target.health * healthShare) * share;
 

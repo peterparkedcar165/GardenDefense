@@ -23,6 +23,8 @@ public class BodyLights : MonoBehaviour
             if (shared == null)
             {
                 BodySpot.Forget();
+                NeurotoxinLight.Forget();
+                MindControlledLight.Forget();
                 shared = new GameObject("BodyLights") { layer = LayerMask.NameToLayer("Ignore Raycast") }.AddComponent<BodyLights>();
             }
             return shared;

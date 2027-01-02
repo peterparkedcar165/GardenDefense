@@ -69,6 +69,7 @@ public class MindControlledEffect : HypnotizedEffect
         if (overMatter) insect.attackSpeedMultiplier += OverMatterAttackSpeed;
         insect.attackSourceOverride = shroom;
         insect.SetSpriteTint(Tint);
+        MindControlledLight.Hold(insect);
         if (Counted)
             StatusIndicator.Spawn(target.transform.position + new Vector3(0.4f, 0f, 0f), IndicatorLabel, IndicatorColor);
     }
