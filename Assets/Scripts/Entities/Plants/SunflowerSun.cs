@@ -152,7 +152,9 @@ public class SunflowerSun : MonoBehaviour
         return now.shortNameHash == SkillState ? now.normalizedTime * clipLength : -1f;
     }
 
-    private static float GameSpeed => Mathf.Clamp(Time.timeScale, 0.5f, 4f);
+    // her sounds are never slower than they were made, a slowed game leaves them as they are (Tommy, 2027-01-02: "make it so that the speed
+    // cannot go lower than 1, it sounds really ugly when its slow")
+    private static float GameSpeed => Mathf.Clamp(Time.timeScale, 1f, 4f);
 
     // she died or the cast was cut off: it fades and isn't thrown (a proposal of the prompt)
     private void Cancel()

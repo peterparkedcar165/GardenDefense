@@ -13,7 +13,7 @@ public class HeldSound : MonoBehaviour
     private float volume, pitch, madeFor = 1f, fadeLength, fadeLeft = -1f;
 
     // owner: null for a sound that only ends when it is over or asked to. speed: how fast it plays, at the same pitch (SoundStretch).
-    // followsGame: if the game's speed changes while it plays it keeps up, the rest of it by its pitch
+    // followsGame: if the game gets faster while it plays it keeps up, the rest of it by its pitch. it never slows down (Tommy, 2027-01-02)
     public static HeldSound Play(SoundEffect sfx, Transform owner, float speed = 1f, bool followsGame = false)
     {
         if (sfx == null || sfx.clips == null) return null;
@@ -59,7 +59,7 @@ public class HeldSound : MonoBehaviour
         }
         if (held) return;
         if (owned && owner == null) FadeOut(OwnerGoneFade);
-        if (followsGame) source.pitch = pitch * Mathf.Clamp(Time.timeScale, 0.5f, 4f) / madeFor;
+        if (followsGame) source.pitch = pitch * Mathf.Max(1f, Mathf.Min(Time.timeScale, 4f) / madeFor);
         if (fadeLeft >= 0f)
         {
             fadeLeft -= Time.unscaledDeltaTime;
