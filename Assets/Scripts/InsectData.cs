@@ -20,6 +20,13 @@ public class InsectData : ScriptableObject
     [Tooltip("widget pixels to move this insect's health bar up (or down, negative) from just above its sprite")]
     public int widgetHeightOffset = 0;
 
+    [Header("Head")]
+    [Tooltip("where the middle of its head is, from the middle of what is drawn of it: x toward the side it faces and y up, as shares of " +
+        "how wide and how high that is. the circles of the poison shroom's attack and mind control are round it")]
+    public Vector2 head = new Vector2(0.2f, 0.1f);
+    [Tooltip("the same for its flying picture, flying insects only")]
+    public Vector2 headInFlight = new Vector2(0.2f, 0.1f);
+
     [Header("Core Stats")]
     public float baseMaxHealth;
     public float baseAttackDamage;

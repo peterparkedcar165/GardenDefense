@@ -19,6 +19,8 @@ MonoBehaviour:
   sprite: {fileID: -6327727454180973911, guid: 0b3016a7134e4fa78a5153856b5c16d6, type: 3}
   insectPrefab: {fileID: 2279086888993795066, guid: 726ce60c28034764084f54c3c199e9c1, type: 3}
   widgetHeightOffset: 0
+  head: {x: 0.04, y: 0.13}
+  headInFlight: {x: 0.04, y: 0.13}
   baseMaxHealth: 360
   baseAttackDamage: 46
   baseMagicPower: 0

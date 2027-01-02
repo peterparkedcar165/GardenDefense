@@ -9,9 +9,9 @@ public class MindControlledLight : BodyShow
 {
     private const float Fades = 0.25f, WaveEvery = 2f, WaveLength = 0.8f;
     private const int WaveSquare = 51, SpiralSquare = 29;
-    // where its head is, for any insect (the prompt's proposal): this much of how wide it is drawn toward its front, the spiral so many
-    // game pixels over its top, and the wave this much of how high it is under it
-    private const float HeadAcross = 0.2f, SpiralOver = 2f, WaveDown = 0.27f;
+    // the wave is right on its head and the spiral straight above that (BodySpot.Head, GD - Poison Shroom Head Prompt, 2027-01-02), so many
+    // game pixels over its top
+    private const float SpiralOver = 2f;
     private const int SparklesBehind = 1, WaveOrder = 6, SpiralOrder = 7, SparklesFront = 8;
 
     // its sparkles: once out they are on their own
@@ -78,12 +78,12 @@ public class MindControlledLight : BodyShow
         if (_there <= 0f) return;
         // MindControlledGlow and MindControlledBob in MindEffects.hlsl
         _spot.Glow(_there * 0.8f * (0.72f + 0.28f * Mathf.Sin(_time * 2.6f)));
-        Vector2 size = _spot.Size;
-        float across = Mathf.Round(_spot.Faces * HeadAcross * size.x), bob = Mathf.Floor(1.7f + 1.2f * Mathf.Sin(_time * 2.4f));
+        Vector2 head = MindLook.AtHead(_spot);
+        float bob = Mathf.Floor(1.7f + 1.2f * Mathf.Sin(_time * 2.4f));
         float wave = Mathf.Repeat(_time, WaveEvery);
         if (wave < WaveLength)
-            Fade(MindLook.Draw(_spot, MindLook.ControlledWave, WaveOrder, WaveSquare, WaveSquare, _time, wave, 0f, 1f, new Vector2(across, Mathf.Round(size.y * (0.5f - WaveDown)))));
-        Fade(MindLook.Draw(_spot, MindLook.ControlledSpiral, SpiralOrder, SpiralSquare, SpiralSquare, _time, 0f, 0f, 1f, new Vector2(across, Mathf.Round(size.y * 0.5f) + SpiralOver + bob)));
+            Fade(MindLook.Draw(_spot, MindLook.ControlledWave, WaveOrder, WaveSquare, WaveSquare, _time, wave, 0f, 1f, head));
+        Fade(MindLook.Draw(_spot, MindLook.ControlledSpiral, SpiralOrder, SpiralSquare, SpiralSquare, _time, 0f, 0f, 1f, new Vector2(head.x, Mathf.Round(_spot.Size.y * 0.5f) + SpiralOver + bob)));
     }
 
     private void Fade(PixelLight light)

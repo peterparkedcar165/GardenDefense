@@ -18,6 +18,8 @@ MonoBehaviour:
   passiveDescription: Deals increased damage to minions and insects
   sprite: {fileID: 21300000, guid: 259f48826dc62c14389c1401717b84e1, type: 3}
   insectPrefab: {fileID: 2279086888993795066, guid: be78d24b0d0ee094dadaae49bc5d136b, type: 3}
+  head: {x: 0.09, y: 0.05}
+  headInFlight: {x: 0.09, y: 0.05}
   baseMaxHealth: 600
   baseAttackDamage: 46
   baseMagicPower: 0

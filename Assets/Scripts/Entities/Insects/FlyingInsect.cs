@@ -15,6 +15,10 @@ public abstract class FlyingInsect : Insect
         to.Add(spriteFlyLeft);
     }
 
+    private bool ShowsFlight => isFlying && spriteFlyLeft != null;
+    public override Sprite HeadPicture => ShowsFlight ? spriteFlyLeft : base.HeadPicture;
+    public override Vector2 HeadShare => ShowsFlight && data != null ? data.headInFlight : base.HeadShare;
+
     public float flightSpeed; // flight speed is ALWAYS 2x of movementSpeed
     public float flightHeight;
     private float hoverSpeed;

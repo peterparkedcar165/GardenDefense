@@ -53,6 +53,9 @@ public class BodySpot
     // doesn't jolt it), and how wide and high it is drawn then
     public Vector2 Middle { get; private set; }
     public Vector2 Size { get; private set; }
+    // the pixel the middle of an insect's head is in (Tommy, 2027-01-02, GD - Poison Shroom Head Prompt), on the picture it has right now, in
+    // the air or on the ground (Insect.HeadPicture). any other body's is its middle
+    public Vector2 Head { get; private set; }
     // 1 while its picture is turned to the right, -1 to the left
     public int Faces { get; private set; }
     // the middle of it in its sprite's own space, and the sprite that was measured
@@ -120,15 +123,34 @@ public class BodySpot
         if (Rhodiola.Alive(on))
             Seen = Body.enabled && Body.sprite != null && Body.gameObject.activeInHierarchy && Body.color.a > 0.004f
                 && (insect != null ? !insect.HiddenInDark : !IsOff(Body));
-        Transform at = Body.transform;
-        Vector2 middle = new Vector2(Body.flipX ? -_box.center.x : _box.center.x, Body.flipY ? -_box.center.y : _box.center.y);
-        Vector2 world = at.TransformPoint(middle) * GlowArt.PixelsPerTile;
-        Middle = new Vector2(Mathf.Floor(world.x), Mathf.Floor(world.y));
-        Vector3 big = at.lossyScale;
-        Size = new Vector2(_box.width * Mathf.Abs(big.x), _box.height * Mathf.Abs(big.y)) * GlowArt.PixelsPerTile;
+        Middle = MiddleOf(_box);
+        Size = SizeOf(_box);
         Faces = Body.flipX ? 1 : -1;
+        Head = insect != null ? HeadOf(insect) : Middle;
         MindAfterimage.SortInFront(front.group, Body, InFront);
         MindAfterimage.SortInFront(behind.group, Body, -Behind);
+    }
+
+    // the pixel the middle of a box of its sprite's own space is in, and how wide and high that is drawn
+    private Vector2 MiddleOf(Rect box)
+    {
+        Vector2 middle = new Vector2(Body.flipX ? -box.center.x : box.center.x, Body.flipY ? -box.center.y : box.center.y);
+        Vector2 world = Body.transform.TransformPoint(middle) * GlowArt.PixelsPerTile;
+        return new Vector2(Mathf.Floor(world.x), Mathf.Floor(world.y));
+    }
+
+    private Vector2 SizeOf(Rect box)
+    {
+        Vector3 big = Body.transform.lossyScale;
+        return new Vector2(box.width * Mathf.Abs(big.x), box.height * Mathf.Abs(big.y)) * GlowArt.PixelsPerTile;
+    }
+
+    private Vector2 HeadOf(Insect insect)
+    {
+        Sprite picture = insect.HeadPicture;
+        Rect box = picture != null ? PixelMask.DrawnBox(picture) : _box;
+        Vector2 size = SizeOf(box), share = insect.HeadShare;
+        return MiddleOf(box) + new Vector2(Mathf.Round(Faces * share.x * size.x), Mathf.Round(share.y * size.y));
     }
 
     // ---------- what the shows ask for ----------

@@ -17,6 +17,8 @@ MonoBehaviour:
   description: The average insect.
   sprite: {fileID: 21300000, guid: 48184c8692aa424194e886798bcb8378, type: 3}
   insectPrefab: {fileID: 2279086888993795066, guid: aed4e1644fb8f1943b81ae3753b7e240, type: 3}
+  head: {x: 0.2, y: 0.04}
+  headInFlight: {x: 0.2, y: 0.04}
   baseMaxHealth: 180
   baseAttackDamage: 24
   baseMagicPower: 0

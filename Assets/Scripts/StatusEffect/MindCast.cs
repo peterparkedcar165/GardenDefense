@@ -4,7 +4,8 @@ using UnityEngine;
 // the cast of Mind Control (Tommy, 2027-01-01, GD - Poison Shroom Mind Effects Prompt, in the place of its rings of 2026-12-26): threads from
 // him to the insect, a spiral behind it, three rings that close on it, and its body warped and purple, until it is his at HisAt; on him the
 // glow, his eyes and three rings that open. Hive Mind's second insect gets all of what is on the insect as well. one whose cast is broken
-// off is let go of in LetsGo seconds, its thread with it (the prompt's proposal). the light is in MindEffects.hlsl, with Tommy's numbers
+// off is let go of in LetsGo seconds, its thread with it (the prompt's proposal). the threads, the spiral and the rings on the insect go by
+// its head (BodySpot.Head, GD - Poison Shroom Head Prompt, 2027-01-02). the light is in MindEffects.hlsl, with Tommy's numbers
 public class MindCast : BodyShow
 {
     // seconds from the cast until the insect is his (MIND_HIS there), and until all of it is over
@@ -12,7 +13,7 @@ public class MindCast : BodyShow
     private const float Ends = 1.45f, LetsGo = 0.2f, TintComes = 0.25f;
     private const int Rings = 3, ClosingSquare = 93, OpeningSquare = 95, SpiralSquare = 57;
     private const float OverHisMiddle = 4f;
-    // in game pixels: where the threads leave him and reach the insect, toward the other and over the middle, and the room round them
+    // in game pixels: where the threads leave him and reach the insect, toward the other and over his middle and its head, and the room round them
     private const float FromHim = 14f, FromHimUp = 2f, ToIt = 6f, ToItUp = 4f, ThreadRoom = 16f;
     private const int SpiralOrder = 5, ThreadOrder = 3, RingOrder = 4;
 
@@ -80,14 +81,14 @@ public class MindCast : BodyShow
             if (left <= 0f) continue;
             BodySpot spot = target.spot;
             float grip = _time < HisAt ? MindLook.Ease(_time / 0.5f) : 1f - MindLook.Ease((_time - HisAt) / 0.5f);
-            Fade(MindLook.Draw(spot, MindLook.CastSpiral, SpiralOrder, SpiralSquare, SpiralSquare, _time, 0f, 0f, 1f, default, false), left);
+            Fade(MindLook.Draw(spot, MindLook.CastSpiral, SpiralOrder, SpiralSquare, SpiralSquare, _time, 0f, 0f, 1f, MindLook.AtHead(spot), false), left);
             spot.Glow(grip * left);
             if (grip > 0f) spot.Grip(grip * left, _time, (_time < HisAt ? 0.75f : 0.8f) * grip * left);
             // the tint it wears as his fades in
             if (_time >= HisAt) spot.TintShare((_time - HisAt) / TintComes);
             Fade(Thread(spot), left);
             for (int i = 0; i < Rings; i++)
-                Fade(MindLook.Draw(spot, MindLook.CastClosing, RingOrder, ClosingSquare, ClosingSquare, _time, i, 0f, 1f), left);
+                Fade(MindLook.Draw(spot, MindLook.CastClosing, RingOrder, ClosingSquare, ClosingSquare, _time, i, 0f, 1f, MindLook.AtHead(spot)), left);
         }
     }
 
@@ -102,7 +103,7 @@ public class MindCast : BodyShow
     // drawn with what is on the insect, over its body
     private PixelLight Thread(BodySpot spot)
     {
-        Vector2 half = new Vector2(0.5f, 0.5f), his = _him.Middle + half, its = spot.Middle + half, way = (its - his).normalized;
+        Vector2 half = new Vector2(0.5f, 0.5f), his = _him.Middle + half, its = spot.Head + half, way = (its - his).normalized;
         Vector2 from = his + way * FromHim + Vector2.up * FromHimUp, to = its - way * ToIt + Vector2.up * ToItUp;
         Vector2 low = Whole(Vector2.Min(from, to)) - Vector2.one * ThreadRoom, high = Whole(Vector2.Max(from, to)) + Vector2.one * (ThreadRoom + 1f);
         return MindLook.Thread(spot, ThreadOrder, low, high - low, from - low, to - low, _time);

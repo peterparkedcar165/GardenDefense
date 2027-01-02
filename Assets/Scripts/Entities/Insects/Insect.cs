@@ -988,6 +988,11 @@ public abstract class Insect : Entity, IAttackable
         ShowFacing(ShowingAttackPose ? spriteAttackLeft : spriteLeft);
     }
 
+    // the picture its head is measured on, and where the head is on it (InsectData.head; Tommy, 2027-01-02): one that flies has two. an
+    // animation's frames go by the picture of it standing
+    public virtual Sprite HeadPicture => spriteLeft;
+    public virtual Vector2 HeadShare => data != null ? data.head : new Vector2(0.2f, 0.1f);
+
     // plays the Idle while it stands still or is moved without walking, the Walk while it walks (not while an attack pose
     // is up or it's dying), mirrored while it faces right like spriteLeft; true while one shows. a frozen insect's holds
     // its frame

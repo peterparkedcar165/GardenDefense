@@ -17,6 +17,8 @@ MonoBehaviour:
   description: A beetle that shells the plants deepest in your garden.
   sprite: {fileID: 21300000, guid: 422312655826b0b45961ac8e8a66551f, type: 3}
   insectPrefab: {fileID: 2279086888993795066, guid: 8f39b5b140f2b824187ff1937aa394eb, type: 3}
+  head: {x: 0.21, y: 0.17}
+  headInFlight: {x: 0.21, y: 0.17}
   baseMaxHealth: 320
   baseAttackDamage: 44
   baseMagicPower: 0

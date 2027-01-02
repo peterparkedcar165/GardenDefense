@@ -36,6 +36,10 @@ public static class MindLook
         return made;
     }
 
+    // how far its head is from its middle, to move a piece there: what his mind does to an insect is round its head (Tommy, 2027-01-02: "the
+    // center of the circles that appear on insects should be on their head, since it's a mind attack and mind control")
+    public static Vector2 AtHead(BodySpot on) => on.Head - on.Middle;
+
     // the threads of a cast. corner, size: of their square. from, to: their ends, from that corner
     public static PixelLight Thread(BodySpot on, int order, Vector2 corner, Vector2 size, Vector2 from, Vector2 to, float time)
     {

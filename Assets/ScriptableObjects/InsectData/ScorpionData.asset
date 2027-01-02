@@ -17,6 +17,8 @@ MonoBehaviour:
   description: A bulky arachnid with a venomous sting.
   sprite: {fileID: 21300000, guid: 364631215e177ed4685913033db57462, type: 3}
   insectPrefab: {fileID: 2279086888993795066, guid: 3f24b5768444f7844b72d80407813b09, type: 3}
+  head: {x: 0.13, y: -0.13}
+  headInFlight: {x: 0.13, y: -0.13}
   baseMaxHealth: 800
   baseAttackDamage: 49
   baseMagicPower: 0

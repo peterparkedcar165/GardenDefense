@@ -17,6 +17,8 @@ MonoBehaviour:
   description: A heavily armored beetle that carries other insects.
   sprite: {fileID: 21300000, guid: 8aa9df4e61659e6468ea6f2bfdaebaf6, type: 3}
   insectPrefab: {fileID: 2279086888993795066, guid: af2c6674e6ccba140a62522caacce5fc, type: 3}
+  head: {x: 0.15, y: 0.28}
+  headInFlight: {x: 0.15, y: 0.28}
   baseMaxHealth: 500
   baseAttackDamage: 61
   baseMagicPower: 0

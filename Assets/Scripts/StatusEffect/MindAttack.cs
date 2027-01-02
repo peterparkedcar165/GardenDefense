@@ -6,7 +6,8 @@ using UnityEngine;
 // body warps and turns purple with a glow round it, two rings close on it and sparkles are drawn in, and a burst as the hit lands. on
 // him the glow, and two rings that open. only for the eye: the insect walks on and bites as ever ("actually let's remove the airborne
 // effect from the attack"). the two more insects of Crowd Control get one smaller ring, a smaller burst and a weaker glow, without the
-// warp and the sparkles ("maybe we could have a smaller circle on them?"; the rest of it is the prompt's proposal). all its light is in
+// warp and the sparkles ("maybe we could have a smaller circle on them?"; the rest of it is the prompt's proposal). the rings, the burst and
+// the sparkles are round its head (BodySpot.Head, GD - Poison Shroom Head Prompt, 2027-01-02). all its light is in
 // MindLight.hlsl, with Tommy's numbers. the wait until the hit is his own (PoisonShroomData.attackHitDelay), and holds with him while he
 // is Frozen Solid
 public class MindAttack : BodyShow
@@ -105,7 +106,7 @@ public class MindAttack : BodyShow
         target.since = 0f;
         if (!target.main || _outOn != null) return;
         _outOn = BodyLights.Hold(insect);
-        Vector2 middle = target.spot.Middle + new Vector2(0.5f, 0.5f);
+        Vector2 middle = target.spot.Head + new Vector2(0.5f, 0.5f);
         for (int i = 0; i < Out; i++)
         {
             float a = Random.value * 2f * Mathf.PI;
@@ -169,7 +170,7 @@ public class MindAttack : BodyShow
         bool landed = target.state == State.Landed;
         BodySpot spot = target.spot;
         if (landed && target.since < BurstLength)
-            MindLook.Draw(spot, MindLook.Burst, BurstOrder, BurstSquare, BurstSquare, target.since, 0f, 0f, target.size);
+            MindLook.Draw(spot, MindLook.Burst, BurstOrder, BurstSquare, BurstSquare, target.since, 0f, 0f, target.size, MindLook.AtHead(spot));
         if (target.burstOnly) return;
 
         float grip = landed ? 1f - MindLook.Ease(target.since / LetsGo) : MindLook.Ease(_time / _hit);
@@ -182,9 +183,9 @@ public class MindAttack : BodyShow
         }
         if (landed) return;
         for (int i = 0; i < (target.main ? Closing : 1); i++)
-            MindLook.Draw(spot, MindLook.RingClosing, RingOrder, ClosingSquare, ClosingSquare, _time, i, _hit, target.size);
+            MindLook.Draw(spot, MindLook.RingClosing, RingOrder, ClosingSquare, ClosingSquare, _time, i, _hit, target.size, MindLook.AtHead(spot));
         if (!target.main) return;
-        Vector2 middle = spot.Middle + new Vector2(0.5f, 0.5f);
+        Vector2 middle = spot.Head + new Vector2(0.5f, 0.5f);
         foreach (InSparkle one in _in)
         {
             float v = (_time - one.born) / one.life;
