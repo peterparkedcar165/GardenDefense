@@ -640,13 +640,13 @@ public class Dandelion : Shooter
         if (element != ElementalType.Wind && insect != null && insect.IsAlive) insect.ApplyWindTouch(this);
     }
 
-    // his attack's sound as a bolt leaves, his own or the tornado's, and at half its volume for every bounce, those of a projectile he
-    // sent back too (Tommy, 2027-01-02: "each bounce of the dandelion's attack should also play the attack sound but at half the
-    // volume. this also works for the lightning bolt from the tornado, but also the chain bounces for the passive maxlevelbonus")
-    private const float BounceVolume = 0.5f;
-    public void PlayBoltSound(Vector3 at, bool bounce)
+    // his attack's sound as a bolt leaves, and at half its volume for every bounce, those of a projectile he sent back too (Tommy,
+    // 2027-01-02: "each bounce of the dandelion's attack should also play the attack sound but at half the volume ... also the chain
+    // bounces for the passive maxlevelbonus"). the tornado's strikes are at half as well, and their bounces play none (Tommy, 2027-01-02)
+    private const float QuietVolume = 0.5f;
+    public void PlayBoltSound(Vector3 at, bool quiet)
     {
-        if (data != null) SfxPlayer.Play(data.attackSound, at, 1f, 0f, bounce ? BounceVolume : 1f);
+        if (data != null) SfxPlayer.Play(data.attackSound, at, 1f, 0f, quiet ? QuietVolume : 1f);
     }
 
     // upgrades

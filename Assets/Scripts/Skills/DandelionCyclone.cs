@@ -371,7 +371,8 @@ public class DandelionCyclone : MonoBehaviour
         bound = next;
         reached.Add(next);
         jumpLeft += jumpTime;
-        source.PlayBoltSound(boltEnd / GlowArt.PixelsPerTile, jumps > 0);
+        // one sound a strike, and none for its bounces (Tommy, 2027-01-02)
+        if (jumps == 0) source.PlayBoltSound(boltEnd / GlowArt.PixelsPerTile, true);
         // the lightning of his attack (Tommy), in the element's colour with Elemental Vortex (proposal)
         boltEnd = DandelionBeam.Play(boltEnd, next, jumps, null, vortexTint, jumpTime).Tip;
     }
