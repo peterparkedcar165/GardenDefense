@@ -91,8 +91,6 @@ public class DandelionData : PlantData
     // when it ends, what it carried stays put this many seconds once down, a Stun (Tommy, 2026-12-06: immobilized for an
     // extra second, not walking off right away); scaled like any immobilize, by his Immobilize Duration and its tenacity
     public float cycloneDropStun = 1f;
-    [Tooltip("the dust its funnel is made of (the anemone vortex's dust, WindVortexParticle)")]
-    public Material cycloneDustMaterial;
 
     [Header("Path 3 Scaling")]
     // the cyclone's lifetime (Skill Duration) rises this much a level (Tommy, 2026-12-05: 12 s base, + 2 a level)
