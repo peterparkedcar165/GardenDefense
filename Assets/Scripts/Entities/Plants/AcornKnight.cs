@@ -26,6 +26,9 @@ public class AcornKnight : Aura
     // the shield bash's ring, a child of the Visual. no clip shows it since 2027-01-01 (AcornHit in its place, Tommy). mirrored with the body by hand, since facing
     // only flips the body's own SpriteRenderer
     [SerializeField] private SpriteRenderer shieldFxRenderer;
+    [Tooltip("the pictures of the buckler's spin, which flies back to him as light")]
+    [SerializeField] private Sprite[] shieldSpinFrames;
+    public Sprite[] BucklerSpin => shieldSpinFrames;
     private const string BodyAttackTrigger = "Attack";
     private const string BodyBashTrigger = "Bash";
     private const string BodySkillTrigger = "Skill";
@@ -183,7 +186,7 @@ public class AcornKnight : Aura
     protected override void Awake()
     {
         base.Awake();
-        AcornHit.Load();
+        AcornPiece.Load();
         LoadData();
 
         OnPath1Upgrade(effectivePath1Level);
@@ -207,8 +210,46 @@ public class AcornKnight : Aura
         Entity.OnEntityHit -= HandleAnyEntityHit;
     }
 
+    // ---------- his light (Tommy, 2027-01-02, GD - Acorn Knight Effects Prompt) ----------
+
+    // what goes on on his body, made when there is something and gone with it
+    private AcornGlow _glow;
+    private AcornGlow Glow => _glow ??= AcornGlow.On(this);
+    public void GlowIsOver() => _glow = null;
+    private bool _guardShown;
+    public bool FacesRight => MainRenderer != null && MainRenderer.flipX;
+
+    // sparks where insects hit his guard and his buckler, at most this often each (the prompt's proposal)
+    private const float SparksEvery = 0.1f;
+    private float _guardSparksAt, _bucklerSparksAt;
+
+    // none for damage over time (the prompt's proposal)
+    private static bool IsInsectsHit(EntityEventData data, out Insect by)
+    {
+        by = data.striker != null ? data.striker : data.source as Insect;
+        return by != null && by.team != Team.Friendly && System.Array.IndexOf(data.tags, DamageTag.DoT) < 0;
+    }
+
+    // at a place he holds or lies in, off towards the one that hit it
+    private void SparkOnHit(EntityEventData data)
+    {
+        if (data.target == this)
+        {
+            if (!IsDefensiveStance || Time.time < _guardSparksAt || !IsInsectsHit(data, out Insect by)) return;
+            _guardSparksAt = Time.time + SparksEvery;
+            AcornHit.Guarded(this, FacesRight, by.BodyCenter);
+        }
+        else if (_activeShield != null && data.target == _activeShield)
+        {
+            if (Time.time < _bucklerSparksAt || !IsInsectsHit(data, out Insect by)) return;
+            _bucklerSparksAt = Time.time + SparksEvery;
+            AcornHit.BucklerHit(_activeShield, _activeShield.RestsOn, by.BodyCenter);
+        }
+    }
+
     private void HandleAnyEntityHit(EntityEventData data)
     {
+        SparkOnHit(data);
         if (data.target != this) return;
         _noDamageTimer = 0f;
 
@@ -263,6 +304,10 @@ public class AcornKnight : Aura
         SetBodyBool(BodyShieldOutBool, _shieldOut);
         SetBodyBool(BodyGuardingBool, IsDefensiveStance);
         UpdateBodyFacing();
+        if (_guardShown == IsDefensiveStance) return;
+        _guardShown = IsDefensiveStance;
+        if (_guardShown) Glow.Guard(true);
+        else _glow?.Guard(false);
     }
 
     // runs after Plant's own facing flip (base.Update), so the throw can override it
@@ -279,7 +324,12 @@ public class AcornKnight : Aura
         if (_reequipTimer > 0f)
         {
             _reequipTimer -= dt;
-            if (_reequipTimer <= 0f) _shieldOut = false;
+            if (_reequipTimer <= 0f)
+            {
+                _shieldOut = false;
+                Glow.Regained();
+                AcornHit.Regained(this, FacesRight);
+            }
         }
 
         // the guard stays up as long as at least one insect is currently targeting the Knight in
@@ -411,11 +461,13 @@ public class AcornKnight : Aura
             PlayBodyAnimation(BodyBashTrigger, bashLength, bashLength / bashSpeed);
             _swingUntil = Time.time + bashLength / bashSpeed;
             float smackDelay = Mathf.Max(0, bashStrikeFrame) / (Mathf.Max(0.01f, attackClipFrameRate) * bashSpeed);
+            Glow.WindUp(true, smackDelay);
             BeginAttackWindup(smackDelay, () =>
             {
+                _glow?.LetGo();
                 Insect bashed = StrikeTarget(target);
-                // the star at his shield (Tommy, 2027-01-01, AcornHit), whether it lands on anything or not (the prompt's proposal)
-                AcornHit.Shield(this, Feet, GetMainRenderer() != null && GetMainRenderer().flipX);
+                // the star and the wave at his shield (AcornHit), whether it lands on anything or not (the prompt's proposal)
+                AcornHit.Bash(this, FacesRight, attackRange);
                 if (bashed != null && bashed.IsAlive) Bash(bashed);
             });
             return;
@@ -444,19 +496,36 @@ public class AcornKnight : Aura
         float frame = 1f / (Mathf.Max(0.01f, attackClipFrameRate) * speed);
         float facingSign = FacingSignTowards(target);
 
-        yield return WaitUnfrozen(Mathf.Max(0, downStrikeFrame) * frame);
+        yield return WaitForStrike(Mathf.Max(0, downStrikeFrame) * frame, GlintDownAt / speed, true);
         PlaySwordSwish();
         target = StrikeTarget(target);
         if (target != null && target.IsAlive) facingSign = FacingSignTowards(target);
         SwordStrike(target, facingSign, DownStrikeDamagePercent, true);
 
-        yield return WaitUnfrozen(Mathf.Max(0, upStrikeFrame - downStrikeFrame) * frame);
+        yield return WaitForStrike(Mathf.Max(0, upStrikeFrame - downStrikeFrame) * frame, GlintUpAt / speed - Mathf.Max(0, downStrikeFrame) * frame, false);
         PlaySwordSwish();
         target = StrikeTarget(target);
         if (target != null && target.IsAlive) facingSign = FacingSignTowards(target);
         SwordStrike(target, facingSign, UpStrikeDamagePercent, false);
 
         _swordSetRoutine = null;
+    }
+
+    // a glint on his blade before each strike (Tommy, 2027-01-02), this far into the clip at its own speed
+    private const float GlintDownAt = 0.06f, GlintUpAt = 0.4f;
+
+    // WaitUnfrozen, with the glint on its way
+    private IEnumerator WaitForStrike(float seconds, float glintAt, bool down)
+    {
+        bool shown = false;
+        for (float t = 0f; t < seconds;)
+        {
+            yield return null;
+            if (!IsFrozenSolid) t += Time.deltaTime;
+            if (shown || t < glintAt) continue;
+            shown = true;
+            AcornHit.Glint(this, FacesRight, down);
+        }
     }
 
     // a strike or bash whose target died while he swung goes to the insect his targeting has now, if he can reach one
@@ -514,13 +583,15 @@ public class AcornKnight : Aura
         finally { onHitEffectiveness = fullOnHit; }
     }
 
-    // omnidirectional: every insect in reach all around the Knight, the target first, then the
-    // rest closest to it first. same falloff as the sword, down to its own floor, scaling off
+    // omnidirectional: every insect in reach all around the middle of his shield (Tommy, 2027-01-02: "make it so that his attack center is
+    // at the shield's center, since his buckler bash attacks around him, not in front"), the target first, then the rest closest to it first. same falloff as the sword, down to its own floor, scaling off
     // Armor instead of Attack Damage and tagged as counter damage. at Path2 max only, every
     // insect hit also gets stunned for BashStunDuration
     private void Bash(Insect target)
     {
-        List<Insect> hits = InsectsInReach(target, 0f);
+        bool toRight = FacesRight;
+        Vector2 middle = AcornHit.ShieldMiddle(this, toRight);
+        List<Insect> hits = InsectsInReach(target, 0f, middle);
 
         for (int i = 0; i < hits.Count; i++)
         {
@@ -529,7 +600,7 @@ public class AcornKnight : Aura
             float falloff = Mathf.Max(BashMinDamageMultiplier, 1f - ConeFalloffPerTarget * i);
             BodySpot on = BodyLights.Hold(insect);
             bool landed = insect.Damage(armor * BashDamagePercent * falloff, damageType, elementalType, this, false, BashHitTags);
-            if (landed && i > 0) AcornHit.Bashed(on, BodyCenter);
+            if (landed) AcornHit.Bashed(on, i, middle, toRight);
             else BodyLights.Release(ref on);
 
             if (insect.IsAlive && IsPath2Maxed)
@@ -540,10 +611,11 @@ public class AcornKnight : Aura
     // the insects a strike or bash reaches: every insect within attack range of the Knight. facingSign 0 reaches all around, 1 or minus 1 only that side of the
     // Knight (straight above or below him counts as either side). ordered target first, then
     // closest to the target, which is the order the falloff counts in. it is its own list, so a
-    // hit that kills an insect can't change it mid loop
-    private List<Insect> InsectsInReach(Insect target, float facingSign)
+    // hit that kills an insect can't change it mid loop. middle: where it is counted from, if not from him. the target counts there as long
+    // as he himself reaches it (the prompt's proposal: the insect he bashes is always hit)
+    private List<Insect> InsectsInReach(Insect target, float facingSign, Vector2? middle = null)
     {
-        Vector2 origin = transform.position;
+        Vector2 own = transform.position, origin = middle ?? own;
         Vector2 center = target != null && target.IsAlive ? target.GetApproachPoint(origin) : origin;
         List<Insect> hits = new List<Insect>();
 
@@ -551,7 +623,8 @@ public class AcornKnight : Aura
         {
             if (insect == null || !insect.IsAlive || MeleeOutOfReach(insect)) continue;
             Vector2 approach = insect.GetApproachPoint(origin);
-            if (Vector2.Distance(origin, approach) > attackRange) continue;
+            if (Vector2.Distance(origin, approach) > attackRange
+                && !(middle.HasValue && insect == target && Vector2.Distance(own, insect.GetApproachPoint(own)) <= attackRange)) continue;
             if (facingSign != 0f && (approach.x - origin.x) * facingSign < 0f) continue;
             hits.Add(insect);
         }
@@ -742,6 +815,7 @@ public class AcornKnight : Aura
         _throwFacingUntil = Time.time + throwLength;
         _throwFacingRight = landPos.x > transform.position.x;
 
+        Glow.WindUp(false, Mathf.Max(0, shieldReleaseFrame) / Mathf.Max(0.01f, attackClipFrameRate));
         if (_throwRoutine != null) StopCoroutine(_throwRoutine);
         _throwRoutine = StartCoroutine(ReleaseShieldRoutine(landPos, damage, flyer));
     }
@@ -750,6 +824,7 @@ public class AcornKnight : Aura
     {
         yield return WaitUnfrozen(Mathf.Max(0, shieldReleaseFrame) / Mathf.Max(0.01f, attackClipFrameRate));
         _throwRoutine = null;
+        _glow?.LetGo();
 
         // aimed at the flyer once more as the shield leaves his hand. one that died or changed sides during the wind up isn't
         // thrown at any more: the shield goes along the ground to where it was headed
@@ -767,7 +842,11 @@ public class AcornKnight : Aura
         ShieldThrowProjectile proj = obj.GetComponent<ShieldThrowProjectile>();
         // Ricochet Buckler (skill tree 10b): it bounces on to more insects before it comes down
         int bounces = SkillTreeManager.HasUnlock(this, RicochetBucklerUnlock) ? BucklerBounces : 0;
-        if (proj != null) proj.Initialize(landPos, damage, damageType, elementalType, ShieldThrowSpeed, this, OnShieldHit, OnShieldLanded, bounces, BucklerBounceRange, flyer);
+        if (proj != null)
+        {
+            proj.Initialize(landPos, damage, damageType, elementalType, ShieldThrowSpeed, this, OnShieldHit, OnShieldLanded, bounces, BucklerBounceRange, flyer);
+            AcornHit.Release(this, _throwFacingRight, proj.Way);
+        }
         else _shieldOut = false;
     }
 
@@ -806,7 +885,15 @@ public class AcornKnight : Aura
         shield.OnShieldGone += HandleShieldGone;
         shield.Initialize(shieldRadius, shieldHealth, skillDuration, this);
         bool crashing = SkillTreeManager.HasUnlock(this, CrashingBucklerUnlock);
-        shield.PlayLanding(hitInsect != null, position.x > transform.position.x, position, shieldBounceHeight, crashing ? Impact : null, height);
+        System.Action<Vector3> touchdown = at =>
+        {
+            AcornHit.Landed(shield, shield.RestsOn);
+            BucklerGlow.On(shield);
+            if (!crashing) return;
+            AcornHit.Crashed(shield, shield.RestsOn, BucklerImpactRadius);
+            Impact(at);
+        };
+        shield.PlayLanding(hitInsect != null, position.x > transform.position.x, position, shieldBounceHeight, shield.Sank ? null : touchdown, height);
     }
 
     // Crashing Buckler (skill tree 10a, Tommy 2026-11-30): the moment the Buckler meets the ground it
@@ -820,7 +907,7 @@ public class AcornKnight : Aura
         {
             if (insect == null || !insect.IsAlive || insect.team == Team.Friendly) continue;
             if (Vector2.Distance(at, insect.transform.position) > BucklerImpactRadius) continue;
-            insect.Damage(_throwDamage, damageType, elementalType, this, false, ImpactTags);
+            if (insect.Damage(_throwDamage, damageType, elementalType, this, false, ImpactTags)) insect.BrightHit(HitGold, HitGoldAmount, HitGoldTime);
             if (insect.IsAlive) insect.ApplyEffect(new StunEffect(insect, ShieldStunDuration, 1, this));
         }
     }
@@ -845,10 +932,17 @@ public class AcornKnight : Aura
     // before it can enter defensive stance or lose the skill's attack speed bonus
     private void HandleShieldGone()
     {
-        if (_activeShield != null) _activeShield.OnShieldGone -= HandleShieldGone;
+        AcornKnightShield gone = _activeShield;
+        if (gone != null) gone.OnShieldGone -= HandleShieldGone;
         _activeShield = null;
         _reequipTimer = ShieldReequipDelay;
+        // it flies back to him as light and is there as he has it back (Tommy, 2027-01-02), but not out of the water
+        if (gone == null || gone.Sank || this == null || !IsAlive || MainRenderer == null) return;
+        BucklerFlight.Back(this, gone.RestsOn + new Vector2(0f, 9f / GlowArt.PixelsPerTile), ShieldReequipDelay, MainRenderer.sortingLayerID, BucklerOrder);
     }
+
+    // where the buckler is drawn in his own layer, as it is in flight (AcornProjectile.prefab)
+    private const int BucklerOrder = 2;
 
     public override string GetName() => TitleName("green");
 

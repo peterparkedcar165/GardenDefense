@@ -40,6 +40,13 @@ public class AcornKnightShield : Minion
     private Transform _lifetimeBarFill;
     private float _lifetimeElapsed;
 
+    // it came down on water, and was gone at once
+    public bool Sank { get; private set; }
+    // the spot it rests on: the lowest pixel of it as it lies there, in the last picture of Fall, this far under the middle of that picture
+    private const float LiesUnder = 29f / 64f;
+    private float _drawnUp;
+    public Vector2 RestsOn => (Vector2)transform.position + new Vector2(0f, _drawnUp - LiesUnder * radius);
+
     private bool _goneNotified;
     // fired once, whether the shield expires or is destroyed, so the Knight can start its skill
     // cooldown and begin the re-equip delay
@@ -160,7 +167,10 @@ public class AcornKnightShield : Minion
 
         visual = transform.Find("Visual");
         if (visual != null)
+        {
             visual.localScale = new Vector3(radius, radius, 1f);
+            _drawnUp = visual.localPosition.y;
+        }
 
         shadow = transform.Find("Shadow");
         if (shadow != null)
@@ -182,6 +192,7 @@ public class AcornKnightShield : Minion
 
         if (IsOnWaterTile())
         {
+            Sank = true;
             Kill();
             return;
         }

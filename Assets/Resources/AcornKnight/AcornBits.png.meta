@@ -1,0 +1,6783 @@
+fileFormatVersion: 2
+guid: ebcc0f73d272bf492ac9f68d1126d796
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 671970165299219485
+    second: AcornBits_0
+  - first:
+      213: 321653271272358393
+    second: AcornBits_1
+  - first:
+      213: 1069313647495409140
+    second: AcornBits_2
+  - first:
+      213: 160590989256220461
+    second: AcornBits_3
+  - first:
+      213: 947406843970724375
+    second: AcornBits_4
+  - first:
+      213: 201415417422169279
+    second: AcornBits_5
+  - first:
+      213: 336782331285250027
+    second: AcornBits_6
+  - first:
+      213: 334436756274341830
+    second: AcornBits_7
+  - first:
+      213: 154709648492248193
+    second: AcornBits_8
+  - first:
+      213: 702726600484172893
+    second: AcornBits_9
+  - first:
+      213: 101669154861142524
+    second: AcornBits_10
+  - first:
+      213: 774574988308251788
+    second: AcornBits_11
+  - first:
+      213: 738310564799251811
+    second: AcornBits_12
+  - first:
+      213: 650157452882871558
+    second: AcornBits_13
+  - first:
+      213: 481953496464242096
+    second: AcornBits_14
+  - first:
+      213: 1063293923648057258
+    second: AcornBits_15
+  - first:
+      213: 474917271917412999
+    second: AcornBits_16
+  - first:
+      213: 112729041816828826
+    second: AcornBits_17
+  - first:
+      213: 209377830786326827
+    second: AcornBits_18
+  - first:
+      213: 538540418994265466
+    second: AcornBits_19
+  - first:
+      213: 978512703865002212
+    second: AcornBits_20
+  - first:
+      213: 66904000707175071
+    second: AcornBits_21
+  - first:
+      213: 630474338548897385
+    second: AcornBits_22
+  - first:
+      213: 429677040183374875
+    second: AcornBits_23
+  - first:
+      213: 651177310344475839
+    second: AcornBits_24
+  - first:
+      213: 1053932983494076864
+    second: AcornBits_25
+  - first:
+      213: 590049976370273233
+    second: AcornBits_26
+  - first:
+      213: 29044330618964450
+    second: AcornBits_27
+  - first:
+      213: 104213408475977808
+    second: AcornBits_28
+  - first:
+      213: 845415449857925682
+    second: AcornBits_29
+  - first:
+      213: 399414023869166564
+    second: AcornBits_30
+  - first:
+      213: 628661932464536135
+    second: AcornBits_31
+  - first:
+      213: 647308114675342352
+    second: AcornBits_32
+  - first:
+      213: 979004072547957187
+    second: AcornBits_33
+  - first:
+      213: 311499441570709858
+    second: AcornBits_34
+  - first:
+      213: 116512616803391810
+    second: AcornBits_35
+  - first:
+      213: 190461980960472512
+    second: AcornBits_36
+  - first:
+      213: 449101302252742633
+    second: AcornBits_37
+  - first:
+      213: 301531200542898404
+    second: AcornBits_38
+  - first:
+      213: 505176678885328890
+    second: AcornBits_39
+  - first:
+      213: 318711469096610968
+    second: AcornBits_40
+  - first:
+      213: 451815916131799704
+    second: AcornBits_41
+  - first:
+      213: 927660458621593364
+    second: AcornBits_42
+  - first:
+      213: 651136861501787712
+    second: AcornBits_43
+  - first:
+      213: 913920995584036933
+    second: AcornBits_44
+  - first:
+      213: 417378359241259743
+    second: AcornBits_45
+  - first:
+      213: 273138037735596678
+    second: AcornBits_46
+  - first:
+      213: 598253365644034794
+    second: AcornBits_47
+  - first:
+      213: 1096036836826062428
+    second: AcornBits_48
+  - first:
+      213: 1058804210433860036
+    second: AcornBits_49
+  - first:
+      213: 209979338766329971
+    second: AcornBits_50
+  - first:
+      213: 138609533318595432
+    second: AcornBits_51
+  - first:
+      213: 9993084522138183
+    second: AcornBits_52
+  - first:
+      213: 170710425907216829
+    second: AcornBits_53
+  - first:
+      213: 634084547377739882
+    second: AcornBits_54
+  - first:
+      213: 914806208731275726
+    second: AcornBits_55
+  - first:
+      213: 404461188838194391
+    second: AcornBits_56
+  - first:
+      213: 873574833214475509
+    second: AcornBits_57
+  - first:
+      213: 1145791515735929686
+    second: AcornBits_58
+  - first:
+      213: 257763654595805936
+    second: AcornBits_59
+  - first:
+      213: 983543091459379208
+    second: AcornBits_60
+  - first:
+      213: 36950891756822830
+    second: AcornBits_61
+  - first:
+      213: 561200188369912304
+    second: AcornBits_62
+  - first:
+      213: 170377523064976028
+    second: AcornBits_63
+  - first:
+      213: 428138001390670752
+    second: AcornBits_64
+  - first:
+      213: 772396164940909576
+    second: AcornBits_65
+  - first:
+      213: 1145885713112580596
+    second: AcornBits_66
+  - first:
+      213: 524590490190342776
+    second: AcornBits_67
+  - first:
+      213: 198415412062928544
+    second: AcornBits_68
+  - first:
+      213: 903392911316988001
+    second: AcornBits_69
+  - first:
+      213: 964774491953196938
+    second: AcornBits_70
+  - first:
+      213: 1112560990616864228
+    second: AcornBits_71
+  - first:
+      213: 784289344838200943
+    second: AcornBits_72
+  - first:
+      213: 612807897869428652
+    second: AcornBits_73
+  - first:
+      213: 566045736705126713
+    second: AcornBits_74
+  - first:
+      213: 749341817992185583
+    second: AcornBits_75
+  - first:
+      213: 829514911039449556
+    second: AcornBits_76
+  - first:
+      213: 91045681011304930
+    second: AcornBits_77
+  - first:
+      213: 87110180246053211
+    second: AcornBits_78
+  - first:
+      213: 819759408404079604
+    second: AcornBits_79
+  - first:
+      213: 1118594944308314951
+    second: AcornBits_80
+  - first:
+      213: 126970337607589516
+    second: AcornBits_81
+  - first:
+      213: 1035885209638180837
+    second: AcornBits_82
+  - first:
+      213: 422266708659103247
+    second: AcornBits_83
+  - first:
+      213: 558960004633422219
+    second: AcornBits_84
+  - first:
+      213: 595047076165187259
+    second: AcornBits_85
+  - first:
+      213: 1103663310889213863
+    second: AcornBits_86
+  - first:
+      213: 1124470617845067176
+    second: AcornBits_87
+  - first:
+      213: 671208958028060914
+    second: AcornBits_88
+  - first:
+      213: 251593059237219067
+    second: AcornBits_89
+  - first:
+      213: 363065428636388570
+    second: AcornBits_90
+  - first:
+      213: 1030493540104857422
+    second: AcornBits_91
+  - first:
+      213: 211229279381003613
+    second: AcornBits_92
+  - first:
+      213: 168809980642796215
+    second: AcornBits_93
+  - first:
+      213: 204742956951166717
+    second: AcornBits_94
+  - first:
+      213: 786132270408962202
+    second: AcornBits_95
+  - first:
+      213: 751235735809711459
+    second: AcornBits_96
+  - first:
+      213: 429237650093193584
+    second: AcornBits_97
+  - first:
+      213: 50606092835758993
+    second: AcornBits_98
+  - first:
+      213: 967801551164575352
+    second: AcornBits_99
+  - first:
+      213: 154904408838894221
+    second: AcornBits_100
+  - first:
+      213: 1118199092069571712
+    second: AcornBits_101
+  - first:
+      213: 699551765671904675
+    second: AcornBits_102
+  - first:
+      213: 646444532477916112
+    second: AcornBits_103
+  - first:
+      213: 41217166706403775
+    second: AcornBits_104
+  - first:
+      213: 761490070229767757
+    second: AcornBits_105
+  - first:
+      213: 778325464379363599
+    second: AcornBits_106
+  - first:
+      213: 714018285180992209
+    second: AcornBits_107
+  - first:
+      213: 279268314521526428
+    second: AcornBits_108
+  - first:
+      213: 805787758186002773
+    second: AcornBits_109
+  - first:
+      213: 1100696417396782750
+    second: AcornBits_110
+  - first:
+      213: 545877616863280124
+    second: AcornBits_111
+  - first:
+      213: 673082713473512912
+    second: AcornBits_112
+  - first:
+      213: 1131793321478257415
+    second: AcornBits_113
+  - first:
+      213: 58875345852917862
+    second: AcornBits_114
+  - first:
+      213: 1086844505889061329
+    second: AcornBits_115
+  - first:
+      213: 1126012698953366843
+    second: AcornBits_116
+  - first:
+      213: 698134207912262978
+    second: AcornBits_117
+  - first:
+      213: 423886581992821123
+    second: AcornBits_118
+  - first:
+      213: 299439836501456061
+    second: AcornBits_119
+  - first:
+      213: 399181231192807815
+    second: AcornBits_120
+  - first:
+      213: 636578271747290391
+    second: AcornBits_121
+  - first:
+      213: 928829870551792748
+    second: AcornBits_122
+  - first:
+      213: 529607240237912630
+    second: AcornBits_123
+  - first:
+      213: 900183190492667527
+    second: AcornBits_124
+  - first:
+      213: 828639168929577591
+    second: AcornBits_125
+  - first:
+      213: 798163495433654170
+    second: AcornBits_126
+  - first:
+      213: 1124347516125508075
+    second: AcornBits_127
+  - first:
+      213: 243424389504240510
+    second: AcornBits_128
+  - first:
+      213: 991890564714051865
+    second: AcornBits_129
+  - first:
+      213: 120527121197857426
+    second: AcornBits_130
+  - first:
+      213: 905077515434085321
+    second: AcornBits_131
+  - first:
+      213: 464581848844733950
+    second: AcornBits_132
+  - first:
+      213: 1147790644572314358
+    second: AcornBits_133
+  - first:
+      213: 169208135337640516
+    second: AcornBits_134
+  - first:
+      213: 384957838814768371
+    second: AcornBits_135
+  - first:
+      213: 675012792153963129
+    second: AcornBits_136
+  - first:
+      213: 606486402600791391
+    second: AcornBits_137
+  - first:
+      213: 344547410174342155
+    second: AcornBits_138
+  - first:
+      213: 411276415802850604
+    second: AcornBits_139
+  - first:
+      213: 404084049881709564
+    second: AcornBits_140
+  - first:
+      213: 348181870774312034
+    second: AcornBits_141
+  - first:
+      213: 250656078766810294
+    second: AcornBits_142
+  - first:
+      213: 213462858773009778
+    second: AcornBits_143
+  - first:
+      213: 932488113447495841
+    second: AcornBits_144
+  - first:
+      213: 918395773947775154
+    second: AcornBits_145
+  - first:
+      213: 60985790018507491
+    second: AcornBits_146
+  - first:
+      213: 827513690496148493
+    second: AcornBits_147
+  - first:
+      213: 30516614459170733
+    second: AcornBits_148
+  - first:
+      213: 854944052405635378
+    second: AcornBits_149
+  - first:
+      213: 768979078814737918
+    second: AcornBits_150
+  - first:
+      213: 718389121225998557
+    second: AcornBits_151
+  - first:
+      213: 213333485824252872
+    second: AcornBits_152
+  - first:
+      213: 1096796054586627856
+    second: AcornBits_153
+  - first:
+      213: 172184451053627395
+    second: AcornBits_154
+  - first:
+      213: 1080284815451320484
+    second: AcornBits_155
+  - first:
+      213: 294878615546140557
+    second: AcornBits_156
+  - first:
+      213: 180440348038860060
+    second: AcornBits_157
+  - first:
+      213: 343240401439952006
+    second: AcornBits_158
+  - first:
+      213: 858154071922338861
+    second: AcornBits_159
+  - first:
+      213: 900612017352278052
+    second: AcornBits_160
+  - first:
+      213: 416012273518278817
+    second: AcornBits_161
+  - first:
+      213: 950555845888547943
+    second: AcornBits_162
+  - first:
+      213: 539518589654156746
+    second: AcornBits_163
+  - first:
+      213: 1118489045830909669
+    second: AcornBits_164
+  - first:
+      213: 101544590507134935
+    second: AcornBits_165
+  - first:
+      213: 346645067365497139
+    second: AcornBits_166
+  - first:
+      213: 244597814126898270
+    second: AcornBits_167
+  - first:
+      213: 36857540419501236
+    second: AcornBits_168
+  - first:
+      213: 895654777326668801
+    second: AcornBits_169
+  - first:
+      213: 407165550547040336
+    second: AcornBits_170
+  - first:
+      213: 683852762518058403
+    second: AcornBits_171
+  - first:
+      213: 132511775191468276
+    second: AcornBits_172
+  - first:
+      213: 1038315510388405212
+    second: AcornBits_173
+  - first:
+      213: 615918540660938122
+    second: AcornBits_174
+  - first:
+      213: 366897250515651250
+    second: AcornBits_175
+  - first:
+      213: 571947067169688168
+    second: AcornBits_176
+  - first:
+      213: 42357729326595833
+    second: AcornBits_177
+  - first:
+      213: 626868477146085721
+    second: AcornBits_178
+  - first:
+      213: 824421756656401016
+    second: AcornBits_179
+  - first:
+      213: 294539484929378610
+    second: AcornBits_180
+  - first:
+      213: 723788139525171603
+    second: AcornBits_181
+  - first:
+      213: 613888542490892693
+    second: AcornBits_182
+  - first:
+      213: 599097597595827421
+    second: AcornBits_183
+  - first:
+      213: 657774228531315361
+    second: AcornBits_184
+  - first:
+      213: 764966623510053539
+    second: AcornBits_185
+  - first:
+      213: 632040788976870272
+    second: AcornBits_186
+  - first:
+      213: 849414367889159900
+    second: AcornBits_187
+  - first:
+      213: 627017669871844197
+    second: AcornBits_188
+  - first:
+      213: 87731665140494286
+    second: AcornBits_189
+  - first:
+      213: 910729995210610862
+    second: AcornBits_190
+  - first:
+      213: 836016504161027140
+    second: AcornBits_191
+  - first:
+      213: 445896082718867030
+    second: AcornBits_192
+  - first:
+      213: 557756097936032595
+    second: AcornBits_193
+  - first:
+      213: 567194244243419437
+    second: AcornBits_194
+  - first:
+      213: 448516635784349331
+    second: AcornBits_195
+  - first:
+      213: 73394151981940221
+    second: AcornBits_196
+  - first:
+      213: 27163229879570746
+    second: AcornBits_197
+  - first:
+      213: 440337816159307204
+    second: AcornBits_198
+  - first:
+      213: 320259781168622737
+    second: AcornBits_199
+  - first:
+      213: 905285636361824625
+    second: AcornBits_200
+  - first:
+      213: 881663203412057235
+    second: AcornBits_201
+  - first:
+      213: 835815965415380355
+    second: AcornBits_202
+  - first:
+      213: 320196766250524927
+    second: AcornBits_203
+  - first:
+      213: 1062955741150315803
+    second: AcornBits_204
+  - first:
+      213: 311479645076914565
+    second: AcornBits_205
+  - first:
+      213: 828477478432631492
+    second: AcornBits_206
+  - first:
+      213: 840315094052330312
+    second: AcornBits_207
+  - first:
+      213: 348840955257897568
+    second: AcornBits_208
+  - first:
+      213: 909621059945080504
+    second: AcornBits_209
+  - first:
+      213: 978482915084174101
+    second: AcornBits_210
+  - first:
+      213: 468203051366580426
+    second: AcornBits_211
+  - first:
+      213: 1002164591950425046
+    second: AcornBits_212
+  - first:
+      213: 918043303241589324
+    second: AcornBits_213
+  - first:
+      213: 26324191146407892
+    second: AcornBits_214
+  - first:
+      213: 228571149221716734
+    second: AcornBits_215
+  - first:
+      213: 93390273389453932
+    second: AcornBits_216
+  - first:
+      213: 32446585717933838
+    second: AcornBits_217
+  - first:
+      213: 38891769895992302
+    second: AcornBits_218
+  - first:
+      213: 484387291186184616
+    second: AcornBits_219
+  - first:
+      213: 112463650467032915
+    second: AcornBits_220
+  - first:
+      213: 858758627410170350
+    second: AcornBits_221
+  - first:
+      213: 359697526225011764
+    second: AcornBits_222
+  - first:
+      213: 1102623470517432755
+    second: AcornBits_223
+  - first:
+      213: 258347424061529684
+    second: AcornBits_224
+  - first:
+      213: 341803054962396990
+    second: AcornBits_225
+  - first:
+      213: 865481059362637901
+    second: AcornBits_226
+  - first:
+      213: 373613925162513769
+    second: AcornBits_227
+  - first:
+      213: 661024230091799895
+    second: AcornBits_228
+  - first:
+      213: 463916411978327657
+    second: AcornBits_229
+  - first:
+      213: 486012212890101022
+    second: AcornBits_230
+  - first:
+      213: 199527452381291994
+    second: AcornBits_231
+  - first:
+      213: 714968873942138380
+    second: AcornBits_232
+  - first:
+      213: 446423954022986170
+    second: AcornBits_233
+  - first:
+      213: 336474237000769520
+    second: AcornBits_234
+  - first:
+      213: 701588819259373155
+    second: AcornBits_235
+  - first:
+      213: 160913094224219466
+    second: AcornBits_236
+  - first:
+      213: 238309205083837315
+    second: AcornBits_237
+  - first:
+      213: 762583775628196170
+    second: AcornBits_238
+  - first:
+      213: 983262528411157967
+    second: AcornBits_239
+  - first:
+      213: 1110317781361590220
+    second: AcornBits_240
+  - first:
+      213: 247634221735614272
+    second: AcornBits_241
+  - first:
+      213: 296427894928298159
+    second: AcornBits_242
+  - first:
+      213: 37721819922640187
+    second: AcornBits_243
+  - first:
+      213: 396582351208140684
+    second: AcornBits_244
+  - first:
+      213: 942488624934234473
+    second: AcornBits_245
+  - first:
+      213: 725180405064646032
+    second: AcornBits_246
+  - first:
+      213: 687532908130487798
+    second: AcornBits_247
+  - first:
+      213: 757214318821655324
+    second: AcornBits_248
+  - first:
+      213: 119846868885491297
+    second: AcornBits_249
+  - first:
+      213: 678879404411495843
+    second: AcornBits_250
+  - first:
+      213: 909535193470227192
+    second: AcornBits_251
+  - first:
+      213: 707365696699426159
+    second: AcornBits_252
+  - first:
+      213: 319012619090665096
+    second: AcornBits_253
+  - first:
+      213: 967676827265901706
+    second: AcornBits_254
+  - first:
+      213: 481363881545144843
+    second: AcornBits_255
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 0
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: AcornBits_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 165
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1315cf19fb770e8344bd681288e50853
+      internalID: 671970165299219485
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_1
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 165
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 665ae3fae9eb15f55c75db8e31f0c26a
+      internalID: 321653271272358393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_2
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 165
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c794e585134f901a1b5d311bd6c2ac33
+      internalID: 1069313647495409140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_3
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 165
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6971f818ff583f75bbe6561ccf45bb66
+      internalID: 160590989256220461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_4
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 165
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 158daa842f737722823a45dd83f3a0ad
+      internalID: 947406843970724375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_5
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 165
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 811b10accf2456d926fd13417492c850
+      internalID: 201415417422169279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_6
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 165
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cbe24652484017ee003e078386e1904
+      internalID: 336782331285250027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_7
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 165
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ccb21f6bda0854d9062fb3996953ecc
+      internalID: 334436756274341830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_8
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 165
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df262e794c16fa15af0abeb63b1d9662
+      internalID: 154709648492248193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_9
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 165
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 317064285a4385762c606a79eaa3cb1e
+      internalID: 702726600484172893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_10
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 165
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd2069e832765635353682a9ccead40
+      internalID: 101669154861142524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_11
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 165
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a11d7808d947b44819688d53470e6d90
+      internalID: 774574988308251788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_12
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 165
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1b0fcea676b5b0c10ca0c245f7b8cc8
+      internalID: 738310564799251811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_13
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 165
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d974aa463df6b07ce70e48ddab8fcfd
+      internalID: 650157452882871558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_14
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 165
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb883ef2e279a3c3c24c0d97e41c964f
+      internalID: 481953496464242096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_15
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 165
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff3f54fc23e871c0ed68709449ff2cb2
+      internalID: 1063293923648057258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 154
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c60a084a408e1ac967b3ba0a0bd4f48f
+      internalID: 474917271917412999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_17
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 154
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b8796181186507e9cce60c19bbe944f
+      internalID: 112729041816828826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_18
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 154
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 864d219660087cf01af15e831d942cff
+      internalID: 209377830786326827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_19
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 154
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbaf56b88969d0d47e3be9d04213d64d
+      internalID: 538540418994265466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_20
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 154
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac3779200388434c355e2df9fa7a0feb
+      internalID: 978512703865002212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_21
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 154
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6b8a2932bfb4ffdf491475160e6109a
+      internalID: 66904000707175071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_22
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 154
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f0617a5f87f9c2085e0a95376782b6a
+      internalID: 630474338548897385
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_23
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 154
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c077a3868f532fb9709e428e9b2c3b0
+      internalID: 429677040183374875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_24
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 154
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b28d77ba9940c3051f89a8075b17e34d
+      internalID: 651177310344475839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_25
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 154
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc5382ac3f551281c79426f009a95cd0
+      internalID: 1053932983494076864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_26
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 154
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e704e12d1b28bddf74a5d41d7f631704
+      internalID: 590049976370273233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_27
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 154
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 960404af9f54a046166baf75a103d57d
+      internalID: 29044330618964450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_28
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 154
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5af1fecbb12885bf68c5d6113293353e
+      internalID: 104213408475977808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_29
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 154
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e95572a0dbf9c0727a3c0f69d541d7cd
+      internalID: 845415449857925682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_30
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 154
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beb228991c8415c26050c228e22eb3b2
+      internalID: 399414023869166564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_31
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 154
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06df7bbb52dd1e8469bbcfb5437fcabc
+      internalID: 628661932464536135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 143
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a37b7f03d0a6f6d650b36a47660a2f60
+      internalID: 647308114675342352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_33
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 143
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfd90038aae29690dae130706d70011a
+      internalID: 979004072547957187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_34
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 143
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf12ae0d385bb9fc04f82dbfa7bee514
+      internalID: 311499441570709858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_35
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 143
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40cbf13650c77e477e07db09cbfca4d4
+      internalID: 116512616803391810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_36
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 143
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5344e56c2e98a381dafcf9e9badcc56b
+      internalID: 190461980960472512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_37
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 143
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be12d9a0fef3e83c62c0d4a998a7446b
+      internalID: 449101302252742633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_38
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 143
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72eb20d34d429b439234b15edb462258
+      internalID: 301531200542898404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_39
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 143
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ab92bc7cd7aefbea4deffad78d7cc98
+      internalID: 505176678885328890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_40
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 143
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e772838e61f027b13893a585e00f7a5a
+      internalID: 318711469096610968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_41
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 143
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f605d6a59575ba0b8413d598beb171c
+      internalID: 451815916131799704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_42
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 143
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bacf18ace93a9f464d928771c2669e6
+      internalID: 927660458621593364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_43
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 143
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb2770f451e01d1f1ec68eb009a4bc74
+      internalID: 651136861501787712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_44
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 143
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2720598a1f92dbd4bb10fc83e998b07f
+      internalID: 913920995584036933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_45
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 143
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d515b2151f5efbdfca4c44fbd97e17a6
+      internalID: 417378359241259743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_46
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 143
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e91668c748be2d8b29f5a4cfa07bf1ce
+      internalID: 273138037735596678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_47
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 143
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1333d44e3ddae9deec72339d4455e916
+      internalID: 598253365644034794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 132
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea7aa8c616a4ceec69bde13cbb9b8302
+      internalID: 1096036836826062428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_49
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 132
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92abe8432fe0ec5b364c9d28e04fd8b4
+      internalID: 1058804210433860036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_50
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 132
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dac6099b02a33bc702a74033404f6b8
+      internalID: 209979338766329971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_51
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 132
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9646de51f0a687fe7af9b89fa8d72bb
+      internalID: 138609533318595432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_52
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 132
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19b34c927460821caf46e9a115231dd0
+      internalID: 9993084522138183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_53
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 132
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b99d895a3f4f8713d1e3119f41e9dab
+      internalID: 170710425907216829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_54
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 132
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cab69c1781bc50fd43172a30d6bbd8bd
+      internalID: 634084547377739882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_55
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 132
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1b073a9717b19236ea24d3343928044
+      internalID: 914806208731275726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_56
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 132
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d9defd9e2a35439cfce517f22be8cea
+      internalID: 404461188838194391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_57
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 132
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c798db186ebd211227c96d80fbb49b9
+      internalID: 873574833214475509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_58
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 132
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a25443fecc309eca6e64fbdc6512fbd
+      internalID: 1145791515735929686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_59
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 132
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baaf8746677ca31eb798c7696e9b23d7
+      internalID: 257763654595805936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_60
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 132
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d8328d2a8ec20110c326fbbd899d1b6
+      internalID: 983543091459379208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_61
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 132
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 747ac5f9c751fcf288d85bde5da268cc
+      internalID: 36950891756822830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_62
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 132
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90501fa195f8074e7ad1d9585db07ac9
+      internalID: 561200188369912304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_63
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 132
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adf14dc2323ce7f21c0ffcc2b61630d9
+      internalID: 170377523064976028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69f0eb279f9b52f7905832e22ae37683
+      internalID: 428138001390670752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_65
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e9e69cbba8ef491b4961bf5eb20554b
+      internalID: 772396164940909576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_66
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e06fdd7b9ca82798349a9e2b2c35362
+      internalID: 1145885713112580596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_67
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27701cb1433bb0c2e2068193ce1d5a80
+      internalID: 524590490190342776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_68
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 558661bd6cc7834ba5e50ca4eba47fa9
+      internalID: 198415412062928544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_69
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b76bb3226584901aaf16920688685282
+      internalID: 903392911316988001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_70
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edacbbf2bef45227ca99a856e0edec3a
+      internalID: 964774491953196938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_71
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72fb17872e37278edc459c4b5a7dad8c
+      internalID: 1112560990616864228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_72
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3582b59f30adcf2054779ebb79afecfd
+      internalID: 784289344838200943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_73
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85db67ea3f9aa2c4be3901379084b6d2
+      internalID: 612807897869428652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_74
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb4a0727c564bd4a30b7f9c6b8230119
+      internalID: 566045736705126713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_75
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae0776ca075401e9f909350d19558221
+      internalID: 749341817992185583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_76
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c634ad5c39f9a0638529a8eacb91b013
+      internalID: 829514911039449556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_77
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 205a8255e942551f3182ece8c01fdea8
+      internalID: 91045681011304930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_78
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1541a91082cf5fd503a467b938ce95f6
+      internalID: 87110180246053211
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_79
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 121
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fbdb869fcb5fe763424700c9d1e7ee2
+      internalID: 819759408404079604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 600add9dd2cdd165497c587f0c7521cd
+      internalID: 1118594944308314951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_81
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 227ae69bec1f97f8b3b82d3d3456be43
+      internalID: 126970337607589516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_82
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13441125151c51084310fb6b9a2dad34
+      internalID: 1035885209638180837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_83
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c33e2b5e901cf2521a95357b0c6865a
+      internalID: 422266708659103247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_84
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f33deb6768a8181c728c130bf9592c80
+      internalID: 558960004633422219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_85
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a907f092d6f9f278d5e255079fccb2c
+      internalID: 595047076165187259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_86
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fd7f23bbc07c5c8c18337bc04c66e40
+      internalID: 1103663310889213863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_87
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8911d79a6b63fcf4ec902fc0212f44f0
+      internalID: 1124470617845067176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_88
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da51fb836caaa62818f8ff78275d12a6
+      internalID: 671208958028060914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_89
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4de8dc30335ee2471e638d83bd8018f
+      internalID: 251593059237219067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_90
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcda7f24ff2a144bbd38e2ab2af2ffb7
+      internalID: 363065428636388570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_91
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ee947209b19f5a8fbbcbfe2e52f7266
+      internalID: 1030493540104857422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_92
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbd3d69caf6074edb0e687594600e128
+      internalID: 211229279381003613
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_93
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebf1eece5f4ed125b29676a9c9a63ef4
+      internalID: 168809980642796215
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_94
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e031473d08b2de88ae7ebc64465cea4
+      internalID: 204742956951166717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_95
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 110
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1011db84119dd3718d83c3f16d233cce
+      internalID: 786132270408962202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cf6850110e7a49a3af4b7e4f24a88b4
+      internalID: 751235735809711459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_97
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aefed4f5b0faa5b646c3b5e53e4716ce
+      internalID: 429237650093193584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_98
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2b912d951304f203c27d46a9a0cc8ab
+      internalID: 50606092835758993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_99
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 417ef83e76bedb226a86bea277edc00b
+      internalID: 967801551164575352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_100
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02dfe07c76c406f58868c8bd14c1e54f
+      internalID: 154904408838894221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_101
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5f40b2e151635a2ec445ea3b09cb4f6
+      internalID: 1118199092069571712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_102
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 065e563d858bb451ee55ea183f1a7337
+      internalID: 699551765671904675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_103
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d2df478e29c9768f451832320064180
+      internalID: 646444532477916112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_104
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae933c8ab40746c0b034dbdc53430a3b
+      internalID: 41217166706403775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_105
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d79018a9fc9e3716cdd273d9a2c2c902
+      internalID: 761490070229767757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_106
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19c00ccb5b09066e2215e4a51e4ec9ef
+      internalID: 778325464379363599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_107
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cf6ae0a6e8046e389e4f9e4955e195f
+      internalID: 714018285180992209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_108
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82bfa348041d11150b359fb35ad1ad03
+      internalID: 279268314521526428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_109
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30e4ee722d2ab2329289e3afe651fbc0
+      internalID: 805787758186002773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_110
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f574e0db1a1664ebddc3691cba7053be
+      internalID: 1100696417396782750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_111
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 99
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d004d99dc3d5ceead307e5f7c2e3073
+      internalID: 545877616863280124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_112
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 893fe766ab43853ee2e3990ab3074ee3
+      internalID: 673082713473512912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_113
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d3896bb1f6314353d4c52bc1ff00864
+      internalID: 1131793321478257415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_114
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bac6b364b9740a65ff10b718e0e2180
+      internalID: 58875345852917862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_115
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1260f063b585de7459dfceccb39b957
+      internalID: 1086844505889061329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_116
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337e70a58f0e9fad729912d6cef09f8a
+      internalID: 1126012698953366843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_117
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47066f789fb3ac39906237cdc4cc48ac
+      internalID: 698134207912262978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_118
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18accf4285198345e54afaeb143e96fc
+      internalID: 423886581992821123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_119
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0929f57a195590f4cbb32aa04222ce83
+      internalID: 299439836501456061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_120
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7aa32232903466f5d025d73b84025714
+      internalID: 399181231192807815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_121
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57c09003d69bcd743147e2f302283615
+      internalID: 636578271747290391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_122
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5059061762b35c006b4374419c973b8
+      internalID: 928829870551792748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_123
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb0fd974e751f16e39680da80ccab4df
+      internalID: 529607240237912630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_124
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcf30bc68de71ca08252fe49bd4790e3
+      internalID: 900183190492667527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_125
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 180902898ea2d19e4bc81d8a5b19ee26
+      internalID: 828639168929577591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_126
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7b78623b6c174de685c93637e0ab77f
+      internalID: 798163495433654170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_127
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 88
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bfeadfa3630bc33e4606961a5770a21
+      internalID: 1124347516125508075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_128
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3005b1b79b5c11ae3170b6b615091c73
+      internalID: 243424389504240510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_129
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ce7301fa7baf36b02957ca9e84cdd7
+      internalID: 991890564714051865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_130
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b254c386fd43a5f58b85db3bf458bf0
+      internalID: 120527121197857426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_131
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fddbf020978d94db03cb86c78037fb08
+      internalID: 905077515434085321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_132
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22ecc60ff8a9f6e1a8f1862b66bd28f3
+      internalID: 464581848844733950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_133
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54ac35222af4e3197eadca5bf5c11b42
+      internalID: 1147790644572314358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_134
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 533b41765eaac90563d607b803e11684
+      internalID: 169208135337640516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_135
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a803b3ad0a6d5372245a23947207cc94
+      internalID: 384957838814768371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_136
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08caf24961bb793cc7d523c1f6084a39
+      internalID: 675012792153963129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_137
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d580f2ed07ef88ed7bcadc50916f3e8b
+      internalID: 606486402600791391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_138
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8da06f5b57c583073a07e9c90d98acb0
+      internalID: 344547410174342155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_139
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00d23adffb5de5d54ac8bbcfab0abcd8
+      internalID: 411276415802850604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_140
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 895d98c7a8598978b5b3a7f081889c76
+      internalID: 404084049881709564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_141
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c484f3b900139e273623c857041e502e
+      internalID: 348181870774312034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_142
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09cca159d9bd5b183bebd8f5020ffb74
+      internalID: 250656078766810294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_143
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 77
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e137cc3b73dc9c387f666f185d8c17
+      internalID: 213462858773009778
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_144
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98ca99f1b0440738bfdf181906425274
+      internalID: 932488113447495841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_145
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6bdf638a0ffbc68f2e87fbe1801521d
+      internalID: 918395773947775154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_146
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3b5956ad31cdc84eae914c33cfc0628
+      internalID: 60985790018507491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_147
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afc613fcc4581fc3a52e290bec03f64f
+      internalID: 827513690496148493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_148
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 709afbecdd6eac6ca6de4aeb8b98571d
+      internalID: 30516614459170733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_149
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a92ccfb086e518e40b23f72fb2dd38
+      internalID: 854944052405635378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_150
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a91205dd345b13ae621fb893f5e04e7
+      internalID: 768979078814737918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_151
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5701d5360bc82ad9e8f555de6cf05db1
+      internalID: 718389121225998557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_152
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82349cd94b62bc7a50844c1366db8906
+      internalID: 213333485824252872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_153
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 904dea1fc5bd598b34f7ce90ba3379d1
+      internalID: 1096796054586627856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_154
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93898357f7614b350812c96d9b76c1a9
+      internalID: 172184451053627395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_155
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2bb151ba1ac92d0b827d386d9071153
+      internalID: 1080284815451320484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_156
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30bcd8388911d94089162b332572a150
+      internalID: 294878615546140557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_157
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: becec8f35e82e09ebf402fac845bb25e
+      internalID: 180440348038860060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_158
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a12c5391729f0be407327db259f7ffb
+      internalID: 343240401439952006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_159
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 66
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ba20688d597b05166436393022d0fdb
+      internalID: 858154071922338861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_160
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b9dc46459aaa308f8bb040dd9731397
+      internalID: 900612017352278052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_161
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93c594d9822c91eaa148fd1ef7a255b2
+      internalID: 416012273518278817
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_162
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90bd03ea6c8e9128d856a15c9c10f295
+      internalID: 950555845888547943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_163
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e23bd155c3e47f70573a876b2743cd7
+      internalID: 539518589654156746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_164
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fe901c2b32eb1d362327f20a41fc486
+      internalID: 1118489045830909669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_165
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7aae1ff35ad9018b8cb332dcb636207
+      internalID: 101544590507134935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_166
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38a95b9e2edc6d7787fe7410d799da80
+      internalID: 346645067365497139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_167
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab76ed2472402d1c7a6ec52d073d47df
+      internalID: 244597814126898270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_168
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c23c4e584556a2a3242ae41f53f39812
+      internalID: 36857540419501236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_169
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34f49d0663f4804355040077489b790b
+      internalID: 895654777326668801
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_170
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e71aa1a6b29f7693ea3efc335eb8fce
+      internalID: 407165550547040336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_171
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd7573edbb686ea42c998996c88125f6
+      internalID: 683852762518058403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_172
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0960365a12dd2984f89817b82a17d67d
+      internalID: 132511775191468276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_173
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef9bbbd2fa1af6f842209b1a90663077
+      internalID: 1038315510388405212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_174
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d420a76451bc84336cae035fd653be9c
+      internalID: 615918540660938122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_175
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 55
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56bf56337722bcc6c3b0e0b89a385a8f
+      internalID: 366897250515651250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_176
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b131ab5614055444c9a84af9d2eddeb
+      internalID: 571947067169688168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_177
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9958400a751e7abf950c403113bde6eb
+      internalID: 42357729326595833
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_178
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e36f348e6c8ac57e47ea9e451f376e8
+      internalID: 626868477146085721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_179
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97b36efb5c68097dd9131a11bb3ab2ca
+      internalID: 824421756656401016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_180
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 149f985ed47d4399a666b8bdcf97b113
+      internalID: 294539484929378610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_181
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dbd9248d220a042d90b6796eb565921
+      internalID: 723788139525171603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_182
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee8fba8d6868c830743e0e659f430da6
+      internalID: 613888542490892693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_183
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c205d98048c4ac4897a2ef312b16b65e
+      internalID: 599097597595827421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_184
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b09babe0080a06ba6061eff86a8f752
+      internalID: 657774228531315361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_185
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab545f6f4c70dcd02ad6510b4caaae82
+      internalID: 764966623510053539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_186
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c542eb129372bf59e988d87fe3fc08c
+      internalID: 632040788976870272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_187
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bc49f4a8cef9bd4688f6c81dcec6bbc
+      internalID: 849414367889159900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_188
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89af1168f95c5f67bbf9d694bddf8f01
+      internalID: 627017669871844197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_189
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 592b932b3a33c16da8c993604fc4bc00
+      internalID: 87731665140494286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_190
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77510e2a65fbe22b0c048b7d11dc1298
+      internalID: 910729995210610862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_191
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 44
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9995d4b7a4ad4c8f06d5efd47a4eedc2
+      internalID: 836016504161027140
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_192
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d281e3f34e6828167fa548ff73a216f6
+      internalID: 445896082718867030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_193
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 74e0f4c6d7a6b23fc525692c5858d1c6
+      internalID: 557756097936032595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_194
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 585917e0fc59dfc1fc47bebf8e2f51de
+      internalID: 567194244243419437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_195
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a9903c9fdafb305e3ce2d2184c62616
+      internalID: 448516635784349331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_196
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44c83dda53117698107ef436c5920552
+      internalID: 73394151981940221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_197
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8af35481e398d2f217f18245a26043b3
+      internalID: 27163229879570746
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_198
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b71b9081427d46a54a5a05c07904ffc8
+      internalID: 440337816159307204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_199
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25fe2e5d1d848535dfe0113d795c330b
+      internalID: 320259781168622737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_200
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09bfa3c387ea70b25bd2791285d461c4
+      internalID: 905285636361824625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_201
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97a42209757cfff5ebac160b92eb51ac
+      internalID: 881663203412057235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_202
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94254b440d0ae10c8f149814e715ead3
+      internalID: 835815965415380355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_203
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6b9c9021c4701b731931b23228f5952
+      internalID: 320196766250524927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_204
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34e19a40586f7e755fe85cf770bc2874
+      internalID: 1062955741150315803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_205
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05ba28c673743faca96468ec4fba0ed3
+      internalID: 311479645076914565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_206
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5b9a4ed5a6badbf41e8f75f4e83b3ba
+      internalID: 828477478432631492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_207
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 33
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b753d475a4399742cb5c6ff590b4790
+      internalID: 840315094052330312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_208
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aa6600c97ad73ac397c1bc32459681f
+      internalID: 348840955257897568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_209
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abfcbefbc7a29e16fd4a02d0177b849e
+      internalID: 909621059945080504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_210
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80590fa79e5cf0cebbc9b3821142d147
+      internalID: 978482915084174101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_211
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6b134a349ccd38f9bb20d429644ce1b
+      internalID: 468203051366580426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_212
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b276d723b8add6f33ebcc56a5fb2ac3
+      internalID: 1002164591950425046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_213
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e4ce767f883d0b80d9cb484a5b9e295
+      internalID: 918043303241589324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_214
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8172bdbeb0da5ae3b32af7a2e7c6e952
+      internalID: 26324191146407892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_215
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5fbac12f9136cffc47cb2a6e38de8ad
+      internalID: 228571149221716734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_216
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa3ab66804378767594f06c0fecfebfa
+      internalID: 93390273389453932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_217
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc1ce104b0abe8d70a72eae00f7d0009
+      internalID: 32446585717933838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_218
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 016de9568ee924d7dbf3f73495e79006
+      internalID: 38891769895992302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_219
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c1637098d7da9890174c9d426462371
+      internalID: 484387291186184616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_220
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 541634851fdc061999ab3777cebcda2e
+      internalID: 112463650467032915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_221
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb715fd78fc6f30627548cf37b49f87c
+      internalID: 858758627410170350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_222
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1404eac371054b20e98bf220ac87e0bb
+      internalID: 359697526225011764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_223
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 22
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca905f0b5ee2607704d09931352acdc0
+      internalID: 1102623470517432755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_224
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bd582d4360e3ad812d78ae33c0b89aa
+      internalID: 258347424061529684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_225
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec3b2bac17b0a49b50d1fc62d45c67ab
+      internalID: 341803054962396990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_226
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 860bc53638e63f1df14c9f5b3731c53d
+      internalID: 865481059362637901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_227
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce32cd7823ef8a6aa0e3a24754dae55d
+      internalID: 373613925162513769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_228
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f56e96c40ab085fde240d6a94853095
+      internalID: 661024230091799895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_229
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6daae87445ae2abbd4c0b4813534337
+      internalID: 463916411978327657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_230
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20ae811dbe96d39912e83400ebbe55c9
+      internalID: 486012212890101022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_231
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c379eb3ec53091ba939d7f939f5aec75
+      internalID: 199527452381291994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_232
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 738c59c822eb35d4793285275510b95b
+      internalID: 714968873942138380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_233
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3d85e142024d29044a34b6627e00a7f
+      internalID: 446423954022986170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_234
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3789dddc3095e0e835feb044d2cd2690
+      internalID: 336474237000769520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_235
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 309d4b12ef88b896053b391fe76e5184
+      internalID: 701588819259373155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_236
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eba30bbf6c634da18e58b7032519420
+      internalID: 160913094224219466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_237
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09575305509c407bbdc0fd2ffb674dba
+      internalID: 238309205083837315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_238
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 147a7d406f92ee6c5516a84eeb1c9c15
+      internalID: 762583775628196170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_239
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 11
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1fd8805d82c346353ffa3d51a3d308
+      internalID: 983262528411157967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_240
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4564ed267fd5a33d4f0dd6296bd4a757
+      internalID: 1110317781361590220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_241
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46c3d230c7a5cff10e615ffb0588b01
+      internalID: 247634221735614272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_242
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d352012e2159299c3658cad4022f87fa
+      internalID: 296427894928298159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_243
+      rect:
+        serializedVersion: 2
+        x: 33
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 320500bb879589832829ad4d9ef2d09a
+      internalID: 37721819922640187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_244
+      rect:
+        serializedVersion: 2
+        x: 44
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 423bddeb3ed662670bd542e3e795b83d
+      internalID: 396582351208140684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_245
+      rect:
+        serializedVersion: 2
+        x: 55
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128c855df94ff8304df021fc79841cbb
+      internalID: 942488624934234473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_246
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8523c0031a1ffa98550e5b0977bfd208
+      internalID: 725180405064646032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_247
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 434555003964d65bb77b49df1ef0b38f
+      internalID: 687532908130487798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_248
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3245d526012f3d6de29042134a848d03
+      internalID: 757214318821655324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_249
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 670dc00a1c4503d8e748916514b3e8f5
+      internalID: 119846868885491297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_250
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd0442450d0e1591cf77df7ee4ec24b0
+      internalID: 678879404411495843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_251
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16f03f9566848e62b0534e13c266709e
+      internalID: 909535193470227192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_252
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: efaafb7c992701586fb3d108023ad175
+      internalID: 707365696699426159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_253
+      rect:
+        serializedVersion: 2
+        x: 143
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ffd811832df3cd4c8e4b64fca9e1762
+      internalID: 319012619090665096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_254
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8277738209ac8ecf72e900fe016c91a
+      internalID: 967676827265901706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: AcornBits_255
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 0
+        width: 11
+        height: 11
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7980c652212164eea7f95d3d7f4e0003
+      internalID: 481363881545144843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3527c40b39d47bb91c6c44c4a0c00cb
+      internalID: 4383248966414449320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 336d6048f146384499cf20fb91b5535d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      AcornBits_0: 671970165299219485
+      AcornBits_1: 321653271272358393
+      AcornBits_2: 1069313647495409140
+      AcornBits_3: 160590989256220461
+      AcornBits_4: 947406843970724375
+      AcornBits_5: 201415417422169279
+      AcornBits_6: 336782331285250027
+      AcornBits_7: 334436756274341830
+      AcornBits_8: 154709648492248193
+      AcornBits_9: 702726600484172893
+      AcornBits_10: 101669154861142524
+      AcornBits_11: 774574988308251788
+      AcornBits_12: 738310564799251811
+      AcornBits_13: 650157452882871558
+      AcornBits_14: 481953496464242096
+      AcornBits_15: 1063293923648057258
+      AcornBits_16: 474917271917412999
+      AcornBits_17: 112729041816828826
+      AcornBits_18: 209377830786326827
+      AcornBits_19: 538540418994265466
+      AcornBits_20: 978512703865002212
+      AcornBits_21: 66904000707175071
+      AcornBits_22: 630474338548897385
+      AcornBits_23: 429677040183374875
+      AcornBits_24: 651177310344475839
+      AcornBits_25: 1053932983494076864
+      AcornBits_26: 590049976370273233
+      AcornBits_27: 29044330618964450
+      AcornBits_28: 104213408475977808
+      AcornBits_29: 845415449857925682
+      AcornBits_30: 399414023869166564
+      AcornBits_31: 628661932464536135
+      AcornBits_32: 647308114675342352
+      AcornBits_33: 979004072547957187
+      AcornBits_34: 311499441570709858
+      AcornBits_35: 116512616803391810
+      AcornBits_36: 190461980960472512
+      AcornBits_37: 449101302252742633
+      AcornBits_38: 301531200542898404
+      AcornBits_39: 505176678885328890
+      AcornBits_40: 318711469096610968
+      AcornBits_41: 451815916131799704
+      AcornBits_42: 927660458621593364
+      AcornBits_43: 651136861501787712
+      AcornBits_44: 913920995584036933
+      AcornBits_45: 417378359241259743
+      AcornBits_46: 273138037735596678
+      AcornBits_47: 598253365644034794
+      AcornBits_48: 1096036836826062428
+      AcornBits_49: 1058804210433860036
+      AcornBits_50: 209979338766329971
+      AcornBits_51: 138609533318595432
+      AcornBits_52: 9993084522138183
+      AcornBits_53: 170710425907216829
+      AcornBits_54: 634084547377739882
+      AcornBits_55: 914806208731275726
+      AcornBits_56: 404461188838194391
+      AcornBits_57: 873574833214475509
+      AcornBits_58: 1145791515735929686
+      AcornBits_59: 257763654595805936
+      AcornBits_60: 983543091459379208
+      AcornBits_61: 36950891756822830
+      AcornBits_62: 561200188369912304
+      AcornBits_63: 170377523064976028
+      AcornBits_64: 428138001390670752
+      AcornBits_65: 772396164940909576
+      AcornBits_66: 1145885713112580596
+      AcornBits_67: 524590490190342776
+      AcornBits_68: 198415412062928544
+      AcornBits_69: 903392911316988001
+      AcornBits_70: 964774491953196938
+      AcornBits_71: 1112560990616864228
+      AcornBits_72: 784289344838200943
+      AcornBits_73: 612807897869428652
+      AcornBits_74: 566045736705126713
+      AcornBits_75: 749341817992185583
+      AcornBits_76: 829514911039449556
+      AcornBits_77: 91045681011304930
+      AcornBits_78: 87110180246053211
+      AcornBits_79: 819759408404079604
+      AcornBits_80: 1118594944308314951
+      AcornBits_81: 126970337607589516
+      AcornBits_82: 1035885209638180837
+      AcornBits_83: 422266708659103247
+      AcornBits_84: 558960004633422219
+      AcornBits_85: 595047076165187259
+      AcornBits_86: 1103663310889213863
+      AcornBits_87: 1124470617845067176
+      AcornBits_88: 671208958028060914
+      AcornBits_89: 251593059237219067
+      AcornBits_90: 363065428636388570
+      AcornBits_91: 1030493540104857422
+      AcornBits_92: 211229279381003613
+      AcornBits_93: 168809980642796215
+      AcornBits_94: 204742956951166717
+      AcornBits_95: 786132270408962202
+      AcornBits_96: 751235735809711459
+      AcornBits_97: 429237650093193584
+      AcornBits_98: 50606092835758993
+      AcornBits_99: 967801551164575352
+      AcornBits_100: 154904408838894221
+      AcornBits_101: 1118199092069571712
+      AcornBits_102: 699551765671904675
+      AcornBits_103: 646444532477916112
+      AcornBits_104: 41217166706403775
+      AcornBits_105: 761490070229767757
+      AcornBits_106: 778325464379363599
+      AcornBits_107: 714018285180992209
+      AcornBits_108: 279268314521526428
+      AcornBits_109: 805787758186002773
+      AcornBits_110: 1100696417396782750
+      AcornBits_111: 545877616863280124
+      AcornBits_112: 673082713473512912
+      AcornBits_113: 1131793321478257415
+      AcornBits_114: 58875345852917862
+      AcornBits_115: 1086844505889061329
+      AcornBits_116: 1126012698953366843
+      AcornBits_117: 698134207912262978
+      AcornBits_118: 423886581992821123
+      AcornBits_119: 299439836501456061
+      AcornBits_120: 399181231192807815
+      AcornBits_121: 636578271747290391
+      AcornBits_122: 928829870551792748
+      AcornBits_123: 529607240237912630
+      AcornBits_124: 900183190492667527
+      AcornBits_125: 828639168929577591
+      AcornBits_126: 798163495433654170
+      AcornBits_127: 1124347516125508075
+      AcornBits_128: 243424389504240510
+      AcornBits_129: 991890564714051865
+      AcornBits_130: 120527121197857426
+      AcornBits_131: 905077515434085321
+      AcornBits_132: 464581848844733950
+      AcornBits_133: 1147790644572314358
+      AcornBits_134: 169208135337640516
+      AcornBits_135: 384957838814768371
+      AcornBits_136: 675012792153963129
+      AcornBits_137: 606486402600791391
+      AcornBits_138: 344547410174342155
+      AcornBits_139: 411276415802850604
+      AcornBits_140: 404084049881709564
+      AcornBits_141: 348181870774312034
+      AcornBits_142: 250656078766810294
+      AcornBits_143: 213462858773009778
+      AcornBits_144: 932488113447495841
+      AcornBits_145: 918395773947775154
+      AcornBits_146: 60985790018507491
+      AcornBits_147: 827513690496148493
+      AcornBits_148: 30516614459170733
+      AcornBits_149: 854944052405635378
+      AcornBits_150: 768979078814737918
+      AcornBits_151: 718389121225998557
+      AcornBits_152: 213333485824252872
+      AcornBits_153: 1096796054586627856
+      AcornBits_154: 172184451053627395
+      AcornBits_155: 1080284815451320484
+      AcornBits_156: 294878615546140557
+      AcornBits_157: 180440348038860060
+      AcornBits_158: 343240401439952006
+      AcornBits_159: 858154071922338861
+      AcornBits_160: 900612017352278052
+      AcornBits_161: 416012273518278817
+      AcornBits_162: 950555845888547943
+      AcornBits_163: 539518589654156746
+      AcornBits_164: 1118489045830909669
+      AcornBits_165: 101544590507134935
+      AcornBits_166: 346645067365497139
+      AcornBits_167: 244597814126898270
+      AcornBits_168: 36857540419501236
+      AcornBits_169: 895654777326668801
+      AcornBits_170: 407165550547040336
+      AcornBits_171: 683852762518058403
+      AcornBits_172: 132511775191468276
+      AcornBits_173: 1038315510388405212
+      AcornBits_174: 615918540660938122
+      AcornBits_175: 366897250515651250
+      AcornBits_176: 571947067169688168
+      AcornBits_177: 42357729326595833
+      AcornBits_178: 626868477146085721
+      AcornBits_179: 824421756656401016
+      AcornBits_180: 294539484929378610
+      AcornBits_181: 723788139525171603
+      AcornBits_182: 613888542490892693
+      AcornBits_183: 599097597595827421
+      AcornBits_184: 657774228531315361
+      AcornBits_185: 764966623510053539
+      AcornBits_186: 632040788976870272
+      AcornBits_187: 849414367889159900
+      AcornBits_188: 627017669871844197
+      AcornBits_189: 87731665140494286
+      AcornBits_190: 910729995210610862
+      AcornBits_191: 836016504161027140
+      AcornBits_192: 445896082718867030
+      AcornBits_193: 557756097936032595
+      AcornBits_194: 567194244243419437
+      AcornBits_195: 448516635784349331
+      AcornBits_196: 73394151981940221
+      AcornBits_197: 27163229879570746
+      AcornBits_198: 440337816159307204
+      AcornBits_199: 320259781168622737
+      AcornBits_200: 905285636361824625
+      AcornBits_201: 881663203412057235
+      AcornBits_202: 835815965415380355
+      AcornBits_203: 320196766250524927
+      AcornBits_204: 1062955741150315803
+      AcornBits_205: 311479645076914565
+      AcornBits_206: 828477478432631492
+      AcornBits_207: 840315094052330312
+      AcornBits_208: 348840955257897568
+      AcornBits_209: 909621059945080504
+      AcornBits_210: 978482915084174101
+      AcornBits_211: 468203051366580426
+      AcornBits_212: 1002164591950425046
+      AcornBits_213: 918043303241589324
+      AcornBits_214: 26324191146407892
+      AcornBits_215: 228571149221716734
+      AcornBits_216: 93390273389453932
+      AcornBits_217: 32446585717933838
+      AcornBits_218: 38891769895992302
+      AcornBits_219: 484387291186184616
+      AcornBits_220: 112463650467032915
+      AcornBits_221: 858758627410170350
+      AcornBits_222: 359697526225011764
+      AcornBits_223: 1102623470517432755
+      AcornBits_224: 258347424061529684
+      AcornBits_225: 341803054962396990
+      AcornBits_226: 865481059362637901
+      AcornBits_227: 373613925162513769
+      AcornBits_228: 661024230091799895
+      AcornBits_229: 463916411978327657
+      AcornBits_230: 486012212890101022
+      AcornBits_231: 199527452381291994
+      AcornBits_232: 714968873942138380
+      AcornBits_233: 446423954022986170
+      AcornBits_234: 336474237000769520
+      AcornBits_235: 701588819259373155
+      AcornBits_236: 160913094224219466
+      AcornBits_237: 238309205083837315
+      AcornBits_238: 762583775628196170
+      AcornBits_239: 983262528411157967
+      AcornBits_240: 1110317781361590220
+      AcornBits_241: 247634221735614272
+      AcornBits_242: 296427894928298159
+      AcornBits_243: 37721819922640187
+      AcornBits_244: 396582351208140684
+      AcornBits_245: 942488624934234473
+      AcornBits_246: 725180405064646032
+      AcornBits_247: 687532908130487798
+      AcornBits_248: 757214318821655324
+      AcornBits_249: 119846868885491297
+      AcornBits_250: 678879404411495843
+      AcornBits_251: 909535193470227192
+      AcornBits_252: 707365696699426159
+      AcornBits_253: 319012619090665096
+      AcornBits_254: 967676827265901706
+      AcornBits_255: 481363881545144843
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

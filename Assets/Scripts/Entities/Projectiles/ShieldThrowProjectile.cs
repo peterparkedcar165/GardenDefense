@@ -36,6 +36,12 @@ public class ShieldThrowProjectile : Projectile
     // flying to an insect instead of along its line, and whether that is the one it comes down at
     private bool homing, landing;
 
+    // the light round it (Tommy, 2027-01-02, BucklerFlight), and the way it flies as it is drawn, 1 long
+    private BucklerFlight _light;
+    public Vector2 Way => _light != null ? _light.Way : (Vector2)direction;
+    // well over the ground, after a flyer
+    public bool UpInTheAir => VisualHeightOffset > 0.25f;
+
     public void Initialize(Vector3 landPosition, float damage, DamageType damageType, ElementalType elementalType, float speed, Plant source,
         System.Action<Insect> onHit, System.Action<Vector3, Insect, float> onLanded, int bounces = 0, float bounceRange = 0f, Insect flyer = null)
     {
@@ -60,6 +66,11 @@ public class ShieldThrowProjectile : Projectile
         CircleCollider2D body = GetComponent<CircleCollider2D>();
         reach = body != null ? body.radius : baseHitboxRadius;
         FaceFlight();
+        SpriteRenderer drawn = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
+        if (drawn == null) return;
+        Vector2 way = landPosition - transform.position;
+        if (climbing) way.y += climbTo - VisualHeightOffset;
+        _light = BucklerFlight.Out(this, drawn, way.normalized);
     }
 
     // how high over its ground spot a flyer's body is drawn, 0 for an insect on the ground
@@ -183,10 +194,19 @@ public class ShieldThrowProjectile : Projectile
     // one insect struck: the throw's damage here, the Knight's stun through onHit
     private void Strike(Insect insect)
     {
-        insect.Damage(projectileDamage, damageType, elementalType, source, true, HitTags);
-        PlaySound(hit);
+        Hit(insect);
         struck.Add(insect);
         onHit?.Invoke(insect);
+    }
+
+    // its light is held before the hit, which can be the insect's end
+    private void Hit(Insect insect)
+    {
+        BodySpot on = BodyLights.Hold(insect);
+        insect.Damage(projectileDamage, damageType, elementalType, source, true, HitTags);
+        AcornHit.Struck(on, Way);
+        _light?.Turned();
+        PlaySound(hit);
     }
 
     // on to the nearest insect not yet struck within bounceRange and in sight, while bounces are
@@ -274,11 +294,11 @@ public class ShieldThrowProjectile : Projectile
 
         if (hitInsect != null && !alreadyStruck)
         {
-            hitInsect.Damage(projectileDamage, damageType, elementalType, source, true, HitTags);
-            PlaySound(hit);
+            Hit(hitInsect);
             onHit?.Invoke(hitInsect);
         }
 
+        _light?.Over();
         onLanded?.Invoke(position, hitInsect, VisualHeightOffset);
         OnBeforeDestroy();
         Destroy(gameObject);

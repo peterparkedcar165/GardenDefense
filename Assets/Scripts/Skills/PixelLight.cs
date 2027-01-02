@@ -72,5 +72,17 @@ public class PixelLight
         look.SetVector(FromId, new Vector4(at.x * x + sprite.pivot.x, at.y * y + sprite.pivot.y, 0f, 0f));
     }
 
+    // the same for a picture nothing shows, drawn in a square of its own size, a pixel of it on every game pixel
+    public void Read(Sprite sprite, bool flipped)
+    {
+        Rect cell = sprite.rect;
+        Texture2D sheet = sprite.texture;
+        look.SetTexture(SheetId, sheet);
+        look.SetVector(SheetSizeId, new Vector4(1f / sheet.width, 1f / sheet.height, 0f, 0f));
+        look.SetVector(CellId, new Vector4(cell.x, cell.y, cell.width, cell.height));
+        look.SetVector(ToCellId, new Vector4(flipped ? -1f : 1f, 0f, 0f, 1f));
+        look.SetVector(FromId, new Vector4(flipped ? cell.width : 0f, 0f, 0f, 0f));
+    }
+
     public void Gone() => Object.Destroy(look);
 }

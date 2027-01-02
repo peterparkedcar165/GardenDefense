@@ -433,6 +433,13 @@ MonoBehaviour:
   shieldProjectilePrefab: {fileID: 7388594979766616069, guid: b6f533dece6003441b9e57288542a7ee, type: 3}
   shieldPrefab: {fileID: 3542048050096898586, guid: c2446ee1ca454f14b6963eae3fce164e, type: 3}
   shieldFxRenderer: {fileID: 2386672044850703334}
+  shieldSpinFrames:
+  - {fileID: 842476325205693385, guid: 3c0b0dbb10ef94444ba4a4e41f233000, type: 3}
+  - {fileID: 5802019773117276312, guid: 3c0b0dbb10ef94444ba4a4e41f233000, type: 3}
+  - {fileID: -3373595468377235685, guid: 3c0b0dbb10ef94444ba4a4e41f233000, type: 3}
+  - {fileID: 4123224237844608904, guid: 3c0b0dbb10ef94444ba4a4e41f233000, type: 3}
+  - {fileID: 3669419130208391516, guid: 3c0b0dbb10ef94444ba4a4e41f233000, type: 3}
+  - {fileID: -3266941044915343854, guid: 3c0b0dbb10ef94444ba4a4e41f233000, type: 3}
   attackClipFrameRate: 12
   attackClipFrames: 12
   downStrikeFrame: 2

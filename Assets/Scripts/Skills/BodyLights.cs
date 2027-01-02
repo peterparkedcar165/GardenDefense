@@ -15,6 +15,9 @@ public class BodyLights : MonoBehaviour
     private readonly List<BodySpot> spots = new List<BodySpot>();
     private readonly Stack<BodySpot> spare = new Stack<BodySpot>();
     private readonly Dictionary<Entity, BodySpot> byBody = new Dictionary<Entity, BodySpot>();
+    // the ones on no body
+    private readonly List<LightSpot> open = new List<LightSpot>();
+    private readonly Stack<LightSpot> spareOpen = new Stack<LightSpot>();
 
     private static BodyLights Shared
     {
@@ -28,6 +31,7 @@ public class BodyLights : MonoBehaviour
                 HealLight.Forget();
                 SnowMarkLight.Forget();
                 ReactionLight.Forget();
+                StunLight.Forget();
                 shared = new GameObject("BodyLights") { layer = LayerMask.NameToLayer("Ignore Raycast") }.AddComponent<BodyLights>();
             }
             return shared;
@@ -67,6 +71,28 @@ public class BodyLights : MonoBehaviour
         spot = null;
     }
 
+    // a spot of its own round something that is drawn in this layer and at this order, until it is closed
+    public static LightSpot Open(int sortingLayer, int order)
+    {
+        BodyLights lights = Shared;
+        LightSpot spot = lights.spareOpen.Count > 0 ? lights.spareOpen.Pop() : new LightSpot(lights.transform);
+        spot.Open(sortingLayer, order);
+        lights.open.Add(spot);
+        return spot;
+    }
+
+    public static void Close(ref LightSpot spot)
+    {
+        BodyLights lights = Shared;
+        if (spot != null && lights.open.Remove(spot))
+        {
+            spot.Finish();
+            spot.PutAway();
+            lights.spareOpen.Push(spot);
+        }
+        spot = null;
+    }
+
     private void LateUpdate()
     {
         float seconds = Time.deltaTime;
@@ -79,6 +105,7 @@ public class BodyLights : MonoBehaviour
         }
         foreach (BodySpot spot in spots) spot.Place();
         foreach (BodyShow show in shows) show.Draw();
+        foreach (LightSpot spot in open) spot.Finish();
         for (int i = spots.Count - 1; i >= 0; i--)
         {
             BodySpot spot = spots[i];
@@ -96,5 +123,7 @@ public class BodyLights : MonoBehaviour
     {
         foreach (BodySpot spot in spots) spot.Gone();
         foreach (BodySpot spot in spare) spot.Gone();
+        foreach (LightSpot spot in open) spot.Gone();
+        foreach (LightSpot spot in spareOpen) spot.Gone();
     }
 }

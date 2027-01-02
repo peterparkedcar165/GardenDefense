@@ -9,10 +9,8 @@ public class StunEffect : HardCrowdControl
     public override string GetName() => "<color=#FFD700>Stun</color>";
     public override string GetDescription() => "Prevent any action.";
 
-    public override void OnApply()
-    {
-        // nothing special applies here neither
-    }
+    // stars circle over whoever is Stunned, whoever it is from (Tommy, 2027-01-02)
+    public override void OnApply() => StunLight.On(target);
 
     public override void OnExpire()
     {

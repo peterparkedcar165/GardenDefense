@@ -7,8 +7,8 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: AcornHits
-  m_Shader: {fileID: 4800000, guid: 16c8c0805ebd85dcf2b01fe7a61f05dd, type: 3}
+  m_Name: AcornBit
+  m_Shader: {fileID: 4800000, guid: 5a4de951d083c06351e3503fd4b55111, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
   m_ValidKeywords: []
