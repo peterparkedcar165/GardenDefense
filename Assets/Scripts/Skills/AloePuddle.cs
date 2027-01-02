@@ -142,6 +142,11 @@ public class AloePuddle : MonoBehaviour
         go.transform.SetParent(visual, false);
         SpriteMask mask = go.AddComponent<SpriteMask>();
         mask.sprite = look.sprite;
+        // only for the puddles' copies, and not for what else goes by a mask (the Leaf Assassin's afterimages)
+        mask.isCustomRangeActive = true;
+        mask.frontSortingLayerID = mask.backSortingLayerID = SortingLayer.NameToID(OverPotsLayer);
+        mask.frontSortingOrder = OverPotsOrder + 1;
+        mask.backSortingOrder = OverPotsOrder - 1;
     }
 
     // is this spot in any puddle that hasn't dried up

@@ -174,6 +174,7 @@ public class LeafAssassin : Aura
         Entity.OnEntityDied -= OnAnyEntityDied;
         Entity.OnEntityHit -= OnAnyEntityHit;
         Unnotice();
+        if (_cutOut != null) Destroy(_cutOut.gameObject);
     }
 
     // his ghost lies on his tile the way he stands there, not as he was out on the path
@@ -1258,13 +1259,34 @@ public class LeafAssassin : Aura
             Mathf.Abs(across) > 0.05f ? across > 0f : _faceRight, _place != Place.Cutting && Invisible ? InvisibleAlpha : 1f, _run.InAir ? _restOrder + 1 : _restOrder);
     }
 
-    // his body as it was last drawn. none while he is gone between two strikes, and one a frame at most. none while he is Invisible
-    // either: each starts right under him and showed through him, so he seemed to blink as he ran (Tommy, 2027-01-02)
+    // his body as it was last drawn. none while he is gone between two strikes, and one a frame at most
     private void LeaveImage()
     {
-        if (_imageFrame == Time.frameCount || (_place == Place.Cutting ? Faded : Invisible)) return;
+        if (_imageFrame == Time.frameCount || (_place == Place.Cutting && Faded)) return;
         _imageFrame = Time.frameCount;
         LeafTrail.Leave(_body, NormalSpriteMaterial);
+    }
+
+    // while he is Invisible his afterimages aren't drawn where he is himself: each starts right under him and showed through him, so he
+    // seemed to blink as he ran (Tommy, 2027-01-02: "i would like his afterimage to stay, but just without the jittery effect"). a mask
+    // in his shape that only they go by (LeafTrail.CutOut), put where he is once he is posed
+    private SpriteMask _cutOut;
+
+    private void CutOutOfImages()
+    {
+        bool on = Invisible && _place != Place.Cutting && _body.enabled && _body.sprite != null;
+        if (_cutOut == null)
+        {
+            if (!on) return;
+            _cutOut = LeafTrail.CutOut(_body, _restOrder);
+        }
+        if (_cutOut.enabled != on) _cutOut.enabled = on;
+        if (!on) return;
+        _cutOut.sprite = _body.sprite;
+        Vector3 scale = _body.transform.lossyScale;
+        if (_body.flipX) scale.x = -scale.x;
+        _cutOut.transform.SetPositionAndRotation(_body.transform.position, _body.transform.rotation);
+        _cutOut.transform.localScale = scale;
     }
 
     private void Puff(Vector2 at, int leaves) => LeafPuff.Show(At(at), LeafStats != null ? LeafStats.leaf : null, _body, leaves);
@@ -1300,6 +1322,7 @@ public class LeafAssassin : Aura
         SetSeen(_place == Place.Cutting ? _dash != null ? 1f : IsSelected ? CuttingAlpha : 0f : Invisible ? InvisibleAlpha : 1f);
         // now that he is posed where he is
         if (_trail >= (_dash != null && _place != Place.Cutting ? DashTrailEvery : TrailEvery)) { _trail = 0f; LeaveImage(); }
+        CutOutOfImages();
         SyncOutline();
         KeepCircleOnTile();
     }

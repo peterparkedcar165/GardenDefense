@@ -84,8 +84,21 @@ public class LeafTrail : MonoBehaviour
         trail.drawn.sharedMaterial = normal != null ? normal : body.sharedMaterial;
         trail.drawn.sortingLayerID = body.sortingLayerID;
         trail.drawn.sortingOrder = order - 1;
+        trail.drawn.maskInteraction = SpriteMaskInteraction.VisibleOutsideMask;
         trail.Show();
         return trail;
+    }
+
+    // a mask that hides the afterimages where it is, and nothing else: it only counts for the orders they are drawn at. order: his body's
+    // as he stands. an object of its own, as a mask in the group he is in under the tree tops would only count in there
+    public static SpriteMask CutOut(SpriteRenderer body, int order)
+    {
+        SpriteMask mask = new GameObject("Leaf Trail Cut Out") { layer = body.gameObject.layer }.AddComponent<SpriteMask>();
+        mask.isCustomRangeActive = true;
+        mask.frontSortingLayerID = mask.backSortingLayerID = body.sortingLayerID;
+        mask.frontSortingOrder = order + 2;
+        mask.backSortingOrder = order - 2;
+        return mask;
     }
 
     private void Update()
