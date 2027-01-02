@@ -115,13 +115,9 @@ public class SnowBondLight : IceShow
         }
     }
 
-    // where it stands now: the Leaf Assassin's tile, and not where he is off to (the prompt's proposal)
-    private static Vector2 FeetOf(Plant plant)
-    {
-        Vector3 feet = plant.Feet;
-        if (plant.SharesTile && plant.occupiedTile != null) feet += plant.occupiedTile.transform.position - plant.BodySpot;
-        return (Vector2)feet * GlowArt.PixelsPerTile + new Vector2(0f, OverFeet + 0.5f);
-    }
+    // where it stands now. it goes along with the Leaf Assassin wherever he is (Tommy, 2027-01-02: "the link should follow the leaf ranger
+    // rather than the tile it belongs to")
+    private static Vector2 FeetOf(Plant plant) => (Vector2)plant.Feet * GlowArt.PixelsPerTile + new Vector2(0f, OverFeet + 0.5f);
 
     private static bool Seen(Plant plant)
     {
