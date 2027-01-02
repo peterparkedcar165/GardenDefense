@@ -67,6 +67,7 @@ public class PoisonShroom : Shooter
         base.Awake();
         LoadData();
         SetUpFloat();
+        MindLook.Load();
 
         // LoadData already applied any skill tree path1LevelAdder/path3LevelAdder ("+1 Effective X
         // Point" nodes) and recomputed effectivePath1/3Level from them, so re-running these hooks
@@ -205,22 +206,14 @@ public class PoisonShroom : Shooter
         Insect insect = picked != null ? picked.GetComponent<Insect>() : null;
         if (insect == null || !insect.IsAlive) return;
         FlashEyes();
-        MindAfterimage.Show(this, MainRenderer, OwnAfterimageGrowth, OwnAfterimageLength);
-        LitHighlight.Flash(this, MainRenderer, AttackPink, OwnAfterimageLength);
-        // a psychic ring opens on him, and one closes on the insect just as the hit lands (Tommy, 2026-12-26, MindRing)
-        MindRing.Open(this, ringSprite);
-        MindRing.Close(this, insect, ringSprite, HitDelay);
-        List<Insect> crowd = null;
-        if (SkillTreeManager.HasUnlock(this, CrowdControlUnlock))
-        {
-            crowd = NearestTo(insect, CrowdTargets, CrowdRadius, Exposed);
-            foreach (Insect other in crowd) MindRing.Close(this, other, ringSprite, HitDelay);
-        }
-        StartCoroutine(HitAfterDelay(insect, crowd));
+        List<Insect> crowd = SkillTreeManager.HasUnlock(this, CrowdControlUnlock) ? NearestTo(insect, CrowdTargets, CrowdRadius, Exposed) : null;
+        // the light on him and on them until just after the hit (Tommy, 2027-01-01, MindAttack; the rings, the afterimages and the pink
+        // edges of 2026-12-25 and 26 until then)
+        StartCoroutine(HitAfterDelay(insect, crowd, MindAttack.Begin(this, insect, crowd, HitDelay)));
     }
 
     // an insect his mind can still get at: a living enemy, not under the ground nor carried by another
-    private static bool Exposed(Insect insect) =>
+    public static bool Exposed(Insect insect) =>
         insect != null && insect.IsAlive && insect.team != Team.Friendly && !insect.isBurrowed && insect.carriedBy == null;
 
     // the insects nearest another one, the nearest first: at most count of them, within radius tiles of it
@@ -236,15 +229,6 @@ public class PoisonShroom : Shooter
         return near;
     }
 
-    // Tommy, 2026-12-25: "add the same afterimage on the poison shroom himself the moment he attacks, but with a strength of
-    // 1.2". its 0.8 seconds are twice the hit's delay, so it is at its biggest as the hit lands. the target's has a length of
-    // its own (MindAfterimage.Length)
-    private const float OwnAfterimageGrowth = 1.2f, OwnAfterimageLength = 0.8f;
-
-    // Tommy, 2026-12-25: "when the poison shroom attacks, please give it a slight pink highlight. (affected by light)": it comes
-    // and goes with his afterimage (LitHighlight). the pink of the Magic and On-Hit texts (Claude's pick)
-    private static readonly Color AttackPink = new Color32(0xFF, 0x80, 0xC0, 0xFF);
-
     // Tommy, 2026-12-25: "the attack will have a 0.4 delay before it can hit the target". his sound (data.attackSound,
     // psychic_soft, Tommy's) plays as he unleashes it, a swell that is loudest as the hit lands
     private float HitDelay => Mathf.Max(0f, PSData?.attackHitDelay ?? 0.4f);
@@ -252,7 +236,7 @@ public class PoisonShroom : Shooter
     // once unleashed it lands on its insect wherever that one went meanwhile, his being stunned doesn't stop it either. if
     // that insect died, turned friendly, burrowed or was picked up since, it lands on whoever his targeting picks now. those
     // of the crowd (Crowd Control, null without it) it can't get at any more are left out, and none is hit twice
-    private IEnumerator HitAfterDelay(Insect insect, List<Insect> crowd)
+    private IEnumerator HitAfterDelay(Insect insect, List<Insect> crowd, MindAttack light)
     {
         if (HitDelay > 0f) yield return WaitUnfrozen(HitDelay);
         if (!IsAlive) yield break;
@@ -262,35 +246,37 @@ public class PoisonShroom : Shooter
             insect = again != null ? again.GetComponent<Insect>() : null;
         }
         bool landed = insect != null && insect.IsAlive;
-        if (landed) insect.Damage(attackDamage, damageType, elementalType, this, true, MindTags);
-        if (crowd == null) yield break;
-        foreach (Insect other in crowd)
+        if (landed)
         {
-            if (other == insect || !Exposed(other)) continue;
-            other.Damage(attackDamage * CrowdDamage, damageType, elementalType, this, true, landed ? CrowdTags : MindTags);
-            landed = true;
+            light.Land(insect);
+            insect.Damage(attackDamage, damageType, elementalType, this, true, MindTags);
         }
+        if (crowd != null)
+            foreach (Insect other in crowd)
+            {
+                if (other == insect || !Exposed(other)) continue;
+                light.Land(other);
+                other.Damage(attackDamage * CrowdDamage, damageType, elementalType, this, true, landed ? CrowdTags : MindTags);
+                landed = true;
+            }
+        light.Over();
     }
 
-    // the hit landed and the insect lives (Entity.HandleOnHitEffects): Neurotoxin, and the afterimage of the insect swelling and
-    // settling back (MindAfterimage, Tommy: "when it deals the damage, there's an afterimage of the target that grows up and back
-    // down"). his pink highlight comes and goes with it (Tommy: "i want it on the targeted insect too when it gets attacked").
+    // the hit landed and the insect lives (Entity.HandleOnHitEffects): Neurotoxin.
     // Neurotoxin is an on hit effect (Tommy, 2026-12-26: "it should be an on hit thing, so essentially echo seed would proc it
     // twice, which is unneeded unless that one plant growth node is unlocked"): an Echo Seed puts it on a second time, which
     // only starts its time over, but adds it once more with Mind Torture (NeurotoxinEffect.OnCopiedForEcho). so Echo Seed drops
     // for him only once that node is bought (Tommy, 2026-12-27; the condition on EchoSeedMulchData.asset)
     public void OnMindHit(Insect insect)
     {
-        MindAfterimage.Show(insect);
-        LitHighlight.Flash(insect, insect.MainRenderer, AttackPink, MindAfterimage.Length);
         insect.ApplyEffect(new NeurotoxinEffect(insect, NeurotoxinDuration, this));
     }
 
     // his eyes light up as he does it (the prompt's, placeholder art: eyeFlashSprite, only his eye pixels, brighter), over
     // his sprite, turned with it. drawn for open eyes, so not on the frames of his idle he blinks on (blinkFrames, 8 to 10)
-    private const float EyeFlashTime = 0.3f;
+    private const float EyeFlashTime = 0.5f;
     [SerializeField] private Sprite eyeFlashSprite;
-    // the ring of his attack and of Mind Control (Tommy's art, MindRing)
+    // the ring of Mind Control (Tommy's art, MindRing)
     [SerializeField] private Sprite ringSprite;
     [SerializeField] private Sprite[] blinkFrames;
     private SpriteRenderer _eyes;

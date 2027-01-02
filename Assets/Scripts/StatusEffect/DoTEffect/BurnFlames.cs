@@ -63,7 +63,7 @@ public class BurnFlames : MonoBehaviour
         }
 
         // no new flames while it can't be seen (fog, darkness)
-        private bool Seen => body != null && body.enabled && !body.forceRenderingOff && body.gameObject.activeInHierarchy && body.color.a > 0f;
+        private bool Seen => body != null && body.enabled && !BodySpot.IsOff(body) && body.gameObject.activeInHierarchy && body.color.a > 0f;
 
         public void Burn(float seconds)
         {

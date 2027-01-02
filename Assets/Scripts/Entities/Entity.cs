@@ -97,6 +97,18 @@ public abstract class Entity : MonoBehaviour
     public Material NormalSpriteMaterial => _originalMaterial;
     // the tint it wears right now, null for none (its reflection in the water wears it too)
     public Material SpriteTint => _tintMaterial;
+    // the colour a hit gives it right now, its alpha how much of it (HitFlash), for a copy that stands in for it (BodySpot)
+    public Color HitColor
+    {
+        get
+        {
+            if (_flashCoroutine == null || _flashMaterial == null) return Color.clear;
+            Color colour = _flashMaterial.GetColor(FlashColorId);
+            colour.a = _flashMaterial.GetFloat(FlashAmountId);
+            return colour;
+        }
+    }
+    private static readonly int FlashColorId = Shader.PropertyToID("_FlashColor"), FlashAmountId = Shader.PropertyToID("_FlashAmount");
     private Coroutine _flashCoroutine;
 
     [Header("Base Stats")]
@@ -1780,7 +1792,7 @@ public abstract class Entity : MonoBehaviour
             if (outline == null) continue;
             if (sr != null) outline.sprite = sr.sprite;
             outline.color = color;
-            if (sr != null) outline.forceRenderingOff = sr.forceRenderingOff;
+            if (sr != null) outline.forceRenderingOff = BodySpot.IsOff(sr);
             outline.enabled = true;
         }
         _isHighlighted = true;
@@ -1817,7 +1829,7 @@ public abstract class Entity : MonoBehaviour
             outline.flipX = sr.flipX;
             outline.flipY = sr.flipY;
             // none round a body that isn't drawn right now (a plant still forming out of Rhodiola's light)
-            outline.forceRenderingOff = sr.forceRenderingOff;
+            outline.forceRenderingOff = BodySpot.IsOff(sr);
         }
     }
 

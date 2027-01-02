@@ -1,7 +1,7 @@
 using UnityEngine;
 
-// one piece of light whose shader works out every game pixel by itself (RhodiolaHealLight, RhodiolaRegenLight, RhodiolaReviveLight): a flat square stretched
-// over whole game pixels, its corner on the 64 a tile grid and never turned, so at any angle and size the light on it has no pixel of
+// one piece of light whose shader works out every game pixel by itself (Rhodiola's, the Poison Shroom's): a flat square stretched over
+// whole game pixels, its corner on the 64 a tile grid and never turned, so at any angle and size the light on it has no pixel of
 // another size. it has its own copy of the material for its numbers; whoever makes one lets it go (Gone)
 public class PixelLight
 {
@@ -40,6 +40,29 @@ public class PixelLight
         drawn.transform.localScale = new Vector3(wide.x, wide.y, 1f);
         look.SetVector(QuadId, new Vector4(pixels.x, pixels.y, a, b));
         drawn.enabled = true;
+    }
+
+    private static readonly int SheetId = Shader.PropertyToID("_Sheet"), CellId = Shader.PropertyToID("_Cell"), SheetSizeId = Shader.PropertyToID("_SheetSize");
+    private static readonly int ToCellId = Shader.PropertyToID("_ToCell"), FromId = Shader.PropertyToID("_From");
+
+    // hands its shader the picture a body shows right now (BodyPicture.hlsl), whatever size its art has and however it is turned. corner:
+    // as it was drawn with
+    public void Read(SpriteRenderer body, Vector2 corner)
+    {
+        Sprite sprite = body.sprite;
+        Transform on = body.transform;
+        float unit = sprite.pixelsPerUnit, step = unit / GlowArt.PixelsPerTile;
+        // one game pixel to the right and one up, and the corner, in the sprite's own pixels
+        Vector3 right = on.InverseTransformVector(Vector3.right) * step, up = on.InverseTransformVector(Vector3.up) * step;
+        Vector3 at = on.InverseTransformPoint(new Vector3(corner.x / GlowArt.PixelsPerTile, corner.y / GlowArt.PixelsPerTile, on.position.z)) * unit;
+        float x = body.flipX ? -1f : 1f, y = body.flipY ? -1f : 1f;
+        Rect cell = sprite.rect;
+        Texture2D sheet = sprite.texture;
+        look.SetTexture(SheetId, sheet);
+        look.SetVector(SheetSizeId, new Vector4(1f / sheet.width, 1f / sheet.height, 0f, 0f));
+        look.SetVector(CellId, new Vector4(cell.x, cell.y, cell.width, cell.height));
+        look.SetVector(ToCellId, new Vector4(right.x * x, up.x * x, right.y * y, up.y * y));
+        look.SetVector(FromId, new Vector4(at.x * x + sprite.pivot.x, at.y * y + sprite.pivot.y, 0f, 0f));
     }
 
     public void Gone() => Object.Destroy(look);

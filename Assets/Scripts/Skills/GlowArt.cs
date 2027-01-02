@@ -35,6 +35,19 @@ public static class GlowArt
     public static Vector3 PixelMiddle(Vector2 pixels) =>
         new Vector3((Mathf.Floor(pixels.x) + 0.5f) / PixelsPerTile, (Mathf.Floor(pixels.y) + 0.5f) / PixelsPerTile, 0f);
 
+    // how many columns a sheet of something that glides has: a picture for every quarter of a pixel it can be at, across and up
+    public const int GlideColumns = 16;
+
+    // puts a sparkle where it is, to a quarter of a pixel, while its picture stays on the game's pixels: the column says how far into its
+    // pixel it is. at: game pixels in the world. hangs: how many pixels its picture starts left of and under the one it is in
+    public static void Glide(SpriteRenderer drawn, Sprite[] cells, int row, Vector2 at, int hangs)
+    {
+        // & 3 and >> 2 go the right way left of and under the middle of the map too
+        int x = Mathf.FloorToInt((at.x - 0.5f) * 4f + 0.5f), y = Mathf.FloorToInt((at.y - 0.5f) * 4f + 0.5f), cell = row * GlideColumns + (x & 3) + 4 * (y & 3);
+        drawn.sprite = cell < cells.Length ? cells[cell] : null;
+        drawn.transform.position = new Vector3((x >> 2) - hangs, (y >> 2) - hangs, 0f) / PixelsPerTile;
+    }
+
     // a sprite renderer under this group that draws light on the group's layer, the glow's unless it is given another look
     public static SpriteRenderer Make(string name, Transform group, int sortingLayer, int objectLayer, Material look = null)
     {

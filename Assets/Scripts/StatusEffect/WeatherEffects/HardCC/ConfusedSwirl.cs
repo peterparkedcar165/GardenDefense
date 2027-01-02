@@ -50,7 +50,7 @@ public class ConfusedSwirl : MonoBehaviour
         drawn.sortingLayerID = body.sortingLayerID;
         drawn.sortingOrder = body.sortingOrder + 3;
         drawn.enabled = body.enabled;
-        drawn.forceRenderingOff = body.forceRenderingOff;
+        drawn.forceRenderingOff = BodySpot.IsOff(body);
     }
 
     // two arms winding out from the middle, one of each colour, flattened a little as seen from above

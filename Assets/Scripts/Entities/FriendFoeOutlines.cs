@@ -164,7 +164,7 @@ public class FriendFoeOutlines : MonoBehaviour
     }
 
     // hidden with its body: in the fog and the dark, dug in, and as it fades out
-    private static bool Seen(SpriteRenderer drawn) => drawn != null && drawn.enabled && !drawn.forceRenderingOff && drawn.sprite != null
+    private static bool Seen(SpriteRenderer drawn) => drawn != null && drawn.enabled && !BodySpot.IsOff(drawn) && drawn.sprite != null
         && drawn.color.a > 0.004f && drawn.gameObject.activeInHierarchy;
 
     private void Outline(Body body, Color colour)
@@ -178,7 +178,8 @@ public class FriendFoeOutlines : MonoBehaviour
         }
         // both behind the body, so it and what it holds have one line round the two of them
         float sortY = MindAfterimage.SortedAt(drawn, out int layer, out int order) + Behind;
-        colour.a *= style.strength;
+        // it fades as the Poison Shroom's mind warps the body out of its line (Claude's pick)
+        colour.a *= style.strength * (1f - BodySpot.Warped(drawn));
         Show(ref body.own, drawn, colour, layer, order, sortY);
         SpriteRenderer held = body.entity != null ? body.entity.HeldRenderer : null;
         if (Seen(held)) Show(ref body.held, held, colour, layer, order, sortY);

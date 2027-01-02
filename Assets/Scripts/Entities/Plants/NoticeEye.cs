@@ -35,7 +35,7 @@ public class NoticeEye : MonoBehaviour
     private void Place()
     {
         SpriteRenderer body = insect != null ? insect.MainRenderer : null;
-        bool seen = body != null && body.sprite != null && insect.IsAlive && body.enabled && !body.forceRenderingOff
+        bool seen = body != null && body.sprite != null && insect.IsAlive && body.enabled && !BodySpot.IsOff(body)
             && body.gameObject.activeInHierarchy;
         if (eye.enabled != seen) eye.enabled = seen;
         if (!seen) return;

@@ -314,7 +314,7 @@ public class WaterReflections : MonoBehaviour
         bodies.Add(new Body { entity = entity, insect = insect, rest = rest, stands = drawn != null ? drawn.sprite : null });
     }
 
-    private static bool Seen(SpriteRenderer drawn) => drawn != null && drawn.enabled && !drawn.forceRenderingOff && drawn.sprite != null
+    private static bool Seen(SpriteRenderer drawn) => drawn != null && drawn.enabled && !BodySpot.IsOff(drawn) && drawn.sprite != null
         && drawn.color.a > 0.004f && drawn.gameObject.activeInHierarchy;
 
     private void Reflect(Body body)

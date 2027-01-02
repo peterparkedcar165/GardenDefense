@@ -913,6 +913,7 @@ public abstract class Insect : Entity, IAttackable
     private const float darknessCheckInterval = 0.15f;
     private Renderer[] _cachedRenderers;
     private bool _renderersHidden;
+    public bool HiddenInDark => _renderersHidden;
 
     private void UpdateDarknessVisibility()
     {

@@ -17,7 +17,7 @@ public class RhodiolaDrift : MonoBehaviour
 
     // a sheet: a column for every quarter of a pixel it can be off (4 across, 4 up), and ten rows for each kind in it, one for how
     // bright it is, the faintest on top
-    private const int Across = 16, Lights = 10;
+    private const int Lights = 10;
     private const string TrailSheet = "Rhodiola/RhodiolaTrailSparkle", RisingSheet = "Rhodiola/RhodiolaRegenDrift", StarSheet = "Rhodiola/RhodiolaReviveStar";
     // a cell hangs this many pixels left of and under the one it is in: they are 4 across, and the star's 6
     private const int Hangs = 1, StarHangs = 2;
@@ -113,7 +113,7 @@ public class RhodiolaDrift : MonoBehaviour
     private static Mote New(string sheet, int kinds, Vector2 at, Vector2 speed, float life, float born, int sortingLayer, int order, bool real = false)
     {
         Sprite[] cells = GlowArt.Sheet(sheet);
-        if (cells.Length < Across * Lights * kinds || life <= 0f) return null;
+        if (cells.Length < GlowArt.GlideColumns * Lights * kinds || life <= 0f) return null;
         if (shared == null) shared = new GameObject("RhodiolaDrift") { layer = LayerMask.NameToLayer("Ignore Raycast") }.AddComponent<RhodiolaDrift>();
         Mote mote;
         if (shared.spare.Count > 0)
@@ -172,11 +172,7 @@ public class RhodiolaDrift : MonoBehaviour
         Vector2 at = mote.at;
         if (mote.sway > 0f) at.x += mote.sway * Mathf.Sin(mote.phase * 2f * Mathf.PI) * Mathf.Min(1f, 4f * way);
         int kind = mote.petal ? mote.kind + Mathf.FloorToInt(mote.phase * PetalTurns + mote.tumble) % PetalTurns : mote.kind;
-        // in quarters of a pixel. & 3 and >> 2 go the right way left of and under the middle of the map too
-        int x = Mathf.FloorToInt((at.x - 0.5f) * 4f + 0.5f), y = Mathf.FloorToInt((at.y - 0.5f) * 4f + 0.5f);
-        mote.drawn.sprite = mote.cells[(kind * Lights + light - 1) * Across + (x & 3) + 4 * (y & 3)];
-        // its cell hangs from its bottom left corner
-        mote.drawn.transform.position = new Vector3((x >> 2) - mote.hangs, (y >> 2) - mote.hangs, 0f) / GlowArt.PixelsPerTile;
+        GlowArt.Glide(mote.drawn, mote.cells, kind * Lights + light - 1, at, mote.hangs);
     }
 
     private static float Smooth(float z) => Mathf.SmoothStep(0f, 1f, z);
