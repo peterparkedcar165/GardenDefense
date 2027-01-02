@@ -62,7 +62,7 @@ public class MindControlledEffect : HypnotizedEffect
         if (heals && missing >= 1f)
         {
             HealIndicator.Spawn(insect.GetAimPoint(), missing);
-            HealParticleEffect.Spawn(insect, insect.GetAimPoint(), missing);
+            HealParticleEffect.Spawn(insect, missing, source);
         }
         insect.attackDamageMultiplier += attackBonus;
         insect.maxHealthMultiplier += healthBonus;

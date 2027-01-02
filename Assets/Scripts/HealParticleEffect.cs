@@ -1,64 +1,30 @@
 using UnityEngine;
 
-// one-shot front/back particle burst spawned wherever a heal lands (see Entity.Heal) - at the
-// healed entity's visual center (Entity.GetVisualCenter), not the floating-text indicator spot.
-// both burst count and particle size scale with how much was healed: floor at 10 healed, ceiling
-// at 100 healed, linear between. burst floors at 3 (each of Front and Back) and ceilings at 5;
-// size floors at 0.1x and ceilings at 0.5x of the prefab's own authored Start Size, via
-// startSizeMultiplier, so the prefab's own Start Size curve/range never needs touching. Shape
-// radius also varies by the healed entity's own size: Plant=0.5, Insect=0.25
+// what shows wherever a heal lands (Entity.Heal): little crosses and sparkles that rise, and light that washes up whoever is healed
+// (HealLight; Tommy, 2027-01-01, GD - Healing Particles Prompt: "regular healing particle (generic), may be able to recolor it based on
+// the plant/effect/element", "for the healing, go with Healing 1"). which heal has which colour is all in here. the old burst
+// (HealParticles in Resources) is unused since
 public static class HealParticleEffect
 {
-    private const float MinHeal = 10f;
-    private const float MaxHeal = 100f;
-    private const int MinBurst = 3;
-    private const int MaxBurst = 5;
-    private const float MinSizeMultiplier = 0.1f;
-    private const float MaxSizeMultiplier = 0.5f;
-    // random jitter applied on top of the heal-based size, so repeated heals of the same amount
-    // don't all render at the exact same size
-    private const float SizeVariation = 0.1f;
-    private const float Lifetime = 2f;
+    // a colour: its hue, 0 to 360, and how colourful it is, 0 to 1 (HealLight.hlsl). the green is Tommy's, the others are the colours of
+    // his page, and which of them is whose is the prompt's proposal
+    private static readonly Vector2 Green = new Vector2(125f, 0.9f), Fire = new Vector2(28f, 0.96f), Water = new Vector2(202f, 0.88f),
+        Ice = new Vector2(186f, 0.95f), Wind = new Vector2(172f, 0.38f), Poison = new Vector2(284f, 0.78f), Lifesteal = new Vector2(350f, 0.85f);
 
-    private const float PlantShapeRadius = 0.5f;
-    private const float InsectShapeRadius = 0.25f;
+    public static void Spawn(Entity target, float amount, Entity giver = null, HealTag[] tags = null) => HealLight.Begin(target, amount, Colour(giver, tags));
 
-    // loaded once on first use instead of a resources lookup on every heal
-    private static GameObject prefab;
-    // reused for every burst instead of a new array per heal
-    private static readonly System.Collections.Generic.List<ParticleSystem> systems =
-        new System.Collections.Generic.List<ParticleSystem>();
-
-    public static void Spawn(Entity target, Vector3 position, float amount)
+    private static Vector2 Colour(Entity giver, HealTag[] tags)
     {
-        if (prefab == null) prefab = Resources.Load<GameObject>("HealParticles");
-        if (prefab == null) return;
-
-        GameObject go = Object.Instantiate(prefab, position, Quaternion.identity);
-
-        float t = Mathf.InverseLerp(MinHeal, MaxHeal, Mathf.Max(amount, MinHeal));
-        int burstCount = Mathf.RoundToInt(Mathf.Lerp(MinBurst, MaxBurst, t));
-        float sizeMultiplier = Mathf.Lerp(MinSizeMultiplier, MaxSizeMultiplier, t)
-            + Random.Range(-SizeVariation, SizeVariation);
-        sizeMultiplier = Mathf.Max(0.05f, sizeMultiplier);
-
-        float shapeRadius = target is Insect ? InsectShapeRadius : PlantShapeRadius;
-
-        go.GetComponentsInChildren(systems);
-        foreach (ParticleSystem ps in systems)
+        if (Entity.HasHealTag(tags, HealTag.Lifesteal)) return Lifesteal;
+        if (giver is not Plant plant) return Green;
+        return plant.elementalType switch
         {
-            ParticleSystem.EmissionModule emission = ps.emission;
-            ParticleSystem.Burst burst = emission.GetBurst(0);
-            burst.count = burstCount;
-            emission.SetBurst(0, burst);
-
-            ParticleSystem.MainModule main = ps.main;
-            main.startSizeMultiplier = sizeMultiplier;
-
-            ParticleSystem.ShapeModule shape = ps.shape;
-            shape.radius = shapeRadius;
-        }
-
-        Object.Destroy(go, Lifetime);
+            ElementalType.Fire => Fire,
+            ElementalType.Water => Water,
+            ElementalType.Ice => Ice,
+            ElementalType.Wind => Wind,
+            ElementalType.Poison => Poison,
+            _ => Green,
+        };
     }
 }

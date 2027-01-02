@@ -211,14 +211,25 @@ public class BodySpot
         else if (_skin) Over(true, SkinOrder, CopyRoom, SkinKind);
     }
 
-    // a square over the picture the body shows, with room round it
-    private void Over(bool inFront, int order, int room, float kind)
+    // a square of light over the picture the body shows right now, with room round it, whose shader reads that picture (BodyPicture.hlsl).
+    // corner: its bottom left. null once the body is gone
+    public PixelLight OverBody(Material look, bool inFront, int order, int room, float a, float b, out Vector2 corner)
     {
+        corner = default;
+        if (Body == null || Body.sprite == null) return null;
         Bounds box = Body.bounds;
         Vector2 low = new Vector2(Mathf.Floor(box.min.x * GlowArt.PixelsPerTile) - room, Mathf.Floor(box.min.y * GlowArt.PixelsPerTile) - room);
         Vector2 high = new Vector2(Mathf.Ceil(box.max.x * GlowArt.PixelsPerTile) + room, Mathf.Ceil(box.max.y * GlowArt.PixelsPerTile) + room);
-        PixelLight light = Light(MindBody, inFront, order, low, high - low, kind, Time.time);
+        PixelLight light = Light(look, inFront, order, low, high - low, a, b);
         light.Read(Body, low);
+        light.drawn.color = new Color(1f, 1f, 1f, Body.color.a);
+        corner = low;
+        return light;
+    }
+
+    private void Over(bool inFront, int order, int room, float kind)
+    {
+        PixelLight light = OverBody(MindBody, inFront, order, room, kind, Time.time, out Vector2 low);
         Color own = Body.color;
         light.drawn.color = kind == GlowKind ? new Color(1f, 1f, 1f, own.a) : own;
 

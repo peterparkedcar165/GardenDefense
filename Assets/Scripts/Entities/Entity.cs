@@ -1151,7 +1151,7 @@ public abstract class Entity : MonoBehaviour
         if (Mathf.RoundToInt(actual) > 0)
         {
             HealIndicator.Spawn(GetIndicatorPosition(), actual, isCrit);
-            HealParticleEffect.Spawn(this, GetVisualCenter(), actual);
+            HealParticleEffect.Spawn(this, actual, source, tags);
         }
     }
 
@@ -1209,7 +1209,7 @@ public abstract class Entity : MonoBehaviour
     }
 
     // true visual center (no floating-text offset) - used for anything that should sit centered
-    // on the sprite itself, like HealParticleEffect. base falls back to transform.position since
+    // on the sprite itself. base falls back to transform.position since
     // most plants have no separate visual child; Insect overrides to use its own visual transform
     protected virtual Vector3 GetVisualCenter()
     {
