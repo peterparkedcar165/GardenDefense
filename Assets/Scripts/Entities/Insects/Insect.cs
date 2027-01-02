@@ -248,7 +248,7 @@ public abstract class Insect : Entity, IAttackable
     private bool _returningToPath = false;
 
     // knocked about, it has lost its way: once it stands again (or flies on) with nothing to fight it finds the road from where it is
-    // (FindRoad). a push, a fall out of the air and a carrier's drop do that, and a home run as it lands. a friendly one that holds
+    // (FindRoad). a push, a fall out of the air and a carrier's drop do that, and a home run or the cyclone's drop as it lands. a friendly one that holds
     // its spot goes back to that instead
     private bool _lost;
 

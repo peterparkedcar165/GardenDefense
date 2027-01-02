@@ -11,8 +11,8 @@ using UnityEngine;
 // randomly)"). Dandelion.StrikeInCyclone deals each hit. it gathers every insect but the heavy ones: each is carried along inside
 // it (airborne, an immobilize: flyers grounded); a heavy one is only slowed (Tommy, 2027-01-01, Insect.IsHeavy; only a boss
 // was since 2026-12-05), and is struck like the others (proposal).
-// when it ends, the ones it carried come down on a valid
-// tile by the saguaro's rule and walk on to the next waypoint of their path (InsectLanding).
+// when it ends, the ones it carried come down on a valid tile by the saguaro's rule and go on along the road from there, as every
+// insect that was knocked about does (Insect.FindRoad).
 // numbers not set by Tommy are Claude's (proposal): the charge, the radius, the pull and the slow
 public class DandelionCyclone : MonoBehaviour
 {
@@ -145,69 +145,6 @@ public class DandelionCyclone : MonoBehaviour
         if (d.y > 0f) t = Mathf.Min(t, (map.max.y - a.y) / d.y);
         else if (d.y < 0f) t = Mathf.Min(t, (map.min.y - a.y) / d.y);
         return a + (Vector3)(d * Mathf.Clamp01(t));
-    }
-
-    // how far a point is from a road: its spawn point (when it has one), then its waypoints
-    private static float DistanceToRoad(Vector3 point, Vector3? start, Transform[] path)
-    {
-        float best = float.MaxValue;
-        Vector3? last = start;
-        foreach (Transform waypoint in path)
-        {
-            if (waypoint == null) continue;
-            Vector3 at = Flat(waypoint.position);
-            best = Mathf.Min(best, last.HasValue ? Vector2.Distance(point, ClosestOnSegment(point, last.Value, at)) : Vector2.Distance(point, at));
-            last = at;
-        }
-        if (last.HasValue && best == float.MaxValue) best = Vector2.Distance(point, last.Value);
-        return best;
-    }
-
-    // how many waypoints a road has before the shared path, -1 when it doesn't end with the shared path (a tunnel's)
-    private static int LeadLength(Transform[] path, Transform[] main)
-    {
-        int lead = path.Length - main.Length;
-        if (lead < 0) return -1;
-        for (int i = 0; i < main.Length; i++) if (path[lead + i] != main[i]) return -1;
-        return lead;
-    }
-
-    // what it set down goes on along the road it's on now (Tommy, 2026-12-06: on a map with two entrances, an insect from
-    // the first carried onto the second's road walks the second road from there, not back to its own): when another road
-    // is clearly nearer to where the cyclone is than its own, it takes that road, heading no further along than it was (the
-    // same waypoint of the shared path, or where the new road joins it if it hadn't got that far). on the shared path both
-    // roads are as near, so it keeps its own
-    private static void TakeRoadHere(Insect insect, Vector3 here, List<RoadTiles.Road> roads)
-    {
-        Transform[] own = insect.Waypoints;
-        Transform[] main = PathManager.instance != null ? PathManager.instance.waypoints : null;
-        if (own == null || own.Length == 0 || main == null || roads.Count < 2) return;
-        int ownLead = LeadLength(own, main);
-        if (ownLead < 0) return;
-        Vector3? ownStart = null;
-        foreach (RoadTiles.Road road in roads)
-            if (RoadTiles.SameRoad(road.waypoints, own)) { ownStart = road.start; break; }
-        float ownDistance = DistanceToRoad(here, ownStart, own);
-        RoadTiles.Road? best = null;
-        float bestDistance = ownDistance - 0.05f;
-        foreach (RoadTiles.Road road in roads)
-        {
-            if (RoadTiles.SameRoad(road.waypoints, own)) continue;
-            float distance = DistanceToRoad(here, road.start, road.waypoints);
-            if (distance >= bestDistance) continue;
-            bestDistance = distance;
-            best = road;
-        }
-        if (!best.HasValue) return;
-        Transform[] taken = best.Value.waypoints;
-        int lead = LeadLength(taken, main);
-        int heading = insect.currentWaypointIndex >= ownLead ? lead + (insect.currentWaypointIndex - ownLead) : lead;
-        heading = Mathf.Clamp(heading, 0, taken.Length - 1);
-        insect.RerouteTo(taken, best.Value.start);
-        // a flyer goes straight on to the next waypoint along its new road; a walker's landing finds its way (End)
-        insect.currentWaypointIndex = insect.isFlying
-            ? InsectLanding.WalkBack.NextAlong(insect.transform.position, taken, heading)
-            : heading;
     }
 
     // the first `length` of a way, cut where it runs out (the stretch a cyclone covers in its time)
@@ -525,24 +462,24 @@ public class DandelionCyclone : MonoBehaviour
     }
 
     // over: what it carried comes down, each on the valid tile nearest it, stays there stunned for a second (Tommy,
-    // 2026-12-06: still immobilized for an extra second, not moving right away), then walks on to the next waypoint along
-    // its path from there that it can reach (Tommy, 2026-12-04: the next available one, not the nearest), and on from there
+    // 2026-12-06: still immobilized for an extra second, not moving right away), then goes on along the road from there, on the other
+    // entrance's road if it was carried onto that one (Tommy, 2026-12-06), by the rule of every insect that was knocked about
+    // (Insect.FindRoad). until 2027-01-02 it was never sent to a waypoint further along than the one it was heading for, so one the
+    // tornado had taken past that one turned round and walked back to it (Tommy: "sometimes when an insect gets carried by the tornado
+    // and then gets released, it walks back to a previous waypoint? why, please fix")
     private void End()
     {
         if (ended) return;
         ended = true;
         striking = false;
         Dictionary<(Transform[], int), InsectLanding.WalkBack> walks = new Dictionary<(Transform[], int), InsectLanding.WalkBack>();
-        // kept apart from walks: these are keyed by the one waypoint they lead to, walks by the one an insect was heading for
-        Dictionary<(Transform[], int), InsectLanding.WalkBack> onward = new Dictionary<(Transform[], int), InsectLanding.WalkBack>();
-        List<RoadTiles.Road> roads = carried.Count > 0 ? RoadTiles.Roads() : null;
-        Vector3 here = Flat(transform.position);
         foreach (Insect insect in carried)
         {
             if (insect == null || !insect.IsAlive) continue;
             insect.RemoveEffect<VortexLiftEffect>();
-            TakeRoadHere(insect, here, roads);
-            if (!Drop(insect, walks, onward)) Stun(insect);
+            if (Drop(insect, walks)) continue;
+            insect.LoseRoad();
+            Stun(insect);
         }
         carried.Clear();
 
@@ -552,20 +489,17 @@ public class DandelionCyclone : MonoBehaviour
 
     // a walker's hop down to the valid tile nearest it, stunned once there (CycloneDropEffect); false when there's no hop
     // (a flyer, or no path or tile to come down on)
-    private bool Drop(Insect insect, Dictionary<(Transform[], int), InsectLanding.WalkBack> walks,
-        Dictionary<(Transform[], int), InsectLanding.WalkBack> onward)
+    private bool Drop(Insect insect, Dictionary<(Transform[], int), InsectLanding.WalkBack> walks)
     {
         if (insect.isFlying) return false;
-        InsectLanding.WalkBack walk = InsectLanding.WalkBack.For(insect, walks);
+        InsectLanding.WalkBack walk = InsectLanding.WalkBack.ToNearest(insect, walks);
         if (walk == null) return false;
         Vector3 from = insect.transform.position;
         Tile tile = InsectLanding.NearestLanding(from, walk, LandingRings);
         if (tile == null) return false;
         Vector3 landing = tile.transform.position;
         landing.z = from.z;
-        InsectLanding.WalkBack next = InsectLanding.WalkBack.Onward(insect, tile, onward) ?? walk;
-        List<Vector3> back = next.RouteFrom(tile, insect.Waypoints, from.z, out int waypoint);
-        insect.ApplyEffect(new CycloneDropEffect(insect, source, from, landing, DropTime, back, waypoint, dropStun));
+        insect.ApplyEffect(new CycloneDropEffect(insect, source, from, landing, DropTime, dropStun));
         return true;
     }
 
@@ -584,27 +518,20 @@ public class DandelionCyclone : MonoBehaviour
 }
 
 // what the cyclone carried coming down (Tommy, 2026-12-04): a short hop to its landing tile, a Stun once there (Tommy,
-// 2026-12-06: an extra second immobilized), then the walk back onto its path by the cyclone's own rule (the walk is set as it
-// lands and starts when the stun is over)
+// 2026-12-06: an extra second immobilized), then on along the road from there, as after a home run (Landed: the way is found as it
+// lands and walked when the stun is over)
 public class CycloneDropEffect : HomeRunFlightEffect
 {
     private readonly float _stun;
-    private readonly List<Vector3> _route;
-    private readonly int _waypoint;
 
-    public CycloneDropEffect(Entity target, Entity source, Vector3 from, Vector3 to, float flightTime, List<Vector3> route, int waypoint,
-        float stun = 1f)
+    public CycloneDropEffect(Entity target, Entity source, Vector3 from, Vector3 to, float flightTime, float stun = 1f)
         : base(target, source, from, to, flightTime)
     {
         _stun = stun;
-        _route = route;
-        _waypoint = waypoint;
     }
 
-    protected override void Landed(Insect insect) => insect.ReturnAlong(_route, _waypoint);
-
     public override string GetName() => "<color=#B2EBF2>Dropped</color>";
-    public override string GetDescription() => $"Set down by a cyclone. Once down, it is Stunned for {_stun:0.##} {(Mathf.Approximately(_stun, 1f) ? "second" : "seconds")}, then walks on to the next waypoint of its path it can reach, never one further along than where it was heading, and goes on from there.";
+    public override string GetDescription() => $"Set down by a cyclone. Once down, it is Stunned for {_stun:0.##} {(Mathf.Approximately(_stun, 1f) ? "second" : "seconds")}, then walks on to the next waypoint of its path.";
 
     // landed: stunned there (only when the hop ran its course, not when it was cleansed or cut short)
     public override void OnNaturalExpire()
