@@ -17,7 +17,7 @@ public class Rhodiola : Shooter
 
     private RhodiolaData RData => data as RhodiolaData;
 
-    // her skill's glitter, the revive beam's and the fallen plants' sparkles: her glint, the drain orb's colours
+    // the fallen plants' sparkles: her glint, the drain orb's colours
     // (Tommy, 2026-11-27), on the unlit material so the skill still shines in the dark. the orb's own glitter wears
     // the lit copy and darkens at night (Tommy, 2026-11-29)
     [SerializeField] private Material skillGlint;
@@ -129,6 +129,7 @@ public class Rhodiola : Shooter
         base.Awake();
         LoadData();
         RhodiolaDrift.Load();
+        RhodiolaRevive.Load();
 
         // free skill readiness on placement - deliberately bypasses UnlockPath3() (which spends
         // sun and adds to totalSunSpent) so this can't be abused for an inflated uproot refund
@@ -850,9 +851,9 @@ public class Rhodiola : Shooter
         if (revived == null) return;
 
         skillCooldownTimer = skillCooldown;
-        // the light coming down on it (Tommy, 2026-11-27), and the revive sound once per cast (Tommy, 2026-11-29: Healing_Full;
+        // the light it forms out of (RhodiolaRevive; Tommy, 2027-01-01), and the revive sound once per cast (Tommy, 2026-11-29: Healing_Full;
         // not again for the plants Verdant Resurgence brings back with it, nine at once would only be louder)
-        RhodiolaReviveBeam.Play(tile.transform.position, Glint);
+        RhodiolaRevive.Play(revived);
         if (RData != null) SfxPlayer.Play(RData.reviveSound, tile.transform.position);
         ScreenShake.Bump(reviveShakePixels, reviveShakeSeconds);
         HealRevived(revived);
@@ -900,7 +901,7 @@ public class Rhodiola : Shooter
             if (neighbor.NextDead == null) continue;
             Plant revivedNeighbor = Plant.RevivePlant(neighbor, true);
             if (revivedNeighbor == null) continue;
-            RhodiolaReviveBeam.Play(neighbor.transform.position, Glint);
+            RhodiolaRevive.Play(revivedNeighbor);
             HealRevived(revivedNeighbor);
         }
     }

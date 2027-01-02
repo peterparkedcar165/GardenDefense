@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// one piece of light whose shader works out every game pixel by itself (RhodiolaHealLight, RhodiolaRegenLight): a flat square stretched
+// one piece of light whose shader works out every game pixel by itself (RhodiolaHealLight, RhodiolaRegenLight, RhodiolaReviveLight): a flat square stretched
 // over whole game pixels, its corner on the 64 a tile grid and never turned, so at any angle and size the light on it has no pixel of
 // another size. it has its own copy of the material for its numbers; whoever makes one lets it go (Gone)
 public class PixelLight
@@ -31,11 +31,14 @@ public class PixelLight
 
     // corner: its bottom left, in game pixels in the world. size: whole game pixels. a, b: the two numbers of its light that go with
     // the size (_Quad)
-    public void Draw(Vector2 corner, Vector2 size, float a, float b)
+    public void Draw(Vector2 corner, Vector2 size, float a, float b) => Place(corner / GlowArt.PixelsPerTile, size / GlowArt.PixelsPerTile, size, a, b);
+
+    // the same for one that goes by another picture's pixels: its corner and how wide and high it is in the world, and in pixels
+    public void Place(Vector3 corner, Vector2 wide, Vector2 pixels, float a, float b)
     {
-        drawn.transform.position = corner / GlowArt.PixelsPerTile;
-        drawn.transform.localScale = new Vector3(size.x / GlowArt.PixelsPerTile, size.y / GlowArt.PixelsPerTile, 1f);
-        look.SetVector(QuadId, new Vector4(size.x, size.y, a, b));
+        drawn.transform.position = corner;
+        drawn.transform.localScale = new Vector3(wide.x, wide.y, 1f);
+        look.SetVector(QuadId, new Vector4(pixels.x, pixels.y, a, b));
         drawn.enabled = true;
     }
 

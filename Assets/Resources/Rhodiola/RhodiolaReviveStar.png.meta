@@ -1,0 +1,4287 @@
+fileFormatVersion: 2
+guid: 00a9016f17f7fba3080d5255a112dbdd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 429281020900070519
+    second: RhodiolaReviveStar_0
+  - first:
+      213: 565547062586827669
+    second: RhodiolaReviveStar_1
+  - first:
+      213: 375738446264975386
+    second: RhodiolaReviveStar_2
+  - first:
+      213: 87135298821724039
+    second: RhodiolaReviveStar_3
+  - first:
+      213: 893675619464445402
+    second: RhodiolaReviveStar_4
+  - first:
+      213: 328697663107857327
+    second: RhodiolaReviveStar_5
+  - first:
+      213: 730459124807825695
+    second: RhodiolaReviveStar_6
+  - first:
+      213: 623837783264979528
+    second: RhodiolaReviveStar_7
+  - first:
+      213: 505825229436702080
+    second: RhodiolaReviveStar_8
+  - first:
+      213: 842544304726783865
+    second: RhodiolaReviveStar_9
+  - first:
+      213: 101885960141174733
+    second: RhodiolaReviveStar_10
+  - first:
+      213: 1033876905539562284
+    second: RhodiolaReviveStar_11
+  - first:
+      213: 471205220365046635
+    second: RhodiolaReviveStar_12
+  - first:
+      213: 698765432260289940
+    second: RhodiolaReviveStar_13
+  - first:
+      213: 960057711460514630
+    second: RhodiolaReviveStar_14
+  - first:
+      213: 851320172287572827
+    second: RhodiolaReviveStar_15
+  - first:
+      213: 794721811292100923
+    second: RhodiolaReviveStar_16
+  - first:
+      213: 349316260369447394
+    second: RhodiolaReviveStar_17
+  - first:
+      213: 412454275572483892
+    second: RhodiolaReviveStar_18
+  - first:
+      213: 985119405491135680
+    second: RhodiolaReviveStar_19
+  - first:
+      213: 331897323570755853
+    second: RhodiolaReviveStar_20
+  - first:
+      213: 628980077327082808
+    second: RhodiolaReviveStar_21
+  - first:
+      213: 232978457964789183
+    second: RhodiolaReviveStar_22
+  - first:
+      213: 476612388763321199
+    second: RhodiolaReviveStar_23
+  - first:
+      213: 817310993897048269
+    second: RhodiolaReviveStar_24
+  - first:
+      213: 64107342484668430
+    second: RhodiolaReviveStar_25
+  - first:
+      213: 942152937920868625
+    second: RhodiolaReviveStar_26
+  - first:
+      213: 909196205154438455
+    second: RhodiolaReviveStar_27
+  - first:
+      213: 1055741672356668766
+    second: RhodiolaReviveStar_28
+  - first:
+      213: 43453214916405090
+    second: RhodiolaReviveStar_29
+  - first:
+      213: 665003939396819693
+    second: RhodiolaReviveStar_30
+  - first:
+      213: 134414691527089994
+    second: RhodiolaReviveStar_31
+  - first:
+      213: 772402501471479499
+    second: RhodiolaReviveStar_32
+  - first:
+      213: 70556694357537600
+    second: RhodiolaReviveStar_33
+  - first:
+      213: 820063954032239103
+    second: RhodiolaReviveStar_34
+  - first:
+      213: 148325181891709631
+    second: RhodiolaReviveStar_35
+  - first:
+      213: 866100203762801158
+    second: RhodiolaReviveStar_36
+  - first:
+      213: 628038270801917068
+    second: RhodiolaReviveStar_37
+  - first:
+      213: 1034453073579087405
+    second: RhodiolaReviveStar_38
+  - first:
+      213: 45464960035926318
+    second: RhodiolaReviveStar_39
+  - first:
+      213: 114472348979062287
+    second: RhodiolaReviveStar_40
+  - first:
+      213: 919094132900238526
+    second: RhodiolaReviveStar_41
+  - first:
+      213: 638369249277797856
+    second: RhodiolaReviveStar_42
+  - first:
+      213: 239885336921004033
+    second: RhodiolaReviveStar_43
+  - first:
+      213: 313350357744886692
+    second: RhodiolaReviveStar_44
+  - first:
+      213: 1007740991633012891
+    second: RhodiolaReviveStar_45
+  - first:
+      213: 325240636326004393
+    second: RhodiolaReviveStar_46
+  - first:
+      213: 799127595724119358
+    second: RhodiolaReviveStar_47
+  - first:
+      213: 1088824833495513682
+    second: RhodiolaReviveStar_48
+  - first:
+      213: 609864858859212964
+    second: RhodiolaReviveStar_49
+  - first:
+      213: 459776328693502732
+    second: RhodiolaReviveStar_50
+  - first:
+      213: 1042206099079492273
+    second: RhodiolaReviveStar_51
+  - first:
+      213: 256803216953598074
+    second: RhodiolaReviveStar_52
+  - first:
+      213: 355668255281066322
+    second: RhodiolaReviveStar_53
+  - first:
+      213: 1000433723161479547
+    second: RhodiolaReviveStar_54
+  - first:
+      213: 933005216144203985
+    second: RhodiolaReviveStar_55
+  - first:
+      213: 10915371410819827
+    second: RhodiolaReviveStar_56
+  - first:
+      213: 730529419958732406
+    second: RhodiolaReviveStar_57
+  - first:
+      213: 347057204465483917
+    second: RhodiolaReviveStar_58
+  - first:
+      213: 806584750246500688
+    second: RhodiolaReviveStar_59
+  - first:
+      213: 625708520688436979
+    second: RhodiolaReviveStar_60
+  - first:
+      213: 141068035574100389
+    second: RhodiolaReviveStar_61
+  - first:
+      213: 839479831071861463
+    second: RhodiolaReviveStar_62
+  - first:
+      213: 950308936318013043
+    second: RhodiolaReviveStar_63
+  - first:
+      213: 563277677317857559
+    second: RhodiolaReviveStar_64
+  - first:
+      213: 871618823170918691
+    second: RhodiolaReviveStar_65
+  - first:
+      213: 669713827420271704
+    second: RhodiolaReviveStar_66
+  - first:
+      213: 272635365103971515
+    second: RhodiolaReviveStar_67
+  - first:
+      213: 372805560784829172
+    second: RhodiolaReviveStar_68
+  - first:
+      213: 538942540911265678
+    second: RhodiolaReviveStar_69
+  - first:
+      213: 45668126134516818
+    second: RhodiolaReviveStar_70
+  - first:
+      213: 518951453145898306
+    second: RhodiolaReviveStar_71
+  - first:
+      213: 216059023523125174
+    second: RhodiolaReviveStar_72
+  - first:
+      213: 1059129999848641069
+    second: RhodiolaReviveStar_73
+  - first:
+      213: 100223479870528040
+    second: RhodiolaReviveStar_74
+  - first:
+      213: 755296293007018431
+    second: RhodiolaReviveStar_75
+  - first:
+      213: 205742104125849755
+    second: RhodiolaReviveStar_76
+  - first:
+      213: 72297162465142390
+    second: RhodiolaReviveStar_77
+  - first:
+      213: 299246055655642241
+    second: RhodiolaReviveStar_78
+  - first:
+      213: 865636196067269351
+    second: RhodiolaReviveStar_79
+  - first:
+      213: 693779724107119206
+    second: RhodiolaReviveStar_80
+  - first:
+      213: 1063886837662347
+    second: RhodiolaReviveStar_81
+  - first:
+      213: 52502083545117184
+    second: RhodiolaReviveStar_82
+  - first:
+      213: 141294735810699348
+    second: RhodiolaReviveStar_83
+  - first:
+      213: 751189182202301297
+    second: RhodiolaReviveStar_84
+  - first:
+      213: 389305696513714283
+    second: RhodiolaReviveStar_85
+  - first:
+      213: 73307348548395233
+    second: RhodiolaReviveStar_86
+  - first:
+      213: 261606222290075324
+    second: RhodiolaReviveStar_87
+  - first:
+      213: 526249222540084979
+    second: RhodiolaReviveStar_88
+  - first:
+      213: 814961183497988245
+    second: RhodiolaReviveStar_89
+  - first:
+      213: 864525095830695493
+    second: RhodiolaReviveStar_90
+  - first:
+      213: 1008857326054656907
+    second: RhodiolaReviveStar_91
+  - first:
+      213: 770786306036410636
+    second: RhodiolaReviveStar_92
+  - first:
+      213: 290798166448047750
+    second: RhodiolaReviveStar_93
+  - first:
+      213: 128417959721923811
+    second: RhodiolaReviveStar_94
+  - first:
+      213: 21066763021437107
+    second: RhodiolaReviveStar_95
+  - first:
+      213: 1116925031954111050
+    second: RhodiolaReviveStar_96
+  - first:
+      213: 411074885716758468
+    second: RhodiolaReviveStar_97
+  - first:
+      213: 940511454745082682
+    second: RhodiolaReviveStar_98
+  - first:
+      213: 154543587423035827
+    second: RhodiolaReviveStar_99
+  - first:
+      213: 192013138444035554
+    second: RhodiolaReviveStar_100
+  - first:
+      213: 298831757601879661
+    second: RhodiolaReviveStar_101
+  - first:
+      213: 1140313983817163271
+    second: RhodiolaReviveStar_102
+  - first:
+      213: 662090112002625408
+    second: RhodiolaReviveStar_103
+  - first:
+      213: 1133650829622001888
+    second: RhodiolaReviveStar_104
+  - first:
+      213: 507338587953213481
+    second: RhodiolaReviveStar_105
+  - first:
+      213: 166568066572176760
+    second: RhodiolaReviveStar_106
+  - first:
+      213: 276021770383447595
+    second: RhodiolaReviveStar_107
+  - first:
+      213: 413175509368476593
+    second: RhodiolaReviveStar_108
+  - first:
+      213: 472664900948632445
+    second: RhodiolaReviveStar_109
+  - first:
+      213: 500734024939446930
+    second: RhodiolaReviveStar_110
+  - first:
+      213: 766881535343045725
+    second: RhodiolaReviveStar_111
+  - first:
+      213: 689041715509919350
+    second: RhodiolaReviveStar_112
+  - first:
+      213: 530013444311577656
+    second: RhodiolaReviveStar_113
+  - first:
+      213: 803532976449596675
+    second: RhodiolaReviveStar_114
+  - first:
+      213: 733932779448411513
+    second: RhodiolaReviveStar_115
+  - first:
+      213: 1112179253961800147
+    second: RhodiolaReviveStar_116
+  - first:
+      213: 1053892462009174506
+    second: RhodiolaReviveStar_117
+  - first:
+      213: 1011478700130448159
+    second: RhodiolaReviveStar_118
+  - first:
+      213: 591854395677109423
+    second: RhodiolaReviveStar_119
+  - first:
+      213: 382964123613611422
+    second: RhodiolaReviveStar_120
+  - first:
+      213: 916588607849313520
+    second: RhodiolaReviveStar_121
+  - first:
+      213: 283016012276366732
+    second: RhodiolaReviveStar_122
+  - first:
+      213: 191554642266840899
+    second: RhodiolaReviveStar_123
+  - first:
+      213: 457945219146240942
+    second: RhodiolaReviveStar_124
+  - first:
+      213: 797022844727492569
+    second: RhodiolaReviveStar_125
+  - first:
+      213: 354425765621690625
+    second: RhodiolaReviveStar_126
+  - first:
+      213: 464421642099546664
+    second: RhodiolaReviveStar_127
+  - first:
+      213: 62050566321231873
+    second: RhodiolaReviveStar_128
+  - first:
+      213: 12736487467718060
+    second: RhodiolaReviveStar_129
+  - first:
+      213: 291947486343153587
+    second: RhodiolaReviveStar_130
+  - first:
+      213: 599610962042108433
+    second: RhodiolaReviveStar_131
+  - first:
+      213: 116042029007701711
+    second: RhodiolaReviveStar_132
+  - first:
+      213: 384264774041329800
+    second: RhodiolaReviveStar_133
+  - first:
+      213: 607529295083306847
+    second: RhodiolaReviveStar_134
+  - first:
+      213: 880236796328426359
+    second: RhodiolaReviveStar_135
+  - first:
+      213: 596201343641176150
+    second: RhodiolaReviveStar_136
+  - first:
+      213: 405445755184986931
+    second: RhodiolaReviveStar_137
+  - first:
+      213: 541588497636453322
+    second: RhodiolaReviveStar_138
+  - first:
+      213: 1118109896655360168
+    second: RhodiolaReviveStar_139
+  - first:
+      213: 1075445819545678323
+    second: RhodiolaReviveStar_140
+  - first:
+      213: 794360109145332261
+    second: RhodiolaReviveStar_141
+  - first:
+      213: 946784861402437843
+    second: RhodiolaReviveStar_142
+  - first:
+      213: 803120278134304923
+    second: RhodiolaReviveStar_143
+  - first:
+      213: 679184149399050897
+    second: RhodiolaReviveStar_144
+  - first:
+      213: 485686293481524570
+    second: RhodiolaReviveStar_145
+  - first:
+      213: 494063523085833948
+    second: RhodiolaReviveStar_146
+  - first:
+      213: 7521584213409984
+    second: RhodiolaReviveStar_147
+  - first:
+      213: 744246963908155358
+    second: RhodiolaReviveStar_148
+  - first:
+      213: 783481604521792380
+    second: RhodiolaReviveStar_149
+  - first:
+      213: 125494765955536225
+    second: RhodiolaReviveStar_150
+  - first:
+      213: 365351848944103424
+    second: RhodiolaReviveStar_151
+  - first:
+      213: 852390134525252521
+    second: RhodiolaReviveStar_152
+  - first:
+      213: 156316194905130843
+    second: RhodiolaReviveStar_153
+  - first:
+      213: 1094997903577879328
+    second: RhodiolaReviveStar_154
+  - first:
+      213: 730335070982954204
+    second: RhodiolaReviveStar_155
+  - first:
+      213: 975523765095458243
+    second: RhodiolaReviveStar_156
+  - first:
+      213: 651038472903266764
+    second: RhodiolaReviveStar_157
+  - first:
+      213: 187198962551331420
+    second: RhodiolaReviveStar_158
+  - first:
+      213: 39051537202173502
+    second: RhodiolaReviveStar_159
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 54
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b15468100bfdf0ddd6888d72f956fa9d
+      internalID: 429281020900070519
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_1
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 54
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d95c649ce220a63f0383803dbc1adf15
+      internalID: 565547062586827669
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_2
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 54
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c0d1e2d7c8ffa9c0d936ce524d06740
+      internalID: 375738446264975386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_3
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 54
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e208fce99b0b31c45b0f3ed42bcbc86e
+      internalID: 87135298821724039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_4
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 54
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3546cd7dc9c1df2e175e5770c242e86b
+      internalID: 893675619464445402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_5
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 54
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c117a6e0a525563d5de5e38b7bdfed2
+      internalID: 328697663107857327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_6
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 54
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c97f1a54a91f341b1582fc006c4489d7
+      internalID: 730459124807825695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_7
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 54
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccb07a6adccaf6747985c082055df615
+      internalID: 623837783264979528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_8
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 54
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 544609cfc514e206b5ef0d076b8761b0
+      internalID: 505825229436702080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_9
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 54
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf18da2bd953e4afd457ec978e9752dd
+      internalID: 842544304726783865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_10
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 54
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e414207164c0034e5a5d75bc45c603e9
+      internalID: 101885960141174733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_11
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 54
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8252713a69cf3d8785ac0bf17b8a58c9
+      internalID: 1033876905539562284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_12
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 54
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acdc942820be30a6cddb6cab0091a3bd
+      internalID: 471205220365046635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_13
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 54
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 243b1d3131488411064fa5a7b5369101
+      internalID: 698765432260289940
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_14
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 54
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d428b97fb19f773ff630cb477a257665
+      internalID: 960057711460514630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_15
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 54
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b77c30a46118e78c200f2081a0df88a
+      internalID: 851320172287572827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 48
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8d0bc0cf28a120e4b521bc3530795b9
+      internalID: 794721811292100923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_17
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 48
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3dfd7d0af9fd082ae0bbd669790d0c2
+      internalID: 349316260369447394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_18
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 48
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd72dce3a6d39761841e07caf8ddb2ae
+      internalID: 412454275572483892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_19
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 48
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 568279ca9cc3c20c8127300c99cd4370
+      internalID: 985119405491135680
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_20
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 48
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45ff464f8c3862d0faeda3da0ff9fe43
+      internalID: 331897323570755853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_21
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 48
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad8029c1a64b9d4b15e2ceaec750e1c6
+      internalID: 628980077327082808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_22
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 48
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5226c94266bd9ef7ae04cb805da79069
+      internalID: 232978457964789183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_23
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 48
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6ee2dfc6a67fd0e4d2358a0892c42c6
+      internalID: 476612388763321199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_24
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 48
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 533d5e001b8b7848104e83a6b1e7b106
+      internalID: 817310993897048269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_25
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 48
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48747a0b8920031c70d109665911c59c
+      internalID: 64107342484668430
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_26
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 48
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae8d8ab28f390d4098fc97c8014721f4
+      internalID: 942152937920868625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_27
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 48
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cea21c68887ca2121a6419f792b46af
+      internalID: 909196205154438455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_28
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 48
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14ddeae0da6023b1865238ba0f3c9887
+      internalID: 1055741672356668766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_29
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 48
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 802bd5b55fc6a2249bd244f241c91bb9
+      internalID: 43453214916405090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_30
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 48
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bb3c2ba65f94ce909be49e9b18b2a06
+      internalID: 665003939396819693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_31
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 48
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67480a8356572e1f8dfc7d2eca6065d3
+      internalID: 134414691527089994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 42
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 913bd3bb9616c677f0f165cd8145cfbc
+      internalID: 772402501471479499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_33
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 42
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dc449e28bc247a3410f0a7bdefd0654
+      internalID: 70556694357537600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_34
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 42
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5118d54cf2792f9a3fc20dc4328a4726
+      internalID: 820063954032239103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_35
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 42
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83fa995f46505d5f36d35f39c7c6f808
+      internalID: 148325181891709631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_36
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 42
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5de6beb3ffa554e8656c2e7f2b7088a
+      internalID: 866100203762801158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_37
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 42
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 538797d6ef0eac5419eee304e6256187
+      internalID: 628038270801917068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_38
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 42
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07f02c905487c3f2d42a8ef7460616ba
+      internalID: 1034453073579087405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_39
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 42
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3df9bfbb2568f5d0731fdaee3614e97
+      internalID: 45464960035926318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_40
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 42
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e613cd3f481546f64e00d0ab14bf00c6
+      internalID: 114472348979062287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_41
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 42
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 642370acb61ec3ae8c6b98a0c2f6bc11
+      internalID: 919094132900238526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_42
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 42
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edaf4b16d89deed135670ef29c873dc6
+      internalID: 638369249277797856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_43
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 42
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 134189d764ae23acd7a69517f9e916c6
+      internalID: 239885336921004033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_44
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 42
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4da36e31dec9c8f7785b0b3ff418dad
+      internalID: 313350357744886692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_45
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 42
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a674e79d2634d5f01a8425e46458c4ea
+      internalID: 1007740991633012891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_46
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 42
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfa0e1009263253dd88878327112c432
+      internalID: 325240636326004393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_47
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 42
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8383b0029cffa39125d1e827f18a39e1
+      internalID: 799127595724119358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 36
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c982dc5ec8785bedf0596be524550ccb
+      internalID: 1088824833495513682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_49
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 36
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 210a9086b48565dd4a5325a23475a132
+      internalID: 609864858859212964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_50
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 36
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4440271cc33b48b16521030e00043633
+      internalID: 459776328693502732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_51
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 36
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32ba576c91b437fd337a3a13dac0098a
+      internalID: 1042206099079492273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_52
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 36
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d361ca455c93c267662aca48e0624f6
+      internalID: 256803216953598074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_53
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 36
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd8fb796ff5e016a136811e7594385c5
+      internalID: 355668255281066322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_54
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 36
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2283ca922057ffd48ec0f8555f22945
+      internalID: 1000433723161479547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_55
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 36
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 356b3093d1f01de6216d17ee90830cdc
+      internalID: 933005216144203985
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_56
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 36
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c14f709136d393e215dc28e64b162963
+      internalID: 10915371410819827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_57
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 36
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7bdd76be4b37e60f9fab4279159ded1
+      internalID: 730529419958732406
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_58
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 36
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb8457bc5e0a6ee42612f8ef4f7a573c
+      internalID: 347057204465483917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_59
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 36
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52619778a084f6dc15bccc22538cfd82
+      internalID: 806584750246500688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_60
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 36
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01465f3d10c4685e193a415a7781b0ed
+      internalID: 625708520688436979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_61
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 36
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99f9e205f90db2a52e86005da1a1c4f5
+      internalID: 141068035574100389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_62
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 36
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 917c4c741d6363c6898983bf331c72ee
+      internalID: 839479831071861463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_63
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 36
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89d6679b72db81e295685a1a2e79e227
+      internalID: 950308936318013043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 30
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beed22c043fbfb6400ae50a9516613ab
+      internalID: 563277677317857559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_65
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 30
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4d1d121cf95c6a6087bd10db609973a
+      internalID: 871618823170918691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_66
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 30
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86971fc79f405e855c32cc643209fce3
+      internalID: 669713827420271704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_67
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 30
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3212add5236f3a9854136cf98c947374
+      internalID: 272635365103971515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_68
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 30
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cf600fd31b02c0354d59bf062adaeb89
+      internalID: 372805560784829172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_69
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 30
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ffa6a0d68d5e24cfbd36b22b9f0a4ae
+      internalID: 538942540911265678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_70
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 30
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0e984e034be54ac51981b430ad63c99
+      internalID: 45668126134516818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_71
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 30
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90550783dfcddd3aed5db95faec3243d
+      internalID: 518951453145898306
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_72
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 30
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b5c531621a1798f66b24a385d5de94f
+      internalID: 216059023523125174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_73
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 30
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6479e71045530ce30ee997060be6aea8
+      internalID: 1059129999848641069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_74
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 30
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 467310d3f6146506f9d0855fc8b23927
+      internalID: 100223479870528040
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_75
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 30
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a6af9761de5da759a140a7c2b664b4
+      internalID: 755296293007018431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_76
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 30
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8586a29145fbc7ef028e303e8e3d2ec
+      internalID: 205742104125849755
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_77
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 30
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3e84759323670f60ff91848cd2e6f92
+      internalID: 72297162465142390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_78
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 30
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a220fe1f01b72dc020a1cf1637fbc217
+      internalID: 299246055655642241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_79
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 30
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b601945ddf825de8bb5f2a2b54b71802
+      internalID: 865636196067269351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 24
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c6cae1c00595da5b1bce797331d9405
+      internalID: 693779724107119206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_81
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 24
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c5edc1818069caff4b9a6685e44d23f
+      internalID: 1063886837662347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_82
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 24
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 572f56384f6e6d8df4f3104fdb0915ad
+      internalID: 52502083545117184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_83
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 24
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4834b28b0261e09ebfdedd5e08dd1d5c
+      internalID: 141294735810699348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_84
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 24
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b5629f9dd879840d4a54be7859f72f4
+      internalID: 751189182202301297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_85
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 24
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2f18b7a1da344260761b4f404f1df3c
+      internalID: 389305696513714283
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_86
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 24
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9211f354dbcf7080d6c389b1f896638
+      internalID: 73307348548395233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_87
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 24
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 110e91d701f7e25a8eab28d9058303fd
+      internalID: 261606222290075324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_88
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 24
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbf2c3544dd3117c58cd3dd051b31aa7
+      internalID: 526249222540084979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_89
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 24
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 848a9756cc59c110f068048dd7296d93
+      internalID: 814961183497988245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_90
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 24
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a4eea34afc32b6c4bf4c37ea4ff7c70
+      internalID: 864525095830695493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_91
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 24
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 047942ae493236c554fafc8f55649af5
+      internalID: 1008857326054656907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_92
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 24
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c546d2a5e35ff1b5bf0c6a0a75a5683
+      internalID: 770786306036410636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_93
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 24
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a6ad2b627a56e20f42aee877182798f
+      internalID: 290798166448047750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_94
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 24
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4aa5e5ea133dde4c66dea9e74f6671e
+      internalID: 128417959721923811
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_95
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 24
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4fc7fc3203a597cabf9970c1085cdb6
+      internalID: 21066763021437107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_96
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 18
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1d18925cb6a07483928fb643503656d
+      internalID: 1116925031954111050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_97
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 18
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f78295836280dd2b5484d002822004ca
+      internalID: 411074885716758468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_98
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 18
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 956ba36dfd35278ef4e9bde33612768b
+      internalID: 940511454745082682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_99
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 18
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68ee228561ff115a197354d6a0613f84
+      internalID: 154543587423035827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_100
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 18
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 951d97de39e32aea178de6565710c7dd
+      internalID: 192013138444035554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_101
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 18
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98f43c57771711081e79da08aabccc3e
+      internalID: 298831757601879661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_102
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 18
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1fb067c81afeb2d5e08254e4cd8c3da5
+      internalID: 1140313983817163271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_103
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 18
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7ee80dfa5189cd5576a5e4ec40fdc0a
+      internalID: 662090112002625408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_104
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 18
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bc9b706202e4d5001a837301a79140d
+      internalID: 1133650829622001888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_105
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 18
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59cda2050c8c5f5f05775cded9df4bf5
+      internalID: 507338587953213481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_106
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 18
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f233b8bac0576aa8a4f294a72b72499
+      internalID: 166568066572176760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_107
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 18
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26df5b38f91ba603b61f2f83dec51d25
+      internalID: 276021770383447595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_108
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 18
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 769090d083afaf388f5bfe5d56fb5d2d
+      internalID: 413175509368476593
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_109
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 18
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0deb0bc74866f8a82f52dd35a77ba9b
+      internalID: 472664900948632445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_110
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 18
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 317a619a2752eccb7b8a20fb295acc26
+      internalID: 500734024939446930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_111
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 18
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab2fc162c32162539e4f56cc7fb78c11
+      internalID: 766881535343045725
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_112
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 12
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4374972057483d06e79577b2dfe992d7
+      internalID: 689041715509919350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_113
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 12
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a88dcda169bbdfef5b65e645514cb5c
+      internalID: 530013444311577656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_114
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 12
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d1cc8052d8b4b4ef489386692904067
+      internalID: 803532976449596675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_115
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 12
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0bf53589e87d4aa0f81fca143a3ea51
+      internalID: 733932779448411513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_116
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 12
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc59766cc67727796357759437e422c
+      internalID: 1112179253961800147
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_117
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 12
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d532b3c7571f7807773a4ad574dcd30d
+      internalID: 1053892462009174506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_118
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 12
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31851af15da6ccc91afbd2011a7cec9b
+      internalID: 1011478700130448159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_119
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 12
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5318fda045de0f556e10726a9cc09b75
+      internalID: 591854395677109423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_120
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 12
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35434941bfef73373d50162a5da71e29
+      internalID: 382964123613611422
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_121
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 12
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 772baa6680431e5d1a436f35386184a7
+      internalID: 916588607849313520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_122
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 12
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2fcb1a33d5ffd9dae9903b8555064e3
+      internalID: 283016012276366732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_123
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 12
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04e1fdff44f7628c73ad993434c9deac
+      internalID: 191554642266840899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_124
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 12
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4d5be866936e794aad1de16f1913fbe
+      internalID: 457945219146240942
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_125
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 12
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6eb918292ccdf0a1e19f5f30da8eec3e
+      internalID: 797022844727492569
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_126
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 12
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5189d35c755692d750105077e006cf1e
+      internalID: 354425765621690625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_127
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 12
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bdec93451b0a0312a09ae3ff1a8d882
+      internalID: 464421642099546664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_128
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 6
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dad98bacfb9b366dc46785ff3d1a77e
+      internalID: 62050566321231873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_129
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 6
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4531f90aa80ea916c360a71879ef4185
+      internalID: 12736487467718060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_130
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 6
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3ce3614eb247c90b41827825822b3dd
+      internalID: 291947486343153587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_131
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 6
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 013e7652ea652deacd8e9a925f72725b
+      internalID: 599610962042108433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_132
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 6
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 843b5e95377b53bf656410d666308914
+      internalID: 116042029007701711
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_133
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 6
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 329c4d1b78fdb6bebac4d82d3fdae781
+      internalID: 384264774041329800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_134
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 6
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8418adca5a8eb9e5215de5eca8cb56ee
+      internalID: 607529295083306847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_135
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 6
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11e86ef0b095db26cdeeb38cc35079b7
+      internalID: 880236796328426359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_136
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 6
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9973448e869623bc9d9847c763bf912
+      internalID: 596201343641176150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_137
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 6
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0147b046c0a70a18edf6dad2bea7cf14
+      internalID: 405445755184986931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_138
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 6
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8759b550db7b6171dd205857fa3bba17
+      internalID: 541588497636453322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_139
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 6
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fb5cf51ba38e779452e54693f66f36a
+      internalID: 1118109896655360168
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_140
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 6
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76a0301fc2c210fafe9f44335792b088
+      internalID: 1075445819545678323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_141
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 6
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdba7b93d38ccfd68edb49705569065d
+      internalID: 794360109145332261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_142
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 6
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7734a0c9485e243ca1c55d4f470fb212
+      internalID: 946784861402437843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_143
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 6
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8d0176c6ac859f2ec6dddfcfabd224f
+      internalID: 803120278134304923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_144
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4358a6912454930b2c171b62ee815cf7
+      internalID: 679184149399050897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_145
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 0
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b565f198ce14e163265764f161daa1d2
+      internalID: 485686293481524570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_146
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 0
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 518c1f10e51787ae527f2a549d761804
+      internalID: 494063523085833948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_147
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 0
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17a44fd50d057b6e0a86553588e6e10b
+      internalID: 7521584213409984
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_148
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ae139e185bd8b2ab713895e191966a0
+      internalID: 744246963908155358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_149
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 0
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39febf516235ef474a30332a0090cad6
+      internalID: 783481604521792380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_150
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 0
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8b0b0624eaa8ee3bd6baf69018ffad3
+      internalID: 125494765955536225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_151
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 0
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71a506fd4a924399a051add4fa727150
+      internalID: 365351848944103424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_152
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 0
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cadb17ef73bf65ddb148609f3813ce3a
+      internalID: 852390134525252521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_153
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 0
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c82db4bd382202e8eefcbe4c6075f702
+      internalID: 156316194905130843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_154
+      rect:
+        serializedVersion: 2
+        x: 60
+        y: 0
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f54eceec7f8fc1eaed2270141d60ebf5
+      internalID: 1094997903577879328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_155
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 0
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90bebc2ff9bd8b19e0fccc1a249a9439
+      internalID: 730335070982954204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_156
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 0
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db00d8ee8aa7f63b8a0633067d5adad6
+      internalID: 975523765095458243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_157
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 0
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0ab549d2f60088358862496e6daf846
+      internalID: 651038472903266764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_158
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 0
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bacf82a9f25d5a69adfd34f30287581f
+      internalID: 187198962551331420
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: RhodiolaReviveStar_159
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 0
+        width: 6
+        height: 6
+      alignment: 6
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccde4d12fa4ddc6ec86a7715fcd4124c
+      internalID: 39051537202173502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3527c40b39d47bb91c6c44c4a0c00cb
+      internalID: 4383248966414449320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 336d6048f146384499cf20fb91b5535d
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      RhodiolaReviveStar_0: 429281020900070519
+      RhodiolaReviveStar_1: 565547062586827669
+      RhodiolaReviveStar_2: 375738446264975386
+      RhodiolaReviveStar_3: 87135298821724039
+      RhodiolaReviveStar_4: 893675619464445402
+      RhodiolaReviveStar_5: 328697663107857327
+      RhodiolaReviveStar_6: 730459124807825695
+      RhodiolaReviveStar_7: 623837783264979528
+      RhodiolaReviveStar_8: 505825229436702080
+      RhodiolaReviveStar_9: 842544304726783865
+      RhodiolaReviveStar_10: 101885960141174733
+      RhodiolaReviveStar_11: 1033876905539562284
+      RhodiolaReviveStar_12: 471205220365046635
+      RhodiolaReviveStar_13: 698765432260289940
+      RhodiolaReviveStar_14: 960057711460514630
+      RhodiolaReviveStar_15: 851320172287572827
+      RhodiolaReviveStar_16: 794721811292100923
+      RhodiolaReviveStar_17: 349316260369447394
+      RhodiolaReviveStar_18: 412454275572483892
+      RhodiolaReviveStar_19: 985119405491135680
+      RhodiolaReviveStar_20: 331897323570755853
+      RhodiolaReviveStar_21: 628980077327082808
+      RhodiolaReviveStar_22: 232978457964789183
+      RhodiolaReviveStar_23: 476612388763321199
+      RhodiolaReviveStar_24: 817310993897048269
+      RhodiolaReviveStar_25: 64107342484668430
+      RhodiolaReviveStar_26: 942152937920868625
+      RhodiolaReviveStar_27: 909196205154438455
+      RhodiolaReviveStar_28: 1055741672356668766
+      RhodiolaReviveStar_29: 43453214916405090
+      RhodiolaReviveStar_30: 665003939396819693
+      RhodiolaReviveStar_31: 134414691527089994
+      RhodiolaReviveStar_32: 772402501471479499
+      RhodiolaReviveStar_33: 70556694357537600
+      RhodiolaReviveStar_34: 820063954032239103
+      RhodiolaReviveStar_35: 148325181891709631
+      RhodiolaReviveStar_36: 866100203762801158
+      RhodiolaReviveStar_37: 628038270801917068
+      RhodiolaReviveStar_38: 1034453073579087405
+      RhodiolaReviveStar_39: 45464960035926318
+      RhodiolaReviveStar_40: 114472348979062287
+      RhodiolaReviveStar_41: 919094132900238526
+      RhodiolaReviveStar_42: 638369249277797856
+      RhodiolaReviveStar_43: 239885336921004033
+      RhodiolaReviveStar_44: 313350357744886692
+      RhodiolaReviveStar_45: 1007740991633012891
+      RhodiolaReviveStar_46: 325240636326004393
+      RhodiolaReviveStar_47: 799127595724119358
+      RhodiolaReviveStar_48: 1088824833495513682
+      RhodiolaReviveStar_49: 609864858859212964
+      RhodiolaReviveStar_50: 459776328693502732
+      RhodiolaReviveStar_51: 1042206099079492273
+      RhodiolaReviveStar_52: 256803216953598074
+      RhodiolaReviveStar_53: 355668255281066322
+      RhodiolaReviveStar_54: 1000433723161479547
+      RhodiolaReviveStar_55: 933005216144203985
+      RhodiolaReviveStar_56: 10915371410819827
+      RhodiolaReviveStar_57: 730529419958732406
+      RhodiolaReviveStar_58: 347057204465483917
+      RhodiolaReviveStar_59: 806584750246500688
+      RhodiolaReviveStar_60: 625708520688436979
+      RhodiolaReviveStar_61: 141068035574100389
+      RhodiolaReviveStar_62: 839479831071861463
+      RhodiolaReviveStar_63: 950308936318013043
+      RhodiolaReviveStar_64: 563277677317857559
+      RhodiolaReviveStar_65: 871618823170918691
+      RhodiolaReviveStar_66: 669713827420271704
+      RhodiolaReviveStar_67: 272635365103971515
+      RhodiolaReviveStar_68: 372805560784829172
+      RhodiolaReviveStar_69: 538942540911265678
+      RhodiolaReviveStar_70: 45668126134516818
+      RhodiolaReviveStar_71: 518951453145898306
+      RhodiolaReviveStar_72: 216059023523125174
+      RhodiolaReviveStar_73: 1059129999848641069
+      RhodiolaReviveStar_74: 100223479870528040
+      RhodiolaReviveStar_75: 755296293007018431
+      RhodiolaReviveStar_76: 205742104125849755
+      RhodiolaReviveStar_77: 72297162465142390
+      RhodiolaReviveStar_78: 299246055655642241
+      RhodiolaReviveStar_79: 865636196067269351
+      RhodiolaReviveStar_80: 693779724107119206
+      RhodiolaReviveStar_81: 1063886837662347
+      RhodiolaReviveStar_82: 52502083545117184
+      RhodiolaReviveStar_83: 141294735810699348
+      RhodiolaReviveStar_84: 751189182202301297
+      RhodiolaReviveStar_85: 389305696513714283
+      RhodiolaReviveStar_86: 73307348548395233
+      RhodiolaReviveStar_87: 261606222290075324
+      RhodiolaReviveStar_88: 526249222540084979
+      RhodiolaReviveStar_89: 814961183497988245
+      RhodiolaReviveStar_90: 864525095830695493
+      RhodiolaReviveStar_91: 1008857326054656907
+      RhodiolaReviveStar_92: 770786306036410636
+      RhodiolaReviveStar_93: 290798166448047750
+      RhodiolaReviveStar_94: 128417959721923811
+      RhodiolaReviveStar_95: 21066763021437107
+      RhodiolaReviveStar_96: 1116925031954111050
+      RhodiolaReviveStar_97: 411074885716758468
+      RhodiolaReviveStar_98: 940511454745082682
+      RhodiolaReviveStar_99: 154543587423035827
+      RhodiolaReviveStar_100: 192013138444035554
+      RhodiolaReviveStar_101: 298831757601879661
+      RhodiolaReviveStar_102: 1140313983817163271
+      RhodiolaReviveStar_103: 662090112002625408
+      RhodiolaReviveStar_104: 1133650829622001888
+      RhodiolaReviveStar_105: 507338587953213481
+      RhodiolaReviveStar_106: 166568066572176760
+      RhodiolaReviveStar_107: 276021770383447595
+      RhodiolaReviveStar_108: 413175509368476593
+      RhodiolaReviveStar_109: 472664900948632445
+      RhodiolaReviveStar_110: 500734024939446930
+      RhodiolaReviveStar_111: 766881535343045725
+      RhodiolaReviveStar_112: 689041715509919350
+      RhodiolaReviveStar_113: 530013444311577656
+      RhodiolaReviveStar_114: 803532976449596675
+      RhodiolaReviveStar_115: 733932779448411513
+      RhodiolaReviveStar_116: 1112179253961800147
+      RhodiolaReviveStar_117: 1053892462009174506
+      RhodiolaReviveStar_118: 1011478700130448159
+      RhodiolaReviveStar_119: 591854395677109423
+      RhodiolaReviveStar_120: 382964123613611422
+      RhodiolaReviveStar_121: 916588607849313520
+      RhodiolaReviveStar_122: 283016012276366732
+      RhodiolaReviveStar_123: 191554642266840899
+      RhodiolaReviveStar_124: 457945219146240942
+      RhodiolaReviveStar_125: 797022844727492569
+      RhodiolaReviveStar_126: 354425765621690625
+      RhodiolaReviveStar_127: 464421642099546664
+      RhodiolaReviveStar_128: 62050566321231873
+      RhodiolaReviveStar_129: 12736487467718060
+      RhodiolaReviveStar_130: 291947486343153587
+      RhodiolaReviveStar_131: 599610962042108433
+      RhodiolaReviveStar_132: 116042029007701711
+      RhodiolaReviveStar_133: 384264774041329800
+      RhodiolaReviveStar_134: 607529295083306847
+      RhodiolaReviveStar_135: 880236796328426359
+      RhodiolaReviveStar_136: 596201343641176150
+      RhodiolaReviveStar_137: 405445755184986931
+      RhodiolaReviveStar_138: 541588497636453322
+      RhodiolaReviveStar_139: 1118109896655360168
+      RhodiolaReviveStar_140: 1075445819545678323
+      RhodiolaReviveStar_141: 794360109145332261
+      RhodiolaReviveStar_142: 946784861402437843
+      RhodiolaReviveStar_143: 803120278134304923
+      RhodiolaReviveStar_144: 679184149399050897
+      RhodiolaReviveStar_145: 485686293481524570
+      RhodiolaReviveStar_146: 494063523085833948
+      RhodiolaReviveStar_147: 7521584213409984
+      RhodiolaReviveStar_148: 744246963908155358
+      RhodiolaReviveStar_149: 783481604521792380
+      RhodiolaReviveStar_150: 125494765955536225
+      RhodiolaReviveStar_151: 365351848944103424
+      RhodiolaReviveStar_152: 852390134525252521
+      RhodiolaReviveStar_153: 156316194905130843
+      RhodiolaReviveStar_154: 1094997903577879328
+      RhodiolaReviveStar_155: 730335070982954204
+      RhodiolaReviveStar_156: 975523765095458243
+      RhodiolaReviveStar_157: 651038472903266764
+      RhodiolaReviveStar_158: 187198962551331420
+      RhodiolaReviveStar_159: 39051537202173502
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

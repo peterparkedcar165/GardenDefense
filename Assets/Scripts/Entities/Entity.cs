@@ -1780,6 +1780,7 @@ public abstract class Entity : MonoBehaviour
             if (outline == null) continue;
             if (sr != null) outline.sprite = sr.sprite;
             outline.color = color;
+            if (sr != null) outline.forceRenderingOff = sr.forceRenderingOff;
             outline.enabled = true;
         }
         _isHighlighted = true;
@@ -1815,6 +1816,8 @@ public abstract class Entity : MonoBehaviour
             outline.sprite = sr.sprite;
             outline.flipX = sr.flipX;
             outline.flipY = sr.flipY;
+            // none round a body that isn't drawn right now (a plant still forming out of Rhodiola's light)
+            outline.forceRenderingOff = sr.forceRenderingOff;
         }
     }
 
