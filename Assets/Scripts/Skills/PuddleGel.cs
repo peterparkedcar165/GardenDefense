@@ -1,14 +1,14 @@
 using UnityEngine;
 
 // how one of the Aloe Vera's puddles looks (Tommy's Puddles 1, 2027-01-02, GD - Aloe Vera Gel Prompt): worked out anew at every size, never scaled, on the
-// ground and again over the pots. ripples run over it, bubbles and crosses rise from it, and a hit that makes it or grows it throws up
+// ground under the pots. ripples run over it, bubbles and crosses rise from it, and a hit that makes it or grows it throws up
 // a crown of gel. it is drawn 0.8 as high as it is wide, as he saved it, and still works in the full circle. AloePuddle has it
 public class PuddleGel
 {
     private const float Flat = 0.8f, Within = 0.8f;
     private const float RadiusForABubble = 24f, CrossesASecond = 4f, RippleEvery = 10f;
 
-    private AloePiece ground, overPots;
+    private AloePiece ground;
     private readonly Vector4[] ripples = new Vector4[AloePiece.Ripples];
     private readonly float[] lives = new float[AloePiece.Ripples];
     private readonly Vector2 middle;
@@ -21,7 +21,6 @@ public class PuddleGel
         middle = (Vector2)at * GlowArt.PixelsPerTile;
         seed = Random.Range(1f, 20f);
         ground = AloeLights.Take(SortingLayer.NameToID(AloePuddle.Layer), AloePuddle.Order);
-        overPots = AloeLights.Take(SortingLayer.NameToID(AloePuddle.OverPotsLayer), AloePuddle.OverPotsOrder, true);
     }
 
     // a hit made it, or landed in it and grew it
@@ -56,7 +55,6 @@ public class PuddleGel
             if (Random.value < seconds / RippleEvery) Ripple(Random.insideUnitCircle * (radius * 0.5f), Random.Range(0.8f, 1.4f));
         }
         ground.Puddle(middle, radius, seed, solid, ripples, count);
-        overPots.Puddle(middle, radius, seed, solid, ripples, count);
     }
 
     private Vector2 Somewhere(float radius)
@@ -76,6 +74,5 @@ public class PuddleGel
     public void End()
     {
         AloeLights.Give(ref ground);
-        AloeLights.Give(ref overPots);
     }
 }

@@ -12,8 +12,8 @@ using System.Collections.Generic;
 // and another aloe vera's puddles give their own on top (the effect is source stackable);
 // insects on the ground in one get the Water primer, with no damage: as they step in, and again while inside whenever they
 // carry no primer. a flyer never touches it; a Grounded one does once it has landed (Grounded clears isFlying)
-// it's drawn on the ground, under the insects and the plants' shadows, and again over the flower and water pots, under
-// their plants (Tommy, 2026-12-22): a copy over the pots, shown only inside each pot's mask (PotMask)
+// it's drawn on the ground, under the insects, the plants' shadows and the flower and water pots, and a plant in a pot has all it gives
+// (Tommy, 2027-01-02: "the puddle should render under the pots, but the effect should still be given"; it was over the pots before)
 public class AloePuddle : MonoBehaviour
 {
     public static readonly List<AloePuddle> all = new List<AloePuddle>();
@@ -41,11 +41,6 @@ public class AloePuddle : MonoBehaviour
 
     public const string Layer = AloeLights.GroundLayer;
     public const int Order = 20;
-    // the puddle again over the flower and water pots (Tommy, 2026-12-22: over the pots, still under the plants), shown
-    // only where a pot is (PotMask): on the Plants layer over the pots (-4 and lower) and under the range circles (-1) and
-    // the plants (0). the puddle itself stays under the insects and the plants' shadows
-    public const string OverPotsLayer = "Plants";
-    public const int OverPotsOrder = -3;
 
     // her numbers, kept from the last frame she was alive
     private float healPerSecond;
@@ -126,27 +121,6 @@ public class AloePuddle : MonoBehaviour
         puddle.Draw(0f, true);
         all.Add(puddle);
         return puddle;
-    }
-
-    // a placed flower or water pot's shape as a sprite mask, so the puddles' copies show over it (PotBonus.Dress calls it
-    // as the pot is placed, with its look's sprite on). not under tree tops: the pot is drawn behind the trees there, and a
-    // copy over it would draw over the trees, so there a puddle stays under the pot
-    public static void PotMask(GameObject pot, bool underTreeTop)
-    {
-        if (pot == null || underTreeTop) return;
-        Transform visual = pot.transform.Find("Visual");
-        SpriteRenderer look = visual != null ? visual.GetComponent<SpriteRenderer>() : null;
-        if (look == null || look.sprite == null) return;
-        GameObject go = new GameObject("PuddleMask");
-        go.layer = visual.gameObject.layer;
-        go.transform.SetParent(visual, false);
-        SpriteMask mask = go.AddComponent<SpriteMask>();
-        mask.sprite = look.sprite;
-        // only for the puddles' copies, and not for what else goes by a mask (the Leaf Assassin's afterimages)
-        mask.isCustomRangeActive = true;
-        mask.frontSortingLayerID = mask.backSortingLayerID = SortingLayer.NameToID(OverPotsLayer);
-        mask.frontSortingOrder = OverPotsOrder + 1;
-        mask.backSortingOrder = OverPotsOrder - 1;
     }
 
     // is this spot in any puddle that hasn't dried up

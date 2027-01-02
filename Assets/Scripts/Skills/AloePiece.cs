@@ -29,12 +29,10 @@ public class AloePiece
         drawn.enabled = false;
     }
 
-    // inPots: only where a pot's mask is (AloePuddle.PotMask)
-    public void Sort(int sortingLayer, int order, bool inPots = false)
+    public void Sort(int sortingLayer, int order)
     {
         drawn.sortingLayerID = sortingLayer;
         drawn.sortingOrder = order;
-        drawn.maskInteraction = inPots ? SpriteMaskInteraction.VisibleInsideMask : SpriteMaskInteraction.None;
     }
 
     public void Hide() => drawn.enabled = false;

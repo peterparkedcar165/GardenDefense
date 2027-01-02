@@ -75,11 +75,11 @@ public class AloeLights : MonoBehaviour
         if (bitLook == null) bitLook = Resources.Load<Material>("AloeGelBit");
     }
 
-    public static AloePiece Take(int sortingLayer, int order, bool inPots = false)
+    public static AloePiece Take(int sortingLayer, int order)
     {
         AloeLights all = Shared;
         AloePiece piece = all.sparePieces.Count > 0 ? all.sparePieces.Pop() : new AloePiece(all.transform);
-        piece.Sort(sortingLayer, order, inPots);
+        piece.Sort(sortingLayer, order);
         return piece;
     }
 
